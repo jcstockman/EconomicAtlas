@@ -313,6 +313,23 @@ A ZIP is spread over its 2020 ZCTA's tracts by health care jobs (LODES, NAICS 62
 
 **Not on atlas units:** patient flows (Medicare inpatient cases, home ZIP to hospital), which the atlas shows county to county.
 
+**10. Labor Market (v2.0, 2026-11-29; Talent in the adopted map).** `regions/pillars/build_labor_units.py` (`make labor`) writes `labor_units.json` (atlas units and the subareas of pieces), published as `data/pillars/labor/units.json`. It keeps the v1 components, as decided for Health: the regroup into Talent (employment and wage mass to Base) follows later as one step. Its sector structure and commuting flows already moved to Base. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_emp, emp · p_wages, wages (18% each) | QCEW 2025 total jobs · wages, allocated sector by sector as for Base (the same piece jobs as Base's) |
+| p_ba25, ba25 (18%) | ACS 2020–2024 adults 25+ with a bachelor's or higher, summed from tracts (exact) |
+| p_skilled, skilled, alloc (18%) | OEWS has no areas below metros: jobs earning more than $3,333 a month at the workplace (LODES 8 WAC 2024, CE03) |
+| p_dyn, dyn_h, dyn_g, fill (18%) | QWI has no areas below counties: private jobs at firms aged 0–5 at the workplace (LODES 8 WAC 2024, JT02, CFA01–03) |
+| p_hied, enr, deg, hejobs, online (10%) | each degree-granting institution (1,198 in county pieces) at its IPEDS coordinates (HD2024): on-campus 12-month headcount (EFFY2024 less exclusively distance students), bachelor's and higher degrees (C2024_A) scaled by the on-campus share, college jobs by on-campus headcount; p_hied a third each of the piece's shares of US enrollment, degrees and college jobs, as the pillar builds it |
+| pop1664 | ACS 16+ less 65+, summed from tracts (as for Base) |
+
+Pieces add up to their county in every field (gap 4×10⁻⁶).
+
+**What changes:** Midtown & Lower Manhattan holds 15.77 of Manhattan's 19.98 points (wages 6.15), Uptown 4.21 (higher education 1.10: Columbia, City College). North County & East San Jose has 6.65 of Santa Clara County's 10.80, with twice the south's skilled-occupation points (1.46 against 0.73). Tempe, Chandler & Gilbert (ASU) leads Maricopa's higher education (0.73 of its 1.26 points).
+
+**Not on atlas units:** commuting flows (now Base's), which are county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
