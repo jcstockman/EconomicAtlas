@@ -29,7 +29,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -107,6 +107,10 @@ innovation:                      ## Innovation on atlas units: make innovation P
 
 infrastructure:                  ## Infrastructure on atlas units: make infrastructure PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
 	$(PY) $(R)/pillars/build_infrastructure_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
+
+research:                        ## Universities & Research (new pillar): make research PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
+	$(PY) $(R)/pillars/build_research.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
+	$(PY) $(R)/pillars/validate_research.py --pillars $(abspath $(PILLARS))
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)

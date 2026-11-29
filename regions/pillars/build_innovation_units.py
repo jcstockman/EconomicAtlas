@@ -12,7 +12,7 @@ and the subareas of every county piece, take each county value x their share fro
                                               Census place is placed by its point. The county is the one
                                               PatentsView codes, as in the county file
   research (25%)      p_res, rd, rd_raw,      80%: HERD FY2024 institutions (the county file's list) at their IPEDS
-                      nih_np                  coordinates (HD2024, matched by name within the county; 4 by hand), sqrt per
+                      nih_np                  coordinates (HD2024, matched by name within the county; 18 by hand), sqrt per
                                               institution; 20%: USAspending FY2025 NIH project grants and cooperative
                                               agreements to non-university nonprofits, for the county by 119th
                                               congressional district, spread by health care jobs (LODES WAC, NAICS 62)
@@ -51,7 +51,22 @@ HERD_PT = {   # HERD institutions with no IPEDS campus of that name (placed by h
     "Uniformed Services University of the Health Sciences": (38.9997, -77.0855),
     "Cold Spring Harbor Laboratory": (40.8597, -73.4648),
     "City University of New York, Graduate School of Public Health and Health Policy": (40.8075, -73.9459),
-    "Memorial Sloan Kettering Cancer Center, Louis V. Gerstner Jr. Graduate School of Biomedical Sciences": (40.7642, -73.9558)}
+    "Memorial Sloan Kettering Cancer Center, Louis V. Gerstner Jr. Graduate School of Biomedical Sciences": (40.7642, -73.9558),
+    # names whose best IPEDS word match within the county is another institution (checked 2026-11-29)
+    "University of Maryland": (38.9869, -76.9426),                                    # College Park, not the Global Campus
+    "State University of New York, University at Buffalo": (43.0008, -78.7890),       # North Campus, Amherst
+    "Scripps Research Institute, The": (32.8983, -117.2420),                          # La Jolla
+    "City University of New York, The, The City College": (40.8200, -73.9493),
+    "City University of New York, The, Graduate Center, The": (40.7486, -73.9840),
+    "City University of New York, The, Hunter College": (40.7685, -73.9646),
+    "City University of New York, The, Queens College": (40.7366, -73.8170),
+    "City University of New York, The, Advanced Science Research Center": (40.8156, -73.9505),
+    "City University of New York, The, Brooklyn College": (40.6310, -73.9524),
+    "City University of New York, The, Lehman College": (40.8730, -73.8946),
+    "City University of New York, The, Baruch College": (40.7404, -73.9832),
+    "University of Missouri, Saint Louis": (38.7092, -90.3087),
+    "Marian University, Indianapolis": (39.8160, -86.2028),
+    "Trinity College, Hartford": (41.7472, -72.6905)}
 SUFFIX = r"\s+(city|town|village|borough|cdp|municipality|city and borough|urban county|consolidated government|" \
          r"metropolitan government|unified government|metro government)\b.*$"
 csv.field_size_limit(1 << 30)
