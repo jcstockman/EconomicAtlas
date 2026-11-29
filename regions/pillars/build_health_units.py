@@ -33,7 +33,9 @@ import argparse, collections, csv, gzip, json, os, re, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces")); sys.path.insert(0, os.path.join(R, "keys"))
+sys.path.insert(0, HERE)
 import build_crosswalk as bx  # noqa: E402
+import subarea_parents as sp  # noqa: E402
 import build_keys as bk  # noqa: E402
 
 USA = "https://api.usaspending.gov/api/v2/search/spending_by_geography/"
@@ -96,6 +98,8 @@ def main():
         if u["unit_type"] == "piece":
             pieces[u["county_fips"]].append(u["unit_id"])
     pieces = {c: sorted(ps) for c, ps in pieces.items()}
+    for c in sp.parents():   # whole counties with subareas: their own parent, like a county kept whole as one piece
+        pieces.setdefault(c, [c])
     split = {c: ps for c, ps in pieces.items() if len(ps) > 1}
     pcounty = {p: c for c, ps in pieces.items() for p in ps}
     pop25 = {u["unit_id"]: float(u["pop2025_est"]) for u in units}
@@ -239,6 +243,7 @@ def main():
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_pieces_detail.csv"))):
         if r["emplvl"] not in ("", None):
             q[r["piece_id"]][r["naics_sector"]] = float(r["emplvl"])
+    sp.fill_qcew(q, a.pillars)
     qall = {r["unit_id"]: float(r["emplvl"]) for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_units.csv")))
             if r["level"] == "total" and r["emplvl"] not in ("", None)}
     SUBKEY = {"q62": "jobs_62", "q3133": "jobs_31-33", "q54": "jobs_54", "qall": "u_jobs", "pop": "u_pop"}

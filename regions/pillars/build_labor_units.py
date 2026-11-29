@@ -30,7 +30,9 @@ import argparse, collections, csv, gzip, io, json, os, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces")); sys.path.insert(0, os.path.join(R, "keys"))
+sys.path.insert(0, HERE)
 import build_crosswalk as bx  # noqa: E402
+import subarea_parents as sp  # noqa: E402
 import build_keys as bk  # noqa: E402
 
 IPEDS = "https://nces.ed.gov/ipeds/datacenter/data/{f}.zip"
@@ -71,6 +73,8 @@ def main():
         if u["unit_type"] == "piece":
             pieces[u["county_fips"]].append(u["unit_id"])
     pieces = {c: sorted(ps) for c, ps in pieces.items()}
+    for c in sp.parents():   # whole counties with subareas: their own parent, like a county kept whole as one piece
+        pieces.setdefault(c, [c])
     split = {c: ps for c, ps in pieces.items() if len(ps) > 1}
     pcounty = {p: c for c, ps in pieces.items() for p in ps}
     pop25 = {u["unit_id"]: float(u["pop2025_est"]) for u in units}

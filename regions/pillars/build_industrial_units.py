@@ -33,7 +33,9 @@ import argparse, collections, csv, io, json, math, os, re, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces"))
+sys.path.insert(0, HERE)
 import build_crosswalk as bx  # noqa: E402
+import subarea_parents as sp  # noqa: E402
 
 EIA923 = "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
 EIA860 = "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip"
@@ -98,6 +100,8 @@ def main():
         if u["unit_type"] == "piece":
             pieces[u["county_fips"]].append(u["unit_id"])
     pieces = {c: sorted(ps) for c, ps in pieces.items()}
+    for c in sp.parents():   # whole counties with subareas: their own parent, like a county kept whole as one piece
+        pieces.setdefault(c, [c])
     split = {c: ps for c, ps in pieces.items() if len(ps) > 1}
     pcounty = {p: c for c, ps in pieces.items() for p in ps}
     cname = {u["county_fips"]: u["county"] for u in units}
@@ -211,12 +215,14 @@ def main():
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_pieces_detail.csv"))):
         if r["emplvl"] not in ("", None):
             q[r["piece_id"]][r["naics_sector"]] = float(r["emplvl"])
+    sp.fill_qcew(q, a.pillars)
     qall = {r["unit_id"]: float(r["emplvl"]) for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_units.csv")))
             if r["level"] == "total" and r["emplvl"] not in ("", None)}
     bea = collections.defaultdict(dict)
     for r in csv.DictReader(open(os.path.join(R, "data", "bea_pieces_detail.csv"))):
         if r["table"] == "CAGDP2" and r["line"] in ("3", "6", "12") and r["value"] not in ("", None):
             bea[r["unit_id"]][r["line"]] = float(r["value"])
+    sp.fill_bea(bea, "CAGDP2", ("3", "6", "12"))
     SUBKEY = {"q3133": "jobs_31-33", "q21": "jobs_21", "b12": "jobs_31-33", "b6": "jobs_21", "b3": "jobs_11",
               "qall": "u_jobs", "pop": "u_pop"}
     for p in pcounty:
