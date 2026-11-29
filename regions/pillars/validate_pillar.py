@@ -1,9 +1,9 @@
-"""Checks for Universities & Research at CBSA level, in the registry's validation format (as the other point pillars).
+"""CBSA checks for a point pillar's county file, in the registry's validation format.
 
 Sums county points to the 2023 CBSAs; rank correlation with population and Corporate Power; R² and elasticity of log
 points on log population; sensitivity of the top 25 to moving each weight by ±50% (the others rescaled to keep 1,000).
-usage: python3 validate_research.py --pillars DIR   (the atlas's data/pillars; reads research_counties.json and
-       cpi_counties.json next to this script and DIR/../geo/crosswalk.json)
+usage: python3 validate_pillar.py --pillars DIR [--counties FILE]   (the atlas's data/pillars; FILE defaults to
+       research_counties.json next to this script; reads cpi_counties.json here and DIR/../geo/crosswalk.json)
 """
 import argparse, collections, json, math, os
 
@@ -29,20 +29,24 @@ def corr(x, y):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--pillars", required=True); a = ap.parse_args()
-    rc = json.load(open(os.path.join(HERE, "research_counties.json"))); F = {f: i for i, f in enumerate(rc["fields"])}
+    ap = argparse.ArgumentParser(); ap.add_argument("--pillars", required=True); ap.add_argument("--counties"); a = ap.parse_args()
+    rc = json.load(open(a.counties or os.path.join(HERE, "research_counties.json"))); F = {f: i for i, f in enumerate(rc["fields"])}
     cpi = json.load(open(os.path.join(HERE, "cpi_counties.json")))
     xw = json.load(open(os.path.join(a.pillars, "..", "geo", "crosswalk.json")))
     XF = xw["fields"].index("cbsa"); cb = {c: v[XF] for c, v in xw["counties"].items() if v[XF]}
     names = {}
-    comp = ["p_rd", "p_np", "p_he"]; W = rc["weights"]
+    W = rc["weights"]; comp = ["p_" + k for k in W]
     agg = collections.defaultdict(lambda: collections.Counter())
+    pop_of = {}
+    if "pop" not in F:   # population from Base when the pillar file has none
+        b = json.load(open(os.path.join(a.pillars, "base", "counties.json"))); pop_of = {c: v[b["fields"].index("pop")] for c, v in b["rows"].items()}
     for c, v in rc["rows"].items():
         k = cb.get(c)
         if not k:
             continue
-        for f in comp + ["pop"]:
+        for f in comp:
             agg[k][f] += v[F[f]]
+        agg[k]["pop"] += v[F["pop"]] if "pop" in F else pop_of.get(c, 0.0)
     for c, v in cpi["rows"].items():
         if cb.get(c) in agg:
             agg[cb[c]]["cp"] += v[0]

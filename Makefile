@@ -29,7 +29,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -110,7 +110,11 @@ infrastructure:                  ## Infrastructure on atlas units: make infrastr
 
 research:                        ## Universities & Research (new pillar): make research PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
 	$(PY) $(R)/pillars/build_research.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
-	$(PY) $(R)/pillars/validate_research.py --pillars $(abspath $(PILLARS))
+	$(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS))
+
+regroup:                         ## the adopted pillar regroup (after the unit builds): make regroup PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
+	$(PY) $(R)/pillars/build_regroup.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
+	for p in labor innovation infrastructure industrial public health; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/regroup/$${p}_counties.json; done
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)

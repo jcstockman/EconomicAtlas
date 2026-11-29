@@ -120,7 +120,7 @@ It found these problems, each with a proposed change:
 | Capacity | Infrastructure | air passengers, air cargo, ports, freight (FAF, with a key of NAICS 42 and 48–49 only), logistics workforce, transit, broadband at its v1 weight (7.5%) |
 | Outcomes | Outcomes & Opportunity | rates and medians (poverty, median income, real income, prime-age employment, mobility, life expectancy) with the Cross-Pillar Indices |
 
-**Each pillar still needs:** Structure and Flows measures for Talent and Universities & Research, which v1 lacks. Health Care's components are re-weighted when it is rebuilt.
+**Each pillar still needs:** Structure and Flows measures for Talent and Universities & Research, which v1 lacks. Built on 2026-11-29 (Pillars on atlas units, 13 and 14), except Outcomes & Opportunity.
 
 ## Interface (decided 2026-11-29)
 
@@ -386,6 +386,36 @@ With Infrastructure, every scored pillar is on atlas units; the composite and th
 **Overlaps until the regroup:** HERD is also in Innovation's research component, NIH grants in Health's medical research and college jobs in Labor's higher education. The Composite gives this pillar a default weight of 0 until the regroup removes them there.
 
 **Pieces:** Uptown Manhattan (Columbia, Mount Sinai, Rockefeller, City College) holds 18.2 of Manhattan's 33.2 points; Inner Houston (Rice, the Texas Medical Center) 14.3 of Harris's 16.6; Cambridge's Inner Core 17.4 of Middlesex's 20.1; Seattle & Shoreline 15.1 of King's 17.1 (Fred Hutch and the University of Washington). Pieces add up to their county in every field (gap 5×10⁻⁷). One limitation comes from Labor's placement: a multi-campus college sits at its single IPEDS address (Collin College's college jobs are all in North Collin).
+
+**14. The regroup (v3.0, 2026-11-29).** `regions/pillars/build_regroup.py` (`make regroup`) rebuilds six pillars with the adopted components, for counties and atlas units at once, writing `regions/pillars/regroup/<id>_counties.json` and `<id>_units.json` (published as each pillar's `counties.json` and `units.json`; the v1 county files stay published as `counties_v1.json`, and the per-pillar unit builders above now read those). Ids and links are unchanged; the display names follow the adopted map. Decisions taken with it: Health Care weights 30/30/15/25; other pillars keep their remaining v1 weights in proportion; Outcomes & Opportunity later; ids kept.
+
+| Pillar (id) | Components and weights | What changed |
+|---|---|---|
+| Talent (`labor`) | bachelor's+ adults, skilled occupations, dynamism: a third each | employment and wage mass to Base, higher education to Universities & Research; skilled occupations already cover all six OEWS groups |
+| Innovation & Venture (`innovation`) | invention 45, formation 27.5, risk capital 27.5 | research to Universities & Research, tech workforce to Talent |
+| Infrastructure (`infrastructure`) | air 18.9, cargo 10.8, freight 18.9, ports 16.2, logistics 16.2, transit 10.8, broadband 8.1 | generating capacity out (one power measure in Industrial); broadband at its v1 7.5% share, rescaled; FAF zones shared to counties by private NAICS 42 and 48–49 jobs only |
+| Industrial & Energy (`industrial`) | manufacturing jobs 22.5 and output 22.5, agriculture 12.5, extraction 12.5, net generation 12.5, refining 7.5, clean-energy build-out 10 | pharmaceuticals and medical devices (3254, 3391) to Health Care, output reduced by their share of manufacturing jobs; clean energy as build-out: capacity in service since 2021 or under construction (EIA-860 2025; 282 GW at 4,855 plants), √ per plant |
+| Government & Defense (`public`) | federal civilian 27.8, military 22.2, state government 16.7, contracts 22.2, labs 11.1 | grants to Universities & Research; state government less state 6112, 6113 and 622 (QCEW 2025; 712 suppressed county cells filled from the state remainder by college jobs and hospital beds); contracts less $35.5B to 25 FFRDC operators (exact registered names and recipient IDs, by place of performance; Fermilab's outgoing and incoming operators netted). SBIR/STTR contract actions cannot be identified in USAspending and stay in (about 0.3%) |
+| Health Care (`health`) | regional health jobs 30, non-resident Medicare stays 30, physicians 15, life sciences 25 | regional health jobs: care jobs above the median rate per resident of counties in the same size class (<50k, 50k–250k, 250k–1M, 1M+: 19.3, 32.3, 43.9, 52.3 per 1,000); non-resident stays: Medicare inpatient cases at the county's hospitals (CMS Hospital Service Area File 2025, hospitals by their Provider of Services ZIP) by patients whose ZIP lies outside the county (suppressed cells of 1–10 counted as 3); NIH to Universities & Research; beds become context |
+
+**Atlas units.** Whole counties keep their county rows. Pieces and subareas take each county value times their share: unchanged fields by their v2.0 unit values; new fields from placed sources (the QCEW piece file for the freight key; Health's unit file for pharma and devices; build-out plants at their coordinates; state colleges and hospitals by Labor's college jobs and Health's hospital jobs; operator contracts at their labs; regional health jobs from each area's own jobs and residents against its county's size-class median; Medicare stays at the hospitals' ZIP codes). Pieces add up to their county in every field (gap under 5×10⁻⁷).
+
+**Size-adjusted measure.** Every point pillar shows (points + 0.1) ÷ (expected points + 0.1), the expected value from a fit of log(points + 0.1) on log population across the 925 CBSAs (computed in the viewer at every level). It is the headline, shown first, for Talent and Health Care. The adopted rule used +1, but most CBSAs have under one point, so +1 flattened the fit (slope about 0.4 against elasticities of 1.1–1.3) and left most of the size effect in; 0.1 was chosen on 2026-11-29.
+
+**Checks (925 CBSAs):**
+
+| Pillar | ρ population | log R² | Elasticity | Largest top-25 shift (±50% weight) | Leaders |
+|---|---|---|---|---|---|
+| Talent | 0.97 | 0.82 | 1.11 | 3 | New York, Los Angeles, Chicago, Dallas, Washington |
+| Innovation & Venture | 0.92 | 0.67 | 1.26 | 5 | San Francisco, New York, San Jose, Boston, Los Angeles |
+| Infrastructure | 0.83 | 0.72 | 1.15 | 14 | New York, Los Angeles, Houston, Chicago, Miami |
+| Industrial & Energy | 0.69 | 0.63 | 0.72 | 18 | Houston, Los Angeles, Chicago, New York, Dallas |
+| Government & Defense | 0.79 | 0.59 | 1.20 | 19 | Washington, Virginia Beach, Dallas, Los Angeles, San Diego |
+| Health Care | 0.83 | 0.76 | 1.15 | 10 | New York, Boston, Philadelphia, Chicago, Los Angeles |
+
+Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Boston among large metros (Nantucket and Los Alamos overall); Health Care Durham, Boston, Indianapolis, New York (Rochester, MN overall).
+
+**Caveats.** Non-resident stays are counted against the county, so stays from neighbouring counties of the same metro count (Manhattan hospitals treat the other boroughs); regional health jobs include home care where it is a large employer (Brooklyn). Talent's type still uses the sector mix and its view keeps commuting flows, both adopted for Base. The Composite's metro profiles were clustered on the v1 pillars and are kept as descriptions. Universities & Research is now counted once and takes a Composite default weight of 1.
 
 ## Shared geography (decided and built 2026-11-29)
 

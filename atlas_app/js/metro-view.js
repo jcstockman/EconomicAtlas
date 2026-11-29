@@ -14,8 +14,8 @@
   const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas' };
   const PEERS = { metros: 'metro areas', subregions: 'subregions', districts: 'districts', units: 'atlas units', subareas: 'subareas (the parts of county pieces)' };
   // point pillars in the profile (registry ids), with the field holding their points
-  const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Labor Market', 'pts'], ['innovation', 'Technology & Innovation', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
-    ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Industrial & Energy', 'pts'], ['public', 'Public Sector & Institutions', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health & Life Sciences', 'pts'], ['research', 'Universities & Research', 'pts']];
+  const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['innovation', 'Innovation & Venture', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
+    ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Industrial & Energy', 'pts'], ['public', 'Government & Defense', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health Care', 'pts'], ['research', 'Universities & Research', 'pts']];
 
   let IND = null, PIL = null, pilLoading = null, WP = {};
   const IDX = new Map(), RANKS = new Map();
