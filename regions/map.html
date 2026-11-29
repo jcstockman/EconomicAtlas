@@ -50,6 +50,8 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); o
 .meta b { color: var(--ink); font-weight: 600; }
 .chip { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
   padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ring); color: var(--ink-2); }
+.moved { margin: 0; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); max-width: 90ch; font-size: 0.92rem; }
+.moved a { color: var(--accent); font-weight: 600; }
 .chip.inferred { border-color: var(--accent); color: var(--accent); }
 .work { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); } }
@@ -135,6 +137,7 @@ footer p { margin: 0; }
 <div class="wrap">
   <header>
     <h1>Economic atlas</h1>
+    <p class="moved" id="moved">This map is now part of the <a id="moved-link" href="https://claude.ai/artifact/2dG4oEWsCRYNXv4BZvmQF3#places" target="_blank" rel="noopener">Metro Economic Atlas</a>, as its Places view: the same metro, county and United States views, profiles and indicators, next to the atlas's pillars, with each value's tier. This page stays as a reference copy and is no longer updated.</p>
     <div class="seg views" role="group" aria-label="View" id="views">
       <button type="button" data-v="m" aria-pressed="true">Metro areas</button>
       <button type="button" data-v="c" aria-pressed="false">County pieces</button>
@@ -344,6 +347,7 @@ footer p { margin: 0; }
   function redraw() {
     const id = state.current[state.view]; if (!id) return;
     try { history.replaceState(null, "", "#" + state.view + id); } catch (e) {}
+    $("moved-link").href = "https://claude.ai/artifact/2dG4oEWsCRYNXv4BZvmQF3#places-" + state.view + id;
     if (state.view === "u") { if (us.topo && IND) drawUS(id); return; }
     state.view === "m" ? drawMetro(id) : drawCounty(id);
   }

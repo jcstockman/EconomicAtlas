@@ -125,3 +125,12 @@ It found these problems, each with a proposed change:
 ## Interface (decided 2026-11-29)
 
 The interface work goes into the Metro Economic Atlas, the product under adopted decision 1. The Economic Atlas Map's US, metro and county views, area profiles and 46 indicators become that atlas's geography layer and its Context and Outcomes data. The Economic Atlas Map then points to the atlas.
+
+**Done 2026-11-29.** The atlas has a **Places** entry, first in its bar (`#places`, `#places-m<CBSA>`, `#places-c<county FIPS>`, `#places-u<state or US>`). It holds:
+- **Views:** metro areas (districts and subregions), county pieces (with subareas) and the United States (all 3,315 atlas units), as in the Economic Atlas Map. The map fills the atlas's map area; the side panel holds the area table and the profile.
+- **Indicators:** all 46. The indicator menu and the profiles are grouped by layer: Context: Housing, Context: Base, and Outcomes & Opportunity. Colours are the national classes.
+- **Tiers:** each profile value shows its tier from `measures.yaml`. Derived values are underlined dotted and estimated ones dashed. County units take the county tier, pieces the piece tier, and areas of several units the least certain tier among their members, at least derived (`with_pieces` in `indicators.json`).
+
+Sources are in `atlas_app/`: the shell, the Places module and the registry. The data is built by `make places OUT=DIR` (`regions/atlas/build_atlas_places.py`), which takes the indicator and US files as built and the metro and pieces shapes rounded to 0.0001°, 9.9 MB in all. The Economic Atlas Map now opens with a link to the same place in the atlas, and stays as a reference copy.
+
+Next: the pillars are rebuilt one at a time on atlas units (adopted pillar map) and join Places' profiles under Functions and Capacities.

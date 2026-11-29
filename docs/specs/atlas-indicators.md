@@ -81,7 +81,7 @@ Also written:
 
 ## The atlas map
 
-`regions/map.html` (published as "Economic Atlas Map") reads `atlas/indicators.json`:
+Since 2026-11-29 the map is the **Places** view of the Metro Economic Atlas (`atlas_app/`, `docs/specs/layers.md`, Interface): the same views, grouped by layer, with each value's tier. `regions/map.html` (published as "Economic Atlas Map") stays as a reference copy and links to the atlas. It reads `atlas/indicators.json`:
 - **Shading:** in every view, any indicator can shade the map. Colours are national classes: seven classes, each holding a seventh of a national reference set, so one value gets one colour in every view and area.
   - Rates, ratios, medians and changes use all 3,315 atlas units.
   - Size-dependent counts use every area of the kind drawn: all 255 districts, or all 3,315 units.
