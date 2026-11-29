@@ -42,6 +42,8 @@ Every level is computed in the same way from additive components per unit. As a 
 
 ## Indicators
 
+The catalogue lives in `regions/atlas/measures.yaml`, the measure registry: each measure's layer, rollup rule and tiers (`docs/specs/layers.md`). The build reads it from there.
+
 The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 46:
 
 - **Population:** 2020, 2025, change 2020–25, density.

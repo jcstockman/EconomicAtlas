@@ -1,0 +1,733 @@
+version: 1
+about: The atlas measure registry (docs/specs/layers.md). Every rollup of a measure, to districts, subregions, metros, the
+  US or any custom union of atlas units, follows its rollup rule here. Read by regions/atlas/build_indicators.py.
+layers:
+  context: 'Descriptive (Base, Housing, Climate): no points, shown as values'
+  functions: 1,000-point pillars of what places do (summed points; to be rebuilt)
+  capacities: 1,000-point pillars of what places can do (summed points; to be rebuilt)
+  outcomes: Rates and medians for residents, population-weighted through their denominators; never points
+rollups:
+  sum: add the members' values
+  weighted_mean: add the members' numerators and denominators, then divide (equivalent to a mean weighted by the denominator)
+  recompute: 'recompute from added components: a change from added start and end values, a median from added brackets'
+  categorical: 'not added: the members'' categories are listed or the largest one taken'
+tiers:
+  official: published for this area by the source agency (or exactly reproduced from it, e.g. county ACS rates from tract
+    sums)
+  derived: exact arithmetic on official values of smaller areas (tract sums for pieces, county sums for districts)
+  estimated: 'involves a model or allocation: allocation keys (QCEW, BEA for pieces), sub-county 2025 estimates, medians from
+    brackets'
+  aggregate_rule: an area made of several units takes the least certain tier among its members, and at least derived
+measures:
+- id: pop2020
+  label: Population, 2020 census
+  layer: context
+  group: Housing
+  theme: Population
+  unit: persons
+  kind: count
+  rollup: sum
+  numerator: pop2020
+  tier:
+    county: official
+    piece: derived
+  source: Census 2020 (PL 94-171, tracts)
+  year: '2020'
+- id: pop2025
+  label: Population, 2025 estimate
+  layer: context
+  group: Housing
+  theme: Population
+  unit: persons
+  kind: count
+  rollup: sum
+  numerator: pop2025
+  tier:
+    county: official
+    piece: estimated
+  source: 'Census Vintage 2025 estimates (pieces: sub-county method)'
+  year: '2025'
+- id: pop_change_2020_25
+  label: Population change, April 2020 to July 2025
+  layer: context
+  group: Housing
+  theme: Population
+  unit: '%'
+  kind: change
+  rollup: recompute
+  numerator: pop2025
+  denominator: pop_base2020
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'Census Vintage 2025 (estimates base and 2025); pieces: sub-county estimates'
+  year: 2020-2025
+- id: density_2025
+  label: Residents per square mile of land, 2025
+  layer: context
+  group: Housing
+  theme: Population
+  unit: per sq mi
+  kind: ratio
+  rollup: weighted_mean
+  numerator: pop2025
+  denominator: land_sqmi
+  tier:
+    county: official
+    piece: derived
+  source: Vintage 2025; 2020 Gazetteer
+  year: '2025'
+- id: share_under18
+  label: Residents under 18
+  layer: context
+  group: Housing
+  theme: Population
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_under18
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B01001
+  year: 2020-2024
+- id: share_65plus
+  label: Residents 65 and over
+  layer: context
+  group: Housing
+  theme: Population
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_65plus
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B01001
+  year: 2020-2024
+- id: share_hispanic
+  label: Hispanic or Latino
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_hispanic
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_nh_white
+  label: White alone, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_white
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_nh_black
+  label: Black alone, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_black
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_nh_asian
+  label: Asian alone, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_asian
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_foreign_born
+  label: Foreign-born residents
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_foreign_born
+  denominator: acs_nativity_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B05002
+  year: 2020-2024
+- id: households
+  label: Households
+  layer: context
+  group: Housing
+  theme: Income and poverty
+  unit: households
+  kind: count
+  rollup: sum
+  numerator: acs_households
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B11001
+  year: 2020-2024
+- id: median_hh_income
+  label: Median household income (estimated from brackets)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: $ (2024)
+  kind: median
+  rollup: recompute
+  numerator: acs_inc_b*
+  tier:
+    county: estimated
+    piece: estimated
+  source: ACS 2020-2024 B19001
+  year: 2020-2024
+- id: poverty_rate
+  label: Residents below the poverty line
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_poverty
+  denominator: acs_pov_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B17001
+  year: 2020-2024
+- id: share_bachelors
+  label: Bachelor's degree or higher, 25 and over
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Education and work
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_bachelors_plus
+  denominator: acs_pop25
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B15003
+  year: 2020-2024
+- id: lf_participation
+  label: Labour force participation, 16 and over
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Education and work
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_labor_force
+  denominator: acs_pop16
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B23025
+  year: 2020-2024
+- id: unemployment_rate
+  label: Unemployment rate (civilian labour force)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Education and work
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_unemployed
+  denominator: acs_civ_lf
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B23025
+  year: 2020-2024
+- id: share_uninsured
+  label: Residents without health insurance
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Education and work
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_uninsured
+  denominator: acs_ins_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B27010
+  year: 2020-2024
+- id: share_owner_occupied
+  label: Owner-occupied homes
+  layer: context
+  group: Housing
+  theme: Housing and commuting
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_owner_occ
+  denominator: acs_occ_units
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B25003
+  year: 2020-2024
+- id: median_home_value
+  label: Median owner-occupied home value (estimated from brackets)
+  layer: context
+  group: Housing
+  theme: Housing and commuting
+  unit: $ (2024)
+  kind: median
+  rollup: recompute
+  numerator: acs_val_b*
+  tier:
+    county: estimated
+    piece: estimated
+  source: ACS 2020-2024 B25075
+  year: 2020-2024
+- id: share_rent_burdened
+  label: Renters paying 30%+ of income on rent
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Housing and commuting
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_rent_burdened
+  denominator: acs_renters_computed
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B25070
+  year: 2020-2024
+- id: share_no_vehicle
+  label: Households without a vehicle
+  layer: context
+  group: Housing
+  theme: Housing and commuting
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_hh_no_vehicle
+  denominator: acs_hh_vehicles_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B08201
+  year: 2020-2024
+- id: share_work_home
+  label: Workers working from home
+  layer: context
+  group: Housing
+  theme: Housing and commuting
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_work_home
+  denominator: acs_workers
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B08301
+  year: 2020-2024
+- id: mean_commute_min
+  label: Mean travel time to work (those not working from home)
+  layer: context
+  group: Housing
+  theme: Housing and commuting
+  unit: minutes
+  kind: ratio
+  rollup: weighted_mean
+  numerator: acs_travel_minutes
+  denominator: acs_commuters
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B08013, B08301
+  year: 2020-2024
+- id: qcew_estabs
+  label: Establishments
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: establishments
+  kind: count
+  rollup: sum
+  numerator: qcew_estabs
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: qcew_jobs
+  label: Jobs (annual average employment)
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: jobs
+  kind: count
+  rollup: sum
+  numerator: qcew_jobs
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: qcew_avg_weekly_wage
+  label: Average weekly wage
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: $
+  kind: ratio
+  rollup: weighted_mean
+  numerator: qcew_wages
+  denominator: qcew_job_weeks
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: jobs_per_employed_resident
+  label: Jobs per employed resident
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: ratio
+  kind: ratio
+  rollup: weighted_mean
+  numerator: qcew_jobs
+  denominator: acs_employed
+  tier:
+    county: official
+    piece: estimated
+  source: QCEW 2024; ACS 2020-2024 B23025
+  year: 2024 / 2020-2024
+- id: share_jobs_government
+  label: Jobs in government (federal, state, local)
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_gov
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1011
+  label: 'Private jobs: Natural resources and mining'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1011
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1012
+  label: 'Private jobs: Construction'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1012
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1013
+  label: 'Private jobs: Manufacturing'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1013
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1021
+  label: 'Private jobs: Trade, transportation and utilities'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1021
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1022
+  label: 'Private jobs: Information'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1022
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1023
+  label: 'Private jobs: Financial activities'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1023
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1024
+  label: 'Private jobs: Professional and business services'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1024
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1025
+  label: 'Private jobs: Education and health services'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1025
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1026
+  label: 'Private jobs: Leisure and hospitality'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1026
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1027
+  label: 'Private jobs: Other services'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1027
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: share_jobs_1029
+  label: 'Private jobs: Unclassified'
+  layer: context
+  group: Base
+  theme: Jobs and wages
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: qcew_jobs_1029
+  denominator: qcew_jobs
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BLS QCEW 2024 annual
+  year: '2024'
+- id: gdp
+  label: GDP (current dollars)
+  layer: context
+  group: Base
+  theme: Economy
+  unit: $ thousands
+  kind: count
+  rollup: sum
+  numerator: bea_gdp
+  tier:
+    county: official
+    piece: estimated
+  source: BEA CAGDP2 2024
+  year: '2024'
+- id: gdp_real
+  label: Real GDP (chained 2017 dollars)
+  layer: context
+  group: Base
+  theme: Economy
+  unit: $ thousands
+  kind: count
+  rollup: sum
+  numerator: bea_gdp_real
+  tier:
+    county: official
+    piece: estimated
+  source: BEA CAGDP9 2024
+  year: '2024'
+- id: gdp_per_job
+  label: GDP per QCEW job
+  layer: context
+  group: Base
+  theme: Economy
+  unit: $
+  kind: ratio
+  rollup: weighted_mean
+  numerator: bea_gdp
+  denominator: qcew_jobs
+  scale: 1000
+  tier:
+    county: official
+    piece: estimated
+  source: BEA CAGDP2 2024; QCEW 2024
+  year: '2024'
+- id: personal_income
+  label: Personal income
+  layer: context
+  group: Base
+  theme: Economy
+  unit: $ thousands
+  kind: count
+  rollup: sum
+  numerator: bea_personal_income
+  tier:
+    county: official
+    piece: estimated
+  source: BEA CAINC4 2024
+  year: '2024'
+- id: pc_personal_income
+  label: Per capita personal income
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: $
+  kind: ratio
+  rollup: weighted_mean
+  numerator: bea_personal_income
+  denominator: bea_population
+  scale: 1000
+  tier:
+    county: official
+    piece: estimated
+  source: BEA CAINC4 2024
+  year: '2024'
+- id: share_income_transfers
+  label: Personal income from transfer receipts
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: bea_transfers
+  denominator: bea_personal_income
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: BEA CAINC4 2024
+  year: '2024'
