@@ -9,17 +9,17 @@
   const css = () => getComputedStyle(document.documentElement), tok = n => css().getPropertyValue(n).trim();
   const getJSON = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
   let fmt, fmtM, pct, f2;
-  const LEVELS = [['subregion', 'Subregions'], ['district', 'Districts'], ['unit', 'Atlas units']];
-  const LNAME = { metro: 'Metro area', subregion: 'Subregion', district: 'District', unit: 'Atlas unit' };
-  const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units' };
-  const PEERS = { metros: 'metro areas', subregions: 'subregions', districts: 'districts', units: 'atlas units' };
+  const LEVELS = [['subregion', 'Subregions'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Subareas']];
+  const LNAME = { metro: 'Metro area', subregion: 'Subregion', district: 'District', unit: 'Atlas unit', subarea: 'Subarea' };
+  const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas' };
+  const PEERS = { metros: 'metro areas', subregions: 'subregions', districts: 'districts', units: 'atlas units', subareas: 'subareas (the parts of county pieces)' };
   // point pillars in the profile (registry ids), with the field holding their points
   const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Labor Market', 'pts'], ['innovation', 'Technology & Innovation', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
     ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Industrial & Energy', 'pts'], ['public', 'Public Sector & Institutions', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health & Life Sciences', 'pts']];
 
   let IND = null, PIL = null, pilLoading = null, WP = {};
   const IDX = new Map(), RANKS = new Map();
-  const M = { byId: new Map(), order: [], subs: new Map(), dists: new Map(), units: new Map(), subareas: new Map() };
+  const M = { byId: new Map(), order: [], subs: new Map(), dists: new Map(), units: new Map(), subareas: new Map(), subByPiece: new Map(), subprops: new Map() };
   const state = { cbsa: null, level: 'district', sel: null, shade: 'group', lines: false };
   let els = null, zoom = null, zoomT = null, W = 640, H = 560, ready = false, pending = null, lastPlace = null, subLoading = null;
   const $ = id => document.getElementById(id);
@@ -47,6 +47,7 @@
   const TORD = { official: 0, derived: 1, estimated: 2 };
   function tierOf(c, lvl, id) {
     if (!c.tier) return null;
+    if (lvl === 'subareas') return TORD[c.tier.piece] < 1 ? 'derived' : c.tier.piece;   // tract sums, or a piece's figure keyed down
     if (lvl === 'units') return id.includes('-') ? c.tier.piece : c.tier.county;
     const t = WP[lvl] && WP[lvl].has(id) && TORD[c.tier.piece] > TORD[c.tier.county] ? c.tier.piece : c.tier.county;
     return TORD[t] < 1 ? 'derived' : t;
@@ -59,19 +60,31 @@
   function loadPillars() {
     if (PIL || pilLoading) return pilLoading;
     const reg = window.Atlas.reg.pillars;
-    pilLoading = Promise.all([window.AtlasGeo.load(), ...PILLARS.map(([pid]) => { const p = reg.find(x => x.id === pid); return p && p.status === 'live' && p.files && p.files.counties ? getJSON(p.files.counties).catch(() => null) : Promise.resolve(null); })])
-      .then(([G, ...files]) => {
+    pilLoading = Promise.all([window.AtlasGeo.load(), getJSON('data/geo/subareas.json').catch(() => null), ...PILLARS.map(([pid]) => { const p = reg.find(x => x.id === pid); return p && p.status === 'live' && p.files && p.files.counties ? getJSON(p.files.counties).catch(() => null) : Promise.resolve(null); })])
+      .then(([G, SA, ...files]) => {
         const GE = window.AtlasGeo, units = GE.units(), byLv = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map() };
-        PIL = { list: [], val: {}, pop: { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map() }, pieces: { district: new Set(), subregion: new Set(), metro: new Set() } };
+        PIL = { list: [], val: {}, pop: { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map(), subarea: new Map() }, pieces: { district: new Set(), subregion: new Set(), metro: new Set() } };
+        // subareas: a piece's values shared by the same keys one level down (data/geo/subareas.json)
+        const share = (key, p, j) => { const k = SA && (SA.skeys[key] || SA.skeys.u_pop); const s = k && k[p]; return s ? s[j] : 0; };
+        if (SA) for (const [p, ss] of Object.entries(SA.subareas)) { const u = units.get(p); if (u) ss.forEach((sa, j) => PIL.pop.subarea.set(sa, u.pop * share('u_pop', p, j))); }
         for (const u of units.values()) {
           if (u.st === 'PR') continue;
           PIL.pop.unit.set(u.id, u.pop);
-          for (const lv of ['district', 'subregion', 'metro']) { const k = GE.keyOf(u.id, lv); if (!k) continue; PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop); if (u.piece) PIL.pieces[lv].add(k); }
+          for (const lv of ['district', 'subregion', 'metro']) { const k = GE.keyOf(u.id, lv); if (!k) continue; PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop); if (GE.isKeyed(u.id)) PIL.pieces[lv].add(k); }
         }
         PILLARS.forEach(([pid, name, field], i) => {
           const cf = files[i]; if (!cf) return;
           const ur = GE.unitRows(pid, cf), fi = ur.fields.indexOf(field); if (fi < 0) return;
-          const val = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map() };
+          const val = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map(), subarea: new Map() };
+          const spec = G.fields[pid] || {}, pf = ur.fields.map((f, i) => [f, i]).filter(([f]) => f.startsWith('p_'));
+          if (SA) for (const [p, ss] of Object.entries(SA.subareas)) {
+            const row = ur.rows[p]; if (!row) continue;
+            ss.forEach((sa, j) => {
+              const v = spec[field] && spec[field][0] === 'sum' ? pf.reduce((t, [f, i]) => t + (row[i] || 0) * share((spec[f] || [])[1] || 'u_pop', p, j), 0)
+                : (row[fi] || 0) * share((spec[field] || [])[1] || 'u_pop', p, j);
+              val.subarea.set(sa, v);
+            });
+          }
           let tot = 0;
           for (const u of units.values()) {
             if (u.st === 'PR') continue;
@@ -160,12 +173,16 @@
   // ---------- areas of the current metro ----------
   const metro = () => M.byId.get(state.cbsa);
   const unitName = id => { const u = window.AtlasGeo && window.AtlasGeo.unit(id); return u ? (u.piece ? u.name : `${u.name}, ${u.st}`) : id; };
-  function areasAt(lv) {      // features drawn at a level
-    const m = metro(); return lv === 'subregion' ? m.subregions : lv === 'district' ? m.districts : m.units;
+  function areasAt(lv) {      // features drawn at a level; at the subarea level, whole-county units (no subareas) as themselves
+    const m = metro();
+    if (lv === 'subarea') return m.units.flatMap(f => M.subByPiece.get(fid('unit', f)) || [f]);
+    return lv === 'subregion' ? m.subregions : lv === 'district' ? m.districts : m.units;
   }
-  const fid = (lv, f) => lv === 'subregion' ? f.properties.subregion_id : lv === 'district' ? f.properties.district_id : f.properties.unit_id;
-  const nameOf = (lv, id) => lv === 'metro' ? M.byId.get(id).title : lv === 'subregion' ? M.subs.get(id).name : lv === 'district' ? M.dists.get(id).name : unitName(id);
+  const fid = (lv, f) => lv === 'subregion' ? f.properties.subregion_id : lv === 'district' ? f.properties.district_id : lv === 'subarea' ? (f.properties.subarea_id || f.properties.unit_id) : f.properties.unit_id;
+  const lvOf = (lv, id) => lv === 'subarea' && !M.subprops.has(id) ? 'unit' : lv;   // the level of an area drawn at lv
+  const nameOf = (lv, id) => lv === 'metro' ? M.byId.get(id).title : lv === 'subregion' ? M.subs.get(id).name : lv === 'district' ? M.dists.get(id).name : lv === 'subarea' && M.subprops.has(id) ? M.subprops.get(id).name : unitName(id);
   const parentOf = (lv, id) => {     // [level, id] one step up
+    if (lv === 'subarea' && M.subprops.has(id)) return ['unit', M.subprops.get(id).piece_id];
     if (lv === 'unit') { const u = M.units.get(id); return u && u.district ? ['district', u.district] : ['metro', state.cbsa]; }
     if (lv === 'district') { const d = M.dists.get(id); return d && d.subregion_id ? ['subregion', d.subregion_id] : ['metro', d ? d.cbsa : state.cbsa]; }
     if (lv === 'subregion') return ['metro', M.subs.get(id).cbsa];
@@ -176,6 +193,7 @@
     if (lv === 'metro') return m.big ? ['subregion', m.subregions.map(f => fid('subregion', f))] : ['district', m.districts.map(f => fid('district', f))];
     if (lv === 'subregion') return ['district', m.districts.filter(f => f.properties.subregion_id === id).map(f => fid('district', f))];
     if (lv === 'district') return ['unit', m.units.filter(f => M.units.get(fid('unit', f)).district === id).map(f => fid('unit', f))];
+    if (lv === 'unit' && M.subByPiece.has(id)) return ['subarea', M.subByPiece.get(id).map(f => f.properties.subarea_id)];
     return null;
   }
 
@@ -205,10 +223,12 @@
     state.cbsa = cbsa;
     state.level = level && (level !== 'subregion' || m.big) ? level : state.level === 'subregion' && !m.big ? 'district' : state.level;
     state.sel = sel && sel.lv ? sel : { lv: 'metro', id: cbsa };
+    if (state.level === 'subarea' || state.sel.lv === 'subarea') loadSubareas();
     zoomT = null; controls(); redraw();
   }
   function setLevel(lv) {
     if (lv === 'subregion' && !metro().big) return;
+    if (lv === 'subarea') loadSubareas();
     state.level = lv; controls(); redraw();
   }
   function pickArea(lv, id, opts) {   // select an area; from the profile's breadcrumb or child list, also move the map to its level
@@ -253,7 +273,7 @@
     const q = d3.scaleQuantile().domain(refVals).range(cols);
     return { q, refVals, c: v => v == null ? tok('--nodata') : q(v) };
   }
-  const REF = { units: 'all 3,315 atlas units', districts: 'all 255 districts', subregions: 'all 81 subregions', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 246 districts outside Puerto Rico', subregion: 'all 81 subregions' };
+  const REF = { subareas: 'all 918 subareas', subarea: 'all 918 subareas', units: 'all 3,315 atlas units', districts: 'all 255 districts', subregions: 'all 81 subregions', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 246 districts outside Puerto Rico', subregion: 'all 81 subregions' };
   function shading() {      // {val(lv, id), sc, label, f}
     const s = state.shade, lv = state.level, il = IND_LEVEL[lv];
     if (s.startsWith('i:') && IND) {
@@ -268,7 +288,7 @@
     if (s.startsWith('g:') && IND) {
       const iid = s === 'g:pop2025' ? 'pop2025' : null;
       if (iid) { const c = catOf(iid); return { val: (l, id) => indVal(IND_LEVEL[l], id, iid), sc: classScale(Object.values(IND.levels[il]).map(r => r[IDX.get(iid)]).filter(v => v != null)), ref: REF[il], label: c.label, f: v => fmtInd(c, v), col: 'Residents' }; }
-      if (lv !== 'unit') {   // work inside: districts and subregions only (commuting by district)
+      if (lv !== 'unit' && lv !== 'subarea') {   // work inside: districts and subregions only (commuting by district)
         const all = [...M.byId.values()].flatMap(m => (lv === 'subregion' ? m.subregions : m.districts).map(f => f.properties.work_inside)).filter(v => v != null);
         return { val: (l, id) => l === 'district' ? (M.dists.get(id) || {}).work_inside : l === 'subregion' ? (M.subs.get(id) || {}).work_inside : null, sc: classScale(all), ref: REF[lv], label: 'Work inside', f: v => v == null ? '—' : pct(v), col: 'Work inside' };
       }
@@ -276,11 +296,11 @@
     return null;
   }
   // subregions take categorical slots in ID order; districts the slot of their subregion (or their own in mid-size metros)
-  function groupColors() {
+  function groupColors() {   // subareas take their piece's colour
     const m = metro(), slots = d3.range(1, 9).map(i => tok('--pl-c' + i)), out = new Map();
     const groups = m.big ? m.subregions.map(f => fid('subregion', f)) : m.districts.map(f => fid('district', f));
     groups.forEach((g, i) => out.set(g, slots[i % 8]));
-    return id => { if (out.has(id)) return out.get(id); const d = M.dists.get(id); if (d) return out.get(d.subregion_id) || out.get(id); const u = M.units.get(id); if (u) { const dd = M.dists.get(u.district); return out.get(dd && dd.subregion_id) || out.get(u.district); } return tok('--nodata'); };
+    return id => { if (M.subprops.has(id)) id = M.subprops.get(id).piece_id; if (out.has(id)) return out.get(id); const d = M.dists.get(id); if (d) return out.get(d.subregion_id) || out.get(id); const u = M.units.get(id); if (u) { const dd = M.dists.get(u.district); return out.get(dd && dd.subregion_id) || out.get(u.district); } return tok('--nodata'); };
   }
   function redraw() {
     if (!ready || !state.cbsa) return;
@@ -288,14 +308,15 @@
     if (lastPlace !== state.cbsa) { lastPlace = state.cbsa; els.panel.scrollTop = 0; }
     hashNow(); src();
     const sh = shading(), gc = groupColors();
-    const fill = id => sh ? sh.sc.c(sh.val(lv, id)) : gc(id);
+    const fill = id => sh ? sh.sc.c(sh.val(lvOf(lv, id), id)) : gc(id);
     state.fill = fill; state.sh = sh;
     const fr = frame(m.districts), { path, root, dropped } = fr;
     root.append('g').selectAll('path').data(feats).join('path').attr('class', 'pl-shape').attr('d', path).attr('fill', f => fill(fid(lv, f)))
-      .on('pointerenter pointermove', (ev, f) => { highlight(fid(lv, f)); place(ev, tipHtml(lv, fid(lv, f))); })
+      .on('pointerenter pointermove', (ev, f) => { highlight(fid(lv, f)); place(ev, tipHtml(lvOf(lv, fid(lv, f)), fid(lv, f))); })
       .on('pointerleave', () => { highlight(); els.tip.style.display = 'none'; })
-      .on('click', (ev, f) => pickArea(lv, fid(lv, f)));
+      .on('click', (ev, f) => pickArea(lvOf(lv, fid(lv, f)), fid(lv, f)));
     const ge = root.append('g');
+    if (lv === 'subarea') ge.selectAll('path.pl-unit-edge').data(m.units).join('path').attr('class', 'pl-dist-edge').attr('d', path);
     if (lv === 'unit') ge.selectAll('path.pl-sub-halo').data(m.districts).join('path').attr('class', 'pl-dist-edge').attr('d', path);
     if (lv !== 'subregion' && m.big) {
       ge.selectAll('path.pl-sr-halo').data(m.subregions).join('path').attr('class', 'pl-sr-halo').attr('d', path);
@@ -307,7 +328,7 @@
       ge.selectAll('path.pl-sub2').data(subs).join('path').attr('class', 'pl-sub').attr('d', path);
     }
     ge.append('g').attr('class', 'pl-selg');
-    if (lv !== 'unit') fr.place(fr.labels.selectAll('text').data(feats).join('text').attr('class', 'pl-num')
+    if (lv !== 'unit' && lv !== 'subarea') fr.place(fr.labels.selectAll('text').data(feats).join('text').attr('class', 'pl-num')
       .attr('fill', f => ink(fill(fid(lv, f)))).text(f => lv === 'subregion' ? 'S' + num(fid(lv, f)) : num(fid(lv, f))));
     state.path = path;
     legend(sh, dropped);
@@ -347,7 +368,7 @@
     }
   }
   function tipHtml(lv, id) {
-    const sh = state.sh, pop = IND ? indVal(IND_LEVEL[lv], id, 'pop2025') : null, par = parentOf(lv, id);
+    const sh = state.sh, pop = IND ? indVal(IND_LEVEL[lv], id, 'pop2025') : null, par = parentOf(lv, id);   // lv: the area's own level
     return `<b>${esc(nameOf(lv, id))}</b><div class="m">${LNAME[lv]} ${esc(id)}${par && par[0] !== 'metro' ? ` · in ${esc(nameOf(par[0], par[1]))}` : ''}</div>
       ${pop != null ? `<div>Residents 2025 <span class="v">${fmtM(pop)}</span></div>` : ''}
       ${sh ? `<div>${esc(sh.label)}: <span class="v">${esc(sh.f(sh.val(lv, id)))}</span></div>` : ''}`;
@@ -357,25 +378,25 @@
   function renderTable() {
     const m = metro(), lv = state.level, sh = state.sh, fill = state.fill;
     const ids = areasAt(lv).map(f => fid(lv, f));
-    const pop = id => IND ? indVal(IND_LEVEL[lv], id, 'pop2025') : null;
-    els.head.html(`<tr><th>#</th><th>${lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Subregion / district' : LNAME[lv]}</th><th class="n">2025</th>${sh ? `<th class="n" title="${esc(sh.label)}">${esc(sh.col.length > 18 ? sh.col.slice(0, 16) + '…' : sh.col)}</th>` : '<th class="n">Units</th>'}</tr>`);
+    const pop = id => IND ? indVal(IND_LEVEL[lvOf(lv, id)], id, 'pop2025') : null;
+    els.head.html(`<tr><th>#</th><th>${lv === 'subarea' ? 'Atlas unit / subarea' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Subregion / district' : LNAME[lv]}</th><th class="n">2025</th>${sh ? `<th class="n" title="${esc(sh.label)}">${esc(sh.col.length > 18 ? sh.col.slice(0, 16) + '…' : sh.col)}</th>` : '<th class="n">Units</th>'}</tr>`);
     const rows = [];
-    const grpOf = id => lv === 'unit' ? M.units.get(id).district : lv === 'district' && m.big ? M.dists.get(id).subregion_id : null;
+    const grpOf = id => lv === 'subarea' ? (M.subprops.has(id) ? M.subprops.get(id).piece_id : null) : lv === 'unit' ? M.units.get(id).district : lv === 'district' && m.big ? M.dists.get(id).subregion_id : null;
     const groups = d3.groups(ids, grpOf);
     for (const [g, gs] of groups) {
-      if (g) rows.push({ kind: 'sr', id: g, lv: lv === 'unit' ? 'district' : 'subregion' });
-      gs.forEach(id => rows.push({ kind: g ? 'dd' : 'd', id, lv }));
+      if (g) rows.push({ kind: 'sr', id: g, lv: lv === 'subarea' ? 'unit' : lv === 'unit' ? 'district' : 'subregion' });
+      gs.forEach(id => rows.push({ kind: g ? 'dd' : 'd', id, lv: lvOf(lv, id) }));
     }
-    const nUnits = (l, id) => l === 'unit' ? 1 : l === 'district' ? (M.dists.get(id) || {}).units : (M.subs.get(id) || {}).units;
+    const nUnits = (l, id) => l === 'subarea' ? '' : l === 'unit' ? 1 : l === 'district' ? (M.dists.get(id) || {}).units : (M.subs.get(id) || {}).units;
     els.rows.selectAll('tr').remove();
     els.rows.selectAll('tr').data(rows).join('tr').attr('class', r => r.kind).attr('data-id', r => r.id)
-      .on('pointerenter', (ev, r) => highlight(r.lv === lv ? r.id : null)).on('pointerleave', () => highlight())
+      .on('pointerenter', (ev, r) => highlight(r.kind !== 'sr' ? r.id : null)).on('pointerleave', () => highlight())
       .on('click', (ev, r) => pickArea(r.lv, r.id))
       .html(r => {
-        const c = r.lv === lv ? fill(r.id) : groupColors()(r.id), badge = r.lv === 'subregion' ? 'S' + num(r.id) : r.lv === 'district' ? num(r.id) : '';
+        const c = r.kind !== 'sr' ? fill(r.id) : groupColors()(r.id), badge = r.lv === 'subregion' ? 'S' + num(r.id) : r.lv === 'district' ? num(r.id) : '';
         const v = sh ? `<td class="n">${esc(sh.f(sh.val(r.lv, r.id)))}</td>` : `<td class="n">${nUnits(r.lv, r.id) || ''}</td>`;
-        return `<td>${badge || r.lv === lv ? `<span class="pl-badge" style="background:${c};color:${ink(c)}">${badge || '•'}</span>` : ''}</td>
-          <td>${esc(nameOf(r.lv, r.id))}<span class="pl-id">${esc(r.id)}${r.lv === 'unit' && r.id.includes('-') ? ' · county piece' : ''}</span></td><td class="n">${pop(r.id) != null || r.lv !== lv ? fmtM(IND ? indVal(IND_LEVEL[r.lv], r.id, 'pop2025') : 0) : '—'}</td>${v}`;
+        return `<td>${badge || r.kind !== 'sr' ? `<span class="pl-badge" style="background:${c};color:${ink(c)}">${badge || '•'}</span>` : ''}</td>
+          <td>${esc(nameOf(r.lv, r.id))}<span class="pl-id">${esc(r.id)}${r.lv === 'unit' && window.AtlasGeo.isKeyed(r.id) ? ' · county piece' : ''}${r.lv === 'unit' && lv === 'subarea' && r.kind !== 'sr' ? ' · no subareas (whole county)' : ''}${r.lv === 'subarea' ? ' · PUMA ' + esc(M.subprops.get(r.id).puma_geoid) : ''}</span></td><td class="n">${pop(r.id) != null || r.lv !== lv ? fmtM(IND ? indVal(IND_LEVEL[r.lv], r.id, 'pop2025') : 0) : '—'}</td>${v}`;
       });
     els.foot.html(`<tr class="tot"><td></td><td>${state.cbsa === '72999' ? 'Region' : 'Metro'} total</td><td class="n">${fmtM(m.pop)}</td>${sh ? `<td class="n">${esc(sh.f(sh.val('metro', state.cbsa)))}</td>` : `<td class="n">${m.units.length}</td>`}</tr>`);
     els.foot.select('tr').on('click', () => pickArea('metro', state.cbsa));
@@ -394,9 +415,10 @@
     // breadcrumb: metro > subregion > district > unit
     const crumbs = []; let c = [lv, id];
     while (c) { crumbs.unshift(c); c = parentOf(c[0], c[1]); }
+    for (let i = crumbs.length - 2; i >= 0; i--) if (nameOf(crumbs[i][0], crumbs[i][1]) === nameOf(crumbs[i + 1][0], crumbs[i + 1][1])) crumbs.splice(i, 1);   // a district of one unit
     const crumb = crumbs.map(([l, k], i) => i === crumbs.length - 1 ? `<span>${esc(l === 'metro' ? shortTitle(nameOf(l, k)) : nameOf(l, k))}</span>` : `<button type="button" class="lnk" data-lv="${l}" data-id="${esc(k)}">${esc(l === 'metro' ? shortTitle(nameOf(l, k)) : nameOf(l, k))}</button>`).join(' <span class="pl-of">›</span> ');
     const kids = childrenOf(lv, id);
-    const kidHtml = kids && kids[1].length ? `<div class="pl-kids"><span class="pl-of">${kids[0] === 'unit' ? 'Atlas units' : kids[0] === 'district' ? 'Districts' : 'Subregions'}:</span> ${kids[1].map(k => `<button type="button" class="pvbtn" data-lv="${kids[0]}" data-id="${esc(k)}">${esc(nameOf(kids[0], k))}</button>`).join(' ')}</div>`
+    const kidHtml = kids && kids[1].length ? `<div class="pl-kids"><span class="pl-of">${kids[0] === 'subarea' ? 'Subareas' : kids[0] === 'unit' ? 'Atlas units' : kids[0] === 'district' ? 'Districts' : 'Subregions'}:</span> ${kids[1].map(k => `<button type="button" class="pvbtn" data-lv="${kids[0]}" data-id="${esc(k)}">${esc(nameOf(kids[0], k))}</button>`).join(' ')}</div>`
       : lv === 'unit' && id.includes('-') ? (() => {
         if (!subLoading) loadSubareas().then(() => { if (state.sel && state.sel.id === id) renderProfile(); });
         const n = (M.subareas.get(id.slice(0, 5)) || []).filter(f => f.properties.piece_id === id).length;
@@ -412,7 +434,7 @@
       const pl = lv;
       rows.push(`<tr class="theme"><td colspan="${ncol}">Pillar points (of 1,000 each)</td></tr>`);
       for (const p of PIL.list) {
-        const v = pilVal(p.pid, pl, id), rk = pilRank(p.pid, pl, v), it = pilInt(p.pid, pl, id), keyed = pl === 'unit' ? id.includes('-') : PIL.pieces[pl] && PIL.pieces[pl].has(id);
+        const v = pilVal(p.pid, pl, id), rk = pilRank(p.pid, pl, v), it = pilInt(p.pid, pl, id), keyed = pl === 'subarea' || (pl === 'unit' ? window.AtlasGeo.isKeyed(id) : PIL.pieces[pl] && PIL.pieces[pl].has(id));
         const mv = comp ? pilVal(p.pid, 'metro', state.cbsa) : null;
         rows.push(`<tr data-shade="p:${p.pid}" class="${cur === 'p:' + p.pid ? 'cur' : ''}" title="Intensity: points per resident against the US">
           <td>${esc(p.name)}<span class="pl-id">intensity ${it == null ? '—' : f2(it) + '×'} US</span></td><td class="n"><span class="pl-tier ${keyed ? 'estimated' : ''}" title="${keyed ? esc(TT.estimated + ' (county figures shared among pieces by allocation keys)') : 'Counties’ own values'}">${v == null ? '—' : f2(v)}</span></td>
@@ -428,9 +450,9 @@
           <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${rk ? `${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—'}</td></tr>`);
       }
     }
-    const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];
+    const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];   // pillar views stop at atlas units
     box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${kidHtml}
-      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas. Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces are shared from county figures by allocation keys until each pillar is rebuilt on atlas units). Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select></p>
+      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas. Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces are shared from county figures by allocation keys until each pillar is rebuilt on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP, income and pillar points are the piece\u2019s figures shared by the same allocation keys one level down (estimated). Open its piece (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
       <tbody>${rows.join('')}</tbody></table></div>`;
     d3.selectAll('#pl-profile tbody tr[data-shade]').on('click', function () { state.shade = this.dataset.shade; controls(); redraw(); });
@@ -446,7 +468,11 @@
   function loadSubareas() {
     if (subLoading) return subLoading;
     subLoading = getJSON(D + 'subareas.geojson').then(sj => {
-      for (const f of sj.features) { rewind(f.geometry); const c = f.properties.county_fips; if (!M.subareas.has(c)) M.subareas.set(c, []); M.subareas.get(c).push(f); }
+      for (const f of sj.features) {
+        rewind(f.geometry); const c = f.properties.county_fips, pc = f.properties.piece_id;
+        if (!M.subareas.has(c)) M.subareas.set(c, []); M.subareas.get(c).push(f);
+        if (!M.subByPiece.has(pc)) M.subByPiece.set(pc, []); M.subByPiece.get(pc).push(f); M.subprops.set(f.properties.subarea_id, f.properties);
+      }
       if (visible()) redraw();
     }).catch(() => { });
     return subLoading;
@@ -455,8 +481,8 @@
     const p = (h || '').split('-');
     if ((p[0] !== 'metro' && p[0] !== 'places') || !p[1]) return null;
     const cbsa = p[1].replace(/^m/, ''), lv = p[2];
-    const rest = p.slice(3).join('-'), m = /^(metro|subregion|district|unit)-(.+)$/.exec(rest);
-    return { cbsa, level: ['subregion', 'district', 'unit'].includes(lv) ? lv : null, sel: m ? { lv: m[1], id: m[2] } : null };
+    const rest = p.slice(3).join('-'), m = /^(metro|subregion|district|unit|subarea)-(.+)$/.exec(rest);
+    return { cbsa, level: ['subregion', 'district', 'unit', 'subarea'].includes(lv) ? lv : null, sel: m ? { lv: m[1], id: m[2] } : null };
   }
   function apply(h) {
     const q = parse(h);

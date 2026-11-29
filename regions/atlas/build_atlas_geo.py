@@ -6,7 +6,8 @@ and the 58 metro areas) without rebuilding it:
   units        every atlas unit: [unit_id, name, county_fips, state postal, metro (CBSA of the 58, or ""), subregion_id,
                district_id, pop2025]
   districts, subregions, metros   {id: [name, metro, subregion]} for the levels above the units
-  split        {county_fips: [piece_id, ...]} for the 55 counties split into several pieces
+  split        {county_fips: [piece_id, ...]} for the 64 counties with pieces (55 split into several; 9 kept whole as one
+               piece, share 1)
   keys         {key_id: {county_fips: [share per piece]}}: how a county figure is shared among its pieces
   key_info     {key_id: [label, basis]}
   sector_keys, class_keys   the keys for Labor's jobs by sector and for each pillar's detail classes
@@ -21,6 +22,9 @@ Keys: the adopted allocation keys (regions/keys/keys.csv: LODES workplace jobs a
 government jobs, ZIP Code Business Patterns establishments, ACS residence aggregates) and the atlas's own unit
 components (regions/atlas/components_units.csv: 2025 population from the sub-county estimates, land area, ACS counts
 summed from tracts, QCEW and BEA as allocated by sector). A key whose county total is zero falls back to population.
+Also writes subareas.json next to FILE: subareas {piece_id: [subarea_id, ...]} and skeys {key_id: {piece_id: [share per
+subarea]}}, the same keys one level down (regions/keys/keys_subareas.csv, regions/atlas/components_subareas.csv), so a
+piece's values can be shared among its subareas (the Metro Viewer's subarea level).
 With --mapshaper, also writes units-topo.json next to FILE: the unit shapes outside Puerto Rico (which the pillars do not
 cover) as TopoJSON in the form of the atlas's counties-2023.json (object "counties", id = unit id), simplified
 topology-aware (6% of vertices kept), so the pillar map draws atlas units with its county code.
@@ -138,7 +142,8 @@ def main():
     for u in units:
         if u["unit_type"] == "piece":
             split.setdefault(u["county_fips"], []).append(u["unit_id"])
-    split = {c: sorted(ps) for c, ps in sorted(split.items()) if len(ps) > 1}
+    # every county with pieces, also the 9 kept whole as one piece (their unit id is the piece id; share 1)
+    split = {c: sorted(ps) for c, ps in sorted(split.items())}
 
     # keys: unit components, then the adopted allocation keys
     def cval(uid, k):
@@ -153,6 +158,24 @@ def main():
         kc.setdefault(r["key_id"], {}).setdefault(r["county_fips"], {})[r["piece_id"]] = float(r["value"])
     for k, byc in kc.items():
         raw[k] = {c: [byc.get(c, {}).get(p, 0.0) for p in ps] for c, ps in split.items()}
+    # subareas: the same keys, one level down
+    scomp = {r["subarea_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "components_subareas.csv")))}
+    subs = {}
+    for sa, r in sorted(scomp.items()):
+        subs.setdefault(r["piece_id"], []).append(sa)
+    def scval(sa, k):
+        r = scomp[sa]
+        if k == "u_onh":
+            f = lambda c: float(r[c] or 0)
+            return max(0.0, f("acs_hisp_base") - sum(f(c) for c in ("acs_hispanic", "acs_nh_white", "acs_nh_black", "acs_nh_asian")))
+        v = r[COMP[k][0]]
+        return float(v) if v not in ("", None) else 0.0
+    sraw = {k: {p: [scval(sa, k) for sa in ss] for p, ss in subs.items()} for k in COMP}
+    sk = {}
+    for r in csv.DictReader(open(os.path.join(R, "keys", "keys_subareas.csv"))):
+        sk.setdefault(r["key_id"], {})[r["subarea_id"]] = float(r["value"])
+    for k, byS in sk.items():
+        sraw[k] = {p: [byS.get(sa, 0.0) for sa in ss] for p, ss in subs.items()}
     info = {k: [v[1], v[2]] for k, v in COMP.items()}
     for r in csv.DictReader(open(os.path.join(R, "keys", "keys_catalog.csv"))):
         info[r["key_id"]] = [r["description"], r["basis"]]
@@ -187,8 +210,18 @@ def main():
         for c, vs in raw[k].items():
             t = sum(vs)
             if t <= 0:
-                vs, t = raw[POP][c], sum(raw[POP][c]); fallbacks[k] = fallbacks.get(k, 0) + 1
+                if len(vs) > 1:
+                    fallbacks[k] = fallbacks.get(k, 0) + 1
+                vs, t = raw[POP][c], sum(raw[POP][c])
             keys[k][c] = [round(v / t, 6) for v in vs]
+    skeys = {}
+    for k in sorted(used):
+        skeys[k] = {}
+        for p, vs in sraw[k].items():
+            t = sum(vs)
+            if t <= 0:
+                vs, t = sraw[POP][p], sum(sraw[POP][p])
+            skeys[k][p] = [round(v / t, 6) for v in vs]
 
     def name(u):
         return u["unit_name"]
@@ -210,6 +243,11 @@ def main():
            "keys": keys, "key_info": {k: info[k] for k in sorted(used)}, "fields": fields, "sector_keys": sector_keys,
            "class_keys": CLASS_KEYS}
     json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
+    sout = os.path.join(os.path.dirname(os.path.abspath(a.out)), "subareas.json")
+    json.dump({"note": "Subarea shares of each piece, per key (the same keys as units.json, one level down); a piece's keyed or "
+                       "whole-county values times these shares give its subareas' values.", "subareas": subs, "skeys": skeys},
+              open(sout, "w"), separators=(",", ":"))
+    print(f"subareas.json: {sum(len(v) for v in subs.values())} subareas in {len(subs)} pieces; {os.path.getsize(sout) / 1e3:.0f} KB")
     n = sum(len(v) for v in fields.values())
     print(f"{os.path.basename(a.out)}: {len(rows):,} units, {len(split)} split counties, {len(keys)} keys, {n} pillar fields "
           f"({sum(1 for v in fields.values() for s in v.values() if 'exact' in s)} exact); {os.path.getsize(a.out) / 1e3:.0f} KB")

@@ -73,6 +73,11 @@ Rounding: dollars and density to whole numbers, minutes to one decimal, percenta
 
 Also written:
 - `indicators_counties.csv`: the 64 counties split into pieces, each the sum of its pieces, for comparison.
+- `indicators_subareas.csv` and `components_subareas.csv` (since 2026-11-29): the 918 subareas of county pieces.
+  - Population, land and ACS components are summed from their tracts. The 2025 estimate is rounded within each piece.
+  - QCEW and BEA are the piece's figures shared by subarea keys (`docs/specs/allocation-keys.md`, Subareas).
+  - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
+  - Earlier tables are unchanged byte for byte.
 - `indicators_us.csv`: the 50 states, DC and Puerto Rico.
   - BEA figures leave out Puerto Rico, which BEA does not cover.
   - QCEW figures are BLS's national total, which also counts the US Virgin Islands (about 0.03% of jobs), because withheld county cells cannot be added up.

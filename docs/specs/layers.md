@@ -166,6 +166,8 @@ Next: the pillars are rebuilt one at a time on atlas units (adopted pillar map).
 - **Panel note:** the panel says which of an area's units are keyed pieces.
 - **Links:** `#labor-district-35620-D06`, `#finance-unit-36061-02`. A compared pair uses `~`.
 
+**Fix (2026-11-29):** the 9 counties kept whole as a single piece (Pima, Contra Costa, Fresno, Kern, Gwinnett, DuPage, Fort Bend, Hidalgo, Pierce) had atlas unit IDs that are piece IDs, while their pillar rows are keyed by county FIPS. They had no pillar values at the atlas levels, so their districts, subregions and metros were short. They now take their county's row at share 1, and they are not marked as keyed.
+
 **Known weakness of the keyed values:** facilities are keyed by the nearest sector, not placed. The pillars' detail files locate airports, ports, universities, plants and refineries only by county. For example, LA County's air passengers are shared by transportation jobs, so the San Gabriel Valley takes some of LAX. Rebuilding each pillar on atlas units removes this.
 
 **Metro Viewer** (`js/metro-view.js`; data `data/places/`, `make places`):
@@ -175,5 +177,8 @@ Next: the pillars are rebuilt one at a time on atlas units (adopted pillar map).
   - the 46 indicators by layer, with tiers;
   - a link that opens the same area in any pillar.
 - **Shading:** maps shade by any indicator, or by pillar intensity, which does not grow with size. Colours are national classes.
-- **Subareas:** at the unit level, a Subareas layer outlines the 896 subareas inside the metros' county pieces (2020 PUMA parts). Their statistics are the next extension.
+- **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 896 subareas inside the metros' county pieces (2020 PUMA parts), with whole-county units drawn as themselves.
+  - **Profile:** each subarea has the 46 indicators (tract sums where exact; QCEW and BEA keyed from its piece) and every pillar's points, shared from the piece by the same keys one level down (`data/geo/subareas.json`). Each value is ranked among all 918 subareas.
+  - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
+  - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers the 58 metro areas. The pieces of Kern, Honolulu and Hidalgo counties lie outside them and appear only at the pillars' atlas-unit level.

@@ -72,6 +72,23 @@ Per capita income for a piece = allocated personal income ÷ the piece's populat
 
 All five recommendations were adopted on 2026-11-27.
 
+## Subareas (2026-11-29)
+
+The Metro Viewer reaches the subareas inside county pieces: the 918 parts of the 157 pieces along 2020 PUMA lines, each a set of whole tracts.
+- **Population and ACS:** summed from tracts exactly. The 2025 estimate is rounded within each piece, so a piece's subareas add up to it.
+- **QCEW, BEA and pillar points:** shared from the piece by the same keys one level down. `regions/keys/build_subarea_keys.py` (part of `make keys`) runs the key functions of `build_keys.py` with subareas as the areas: LODES jobs and wage-weighted jobs by sector, the ACS-calibrated federal and state keys, ZIP Code Business Patterns establishments, and ACS residence aggregates. It writes `keys_subareas.csv`.
+- **Consistency:** the subarea keys add up to the piece keys exactly for every workplace key. The ACS residence keys differ by 0.02% at the median (2.7% at most for housing services), because withheld aggregates are imputed within the smaller areas; shares are taken within each piece.
+
+| Subarea figure | Key |
+|---|---|
+| QCEW jobs, wages, establishments | all jobs, wage-weighted jobs, establishments |
+| Private supersector jobs | private jobs in the supersector's NAICS sectors |
+| Government jobs | federal + state and local jobs |
+| GDP (current and real), earnings by place of work | wage-weighted jobs |
+| Personal income | wage, self-employment, interest and dividend, Social Security and SSI/public assistance income (ACS aggregates) |
+| Transfer receipts | Social Security + SSI/public assistance income |
+| BEA population | the subarea's 2025 estimate |
+
 ## Build (2026-11-27)
 
 `regions/keys/build_keys.py --cache DIR` reads the atlas units (pieces release 1.3) and writes, for the 55 split counties (148 pieces):
