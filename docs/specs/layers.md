@@ -240,6 +240,25 @@ A ZIP is spread over its 2020 ZCTA's tracts by their finance jobs (LODES 8 WAC 2
 
 **Not on atlas units:** deposit control flows (branch to holding company), which are county to county.
 
+**6. Tourism, Culture & Recreation (v2.0, 2026-11-29).** `regions/pillars/build_tourism_units.py` (`make tourism`) writes `tourism_units.json` (atlas units and the subareas of pieces), published as `data/pillars/tourism/units.json`. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_lodge, lodge, food, fill (17.5%) | QCEW 2025 NAICS 72 jobs, allocated as for Base (QCEW has no 721 below counties) |
+| p_exc, exc (17.5%) | the piece's NAICS 71 + 72 jobs above its county's benchmark rate (median jobs per resident of the county's population class) times its residents |
+| p_home, home (12.5%) | ACS 2020–2024 B25004_006 (seasonal, recreational or occasional), summed from tracts (exact) |
+| p_dest, visits, parkatt (17.5%) | national parks: each park's county part shared by the area of its NPS boundary in each piece (NPS Land Resources Division boundaries); small sites (the Manhattan sites, Pearl Harbor, Boston-area sites) and the 12 resort complexes at their coordinates (`regions/pillars/tourism_places.csv`); √ per destination, as the points are |
+| p_out, outva, alloc (10%) | QCEW 2025 NAICS 71 jobs (the county figure is shared by 712 + 713 jobs) |
+| p_cult, musrev, seats (12.5%) | museums, zoos, aquariums and botanical gardens (IRS Business Master File, NTEE A50–A57, D50, C41; 1,112 in county pieces) by ZIP, √ per institution; 97 major-league venues at their coordinates, capacity × home games (`tourism_places.csv`); the county's culture points are split into the seats half (its seats at the national points per seat) and the museums half |
+| p_crea, crea, film, bcast, pub, artists (12.5%) | QCEW 2025 NAICS 51 jobs (512, 516, 5131) and 71 jobs (7115) |
+| arts, j711, j712, j713 · pop · jobs | QCEW 2025 NAICS 71 · 2025 sub-county population · QCEW total jobs |
+
+Where QCEW has no jobs for a sector in a county's pieces, the LODES allocation key for the sector is used. A ZIP is spread over its 2020 ZCTA's tracts by population and land share. The venue list matches each county's published seats within 0.5% in 39 of 41 counties; Erie (+7.6%) differs in a stadium capacity, and the county file counts the Knicks' Madison Square Garden seats (812,292) in Kings County, not New York County, so Brooklyn's seats all sit at Barclays Center. Pieces add up to their county in every field (gap 1×10⁻⁵). The activity mix stays keyed. Subareas of the counties kept whole as one piece are placed the same way (Finance's are too, from 2026-11-29).
+
+**What changes:** West Orange & Tourist Corridor holds 25.27 of Orange County, FL's 29.01 points (Walt Disney World, Universal and SeaWorld; visitor-serving excess 8.57). In Los Angeles, East Valley, Burbank & Glendale has 12.70 (creative industries 10.03, Universal Studios Hollywood), Westside 7.62 and Downtown, Hollywood & Wilshire 6.55 (culture 2.90). The Strip & Southwest Valley holds 13.35 of Clark County's 21.65; Lake Mead's points go to Henderson & East Valley.
+
+**Not on atlas units:** air visitor flows, which are airport to airport.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):

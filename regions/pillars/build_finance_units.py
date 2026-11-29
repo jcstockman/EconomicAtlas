@@ -109,7 +109,7 @@ def main():
             d = dict(zip(h, [x.strip() for x in row]))
             gaz[(d["USPS"], norm(d["NAME"]))].append(d["GEOID"])
     gaz[("HI", "honolulu")] = gaz[("HI", "urban honolulu")]
-    states = sorted({c[:2] for c in split})
+    states = sorted({c[:2] for c in pieces})
     TJ = collections.defaultdict(lambda: [0.0, 0.0])                          # tract -> [all jobs, finance jobs]
     PJ = collections.defaultdict(lambda: collections.defaultdict(float))       # place -> tract -> finance jobs
     for ss in states:
@@ -167,11 +167,11 @@ def main():
     polys = collections.defaultdict(list)
     for f in json.load(open(os.path.join(R, "units", "atlas_units.geojson")))["features"]:
         c = f["properties"]["county_fips"]
-        if c in split:
+        if c in pieces:
             polys[c].append((f["properties"]["unit_id"], shape(f["geometry"])))
     sap = collections.defaultdict(list)
     for f in json.load(open(os.path.join(R, "pieces", "subareas.geojson")))["features"]:
-        if f["properties"]["county_fips"] in split:
+        if f["properties"]["county_fips"] in pieces:
             sap[f["properties"]["piece_id"]].append((f["properties"]["subarea_id"], shape(f["geometry"])))
     ct_pieces = [(p, g) for c, pg in polys.items() if c.startswith("09") for p, g in pg]
 
@@ -189,7 +189,7 @@ def main():
     nb = collections.Counter()
     for b in sod:
         c = str(b["STCNTYBR"]).zfill(5); dep = (b["DEPSUMBR"] or 0) / 1000.0           # $ thousand -> $ million
-        if not (c in split or (c.startswith("09") and any(k.startswith("09") for k in split))):
+        if not (c in pieces or (c.startswith("09") and any(k.startswith("09") for k in pieces))):
             continue
         cells = None
         if b.get("SIMS_LATITUDE") and b.get("SIMS_LONGITUDE"):
@@ -217,7 +217,7 @@ def main():
             if not zc:
                 continue
             for c, cells in by_county(zc).items():
-                if c in split:
+                if c in pieces:
                     add(cells, "cu_dep", each); ncu["offices"] += 1
 
     # 3. SEC-registered investment advisers at their main-office ZIP (regulatory AUM, Item 5F2c; sqrt per adviser)
@@ -232,7 +232,7 @@ def main():
                 zc = zip_cells(ad.get("PostlCd"), "fin") if aum > 0 else None
                 if zc:
                     for c, cells in by_county(zc).items():
-                        if c in split:
+                        if c in pieces:
                             add(cells, "aum", aum); add(cells, "aum_sqrt", math.sqrt(aum)); nadv["placed"] += 1
                 elif aum > 0:
                     nadv["elsewhere"] += 1                   # outside the split counties (or a ZIP with no ZCTA)
@@ -256,7 +256,7 @@ def main():
         if not bc:
             continue
         c = max(bc, key=lambda c: sum(w for _, _, w in bc[c]))
-        if c not in split:
+        if c not in pieces:
             continue
         t = sum(w for _, _, w in bc[c])
         cells = [(p, s, w / t) for p, s, w in bc[c]]
@@ -338,8 +338,8 @@ def main():
     p = os.path.join(HERE, "finance_units.json")
     json.dump(res, open(p, "w"), separators=(",", ":"))
     print(f"finance_units.json: {len(rows):,} units, {len(srows)} subareas ({os.path.getsize(p) / 1e3:.0f} KB); largest "
-          f"piece-sum gap {worst:.1e}; branches in split counties {dict(nb)}; credit union offices {ncu['offices']:,}; "
-          f"advisers (placed in split counties, elsewhere) {dict(nadv)}; holding companies in split counties {sum(nhc.values())}; population fallbacks {dict(fb) or 'none'}")
+          f"piece-sum gap {worst:.1e}; branches in county pieces {dict(nb)}; credit union offices {ncu['offices']:,}; "
+          f"advisers (placed in county pieces, elsewhere) {dict(nadv)}; holding companies in county pieces {sum(nhc.values())}; population fallbacks {dict(fb) or 'none'}")
 
 
 if __name__ == "__main__":
