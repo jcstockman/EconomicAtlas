@@ -61,8 +61,11 @@
     if (PIL || pilLoading) return pilLoading;
     const reg = window.Atlas.reg.pillars;
     pilLoading = Promise.all([window.AtlasGeo.load(), getJSON('data/geo/subareas.json').catch(() => null), ...PILLARS.map(([pid]) => { const p = reg.find(x => x.id === pid); return p && p.status === 'live' && p.files && p.files.counties ? getJSON(p.files.counties).catch(() => null) : Promise.resolve(null); })])
-      .then(([G, SA, ...files]) => {
-        const GE = window.AtlasGeo, units = GE.units(), byLv = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map() };
+      .then(async ([G, SA, ...files]) => {
+        const GE = window.AtlasGeo;
+        // pillars rebuilt on atlas units: their own unit files (registry files.units) replace the keyed rows
+        for (const [pid] of PILLARS) { const p = reg.find(x => x.id === pid); if (p && p.files && p.files.units && !GE.native[pid]) { try { GE.setNative(pid, await getJSON(p.files.units)); } catch (e) { } } }
+        const units = GE.units(), byLv = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map() };
         PIL = { list: [], val: {}, pop: { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map(), subarea: new Map() }, pieces: { district: new Set(), subregion: new Set(), metro: new Set() } };
         // subareas: a piece's values shared by the same keys one level down (data/geo/subareas.json)
         const share = (key, p, j) => { const k = SA && (SA.skeys[key] || SA.skeys.u_pop); const s = k && k[p]; return s ? s[j] : 0; };
@@ -77,7 +80,9 @@
           const ur = GE.unitRows(pid, cf), fi = ur.fields.indexOf(field); if (fi < 0) return;
           const val = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map(), subarea: new Map() };
           const spec = G.fields[pid] || {}, pf = ur.fields.map((f, i) => [f, i]).filter(([f]) => f.startsWith('p_'));
-          if (SA) for (const [p, ss] of Object.entries(SA.subareas)) {
+          const NS = GE.native[pid] && GE.native[pid].subareas;   // the pillar's own subarea values
+          if (SA && NS) for (const ss of Object.values(SA.subareas)) ss.forEach(sa => val.subarea.set(sa, NS[sa] ? (NS[sa][fi] || 0) : 0));
+          else if (SA) for (const [p, ss] of Object.entries(SA.subareas)) {
             const row = ur.rows[p]; if (!row) continue;
             ss.forEach((sa, j) => {
               const v = spec[field] && spec[field][0] === 'sum' ? pf.reduce((t, [f, i]) => t + (row[i] || 0) * share((spec[f] || [])[1] || 'u_pop', p, j), 0)
@@ -364,7 +369,7 @@
       const vals = ids.map(id => val(l, id)).filter(ok);
       sc = classScale(vals); ref = REF[B.pil ? lv : (B.refLv && norm === 'none' ? B.refLv : IND_LEVEL[lv])] || REF[lv];
     }
-    return { val, sc, ref, label, f, col, note, pil: B.pil, norm };
+    return { val, sc, ref, label, f, col, note, pil: B.pil, pid: B.pid, norm };
   }
   // subregions take categorical slots in ID order; districts the slot of their subregion (or their own in mid-size metros)
   function groupColors() {   // subareas take their piece's colour
@@ -412,7 +417,7 @@
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
         <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
           <span class="pl-v">${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">${state.scale === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : state.scale === 'metros' || state.scale === 'size' ? `${state.scale === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? ' Points in county pieces are keyed (estimated).' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+        <div class="small">${state.scale === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : state.scale === 'metros' || state.scale === 'size' ? `${state.scale === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Subregions' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Subregion boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
@@ -505,10 +510,11 @@
       const pl = lv;
       rows.push(`<tr class="theme"><td colspan="${ncol}">Pillar points (of 1,000 each)</td></tr>`);
       for (const p of PIL.list) {
-        const v = pilVal(p.pid, pl, id), rk = pilRank(p.pid, pl, v), it = pilInt(p.pid, pl, id), keyed = pl === 'subarea' || (pl === 'unit' ? window.AtlasGeo.isKeyed(id) : PIL.pieces[pl] && PIL.pieces[pl].has(id));
+        const v = pilVal(p.pid, pl, id), rk = pilRank(p.pid, pl, v), it = pilInt(p.pid, pl, id), nat = window.AtlasGeo.native[p.pid], pc = pl === 'subarea' || (pl === 'unit' ? window.AtlasGeo.isKeyed(id) : PIL.pieces[pl] && PIL.pieces[pl].has(id)),
+          keyed = !nat && pc, own = nat && pc && (pl !== 'subarea' || nat.subareas);
         const mv = comp ? pilVal(p.pid, 'metro', state.cbsa) : null;
         rows.push(`<tr data-shade="p:${p.pid}" class="${cur === 'p:' + p.pid ? 'cur' : ''}" title="Intensity: points per resident against the US">
-          <td>${esc(p.name)}<span class="pl-id">intensity ${it == null ? '—' : f2(it) + '×'} US</span></td><td class="n"><span class="pl-tier ${keyed ? 'estimated' : ''}" title="${keyed ? esc(TT.estimated + ' (county figures shared among pieces by allocation keys)') : 'Counties’ own values'}">${v == null ? '—' : f2(v)}</span></td>
+          <td>${esc(p.name)}<span class="pl-id">intensity ${it == null ? '—' : f2(it) + '×'} US</span></td><td class="n"><span class="pl-tier ${keyed || own ? 'estimated' : ''}" title="${keyed ? esc(TT.estimated + ' (county figures shared among pieces by allocation keys)') : own ? esc(TT.estimated + ' (built on atlas units: sites placed by their coordinates, or shared among their city\u2019s parts by its jobs)') : 'Counties’ own values'}">${v == null ? '—' : f2(v)}</span></td>
           ${comp ? `<td class="n s">${mv == null ? '—' : f2(mv)}</td>` : ''}<td class="n s">1,000</td><td class="n s">${rk ? `${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—'}</td></tr>`);
       }
     } else rows.push(`<tr class="theme"><td colspan="${ncol}">Pillar points: loading…</td></tr>`);
@@ -523,7 +529,7 @@
     }
     const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];   // pillar views stop at atlas units
     box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${kidHtml}
-      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas. Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces are shared from county figures by allocation keys until each pillar is rebuilt on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP, income and pillar points are the piece\u2019s figures shared by the same allocation keys one level down (estimated). Open its piece (above) to see it in a pillar.`}</p>
+      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas. Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces are shared from county figures by allocation keys until each pillar is rebuilt on atlas units; Corporate Power is rebuilt: its sites are placed in pieces and subareas). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP, income and pillar points are the piece\u2019s figures shared by the same allocation keys one level down (estimated). Open its piece (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
       <tbody>${rows.join('')}</tbody></table></div>`;
     d3.selectAll('#pl-profile tbody tr[data-shade]').on('click', function () { state.shade = this.dataset.shade; controls(); redraw(); });
