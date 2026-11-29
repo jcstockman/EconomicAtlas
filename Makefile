@@ -17,6 +17,7 @@
 #   make public PILLARS=.../data/pillars GEO=.../data/geo       Public Sector rebuilt on atlas units (regions/pillars/public_units.json)
 #   make health PILLARS=.../data/pillars GEO=.../data/geo       Health rebuilt on atlas units (regions/pillars/health_units.json)
 #   make labor PILLARS=.../data/pillars GEO=.../data/geo        Labor rebuilt on atlas units (regions/pillars/labor_units.json)
+#   make innovation PILLARS=.../data/pillars GEO=.../data/geo   Innovation rebuilt on atlas units (regions/pillars/innovation_units.json)
 #
 # A source that changed upstream (a new BEA or Census release) stops the build at its pin: rerun with PIECES_REFRESH=1
 # to accept it, then `make inputs` to re-pin. Grouping counties is slow and separate: `make groups FIPS="04013"`.
@@ -28,7 +29,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -100,6 +101,9 @@ health:                          ## Health on atlas units: make health PILLARS=<
 
 labor:                           ## Labor on atlas units: make labor PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (LODES earnings and firm age, IPEDS)
 	$(PY) $(R)/pillars/build_labor_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
+
+innovation:                      ## Innovation on atlas units: make innovation PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (PatentsView: USPTO key)
+	$(PY) $(R)/pillars/build_innovation_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)

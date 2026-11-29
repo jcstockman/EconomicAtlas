@@ -330,6 +330,23 @@ Pieces add up to their county in every field (gap 4×10⁻⁶).
 
 **Not on atlas units:** commuting flows (now Base's), which are county to county.
 
+**11. Technology & Innovation (v2.0, 2026-11-29; Innovation & Venture in the adopted map).** `regions/pillars/build_innovation_units.py` (`make innovation`) writes `innovation_units.json` (atlas units and the subareas of pieces), published as `data/pillars/innovation/units.json`. It keeps the v1 components; the regroup (the tech workforce to Talent) follows later as one step. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_inv, patents (25%) | PatentsView granted utility patents 2021–2025 (USPTO Open Data Portal), each split equally among its inventors, in the county PatentsView codes. Inventor locations are city points, so each goes to the Census place its city names and is shared among the county's pieces and subareas by the place's workers with a bachelor's or higher by home block (LODES 8 RAC 2024, CD04); a city that is not a Census place is placed by its point (the nearest piece of its county if it falls in water). The placed patents reproduce every split county's total (Santa Clara 70,528). |
+| p_res, rd, rd_raw, nih_np (25%) | 80%: the county file's HERD FY2024 institutions at their IPEDS coordinates (240 in county pieces; 3 placed by hand; Cold Spring Harbor Laboratory not placed), √ per institution; 20%: USAspending FY2025 NIH grants to non-university nonprofits by 119th congressional district within the county, spread by health care jobs |
+| p_tech, tech, alloc (20%) | OEWS has no areas below metros: information and professional-services jobs at the workplace (LODES 8 WAC 2024, NAICS 51 and 54) |
+| p_form, apps (15%) | no source below the county: the establishments allocation key (still keyed) |
+| p_cap, sbir · formd, formd_raw (15%) | half SBIR/STTR awards 2019–2023 (SBIR.gov award file) at the company ZIP, spread by professional-services jobs · half Form D, which stays keyed (EDGAR asks automated clients for a contact address) |
+| jobs, fill | QCEW 2025 total jobs, allocated as for Base |
+
+Pieces add up to their county in every field (gap 3×10⁻⁷). The technology classes stay keyed.
+
+**What changes:** North County & East San Jose holds 25.83 of Santa Clara County's 38.51 points (invention 14.91), Cambridge's Inner Core 16.91 of Middlesex's 25.13, and La Jolla, Mira Mesa & Poway 13.05 of San Diego's 25.25. In King County the Eastside's inventors (5.21) and Seattle's research (4.65, the University of Washington) now sit apart.
+
+**Not on atlas units:** patent flows (assignee to inventors) and co-invention, which are county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
