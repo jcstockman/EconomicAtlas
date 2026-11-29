@@ -259,6 +259,25 @@ Where QCEW has no jobs for a sector in a county's pieces, the LODES allocation k
 
 **Not on atlas units:** air visitor flows, which are airport to airport.
 
+**7. Industrial & Energy (v2.0, 2026-11-29).** `regions/pillars/build_industrial_units.py` (`make industrial`) writes `industrial_units.json` (atlas units and the subareas of pieces), published as `data/pillars/industrial/units.json`. It keeps the v1 components. The adopted map's changes to them wait: pharma and medical devices (3254/3391) move to Health Care, so they leave Industrial when Health Care is rebuilt, and clean energy becomes a build-out measure at 10% or less, which needs a choice of the other weights. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_mjobs, mjobs, alloc, fill (22.5%) | QCEW 2025 NAICS 31–33 jobs, allocated as for Base |
+| p_mgdp, mgdp (22.5%) | BEA CAGDP2 2024 manufacturing GDP, allocated by industry as for Base |
+| p_ag, ag_rec (12.5%) | BEA agriculture GDP (farm cash receipts have no source below the county) |
+| p_ext, xgdp · minjobs (12.5%) | BEA mining GDP · QCEW NAICS 21 jobs |
+| p_gen, gen_mwh (7.5%) | EIA-923 2025 net generation by plant (negative set to zero) at the EIA-860 2025 plant coordinates; √ per plant |
+| p_ref, ref_bcd (7.5%) | the county file's 124 refineries at their site town (2020 Gazetteer place; the two Wilmington, CA sites by hand); √ per refinery |
+| p_clean, clean_mw, wind_mw, solar_mw, batt_mw, build_mw (15%) | EIA-860 2025 wind, solar, battery and geothermal generators, operating or under construction, at the plant coordinates; √ per plant |
+| pop · jobs | 2025 sub-county population · QCEW total jobs |
+
+A plant goes to the piece containing its coordinates (the nearest piece of the county it reports, if its point falls just outside). Where a source has nothing in a county's pieces, the sector's allocation key is used, then population. Pieces add up to their county in every field (gap 5×10⁻⁵). The manufacturing structure (3-digit industries) stays keyed.
+
+**What changes:** Harris County's refining sits in East Harris & Bay Area (Baytown, Deer Park, Pasadena, Channelview: 3.54 refining points of the county's 5.01), which has 7.21 of its 23.55 points. Los Angeles's refineries (El Segundo, Carson, Torrance, Wilmington) put South Bay & Harbor at 6.67 of the county's 18.05. Riverside's Coachella Valley & Desert holds 2.13 of its 2.47 clean-energy points.
+
+**Not on atlas units:** power plant control flows (operator to plant), which are county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
