@@ -208,6 +208,21 @@ Pieces add up to their county in every field (gap 2×10⁻⁸).
 
 **Not on atlas units:** air quality below the county (monitors are not placed), and Climate has no flows.
 
+**4. Corporate Power (v19.2, 2026-11-29).** The first Function, as v1 in the adopted map. `regions/pillars/build_cpi_units.py` (`make cpi`) writes `cpi_units.json` (atlas units and the subareas of pieces), published as `data/pillars/cpi/units.json`, and `cpi_counties.json`, which replaces `data/pillars/cpi/counties.json`. Corporate Power is a ledger of 12,366 company sites, so it is placed, not allocated:
+
+| Sites | Placed |
+|---|---|
+| located (their own coordinates) | in the atlas unit, and the subarea of a piece, containing them; the county file's rule moves a site whose county disagrees with its ledger CBSA or division to the nearest county inside them, and a NONMETRO site to the nearest county outside any CBSA |
+| city-level (9,154 sites, three quarters of the points: a coordinate shared by 3+ companies is a city point) | in the Census place the city names (2020 Gazetteer); to the county with most of the place's jobs inside the site's CBSA and division; shared among that county's pieces and subareas by the place's jobs there (LODES 8 WAC 2024 blocks: management-of-companies jobs for headquarters roles, all jobs for regional offices and major sites). 233 city points that are not places (townships, neighbourhoods) are placed by their point. |
+
+Fields: cp (command points), hp (headquarters and co-headquarters points), dp (each company's points credited to its headquarters sites), ss (divisional headquarters and regional sites), co (companies present: each company counts once, by its share of its sites here).
+
+**The county file is corrected.** v19 put each city point in the county containing the point, and many city points lie off their city. Atlanta's headquarters counted in DeKalb (19.5 points; now 0.7) instead of Fulton (2.5; now 21.2), Dallas's in Collin, Denver's in Adams, Minneapolis's in Anoka, Columbus's in Delaware County, St. Louis's in St. Louis County; Philadelphia, Baltimore city, St. Louis city and Denver had no points at all. Counties are now the sums of their units (1,477 counties with points, from 1,470). The sites stay inside their CBSA and division, so the CBSA, division and CSA figures are unchanged, and the atlas's rollup check shows the same known coding gaps as before (Bend and Prineville, North Vernon, the Atlanta division).
+
+**What changes:** Midtown & Lower Manhattan has 70.45 points, Uptown Manhattan 3.53 (keyed by management jobs, both had their shares of 73.98). Atlanta & South Fulton has 16.84. Inner Houston (15.69) and West & Southwest Houston (14.10, the Energy Corridor) hold most of Harris County's 40.70. The Metro Viewer uses the pillar's own values in pieces and subareas (estimated: city-level sites are shared by jobs).
+
+**Not on atlas units:** the control network (HQ metro to site metro) stays at the CBSA level.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):

@@ -15,7 +15,7 @@
    "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
    "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level",
    "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points",
-   "Pillars on atlas units (2026-11-29): Economic Base, Housing and Climate are rebuilt on atlas units (v2.0), allocated field by field for each figure's own year; the others keep keyed interim values until rebuilt"
+   "Pillars on atlas units (2026-11-29): Economic Base, Housing and Climate (v2.0, allocated field by field for each figure's own year) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units; the others keep keyed interim values until rebuilt"
   ],
   "levels": [
    "CBSA",
@@ -164,7 +164,7 @@
    "name": "Corporate Power",
    "status": "live",
    "phase": 0,
-   "version": "v19.1",
+   "version": "v19.2 (atlas units)",
    "question": "Where America's largest companies are run from, and where they operate.",
    "components": [
     {
@@ -187,8 +187,10 @@
     "core": "data/pillars/cpi/core.json",
     "regions": "data/pillars/cpi/regions.json",
     "counties": "data/pillars/cpi/counties.json",
-    "parity": "data/pillars/cpi/parity.json"
-   }
+    "parity": "data/pillars/cpi/parity.json",
+    "units": "data/pillars/cpi/units.json"
+   },
+   "notes": "Version 19.2 (2026-11-29): rebuilt on atlas units. Ledger sites with their own coordinates are placed in the atlas unit and subarea containing them; sites geocoded only to a city point go to the Census place their city names, to the county with most of its jobs inside the site's CBSA and division, and are shared among that county's pieces and subareas by the place's jobs (LODES 2024; management-of-companies jobs for headquarters). Counties are the sums of their units. The v19 county file put city points in the county containing the point, and several lie outside their city (Atlanta's in DeKalb, Dallas's in Collin, Denver's in Adams, Minneapolis's in Anoka, Philadelphia's in Delaware County); those sites now count in their city's county. CBSA, division and CSA figures are unchanged."
   },
   {
    "id": "labor",
