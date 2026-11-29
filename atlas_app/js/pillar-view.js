@@ -23,35 +23,35 @@ window.PillarView = (() => {
   const LVL = { county: 'counties', cbsa: 'CBSAs', div: 'divisions and undivided CBSAs', csa: 'CSAs and CBSAs outside them', unit: 'atlas units', district: 'districts', subregion: 'subregions', metro: 'metro areas of 1M+' };
 
   // ---- measures ----
-  const LAB_COMP = [['p_emp', 'Employment', 'Covered jobs (QCEW 2025)'], ['p_wages', 'Wages', 'Total covered wages (QCEW 2025)'], ['p_ba25', 'Talent', "Adults 25+ with a bachelor's or higher (ACS 2020–24)"],
-    ['p_skilled', 'Skilled occupations', 'Management, business, STEM and health-practitioner jobs (OEWS May 2025, allocated to counties)'], ['p_dyn', 'Dynamism', 'Hires and job gains at firms aged 0–5 (QWI, latest four quarters)'], ['p_hied', 'Higher education', 'College students on campus, bachelor’s and higher degrees, and college and university jobs (IPEDS 2023–24; QCEW 2025)']];
-  const INNO_COMP = [['p_inv', 'Invention', 'Utility patents granted 2021–2025, fractional by inventor county (USPTO PatentsView)'], ['p_res', 'Research', '80% university R&D FY2024, √ per institution (NSF HERD); 20% NIH grants FY2025 to research hospitals and institutes (USAspending)'],
-    ['p_tech', 'Tech workforce', 'Computer and math, engineering, and science jobs (OEWS May 2025 SOC 15, 17, 19, allocated to counties)'], ['p_form', 'Formation', 'Business applications 2025 (Census BFS)'],
+  const LAB_COMP = [['p_ba25', "Bachelor's degree holders", "Adults 25+ with a bachelor's or higher (ACS 2020–24)"],
+    ['p_skilled', 'Skilled occupations', 'Management, business, STEM and health-practitioner jobs, all six OEWS groups (OEWS May 2025, allocated to counties)'], ['p_dyn', 'Dynamism', 'Hires and job gains at firms aged 0–5 (QWI, latest four quarters)']];
+  const INNO_COMP = [['p_inv', 'Invention', 'Utility patents granted 2021–2025, fractional by inventor county (USPTO PatentsView)'], ['p_form', 'Formation', 'Business applications 2025 (Census BFS)'],
     ['p_cap', 'Risk capital', 'Form D amount sold 2021–2025 (operating companies, √ per issuer) and SBIR/STTR awards 2019–2023, half each']];
   const INFRA_COMP = [['p_air', 'Air passengers', 'Enplanements CY2025, √ per airport and rescaled (FAA)'], ['p_cargo', 'Air cargo', 'All-cargo landed weight CY2025, √ per airport and rescaled (FAA)'],
-    ['p_frt', 'Freight', 'Tons and value originating plus terminating 2024 by FAF zone, shared to counties by goods-handling jobs (FAF5.7.1; modelled)'], ['p_port', 'Ports', 'Tonnage 2024 (USACE, 283 port areas) and container TEUs 2023 (BTS), √ per port and rescaled'],
-    ['p_log', 'Logistics workforce', 'Jobs in truck transport, transport support, couriers and warehousing (QCEW 2025, NAICS 484, 488, 492, 493)'], ['p_transit', 'Transit', 'Transit trips and passenger miles, report year 2025 (NTD), allocated within urbanized areas by resident transit commuters (modelled)'], ['p_dig', 'Digital and power', 'Half residential units with 1,000/100 Mbps broadband (FCC BDC June 2026), half generating capacity 2025, √ per plant (EIA-860)']];
+    ['p_frt', 'Freight', 'Tons and value originating plus terminating 2024 by FAF zone, shared to counties by wholesale and transportation jobs (FAF5.7.1; modelled)'], ['p_port', 'Ports', 'Tonnage 2024 (USACE, 283 port areas) and container TEUs 2023 (BTS), √ per port and rescaled'],
+    ['p_log', 'Logistics workforce', 'Jobs in truck transport, transport support, couriers and warehousing (QCEW 2025, NAICS 484, 488, 492, 493)'], ['p_transit', 'Transit', 'Transit trips and passenger miles, report year 2025 (NTD), allocated within urbanized areas by resident transit commuters (modelled)'], ['p_bb', 'Broadband', 'Residential units with 1,000/100 Mbps fixed broadband, any technology (FCC BDC June 2026)']];
   const TOUR_COMP = [['p_lodge', 'Lodging', 'Accommodation jobs 2025 (QCEW NAICS 721)'], ['p_exc', 'Visitor-serving excess', 'Arts, recreation and food-service jobs above the median rate for counties of the same size (QCEW 2025)'],
     ['p_home', 'Second homes', 'Housing units for seasonal, recreational or occasional use (ACS 2020–2024)'], ['p_dest', 'Destinations', 'National park visits (NPS) and resort and theme-park attendance (TEA top 20 lists), 2025, √ per park or resort complex'],
     ['p_out', 'Outdoor economy', 'Outdoor recreation value added 2024, state totals shared by recreation jobs (BEA ORSA)'], ['p_cult', 'Culture and sports', 'Museum revenue (IMLS 2018, √ per museum) and major-league seats offered per season (NFL, MLB, NBA, NHL, MLS), half each'], ['p_crea', 'Creative industries', 'Film and sound, broadcasting and streaming content, print publishing and independent artists, NAICS 512, 516, 5131, 7115 (QCEW 2025)']];
-  const IND_COMP = [['p_mjobs', 'Manufacturing jobs', 'Private manufacturing jobs, NAICS 31–33 (QCEW 2025)'], ['p_mgdp', 'Manufacturing output', 'Manufacturing GDP 2024 (BEA county GDP by industry)'], ['p_ag', 'Agriculture', 'Farm cash receipts from crops and livestock 2022 (BEA CAINC45)'],
-    ['p_ext', 'Extraction', 'Mining, quarrying and oil and gas extraction GDP 2024 (BEA)'], ['p_gen', 'Power generation', 'Net generation 2025, √ per plant and rescaled (EIA-923)'], ['p_ref', 'Refining', 'Crude distillation capacity, January 1 2026, √ per refinery and rescaled (EIA)'], ['p_clean', 'Clean-energy capacity', 'Wind, solar, battery and geothermal capacity, operating or under construction, √ per plant and rescaled (EIA-860 2025)']];
+  const IND_COMP = [['p_mjobs', 'Manufacturing jobs', 'Private manufacturing jobs, NAICS 31–33, less pharmaceuticals and medical devices (3254, 3391: Health Care) (QCEW 2025)'], ['p_mgdp', 'Manufacturing output', 'Manufacturing GDP 2024 (BEA), less the pharmaceutical and device share of manufacturing jobs'], ['p_ag', 'Agriculture', 'Farm cash receipts from crops and livestock 2022 (BEA CAINC45)'],
+    ['p_ext', 'Extraction', 'Mining, quarrying and oil and gas extraction GDP 2024 (BEA)'], ['p_gen', 'Power generation', 'Net generation 2025, √ per plant and rescaled (EIA-923)'], ['p_ref', 'Refining', 'Crude distillation capacity, January 1 2026, √ per refinery and rescaled (EIA)'], ['p_clean', 'Clean-energy build-out', 'Wind, solar, battery and geothermal capacity in service since 2021 or under construction, √ per plant and rescaled (EIA-860 2025)']];
   const PUB_COMP = [['p_fed', 'Federal civilian jobs', 'Federal civilian jobs, excluding the Postal Service (QCEW 2025)'], ['p_mil', 'Military', 'Armed forces members by county of residence (ACS 2020–24)'],
-    ['p_state', 'State government', 'State government jobs (QCEW 2025): capitals and state universities'], ['p_con', 'Federal contracts', 'Contract obligations FY2025 by place of performance (USAspending; health-insurance pass-throughs excluded)'],
-    ['p_gra', 'Federal grants', 'Project grants and cooperative agreements to universities and nonprofits, FY2025 (USAspending)'], ['p_lab', 'Federal labs', 'FFRDC R&D expenditures FY2025, √ per lab and rescaled (NCSES)']];
+    ['p_state', 'State government', 'State government jobs less state colleges, universities and hospitals (QCEW 2025)'], ['p_con', 'Federal contracts', 'Contract obligations FY2025 by place of performance, less the FFRDC operators (USAspending; health-insurance pass-throughs excluded)'],
+    ['p_lab', 'Federal labs', 'FFRDC R&D expenditures FY2025, √ per lab and rescaled (NCSES)']];
   const FIN_COMP = [['p_jobs', 'Finance jobs', 'Finance and insurance jobs, NAICS 52 (QCEW 2025)'], ['p_dep', 'Bank and credit union deposits', 'Bank deposits by branch (FDIC Summary of Deposits, June 2025) and credit union shares spread over their offices (NCUA, June 2026); each office capped at $2B'],
     ['p_aum', 'Investment adviser assets', 'Regulatory assets under management by main office, √ per adviser (SEC Form ADV)'], ['p_hq', 'Bank headquarters', 'Bank assets by holding-company headquarters, √ per holding company (FDIC, June 2026)']];
-  const HLTH_COMP = [['p_care', 'Health care jobs', 'Ambulatory care (private) and hospital jobs (private, state and local), NAICS 621–622 (QCEW 2025)'], ['p_hosp', 'Hospital capacity', 'Beds at active acute-care, children’s and critical access hospitals; major teaching hospitals count double (CMS Provider of Services, Q3 2026)'],
-    ['p_nih', 'Medical research', 'NIH project grants and cooperative agreements FY2025, all recipients, by place of performance (USAspending)'], ['p_ls', 'Life sciences industry', 'Pharmaceutical manufacturing, medical equipment and biotechnology R&D jobs, NAICS 3254, 3391, 541714 (QCEW 2025)'], ['p_phys', 'Physicians', 'Medicare-enrolled physicians (MD and DO) by practice location, each counted once (CMS Doctors and Clinicians file, October 2026)']];
+  const HLTH_COMP = [['p_reg', 'Regional health jobs', 'Health care jobs (621 private, 622 all) above the median rate per resident for counties of the same size (QCEW 2025)'],
+    ['p_stay', 'Non-resident Medicare stays', 'Medicare fee-for-service inpatient cases at the area’s hospitals by patients from outside the county (CMS Hospital Service Area File 2025)'],
+    ['p_phys', 'Physicians', 'Medicare-enrolled physicians (MD and DO) by practice location, each counted once (CMS Doctors and Clinicians file, October 2026)'], ['p_ls', 'Life sciences industry', 'Pharmaceutical manufacturing, medical equipment and biotechnology R&D jobs, NAICS 3254, 3391, 541714 (QCEW 2025)']];
   const finComp = () => FIN_COMP.filter(([k]) => !D.fin || D.fin.fields.includes(k));
   const RS_COMP = [['p_rd', 'University R&D', 'Higher-education R&D expenditure FY2024 by institution, √ per institution, rescaled (NSF HERD)'],
     ['p_np', 'Nonprofit research', 'Federal research grants FY2025 to non-university nonprofits: NIH, plus NSF, NASA, DOE, DoD, NOAA, NIST, USDA and AHRQ research programs (USAspending)'],
     ['p_he', 'Higher education', 'College and university jobs, NAICS 6112 + 6113, private, state and local (QCEW 2025)']];
   const COMP = { research: RS_COMP, labor: LAB_COMP, innovation: INNO_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
-  const PNAME = { research: 'Universities & Research', labor: 'Labor', innovation: 'Innovation', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Industrial', public: 'Public sector', finance: 'Finance', health: 'Health', housing: 'Housing & Demographics', climate: 'Climate & Environment', indices: 'Indices', composite: 'Composite', regions: 'Regions' };
+  const PNAME = { research: 'Universities & Research', labor: 'Talent', innovation: 'Innovation & Venture', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Industrial', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing & Demographics', climate: 'Climate & Environment', indices: 'Indices', composite: 'Composite', regions: 'Regions' };
   const PDATA = { research: () => D.rs, innovation: () => D.inno, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
-  const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Labor', 'p_lab'], ['innovation', 'Innovation', 'p_inn'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Industrial', 'p_ind'], ['public', 'Public sector', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
+  const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['innovation', 'Innovation & Venture', 'p_inn'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Industrial', 'p_ind'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
   const PROF = [['Command centers', '#1c5cab', '#6da7ec'], ['Research hubs', '#7a4fd6', '#a993ee'], ['Industrial, energy and port centers', '#d9622b', '#f07a45'], ['Resort and visitor economies', '#14946a', '#2cc48c'],
     ['Government and military centers', '#a32b2b', '#e07070'], ['Branch and residential metros', '#b07d00', '#d9a520'], ['Balanced', '#d3dde0', '#3e4a4e']];
   const profCats = () => PROF.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
@@ -64,7 +64,7 @@ window.PillarView = (() => {
     const h = d3.hsl(pi === PROF.length - 1 ? (dark() ? '#86bccb' : '#5f97a6') : profCats()[pi].c);
     // spread subtypes by hue (±40° around the profile colour) and alternate lightness, so neighbours stay apart
     return P.subtypes.map((st, j) => { const t = n > 1 ? j / (n - 1) - 0.5 : 0, c = d3.hsl(h.h + 80 * t, Math.min(1, h.s * 1.05), Math.max(0.22, Math.min(0.78, h.l + (j % 2 ? 0.14 : -0.1) * (dark() ? -1 : 1)))); return { t: st.name, c: c.formatHex() }; }); };
-  const LEADC = [['#1c5cab', '#6da7ec'], ['#52514e', '#e0dfd8'], ['#7a4fd6', '#a993ee'], ['#2a8fb8', '#5fbde0'], ['#14946a', '#2cc48c'], ['#d9622b', '#f07a45'], ['#a32b2b', '#e07070'], ['#4f7d23', '#93c464'], ['#b8457e', '#e48ab5']];
+  const LEADC = [['#1c5cab', '#6da7ec'], ['#52514e', '#e0dfd8'], ['#7a4fd6', '#a993ee'], ['#2a8fb8', '#5fbde0'], ['#14946a', '#2cc48c'], ['#d9622b', '#f07a45'], ['#a32b2b', '#e07070'], ['#4f7d23', '#93c464'], ['#b8457e', '#e48ab5'], ['#b07d00', '#d9a520']];
   const leadCats = () => CPIL.map(([, t], i) => ({ t, c: LEADC[i][dark() ? 1 : 0] }));
   // ---- per-pillar typologies (added 2026-11-19). Each area is typed by the group in which it is most specialized relative to the nation:
   // intensity I = (area's value ÷ what its population (or jobs) would predict at the US rate), shrunk toward 1 for small areas; groups are compared on
@@ -76,14 +76,14 @@ window.PillarView = (() => {
     labor: { src: 'sec', K: 1000, thr: 1.3, mixed: 'Diversified', unit: 'share of jobs', basis: 'covered jobs by sector (QCEW 2025)', groups: [
       ['Manufacturing', ['31-33']], ['Government', ['GOV']], ['Health and education', ['61', '62']], ['Professional and corporate', ['51', '52', '54', '55']],
       ['Logistics and wholesale', ['42', '48-49']], ['Resort and hospitality', ['71', '72']], ['Mining and energy', ['21', '22']], ['Farming', ['11']], ['Construction and real estate', ['23', '53']]] },
-    innovation: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Innovation component points', groups: [['Invention-led', ['p_inv']], ['Research-led', ['p_res']], ['Tech workforce', ['p_tech']], ['Business formation', ['p_form']], ['Venture and SBIR capital', ['p_cap']]] },
-    infrastructure: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Infrastructure component points', groups: [['Air passenger hub', ['p_air']], ['Air cargo hub', ['p_cargo']], ['Freight corridor', ['p_frt']], ['Port', ['p_port']], ['Logistics and warehousing', ['p_log']], ['Transit metro', ['p_transit']], ['Digital and power', ['p_dig']]] },
+    innovation: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Innovation & Venture component points', groups: [['Invention-led', ['p_inv']], ['Business formation', ['p_form']], ['Venture and SBIR capital', ['p_cap']]] },
+    infrastructure: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Infrastructure component points', groups: [['Air passenger hub', ['p_air']], ['Air cargo hub', ['p_cargo']], ['Freight corridor', ['p_frt']], ['Port', ['p_port']], ['Logistics and warehousing', ['p_log']], ['Transit metro', ['p_transit']], ['Broadband', ['p_bb']]] },
     tourism: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Tourism component points', groups: [['Resort and lodging', ['p_lodge']], ['Visitor-serving', ['p_exc']], ['Second-home', ['p_home']], ['Park and resort destination', ['p_dest']], ['Outdoor recreation', ['p_out']], ['Culture and sports', ['p_cult']], ['Creative production', ['p_crea']]] },
     industrial: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Industrial component points', groups: [['Manufacturing', ['p_mjobs', 'p_mgdp']], ['Farm economy', ['p_ag']], ['Oil, gas and mining', ['p_ext']], ['Power generation', ['p_gen']], ['Refining', ['p_ref']], ['Clean-energy build-out', ['p_clean']]] },
-    public: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Public sector component points', groups: [['Federal civilian', ['p_fed']], ['Military', ['p_mil']], ['State capital and university', ['p_state']], ['Contractor hub', ['p_con']], ['Grant-funded research', ['p_gra']], ['Federal lab', ['p_lab']]] },
+    public: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Government & Defense component points', groups: [['Federal civilian', ['p_fed']], ['Military', ['p_mil']], ['State capital', ['p_state']], ['Contractor hub', ['p_con']], ['Federal lab', ['p_lab']]] },
     finance: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Finance component points', groups: [['Finance and insurance workforce', ['p_jobs']], ['Asset management', ['p_aum']], ['Banking headquarters', ['p_hq']]] },
     research: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Universities & Research component points', groups: [['Research university', ['p_rd']], ['Research institutes', ['p_np']], ['College town', ['p_he']]] },
-    health: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Health component points', groups: [['Care economy', ['p_care']], ['Hospital hub', ['p_hosp']], ['Medical research', ['p_nih']], ['Life sciences industry', ['p_ls']], ['Physician centre', ['p_phys']]] },
+    health: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Health Care component points', groups: [['Regional care centre', ['p_reg']], ['Hospital destination', ['p_stay']], ['Physician centre', ['p_phys']], ['Life sciences industry', ['p_ls']]] },
     housing: { src: 'share', thr: 1.15, mixed: 'Typical mix', basis: 'population shares (ACS 2020–24)', groups: [['Immigrant gateway', ['fb', 'fb_u'], 1.5], ['Retirement', ['a65p', 'acs_pop'], 1.3], ['Young adult', ['a2544', 'acs_pop'], 1.1], ['Family', ['u18', 'acs_pop'], 1.1]] },
     climate: { src: 'haz', thr: 1.3, mixed: 'Mixed hazards', light: 'Low expected loss', basis: 'expected annual loss per resident by hazard (FEMA NRI)', groups: [
       ['Hurricane coast', ['eal_hrcn']], ['Flood', ['eal_ifld', 'eal_cfld']], ['Wildfire', ['eal_wfir']], ['Heat and drought', ['eal_hwav', 'eal_drgt']], ['Tornado, wind and hail', ['eal_trnd', 'eal_swnd', 'eal_hail']],
@@ -168,7 +168,7 @@ window.PillarView = (() => {
       <p class="note">Types describe the mix, not the size: a small area can be a clear type with few points. Click a type to list its members; the second-strongest group is shown when it also passes the threshold.${tierText() ? ` Size filter: ${esc(tierText())}.` : ''}</p>`;
   }
   // default Composite weights (revised 2026-11-18 to add Finance and Health): Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Public sector and Health 1
-  const CW0 = { cpi: 2, labor: 1.5, innovation: 1.5, infrastructure: 1.5, tourism: 1, industrial: 1.5, public: 1, finance: 1.5, health: 1, research: 0 };
+  const CW0 = { cpi: 2, labor: 1.5, innovation: 1.5, infrastructure: 1.5, tourism: 1, industrial: 1.5, public: 1, finance: 1.5, health: 1, research: 1 };
   const cwSum = () => d3.sum(CPIL, ([id]) => S.cw[id]);
   function setCat(k, v) {
     if (S.m[S.pid] !== k) { S.m[S.pid] = k; const sel = $('#pvm'); if (sel) sel.value = k; }
@@ -177,35 +177,31 @@ window.PillarView = (() => {
   function setSub(j) { if (!S.cat) return; S.cat.sub = S.cat.sub === j ? null : j; render(); panel(); }
   const MEAS = {
     labor: [
-      { k: 'pts', t: 'Labor points', d: 'Share of the 1,000 national points: weighted sum of the six components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
-      { k: 'int', t: 'Intensity (per resident 16–64)', d: 'Labor points share ÷ share of the population aged 16–64. 1.0 = national average (the median CBSA is about 0.8, because large metros are above average); above 1 draws more labor-market weight than its working-age residents.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), from a fit of log(points + 0.1) on log population across the 925 CBSAs. 1.0 = as expected for its size; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'pts', t: 'Talent points', d: 'Share of the 1,000 national points: bachelor’s degree holders, skilled occupations and dynamism, a third each.', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident 16–64)', d: 'Talent points share ÷ share of the population aged 16–64. 1.0 = national average (the median CBSA is about 0.8, because large metros are above average); above 1 draws more labor-market weight than its working-age residents.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (effective sectors)', d: 'Effective number of NAICS sectors by jobs (inverse Herfindahl over 20 private sectors plus government). Higher = more diversified.', kind: 'lin', dom: [5, 13], f: v => f1(v), ratio: true },
-      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured in the county itself rather than allocated from a metro total (OEWS) or filled for suppression (QWI, OEWS).', kind: 'lin', dom: [0.6, 1], f: v => pc(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured in the county itself rather than allocated from a metro total (OEWS) or filled for suppression (QWI).', kind: 'lin', dom: [0.4, 1], f: v => pc(v), ratio: true },
       ...LAB_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
-      { k: 'pay', t: 'Average annual pay', d: 'Total covered wages ÷ covered jobs, 2025 (QCEW). Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'pay', t: 'Average annual pay', d: 'Total covered wages ÷ covered jobs, 2025 (QCEW; Economic Base). Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'ba', t: "Bachelor's or higher, adults 25+", d: 'Share of adults 25+ with a bachelor’s or higher (ACS 2020–24). Context, not scored.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'jfr', t: 'Jobs filled by residents', d: 'Share of the area’s jobs held by people who also live there (LODES 2024 main jobs; Alaska 2016, Michigan 2021). Lower means more in-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
       { k: 'rwh', t: 'Resident workers who work here', d: 'Share of employed residents whose main job is in the area (LODES). Lower means more out-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
-      { k: 'stu', t: 'College students per 1,000 residents 16–64', d: 'Students on campus (IPEDS 2023–24 12-month headcount, online-only students removed) per 1,000 residents aged 16–64. Context, not scored.', kind: 'lin', q: true, f: v => f0(v), ratio: true },
-      { k: 'onl', t: 'Online-only share of students', d: 'Students enrolled exclusively online at institutions based here ÷ all their students (IPEDS 2023–24). High values mark online universities; those students are not scored here. Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'frc', t: 'Commuting regions (clustered)', d: 'Regions built from county-to-county commuting (LODES 2024): neighbouring counties merge by flow strength, as in the USDA commuting-zone method. Choose the number of regions in the panel.', kind: 'freg', src: 'commute', f: v => v },
       { k: 'creg', t: 'Commute regions (top destination)', d: 'Each unit joins the larger job centre that draws the most of its resident workers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of resident workers commuting to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, flows: true },
     ],
     innovation: [
-      { k: 'pts', t: 'Innovation points', d: 'Share of the 1,000 national points: weighted sum of the five components (25/25/20/15/15).', kind: 'log', f: v => f2(v), rank: true },
-      { k: 'int', t: 'Intensity (per job)', d: 'Innovation points share ÷ share of covered jobs. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'pts', t: 'Innovation & Venture points', d: 'Share of the 1,000 national points: invention 45%, formation 27.5%, risk capital 27.5%.', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per job)', d: 'Innovation & Venture points share ÷ share of covered jobs. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (effective CPC classes)', d: 'Effective number of CPC technology classes in the area’s patents (inverse Herfindahl). Higher = broader technology base.', kind: 'lin', f: v => f1(v), ratio: true, needs: 'classes' },
-      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured in the county itself rather than allocated from a metro total (OEWS tech jobs) or filled.', kind: 'lin', dom: [0.6, 1], f: v => pc(v), ratio: true },
       ...INNO_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v), needs: k === 'p_inv' ? 'patents' : undefined })),
       { k: 'rbs', t: 'R&D branch share (patent flows)', d: 'Share of the area’s assigned patents (2021–2025, US inventors) invented for organizations headquartered elsewhere or abroad. High = an R&D branch economy; low = invention run from here.', kind: 'lin', dom: [0.1, 0.9], f: v => pc(v), ratio: true },
       { k: 'icr', t: 'Invention control ratio (patent flows)', d: 'Patents directed by organizations headquartered here (inventors anywhere in the US) ÷ patents invented here. Above 1 = the area directs more invention than it hosts.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'ppj', t: 'Patents per 10,000 jobs', d: 'Utility patents granted 2021–2025 (fractional, inventor county) per 10,000 covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true, needs: 'patents' },
-      { k: 'tsh', t: 'Tech workforce share of jobs', d: 'OEWS SOC 15, 17, 19 jobs ÷ covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'apr', t: 'Business applications per 1,000 residents', d: 'Census BFS 2025 ÷ population 2025. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
-      { k: 'rdj', t: 'University R&D per job', d: 'HERD FY2024 R&D (as reported) ÷ covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
     ],
     infrastructure: [
-      { k: 'pts', t: 'Infrastructure points', d: 'Share of the 1,000 national points: weighted sum of the components (17.5/10/17.5/15/15/10/15).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'pts', t: 'Infrastructure points', d: 'Share of the 1,000 national points: weighted sum of the components (18.9/10.8/18.9/16.2/16.2/10.8/8.1).', kind: 'log', f: v => f2(v), rank: true },
       { k: 'int', t: 'Intensity (per resident)', d: 'Infrastructure points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (effective freight modes)', d: 'Effective number of freight modes (truck, rail, water, air, multiple, pipeline …) in the area’s FAF tonnage, inverse Herfindahl. Higher = more balanced modes.', kind: 'lin', f: v => f2(v), ratio: true },
       { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured at the area’s own facilities and counties rather than modelled (FAF freight shared within zones) or filled (suppressed QCEW cells).', kind: 'lin', dom: [0.4, 1], f: v => pc(v), ratio: true },
@@ -214,9 +210,8 @@ window.PillarView = (() => {
       { k: 'epr', t: 'Enplanements per resident', d: 'FAA CY2025 enplanements at the area’s airports ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
       { k: 'lsh', t: 'Logistics share of jobs', d: 'NAICS 484, 488, 492, 493 jobs ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'tpc', t: 'Freight tons per resident', d: 'FAF 2024 tons originating plus terminating, as allocated to counties, ÷ population. Modelled; context, not scored.', kind: 'lin', q: true, f: v => f0(v), ratio: true },
-      { k: 'bbr', t: 'Gigabit broadband (share of homes)', d: 'Share of residential units with 1,000/100 Mbps fixed service, any technology (FCC BDC June 2026). Mostly fiber: most cable does not yet reach 100 Mbps upload. Scored within Digital and power.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'bbr', t: 'Gigabit broadband (share of homes)', d: 'Share of residential units with 1,000/100 Mbps fixed service, any technology (FCC BDC June 2026). Mostly fiber: most cable does not yet reach 100 Mbps upload. Scored as Broadband.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'm5g', t: 'Mobile 5G coverage (share of land)', d: 'Share of land area with mobile 5G at 35/3 Mbps, stationary (FCC BDC June 2026). Context, not scored.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
-      { k: 'mwk', t: 'Generating capacity per 1,000 residents', d: 'EIA-860 2025 nameplate MW ÷ population × 1,000. Context, not scored.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
     ],
     tourism: [
       { k: 'pts', t: 'Tourism points', d: 'Share of the 1,000 national points: weighted sum of the components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
@@ -243,9 +238,9 @@ window.PillarView = (() => {
       { k: 'es', t: 'Structure (effective manufacturing industries)', d: 'Effective number of 3-digit manufacturing industries by jobs (inverse Herfindahl over 21). Higher = more diversified manufacturing.', kind: 'lin', f: v => f1(v), ratio: true },
       { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW and BEA).', kind: 'lin', dom: [0.5, 1], f: v => pc(v), ratio: true },
       ...IND_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
-      { k: 'msh', t: 'Manufacturing share of jobs', d: 'Manufacturing jobs ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'cmw', t: 'Clean-energy capacity per 1,000 jobs', d: 'Wind, solar, battery and geothermal MW (operating or under construction, EIA-860 2025) per 1,000 covered jobs. Context.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
-      { k: 'cbs', t: 'Clean capacity under construction', d: 'Share of the area’s clean-energy capacity that is under construction (EIA-860 2025): where the build-out is happening now. Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'msh', t: 'Manufacturing share of jobs', d: 'Manufacturing jobs, less pharmaceuticals and medical devices, ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'cmw', t: 'Clean-energy build-out per 1,000 jobs', d: 'Wind, solar, battery and geothermal MW in service since 2021 or under construction (EIA-860 2025) per 1,000 covered jobs. Context.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
+      { k: 'cbs', t: 'Build-out under construction', d: 'Share of the area’s clean-energy build-out that is still under construction (EIA-860 2025). Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'mgj', t: 'Manufacturing GDP per manufacturing job', d: 'BEA 2024 manufacturing GDP ÷ QCEW 2025 manufacturing jobs. Mixed years; context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'creg', t: 'Power control regions (top operator base)', d: 'Each unit joins the larger operator centre whose operators run the most of its generating capacity, when that share reaches the threshold; chains resolve to the final hub. Shade = share of capacity run from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
@@ -320,8 +315,9 @@ window.PillarView = (() => {
       { k: 'mega', t: 'Megaregions', d: 'Groups of metros tied together by commuting, migration and patient flows at once (Louvain communities on the combined flows, damped by distance). Choose broad, standard or fine in the panel.', kind: 'mega', f: v => v },
     ],
     health: [
-      { k: 'pts', t: 'Health points', d: 'Share of the 1,000 national points: weighted sum of the components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
-      { k: 'int', t: 'Intensity (per resident)', d: 'Health points share ÷ share of population. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), from a fit of log(points + 0.1) on log population across the 925 CBSAs. 1.0 = as expected for its size; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'pts', t: 'Health Care points', d: 'Share of the 1,000 national points: regional health jobs 30%, non-resident Medicare stays 30%, physicians 15%, life sciences 25%.', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Health Care points share ÷ share of population. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (health mix)', d: 'Effective number of health subsectors by jobs: ambulatory care, hospitals, pharmaceuticals, medical devices, biotech R&D (inverse Herfindahl).', kind: 'lin', f: v => f2(v), ratio: true },
       { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW).', kind: 'lin', dom: [0.8, 1], f: v => pc(v), ratio: true },
       ...HLTH_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
@@ -330,7 +326,8 @@ window.PillarView = (() => {
       { k: 'bpk', t: 'Hospital beds per 1,000 residents', d: 'Acute-care, children’s and critical access beds ÷ population (CMS POS). Context, not scored.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
       { k: 'mtc', t: 'Major teaching hospitals', d: 'Hospitals with a major medical-school affiliation (CMS Provider of Services, Q3 2026). Context.', kind: 'lin', dom: [0, 8], f: v => f0(v), ratio: true },
       { k: 'lss', t: 'Life sciences share of jobs', d: 'Pharmaceutical, medical device and biotech R&D jobs ÷ covered jobs (QCEW 2025). Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'npc', t: 'NIH grants per resident', d: 'NIH grants FY2025 by place of performance ÷ population. Context.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'nrs', t: 'Non-resident share of Medicare stays', d: 'Share of Medicare inpatient cases at the area’s hospitals by patients from outside the county (CMS HSAF 2025). Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'rjk', t: 'Regional health jobs per 1,000 residents', d: 'Health care jobs above the size-class median rate ÷ population × 1,000 (QCEW 2025). Context.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'creg', t: 'Hospital markets (top hospital centre)', d: 'Each unit joins the larger hospital centre that treats the most of its residents’ Medicare inpatient cases, when that share reaches the threshold; chains resolve to the final hub. Shade = share of cases at the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     finance: [
@@ -345,15 +342,15 @@ window.PillarView = (() => {
       { k: 'creg', t: 'Banking regions (top outside headquarters)', d: 'Each unit joins the larger banking centre whose banks hold the most of its deposits, when that share reaches the threshold; chains resolve to the final hub. Shade = share of deposits held by banks from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     public: [
-      { k: 'pts', t: 'Public sector points', d: 'Share of the 1,000 national points: weighted sum of the six components (25/20/15/20/10/10).', kind: 'log', f: v => f2(v), rank: true },
-      { k: 'int', t: 'Intensity (per resident)', d: 'Public sector points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'pts', t: 'Government & Defense points', d: 'Share of the 1,000 national points: weighted sum of the five components (27.8/22.2/16.7/22.2/11.1).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Government & Defense points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (government employment mix)', d: 'Effective number of public employers by jobs: federal civilian, military, state and local government (inverse Herfindahl, at most 4).', kind: 'lin', f: v => f2(v), ratio: true },
       { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW state government).', kind: 'lin', dom: [0.8, 1], f: v => pc(v), ratio: true },
       ...PUB_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
       { k: 'gsh', t: 'Government share of jobs', d: 'Federal civilian (with postal), state and local government jobs ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'fpk', t: 'Federal civilian jobs per 1,000 residents', d: 'Federal civilian jobs excluding the Postal Service (QCEW 2025) per 1,000 residents. Context.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'mpk', t: 'Armed forces per 1,000 residents', d: 'Active-duty armed forces members by county of residence (ACS 2020–24) per 1,000 residents. Context.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
-      { k: 'cpc', t: 'Federal contracts per resident', d: 'FY2025 contract obligations by place of performance ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'cpc', t: 'Federal contracts per resident', d: 'FY2025 contract obligations by place of performance, less the FFRDC operators, ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'creg', t: 'Contracting regions (top contractor base)', d: 'Each unit joins the larger contracting centre whose contractors do the most of its federal contract work, when that share reaches the threshold; chains resolve to the final hub. Shade = share of work done by contractors from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     base: [
@@ -383,6 +380,8 @@ window.PillarView = (() => {
     { k: 'hesh', t: 'College jobs share of jobs', d: 'College and university jobs (QCEW 6112 + 6113) ÷ covered jobs 2025. Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
     { k: 'spk', t: 'College students per 1,000 residents', d: 'On-campus students at degree-granting institutions (IPEDS 12-month headcount less exclusively online students) per 1,000 residents. Context.', kind: 'lin', q: true, f: v => f0(v), ratio: true },
   ];
+  const SAP = new Set(['research', 'labor', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health']);
+  ['research', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance'].forEach(p => { const i = MEAS[p].findIndex(m => m.k === 'int'); MEAS[p].splice(i + 1, 0, { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), from a fit of log(points + 0.1) on log population across the 925 CBSAs. 1.0 = as expected for its size; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true }); });
   ['research', 'labor', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health', 'housing', 'climate'].forEach(p => MEAS[p].push(TYPMEAS(p)));
 
   const REGC = { light: ['#4f86c6', '#e8a33d', '#5aa469', '#b8608e', '#8d7cc4', '#c9b458'], dark: ['#3f72ad', '#c98a2b', '#4b8d59', '#9d4f78', '#7566ad', '#a8963f'] };
@@ -901,12 +900,12 @@ window.PillarView = (() => {
         m.jg1 = g(b.jobs25, b.jobs24); m.jg6 = g(b.jobs25, b.jobs19); m.gg1 = g(b.rgdp2024, b.rgdp2023); m.gg5 = g(b.rgdp2024, b.rgdp2019); m.ig5 = g(b.pi2024, b.pi2019);
         m.wg1 = b.jobs24 > 0 && b.jobs25 > 0 ? g(b.wages25 / b.jobs25, b.wages24 / b.jobs24) : null;
         m.rpc = b.pop2024 > 0 ? b.rpi2024 * 1e3 / b.pop2024 : null; m.rpp = b.rpi2024 > 0 ? 100 * b.pi2024 / b.rpi2024 : null; }
-      if (a.l) { const _r = (x, y) => y > 0 ? x / y : null; m.stu = a.l.enr != null ? _r(1000 * a.l.enr, a.l.pop1664) : null; m.onl = a.l.enr != null ? _r(a.l.online, a.l.enr + a.l.online) : null;
+      if (a.l) {
         const l = a.l; m.pts = l.pts; LAB_COMP.forEach(([k]) => { m[k] = l[k]; });
         m.int = b.pop1664 > 0 ? (l.pts / 1000) / (b.pop1664 / US1664) : null;
         const s = d3.sum(a.s); m.es = s > 0 ? s * s / d3.sum(a.s, x => x * x) : null;
         m.rel = l.pts > 0 ? 1 - (l.alloc + l.fill) / l.pts : null;
-        m.pay = l.emp > 0 ? l.wages / l.emp : null; m.ba = b.ad25 > 0 ? l.ba25 / b.ad25 : null;
+        m.pay = b.jobs25 > 0 ? b.wages25 / b.jobs25 : null; m.ba = b.ad25 > 0 ? l.ba25 / b.ad25 : null;   // pay from Economic Base (regroup)
         m.ix = 100 * Math.log1p(l.pts) / Math.log1p(mx);
       }
       if (a.q) {
@@ -963,7 +962,7 @@ window.PillarView = (() => {
         m.int = n.pop > 0 ? (n.pts / 1000) / (n.pop / USP4) : null;
         const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
         m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
-        m.hsh = n.jobs > 0 ? n.carejobs / n.jobs : null; m.ppk = n.phys != null && n.pop > 0 ? 1000 * n.phys / n.pop : null; m.bpk = n.pop > 0 ? n.beds * 1000 / n.pop : null; m.npc = n.pop > 0 ? n.nih / n.pop : null;
+        m.hsh = n.jobs > 0 ? n.carejobs / n.jobs : null; m.ppk = n.phys != null && n.pop > 0 ? 1000 * n.phys / n.pop : null; m.bpk = n.pop > 0 ? n.beds * 1000 / n.pop : null; m.nrs = n.stays > 0 ? n.stays_nr / n.stays : null; m.rjk = n.pop > 0 ? 1000 * n.regjobs / n.pop : null;
         m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
       }
       if (a.g) { const _r = (x, y) => y > 0 ? x / y : null; m.fpk = _r(1000 * a.g.fedjobs, a.g.pop); m.mpk = _r(1000 * a.g.mil, a.g.pop);
@@ -974,7 +973,7 @@ window.PillarView = (() => {
         m.gsh = n.jobs > 0 ? (n.fedjobs + n.postal + n.statejobs + n.localjobs) / n.jobs : null; m.cpc = n.pop > 0 ? n.contracts * 1e6 / n.pop : null;
         m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
       }
-      if (a.y) { const _r = (x, y) => y > 0 ? x / y : null; m.cmw = a.y.clean_mw != null ? _r(1000 * a.y.clean_mw, a.y.jobs) : null; m.cbs = a.y.clean_mw ? _r(a.y.build_mw, a.y.clean_mw) : null;
+      if (a.y) { const _r = (x, y) => y > 0 ? x / y : null; m.cmw = a.y.bo_mw != null ? _r(1000 * a.y.bo_mw, a.y.jobs) : null; m.cbs = a.y.bo_mw ? _r(a.y.build_mw, a.y.bo_mw) : null;
         const n = a.y, USJ2 = D.ind.totals.jobs; m.pts = n.pts; IND_COMP.forEach(([k]) => { m[k] = n[k]; });
         m.int = n.jobs > 0 ? (n.pts / 1000) / (n.jobs / USJ2) : null;
         const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
@@ -996,7 +995,7 @@ window.PillarView = (() => {
         const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
         m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
         m.epr = n.pop > 0 ? n.enpl / n.pop : null; m.lsh = n.jobs > 0 ? n.logjobs / n.jobs : null;
-        m.tpc = n.pop > 0 ? 1e3 * n.frt_ktons / n.pop : null; m.bbr = n.hh > 0 ? n.bbhh / n.hh : null; m.m5g = n.area > 0 ? n.m5g / n.area : null; m.mwk = n.pop > 0 ? 1e3 * n.mw / n.pop : null;
+        m.tpc = n.pop > 0 ? 1e3 * n.frt_ktons / n.pop : null; m.bbr = n.hh > 0 ? n.bbhh / n.hh : null; m.m5g = n.area > 0 ? n.m5g / n.area : null;
         m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
       }
       if (a.i) {
@@ -1007,7 +1006,7 @@ window.PillarView = (() => {
         m.ppj = n.jobs > 0 && D.inno.totals.patents > 0 ? 1e4 * n.patents / n.jobs : null;
         const ist = D.iflo && D.iflo.levels[lv] && D.iflo.levels[lv].stats[a.k];
         m.rbs = ist && ist[0] >= 50 ? ist[2] / ist[0] : null; m.icr = ist && ist[0] >= 50 ? ist[3] / ist[0] : null;
-        m.tsh = n.jobs > 0 ? n.tech / n.jobs : null; m.apr = b.pop > 0 ? 1e3 * n.apps / b.pop : null; m.rdj = n.jobs > 0 ? n.rd_raw / n.jobs : null;
+        m.apr = b.pop > 0 ? 1e3 * n.apps / b.pop : null;
         m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
       }
       if (D.flo) {
@@ -1019,15 +1018,28 @@ window.PillarView = (() => {
       if (IXM) Object.assign(m, IXM.get(a.k) || {});
       a.m = m;
     }
+    // size-adjusted measure (adopted 2026-11-29; constant 0.1 decided the same day): (points + 0.1) / (expected + 0.1), log(points + 0.1) on log population fitted on CBSAs
+    let fit = null;
+    if (SAP.has(pid)) {
+      fit = lv === 'cbsa' ? saFit([...out.values()]) : agg(pid, 'cbsa').fit;
+      for (const a of out.values()) { const p = a.m.pts, n = a.b.pop; a.m.sa = fit && p != null && n > 0 ? Math.exp(Math.log(p + SA_K) - fit[0] - fit[1] * Math.log(n)) : null; }
+    }
     // ranks among real areas (CBSA-level keys exclude counties outside CBSAs automatically: they have no key)
     const list = [...out.values()];
     if (TYP[pid]) typify(pid, lv, list);
     const rk = (field) => { const r = new Map(); list.filter(a => a.m[field] != null).sort((x, y) => y.m[field] - x.m[field]).forEach((a, i) => r.set(a.k, i + 1)); return r; };
     const ranks = { pts: pid === 'labor' || pid === 'innovation' || pid === 'infrastructure' || pid === 'tourism' || pid === 'industrial' || pid === 'public' || pid === 'finance' || pid === 'health' || pid === 'research' || pid === 'composite' ? rk('pts') : null, cp: (() => { const r = new Map(); list.filter(a => a.cp > 0).sort((x, y) => y.cp - x.cp).forEach((a, i) => r.set(a.k, i + 1)); return r; })(), pop: rk('pop'), gdp: rk('gdp') };
-    const res = { map: out, list, ranks, US1664 };
+    const res = { map: out, list, ranks, US1664, fit };
     if (!(IXM && IXM._empty)) cache.set(ck, res); return res;
   }
 
+  const SA_K = 0.1;   // the size-adjusted measure's constant: most CBSAs have under 1 point, so +1 would leave most of the size effect in
+  function saFit(areas) {
+    const xy = areas.filter(a => a.k && a.m && a.m.pts != null && a.b.pop > 0).map(a => [Math.log(a.b.pop), Math.log(a.m.pts + SA_K)]);
+    if (xy.length < 10) return null;
+    const mx = d3.mean(xy, d => d[0]), my = d3.mean(xy, d => d[1]), b = d3.sum(xy, d => (d[0] - mx) * (d[1] - my)) / d3.sum(xy, d => (d[0] - mx) ** 2);
+    return [my - b * mx, b];
+  }
   // ---- DOM ----
   function build() {
     if (built) return; built = true;
@@ -2093,13 +2105,13 @@ window.PillarView = (() => {
         climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; flood insurance follows flood losses and homes (proxies), air quality is the county\u2019s and disaster declarations are the county\u2019s',
         finance: 'pieces take finance jobs allocated as for Base, deposits from FDIC branches at their coordinates and credit union offices by ZIP, investment adviser assets by main-office ZIP, and bank holding companies at their headquarters city, shared by the city\u2019s finance jobs',
         tourism: 'pieces take lodging, visitor-serving, outdoor and creative jobs allocated as for Base, second homes summed from ACS tracts, national parks by their boundaries, resorts, theme parks and major-league venues at their coordinates, and museums by ZIP',
-        industrial: 'pieces take manufacturing and mining jobs and GDP allocated as for Base (farm receipts by farm GDP), power plants and clean-energy generators at their EIA coordinates, and refineries at their site town',
-        public: 'pieces take federal, state and local jobs allocated as for Base, armed forces summed from ACS tracts, federal contracts and grants by congressional district within the county (USAspending) spread by professional and education jobs, and federal labs at their sites',
-        health: 'pieces take health care and life sciences jobs allocated as for Base, hospital beds at their CMS ZIP codes, NIH grants by congressional district within the county (USAspending) spread by health care and education jobs, and physicians by their practice ZIP codes',
-        labor: 'pieces take jobs and wages allocated as for Base, adults with degrees summed from ACS tracts, skilled occupations by high-earning jobs and dynamism by jobs at young firms where they work (LODES), and colleges at their IPEDS coordinates',
-        innovation: 'pieces take inventors by their city shared by its degree-holding residents, university R&D at its campuses, NIH grants to research nonprofits by congressional district, tech jobs where they work, and SBIR awards by ZIP (business formation and Form D stay keyed)',
+        industrial: 'pieces take manufacturing (less pharma and devices) and mining jobs and GDP allocated as for Base (farm receipts by farm GDP), power plants and the clean-energy build-out at their EIA coordinates, and refineries at their site town',
+        public: 'pieces take federal and state jobs allocated as for Base (state colleges and hospitals taken out where the colleges and hospitals are), armed forces summed from ACS tracts, federal contracts by congressional district within the county (USAspending) spread by professional jobs, lab operators\u2019 contracts at their labs, and federal labs at their sites',
+        health: 'pieces take health care jobs above their county\u2019s size-class median from their own jobs and residents, Medicare stays at their hospitals\u2019 ZIP codes, life sciences jobs allocated as for Base, and physicians by their practice ZIP codes',
+        labor: 'pieces take adults with degrees summed from ACS tracts, skilled occupations by high-earning jobs and dynamism by jobs at young firms where they work (LODES)',
+        innovation: 'pieces take inventors by their city shared by its degree-holding residents and SBIR awards by ZIP (business formation and Form D stay keyed)',
         research: 'pieces take university R&D at its IPEDS campuses, NIH grants to nonprofits by congressional district as Innovation places them, other nonprofit research at the recipients\u2019 addresses, and college jobs as Labor places them (IPEDS campuses)',
-        infrastructure: 'pieces take airports and power plants at their own coordinates, port terminals placed by hand, freight and logistics by goods-handling and transport jobs, transit by resident transit commuters, and housing units for broadband (the served share stays the county\u2019s)' }[S.pid] || 'pieces take their own figures';
+        infrastructure: 'pieces take airports at their own coordinates, port terminals placed by hand, freight by wholesale and transportation jobs and logistics by transportation jobs, transit by resident transit commuters, and housing units for broadband (the served share stays the county\u2019s)' }[S.pid] || 'pieces take their own figures';
       return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').split(' ')[0])}): ${how}. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     }
     const scored = window.Atlas.reg.pillars.filter(p => !['indices', 'regions', 'composite'].includes(p.id));
@@ -2145,7 +2157,7 @@ window.PillarView = (() => {
     const W = cwSum() || 1;
     return `<h3>Your weights</h3><table class="l"><tbody><tr><td></td><td class="s">Weight (0–4, steps of 0.1)</td><td class="n s">Share</td></tr>${CPIL.map(([id, t]) => `<tr><td>${esc(t)}</td><td style="width:42%"><input type="range" min="0" max="4" step="0.1" value="${S.cw[id]}" data-cw="${id}" aria-label="${esc(t)} weight" style="width:100%;accent-color:var(--ink)"><span class="small">${fw(S.cw[id])}</span></td><td class="n"><input type="number" min="0" max="100" step="0.1" value="${Math.round(1000 * S.cw[id] / W) / 10}" data-cwp="${id}" aria-label="${esc(t)} share of the Composite, percent" style="width:4.6em;text-align:right;font:inherit;color:inherit;background:transparent;border:1px solid var(--axis);border-radius:4px;padding:1px 4px">%</td></tr>`).join('')}</tbody></table>
       <p class="small">Drag a slider, or type a share: the other pillars keep their proportions and fill the rest.</p>
-      <div class="cmpbar"><button type="button" class="pvbtn" data-cwreset="1">Default weights</button> <span class="small">Defaults: Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Public sector and Health 1 (shares 16%, 12% and 8%); Universities & Research 0 until the regroup removes its overlaps (HERD in Innovation, NIH in Health, college jobs in Labor). Points stay additive across counties, metros and CSAs for any weights.</span></div>`;
+      <div class="cmpbar"><button type="button" class="pvbtn" data-cwreset="1">Default weights</button> <span class="small">Defaults: Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1. Points stay additive across counties, metros and CSAs for any weights.</span></div>`;
   }
   function compNat(p, A, mz) {
     const C = D.cdet, nm = k => nameOf('cbsa', k, true), nmL = k => reclOn(S.lv) ? nameOf(S.lv, k, true) : nm(k);
@@ -2257,7 +2269,7 @@ window.PillarView = (() => {
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all measures: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Housing & Demographics Sheet</a>.</p>` : ''}`;
     }
     const comps = (p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="n">${Math.round(c.weight * 100)}%</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('');
-    return `<div class="chips"><span class="chip k">Live</span><span class="chip">v${esc(p.version)}</span><span class="chip">${S.pid === 'labor' && D.lab.weights.hied ? 'Weights ' + Object.values(D.lab.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'innovation' ? 'Weights 25/25/20/15/15' : S.pid === 'infrastructure' ? 'Weights 17.5/10/17.5/15/15/10/15' : S.pid === 'tourism' ? 'Weights ' + Object.values(D.tour.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'industrial' ? 'Weights ' + Object.values(D.ind.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'public' ? 'Weights 25/20/15/20/10/10' : S.pid === 'finance' ? 'Weights ' + Object.values(D.fin.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'health' ? 'Weights ' + Object.values(D.hl.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'research' ? 'Weights ' + Object.values(D.rs.weights).map(w => Math.round(w * 1000) / 10).join('/') : 'Equal weights'}</span></div>
+    return `<div class="chips"><span class="chip k">Live</span><span class="chip">v${esc(p.version)}</span><span class="chip">${S.pid === 'labor' ? 'Weights ' + Object.values(D.lab.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'innovation' ? 'Weights ' + Object.values(D.inno.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'infrastructure' ? 'Weights ' + Object.values(D.infra.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'tourism' ? 'Weights ' + Object.values(D.tour.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'industrial' ? 'Weights ' + Object.values(D.ind.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'public' ? 'Weights ' + Object.values(D.pub.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'finance' ? 'Weights ' + Object.values(D.fin.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'health' ? 'Weights ' + Object.values(D.hl.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'research' ? 'Weights ' + Object.values(D.rs.weights).map(w => Math.round(w * 1000) / 10).join('/') : 'Equal weights'}</span></div>
       <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
       ${S.pid === 'innovation' && String(p.version).includes('provisional') ? '<p class="note"><b>Provisional:</b> the Invention component (patents, 25%) is not loaded yet, so these points use the other four components with their weights rescaled (Research 33%, Tech workforce 27%, Formation 20%, Risk capital 20%). Patents will be added once USPTO data access is set up.</p>' : ''}
       ${(S.pid === 'infrastructure' || S.pid === 'tourism' || S.pid === 'finance') && String(p.version).includes('provisional') ? `<p class="note"><b>Provisional:</b> ${esc(p.provisional || '')}</p>` : ''}
@@ -2283,13 +2295,13 @@ window.PillarView = (() => {
     // profile strip: ranks across pillars at this level
     const LR = agg('labor', lv).ranks.pts, IR = D.inno ? agg('innovation', lv).ranks.pts : null, XR = D.infra ? agg('infrastructure', lv).ranks.pts : null, TR = D.tour ? agg('tourism', lv).ranks.pts : null, YR = D.ind ? agg('industrial', lv).ranks.pts : null, GR = D.pub ? agg('public', lv).ranks.pts : null, FR = D.fin ? agg('finance', lv).ranks.pts : null, HR = D.hl ? agg('health', lv).ranks.pts : null, UR = D.rs ? agg('research', lv).ranks.pts : null;
     const strip = `<h3>Profile across the atlas</h3><div class="grid g4">
-        <div><div class="k">Labor rank</div><div class="v">${LR && LR.get(k) ? LR.get(k) + ' <span class="small">of ' + LR.size + '</span>' : '—'}</div></div>
-        ${IR ? `<div><div class="k">Innovation rank</div><div class="v">${IR.get(k) ? IR.get(k) + ' <span class="small">of ' + IR.size + '</span>' : '—'}</div></div>` : ''}
+        <div><div class="k">Talent rank</div><div class="v">${LR && LR.get(k) ? LR.get(k) + ' <span class="small">of ' + LR.size + '</span>' : '—'}</div></div>
+        ${IR ? `<div><div class="k">Innovation & Venture rank</div><div class="v">${IR.get(k) ? IR.get(k) + ' <span class="small">of ' + IR.size + '</span>' : '—'}</div></div>` : ''}
         ${XR ? `<div><div class="k">Infrastructure rank</div><div class="v">${XR.get(k) ? XR.get(k) + ' <span class="small">of ' + XR.size + '</span>' : '—'}</div></div>` : ''}
-        ${GR ? `<div><div class="k">Public sector rank</div><div class="v">${GR.get(k) ? GR.get(k) + ' <span class="small">of ' + GR.size + '</span>' : '—'}</div></div>` : ''}
+        ${GR ? `<div><div class="k">Government & Defense rank</div><div class="v">${GR.get(k) ? GR.get(k) + ' <span class="small">of ' + GR.size + '</span>' : '—'}</div></div>` : ''}
         ${FR ? `<div><div class="k">Finance rank</div><div class="v">${FR.get(k) ? FR.get(k) + ' <span class="small">of ' + FR.size + '</span>' : '—'}</div></div>` : ''}
         ${UR ? `<div><div class="k">Universities & Research rank</div><div class="v">${UR.get(k) ? UR.get(k) + ' <span class="small">of ' + UR.size + '</span>' : '—'}</div></div>` : ''}
-        ${HR ? `<div><div class="k">Health rank</div><div class="v">${HR.get(k) ? HR.get(k) + ' <span class="small">of ' + HR.size + '</span>' : '—'}</div></div>` : ''}
+        ${HR ? `<div><div class="k">Health Care rank</div><div class="v">${HR.get(k) ? HR.get(k) + ' <span class="small">of ' + HR.size + '</span>' : '—'}</div></div>` : ''}
         ${YR ? `<div><div class="k">Industrial rank</div><div class="v">${YR.get(k) ? YR.get(k) + ' <span class="small">of ' + YR.size + '</span>' : '—'}</div></div>` : ''}
         ${TR ? `<div><div class="k">Tourism rank</div><div class="v">${TR.get(k) ? TR.get(k) + ' <span class="small">of ' + TR.size + '</span>' : '—'}</div></div>` : ''}
         <div><div class="k">Corporate Power rank</div><div class="v">${A.ranks.cp.get(k) ? A.ranks.cp.get(k) + ' <span class="small">(' + f2(a.cp) + ' pts)</span>' : '<span class="small">no points</span>'}</div></div>
@@ -2334,7 +2346,7 @@ window.PillarView = (() => {
     }).join('');
     const ns = D.sec.labels, st = d3.sum(a.s), US = D.sec.us || (D.sec.us = (() => { const u = new Array(ns.length).fill(0); Object.values(D.sec.rows).forEach(v => v.forEach((x, i) => { u[i] += x; })); return u; })()), ut = d3.sum(US);
     const secs = a.s.map((x, i) => [i, x]).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([i, x]) => `<tr><td>${esc(ns[i])}</td><td class="n">${pc1(x / st)}</td><td class="n s">${f2((x / st) / (US[i] / ut))}× US</td></tr>`).join('');
-    const rel = m.rel, relTxt = `${pc(rel)} of points measured in the area’s own counties${l.alloc > 0 ? `; ${pc(l.alloc / l.pts)} allocated from an OEWS area total` : ''}${l.fill > 0 ? `; ${pc(l.fill / l.pts)} filled for suppressed cells` : ''}.`;
+    const rel = m.rel, relTxt = `${pc(rel)} of points measured in the area’s own counties${l.alloc > 0 ? `; ${pc(l.alloc / l.pts)} allocated from an OEWS area total` : ''}${l.fill > 0 ? `; ${pc(l.fill / l.pts)} from young-firm hires filled for suppressed QWI cells` : ''}. Jobs, pay and sectors are Economic Base’s (context); college students and jobs are Universities & Research’s.`;
     let comm = '';
     if (D.flo) {
       const L = D.flo.levels[lv], s = L.stats[k];
@@ -2348,19 +2360,18 @@ window.PillarView = (() => {
           ${rgNote('labor', lv, k)}`;
       }
     } else comm = `<h3>Commuting</h3><p class="note"><button type="button" class="lnk" id="pvloadflows">Load commuting flows (LODES)</button></p>`;
-    return head + `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Labor points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+    return head + `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Talent points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
+        <div><div class="k">Size-adjusted (headline)</div><div class="v">${m.sa == null ? '—' : f2(m.sa) + '×'} <span class="small">expected for its population</span></div></div>
         <div><div class="k">Intensity (per resident 16–64)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
         <div><div class="k">Effective sectors</div><div class="v">${m.es == null ? '—' : f1(m.es)}</div></div>
-        <div><div class="k">Covered jobs 2025</div><div class="v">${big(l.emp)}</div></div>
+        <div><div class="k">Covered jobs 2025</div><div class="v">${big(b.jobs)}</div></div>
         <div><div class="k">Average annual pay</div><div class="v">${m.pay ? '$' + f0(m.pay) : '—'}</div></div>
         <div><div class="k">Bachelor's or higher (25+)</div><div class="v">${m.ba == null ? '—' : pc(m.ba)}</div></div>
-        <div><div class="k">Population 16–64</div><div class="v">${big(b.pop1664)}</div></div>
-        ${l.enr != null ? `<div><div class="k">College students on campus</div><div class="v">${big(l.enr)}${l.online > 1000 ? ` <span class="small">+${big(l.online)} online only, not scored</span>` : ''}</div></div>` : ''}</div>
+        <div><div class="k">Population 16–64</div><div class="v">${big(b.pop1664)}</div></div></div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${strip}
-      ${(() => { const cs = new Set(a.cty), H = ((D.hed && D.hed.institutions) || []).filter(r => cs.has(r[1])).slice(0, 8); return H.length ? `<h3>Largest colleges and universities</h3><table class="l"><tbody><tr><td></td><td class="n s">On campus</td><td class="n s">Degrees</td></tr>${H.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${big(r[2])}</td><td class="n">${big(r[3])}</td></tr>`).join('')}</tbody></table><p class="note">IPEDS 2023–24: 12-month headcount excluding students enrolled only online, and bachelor’s and higher degrees scaled by the on-campus share.</p>` : ''; })()}
       <h3>Largest sectors by jobs</h3><table class="l"><tbody>${secs}</tbody></table>
       ${comm}${ctys}
       <h3>Reliability</h3><p class="note">${esc(relTxt)}</p>`;
@@ -2604,7 +2615,7 @@ window.PillarView = (() => {
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${strip}${itab}${ntab}${ctys}
-      <h3>Overlaps</h3><p class="note">A new pillar (2026-11-29), shown before the adopted regroup: HERD is also in Innovation’s research component, NIH grants in Health’s medical research and college jobs in Labor’s higher education. The regroup removes them there; until then the Composite gives this pillar a default weight of 0.</p>`;
+      <p class="note">Since the regroup (2026-11-29), university R&D, NIH grants and college jobs are counted only here.</p>`;
   }
   function hlArea(a, A, strip, ctys) {
     const m = a.m, n = a.he, k = a.k, lv = S.lv;
@@ -2615,22 +2626,23 @@ window.PillarView = (() => {
     }).join('');
     const cset = new Set(a.cty);
     const hs = (D.hdet.hospitals || []).filter(r => cset.has(r[1])).slice(0, 10);
-    const htab = hs.length ? `<h3>Largest hospitals</h3><table class="l"><tbody>${hs.map(r => `<tr><td>${esc(r[0])}${r[3] ? ' <span class="small">major teaching</span>' : ''}</td><td class="n">${f0(r[2])} beds</td></tr>`).join('')}</tbody></table><p class="note">Hospitals with 200 or more beds or a major teaching role (CMS Provider of Services, Q3 2026). Major teaching beds count double in the component.</p>` : '';
+    const htab = hs.length ? `<h3>Largest hospitals</h3><table class="l"><tbody>${hs.map(r => `<tr><td>${esc(r[0])}${r[3] ? ' <span class="small">major teaching</span>' : ''}</td><td class="n">${f0(r[2])} beds</td></tr>`).join('')}</tbody></table><p class="note">Hospitals with 200 or more beds or a major teaching role (CMS Provider of Services, Q3 2026). Beds are context since the regroup; stays measure the draw.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const mtab = cls.length ? `<h3>Health mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs by subsector.</p>` : '';
-    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Health points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Health Care points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
+        <div><div class="k">Size-adjusted (headline)</div><div class="v">${m.sa == null ? '—' : f2(m.sa) + '×'} <span class="small">expected for its population</span></div></div>
         <div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
-        <div><div class="k">Health care jobs</div><div class="v">${f0(n.carejobs)}</div></div>
+        <div><div class="k">Health care jobs</div><div class="v">${f0(n.carejobs)} <span class="small">${f0(n.regjobs)} above the size-class median</span></div></div>
+        <div><div class="k">Medicare inpatient stays</div><div class="v">${f0(n.stays)} <span class="small">${m.nrs == null ? '' : pc(m.nrs) + ' from outside the county'}</span></div></div>
         <div><div class="k">Health care share of jobs</div><div class="v">${m.hsh == null ? '—' : pc1(m.hsh)}</div></div>
         <div><div class="k">Hospital beds</div><div class="v">${f0(n.beds)}${n.majteach > 0 ? ` <span class="small">${f0(n.majteach)} major teaching hospital${n.majteach > 1 ? 's' : ''}</span>` : ''}</div></div>
-        <div><div class="k">NIH grants FY2025</div><div class="v">${money(n.nih)}</div></div>
         <div><div class="k">Life sciences jobs</div><div class="v">${f0(n.lsjobs)}</div></div>
         ${n.phys != null ? `<div><div class="k">Physicians</div><div class="v">${f0(n.phys)} <span class="small">${m.ppk == null ? '' : f2(m.ppk) + ' per 1,000 residents'}</span></div></div>` : ''}</div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${gSection('health', a)}${rgNote('health', S.lv, a.k)}${strip}${mtab}${htab}${ctys}
-      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW cells` : ''}. NIH grants are placed where the work is performed; NIH’s own intramural research in Bethesda is not a grant and is not counted.</p>`;
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW life-sciences cells` : ''}. Medicare stays: cells of 1–10 cases are suppressed in the CMS file and counted as 3. A county’s non-resident stays include patients from neighbouring counties of the same metro (Manhattan hospitals treat the other boroughs). NIH grants are counted in Universities & Research.</p>`;
   }
   function pubArea(a, A, strip, ctys) {
     const m = a.m, n = a.g, k = a.k, lv = S.lv;
@@ -2644,18 +2656,17 @@ window.PillarView = (() => {
     const ltab = labs.length ? `<h3>Federal labs (FFRDCs)</h3><table class="l"><tbody>${labs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[1] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">NCSES R&D expenditures FY2025 (Idaho National Laboratory and Green Bank: FY2024). The component takes the square root per lab.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const mtab = cls.length ? `<h3>Government employment mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs (federal excluding the Postal Service); military: ACS 2020–24 armed forces members by residence.</p>` : '';
-    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Public sector points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Government & Defense points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
         <div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
         <div><div class="k">Federal civilian jobs</div><div class="v">${f0(n.fedjobs)}</div></div>
         <div><div class="k">Armed forces members</div><div class="v">${f0(n.mil)}</div></div>
-        <div><div class="k">State government jobs</div><div class="v">${f0(n.statejobs)}</div></div>
-        <div><div class="k">Federal contracts FY2025</div><div class="v">${money(n.contracts * 1e6)}</div></div>
-        <div><div class="k">Grants to universities and nonprofits</div><div class="v">${money(n.grants * 1e6)}</div></div></div>
+        <div><div class="k">State government jobs</div><div class="v">${f0(n.statejobs)}${n.state_ex > 0 ? ` <span class="small">+${f0(n.state_ex)} at state colleges and hospitals, not scored</span>` : ''}</div></div>
+        <div><div class="k">Federal contracts FY2025</div><div class="v">${money(n.contracts * 1e6)}${n.opr_con > 0 ? ` <span class="small">+${money(n.opr_con * 1e6)} to lab operators, not scored</span>` : ''}</div></div></div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${gSection('public', a)}${rgNote('public', S.lv, a.k)}${strip}${mtab}${ltab}${ctys}
-      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW state-government cells` : ''}. Contracts are booked where work is performed as reported by agencies; some large contracts are reported at a contracting office.</p>`;
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW state-government cells` : ''}. Contracts are booked where work is performed as reported by agencies; some large contracts are reported at a contracting office. Lab operators’ contracts are left out because the labs count by their R&D; grants are counted in Universities & Research.</p>`;
   }
   function indArea(a, A, strip, ctys) {
     const m = a.m, n = a.y, k = a.k, lv = S.lv;
@@ -2676,12 +2687,12 @@ window.PillarView = (() => {
     return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Industrial points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
         <div><div class="k">Intensity (per job)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
-        <div><div class="k">Manufacturing jobs 2025</div><div class="v">${f0(n.mjobs)} <span class="small">${m.msh == null ? '' : pc1(m.msh)}</span></div></div>
+        <div><div class="k">Manufacturing jobs 2025</div><div class="v">${f0(n.mjobs)} <span class="small">${m.msh == null ? '' : pc1(m.msh)}; pharma and devices in Health Care</span></div></div>
         <div><div class="k">Manufacturing GDP 2024</div><div class="v">${money(n.mgdp * 1e6)}</div></div>
         <div><div class="k">Extraction GDP 2024</div><div class="v">${n.xgdp > 0 ? money(n.xgdp * 1e6) : '—'}</div></div>
         <div><div class="k">Net generation 2025</div><div class="v">${n.gen_mwh > 0 ? f1(n.gen_mwh / 1e6) + ' TWh' : '—'}</div></div>
         <div><div class="k">Refining capacity</div><div class="v">${n.ref_bcd > 0 ? f0(n.ref_bcd) + ' b/cd' : '—'}</div></div>
-        ${n.clean_mw != null ? `<div><div class="k">Clean-energy capacity</div><div class="v">${n.clean_mw > 0 ? f0(n.clean_mw) + ' MW' : '—'}${n.build_mw > 0 ? ` <span class="small">${f0(n.build_mw)} MW building</span>` : ''}</div></div>` : ''}</div>
+        ${n.bo_mw != null ? `<div><div class="k">Clean-energy build-out</div><div class="v">${n.bo_mw > 0 ? f0(n.bo_mw) + ' MW' : '—'}${n.build_mw > 0 ? ` <span class="small">${f0(n.build_mw)} MW building</span>` : ''}</div></div>` : ''}</div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${gSection('industrial', a)}${rgNote('industrial', S.lv, a.k)}${strip}${mtab}${rtab}${ptab}${cptab}${ctys}
@@ -2764,7 +2775,6 @@ window.PillarView = (() => {
         <div><div class="k">Logistics jobs 2025</div><div class="v">${f0(n.logjobs)}</div></div>
         <div><div class="k">Logistics share of jobs</div><div class="v">${m.lsh == null ? '—' : pc1(m.lsh)}</div></div>
         <div><div class="k">Freight 2024 (modelled)</div><div class="v">${big(n.frt_ktons * 1e3)} tons</div></div>
-        <div><div class="k">Generating capacity</div><div class="v">${f0(n.mw)} MW</div></div>
         <div><div class="k">Gigabit broadband (homes)</div><div class="v">${n.hh > 0 ? pc(n.bbhh / n.hh) : '–'}</div></div><div><div class="k">Mobile 5G (land area)</div><div class="v">${n.area > 0 ? pc(n.m5g / n.area) : '–'}</div></div></div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
@@ -2802,18 +2812,16 @@ window.PillarView = (() => {
     const unis = (D.idet.institutions || []).filter(r => cset.has(r[1])).slice(0, 8);
     const utab = unis.length ? `<h3>University R&D</h3><table class="l"><tbody>${unis.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2])}</td></tr>`).join('')}</tbody></table><p class="note">NSF HERD FY2024 total R&D as reported; the component takes the square root per institution.</p>` : '';
     const prov = D.inno.version.includes('provisional') ? '<p class="note"><b>Provisional:</b> patents not loaded yet; points use the other four components.</p>' : '';
-    return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Innovation points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+    return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Innovation & Venture points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
         <div><div class="k">Intensity (per job)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
         <div><div class="k">Patents 2021–25</div><div class="v">${D.inno.totals.patents > 0 ? f0(n.patents) : '—'}</div></div>
-        <div><div class="k">University R&D FY24</div><div class="v">${n.rd_raw ? money(n.rd_raw) : '—'}</div></div>
-        <div><div class="k">Tech share of jobs</div><div class="v">${m.tsh == null ? '—' : pc1(m.tsh)}</div></div>
         <div><div class="k">Business applications 2025</div><div class="v">${f0(n.apps)}</div></div>
         <div><div class="k">Form D sold 2021–25</div><div class="v">${n.formd_raw ? money(n.formd_raw) : '—'}</div></div></div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${strip}${iflowSec(a)}${ctab}${utab}${ctys}
-      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points measured in the area’s own counties${n.alloc > 0 ? `; ${pc(n.alloc / n.pts)} allocated from an OEWS area total (tech workforce)` : ''}.</p>`;
+      <p class="note">University research and the tech workforce left this pillar in the regroup: they are counted in Universities & Research and Talent.</p>`;
   }
   function comparePanel() {
     const A = agg(S.pid, S.lv), lv = S.lv, a = A.map.get(S.sel), b = A.map.get(S.cmp);
@@ -2828,17 +2836,17 @@ window.PillarView = (() => {
     const row = (label, fa, fb) => `<tr><td>${label}</td><td class="n">${fa}</td><td class="n">${fb}</td></tr>`;
     const v = (x, f) => x == null || !isFinite(x) ? '—' : f(x);
     const metrics = `<h3>Side by side</h3><table class="l cmp"><thead><tr><th></th><th class="n">${esc(na)}</th><th class="n">${esc(nb)}</th></tr></thead><tbody>
-      ${row('Labor points', v(la.pts, f2) + (LR.get(a.k) ? ` <span class="small">#${LR.get(a.k)}</span>` : ''), v(lb.pts, f2) + (LR.get(b.k) ? ` <span class="small">#${LR.get(b.k)}</span>` : ''))}
+      ${row('Talent points', v(la.pts, f2) + (LR.get(a.k) ? ` <span class="small">#${LR.get(a.k)}</span>` : ''), v(lb.pts, f2) + (LR.get(b.k) ? ` <span class="small">#${LR.get(b.k)}</span>` : ''))}
       ${D.cdet ? (() => { const CR = agg('composite', lv); const ca = CR.map.get(a.k), cb = CR.map.get(b.k); return row('Composite points (your weights)', ca ? f2(ca.m.pts) + ` <span class="small">#${CR.ranks.pts.get(a.k)}</span>` : '—', cb ? f2(cb.m.pts) + ` <span class="small">#${CR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
       ${D.fin ? (() => { const FR = agg('finance', lv); const fa = FR.map.get(a.k), fb = FR.map.get(b.k); return row('Finance points', fa ? f2(fa.m.pts) + ` <span class="small">#${FR.ranks.pts.get(a.k)}</span>` : '—', fb ? f2(fb.m.pts) + ` <span class="small">#${FR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
       ${D.rs ? (() => { const UR2 = agg('research', lv); const fa = UR2.map.get(a.k), fb = UR2.map.get(b.k); return row('Universities & Research points', fa ? f2(fa.m.pts) + ` <span class="small">#${UR2.ranks.pts.get(a.k)}</span>` : '—', fb ? f2(fb.m.pts) + ` <span class="small">#${UR2.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
-      ${D.hl ? (() => { const HR2 = agg('health', lv); const fa = HR2.map.get(a.k), fb = HR2.map.get(b.k); return row('Health points', fa ? f2(fa.m.pts) + ` <span class="small">#${HR2.ranks.pts.get(a.k)}</span>` : '—', fb ? f2(fb.m.pts) + ` <span class="small">#${HR2.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
-      ${D.pub ? (() => { const GR = agg('public', lv); const ga = GR.map.get(a.k), gb = GR.map.get(b.k); return row('Public sector points', ga ? f2(ga.m.pts) + ` <span class="small">#${GR.ranks.pts.get(a.k)}</span>` : '—', gb ? f2(gb.m.pts) + ` <span class="small">#${GR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.hl ? (() => { const HR2 = agg('health', lv); const fa = HR2.map.get(a.k), fb = HR2.map.get(b.k); return row('Health Care points', fa ? f2(fa.m.pts) + ` <span class="small">#${HR2.ranks.pts.get(a.k)}</span>` : '—', fb ? f2(fb.m.pts) + ` <span class="small">#${HR2.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.pub ? (() => { const GR = agg('public', lv); const ga = GR.map.get(a.k), gb = GR.map.get(b.k); return row('Government & Defense points', ga ? f2(ga.m.pts) + ` <span class="small">#${GR.ranks.pts.get(a.k)}</span>` : '—', gb ? f2(gb.m.pts) + ` <span class="small">#${GR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
       ${D.ind ? (() => { const YR = agg('industrial', lv); const ya = YR.map.get(a.k), yb = YR.map.get(b.k); return row('Industrial points', ya ? f2(ya.m.pts) + ` <span class="small">#${YR.ranks.pts.get(a.k)}</span>` : '—', yb ? f2(yb.m.pts) + ` <span class="small">#${YR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
       ${D.tour ? (() => { const TR = agg('tourism', lv); const ta = TR.map.get(a.k), tb = TR.map.get(b.k); return row('Tourism points', ta ? f2(ta.m.pts) + ` <span class="small">#${TR.ranks.pts.get(a.k)}</span>` : '—', tb ? f2(tb.m.pts) + ` <span class="small">#${TR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
       ${D.infra ? (() => { const XR = agg('infrastructure', lv); const xa = XR.map.get(a.k), xb = XR.map.get(b.k); return row('Infrastructure points', xa ? f2(xa.m.pts) + ` <span class="small">#${XR.ranks.pts.get(a.k)}</span>` : '—', xb ? f2(xb.m.pts) + ` <span class="small">#${XR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
-      ${D.inno ? (() => { const IR = agg('innovation', lv); const ia = IR.map.get(a.k), ib = IR.map.get(b.k); return row('Innovation points', ia ? f2(ia.m.pts) + ` <span class="small">#${IR.ranks.pts.get(a.k)}</span>` : '—', ib ? f2(ib.m.pts) + ` <span class="small">#${IR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
-      ${row('Labor intensity (per resident 16–64)', v(la.int, x => f2(x) + '×'), v(lb.int, x => f2(x) + '×'))}
+      ${D.inno ? (() => { const IR = agg('innovation', lv); const ia = IR.map.get(a.k), ib = IR.map.get(b.k); return row('Innovation & Venture points', ia ? f2(ia.m.pts) + ` <span class="small">#${IR.ranks.pts.get(a.k)}</span>` : '—', ib ? f2(ib.m.pts) + ` <span class="small">#${IR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${row('Talent intensity (per resident 16–64)', v(la.int, x => f2(x) + '×'), v(lb.int, x => f2(x) + '×'))}
       ${row('Covered jobs 2025', big(a.b.jobs), big(b.b.jobs))}
       ${row('Average annual pay', v(la.pay, x => '$' + f0(x)), v(lb.pay, x => '$' + f0(x)))}
       ${row("Bachelor's or higher (25+)", v(la.ba, pc), v(lb.ba, pc))}

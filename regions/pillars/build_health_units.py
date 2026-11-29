@@ -73,6 +73,12 @@ def nih(cty, stusps):
     return bx.cached(f"usaspending nih {cty} FY2025 district", run, f"USAspending spending_by_geography NIH {cty}")["results"]
 
 
+def v1_counties(pillars, pid):
+    """The v1 county file (counties_v1.json since the regroup replaced counties.json), else counties.json."""
+    q = os.path.join(pillars, pid, "counties_v1.json")
+    return q if os.path.exists(q) else os.path.join(pillars, pid, "counties.json")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--pillars", required=True)
     ap.add_argument("--geo")
@@ -81,7 +87,7 @@ def main():
     from shapely.geometry import Point, shape
     from shapely.strtree import STRtree
 
-    hc = json.load(open(os.path.join(a.pillars, "health", "counties.json")))
+    hc = json.load(open(v1_counties(a.pillars, "health")))
     det = json.load(open(os.path.join(a.pillars, "health", "detail.json")))
     fields = hc["fields"]; FI = {f: i for i, f in enumerate(fields)}
     units = [u for u in csv.DictReader(open(os.path.join(R, "units", "atlas_units.csv"))) if u["state_fips"] != "72"]

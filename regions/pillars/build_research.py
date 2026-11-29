@@ -113,6 +113,12 @@ def pop_counties(name, ex, uei):
     return bx.cached(f"usaspending research pop {name} {uei} FY2025", run, "USAspending place of performance")["r"]
 
 
+def v1_counties(pillars, pid):
+    """The v1 county file (counties_v1.json since the regroup replaced counties.json), else counties.json."""
+    q = os.path.join(pillars, pid, "counties_v1.json")
+    return q if os.path.exists(q) else os.path.join(pillars, pid, "counties.json")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--pillars", required=True)
     ap.add_argument("--geo")
@@ -121,10 +127,10 @@ def main():
     from shapely.geometry import Point, shape
     from shapely.strtree import STRtree
 
-    inno = json.load(open(os.path.join(a.pillars, "innovation", "counties.json")))
+    inno = json.load(open(v1_counties(a.pillars, "innovation")))
     idet = json.load(open(os.path.join(a.pillars, "innovation", "detail.json")))
-    lab = json.load(open(os.path.join(a.pillars, "labor", "counties.json")))
-    base = json.load(open(os.path.join(a.pillars, "base", "counties.json")))
+    lab = json.load(open(v1_counties(a.pillars, "labor")))
+    base = json.load(open(v1_counties(a.pillars, "base")))
     IF = {f: i for i, f in enumerate(inno["fields"])}; LF = {f: i for i, f in enumerate(lab["fields"])}
     BF = {f: i for i, f in enumerate(base["fields"])}
     counties = sorted(lab["rows"])
