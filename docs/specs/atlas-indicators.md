@@ -82,7 +82,7 @@ Also written:
   - BEA figures leave out Puerto Rico, which BEA does not cover.
   - QCEW figures are BLS's national total, which also counts the US Virgin Islands (about 0.03% of jobs), because withheld county cells cannot be added up.
   - An ACS gap in a tiny unit (Kalawao County, 82 residents) is skipped.
-- `indicators.json`: every level, the national row and the catalogue in theme order, in one compact file (1.0 MB) for the map.
+- `indicators.json`: every level, the national row and the catalogue in theme order, in one compact file (1.4 MB) for the map. Since 2026-11-29 it also has `land_sqmi` per area and level, for per-square-mile views of counts.
 
 ## The atlas map
 

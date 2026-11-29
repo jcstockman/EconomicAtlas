@@ -176,7 +176,15 @@ Next: the pillars are rebuilt one at a time on atlas units (adopted pillar map).
   - each point pillar's points, summed from units, with their intensity (share of points over share of US residents) and a national rank among areas of the same kind;
   - the 46 indicators by layer, with tiers;
   - a link that opens the same area in any pillar.
-- **Shading:** maps shade by any indicator, or by pillar intensity, which does not grow with size. Colours are national classes.
+- **Shading:** maps shade by any indicator or pillar, with two controls (since 2026-11-29).
+  - **Normalize** (counts only: population, households, jobs, establishments, GDP, income, pillar points):
+    - as published;
+    - per resident (per 1,000 residents or dollars per resident; for pillars, intensity, the default);
+    - per square mile (land area from `indicators.json`);
+    - share of the area's metro.
+
+    Rates, ratios, medians and changes are already normalized, so the control is off for them.
+  - **Scale:** *National* keeps the national classes (sevenths of a national reference set; one value, one colour in every metro). *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro, for example New York's subareas from Harlem to the Upper East Side, which are nearly all in the top national classes.
 - **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 896 subareas inside the metros' county pieces (2020 PUMA parts), with whole-county units drawn as themselves.
   - **Profile:** each subarea has the 46 indicators (tract sums where exact; QCEW and BEA keyed from its piece) and every pillar's points, shared from the piece by the same keys one level down (`data/geo/subareas.json`). Each value is ranked among all 918 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.

@@ -388,11 +388,13 @@ def main():
     sj = {f["properties"]["subarea_id"]: f["properties"] for f in json.load(open(os.path.join(R, "pieces", "subareas.geojson")))["features"]}
     levels["subareas"] = [({"subarea_id": sa, "name": sj[sa]["name"], "piece_id": sub_piece[sa], "county_fips": sa[:5], "puma_geoid": sj[sa]["puma_geoid"]},
                            None) for sa in sorted(sub_piece)]
-    blanks = {}
+    blanks, land_of = {}, {}
     for lvl, rows in levels.items():
         out = []
         for head, ms in rows:
-            out.append({**head, **indicators(summed(ms) if ms is not None else scomp[head["subarea_id"]])})
+            c = summed(ms) if ms is not None else scomp[head["subarea_id"]]
+            out.append({**head, **indicators(c)})
+            land_of.setdefault(lvl, {})[head[list(head)[0]]] = round(c["land_sqmi"], 3) if c["land_sqmi"] is not None else None
         with open(os.path.join(HERE, f"indicators_{lvl}.csv"), "w", newline="") as fh:
             w = csv.DictWriter(fh, list(out[0])); w.writeheader(); w.writerows(out)
         blanks[lvl] = {i: sum(r[i] == "" for r in out) for i in iids}
@@ -422,6 +424,7 @@ def main():
             for j, v in enumerate(r):
                 if v is not None:
                     r[j] = float(v) if "." in v else int(v)
+    js["land_sqmi"] = land_of   # land area per area and level (square miles), for per-square-mile views of counts
     json.dump(js, open(os.path.join(HERE, "indicators.json"), "w"), separators=(",", ":"))
     print(f"indicators.json {os.path.getsize(os.path.join(HERE, 'indicators.json')) / 1e6:.1f} MB", flush=True)
     with open(os.path.join(HERE, "indicator_catalogue.csv"), "w", newline="") as fh:

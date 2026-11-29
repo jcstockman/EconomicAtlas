@@ -20,7 +20,7 @@
   let IND = null, PIL = null, pilLoading = null, WP = {};
   const IDX = new Map(), RANKS = new Map();
   const M = { byId: new Map(), order: [], subs: new Map(), dists: new Map(), units: new Map(), subareas: new Map(), subByPiece: new Map(), subprops: new Map() };
-  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', lines: false };
+  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
   let els = null, zoom = null, zoomT = null, W = 640, H = 560, ready = false, pending = null, lastPlace = null, subLoading = null;
   const $ = id => document.getElementById(id);
 
@@ -112,6 +112,8 @@
         <div class="ctl"><span id="mv-metro-l">Metro area</span><select id="mv-metro" aria-labelledby="mv-metro-l"></select></div>
         <div class="ctl"><span>Level</span><div class="seg" id="mv-level" role="group" aria-label="Level">${LEVELS.map(l => `<button type="button" data-v="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('')}</div></div>
         <div class="ctl"><span id="mv-shade-l">Shade by</span><select id="mv-shade" aria-labelledby="mv-shade-l"></select></div>
+        <div class="ctl" id="mv-norm-f"><span id="mv-norm-l">Normalize</span><select id="mv-norm" aria-labelledby="mv-norm-l"><option value="none">As published</option><option value="pop">Per resident</option><option value="land">Per square mile</option><option value="metro">Share of metro</option></select></div>
+        <div class="ctl" id="mv-scale-f"><span id="mv-scale-l">Scale</span><div class="seg" id="mv-scale" role="group" aria-labelledby="mv-scale-l"><button type="button" data-v="national" aria-pressed="true" title="National classes: one value gets one colour in every metro">National</button><button type="button" data-v="metro" aria-pressed="false" title="Rescaled to the areas drawn: shows differences inside this metro">This metro</button></div></div>
         <label class="tog" id="mv-lines-f"><input type="checkbox" id="mv-lines"> <span id="mv-lines-t">Subareas</span></label>
       </div>
       <div class="app">
@@ -141,7 +143,9 @@
     d3.select('#pl-zreset').on('click', () => els.map.transition().duration(250).call(zoom.transform, d3.zoomIdentity));
     d3.selectAll('#mv-level button').on('click', function () { setLevel(this.dataset.v); });
     d3.select('#mv-metro').on('change', function () { go(this.value); });
-    d3.select('#mv-shade').on('change', function () { state.shade = this.value; if (state.shade.startsWith('p:')) loadPillars().then(redraw); redraw(); });
+    d3.select('#mv-shade').on('change', function () { state.shade = this.value; if (state.shade.startsWith('p:')) loadPillars().then(redraw); controls(); redraw(); });
+    d3.select('#mv-norm').on('change', function () { state.norm[normKey()] = this.value; controls(); redraw(); });
+    d3.selectAll('#mv-scale button').on('click', function () { state.scale = this.dataset.v; controls(); redraw(); });
     d3.select('#mv-lines').on('change', function () { state.lines = this.checked; if (state.lines) loadSubareas(); redraw(); });
     let rt = null;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (visible()) redraw(); }, 150); });
@@ -215,6 +219,11 @@
         .selectAll('option').data(d => d.opts).join('option').attr('value', d => d[0]).text(d => d[1]);
     }
     sel.property('value', state.shade);
+    const isCount = shadeIsCount();
+    $('mv-norm-f').style.display = $('mv-scale-f').style.display = state.shade === 'group' ? 'none' : '';
+    d3.select('#mv-norm').property('value', isCount ? state.norm[normKey()] : 'none').property('disabled', !isCount)
+      .attr('title', isCount ? null : 'Rates, ratios, medians and changes are already normalized');
+    setPressed('#mv-scale', 'v', state.scale);
     $('mv-lines-f').style.display = state.level === 'unit' ? '' : 'none';
     $('mv-lines').checked = state.lines;
   }
@@ -264,36 +273,83 @@
     els.map.call(zoom.transform, t0);
     return { path: d3.geoPath(proj), root: geo, labels, dropped: fitTo.dropped, place: sel => { sel.each(function (d) { this._c = d3.geoPath(proj).centroid(d); }); apply(zoomT && zoomT.key === key ? zoomT.t : t0); } };
   }
-  // National colour classes: seven classes holding equal numbers of a national reference set, so one value gets one colour
-  // in every metro. Rates, ratios, medians and changes: all 3,315 atlas units. Counts and pillar points: every area in the
-  // atlas of the kind drawn (all 255 districts, all 81 subregions, all atlas units).
+  // Colours. Scale "national": seven classes holding equal numbers of a national reference set, so one value gets one
+  // colour in every metro (rates, ratios, medians and changes: all 3,315 atlas units; counts and pillar points: every area
+  // in the atlas of the kind drawn). Scale "this metro": sevenths of the areas drawn (seven equal steps between the lowest
+  // and highest when fewer than seven are drawn), to show the differences inside one metro.
+  // Normalize (counts only: population, households, jobs, establishments, GDP, income, pillar points): as published, per
+  // resident (per 1,000 residents, or dollars per resident; pillars: intensity, the area's share of US points over its share
+  // of US residents), per square mile (pillars: per 1,000 square miles), or as a share of its metro's total.
   const CLASSES = 7;
+  const ramp = () => { const ip = seq(); return d3.range(CLASSES).map(i => ip(0.1 + 0.9 * i / (CLASSES - 1))); };
   function classScale(refVals) {
-    const ip = seq(), cols = d3.range(CLASSES).map(i => ip(0.1 + 0.9 * i / (CLASSES - 1)));
-    const q = d3.scaleQuantile().domain(refVals).range(cols);
-    return { q, refVals, c: v => v == null ? tok('--nodata') : q(v) };
+    const q = d3.scaleQuantile().domain(refVals).range(ramp());
+    return { q, refVals, th: [d3.min(refVals), ...q.quantiles(), d3.max(refVals)], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 918 subareas', subarea: 'all 918 subareas', units: 'all 3,315 atlas units', districts: 'all 255 districts', subregions: 'all 81 subregions', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 246 districts outside Puerto Rico', subregion: 'all 81 subregions' };
-  function shading() {      // {val(lv, id), sc, label, f}
-    const s = state.shade, lv = state.level, il = IND_LEVEL[lv];
-    if (s.startsWith('i:') && IND) {
-      const iid = s.slice(2), c = catOf(iid), ref = c.kind === 'count' ? il : 'units';
-      return { val: (l, id) => indVal(IND_LEVEL[l], id, iid), sc: classScale(Object.values(IND.levels[ref]).map(r => r[IDX.get(iid)]).filter(v => v != null)), ref: REF[ref], label: c.label, f: v => fmtInd(c, v), col: c.label };
+  function stepScale(vals) {
+    const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
+    return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
+  }
+  const REF = { subareas: 'all 918 subareas', subarea: 'all 918 subareas', units: 'all 3,315 atlas units', districts: 'all 255 districts', subregions: 'all 81 subregions', metros: 'all 58 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 246 districts outside Puerto Rico', subregion: 'all 81 subregions', metro: 'the 56 metro areas outside Puerto Rico' };
+  const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea' };
+  const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
+  const landOf = (l, id) => { const t = IND && IND.land_sqmi && IND.land_sqmi[IND_LEVEL[l]]; return t ? t[id] : null; };
+  const metroOf = (l, id) => l === 'metro' ? id : l === 'district' ? (M.dists.get(id) || {}).cbsa : l === 'subregion' ? (M.subs.get(id) || {}).cbsa
+    : l === 'unit' ? (window.AtlasGeo.unit(id) || {}).metro : l === 'subarea' && M.subprops.has(id) ? (window.AtlasGeo.unit(M.subprops.get(id).piece_id) || {}).metro : null;
+  const normKey = () => state.shade.startsWith('p:') ? 'pil' : 'ind';
+  const shadeIsCount = () => state.shade.startsWith('p:') || state.shade === 'g:pop2025' || (state.shade.startsWith('i:') && IND && catOf(state.shade.slice(2)).kind === 'count');
+  const money = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + '$' + (a >= 1e9 ? (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e4 ? fmt(Math.round(a)) : a.toFixed(0)); };
+  function measure() {      // the measure shaded, before normalizing: {raw(l, id), count, label, f, col, pil, pid, dollars}
+    const s = state.shade, lv = state.level;
+    if ((s.startsWith('i:') || s === 'g:pop2025') && IND) {
+      const iid = s === 'g:pop2025' ? 'pop2025' : s.slice(2), c = catOf(iid);
+      return { raw: (l, id) => indVal(IND_LEVEL[l], id, iid), count: c.kind === 'count', label: c.label, f: v => fmtInd(c, v), col: s === 'g:pop2025' ? 'Residents' : c.label, dollars: c.unit === '$ thousands' ? 1000 : 0, refLv: c.kind === 'count' ? null : 'units' };
     }
     if (s.startsWith('p:') && PIL && PIL.val[s.slice(2)]) {
       const pid = s.slice(2), p = PILLARS.find(x => x[0] === pid);
-      // shaded by intensity (share of the pillar's points over share of US residents), which does not grow with an area's size
-      return { val: (l, id) => pilInt(pid, l, id), sc: classScale([...PIL.pop[lv].keys()].map(k => pilInt(pid, lv, k)).filter(v => v != null)), ref: REF[lv], label: p[1] + ' intensity (US = 1×)', f: v => v == null ? '—' : f2(v) + '×', col: p[1].split(/[ ,&]/)[0] + ' int.', pil: true };
+      return { raw: (l, id) => pilVal(pid, l, id), count: true, label: p[1] + ' points', f: v => v == null ? '—' : f2(v), col: p[1].split(/[ ,&]/)[0] + ' pts', pil: true, pid, name: p[1] };
     }
-    if (s.startsWith('g:') && IND) {
-      const iid = s === 'g:pop2025' ? 'pop2025' : null;
-      if (iid) { const c = catOf(iid); return { val: (l, id) => indVal(IND_LEVEL[l], id, iid), sc: classScale(Object.values(IND.levels[il]).map(r => r[IDX.get(iid)]).filter(v => v != null)), ref: REF[il], label: c.label, f: v => fmtInd(c, v), col: 'Residents' }; }
-      if (lv !== 'unit' && lv !== 'subarea') {   // work inside: districts and subregions only (commuting by district)
-        const all = [...M.byId.values()].flatMap(m => (lv === 'subregion' ? m.subregions : m.districts).map(f => f.properties.work_inside)).filter(v => v != null);
-        return { val: (l, id) => l === 'district' ? (M.dists.get(id) || {}).work_inside : l === 'subregion' ? (M.subs.get(id) || {}).work_inside : null, sc: classScale(all), ref: REF[lv], label: 'Work inside', f: v => v == null ? '—' : pct(v), col: 'Work inside' };
-      }
+    if (s === 'g:work_inside' && lv !== 'unit' && lv !== 'subarea') {   // work inside: districts and subregions only (commuting by district)
+      return { raw: (l, id) => l === 'district' ? (M.dists.get(id) || {}).work_inside : l === 'subregion' ? (M.subs.get(id) || {}).work_inside : null, count: false, label: 'Work inside', f: v => v == null ? '—' : pct(v), col: 'Work inside',
+        refIds: () => [...M.byId.values()].flatMap(m => (lv === 'subregion' ? m.subregions : m.districts).map(f => fid(lv, f))) };
     }
     return null;
+  }
+  function shading() {      // {val(lv, id), sc, label, f, col, ref, note}
+    const B = measure(); if (!B) return null;
+    const lv = state.level, norm = B.count ? state.norm[normKey()] : 'none';
+    let val = B.raw, f = B.f, label = B.label, col = B.col, note = '';
+    const ok = v => v != null && isFinite(v);
+    if (norm === 'pop' && B.pil) {
+      val = (l, id) => pilInt(B.pid, l, id); f = v => ok(v) ? f2(v) + '×' : '—'; label = B.name + ' intensity (US = 1×)'; col = B.col.replace(' pts', ' int.');
+      note = 'Intensity: the area’s share of the pillar’s points over its share of US residents.';
+    } else if (norm === 'pop') {
+      val = (l, id) => { const v = B.raw(l, id), p = popOf(l, id); return v == null || !p ? null : B.dollars ? v * B.dollars / p : v * 1000 / p; };
+      f = B.dollars ? v => ok(v) ? money(v) : '—' : v => ok(v) ? v.toFixed(1) : '—';
+      label = B.label + (B.dollars ? ', $ per resident' : ' per 1,000 residents'); col = B.col + (B.dollars ? ' / res.' : ' / 1k res.');
+    } else if (norm === 'land') {
+      const k = B.dollars || (B.pil ? 1000 : 1);
+      val = (l, id) => { const v = B.raw(l, id), a = landOf(l, id); return v == null || !a ? null : v * k / a; };
+      f = B.dollars ? v => ok(v) ? money(v) : '—' : B.pil ? v => ok(v) ? f2(v) : '—' : v => ok(v) ? fmt(Math.round(v)) : '—';
+      label = B.label + (B.dollars ? ', $ per square mile' : B.pil ? ' per 1,000 square miles' : ' per square mile'); col = B.col + (B.pil ? ' / 1k mi²' : ' / mi²');
+    } else if (norm === 'metro') {
+      val = (l, id) => { const v = B.raw(l, id), m = metroOf(l, id), t = m ? B.raw('metro', m) : null; return v == null || !t ? null : v / t; };
+      f = v => ok(v) ? (100 * v).toFixed(1) + '%' : '—'; label = B.label + ', share of its metro'; col = B.col + ' share';
+    }
+    let sc, ref;
+    if (state.scale === 'metro') {
+      const vals = areasAt(lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); }).filter(ok);
+      // sevenths of the areas drawn (robust to one dominant area); equal steps when there are too few areas for sevenths
+      sc = vals.length >= CLASSES ? classScale(vals) : stepScale(vals.length ? vals : [0]); sc.metroQ = vals.length >= CLASSES; ref = `the ${vals.length} areas drawn in this metro`;
+    } else {
+      let ids, l;
+      if (B.refIds) { ids = B.refIds(); l = lv; }
+      else if (B.pil) { l = lv; ids = [...PIL.val[B.pid][lv].keys()]; }
+      else { const il = B.refLv && norm === 'none' ? B.refLv : IND_LEVEL[lv]; l = VLV[il]; ids = Object.keys(IND.levels[il]); }
+      const vals = ids.map(id => val(l, id)).filter(ok);
+      sc = classScale(vals); ref = REF[B.pil ? lv : (B.refLv && norm === 'none' ? B.refLv : IND_LEVEL[lv])] || REF[lv];
+    }
+    return { val, sc, ref, label, f, col, note, pil: B.pil, norm };
   }
   // subregions take categorical slots in ID order; districts the slot of their subregion (or their own in mid-size metros)
   function groupColors() {   // subareas take their piece's colour
@@ -337,11 +393,11 @@
   function legend(sh, dropped) {
     const m = metro(), lv = state.level;
     if (sh) {
-      const v = sh.sc.refVals, th = [d3.min(v), ...sh.sc.q.quantiles(), d3.max(v)];
+      const th = sh.sc.th;
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
         <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
           <span class="pl-v">${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">National classes: sevenths of ${sh.ref}. Hover a swatch for its range.${sh.pil ? ' Intensity: the area\u2019s share of the pillar\u2019s points over its share of US residents; points in county pieces are keyed (estimated).' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+        <div class="small">${state.scale === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? ' Points in county pieces are keyed (estimated).' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Subregions' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Subregion boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
@@ -402,7 +458,7 @@
     els.foot.select('tr').on('click', () => pickArea('metro', state.cbsa));
     const nPieces = m.units.filter(f => fid('unit', f).includes('-')).length;
     $('pl-head').innerHTML = `<h2>${esc(m.title)}</h2><div class="chips"><span class="chip k">${fmtM(m.pop)} residents</span>${m.big ? `<span class="chip">${m.subregions.length} subregions</span>` : ''}<span class="chip">${m.districts.length} district${m.districts.length > 1 ? 's' : ''}</span><span class="chip">${m.units.length} atlas units${nPieces ? `, ${nPieces} county pieces` : ''}</span></div>
-      <p class="note">Drill down: subregions${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → atlas units → subareas (coming). Click an area, a row or the total for its profile.</p>`;
+      <p class="note">Drill down: subregions${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → atlas units → subareas. Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread.</p>`;
     $('pl-key').textContent = lv === 'unit' ? 'Atlas units: whole counties and the pieces of the largest counties. Toggle Subareas to see the parts each county piece is cut into (2020 PUMA lines); their statistics come later.'
       : 'Greyed rows are areas outside the district view. Colours are national classes, the same in every metro area. Scroll, pinch or use + and − to zoom; drag to pan.';
   }
