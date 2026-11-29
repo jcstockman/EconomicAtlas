@@ -13,7 +13,10 @@ Writes next to this script:
   qcew_2024_units.csv         unit_id, unit_type, county_fips, own_code, industry_code, level, estabs, emplvl,
                               total_wages, avg_weekly_wage, method (published | allocated | withheld)
   qcew_2024_pieces_detail.csv internal: piece values by private NAICS sector, including shares of withheld residuals
-usage: python3 apply_qcew.py --cache DIR
+usage: python3 apply_qcew.py --cache DIR [--year 2024]
+--year runs another QCEW year with the same (2024) keys and writes qcew_<year>_units.csv and qcew_<year>_pieces_detail.csv
+(Economic Base uses 2019 and 2025 for its job and wage growth); counties missing from that year's file (Connecticut's
+planning regions before 2024) get no rows.
 """
 import argparse, collections, csv, io, os, sys, zipfile
 
@@ -21,7 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "pieces"))
 import build_crosswalk as bx  # noqa: E402
 
-SINGLEFILE = "https://data.bls.gov/cew/data/files/2024/csv/2024_annual_singlefile.zip"
+SINGLEFILE = "https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip"
+YEAR = "2024"
 SUPERSECTORS = {"1011": ["11", "21"], "1012": ["23"], "1013": ["31-33"], "1021": ["22", "42", "44-45", "48-49"], "1022": ["51"],
                 "1023": ["52", "53"], "1024": ["54", "55", "56"], "1025": ["61", "62"], "1026": ["71", "72"], "1027": ["81"],
                 "1028": ["92"], "1029": ["99"]}
@@ -31,7 +35,7 @@ COL = {"estabs": "annual_avg_estabs", "emplvl": "annual_avg_emplvl", "total_wage
 
 def load_qcew(counties):
     """{(area, own, industry): {measure: value or None if withheld}} for county totals, ownership, supersector, sector."""
-    z = zipfile.ZipFile(bx.fetch(SINGLEFILE))
+    z = zipfile.ZipFile(bx.fetch(SINGLEFILE.format(y=YEAR)))
     out = {}
     with z.open(z.namelist()[0]) as fh:
         for r in csv.DictReader(io.TextIOWrapper(fh)):
@@ -63,8 +67,9 @@ def split_value(total, parts, keys):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
-    a = ap.parse_args(); bx.CACHE = a.cache; bx.fix_hash_seed()
+    global YEAR
+    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--year", default="2024")
+    a = ap.parse_args(); bx.CACHE = a.cache; bx.fix_hash_seed(); YEAR = a.year
     units = list(csv.DictReader(open(os.path.join(HERE, "..", "units", "atlas_units.csv"))))
     counties = {u["county_fips"] for u in units}
     q = load_qcew(counties)
@@ -110,6 +115,10 @@ def main():
 
     for c in sorted(split):
         ps = pieces_of[c]
+        if (c, "0", "10") not in q:   # not in this year's file (Connecticut's planning regions before 2024)
+            if c not in missing:
+                missing.append(c)
+            continue
         alloc = {m: collections.defaultdict(collections.Counter) for m in MEASURES}  # m -> (own, ind) -> piece -> value
         for m in MEASURES:
             # private sectors (internal detail), residual over withheld sectors
@@ -178,9 +187,9 @@ def main():
                                    "county_cell": "residual of withheld sectors" if s == "withheld" else "published"})
 
     cols = ["unit_id", "unit_type", "county_fips", "own_code", "industry_code", "level", *MEASURES, "avg_weekly_wage", "method"]
-    with open(os.path.join(HERE, "qcew_2024_units.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, f"qcew_{YEAR}_units.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(rows)
-    with open(os.path.join(HERE, "qcew_2024_pieces_detail.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, f"qcew_{YEAR}_pieces_detail.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(detail[0])); w.writeheader(); w.writerows(detail)
 
     # checks: every split county's pieces sum to its published figures

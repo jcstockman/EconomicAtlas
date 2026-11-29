@@ -14,7 +14,8 @@
    "Public sources only, with labelled proxies",
    "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
    "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level",
-   "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points"
+   "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points",
+   "Pillars on atlas units (2026-11-29): Economic Base is the first pillar rebuilt on atlas units (v2.0), allocated field by field for each figure's own year; the others keep keyed interim values until rebuilt"
   ],
   "levels": [
    "CBSA",
@@ -150,11 +151,12 @@
    "structure": "None (context layer)",
    "flows": "None",
    "intensity_base": "Not applicable",
-   "version": "1.0",
+   "version": "2.0 (atlas units)",
    "files": {
-    "counties": "data/pillars/base/counties.json"
+    "counties": "data/pillars/base/counties.json",
+    "units": "data/pillars/base/units.json"
    },
-   "notes": "GDP and personal income are BEA 2024 (2025 due 2026-12-02); BEA combines 23 Virginia independent cities with neighbouring counties and Kalawao with Maui: GDP is split by QCEW wages, income by population. Population is Census Vintage 2025 (July 1, 2025); jobs are QCEW 2025 annual averages. 50 states and DC; Puerto Rico is not covered. Growth and real income (added 2026-11-18): jobs and average pay from QCEW 2019, 2024 and 2025 (total covered; Connecticut planning regions and two new Alaska areas take their state’s 2019/2025 ratio); real GDP from BEA CAGDP9 (chained 2017 dollars; 2019 and 2023 for new areas from the state’s ratios); personal income and population from BEA CAINC1 2019 and 2024; real income = personal income ÷ (RPP/100) with BEA 2024 all-items RPPs for metropolitan statistical areas and for each state’s nonmetropolitan portion (Delaware, which has none, uses its state RPP); Virginia’s and Maui’s combined BEA areas split by the base file’s county shares.",
+   "notes": "GDP and personal income are BEA 2024 (2025 due 2026-12-02); BEA combines 23 Virginia independent cities with neighbouring counties and Kalawao with Maui: GDP is split by QCEW wages, income by population. Population is Census Vintage 2025 (July 1, 2025); jobs are QCEW 2025 annual averages. 50 states and DC; Puerto Rico is not covered. Growth and real income (added 2026-11-18): jobs and average pay from QCEW 2019, 2024 and 2025 (total covered; Connecticut planning regions and two new Alaska areas take their state’s 2019/2025 ratio); real GDP from BEA CAGDP9 (chained 2017 dollars; 2019 and 2023 for new areas from the state’s ratios); personal income and population from BEA CAINC1 2019 and 2024; real income = personal income ÷ (RPP/100) with BEA 2024 all-items RPPs for metropolitan statistical areas and for each state’s nonmetropolitan portion (Delaware, which has none, uses its state RPP); Virginia’s and Maui’s combined BEA areas split by the base file’s county shares. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take QCEW jobs and wages allocated sector by sector (2019, 2024, 2025), BEA GDP, real GDP and personal income allocated by industry and component (2019, 2023, 2024), population from the sub-county 2025 estimates and ages from ACS tracts. Sector structure (QCEW 2025 jobs by sector) is on atlas units too.",
    "sheet": "https://claude.ai/artifact/1uVjqdoTfXMRdnAnvqGC4f"
   },
   {
@@ -2560,6 +2562,7 @@
   "data/places/subregions.geojson": 350284,
   "data/geo/units.json": 371004,
   "data/geo/units-topo.json": 1231548,
-  "data/geo/subareas.json": 706487
+  "data/geo/subareas.json": 706487,
+  "data/pillars/base/units.json": 821639
  }
 }
