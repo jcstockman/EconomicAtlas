@@ -110,7 +110,8 @@
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Labor Market: where the jobs, pay and skills are, and how fast work changes hands. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     innovation: 'Technology & Innovation: where new technology is invented, researched, funded and staffed. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
-    composite: 'Composite: your weighting of the nine pillars, with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
+    composite: 'Composite: your weighting of the ten pillars, with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
+    research: 'Universities & Research: where research is done and higher education is a large employer: university R&D, nonprofit research institutes and colleges. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units). New: shown before the regroup, so it overlaps Innovation, Health and Labor.',
     health: 'Health & Life Sciences: where care is delivered, medicine is researched and drugs and devices are made. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     housing: 'Housing & Demographics: who lives where, how fast places are growing, and what housing costs. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
@@ -131,7 +132,7 @@
     const sub = document.querySelector('header.top .sub');
     if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpi' ? A.cpiSub : SUBS[id] || 'Economic indices of US metro areas, each sharing 1,000 points across the same 2023 counties and metro areas. Corporate Power, Labor Market, Technology & Innovation, Infrastructure & Logistics (provisional), Tourism & Recreation, Industrial & Energy, Public Sector & Institutions and the Economic Base layer are live; the other pillars are planned.'; }
     if (id === 'cpi') {
-      if (push && /^(metro|places|base|labor|innovation|infrastructure|tourism|industrial|public|finance|health|housing|climate|indices|regions|composite|about)(-|$)/.test(location.hash.slice(1))) {
+      if (push && /^(metro|places|base|labor|innovation|infrastructure|tourism|industrial|public|finance|health|research|housing|climate|indices|regions|composite|about)(-|$)/.test(location.hash.slice(1))) {
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
       }
       return;

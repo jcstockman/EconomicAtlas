@@ -15,7 +15,8 @@
    "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
    "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level",
    "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points",
-   "Pillars on atlas units (2026-11-29): Economic Base, Housing, Climate, Finance, Tourism, Industrial & Energy, Public Sector, Health, Labor Market, Technology & Innovation and Infrastructure & Logistics (v2.0, allocated field by field from each figure's own source) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units, so no pillar keeps keyed interim values"
+   "Pillars on atlas units (2026-11-29): Economic Base, Housing, Climate, Finance, Tourism, Industrial & Energy, Public Sector, Health, Labor Market, Technology & Innovation and Infrastructure & Logistics (v2.0, allocated field by field from each figure's own source) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units, so no pillar keeps keyed interim values",
+   "Universities & Research (2026-11-29): a new Capacities pillar built from the start on counties and atlas units: HERD (45%), federal research grants to non-university nonprofits (20%; NIH counted here once the regroup removes it from Health) and college jobs (35%); shown before the regroup, with a Composite default weight of 0"
   ],
   "levels": [
    "CBSA",
@@ -439,6 +440,163 @@
    },
    "notes": "Points are shared over the jobs QCEW places in a county; 5.6M jobs (3.6%) that QCEW reports only statewide are left out. Skilled occupations: OEWS reports metro and nonmetro areas, so each county gets its area’s total in proportion to its QCEW jobs (18% of all points are allocated this way); 8 suppressed area cells are filled from the state’s occupation mix. Dynamism: QWI private-sector hires and job gains at firms aged 0–5 (firm ages 0–1, 2–3, 4–5); 613 counties use filled values: those with suppressed or missing cells get the state young-firm rate × private QCEW jobs. Alaska and Michigan have no QWI after 2016 Q1 and 2021 Q3 in this release: each county keeps its rate relative to its state in that state’s latest four quarters, with the level set by the 2025 national rate. Industry structure: 21,231 suppressed county-sector cells (5.6M jobs) are filled from the county’s undisclosed private jobs using the state sector mix. Commuting flows: LODES8 2024 (Alaska 2016, Michigan 2021, by workplace state); Connecticut blocks re-coded from the old counties to the 2023 planning regions with the LODES block crosswalk. Talent counts where adults live (ACS); the other components count where people work. Higher education: IPEDS EFFY2024 (12-month headcount, 2023–24) and EFFY2024_DIST (exclusively distance students removed), C2024_A completions (award levels bachelor's, master's and doctoral; scaled by on-campus share), HD2024 county codes (degree-granting institutions; Connecticut coded to planning regions); QCEW 2025 NAICS 6112 and 6113 for private, state and local ownership, suppressed county cells filled from the state remainder in proportion to on-campus enrollment. Other components rescaled from 20% to 18%. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup into Talent follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take jobs and wages from QCEW 2025 allocated as for Base, adults 25+ with a bachelor's or higher from ACS tract sums, skilled occupations by jobs earning more than $3,333 a month and dynamism by private jobs at firms aged 0–5 at the workplace (LODES 8 WAC 2024, CE03 and CFA01–03), and higher education from each degree-granting institution at its IPEDS coordinates (on-campus 12-month headcount, degrees scaled by the on-campus share, college jobs by headcount).",
    "sheet": "https://claude.ai/artifact/6KejWWaEcsLWY1GSPCXvKb"
+  },
+  {
+   "id": "research",
+   "name": "Universities & Research",
+   "status": "live",
+   "phase": 9,
+   "version": "1.0",
+   "question": "Where research is done and higher education is a large employer: university R&D, nonprofit research institutes and colleges.",
+   "components": [
+    {
+     "label": "University R&D",
+     "measure": "Higher-education R&D expenditure by institution (all sources of funds), √ per institution, rescaled to the national total",
+     "source": "NSF NCSES Higher Education Research and Development Survey (HERD)",
+     "vintage": "FY2024",
+     "weight": 0.45,
+     "compress": "sqrt per facility"
+    },
+    {
+     "label": "Nonprofit research",
+     "measure": "Federal research grants and cooperative agreements to non-university nonprofits (research hospitals and institutes): NIH grants to nonprofits, plus the research programs of NSF, NASA, DOE, DoD, NOAA, NIST, USDA NIFA and AHRQ to recipients whose registration is nonprofit and neither higher education nor government",
+     "source": "USAspending.gov (awards and recipient profiles)",
+     "vintage": "FY2025",
+     "weight": 0.2
+    },
+    {
+     "label": "Higher education",
+     "measure": "College and university jobs (NAICS 6112 + 6113; private, state and local; suppressed county cells filled in proportion to on-campus enrollment)",
+     "source": "BLS QCEW, county",
+     "vintage": "2025",
+     "weight": 0.35
+    }
+   ],
+   "structure": "Effective number of research institutions (HERD R&D by institution, inverse Herfindahl): 1 where one university does all the research",
+   "flows": "Not yet: student origins (IPEDS residence of first-time students) and co-authorship are candidates",
+   "intensity_base": "Population",
+   "caveats": "New pillar, shown before the adopted regroup: HERD is also in Technology & Innovation (research), NIH grants in Health (medical research) and college jobs in Labor (higher education). The regroup removes them there; until then the Composite's default weight for this pillar is 0. HERD has no field detail here (the NSF data portal is not reachable from the build), so the structure measure counts institutions, not fields.",
+   "files": {
+    "counties": "data/pillars/research/counties.json",
+    "detail": "data/pillars/research/detail.json",
+    "units": "data/pillars/research/units.json"
+   },
+   "notes": "University R&D: the 906 HERD FY2024 institutions of Innovation's county file (placed by campus ZIP), square root per institution, rescaled to the national total, as in Innovation's research component. Nonprofit research: NIH FY2025 project grants and cooperative agreements to nonprofits (USAspending, place of performance; Innovation's county values), plus FY2025 grants of NSF (all), NASA (43.001, 43.002, 43.003, 43.007, 43.012), DOE (81.049, 81.086, 81.087, 81.089, 81.113, 81.121, 81.122, 81.135), DoD (12.300, 12.351, 12.420, 12.431, 12.630, 12.800, 12.910), NOAA and NIST (11.417, 11.431, 11.432, 11.478, 11.609), USDA NIFA (10.310) and AHRQ (93.226). Agencies label recipient types inconsistently (NSF and DoD mark none as nonprofit; NASA marks universities as nonprofits), so each recipient of $100k+ is classified by its own registration (USAspending recipient profile): kept if nonprofit and neither higher education nor government; universities and their research arms (Georgia Tech Research Corp, Texas A&M Research Foundation) are left out by name, since HERD counts them. Recipients of $5M+ are placed by place of performance (what it leaves out, such as AURA's telescopes in Chile, is not placed); smaller ones at their address. Higher education: Labor's college and university jobs (QCEW 2025 NAICS 6112 + 6113, all ownerships, suppressed cells filled by on-campus enrollment). Atlas units: HERD institutions at their IPEDS campus coordinates, NIH nonprofits as Innovation's atlas-unit file places them (by congressional district), other nonprofits at their address ZIP, college jobs and students as Labor's atlas-unit file places them. Weights 45/20/35.",
+   "validation": {
+    "level": "CBSA",
+    "n_cbsa": 925,
+    "spearman_pop": 0.727,
+    "spearman_cpi": 0.543,
+    "r2_logpop": 0.614,
+    "elasticity_pop": 1.324,
+    "sens_max_shift": 6,
+    "sens_median_shift": 1,
+    "sens_top10_note": "Halving nonprofit research brings Dallas, TX into the top 10; no other single change of ±50% changes the top 10.",
+    "gate": "Points track population less closely than most pillars (log R² 0.61; elasticity 1.32, so research concentrates in large metros more than population does). Boston leads on its hospital research institutes (Mass General, Brigham, Children's, Dana-Farber), which hold 16% of nonprofit research.",
+    "totals": "HERD R&D $117.5B at 906 institutions (FY2024); nonprofit research $7.55B (NIH $5.09B to nonprofits; $2.46B from other agencies' research programs to 382 nonprofits); college and university jobs 3.69M",
+    "top25": [
+     [
+      "Boston, MA",
+      67.51
+     ],
+     [
+      "New York, NY",
+      64.11
+     ],
+     [
+      "Los Angeles, CA",
+      39.4
+     ],
+     [
+      "Washington, DC",
+      32.69
+     ],
+     [
+      "Chicago, IL",
+      32.36
+     ],
+     [
+      "Philadelphia, PA",
+      28.13
+     ],
+     [
+      "San Francisco, CA",
+      21.81
+     ],
+     [
+      "Houston, TX",
+      20.08
+     ],
+     [
+      "San Diego, CA",
+      19.78
+     ],
+     [
+      "Seattle, WA",
+      18.3
+     ],
+     [
+      "Nashville, TN",
+      15.35
+     ],
+     [
+      "Dallas, TX",
+      15.29
+     ],
+     [
+      "Atlanta, GA",
+      14.34
+     ],
+     [
+      "Baltimore, MD",
+      13.99
+     ],
+     [
+      "Boulder, CO",
+      11.3
+     ],
+     [
+      "Durham, NC",
+      10.28
+     ],
+     [
+      "Pittsburgh, PA",
+      10.03
+     ],
+     [
+      "Cincinnati, OH",
+      9.07
+     ],
+     [
+      "Miami, FL",
+      9.01
+     ],
+     [
+      "San Jose, CA",
+      8.95
+     ],
+     [
+      "Phoenix, AZ",
+      8.75
+     ],
+     [
+      "Minneapolis, MN",
+      7.76
+     ],
+     [
+      "Denver, CO",
+      7.39
+     ],
+     [
+      "Providence, RI",
+      7.34
+     ],
+     [
+      "San Antonio, TX",
+      7.07
+     ]
+    ]
+   }
   },
   {
    "id": "innovation",
@@ -2485,7 +2643,7 @@
    "components": [
     {
      "label": "Weights",
-     "measure": "Weighted sum of the nine pillar points, rescaled to 1,000. Default weights: Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Public sector and Health 1 (shares 16%, 12%, 8%)",
+     "measure": "Weighted sum of the ten pillar points, rescaled to 1,000. Default weights: Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Public sector and Health 1 (shares 16%, 12%, 8%); Universities & Research 0 until the regroup removes its overlaps with Innovation, Health and Labor",
      "source": "All live pillars",
      "vintage": "as pillars"
     },
@@ -2576,6 +2734,9 @@
   "data/geo/units-topo.json": 1231548,
   "data/geo/subareas.json": 706487,
   "data/pillars/base/units.json": 821639,
-  "data/pillars/housing/units.json": 793204
+  "data/pillars/housing/units.json": 793204,
+  "data/pillars/research/counties.json": 254409,
+  "data/pillars/research/detail.json": 99558,
+  "data/pillars/research/units.json": 418340
  }
 }
