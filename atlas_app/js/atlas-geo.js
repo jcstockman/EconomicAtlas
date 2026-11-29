@@ -25,8 +25,12 @@
     });
     return loading;
   }
+  // pillars rebuilt on atlas units publish their own unit file (registry files.units); those rows replace the keyed ones
+  const native = {};
+  function setNative(pid, nf) { if (nf && nf.rows) native[pid] = nf; }
   // a pillar's county rows -> unit rows (whole counties unchanged, pieces keyed); same object shape as the county file
   function unitRows(pid, cf) {
+    if (native[pid]) { const nf = native[pid]; return Object.assign({}, cf, { rows: nf.rows, fields: nf.fields, unit: nf.unit, version: nf.version }); }
     if (!G || !cf || !cf.rows) return cf;
     if (cacheRows.has(cf)) return cacheRows.get(cf);
     const F = cf.fields || [], spec = (G.fields && G.fields[pid]) || {}, rows = {};
@@ -110,6 +114,6 @@
     if (o.modes) Object.values(o.modes).forEach(padFlows);
     return o;
   }
-  window.AtlasGeo = { LEVELS, PLURAL, isAtlas, load, isKeyed, unitRows, unitMap, unitCols, unitXw, keyOf, nameOf, kindOf, members, padFlows,
+  window.AtlasGeo = { LEVELS, PLURAL, isAtlas, load, isKeyed, setNative, native, unitRows, unitMap, unitCols, unitXw, keyOf, nameOf, kindOf, members, padFlows,
     unit: id => U.get(id), units: () => U, get data() { return G; } };
 })();

@@ -2042,6 +2042,11 @@ window.PillarView = (() => {
     const what = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units (the 3,080 smaller counties whole; the 64 largest split into 157 pieces).'
       : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`
       : 'Made of whole counties: its figures are the counties\u2019 own.';
+    const nat = G.native && G.native[S.pid];
+    if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
+      const w2 = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
+      return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').split(' ')[0])}): pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
+    }
     return `<p class="note atlnote">${what} Keyed piece values are interim, until this pillar is rebuilt on atlas units. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
   }
   function panel() {
@@ -2841,8 +2846,10 @@ window.PillarView = (() => {
       D.ct = G.topo; D.feat = topojson.feature(G.topo, G.topo.objects.counties).features;
       const byId = new Map(D.feat.map(f => [f.id, f]));
       D.xw = GE.unitXw(D0.xw, u => { const f = byId.get(u); return f ? d3.geoCentroid(f) : null; });
+      // pillars rebuilt on atlas units: their own unit files (registry files.units) replace the keyed rows
+      for (const p of window.Atlas.reg.pillars) if (p.files && p.files.units && !GE.native[p.id]) { try { GE.setNative(p.id, await getJSON(p.files.units)); } catch (e) { } }
       SWAP.forEach(([n, pid]) => { if (D0[n]) D[n] = GE.unitRows(pid, D0[n]); });
-      if (D0.sec) D.sec = Object.assign({}, D0.sec, { rows: GE.unitCols(D0.sec.rows, G.sector_keys) });
+      if (D0.sec) D.sec = Object.assign({}, D0.sec, { rows: GE.native.base && GE.native.base.sectors ? GE.native.base.sectors.rows : GE.unitCols(D0.sec.rows, G.sector_keys) });
       DSWAP.forEach(([n, pid]) => { if (D0[n] && D0[n].classes) D[n] = Object.assign({}, D0[n], { classes: GE.unitMap(D0[n].classes, G.class_keys[pid]) }); });
     } else {
       Object.keys(D0).forEach(n => { D[n] = D0[n]; });

@@ -22,7 +22,9 @@ Writes next to this script:
   bea_units.csv          unit_id, unit_type, county_fips, table, line, description, year, value, method
                          (totals, components and 11 industry groups for every unit)
   bea_pieces_detail.csv  internal: piece values for every allocated line, including industry detail
-usage: python3 apply_bea.py --cache DIR
+usage: python3 apply_bea.py --cache DIR [--year YYYY]
+--year pins every table to that year (as BEA_YEAR does) and writes bea_<year>_units.csv and bea_<year>_pieces_detail.csv
+instead (Economic Base uses 2019 and 2023 for its growth measures).
 """
 import argparse, collections, csv, io, os, sys, zipfile
 
@@ -87,8 +89,10 @@ def load(table, areas):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--year")
     a = ap.parse_args(); bx.CACHE = a.cache; bx.fix_hash_seed()
+    if a.year:
+        os.environ["BEA_YEAR"] = a.year
     units = list(csv.DictReader(open(os.path.join(HERE, "..", "units", "atlas_units.csv"))))
     no_bea = sorted({u["county_fips"] for u in units if u["state_fips"] in NO_BEA})
     units = [u for u in units if u["state_fips"] not in NO_BEA]
@@ -393,13 +397,13 @@ def main():
                 for (tt, l), d in res.items():
                     if tt == t and m in d:
                         detail.append({"unit_id": m, "county_fips": c, "bea_area": area, "table": t, "line": l,
-                                       "description": desc[t].get(l, (l, ""))[0], "year": year[t], "value": round(d[m], 1),
+                                       "description": desc[t].get(l, (l, ""))[0], "year": year[t], "value": "" if d[m] is None else round(d[m], 1),
                                        "county_line": "withheld (residual share)" if l in withheld[t] else "published"})
 
     cols = ["unit_id", "unit_type", "county_fips", "table", "line", "description", "unit", "year", "value", "method"]
-    with open(os.path.join(HERE, "bea_units.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, f"bea_{a.year}_units.csv" if a.year else "bea_units.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(rows)
-    with open(os.path.join(HERE, "bea_pieces_detail.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, f"bea_{a.year}_pieces_detail.csv" if a.year else "bea_pieces_detail.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(detail[0])); w.writeheader(); w.writerows(detail)
 
     # checks: pieces sum to the published county (area) figure for every published total line

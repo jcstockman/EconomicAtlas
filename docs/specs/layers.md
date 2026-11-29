@@ -134,6 +134,30 @@ The Economic Atlas Map opens with a link to the matching place in the atlas, and
 
 Next: the pillars are rebuilt one at a time on atlas units (adopted pillar map). Each rebuilt pillar's own unit values replace its keyed ones.
 
+## Pillars on atlas units
+
+The pillars are rebuilt one at a time on atlas units, in the order of the adopted pillar map. A rebuilt pillar publishes its own unit file (registry `files.units`). The atlas then uses it in place of the keyed interim rows at every atlas level, and the panel says the pillar is built on atlas units.
+
+**1. Economic Base (v2.0, 2026-11-29).** `regions/pillars/build_base_units.py` (`make base`) writes `base_units.json`, published as `data/pillars/base/units.json`. Whole-county units keep their published county rows. The pieces of the 55 split counties take each field by the adopted allocation method for the field's own year:
+
+| Fields | Piece share of the county from |
+|---|---|
+| jobs, jobs25 · jobs24 · jobs19 | QCEW total jobs allocated sector by sector, 2025 · 2024 · 2019 (`apply_qcew.py --year`) |
+| wages25 · wages24 | QCEW total wages allocated sector by sector, 2025 · 2024 |
+| gdp | BEA CAGDP2 GDP 2024, allocated by industry |
+| rgdp2024 · rgdp2023 · rgdp2019 | BEA CAGDP9 real GDP allocated by industry, 2024 · 2023 · 2019 (`apply_bea.py --year`) |
+| pi, pi2024, rpi2024 · pi2019 | BEA CAINC4 personal income allocated by component, 2024 · 2019 |
+| pop, pop2024 | 2025 sub-county population estimates |
+| pop1664 · ad25 | ACS 16+ less 65+ · ACS 25+, summed from tracts |
+
+Pieces add up to their county in every field (largest gap 8×10⁻¹⁰). Connecticut's Capitol region (09110) has no 2019 QCEW row and no 2019 or 2023 BEA row, so it uses 2024 shares for those years.
+
+**Sector structure** moves from Labor into Base, as the adopted map says. QCEW 2025 jobs by sector are on atlas units, in the columns of Labor's `sectors.json`, and the pillar views use them at atlas levels in place of keyed sector rows.
+
+**What changes:** under the interim keys every piece showed its county's growth rate. For example, both Manhattan pieces showed −1.6% jobs and +9.4% real GDP since 2019. Now Midtown & Lower Manhattan shows −1.7% and +9.9%, and Uptown −0.9% and +5.6%. The 16–64 population now follows each piece's age structure (Far West Valley 396k, not the 468k a population key gave).
+
+**Not yet on atlas units:** Base's commuting flows (the flow files are county to county), and Puerto Rico, which the county file leaves out.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
