@@ -12,7 +12,8 @@
    "Reference year 2025; 2024 fallback labelled",
    "Industrial & Energy and Public Sector after the four core pillars; Capital & Finance deferred",
    "Public sources only, with labelled proxies",
-   "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data"
+   "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
+   "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level"
   ],
   "levels": [
    "CBSA",
@@ -32,12 +33,12 @@
  },
  "pillars": [
   {
-   "id": "places",
-   "name": "Places",
+   "id": "metro",
+   "name": "Metro Viewer",
    "status": "live",
    "phase": 1,
-   "role": "context",
-   "question": "The atlas's geography: the 3,315 atlas units (3,158 whole counties and county-equivalents, Puerto Rico's municipios included, and 157 pieces of the 64 counties of 0.92M+), grouped into 255 districts, 81 subregions and 58 metro areas, each with 46 Context and Outcomes indicators. Shown, not ranked.",
+   "role": "view",
+   "question": "One metro area at a time: the 58 metro areas of 1M+ drilled down to their subregions, districts and atlas units (and, next, the subareas inside each county piece), with 46 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
    "components": [
     {
      "label": "Atlas units",
@@ -68,6 +69,12 @@
      "measure": "9 rates and medians: median household income, poverty, per capita income, transfers, bachelor's degree, participation, unemployment, uninsured, rent burden",
      "source": "ACS 2020-2024; BEA 2024",
      "vintage": "2020-2024"
+    },
+    {
+     "label": "Pillar points",
+     "measure": "Each pillar's county values summed to atlas units (pieces of split counties by allocation key: estimated) and up to districts, subregions and metro areas",
+     "source": "The atlas pillars; data/geo/units.json",
+     "vintage": "as each pillar"
     }
    ],
    "structure": "Every level adds up from additive atlas-unit components: rates are summed numerators over summed denominators, medians come from summed brackets (measures.yaml gives each measure's rollup rule and tier)",
@@ -78,13 +85,12 @@
     "districts.geojson": "data/places/districts.geojson",
     "indicators.json": "data/places/indicators.json",
     "metro_units.geojson": "data/places/metro_units.geojson",
-    "pieces.geojson": "data/places/pieces.geojson",
     "subareas.geojson": "data/places/subareas.geojson",
     "subregions.geojson": "data/places/subregions.geojson",
-    "us_states.geojson": "data/places/us_states.geojson",
-    "us_units.geojson": "data/places/us_units.geojson"
+    "units": "data/geo/units.json",
+    "unit_shapes": "data/geo/units-topo.json"
    },
-   "notes": "Colours are national classes: seven classes, each holding a seventh of all 3,315 atlas units (rates, ratios, medians, changes) or of every area of the kind drawn (counts), so a value gets one colour in every view. Each value carries a tier: official, derived (exact sums of official figures) or estimated (a model or allocation, such as QCEW and BEA keys for pieces and sub-county 2025 estimates). Built by regions/atlas/build_atlas_places.py from the atlas build chain (Makefile)."
+   "notes": "Colours are national classes: seven classes, each holding a seventh of all 3,315 atlas units (rates, ratios, medians, changes) or of every area of the kind drawn (counts), so a value gets one colour in every view. Each value carries a tier: official, derived (exact sums of official figures) or estimated (a model or allocation, such as QCEW and BEA keys for pieces and sub-county 2025 estimates). Pillar points in county pieces are keyed (estimated) until each pillar is rebuilt on atlas units. Built by regions/atlas/build_atlas_places.py and build_atlas_geo.py from the atlas build chain (Makefile)."
   },
   {
    "id": "base",
@@ -2542,10 +2548,9 @@
   "data/places/districts.geojson": 780047,
   "data/places/indicators.json": 1026203,
   "data/places/metro_units.geojson": 1018400,
-  "data/places/pieces.geojson": 859206,
   "data/places/subareas.geojson": 1993354,
   "data/places/subregions.geojson": 350284,
-  "data/places/us_states.geojson": 56725,
-  "data/places/us_units.geojson": 1855867
+  "data/geo/units.json": 362247,
+  "data/geo/units-topo.json": 1231548
  }
 }

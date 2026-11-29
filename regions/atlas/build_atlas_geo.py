@@ -1,0 +1,231 @@
+"""The atlas geography as one unit across pillars (docs/specs/layers.md, Shared geography).
+
+Every pillar of the Metro Economic Atlas publishes one row per 2023 county (data/pillars/<id>/counties.json). This script
+writes data/geo/units.json, which lets any pillar be shown on the atlas geography (atlas units, districts, subregions
+and the 58 metro areas) without rebuilding it:
+  units        every atlas unit: [unit_id, name, county_fips, state postal, metro (CBSA of the 58, or ""), subregion_id,
+               district_id, pop2025]
+  districts, subregions, metros   {id: [name, metro, subregion]} for the levels above the units
+  split        {county_fips: [piece_id, ...]} for the 55 counties split into several pieces
+  keys         {key_id: {county_fips: [share per piece]}}: how a county figure is shared among its pieces
+  key_info     {key_id: [label, basis]}
+  sector_keys, class_keys   the keys for Labor's jobs by sector and for each pillar's detail classes
+  fields       {pillar: {field: [rule, key_id]}}: rule "key" (share by the key; tier "derived" when the key measures the
+               same thing, flagged by "exact"), "sum" (the sum of the pillar's point fields, so pieces add up), or
+               "none" (not additive: left blank for pieces)
+A whole-county unit takes its county's row unchanged. A piece takes county value x key share, so a county's pieces add
+up exactly to the county and every level above adds up from units. These keyed values are interim: each pillar is
+rebuilt on atlas units in turn (adopted pillar map), and its own unit values then replace them.
+
+Keys: the adopted allocation keys (regions/keys/keys.csv: LODES workplace jobs and wage-weighted jobs by sector,
+government jobs, ZIP Code Business Patterns establishments, ACS residence aggregates) and the atlas's own unit
+components (regions/atlas/components_units.csv: 2025 population from the sub-county estimates, land area, ACS counts
+summed from tracts, QCEW and BEA as allocated by sector). A key whose county total is zero falls back to population.
+With --mapshaper, also writes units-topo.json next to FILE: the unit shapes outside Puerto Rico (which the pillars do not
+cover) as TopoJSON in the form of the atlas's counties-2023.json (object "counties", id = unit id), simplified
+topology-aware (6% of vertices kept), so the pillar map draws atlas units with its county code.
+usage: python3 build_atlas_geo.py --pillars DIR --out FILE [--mapshaper PATH]   (DIR: the atlas's data/pillars)
+"""
+import argparse, csv, json, os, subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(HERE, "..")
+
+# unit components used as keys (components_units.csv column, label, basis)
+COMP = {
+    "u_pop": ("pop2025", "Population 2025 (sub-county estimates)", "residence"),
+    "u_land": ("land_sqmi", "Land area", "area"),
+    "u_ba": ("acs_bachelors_plus", "Adults 25+ with a bachelor's or higher (ACS)", "residence"),
+    "u_pop25": ("acs_pop25", "Adults 25+ (ACS)", "residence"),
+    "u_acs_pop": ("acs_pop", "Population (ACS)", "residence"),
+    "u_u18": ("acs_under18", "Under 18 (ACS)", "residence"),
+    "u_65p": ("acs_65plus", "65 and over (ACS)", "residence"),
+    "u_hisp": ("acs_hispanic", "Hispanic (ACS)", "residence"),
+    "u_wnh": ("acs_nh_white", "Non-Hispanic White (ACS)", "residence"),
+    "u_bnh": ("acs_nh_black", "Non-Hispanic Black (ACS)", "residence"),
+    "u_anh": ("acs_nh_asian", "Non-Hispanic Asian (ACS)", "residence"),
+    "u_onh": (None, "Non-Hispanic other or multiple (ACS)", "residence"),
+    "u_fb": ("acs_foreign_born", "Foreign-born (ACS)", "residence"),
+    "u_fb_u": ("acs_nativity_base", "Population, nativity universe (ACS)", "residence"),
+    "u_pov": ("acs_poverty", "Below poverty (ACS)", "residence"),
+    "u_pov_u": ("acs_pov_base", "Poverty universe (ACS)", "residence"),
+    "u_hh": ("acs_households", "Households (ACS)", "residence"),
+    "u_own": ("acs_owner_occ", "Owner-occupied units (ACS)", "residence"),
+    "u_rent": ("acs_renters_computed", "Renter households with rent burden computed (ACS)", "residence"),
+    "u_burd": ("acs_rent_burdened", "Renters paying 30%+ of income (ACS)", "residence"),
+    "u_occ": ("acs_occ_units", "Occupied housing units (ACS)", "residence"),
+    "u_jobs": ("qcew_jobs", "QCEW jobs 2024, allocated by sector", "work"),
+    "u_wages": ("qcew_wages", "QCEW wages 2024, allocated by sector", "work"),
+    "u_estabs": ("qcew_estabs", "QCEW establishments 2024, allocated by sector", "work"),
+    "u_gdp": ("bea_gdp", "BEA GDP 2024, allocated by industry", "work"),
+    "u_rgdp": ("bea_gdp_real", "BEA real GDP 2024, allocated by industry", "work"),
+    "u_pi": ("bea_personal_income", "BEA personal income 2024, allocated by component", "residence"),
+}
+X = "exact"  # the key measures the same thing as the field: pieces are exact sums of tracts (tier derived)
+POP, JOBS, WAGES, LAND = "u_pop", "u_jobs", "u_wages", "u_land"
+FIELDS = {
+    "base": {"gdp": "u_gdp", "pi": "u_pi", "pop": POP, "pop1664": POP, "jobs": JOBS, "ad25": ("u_pop25", X), "jobs19": JOBS,
+             "jobs24": JOBS, "jobs25": JOBS, "wages24": WAGES, "wages25": WAGES, "rgdp2019": "u_rgdp", "rgdp2023": "u_rgdp",
+             "rgdp2024": "u_rgdp", "pi2019": "u_pi", "pi2024": "u_pi", "pop2024": POP, "rpi2024": "u_pi"},
+    "labor": {"p_emp": JOBS, "emp": JOBS, "p_wages": WAGES, "wages": WAGES, "p_ba25": ("u_ba", X), "ba25": ("u_ba", X),
+              "p_skilled": "wages_total", "skilled": "wages_total", "p_dyn": "jobs_private_total", "dyn_h": "jobs_private_total",
+              "dyn_g": "jobs_private_total", "p_hied": "jobs_61", "enr": "jobs_61", "deg": "jobs_61", "hejobs": "jobs_61",
+              "online": "jobs_61", "pop1664": POP, "alloc": JOBS, "fill": JOBS},
+    "innovation": {"p_inv": "u_ba", "patents": "u_ba", "p_res": "jobs_61", "rd": "jobs_61", "rd_raw": "jobs_61", "nih_np": "jobs_62",
+                   "p_tech": "jobs_54", "tech": "jobs_54", "p_form": "est_total", "apps": "est_total", "p_cap": "jobs_54",
+                   "formd": "jobs_54", "formd_raw": "jobs_54", "sbir": "jobs_54", "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "infrastructure": {"p_air": "jobs_48-49", "enpl": "jobs_48-49", "p_cargo": "jobs_48-49", "cargo_lbs": "jobs_48-49",
+                       "p_frt": "jobs_48-49", "frt_ktons": "jobs_48-49", "frt_val": "jobs_48-49", "p_port": "jobs_48-49",
+                       "port_tons": "jobs_48-49", "port_teu": "jobs_48-49", "p_log": "jobs_48-49", "logjobs": "jobs_48-49",
+                       "p_transit": POP, "upt": POP, "pmt": POP, "p_dig": "u_occ", "mw": "jobs_22", "bbhh": "u_occ", "hh": "u_occ",
+                       "m5g": LAND, "area": LAND, "pop": POP, "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "tourism": {"p_lodge": "jobs_72", "lodge": "jobs_72", "food": "jobs_72", "arts": "jobs_71", "p_exc": "jobs_72", "exc": "jobs_72",
+                "p_home": "u_occ", "home": "u_occ", "p_dest": "jobs_71", "visits": "jobs_71", "parkatt": "jobs_71", "p_out": LAND,
+                "outva": LAND, "p_cult": "jobs_71", "musrev": "jobs_71", "seats": "jobs_71", "j711": "jobs_71", "j712": "jobs_71",
+                "j713": "jobs_71", "p_crea": "jobs_51", "crea": "jobs_51", "film": "jobs_51", "bcast": "jobs_51", "pub": "jobs_51",
+                "artists": "jobs_51", "pop": POP, "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "industrial": {"p_mjobs": "jobs_private_31-33", "mjobs": "jobs_private_31-33", "p_mgdp": "wages_private_31-33",
+                   "mgdp": "wages_private_31-33", "p_ag": LAND, "ag_rec": LAND, "p_ext": "jobs_21", "minjobs": "jobs_21",
+                   "xgdp": "jobs_21", "p_gen": "jobs_22", "gen_mwh": "jobs_22", "p_ref": "jobs_31-33", "ref_bcd": "jobs_31-33",
+                   "p_clean": LAND, "clean_mw": LAND, "wind_mw": LAND, "solar_mw": LAND, "batt_mw": LAND, "build_mw": LAND,
+                   "pop": POP, "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "public": {"p_fed": "jobs_federal", "fedjobs": "jobs_federal", "postal": "jobs_federal", "p_mil": "res_armed_forces",
+               "mil": "res_armed_forces", "p_state": "jobs_state", "statejobs": "jobs_state", "localjobs": "jobs_state_local",
+               "p_con": "jobs_54", "contracts": "jobs_54", "p_gra": "jobs_61", "grants": "jobs_61", "p_lab": "jobs_54",
+               "labrd": "jobs_54", "pop": POP, "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "finance": {"p_jobs": "jobs_private_52", "finjobs": "jobs_private_52", "p_dep": "est_52", "dep_capped": "est_52",
+                "dep_booked": "est_52", "cu_dep": "est_52", "p_aum": "wages_private_52", "aum": "wages_private_52",
+                "p_hq": "wages_private_52", "hq_assets": "wages_private_52", "pop": POP, "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "health": {"p_care": "jobs_62", "carejobs": "jobs_62", "p_hosp": "jobs_62", "hospjobs": "jobs_62", "beds": "jobs_62",
+               "tbeds": "jobs_62", "majteach": "jobs_62", "p_nih": "jobs_62", "nih": "jobs_62", "p_ls": "jobs_54", "lsjobs": "jobs_54",
+               "pharma": "jobs_31-33", "devices": "jobs_31-33", "biotech": "jobs_54", "p_phys": "jobs_62", "phys": "jobs_62",
+               "pop": POP, "jobs": JOBS, "alloc": JOBS, "fill": JOBS},
+    "housing": {"pop20": POP, "pop24": POP, "pop25": POP, "births": POP, "deaths": POP, "intmig": POP, "dommig": POP,
+                "acs_pop": ("u_acs_pop", X), "u18": ("u_u18", X), "a2544": "u_acs_pop", "a65p": ("u_65p", X), "fb": ("u_fb", X),
+                "fb_u": ("u_fb_u", X), "hisp": ("u_hisp", X), "wnh": ("u_wnh", X), "bnh": ("u_bnh", X), "anh": ("u_anh", X),
+                "onh": ("u_onh", X), "pov_u": ("u_pov_u", X), "pov": ("u_pov", X), "hh": ("u_hh", X), "own": ("u_own", X),
+                "rent": "u_occ", "hu": "u_occ", "vac": "u_occ", "burd": ("u_burd", X), "burd_u": ("u_rent", X), "permits": "u_occ",
+                "permits1": "u_occ", "permits5": "u_occ", "hpi_w5": "housing_services", "hpi_w1": "housing_services",
+                "hpi_n": "housing_services", "med_age": None, "med_inc": None, "med_val": None, "med_rent": None},
+    "climate": {"eal": "housing_services", "bval": "housing_services", "risk_w": POP, "sovi_w": POP, "resl_w": POP, "nri_p": POP,
+                "nfip": "u_occ", "res_str": "u_occ", "sfha_str": "u_occ", "nfip_sfha": "u_occ", "cl_p": POP, "jul_w": POP,
+                "jan_w": POP, "pcp_w": POP, "cdd_w": POP, "hdd_w": POP, "dd_p": POP, "warm_w": POP, "warm_p": POP, "aq_p": POP,
+                "aqi_w": POP, "usg_w": POP, "aq_n": LAND, "ghg": "jobs_22", "ghg_pwr": "jobs_22", "ghg_n": LAND, "gen": "jobs_22",
+                "gen_ren": "jobs_22", "gen_cf": "jobs_22"},
+    "cpi": {"cp": "jobs_55", "hp": "jobs_55", "dp": "jobs_55", "ss": "jobs_total", "co": "jobs_total"},
+}
+# labor's sector file (sectors.json columns) and the pillars' detail classes, each shared by one key
+SECTOR_KEYS = {"99": "jobs_private_total", "GOV": "jobs_state_local"}
+CLASS_KEYS = {"innovation": "u_ba", "infrastructure": "jobs_48-49", "tourism": "jobs_71", "industrial": "jobs_private_31-33",
+              "public": "jobs_state_local", "finance": "jobs_private_52", "health": "jobs_62"}
+EAL_KEY = "housing_services"  # every climate hazard loss (eal_*) is keyed by property value
+POSTAL = {"01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO", "09": "CT", "10": "DE", "11": "DC", "12": "FL",
+          "13": "GA", "15": "HI", "16": "ID", "17": "IL", "18": "IN", "19": "IA", "20": "KS", "21": "KY", "22": "LA", "23": "ME",
+          "24": "MD", "25": "MA", "26": "MI", "27": "MN", "28": "MS", "29": "MO", "30": "MT", "31": "NE", "32": "NV", "33": "NH",
+          "34": "NJ", "35": "NM", "36": "NY", "37": "NC", "38": "ND", "39": "OH", "40": "OK", "41": "OR", "42": "PA", "44": "RI",
+          "45": "SC", "46": "SD", "47": "TN", "48": "TX", "49": "UT", "50": "VT", "51": "VA", "53": "WA", "54": "WV", "55": "WI",
+          "56": "WY", "72": "PR"}
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--pillars", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--mapshaper")
+    a = ap.parse_args()
+    units = list(csv.DictReader(open(os.path.join(R, "units", "atlas_units.csv"))))
+    xw = {r["unit_id"]: r for r in csv.DictReader(open(os.path.join(R, "metros", "crosswalk_unit_metro.csv")))}
+    comp = {r["unit_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "components_units.csv")))}
+    split = {}
+    for u in units:
+        if u["unit_type"] == "piece":
+            split.setdefault(u["county_fips"], []).append(u["unit_id"])
+    split = {c: sorted(ps) for c, ps in sorted(split.items()) if len(ps) > 1}
+
+    # keys: unit components, then the adopted allocation keys
+    def cval(uid, k):
+        r = comp[uid]
+        if k == "u_onh":
+            return max(0.0, float(r["acs_hisp_base"]) - sum(float(r[c]) for c in ("acs_hispanic", "acs_nh_white", "acs_nh_black", "acs_nh_asian")))
+        v = r[COMP[k][0]]
+        return float(v) if v not in ("", None) else 0.0
+    raw = {k: {c: [cval(p, k) for p in ps] for c, ps in split.items()} for k in COMP}
+    kc = {}
+    for r in csv.DictReader(open(os.path.join(R, "keys", "keys.csv"))):
+        kc.setdefault(r["key_id"], {}).setdefault(r["county_fips"], {})[r["piece_id"]] = float(r["value"])
+    for k, byc in kc.items():
+        raw[k] = {c: [byc.get(c, {}).get(p, 0.0) for p in ps] for c, ps in split.items()}
+    info = {k: [v[1], v[2]] for k, v in COMP.items()}
+    for r in csv.DictReader(open(os.path.join(R, "keys", "keys_catalog.csv"))):
+        info[r["key_id"]] = [r["description"], r["basis"]]
+
+    fields, used, fallbacks = {}, set(), {}
+    for pid, fmap in FIELDS.items():
+        cf = json.load(open(os.path.join(a.pillars, pid, "counties.json")))
+        out = {}
+        for f in cf["fields"]:
+            if f == "pts":
+                out[f] = ["sum"]; continue
+            if pid == "climate" and f.startswith("eal_"):
+                spec = EAL_KEY
+            elif f not in fmap:
+                raise SystemExit(f"{pid}.{f}: no key")
+            else:
+                spec = fmap[f]
+            if spec is None:
+                out[f] = ["none"]; continue
+            k, exact = (spec if isinstance(spec, tuple) else (spec, None))
+            if k not in raw:
+                raise SystemExit(f"{pid}.{f}: unknown key {k}")
+            out[f] = ["key", k] + (["exact"] if exact else []); used.add(k)
+        fields[pid] = out
+    sec = json.load(open(os.path.join(a.pillars, "labor", "sectors.json")))["sectors"]
+    sector_keys = [SECTOR_KEYS.get(x, f"jobs_private_{x}") for x in sec]
+    used.update(sector_keys); used.update(CLASS_KEYS.values())
+    used.add(POP)
+    keys = {}
+    for k in sorted(used):
+        keys[k] = {}
+        for c, vs in raw[k].items():
+            t = sum(vs)
+            if t <= 0:
+                vs, t = raw[POP][c], sum(raw[POP][c]); fallbacks[k] = fallbacks.get(k, 0) + 1
+            keys[k][c] = [round(v / t, 6) for v in vs]
+
+    def name(u):
+        return u["unit_name"]
+    rows = []
+    for u in units:
+        x = xw.get(u["unit_id"], {})
+        rows.append([u["unit_id"], name(u), u["county_fips"], POSTAL[u["state_fips"]], x.get("cbsa", ""), x.get("subregion_id", ""),
+                     x.get("district_id", ""), int(u["pop2025_est"])])
+    dj = json.load(open(os.path.join(R, "metros", "districts.geojson")))["features"]
+    sj = json.load(open(os.path.join(R, "metros", "subregions.geojson")))["features"]
+    districts = {f["properties"]["district_id"]: [f["properties"]["name"], f["properties"]["cbsa"], f["properties"]["subregion_id"] or ""] for f in dj}
+    subregions = {f["properties"]["subregion_id"]: [f["properties"]["name"], f["properties"]["cbsa"], ""] for f in sj}
+    metros = {}
+    for f in dj:
+        metros[f["properties"]["cbsa"]] = [f["properties"]["cbsa_title"], f["properties"]["cbsa"], ""]
+    out = {"note": "Atlas geography for every pillar: county rows -> atlas units (whole counties unchanged; pieces by key share) "
+                   "-> districts, subregions, metro areas. Keyed piece values are interim until each pillar is rebuilt on atlas units.",
+           "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split,
+           "keys": keys, "key_info": {k: info[k] for k in sorted(used)}, "fields": fields, "sector_keys": sector_keys,
+           "class_keys": CLASS_KEYS}
+    json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
+    n = sum(len(v) for v in fields.values())
+    print(f"{os.path.basename(a.out)}: {len(rows):,} units, {len(split)} split counties, {len(keys)} keys, {n} pillar fields "
+          f"({sum(1 for v in fields.values() for s in v.values() if 'exact' in s)} exact); {os.path.getsize(a.out) / 1e3:.0f} KB")
+    if a.mapshaper:
+        topo = os.path.join(os.path.dirname(os.path.abspath(a.out)), "units-topo.json")
+        subprocess.run([a.mapshaper, "-i", os.path.join(R, "units", "atlas_units.geojson"), "-filter", 'state_fips != "72"',
+                        "-filter-fields", "unit_id", "-snap", "-simplify", "0.06", "keep-shapes", "planar", "-rename-layers", "counties",
+                        "-o", topo, "format=topojson", "id-field=unit_id", "quantization=100000"], check=True)
+        t = json.load(open(topo))
+        for g in t["objects"]["counties"]["geometries"]:
+            g.pop("properties", None)
+        json.dump(t, open(topo, "w"), separators=(",", ":"))
+        print(f"units-topo.json: {len(t['objects']['counties']['geometries']):,} units, {os.path.getsize(topo) / 1e6:.2f} MB")
+    if fallbacks:
+        print("population fallback (key with a zero county total):", ", ".join(f"{k} {n}" for k, n in sorted(fallbacks.items())))
+
+
+if __name__ == "__main__":
+    main()

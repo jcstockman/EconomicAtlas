@@ -1,6 +1,7 @@
 // Metro Economic Atlas shell: pillar registry, pillar bar, pillar cards, About, rollup engine.
 // Corporate Power (js/cpi-map.js) keeps its own map; county-file pillars (Phase 1: base, labor) use js/pillar-view.js;
-// Places, the geography layer (atlas units, districts, subregions, metro areas, with Context and Outcomes indicators), uses js/places-view.js.
+// The Metro Viewer (one metro area drilled down to subregions, districts and atlas units, with indicators and pillar points) uses js/metro-view.js;
+// the atlas geography shared by every pillar (atlas units, districts, subregions, metro areas) is js/atlas-geo.js.
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -71,7 +72,7 @@
       return `<div class="inner">
       <div class="kicker"><span class="chip">${esc(at.version)}</span> <span class="chip">Built ${esc(at.built)}</span></div>
       <h2>About the atlas</h2>
-      <p class="lead">One viewer for several economic indices of US metro areas. Places holds the atlas\u2019s geography: atlas units, districts, subregions and metro areas, with their Context and Outcomes indicators. Corporate Power, Labor Market, Technology &amp; Innovation, Infrastructure &amp; Logistics (provisional), Tourism &amp; Recreation, Industrial &amp; Energy and Public Sector &amp; Institutions are live, with Economic Base as a context layer; the other pillars are planned and listed in the bar above.</p>
+      <p class="lead">One viewer for several economic indices of US metro areas. Every pillar can be shown on the atlas geography (metro areas of 1M+, subregions, districts and atlas units) as well as on OMB areas, and the Metro Viewer drills into one metro area with indicators and pillar points. Corporate Power, Labor Market, Technology &amp; Innovation, Infrastructure &amp; Logistics (provisional), Tourism &amp; Recreation, Industrial &amp; Energy and Public Sector &amp; Institutions are live, with Economic Base as a context layer; the other pillars are planned and listed in the bar above.</p>
       <h3>Pillar contract</h3><p>${esc(at.contract)}</p>
       <h3>Rollup check: county file to the map's metro values</h3><div id="rollcheck">${check}</div>
       <h3>Adopted decisions</h3><ul>${dec}</ul>
@@ -105,37 +106,37 @@
   }
 
   const SUBS = {
-    places: 'Places: the atlas\u2019s geography. <b>3,315</b> atlas units (whole counties and pieces of the largest), grouped into <b>255</b> districts, <b>81</b> subregions and <b>58</b> metro areas, with <b>46</b> Context and Outcomes indicators. Described, not ranked.',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts and atlas units, with <b>46</b> Context and Outcomes indicators and every pillar\u2019s points. <b>58</b> metro areas of 1M+.',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
-    labor: 'Labor Market: where the jobs, pay and skills are, and how fast work changes hands. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
-    innovation: 'Technology & Innovation: where new technology is invented, researched, funded and staffed. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
+    labor: 'Labor Market: where the jobs, pay and skills are, and how fast work changes hands. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
+    innovation: 'Technology & Innovation: where new technology is invented, researched, funded and staffed. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     composite: 'Composite: your weighting of the nine pillars, with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
-    health: 'Health & Life Sciences: where care is delivered, medicine is researched and drugs and devices are made. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
-    housing: 'Housing & Demographics: who lives where, how fast places are growing, and what housing costs. A context layer across <b>3,144</b> counties; described, not ranked.',
-    climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties; described, not ranked.',
+    health: 'Health & Life Sciences: where care is delivered, medicine is researched and drugs and devices are made. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
+    housing: 'Housing & Demographics: who lives where, how fast places are growing, and what housing costs. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     indices: 'Cross-Pillar Indices: affordability-adjusted pay, talent attraction, resilience, growth patterns and concentration risk, built from the other pillars. Described, not ranked.',
-    finance: 'Finance & Capital: where money is managed, banked and insured. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
-    public: 'Public Sector & Institutions: federal, military and state government weight, contracts, grants and labs. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
-    industrial: 'Industrial & Energy: where goods and energy are made, including the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
-    tourism: 'Tourism, Culture & Recreation: how much of a place\u2019s economy is paid for by visitors, plus the film, media and arts it produces. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs.',
+    finance: 'Finance & Capital: where money is managed, banked and insured. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
+    public: 'Public Sector & Institutions: federal, military and state government weight, contracts, grants and labs. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
+    industrial: 'Industrial & Energy: where goods and energy are made, including the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
+    tourism: 'Tourism, Culture & Recreation: how much of a place\u2019s economy is paid for by visitors, plus the film, media and arts it produces. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     regions: 'Regions: build regions from how places are tied together by commuting, migration, patient travel and other flows. Set anchors, split and merge regions, weight the flows. A tool, not a ranking.',
-    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people, goods and power. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs. Provisional.',
+    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people, goods and power. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units). Provisional.',
   };
   const liveMap = p => p && p.status === 'live' && p.id !== 'cpi';
   function go(id, push, hash) {
     if (!pillarIds().includes(id) && id !== 'about') id = 'cpi';
     A.view = id; mark(id);
     const p = A.reg.pillars.find(x => x.id === id);
-    document.body.dataset.view = id === 'cpi' ? 'map' : id === 'places' ? 'places' : liveMap(p) ? 'pillar' : 'card';
+    document.body.dataset.view = id === 'cpi' ? 'map' : id === 'metro' ? 'metro' : liveMap(p) ? 'pillar' : 'card';
     const sub = document.querySelector('header.top .sub');
     if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpi' ? A.cpiSub : SUBS[id] || 'Economic indices of US metro areas, each sharing 1,000 points across the same 2023 counties and metro areas. Corporate Power, Labor Market, Technology & Innovation, Infrastructure & Logistics (provisional), Tourism & Recreation, Industrial & Energy, Public Sector & Institutions and the Economic Base layer are live; the other pillars are planned.'; }
     if (id === 'cpi') {
-      if (push && /^(places|base|labor|innovation|infrastructure|tourism|industrial|public|finance|health|housing|climate|indices|regions|composite|about)(-|$)/.test(location.hash.slice(1))) {
+      if (push && /^(metro|places|base|labor|innovation|infrastructure|tourism|industrial|public|finance|health|housing|climate|indices|regions|composite|about)(-|$)/.test(location.hash.slice(1))) {
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
       }
       return;
     }
-    if (id === 'places') { window.PlacesView.show(push ? id : (hash || id)); return; }
+    if (id === 'metro') { window.MetroView.show(push ? id : (hash || id)); return; }
     if (liveMap(p)) { window.PillarView.show(id, push ? id : (hash || id)); return; }
     if (push && location.hash.slice(1) !== id) { try { history.replaceState(null, '', '#' + id); } catch (e) { } }
     const host = $('#view'); host.scrollTop = 0;
@@ -143,7 +144,8 @@
   }
 
   function route() {
-    const h = location.hash.slice(1), id = h.split('-')[0];
+    let h = location.hash.slice(1); if (/^places(-|$)/.test(h)) h = h.replace(/^places/, 'metro');   // the view was called Places
+    const id = h.split('-')[0];
     go((pillarIds().includes(id) && id !== 'cpi') || h === 'about' ? id : 'cpi', false, h);
   }
 
