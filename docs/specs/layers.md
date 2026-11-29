@@ -347,6 +347,27 @@ Pieces add up to their county in every field (gap 3×10⁻⁷). The technology c
 
 **Not on atlas units:** patent flows (assignee to inventors) and co-invention, which are county to county.
 
+**12. Infrastructure & Logistics (v2.0, 2026-11-29; the last pillar rebuilt).** `regions/pillars/build_infrastructure_units.py` (`make infrastructure`) writes `infrastructure_units.json` (atlas units and the subareas of pieces), published as `data/pillars/infrastructure/units.json`. It keeps the v1 components. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_air, enpl (17.5%) · p_cargo, cargo_lbs (10%) | the county file's FAA CY2025 airports (188 in county pieces) at their FAA AIS points, joined on the location identifier; √ per airport for the points, as the pillar builds them |
+| p_frt, frt_ktons, frt_val (17.5%) | QCEW 2025 goods-handling jobs (NAICS 21, 31–33, 42, 48–49), the key that shares FAF zones to counties |
+| p_port, port_tons, port_teu (15%) | the county file's USACE port areas at terminal points placed by hand (`regions/pillars/infrastructure_ports.csv`, 28 port entries in county pieces; a port with several points, such as the Houston Ship Channel's five, is split equally); p_port half √ tons, half √ TEUs per port |
+| p_log, logjobs, fill (15%) | QCEW 2025 transportation and warehousing jobs (NAICS 48–49: the piece files have no cells for 484, 488, 492 and 493) |
+| p_transit, upt, pmt (10%) | ACS 2020–2024 resident transit commuters (B08301_010), summed from tracts |
+| p_dig (15%) · bbhh, hh · mw | broadband half: ACS housing units (B25001), summed from tracts, so the 1,000/100 Mbps share stays the county's (FCC BDC location files need an account) · power half: EIA-860 2025 operable generators without storage (BA, PS, FW, CE, ES), nameplate MW at the plant coordinates, √ per plant |
+| m5g, area | 2020 tract land area |
+| pop, jobs · alloc | 2025 sub-county population; QCEW 2025 total jobs · p_frt + p_transit |
+
+Pieces add up to their county in every field (gap 3×10⁻⁵). The freight-mode classes stay keyed.
+
+**What changes:** South Bay & Harbor holds 10.72 of Los Angeles County's 38.16 points (the Port of Los Angeles 8.32) and Long Beach, Lakewood & Norwalk 9.82 (its port 7.72); Westside has LAX (2.74 air, 2.44 cargo). East Harris & Bay Area holds 9.76 of Harris's 23.41 (ports 6.21) and Northeast Harris 7.47 (Bush Intercontinental). O'Hare's piece holds 7.80 of Cook's 18.95; Downtown & North Side leads its transit (1.95). In Queens, JFK's South Queens & the Rockaways (8.69) and LaGuardia's Western Queens (7.25) now sit apart.
+
+**Not on atlas units:** air passenger and freight flows, which are airport to airport and FAF zone to zone.
+
+With Infrastructure, every scored pillar is on atlas units; the composite and the indices combine the rebuilt pillars. The adopted regroup (Universities & Research, Talent and the moves between Industrial, Public Sector and Health) follows as one step.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):

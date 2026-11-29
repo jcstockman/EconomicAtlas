@@ -2060,9 +2060,13 @@ window.PillarView = (() => {
         public: 'pieces take federal, state and local jobs allocated as for Base, armed forces summed from ACS tracts, federal contracts and grants by congressional district within the county (USAspending) spread by professional and education jobs, and federal labs at their sites',
         health: 'pieces take health care and life sciences jobs allocated as for Base, hospital beds at their CMS ZIP codes, NIH grants by congressional district within the county (USAspending) spread by health care and education jobs, and physicians by their practice ZIP codes',
         labor: 'pieces take jobs and wages allocated as for Base, adults with degrees summed from ACS tracts, skilled occupations by high-earning jobs and dynamism by jobs at young firms where they work (LODES), and colleges at their IPEDS coordinates',
-        innovation: 'pieces take inventors by their city shared by its degree-holding residents, university R&D at its campuses, NIH grants to research nonprofits by congressional district, tech jobs where they work, and SBIR awards by ZIP (business formation and Form D stay keyed)' }[S.pid] || 'pieces take their own figures';
+        innovation: 'pieces take inventors by their city shared by its degree-holding residents, university R&D at its campuses, NIH grants to research nonprofits by congressional district, tech jobs where they work, and SBIR awards by ZIP (business formation and Form D stay keyed)',
+        infrastructure: 'pieces take airports and power plants at their own coordinates, port terminals placed by hand, freight and logistics by goods-handling and transport jobs, transit by resident transit commuters, and housing units for broadband (the served share stays the county\u2019s)' }[S.pid] || 'pieces take their own figures';
       return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').split(' ')[0])}): ${how}. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     }
+    const scored = window.Atlas.reg.pillars.filter(p => !['indices', 'regions', 'composite'].includes(p.id));
+    if ((S.pid === 'composite' || S.pid === 'indices') && scored.every(p => p.files && p.files.units))
+      return `<p class="note atlnote">${what} Every pillar it combines is rebuilt on atlas units, so piece values come from the pillars\u2019 own sources. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     return `<p class="note atlnote">${what} Keyed piece values are interim, until this pillar is rebuilt on atlas units. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
   }
   function panel() {
