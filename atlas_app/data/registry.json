@@ -13,7 +13,8 @@
    "Industrial & Energy and Public Sector after the four core pillars; Capital & Finance deferred",
    "Public sources only, with labelled proxies",
    "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
-   "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level"
+   "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level",
+   "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points"
   ],
   "levels": [
    "CBSA",
@@ -38,7 +39,7 @@
    "status": "live",
    "phase": 1,
    "role": "view",
-   "question": "One metro area at a time: the 58 metro areas of 1M+ drilled down to their subregions, districts and atlas units (and, next, the subareas inside each county piece), with 46 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
+   "question": "One metro area at a time: the 58 metro areas of 1M+ drilled down to their subregions, districts, atlas units and the 896 subareas inside county pieces, with 46 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
    "components": [
     {
      "label": "Atlas units",
@@ -75,6 +76,12 @@
      "measure": "Each pillar's county values summed to atlas units (pieces of split counties by allocation key: estimated) and up to districts, subregions and metro areas",
      "source": "The atlas pillars; data/geo/units.json",
      "vintage": "as each pillar"
+    },
+    {
+     "label": "Subareas",
+     "measure": "The parts of each county piece along 2020 PUMA lines: population and ACS summed exactly from tracts; QCEW, BEA and pillar points shared from the piece by the allocation keys one level down (estimated)",
+     "source": "regions/keys/build_subarea_keys.py; regions/atlas/build_indicators.py",
+     "vintage": "as the indicators"
     }
    ],
    "structure": "Every level adds up from additive atlas-unit components: rates are summed numerators over summed denominators, medians come from summed brackets (measures.yaml gives each measure's rollup rule and tier)",
@@ -88,7 +95,8 @@
     "subareas.geojson": "data/places/subareas.geojson",
     "subregions.geojson": "data/places/subregions.geojson",
     "units": "data/geo/units.json",
-    "unit_shapes": "data/geo/units-topo.json"
+    "unit_shapes": "data/geo/units-topo.json",
+    "subarea_keys": "data/geo/subareas.json"
    },
    "notes": "Colours are national classes: seven classes, each holding a seventh of all 3,315 atlas units (rates, ratios, medians, changes) or of every area of the kind drawn (counts), so a value gets one colour in every view. Each value carries a tier: official, derived (exact sums of official figures) or estimated (a model or allocation, such as QCEW and BEA keys for pieces and sub-county 2025 estimates). Pillar points in county pieces are keyed (estimated) until each pillar is rebuilt on atlas units. Built by regions/atlas/build_atlas_places.py and build_atlas_geo.py from the atlas build chain (Makefile)."
   },
@@ -2546,11 +2554,12 @@
   "data/regions/network_div.json": 1064798,
   "data/regions/la_pieces.json": 17470,
   "data/places/districts.geojson": 780047,
-  "data/places/indicators.json": 1026203,
+  "data/places/indicators.json": 1372308,
   "data/places/metro_units.geojson": 1018400,
   "data/places/subareas.geojson": 1993354,
   "data/places/subregions.geojson": 350284,
-  "data/geo/units.json": 362247,
-  "data/geo/units-topo.json": 1231548
+  "data/geo/units.json": 371004,
+  "data/geo/units-topo.json": 1231548,
+  "data/geo/subareas.json": 706487
  }
 }

@@ -38,8 +38,8 @@ release:                         ## freeze pieces release $(VERSION) (runs the c
 units:                           ## atlas units and the 2010 tract mapping
 	$(PY) $(R)/units/build_units.py --cache $(CACHE) && $(PY) $(R)/units/build_tract2010.py --cache $(CACHE)
 
-keys:                            ## allocation keys for split counties
-	$(PY) $(R)/keys/build_keys.py --cache $(CACHE)
+keys:                            ## allocation keys for split counties, and the same keys for the subareas of pieces
+	$(PY) $(R)/keys/build_keys.py --cache $(CACHE) && $(PY) $(R)/keys/build_subarea_keys.py --cache $(CACHE)
 
 data:                            ## QCEW and BEA by atlas unit
 	$(PY) $(R)/data/apply_qcew.py --cache $(CACHE) && $(PY) $(R)/data/apply_bea.py --cache $(CACHE)

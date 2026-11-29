@@ -2037,7 +2037,7 @@ window.PillarView = (() => {
   }
   // atlas levels: where the values come from
   function atlNote() {
-    const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => u.includes('-')).length;
+    const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => G.isKeyed(u)).length;
     const some = np === ids.length ? (ids.length === 1 ? 'This county piece takes' : `All ${ids.length} of its atlas units are county pieces, which take`) : `${np} of its ${ids.length} atlas units are county pieces, which take`;
     const what = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units (the 3,080 smaller counties whole; the 64 largest split into 157 pieces).'
       : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`

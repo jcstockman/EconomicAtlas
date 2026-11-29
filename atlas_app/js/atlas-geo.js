@@ -93,7 +93,9 @@
     const t = lv === 'district' ? G.districts[k] : lv === 'subregion' ? G.subregions[k] : G.metros[k];
     return t ? t[0] : k;
   }
-  const kindOf = (lv, k) => lv === 'unit' ? (U.get(k) && U.get(k).piece ? 'County piece' : 'County (atlas unit)') : KIND[lv] || '';
+  // keyed: a piece of a county split into several (a county kept whole as one piece takes its own values)
+  const isKeyed = id => { const u = U.get(id); return !!(u && u.piece && G && G.split[u.county] && G.split[u.county].length > 1); };
+  const kindOf = (lv, k) => lv === 'unit' ? (isKeyed(k) ? 'County piece' : 'County (atlas unit)') : KIND[lv] || '';
   // a level's areas and their member units
   function members(lv) {
     const m = new Map();
@@ -108,6 +110,6 @@
     if (o.modes) Object.values(o.modes).forEach(padFlows);
     return o;
   }
-  window.AtlasGeo = { LEVELS, PLURAL, isAtlas, load, unitRows, unitMap, unitCols, unitXw, keyOf, nameOf, kindOf, members, padFlows,
+  window.AtlasGeo = { LEVELS, PLURAL, isAtlas, load, isKeyed, unitRows, unitMap, unitCols, unitXw, keyOf, nameOf, kindOf, members, padFlows,
     unit: id => U.get(id), units: () => U, get data() { return G; } };
 })();

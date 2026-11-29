@@ -152,6 +152,11 @@ def main():
     unit_of = {r["tract_geoid"]: r["unit_id"] for r in csv.DictReader(open(os.path.join(U, "crosswalk_tract_unit.csv")))}
     tracts = set(unit_of)
     comp = {k: collections.defaultdict(lambda: None) for k in units}
+    # subareas: PUMA parts of county pieces, each a set of whole tracts (regions/pieces/crosswalk_tract_subarea.csv)
+    sub_of, sub_piece = {}, {}
+    for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv"))):
+        sub_of[r["tract_geoid"]] = r["subarea_id"]; sub_piece[r["subarea_id"]] = r["piece_id"]
+    scomp = {k: collections.defaultdict(lambda: None) for k in sub_piece}
     for k, u in units.items():
         comp[k]["pop2020"] = float(u["pop2020"]); comp[k]["pop2025"] = float(u["pop2025_est"])
     # April 2020 estimates base: counties from the Census Bureau; pieces from their tracts (regions/pieces/tract_pop2025.csv,
@@ -168,18 +173,36 @@ def main():
             tbase[k] += tre[g][2]
     for k, u in units.items():
         comp[k]["pop_base2020"] = tbase[k] if k in tbase else float(est[u["county_fips"]][0])
+    # subareas: 2020 count, estimates base and 2025 estimate from their tracts; 2025 rounded by largest remainder within
+    # each piece, so a piece's subareas add up to its 2025 estimate
+    s20, sbase, s25 = collections.Counter(), collections.Counter(), collections.Counter()
+    for g, sa in sub_of.items():
+        if g in tre:
+            s20[sa] += tre[g][1]; sbase[sa] += tre[g][2]; s25[sa] += tre[g][3]
+    for p in set(sub_piece.values()):
+        ss = sorted(sa for sa in sub_piece if sub_piece[sa] == p)
+        tot = round(comp[p]["pop2025"]); raw = sum(s25[sa] for sa in ss) or 1
+        x = {sa: s25[sa] * tot / raw for sa in ss}; al = {sa: int(x[sa]) for sa in ss}
+        for sa in sorted(ss, key=lambda sa: -(x[sa] - al[sa]))[:tot - sum(al.values())]:
+            al[sa] += 1
+        for sa in ss:
+            scomp[sa]["pop2020"] = float(s20[sa]); scomp[sa]["pop_base2020"] = sbase[sa]; scomp[sa]["pop2025"] = float(al[sa])
 
     # land area: 2020 Gazetteer tracts (square miles)
     z = zipfile.ZipFile(bx.fetch(GAZ))
-    land = collections.Counter()
+    land, sland = collections.Counter(), collections.Counter()
     with z.open(z.namelist()[0]) as fh:
         r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [c.strip() for c in next(r)]
         gi, li = h.index("GEOID"), h.index("ALAND_SQMI")
         for row in r:
             if row[gi] in unit_of:
                 land[unit_of[row[gi]]] += float(row[li])
+            if row[gi] in sub_of:
+                sland[sub_of[row[gi]]] += float(row[li])
     for k in units:
         comp[k]["land_sqmi"] = land[k]
+    for sa in sub_piece:
+        scomp[sa]["land_sqmi"] = sland[sa]
 
     # ACS: sum tracts to units; a unit's component is missing only if no tract has an estimate
     missing_tracts = collections.Counter()
@@ -192,24 +215,32 @@ def main():
         if t in ("B08301", "B08013"):
             per_tract[t] = data
         for name, vs in items:
-            s = collections.Counter(); seen = set()
+            s = collections.Counter(); seen = set(); ss_ = collections.Counter(); sseen = set()
             for g, d in data.items():
                 vals = [d.get(f"{t}_{v}") for v in vs]
                 if all(x is not None for x in vals):
                     s[unit_of[g]] += sum(vals); seen.add(unit_of[g])
+                    if g in sub_of:
+                        ss_[sub_of[g]] += sum(vals); sseen.add(sub_of[g])
                 else:
                     missing_tracts[name] += 1
             for k in units:
                 comp[k][name] = s[k] if k in seen else None  # tracts without an estimate (mostly empty tracts) count as 0
+            for sa in sub_piece:
+                scomp[sa][name] = ss_[sa] if sa in sseen else None
         print(f"ACS {t}: {len(data):,} tracts", flush=True)
     # commuters (workers not working from home) only in tracts with an aggregate travel time, to match its numerator
-    commuters, seen = collections.Counter(), set()
+    commuters, seen, scom, sseen = collections.Counter(), set(), collections.Counter(), set()
     for g, d in per_tract["B08013"].items():
         w = per_tract["B08301"].get(g, {})
         if d.get("B08013_001") is not None and w.get("B08301_001") is not None and w.get("B08301_021") is not None:
             commuters[unit_of[g]] += w["B08301_001"] - w["B08301_021"]; seen.add(unit_of[g])
+            if g in sub_of:
+                scom[sub_of[g]] += w["B08301_001"] - w["B08301_021"]; sseen.add(sub_of[g])
     for k in units:
         comp[k]["acs_commuters"] = commuters[k] if k in seen else None
+    for sa in sub_piece:
+        scomp[sa]["acs_commuters"] = scom[sa] if sa in sseen else None
 
     # QCEW 2024: total, government, supersectors
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2024_units.csv"))):
@@ -251,6 +282,40 @@ def main():
         w = csv.writer(fh); w.writerow(["unit_id"] + names)
         for k in sorted(units):
             w.writerow([k] + ["" if comp[k][n] is None else round(comp[k][n], 3) for n in names])
+
+    # subareas: a piece's QCEW and BEA figures shared among its subareas by subarea keys (regions/keys/keys_subareas.csv,
+    # the allocation keys one level down), as a county's are shared among its pieces; a key with no value in the piece
+    # falls back to population
+    skey = collections.defaultdict(dict)
+    for r in csv.DictReader(open(os.path.join(R, "keys", "keys_subareas.csv"))):
+        skey[r["key_id"]][r["subarea_id"]] = float(r["value"])
+    def keyed(key_ids):
+        return {sa: sum(skey[k].get(sa, 0.0) for k in key_ids) for sa in sub_piece}
+    SS_NAICS = {"1011": ["11", "21"], "1012": ["23"], "1013": ["31-33"], "1021": ["22", "42", "44-45", "48-49"], "1022": ["51"],
+                "1023": ["52", "53"], "1024": ["54", "55", "56"], "1025": ["61", "62"], "1026": ["71", "72"], "1027": ["81"]}
+    SKEY = {"qcew_estabs": ["est_total"], "qcew_jobs": ["jobs_total"], "qcew_wages": ["wages_total"],
+            "qcew_jobs_gov": ["jobs_federal", "jobs_state_local"], "bea_gdp": ["wages_total"], "bea_gdp_real": ["wages_total"],
+            "bea_earnings_pow": ["wages_total"], "bea_transfers": ["res_social_security_income", "res_ssi_pa_income"],
+            "bea_personal_income": ["res_wage_selfemp_income", "res_dir_income", "res_social_security_income", "res_ssi_pa_income"]}
+    SKEY.update({f"qcew_jobs_{s}": [f"jobs_private_{n}" for n in SS_NAICS[s]] if s in SS_NAICS else ["jobs_private_total"] for s in SUPERSECTORS})
+    spop = {sa: scomp[sa]["pop2025"] for sa in sub_piece}
+    by_piece = collections.defaultdict(list)
+    for sa, p in sub_piece.items():
+        by_piece[p].append(sa)
+    for n in [x for x in names if x.startswith("qcew_") or x in BEA_COMP]:
+        if n == "qcew_job_weeks":
+            continue
+        kv = spop if n == "bea_population" else keyed(SKEY[n])
+        for p, ss in by_piece.items():
+            v = comp[p][n]; t = sum(kv[sa] for sa in ss); w = kv if t > 0 else spop; t = t if t > 0 else sum(spop[sa] for sa in ss)
+            for sa in ss:
+                scomp[sa][n] = None if v is None else v * w[sa] / t if t else None
+    for sa in sub_piece:
+        j = scomp[sa]["qcew_jobs"]; scomp[sa]["qcew_job_weeks"] = None if j is None else j * 52
+    with open(os.path.join(HERE, "components_subareas.csv"), "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["subarea_id", "piece_id"] + names)
+        for sa in sorted(sub_piece):
+            w.writerow([sa, sub_piece[sa]] + ["" if scomp[sa][n] is None else round(scomp[sa][n], 3) for n in names])
 
     def summed(members, bea_skip=(), lenient=False):
         out = {}
@@ -320,11 +385,16 @@ def main():
             ctys[u["county_fips"]].append(k)
     levels["counties"] = [({"county_fips": c, "name": f"{units[ms[0]]['county']}, {units[ms[0]]['state']}", "units": len(ms)}, sorted(ms))
                           for c, ms in sorted(ctys.items())]
-    blanks = {}
+    sj = {f["properties"]["subarea_id"]: f["properties"] for f in json.load(open(os.path.join(R, "pieces", "subareas.geojson")))["features"]}
+    levels["subareas"] = [({"subarea_id": sa, "name": sj[sa]["name"], "piece_id": sub_piece[sa], "county_fips": sa[:5], "puma_geoid": sj[sa]["puma_geoid"]},
+                           None) for sa in sorted(sub_piece)]
+    blanks, land_of = {}, {}
     for lvl, rows in levels.items():
         out = []
         for head, ms in rows:
-            out.append({**head, **indicators(summed(ms))})
+            c = summed(ms) if ms is not None else scomp[head["subarea_id"]]
+            out.append({**head, **indicators(c)})
+            land_of.setdefault(lvl, {})[head[list(head)[0]]] = round(c["land_sqmi"], 3) if c["land_sqmi"] is not None else None
         with open(os.path.join(HERE, f"indicators_{lvl}.csv"), "w", newline="") as fh:
             w = csv.DictWriter(fh, list(out[0])); w.writeheader(); w.writerows(out)
         blanks[lvl] = {i: sum(r[i] == "" for r in out) for i in iids}
@@ -345,14 +415,16 @@ def main():
                          "theme": theme_of[i], "layer": mreg[i]["layer"], "group": mreg[i]["group"], "rollup": mreg[i]["rollup"],
                          "tier": mreg[i]["tier"]} for i in order], "us": vals(us), "levels": {},
           "with_pieces": {lvl: sorted(head[list(head)[0]] for head, ms in rows if any(units[m]["unit_type"] == "piece" for m in ms))
-                          for lvl, rows in levels.items() if lvl != "units"}}
-    keycol = {"units": "unit_id", "districts": "district_id", "subregions": "subregion_id", "metros": "cbsa", "counties": "county_fips"}
+                          for lvl, rows in levels.items() if lvl not in ("units", "subareas")}}
+    keycol = {"units": "unit_id", "districts": "district_id", "subregions": "subregion_id", "metros": "cbsa", "counties": "county_fips",
+              "subareas": "subarea_id"}
     for lvl, kc in keycol.items():
         js["levels"][lvl] = {r[kc]: vals(r) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))}
         for r in js["levels"][lvl].values():
             for j, v in enumerate(r):
                 if v is not None:
                     r[j] = float(v) if "." in v else int(v)
+    js["land_sqmi"] = land_of   # land area per area and level (square miles), for per-square-mile views of counts
     json.dump(js, open(os.path.join(HERE, "indicators.json"), "w"), separators=(",", ":"))
     print(f"indicators.json {os.path.getsize(os.path.join(HERE, 'indicators.json')) / 1e6:.1f} MB", flush=True)
     with open(os.path.join(HERE, "indicator_catalogue.csv"), "w", newline="") as fh:
@@ -367,6 +439,14 @@ def main():
     for lvl in ("districts", "metros"):
         if abs(tot(lvl, "pop2025") - cov) > 1:
             bad.append(f"{lvl} pop2025 {tot(lvl, 'pop2025'):,.0f} vs covered units {cov:,.0f}")
+    for n in ("pop2025", "pop2020", "acs_pop", "qcew_jobs", "qcew_wages", "bea_gdp", "bea_personal_income", "land_sqmi"):
+        worst = 0.0
+        for p, ss in by_piece.items():
+            pv = comp[p][n]
+            if pv:
+                sv = sum(scomp[sa][n] or 0 for sa in ss); worst = max(worst, abs(sv - pv) / pv)
+        if worst > 1e-6:
+            bad.append(f"subareas {n} off their piece by up to {worst:.2e}")
     print(f"units pop2025 {us_pop:,.0f}; covered by districts {cov:,.0f}; checks failed: {bad}")
     print("blank values by level (indicators with any):", {lvl: {i: n for i, n in b.items() if n} for lvl, b in blanks.items()})
     print("ACS tracts without an estimate, by component (largest):", missing_tracts.most_common(6))
