@@ -113,7 +113,7 @@
         <div class="ctl"><span>Level</span><div class="seg" id="mv-level" role="group" aria-label="Level">${LEVELS.map(l => `<button type="button" data-v="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('')}</div></div>
         <div class="ctl"><span id="mv-shade-l">Shade by</span><select id="mv-shade" aria-labelledby="mv-shade-l"></select></div>
         <div class="ctl" id="mv-norm-f"><span id="mv-norm-l">Normalize</span><select id="mv-norm" aria-labelledby="mv-norm-l"><option value="none">As published</option><option value="pop">Per resident</option><option value="land">Per square mile</option><option value="metro">Share of metro</option></select></div>
-        <div class="ctl" id="mv-scale-f"><span id="mv-scale-l">Scale</span><div class="seg" id="mv-scale" role="group" aria-labelledby="mv-scale-l"><button type="button" data-v="national" aria-pressed="true" title="National classes: one value gets one colour in every metro">National</button><button type="button" data-v="metro" aria-pressed="false" title="Rescaled to the areas drawn: shows differences inside this metro">This metro</button></div></div>
+        <div class="ctl" id="mv-scale-f"><span id="mv-scale-l">Scale</span><div class="seg" id="mv-scale" role="group" aria-labelledby="mv-scale-l"><button type="button" data-v="national" aria-pressed="true" title="National classes: one value gets one colour in every metro (rural areas included)">National</button><button type="button" data-v="metros" aria-pressed="false" title="Relative to areas of the same kind in all 58 metro areas: urban areas only, no rural counties">All metros</button><button type="button" data-v="size" aria-pressed="false" title="Relative to areas of the same kind in metro areas of this one's size class (1–2.5M, 2.5–5M, 5M+)">Similar size</button><button type="button" data-v="metro" aria-pressed="false" title="Rescaled to the areas drawn: shows differences inside this metro">This metro</button></div></div>
         <label class="tog" id="mv-lines-f"><input type="checkbox" id="mv-lines"> <span id="mv-lines-t">Subareas</span></label>
       </div>
       <div class="app">
@@ -177,6 +177,14 @@
   // ---------- areas of the current metro ----------
   const metro = () => M.byId.get(state.cbsa);
   const unitName = id => { const u = window.AtlasGeo && window.AtlasGeo.unit(id); return u ? (u.piece ? u.name : `${u.name}, ${u.st}`) : id; };
+  // metro size classes for the "Similar size" scale
+  const sizeClass = pop => pop >= 5e6 ? 'l' : pop >= 2.5e6 ? 'm' : 's';
+  const SIZE_LABEL = { s: '1–2.5M residents', m: '2.5–5M residents', l: '5M+ residents' };
+  const KINDS = { subregion: 'subregions', district: 'districts', unit: 'atlas units', subarea: 'subareas and whole-county units' };
+  function areasOf(m, lv) {   // the areas of any metro at a level (as areasAt does for the current one)
+    if (lv === 'subarea') return m.units.flatMap(f => M.subByPiece.get(fid('unit', f)) || [f]);
+    return lv === 'subregion' ? m.subregions : lv === 'district' ? m.districts : m.units;
+  }
   function areasAt(lv) {      // features drawn at a level; at the subarea level, whole-county units (no subareas) as themselves
     const m = metro();
     if (lv === 'subarea') return m.units.flatMap(f => M.subByPiece.get(fid('unit', f)) || [f]);
@@ -273,7 +281,8 @@
     els.map.call(zoom.transform, t0);
     return { path: d3.geoPath(proj), root: geo, labels, dropped: fitTo.dropped, place: sel => { sel.each(function (d) { this._c = d3.geoPath(proj).centroid(d); }); apply(zoomT && zoomT.key === key ? zoomT.t : t0); } };
   }
-  // Colours. Scale "national": seven classes holding equal numbers of a national reference set, so one value gets one
+  // Colours. Scales "all metros" and "similar size": sevenths of the areas of the kind drawn in all 58 metro areas, or in the
+  // metro areas of this one's size class (1-2.5M, 2.5-5M, 5M+), so rural counties do not set the scale. Scale "national": seven classes holding equal numbers of a national reference set, so one value gets one
   // colour in every metro (rates, ratios, medians and changes: all 3,315 atlas units; counts and pillar points: every area
   // in the atlas of the kind drawn). Scale "this metro": sevenths of the areas drawn (seven equal steps between the lowest
   // and highest when fewer than seven are drawn), to show the differences inside one metro.
@@ -337,7 +346,13 @@
       f = v => ok(v) ? (100 * v).toFixed(1) + '%' : '—'; label = B.label + ', share of its metro'; col = B.col + ' share';
     }
     let sc, ref;
-    if (state.scale === 'metro') {
+    if (state.scale === 'metros' || state.scale === 'size') {
+      // urban reference: areas of the kind drawn in all 58 metro areas, or in those of this metro's size class
+      const cls = sizeClass(metro().pop), ms = [...M.byId.values()].filter(m => state.scale === 'metros' || sizeClass(m.pop) === cls);
+      const vals = ms.flatMap(m => areasOf(m, lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); })).filter(ok);
+      sc = vals.length >= CLASSES ? classScale(vals) : stepScale(vals.length ? vals : [0]); sc.metroQ = vals.length >= CLASSES;
+      ref = `the ${fmt(vals.length)} ${KINDS[lv]} in ${state.scale === 'metros' ? 'all 58 metro areas' : `the ${ms.length} metro areas of ${SIZE_LABEL[cls]}`}`;
+    } else if (state.scale === 'metro') {
       const vals = areasAt(lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); }).filter(ok);
       // sevenths of the areas drawn (robust to one dominant area); equal steps when there are too few areas for sevenths
       sc = vals.length >= CLASSES ? classScale(vals) : stepScale(vals.length ? vals : [0]); sc.metroQ = vals.length >= CLASSES; ref = `the ${vals.length} areas drawn in this metro`;
@@ -397,7 +412,7 @@
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
         <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
           <span class="pl-v">${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">${state.scale === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? ' Points in county pieces are keyed (estimated).' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+        <div class="small">${state.scale === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : state.scale === 'metros' || state.scale === 'size' ? `${state.scale === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? ' Points in county pieces are keyed (estimated).' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Subregions' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Subregion boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
