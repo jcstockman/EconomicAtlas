@@ -1,6 +1,6 @@
 # Atlas layers and the measure registry
 
-Status: adopted 2026-11-29 (the layer organization proposed 2026-11-21). The pillar regroup proposed on the same date is under review and not yet adopted; see "Pillar regroup" below.
+Status: adopted 2026-11-29. The layer organization proposed 2026-11-21 is adopted, and so is the pillar regroup proposed on the same date, with the ten changes from the 2026-11-29 review (see "Adopted pillar map").
 
 ## Decisions
 
@@ -50,7 +50,7 @@ Each entry gives: id, label, layer, group, theme, unit, kind (count, rate, ratio
 
 Pillar measures (points, mass, intensity, structure, reliability, flows, the size-adjusted residual) join the registry under `functions` and `capacities` as each pillar is rebuilt on atlas units.
 
-## Pillar regroup (proposed 2026-11-21; under review)
+## Pillar regroup (proposed 2026-11-21; adopted with changes 2026-11-29)
 
 The proposal:
 - **Context:** Base takes Labor's employment and wage mass; Housing; Climate.
@@ -69,7 +69,7 @@ The proposal:
 
 The proposal is being checked against the v1 registry (`atlas_v1/registry.json`, a snapshot of the published Metro Economic Atlas registry) and against the 2026-11-20 factor analysis of 47 component intensities. The checks: double counts of NIH, power and SOC 15/17/19; the university–research factor; manufacturing loading with freight; and Labor components tracking population. The result is recorded here before any pillar is rebuilt.
 
-### Review findings (2026-11-29, awaiting decision)
+### Review findings (2026-11-29; all ten changes adopted)
 
 A review against the v1 registry found the proposal's overall shape sound:
 - Universities & Research captures the university–research factor.
@@ -98,6 +98,29 @@ It found these problems, each with a proposed change:
     - Talent and Universities & Research need Structure and Flows measures;
     - "summed" must not mean an official composite (decision 3);
     - Corporate Power, effectively one measure, is an exception to the component-count checks.
+
+### Adopted pillar map (2026-11-29)
+
+**The rule.** One series per point pillar: a series is one source × table × NAICS/ownership cell. Context denominators and Flows are exempt. Every pillar reports the size-adjusted measure log(points + 1) on log population, fitted on CBSAs. Pillar points are never summed into an official composite (decision 3); a user-weighted view only, labelled.
+
+| Layer | Pillar | Components (v1 source in brackets) |
+|---|---|---|
+| Context | Base | GDP, personal income, population, jobs and wage mass (QCEW; Labor's employment and wage mass join here), growth; sector structure and commuting flows (from Labor) |
+| Context | Housing | growth and migration, cost, supply, prices, migration flows, age and origin |
+| Context | Climate | as v1 (its reuse of EIA-923 is exempt as context) |
+| Function | Corporate Power | as v1. Exception to the component-count checks: it is effectively one measure. |
+| Function | Finance | as v1 |
+| Function | Tourism | as v1 |
+| Function | Industrial & Energy | manufacturing jobs and output (less pharma and medical devices, 3254/3391, kept in Health Care); agriculture; extraction; refining; one power measure (EIA-923 net generation); clean-energy build-out (under construction or in service since 2021, ≤10%). Manufacturing stays ≥45%. |
+| Function | Government & Defense | federal civilian; military; state government (QCEW ownership 2, less 6112/6113 and 622); federal contracts (less SBIR/STTR actions, and less lab operator contracts unless labs stay here); federal labs (FFRDC), unless their operator contracts are counted under contracts |
+| Function | Health Care | rebuilt around regional service: health jobs above the size-class median; non-resident Medicare stays (CMS); physicians; life sciences (3254/3391) |
+| Capacity | Talent | bachelor's+ adults (ACS); skilled occupations, all six OEWS groups (11, 13, 15, 17, 19, 29); dynamism (QWI young-firm hires). Headline: the size-adjusted measure. |
+| Capacity | Universities & Research | HERD; federal R&D grants to non-university nonprofits (NIH counted once here); higher-education jobs (IPEDS, QCEW 6112/6113) |
+| Capacity | Innovation & Venture | invention (patents); risk capital (Form D, SBIR); formation (BFS). Tech workforce leaves for Talent. |
+| Capacity | Infrastructure | air passengers, air cargo, ports, freight (FAF, with a key of NAICS 42 and 48–49 only), logistics workforce, transit, broadband at its v1 weight (7.5%) |
+| Outcomes | Outcomes & Opportunity | rates and medians (poverty, median income, real income, prime-age employment, mobility, life expectancy) with the Cross-Pillar Indices |
+
+**Each pillar still needs:** Structure and Flows measures for Talent and Universities & Research, which v1 lacks. Health Care's components are re-weighted when it is rebuilt.
 
 ## Interface (decided 2026-11-29)
 
