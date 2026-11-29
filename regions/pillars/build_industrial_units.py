@@ -44,7 +44,13 @@ CLEAN = {"WND": "wind_mw", "SUN": "solar_mw", "MWH": "batt_mw", "GEO": None}
 OPERABLE, BUILDING = {"OP", "SB", "OA", "OS"}, {"U", "V", "TS"}
 REF_PT = {   # refineries whose site is a neighbourhood, not a Census place (placed by hand)
     "Ultramar Inc (Wilmington Refinery)": (33.7856, -118.2507),
-    "Valero Refining Co California (Wilmington Asphalt Plant)": (33.7790, -118.2400)}
+    "Valero Refining Co California (Wilmington Asphalt Plant)": (33.7790, -118.2400),
+    # whole counties with subareas (2026-11-29): refineries named for a city outside their county
+    "Flint Hills Resources Lp (Saint Paul)": (44.7745, -93.0316),          # Pine Bend, Rosemount
+    "St Paul Park Refining Co Llc (Saint Paul)": (44.8406, -92.9911),      # St. Paul Park
+    "Pdv Midwest Refining Llc (Lemont)": (41.6447, -88.0333),              # Citgo Lemont, Will County
+    "Hf Sinclair Tulsa Refining Llc (Tulsa West)": (36.1406, -96.0167),
+    "Hf Sinclair Tulsa Refining Llc (Tulsa East)": (36.1300, -95.9608)}
 
 
 def norm(s):

@@ -110,7 +110,7 @@ def county_estimates():
 
 def national_qcew():
     """QCEW components from BLS's national rows (US000): county sums cannot give them, because of withheld cells."""
-    z = zipfile.ZipFile(bx.fetch(aq.SINGLEFILE)); c = {}
+    z = zipfile.ZipFile(bx.fetch(aq.SINGLEFILE.format(y=aq.YEAR))); c = {}
     with z.open(z.namelist()[0]) as fh:
         for r in csv.DictReader(io.TextIOWrapper(fh)):
             if r["area_fips"] != "US000":
