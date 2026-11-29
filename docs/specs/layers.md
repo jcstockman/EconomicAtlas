@@ -249,7 +249,7 @@ A ZIP is spread over its 2020 ZCTA's tracts by their finance jobs (LODES 8 WAC 2
 | p_home, home (12.5%) | ACS 2020–2024 B25004_006 (seasonal, recreational or occasional), summed from tracts (exact) |
 | p_dest, visits, parkatt (17.5%) | national parks: each park's county part shared by the area of its NPS boundary in each piece (NPS Land Resources Division boundaries); small sites (the Manhattan sites, Pearl Harbor, Boston-area sites) and the 12 resort complexes at their coordinates (`regions/pillars/tourism_places.csv`); √ per destination, as the points are |
 | p_out, outva, alloc (10%) | QCEW 2025 NAICS 71 jobs (the county figure is shared by 712 + 713 jobs) |
-| p_cult, musrev, seats (12.5%) | museums, zoos, aquariums and botanical gardens (IRS Business Master File, NTEE A50–A57, D50, C41; 1,112 in county pieces) by ZIP, √ per institution; 98 major-league venues at their coordinates, capacity × home games (`tourism_places.csv`); the county's culture points are split into the seats half (its seats at the national points per seat) and the museums half |
+| p_cult, musrev, seats (12.5%) | museums, zoos, aquariums and botanical gardens (IRS Business Master File, NTEE A50–A57, D50, C41; 1,112 in county pieces) by ZIP, √ per institution; 97 major-league venues at their coordinates, capacity × home games (`tourism_places.csv`); the county's culture points are split into the seats half (its seats at the national points per seat) and the museums half |
 | p_crea, crea, film, bcast, pub, artists (12.5%) | QCEW 2025 NAICS 51 jobs (512, 516, 5131) and 71 jobs (7115) |
 | arts, j711, j712, j713 · pop · jobs | QCEW 2025 NAICS 71 · 2025 sub-county population · QCEW total jobs |
 
