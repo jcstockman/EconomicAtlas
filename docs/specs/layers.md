@@ -223,6 +223,23 @@ Fields: cp (command points), hp (headquarters and co-headquarters points), dp (e
 
 **Not on atlas units:** the control network (HQ metro to site metro) stays at the CBSA level.
 
+**5. Finance & Capital (v2.0, 2026-11-29).** `regions/pillars/build_finance_units.py` (`make finance`) writes `finance_units.json` (atlas units and the subareas of pieces), published as `data/pillars/finance/units.json`. Whole counties keep their published rows. The pieces take each county value times their share from the component's own source:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_jobs, finjobs, alloc, fill (30%) | QCEW 2025 private NAICS 52, allocated as for Base |
+| p_dep, dep_capped, dep_booked (25%) | FDIC Summary of Deposits, June 2025: each branch at its coordinates in its county's pieces (capped at $2B for dep_capped and p_dep) |
+| cu_dep (in dep_capped) | NCUA, June 2026: each credit union's shares and deposits spread equally over its offices, each capped at $2B, placed by ZIP |
+| p_aum, aum (25%) | SEC-registered investment advisers (IAPD compilation feed, November 2026): regulatory assets under management (Item 5F2c) at the main-office ZIP; p_aum by √ per adviser, as the points are |
+| p_hq, hq_assets (20%) | FDIC active institutions: assets summed by holding company at its headquarters city (an independent bank at its own); the city's Census place goes to the county with most of its finance jobs and is shared among its pieces by them; p_hq by √ per holding company |
+| pop · jobs | 2025 sub-county population · QCEW 2025 total jobs |
+
+A ZIP is spread over its 2020 ZCTA's tracts by their finance jobs (LODES 8 WAC 2024, NAICS 52) times the share of each tract's land in the ZCTA. The Bronx and Queens publish bank headquarters assets that no Census place matches (their headquarters cities, such as Flushing, are not places), so those two counties share them by population. Subareas take their piece's values by the same placed items (jobs and population by the subarea keys). Pieces add up to their county in every field (gap 6×10⁻⁶). The finance mix (jobs by subsector) stays keyed.
+
+**What changes:** Midtown & Lower Manhattan holds 86.59 of Manhattan's 88.64 points (adviser assets 51.82, bank headquarters 13.06); Uptown 2.05. Fairfax's North & West County (Reston & Tysons) has Capital One's McLean headquarters (2.21 of the county's 2.21 headquarters points). Chicago's Downtown & North Side holds 18.84 of Cook County's 27.88, Inner Houston 6.11 of Harris County's 11.77.
+
+**Not on atlas units:** deposit control flows (branch to holding company), which are county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):

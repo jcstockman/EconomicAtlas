@@ -11,6 +11,7 @@
 #   make housing PILLARS=.../data/pillars Housing rebuilt on atlas units (regions/pillars/housing_units.json)
 #   make climate PILLARS=.../data/pillars Climate rebuilt on atlas units (regions/pillars/climate_units.json)
 #   make cpi PILLARS=.../data/pillars     Corporate Power rebuilt on atlas units (regions/pillars/cpi_units.json, cpi_counties.json)
+#   make finance PILLARS=.../data/pillars GEO=.../data/geo   Finance rebuilt on atlas units (regions/pillars/finance_units.json)
 #
 # A source that changed upstream (a new BEA or Census release) stops the build at its pin: rerun with PIECES_REFRESH=1
 # to accept it, then `make inputs` to re-pin. Grouping counties is slow and separate: `make groups FIPS="04013"`.
@@ -22,7 +23,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -76,6 +77,9 @@ climate:                         ## Climate on atlas units: make climate PILLARS
 
 cpi:                             ## Corporate Power on atlas units: make cpi PILLARS=<atlas data/pillars> (ledger sites, Gazetteer places, LODES blocks)
 	$(PY) $(R)/pillars/build_cpi_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
+
+finance:                         ## Finance on atlas units: make finance PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (FDIC, NCUA, SEC IAPD, LODES)
+	$(PY) $(R)/pillars/build_finance_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)

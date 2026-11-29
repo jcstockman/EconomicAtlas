@@ -15,7 +15,7 @@
    "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
    "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level",
    "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points",
-   "Pillars on atlas units (2026-11-29): Economic Base, Housing and Climate (v2.0, allocated field by field for each figure's own year) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units; the others keep keyed interim values until rebuilt"
+   "Pillars on atlas units (2026-11-29): Economic Base, Housing, Climate and Finance (v2.0, allocated field by field from each figure's own source) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units; the others keep keyed interim values until rebuilt"
   ],
   "levels": [
    "CBSA",
@@ -1752,7 +1752,7 @@
    "name": "Finance & Capital",
    "status": "live",
    "phase": 7,
-   "version": "1.0",
+   "version": "2.0 (atlas units)",
    "question": "Where money is managed, banked and insured: finance jobs, bank deposits, investment advisers and bank headquarters.",
    "components": [
     {
@@ -1793,7 +1793,8 @@
    "files": {
     "counties": "data/pillars/finance/counties.json",
     "detail": "data/pillars/finance/detail.json",
-    "flows": "data/pillars/finance/flows.json"
+    "flows": "data/pillars/finance/flows.json",
+    "units": "data/pillars/finance/units.json"
    },
    "validation": {
     "level": "CBSA",
@@ -1977,7 +1978,7 @@
     "gate": "Mass tracks population (log R² 0.81) and correlates with Corporate Power at ρ = 0.67, so it adds information; Intensity per job is nearly independent of size (ρ = −0.13): fund, insurance and card-bank centres lead (Bridgeport 4.2×, New York, Des Moines, Boston, San Francisco, Sioux Falls, Charlotte, Salt Lake City).",
     "totals": "Finance and insurance jobs 5.57M (0.07M filled); deposits $18.0T as booked at 76,097 branches ($10.2T after the $2B cap; 460 branches capped; $94B in territories left out); bank assets $26.4T at about 4,000 holding companies and independent banks; investment advisers: 14,485 SEC-registered advisers placed by main office, $161T regulatory assets under management (counts sub-advised assets at each adviser); credit unions: $2.15T shares at 4,299 credit unions (NCUA June 2026), $2.09T placed at offices"
    },
-   "notes": "Finance jobs: QCEW 2025 private NAICS 52 with suppression filled from the state remainder; subsectors 521–525 for the finance mix. Deposits: FDIC Summary of Deposits, June 30 2025, by branch county; each branch capped at $2B (460 branches above it, mostly main offices of national card, online, brokerage and industrial banks). Bank headquarters: FDIC active institutions with assets as of June 30 2026, summed by regulatory high holder (holding company) and placed at its headquarters city via the Census gazetteer (158 small holding companies whose city did not match fall back to their bank’s county); √ per holding company. Connecticut former county codes are split to planning regions by town land area. Investment advisers: SEC Form ADV registered-adviser file of November 2, 2026 (downloaded by the user from sec.gov), item 5F(2)(c) total regulatory assets under management, placed by main-office ZIP code (Census ZCTA–county file, county with most of the ZIP’s land) or city; √ per adviser, rescaled. Regulatory AUM double counts assets that one adviser sub-advises for another, which √ per adviser tempers. Exempt reporting advisers are not included (they do not report AUM). Credit unions (added 2026-11-18): NCUA call report June 2026, total shares and deposits (Acct_018) of 4,299 credit unions ($2.15T), spread equally over each credit union’s offices in the branch file (placed by ZIP code; $2.09T placed), each office capped at $2B like bank branches. Regions (added 2026-11-18): “Banking regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub.",
+   "notes": "Finance jobs: QCEW 2025 private NAICS 52 with suppression filled from the state remainder; subsectors 521–525 for the finance mix. Deposits: FDIC Summary of Deposits, June 30 2025, by branch county; each branch capped at $2B (460 branches above it, mostly main offices of national card, online, brokerage and industrial banks). Bank headquarters: FDIC active institutions with assets as of June 30 2026, summed by regulatory high holder (holding company) and placed at its headquarters city via the Census gazetteer (158 small holding companies whose city did not match fall back to their bank’s county); √ per holding company. Connecticut former county codes are split to planning regions by town land area. Investment advisers: SEC Form ADV registered-adviser file of November 2, 2026 (downloaded by the user from sec.gov), item 5F(2)(c) total regulatory assets under management, placed by main-office ZIP code (Census ZCTA–county file, county with most of the ZIP’s land) or city; √ per adviser, rescaled. Regulatory AUM double counts assets that one adviser sub-advises for another, which √ per adviser tempers. Exempt reporting advisers are not included (they do not report AUM). Credit unions (added 2026-11-18): NCUA call report June 2026, total shares and deposits (Acct_018) of 4,299 credit unions ($2.15T), spread equally over each credit union’s offices in the branch file (placed by ZIP code; $2.09T placed), each office capped at $2B like bank branches. Regions (added 2026-11-18): “Banking regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of split counties and their subareas take finance jobs from QCEW 2025 NAICS 52 allocated as for Base, deposits from FDIC branches at their coordinates (June 2025) and credit union offices by ZIP (NCUA June 2026), investment adviser assets from SEC-registered advisers at their main-office ZIP (IAPD feed, November 2026; √ per adviser), and bank assets from holding companies at their headquarters city (FDIC active institutions), the city's Census place shared by its finance jobs (LODES 2024; √ per holding company). ZIPs are spread over their ZCTA's tracts by finance jobs.",
    "sheet": "https://claude.ai/artifact/N6JQsYgF65Zb871ouwcoE8"
   },
   {
