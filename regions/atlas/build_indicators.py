@@ -2,12 +2,18 @@
 metro areas), built from additive components so that every level is computed the same way.
 
 Components, per atlas unit:
-  population   2020 census and Vintage 2025 estimate (regions/units), land area (2020 Gazetteer, tracts)
+  population   2020 census count; Vintage 2025 estimate and its April 2020 estimates base (counties: Census Bureau;
+               county pieces: the county's figures shared by the sub-county method below); land area (2020 Gazetteer)
   ACS          2020-2024 five-year estimates summed from 2020 tracts (every unit is a set of whole tracts); income and
                home-value brackets for estimated medians
   QCEW 2024    establishments, employment, wages: total, government (federal + state + local), private, and the 11
                private supersectors (regions/data/qcew_2024_units.csv)
   BEA 2024     GDP (current, real), personal income and transfers, earnings by place of work (regions/data/bea_units.csv)
+Sub-county population (pieces): 2025 estimates from regions/pieces/build_tract_estimates.py (2020 blocks grown by their
+city or town's 2020-2025 growth in the Census Bureau's sub-county estimates, controlled to the county), carried in
+atlas_units.csv; a piece's 2020 base is the sum of its tracts' bases. BEA population (per capita income) is shared like
+the 2025 estimate in regions/data/apply_bea.py. Population change is 2025 over the
+estimates base, as the Census Bureau computes it (the census count differs from the base by 0.5%+ in 49 counties).
 Indicators (indicator_catalogue.csv) are components or ratios of two summed components; medians are estimated from the
 summed brackets by linear interpolation within the median's bracket (the Census Bureau's method for derived medians).
 A level's value is missing when any member's component is missing (a QCEW or BEA cell withheld at the county, ACS
@@ -70,57 +76,36 @@ SUPERSECTORS = {"1011": "Natural resources and mining", "1012": "Construction", 
 BEA_COMP = {"bea_gdp": ("CAGDP2", "1"), "bea_gdp_real": ("CAGDP9", "1"), "bea_personal_income": ("CAINC4", "10"),
             "bea_population": ("CAINC4", "20"), "bea_transfers": ("CAINC4", "47"), "bea_earnings_pow": ("CAINC4", "35")}
 
-# indicators: id, label, unit, kind, numerator, denominator, scale, source, year
-CATALOGUE = [
-    ("pop2020", "Population, 2020 census", "persons", "count", "pop2020", "", 1, "Census 2020 (PL 94-171, tracts)", "2020"),
-    ("pop2025", "Population, 2025 estimate", "persons", "count", "pop2025", "", 1, "Census Vintage 2025 estimates", "2025"),
-    ("pop_change_2020_25", "Population change, 2020 to 2025", "%", "change", "pop2025", "pop2020", 100, "Census 2020, Vintage 2025", "2020-2025"),
-    ("density_2025", "Residents per square mile of land, 2025", "per sq mi", "ratio", "pop2025", "land_sqmi", 1, "Vintage 2025; 2020 Gazetteer", "2025"),
-    ("share_under18", "Residents under 18", "%", "rate", "acs_under18", "acs_pop", 100, "ACS 2020-2024 B01001", "2020-2024"),
-    ("share_65plus", "Residents 65 and over", "%", "rate", "acs_65plus", "acs_pop", 100, "ACS 2020-2024 B01001", "2020-2024"),
-    ("share_hispanic", "Hispanic or Latino", "%", "rate", "acs_hispanic", "acs_hisp_base", 100, "ACS 2020-2024 B03002", "2020-2024"),
-    ("share_nh_white", "White alone, not Hispanic", "%", "rate", "acs_nh_white", "acs_hisp_base", 100, "ACS 2020-2024 B03002", "2020-2024"),
-    ("share_nh_black", "Black alone, not Hispanic", "%", "rate", "acs_nh_black", "acs_hisp_base", 100, "ACS 2020-2024 B03002", "2020-2024"),
-    ("share_nh_asian", "Asian alone, not Hispanic", "%", "rate", "acs_nh_asian", "acs_hisp_base", 100, "ACS 2020-2024 B03002", "2020-2024"),
-    ("share_foreign_born", "Foreign-born residents", "%", "rate", "acs_foreign_born", "acs_nativity_base", 100, "ACS 2020-2024 B05002", "2020-2024"),
-    ("households", "Households", "households", "count", "acs_households", "", 1, "ACS 2020-2024 B11001", "2020-2024"),
-    ("median_hh_income", "Median household income (estimated from brackets)", "$ (2024)", "median", "acs_inc_b*", "", 1, "ACS 2020-2024 B19001", "2020-2024"),
-    ("poverty_rate", "Residents below the poverty line", "%", "rate", "acs_poverty", "acs_pov_base", 100, "ACS 2020-2024 B17001", "2020-2024"),
-    ("share_bachelors", "Bachelor's degree or higher, 25 and over", "%", "rate", "acs_bachelors_plus", "acs_pop25", 100, "ACS 2020-2024 B15003", "2020-2024"),
-    ("lf_participation", "Labour force participation, 16 and over", "%", "rate", "acs_labor_force", "acs_pop16", 100, "ACS 2020-2024 B23025", "2020-2024"),
-    ("unemployment_rate", "Unemployment rate (civilian labour force)", "%", "rate", "acs_unemployed", "acs_civ_lf", 100, "ACS 2020-2024 B23025", "2020-2024"),
-    ("share_uninsured", "Residents without health insurance", "%", "rate", "acs_uninsured", "acs_ins_base", 100, "ACS 2020-2024 B27010", "2020-2024"),
-    ("share_owner_occupied", "Owner-occupied homes", "%", "rate", "acs_owner_occ", "acs_occ_units", 100, "ACS 2020-2024 B25003", "2020-2024"),
-    ("median_home_value", "Median owner-occupied home value (estimated from brackets)", "$ (2024)", "median", "acs_val_b*", "", 1, "ACS 2020-2024 B25075", "2020-2024"),
-    ("share_rent_burdened", "Renters paying 30%+ of income on rent", "%", "rate", "acs_rent_burdened", "acs_renters_computed", 100, "ACS 2020-2024 B25070", "2020-2024"),
-    ("share_no_vehicle", "Households without a vehicle", "%", "rate", "acs_hh_no_vehicle", "acs_hh_vehicles_base", 100, "ACS 2020-2024 B08201", "2020-2024"),
-    ("share_work_home", "Workers working from home", "%", "rate", "acs_work_home", "acs_workers", 100, "ACS 2020-2024 B08301", "2020-2024"),
-    ("mean_commute_min", "Mean travel time to work (those not working from home)", "minutes", "ratio", "acs_travel_minutes", "acs_commuters", 1, "ACS 2020-2024 B08013, B08301", "2020-2024"),
-    ("qcew_estabs", "Establishments", "establishments", "count", "qcew_estabs", "", 1, "BLS QCEW 2024 annual", "2024"),
-    ("qcew_jobs", "Jobs (annual average employment)", "jobs", "count", "qcew_jobs", "", 1, "BLS QCEW 2024 annual", "2024"),
-    ("qcew_avg_weekly_wage", "Average weekly wage", "$", "ratio", "qcew_wages", "qcew_job_weeks", 1, "BLS QCEW 2024 annual", "2024"),
-    ("jobs_per_employed_resident", "Jobs per employed resident", "ratio", "ratio", "qcew_jobs", "acs_employed", 1, "QCEW 2024; ACS 2020-2024 B23025", "2024 / 2020-2024"),
-    ("share_jobs_government", "Jobs in government (federal, state, local)", "%", "rate", "qcew_jobs_gov", "qcew_jobs", 100, "BLS QCEW 2024 annual", "2024"),
-] + [(f"share_jobs_{c}", f"Private jobs: {n}", "%", "rate", f"qcew_jobs_{c}", "qcew_jobs", 100, "BLS QCEW 2024 annual", "2024")
-     for c, n in SUPERSECTORS.items()] + [
-    ("gdp", "GDP (current dollars)", "$ thousands", "count", "bea_gdp", "", 1, "BEA CAGDP2 2024", "2024"),
-    ("gdp_real", "Real GDP (chained 2017 dollars)", "$ thousands", "count", "bea_gdp_real", "", 1, "BEA CAGDP9 2024", "2024"),
-    ("gdp_per_job", "GDP per QCEW job", "$", "ratio", "bea_gdp", "qcew_jobs", 1000, "BEA CAGDP2 2024; QCEW 2024", "2024"),
-    ("personal_income", "Personal income", "$ thousands", "count", "bea_personal_income", "", 1, "BEA CAINC4 2024", "2024"),
-    ("pc_personal_income", "Per capita personal income", "$", "ratio", "bea_personal_income", "bea_population", 1000, "BEA CAINC4 2024", "2024"),
-    ("share_income_transfers", "Personal income from transfer receipts", "%", "rate", "bea_transfers", "bea_personal_income", 100, "BEA CAINC4 2024", "2024"),
-]
+# measures (measures.yaml, docs/specs/layers.md): the single registry of every measure's rollup rule and tier; the
+# catalogue and themes below are read from it, so every level (and any custom area) is rolled up the same way
+import yaml  # noqa: E402
+MEASURES = yaml.safe_load(open(os.path.join(HERE, "measures.yaml")))
+CATALOGUE = [(m["id"], m["label"], m["unit"], m["kind"], m["numerator"], m.get("denominator", ""), m.get("scale", 1), m["source"], m["year"])
+             for m in MEASURES["measures"]]
+THEMES = [(t, [m["id"] for m in MEASURES["measures"] if m["theme"] == t]) for t in dict.fromkeys(m["theme"] for m in MEASURES["measures"])]
+RULE = {"count": "sum", "rate": "weighted_mean", "ratio": "weighted_mean", "change": "recompute", "median": "recompute"}
+for m in MEASURES["measures"]:  # the build implements these kinds; a kind's rollup must match the registry's rule
+    assert RULE.get(m["kind"]) == m["rollup"], f"{m['id']}: kind {m['kind']} with rollup {m['rollup']}"
 
 
-THEMES = [("Population", ["pop2020", "pop2025", "pop_change_2020_25", "density_2025", "share_under18", "share_65plus"]),
-          ("Origin", ["share_hispanic", "share_nh_white", "share_nh_black", "share_nh_asian", "share_foreign_born"]),
-          ("Income and poverty", ["households", "median_hh_income", "poverty_rate", "pc_personal_income", "share_income_transfers"]),
-          ("Education and work", ["share_bachelors", "lf_participation", "unemployment_rate", "share_uninsured"]),
-          ("Housing and commuting", ["share_owner_occupied", "median_home_value", "share_rent_burdened", "share_no_vehicle",
-                                     "share_work_home", "mean_commute_min"]),
-          ("Jobs and wages", ["qcew_estabs", "qcew_jobs", "qcew_avg_weekly_wage", "jobs_per_employed_resident", "share_jobs_government"]
-           + [f"share_jobs_{c}" for c in SUPERSECTORS]),
-          ("Economy", ["gdp", "gdp_real", "gdp_per_job", "personal_income"])]
+SUBEST = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_{s}.csv"
+
+
+def county_estimates():
+    """{county: (April 2020 estimates base, July 2025 estimate)}, Vintage 2025, Puerto Rico included."""
+    sys.path.insert(0, os.path.join(R, "units"))
+    import build_units as bu
+    out = {}
+    for r in csv.DictReader(open(bx.fetch(bu.EST), encoding="latin-1")):
+        if r["SUMLEV"] == "050":
+            out[r["STATE"] + r["COUNTY"]] = (int(r["ESTIMATESBASE2020"]), int(r["POPESTIMATE2025"]))
+    pr = collections.defaultdict(dict)
+    for r in csv.DictReader(open(bx.fetch(bu.PR_EST), encoding="latin-1")):
+        if r["SUMLEV"] == "050":
+            pr["72" + r["MUNICIPIO"]][r["YEAR"]] = int(r["POPESTIMATE"])
+    for f, y in pr.items():
+        out[f] = (y["1"], y[bu.PR_YEAR])
+    return out
 
 
 def national_qcew():
@@ -169,6 +154,20 @@ def main():
     comp = {k: collections.defaultdict(lambda: None) for k in units}
     for k, u in units.items():
         comp[k]["pop2020"] = float(u["pop2020"]); comp[k]["pop2025"] = float(u["pop2025_est"])
+    # April 2020 estimates base: counties from the Census Bureau; pieces from their tracts (regions/pieces/tract_pop2025.csv,
+    # the sub-county method, which also gives the pieces' 2025 estimates in atlas_units.csv)
+    import build_tract_estimates as te
+    est, tre = county_estimates(), te.load()
+    pcs = collections.defaultdict(list)
+    for k, u in units.items():
+        if u["unit_type"] == "piece":
+            pcs[u["county_fips"]].append(k)
+    tbase = collections.Counter()
+    for g, k in unit_of.items():
+        if g in tre and units[k]["unit_type"] == "piece":
+            tbase[k] += tre[g][2]
+    for k, u in units.items():
+        comp[k]["pop_base2020"] = tbase[k] if k in tbase else float(est[u["county_fips"]][0])
 
     # land area: 2020 Gazetteer tracts (square miles)
     z = zipfile.ZipFile(bx.fetch(GAZ))
@@ -246,7 +245,7 @@ def main():
                     combo_val[cb][name] = data.get(cb, {}).get(l)
     combo_of = {m: cb for cb, ms in combos.items() for m in ms}
 
-    names = ["pop2020", "pop2025", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters", "qcew_estabs", "qcew_jobs", "qcew_wages",
+    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters", "qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
     with open(os.path.join(HERE, "components_units.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["unit_id"] + names)
@@ -341,8 +340,12 @@ def main():
     order = [i for _, ids in THEMES for i in ids]
     cat = {c[0]: c for c in CATALOGUE}
     vals = lambda r: [None if r[i] == "" else r[i] for i in order]
+    mreg = {m["id"]: m for m in MEASURES["measures"]}
     js = {"catalogue": [{"id": i, "label": cat[i][1], "unit": cat[i][2], "kind": cat[i][3], "source": cat[i][7], "year": cat[i][8],
-                         "theme": theme_of[i]} for i in order], "us": vals(us), "levels": {}}
+                         "theme": theme_of[i], "layer": mreg[i]["layer"], "group": mreg[i]["group"], "rollup": mreg[i]["rollup"],
+                         "tier": mreg[i]["tier"]} for i in order], "us": vals(us), "levels": {},
+          "with_pieces": {lvl: sorted(head[list(head)[0]] for head, ms in rows if any(units[m]["unit_type"] == "piece" for m in ms))
+                          for lvl, rows in levels.items() if lvl != "units"}}
     keycol = {"units": "unit_id", "districts": "district_id", "subregions": "subregion_id", "metros": "cbsa", "counties": "county_fips"}
     for lvl, kc in keycol.items():
         js["levels"][lvl] = {r[kc]: vals(r) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))}
