@@ -1,6 +1,6 @@
 """BEA county data for every atlas unit (docs/specs/allocation-keys.md).
 
-Tables (latest year BEA publishes for counties):
+Tables (latest year BEA publishes for counties, found from each file; BEA_YEAR=<year> pins it):
   CAGDP2 (GDP, current $) and CAGDP9 (real GDP, chained 2017 $), 2024
   CAINC5N (earnings by industry, place of work), 2024
   CAINC4 (personal income and its components, place of residence), 2024
@@ -32,9 +32,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "keys"))
 import build_crosswalk as bx  # noqa: E402
 import build_keys as bk  # noqa: E402
 
-ZIPS = {"CAGDP2": ("CAGDP2__ALL_AREAS_2001_2024.csv", "2024"), "CAGDP9": ("CAGDP9__ALL_AREAS_2001_2024.csv", "2024"),
-        "CAINC5N": ("CAINC5N__ALL_AREAS_2001_2024.csv", "2024"), "CAINC4": ("CAINC4__ALL_AREAS_1969_2024.csv", "2024"),
-        "CAINC35": ("CAINC35__ALL_AREAS_1969_2022.csv", "2022"), "CAEMP25N": ("CAEMP25N__ALL_AREAS_2001_2022.csv", "2022")}
+# tables read; each uses its latest year (the last year column of the file inside BEA's zip, whose name carries the span,
+# e.g. CAGDP2__ALL_AREAS_2001_2024.csv), so a new release (2025 county GDP, due 2026-12-02) is picked up without code
+# changes. BEA_YEAR=<year> pins every table to that year where it has one. A refreshed zip needs PIECES_REFRESH=1 (pins).
+ZIPS = {t: None for t in ("CAGDP2", "CAGDP9", "CAINC5N", "CAINC4", "CAINC35", "CAEMP25N")}
 URL = "https://apps.bea.gov/regional/zip/{t}.zip"
 GDP_SECTORS = {"3": "11", "6": "21", "10": "22", "11": "23", "12": "31-33", "34": "42", "35": "44-45", "36": "48-49", "45": "51",
                "51": "52", "56": "53", "60": "54", "64": "55", "65": "56", "69": "61", "70": "62", "76": "71", "79": "72", "82": "81"}
@@ -59,12 +60,23 @@ def num(v):
         return None  # (D) withheld, (NA), (NM), (L) and similar
 
 
+def member(z, table):
+    """The table's all-areas file inside BEA's zip (its name carries the year span)."""
+    ms = [n for n in z.namelist() if n.startswith(f"{table}__ALL_AREAS_") and n.endswith(".csv")]
+    if len(ms) != 1:
+        raise SystemExit(f"{table}: expected one ALL_AREAS file in the zip, found {ms}")
+    return ms[0]
+
+
 def load(table, areas):
-    name, year = ZIPS[table]
     z = zipfile.ZipFile(bx.fetch(URL.format(t=table)))
+    name = member(z, table)
     out, desc = collections.defaultdict(dict), {}
     with z.open(name) as fh:
-        r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1")); h = next(r); col = h.index(year)
+        r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1")); h = next(r)
+        years = [c.strip() for c in h if c.strip().isdigit()]
+        year = os.environ.get("BEA_YEAR") if os.environ.get("BEA_YEAR") in years else years[-1]
+        col = [c.strip() for c in h].index(year)
         for row in r:
             if len(row) <= col:
                 continue
@@ -95,7 +107,7 @@ def main():
     # BEA areas: counties, plus combinations (Virginia, Hawaii) that hold unit counties
     allareas = set()
     z = zipfile.ZipFile(bx.fetch(URL.format(t="CAINC4")))
-    with z.open(ZIPS["CAINC4"][0]) as fh:
+    with z.open(member(z, "CAINC4")) as fh:
         r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1")); next(r)
         names = {}
         for row in r:

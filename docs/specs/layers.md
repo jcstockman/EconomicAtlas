@@ -69,6 +69,36 @@ The proposal:
 
 The proposal is being checked against the v1 registry (`atlas_v1/registry.json`, a snapshot of the published Metro Economic Atlas registry) and against the 2026-11-20 factor analysis of 47 component intensities. The checks: double counts of NIH, power and SOC 15/17/19; the university–research factor; manufacturing loading with freight; and Labor components tracking population. The result is recorded here before any pillar is rebuilt.
 
+### Review findings (2026-11-29, awaiting decision)
+
+A review against the v1 registry found the proposal's overall shape sound:
+- Universities & Research captures the university–research factor.
+- NIH is counted once.
+- Employment and wage mass move out of points into Base, removing a true duplicate (Base Jobs is the same QCEW series as Labor's employment mass).
+
+It found these problems, each with a proposed change:
+
+1. **"One source, one pillar" can't hold literally**: QCEW feeds 8 point pillars and Base, and ACS feeds 6 pillars. Apply the rule per series and cell (source × table × NAICS/ownership cell) to point pillars only; Context denominators and Flows are exempt.
+2. **Universities & Research counts university money two or three times** (HERD plus university grants plus all-recipient NIH), and state universities twice (Higher education jobs plus a separate item). Define it as HERD, plus federal R&D grants to non-university nonprofits (NIH included, so NIH is counted once), plus Higher education. Drop the separate university-grants, all-recipient NIH and state-universities items.
+3. **Overlaps the factor analysis didn't show**:
+   - federal labs (FFRDCs) are also funded through Federal contracts;
+   - SBIR contracts sit inside Federal contracts;
+   - state hospitals (QCEW state 622) are in both State government and Health care jobs.
+
+   Subtract state 6112/6113 and 622 from QCEW ownership 2. Keep labs in Government & Defense, or strip the lab operator contracts. Exclude SBIR/STTR actions from contracts.
+4. **SOC 15/17/19 counted once**: put all OEWS occupations in Talent and drop Tech workforce from Innovation & Venture.
+5. **Moving generating capacity doesn't fix the power double count**, because clean-energy capacity still overlaps generation. Use one power measure (EIA-923 net generation), make clean energy a build-out measure at ≤10%, and keep agriculture. It isn't a double count; it co-loads with energy because both are rural.
+6. **Freight stays in Infrastructure.** Its co-loading with manufacturing is partly built in: freight is shared to counties by goods-handling jobs, NAICS 31–33 included. Take 21 and 31–33 out of the freight key.
+7. **Broadband**: keep it at its v1 weight (7.5%), not 15%, or move it to Outcomes as a rate.
+8. **Population proxies**: without Higher education, Talent is 100% population-tracking components (mass ρ ≥ 0.9). Without NIH, 73% of Health Care follows population. For these two, publish the size-adjusted residual as the headline. Rebuild Health Care around regional service: health jobs above the size-class median, and non-resident Medicare stays.
+9. **Size-adjusted residual**: log(points + 1) on log population, fitted on CBSAs (pillar elasticities run from 0.72 to 1.27).
+10. **Bookkeeping**:
+    - poverty and median income move from Housing to Outcomes (done in `measures.yaml`);
+    - Labor's sector structure and commuting flows move to Base;
+    - Talent and Universities & Research need Structure and Flows measures;
+    - "summed" must not mean an official composite (decision 3);
+    - Corporate Power, effectively one measure, is an exception to the component-count checks.
+
 ## Interface (decided 2026-11-29)
 
 The interface work goes into the Metro Economic Atlas, the product under adopted decision 1. The Economic Atlas Map's US, metro and county views, area profiles and 46 indicators become that atlas's geography layer and its Context and Outcomes data. The Economic Atlas Map then points to the atlas.

@@ -1,0 +1,63 @@
+# Atlas build chain (docs/specs/*.md). Every step reads and writes files in regions/; inputs are fetched into CACHE once,
+# logged and pinned by SHA-256 (regions/pieces/inputs/manifest.csv), so a rebuild from the same inputs is identical.
+#
+#   make all CACHE=/path/to/cache          the whole chain after a geography or data change
+#   make pieces | release VERSION=1.4      county pieces, then freeze a numbered release
+#   make data                              QCEW and BEA by atlas unit (BEA picks its latest year; BEA_YEAR=2025 pins it)
+#   make atlas MAPSHAPER=/path/to/mapshaper    indicators, checks and the map's US shapes
+#
+# A source that changed upstream (a new BEA or Census release) stops the build at its pin: rerun with PIECES_REFRESH=1
+# to accept it, then `make inputs` to re-pin. Grouping counties is slow and separate: `make groups FIPS="04013"`.
+
+CACHE ?= $(error set CACHE=/path/to/a/cache/directory)
+PY := python3
+R := regions
+VERSION ?= $(shell cat $(R)/pieces/VERSION)
+MAPSHAPER ?= mapshaper
+FIPS ?=
+
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes inputs check
+
+all: estimates pieces units keys data metros atlas inputs
+
+estimates:                       ## tract 2025 estimates (sub-county method)
+	cd $(R)/pieces && $(PY) build_tract_estimates.py --cache $(CACHE)
+
+groups:                          ## regroup counties into pieces (slow; FIPS="..." for some counties)
+	cd $(R)/pieces && $(PY) build_groups.py --cache $(CACHE) $(if $(FIPS),--fips $(FIPS))
+
+pieces:                          ## crosswalk, demographics, shapes, subareas, checks
+	cd $(R)/pieces && $(PY) build_crosswalk.py --cache $(CACHE) && $(PY) build_demographics.py --cache $(CACHE) \
+	  && $(PY) build_geojson.py --cache $(CACHE) && $(PY) build_subareas.py --cache $(CACHE) && $(PY) check_pieces.py --cache $(CACHE)
+
+release:                         ## freeze pieces release $(VERSION) (runs the checks first)
+	cd $(R)/pieces && $(PY) release.py --cache $(CACHE) --version $(VERSION)
+
+units:                           ## atlas units and the 2010 tract mapping
+	$(PY) $(R)/units/build_units.py --cache $(CACHE) && $(PY) $(R)/units/build_tract2010.py --cache $(CACHE)
+
+keys:                            ## allocation keys for split counties
+	$(PY) $(R)/keys/build_keys.py --cache $(CACHE)
+
+data:                            ## QCEW and BEA by atlas unit
+	$(PY) $(R)/data/apply_qcew.py --cache $(CACHE) && $(PY) $(R)/data/apply_bea.py --cache $(CACHE)
+
+validate:                        ## metro-as-county validation of the keys (independent of the pieces)
+	$(PY) $(R)/keys/validate_keys.py --cache $(CACHE)
+
+metros:                          ## districts and subregions, and their checks
+	cd $(R)/metros && $(PY) build_metros.py --cache $(CACHE) && $(PY) check_metros.py --cache $(CACHE)
+
+atlas: shapes                    ## indicator tables (measures.yaml) and their checks
+	cd $(R)/atlas && $(PY) build_indicators.py --cache $(CACHE) && $(PY) check_indicators.py --cache $(CACHE)
+
+shapes:                          ## light US shapes for the map (needs mapshaper: npm install mapshaper@0.6.102)
+	cd $(R)/atlas && $(PY) build_us_shapes.py --mapshaper $(MAPSHAPER)
+
+inputs:                          ## re-pin every input read by the last build
+	cd $(R)/pieces && $(PY) freeze_inputs.py --cache $(CACHE)
+
+check:                           ## all checks, without rebuilding
+	cd $(R)/pieces && $(PY) check_pieces.py --cache $(CACHE)
+	cd $(R)/metros && $(PY) check_metros.py --cache $(CACHE)
+	cd $(R)/atlas && $(PY) check_indicators.py --cache $(CACHE)
