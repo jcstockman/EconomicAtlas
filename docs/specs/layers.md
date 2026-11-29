@@ -278,6 +278,24 @@ A plant goes to the piece containing its coordinates (the nearest piece of the c
 
 **Not on atlas units:** power plant control flows (operator to plant), which are county to county.
 
+**8. Public Sector & Institutions (v2.0, 2026-11-29; Government & Defense in the adopted map).** `regions/pillars/build_public_units.py` (`make public`) writes `public_units.json` (atlas units and the subareas of pieces), published as `data/pillars/public/units.json`. It keeps the v1 components. The adopted map's changes wait: state universities and university grants move to Universities & Research, state hospitals leave state government, and SBIR and lab-operator contracts leave contracts. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_fed, fedjobs, postal (25%) | QCEW 2025 federal jobs (ownership 1), allocated with the government keys as for Base |
+| p_mil, mil (20%) | ACS 2020–2024 B23025_006 armed forces, summed from tracts (exact) |
+| p_state, statejobs, fill (15%) · localjobs | QCEW 2025 state (ownership 2) · local (ownership 3) jobs, allocated as for Base |
+| p_con, contracts (20%) | USAspending FY2025 contract obligations (A–D, NAICS 524114 out) by place of performance, queried for each county by 119th congressional district; each county-district part spread over its tracts by professional-services jobs (LODES 8 WAC 2024, NAICS 54) |
+| p_gra, grants (10%) | USAspending FY2025 project grants and cooperative agreements to higher-education and nonprofit recipients, the same way, by education jobs (NAICS 61) |
+| p_lab, labrd (10%) | the county file's FFRDCs at their sites (`regions/pillars/public_labs.csv`); √ per lab |
+| pop · jobs, alloc | 2025 sub-county population · QCEW total jobs |
+
+Tracts go to districts by their 2020 centre of population (TIGERweb 119th Congressional Districts). Obligations with no district (most of the unmatched: $4.0B of grants, $0.5B of contracts), or with a district that holds none of the county's tract centres, are spread over the whole county by the same jobs. The placed contracts reproduce the county file's totals (Fairfax $43,685M against $43,674M). Connecticut's Capitol region takes the Hartford and Tolland County figures USAspending still reports, restricted to its tracts. Pieces add up to their county in every field (gap 1×10⁻⁵). The government employment mix stays keyed.
+
+**What changes:** Fairfax's North & West County (Reston & Tysons) holds 19.56 of the county's 25.97 points: MITRE's McLean labs (8.10) and 9.67 of the 12.67 contract points. Fort Worth has 6.86 of Tarrant County's 10.09 contract points (Lockheed Martin), and Alameda's Hayward, Fremont & Tri-Valley the Livermore labs (6.21 lab points).
+
+**Not on atlas units:** contract flows (contractor county to place of performance), which are county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
