@@ -8,6 +8,7 @@
 #   make places OUT=/path/to/atlas/data/places  the Metro Viewer's data, to republish
 #   make geo PILLARS=.../data/pillars OUT=.../data/geo   the atlas geography shared by every pillar
 #   make base PILLARS=.../data/pillars    Economic Base rebuilt on atlas units (regions/pillars/base_units.json)
+#   make housing PILLARS=.../data/pillars Housing rebuilt on atlas units (regions/pillars/housing_units.json)
 #
 # A source that changed upstream (a new BEA or Census release) stops the build at its pin: rerun with PIECES_REFRESH=1
 # to accept it, then `make inputs` to re-pin. Grouping counties is slow and separate: `make groups FIPS="04013"`.
@@ -19,7 +20,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -64,6 +65,9 @@ base:                            ## Economic Base on atlas units: make base PILL
 	$(PY) $(R)/data/apply_qcew.py --cache $(CACHE) --year 2019 && $(PY) $(R)/data/apply_qcew.py --cache $(CACHE) --year 2025 \
 	  && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) --year 2019 && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) --year 2023 \
 	  && $(PY) $(R)/pillars/build_base_units.py --pillars $(abspath $(PILLARS))
+
+housing:                         ## Housing on atlas units: make housing PILLARS=<atlas data/pillars> (ACS tracts, FHFA ZIP5 index)
+	$(PY) $(R)/pillars/build_housing_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)

@@ -158,6 +158,33 @@ Pieces add up to their county in every field (largest gap 8×10⁻¹⁰). Connec
 
 **Not yet on atlas units:** Base's commuting flows (the flow files are county to county), and Puerto Rico, which the county file leaves out.
 
+**2. Housing & Demographics (v2.0, 2026-11-29).** `regions/pillars/build_housing_units.py` (`make housing`) writes `housing_units.json`, published as `data/pillars/housing/units.json`. Whole-county units keep their published rows. The pieces take each county value times their share from the source that measures the field:
+
+| Fields | Piece share of the county from |
+|---|---|
+| acs_pop, u18, a2544, a65p, fb, fb_u, hisp, wnh, bnh, anh, onh, pov_u, pov, hh, own, rent, hu, vac, burd, burd_u | ACS 2020–2024 counts summed from tracts (the county figure is the sum of its tracts) |
+| pop25 · pop20 · pop24 | 2025 sub-county estimates · the tracts' April 2020 estimates base · the 2020 share moved toward the 2025 share by the time elapsed |
+| births · deaths · intmig | women 15–44 · residents 65+ · foreign-born residents who entered in 2010 or later (ACS) |
+| dommig | the piece's population change less natural increase and international migration, so its accounts close; the county's remainder (the Census Bureau's residual) shared by population |
+| permits · permits1 · permits5 | homes built in 2020 or later: all (B25034) · single-family · 5+ units (B25127) |
+| hpi_w5 · hpi_w1 · hpi_n | FHFA's annual ZIP5 index (developmental), each ZIP spread over its ZCTA's tracts by owner homes and land; the piece's owner-weighted change, shifted so the county's owner-weighted mean equals its published change; owner homes |
+| med_age · med_rent · med_inc · med_val | summed tract brackets (B01001 · B25063) · the atlas indicators (B19001, B25075 brackets) |
+
+The unit file also has medians for the atlas levels:
+- **Whole counties:** their published medians.
+- **Districts and subregions:** medians from summed brackets.
+- **Metro areas:** the published CBSA medians.
+
+Housing's panels now show medians at every atlas level.
+
+Pieces add up to their county in every additive field (gap 4×10⁻⁶).
+
+**ACS gap in Suffolk County, NY:** the 2024 ACS tract file has no rows for 14 of Suffolk's 2020 tracts (76,505 residents in 2020), though its county figures include them. Housing scales each Suffolk piece's ACS sums by its 2020 population over that of its tracts with ACS rows. The atlas indicators still sum the tracts as published, so their Suffolk household counts are about 4% low; rates are unaffected.
+
+**What changes:** pieces have their own growth paths. North Collin grew +42.6% (domestic migration +32.9%) and South Collin +5.2% (−3.5%). Westside home prices rose 26% since 2020, against 48% in Santa Clarita & Antelope Valley. Medians differ by piece: Central, South & West Phoenix is 31.3 years old, the Far West Valley 41.9. NYC's pieces still share one growth rate, because the Census Bureau estimates New York city as a single place within each borough.
+
+**Not yet on atlas units:** migration flows, which are county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
@@ -208,7 +235,11 @@ Pieces add up to their county in every field (largest gap 8×10⁻¹⁰). Connec
     - share of the area's metro.
 
     Rates, ratios, medians and changes are already normalized, so the control is off for them.
-  - **Scale:** *National* keeps the national classes (sevenths of a national reference set; one value, one colour in every metro). *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro, for example New York's subareas from Harlem to the Upper East Side, which are nearly all in the top national classes.
+  - **Scale:**
+    - *National* keeps the national classes: sevenths of a national reference set, so one value gets one colour in every metro, rural counties included.
+    - *All metros* (since 2026-11-29) uses sevenths of the areas of the kind drawn in all 58 metro areas, so rural counties do not set the scale. For example, it uses New York's subareas against the 1,360 subareas and whole-county units in all metros, and districts against all 255 districts.
+    - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income runs $32k–$200k against the 630 areas of the eleven 5M+ metros, instead of $16k–$182k nationally.
+    - *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro.
 - **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 896 subareas inside the metros' county pieces (2020 PUMA parts), with whole-county units drawn as themselves.
   - **Profile:** each subarea has the 46 indicators (tract sums where exact; QCEW and BEA keyed from its piece) and every pillar's points, shared from the piece by the same keys one level down (`data/geo/subareas.json`). Each value is ranked among all 918 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.

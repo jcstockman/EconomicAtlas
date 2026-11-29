@@ -116,6 +116,7 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
 
 ## Limits and next steps
 
+- **ACS gap in Suffolk County, NY:** the 2024 ACS tract file has no rows for 14 of Suffolk's 2020 tracts (76,505 residents in 2020). ACS counts summed for Suffolk's pieces, districts and subregion are about 4% low; rates are unaffected. Housing on atlas units corrects for it (`docs/specs/layers.md`).
 - **No margins of error.** ACS estimates for small pieces and districts are less precise than for counties; summing the published MOEs (root sum of squares) would give one.
 - **Puerto Rico** has no BEA indicators.
 - **Withheld QCEW supersectors** leave some shares blank, for example Information in 18 metros. A residual allocation (private total minus the published supersectors, shared by the withheld sectors' keys) could fill them.

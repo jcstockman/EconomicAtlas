@@ -797,9 +797,12 @@ window.PillarView = (() => {
         const a = out.get(k);
         if (!a.ho) { a.ho = Object.fromEntries(nf.filter(x => ad.has(x)).map(x => [x, 0])); }
         nf.forEach((x, i) => { if (ad.has(x)) a.ho[x] += v[i]; });
-        if (lv === 'county' || (lv === 'unit' && !f.includes('-'))) D.hol.fields.forEach((x, j) => { a.ho[x] = v[mi + j]; });
+        if (lv === 'county' || lv === 'unit') D.hol.fields.forEach((x, j) => { a.ho[x] = v[mi + j]; });   // keyed pieces carry no medians
       }
-      if (ATL(lv)) { for (const a of out.values()) if (a.ho) D.hol.fields.forEach(x => { if (a.ho[x] === undefined) a.ho[x] = null; }); }
+      if (ATL(lv)) {      // atlas areas: medians from Housing's own unit file where it is built on atlas units, else none
+        const NL = window.AtlasGeo.native.housing && window.AtlasGeo.native.housing.levels;
+        for (const a of out.values()) if (a.ho) D.hol.fields.forEach((x, j) => { const r = NL && NL[lv] && NL[lv][a.k]; if (r) a.ho[x] = r[j]; else if (a.ho[x] === undefined) a.ho[x] = null; });
+      }
       else if (lv !== 'county') for (const a of out.values()) if (a.ho) {
         const L = D.hol, r = (L[lv] && L[lv][a.k]) || L.cbsa[a.k];
         L.fields.forEach((x, j) => { a.ho[x] = r ? r[j] : null; });
@@ -2045,7 +2048,9 @@ window.PillarView = (() => {
     const nat = G.native && G.native[S.pid];
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
       const w2 = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
-      return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').split(' ')[0])}): pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
+      const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
+        housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets' }[S.pid] || 'pieces take their own figures';
+      return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').split(' ')[0])}): ${how}. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     }
     return `<p class="note atlnote">${what} Keyed piece values are interim, until this pillar is rebuilt on atlas units. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
   }
