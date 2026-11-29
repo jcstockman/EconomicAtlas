@@ -5,6 +5,8 @@
 #   make pieces | release VERSION=1.4      county pieces, then freeze a numbered release
 #   make data                              QCEW and BEA by atlas unit (BEA picks its latest year; BEA_YEAR=2025 pins it)
 #   make atlas MAPSHAPER=/path/to/mapshaper    indicators, checks and the map's US shapes
+#   make places OUT=/path/to/atlas/data/places  the Metro Viewer's data, to republish
+#   make geo PILLARS=.../data/pillars OUT=.../data/geo   the atlas geography shared by every pillar
 #
 # A source that changed upstream (a new BEA or Census release) stops the build at its pin: rerun with PIECES_REFRESH=1
 # to accept it, then `make inputs` to re-pin. Grouping counties is slow and separate: `make groups FIPS="04013"`.
@@ -16,7 +18,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -53,6 +55,12 @@ atlas: shapes                    ## indicator tables (measures.yaml) and their c
 
 shapes:                          ## light US shapes for the map (needs mapshaper: npm install mapshaper@0.6.102)
 	cd $(R)/atlas && $(PY) build_us_shapes.py --mapshaper $(MAPSHAPER)
+
+places:                          ## the Metro Economic Atlas's Places data (atlas_app/README.md): make places OUT=DIR
+	cd $(R)/atlas && $(PY) build_atlas_places.py --out $(abspath $(OUT))
+
+geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
+	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)
 
 inputs:                          ## re-pin every input read by the last build
 	cd $(R)/pieces && $(PY) freeze_inputs.py --cache $(CACHE)

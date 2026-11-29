@@ -125,3 +125,55 @@ It found these problems, each with a proposed change:
 ## Interface (decided 2026-11-29)
 
 The interface work goes into the Metro Economic Atlas, the product under adopted decision 1. The Economic Atlas Map's US, metro and county views, area profiles and 46 indicators become that atlas's geography layer and its Context and Outcomes data. The Economic Atlas Map then points to the atlas.
+
+**Done 2026-11-29, then reshaped the same day** (see Shared geography). A first version folded the Economic Atlas Map in as a **Places** entry with its three views. It then became:
+- the **atlas geography in every pillar**;
+- the **Metro Viewer**, with Places' United States and county-pieces views moving to the pillars' atlas-unit level.
+
+The Economic Atlas Map opens with a link to the matching place in the atlas, and stays as a reference copy.
+
+Next: the pillars are rebuilt one at a time on atlas units (adopted pillar map). Each rebuilt pillar's own unit values replace its keyed ones.
+
+## Shared geography (decided and built 2026-11-29)
+
+**Decisions** (2026-11-29):
+1. The atlas geography is one unit across pillars. Every pillar view offers metro areas, subregions, districts and atlas units, beside counties, CBSAs, divisions and CSAs.
+2. Until a pillar is rebuilt on atlas units, the pieces of split counties take its county values by allocation key, marked estimated.
+3. Places becomes the **Metro Viewer**: a metro drill-down that later extends to subarea statistics.
+
+**How it works.** `regions/atlas/build_atlas_geo.py` (`make geo`) writes `data/geo/units.json` (362 KB):
+- **Units:** the 3,315 atlas units and their district, subregion and metro area.
+- **Key shares:** for the 55 counties split into several pieces, the share of each key that falls in each piece.
+- **Field map:** for every field of every pillar's county file (280 fields), the key that shares it:
+
+  | Field type | Key |
+  |---|---|
+  | Workplace measures | LODES jobs or wage-weighted jobs by sector; QCEW and BEA as allocated by sector |
+  | Government | the ACS-calibrated federal and state keys |
+  | Residence measures | ACS counts summed from tracts; 2025 sub-county populations |
+  | Land-based measures | land area |
+
+  - **Exact fields:** 19 fields have a key that measures the same thing, so their piece values are exact (ACS demographic counts, adults with degrees).
+  - **Points:** a piece's points are the sum of its component points, so pieces add up exactly to their county. All 280 fields were checked, with gaps under 2×10⁻⁶ and every pillar still at 1,000.
+  - **Medians:** medians (median age, income, home value, rent) are not shared out; pieces leave them blank.
+  - **Also keyed:** Labor's jobs by sector (one key per sector) and each pillar's detail classes.
+
+  `data/geo/units-topo.json` (1.2 MB) holds the 3,237 unit shapes outside Puerto Rico, in the same TopoJSON form as the county file.
+
+**In the pillar views** (`js/atlas-geo.js`, hooks in `js/pillar-view.js`):
+- **Rows and shapes swap together.** Choosing an atlas level swaps every pillar's county rows for unit rows and the county shapes for unit shapes. Ranks, bubbles, profiles, comparisons and search then work unchanged on the atlas geography.
+- **Not available at atlas levels:** the flow files are county to county, so flow layers, commute-region measures, flow regions, megaregions and commuting between compared areas are off. Every flow file gets empty atlas levels, so nothing breaks.
+- **Panel note:** the panel says which of an area's units are keyed pieces.
+- **Links:** `#labor-district-35620-D06`, `#finance-unit-36061-02`. A compared pair uses `~`.
+
+**Known weakness of the keyed values:** facilities are keyed by the nearest sector, not placed. The pillars' detail files locate airports, ports, universities, plants and refineries only by county. For example, LA County's air passengers are shared by transportation jobs, so the San Gabriel Valley takes some of LAX. Rebuilding each pillar on atlas units removes this.
+
+**Metro Viewer** (`js/metro-view.js`; data `data/places/`, `make places`):
+- **Drill-down:** one of the 58 metro areas, from the metro to its subregions (in the 26 of 2.5M+), districts and atlas units. Selecting an area gives a breadcrumb and its child areas; the map can be drawn at any level.
+- **Profile:**
+  - each point pillar's points, summed from units, with their intensity (share of points over share of US residents) and a national rank among areas of the same kind;
+  - the 46 indicators by layer, with tiers;
+  - a link that opens the same area in any pillar.
+- **Shading:** maps shade by any indicator, or by pillar intensity, which does not grow with size. Colours are national classes.
+- **Subareas:** at the unit level, a Subareas layer outlines the 896 subareas inside the metros' county pieces (2020 PUMA parts). Their statistics are the next extension.
+- **Coverage:** the Metro Viewer covers the 58 metro areas. The pieces of Kern, Honolulu and Hidalgo counties lie outside them and appear only at the pillars' atlas-unit level.

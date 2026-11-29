@@ -1,0 +1,2897 @@
+// Metro Economic Atlas: map view for county-file pillars (Economic Base, Labor Market, Technology & Innovation, Infrastructure & Logistics, Tourism & Recreation, Industrial & Energy, Public Sector & Institutions) and the user-weighted Composite.
+// Every value is summed from county rows with the 2023 crosswalk, so counties, CBSAs, divisions and CSAs always add up.
+// Atlas levels (atlas units, districts, subregions, metro areas; js/atlas-geo.js): the county rows are swapped for unit rows,
+// where the pieces of split counties take county values by allocation key, and the county shapes for unit shapes.
+window.PillarView = (() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const getJSON = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); }).then(j => window.AtlasGeo ? window.AtlasGeo.padFlows(j) : j);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const dark = () => d3.hsl(css('--page') || '#fff').l < 0.5;
+  const BLUE = ['#cde2fb', '#9ec5f4', '#6da7ec', '#3987e5', '#256abf', '#184f95', '#0d366b'];
+  const BLUE_D = ['#0d366b', '#184f95', '#1c5cab', '#2a78d6', '#3987e5', '#6da7ec', '#b7d3f6'];
+  const f0 = d3.format(',.0f'), f1 = d3.format(',.1f'), f2 = d3.format(',.2f'), pc = d3.format('.0%'), pc1 = d3.format('.1%');
+  const money = v => v >= 1e12 ? '$' + f2(v / 1e12) + ' trillion' : v >= 1e9 ? '$' + f1(v / 1e9) + ' billion' : v >= 1e6 ? '$' + f1(v / 1e6) + ' million' : '$' + f0(v);
+  const big = v => v >= 1e6 ? f2(v / 1e6) + ' million' : f0(v);
+  const pcs = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(100 * v).toFixed(1) + '%';
+  const GQ = [['Balanced growth', '#1c5cab', '#6da7ec'], ['Job-led growth', '#14946a', '#2cc48c'], ['Bedroom growth', '#b07d00', '#d9a520'], ['Overheating prices', '#d9622b', '#f07a45'], ['Steady or slow', '#9aa5a8', '#5f6b6e'], ['Declining', '#a32b2b', '#e07070']];
+  const gqCats = () => GQ.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
+  const CTX = new Set(['base', 'housing', 'climate', 'indices']), isCtx = pid => CTX.has(pid);
+  const LV = { county: 'Counties', cbsa: 'CBSAs', div: 'Divisions', csa: 'CSAs', unit: 'Atlas units', district: 'Districts', subregion: 'Subregions', metro: 'Metro areas' };
+  const OMB = ['county', 'cbsa', 'div', 'csa'], ATLV = ['metro', 'subregion', 'district', 'unit'], ATL = lv => ATLV.includes(lv);
+  const NOATL = new Set(['creg', 'freg', 'mega', 'rgx']);   // measures built on county flows or county regions
+  const LVL = { county: 'counties', cbsa: 'CBSAs', div: 'divisions and undivided CBSAs', csa: 'CSAs and CBSAs outside them', unit: 'atlas units', district: 'districts', subregion: 'subregions', metro: 'metro areas of 1M+' };
+
+  // ---- measures ----
+  const LAB_COMP = [['p_emp', 'Employment', 'Covered jobs (QCEW 2025)'], ['p_wages', 'Wages', 'Total covered wages (QCEW 2025)'], ['p_ba25', 'Talent', "Adults 25+ with a bachelor's or higher (ACS 2020–24)"],
+    ['p_skilled', 'Skilled occupations', 'Management, business, STEM and health-practitioner jobs (OEWS May 2025, allocated to counties)'], ['p_dyn', 'Dynamism', 'Hires and job gains at firms aged 0–5 (QWI, latest four quarters)'], ['p_hied', 'Higher education', 'College students on campus, bachelor’s and higher degrees, and college and university jobs (IPEDS 2023–24; QCEW 2025)']];
+  const INNO_COMP = [['p_inv', 'Invention', 'Utility patents granted 2021–2025, fractional by inventor county (USPTO PatentsView)'], ['p_res', 'Research', '80% university R&D FY2024, √ per institution (NSF HERD); 20% NIH grants FY2025 to research hospitals and institutes (USAspending)'],
+    ['p_tech', 'Tech workforce', 'Computer and math, engineering, and science jobs (OEWS May 2025 SOC 15, 17, 19, allocated to counties)'], ['p_form', 'Formation', 'Business applications 2025 (Census BFS)'],
+    ['p_cap', 'Risk capital', 'Form D amount sold 2021–2025 (operating companies, √ per issuer) and SBIR/STTR awards 2019–2023, half each']];
+  const INFRA_COMP = [['p_air', 'Air passengers', 'Enplanements CY2025, √ per airport and rescaled (FAA)'], ['p_cargo', 'Air cargo', 'All-cargo landed weight CY2025, √ per airport and rescaled (FAA)'],
+    ['p_frt', 'Freight', 'Tons and value originating plus terminating 2024 by FAF zone, shared to counties by goods-handling jobs (FAF5.7.1; modelled)'], ['p_port', 'Ports', 'Tonnage 2024 (USACE, 283 port areas) and container TEUs 2023 (BTS), √ per port and rescaled'],
+    ['p_log', 'Logistics workforce', 'Jobs in truck transport, transport support, couriers and warehousing (QCEW 2025, NAICS 484, 488, 492, 493)'], ['p_transit', 'Transit', 'Transit trips and passenger miles, report year 2025 (NTD), allocated within urbanized areas by resident transit commuters (modelled)'], ['p_dig', 'Digital and power', 'Half residential units with 1,000/100 Mbps broadband (FCC BDC June 2026), half generating capacity 2025, √ per plant (EIA-860)']];
+  const TOUR_COMP = [['p_lodge', 'Lodging', 'Accommodation jobs 2025 (QCEW NAICS 721)'], ['p_exc', 'Visitor-serving excess', 'Arts, recreation and food-service jobs above the median rate for counties of the same size (QCEW 2025)'],
+    ['p_home', 'Second homes', 'Housing units for seasonal, recreational or occasional use (ACS 2020–2024)'], ['p_dest', 'Destinations', 'National park visits (NPS) and resort and theme-park attendance (TEA top 20 lists), 2025, √ per park or resort complex'],
+    ['p_out', 'Outdoor economy', 'Outdoor recreation value added 2024, state totals shared by recreation jobs (BEA ORSA)'], ['p_cult', 'Culture and sports', 'Museum revenue (IMLS 2018, √ per museum) and major-league seats offered per season (NFL, MLB, NBA, NHL, MLS), half each'], ['p_crea', 'Creative industries', 'Film and sound, broadcasting and streaming content, print publishing and independent artists, NAICS 512, 516, 5131, 7115 (QCEW 2025)']];
+  const IND_COMP = [['p_mjobs', 'Manufacturing jobs', 'Private manufacturing jobs, NAICS 31–33 (QCEW 2025)'], ['p_mgdp', 'Manufacturing output', 'Manufacturing GDP 2024 (BEA county GDP by industry)'], ['p_ag', 'Agriculture', 'Farm cash receipts from crops and livestock 2022 (BEA CAINC45)'],
+    ['p_ext', 'Extraction', 'Mining, quarrying and oil and gas extraction GDP 2024 (BEA)'], ['p_gen', 'Power generation', 'Net generation 2025, √ per plant and rescaled (EIA-923)'], ['p_ref', 'Refining', 'Crude distillation capacity, January 1 2026, √ per refinery and rescaled (EIA)'], ['p_clean', 'Clean-energy capacity', 'Wind, solar, battery and geothermal capacity, operating or under construction, √ per plant and rescaled (EIA-860 2025)']];
+  const PUB_COMP = [['p_fed', 'Federal civilian jobs', 'Federal civilian jobs, excluding the Postal Service (QCEW 2025)'], ['p_mil', 'Military', 'Armed forces members by county of residence (ACS 2020–24)'],
+    ['p_state', 'State government', 'State government jobs (QCEW 2025): capitals and state universities'], ['p_con', 'Federal contracts', 'Contract obligations FY2025 by place of performance (USAspending; health-insurance pass-throughs excluded)'],
+    ['p_gra', 'Federal grants', 'Project grants and cooperative agreements to universities and nonprofits, FY2025 (USAspending)'], ['p_lab', 'Federal labs', 'FFRDC R&D expenditures FY2025, √ per lab and rescaled (NCSES)']];
+  const FIN_COMP = [['p_jobs', 'Finance jobs', 'Finance and insurance jobs, NAICS 52 (QCEW 2025)'], ['p_dep', 'Bank and credit union deposits', 'Bank deposits by branch (FDIC Summary of Deposits, June 2025) and credit union shares spread over their offices (NCUA, June 2026); each office capped at $2B'],
+    ['p_aum', 'Investment adviser assets', 'Regulatory assets under management by main office, √ per adviser (SEC Form ADV)'], ['p_hq', 'Bank headquarters', 'Bank assets by holding-company headquarters, √ per holding company (FDIC, June 2026)']];
+  const HLTH_COMP = [['p_care', 'Health care jobs', 'Ambulatory care (private) and hospital jobs (private, state and local), NAICS 621–622 (QCEW 2025)'], ['p_hosp', 'Hospital capacity', 'Beds at active acute-care, children’s and critical access hospitals; major teaching hospitals count double (CMS Provider of Services, Q3 2026)'],
+    ['p_nih', 'Medical research', 'NIH project grants and cooperative agreements FY2025, all recipients, by place of performance (USAspending)'], ['p_ls', 'Life sciences industry', 'Pharmaceutical manufacturing, medical equipment and biotechnology R&D jobs, NAICS 3254, 3391, 541714 (QCEW 2025)'], ['p_phys', 'Physicians', 'Medicare-enrolled physicians (MD and DO) by practice location, each counted once (CMS Doctors and Clinicians file, October 2026)']];
+  const finComp = () => FIN_COMP.filter(([k]) => !D.fin || D.fin.fields.includes(k));
+  const COMP = { labor: LAB_COMP, innovation: INNO_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
+  const PNAME = { labor: 'Labor', innovation: 'Innovation', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Industrial', public: 'Public sector', finance: 'Finance', health: 'Health', housing: 'Housing & Demographics', climate: 'Climate & Environment', indices: 'Indices', composite: 'Composite', regions: 'Regions' };
+  const PDATA = { innovation: () => D.inno, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
+  // Composite: user-weighted sum of pillar points (a view, not a ranking)
+  const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Labor', 'p_lab'], ['innovation', 'Innovation', 'p_inn'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Industrial', 'p_ind'], ['public', 'Public sector', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health', 'p_hl']];
+  const PROF = [['Command centers', '#1c5cab', '#6da7ec'], ['Research hubs', '#7a4fd6', '#a993ee'], ['Industrial, energy and port centers', '#d9622b', '#f07a45'], ['Resort and visitor economies', '#14946a', '#2cc48c'],
+    ['Government and military centers', '#a32b2b', '#e07070'], ['Branch and residential metros', '#b07d00', '#d9a520'], ['Balanced', '#d3dde0', '#3e4a4e']];
+  const profCats = () => PROF.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
+  // profile row for an area: CBSAs from the clustering; divisions and CSAs assigned to the nearest profile and subtype centre (undivided CBSAs and CBSAs outside CSAs keep theirs)
+  // S.recl: at the division and CSA levels, use types re-clustered at that level instead of the nearest CBSA type
+  const reclOn = lv => !!(S.recl && D.cdet && D.cdet.recl && D.cdet.recl[lv]);
+  const profMeta = (lv = S.lv) => reclOn(lv) ? D.cdet.recl[lv].profiles : D.cdet.profiles;
+  function profRow(lv, k) { const C = D.cdet; if (!C || !k) return null; if (reclOn(lv)) return C.recl[lv].rows[k] || null; if (lv === 'cbsa') return C.cbsa[k] || null; if (lv === 'div') return (C.div && C.div[k]) || C.cbsa[k] || null; if (lv === 'csa') return (C.csa && C.csa[k]) || C.cbsa[k] || null; if (lv === 'county') return (C.county && C.county[k]) || null; return null; }
+  const subCats = pi => { const P = D.cdet && profMeta()[pi]; if (!P || !P.subtypes || P.subtypes.length < 2) return []; const n = P.subtypes.length;
+    const h = d3.hsl(pi === PROF.length - 1 ? (dark() ? '#86bccb' : '#5f97a6') : profCats()[pi].c);
+    // spread subtypes by hue (±40° around the profile colour) and alternate lightness, so neighbours stay apart
+    return P.subtypes.map((st, j) => { const t = n > 1 ? j / (n - 1) - 0.5 : 0, c = d3.hsl(h.h + 80 * t, Math.min(1, h.s * 1.05), Math.max(0.22, Math.min(0.78, h.l + (j % 2 ? 0.14 : -0.1) * (dark() ? -1 : 1)))); return { t: st.name, c: c.formatHex() }; }); };
+  const LEADC = [['#1c5cab', '#6da7ec'], ['#52514e', '#e0dfd8'], ['#7a4fd6', '#a993ee'], ['#2a8fb8', '#5fbde0'], ['#14946a', '#2cc48c'], ['#d9622b', '#f07a45'], ['#a32b2b', '#e07070'], ['#4f7d23', '#93c464'], ['#b8457e', '#e48ab5']];
+  const leadCats = () => CPIL.map(([, t], i) => ({ t, c: LEADC[i][dark() ? 1 : 0] }));
+  // ---- per-pillar typologies (added 2026-11-19). Each area is typed by the group in which it is most specialized relative to the nation:
+  // intensity I = (area's value ÷ what its population (or jobs) would predict at the US rate), shrunk toward 1 for small areas; groups are compared on
+  // ln I ÷ (its spread across areas of 20,000+ residents at the same level), so concentrated components (ports, labs) do not always win.
+  // The lead group must reach I ≥ thr; otherwise the area is "mixed" (or "light" when the pillar as a whole is under half the US rate).
+  const TYPC = [['#1c5cab', '#6da7ec'], ['#d9622b', '#f07a45'], ['#14946a', '#2cc48c'], ['#7a4fd6', '#a993ee'], ['#b8457e', '#e48ab5'], ['#2a8fb8', '#5fbde0'], ['#a32b2b', '#e07070'], ['#4f7d23', '#93c464'], ['#b07d00', '#d9a520']];
+  const TYPG = { mixed: ['#9aa5a8', '#6b7678'], light: ['#d8dbd8', '#3a4143'] };
+  const TYP = {
+    labor: { src: 'sec', K: 1000, thr: 1.3, mixed: 'Diversified', unit: 'share of jobs', basis: 'covered jobs by sector (QCEW 2025)', groups: [
+      ['Manufacturing', ['31-33']], ['Government', ['GOV']], ['Health and education', ['61', '62']], ['Professional and corporate', ['51', '52', '54', '55']],
+      ['Logistics and wholesale', ['42', '48-49']], ['Resort and hospitality', ['71', '72']], ['Mining and energy', ['21', '22']], ['Farming', ['11']], ['Construction and real estate', ['23', '53']]] },
+    innovation: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Innovation component points', groups: [['Invention-led', ['p_inv']], ['Research-led', ['p_res']], ['Tech workforce', ['p_tech']], ['Business formation', ['p_form']], ['Venture and SBIR capital', ['p_cap']]] },
+    infrastructure: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Infrastructure component points', groups: [['Air passenger hub', ['p_air']], ['Air cargo hub', ['p_cargo']], ['Freight corridor', ['p_frt']], ['Port', ['p_port']], ['Logistics and warehousing', ['p_log']], ['Transit metro', ['p_transit']], ['Digital and power', ['p_dig']]] },
+    tourism: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Tourism component points', groups: [['Resort and lodging', ['p_lodge']], ['Visitor-serving', ['p_exc']], ['Second-home', ['p_home']], ['Park and resort destination', ['p_dest']], ['Outdoor recreation', ['p_out']], ['Culture and sports', ['p_cult']], ['Creative production', ['p_crea']]] },
+    industrial: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Industrial component points', groups: [['Manufacturing', ['p_mjobs', 'p_mgdp']], ['Farm economy', ['p_ag']], ['Oil, gas and mining', ['p_ext']], ['Power generation', ['p_gen']], ['Refining', ['p_ref']], ['Clean-energy build-out', ['p_clean']]] },
+    public: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Public sector component points', groups: [['Federal civilian', ['p_fed']], ['Military', ['p_mil']], ['State capital and university', ['p_state']], ['Contractor hub', ['p_con']], ['Grant-funded research', ['p_gra']], ['Federal lab', ['p_lab']]] },
+    finance: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Finance component points', groups: [['Finance and insurance workforce', ['p_jobs']], ['Asset management', ['p_aum']], ['Banking headquarters', ['p_hq']]] },
+    health: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Health component points', groups: [['Care economy', ['p_care']], ['Hospital hub', ['p_hosp']], ['Medical research', ['p_nih']], ['Life sciences industry', ['p_ls']], ['Physician centre', ['p_phys']]] },
+    housing: { src: 'share', thr: 1.15, mixed: 'Typical mix', basis: 'population shares (ACS 2020–24)', groups: [['Immigrant gateway', ['fb', 'fb_u'], 1.5], ['Retirement', ['a65p', 'acs_pop'], 1.3], ['Young adult', ['a2544', 'acs_pop'], 1.1], ['Family', ['u18', 'acs_pop'], 1.1]] },
+    climate: { src: 'haz', thr: 1.3, mixed: 'Mixed hazards', light: 'Low expected loss', basis: 'expected annual loss per resident by hazard (FEMA NRI)', groups: [
+      ['Hurricane coast', ['eal_hrcn']], ['Flood', ['eal_ifld', 'eal_cfld']], ['Wildfire', ['eal_wfir']], ['Heat and drought', ['eal_hwav', 'eal_drgt']], ['Tornado, wind and hail', ['eal_trnd', 'eal_swnd', 'eal_hail']],
+      ['Earthquake', ['eal_erqk']], ['Winter and cold', ['eal_wntw', 'eal_cwav', 'eal_istm']], ['Landslide, tsunami and volcano', ['eal_lnds', 'eal_tsun', 'eal_vlcn', 'eal_avln']]] },
+  };
+  const TYPMEAS = pid => ({ k: 'typ', t: `${PNAME[pid]} type`, d: `Each area is typed by what it is most specialized in, relative to the nation (${TYP[pid].basis}). See the panel for the method.`, kind: 'cat', cats: () => typCats(pid), f: v => typCats(pid)[v] ? typCats(pid)[v].t : '—', typ: true });
+  function typCats(pid) {
+    const T = TYP[pid], dk = dark() ? 1 : 0;
+    return T.groups.map(([t], i) => ({ t, c: TYPC[i % TYPC.length][dk] })).concat([{ t: T.mixed || 'Mixed', c: TYPG.mixed[dk] }], T.src === 'pts' || T.src === 'haz' ? [{ t: T.light || 'Light activity', c: TYPG.light[dk] }] : []);
+  }
+  const TYPN = {}, TYPP = 0.7;   // the lead group must also be in the top 30% of areas for that group
+  function typNat(pid) {        // national totals for each group's fields
+    if (TYPN[pid]) return TYPN[pid];
+    const T = TYP[pid], src = pid === 'labor' ? D.lab : pid === 'housing' ? D.ho : pid === 'climate' ? D.cl : PDATA[pid] && PDATA[pid](); if (!src) return null;
+    const USPOP = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
+    const sum = f => { const i = src.fields.indexOf(f); return i < 0 ? 0 : Object.values(src.rows).reduce((s, v) => s + (v[i] || 0), 0); };
+    const N = { USPOP };
+    if (T.src === 'sec') { const sec = D.sec.sectors, US = new Array(sec.length).fill(0); Object.values(D.sec.rows).forEach(v => v.forEach((x, i) => { US[i] += x; })); const ut = d3.sum(US);
+      N.sh = T.groups.map(([, cs]) => d3.sum(cs, c => US[sec.indexOf(c)]) / ut); N.ix = T.groups.map(([, cs]) => cs.map(c => sec.indexOf(c))); }
+    else if (T.src === 'share') N.sh = T.groups.map(([, [x, y]]) => sum(x) / sum(y));
+    else { N.tot = T.groups.map(([, cs]) => d3.sum(cs, sum)); if (T.src === 'haz') N.all = sum('eal'); else N.all = sum('pts'); }
+    return (TYPN[pid] = N);
+  }
+  // intensities of each group for one aggregated area
+  function typI(pid, a, lv) {
+    const T = TYP[pid], N = typNat(pid), m = a.m, b = a.b; if (!N || !(b.pop > 0)) return null;
+    const ps = b.pop / N.USPOP;
+    if (T.src === 'sec') { if (!a.s) return null; const J = d3.sum(a.s); if (!(J > 0)) return null;
+      return { I: T.groups.map((g, i) => { const x = d3.sum(N.ix[i], j => a.s[j]), E = J * N.sh[i]; return (x + T.K * N.sh[i]) / (E + T.K * N.sh[i]); }), all: 1 }; }
+    if (T.src === 'share') { const n = a.ho; if (!n) return null;
+      return { I: T.groups.map(([, [x, y]], i) => n[y] > 0 ? (n[x] / n[y]) / N.sh[i] : null), all: 1 }; }
+    if (T.src === 'haz') { const n = a.cl; if (!n) return null;
+      return { I: T.groups.map(([, cs], i) => N.tot[i] > 0 ? d3.sum(cs, c => n[c]) / (N.tot[i] * ps) : null), all: N.all > 0 ? n.eal / (N.all * ps) : null }; }
+    if (m.pts == null) return null;
+    const K = lv === 'county' ? T.K / 2 : T.K;
+    return { I: T.groups.map(([, cs], i) => { const x = d3.sum(cs, c => m[c] || 0), w = N.tot[i] / 1000; return (x + K * w) / (N.tot[i] * ps + K * w); }),
+      all: (m.pts + K) / (1000 * ps + K) };
+  }
+  function typify(pid, lv, list) {
+    const T = TYP[pid]; if (!T || !typNat(pid)) return;
+    const G = T.groups.length, rows = list.map(a => [a, typI(pid, a, lv)]);
+    // score = percentile of the group's intensity among areas of 20,000+ residents at this level (window.TYPZ = 1: ln I ÷ its spread instead)
+    const ref = T.groups.map((g, i) => rows.filter(([a, r]) => r && r.I[i] != null && a.b.pop >= 20000).map(([, r]) => r.I[i]).sort(d3.ascending));
+    const sd = ref.map(v => d3.deviation(v.filter(x => x > 0).map(Math.log)) || 1);
+    const sco = (i, I) => window.TYPZ ? (I > 0 ? Math.log(I) / sd[i] : -Infinity) : d3.bisectRight(ref[i], I) / Math.max(1, ref[i].length) + (I > 0 ? Math.log(I) * 1e-6 : 0);
+    for (const [a, r] of rows) {
+      const m = a.m; m.typ = null; m.typI = null; m.typ2 = null; m.typI2 = null; if (!r) continue;
+      const cand = r.I.map((I, i) => [i, I, sco(i, I)]).filter(([i, I, z]) => I != null && I >= (T.src === 'share' ? T.groups[i][2] : T.thr) && (window.TYPZ || T.src === 'share' || z >= TYPP)).sort((x, y) => y[2] - x[2]);
+      if (cand[1] && cand[0][2] - cand[1][2] < 0.02 && cand[1][1] > cand[0][1]) cand.splice(0, 2, cand[1], cand[0]);   // near-tie on percentile: the stronger intensity leads
+      if (cand.length) { m.typ = cand[0][0]; m.typI = cand[0][1]; if (cand[1]) { m.typ2 = cand[1][0]; m.typI2 = cand[1][1]; } }
+      else m.typ = T.src === 'sec' || T.src === 'share' ? G : r.all != null && r.all < 0.5 ? G + 1 : G;
+      m.typV = r.I;
+    }
+  }
+  // one area's type in words (area panels)
+  function typNote(pid, a) {
+    const T = TYP[pid]; if (!T || !a || a.m.typ == null) return '';
+    const C = typCats(pid), m = a.m, x = v => `${v >= 10 ? f0(v) : f1(v)}×`;
+    const what = m.typI != null ? `${x(m.typI)} the US rate${T.src === 'share' ? '' : ' for its size'}${m.typ2 != null ? `; also ${esc(C[m.typ2].t.toLowerCase())} (${x(m.typI2)})` : ''}.` : m.typ === T.groups.length + 1 ? `the pillar as a whole is under half the US rate for its size.` : (T.src === 'share' ? 'no group reaches its threshold.' : `no group reaches ${x(T.thr)} the US rate.`);
+    return `<p class="note"><b>${esc(PNAME[pid])} type:</b> <i class="dot" style="background:${C[m.typ].c}"></i>${esc(C[m.typ].t)}, ${what} <button type="button" class="lnk" data-m="typ">Map types</button></p>`;
+  }
+  function typPanel(mz) {
+    const pid = S.pid, T = TYP[pid], A = agg(pid, S.lv), C = typCats(pid), G = T.groups.length;
+    const L = A.list.filter(a => a.k && a.m.typ != null && passA(a)), cnt = C.map(() => 0), pop = C.map(() => 0), ex = C.map(() => []);
+    const big = x => x.m.pts != null ? x.m.pts : x.b.pop;
+    L.slice().sort((x, y) => big(y) - big(x)).forEach(a => { cnt[a.m.typ]++; pop[a.m.typ] += a.b.pop; if (ex[a.m.typ].length < 3) ex[a.m.typ].push(a); });
+    const P = d3.sum(pop) || 1, lk = a => `<button type="button" class="lnk" data-k="${esc(a.k)}">${esc(nameOf(S.lv, a.k, true))}</button>`;
+    const rows = C.map((c, i) => cnt[i] ? `<tr><td><button type="button" class="lnk" data-cat="${i}" data-catk="typ"><i class="dot" style="background:${c.c}"></i>${esc(c.t)}</button><div class="small">${ex[i].map(lk).join(', ')}</div></td><td class="n">${f0(cnt[i])}</td><td class="n">${pc(pop[i] / P)}</td></tr>` : '').join('');
+    const on = S.cat && S.cat.k === 'typ' ? S.cat.v : null;
+    const mem = on != null ? (() => { const M = L.filter(a => a.m.typ === on).sort((x, y) => (on < G ? (y.m.typI || 0) - (x.m.typI || 0) : big(y) - big(x))).slice(0, 30);
+      return `<h3><i class="dot" style="background:${C[on].c}"></i>${esc(C[on].t)} <span class="small">· ${f0(cnt[on])} ${esc(LVL[S.lv])}${on < G ? ', most specialized first' : ', largest first'}</span> <button type="button" class="lnk" data-catclear="1">Show all</button></h3>
+        <table class="l"><tbody>${M.map((a, i) => `<tr><td class="n s">${i + 1}</td><td>${lk(a)}</td><td class="n">${a.m.typI != null ? (a.m.typI >= 10 ? f0(a.m.typI) : f1(a.m.typI)) + '×' : ''}</td><td class="small">${a.m.typ2 != null ? 'also ' + esc(C[a.m.typ2].t.toLowerCase()) : ''}</td></tr>`).join('')}</tbody></table>`; })() : '';
+    const how = T.src === 'sec' ? `its share of jobs in each sector group, compared with the US share (covered jobs, QCEW 2025)` : T.src === 'share' ? `its population shares (foreign-born, 65 and over, 25–44, under 18; ACS 2020–24), compared with the US shares` : T.src === 'haz' ? `its expected annual loss per resident from each hazard group, compared with the US (FEMA National Risk Index)` : `its points in each component, compared with what its population would predict at the US rate`;
+    const shr = T.src === 'sec' ? ' Small areas are pulled toward the US mix (as if they had 1,000 more jobs at the US mix).' : T.src === 'pts' ? ` Small areas are pulled toward the US mix (½ point at CBSA level, ¼ point for counties).` : '';
+    const rest = T.src === 'sec' || T.src === 'share' ? `${esc(C[G].t)}: no group reaches its threshold.` : `${esc(C[G].t)}: no group reaches ${f1(T.thr)}×${C[G + 1] && T.src !== 'share' ? `; ${esc(C[G + 1].t.toLowerCase())}: the same, with the pillar as a whole under half the US rate for the area’s size` : ''}.`;
+    return `<div class="chips"><span class="chip k">Typology</span><span class="chip">${esc(PNAME[pid])}</span></div>
+      <h2>${esc(PNAME[pid])} types</h2>
+      <p class="full">Each ${esc(LVU[S.lv])} is typed by what it is most specialized in: ${how}. The type is the group with the strongest specialization, measured against how much that group varies across areas, so that very concentrated groups do not always win. It must be at least ${T.src === 'share' ? 'the threshold shown below' : f1(T.thr) + '× the US rate'}. ${rest}${shr}</p>
+      <table class="l"><tbody><tr><td class="s">Type <span class="small">(largest members)</span></td><td class="n s">${esc(LV[S.lv])}</td><td class="n s">Share of population</td></tr>${rows}</tbody></table>
+      ${T.src === 'share' ? `<p class="small">Thresholds: ${T.groups.map(([t, , h]) => `${esc(t.toLowerCase())} ${f1(h)}× the US share`).join(', ')}.</p>` : ''}
+      ${mem}
+      <p class="note">Types describe the mix, not the size: a small area can be a clear type with few points. Click a type to list its members; the second-strongest group is shown when it also passes the threshold.${tierText() ? ` Size filter: ${esc(tierText())}.` : ''}</p>`;
+  }
+  // default Composite weights (revised 2026-11-18 to add Finance and Health): Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Public sector and Health 1
+  const CW0 = { cpi: 2, labor: 1.5, innovation: 1.5, infrastructure: 1.5, tourism: 1, industrial: 1.5, public: 1, finance: 1.5, health: 1 };
+  const cwSum = () => d3.sum(CPIL, ([id]) => S.cw[id]);
+  function setCat(k, v) {
+    if (S.m[S.pid] !== k) { S.m[S.pid] = k; const sel = $('#pvm'); if (sel) sel.value = k; }
+    S.cat = S.cat && S.cat.k === k && S.cat.v === v ? null : { k, v, sub: null }; render(); panel();
+  }
+  function setSub(j) { if (!S.cat) return; S.cat.sub = S.cat.sub === j ? null : j; render(); panel(); }
+  const MEAS = {
+    labor: [
+      { k: 'pts', t: 'Labor points', d: 'Share of the 1,000 national points: weighted sum of the six components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident 16–64)', d: 'Labor points share ÷ share of the population aged 16–64. 1.0 = national average (the median CBSA is about 0.8, because large metros are above average); above 1 draws more labor-market weight than its working-age residents.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (effective sectors)', d: 'Effective number of NAICS sectors by jobs (inverse Herfindahl over 20 private sectors plus government). Higher = more diversified.', kind: 'lin', dom: [5, 13], f: v => f1(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured in the county itself rather than allocated from a metro total (OEWS) or filled for suppression (QWI, OEWS).', kind: 'lin', dom: [0.6, 1], f: v => pc(v), ratio: true },
+      ...LAB_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'pay', t: 'Average annual pay', d: 'Total covered wages ÷ covered jobs, 2025 (QCEW). Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'ba', t: "Bachelor's or higher, adults 25+", d: 'Share of adults 25+ with a bachelor’s or higher (ACS 2020–24). Context, not scored.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'jfr', t: 'Jobs filled by residents', d: 'Share of the area’s jobs held by people who also live there (LODES 2024 main jobs; Alaska 2016, Michigan 2021). Lower means more in-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
+      { k: 'rwh', t: 'Resident workers who work here', d: 'Share of employed residents whose main job is in the area (LODES). Lower means more out-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
+      { k: 'stu', t: 'College students per 1,000 residents 16–64', d: 'Students on campus (IPEDS 2023–24 12-month headcount, online-only students removed) per 1,000 residents aged 16–64. Context, not scored.', kind: 'lin', q: true, f: v => f0(v), ratio: true },
+      { k: 'onl', t: 'Online-only share of students', d: 'Students enrolled exclusively online at institutions based here ÷ all their students (IPEDS 2023–24). High values mark online universities; those students are not scored here. Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'frc', t: 'Commuting regions (clustered)', d: 'Regions built from county-to-county commuting (LODES 2024): neighbouring counties merge by flow strength, as in the USDA commuting-zone method. Choose the number of regions in the panel.', kind: 'freg', src: 'commute', f: v => v },
+      { k: 'creg', t: 'Commute regions (top destination)', d: 'Each unit joins the larger job centre that draws the most of its resident workers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of resident workers commuting to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, flows: true },
+    ],
+    innovation: [
+      { k: 'pts', t: 'Innovation points', d: 'Share of the 1,000 national points: weighted sum of the five components (25/25/20/15/15).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per job)', d: 'Innovation points share ÷ share of covered jobs. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (effective CPC classes)', d: 'Effective number of CPC technology classes in the area’s patents (inverse Herfindahl). Higher = broader technology base.', kind: 'lin', f: v => f1(v), ratio: true, needs: 'classes' },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured in the county itself rather than allocated from a metro total (OEWS tech jobs) or filled.', kind: 'lin', dom: [0.6, 1], f: v => pc(v), ratio: true },
+      ...INNO_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v), needs: k === 'p_inv' ? 'patents' : undefined })),
+      { k: 'rbs', t: 'R&D branch share (patent flows)', d: 'Share of the area’s assigned patents (2021–2025, US inventors) invented for organizations headquartered elsewhere or abroad. High = an R&D branch economy; low = invention run from here.', kind: 'lin', dom: [0.1, 0.9], f: v => pc(v), ratio: true },
+      { k: 'icr', t: 'Invention control ratio (patent flows)', d: 'Patents directed by organizations headquartered here (inventors anywhere in the US) ÷ patents invented here. Above 1 = the area directs more invention than it hosts.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'ppj', t: 'Patents per 10,000 jobs', d: 'Utility patents granted 2021–2025 (fractional, inventor county) per 10,000 covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true, needs: 'patents' },
+      { k: 'tsh', t: 'Tech workforce share of jobs', d: 'OEWS SOC 15, 17, 19 jobs ÷ covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'apr', t: 'Business applications per 1,000 residents', d: 'Census BFS 2025 ÷ population 2025. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'rdj', t: 'University R&D per job', d: 'HERD FY2024 R&D (as reported) ÷ covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+    ],
+    infrastructure: [
+      { k: 'pts', t: 'Infrastructure points', d: 'Share of the 1,000 national points: weighted sum of the components (17.5/10/17.5/15/15/10/15).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Infrastructure points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (effective freight modes)', d: 'Effective number of freight modes (truck, rail, water, air, multiple, pipeline …) in the area’s FAF tonnage, inverse Herfindahl. Higher = more balanced modes.', kind: 'lin', f: v => f2(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured at the area’s own facilities and counties rather than modelled (FAF freight shared within zones) or filled (suppressed QCEW cells).', kind: 'lin', dom: [0.4, 1], f: v => pc(v), ratio: true },
+      ...INFRA_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'frf', t: 'Freight regions (FAF zones)', d: 'Regions built from freight tonnage between the 132 FAF zones (2024): neighbouring zones merge by flow strength. Choose the number of regions in the panel.', kind: 'freg', src: 'freight', f: v => v },
+      { k: 'epr', t: 'Enplanements per resident', d: 'FAA CY2025 enplanements at the area’s airports ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
+      { k: 'lsh', t: 'Logistics share of jobs', d: 'NAICS 484, 488, 492, 493 jobs ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'tpc', t: 'Freight tons per resident', d: 'FAF 2024 tons originating plus terminating, as allocated to counties, ÷ population. Modelled; context, not scored.', kind: 'lin', q: true, f: v => f0(v), ratio: true },
+      { k: 'bbr', t: 'Gigabit broadband (share of homes)', d: 'Share of residential units with 1,000/100 Mbps fixed service, any technology (FCC BDC June 2026). Mostly fiber: most cable does not yet reach 100 Mbps upload. Scored within Digital and power.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'm5g', t: 'Mobile 5G coverage (share of land)', d: 'Share of land area with mobile 5G at 35/3 Mbps, stationary (FCC BDC June 2026). Context, not scored.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'mwk', t: 'Generating capacity per 1,000 residents', d: 'EIA-860 2025 nameplate MW ÷ population × 1,000. Context, not scored.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
+    ],
+    tourism: [
+      { k: 'pts', t: 'Tourism points', d: 'Share of the 1,000 national points: weighted sum of the components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Tourism points share ÷ population share. 1.0 = national average; resort economies run far above 1.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (activity mix)', d: 'Effective number of visitor activities by jobs: lodging, amusement and recreation, heritage and nature sites, performing arts and sports, film, media and publishing (inverse Herfindahl). Higher = more varied visitor economy.', kind: 'lin', f: v => f2(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values measured in the county rather than allocated (outdoor economy shared from state totals) or filled (suppressed QCEW cells).', kind: 'lin', dom: [0.4, 1], f: v => pc(v), ratio: true },
+      ...TOUR_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'lpk', t: 'Lodging jobs per 1,000 residents', d: 'Accommodation jobs ÷ population × 1,000. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'shp', t: 'Second homes per 100 residents', d: 'Seasonal and recreational housing units ÷ population × 100. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'tpr', t: 'Theme and water park visits per resident', d: 'TEA 2025 attendance at the area’s top-20 theme and water parks ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'crs', t: 'Creative industries share of jobs', d: 'Film and sound, broadcasting and streaming, print publishing and independent artists ÷ covered jobs (QCEW 2025). Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'vpr', t: 'National park visits per resident', d: 'NPS recreation visits 2025 (shared by park area) ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+    ],
+    composite: [
+      { k: 'pts', t: 'Composite points', d: 'Weighted sum of pillar points with your weights (equal by default), rescaled so the nation totals 1,000. A view, not an official ranking.', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Composite points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'prof', t: 'Metro profile', d: 'Seven profiles from clustering the 925 CBSAs on their intensity in each of seven pillars (Finance and Health not yet included), shrunk toward the national mix (κ = 1 point), each split into subtypes. Divisions, CSAs and counties take the nearest profile and subtype on the same measure, or, with the toggle, types re-clustered at that level.', kind: 'cat', cats: profCats, f: v => PROF[v][0] },
+      { k: 'lead', t: 'Leading pillar', d: 'The weighted pillar in which the area is most intense relative to its population (shrunk by 1 point toward the national mix).', kind: 'cat', cats: leadCats, f: v => CPIL[v][1] },
+      ...CPIL.map(([, t, k]) => ({ k, t: t + ' points', d: t + ' points (shares of 1,000), unweighted.', kind: 'log', f: v => f2(v) })),
+    ],
+    industrial: [
+      { k: 'pts', t: 'Industrial points', d: 'Share of the 1,000 national points: weighted sum of the seven components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per job)', d: 'Industrial points share ÷ share of covered jobs. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (effective manufacturing industries)', d: 'Effective number of 3-digit manufacturing industries by jobs (inverse Herfindahl over 21). Higher = more diversified manufacturing.', kind: 'lin', f: v => f1(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW and BEA).', kind: 'lin', dom: [0.5, 1], f: v => pc(v), ratio: true },
+      ...IND_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'msh', t: 'Manufacturing share of jobs', d: 'Manufacturing jobs ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'cmw', t: 'Clean-energy capacity per 1,000 jobs', d: 'Wind, solar, battery and geothermal MW (operating or under construction, EIA-860 2025) per 1,000 covered jobs. Context.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
+      { k: 'cbs', t: 'Clean capacity under construction', d: 'Share of the area’s clean-energy capacity that is under construction (EIA-860 2025): where the build-out is happening now. Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'mgj', t: 'Manufacturing GDP per manufacturing job', d: 'BEA 2024 manufacturing GDP ÷ QCEW 2025 manufacturing jobs. Mixed years; context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'creg', t: 'Power control regions (top operator base)', d: 'Each unit joins the larger operator centre whose operators run the most of its generating capacity, when that share reaches the threshold; chains resolve to the final hub. Shade = share of capacity run from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
+    ],
+    housing: [
+      { k: 'pch', t: 'Population change 2020–25', d: 'Change from the April 2020 estimates base to July 2025 (Census Vintage 2025).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'pch1', t: 'Population change 2024–25', d: 'Change from July 2024 to July 2025 (Census Vintage 2025).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'dmig', t: 'Net domestic migration 2020–25', d: 'Net moves from elsewhere in the US, April 2020 to June 2025, as a share of the 2020 population (Census Vintage 2025).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'imig', t: 'Net international migration 2020–25', d: 'Net moves from abroad, April 2020 to June 2025, as a share of the 2020 population (Census Vintage 2025).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'nat', t: 'Natural change 2020–25', d: 'Births minus deaths, April 2020 to June 2025, as a share of the 2020 population (Census Vintage 2025).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'pop25', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
+      { k: 'medage', t: 'Median age', d: 'ACS 2020–24 median age, as published for each area.', kind: 'lin', f: v => f1(v), ratio: true },
+      { k: 'u18', t: 'Share under 18', d: 'ACS 2020–24.', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'a2544', t: 'Share aged 25–44', d: 'ACS 2020–24: prime early-career ages.', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'a65', t: 'Share aged 65 and over', d: 'ACS 2020–24.', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'fbs', t: 'Foreign-born share', d: 'ACS 2020–24.', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'divx', t: 'Diversity index', d: 'Chance that two residents picked at random belong to different groups: Hispanic or Latino; White, Black, Asian, and other or multiple races, not Hispanic (ACS 2020–24).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'inc', t: 'Median household income', d: 'ACS 2020–24 median, 2024 dollars, as published for each area.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'pov', t: 'Poverty rate', d: 'Share of people below the poverty line (ACS 2020–24).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'val', t: 'Median home value', d: 'Owner-occupied homes, ACS 2020–24 median as published for each area.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'rentm', t: 'Median gross rent', d: 'Monthly rent plus utilities, ACS 2020–24 median as published for each area.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'vti', t: 'Home value ÷ household income', d: 'Median home value ÷ median household income (ACS 2020–24). A simple affordability ratio; higher = less affordable.', kind: 'lin', f: v => f1(v) + '×', ratio: true },
+      { k: 'burd', t: 'Rent-burdened renters', d: 'Share of renter households paying 30% or more of income on rent (ACS 2020–24).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'ownr', t: 'Homeownership rate', d: 'Owner-occupied ÷ occupied homes (ACS 2020–24).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'vac', t: 'Vacancy rate', d: 'Vacant ÷ all housing units, including seasonal homes (ACS 2020–24).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'prm', t: 'Building permits per 1,000 residents', d: 'Housing units authorized by building permits in 2025 per 1,000 residents (Census Building Permits Survey; counties without permit-issuing places count as zero).', kind: 'lin', f: v => f1(v), ratio: true },
+      { k: 'prm5', t: 'Apartment share of permits', d: 'Units in buildings with 5+ units ÷ all units permitted, 2025.', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'hpi5', t: 'Home price change 2020–25', d: 'FHFA all-transactions house price index (annual, county), weighted by owner-occupied homes for larger areas; counties without an index are left out.', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'hpi1', t: 'Home price change 2024–25', d: 'FHFA all-transactions house price index (annual, county), weighted by owner-occupied homes.', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'creg', t: 'Migration sheds (top destination)', d: 'Each unit joins the larger migration centre that receives the most of its domestic out-movers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of out-movers going to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
+    ],
+    climate: [
+      { k: 'risk', t: 'Natural hazard risk score', d: 'FEMA National Risk Index (December 2025): 0–100, the county’s national percentile of risk (expected annual loss, social vulnerability and community resilience). Larger areas: population-weighted average of county scores.', kind: 'lin', dom: [0, 100], f: v => f1(v), ratio: true },
+      { k: 'ealpc', t: 'Expected annual loss per resident', d: 'FEMA NRI expected annual loss to buildings, people and agriculture from 18 natural hazards ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'ealr', t: 'Expected annual loss per $1,000 exposed', d: 'NRI expected annual loss ÷ building and agriculture value × 1,000.', kind: 'lin', f: v => '$' + f2(v), ratio: true },
+      { k: 'e_hrcn', t: 'Hurricane loss per resident', d: 'NRI expected annual loss from hurricanes ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'e_fld', t: 'Flood loss per resident', d: 'NRI expected annual loss from inland and coastal flooding ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'e_wfir', t: 'Wildfire loss per resident', d: 'NRI expected annual loss from wildfire ÷ residents.', kind: 'lin', f: v => '$' + f1(v), ratio: true },
+      { k: 'e_hwav', t: 'Heat wave loss per resident', d: 'NRI expected annual loss from heat waves ÷ residents (mostly the statistical value of lives lost).', kind: 'lin', f: v => '$' + f1(v), ratio: true },
+      { k: 'e_trnd', t: 'Tornado, wind and hail loss per resident', d: 'NRI expected annual loss from tornadoes, strong wind and hail ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'e_erqk', t: 'Earthquake loss per resident', d: 'NRI expected annual loss from earthquakes ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
+      { k: 'sovi', t: 'Social vulnerability score', d: 'NRI social vulnerability (0–100 national percentile, CDC/ATSDR-based). Population-weighted for larger areas.', kind: 'lin', dom: [0, 100], f: v => f1(v), ratio: true },
+      { k: 'resl', t: 'Community resilience score', d: 'NRI community resilience (0–100 national percentile, higher = more resilient). Population-weighted for larger areas.', kind: 'lin', dom: [0, 100], f: v => f1(v), ratio: true },
+      { k: 'decl', t: 'Federal disaster declarations since 2000', d: 'Distinct FEMA declarations (major disasters, emergencies, fire management) covering any part of the area, 2000–2026; COVID-19 excluded; statewide declarations count for every county.', kind: 'lin', f: v => f0(v), ratio: true },
+      { k: 'sfha', t: 'Homes in the floodplain', d: 'Share of residential structures in FEMA’s 1%-annual-chance floodplain (Special Flood Hazard Area; OpenFEMA, 2026).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'nfipr', t: 'Flood insurance take-up in the floodplain', d: 'NFIP residential policies on floodplain structures ÷ floodplain structures (OpenFEMA, 2026).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'jul', t: 'July average high', d: 'NOAA nClimDiv county series, 1991–2020 average of July maximum temperature (°F). Population-weighted for larger areas.', kind: 'lin', f: v => f1(v) + '°F', ratio: true },
+      { k: 'jan', t: 'January average low', d: 'NOAA nClimDiv, 1991–2020 average of January minimum temperature (°F).', kind: 'lin', f: v => f1(v) + '°F', ratio: true },
+      { k: 'pcp', t: 'Annual precipitation', d: 'NOAA nClimDiv, 1991–2020 average annual precipitation (inches).', kind: 'lin', f: v => f1(v) + ' in', ratio: true },
+      { k: 'cdd', t: 'Cooling degree days', d: 'NOAA nClimDiv, 1991–2020 average annual cooling degree days (base 65°F): air-conditioning demand.', kind: 'lin', f: v => f0(v), ratio: true },
+      { k: 'hdd', t: 'Heating degree days', d: 'NOAA nClimDiv, 1991–2020 average annual heating degree days (base 65°F): heating demand.', kind: 'lin', f: v => f0(v), ratio: true },
+      { k: 'warm', t: 'Recent warming', d: 'Average temperature 2016–2025 minus the 1991–2020 average (°F), NOAA nClimDiv.', kind: 'chg', f: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°F', ratio: true },
+      { k: 'aqi', t: 'Median air quality index', d: 'EPA AirData 2025: median daily AQI, counties with a monitor reporting 180+ days (about 920 counties); population-weighted over monitored counties. Lower is cleaner.', kind: 'lin', f: v => f0(v), ratio: true },
+      { k: 'usg', t: 'Unhealthy air days', d: 'EPA AirData 2025: days rated unhealthy for sensitive groups or worse, annualized; monitored counties only.', kind: 'lin', f: v => f1(v), ratio: true },
+      { k: 'ghgpc', t: 'Large-facility emissions per resident', d: 'EPA Greenhouse Gas Reporting Program 2023: direct emissions of facilities over 25,000 t CO2e (power plants, refineries, chemicals, cement…) placed at the facility ÷ residents. Not a consumption footprint.', kind: 'lin', f: v => f1(v) + ' t', ratio: true },
+      { k: 'renw', t: 'Renewable share of generation', d: 'EIA-923 2025: wind, solar, hydro, geothermal and biomass ÷ net generation at power plants in the area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'cfree', t: 'Carbon-free share of generation', d: 'EIA-923 2025: renewables plus nuclear ÷ net generation at power plants in the area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
+    ],
+    regions: [
+      { k: 'rgx', t: 'Regions', d: 'Regions built from the flow network: set anchors, split and merge regions, and weight the flows.', kind: 'rgx', f: v => v },
+    ],
+    indices: [
+      { k: 'rpay', t: 'Real average pay', d: 'Average annual pay per covered job (QCEW 2025) ÷ local price level (BEA regional price parity 2024): what a typical job pays at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'payrent', t: 'Pay ÷ annual rent', d: 'Average annual pay per job ÷ 12 × median gross rent (ACS 2020–24). Higher = wages go further against housing.', kind: 'lin', q: true, f: v => f1(v) + '×', ratio: true },
+      { k: 'rentsh', t: 'Rent as a share of household income', d: '12 × median gross rent ÷ median household income (ACS 2020–24).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'talent', t: 'Talent attraction score', d: 'Mean percentile (0–100) among areas at this level of: net domestic migration per resident (IRS 2022–23), share aged 25–44 (ACS) and bachelor’s share of adults 25+ (ACS). Who is gaining and holding skilled young adults.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
+      { k: 'nm', t: 'Net domestic migration per resident (IRS)', d: 'IRS county-to-county migration 2022–23: people moving in from elsewhere in the US minus people moving out, per resident.', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'resil', t: 'Resilience score', d: 'Mean percentile (0–100) of: economic diversity (effective sectors, Labor), low hazard loss per resident (FEMA NRI), low social vulnerability and high community resilience (NRI). High = diversified, lightly exposed and well equipped.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
+      { k: 'gq', t: 'Growth pattern', d: 'Population change 2020–25, job change 2019–25 and home price change 2020–25 compared with the nation: balanced (both above the national rate), job-led (jobs 3+ points above national and ahead of population), bedroom (population 3+ points ahead of jobs), overheating prices (price growth in the top quarter with jobs below national), declining (population and jobs both falling), or steady.', kind: 'cat', cats: gqCats, f: v => GQ[v] ? GQ[v][0] : '—' },
+      { k: 'conc', t: 'Concentration risk score', d: 'Mean percentile (0–100) of: sector concentration (low effective sectors), the largest company’s share of Corporate Power points, and the share of corporate activity run from elsewhere (CPI; metros with 1+ point). High = dependent on few sectors, one firm or outside headquarters.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
+      { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
+      { k: 'mega', t: 'Megaregions', d: 'Groups of metros tied together by commuting, migration and patient flows at once (Louvain communities on the combined flows, damped by distance). Choose broad, standard or fine in the panel.', kind: 'mega', f: v => v },
+    ],
+    health: [
+      { k: 'pts', t: 'Health points', d: 'Share of the 1,000 national points: weighted sum of the components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Health points share ÷ share of population. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (health mix)', d: 'Effective number of health subsectors by jobs: ambulatory care, hospitals, pharmaceuticals, medical devices, biotech R&D (inverse Herfindahl).', kind: 'lin', f: v => f2(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW).', kind: 'lin', dom: [0.8, 1], f: v => pc(v), ratio: true },
+      ...HLTH_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'hsh', t: 'Health care share of jobs', d: 'Health care jobs (NAICS 621–622) ÷ covered jobs (QCEW 2025). Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'ppk', t: 'Physicians per 1,000 residents', d: 'Medicare-enrolled MDs and DOs by practice location (CMS, October 2026) per 1,000 residents. Context.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
+      { k: 'bpk', t: 'Hospital beds per 1,000 residents', d: 'Acute-care, children’s and critical access beds ÷ population (CMS POS). Context, not scored.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
+      { k: 'mtc', t: 'Major teaching hospitals', d: 'Hospitals with a major medical-school affiliation (CMS Provider of Services, Q3 2026). Context.', kind: 'lin', dom: [0, 8], f: v => f0(v), ratio: true },
+      { k: 'lss', t: 'Life sciences share of jobs', d: 'Pharmaceutical, medical device and biotech R&D jobs ÷ covered jobs (QCEW 2025). Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'npc', t: 'NIH grants per resident', d: 'NIH grants FY2025 by place of performance ÷ population. Context.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'creg', t: 'Hospital markets (top hospital centre)', d: 'Each unit joins the larger hospital centre that treats the most of its residents’ Medicare inpatient cases, when that share reaches the threshold; chains resolve to the final hub. Shade = share of cases at the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
+    ],
+    finance: [
+      { k: 'pts', t: 'Finance points', d: 'Share of the 1,000 national points: weighted sum of the components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per job)', d: 'Finance points share ÷ share of covered jobs. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (finance mix)', d: 'Effective number of finance subsectors by jobs: banking and credit, securities and investments, insurance, funds and trusts (inverse Herfindahl).', kind: 'lin', f: v => f2(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW).', kind: 'lin', dom: [0.8, 1], f: v => pc(v), ratio: true },
+      ...FIN_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'fsh', t: 'Finance share of jobs', d: 'Finance and insurance jobs ÷ covered jobs (QCEW 2025). Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'hqj', t: 'Bank assets headquartered per job', d: 'Bank assets by holding-company headquarters (FDIC, June 2026) ÷ covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'dpc', t: 'Bank deposits per resident (as booked)', d: 'FDIC deposits as booked at branches ÷ population. National booking offices (card and online banks) push some places far above their local market. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'creg', t: 'Banking regions (top outside headquarters)', d: 'Each unit joins the larger banking centre whose banks hold the most of its deposits, when that share reaches the threshold; chains resolve to the final hub. Shade = share of deposits held by banks from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
+    ],
+    public: [
+      { k: 'pts', t: 'Public sector points', d: 'Share of the 1,000 national points: weighted sum of the six components (25/20/15/20/10/10).', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'int', t: 'Intensity (per resident)', d: 'Public sector points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'es', t: 'Structure (government employment mix)', d: 'Effective number of public employers by jobs: federal civilian, military, state and local government (inverse Herfindahl, at most 4).', kind: 'lin', f: v => f2(v), ratio: true },
+      { k: 'rel', t: 'Reliability (measured share)', d: 'Share of points from values reported for the county rather than filled for suppression (QCEW state government).', kind: 'lin', dom: [0.8, 1], f: v => pc(v), ratio: true },
+      ...PUB_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
+      { k: 'gsh', t: 'Government share of jobs', d: 'Federal civilian (with postal), state and local government jobs ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'fpk', t: 'Federal civilian jobs per 1,000 residents', d: 'Federal civilian jobs excluding the Postal Service (QCEW 2025) per 1,000 residents. Context.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'mpk', t: 'Armed forces per 1,000 residents', d: 'Active-duty armed forces members by county of residence (ACS 2020–24) per 1,000 residents. Context.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'cpc', t: 'Federal contracts per resident', d: 'FY2025 contract obligations by place of performance ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'creg', t: 'Contracting regions (top contractor base)', d: 'Each unit joins the larger contracting centre whose contractors do the most of its federal contract work, when that share reaches the threshold; chains resolve to the final hub. Shade = share of work done by contractors from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
+    ],
+    base: [
+      { k: 'gdp', t: 'GDP (2024)', d: 'Current-dollar GDP, BEA county GDP 2024 (2025 due 2026-12-02).', kind: 'log', f: v => money(v * 1e6) },
+      { k: 'pi', t: 'Personal income (2024)', d: 'Total personal income, BEA 2024.', kind: 'log', f: v => money(v * 1e6) },
+      { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
+      { k: 'jobs', t: 'Covered jobs (2025)', d: 'QCEW annual average employment, 2025.', kind: 'log', f: v => big(v) },
+      { k: 'gpj', t: 'GDP per job', d: 'GDP 2024 ÷ covered jobs 2025. Mixed years; indicative.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'pic', t: 'Personal income per resident', d: 'Personal income 2024 ÷ population 2025. Mixed years; indicative.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'rpc', t: 'Real income per resident (2024)', d: 'Personal income per resident 2024 ÷ regional price parity (BEA, all items, 2024): what income buys at national prices. Metro counties use their metro area’s price level; others their state’s nonmetropolitan level.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'rpp', t: 'Price level (RPP, US = 100)', d: 'BEA regional price parity, all items, 2024: local prices relative to the national average. Larger areas: income-weighted.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'jg1', t: 'Job growth 2024–25', d: 'Change in covered jobs, 2024 to 2025 annual averages (QCEW).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'jg6', t: 'Job growth 2019–25', d: 'Change in covered jobs since 2019, before the pandemic (QCEW). Connecticut planning regions use the state’s 2019 level.', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'gg1', t: 'Real GDP growth 2023–24', d: 'Change in real GDP, chained 2017 dollars (BEA county GDP).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'gg5', t: 'Real GDP growth 2019–24', d: 'Change in real GDP since 2019, chained 2017 dollars (BEA).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'ig5', t: 'Personal income growth 2019–24', d: 'Change in total personal income since 2019, current dollars (BEA; national prices rose about 23% over the period).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'wg1', t: 'Average pay growth 2024–25', d: 'Change in average annual pay per covered job, 2024 to 2025 (QCEW, current dollars).', kind: 'chg', f: v => pcs(v), ratio: true },
+    ],
+  };
+  ['labor', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health', 'housing', 'climate'].forEach(p => MEAS[p].push(TYPMEAS(p)));
+
+  const REGC = { light: ['#4f86c6', '#e8a33d', '#5aa469', '#b8608e', '#8d7cc4', '#c9b458'], dark: ['#3f72ad', '#c98a2b', '#4b8d59', '#9d4f78', '#7566ad', '#a8963f'] };
+  const FRSRC = { commute: 'Commuting regions', freight: 'Freight regions' };
+
+  // ---- megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and patient flows together (data/regions/megaregions.json)
+  const MEGC = { light: ['#4f86c6', '#e8a33d', '#5aa469', '#b8608e', '#8d7cc4', '#c9b458', '#3fa7a3', '#d0704f'], dark: ['#3f72ad', '#c98a2b', '#4b8d59', '#9d4f78', '#7566ad', '#a8963f', '#2f8a86', '#b35a3b'] };
+  const MSC = [['broad', 'Broad'], ['standard', 'Standard'], ['fine', 'Fine']];
+  async function ensureMega() {
+    if (D.mega) return;
+    const M = await getJSON('data/regions/megaregions.json');
+    // colour each scale so that nearby megaregions differ: largest first, each takes the colour whose nearest same-coloured
+    // megaregion (by distance between member-city centroids) is farthest away
+    for (const [sc] of MSC) {
+      const L = M.scales[sc], pts = L.regions.map(() => []);
+      Object.entries(L.cbsa).forEach(([k, v]) => { const n = D.nm.cbsa[k]; if (n) pts[v[0]].push([n[3], n[4]]); });
+      const cen = pts.map(a => [d3.mean(a, x => x[0]), d3.mean(a, x => x[1])]);
+      const dist = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y); };
+      L.regions.forEach((g, i) => {
+        let best = 0, bd = -1;
+        for (let c = 0; c < 8; c++) { let md = Infinity; for (let j = 0; j < i; j++) if (L.regions[j].c === c) md = Math.min(md, dist(cen[i], cen[j])); if (md > bd) { bd = md; best = c; } }
+        g.c = best;
+      });
+    }
+    try {
+      const Q = await getJSON('data/regions/megaseeded.json'), USP = d3.sum(Object.values(D.base.rows), v => v[2]);
+      Q.pg = new Map(); Object.entries(D.base.rows).forEach(([f, v]) => { const x = D.xw[f], c = x && x[2]; if (!c) return; const t = Q.pg.get(c) || [0, 0]; t[0] += v[2]; t[1] += v[0]; Q.pg.set(c, t); });
+      Q.pgd = new Map(); Object.entries(D.base.rows).forEach(([f, v]) => { const x = D.xw[f], c = x && x[2] && ((Q.cpiece && Q.cpiece[f]) || x[3] || x[2]); if (!c) return; const t = Q.pgd.get(c) || [0, 0]; t[0] += v[2]; t[1] += v[0]; Q.pgd.set(c, t); });
+      Q.usp = USP; Q.cache = new Map(); Q.col = {};
+      const dist = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y); };
+      for (const [v, steps] of Object.entries(Q.variants)) {
+        const col = Q.col[v] = {};
+        const KU = steps[0] && steps[0].level === 'div' ? Q.nodes_div : Q.cbsa;
+        for (const st of steps) {
+          const pts = st.seeds.map(() => []); st.lab.forEach((i, j) => { const n = (Q.pnm && Q.pnm[KU[j]]) || nmK(KU[j]); if (n && n[3] != null) pts[i].push([n[3], n[4]]); });
+          const cen = pts.map(a => [d3.mean(a, x => x[0]), d3.mean(a, x => x[1])]);
+          st.seeds.forEach((sd, i) => {
+            if (col[sd] != null) return;
+            const ban = st.into && st.into[1] === sd && st.into[0] != null ? col[st.into[0]] : null;   // never the colour of the district it splits from
+            let best = 0, bd = -1;
+            for (let c = 0; c < 8; c++) { if (c === ban) continue; let md = Infinity; st.seeds.forEach((o, j) => { if (j !== i && col[o] === c) md = Math.min(md, dist(cen[i], cen[j])); }); if (md > bd) { bd = md; best = c; } }
+            col[sd] = best;
+          });
+        }
+      }
+      D.mseed = Q;
+    } catch (e) { }
+    try { D.mrur = (await getJSON('data/regions/megarural.json')).counties; } catch (e) { D.mrur = null; }
+    D.mega = M;
+  }
+  const seedOn = () => !!(S.mmode === 'seed' && D.mseed);
+  const nmK = k => (D.mseed && D.mseed.pnm && D.mseed.pnm[k]) || D.nm.div[k] || D.nm.cbsa[k] || [k, k];   // district units: metropolitan divisions or CBSAs
+  const mkRange = () => { const st = D.mseed.variants[S.mvar] || D.mseed.variants.ph; return [st[0].k, st[st.length - 1].k]; };
+  const mkClamp = () => { const [a, b] = mkRange(); S.mk = Math.max(a, Math.min(b, S.mk)); };
+  const megaL = () => addRural(seedOn() ? (mkClamp(), seedL(S.mvar, S.mk)) : (D.mega.scales[S.msc] || D.mega.scales.standard));
+  function seedL(v, k) {      // one step of the seeded build, in the same shape as a communities scale
+    const Q = D.mseed, ck = v + ':' + k; if (Q.cache.has(ck)) return Q.cache.get(ck);
+    const st = Q.variants[v].slice().reverse().find(x => x.k === k) || Q.variants[v][0], mem = st.seeds.map(() => []);
+    const DV = st.level === 'div', KU = DV ? Q.nodes_div : Q.cbsa, PGM = DV ? Q.pgd : Q.pg;
+    st.lab.forEach((i, j) => mem[i].push(KU[j]));
+    const pg = c => PGM.get(c) || [0, 0], cbsa = {}, node = {};
+    const regions = st.seeds.map((sd, i) => {
+      const m = mem[i].sort((a, b) => pg(b)[0] - pg(a)[0]); m.forEach(c => { if (DV) node[c] = [i, null]; else cbsa[c] = [i, null]; });
+      const top = m[0] || sd, ins = st.inside[i];
+      return { name: nmK(top)[1], seed: sd, hub: top, pop: d3.sum(m, c => pg(c)[0]), gdp: d3.sum(m, c => pg(c)[1]), n: m.length, top: m.slice(0, 8), c: Q.col[v][sd], inside: { commuting: ins[0], migration: ins[1], patients: ins[2] } };
+    });
+    if (DV) {   // CBSA lookups (rural ties, CBSA-level areas): a divided CBSA goes with the district holding most of its residents
+      const best = {}; Object.entries(node).forEach(([u, v]) => { const par = (Q.parent_div && Q.parent_div[u]) || u, pp = pg(u)[0]; if (!best[par] || pp > best[par][1]) best[par] = [v[0], pp]; });
+      Object.entries(best).forEach(([c, v]) => { cbsa[c] = [v[0], null]; });
+    }
+    if (st.cfix) Object.entries(st.cfix).forEach(([f, j]) => {   // counties placed by hand: move their residents and GDP
+      const v = D.base.rows[f], x = D.xw[f], o = x && node[(Q.cpiece && Q.cpiece[f]) || x[3] || x[2]]; if (!v || !o || o[0] === j) return;
+      regions[o[0]].pop -= v[2]; regions[o[0]].gdp -= v[0]; regions[j].pop += v[2]; regions[j].gdp += v[0];
+    });
+    const L = { regions, cbsa, node: DV ? node : null, div: DV, kept: st.kept, step: st, pop_share: d3.sum(regions, g => g.pop) / Q.usp };
+    Q.cache.set(ck, L); return L;
+  }
+  const mTag = () => seedOn() && S.mvar === 'man' ? `districts, ${S.mk}` : seedOn() ? `seeded, ${S.mk} regions${S.mvar === 'man' ? ', districts' : S.mvar === 'md20' ? ', 5 → 10 → 20 → 30' : S.mvar === 'md10' ? ', 5 → 10 → 20, each split once per round' : S.mvar === 'md5' ? ', five regions split once' : S.mvar === 'md' ? ', mass-distance' : S.mvar === 'g6m' ? ', six hubs, heaviest breaks' : S.mvar === 'g6i' ? ', six hubs, widest-spread breaks' : S.mvar === 'ph' ? ', phased splits from four hubs' : S.mvar === 'rc' ? ', weakest link re-centred' : ', weakest link'}` : `${MSC.find(x => x[0] === S.msc)[1].toLowerCase()} scale`;
+  const megaOfC = c => { const r = c && megaL().cbsa[c]; return r ? r[0] : null; };
+  // rural counties (outside any CBSA) join the region they are most tied to by flows; no ties -> the region of the nearest CBSA
+  function ruralOf(f, cb) {
+    const t = D.mrur && D.mrur[f]; if (!t) return null;
+    const w = new Map(); t.t.forEach(([c, v]) => { const r = cb[c]; if (r) w.set(r[0], (w.get(r[0]) || 0) + v); });
+    if (w.size) { let best = null, bv = -1; w.forEach((v, r) => { if (v > bv) { bv = v; best = r; } }); return best; }
+    const r = cb[t.n]; return r ? r[0] : null;
+  }
+  function addRural(L) {
+    if (L._rur || !D.mrur) return L;
+    L._rur = { n: 0, pop: 0 }; L.rural = {};
+    L.regions.forEach(g => { g.rn = 0; g.rpop = 0; });
+    for (const f of Object.keys(D.mrur)) {
+      const rf = L.step && L.step.rfix, r = rf && rf[f] != null ? rf[f] : ruralOf(f, L.cbsa); if (r == null) continue;
+      const pp = D.base.rows[f] ? D.base.rows[f][2] : 0, g = L.regions[r];
+      L.rural[f] = r; g.rn++; g.rpop += pp; g.pop += pp; L._rur.n++; L._rur.pop += pp;
+      if (g.gdp != null && D.base.rows[f]) g.gdp += D.base.rows[f][0];
+    }
+    const USP = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((a, v) => a + v[2], 0));
+    L.pop_share = d3.sum(L.regions, g => g.pop) / USP;
+    return L;
+  }
+  const megaOfF = f => { const x = D.xw[f]; if (x && x[2]) { const L0 = megaL(); if (L0.div) { const cf = L0.step && L0.step.cfix; if (cf && cf[f] != null) return cf[f]; const r = L0.node[(D.mseed.cpiece && D.mseed.cpiece[f]) || x[3] || x[2]]; return r ? r[0] : null; } return megaOfC(x[2]); } const L = megaL(); return L.rural && L.rural[f] != null ? L.rural[f] : null; };
+  function megaOfA(a) {      // an aggregated area: the megaregion holding most of its residents
+    if (!a) return null; const t = new Map();
+    a.cty.forEach(f => { const r = megaOfF(f); if (r != null) t.set(r, (t.get(r) || 0) + (D.base.rows[f] ? D.base.rows[f][2] : 0)); });
+    let best = null, bv = -1; t.forEach((v, r) => { if (v > bv) { bv = v; best = r; } }); return best;
+  }
+  const megaCol = r => MEGC[dark() ? 'dark' : 'light'][megaL().regions[r].c];
+  function megaNote(a) {
+    if (!D.mega || !a) return '';
+    const r = megaOfA(a), L = megaL(), sc = mTag();
+    if (r == null) return `<p class="note"><b>Megaregion</b> (${sc}): outside megaregions. <button type="button" class="lnk" data-m="mega">Map megaregions</button></p>`;
+    const g = L.regions[r], c = S.lv === 'cbsa' ? L.cbsa[a.k] : null;
+    return `<p class="note"><b>${seedOn() ? (S.mvar === 'man' ? 'District' : 'Region') : 'Megaregion'}</b> (${sc}): <i class="dot" style="background:${megaCol(r)}"></i>${esc(g.name)}, ${f0(g.n)} CBSAs, ${big(g.pop)} residents${c && c[1] != null ? `; on average grouped with its fellow members in ${pc(c[1])} of runs` : ''}${seedOn() && g.seed !== g.hub ? `; seed ${esc(nmK(g.seed)[1])}` : ''}. <button type="button" class="lnk" data-m="mega">Map megaregions</button></p>`;
+  }
+  const RURM = 'Rural counties (outside any CBSA) join the region they are most tied to: their commuting, migration and Medicare patient flows to each CBSA, scored as in the network and damped by distance (pairs over 450 km dropped), summed over the region’s CBSAs; the few with no recorded flows take the region of the nearest CBSA. Lower 48 only. Residents and GDP include them; the flow shares count flows between CBSAs only.';
+  function megaPanel() {
+    if (!D.mega) return '<p class="note">Loading megaregions…</p>';
+    const L = megaL(), M = D.mega, on = S.mreg != null && L.regions[S.mreg] ? S.mreg : null, GD = d3.sum(Object.values(D.base.rows), v => v[0]);
+    const LV0 = L.div ? 'div' : 'cbsa', cn = k => esc(L.div ? nmK(k)[1] : nameOf('cbsa', k, true)), lk = k => D.mseed && D.mseed.pnm && D.mseed.pnm[k] ? cn(k) : `<button type="button" class="lnk" data-lv="${LV0}" data-k="${esc(k)}">${cn(k)}</button>`;
+    const sb = MSC.map(([k, t]) => `<button type="button" data-msc="${k}" aria-pressed="${k === S.msc}">${t} (${M.scales[k].regions.length})</button>`).join('');
+    const SD = seedOn(), Q = D.mseed;
+    const mb = `<div class="seg" role="group" aria-label="Method"><button type="button" data-mmode="comm" aria-pressed="${!SD}">Flow communities</button><button type="button" data-mmode="seed" aria-pressed="${SD}"${Q ? '' : ' disabled'}>Seeded from hubs</button></div>`;
+    const ctl = SD ? `<h3>Number of ${S.mvar === 'man' ? 'districts' : 'regions'}: ${S.mk}</h3><div class="cmpbar"><button type="button" class="pvbtn" data-mk="${S.mk - 1}"${S.mk <= mkRange()[0] ? ' disabled' : ''} aria-label="One fewer">−</button> <input type="range" id="pvmk" min="${mkRange()[0]}" max="${mkRange()[1]}" step="1" value="${S.mk}" aria-label="Number of regions" style="width:55%;accent-color:var(--ink)"> <button type="button" class="pvbtn" data-mk="${S.mk + 1}"${S.mk >= mkRange()[1] ? ' disabled' : ''} aria-label="One more">+</button></div>
+      <div class="lchips" role="group" aria-label="Procedure"><button type="button" data-mvar="md20" aria-pressed="${S.mvar === 'md20'}">5 → 10 → 20 → 30</button><button type="button" data-mvar="md10" aria-pressed="${S.mvar === 'md10'}">5 → 10 → 20</button><button type="button" data-mvar="md5" aria-pressed="${S.mvar === 'md5'}">5 regions, each split once</button><button type="button" data-mvar="md" aria-pressed="${S.mvar === 'md'}">Mass-distance 1→30</button><button type="button" data-mvar="g6m" aria-pressed="${S.mvar === 'g6m'}">6 hubs→24, mass</button><button type="button" data-mvar="g6i" aria-pressed="${S.mvar === 'g6i'}">6 hubs→24, moment</button><button type="button" data-mvar="ph" aria-pressed="${S.mvar === 'ph'}">4 hubs, phased</button><button type="button" data-mvar="lit" aria-pressed="${S.mvar === 'lit'}">Weakest link</button><button type="button" data-mvar="rc" aria-pressed="${S.mvar === 'rc'}">Weakest link, re-centred</button></div>`
+      : `<h3>Scale</h3><div class="lchips" role="group" aria-label="Scale">${sb}</div>`;
+    const plog = SD && S.mvar === 'man' ? (() => { const st = Q.variants.man.filter(x => x.k <= S.mk);
+      return `<h3>Districts, in the order added</h3><table class="l"><tbody><tr><td class="n s">Districts</td><td class="s">Anchor added</td><td class="n s">Cost cut</td></tr>${st.map(x => `<tr><td class="n s">${x.k}</td><td>${cn(x.into ? x.into[1] : x.seeds['0'])}${x.into && x.into[0] ? ` <span class="small">from the region anchored at ${cn(x.into[0])}</span>` : ' <span class="small">(one national region)</span>'}</td><td class="n">${x.link == null ? '—' : pc(x.link)}</td></tr>`).join('')}</tbody></table>
+        ${S.mk === mkRange()[1] && Q.rec_man ? `<h3>Options for the next split</h3><p class="small">Units of 50,000+ ranked by how much they would cut residents × flow distance; the region they would take most from, and cross-metro commuting kept inside afterwards.</p><table class="l"><tbody><tr><td class="s">Anchor</td><td class="n s">Cost cut</td><td class="n s">Takes</td><td class="s">From</td><td class="n s">Commuting kept</td></tr>${Q.rec_man.map(r => `<tr><td>${cn(r[0])}</td><td class="n">${pc(r[1])}</td><td class="n">${big(r[2])}</td><td>${cn(r[3])}</td><td class="n">${pc(r[4])}</td></tr>`).join('')}</tbody></table>` : ''}`; })()
+      : SD && (S.mvar === 'md' || S.mvar === 'md5' || S.mvar === 'md10' || S.mvar === 'md20') ? (() => { const st = Q.variants[S.mvar].filter(x => x.k <= S.mk && x.into);
+      return `<h3>Steps</h3><p class="small">${S.mvar === 'md20' ? 'Steps 2–5 grow the mass-distance model to five regions. Steps 6–10: each of the five splits once, weakest first. Steps 11–20: each of the ten splits once, most populous first. Steps 21–30: the weakest region not yet split this round splits (residents farthest on average from their anchor). Every split is at the metro that most lowers residents × flow distance, followed by a recentre.' : S.mvar === 'md10' ? 'Steps 2–5 grow the mass-distance model to five regions. Steps 6–10: each of the five splits once, the weakest first (residents farthest on average from their anchor). Steps 11–20: each of the ten splits once, the most populous first. Every split is at the metro that most lowers residents × flow distance, followed by a recentre of every region on its most central metro.' : S.mvar === 'md5' ? 'Steps 2–5 grow the mass-distance model to five regions. Steps 6–10: the weakest of the five original regions not yet split (residents farthest on average from their anchor) splits at the metro that most lowers residents × flow distance; then every region re-centres on its most central metro and every CBSA re-joins its nearest anchor, until each of the five has split once.' : 'Each step adds the anchor that most lowers the total of residents × flow distance to their anchor, then every region re-centres on its most central metro.'}</p>
+        <table class="l"><tbody><tr><td class="n s">Regions</td><td class="s">New region (anchor) split from</td><td class="n s">Cost cut</td></tr>${st.map(x => `<tr><td class="n s">${x.k}</td><td>${cn(x.into[1])} <span class="small">from the ${cn(x.broke)} region</span></td><td class="n">${pc(x.link)}</td></tr>`).join('')}</tbody></table>`; })()
+      : SD && (S.mvar.startsWith('ph') || S.mvar.startsWith('g6')) ? (() => { const st = Q.variants[S.mvar].filter(x => x.k <= S.mk && x.into);
+      return `<h3>Splits</h3><p class="small">${S.mvar.startsWith('g6') ? `Round 1 (phase 2), 6 → 12: every region breaks once, cleanest split first. Round 2 (phase 3), 12 → 18: one more division per original region. Then the 18 are reclustered on their centres of gravity, and (phase 5) the region with the greatest ${S.mvar === 'g6m' ? 'mass (residents)' : 'moment (residents × flow distance from its centre)'} breaks, round by round, reclustering each time, until 24.` : S.mvar === 'ph6' ? 'Round 1 (phase 2), 6 → 12: every region breaks once, the most breakable (weakest tie between its two halves) first. Round 2 (phase 3), 12 → 18: one more division for each of the six original regions, made in whichever of its regions splits most cleanly.' : 'Phases 4 → 8 → 16 → 32 → 50: every region breaks once per phase, the most breakable (weakest tie between its two halves) first.'} Each half is named for its largest metro.</p>
+        <table class="l"><tbody><tr><td class="n s">Regions</td><td class="n s">Phase</td><td class="s">Region that broke → halves</td><td class="n s">Tie</td></tr>${st.map((x, j) => `${x.phase === 5 && (!st[j - 1] || st[j - 1].phase !== 5) ? '<tr><td class="n s">18</td><td class="n s">4</td><td colspan="2" class="small">Reclustered: every region re-anchored on its centre of gravity</td></tr>' : ''}<tr><td class="n s">${x.k}</td><td class="n s">${x.phase}</td><td>${cn(x.broke)} <span class="small">→ ${cn(x.into[0])} + ${cn(x.into[1])}</span></td><td class="n">${x.link.toFixed(3)}</td></tr>`).join('')}</tbody></table>`; })()
+      : SD ? (() => { const st = Q.variants[S.mvar].filter(x => x.k <= S.mk && x.added);
+      const lkv = v => v >= 0.01 ? pc1(v) : v.toExponential(1).replace('e', '×10^').replace('^-', '^−');
+      return `<h3>Passes</h3><p class="small">Each pass adds the metro of 250,000+ residents with the weakest linkage to its seed (the strongest chain of flow links, as a product of step shares).${S.mvar === 'rc' ? ' Re-centring then moves each region’s anchor to its largest metro.' : ''}</p>
+        <table class="l"><tbody><tr><td class="n s">Pass</td><td class="s">Seed added</td><td class="n s">Its linkage before</td></tr>${st.slice().reverse().slice(0, 20).map(x => `<tr><td class="n s">${x.k}</td><td>${cn(x.added)}</td><td class="n">${lkv(x.link)}</td></tr>`).join('')}</tbody></table>${st.length > 20 ? `<p class="note">Latest 20 of ${st.length} passes.</p>` : ''}`; })() : '';
+    const rows = L.regions.map((g, i) => [g, i]).sort((x, y) => y[0].pop - x[0].pop).map(([g, i]) => `<tr${on === i ? ' class="on"' : ''}><td><button type="button" class="lnk" data-mreg="${i}"><i class="dot" style="background:${megaCol(i)}"></i>${esc(g.name)}</button><div class="small">${g.top.slice(0, 4).map(cn).join(' · ')}${SD && g.seed !== g.hub ? ` · seed ${cn(g.seed)}` : ''}</div></td><td class="n">${big(g.pop)}</td><td class="n">${pc1(g.gdp / GD)}</td><td class="n s">${f0(g.n)}</td></tr>`).join('');
+    const sel = on != null ? (() => {
+      const g = L.regions[on], mem = Object.entries(L.div ? L.node : L.cbsa).filter(([, v]) => v[0] === on).map(([k, v]) => [k, v[1], L.div ? (D.mseed.pgd.get(k) || [0])[0] : (agg('indices', 'cbsa').map.get(k) || { b: { pop: 0 } }).b.pop]).sort((x, y) => y[2] - x[2]);
+      const shaky = SD ? [] : mem.filter(x => x[1] < 0.5 && x[2] >= 250000).map(x => x[0]);
+      return `<h3><i class="dot" style="background:${megaCol(on)}"></i>${esc(g.name)} <span class="small">· ${f0(g.n)} CBSAs${g.rn ? ` + ${f0(g.rn)} rural counties (${big(g.rpop)} residents)` : ''}</span> <button type="button" class="lnk" data-mreg="">Show all</button></h3>
+        <table class="l"><tbody><tr><td class="s">Flows that stay inside</td><td class="n s">Commuting</td><td class="n s">Migration</td><td class="n s">Patients</td></tr><tr><td class="small">share of members’ flows to and from other CBSAs</td>${['commuting', 'migration', 'patients'].map(f => `<td class="n">${g.inside[f] == null ? '—' : pc(g.inside[f])}</td>`).join('')}</tr></tbody></table>
+        <table class="l"><tbody><tr><td></td><td class="s">${L.div ? 'Member CBSA or division' : 'Member CBSA'}</td><td class="n s">Residents</td>${SD ? '' : '<td class="n s">Together in</td>'}</tr>${mem.slice(0, 30).map(([k, c, pp], i) => `<tr><td class="n s">${i + 1}</td><td>${lk(k)}</td><td class="n">${big(pp)}</td>${SD ? '' : `<td class="n">${pc(c)}</td>`}</tr>`).join('')}</tbody></table>
+        ${mem.length > 30 ? `<p class="note">Largest 30 of ${mem.length}.</p>` : ''}${shaky.length ? `<p class="note">Less certain members (with the group in under half of the runs): ${shaky.map(cn).join(', ')}. They sit between two megaregions.</p>` : ''}`;
+    })() : '';
+    return `<div class="chips"><span class="chip k">Megaregions</span><span class="chip">Commuting · migration · patients</span></div>
+      <h2>Megaregions</h2>
+      <p class="full">Groups of metros tied together by people’s everyday and life moves at once: where they commute, where they move house and where they go to hospital. Each CBSA belongs to at most one megaregion; counties take their CBSA’s.</p>
+      ${mb}${ctl}
+      <p class="note">${SD ? `With ${S.mk} ${S.mvar === 'man' ? 'districts' : 'regions'}${S.mvar === 'md5' || S.mvar === 'md10' || S.mvar === 'md20' ? (S.mk === 1 ? ' (one national region)' : S.mk < 5 ? '' : S.mk === 5 ? ' (the five mass-distance regions)' : S.mk <= 10 ? ` (round 1: ${S.mk - 5} of the 5 split)` : S.mk <= 20 ? ` (round 2: ${S.mk - 10} of the 10 split, most populous first)` : ` (round 3: ${S.mk - 20} of 10 splits, weakest first)`) : S.mvar === 'md' ? (S.mk === 1 ? ' (one national region)' : '') : S.mvar.startsWith('ph') || S.mvar.startsWith('g6') ? ` (phase ${L.step.phase}: ${(() => { const ph = L.step.phase; if (S.mvar.startsWith('g6') && ph >= 4) return ph === 4 ? 'the 18 regions reclustered on their centres of gravity' : `${S.mk - 18} of 6 gravity splits`; const P = S.mvar.startsWith('g6') ? [0, 6, 12, 18] : [0, 4, 8, 16, 32, 50]; return ph === 1 ? (S.mvar.startsWith('g6') ? 'the six starting hubs' : 'the four starting hubs') : `${S.mk - P[ph - 1]} of ${Math.min(P[ph] - P[ph - 1], 50 - P[ph - 1])} splits in this phase`; })()})` : ''}; ${L._rur ? `every lower-48 county assigned (${f0(L._rur.n)} rural counties joined by their flows), ${pc(L.pop_share)} of the population` : `every lower-48 CBSA assigned, ${pc(L.pop_share)} of the population`}` : `At this scale: ${L.regions.length} megaregions with ${pc(L.pop_share)} of the population${L._rur ? `, including ${f0(L._rur.n)} rural counties joined by their flows` : ''}`}. Of all flows between CBSAs, they keep inside ${pc(L.kept.commuting)} of commuting, ${pc(L.kept.patients)} of patient travel and ${pc(L.kept.migration)} of migration (most long-distance moves cross megaregions).</p>
+      ${sel}
+      <h3>${SD ? (S.mvar === 'man' ? 'Districts' : 'Regions') : 'Megaregions'} by population</h3><table class="l"><tbody><tr><td class="s">${SD ? (S.mvar === 'man' ? 'District' : 'Region') : 'Megaregion'} <span class="small">(largest metros)</span></td><td class="n s">Residents</td><td class="n s">Share of US GDP</td><td class="n s">${L.div ? 'Units' : 'CBSAs'}</td></tr>${rows}</tbody></table>
+      ${plog}<h3>Method</h3><p class="note">${SD ? esc(Q['method_' + S.mvar] || Q.method) + ' Regions are named for their largest metro; the seed is shown when it differs.' + (D.mrur ? ' ' + esc(RURM) : ' White counties are outside any CBSA.') : esc(M.method) + ' Names are the two largest metros. Grey CBSAs belong to smaller groups.' + (D.mrur ? ' ' + esc(RURM) : ' White counties are outside any CBSA.') + ''}</p>`;
+  }
+  const S = { msc: 'standard', mreg: null, mmode: 'comm', mk: 9999, mvar: 'md20', frk: { commute: 16, freight: 16 }, pid: null, lv: 'cbsa', m: {}, sel: null, cmp: null, picking: false, pickNote: '', mode: 'areas', flows: false, topN: 150, thp: {}, tiers: new Set(['xl', 'l', 'm', 's']), cw: { ...CW0 } };
+  const TIERS = [{ id: 'xl', t: '1M+', lo: 1e6, hi: Infinity }, { id: 'l', t: '250k–1M', lo: 2.5e5, hi: 1e6 }, { id: 'm', t: '50k–250k', lo: 5e4, hi: 2.5e5 }, { id: 's', t: 'Under 50k', lo: 0, hi: 5e4 }];
+  const tierOf = pop => (TIERS.find(t => pop >= t.lo && pop < t.hi) || TIERS[3]).id;
+  const allTiers = () => S.tiers.size === TIERS.length;
+  const passA = a => allTiers() || (a && S.tiers.has(tierOf(a.b.pop)));
+  function passNode(u) {
+    if (allTiers()) return true;
+    if (!u) return false;
+    if (u.startsWith('c') && u.length === 6) { const r = D.base.rows[u.slice(1)]; return !!r && S.tiers.has(tierOf(r[2])); }
+    return passA(agg(S.pid, S.lv).map.get(u));
+  }
+  const tierText = () => allTiers() ? '' : TIERS.filter(t => S.tiers.has(t.id)).map(t => t.t).join(', ');
+  const HUB = { light: '#d99200', dark: '#c98500' }, HUB2 = { light: '#f1cf86', dark: '#7a5a17' };  // hubs of 4+ units / 2–3 units
+  const LVU = { county: 'county', cbsa: 'CBSA', div: 'area', csa: 'area' };
+
+  // Shared regionalization: each unit joins the larger hub that takes the biggest share of its flow, when the share reaches the threshold;
+  // chains resolve to the final hub (hub size rises at every step). fwd: unit = flow origin (home), hub = destination; rev: unit = destination
+  // (branch, plant, work site), hub = origin (headquarters, operator, contractor). tot = the unit's flow total; size = hub size test.
+  const RG = {
+    labor: { leg: 'Share of resident workers commuting to the top destination', data: () => D.flo, dir: 'fwd', tot: s => s[1], size: s => s[0], ths: [0.05, 0.10, 0.15, 0.20], th0: 0.10, top: 0.5, fmt: v => big(v),
+      one: 'commute region', many: 'Commute regions', unit: 'resident workers', topL: 'Top destination', hubT: 'job centre', chips: ['Commuting', 'LODES 2024'],
+      how: 'joins the larger job centre that draws the most of its resident workers, when that share is at least the threshold. Chains resolve to the final hub, since jobs rise at every step.',
+      note: 'Top destinations come from the flows file (each unit’s ten largest outbound flows of at least 100 workers; counties eight of at least 50). Workers counted at their main job. Alaska 2016 and Michigan 2021 data.' },
+    housing: { leg: 'Share of domestic out-movers going to the top destination', data: () => D.mflo, load: () => ensureMFlows(), dir: 'fwd', tot: s => s[1], size: s => s[0] + s[1], ths: [0.10, 0.15, 0.20, 0.25], th0: 0.15, top: 0.5, fmt: v => big(v),
+      one: 'migration shed', many: 'Migration sheds', unit: 'domestic out-movers', topL: 'Top destination', hubT: 'migration centre', chips: ['Migration', 'IRS 2022–23'],
+      how: 'joins the larger migration centre (more movers in and out) that receives the most of its domestic out-movers, when that share is at least the threshold. Chains resolve to the final hub.',
+      note: 'IRS county-to-county flows, filing years 2022 to 2023: people are exemptions on returns that changed county. Moves abroad and from abroad are left out. Sheds show where an area’s movers mostly go; they are not housing markets.' },
+    health: { leg: 'Share of residents’ inpatient cases treated at the top hospital centre', data: () => D.gfl && D.gfl.health, load: () => ensureGFlows('health'), dir: 'fwd', tot: s => s[1] + s[2], size: s => s[0] + s[2], ths: [0.20, 0.30, 0.40, 0.50], th0: 0.30, top: 0.8, fmt: v => f0(v),
+      one: 'hospital market', many: 'Hospital markets', unit: 'resident inpatient cases', topL: 'Top hospital centre', hubT: 'hospital centre', chips: ['Patient flows', 'CMS 2025'],
+      how: 'joins the larger hospital centre (more inpatient cases treated) that treats the most of its residents’ inpatient cases, when that share is at least the threshold. Chains resolve to the final hub.',
+      note: 'Medicare fee-for-service inpatient cases, 2025 (CMS Hospital Service Area File). Medicare Advantage stays and patients under 65 without Medicare are not in the file, and small ZIP–hospital cells are suppressed.' },
+    finance: { leg: 'Share of deposits held by banks from the top outside centre', data: () => D.gfl && D.gfl.finance, load: () => ensureGFlows('finance'), dir: 'rev', tot: s => s[0] + s[2], size: s => s[1] + s[2], ths: [0.20, 0.30, 0.40, 0.50], th0: 0.30, top: 1, fmt: v => money(v * 1e6),
+      one: 'banking region', many: 'Banking regions', unit: 'deposits held here', topL: 'Top outside headquarters', hubT: 'banking centre', chips: ['Deposit control', 'FDIC 2025'],
+      how: 'joins the larger banking centre (more deposits controlled) whose banks hold the most of its deposits, when that share is at least the threshold. Local banks count against the pull. Chains resolve to the final hub.',
+      note: 'FDIC Summary of Deposits, June 2025, each branch capped at $2B, linked to the headquarters of the bank’s holding company. National banks make New York and Charlotte draw very wide regions; a higher threshold keeps the regional banking centres.' },
+    industrial: { leg: 'Share of capacity run by operators from the top outside centre', data: () => D.gfl && D.gfl.industrial, load: () => ensureGFlows('industrial'), dir: 'rev', tot: s => s[0] + s[2], size: s => s[1] + s[2], ths: [0.30, 0.40, 0.50, 0.60], th0: 0.50, top: 1, fmt: v => f0(v) + ' MW',
+      one: 'power control region', many: 'Power control regions', unit: 'generating capacity', topL: 'Top outside operator base', hubT: 'operator centre', chips: ['Power plant control', 'EIA-860 2025'],
+      how: 'joins the larger operator centre (more capacity controlled) whose operators run the most of its generating capacity, when that share is at least the threshold. Chains resolve to the final hub.',
+      note: 'EIA-860 2025 nameplate capacity, linked from each plant to its operator’s address. Many areas have one or two plants, so shares are often 100%; areas without plants are left out.' },
+    public: { leg: 'Share of contract work done by contractors from the top outside centre', data: () => D.gfl && D.gfl.public, load: () => ensureGFlows('public'), dir: 'rev', tot: s => s[0] + s[2], size: s => s[1] + s[2], ths: [0.20, 0.30, 0.40, 0.50], th0: 0.30, top: 1, fmt: v => money(v * 1e6),
+      one: 'contracting region', many: 'Contracting regions', unit: 'federal contract work done here', topL: 'Top outside contractor base', hubT: 'contracting centre', chips: ['Contract flows', 'USAspending FY2025'],
+      how: 'joins the larger contracting centre (more contract work held) whose contractors do the most of the federal contract work performed there, when that share is at least the threshold. Chains resolve to the final hub.',
+      note: 'USAspending.gov contract obligations, FY2025, contractor location × place of performance, for the 400 largest recipient counties (97% of contract dollars). Most places have too few outside links to join a region.' },
+  };
+  const thOf = pid => (S.thp && S.thp[pid] != null ? S.thp[pid] : RG[pid] ? RG[pid].th0 : 0.10);
+  const rgData = pid => RG[pid] && RG[pid].data();
+  async function ensureRg(pid) { const G = RG[pid]; if (!G || G.data()) return; await (G.load ? G.load() : ensureFlows()); cache.clear(); }
+  const D = {};       // loaded data
+  let built = false;
+
+  // ---- data ----
+  async function ensure(pid) {
+    if (!D.ct) {
+      const [ct, nm, xw, base, cpiC] = await Promise.all([getJSON('data/geo/counties-2023.json'), getJSON('data/geo/names.json'), getJSON('data/geo/crosswalk.json'), getJSON('data/pillars/base/counties.json'), getJSON('data/pillars/cpi/counties.json')]);
+      Object.assign(D, { ct, nm, xw: xw.counties, base, cpiC });
+      D.feat = topojson.feature(ct, ct.objects.counties).features;
+    }
+    if (!D.lab) {  // Labor is also needed for the profile strip on every pillar
+      const [lab, sec] = await Promise.all([getJSON('data/pillars/labor/counties.json'), getJSON('data/pillars/labor/sectors.json')]);
+      D.lab = lab; D.sec = sec;
+      if (lab.weights && lab.weights.hied) { try { D.hed = await getJSON('data/pillars/labor/higher_ed.json'); } catch (e) { D.hed = null; } }
+    }
+    const ip = window.Atlas.reg.pillars.find(p => p.id === 'innovation');
+    if (!D.inno && ip && ip.status === 'live') {   // Innovation: its pillar view and the profile strip
+      const [inno, det] = await Promise.all([getJSON('data/pillars/innovation/counties.json'), getJSON('data/pillars/innovation/detail.json')]);
+      D.inno = inno; D.idet = det;
+    }
+    const cpl = window.Atlas.reg.pillars.find(p => p.id === 'composite');
+    if (!D.cdet && cpl && cpl.status === 'live' && cpl.files) { try { D.cdet = await getJSON(cpl.files.profiles); } catch (e) { } }
+    const fp = window.Atlas.reg.pillars.find(p => p.id === 'finance');
+    if (!D.fin && fp && fp.status === 'live') {
+      const [fin, det] = await Promise.all([getJSON(fp.files.counties), getJSON(fp.files.detail)]);
+      D.fin = fin; D.fdet = det;
+    }
+    const hp = window.Atlas.reg.pillars.find(p => p.id === 'health');
+    if (!D.hl && hp && hp.status === 'live') {
+      const [hl, det] = await Promise.all([getJSON(hp.files.counties), getJSON(hp.files.detail)]);
+      D.hl = hl; D.hdet = det;
+    }
+    const hop = window.Atlas.reg.pillars.find(p => p.id === 'housing');
+    if (!D.ho && hop && hop.status === 'live') {
+      const [ho, hol] = await Promise.all([getJSON(hop.files.counties), getJSON(hop.files.levels)]);
+      D.ho = ho; D.hol = hol;
+    }
+    const clp = window.Atlas.reg.pillars.find(p => p.id === 'climate');
+    if (!D.cl && clp && clp.status === 'live') {
+      const [cl, dec] = await Promise.all([getJSON(clp.files.counties), getJSON(clp.files.declarations)]);
+      D.cl = cl; D.cdec = dec.counties;
+    }
+    if (pid === 'indices' && !D.core) { try { D.core = await getJSON('data/pillars/cpi/core.json'); } catch (e) { D.core = { metros: [], divs: [], csas: [] }; } }
+    if (pid === 'indices') { try { await ensureMFlows(); } catch (e) { } }
+    const pp = window.Atlas.reg.pillars.find(p => p.id === 'public');
+    if (!D.pub && pp && pp.status === 'live') {
+      const [pub, det] = await Promise.all([getJSON(pp.files.counties), getJSON(pp.files.detail)]);
+      D.pub = pub; D.pdet = det;
+    }
+    const dp = window.Atlas.reg.pillars.find(p => p.id === 'industrial');
+    if (!D.ind && dp && dp.status === 'live') {
+      const [ind, det] = await Promise.all([getJSON(dp.files.counties), getJSON(dp.files.detail)]);
+      D.ind = ind; D.ddet = det;
+    }
+    const tp = window.Atlas.reg.pillars.find(p => p.id === 'tourism');
+    if (!D.tour && tp && tp.status === 'live') {
+      const [tour, det] = await Promise.all([getJSON(tp.files.counties), getJSON(tp.files.detail)]);
+      D.tour = tour; D.tdet = det;
+    }
+    const xp = window.Atlas.reg.pillars.find(p => p.id === 'infrastructure');
+    if (!D.infra && xp && xp.status === 'live') {
+      const [infra, det] = await Promise.all([getJSON(xp.files.counties), getJSON(xp.files.detail)]);
+      D.infra = infra; D.xdet = det;
+    }
+    cache.clear();   // drop any aggregate built before a pillar's data had arrived (deep links raced this)
+  }
+  async function ensureFReg() { if (!D.freg) { D.freg = await getJSON('data/regions/flowregions.json'); D.fregIdx = new Map(D.freg.counties.map((f, i) => [f, i])); } }
+  function fregCut(src) {
+    const R = D.freg[src], want = S.frk[src], k = R.ks.includes(want) ? want : R.chosen[0];
+    const lab = R.labels[k], regs = R.regions[k];
+    return { k, regs, of: f => { const i = D.fregIdx.get(f); return i == null ? null : lab[i]; }, perk: R.perk[k] };
+  }
+  async function ensureIFlows() { if (!D.iflo) { const ip = window.Atlas.reg.pillars.find(p => p.id === 'innovation'); D.iflo = await getJSON(ip.files.flows); cache.clear(); } }
+  async function ensureXFlows() { if (!D.xflo) { const xp = window.Atlas.reg.pillars.find(p => p.id === 'infrastructure'); D.xflo = await getJSON(xp.files.flows); } }
+  async function ensureMFlows() { if (!D.mflo) { const hp = window.Atlas.reg.pillars.find(p => p.id === 'housing'); D.mflo = await getJSON(hp.files.flows); } }
+  async function ensureFlows() { if (!D.flo) { D.flo = await getJSON('data/pillars/labor/flows.json'); cache.clear(); } }
+  // commute regions at a level: top out-commute destination per node, attach to it when it is a larger job centre
+  // and draws at least the threshold share of the node's flow; chains resolve to the final hub (jobs rise along a chain)
+  function regions(lv, pid = S.pid) {
+    const G = RG[pid]; if (!G) pid = 'labor';
+    const C = RG[pid], th = thOf(pid);
+    D.reg = D.reg || {}; const ck = pid + ':' + lv + ':' + th; if (D.reg[ck]) return D.reg[ck];
+    const L = C.data().levels[lv], st = L.stats, top = new Map(), rev = C.dir === 'rev';
+    for (const p of L.pairs) { const u = rev ? p[1] : p[0], h = rev ? p[0] : p[1], n = p[2]; const t = top.get(u); if (!t || n > t[1]) top.set(u, [h, n]); }
+    const par = new Map(), share = new Map();
+    for (const [u, [d, n]] of top) {
+      const T = st[u] ? C.tot(st[u]) : 0, s = T ? Math.min(1, n / T) : 0; share.set(u, s);
+      if (s >= th && st[d] && C.size(st[d]) > C.size(st[u])) par.set(u, d);
+    }
+    const root = new Map();
+    const rootOf = u => { if (root.has(u)) return root.get(u); let r = u, g = 0; while (par.has(r) && g++ < 60) r = par.get(r); root.set(u, r); return r; };
+    const members = new Map();
+    for (const u of Object.keys(st)) { if (!(C.tot(st[u]) > 0) && !top.has(u)) continue; const r = rootOf(u); if (!members.has(r)) members.set(r, []); members.get(r).push(u); }
+    const tot = u => st[u] ? C.tot(st[u]) : 0;
+    const workers = new Map([...members].map(([r, m]) => [r, m.reduce((x, u) => x + tot(u), 0)]));
+    return (D.reg[ck] = { top, par, share, rootOf, members, workers, st, tot, C, th, pid });
+  }
+  // one area's region in words (area panels)
+  function rgNote(pid, lv, k) {
+    if (!RG[pid] || !rgData(pid)) return '';
+    const R = regions(lv, pid), C = R.C, r = R.rootOf(k), m = R.members.get(r) || [], tp = R.top.get(k);
+    if (!R.st[k]) return '';
+    const lk = u => isArea(u) || lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(u.replace(/^c(?=\d{5}$)/, ''))}"${u.startsWith('c') ? ' data-lv="county"' : ''}>${esc(nameOf(lv, u, true))}</button>` : esc(nameOf(lv, u, true));
+    const what = r === k && m.length > 1 ? `Hub of a ${C.one} of ${m.length} ${esc(LVL[lv])} (${C.fmt(R.workers.get(r))} ${esc(C.unit)}).`
+      : r !== k ? `Part of the ${C.one} around ${lk(r)} (${m.length} ${esc(LVL[lv])}).` : `Independent: no larger ${C.hubT} takes ${pc(R.th)} of its ${esc(C.unit)}.`;
+    const mem = r === k && m.length > 1 ? `<p class="note">Largest members: ${m.filter(u => u !== r).sort((x, y) => R.tot(y) - R.tot(x)).slice(0, 8).map(lk).join(', ')}${m.length > 9 ? '…' : ''}</p>` : '';
+    const cap = C.one[0].toUpperCase() + C.one.slice(1);
+    return `<p class="note"><b>${cap}</b> (threshold ${pc(R.th)}): ${what}${tp ? ` ${C.topL}: ${lk(tp[0])}, ${pc(R.share.get(k))} of ${esc(C.unit)}.` : ''} <button type="button" class="lnk" data-m="creg">Map ${esc(C.many.toLowerCase())}</button></p>${mem}`;
+  }
+  async function ensureOD(states) {
+    D.od = D.od || {};
+    await Promise.all(states.filter(s => !D.od[s]).map(s => getJSON(`data/pillars/labor/od/${s}.json`).then(j => { D.od[s] = j; })));
+  }
+  // map position of a node: principal-city coordinates for areas (names.json), county centre for counties
+  function lonlat(lv, k) {
+    if (!k) return null;
+    if (ATL(lv)) {      // a unit's centre; an area's population-weighted centre of its units
+      if (lv === 'unit') { const x = D.xw[k]; return x ? [x[8], x[7]] : null; }
+      D.atlLL = D.atlLL || {};
+      if (!D.atlLL[lv]) { D.atlLL[lv] = new Map(); for (const [a, us] of window.AtlasGeo.members(lv)) { let w = 0, x = 0, y = 0; us.forEach(u => { const c = D.xw[u], p = (window.AtlasGeo.unit(u) || {}).pop || 0; if (c && p) { w += p; x += p * c[8]; y += p * c[7]; } }); if (w) D.atlLL[lv].set(a, [x / w, y / w]); } }
+      return D.atlLL[lv].get(k) || null;
+    }
+    if (k.startsWith('c') && k.length === 6) { const x = D.xw[k.slice(1)]; return x ? [x[8], x[7]] : null; }
+    if (lv === 'county') { const x = D.xw[k]; return x ? [x[8], x[7]] : null; }
+    const n = (lv === 'csa' && D.nm.csa[k]) || (lv === 'div' && D.nm.div[k]) || D.nm.cbsa[k];
+    return n && n.length >= 5 ? [n[4], n[3]] : null;
+  }
+
+  function keyOf(f, lv) {
+    if (ATL(lv)) return window.AtlasGeo.keyOf(f, lv);
+    const x = D.xw[f]; if (!x) return '';
+    if (lv === 'county') return f;
+    if (lv === 'cbsa') return x[2];
+    if (lv === 'div') return x[3] || x[2];
+    return x[4] || x[2];
+  }
+  function nodeOf(f, lv) { const k = keyOf(f, lv); return k || 'c' + f; }
+  const isArea = k => k && !k.startsWith('c');
+  function nameOf(lv, k, short) {
+    if (ATL(lv)) return k ? window.AtlasGeo.nameOf(lv, k) : 'Outside the 58 metro areas';
+    if (!k) return 'Outside CBSAs';
+    if (k.startsWith('c') && k.length === 6) k = k.slice(1), lv = 'county';
+    if (lv === 'county') { const x = D.xw[k]; return x ? `${x[0]}, ${D.nm.st[x[1]] || x[1]}` : k; }
+    const n = (lv === 'csa' && D.nm.csa[k]) || (lv === 'div' && D.nm.div[k]) || D.nm.cbsa[k];
+    return n ? (short ? n[1] : n[0]) : k;
+  }
+  function kindOf(lv, k) {
+    if (ATL(lv)) return window.AtlasGeo.kindOf(lv, k);
+    if (lv === 'county') return 'County';
+    if (lv === 'csa' && D.nm.csa[k]) return 'Combined statistical area';
+    if (lv === 'div' && D.nm.div[k]) return 'Metropolitan division';
+    const n = D.nm.cbsa[k]; return n ? (n[2] === 'Metro' ? 'Metropolitan area' : 'Micropolitan area') : '';
+  }
+
+  // per-level aggregates, cached
+  const cache = new Map();
+  function agg(pid, lv) {
+    const ck = pid + ':' + lv + (pid === 'composite' ? ':' + (S.recl ? 'r' : 'm') + ':' + CPIL.map(([id]) => S.cw[id]).join(',') : ''); if (cache.has(ck)) return cache.get(ck);
+    const out = new Map(), bf = D.base.fields;
+    const add = (k, f) => {
+      let a = out.get(k);
+      if (!a) { a = { k, n: 0, b: Object.fromEntries(bf.map(x => [x, 0])), cp: 0, l: null, s: null, i: null, c: null, x: null, t: null, y: null, g: null, cty: [] }; out.set(k, a); }
+      return a;
+    };
+    for (const [f, v] of Object.entries(D.base.rows)) {
+      const k = keyOf(f, lv); if (!k) continue;
+      const a = add(k); a.n++; a.cty.push(f); bf.forEach((x, i) => { a.b[x] += v[i]; });
+      const c = D.cpiC.rows[f]; if (c) a.cp += c[0];
+    }
+    if (pid === 'labor' || pid === 'base') {
+      const lf = D.lab.fields, ns = D.sec.sectors.length;
+      for (const [f, v] of Object.entries(D.lab.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.l) { a.l = Object.fromEntries(lf.map(x => [x, 0])); a.s = new Array(ns).fill(0); }
+        lf.forEach((x, i) => { a.l[x] += v[i]; });
+        const sv = D.sec.rows[f]; if (sv) sv.forEach((x, i) => { a.s[i] += x; });
+      }
+    }
+    if (pid === 'innovation' && D.inno) {
+      const nf = D.inno.fields, cls = (D.idet && D.idet.classes) || {};
+      for (const [f, v] of Object.entries(D.inno.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.i) { a.i = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.i[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    const T = D.base.rows, US1664 = Object.values(T).reduce((s, v) => s + v[3], 0);
+    if (pid === 'infrastructure' && D.infra) {
+      const nf = D.infra.fields, cls = (D.xdet && D.xdet.classes) || {};
+      for (const [f, v] of Object.entries(D.infra.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.x) { a.x = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.x[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    if (pid === 'composite') {
+      const src = { cpi: D.cpiC, labor: D.lab, innovation: D.inno, infrastructure: D.infra, tourism: D.tour, industrial: D.ind, public: D.pub, finance: D.fin, health: D.hl };
+      for (const [f] of Object.entries(D.base.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k); if (!a.q) a.q = Object.fromEntries(CPIL.map(([id]) => [id, 0]));
+        for (const [id] of CPIL) { const r = src[id] && src[id].rows[f]; if (r) a.q[id] += r[0]; }
+      }
+    }
+    if (pid === 'finance' && D.fin) {
+      const nf = D.fin.fields, cls = (D.fdet && D.fdet.classes) || {};
+      for (const [f, v] of Object.entries(D.fin.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.fi) { a.fi = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.fi[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    if (pid === 'housing' && D.ho) {
+      const nf = D.ho.fields, ad = new Set(D.ho.additive), mi = D.ho.fields.indexOf('med_age');
+      for (const [f, v] of Object.entries(D.ho.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.ho) { a.ho = Object.fromEntries(nf.filter(x => ad.has(x)).map(x => [x, 0])); }
+        nf.forEach((x, i) => { if (ad.has(x)) a.ho[x] += v[i]; });
+        if (lv === 'county' || (lv === 'unit' && !f.includes('-'))) D.hol.fields.forEach((x, j) => { a.ho[x] = v[mi + j]; });
+      }
+      if (ATL(lv)) { for (const a of out.values()) if (a.ho) D.hol.fields.forEach(x => { if (a.ho[x] === undefined) a.ho[x] = null; }); }
+      else if (lv !== 'county') for (const a of out.values()) if (a.ho) {
+        const L = D.hol, r = (L[lv] && L[lv][a.k]) || L.cbsa[a.k];
+        L.fields.forEach((x, j) => { a.ho[x] = r ? r[j] : null; });
+      }
+    }
+    if (pid === 'climate' && D.cl) {
+      const nf = D.cl.fields;
+      for (const [f, v] of Object.entries(D.cl.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.cl) { a.cl = Object.fromEntries(nf.map(x => [x, 0])); a.dset = new Set(); }
+        nf.forEach((x, i) => { a.cl[x] += v[i]; });
+        (D.cdec[f] || []).forEach(d => a.dset.add(d));
+      }
+    }
+    if (pid === 'health' && D.hl) {
+      const nf = D.hl.fields, cls = (D.hdet && D.hdet.classes) || {};
+      for (const [f, v] of Object.entries(D.hl.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.he) { a.he = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.he[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    if (pid === 'public' && D.pub) {
+      const nf = D.pub.fields, cls = (D.pdet && D.pdet.classes) || {};
+      for (const [f, v] of Object.entries(D.pub.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.g) { a.g = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.g[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    if (pid === 'industrial' && D.ind) {
+      const nf = D.ind.fields, cls = (D.ddet && D.ddet.classes) || {};
+      for (const [f, v] of Object.entries(D.ind.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.y) { a.y = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.y[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    if (pid === 'tourism' && D.tour) {
+      const nf = D.tour.fields, cls = (D.tdet && D.tdet.classes) || {};
+      for (const [f, v] of Object.entries(D.tour.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.t) { a.t = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
+        nf.forEach((x, i) => { a.t[x] += v[i]; });
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+      }
+    }
+    const USJ = D.inno ? D.inno.totals.jobs : 1, USP = D.infra ? D.infra.totals.pop : D.tour ? D.tour.totals.pop : 1;
+    const mx = d3.max([...out.values()], a => pid === 'innovation' ? (a.i ? a.i.pts : 0) : pid === 'infrastructure' ? (a.x ? a.x.pts : 0) : pid === 'tourism' ? (a.t ? a.t.pts : 0) : pid === 'industrial' ? (a.y ? a.y.pts : 0) : pid === 'public' ? (a.g ? a.g.pts : 0) : pid === 'finance' ? (a.fi ? a.fi.pts : 0) : pid === 'health' ? (a.he ? a.he.pts : 0) : pid === 'composite' ? (a.q ? d3.sum(CPIL, ([id]) => S.cw[id] * a.q[id]) / (cwSum() || 1) : 0) : a.l ? a.l.pts : 0) || 1;
+    const IXM = pid === 'indices' ? indexMap(lv) : null;
+    for (const a of out.values()) {
+      const b = a.b, m = {};
+      m.gdp = b.gdp; m.pi = b.pi; m.pop = b.pop; m.jobs = b.jobs;
+      m.gpj = b.jobs > 0 ? b.gdp * 1e6 / b.jobs : null; m.pic = b.pop > 0 ? b.pi * 1e6 / b.pop : null;
+      if (b.jobs24 != null) { const g = (x, y) => y > 0 && x > 0 ? x / y - 1 : null;
+        m.jg1 = g(b.jobs25, b.jobs24); m.jg6 = g(b.jobs25, b.jobs19); m.gg1 = g(b.rgdp2024, b.rgdp2023); m.gg5 = g(b.rgdp2024, b.rgdp2019); m.ig5 = g(b.pi2024, b.pi2019);
+        m.wg1 = b.jobs24 > 0 && b.jobs25 > 0 ? g(b.wages25 / b.jobs25, b.wages24 / b.jobs24) : null;
+        m.rpc = b.pop2024 > 0 ? b.rpi2024 * 1e3 / b.pop2024 : null; m.rpp = b.rpi2024 > 0 ? 100 * b.pi2024 / b.rpi2024 : null; }
+      if (a.l) { const _r = (x, y) => y > 0 ? x / y : null; m.stu = a.l.enr != null ? _r(1000 * a.l.enr, a.l.pop1664) : null; m.onl = a.l.enr != null ? _r(a.l.online, a.l.enr + a.l.online) : null;
+        const l = a.l; m.pts = l.pts; LAB_COMP.forEach(([k]) => { m[k] = l[k]; });
+        m.int = b.pop1664 > 0 ? (l.pts / 1000) / (b.pop1664 / US1664) : null;
+        const s = d3.sum(a.s); m.es = s > 0 ? s * s / d3.sum(a.s, x => x * x) : null;
+        m.rel = l.pts > 0 ? 1 - (l.alloc + l.fill) / l.pts : null;
+        m.pay = l.emp > 0 ? l.wages / l.emp : null; m.ba = b.ad25 > 0 ? l.ba25 / b.ad25 : null;
+        m.ix = 100 * Math.log1p(l.pts) / Math.log1p(mx);
+      }
+      if (a.q) {
+        const q = a.q, W = cwSum() || 1, USPOP = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
+        CPIL.forEach(([id, , k]) => { m[k] = q[id]; });
+        m.pts = d3.sum(CPIL, ([id]) => S.cw[id] * q[id]) / W;
+        m.int = b.pop > 0 ? (m.pts / 1000) / (b.pop / USPOP) : null;
+        const e = 1000 * b.pop / USPOP; let best = -1, bv = -Infinity;
+        CPIL.forEach(([id], i) => { if (S.cw[id] > 0) { const v = (q[id] + 1) / (e + 1); if (v > bv) { bv = v; best = i; } } });
+        m.lead = best >= 0 ? best : null;
+        const pr_ = profRow(lv, a.k); m.prof = pr_ ? pr_[0] : null;
+        m.sub = pr_ && D.cdet.profiles[0].subtypes ? pr_[pr_.length - 1] : null;
+        m.ix = 100 * Math.log1p(m.pts) / Math.log1p(mx || 1);
+      }
+      if (a.fi) { const _r = (x, y) => y > 0 ? x / y : null; m.hqj = _r(a.fi.hq_assets * 1e6, a.fi.jobs);
+        const n = a.fi, USJ3 = D.fin.totals.jobs; m.pts = n.pts; FIN_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.jobs > 0 ? (n.pts / 1000) / (n.jobs / USJ3) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.fsh = n.jobs > 0 ? n.finjobs / n.jobs : null; m.dpc = n.pop > 0 ? n.dep_booked * 1e6 / n.pop : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (a.ho) {
+        const n = a.ho, r = (x, y) => y > 0 ? x / y : null;
+        m.pop25 = n.pop25; m.pch = r(n.pop25 - n.pop20, n.pop20); m.pch1 = r(n.pop25 - n.pop24, n.pop24);
+        m.nat = r(n.births - n.deaths, n.pop20); m.dmig = r(n.dommig, n.pop20); m.imig = r(n.intmig, n.pop20);
+        m.medage = n.med_age; m.u18 = r(n.u18, n.acs_pop); m.a2544 = r(n.a2544, n.acs_pop); m.a65 = r(n.a65p, n.acs_pop);
+        m.fbs = r(n.fb, n.fb_u); const gs = [n.hisp, n.wnh, n.bnh, n.anh, n.onh], gt = d3.sum(gs); m.divx = gt > 0 ? 1 - d3.sum(gs, x => (x / gt) ** 2) : null;
+        m.inc = n.med_inc; m.pov = r(n.pov, n.pov_u); m.val = n.med_val; m.rentm = n.med_rent; m.vti = n.med_val && n.med_inc ? n.med_val / n.med_inc : null;
+        m.burd = r(n.burd, n.burd_u); m.ownr = r(n.own, n.own + n.rent); m.vac = r(n.vac, n.hu);
+        m.prm = n.pop25 > 0 ? 1000 * n.permits / n.pop25 : null; m.prm5 = r(n.permits5, n.permits);
+        m.hpi5 = r(n.hpi_w5, n.hpi_n); m.hpi1 = r(n.hpi_w1, n.hpi_n);
+      }
+      if (a.cl) {
+        const n = a.cl, r = (x, y) => y > 0 ? x / y : null, P = b.pop;
+        m.risk = r(n.risk_w, n.nri_p); m.sovi = r(n.sovi_w, n.nri_p); m.resl = r(n.resl_w, n.nri_p);
+        m.ealpc = r(n.eal, P); m.ealr = n.bval > 0 ? 1000 * n.eal / n.bval : null;
+        m.e_hrcn = r(n.eal_hrcn, P); m.e_fld = r(n.eal_ifld + n.eal_cfld, P); m.e_wfir = r(n.eal_wfir, P); m.e_hwav = r(n.eal_hwav, P); m.e_trnd = r(n.eal_trnd + n.eal_swnd + n.eal_hail, P); m.e_erqk = r(n.eal_erqk, P);
+        m.decl = a.dset ? a.dset.size : null; m.sfha = r(n.sfha_str, n.res_str); m.nfipr = r(n.nfip_sfha, n.sfha_str);
+        m.jul = r(n.jul_w, n.cl_p); m.jan = r(n.jan_w, n.cl_p); m.pcp = r(n.pcp_w, n.cl_p); m.cdd = r(n.cdd_w, n.dd_p); m.hdd = r(n.hdd_w, n.dd_p); m.warm = r(n.warm_w, n.warm_p);
+        m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p);
+        m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
+      }
+      if (a.he) { const _r = (x, y) => y > 0 ? x / y : null; m.mtc = a.he.majteach; m.lss = _r(a.he.lsjobs, a.he.jobs);
+        const n = a.he, USP4 = D.hl.totals.pop; m.pts = n.pts; HLTH_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.pop > 0 ? (n.pts / 1000) / (n.pop / USP4) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.hsh = n.jobs > 0 ? n.carejobs / n.jobs : null; m.ppk = n.phys != null && n.pop > 0 ? 1000 * n.phys / n.pop : null; m.bpk = n.pop > 0 ? n.beds * 1000 / n.pop : null; m.npc = n.pop > 0 ? n.nih / n.pop : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (a.g) { const _r = (x, y) => y > 0 ? x / y : null; m.fpk = _r(1000 * a.g.fedjobs, a.g.pop); m.mpk = _r(1000 * a.g.mil, a.g.pop);
+        const n = a.g, USP3 = D.pub.totals.pop; m.pts = n.pts; PUB_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.pop > 0 ? (n.pts / 1000) / (n.pop / USP3) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.gsh = n.jobs > 0 ? (n.fedjobs + n.postal + n.statejobs + n.localjobs) / n.jobs : null; m.cpc = n.pop > 0 ? n.contracts * 1e6 / n.pop : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (a.y) { const _r = (x, y) => y > 0 ? x / y : null; m.cmw = a.y.clean_mw != null ? _r(1000 * a.y.clean_mw, a.y.jobs) : null; m.cbs = a.y.clean_mw ? _r(a.y.build_mw, a.y.clean_mw) : null;
+        const n = a.y, USJ2 = D.ind.totals.jobs; m.pts = n.pts; IND_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.jobs > 0 ? (n.pts / 1000) / (n.jobs / USJ2) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.msh = n.jobs > 0 ? n.mjobs / n.jobs : null; m.mgj = n.mjobs >= 100 ? n.mgdp * 1e6 / n.mjobs : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (a.t) { const _r = (x, y) => y > 0 ? x / y : null; m.crs = a.t.crea != null ? _r(a.t.crea, a.t.jobs) : null;
+        const n = a.t; m.pts = n.pts; TOUR_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.pop > 0 ? (n.pts / 1000) / (n.pop / USP) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.lpk = n.pop > 0 ? 1e3 * n.lodge / n.pop : null; m.shp = n.pop > 0 ? 100 * n.home / n.pop : null; m.vpr = n.pop > 0 ? n.visits / n.pop : null; m.tpr = n.pop > 0 ? n.parkatt / n.pop : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (a.x) {
+        const n = a.x; m.pts = n.pts; INFRA_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.pop > 0 ? (n.pts / 1000) / (n.pop / USP) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.epr = n.pop > 0 ? n.enpl / n.pop : null; m.lsh = n.jobs > 0 ? n.logjobs / n.jobs : null;
+        m.tpc = n.pop > 0 ? 1e3 * n.frt_ktons / n.pop : null; m.bbr = n.hh > 0 ? n.bbhh / n.hh : null; m.m5g = n.area > 0 ? n.m5g / n.area : null; m.mwk = n.pop > 0 ? 1e3 * n.mw / n.pop : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (a.i) {
+        const n = a.i; m.pts = n.pts; INNO_COMP.forEach(([k]) => { m[k] = n[k]; });
+        m.int = n.jobs > 0 ? (n.pts / 1000) / (n.jobs / USJ) : null;
+        const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
+        m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
+        m.ppj = n.jobs > 0 && D.inno.totals.patents > 0 ? 1e4 * n.patents / n.jobs : null;
+        const ist = D.iflo && D.iflo.levels[lv] && D.iflo.levels[lv].stats[a.k];
+        m.rbs = ist && ist[0] >= 50 ? ist[2] / ist[0] : null; m.icr = ist && ist[0] >= 50 ? ist[3] / ist[0] : null;
+        m.tsh = n.jobs > 0 ? n.tech / n.jobs : null; m.apr = b.pop > 0 ? 1e3 * n.apps / b.pop : null; m.rdj = n.jobs > 0 ? n.rd_raw / n.jobs : null;
+        m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
+      }
+      if (D.flo) {
+        const st = D.flo.levels[lv].stats[a.k];
+        if (st) { m.jfr = st[0] ? st[2] / st[0] : null; m.rwh = st[1] ? st[2] / st[1] : null; }
+        if (pid === 'labor') { const R = regions(lv, 'labor'); m.creg = R.share.has(a.k) ? R.share.get(a.k) : null; }
+      }
+      if (pid !== 'labor' && RG[pid] && rgData(pid)) { const R = regions(lv, pid); m.creg = R.share.has(a.k) ? R.share.get(a.k) : null; }
+      if (IXM) Object.assign(m, IXM.get(a.k) || {});
+      a.m = m;
+    }
+    // ranks among real areas (CBSA-level keys exclude counties outside CBSAs automatically: they have no key)
+    const list = [...out.values()];
+    if (TYP[pid]) typify(pid, lv, list);
+    const rk = (field) => { const r = new Map(); list.filter(a => a.m[field] != null).sort((x, y) => y.m[field] - x.m[field]).forEach((a, i) => r.set(a.k, i + 1)); return r; };
+    const ranks = { pts: pid === 'labor' || pid === 'innovation' || pid === 'infrastructure' || pid === 'tourism' || pid === 'industrial' || pid === 'public' || pid === 'finance' || pid === 'health' || pid === 'composite' ? rk('pts') : null, cp: (() => { const r = new Map(); list.filter(a => a.cp > 0).sort((x, y) => y.cp - x.cp).forEach((a, i) => r.set(a.k, i + 1)); return r; })(), pop: rk('pop'), gdp: rk('gdp') };
+    const res = { map: out, list, ranks, US1664 };
+    if (!(IXM && IXM._empty)) cache.set(ck, res); return res;
+  }
+
+  // ---- DOM ----
+  function build() {
+    if (built) return; built = true;
+    const host = document.createElement('section');
+    host.className = 'pv'; host.id = 'pv';
+    host.innerHTML = `
+      <div class="toolbar" role="toolbar" aria-label="Pillar map controls">
+        <div class="ctl"><span>Color by</span><select id="pvm" aria-label="Color by"></select></div>
+        <div class="ctl"><span>Level</span><div class="seg" id="pvlv" role="group" aria-label="Geography level (OMB areas)">${OMB.map(k => `<button type="button" data-v="${k}" aria-pressed="false">${LV[k]}</button>`).join('')}</div><span>Atlas</span><div class="seg" id="pvlva" role="group" aria-label="Geography level (atlas geography)" title="The atlas geography: metro areas of 1M+, their subregions and districts, and atlas units (counties, with the largest split into pieces)">${ATLV.map(k => `<button type="button" data-v="${k}" aria-pressed="false">${LV[k]}</button>`).join('')}</div></div>
+        <div class="ctl"><span>Size</span><div class="seg" id="pvtier" role="group" aria-label="Size tiers by population">${TIERS.map(t => `<button type="button" data-v="${t.id}" aria-pressed="true">${t.t}</button>`).join('')}</div></div>
+        <div class="ctl"><span>Display</span><div class="seg" id="pvmode" role="group" aria-label="Display"><button type="button" data-v="areas" aria-pressed="true">Areas</button><button type="button" data-v="bubbles" aria-pressed="false">Bubbles</button></div></div>
+        <div class="ctl" id="pvflowctl"><span>Layers</span><label class="tog"><input type="checkbox" id="pvflows"> <span id="pvflowlab">Commuting flows</span></label>
+          <select id="pvxmode" aria-label="Flow type" style="display:none"></select>
+          <select id="pvtop" aria-label="Number of flows shown"><option value="80">Top 80</option><option value="150" selected>Top 150</option><option value="300">Top 300</option></select></div>
+        <div class="ctl pvsearch"><input id="pvq" list="pvqlist" placeholder="Find an area or county" autocomplete="off" aria-label="Find an area or county"><datalist id="pvqlist"></datalist></div>
+        <button type="button" id="pvreset" class="lnk">Reset view</button>
+      </div>
+      <div class="app">
+        <div class="mapwrap" id="pvwrap">
+          <div class="loading" id="pvloading" role="status">Loading…</div>
+          <svg id="pvmap" role="img" aria-label="Map of US counties and metro areas"></svg>
+          <div class="zoombox"><button type="button" id="pvzin" aria-label="Zoom in">+</button><button type="button" id="pvzout" aria-label="Zoom out">−</button></div>
+          <div class="legend" id="pvleg"></div>
+          <div class="tip" id="pvtip" role="status"></div>
+        </div>
+        <aside class="panel" id="pvpanel" aria-live="polite"></aside>
+      </div>`;
+    document.getElementById('view').before(host);
+    $('#pvm').onchange = e => { S.m[S.pid] = e.target.value; applyMeasure(); };
+    $('#pvtier').querySelectorAll('button').forEach(b => b.onclick = () => {
+      const id = b.dataset.v;
+      if (S.tiers.has(id)) S.tiers.delete(id); else S.tiers.add(id);
+      if (!S.tiers.size) TIERS.forEach(t => S.tiers.add(t.id));
+      render(); drawFlows(); panel();
+    });
+    document.querySelectorAll('#pvlv button, #pvlva button').forEach(b => b.onclick = () => setLevel(b.dataset.v));
+    $('#pvmode').querySelectorAll('button').forEach(b => b.onclick = () => { S.mode = b.dataset.v; markMode(); render(); drawFlows(); });
+    $('#pvflows').onchange = async e => { S.flows = e.target.checked; if (S.flows) { if (S.pid === 'infrastructure') await ensureXFlows(); else if (S.pid === 'innovation') await ensureIFlows(); else if (S.pid === 'housing') await ensureMFlows(); else if (GFL[S.pid]) await ensureGFlows(S.pid); else await ensureFlows(); } drawFlows(); if ((S.pid === 'housing' || GFL[S.pid]) && S.sel) panel(); };
+    $('#pvxmode').onchange = e => { if (S.pid === 'innovation') S.imode = e.target.value; else S.xmode = e.target.value; drawFlows(); };
+    $('#pvtop').onchange = e => { S.topN = +e.target.value; drawFlows(); };
+    $('#pvreset').onclick = () => { S.sel = null; S.cmp = null; S.picking = false; svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity); sync(); };
+    $('#pvq').onchange = async e => {
+      const v = e.target.value.trim(); const hit = D.search && D.search.get(v.toLowerCase());
+      if (!hit) return;
+      e.target.value = '';
+      if (S.picking) {
+        if (hit.lv !== S.lv) { S.pickNote = `${nameOf(hit.lv, hit.k, true)} is not one of the ${LVL[S.lv]} shown now: pick one at this level, or end the comparison and change the level.`; panel(); return; }
+        if (hit.k !== S.sel) setCmp(hit.k); return;
+      }
+      if (hit.lv !== S.lv) await setLevel(hit.lv, true); select(hit.k);
+    };
+    $('#pvzin').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.8);
+    $('#pvzout').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8);
+    svg = d3.select('#pvmap'); root = svg.append('g');
+    gC = root.append('g'); gMesh = root.append('g'); gBub = root.append('g'); gSel = root.append('g'); gFl = root.append('g'); gLab = root.append('g');
+    zoom = d3.zoom().scaleExtent([1, 32]).on('zoom', e => { root.attr('transform', e.transform); K = e.transform.k; gSel.selectAll('circle.rxa').attr('r', 3.6 / K).attr('stroke-width', 1.2 / K); gFl.selectAll('path.flow').attr('stroke-width', d => d.w / Math.sqrt(K)); sizeBubbles(); gLab.selectAll('text').attr('font-size', 11 / K).attr('stroke-width', 3 / K); });
+    svg.call(zoom).on('dblclick.zoom', null);
+    svg.on('click', e => { if (S.pid === 'regions' && e.target === svg.node()) { if (RX.sel != null) { RX.sel = null; rxRefresh(false); } return; } if (e.target === svg.node() && !S.picking) { S.sel = null; S.cmp = null; sync(); } });
+    new ResizeObserver(() => { if (document.body.dataset.view === 'pillar') layout(); }).observe($('#pvwrap'));
+    $('#pvpanel').addEventListener('click', async e => { if (e.target && e.target.id === 'pvloadflows') { await ensureFlows(); panel(); drawFlows(); } if (e.target && e.target.id === 'pvloadmig') { await ensureMFlows(); panel(); drawFlows(); } if (e.target && e.target.dataset && e.target.dataset.loadg) { await ensureGFlows(e.target.dataset.loadg); panel(); drawFlows(); } });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (document.body.dataset.view === 'pillar') { render(); drawFlows(); } });
+  }
+  let svg, root, gC, gMesh, gBub, gSel, gFl, gLab, zoom, K = 1, W = 0, H = 0, rScale = d3.scaleSqrt(), sizeK = 'pts';
+  async function applyMeasure() {
+    if (meas().flows && !D.flo) { $('#pvleg').innerHTML = '<div class="lt">Loading commuting data…</div>'; await ensureFlows(); }
+    if (meas().kind === 'freg' && !D.freg) { $('#pvleg').innerHTML = '<div class="lt">Loading regions…</div>'; await ensureFReg(); }
+    if (meas().kind === 'mega' && !D.mega) { $('#pvleg').innerHTML = '<div class="lt">Loading megaregions…</div>'; await ensureMega(); }
+    if (meas().kind === 'creg' && !rgData(S.pid)) { $('#pvleg').innerHTML = '<div class="lt">Loading flow data…</div>'; await ensureRg(S.pid); }
+    render(); drawFlows(); panel();
+  }
+  function markMode() { $('#pvmode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.mode))); }
+  const proj = d3.geoAlbersUsa(), path = d3.geoPath(proj);
+  let laidOut = '';
+
+  function layout() {
+    const wrap = $('#pvwrap'); W = wrap.clientWidth; H = wrap.clientHeight;
+    if (!W || !H || !D.feat) return;
+    const sig = W + 'x' + H; if (sig === laidOut) return; laidOut = sig;
+    svg.attr('viewBox', [0, 0, W, H]);
+    proj.fitExtent([[16, 16], [W - 16, H - (W < 700 ? 16 : 70)]], { type: 'FeatureCollection', features: D.feat });
+    gC.selectAll('path').data(D.feat, d => d.id).join('path').attr('class', 'cty').attr('d', path)
+      .on('mousemove', (e, d) => tip(e, keyOf(d.id, S.lv), d.id)).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { e.stopPropagation(); if (S.pid === 'regions') { rxClick(d.id); return; } pick(keyOf(d.id, S.lv), e); });
+    D.cent = null; render(); drawFlows();
+  }
+
+  // ---- color ----
+  function meas() { return MEAS[S.pid].find(m => m.k === S.m[S.pid]) || MEAS[S.pid][0]; }
+  function scale(mz, A) {
+    const seq = dark() ? BLUE_D : BLUE, mid = css('--mid');
+    const vals = A.list.filter(a => a.k && a.m[mz.k] != null && isFinite(a.m[mz.k]) && (!mz.ratio || a.b.pop1664 >= 2000)).map(a => a.m[mz.k]).sort(d3.ascending);
+    if (mz.kind === 'log') {
+      const mx = vals[vals.length - 1] || 1, mn = Math.max(vals[Math.floor(vals.length * 0.02)] || mx / 1e4, mx / 1e5);
+      return { kind: 'log', domain: [mn, mx], fn: d3.scaleSequentialLog([mn, mx], d3.interpolateRgbBasis(seq)).clamp(true) };
+    }
+    if (mz.kind === 'freg') return { kind: 'freg', domain: [0, 1], fn: () => css('--nodata') };
+    if (mz.kind === 'rgx') return { kind: 'rgx', domain: [0, 1], fn: () => css('--nodata') };
+    if (mz.kind === 'mega') return { kind: 'mega', domain: [0, 1], fn: () => css('--nodata') };
+    if (mz.kind === 'cat') { const cats = mz.cats(); return { kind: 'cat', cats, domain: [0, cats.length - 1], fn: v => (cats[v] || {}).c || css('--nodata') }; }
+    if (mz.kind === 'creg') { const th = thOf(S.pid), dom = [th, Math.max(th + 0.1, RG[S.pid] ? RG[S.pid].top : 0.5)]; return { kind: 'lin', domain: dom, fn: d3.scaleSequential(dom, d3.interpolateRgbBasis(seq)).clamp(true) }; }
+    if (mz.kind === 'ratio') {
+      const blueArm = dark() ? [mid, '#1c5cab', '#3987e5', '#9ec5f4'] : [mid, '#9ec5f4', '#3987e5', '#184f95'];
+      const redArm = dark() ? ['#f0a49b', '#d65050', '#8f2a2a', mid] : ['#a32b2b', '#d65050', '#f0b2aa', mid];
+      const div = t => t < 0.5 ? d3.interpolateRgbBasis(redArm)(t * 2) : d3.interpolateRgbBasis(blueArm)((t - 0.5) * 2);
+      const s = d3.scaleDiverging([-1, 0, 1], div).clamp(true);
+      return { kind: 'ratio', domain: [0.5, 1, 2], fn: v => s(Math.log2(v)) };
+    }
+    if (mz.kind === 'chg') {
+      const blueArm = dark() ? [mid, '#1c5cab', '#3987e5', '#9ec5f4'] : [mid, '#9ec5f4', '#3987e5', '#184f95'];
+      const redArm = dark() ? ['#f0a49b', '#d65050', '#8f2a2a', mid] : ['#a32b2b', '#d65050', '#f0b2aa', mid];
+      const div = t => t < 0.5 ? d3.interpolateRgbBasis(redArm)(t * 2) : d3.interpolateRgbBasis(blueArm)((t - 0.5) * 2);
+      const mxa = d3.quantile(vals.map(Math.abs).sort(d3.ascending), 0.95) || 0.01;
+      return { kind: 'chg', domain: [-mxa, mxa], fn: d3.scaleDiverging([-mxa, 0, mxa], div).clamp(true) };
+    }
+    const dom = mz.dom || [d3.quantile(vals, 0.03), d3.quantile(vals, 0.97)];
+    return { kind: 'lin', domain: dom, fn: d3.scaleSequential(dom, d3.interpolateRgbBasis(seq)).clamp(true) };
+  }
+
+  function render() {
+    if (!D.feat || !W) return;
+    const A = agg(S.pid, S.lv), mz = meas(), sc = scale(mz, A), ctx = css('--land-metro'), nod = css('--nodata');
+    const catOn = mz.kind === 'cat' && S.cat && S.cat.k === mz.k, fade = css('--land');
+    const SC = catOn && S.cat.k === 'prof' ? subCats(S.cat.v) : [];
+    const colorOf = a => { const v = a && a.m[mz.k]; if (catOn && v !== S.cat.v) return fade;
+      if (SC.length && a.m.sub != null) return S.cat.sub != null && a.m.sub !== S.cat.sub ? fade : SC[a.m.sub].c;
+      return v == null || !isFinite(v) || (mz.kind === 'log' && v <= 0) ? nod : sc.fn(v); };
+    const R = mz.kind === 'creg' && rgData(S.pid) ? regions(S.lv) : null;
+    const bub = S.mode === 'bubbles' && !R && mz.kind !== 'freg' && mz.kind !== 'mega' && mz.kind !== 'rgx', land = css('--land'), hub = HUB[dark() ? 'dark' : 'light'];
+    // tier counts on the buttons
+    const cnt = {}; A.list.forEach(a => { if (a.k) { const t = tierOf(a.b.pop); cnt[t] = (cnt[t] || 0) + 1; } });
+    $('#pvtier').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(S.tiers.has(b.dataset.v))); b.title = `${cnt[b.dataset.v] || 0} ${LVL[S.lv]} with ${TIERS.find(t => t.id === b.dataset.v).t} residents (2025)`; });
+    const FG = mz.kind === 'freg' && D.freg ? fregCut(mz.src) : null, fpal = REGC[dark() ? 'dark' : 'light'], MG = mz.kind === 'mega' && D.mega;
+    if (S.pid === 'regions' || gLA) rxLA();
+    gC.selectAll('path.cty').attr('fill', d => {
+      if (mz.kind === 'rgx') return rxFill(d.id);
+      if (FG) { const r = FG.of(d.id); return r == null ? land : fpal[FG.regs[r].c]; }
+      if (MG) { const x = D.xw[d.id], r = megaOfF(d.id); if (r == null) return x && x[2] ? ctx : land; return S.mreg != null && r !== S.mreg ? ctx : megaCol(r); }
+      const k = keyOf(d.id, S.lv);
+      if (R) {
+        const u = nodeOf(d.id, S.lv); if (!passNode(u)) return land;
+        const m = R.members.get(u); if (m && m.length > 1) return m.length >= 4 ? hub : HUB2[dark() ? 'dark' : 'light'];
+        return R.par.has(u) ? sc.fn(R.share.get(u)) : ctx;
+      }
+      if (bub) return k && S.lv !== 'county' ? ctx : land;
+      if (!k) return ctx;
+      const a = A.map.get(k);
+      return passA(a) ? colorOf(a) : land;
+    });
+    // bubbles: area = the selected measure when it is a size, else the pillar's own size (Labor points; population)
+    sizeK = mz.kind === 'log' ? mz.k : isCtx(S.pid) ? 'pop25' in (A.list[0] || { m: {} }).m ? 'pop25' : 'pop' : 'pts';
+    let items = [];
+    if (bub) {
+      const C = centroids(S.lv);
+      items = A.list.filter(a => a.k && a.m[sizeK] > 0 && passA(a)).map(a => ({ a, p: C.get(a.k) })).filter(d => d.p).sort((x, y) => y.a.m[sizeK] - x.a.m[sizeK]);
+      const mx = d3.max(items, d => d.a.m[sizeK]) || 1;
+      rScale = d3.scaleSqrt([0, mx], [0, Math.min(W, 1000) * (S.lv === 'county' ? 0.03 : 0.034)]);
+    }
+    gBub.selectAll('circle').data(items, d => d.a.k).join('circle')
+      .attr('class', d => 'bubble' + (d.a.k === S.sel ? ' selected' : '') + (d.a.k === S.cmp ? ' cmp' : ''))
+      .attr('cx', d => d.p[0]).attr('cy', d => d.p[1]).attr('fill', d => colorOf(d.a))
+      .on('mousemove', (e, d) => tip(e, d.a.k)).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { e.stopPropagation(); pick(d.a.k, e); });
+    sizeBubbles(); gBub.selectAll('circle.selected, circle.cmp').raise();
+    // boundaries: area outlines for the level, state lines on top
+    const obj = D.ct.objects.counties;
+    gMesh.selectAll('*').remove();
+    if (S.lv !== 'county') gMesh.append('path').attr('class', 'pv-cty').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && keyOf(a.id, S.lv) === keyOf(b.id, S.lv))));
+    gMesh.append('path').attr('class', S.lv === 'county' ? 'pv-cty' : 'pv-area').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && (S.lv === 'county' || keyOf(a.id, S.lv) !== keyOf(b.id, S.lv)))));
+    gMesh.append('path').attr('class', 'states').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && a.id.slice(0, 2) !== b.id.slice(0, 2))));
+    gLab.selectAll('*').remove();
+    if (FG) gMesh.append('path').attr('class', 'pv-reg').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && FG.of(a.id) != null && FG.of(b.id) != null && FG.of(a.id) !== FG.of(b.id))));
+    if (R) {
+      gMesh.append('path').attr('class', 'pv-reg').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && R.rootOf(nodeOf(a.id, S.lv)) !== R.rootOf(nodeOf(b.id, S.lv)))));
+      // labels for the largest hubs, placed without overlap at the current size
+      const C = centroids(S.lv), placed = [], labs = [];
+      const hubs = [...R.members].filter(([r, m]) => m.length > 1 && passNode(r)).sort((x, y) => R.workers.get(y[0]) - R.workers.get(x[0]));
+      for (const [r] of hubs) {
+        if (labs.length >= 45) break;
+        const p = C.get(r); if (!p) continue;
+        const t = nameOf(S.lv, r, true).replace(/,.*$/, ''), w = t.length * 6.2 + 6, h = 14, box = [p[0] - w / 2, p[1] - h / 2, p[0] + w / 2, p[1] + h / 2];
+        if (placed.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
+        placed.push(box); labs.push({ t, p });
+      }
+      gLab.selectAll('text').data(labs).join('text').attr('class', 'rg-lab').attr('x', d => d.p[0]).attr('y', d => d.p[1]).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+        .attr('font-size', 11 / K).attr('stroke-width', 3 / K).text(d => d.t);
+    }
+    drawSel(); legend(mz, sc);
+  }
+  function sizeBubbles() {
+    if (!gBub) return;
+    const f = Math.pow(K, -0.75);
+    gBub.selectAll('circle').attr('r', d => Math.max(1.3, rScale(Math.max(0, d.a.m[sizeK] || 0)) * f));
+  }
+  function drawSel() {
+    gSel.selectAll('*').remove();
+    if (S.pid === 'regions') { rxDraw(); return; }
+    gBub && gBub.selectAll('circle').classed('selected', d => d.a.k === S.sel).classed('cmp', d => d.a.k === S.cmp);
+    svg && svg.classed('picking', S.picking);
+    if (!S.sel) return;
+    const obj = D.ct.objects.counties;
+    const outline = (k, cls) => gSel.append('path').attr('class', 'pv-sel' + cls).attr('d', path(topojson.mesh(D.ct, obj, (a, b) => (keyOf(a.id, S.lv) === k) !== (keyOf(b.id, S.lv) === k) || (a === b && keyOf(a.id, S.lv) === k))));
+    outline(S.sel, S.cmp ? ' a' : '');
+    if (!S.cmp && meas().kind === 'creg' && rgData(S.pid)) {      // the selected unit's whole commute region
+      const R = regions(S.lv), r = R.rootOf(S.lv === 'county' ? S.sel : S.sel), inR = f => R.rootOf(nodeOf(f, S.lv)) === r;
+      if ((R.members.get(r) || []).length > 1) gSel.append('path').attr('class', 'pv-sel reg').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => inR(a.id) !== inR(b.id) || (a === b && inR(a.id)))));
+    }
+    if (S.cmp) outline(S.cmp, ' b');
+  }
+  function legend(mz, sc) {
+    const el = $('#pvleg'), w = 220, n = 40;
+    if (sc.kind === 'rgx') { el.innerHTML = rxLegend(); return; }
+    if (sc.kind === 'mega' && D.mega) {
+      const L = megaL();
+      el.innerHTML = `<div class="lt">${seedOn() && S.mvar === 'man' ? 'Districts' : 'Megaregions'} <span class="small">(${seedOn() ? mTag() : mTag() + ', ' + L.regions.length})</span></div><div class="small">Colours only separate neighbouring megaregions; names are in the panel.</div><div class="row">${seedOn() ? '' : '<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>CBSA outside megaregions</span>'}${D.mrur ? '' : '<span class="sw"><i class="sq" style="background:var(--land)"></i>Outside any CBSA</span>'}</div>${D.mrur ? '<div class="small">Rural counties join the region they are most tied to by flows.</div>' : ''}`;
+      return;
+    }
+    if (sc.kind === 'freg' && D.freg) {
+      const G = fregCut(mz.src);
+      el.innerHTML = `<div class="lt">${esc(FRSRC[mz.src])} <span class="small">(${G.k === D.freg.k_cz ? G.k + ', commuting-zone scale' : G.k + ' regions'})</span></div><div class="small">Colours only separate neighbouring regions; names are in the panel. Lower 48.</div><div class="row"><span class="sw"><i class="ln" style="background:var(--ink-2)"></i>Region boundary</span></div>`;
+      return;
+    }
+    if (sc.kind === 'cat') {
+      const A = agg(S.pid, S.lv), cnt = {}; A.list.forEach(a => { const v = a.m[mz.k]; if (v != null) cnt[v] = (cnt[v] || 0) + 1; });
+      const on = S.cat && S.cat.k === mz.k ? S.cat.v : null;
+      el.innerHTML = `<div class="lt">${esc(mz.t)} <span class="small">· click a category to show only it</span></div><div class="row">${sc.cats.map((c, i) => `<button type="button" class="sw catbtn" data-cat="${i}" data-catk="${mz.k}" aria-pressed="${on === i}" style="${on != null && on !== i ? 'opacity:.45;' : ''}"><i class="sq" style="background:${c.c}"></i>${esc(c.t)} <span class="small">${f0(cnt[i] || 0)}</span></button>`).join('')}${on != null ? '<button type="button" class="sw catbtn" data-catclear="1">Show all</button>' : ''}</div>${on != null && mz.k === 'prof' && subCats(on).length ? `<div class="small" style="margin-top:4px">Subtypes of ${esc(sc.cats[on].t)}:</div><div class="row">${subCats(on).map((c, j) => `<button type="button" class="sw catbtn" data-sub="${j}" aria-pressed="${S.cat.sub === j}" style="${S.cat.sub != null && S.cat.sub !== j ? 'opacity:.45;' : ''}"><i class="sq" style="background:${c.c}"></i>${esc(c.t)} <span class="small">${f0(A.list.filter(a => a.k && a.m.prof === on && a.m.sub === j).length)}</span></button>`).join('')}</div>` : ''}${mz.k === 'prof' && S.lv !== 'cbsa' ? `<div class="row" style="margin-top:4px"><span class="small">Types:</span> <button type="button" class="sw catbtn" data-recl="0" aria-pressed="${!S.recl}">Matched to CBSA types</button><button type="button" class="sw catbtn" data-recl="1" aria-pressed="${!!S.recl}">Re-clustered at this level</button></div><div class="small">${S.recl ? `k-means run afresh on the ${f0(D.cdet.recl[S.lv].units)} ${esc(LVL[S.lv])} (silhouette ${f2(D.cdet.recl[S.lv].silhouette)}); subtypes are re-clustered within each type too, except where they match the CBSA subtypes, which are then kept.` : S.lv === 'county' ? 'Each county takes the nearest CBSA profile and subtype on the same measure; the small-area adjustment (κ = 1 point) pulls most rural counties toward Balanced.' : 'Each area takes the nearest CBSA profile and subtype on the same measure.'}</div>` : ''}${S.lv === 'county' && mz.k === 'prof' ? '' : '<div class="row"><span class="sw"><i class="sq" style="background:var(--land-metro)"></i>Outside CBSAs</span></div>'}`;
+      el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => setCat(b.dataset.catk, +b.dataset.cat));
+      el.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => setSub(+b.dataset.sub));
+      el.querySelectorAll('[data-recl]').forEach(b => b.onclick = () => { S.recl = b.dataset.recl === '1'; render(); panel(); });
+      el.querySelectorAll('[data-catclear]').forEach(b => b.onclick = () => { S.cat = null; render(); panel(); });
+      return;
+    }
+    const stops = d3.range(n + 1).map(i => {
+      const t = i / n; let v;
+      if (sc.kind === 'log') v = sc.domain[0] * Math.pow(sc.domain[1] / sc.domain[0], t);
+      else if (sc.kind === 'ratio') v = Math.pow(2, -1 + 2 * t);
+      else v = sc.domain[0] + (sc.domain[1] - sc.domain[0]) * t;
+      return `<stop offset="${t}" stop-color="${sc.fn(v)}"/>`;
+    }).join('');
+    if (mz.kind === 'creg') {
+      el.innerHTML = `<div class="lt">${esc(RG[S.pid].many)} <span class="small">(threshold ${pc(thOf(S.pid))})</span></div>
+        <div class="small">${esc(RG[S.pid].leg)}</div>
+        <svg width="${w}" height="30" aria-hidden="true"><defs><linearGradient id="pvgrad">${stops}</linearGradient></defs><rect x="0" y="0" width="${w}" height="10" rx="2" fill="url(#pvgrad)"/>
+        <text x="0" y="24" font-size="11">${pc(thOf(S.pid))}</text><text x="${w}" y="24" font-size="11" text-anchor="end">${RG[S.pid].top >= 1 ? '100%' : pc(RG[S.pid].top) + '+'}</text></svg>
+        <div class="row"><span class="sw"><i class="sq" style="background:${HUB[dark() ? 'dark' : 'light']}"></i>Hub, 4+ units</span><span class="sw"><i class="sq" style="background:${HUB2[dark() ? 'dark' : 'light']}"></i>Hub, 2–3 units</span><span class="sw"><i class="sq" style="background:var(--land-metro)"></i>Independent (under ${pc(thOf(S.pid))} to any larger ${esc(RG[S.pid].hubT)})</span><span class="sw"><i class="ln" style="background:var(--ink-2)"></i>Region boundary</span></div>${tierText() ? `<div class="small">Size filter: ${esc(tierText())}</div>` : ''}`;
+      return;
+    }
+    let ticks;
+    if (sc.kind === 'ratio') ticks = [[0, '½×'], [0.5, '1× (US)'], [1, '2×+']];
+    else if (sc.kind === 'chg') ticks = [[0, mz.f(sc.domain[0]) + ' or less'], [0.5, '0'], [1, mz.f(sc.domain[1]) + '+']];
+    else if (sc.kind === 'log') ticks = [[0, mz.f(sc.domain[0])], [1, mz.f(sc.domain[1])]];
+    else ticks = [[0, mz.f(sc.domain[0]) + (mz.dom ? '' : ' or less')], [1, mz.f(sc.domain[1]) + '+']];
+    const ctx = S.lv === 'county' ? '' : `<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>${S.mode === 'bubbles' ? (ATL(S.lv) ? 'Inside the 58 metro areas' : 'Inside CBSAs') : (ATL(S.lv) ? 'Outside the 58 metro areas' : 'Outside CBSAs')}</span>`;
+    let bubKey = '';
+    if (S.mode === 'bubbles') {
+      const f = Math.pow(K, -0.75), mx = rScale.domain()[1], smz = MEAS[S.pid].find(m => m.k === sizeK);
+      const vals = [...new Set([mx / 50, mx / 10, mx / 2].map(v => +v.toPrecision(1)))].filter(v => v > 0);
+      const lab = v => sizeK === 'pts' || sizeK.startsWith('p_') ? d3.format('~g')(v) : smz.f(v);
+      const big = Math.max(1.3, rScale(vals[vals.length - 1]) * f);
+      let x = 0; const cs = vals.map(v => { const r = Math.max(1.3, rScale(v) * f); x += r + 2; const c = `<circle cx="${x}" cy="${2 * big + 1 - r}" r="${r}" fill="none" stroke="currentColor"/><text x="${x}" y="${2 * big + 14}" text-anchor="middle" font-size="10">${esc(lab(v))}</text>`; x += r + 26; return c; }).join('');
+      bubKey = `<div><div>Bubble area: ${esc(smz.t.replace(/ \(.*\)$/, '').toLowerCase())}</div><svg width="${x}" height="${2 * big + 18}" aria-hidden="true">${cs}</svg></div>`;
+    }
+    const cmpKey = S.cmp && S.sel ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${esc(nameOf(S.lv, S.sel, true))} residents → ${esc(nameOf(S.lv, S.cmp, true))}</span><span class="sw"><i class="ln" style="background:var(--flow-out)"></i>${esc(nameOf(S.lv, S.cmp, true))} residents → ${esc(nameOf(S.lv, S.sel, true))}</span>` : '';
+    el.innerHTML = `<div class="lt">${esc(mz.t)}${sc.kind === 'log' ? ' <span class="small">(log scale)</span>' : ''}</div>
+      <svg width="${w}" height="30" aria-hidden="true"><defs><linearGradient id="pvgrad">${stops}</linearGradient></defs><rect x="0" y="0" width="${w}" height="10" rx="2" fill="url(#pvgrad)"/>
+      ${ticks.map(([t, l]) => `<text x="${t * w}" y="24" font-size="11" fill="currentColor" text-anchor="${t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}">${esc(l)}</text>`).join('')}</svg>
+      ${bubKey}${tierText() ? `<div class="small">Size filter: ${esc(tierText())} residents; other areas in grey</div>` : ''}<div class="row">${ctx}${cmpKey}${S.flows && !cmpKey && S.pid === 'innovation' ? ((S.imode || 'asg') === 'co' ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>Co-invented patents between areas</span>` : `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${S.sel ? 'Invented here for organizations headquartered elsewhere' : 'Patents: HQ → inventors (curves bend right of travel)'}</span>${S.sel ? '<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>Invented elsewhere for organizations headquartered here</span>' : ''}`) : S.flows && !cmpKey && S.pid === 'infrastructure' ? `<span class="sw"><i class="ln" style="background:var(${(S.xmode || 'air') === 'freight' ? '--flow-out' : '--flow-in'})"></i>${(S.xmode || 'air') === 'freight' ? 'Freight tons between FAF zones (2024)' + (S.sel ? ', zone of the selected area' : '') : 'Air passengers on direct flights (2025)'}</span>` : S.flows && !cmpKey && GFL[S.pid] ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${esc(S.sel ? GFL[S.pid].inL : GFL[S.pid].allL)}</span>${S.sel ? `<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>${esc(GFL[S.pid].outL)}</span>` : ''}` : S.flows && !cmpKey && S.pid === 'housing' ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${S.sel ? 'Moved in (IRS 2022–23)' : 'People moving between areas (IRS 2022–23; curves bend right of travel)'}</span>${S.sel ? '<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>Moved out</span>' : ''}` : S.flows && !cmpKey ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>Commuters, home → work${S.sel ? '' : ' (curves bend right of travel)'}</span>${S.sel ? '<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>Residents working elsewhere</span>' : ''}` : ''}</div>`;
+  }
+  function tip(e, k, cid) {
+    if (S.pid === 'regions') { if (cid) tipAt(e, rxTip(cid)); return; }
+    const t = $('#pvtip'), A = agg(S.pid, S.lv), mz = meas();
+    const a = k && A.map.get(k);
+    let h = k ? `<b>${esc(nameOf(S.lv, k, true))}</b>` : `<b>${esc(nameOf('county', cid))}</b><div class="m">Outside any CBSA</div>`;
+    if (k && S.picking && k !== S.sel) h += `<div class="m">Click to compare with ${esc(nameOf(S.lv, S.sel, true))}</div>`;
+    if (mz.kind === 'mega' && D.mega) {
+      const r = cid ? megaOfF(cid) : megaOfA(a);
+      h += r != null ? `<div><span class="m">Megaregion:</span> <span class="v">${esc(megaL().regions[r].name)}</span> <span class="m">(${megaL().regions[r].n} CBSAs, ${big(megaL().regions[r].pop)} residents)</span></div>` : `<div class="m">Outside megaregions</div>`;
+    }
+    if (mz.kind === 'freg' && D.freg) {
+      const G = fregCut(mz.src), f = cid || (k && S.lv === 'county' ? k : null) || (a && a.cty[0]), r = f != null ? G.of(f) : null;
+      if (r != null) h += `<div><span class="m">${esc(FRSRC[mz.src].replace(/s$/, ''))}:</span> <span class="v">${esc(G.regs[r].name)}</span> <span class="m">(${G.regs[r].n} ${mz.src === 'commute' ? 'counties' : 'counties'}, ${big(G.regs[r].pop)} residents)</span></div>`;
+    }
+    if (mz.kind === 'creg' && rgData(S.pid)) {
+      const R = regions(S.lv), C = R.C, u = k || (cid ? 'c' + cid : null), tp = u && R.top.get(u), r = u && R.rootOf(u), m = r && R.members.get(r);
+      if (tp) h += `<div><span class="m">${esc(C.topL)}:</span> ${esc(nameOf(S.lv, tp[0], true))} <span class="v">${pc(R.share.get(u))}</span> <span class="m">of ${esc(C.unit)}</span></div>`;
+      if (m && r === u && m.length > 1) h += `<div class="m">Hub of a ${C.one} of ${m.length} ${esc(LVL[S.lv])}, ${esc(C.fmt(R.workers.get(r)))} ${esc(C.unit)}</div>`;
+      else if (r && r !== u) h += `<div class="m">${C.one[0].toUpperCase() + C.one.slice(1)} of ${esc(nameOf(S.lv, r, true))}</div>`;
+      else if (u && R.st[u]) h += `<div class="m">Independent at a ${pc(R.th)} threshold</div>`;
+      else if (u) h += `<div class="m">No flows recorded</div>`;
+    } else if (a) {
+      const v = a.m[mz.k];
+      if (mz.kind !== 'freg') h += `<div><span class="m">${esc(mz.t)}:</span> <span class="v">${v == null ? '—' : esc(mz.f(v))}</span></div>`;
+      if (!isCtx(S.pid) && mz.k !== 'pts') h += `<div><span class="m">${PNAME[S.pid]} points:</span> <span class="v">${f2(a.m.pts)}</span> <span class="m">· rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size}</span></div>`;
+      else if (!isCtx(S.pid)) h += `<div class="m">Rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[S.lv])}</div>`;
+      if (S.lv !== 'county' && cid) h += `<div class="m">${esc(nameOf('county', cid))}</div>`;
+      if (!S.picking && S.sel && k !== S.sel) h += `<div class="m">Shift-click to compare with ${esc(nameOf(S.lv, S.sel, true))}</div>`;
+    }
+    t.innerHTML = h; t.style.display = 'block';
+    const r = $('#pvwrap').getBoundingClientRect();
+    let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
+    if (x + 290 > r.width) x = e.clientX - r.left - 290;
+    t.style.left = x + 'px'; t.style.top = Math.min(y, r.height - 90) + 'px';
+  }
+
+  // ---- flows ----
+  function centroids(lv) {
+    D.cent = D.cent || {};
+    if (D.cent[lv]) return D.cent[lv];
+    const m = new Map();
+    D.cent[lv] = { get: k => { if (!m.has(k)) { const ll = lonlat(lv, k); m.set(k, ll ? proj(ll) : null); } return m.get(k); } };
+    return D.cent[lv];
+  }
+  const arc = (a, b, bend = 0.18) => { const dx = b[0] - a[0], dy = b[1] - a[1]; return `M${a[0]},${a[1]}Q${(a[0] + b[0]) / 2 - dy * bend},${(a[1] + b[1]) / 2 + dx * bend} ${b[0]},${b[1]}`; };
+  function tipAt(e, html) {
+    const t = $('#pvtip'); t.innerHTML = html; t.style.display = 'block';
+    const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+  }
+  // ---- two-unit comparison ----
+  function pairStates() { const A = agg(S.pid, S.lv), a = A.map.get(S.sel), b = A.map.get(S.cmp); return a && b ? [...new Set([...a.cty, ...b.cty].map(f => f.slice(0, 2)))] : []; }
+  function pairReady() { return S.sel && S.cmp && D.flo && D.od && pairStates().every(s => D.od[s]); }
+  let pairLoading = null;
+  async function loadPair() {
+    const key = S.lv + S.sel + S.cmp; if (pairLoading === key) return; pairLoading = key;
+    try { await ensureFlows(); await ensureOD(pairStates()); } catch (e) { pairLoading = null; $('#pvpanel').insertAdjacentHTML('afterbegin', `<p class="note">Commuting data could not be loaded: ${esc(e.message)}</p>`); return; }
+    pairLoading = null;
+    if (pairReady()) { panel(); drawFlows(); }
+  }
+  function pairCalc() {
+    const A = agg(S.pid, S.lv), a = A.map.get(S.sel), b = A.map.get(S.cmp);
+    const dir = (from, to) => {        // home in `from`, work in `to`
+      let n = 0, hi = 0; const pairs = [];
+      for (const w of to.cty) {
+        const o = D.od[w.slice(0, 2)], r = o && o.rows[w]; if (!r) continue;
+        for (const h of from.cty) { const v = r[h]; if (v) { n += v[0]; hi += v[1]; pairs.push([h, w, v[0], v[1]]); } }
+      }
+      pairs.sort((x, y) => y[2] - x[2]); return { n, hi, pairs };
+    };
+    return { a, b, ab: dir(a, b), ba: dir(b, a) };
+  }
+  function drawPair() {
+    const P = pairCalc(), C = centroids(S.lv), cc = centroids('county');
+    const pa = C.get(S.sel), pb = C.get(S.cmp);
+    const mx = Math.max(P.ab.n, P.ba.n, 1), ws = d3.scaleSqrt([0, mx], [0, 10]);
+    const dat = [];
+    const add = (pairs, cls) => pairs.slice(0, 15).forEach(q => { const x = cc.get(q[0]), y = cc.get(q[1]); if (x && y && (x[0] !== y[0] || x[1] !== y[1])) dat.push({ q, cls: cls + ' sub', d: arc(x, y, 0.22), w: Math.max(0.5, ws(q[2])) }); });
+    add(P.ab.pairs, 'ab'); add(P.ba.pairs, 'ba');
+    if (pa && pb) {
+      if (P.ab.n) dat.push({ tot: 'ab', n: P.ab.n, cls: 'ab', d: arc(pa, pb, 0.25), w: Math.max(1.2, ws(P.ab.n)) });
+      if (P.ba.n) dat.push({ tot: 'ba', n: P.ba.n, cls: 'ba', d: arc(pb, pa, 0.25), w: Math.max(1.2, ws(P.ba.n)) });
+    }
+    gFl.selectAll('path').data(dat).join('path').attr('class', d => 'flow pair ' + d.cls).attr('d', d => d.d)
+      .attr('stroke', d => d.cls.startsWith('ab') ? css('--flow-in') : css('--flow-out')).attr('stroke-width', d => d.w / Math.sqrt(K))
+      .on('mousemove', (e, d) => {
+        if (d.tot) { const [x, y] = d.tot === 'ab' ? [S.sel, S.cmp] : [S.cmp, S.sel]; tipAt(e, `<b>${esc(nameOf(S.lv, x, true))} → ${esc(nameOf(S.lv, y, true))}</b><div><span class="v">${f0(d.n)}</span> <span class="m">workers live in the first and work in the second</span></div>`); }
+        else tipAt(e, `<b>${esc(nameOf('county', d.q[0]))} → ${esc(nameOf('county', d.q[1]))}</b><div><span class="v">${f0(d.q[2])}</span> <span class="m">workers (county pair)</span></div>`);
+      }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; });
+  }
+  function drawFlows() {
+    gFl.selectAll('*').remove();
+    if (S.sel && S.cmp && W) {
+      if (pairReady()) drawPair(); else loadPair();
+      legend(meas(), scale(meas(), agg(S.pid, S.lv))); return;
+    }
+    if (S.pid === 'infrastructure') { if (S.flows && D.xflo && W) drawXFlows(); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
+    if (S.pid === 'innovation') { if (S.flows && D.iflo && W) drawIFlows(); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
+    if (S.pid === 'housing') { if (S.flows && D.mflo && W) drawMFlows(); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
+    if (GFL[S.pid]) { if (S.flows && D.gfl && D.gfl[S.pid] && W) drawGFlows(S.pid); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
+    if (!S.flows || !D.flo || S.pid !== 'labor' || !W) { if (D.feat) legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
+    const L = D.flo.levels[S.lv], C = centroids(S.lv);  // positions: principal cities (areas), county centres
+    let pairs;
+    if (S.sel) {
+      const k = S.sel;
+      pairs = [...L.pairs.filter(p => p[1] === k).slice(0, 15).map(p => [...p, 'in']), ...L.pairs.filter(p => p[0] === k).slice(0, 15).map(p => [...p, 'out'])];
+    } else pairs = (allTiers() ? L.pairs : L.pairs.filter(p => passNode(p[0]) && passNode(p[1]))).slice(0, S.topN).map(p => [...p, 'in']);
+    const mx = d3.max(pairs, p => p[2]) || 1, ws = d3.scaleSqrt([0, mx], [0, S.sel ? 7 : 6]);
+    const dat = pairs.map(p => {
+      const a = C.get(p[0]), b = C.get(p[1]); if (!a || !b) return null;
+      return { p, d: arc(a, b), w: Math.max(0.6, ws(p[2])) };
+    }).filter(Boolean);
+    gFl.selectAll('path').data(dat).join('path').attr('class', 'flow').attr('d', d => d.d)
+      .attr('stroke', d => d.p[4] === 'out' ? css('--flow-out') : css('--flow-in')).attr('stroke-width', d => d.w / Math.sqrt(K))
+      .on('mousemove', (e, d) => {
+        const t = $('#pvtip'); t.innerHTML = `<b>${esc(nameOf(S.lv, d.p[0], true))} → ${esc(nameOf(S.lv, d.p[1], true))}</b><div><span class="v">${f0(d.p[2])}</span> <span class="m">workers live in the first and work in the second (LODES ${esc(String(D.flo.years.default))})</span></div>`;
+        t.style.display = 'block'; const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+      }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { e.stopPropagation(); const k = d.p[4] === 'out' ? d.p[1] : d.p[0]; if (isArea(k)) select(k); });
+    legend(meas(), scale(meas(), agg(S.pid, S.lv)));
+  }
+
+  // Infrastructure flows: air passengers between areas at the current level; freight between FAF zones (zone centres)
+  function selZone() {
+    if (!S.sel || !D.xflo) return null;
+    const F = D.xflo.modes.freight, a = agg(S.pid, S.lv).map.get(S.sel); if (!a) return null;
+    const c = a.cty.slice().sort((x, y) => (D.base.rows[y] || [0, 0, 0])[2] - (D.base.rows[x] || [0, 0, 0])[2])[0];
+    return F.county_zone[c] || null;
+  }
+  function xPairs(mode, n) {
+    if (mode === 'freight') {
+      const F = D.xflo.modes.freight, z = selZone();
+      const ps = z ? F.pairs.filter(p => p[0] === z || p[1] === z) : F.pairs;
+      return { ps: ps.slice(0, z ? 15 : n), z };
+    }
+    const L = D.xflo.modes.air.levels[S.lv], k = S.sel;
+    const ps = k ? L.pairs.filter(p => p[0] === k || p[1] === k) : (allTiers() ? L.pairs : L.pairs.filter(p => passNode(p[0]) && passNode(p[1])));
+    return { ps: ps.slice(0, k ? 15 : n), z: null };
+  }
+  function drawXFlows() {
+    const mode = S.xmode || 'air', F = D.xflo.modes.freight, C = centroids(S.lv);
+    const { ps, z } = xPairs(mode, S.topN);
+    const val = p => mode === 'freight' ? p[2] + p[3] : p[2];
+    const pos = k => mode === 'freight' ? (F.zones[k] ? proj([F.zones[k][1], F.zones[k][2]]) : null) : C.get(k);
+    const mx = d3.max(ps, val) || 1, ws = d3.scaleSqrt([0, mx], [0, S.sel ? 7 : 6]);
+    const dat = ps.map(p => { const a = pos(p[0]), b = pos(p[1]); if (!a || !b || val(p) <= 0) return null; return { p, d: arc(a, b, 0.12), w: Math.max(0.6, ws(val(p))) }; }).filter(Boolean);
+    const col = mode === 'freight' ? css('--flow-out') : css('--flow-in');
+    gFl.selectAll('path').data(dat).join('path').attr('class', 'flow').attr('d', d => d.d).attr('stroke', col).attr('stroke-width', d => d.w / Math.sqrt(K))
+      .on('mousemove', (e, d) => {
+        const p = d.p, t = $('#pvtip');
+        t.innerHTML = mode === 'freight'
+          ? `<b>${esc(F.zones[p[0]][0])} ↔ ${esc(F.zones[p[1]][0])}</b><div><span class="v">${f1((p[2] + p[3]) / 1e3)}M</span> <span class="m">tons (${f1(p[2] / 1e3)}M → , ${f1(p[3] / 1e3)}M ←), ${money(p[4] * 1e6)}; FAF 2024</span></div>`
+          : `<b>${esc(nameOf(S.lv, p[0], true))} ↔ ${esc(nameOf(S.lv, p[1], true))}</b><div><span class="v">${big(p[2])}</span> <span class="m">passengers on direct flights, both directions${p[3] ? '; ' + big(p[3]) + ' lbs freight' : ''} (T-100 2025)</span></div>`;
+        t.style.display = 'block'; const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+      }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { if (mode === 'freight') return; e.stopPropagation(); const k = d.p[0] === S.sel ? d.p[1] : d.p[0]; if (isArea(k)) select(k); });
+    if (mode === 'freight') {
+      const zs = [...new Set(dat.flatMap(d => [d.p[0], d.p[1]]))];
+      gFl.selectAll('circle').data(zs).join('circle').attr('class', 'flow-end').attr('cx', k => pos(k)[0]).attr('cy', k => pos(k)[1]).attr('r', k => (k === z ? 4.5 : 2.5) / Math.sqrt(K)).attr('fill', col);
+    }
+  }
+  function drawIFlows() {
+    const L = D.iflo.levels[S.lv], C = centroids(S.lv), co = (S.imode || 'asg') === 'co', k = S.sel;
+    let ps;
+    if (co) ps = (k ? L.co_pairs.filter(p => p[0] === k || p[1] === k).slice(0, 15) : (allTiers() ? L.co_pairs : L.co_pairs.filter(p => passNode(p[0]) && passNode(p[1]))).slice(0, S.topN)).map(p => [...p, 'co']);
+    else if (k) ps = [...L.pairs.filter(p => p[1] === k).slice(0, 15).map(p => [...p, 'in']), ...L.pairs.filter(p => p[0] === k).slice(0, 15).map(p => [...p, 'out'])];
+    else ps = (allTiers() ? L.pairs : L.pairs.filter(p => passNode(p[0]) && passNode(p[1]))).slice(0, S.topN).map(p => [...p, 'in']);
+    const mx = d3.max(ps, p => p[2]) || 1, ws = d3.scaleSqrt([0, mx], [0, k ? 7 : 6]);
+    const dat = ps.map(p => { const a = C.get(p[0]), b = C.get(p[1]); if (!a || !b) return null; return { p, d: arc(a, b, co ? 0.1 : 0.18), w: Math.max(0.6, ws(p[2])) }; }).filter(Boolean);
+    const col = p => p[p.length - 1] === 'out' ? css('--flow-out') : css('--flow-in');
+    gFl.selectAll('path').data(dat).join('path').attr('class', 'flow').attr('d', d => d.d).attr('stroke', d => col(d.p)).attr('stroke-width', d => d.w / Math.sqrt(K))
+      .on('mousemove', (e, d) => {
+        const p = d.p, t = $('#pvtip');
+        t.innerHTML = co ? `<b>${esc(nameOf(S.lv, p[0], true))} ↔ ${esc(nameOf(S.lv, p[1], true))}</b><div><span class="v">${f0(p[2])}</span> <span class="m">patents co-invented by inventors in both (fractional, 2021–2025)</span></div>`
+          : `<b>${esc(nameOf(S.lv, p[0], true))} → ${esc(nameOf(S.lv, p[1], true))}</b><div><span class="v">${f0(p[2])}</span> <span class="m">patents by organizations headquartered in the first, invented in the second (2021–2025)${p[3] ? `; ${f0(p[3])} by CPI companies` : ''}</span></div>`;
+        t.style.display = 'block'; const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+      }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { e.stopPropagation(); const o = d.p[0] === k ? d.p[1] : d.p[0]; if (isArea(o)) select(o); });
+  }
+  function lodesYear(a) {
+    const sts = new Set(a.cty.map(f => f.slice(0, 2)));
+    if (sts.has('02')) return sts.size > 1 ? '2024; Alaska counties 2016' : '2016';
+    if (sts.has('26')) return sts.size > 1 ? '2024; Michigan counties 2021' : '2021';
+    return String(D.flo.years.default);
+  }
+  // ---- panel ----
+  const reg = () => window.Atlas.reg.pillars.find(p => p.id === S.pid);
+  function rowsTable(A, mz, n) {
+    const big = S.lv === 'county' ? 100000 : 250000;
+    let list = A.list.filter(a => a.k && a.m[mz.k] != null && isFinite(a.m[mz.k]) && passA(a));
+    if (mz.ratio && allTiers()) list = list.filter(a => a.b.pop1664 >= big);
+    list = list.sort((x, y) => y.m[mz.k] - x.m[mz.k]).slice(0, n);
+    const mx = d3.max(list, a => a.m[mz.k]) || 1;
+    const showRank = !isCtx(S.pid);
+    const body = list.map((a, i) => `<tr><td class="n s">${showRank ? i + 1 : ''}</td><td class="barcell"><button type="button" class="lnk" data-k="${esc(a.k)}">${esc(nameOf(S.lv, a.k, true))}</button><span class="bar" style="width:${Math.max(2, 100 * a.m[mz.k] / mx)}%"></span></td><td class="n">${esc(mz.f(a.m[mz.k]))}</td></tr>`).join('');
+    return { html: `<table class="l"><tbody>${body}</tbody></table>`, note: (tierText() ? `Size filter: ${tierText()} residents. ` : mz.ratio ? `Areas with at least ${f0(big)} residents aged 16–64. ` : '') };
+  }
+  function wire(host) {
+    host.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const lv = b.dataset.lv; if (lv && lv !== S.lv) setLevel(lv, true); select(b.dataset.k); });
+    host.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m[S.pid] = b.dataset.m; $('#pvm').value = b.dataset.m; render(); panel(); });
+    const back = host.querySelector('.back button'); if (back) back.onclick = () => (S.cmp ? endCmp() : select(null));
+    host.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.thp[S.pid] = +b.dataset.th; cache.clear(); render(); panel(); });
+    host.querySelectorAll('[data-mmode]').forEach(b => b.onclick = () => { S.mmode = b.dataset.mmode; S.mreg = null; render(); panel(); });
+    host.querySelectorAll('[data-mvar]').forEach(b => b.onclick = () => { S.mvar = b.dataset.mvar; S.mreg = null; if (S.mvar.startsWith('g6')) S.mk = 24; if (S.mvar === 'md') S.mk = 30; if (S.mvar === 'md5') S.mk = 10; if (S.mvar === 'md10') S.mk = 20; if (S.mvar === 'md20') S.mk = 30; if (S.mvar === 'man') S.mk = mkRange()[1]; mkClamp(); render(); panel(); });
+    host.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { S.mk = +b.dataset.mk; mkClamp(); S.mreg = null; render(); panel(); });
+    { const r = host.querySelector('#pvmk'); if (r) { r.oninput = () => { S.mk = +r.value; S.mreg = null; render(); }; r.onchange = () => { S.mk = +r.value; panel(); }; } }
+    host.querySelectorAll('[data-msc]').forEach(b => b.onclick = () => { S.msc = b.dataset.msc; S.mreg = null; render(); panel(); });
+    host.querySelectorAll('[data-mreg]').forEach(b => b.onclick = () => { S.mreg = b.dataset.mreg === '' ? null : +b.dataset.mreg; render(); panel(); });
+    host.querySelectorAll('[data-frk]').forEach(b => b.onclick = () => { S.frk[meas().src] = +b.dataset.frk; render(); panel(); });
+    host.querySelectorAll('[data-cw]').forEach(r => r.onchange = () => { S.cw[r.dataset.cw] = Math.round(+r.value * 10) / 10; if (!cwSum()) S.cw[r.dataset.cw] = 1; render(); panel(); });
+    host.querySelectorAll('[data-cwp]').forEach(r => r.onchange = () => { setShare(r.dataset.cwp, +r.value); render(); panel(); });
+    host.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { setCat(b.dataset.catk, +b.dataset.cat); });
+    host.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => setSub(+b.dataset.sub));
+    host.querySelectorAll('[data-catclear]').forEach(b => b.onclick = () => { S.cat = null; render(); panel(); });
+    host.querySelectorAll('[data-cwreset]').forEach(b => b.onclick = () => { CPIL.forEach(([id]) => { S.cw[id] = CW0[id]; }); render(); panel(); });
+    host.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+      const act = b.dataset.act;
+      if (act === 'pick') { S.picking = true; S.pickNote = ''; drawSel(); panel(); }
+      if (act === 'cancelpick') { S.picking = false; S.pickNote = ''; drawSel(); panel(); }
+      if (act === 'swap') { [S.sel, S.cmp] = [S.cmp, S.sel]; sync(); }
+      if (act === 'endcmp') endCmp();
+    });
+  }
+  // ---- Regions pillar: build regions interactively from flow networks (engine in js/regions-engine.js) ----
+  const RX = { unit: 'cbsa', anchors: [], pins: {}, col: {}, par: {}, w: { comm: 1, mig: 1, pat: 1, dep: 0, con: 0, ptn: 0, air: 0 }, lambda: 150, maxd: 450, strand: true,
+    click: 'select', sel: null, hist: [], minPop: 50000, opts: null, optGen: 0, busy: '', grow: 20, gm: 'best', sm: 'pair', eng: {}, res: null, hash: null, fixed: null, cN: 30, cMin: 100000, bover: null, B: null, cmp: null, color: 'reg', IX: null, nest: [], show: 0, nM: 8, nm: 'comm', nestNote: '', split: true, nets: {}, t: 2, T: [0, 1, 2, 3].map(() => ({ anchors: [], pins: {}, col: {}, par: {}, fixed: null })), TN: ['Sub-national', 'State', 'Metropolitan', 'District'], rel: ['down', 'down', 'down', 'down'], TC: null, grp: null, ptier: -1 };
+  const RXF = { comm: 'Commuting', mig: 'Migration', pat: 'Patient travel', dep: 'Deposit control', con: 'Federal contracts', ptn: 'Patents', air: 'Air trips' };
+  const RXU = { cbsa: 'CBSAs', div: 'Divisions', county: 'Counties' };
+  const rxUnitOf = (f, unit) => { const x = D.xw[f]; if (!x) return null; return unit === 'county' ? f : unit === 'div' ? (x[3] || x[2] || 'c' + f) : (x[2] || 'c' + f); };
+  const rxCfg = () => ({ w: RX.w, lambda: RX.lambda, maxd: RX.maxd });
+  const rxKey = unit => (unit || RX.unit) + (RX.split ? '' : '-whole');
+  const rxE = () => RX.eng[rxKey()];
+  async function rxEnsure(unit) {
+    unit = unit || RX.unit; const key = rxKey(unit); if (RX.eng[key]) return RX.eng[key];
+    const rp = window.Atlas.reg.pillars.find(p => p.id === 'regions');
+    if (!RX.nets[unit]) RX.nets[unit] = await getJSON(rp.files['network_' + unit]);
+    const net = RX.split ? RX.nets[unit] : rxWhole(RX.nets[unit], unit);
+    const e = window.RegionEngine.Engine(net); e.configure(rxCfg());
+    e.cu = new Map(); e.cty = Array.from({ length: e.n }, () => []);
+    const hasLA = e.idx.has('LA0');
+    for (const f of Object.keys(D.xw)) { if (hasLA && f === '06037') continue; const c = rxUnitOf(f, unit), i = e.idx.get(c); if (i != null) { e.cu.set(f, i); e.cty[i].push(f); } }
+    const G = D.ct.objects.counties.geometries, nbC = topojson.neighbors(G), adj = Array.from({ length: e.n }, () => new Set()), gid = g => String(g.id).padStart(5, '0');
+    nbC.forEach((l, i) => { const u = e.cu.get(gid(G[i])); if (u == null) return; l.forEach(j => { const v = e.cu.get(gid(G[j])); if (v != null && v !== u) adj[u].add(v); }); });
+    // Los Angeles County pieces: drawn from their own outlines, adjacency from the pieces file
+    if (!RX.LA) { try { RX.LA = await getJSON(rp.files.la_pieces); } catch (er) { RX.LA = null; } }
+    if (RX.LA) Object.entries(RX.LA.adj).forEach(([pc, l]) => { const u = e.idx.get(pc); if (u == null) return; e.cu.set(pc, u); l.forEach(x => { const v = x.startsWith('LA') ? e.idx.get(x) : e.cu.get(x); if (v != null && v !== u) { adj[u].add(v); adj[v].add(u); } }); });
+    e.adj = adj.map(s => [...s]);
+    RX.eng[key] = e;
+    if (!RX.B) { try { RX.B = (await getJSON(rp.files.benchmarks)).sets; } catch (er) { RX.B = null; } }
+    return e;
+  }
+  const rxName = (e, i) => e.units[i][1];
+  // Los Angeles County whole again: the four pieces merge into the county (county level), its division (division level)
+  // or, with Orange County, the Los Angeles metro (CBSA level); flows between merged units become internal
+  function rxWhole(net, unit) {
+    const tgt = unit === 'county' ? ['06037', 'Los Angeles, CA'] : unit === 'div' ? ['31084', 'Los Angeles, CA'] : ['31080', 'Los Angeles, CA'];
+    const isM = c => /^LA\d$/.test(c) || (unit === 'cbsa' && c === '31080');
+    const nf = net.flows.length, U = [], map = new Map(), mi = net.flows.indexOf('mig'), ci = net.flows.indexOf('comm');
+    let m = null;
+    net.units.forEach((u, i) => {
+      if (!isM(u[0])) { map.set(i, U.length); U.push(u.slice()); return; }
+      if (!m) { m = [tgt[0], tgt[1], 0, 0, 0].concat(new Array(nf + 3).fill(0)); map.set('m', U.length); U.push(m); }
+      map.set(i, map.get('m')); m[2] += u[2]; m[3] += u[2] * u[3]; m[4] += u[2] * u[4]; for (let q = 5; q < u.length; q++) m[q] += u[q] || 0;
+    });
+    if (!m) return net;
+    m[3] /= m[2]; m[4] /= m[2];
+    const M = new Map(), gk = (a, b) => a < b ? a + ',' + b : b + ',' + a;
+    for (const e of net.edges) {
+      const a = map.get(e[0]), b = map.get(e[1]);
+      if (a === b) { for (let q = 0; q < nf; q++) { const v = e[3 + q] || 0; if (!v) continue; if (q === ci) m[5 + nf] += v; if (q === mi || q >= 3) m[5 + q] -= 2 * v; } continue; }
+      const k = gk(a, b); let row = M.get(k); if (!row) { row = [Math.min(a, b), Math.max(a, b), 0].concat(new Array(nf).fill(0)); M.set(k, row); } for (let q = 0; q < nf; q++) row[3 + q] += e[3 + q] || 0;
+    }
+    const r = Math.PI / 180, km = (a, b) => 12742 * Math.asin(Math.sqrt(Math.sin((b[3] - a[3]) * r / 2) ** 2 + Math.cos(a[3] * r) * Math.cos(b[3] * r) * Math.sin((b[4] - a[4]) * r / 2) ** 2));
+    const edges = [...M.values()].map(row => { row[2] = Math.round(km(U[row[0]], U[row[1]])); return row; });
+    for (let q = 5; q < 5 + nf; q++) m[q] = Math.max(0, m[q]);
+    return { ...net, units: U, edges };
+  }
+  // the switch: pieces <-> whole county, anchors carried across
+  function rxSetSplit(on) {
+    if (on === RX.split) return;
+    const whole = RX.unit === 'county' ? '06037' : RX.unit === 'div' ? '31084' : '31080';
+    rxPush(); const na = [], seen = new Set(), col = {};
+    const cv = c => on ? (c === whole ? 'LA0' : c) : (/^LA\d$/.test(c) ? whole : c);
+    RX.anchors.forEach(c => { const n = cv(c); if (!seen.has(n)) { seen.add(n); na.push(n); if (RX.col[c] != null && col[n] == null) col[n] = RX.col[c]; } });
+    RX.T.forEach((T, k) => { if (k === RX.t) return; const s2 = new Set(); T.anchors = T.anchors.map(cv).filter(x => !s2.has(x) && s2.add(x)); T.pins = {}; T.col = {}; T.par = {}; T.fixed = null; });
+    RX.split = on; RX.anchors = na; RX.col = col; RX.pins = {}; RX.par = {}; RX.fixed = null; RX.res = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.sel = null;
+    RX.busy = 'Rebuilding the network…'; panel();
+    rxEnsure().then(() => { RX.busy = ''; rxRefresh(true); });
+  }
+  // assignment, region totals, colours
+  // ---- tiers: four nested region sets; the active one is edited, each stays inside the nearest non-empty tier above ----
+  function rxSave() { RX.T[RX.t] = { anchors: RX.anchors, pins: RX.pins, col: RX.col, par: RX.par, fixed: RX.fixed }; }
+  function rxLoad(t) { const T = RX.T[t]; RX.t = t; RX.anchors = T.anchors; RX.pins = T.pins; RX.col = T.col; RX.par = T.par; RX.fixed = T.fixed; RX.sel = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.hist = []; }
+  const rxParentOf = (t, skip) => { for (let k = t - 1; k >= 0; k--) if (k !== skip && RX.T[k].anchors.length) return k; return -1; };
+  // rel[k]: how tier k and the nearest non-empty tier below relate: 'down' = the lower tier fits inside k; 'up' = k is built from whole lower regions
+  const rxCP = (t, skip) => { const p = rxParentOf(t, skip); return p >= 0 && RX.rel[p] !== 'up' ? p : -1; };
+  const rxChildOf = t => { for (let k = t + 1; k < RX.TN.length; k++) if (RX.T[k].anchors.length) return k; return -1; };
+  function rxTierRes(t, skip) {
+    if (t === RX.t) rxSave();
+    const key = t + ':' + (skip == null ? '' : skip); RX.TC = RX.TC || {}; if (RX.TC[key] !== undefined) return RX.TC[key];
+    const e = rxE(), T = RX.T[t]; T.anchors = T.anchors.filter(c => e.idx.has(c));
+    if (!T.anchors.length) return (RX.TC[key] = null);
+    const p = rxCP(t, skip), P = p >= 0 ? rxTierRes(p, skip) : null;
+    if (P) { const have = new Set(T.anchors.map(c => P.lab[e.idx.get(c)])); P.an.forEach((a, i) => { if (!have.has(i)) T.anchors.push(e.units[a][0]); }); }   // every parent region keeps a region below it
+    let an = T.anchors.map(c => e.idx.get(c)); const pins = {}, grp = P ? P.lab : null, psig = P ? P.an.join('.') : '';
+    Object.entries(T.pins).forEach(([u, a]) => { const ui = e.idx.get(u), ai = e.idx.get(a); if (ui != null && ai != null && an.includes(ai)) pins[ui] = ai; });
+    const FX = T.fixed && T.fixed.unit === RX.unit && T.fixed.n === an.length && (T.fixed.psig || '') === psig ? T.fixed : null; if (T.fixed && !FX) T.fixed = null;
+    let lab;
+    if (FX) { lab = Int32Array.from(FX.lab); if (RX.strand && FX.kind === 'comm') e.strand(lab, an, e.adj, pins, grp); }
+    else lab = e.assign(an, { pins, adj: e.adj, strand: RX.strand, grp });
+    // bottom-up: this tier is built from whole regions of the nearest tier below; each of them joins the region of this
+    // tier that holds most of its residents (or the one whose anchor it contains), so nothing is split
+    if (RX.rel[t] === 'up') { const c = rxChildOf(t), C = c >= 0 ? rxTierRes(c) : null;
+      if (C) {
+        const k = C.an.length, w = Array.from({ length: k }, () => new Map()), map = new Int32Array(k).fill(-1);
+        for (let u = 0; u < e.n; u++) { const a = C.lab[u], b = lab[u]; if (a >= 0 && b >= 0) w[a].set(b, (w[a].get(b) || 0) + e.pop[u] + 1e-9); }
+        an.forEach((a, i) => { const cr = C.lab[a]; if (cr >= 0 && (map[cr] < 0 || e.pop[a] > e.pop[an[map[cr]]])) map[cr] = i; });
+        for (let a = 0; a < k; a++) if (map[a] < 0) { let bb = -1, bv = -1; w[a].forEach((v, b) => { if (v > bv) { bv = v; bb = b; } }); map[a] = bb; }
+        lab = lab.map((x, u) => C.lab[u] >= 0 ? map[C.lab[u]] : x);
+        const used = new Set(map); if (used.size < an.length) { const keep = an.map((a, i) => i).filter(i => used.has(i)), re = new Map(keep.map((i, j) => [i, j])); T.anchors = keep.map(i => T.anchors[i]); an = keep.map(i => an[i]); lab = lab.map(x => x >= 0 ? re.get(x) : x); T.fixed = null; }
+      } }
+    return (RX.TC[key] = { lab, an, grp, p, psig, t });
+  }
+  function rxTierR(TR) { if (!TR.R) TR.R = rxE().regions(TR.lab, TR.an); return TR.R; }
+  // regions from labels (communities, a benchmark, groups) kept inside the parent tier: a label spanning several parent
+  // regions becomes one region in each; pieces under minPop join the nearest region in the same parent
+  function rxInParent(lab0, minPop) {
+    const e = rxE(), p = rxCP(RX.t), P = p >= 0 ? rxTierRes(p) : null, key = u => P ? lab0[u] + '|' + P.lab[u] : String(lab0[u]);
+    const pp = new Map(), top = new Map();
+    for (let u = 0; u < e.n; u++) { if (lab0[u] < 0) continue; const k = key(u); pp.set(k, (pp.get(k) || 0) + e.pop[u]); if (!top.has(k) || e.pop[u] > e.pop[top.get(k)]) top.set(k, u); }
+    const keepK = [...pp.keys()].filter(k => pp.get(k) >= minPop), hasP = new Set(P ? keepK.map(k => P.lab[top.get(k)]) : []);
+    if (P) [...pp.keys()].forEach(k => { const g = P.lab[top.get(k)]; if (!hasP.has(g)) { const best = [...pp.keys()].filter(x => P.lab[top.get(x)] === g).sort((a, b) => pp.get(b) - pp.get(a))[0]; keepK.push(best); hasP.add(g); } });
+    keepK.sort((a, b) => pp.get(b) - pp.get(a));
+    const ki = new Map(keepK.map((k, i) => [k, i])), anchors = keepK.map(k => top.get(k)), lab = new Int32Array(e.n).fill(-1);
+    const loose = []; for (let u = 0; u < e.n; u++) { const i = lab0[u] >= 0 ? ki.get(key(u)) : undefined; if (i != null) lab[u] = i; else loose.push(u); }
+    if (loose.length) { const L = e.assign(anchors, { grp: P ? P.lab : null }); for (const u of loose) lab[u] = L[u]; }
+    return { lab, anchors, psig: P ? P.an.join('.') : '' };
+  }
+  async function rxFillFromBelow(M, method) {
+    const c = rxChildOf(RX.t); if (c < 0) return; const e = rxE();
+    RX.busy = 'Grouping the ' + RX.TN[c] + ' regions…'; panel(); await rxTick(); RX.TC = null;
+    const CR = rxTierRes(c, RX.t), k = CR.an.length, ag = e.aggregate(CR.lab, k), eng = window.RegionEngine.Engine(ag).configure({ w: RX.w, lambda: RX.lambda * 3, maxd: 3000 });
+    const adjS = Array.from({ length: k }, () => new Set());
+    for (let u = 0; u < e.n; u++) { const a = CR.lab[u]; if (a < 0) continue; for (const v of e.adj[u]) { const b = CR.lab[v]; if (b >= 0 && b !== a) adjS[a].add(b); } }
+    const adj = adjS.map(x => [...x]); M = Math.max(1, Math.min(k, M | 0)); let lab2;
+    if (method === 'comm') { const r = eng.communitiesN(M, 0); lab2 = Int32Array.from(r.lab); eng.strand(lab2, r.anchors, adj); }
+    else { const an = [Array.from({ length: k }, (_, i) => i).sort((a, b) => eng.pop[b] - eng.pop[a])[0]]; lab2 = eng.assign(an, { adj });
+      while (an.length < M) { const op = eng.options(an, lab2, { minPop: 0, top: 1 })[0]; if (!op) break; an.push(op.unit); lab2 = eng.assign(an, { adj }); if (an.length % 5 === 0) await rxTick(); } }
+    const lab0 = new Int32Array(e.n).fill(-1); for (let u = 0; u < e.n; u++) if (CR.lab[u] >= 0) lab0[u] = lab2[CR.lab[u]];
+    const r = rxInParent(lab0, 0); rxPush();
+    RX.anchors = r.anchors.map(u => e.units[u][0]); RX.pins = {}; RX.par = {};
+    RX.fixed = { unit: RX.unit, kind: 'group', lab: Array.from(r.lab), n: r.anchors.length, psig: r.psig, from: RX.TN[c] };
+    RX.busy = ''; RX.sel = null; rxRefresh(true);
+  }
+  // live statistics per tier: regions, and mean and standard deviation of units and residents per region
+  function rxStatsTable() {
+    const e = rxE(); if (!e) return ''; const rows = [];
+    RX.TN.forEach((tn, k) => { const T = k === RX.t ? RX.anchors : RX.T[k].anchors; if (!T.length) return; const TR = rxTierRes(k); if (!TR) return;
+      const R = rxTierR(TR).filter(g => g.n > 0), m = d3.mean(R, g => g.n), sd = d3.deviation(R, g => g.n) || 0, mp = d3.mean(R, g => g.pop), sp = d3.deviation(R, g => g.pop) || 0;
+      rows.push(`<tr${k === RX.t ? ' class="on"' : ''}><td>${esc(tn)}${k < RX.T.length - 1 && RX.rel[k] === 'up' ? ' <span class="small" title="Built bottom-up from the tier below">↑</span>' : ''}</td><td class="n">${f0(R.length)}</td><td class="n">${f1(m)} <span class="small">± ${f1(sd)}</span></td><td class="n">${big(mp)} <span class="small">± ${big(sp)}</span></td><td class="n">${mp ? pc(sp / mp) : ''}</td></tr>`); });
+    return rows.length ? `<table class="l"><thead><tr><td class="s">Tier</td><td class="n s">Regions</td><td class="n s">Units per region</td><td class="n s">Residents per region</td><td class="n s" title="Coefficient of variation of residents per region">CV</td></tr></thead><tbody>${rows.join('')}</tbody></table><p class="small">Mean ± standard deviation across the tier's regions; CV = standard deviation ÷ mean of residents. ↑ = built bottom-up from the tier below.</p>` : '';
+  }
+  function rxTierAdd(where) { rxSave(); const at = where === 'above' ? RX.t : RX.t + 1; RX.T.splice(at, 0, { anchors: [], pins: {}, col: {}, par: {}, fixed: null }); RX.TN.splice(at, 0, 'New tier'); RX.rel.splice(at, 0, 'down'); rxLoad(at); rxRefresh(true); }
+  function rxTierRemove() { if (RX.T.length < 2) return; RX.T.splice(RX.t, 1); RX.TN.splice(RX.t, 1); RX.rel.splice(RX.t, 1); rxLoad(Math.min(RX.t, RX.T.length - 1)); rxRefresh(true); }
+  function rxFillFromAbove() { const p = rxParentOf(RX.t); if (p < 0) return; RX.TC = null; const P = rxTierRes(p), e = rxE(); rxPush(); RX.anchors = P.an.map(u => e.units[u][0]); RX.pins = {}; RX.par = {}; RX.col = { ...RX.T[p].col }; RX.sel = null; rxRefresh(true); }
+  function rxRun() {
+    const e = rxE(); if (!e) return null;
+    RX.TC = null; const TR = rxTierRes(RX.t); RX.anchors = RX.T[RX.t].anchors; RX.fixed = RX.T[RX.t].fixed;
+    RX.ptier = rxParentOf(RX.t); RX.grp = TR ? TR.grp : null;
+    const an = TR ? TR.an : [], lab = TR ? TR.lab : new Int32Array(e.n).fill(-1);
+    const R = e.regions(lab, an);
+    const gi = D.base.fields.indexOf('gdp');
+    R.forEach(r => { r.gdp = 0; r.cin = 0; r.cout = 0; r.la = 0; r.lo = 0; });
+    for (let u = 0; u < e.n; u++) { const r = R[lab[u]]; if (!r) continue; r.la += e.pop[u] * e.lat[u]; r.lo += e.pop[u] * e.lon[u]; e.cty[u].forEach(f => { const v = D.base.rows[f]; if (v) r.gdp += v[gi]; }); }
+    R.forEach(r => { r.la /= r.pop || 1; r.lo /= r.pop || 1; });
+    // commuting kept inside each region (self-containment of its between-unit commuting)
+    const ci = e.flows.indexOf('comm');
+    for (const ed of e.edges) { const v = ed[3 + ci]; if (!v) continue; const a = lab[ed[0]], b = lab[ed[1]]; if (a < 0 || b < 0) continue; if (a === b) R[a].cin += v; else { R[a].cout += v; R[b].cout += v; } }
+    const kept = an.length ? e.kept(lab) : null, cost = an.length ? e.cost(lab, an) : null;
+    rxColour(e, R, lab);
+    RX.res = { e, an, lab, R, kept, cost }; RX.cmp = null; return RX.res;
+  }
+  // colours: neighbouring regions (sharing a border) never share a colour; a region keeps its colour while it can
+  function rxColour(e, R, lab) {
+    const dist = (a, b) => Math.hypot((a.lo - b.lo) * Math.cos((a.la + b.la) / 2 * Math.PI / 180), a.la - b.la);
+    const nbr = R.map(() => new Set());
+    for (let u = 0; u < e.n; u++) { const a = lab[u]; if (a < 0) continue; for (const v of e.adj[u]) { const b = lab[v]; if (b >= 0 && b !== a) { nbr[a].add(b); nbr[b].add(a); } } }
+    const col = new Array(R.length).fill(-1), order = R.map((r, i) => i).sort((a, b) => nbr[b].size - nbr[a].size || R[b].pop - R[a].pop);
+    for (const i of order) {
+      const used = new Set([...nbr[i]].map(j => col[j]).filter(c => c >= 0)), code = RX.anchors[i], prev = RX.col[code];
+      const ban = RX.par[code] != null && nbr[i].size ? RX.col[RX.par[code]] : null;
+      if (prev != null && !used.has(prev)) { col[i] = prev; continue; }
+      let best = -1, bd = -1;
+      for (let c = 0; c < 8; c++) { if (used.has(c) || c === ban) continue; let md = Infinity; R.forEach((o, j) => { if (j !== i && col[j] === c) md = Math.min(md, dist(R[i], o)); }); if (md > bd) { bd = md; best = c; } }
+      if (best < 0) for (let c = 0; c < 8; c++) if (!used.has(c)) { best = c; break; }
+      col[i] = best < 0 ? 0 : best;
+    }
+    R.forEach((r, i) => { RX.col[RX.anchors[i]] = col[i]; });
+  }
+  // centrality and integration indices: hub pull, reach (nodal hierarchy), integration within regions, self-containment
+  const RXD = { hub: 'Jobs ÷ resident workers and hospital stays treated ÷ stays by residents (geometric mean); above 1 draws people in.', reach: 'Residents of the places that look to it first: each place looks to the larger place it is most strongly linked to, and so on up.', int: 'Share of each place\u2019s flow links that stay inside its region.', self: 'Resident workers who work in the same place (LODES 2024).' };
+  const RXI = { reg: 'Regions', hub: 'Hub pull', reach: 'Reach', int: 'Integration', self: 'Self-containment' };
+  function rxIdx() {
+    const e = rxE(); if (!e) return null; const r = RX.res;
+    if (!RX.IX || RX.IX.e !== e || RX.IX.cfg !== e.cfg) { const h = e.hierarchy(); RX.IX = { e, cfg: e.cfg, pull: Array.from({ length: e.n }, (_, u) => e.pull(u)), par: h.par, reach: h.reach, us: Float64Array.from({ length: e.n }, (_, u) => e.unitSelf(u)), lab: null }; }
+    const X = RX.IX;
+    if (r && r.an.length && X.lab !== r.lab) { X.lab = r.lab; X.int = e.integration(r.lab); X.rs = e.regionStats(r.lab, r.an.length); }
+    if (!r || !r.an.length) { X.lab = null; X.int = null; X.rs = null; }
+    return X;
+  }
+  function rxVal(u) {
+    const X = rxIdx(); if (!X) return NaN;
+    return RX.color === 'hub' ? X.pull[u].hub : RX.color === 'reach' ? X.reach[u] : RX.color === 'int' ? (X.int ? X.int[u] : NaN) : RX.color === 'self' ? X.us[u] : NaN;
+  }
+  function rxScale() {
+    const dk = dark(), lo = '#d0704f', mid = dk ? '#3a3a3a' : '#f1f0ec', hi = dk ? '#5d8fd0' : '#2f64a8';
+    if (RX.color === 'hub') { const f = d3.scaleDiverging([Math.log(0.5), 0, Math.log(2)], t => t < 0.5 ? d3.interpolateRgb(lo, mid)(t * 2) : d3.interpolateRgb(mid, hi)((t - 0.5) * 2)).clamp(true); return { fn: v => f(Math.log(v)), labs: ['0.5×', '1×', '2×+'] }; }
+    if (RX.color === 'reach') { const f = d3.scaleSequentialLog([1e4, 3e7], d3.interpolateRgb(mid, hi)).clamp(true); return { fn: v => v > 0 ? f(Math.max(v, 1e4)) : mid, labs: ['none', '1 million', '30 million'] }; }
+    const dom = RX.color === 'self' ? [0.4, 1] : [0.3, 1], f = d3.scaleSequential(dom, t => t < 0.5 ? d3.interpolateRgb(lo, mid)(t * 2) : d3.interpolateRgb(mid, hi)((t - 0.5) * 2)).clamp(true);
+    return { fn: f, labs: [pc(dom[0]) + ' or less', pc((dom[0] + dom[1]) / 2), pc(dom[1])] };
+  }
+  const rxCol = i => MEGC[dark() ? 'dark' : 'light'][RX.col[RX.anchors[i]] || 0];
+  const rxRegOfF = f => { const r = RX.res; if (!r || !r.an.length) return null; const u = r.e.cu.get(f); return u == null ? null : r.lab[u] >= 0 ? r.lab[u] : null; };
+  function rxFill(f) {
+    if (RX.color !== 'reg') { const e = rxE(), u = e && e.cu.get(f); if (u == null) return css('--land'); const v = rxVal(u); if (!isFinite(v)) return css('--nodata'); const sc = RX._sc || (RX._sc = rxScale()); return sc.fn(v); }
+    if (RX.show > 0 && RX.nest[RX.show - 1]) { const e = rxE(), u = e && e.cu.get(f); if (u == null) return css('--land'); const g = rxGroupOf(u, RX.show); return g < 0 ? css('--land') : MEGC[dark() ? 'dark' : 'light'][RX.nest[RX.show - 1].col[g] || 0]; }
+    const r = rxRegOfF(f); if (r == null) return css('--land'); return RX.sel != null && r !== RX.sel ? css('--land-metro') : rxCol(r); }
+  let gLA = null;
+  function rxLA() {
+    if (!gLA) gLA = root.insert('g', () => gMesh.node());
+    const e = rxE(), on = S.pid === 'regions' && RX.LA && e && e.idx.has('LA0');
+    if (!on) { gLA.selectAll('*').remove(); return; }
+    gLA.selectAll('path.rxla').data(RX.LA.geo.features, d => d.id).join('path').attr('class', 'rxla').attr('d', path)
+      .attr('fill', d => rxFill(d.id))
+      .on('mousemove', (ev, d) => tipAt(ev, rxTip(d.id))).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (ev, d) => { ev.stopPropagation(); rxClick(d.id); });
+  }
+  function rxDraw() {
+    const r = RX.res; if (!r || !r.an.length) { if (RX.bover && RX.B && RX.B[RX.bover]) { const bc = RX.B[RX.bover].county, gid = g => String(g.id).padStart(5, '0'); gSel.append('path').attr('class', 'pv-rxbm').attr('d', path(topojson.mesh(D.ct, D.ct.objects.counties, (a, b) => a !== b && bc[gid(a)] !== bc[gid(b)]))); } return; }
+    const obj = D.ct.objects.counties, gid = g => String(g.id).padStart(5, '0');
+    if (RX.bover && RX.B && RX.B[RX.bover]) { const bc = RX.B[RX.bover].county; gSel.append('path').attr('class', 'pv-rxbm').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && bc[gid(a)] !== bc[gid(b)]))); }
+    const noLA = (a, b) => !(RX.LA && rxE().idx.has('LA0') && (gid(a) === '06037' || gid(b) === '06037'));
+    gSel.append('path').attr('class', 'pv-rxb').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && noLA(a, b) && rxRegOfF(gid(a)) !== rxRegOfF(gid(b)))));
+    if (RX.ptier >= 0) { const P = rxTierRes(RX.ptier), pof = id => { const u = r.e.cu.get(id); return u == null ? -1 : P.lab[u]; }; gSel.append('path').attr('class', 'pv-rxb2').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && noLA(a, b) && pof(gid(a)) !== pof(gid(b))))); }
+    if (RX.show > 0 && RX.nest[RX.show - 1]) { const e = r.e, gof = id => { const u = e.cu.get(id); return u == null ? -1 : rxGroupOf(u, RX.show); }; gSel.append('path').attr('class', 'pv-rxb2').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && noLA(a, b) && gof(gid(a)) !== gof(gid(b))))); return; }
+    gSel.selectAll('circle.rxa').data(r.an.map((u, i) => ({ u, i, p: proj([r.e.lon[u], r.e.lat[u]]) })).filter(d => d.p)).join('circle').attr('class', 'rxa')
+      .attr('cx', d => d.p[0]).attr('cy', d => d.p[1]).attr('r', 3.6 / K).attr('stroke-width', 1.2 / K)
+      .on('mousemove', (ev, d) => tipAt(ev, `<b>${esc(rxName(r.e, d.u))}</b><div class="m">Anchor of region ${d.i + 1}</div>`)).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (ev, d) => { ev.stopPropagation(); RX.sel = RX.sel === d.i ? null : d.i; rxRefresh(false); });
+  }
+  function rxTip(f) {
+    const r = RX.res, e = rxE(); if (!e) return '';
+    const u = e.cu.get(f), cn = f.startsWith('LA') ? (RX.LA.geo.features.find(x => x.id === f) || { properties: {} }).properties.name + ' (part of Los Angeles County)' : nameOf('county', f);
+    if (u == null) return `<b>${esc(cn)}</b><div class="m">Not in the regions network (Alaska, Hawaii and territories)</div>`;
+    let h = `<b>${esc(RX.unit === 'county' ? cn : rxName(e, u))}</b>` + (RX.unit !== 'county' && (e.cty[u].length > 1 || f.startsWith('LA')) ? `<div class="m">${esc(cn)}</div>` : '');
+    h += `<div><span class="m">Residents:</span> <span class="v">${big(e.pop[u])}</span></div>`;
+    if (r && r.an.length && r.lab[u] >= 0) { const g = r.R[r.lab[u]]; h += `<div><span class="m">${esc(RX.TN[RX.t])}:</span> <span class="v">${esc(rxName(e, g.top))}</span> <span class="m">(${big(g.pop)} residents)</span></div>`; if (r.an.includes(u)) h += '<div class="m">Anchor</div>'; RX.TN.forEach((tn, k) => { if (k === RX.t || !RX.T[k].anchors.length) return; const TR = rxTierRes(k); if (!TR || TR.lab[u] < 0) return; const g = rxTierR(TR)[TR.lab[u]]; h += `<div><span class="m">${esc(tn)}:</span> <span class="v">${esc(rxName(e, g.top))}</span></div>`; }); for (let j = 1; j <= RX.nest.length; j++) { const L = RX.nest[j - 1], g = rxGroupOf(u, j); if (g >= 0) h += `<div><span class="m">Level ${j + 1}:</span> <span class="v">${esc(L.names[g])}</span> <span class="m">(${big(L.R[g].pop)})</span></div>`; } if (RX.pins[e.units[u][0]]) h += '<div class="m">Pinned</div>'; }
+    { const X = rxIdx(); if (X) { const pl = X.pull[u]; h += `<div><span class="m">Hub pull:</span> <span class="v">${isFinite(pl.hub) ? f2(pl.hub) + '×' : '–'}</span> <span class="m">(jobs ${isFinite(pl.jobs) ? f2(pl.jobs) : '–'}, care ${isFinite(pl.care) ? f2(pl.care) : '–'})</span></div><div><span class="m">Reach:</span> <span class="v">${big(X.reach[u])}</span>${X.par[u] >= 0 ? ` <span class="m">· looks to ${esc(rxName(e, X.par[u]))}</span>` : ''}</div><div><span class="m">Self-containment:</span> <span class="v">${isFinite(X.us[u]) ? pc(X.us[u]) : '–'}</span>${X.int && isFinite(X.int[u]) ? ` <span class="m">· integration</span> <span class="v">${pc(X.int[u])}</span>` : ''}</div>`; } }
+    h += `<div class="m">${RX.click === 'add' ? 'Click to add it as an anchor' : RX.click === 'pin' ? (RX.sel != null ? 'Click to pin it to the selected region' : 'Select a region first, then click to pin') : 'Click to select its region'}</div>`;
+    return h;
+  }
+  function rxClick(f) {
+    const e = rxE(); if (!e) return; const u = e.cu.get(f); if (u == null) return;
+    const code = e.units[u][0];
+    if (RX.click === 'add') { rxAdd(code); return; }
+    if (RX.click === 'pin') { if (RX.sel == null) return; rxPush(); RX.pins[code] = RX.anchors[RX.sel]; rxRefresh(true); return; }
+    const r = RX.res; if (!r || !r.an.length) { RX.click = 'add'; rxAdd(code); return; }
+    const g = r.lab[u]; RX.sel = RX.sel === g ? null : g; rxRefresh(false);
+  }
+  const rxPush = (keep) => { RX.hist.push({ a: RX.anchors.slice(), p: { ...RX.pins }, f: RX.fixed }); if (!keep) RX.fixed = null; if (RX.hist.length > 100) RX.hist.shift(); };
+  function rxAdd(code, par) {
+    const e = rxE(); if (!e || RX.anchors.includes(code) || !e.idx.has(code)) return;
+    rxPush(); const r = RX.res, u = e.idx.get(code);
+    if (par === undefined && r && r.an.length && r.lab[u] >= 0) par = RX.anchors[r.lab[u]];
+    if (par) RX.par[code] = par;
+    RX.anchors.push(code); RX.sel = RX.anchors.length - 1; rxRefresh(true);
+  }
+  function rxRemove(i) { rxPush(); const c = RX.anchors[i]; RX.anchors.splice(i, 1); Object.keys(RX.pins).forEach(k => { if (RX.pins[k] === c) delete RX.pins[k]; }); RX.sel = null; rxRefresh(true); }
+  function rxUndo() { const h = RX.hist.pop(); if (!h) return; RX.anchors = h.a; RX.pins = h.p; RX.fixed = h.f || null; RX.sel = null; rxRefresh(true); }
+  function rxRefresh(changed) {
+    RX._sc = null;
+    if (changed && RX.nest.length) { RX.nest = []; RX.show = 0; RX.nestNote = 'Higher levels were cleared because the regions changed.'; }
+    if (changed) { rxRun(); RX.opts = null; rxOptionsSoon(); }
+    render(); drawSel(); panel();
+    const hh = hashOf(); if (location.hash.slice(1) !== hh) { try { history.replaceState(null, '', '#' + hh); } catch (er) { } }
+  }
+  const rxTick = () => new Promise(res => setTimeout(res, 0));
+  // warm the distance cache for candidates in small batches, then rank them
+  async function rxWarm(cands, gen) { const e = rxE(); for (let i = 0; i < cands.length; i++) { if (gen !== RX.optGen) return false; e.dist(cands[i]); if (i % 20 === 19) await rxTick(); } return true; }
+  function rxCands(within) { const e = rxE(), r = RX.res, as = new Set(r ? r.an : []), out = []; for (let u = 0; u < e.n; u++) if (!as.has(u) && e.pop[u] >= RX.minPop && (within == null || (r && r.lab[u] === within))) out.push(u); return out; }
+  let rxOptT = null;
+  function rxOptionsSoon() { clearTimeout(rxOptT); const gen = ++RX.optGen; rxOptT = setTimeout(() => rxOptions(gen), 60); }
+  async function rxOptions(gen) {
+    const r = RX.res, e = rxE(); if (!r || !r.an.length) return;
+    if (!await rxWarm(rxCands(), gen)) return;
+    if (gen !== RX.optGen) return;
+    RX.opts = e.options(r.an, r.lab, { minPop: RX.minPop, top: 12, grp: RX.grp });
+    if (S.pid === 'regions') panel();
+  }
+  // first anchor: the large unit that minimises residents × flow distance on its own
+  async function rxFirst() {
+    const e = rxE(), c = []; for (let u = 0; u < e.n; u++) if (e.pop[u] >= (RX.unit === 'county' ? 800000 : 1500000)) c.push(u);
+    let best = c[0], bv = Infinity;
+    for (let i = 0; i < c.length; i++) { const d = e.dist(c[i]); let s = 0; for (let u = 0; u < e.n; u++) s += e.pop[u] * d[u]; if (s < bv) { bv = s; best = c[i]; } if (i % 10 === 9) await rxTick(); }
+    return best;
+  }
+  async function rxSplit(i, method, quiet) {
+    const r = RX.res, e = rxE(); if (!r || i == null || !r.an[i] && r.an[i] !== 0) return false;
+    if (method === 'pair') {
+      const sp = e.splitPair(r.an, r.lab, i); if (!sp) return false;
+      const old = RX.anchors[i], A = e.units[sp.a][0], Bc = e.units[sp.b][0];
+      if (!quiet) rxPush();
+      const keep = A === old || Bc === old ? (A === old ? Bc : A) : null;
+      if (keep) { RX.par[keep] = old; RX.anchors.push(keep); }
+      else { RX.anchors[i] = A; RX.col[A] = RX.col[old]; RX.par[Bc] = A; RX.anchors.push(Bc); Object.keys(RX.pins).forEach(k => { if (RX.pins[k] === old) RX.pins[k] = A; }); }
+    } else if (method === 'weak') {
+      const w = e.splitWeak(r.an, r.lab, i); if (w < 0) return false;
+      if (!quiet) rxPush(); RX.par[e.units[w][0]] = RX.anchors[i]; RX.anchors.push(e.units[w][0]);
+    } else {
+      const gen = ++RX.optGen; await rxWarm(rxCands(i), gen);
+      const op = e.options(r.an, r.lab, { minPop: Math.min(RX.minPop, 10000), within: i, top: 1 })[0]; if (!op) return false;
+      if (!quiet) rxPush(); RX.par[e.units[op.unit][0]] = RX.anchors[i]; RX.anchors.push(e.units[op.unit][0]);
+    }
+    if (!quiet) { RX.sel = null; rxRefresh(true); } return true;
+  }
+  async function rxGrow(target, method) {
+    const e = rxE(); if (!e) return; target = Math.max(1, Math.min(600, target | 0));
+    rxPush(); const gen0 = ++RX.optGen;
+    if (!RX.anchors.length && RX.ptier >= 0) { RX.TC = null; const P = rxTierRes(RX.ptier); RX.anchors.push(...P.an.map(u => e.units[u][0])); rxRun(); }
+    if (!RX.anchors.length) { RX.busy = 'Finding the first anchor…'; panel(); RX.anchors.push(e.units[await rxFirst()][0]); rxRun(); }
+    while (RX.anchors.length < target) {
+      if (RX.busy === 'stop') break;
+      RX.busy = `Building: ${RX.anchors.length} of ${target} regions…`; panel(); await rxTick();
+      const r = RX.res || rxRun(); let ok = false;
+      if (method === 'best') {
+        const gen = ++RX.optGen; await rxWarm(rxCands(), gen);
+        const op = e.options(r.an, r.lab, { minPop: RX.minPop, top: 1, grp: RX.grp })[0];
+        if (op) { RX.par[e.units[op.unit][0]] = RX.anchors[r.lab[op.unit]]; RX.anchors.push(e.units[op.unit][0]); ok = true; }
+      } else {
+        // split the most populous region, or the one with the highest residents × flow distance
+        let bi = -1, bv = -1;
+        if (method === 'largest') r.R.forEach((g, i) => { if (g.n > 1 && g.pop > bv) { bv = g.pop; bi = i; } });
+        else { const c = new Float64Array(r.an.length); for (let u = 0; u < e.n; u++) if (r.lab[u] >= 0) c[r.lab[u]] += e.pop[u] * e.dist(r.an[r.lab[u]])[u]; c.forEach((v, i) => { if (r.R[i].n > 1 && v > bv) { bv = v; bi = i; } }); }
+        if (bi >= 0) ok = await rxSplit(bi, 'pair', true);
+      }
+      if (!ok) break;
+      rxRun(); render(); drawSel();
+    }
+    RX.busy = ''; RX.sel = null; rxRefresh(true);
+  }
+  function rxSetUnit(unit) {
+    if (unit === RX.unit) return;
+    // an anchor moves to the new level through its most populous county
+    const from = RX.unit, ok = RX.anchors.slice(), conv = c => {
+      let best = null, bp = -1;
+      if (from === 'cbsa' && unit === 'div' && D.nm.cbsa[c] && !(RX.split && c === '31080')) {           // a divided metro maps to its title division (Washington, not Arlington)
+        const ds = new Set(Object.values(D.xw).filter(x => x[2] === c && x[3]).map(x => x[3]));
+        if (ds.size) { const t = [...ds].find(d => D.nm.div[d] && D.nm.div[d][1] === D.nm.cbsa[c][1]); if (t) return t; }
+      }
+      if (c.startsWith('LA')) return c;
+      if (from === 'county') best = c; else Object.keys(D.xw).forEach(f => { const v = D.base.rows[f]; if (v && (f !== '06037' || !RX.split) && rxUnitOf(f, from) === c && v[2] > bp) { bp = v[2]; best = f; } });
+      const r0 = c.startsWith('LA') ? c : best ? rxUnitOf(best, unit) : null; if (!RX.split) return r0 === '06037' && unit !== 'county' ? (unit === 'div' ? '31084' : '31080') : r0; return r0 === '06037' || r0 === '31084' ? 'LA0' : r0; };
+    rxPush(); const col = {}, seen = new Set(), na = [];
+    ok.forEach(c => { const n = conv(c); if (n && !seen.has(n)) { seen.add(n); na.push(n); if (RX.col[c] != null) col[n] = RX.col[c]; } });
+    RX.T.forEach((T, k) => { if (k === RX.t) return; const s2 = new Set(); T.anchors = T.anchors.map(conv).filter(x => x && !s2.has(x) && s2.add(x)); T.pins = {}; T.col = {}; T.par = {}; T.fixed = null; });
+    RX.fixed = null; RX.res = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.unit = unit; RX.anchors = na; RX.col = col; RX.pins = {}; RX.par = {}; RX.sel = null; RX.hist = []; void from;
+    RX.busy = 'Loading the ' + (unit === 'county' ? 'county' : unit === 'div' ? 'division' : 'CBSA') + ' network…'; panel();
+    rxEnsure(unit).then(e => { e.configure(rxCfg()); RX.busy = ''; rxRefresh(true); });
+  }
+  // flow communities as regions (anchors = each community's largest unit); edits switch back to anchor assignment
+  async function rxComm(target, keepHist) {
+    const e = rxE(); if (!e) return; if (!keepHist) rxPush();
+    RX.busy = 'Finding flow communities…'; panel(); await rxTick();
+    RX.TC = null; const r0 = e.communitiesN(Math.max(1, target | 0), RX.cMin), r = rxInParent(r0.lab, RX.cMin);
+    RX.anchors = r.anchors.map(u => e.units[u][0]); RX.pins = {}; RX.par = {};
+    RX.fixed = { unit: RX.unit, kind: 'comm', lab: Array.from(r.lab), n: r.anchors.length, gamma: r0.gamma, psig: r.psig };
+    RX.busy = ''; RX.sel = null; rxRefresh(true);
+  }
+  // a benchmark set's regions on the current units (a CBSA takes the benchmark region holding most of its residents)
+  function rxBenchLab(key) {
+    const e = rxE(), B = RX.B && RX.B[key]; if (!e || !B) return null;
+    const ids = new Map(), lab = new Int32Array(e.n).fill(-1), top = [];
+    for (let u = 0; u < e.n; u++) {
+      const w = new Map(); e.cty[u].forEach(f => { const b = B.county[f], v = D.base.rows[f]; if (b != null) w.set(b, (w.get(b) || 0) + (v ? v[2] : 0) + 1e-9); });
+      let bb = null, bv = -1; w.forEach((v, b) => { if (v > bv) { bv = v; bb = b; } }); if (bb == null) continue;
+      if (!ids.has(bb)) { ids.set(bb, ids.size); top.push(u); }
+      const i = ids.get(bb); lab[u] = i; if (e.pop[u] > e.pop[top[i]]) top[i] = u;
+    }
+    if (top.length) { const D2 = top.map(a => e.dist(a)); for (let u = 0; u < e.n; u++) if (lab[u] < 0) { let bi = 0, bv = Infinity; D2.forEach((d, i) => { if (d[u] < bv) { bv = d[u]; bi = i; } }); lab[u] = bi; } }
+    return { lab, top };
+  }
+  function rxBenchStart(key) {
+    const e = rxE(), r0 = rxBenchLab(key); if (!r0) return; rxPush(); RX.TC = null; const r = rxInParent(r0.lab, 0);
+    RX.anchors = r.anchors.map(u => e.units[u][0]); RX.pins = {}; RX.par = {};
+    RX.fixed = { unit: RX.unit, kind: 'bench', key, lab: Array.from(r.lab), n: r.anchors.length, psig: r.psig }; RX.sel = null; rxRefresh(true);
+  }
+  // agreement with each benchmark, over lower-48 counties: adjusted Rand index, and the share of residents in the best-matching region both ways
+  function rxCompare() {
+    if (RX.cmp) return RX.cmp; const r = RX.res, e = rxE(); if (!r || !r.an.length || !RX.B) return null;
+    const out = {}, C2 = x => x * (x - 1) / 2;
+    for (const [key, B] of Object.entries(RX.B)) {
+      const nij = new Map(), pij = new Map(), a = new Map(), b = new Map(), pa = new Map(), pb = new Map(); let n = 0, P = 0;
+      for (const [f, bid] of Object.entries(B.county)) {
+        const u = e.cu.get(f); if (u == null || r.lab[u] < 0) continue; const g = r.lab[u], v = D.base.rows[f], pp = v ? v[2] : 0, k = g + '|' + bid;
+        nij.set(k, (nij.get(k) || 0) + 1); a.set(g, (a.get(g) || 0) + 1); b.set(bid, (b.get(bid) || 0) + 1); n++;
+        pij.set(k, (pij.get(k) || 0) + pp); pa.set(g, (pa.get(g) || 0) + pp); pb.set(bid, (pb.get(bid) || 0) + pp); P += pp;
+      }
+      let idx = 0, sa = 0, sb = 0; nij.forEach(v => { idx += C2(v); }); a.forEach(v => { sa += C2(v); }); b.forEach(v => { sb += C2(v); });
+      const ex = sa * sb / C2(n), mx = (sa + sb) / 2, ari = mx > ex ? (idx - ex) / (mx - ex) : null;
+      const bestA = new Map(), bestB = new Map();
+      pij.forEach((v, k) => { const [g, bid] = k.split('|'); if (v > (bestA.get(g) || 0)) bestA.set(g, v); if (v > (bestB.get(bid) || 0)) bestB.set(bid, v); });
+      let mA = 0, mB = 0; bestA.forEach(v => { mA += v; }); bestB.forEach(v => { mB += v; });
+      out[key] = { ari, mA: P ? mA / P : null, mB: P ? mB / P : null, k: b.size, cov: n };
+    }
+    return (RX.cmp = out);
+  }
+  // nesting: group the regions of the top level into larger regions on a network of the regions themselves
+  function rxNestBase() { const n = RX.nest.length; if (!n) { const r = RX.res, e = rxE(); return r && r.an.length ? { eng: e, lab: r.lab, k: r.an.length, adj: e.adj } : null; } const L = RX.nest[n - 1]; return { eng: L.eng, lab: L.lab, k: L.k, adj: L.adj }; }
+  function rxGroupCols(adj, R) {
+    const nbr = R.map(() => new Set()); adj.forEach((l, a) => l.forEach(b => { if (a !== b) { nbr[a].add(b); nbr[b].add(a); } }));
+    const col = new Array(R.length).fill(-1), order = R.map((r, i) => i).sort((a, b) => nbr[b].size - nbr[a].size || R[b].pop - R[a].pop);
+    for (const i of order) { const used = new Set([...nbr[i]].map(j => col[j])); let c = 0; while (used.has(c) && c < 7) c++; col[i] = c; }
+    return col;
+  }
+  async function rxNestAdd(M, method) {
+    const B = rxNestBase(); if (!B) return;
+    RX.busy = 'Grouping regions…'; panel(); await rxTick();
+    const ag = B.eng.aggregate(B.lab, B.k), eng = window.RegionEngine.Engine(ag).configure({ w: RX.w, lambda: RX.lambda * 3, maxd: 3000 });
+    const adjS = Array.from({ length: B.k }, () => new Set());
+    for (let u = 0; u < B.lab.length; u++) { const a = B.lab[u]; if (a < 0) continue; for (const v of B.adj[u]) { const b = B.lab[v]; if (b >= 0 && b !== a) adjS[a].add(b); } }
+    const adj = adjS.map(x => [...x]); M = Math.max(1, Math.min(B.k, M | 0));
+    let anchors, lab;
+    if (method === 'comm') { const r = eng.communitiesN(M, 0); anchors = r.anchors; lab = Int32Array.from(r.lab); eng.strand(lab, anchors, adj); }
+    else {
+      anchors = [Array.from({ length: B.k }, (_, i) => i).sort((a, b) => eng.pop[b] - eng.pop[a])[0]]; lab = eng.assign(anchors, { adj });
+      while (anchors.length < M) { const op = eng.options(anchors, lab, { minPop: 0, top: 1 })[0]; if (!op) break; anchors.push(op.unit); lab = eng.assign(anchors, { adj }); if (anchors.length % 5 === 0) await rxTick(); }
+    }
+    const R = eng.regions(lab, anchors), st = eng.regionStats(lab, anchors.length);
+    RX.nest.push({ k: anchors.length, lab, eng, adj, anchors, method, R, self: st.self, col: rxGroupCols((() => { const g = anchors.map(() => new Set()); adj.forEach((l, a) => l.forEach(b => { if (lab[a] !== lab[b]) g[lab[a]].add(lab[b]); })); return g.map(x => [...x]); })(), R), names: R.map(r => ag.units[r.top][1]) });
+    RX.show = RX.nest.length; RX.busy = ''; RX.nestNote = ''; rxRefresh(false);
+  }
+  // group of a base unit at nesting level j (0 = the regions themselves)
+  function rxGroupOf(u, j) { const r = RX.res; if (!r || !r.an.length) return -1; let g = r.lab[u]; for (let i = 0; i < j && g >= 0; i++) g = RX.nest[i].lab[g]; return g; }
+  function rxCSV() {
+    const r = RX.res, e = rxE(); if (!r || !r.an.length) return;
+    rxSave(); RX.TC = null; const TRS = RX.TN.map((tn, k) => RX.T[k].anchors.length ? rxTierRes(k) : null), tcols = RX.TN.flatMap((tn, k) => TRS[k] ? [tn.toLowerCase().replace(/[^a-z]+/g, '_') + '_region'] : []);
+    const tv = u => TRS.flatMap(TR => TR ? [TR.lab[u] >= 0 ? rxName(e, rxTierR(TR)[TR.lab[u]].top) : ''] : []);
+    const rows = [['county_fips', 'county', 'unit', 'unit_name', 'region', 'region_name', 'anchor'].concat(tcols)];
+    Object.keys(D.xw).sort().forEach(f => { const u = e.cu.get(f); if (u == null) return; const g = r.lab[u]; rows.push([f, nameOf('county', f), e.units[u][0], e.units[u][1], g + 1, rxName(e, r.R[g].top), rxName(e, r.an[g])].concat(tv(u))); });
+    if (RX.LA) RX.LA.geo.features.forEach(ft => { const u = e.cu.get(ft.id); if (u == null) return; const g = r.lab[u]; rows.push(['06037', ft.properties.name + ' (part of Los Angeles County)', e.units[u][0], e.units[u][1], g + 1, rxName(e, r.R[g].top), rxName(e, r.an[g])].concat(tv(u))); });
+    const csv = rows.map(x => x.map(v => /[",]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `regions-${RX.unit}-${RX.TN[RX.t].toLowerCase().replace(/[^a-z]+/g, '-')}-${r.an.length}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  const rxHash = () => { rxSave(); const any = RX.T.some(T => T.anchors.length); return 'regions' + (any || RX.unit !== 'cbsa' || !RX.split || RX.t !== 2 ? `-a-${RX.unit}-${RX.T.map(T => T.anchors.join('.')).join('_')}-t${RX.t}${RX.split ? '' : '-w'}-r${RX.rel.map(x => x === 'up' ? 'u' : 'd').join('')}-n${RX.TN.map(x => encodeURIComponent(x).replace(/-/g, '%2D').replace(/~/g, '%7E')).join('~')}` : ''); };
+  function rxFromHash(h) { const p = (h || '').split('-'); if (p[1] === 'a' && RXU[p[2]]) { RX.unit = p[2]; const ts = (p[3] || '').split('_'), nmP = p.slice(4).find(x => /^n./.test(x)), names = nmP ? nmP.slice(1).split('~').map(x => { try { return decodeURIComponent(x); } catch (er) { return x; } }) : null, nt = Math.max(ts.length > 1 ? ts.length : 4, names ? names.length : 0);
+      RX.T = Array.from({ length: nt }, (_, k) => ({ anchors: ts.length > 1 ? (ts[k] || '').split('.').filter(Boolean) : k === 2 ? ts[0].split('.').filter(Boolean) : [], pins: {}, col: {}, par: {}, fixed: null }));
+      RX.TN = Array.from({ length: nt }, (_, k) => (names && names[k]) || ['Sub-national', 'State', 'Metropolitan', 'District'][k] || 'Tier ' + (k + 1)); const rlP = p.slice(4).find(x => /^r[du]+$/.test(x)), allUp = p.slice(4).includes('u'); RX.rel = Array.from({ length: nt }, (_, k) => rlP ? (rlP[k + 1] === 'u' ? 'up' : 'down') : allUp ? 'up' : 'down'); const tt = p.slice(4).find(x => /^t\d+$/.test(x)); RX.split = !p.slice(4).includes('w'); rxLoad(Math.min(nt - 1, tt ? +tt.slice(1) : 2)); RX.col = {}; RX.par = {}; RX.pins = {}; } }
+  function rxLegend() {
+    const r = RX.res, n = r ? r.an.length : 0;
+    if (RX.color !== 'reg') { const sc = rxScale(), st = d3.range(0, 1.0001, 0.1); const g = RX.color === 'reach' ? st.map(t => sc.fn(1e4 * Math.pow(3000, t))) : RX.color === 'hub' ? st.map(t => sc.fn(Math.exp(Math.log(0.5) + t * Math.log(4)))) : st.map(t => sc.fn((RX.color === 'self' ? 0.4 : 0.3) + t * (RX.color === 'self' ? 0.6 : 0.7)));
+      return `<div class="lt">${RXI[RX.color]} <span class="small">(${RXU[RX.unit]})</span></div><div style="height:10px;border-radius:2px;background:linear-gradient(90deg,${g.join(',')})"></div><div class="small" style="display:flex;justify-content:space-between">${sc.labs.map(l => `<span>${esc(l)}</span>`).join('')}</div><div class="small">${esc(RXD[RX.color])}</div>`; }
+    if (RX.show > 0 && RX.nest[RX.show - 1]) return `<div class="lt">Level ${RX.show + 1} <span class="small">(${RX.nest[RX.show - 1].k} groups of ${n} regions)</span></div><div class="small">Thick lines: groups; thin lines: the regions inside them.</div>`;
+    return `<div class="lt">${esc(RX.TN[RX.t])} regions <span class="small">(${n} · ${RXU[RX.unit]})</span></div>${RX.ptier >= 0 ? `<div class="small">Thick lines: ${esc(RX.TN[RX.ptier])} regions.</div>` : ''}<div class="small">${n ? 'Colours only separate neighbouring regions; dots mark anchors.' : 'Add anchors in the panel, or click the map, to start.'}</div>`;
+  }
+  function rxPanel() {
+    const e = rxE(), r = RX.res, n = r ? r.an.length : 0;
+    if (!e) return `<p class="note">${esc(RX.busy || 'Loading the regions network…')}</p>`;
+    const opt = (v, cur, t) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+    const seg = (k, items, cur) => `<div class="seg" role="group">${items.map(([v, t]) => `<button type="button" data-rx${k}="${v}" aria-pressed="${v === cur}">${esc(t)}</button>`).join('')}</div>`;
+    const busy = RX.busy ? `<p class="note"><b>${esc(RX.busy)}</b>${RX.busy.startsWith('Building') ? ' <button type="button" class="lnk" data-rxact="stop">Stop</button>' : ''}</p>` : '';
+    const units = `<h3>Units</h3>${seg('unit', [['cbsa', 'CBSAs'], ['div', 'Divisions'], ['county', 'Counties']], RX.unit)}<p class="small">${RX.unit === 'cbsa' ? 'Metro and micro areas, plus each county outside them.' : RX.unit === 'div' ? 'As CBSAs, but the 13 metros the Census divides count as their 37 metropolitan divisions.' : 'Every county in the lower 48 states.'} ${f0(e.n)} units.</p><label class="tog"><input type="checkbox" id="rxsplit"${RX.split ? ' checked' : ''}> Split Los Angeles County into four pieces</label>`;
+    const colm = `<h3>Colour the map by</h3><div class="lchips" role="group" aria-label="Colour the map by">${Object.entries(RXI).map(([k, t]) => `<button type="button" data-rxcol="${k}" aria-pressed="${RX.color === k}"${k === 'int' && !n ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+    const clickm = `<h3>Clicking the map</h3>${seg('click', [['select', 'Selects a region'], ['add', 'Adds an anchor'], ['pin', 'Pins to selected']], RX.click)}`;
+    const addBox = `<div class="cmpbar"><input id="rxq" list="rxqlist" placeholder="Add an anchor by name" autocomplete="off" aria-label="Add an anchor by name" style="flex:1"><datalist id="rxqlist">${e.units.filter(u => u[2] >= (RX.unit === 'county' ? 20000 : 0)).map(u => `<option value="${esc(u[1])}">`).join('')}</datalist></div>`;
+    const grow = `<h3>Build automatically</h3><div class="cmpbar">Grow to <input type="number" id="rxgrow" min="1" max="600" value="${RX.grow}" style="width:4.5em" aria-label="Number of regions"> regions by <select id="rxgm" aria-label="Method">${opt('best', RX.gm, 'adding the best next anchor')}${opt('largest', RX.gm, 'splitting the largest region')}${opt('weak', RX.gm, 'splitting the loosest region')}</select> <button type="button" class="pvbtn" data-rxact="grow">Go</button></div>
+      <div class="cmpbar">Flow communities: about <input type="number" id="rxcn" min="1" max="600" value="${RX.cN}" style="width:4.5em" aria-label="Number of communities"> regions of <select id="rxcmin" aria-label="Smallest community">${[25000, 50000, 100000, 250000, 500000].map(v => opt(String(v), String(RX.cMin), f0(v) + '+')).join('')}</select> <button type="button" class="pvbtn" data-rxact="comm">Go</button></div>
+      <p class="small">Best next anchor: the unit that most cuts residents × flow distance. Splits divide one region into the best pair of anchors inside it (the old anchor may move). Loosest = highest residents × flow distance to its anchor. Flow communities: Louvain modularity on the same weighted network, the resolution found for the number asked; smaller communities join the nearest region by flow distance; regions can be split in pieces.</p>`;
+    const fxn = RX.fixed && r && r.an.length ? `<p class="note">${RX.fixed.kind === 'group' ? `Showing the ${esc(RX.fixed.from)} regions grouped.` : RX.fixed.kind === 'comm' ? `Showing flow communities (Louvain, resolution ${f2(RX.fixed.gamma)}).` : `Showing a benchmark: ${esc(RX.B[RX.fixed.key].label)}.`} Any edit switches to anchors, with each region's largest place as its anchor.</p>` : '';
+    const kp = r && r.kept ? `<p class="note">${n} regions. Inside regions stays ${Object.entries(r.kept).filter(([k, v]) => v != null && (RX.w[k] > 0 || ['comm', 'mig', 'pat'].includes(k))).map(([k, v]) => `${pc(v)} of ${RXF[k].toLowerCase()}`).join(', ')} between units.</p>` : '';
+    const sel = RX.sel != null && r && r.R[RX.sel] ? (() => {
+      const g = r.R[RX.sel], mem = []; for (let u = 0; u < e.n; u++) if (r.lab[u] === RX.sel) mem.push(u); mem.sort((a, b) => e.pop[b] - e.pop[a]);
+      const X = rxIdx(), ins = X && X.rs ? X.rs.self[RX.sel] : null, prt = X && X.rs ? X.rs.partners[RX.sel].slice(0, 3) : [];
+      let hubU = g.top; for (const u of mem) if (X && X.reach[u] > X.reach[hubU]) hubU = u;
+      return `<div class="card"><h3><i class="dot" style="background:${rxCol(RX.sel)}"></i>${esc(rxName(e, g.top))} <button type="button" class="lnk" data-rxact="unsel">Show all</button></h3>
+        <p class="small">Anchor ${esc(rxName(e, g.anchor))} · ${big(g.pop)} residents · ${f0(g.n)} units${ins != null ? ` · ${pc(ins)} of resident workers work inside it` : ''}</p>${prt.length ? `<p class="small">Most tied to: ${prt.map(([b]) => `<button type="button" class="lnk" data-rxsel="${b}">${esc(rxName(e, r.R[b].top))}</button>`).join(', ')}. Widest reach inside: ${esc(rxName(e, hubU))}.</p>` : ''}
+        <div class="cmpbar">Split it by <select id="rxsm" aria-label="Split method">${opt('pair', RX.sm, 'best pair of anchors')}${opt('best', RX.sm, 'best new anchor inside')}${opt('weak', RX.sm, 'weakest link')}</select> <button type="button" class="pvbtn" data-rxact="split">Split</button></div>
+        <div class="cmpbar"><button type="button" class="lnk" data-rxact="merge">Merge it into its neighbours</button> · <button type="button" class="lnk" data-rxact="recentre">Make ${esc(rxName(e, g.top))} its anchor</button></div>
+        <table class="l"><tbody>${mem.slice(0, 12).map(u => `<tr><td>${esc(rxName(e, u))}${RX.pins[e.units[u][0]] ? ' <span class="small">(pinned <button type="button" class="lnk" data-rxunpin="${esc(e.units[u][0])}">unpin</button>)</span>' : ''}</td><td class="n">${big(e.pop[u])}</td></tr>`).join('')}</tbody></table>${mem.length > 12 ? `<p class="small">Largest 12 of ${f0(mem.length)} units.</p>` : ''}</div>`;
+    })() : '';
+    const IX = n ? rxIdx() : null;
+    const list = n ? `<h3>Regions by population</h3><table class="l"><thead><tr><td class="s">Region</td><td class="n s">Residents</td><td class="n s">Units</td><td class="n s" title="Resident workers who work inside the region">Self-contained</td><td></td></tr></thead><tbody>${r.R.map((g, i) => [g, i]).sort((a, b) => b[0].pop - a[0].pop).map(([g, i]) => {
+      const ins = IX && IX.rs ? IX.rs.self[i] : null;
+      return `<tr${RX.sel === i ? ' class="on"' : ''}><td><button type="button" class="lnk" data-rxsel="${i}"><i class="dot" style="background:${rxCol(i)}"></i>${esc(rxName(e, g.top))}</button>${g.anchor !== g.top ? `<div class="small">anchor ${esc(rxName(e, g.anchor))}</div>` : ''}</td><td class="n">${big(g.pop)}</td><td class="n">${f0(g.n)}</td><td class="n">${ins != null ? pc(ins) : ''}</td><td><button type="button" class="lnk" data-rxrm="${i}" aria-label="Remove this anchor" title="Remove this anchor">✕</button></td></tr>`; }).join('')}</tbody></table>` : '';
+    const opts = n ? `<h3>Next anchors</h3>${RX.opts ? `<table class="l"><thead><tr><td class="s">Unit</td><td class="n s">Cost cut</td><td class="s">Takes from</td><td></td></tr></thead><tbody>${RX.opts.slice(0, 10).map(o => `<tr><td>${esc(rxName(e, o.unit))}</td><td class="n">${pc1(o.cut)}</td><td class="small">${esc(rxName(e, r.R[o.from] ? r.R[o.from].top : o.unit))} · ${big(o.gain)}</td><td><button type="button" class="pvbtn" data-rxadd="${esc(e.units[o.unit][0])}">Add</button></td></tr>`).join('')}</tbody></table>
+      <p class="small">Units of ${f0(RX.minPop)}+ residents ranked by how much they would cut residents × flow distance to their anchor. <select id="rxmin" aria-label="Smallest unit">${[10000, 25000, 50000, 100000, 250000].map(v => opt(String(v), String(RX.minPop), f0(v) + '+')).join('')}</select></p>` : '<p class="note">Ranking the next anchors…</p>'}` : '';
+    const sl = (id, lab, v, mn, mx, st, fmt) => `<label class="rxsl"><span>${esc(lab)}</span><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}" aria-label="${esc(lab)}"><b>${fmt(v)}</b></label>`;
+    const flows = `<details${RX.open ? ' open' : ''} id="rxflows"><summary><b>Flows and distance</b></summary>
+      <p class="small">Each flow is scored as flows in both directions ÷ √(the two units' totals), scaled to sum to 1, then weighted and damped by distance: × e<sup>−km/λ</sup>; links beyond the cut-off are dropped.</p>
+      ${e.flows.map(k => sl('rxw-' + k, RXF[k], RX.w[k] || 0, 0, 3, 0.25, v => (+v).toFixed(2))).join('')}
+      ${sl('rxlam', 'Distance damping λ (km)', RX.lambda, 50, 600, 25, v => f0(v))}${sl('rxmaxd', 'Cut-off (km)', RX.maxd, 150, 600, 50, v => f0(v))}
+      <label class="tog"><input type="checkbox" id="rxstrand"${RX.strand ? ' checked' : ''}> Move stranded pieces to the region they border</label></details>`;
+    const tiers = (() => { const p = rxParentOf(RX.t), c = rxChildOf(RX.t);
+      return `<h3>Tiers</h3><div class="lchips" role="group" aria-label="Tier">${RX.TN.map((tn, k) => `<button type="button" data-rxtier="${k}" aria-pressed="${k === RX.t}">${esc(tn)} <span class="small">${(k === RX.t ? RX.anchors : RX.T[k].anchors).length || '–'}</span></button>`).join('')}</div>
+        <div class="cmpbar"><label class="small">Name <input id="rxtname" value="${esc(RX.TN[RX.t])}" maxlength="40" style="width:12em" aria-label="Tier name"></label> <button type="button" class="lnk" data-rxtadd="above">Add tier above</button> · <button type="button" class="lnk" data-rxtadd="below">Add tier below</button>${RX.T.length > 1 ? ' · <button type="button" class="lnk" data-rxact="trm">Remove this tier</button>' : ''}</div>
+        ${RX.t < RX.T.length - 1 ? `<div class="cmpbar small">With the ${esc(RX.TN[c >= 0 ? c : RX.t + 1])} tier below: <div class="seg" role="group" aria-label="Nesting with the tier below">${[['down', 'Top-down'], ['up', 'Bottom-up']].map(([v, t]) => `<button type="button" data-rxdir="${v}" aria-pressed="${RX.rel[RX.t] === v}">${t}</button>`).join('')}</div></div>` : ''}
+        <p class="small">Editing the <b>${esc(RX.TN[RX.t])}</b> tier.${p >= 0 ? (RX.rel[p] === 'up' ? ` The ${esc(RX.TN[p])} tier above is built from whole regions of this one (thick lines).` : ` Its regions fit inside the ${esc(RX.TN[p])} regions above (thick lines).`) : ''}${c >= 0 ? (RX.rel[RX.t] === 'up' ? ` Its regions are built from whole ${esc(RX.TN[c])} regions, so none is split.` : ` The ${esc(RX.TN[c])} regions below fit inside it, which can split them.`) : ''}</p>
+        ${rxStatsTable()}
+        ${p >= 0 ? `<div class="cmpbar"><button type="button" class="lnk" data-rxact="fillup">One region per ${esc(RX.TN[p])} region</button></div>` : ''}
+        ${c >= 0 ? `<div class="cmpbar">Group the ${esc(RX.TN[c])} regions into about <input type="number" id="rxnm" min="1" value="${RX.nM}" style="width:4em" aria-label="Number of regions"> by <select id="rxnmeth" aria-label="Grouping method">${opt('comm', RX.nm, 'flow communities')}${opt('best', RX.nm, 'best next anchor')}</select> <button type="button" class="pvbtn" data-rxact="fillgroup">Go</button></div>` : ''}`; })();
+    const nestH = n > 1 ? (() => {
+      const B = rxNestBase(), lv = RX.nest.length, segs = [['0', 'Regions']].concat(RX.nest.map((L, i) => [String(i + 1), `Level ${i + 2} (${L.k})`]));
+      const L = RX.show > 0 ? RX.nest[RX.show - 1] : null;
+      const tab = L ? `<table class="l"><thead><tr><td class="s">Group</td><td class="n s">Residents</td><td class="n s">${RX.show === 1 ? 'Regions' : 'Groups'}</td><td class="n s">Self-contained</td></tr></thead><tbody>${L.R.map((g, i) => [g, i]).sort((a, b) => b[0].pop - a[0].pop).map(([g, i]) => { const prevNames = RX.show === 1 ? r.R.map(x => rxName(e, x.top)) : RX.nest[RX.show - 2].names, mem = []; L.lab.forEach((x, j) => { if (x === i) mem.push(j); }); const prevPop = RX.show === 1 ? r.R.map(x => x.pop) : RX.nest[RX.show - 2].R.map(x => x.pop); mem.sort((a, b) => prevPop[b] - prevPop[a]);
+        return `<tr><td><i class="dot" style="background:${MEGC[dark() ? 'dark' : 'light'][L.col[i] || 0]}"></i>${esc(L.names[i])}<div class="small">${mem.slice(0, 5).map(j => esc(prevNames[j])).join(' · ')}${mem.length > 5 ? ` +${mem.length - 5}` : ''}</div></td><td class="n">${big(g.pop)}</td><td class="n">${mem.length}</td><td class="n">${L.self[i] != null ? pc(L.self[i]) : ''}</td></tr>`; }).join('')}</tbody></table>` : '';
+      return `<h3>Higher levels</h3>${RX.nestNote ? `<p class="note">${esc(RX.nestNote)}</p>` : ''}${lv ? `<div class="lchips" role="group" aria-label="Level shown">${segs.map(([v, t]) => `<button type="button" data-rxshow="${v}" aria-pressed="${String(RX.show) === v}">${esc(t)}</button>`).join('')}</div>` : ''}
+        ${B && B.k > 1 ? `<div class="cmpbar">Group the ${f0(B.k)} ${lv ? `level-${lv + 1} groups` : 'regions'} into about <input type="number" id="rxnm" min="1" max="${B.k}" value="${Math.min(RX.nM, B.k - 1)}" style="width:4em" aria-label="Number of groups"> by <select id="rxnmeth" aria-label="Grouping method">${opt('comm', RX.nm, 'flow communities')}${opt('best', RX.nm, 'best next anchor')}</select> <button type="button" class="pvbtn" data-rxact="nest">Go</button>${lv ? ` <button type="button" class="lnk" data-rxact="unnest">Remove level ${lv + 1}</button>` : ''}</div>` : ''}
+        ${tab}<p class="small">Each level groups whole regions of the level below, on a network of those regions: flows between them summed, totals rolled up, distance damping 3× wider (λ = ${f0(RX.lambda * 3)} km). Regions sharing a border can be grouped across water only through flows. Editing the regions clears the higher levels.</p>`; })() : '';
+    const cent = (() => { const X = rxIdx(); if (!X) return '';
+      const big2 = [...Array(e.n).keys()].sort((a, b) => X.reach[b] - X.reach[a]).slice(0, 10);
+      return `<h3>Centrality</h3><table class="l"><thead><tr><td class="s">Place</td><td class="n s">Reach</td><td class="n s">Hub pull</td><td class="s">Looks to</td></tr></thead><tbody>${big2.map(u => `<tr><td>${esc(rxName(e, u))}</td><td class="n">${big(X.reach[u])}</td><td class="n">${isFinite(X.pull[u].hub) ? f2(X.pull[u].hub) + '×' : ''}</td><td class="small">${X.par[u] >= 0 ? esc(rxName(e, X.par[u])) : '–'}</td></tr>`).join('')}</tbody></table>
+      <p class="small">Reach: residents of places that look to it first, directly or through others (each place looks to the larger place it is most strongly linked to on the weighted network). Hub pull: jobs ÷ resident workers and Medicare inpatient stays treated ÷ stays by residents, geometric mean. Integration (map): share of each place’s link weight inside its region. Self-containment: resident workers working in the same place or region (commuting links within 600 km, about 96% of commuting between units).</p>`; })();
+    const bench = RX.B ? (() => { const C = n ? rxCompare() : null;
+      return `<h3>Benchmarks</h3><table class="l"><thead><tr><td class="s">Set</td><td class="n s">Regions</td>${C ? '<td class="n s">ARI</td><td class="n s">Fit</td>' : ''}<td></td></tr></thead><tbody>${Object.entries(RX.B).map(([k, B]) => { const c = C && C[k];
+        return `<tr><td>${esc(B.label)}</td><td class="n">${f0(new Set(Object.values(B.county)).size)}</td>${C ? `<td class="n">${c && c.ari != null ? f2(c.ari) : ''}</td><td class="n" title="Residents in the best-matching region: your regions → benchmark, benchmark → your regions">${c ? pc(c.mA) + ' · ' + pc(c.mB) : ''}</td>` : ''}<td class="small"><button type="button" class="lnk" data-rxbo="${k}">${RX.bover === k ? 'Hide outline' : 'Outline'}</button> · <button type="button" class="lnk" data-rxbs="${k}">Start from it</button></td></tr>`; }).join('')}</tbody></table>
+      <p class="small">${C ? 'ARI: adjusted Rand index over counties (1 = same grouping, 0 = no better than chance). Fit: share of residents in the best-matching region, your regions → benchmark · benchmark → your regions. ' : ''}Commuting zones: USDA ERS 2020. Combined areas: OMB 2023 CSAs, and CBSAs in no CSA (counties outside any CBSA not compared). Start from it loads the set as regions on the current units; a CBSA takes the region holding most of its residents.</p>`; })() : '';
+    const anchorsTxt = n ? `<p class="small">Anchors in the order added: ${RX.anchors.map(c => esc(rxName(e, e.idx.get(c)))).join(', ')}.</p>` : '';
+    return `<h2>Regions</h2><p class="full">Build regions from how places are tied together: where people commute, move house and go to hospital, and optionally where banks, contractors, inventors and air travellers link them. Set anchors and every unit joins the anchor it is most strongly linked to on the flow network.</p>
+      ${busy}${units}${tiers}${colm}<h3>Anchors</h3>${addBox}<div class="cmpbar"><button type="button" class="lnk" data-rxact="undo"${RX.hist.length ? '' : ' disabled'}>Undo</button> · <button type="button" class="lnk" data-rxact="clear"${n ? '' : ' disabled'}>Clear this tier</button>${n ? ` · <button type="button" class="lnk" data-rxact="csv">Download CSV</button> · <button type="button" class="lnk" data-rxact="link">Copy link</button>` : ''}</div>
+      ${clickm}${fxn}${kp}${sel}${grow}${list}${opts}${cent}${bench}${flows}${anchorsTxt}
+      <h3>Method</h3><p class="note">Flow distance = −ln of the strongest chain of step shares from the anchor (each step: the share of a unit's links that go to the next unit). Units with no flow path join the nearest anchor on the map. Commuting: LODES8 2024, every county pair; migration: IRS 2022–23; patient travel: Medicare fee-for-service inpatient stays 2025; deposits: FDIC 2025; contracts: USAspending FY2025; patents: PatentsView 2021–25; air trips: DB1B 2024–25. Each unit keeps its 12 strongest links per flow (20 for counties) within 600 km. Lower 48 states and DC.</p>`;
+  }
+  function rxWire(host) {
+    const on = (sel, ev, fn) => host.querySelectorAll(sel).forEach(b => b.addEventListener(ev, fn));
+    on('[data-rxunit]', 'click', ev => rxSetUnit(ev.currentTarget.dataset.rxunit));
+    on('[data-rxtadd]', 'click', ev => rxTierAdd(ev.currentTarget.dataset.rxtadd));
+    on('[data-rxdir]', 'click', ev => { const d = ev.currentTarget.dataset.rxdir; if (d === RX.rel[RX.t]) return; rxSave(); RX.rel[RX.t] = d; rxRefresh(true); });
+    { const tn = host.querySelector('#rxtname'); if (tn) tn.onchange = () => { RX.TN[RX.t] = tn.value.trim() || RX.TN[RX.t]; render(); panel(); const hh = hashOf(); try { history.replaceState(null, '', '#' + hh); } catch (er) { } }; }
+    on('[data-rxtier]', 'click', ev => { const t = +ev.currentTarget.dataset.rxtier; if (t === RX.t) return; rxSave(); rxLoad(t); RX.color = 'reg'; rxRefresh(true); });
+    on('[data-rxshow]', 'click', ev => { RX.show = +ev.currentTarget.dataset.rxshow; RX.color = 'reg'; rxRefresh(false); });
+    on('[data-rxcol]', 'click', ev => { RX.color = ev.currentTarget.dataset.rxcol; RX._sc = null; render(); panel(); });
+    on('[data-rxclick]', 'click', ev => { RX.click = ev.currentTarget.dataset.rxclick; panel(); });
+    on('[data-rxsel]', 'click', ev => { const i = +ev.currentTarget.dataset.rxsel; RX.sel = RX.sel === i ? null : i; rxRefresh(false); if (RX.sel != null) rxZoom(RX.sel); });
+    on('[data-rxrm]', 'click', ev => rxRemove(+ev.currentTarget.dataset.rxrm));
+    on('[data-rxadd]', 'click', ev => rxAdd(ev.currentTarget.dataset.rxadd));
+    on('[data-rxbo]', 'click', ev => { const k = ev.currentTarget.dataset.rxbo; RX.bover = RX.bover === k ? null : k; drawSel(); panel(); });
+    on('[data-rxbs]', 'click', ev => rxBenchStart(ev.currentTarget.dataset.rxbs));
+    on('[data-rxunpin]', 'click', ev => { rxPush(); delete RX.pins[ev.currentTarget.dataset.rxunpin]; rxRefresh(true); });
+    on('[data-rxact]', 'click', async ev => {
+      const a = ev.currentTarget.dataset.rxact;
+      if (a === 'undo') rxUndo();
+      else if (a === 'clear') { rxPush(); RX.fixed = null; RX.anchors = []; RX.pins = {}; RX.col = {}; RX.par = {}; RX.sel = null; RX.opts = null; rxRefresh(true); }
+      else if (a === 'stop') RX.busy = 'stop';
+      else if (a === 'grow') { RX.grow = +$('#rxgrow').value || RX.grow; RX.gm = $('#rxgm').value; await rxGrow(RX.grow, RX.gm); }
+      else if (a === 'split') { RX.sm = $('#rxsm').value; await rxSplit(RX.sel, RX.sm); }
+      else if (a === 'merge') rxRemove(RX.sel);
+      else if (a === 'unsel') { RX.sel = null; rxRefresh(false); }
+      else if (a === 'recentre') { const g = RX.res.R[RX.sel], e = rxE(), old = RX.anchors[RX.sel], nw = e.units[g.top][0]; if (nw !== old && !RX.anchors.includes(nw)) { rxPush(); RX.anchors[RX.sel] = nw; RX.col[nw] = RX.col[old]; rxRefresh(true); } }
+      else if (a === 'fillgroup') { RX.nM = +$('#rxnm').value || RX.nM; RX.nm = $('#rxnmeth').value; await rxFillFromBelow(RX.nM, RX.nm); }
+      else if (a === 'fillup') rxFillFromAbove();
+      else if (a === 'trm') rxTierRemove();
+      else if (a === 'nest') { RX.nM = +$('#rxnm').value || RX.nM; RX.nm = $('#rxnmeth').value; await rxNestAdd(RX.nM, RX.nm); }
+      else if (a === 'unnest') { RX.nest.pop(); RX.show = Math.min(RX.show, RX.nest.length); rxRefresh(false); }
+      else if (a === 'comm') { RX.cN = +$('#rxcn').value || RX.cN; RX.cMin = +$('#rxcmin').value; await rxComm(RX.cN); }
+      else if (a === 'csv') rxCSV();
+      else if (a === 'link') { try { await navigator.clipboard.writeText(location.href); ev.currentTarget.textContent = 'Link copied'; } catch (er) { ev.currentTarget.textContent = 'Copy the address bar'; } }
+    });
+    const q = host.querySelector('#rxq');
+    if (q) q.onchange = () => { const e = rxE(), v = q.value.trim().toLowerCase(), i = e.units.findIndex(u => u[1].toLowerCase() === v); if (i >= 0) rxAdd(e.units[i][0]); else q.value = ''; };
+    const mn = host.querySelector('#rxmin'); if (mn) mn.onchange = () => { RX.minPop = +mn.value; RX.opts = null; panel(); rxOptionsSoon(); };
+    const sp = host.querySelector('#rxsplit'); if (sp) sp.onchange = () => rxSetSplit(sp.checked);
+    const det = host.querySelector('#rxflows'); if (det) det.ontoggle = () => { RX.open = det.open; };
+    let rt = null;
+    const recfg = () => { clearTimeout(rt); rt = setTimeout(() => { Object.values(RX.eng).forEach(e => e.configure(rxCfg())); if (RX.fixed && RX.fixed.kind === 'comm') { RX.fixed = null; rxComm(RX.cN, true); return; } rxRefresh(true); }, 250); };
+    host.querySelectorAll('input[type=range][id^=rxw-]').forEach(inp => inp.oninput = () => { RX.w[inp.id.slice(4)] = +inp.value; inp.nextElementSibling.textContent = (+inp.value).toFixed(2); if (Object.values(RX.w).some(v => v > 0)) recfg(); });
+    const lam = host.querySelector('#rxlam'); if (lam) lam.oninput = () => { RX.lambda = +lam.value; lam.nextElementSibling.textContent = f0(lam.value); recfg(); };
+    const md = host.querySelector('#rxmaxd'); if (md) md.oninput = () => { RX.maxd = +md.value; md.nextElementSibling.textContent = f0(md.value); recfg(); };
+    const st = host.querySelector('#rxstrand'); if (st) st.onchange = () => { RX.strand = st.checked; rxRefresh(true); };
+  }
+  function rxZoom(i) {
+    if (!W || !RX.res) return; const fs = D.feat.filter(f => rxRegOfF(f.id) === i).concat(RX.LA ? RX.LA.geo.features.filter(f => rxRegOfF(f.id) === i) : []); if (!fs.length) return;
+    const [[x0, y0], [x1, y1]] = path.bounds({ type: 'FeatureCollection', features: fs });
+    const s = Math.max(1, Math.min(10, 0.45 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
+    svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - s * (x0 + x1) / 2, H / 2 - s * (y0 + y1) / 2).scale(s));
+  }
+  // atlas levels: where the values come from
+  function atlNote() {
+    const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => u.includes('-')).length;
+    const some = np === ids.length ? (ids.length === 1 ? 'This county piece takes' : `All ${ids.length} of its atlas units are county pieces, which take`) : `${np} of its ${ids.length} atlas units are county pieces, which take`;
+    const what = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units (the 3,080 smaller counties whole; the 64 largest split into 157 pieces).'
+      : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`
+      : 'Made of whole counties: its figures are the counties\u2019 own.';
+    return `<p class="note atlnote">${what} Keyed piece values are interim, until this pillar is rebuilt on atlas units. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
+  }
+  function panel() {
+    const host = $('#pvpanel'); if (!D.base) return;
+    if (S.pid === 'regions') { const st = host.scrollTop; host.innerHTML = rxPanel(); rxWire(host); host.scrollTop = st; return; }
+    host.innerHTML = (ATL(S.lv) ? atlNote() : '') + (S.sel && S.cmp ? comparePanel() : S.sel ? areaPanel() : natPanel()); host.scrollTop = 0; wire(host);
+    const ob = host.querySelector('[data-atlomb]'); if (ob) ob.onclick = () => setLevel('cbsa');
+  }
+  function thButtons() { const th = thOf(S.pid); return `<div class="seg" role="group" aria-label="Threshold">${(RG[S.pid] || RG.labor).ths.map(t => `<button type="button" data-th="${t}" aria-pressed="${t === th}">${pc(t)}</button>`).join('')}</div>`; }
+  function regionPanel() {
+    const R = regions(S.lv), C = R.C, lv = S.lv;
+    const hubs = [...R.members].filter(([r, m]) => m.length > 1 && passNode(r)).sort((x, y) => R.workers.get(y[0]) - R.workers.get(x[0]));
+    const nInd = [...R.members].filter(([r, m]) => m.length === 1).length;
+    const rows = hubs.slice(0, 25).map(([r, m], i) => `<tr><td class="n s">${i + 1}</td><td>${isArea(r) || lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(r.replace(/^c(?=\d{5}$)/, ''))}"${r.startsWith('c') ? ' data-lv="county"' : ''}>${esc(nameOf(lv, r, true))}</button>` : esc(nameOf(lv, r, true))}</td><td class="n">${m.length}</td><td class="n">${esc(C.fmt(R.workers.get(r)))}</td></tr>`).join('');
+    const cap = C.unit[0].toUpperCase() + C.unit.slice(1);
+    return `<div class="chips"><span class="chip k">${esc(C.chips[0])}</span><span class="chip">${esc(C.chips[1])}</span></div>
+      <h2>${esc(C.many)}</h2>
+      <p class="full">Each ${esc(LVU[lv])} ${esc(C.how)} Shade shows how strong the pull to the top ${esc(C.hubT)} is.</p>
+      <div class="cmpbar"><span class="small">Threshold</span> ${thButtons()}</div>
+      <p class="note">At ${pc(R.th)}: ${f0(hubs.length)} regions with more than one unit; ${f0(nInd)} units are independent.${tierText() ? ` Size filter: ${esc(tierText())}.` : ''}</p>
+      <h3>Largest regions by ${esc(C.unit)}</h3>
+      <table class="l"><tbody><tr><td></td><td class="s">Hub</td><td class="n s">Units</td><td class="n s">${esc(cap)}</td></tr>${rows}</tbody></table>
+      <p class="note">${esc(C.note)}</p>`;
+  }
+  // set one pillar's share of the Composite (percent); the other weights keep their proportions
+  function setShare(id, pct) {
+    if (!isFinite(pct)) return;
+    const p = Math.max(0, Math.min(100, pct)) / 100, others = CPIL.filter(([o]) => o !== id), O = d3.sum(others, ([o]) => S.cw[o]);
+    if (p >= 1) { others.forEach(([o]) => { S.cw[o] = 0; }); S.cw[id] = 1; }
+    else if (O === 0) { others.forEach(([o]) => { S.cw[o] = (1 - p) / others.length; }); S.cw[id] = p; }
+    else S.cw[id] = p * O / (1 - p);
+    const mx = d3.max(CPIL, ([o]) => S.cw[o]); if (mx > 4) CPIL.forEach(([o]) => { S.cw[o] *= 4 / mx; });   // keep weights on the slider's 0–4 scale; shares unchanged
+    CPIL.forEach(([o]) => { S.cw[o] = Math.round(S.cw[o] * 1000) / 1000; });
+    if (!cwSum()) S.cw[id] = 1;
+  }
+  const fw = w => (Math.round(w * 100) / 100).toString();
+  function weightsUI() {
+    const W = cwSum() || 1;
+    return `<h3>Your weights</h3><table class="l"><tbody><tr><td></td><td class="s">Weight (0–4, steps of 0.1)</td><td class="n s">Share</td></tr>${CPIL.map(([id, t]) => `<tr><td>${esc(t)}</td><td style="width:42%"><input type="range" min="0" max="4" step="0.1" value="${S.cw[id]}" data-cw="${id}" aria-label="${esc(t)} weight" style="width:100%;accent-color:var(--ink)"><span class="small">${fw(S.cw[id])}</span></td><td class="n"><input type="number" min="0" max="100" step="0.1" value="${Math.round(1000 * S.cw[id] / W) / 10}" data-cwp="${id}" aria-label="${esc(t)} share of the Composite, percent" style="width:4.6em;text-align:right;font:inherit;color:inherit;background:transparent;border:1px solid var(--axis);border-radius:4px;padding:1px 4px">%</td></tr>`).join('')}</tbody></table>
+      <p class="small">Drag a slider, or type a share: the other pillars keep their proportions and fill the rest.</p>
+      <div class="cmpbar"><button type="button" class="pvbtn" data-cwreset="1">Default weights</button> <span class="small">Defaults: Corporate Power 2; Labor, Innovation, Infrastructure, Industrial and Finance 1.5; Tourism, Public sector and Health 1 (shares 16%, 12% and 8%). Points stay additive across counties, metros and CSAs for any weights.</span></div>`;
+  }
+  function compNat(p, A, mz) {
+    const C = D.cdet, nm = k => nameOf('cbsa', k, true), nmL = k => reclOn(S.lv) ? nameOf(S.lv, k, true) : nm(k);
+    const SH = { cpi: 'CPI', labor: 'Lab', innovation: 'Inn', infrastructure: 'Inf', tourism: 'Tour', industrial: 'Ind', public: 'Pub', finance: 'Fin', health: 'Hlth', population: 'Pop' };
+    const t = mz.kind === 'cat' ? null : rowsTable(A, mz, 25);
+    const CXH = C && C.context_fields ? `<td class="n s" title="${esc(C.context_fields.growth)}" style="border-left:1px solid var(--hair)">Grow</td><td class="n s" title="${esc(C.context_fields.vti)}">V/I</td>${C.context_fields.ealpc ? `<td class="n s" title="${esc(C.context_fields.ealpc)}">Loss</td>` : ''}` : '', CXC = x => C && C.context_fields ? `<td class="n s" style="border-left:1px solid var(--hair)">${x && x.growth != null ? pcs(x.growth) : '–'}</td><td class="n s">${x && x.vti != null ? f1(x.vti) + '×' : '–'}</td>${C.context_fields.ealpc ? `<td class="n s">${x && x.ealpc != null ? '$' + f0(x.ealpc) : '–'}</td>` : ''}` : '', NX = C && C.context_fields ? (C.context_fields.ealpc ? 3 : 2) : 0, PDESC = (C && C.pillars_desc) || [], PCOL = CPIL.filter(([id]) => C && (C.pillars.includes(id) || PDESC.includes(id))), dsc = id => PDESC.includes(id) ? ' style="font-style:italic"' : '';
+    const profT = C ? `<h3>Metro profiles</h3><table class="l"><tbody><tr><td></td>${PCOL.map(([id, t]) => `<td class="n s" title="${esc(t)}${PDESC.includes(id) ? ' (descriptive, not clustered)' : ''}"${dsc(id)}>${SH[id]}</td>`).join('')}${CXH}<td class="n s">n</td></tr>${profMeta().map((r, i) => `<tr><td colspan="${PCOL.length + 2 + NX}" style="border-bottom:0;padding-bottom:0"><button type="button" class="lnk" data-cat="${i}" data-catk="prof" aria-pressed="${!!(S.cat && S.cat.k === 'prof' && S.cat.v === i)}" title="Show only this profile on the map"><i class="dot" style="background:${profCats()[i].c}"></i><b>${esc(r.name)}</b></button> <span class="small">${r.examples.slice(0, 3).map(nmL).map(esc).join(', ')}</span></td></tr><tr><td></td>${PCOL.map(([id]) => `<td class="n${r.centroid[id] >= 1.3 ? '' : ' s'}" style="${r.centroid[id] >= 1.3 ? 'font-weight:700;' : ''}${PDESC.includes(id) ? 'font-style:italic' : ''}">${r.centroid[id] == null ? '–' : f2(r.centroid[id])}</td>`).join('')}${CXC(r.context)}<td class="n">${f0(r.n)}</td></tr>`).join('')}</tbody></table>
+      <p class="note">Typical intensity in each pillar (cluster centre; 1.00 = national rate; bold 1.3 or more). CPI = Corporate Power, Lab = Labor, Inn = Innovation, Inf = Infrastructure, Tour = Tourism, Ind = Industrial, Pub = Public sector${PDESC.length ? '; <i>Fin = Finance and Hlth = Health</i> (italic) describe each profile but are not used to form it: ' + esc(C.pillars_desc_note) : '.'}${C.context_fields ? ' <b>Grow</b> = population change 2020–25 of the members combined; <b>V/I</b> = median home value ÷ median household income; <b>Loss</b> = expected annual natural-hazard loss per resident (Housing & Demographics and Climate & Environment context, not used to form the profiles).' : ''} ${esc(C.method)} ${C.fit_note ? esc(C.fit_note) : ''} The profiles explain ${pc(C.r2_profiles)} of the variance in pillar intensities, against ${pc(C.r2_population_groups)} for six population-size groups (silhouette ${f2(C.silhouette)}).${reclOn(S.lv) ? ` <b>Shown: types re-clustered at the ${S.lv === 'csa' ? 'CSA' : 'division'} level</b> (${f0(D.cdet.recl[S.lv].units)} areas, silhouette ${f2(D.cdet.recl[S.lv].silhouette)}); centres, counts and examples are for that level.` : ''}</p>` : '';
+    const mat = (M, title, note) => `<h3>${title}</h3><table class="l"><tbody><tr><td></td>${M.cols.map(c => `<td class="n s" title="${esc(LABS[c] || c)}">${SH[c] || c}</td>`).join('')}</tr>${M.m.map((r, i) => i >= CPIL.length && M.cols.length > CPIL.length + 1 ? '' : `<tr><td class="s" title="${esc(LABS[M.cols[i]] || M.cols[i])}">${SH[M.cols[i]] || M.cols[i]}</td>${r.map((v, j) => `<td class="n${i !== j && v >= 0.9 ? '' : ' s'}"${i !== j && v >= 0.9 ? ' style="font-weight:700"' : ''}>${i === j ? '—' : f2(v)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">${note}</p>`;
+    const LABS = { cpi: 'Corporate Power', labor: 'Labor', innovation: 'Innovation', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Industrial', public: 'Public sector', finance: 'Finance', health: 'Health', population: 'Population' };
+    const corr = C ? mat(C.corr_points, 'Pillar correlations · points', 'Spearman ρ across 925 CBSAs. Pairs at 0.9 or more (bold) may measure the same thing: Labor and Innovation share skilled-occupation jobs (OEWS computer, engineering and science occupations) and both track population.')
+      + mat(C.corr_intensity, 'Pillar correlations · intensity', 'Spearman ρ of shrunk intensities (last column: population). Once size is removed no pair exceeds 0.6, so each pillar adds its own information.') : '';
+    const fmtC = (c, r, key) => key === 'branch' || key === 'rbs' ? pc(r[key]) : f2(r[key]) + '×';
+    const contr = C ? `<h3>Contrasts</h3>${C.contrasts.map(c => `<p><b>${esc(c.title)}</b></p><table class="l"><tbody><tr><td></td><td class="n s">${esc(c.xl.split(' (')[0])}</td><td class="n s">${esc(c.yl.split(' (')[0])}</td></tr>${c.rows.slice(0, 8).map(r => `<tr><td><button type="button" class="lnk" data-k="${esc(r.k)}" data-lv="cbsa">${esc(nm(r.k))}</button></td><td class="n">${fmtC(c, r, c.x)}</td><td class="n">${fmtC(c, r, c.y)}</td></tr>`).join('')}</tbody></table><p class="note">${esc(c.note)} Intensities shrunk by 1 point toward the national rate.</p>`).join('')}` : '';
+    const lead = mz.k === 'lead' ? (() => { const cnt = CPIL.map(() => 0); A.list.forEach(a => { if (a.m.lead != null && a.k) cnt[a.m.lead]++; }); return `<h3>Leading pillar</h3><table class="l"><tbody>${CPIL.map(([, t], i) => `<tr><td><button type="button" class="lnk" data-cat="${i}" data-catk="lead" title="Show only this pillar's areas on the map"><i class="dot" style="background:${leadCats()[i].c}"></i>${esc(t)}</button></td><td class="n">${f0(cnt[i])} ${esc(LVL[S.lv])}</td></tr>`).join('')}</tbody></table>`; })() : '';
+    const cm = S.cat && MEAS.composite.find(m => m.k === S.cat.k), catL = cm ? (() => {
+      const cats = cm.cats(), c = cats[S.cat.v], isP = S.cat.k === 'prof' && C, SCs = isP ? subCats(S.cat.v) : [], P = isP ? profMeta()[S.cat.v] : null;
+      const mem = A.list.filter(a => a.k && a.m[S.cat.k] === S.cat.v && (S.cat.sub == null || a.m.sub === S.cat.sub)).sort((x, y) => (y.m.pts || 0) - (x.m.pts || 0));
+      const desc = isP ? P.desc : '';
+      const subT = isP && !SCs.length ? `<p class="small">No subtypes${S.lv === 'cbsa' || !reclOn(S.lv) ? '' : ' at this level'}: splits of this type are not stable when the data are resampled, so read its members as a gradation.</p>` : SCs.length ? `<p class="small">${P.sub_silhouette == null ? 'Types re-clustered at this level; here the subtypes match the CBSA ones, so each area takes the nearest CBSA subtype.' : `Subtypes: k-means within ${reclOn(S.lv) ? 'this re-clustered type, at this level,' : 'the profile'} on the same seven intensities (silhouette ${f2(P.sub_silhouette)}${P.sub_silhouette < 0.25 ? ', a weak split: read them as gradations' : ''}).`} Click one to show only it.</p><table class="l"><tbody><tr><td></td>${PCOL.map(([id]) => `<td class="n s"${dsc(id)}>${SH[id]}</td>`).join('')}${CXH}<td class="n s">n</td></tr>${P.subtypes.map((st, j) => `<tr><td colspan="${PCOL.length + 2 + NX}" style="border-bottom:0;padding-bottom:0"><button type="button" class="lnk" data-sub="${j}" aria-pressed="${S.cat.sub === j}"><i class="dot" style="background:${SCs[j].c}"></i><b>${esc(st.name)}</b></button> <span class="small">${st.examples.slice(0, 3).map(nmL).map(esc).join(', ')}</span><div class="small">${esc(st.desc)}</div></td></tr><tr><td></td>${PCOL.map(([id]) => `<td class="n" style="${st.centroid[id] >= 1.3 ? 'font-weight:700;' : ''}${PDESC.includes(id) ? 'font-style:italic' : ''}">${st.centroid[id] == null ? '–' : f2(st.centroid[id])}</td>`).join('')}${CXC(st.context)}<td class="n">${f0(A.list.filter(a => a.k && a.m.prof === S.cat.v && a.m.sub === j).length)}</td></tr>`).join('')}</tbody></table>` : '';
+      const subName = a => SCs.length && a.m.sub != null ? `<span class="small"> · ${esc(P.subtypes[a.m.sub].name)}</span>` : '';
+      return `<h3><i class="dot" style="background:${c.c}"></i>${esc(c.t)}${S.cat.sub != null && P ? ` › ${esc(P.subtypes[S.cat.sub].name)}` : ''} <span class="small">· ${f0(mem.length)} ${esc(LVL[S.lv])}</span></h3>${desc ? `<p class="note">${esc(desc)}</p>` : ''}${subT}
+        <table class="l"><tbody><tr><td></td><td></td><td class="n s">Composite pts</td><td class="n s">Intensity</td></tr>${mem.slice(0, 30).map((a, i) => `<tr><td class="n s">${i + 1}</td><td><button type="button" class="lnk" data-k="${esc(a.k)}">${esc(nameOf(S.lv, a.k, true))}</button>${subName(a)}</td><td class="n">${f2(a.m.pts)}</td><td class="n">${a.m.int != null ? f2(a.m.int) + '×' : '–'}</td></tr>`).join('')}</tbody></table>
+        <p class="note">${mem.length > 30 ? `Largest 30 of ${f0(mem.length)} by Composite points. ` : ''}<button type="button" class="lnk" data-catclear="1">Show all categories</button></p>`;
+    })() : '';
+    return `<div class="chips"><span class="chip k">User view</span><span class="chip">Not an official ranking</span></div>
+      <h2>Composite</h2><p class="full">${esc(p.question)}</p>
+      ${catL}
+      ${weightsUI()}
+      ${t ? `<h3>Top ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>` : lead}
+      ${profT}${corr}${contr}
+      <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>
+      ${p.sheet ? `<h3>Data</h3><p class="note">All pillars side by side for every CBSA, with correlations for all nine pillars, profiles and contrasts: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Atlas Analysis Sheet</a>.</p>` : ''}`;
+  }
+  function fregPanel(mz) {
+    if (!D.freg) return '<p class="note">Loading regions…</p>';
+    const R = D.freg[mz.src], G = fregCut(mz.src), pk = G.perk, czk = D.freg.k_cz, fpal = REGC[dark() ? 'dark' : 'light'];
+    const kb = R.ks.map(k => `<button type="button" data-frk="${k}" aria-pressed="${k === G.k}">${k === czk ? k + ' (CZ scale)' : k}</button>`).join('');
+    const list = G.regs.slice(0, 40).map((r, i) => `<tr><td class="n s">${i + 1}</td><td><i class="dot" style="background:${fpal[r.c]}"></i>${esc(r.name)}</td><td class="n">${big(r.pop)}</td><td class="n s">${f0(r.n)}</td></tr>`).join('');
+    const pair = v => v ? `${f2(v[0])} <span class="small">· ${f2(v[1])}</span>` : '—';
+    const unitW = mz.src === 'commute' ? 'cross-county commuting' : 'tons moving between FAF zones';
+    const rows = [[`Share of ${unitW} kept inside regions`, pc1(pk.own), pc1(pk.own_geo)]];
+    if (pk.ari_fp) rows.push(['Agreement with Corporate Power footprint regions (ARI)', pair(pk.ari_fp), pair(pk.ari_fp_geo)]);
+    if (pk.ari_cz) rows.push(['Agreement with USDA 2020 commuting zones (ARI)', pair(pk.ari_cz), pair(pk.ari_cz_geo)]);
+    if (pk.ari_commute) rows.push(['Agreement with commuting regions at the same level (ARI)', pair(pk.ari_commute), '']);
+    if (pk.ari_div != null) rows.push(['Agreement with Census divisions (ARI)', f2(pk.ari_div), '']);
+    const tbl = `<table class="l"><tbody><tr><td></td><td class="n s">Flow regions</td><td class="n s">Location only</td></tr>${rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table>`;
+    const finding = mz.src === 'commute'
+      ? `At the commuting-zone scale (${czk} regions, the number of USDA 2020 zones in the lower 48) the method reproduces the official zones far better than location alone. At the 16–25 regions the footprint scheme uses, commuting regions keep only a few points more commuting inside than location-only regions, and agree with the Corporate Power footprint no better than location does: long-distance commuting is thin, so megaregions drawn from it are mostly geography.`
+      : 'Freight regions keep only a few points more tonnage inside than location-only regions: most domestic tons move between neighbouring zones whatever the grouping, and the rest crosses the country. They agree better with the commuting regions than with the Corporate Power footprint.';
+    return `<div class="chips"><span class="chip k">Regions</span><span class="chip">${esc(mz.src === 'commute' ? 'LODES 2024' : 'FAF 2024')}</span><span class="chip">Lower 48</span></div>
+      <h2>${esc(FRSRC[mz.src])}</h2><p class="full">${esc(mz.d)}</p>
+      <h3>Number of regions</h3><div class="lchips" role="group" aria-label="Number of regions">${kb}</div>
+      <h3>How well they work</h3>${tbl}
+      <p class="note">ARI (adjusted Rand index; 1 = identical, 0 = chance) over lower-48 counties, equal weight · population-weighted. Location-only regions use the same contiguity and size rules but merge by distance alone, so the difference is what the flows add.</p>
+      <p class="note">${esc(finding)}</p>
+      <h3>Regions by population</h3><table class="l"><tbody><tr><td></td><td class="s">Named for its largest ${mz.src === 'commute' ? 'metro' : 'FAF zone'}</td><td class="n s">Residents</td><td class="n s">Counties</td></tr>${list}</tbody></table>${G.regs.length > 40 ? `<p class="note">Largest 40 of ${G.regs.length}.</p>` : ''}
+      <h3>Method</h3><p class="note">${esc(D.freg.method)} Data: ${esc(R.source)}; units: ${esc(R.unit)}.</p>`;
+  }
+  function natPanel() {
+    const p = reg(), A = agg(S.pid, S.lv), mz = meas(), V = p.validation;
+    if (S.pid === 'composite') return compNat(p, A, mz);
+    if (mz.flows && !D.flo) return '<p class="note">Loading commuting data…</p>';
+    if (mz.kind === 'creg' && !rgData(S.pid)) return '<p class="note">Loading flow data…</p>';
+    if (mz.kind === 'creg') return regionPanel();
+    if (mz.typ) return typPanel(mz);
+    if (mz.kind === 'freg') return fregPanel(mz);
+    if (mz.kind === 'mega') return megaPanel();
+    const t = rowsTable(A, mz, 25);
+    if (S.pid === 'base') {
+      const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span></div>
+        <h2>Economic Base</h2><p class="full">${esc(p.question)}</p>
+        <div class="grid"><div><div class="k">GDP 2024</div><div class="v">${money(sum(0) * 1e6)}</div></div><div><div class="k">Personal income 2024</div><div class="v">${money(sum(1) * 1e6)}</div></div>
+          <div><div class="k">Population 2025</div><div class="v">${big(sum(2))}</div></div><div><div class="k">Covered jobs 2025</div><div class="v">${big(sum(4))}</div></div></div>
+        <h3>Largest ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Economic Base Sheet</a>.</p>` : ''}`;
+    }
+    if (S.pid === 'indices') {
+      const IX = indexMap(S.lv), NN = IX._nat, cnt = GQ.map(() => 0); A.list.forEach(a => { if (a.k && a.m.gq != null) cnt[a.m.gq]++; });
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(p.version)}</span></div>
+        <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+        ${mz.kind === 'cat' ? `<h3>Growth patterns</h3><table class="l"><tbody>${GQ.map(([t], i) => `<tr><td><button type="button" class="lnk" data-cat="${i}" data-catk="gq"><i class="dot" style="background:${gqCats()[i].c}"></i>${esc(t)}</button></td><td class="n">${f0(cnt[i])} ${esc(LVL[S.lv])}</td></tr>`).join('')}</tbody></table><p class="note">National benchmarks: population ${pcs(NN.NP)} (2020–25), jobs ${pcs(NN.NJ)} (2019–25).</p>`
+          : `<h3>Top ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>`}
+        <h3>The indices</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.measure)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all scores, components and percentiles: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Cross-Pillar Indices Sheet</a>.</p>` : ''}`;
+    }
+    if (S.pid === 'climate') {
+      const T = D.cl.totals, H = D.cl.hazards, US = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
+      const hz = Object.keys(H).map(h => [H[h], T['eal_' + h]]).sort((x, y) => y[1] - x[1]).slice(0, 6);
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(p.version)}</span></div>
+        <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+        <div class="grid"><div><div class="k">Expected annual loss</div><div class="v">${money(T.eal)} <span class="small">$${f0(T.eal / US)} per resident</span></div></div><div><div class="k">Homes in the floodplain</div><div class="v">${pc1(T.sfha_str / T.res_str)}</div></div>
+          <div><div class="k">Recent warming</div><div class="v">+${(T.warm_w / T.warm_p).toFixed(1)}°F <span class="small">2016–25 vs 1991–2020</span></div></div><div><div class="k">Renewable share of generation</div><div class="v">${pc(T.gen_ren / T.gen)} <span class="small">${pc(T.gen_cf / T.gen)} carbon-free</span></div></div></div>
+        <h3>Largest hazards by expected annual loss</h3><table class="l"><tbody>${hz.map(([n, v]) => `<tr><td>${esc(n)}</td><td class="n">${money(v)}</td><td class="n s">${pc(v / T.eal)}</td></tr>`).join('')}</tbody></table>
+        <h3>Top ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all measures: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Climate & Environment Sheet</a>.</p>` : ''}`;
+    }
+    if (S.pid === 'housing') {
+      const N = hoNat(), U = D.hol.us;
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(p.version)}</span></div>
+        <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+        <div class="grid"><div><div class="k">Population 2025</div><div class="v">${big(N.pop25)}</div></div><div><div class="k">Change since 2020</div><div class="v">${pcs(N.pop25 / N.pop20 - 1)}</div></div>
+          <div><div class="k">Median age</div><div class="v">${f1(U.med_age)}</div></div><div><div class="k">Median household income</div><div class="v">$${f0(U.med_inc)}</div></div>
+          <div><div class="k">Median home value</div><div class="v">$${f0(U.med_val)} <span class="small">${f1(U.med_val / U.med_inc)}× income</span></div></div><div><div class="k">Units permitted 2025</div><div class="v">${big(N.permits)}</div></div></div>
+        <h3>Top ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all measures: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Housing & Demographics Sheet</a>.</p>` : ''}`;
+    }
+    const comps = (p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="n">${Math.round(c.weight * 100)}%</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('');
+    return `<div class="chips"><span class="chip k">Live</span><span class="chip">v${esc(p.version)}</span><span class="chip">${S.pid === 'labor' && D.lab.weights.hied ? 'Weights ' + Object.values(D.lab.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'innovation' ? 'Weights 25/25/20/15/15' : S.pid === 'infrastructure' ? 'Weights 17.5/10/17.5/15/15/10/15' : S.pid === 'tourism' ? 'Weights ' + Object.values(D.tour.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'industrial' ? 'Weights ' + Object.values(D.ind.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'public' ? 'Weights 25/20/15/20/10/10' : S.pid === 'finance' ? 'Weights ' + Object.values(D.fin.weights).map(w => Math.round(w * 1000) / 10).join('/') : S.pid === 'health' ? 'Weights ' + Object.values(D.hl.weights).map(w => Math.round(w * 1000) / 10).join('/') : 'Equal weights'}</span></div>
+      <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+      ${S.pid === 'innovation' && String(p.version).includes('provisional') ? '<p class="note"><b>Provisional:</b> the Invention component (patents, 25%) is not loaded yet, so these points use the other four components with their weights rescaled (Research 33%, Tech workforce 27%, Formation 20%, Risk capital 20%). Patents will be added once USPTO data access is set up.</p>' : ''}
+      ${(S.pid === 'infrastructure' || S.pid === 'tourism' || S.pid === 'finance') && String(p.version).includes('provisional') ? `<p class="note"><b>Provisional:</b> ${esc(p.provisional || '')}</p>` : ''}
+      <div class="hero"><span class="num">1,000</span><span class="u">points shared across ${f0(Object.keys((PDATA[S.pid] ? PDATA[S.pid]() : D.lab).rows).length)} ${ATL(S.lv) ? 'atlas units' : 'counties'}; ${f0(A.ranks.pts.size)} ${esc(LVL[S.lv])} at this level</span></div>
+      <h3>Top ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      ${V ? `<h3>Checks</h3><p class="note">Across ${f0(V.n_cbsa)} CBSAs, ${PNAME[S.pid]} points rank-correlate with population at ρ = ${f2(V.spearman_pop)} and with Corporate Power at ρ = ${f2(V.spearman_cpi)}. Population explains ${pc(V.r2_logpop)} of the variance in log points; the rest is what the pillar adds. ${esc(V.gate)} Moving any one weight by ±50% moves top-25 metros by at most ${V.sens_max_shift} places (median ${V.sens_median_shift}); ${esc(V.sens_top10_note.charAt(0).toLowerCase() + V.sens_top10_note.slice(1))} County values add to the published national totals: ${esc(V.totals)}.</p>` : ''}
+      <h3>Data notes</h3><p class="note">${esc(p.notes || '')}</p>
+      ${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county, with component points and inputs: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">${esc(p.name)} Sheet</a> (Index, Components, County values, About).</p>` : ''}`;
+  }
+  function areaPanel() {
+    const A = agg(S.pid, S.lv), a = A.map.get(S.sel), p = reg();
+    if (!a) return '<p class="note">No data for this area.</p>';
+    const m = a.m, b = a.b, lv = S.lv, k = a.k;
+    const nm = nameOf(lv, k), kind = kindOf(lv, k);
+    const N = A.list.length;
+    const head = `<div class="back"><button type="button" class="lnk">← All ${esc(LV[lv].toLowerCase().replace('cbsas', 'CBSAs').replace('csas', 'CSAs'))}</button></div>
+      <h2>${esc(nameOf(lv, k, true))}</h2><div class="full">${esc(nm)}</div>
+      <div class="chips"><span class="chip">${esc(kind)}</span>${a.n > 1 ? `<span class="chip">${a.n} counties</span>` : ''}</div>${TYP[S.pid] ? typNote(S.pid, a) : ''}${S.pid === 'indices' ? megaNote(a) : ''}
+      <div class="cmpbar">${S.picking
+        ? `<p class="note"><b>Pick a second ${esc(LVU[lv])}</b> on the map or in the search box to compare with ${esc(nameOf(lv, k, true))}. <button type="button" class="lnk" data-act="cancelpick">Cancel</button></p>${S.pickNote ? `<p class="note">${esc(S.pickNote)}</p>` : ''}`
+        : `<button type="button" class="pvbtn" data-act="pick">Compare with another ${esc(LVU[lv])}…</button> <span class="small">or shift-click one on the map</span>`}</div>`;
+    // profile strip: ranks across pillars at this level
+    const LR = agg('labor', lv).ranks.pts, IR = D.inno ? agg('innovation', lv).ranks.pts : null, XR = D.infra ? agg('infrastructure', lv).ranks.pts : null, TR = D.tour ? agg('tourism', lv).ranks.pts : null, YR = D.ind ? agg('industrial', lv).ranks.pts : null, GR = D.pub ? agg('public', lv).ranks.pts : null, FR = D.fin ? agg('finance', lv).ranks.pts : null, HR = D.hl ? agg('health', lv).ranks.pts : null;
+    const strip = `<h3>Profile across the atlas</h3><div class="grid g4">
+        <div><div class="k">Labor rank</div><div class="v">${LR && LR.get(k) ? LR.get(k) + ' <span class="small">of ' + LR.size + '</span>' : '—'}</div></div>
+        ${IR ? `<div><div class="k">Innovation rank</div><div class="v">${IR.get(k) ? IR.get(k) + ' <span class="small">of ' + IR.size + '</span>' : '—'}</div></div>` : ''}
+        ${XR ? `<div><div class="k">Infrastructure rank</div><div class="v">${XR.get(k) ? XR.get(k) + ' <span class="small">of ' + XR.size + '</span>' : '—'}</div></div>` : ''}
+        ${GR ? `<div><div class="k">Public sector rank</div><div class="v">${GR.get(k) ? GR.get(k) + ' <span class="small">of ' + GR.size + '</span>' : '—'}</div></div>` : ''}
+        ${FR ? `<div><div class="k">Finance rank</div><div class="v">${FR.get(k) ? FR.get(k) + ' <span class="small">of ' + FR.size + '</span>' : '—'}</div></div>` : ''}
+        ${HR ? `<div><div class="k">Health rank</div><div class="v">${HR.get(k) ? HR.get(k) + ' <span class="small">of ' + HR.size + '</span>' : '—'}</div></div>` : ''}
+        ${YR ? `<div><div class="k">Industrial rank</div><div class="v">${YR.get(k) ? YR.get(k) + ' <span class="small">of ' + YR.size + '</span>' : '—'}</div></div>` : ''}
+        ${TR ? `<div><div class="k">Tourism rank</div><div class="v">${TR.get(k) ? TR.get(k) + ' <span class="small">of ' + TR.size + '</span>' : '—'}</div></div>` : ''}
+        <div><div class="k">Corporate Power rank</div><div class="v">${A.ranks.cp.get(k) ? A.ranks.cp.get(k) + ' <span class="small">(' + f2(a.cp) + ' pts)</span>' : '<span class="small">no points</span>'}</div></div>
+        ${(() => { const r = profRow(lv, k); return r ? `<div><div class="k">Metro profile</div><div class="v"><i class="dot" style="background:${profCats()[r[0]].c}"></i>${esc(PROF[r[0]][0])}${profMeta(lv)[r[0]].subtypes && profMeta(lv)[r[0]].subtypes.length > 1 ? `<div class="small">${esc(profMeta(lv)[r[0]].subtypes[r[r.length - 1]].name)}</div>` : ''}${reclOn(lv) ? '<div class="small">re-clustered at this level</div>' : ''}</div></div>` : ''; })()}
+        <div><div class="k">Population rank</div><div class="v">${A.ranks.pop.get(k)}</div></div>
+        <div><div class="k">GDP rank</div><div class="v">${A.ranks.gdp.get(k)}</div></div></div>
+      ${lv === 'cbsa' && A.ranks.cp.get(k) ? `<p class="note"><a href="#metro-${esc(k)}">Open in Corporate Power →</a></p>` : ''}`;
+    const baseGrid = `<div class="grid">
+        <div><div class="k">GDP 2024</div><div class="v">${money(b.gdp * 1e6)}</div></div><div><div class="k">Personal income 2024</div><div class="v">${money(b.pi * 1e6)}</div></div>
+        <div><div class="k">Population 2025</div><div class="v">${big(b.pop)}</div></div><div><div class="k">Covered jobs 2025</div><div class="v">${big(b.jobs)}</div></div>
+        <div><div class="k">GDP per job</div><div class="v">${m.gpj ? '$' + f0(m.gpj) : '—'}</div></div><div><div class="k">Income per resident</div><div class="v">${m.pic ? '$' + f0(m.pic) : '—'}</div></div>
+        ${m.rpc != null ? `<div><div class="k">Real income per resident</div><div class="v">$${f0(m.rpc)} <span class="small">prices ${f1(m.rpp)} (US 100)</span></div></div>
+        <div><div class="k">Jobs 2024–25 · since 2019</div><div class="v">${m.jg1 == null ? '—' : pcs(m.jg1)} <span class="small">${m.jg6 == null ? '' : pcs(m.jg6) + ' since 2019'}</span></div></div>
+        <div><div class="k">Real GDP 2023–24 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
+        <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
+    const ctys = a.n > 1 ? (() => {
+      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'innovation' ? (D.inno.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'climate' || S.pid === 'indices' ? b.pop : m.pts;
+      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'climate' || S.pid === 'indices' ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
+    })() : '';
+    if (S.pid === 'base') {
+      const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
+      return head + `<p class="note">Context layer: shown for scale, not scored.</p>` + baseGrid +
+        `<h3>Share of the US</h3><table class="l"><tbody>${[['GDP', b.gdp, sum(0)], ['Personal income', b.pi, sum(1)], ['Population', b.pop, sum(2)], ['Population 16–64', b.pop1664, sum(3)], ['Covered jobs', b.jobs, sum(4)]].map(([l, v, t]) => `<tr><td>${l}</td><td class="n">${pc1(v / t)}</td></tr>`).join('')}</tbody></table>` + strip + ctys;
+    }
+    if (S.pid === 'housing') return head + hoArea(a, A, strip, ctys);
+    if (S.pid === 'climate') return head + clArea(a, A, strip, ctys);
+    if (S.pid === 'indices') return head + ixArea(a, A, strip, ctys);
+    if (S.pid === 'innovation') return head + innoArea(a, A, strip, ctys);
+    if (S.pid === 'infrastructure') return head + infraArea(a, A, strip, ctys);
+    if (S.pid === 'tourism') return head + tourArea(a, A, strip, ctys);
+    if (S.pid === 'industrial') return head + indArea(a, A, strip, ctys);
+    if (S.pid === 'public') return head + pubArea(a, A, strip, ctys);
+    if (S.pid === 'finance') return head + finArea(a, A, strip, ctys);
+    if (S.pid === 'health') return head + hlArea(a, A, strip, ctys);
+    if (S.pid === 'composite') return head + compArea(a, A, strip);
+    const l = a.l;
+    const comps = LAB_COMP.map(([ck, t]) => {
+      const w = D.lab.weights[ck.slice(2)], share = l[ck] / l.pts, tilt = share / w;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(l[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const ns = D.sec.labels, st = d3.sum(a.s), US = D.sec.us || (D.sec.us = (() => { const u = new Array(ns.length).fill(0); Object.values(D.sec.rows).forEach(v => v.forEach((x, i) => { u[i] += x; })); return u; })()), ut = d3.sum(US);
+    const secs = a.s.map((x, i) => [i, x]).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([i, x]) => `<tr><td>${esc(ns[i])}</td><td class="n">${pc1(x / st)}</td><td class="n s">${f2((x / st) / (US[i] / ut))}× US</td></tr>`).join('');
+    const rel = m.rel, relTxt = `${pc(rel)} of points measured in the area’s own counties${l.alloc > 0 ? `; ${pc(l.alloc / l.pts)} allocated from an OEWS area total` : ''}${l.fill > 0 ? `; ${pc(l.fill / l.pts)} filled for suppressed cells` : ''}.`;
+    let comm = '';
+    if (D.flo) {
+      const L = D.flo.levels[lv], s = L.stats[k];
+      if (s) {
+        const ins = L.pairs.filter(q => q[1] === k).slice(0, 5), outs = L.pairs.filter(q => q[0] === k).slice(0, 5);
+        const li = (q, o) => `<tr><td>${isArea(q[o]) || lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(q[o].replace(/^c(?=\d{5}$)/, ''))}"${q[o].startsWith('c') ? ' data-lv="county"' : ''}>${esc(nameOf(lv, q[o], true))}</button>` : esc(nameOf(lv, q[o], true))}</td><td class="n">${f0(q[2])}</td></tr>`;
+        comm = `<h3>Commuting (LODES ${esc(lodesYear(a))})</h3>
+          <div class="grid"><div><div class="k">Jobs filled by residents</div><div class="v">${pc(s[2] / s[0])}</div></div><div><div class="k">Resident workers who work here</div><div class="v">${pc(s[2] / s[1])}</div></div></div>
+          ${ins.length ? `<table class="l"><tbody><tr><td class="s">Largest home areas of in-commuters</td><td></td></tr>${ins.map(q => li(q, 0)).join('')}</tbody></table>` : ''}
+          ${outs.length ? `<table class="l"><tbody><tr><td class="s">Where residents commute to</td><td></td></tr>${outs.map(q => li(q, 1)).join('')}</tbody></table>` : ''}
+          ${rgNote('labor', lv, k)}`;
+      }
+    } else comm = `<h3>Commuting</h3><p class="note"><button type="button" class="lnk" id="pvloadflows">Load commuting flows (LODES)</button></p>`;
+    return head + `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Labor points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per resident 16–64)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Effective sectors</div><div class="v">${m.es == null ? '—' : f1(m.es)}</div></div>
+        <div><div class="k">Covered jobs 2025</div><div class="v">${big(l.emp)}</div></div>
+        <div><div class="k">Average annual pay</div><div class="v">${m.pay ? '$' + f0(m.pay) : '—'}</div></div>
+        <div><div class="k">Bachelor's or higher (25+)</div><div class="v">${m.ba == null ? '—' : pc(m.ba)}</div></div>
+        <div><div class="k">Population 16–64</div><div class="v">${big(b.pop1664)}</div></div>
+        ${l.enr != null ? `<div><div class="k">College students on campus</div><div class="v">${big(l.enr)}${l.online > 1000 ? ` <span class="small">+${big(l.online)} online only, not scored</span>` : ''}</div></div>` : ''}</div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${strip}
+      ${(() => { const cs = new Set(a.cty), H = ((D.hed && D.hed.institutions) || []).filter(r => cs.has(r[1])).slice(0, 8); return H.length ? `<h3>Largest colleges and universities</h3><table class="l"><tbody><tr><td></td><td class="n s">On campus</td><td class="n s">Degrees</td></tr>${H.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${big(r[2])}</td><td class="n">${big(r[3])}</td></tr>`).join('')}</tbody></table><p class="note">IPEDS 2023–24: 12-month headcount excluding students enrolled only online, and bachelor’s and higher degrees scaled by the on-campus share.</p>` : ''; })()}
+      <h3>Largest sectors by jobs</h3><table class="l"><tbody>${secs}</tbody></table>
+      ${comm}${ctys}
+      <h3>Reliability</h3><p class="note">${esc(relTxt)}</p>`;
+  }
+
+  function finArea(a, A, strip, ctys) {
+    const m = a.m, n = a.fi, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No finance data for this area.</p>';
+    const comps = finComp().map(([ck, t]) => {
+      const w = D.fin.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const cset = new Set(a.cty);
+    const hcs = (D.fdet.holding_companies || []).filter(r => cset.has(r[1])).slice(0, 8);
+    const htab = hcs.length ? `<h3>Largest banking organizations headquartered here</h3><table class="l"><tbody>${hcs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">Bank assets (FDIC, June 2026) summed by holding company and placed at its headquarters. The component takes the square root per holding company.</p>` : '';
+    const advs = (D.fdet.advisers || []).filter(r => cset.has(r[1])).slice(0, 8);
+    const atab = advs.length ? `<h3>Largest investment advisers based here</h3><table class="l"><tbody>${advs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">Regulatory assets under management by main office (SEC Form ADV). The component takes the square root per adviser.</p>` : '';
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
+    const mtab = cls.length ? `<h3>Finance mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 private jobs by finance subsector.</p>` : '';
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Finance points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per job)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Finance and insurance jobs</div><div class="v">${f0(n.finjobs)}</div></div>
+        <div><div class="k">Finance share of jobs</div><div class="v">${m.fsh == null ? '—' : pc1(m.fsh)}</div></div>
+        <div><div class="k">Bank and credit union deposits (capped)</div><div class="v">${money(n.dep_capped * 1e6)}</div></div>
+        <div><div class="k">Bank deposits as booked</div><div class="v">${money(n.dep_booked * 1e6)}</div></div>
+        ${n.cu_dep != null ? `<div><div class="k">Credit union deposits</div><div class="v">${money(n.cu_dep * 1e6)}</div></div>` : ''}
+        ${n.aum > 0 ? `<div><div class="k">Adviser assets under management</div><div class="v">${money(n.aum * 1e6)}</div></div>` : ''}
+        <div><div class="k">Bank assets headquartered</div><div class="v">${money(n.hq_assets * 1e6)}</div></div></div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${gSection('finance', a)}${rgNote('finance', S.lv, a.k)}${strip}${mtab}${htab}${atab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW cells` : ''}. Deposits are capped at $2B per branch because national booking offices (card, online and industrial banks) book deposits gathered nationwide at one office; deposits as booked are shown for context.</p>`;
+  }
+  // Housing: IRS county-to-county migration between areas at the current level (in = arriving at the selection, out = leaving it)
+  function drawMFlows() {
+    const L = D.mflo.levels[S.lv], C = centroids(S.lv);
+    let pairs;
+    if (S.sel) {
+      const k = S.sel;
+      pairs = [...L.pairs.filter(p => p[1] === k).slice(0, 15).map(p => [...p, 'in']), ...L.pairs.filter(p => p[0] === k).slice(0, 15).map(p => [...p, 'out'])];
+    } else pairs = (allTiers() ? L.pairs : L.pairs.filter(p => passNode(p[0]) && passNode(p[1]))).slice(0, S.topN).map(p => [...p, 'in']);
+    const mx = d3.max(pairs, p => p[2]) || 1, ws = d3.scaleSqrt([0, mx], [0, S.sel ? 7 : 6]);
+    const dat = pairs.map(p => { const a = C.get(p[0]), b = C.get(p[1]); if (!a || !b) return null; return { p, d: arc(a, b), w: Math.max(0.6, ws(p[2])) }; }).filter(Boolean);
+    gFl.selectAll('path').data(dat).join('path').attr('class', 'flow').attr('d', d => d.d)
+      .attr('stroke', d => d.p[4] === 'out' ? css('--flow-out') : css('--flow-in')).attr('stroke-width', d => d.w / Math.sqrt(K))
+      .on('mousemove', (e, d) => {
+        const back = L.pairs.find(q => q[0] === d.p[1] && q[1] === d.p[0]);
+        const t = $('#pvtip'); t.innerHTML = `<b>${esc(nameOf(S.lv, d.p[0], true))} → ${esc(nameOf(S.lv, d.p[1], true))}</b><div><span class="v">${f0(d.p[2])}</span> <span class="m">people moved (IRS, 2022–23)${back ? `; ${f0(back[2])} the other way` : ''}</span></div>`;
+        t.style.display = 'block'; const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+      }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { e.stopPropagation(); const k = d.p[4] === 'out' ? d.p[1] : d.p[0]; if (isArea(k)) select(k); });
+  }
+  function migSection(a) {
+    if (!D.mflo) return `<h3>Migration</h3><p class="note"><button type="button" class="lnk" id="pvloadmig">Load migration flows (IRS 2022–23)</button></p>`;
+    const L = D.mflo.levels[S.lv], k = a.k, st = L.stats[k];
+    if (!st) return '';
+    const net = st[0] - st[1], nm = q => isArea(q) || S.lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(q.replace(/^c(?=\d{5}$)/, ''))}"${q.startsWith('c') || S.lv === 'county' ? ' data-lv="county"' : ''}>${esc(nameOf(S.lv, q, true))}</button>` : esc(nameOf(S.lv, q, true));
+    const ins = L.pairs.filter(p => p[1] === k).slice(0, 6), outs = L.pairs.filter(p => p[0] === k).slice(0, 6);
+    const netw = {}; L.pairs.forEach(p => { if (p[1] === k) netw[p[0]] = (netw[p[0]] || 0) + p[2]; if (p[0] === k) netw[p[1]] = (netw[p[1]] || 0) - p[2]; });
+    const nets = Object.entries(netw).sort((x, y) => y[1] - x[1]), gain = nets.filter(x => x[1] > 0).slice(0, 5), loss = nets.filter(x => x[1] < 0).slice(-5).reverse();
+    const tb = (title, rows, f) => rows.length ? `<table class="l"><tbody><tr><td class="s">${title}</td><td></td></tr>${rows.map(r => `<tr><td>${nm(r[0])}</td><td class="n">${f(r)}</td></tr>`).join('')}</tbody></table>` : '';
+    return `<h3>Migration (IRS 2022–23)</h3><div class="grid">
+        <div><div class="k">Moved in from elsewhere in the US</div><div class="v">${big(st[0])}</div></div><div><div class="k">Moved out to elsewhere in the US</div><div class="v">${big(st[1])}</div></div>
+        <div><div class="k">Net domestic</div><div class="v">${net > 0 ? '+' : net < 0 ? '−' : ''}${big(Math.abs(net))}${a.ho && a.ho.pop25 ? ` <span class="small">${pcs(net / a.ho.pop25)} of residents</span>` : ''}</div></div><div><div class="k">Arrived from abroad</div><div class="v">${big(st[2])} <span class="small">tax filers only</span></div></div></div>
+      ${tb('Largest net gains from', gain, r => '+' + f0(r[1]))}${tb('Largest net losses to', loss, r => '−' + f0(-r[1]))}
+      ${tb('Largest origins', ins.map(p => [p[0], p[2]]), r => f0(r[1]))}${tb('Largest destinations', outs.map(p => [p[1], p[2]]), r => f0(r[1]))}
+      <p class="note">${esc(D.mflo.note)} Turn on <b>Migration flows</b> under Layers to map them.</p>`;
+  }
+  function clArea(a, A, strip, ctys) {
+    const m = a.m, n = a.cl, T = D.cl.totals, H = D.cl.hazards, US = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
+    if (!n) return '<p class="note">No climate and environment data for this area.</p>';
+    const cell = (k, v, sub) => `<div><div class="k">${k}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const hz = Object.keys(H).map(h => [H[h], n['eal_' + h], T['eal_' + h]]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, 6);
+    const deg = v => v == null ? null : f1(v) + '°F';
+    return `<p class="note">Context layer: described, not scored.</p>
+      <h3>Hazard risk</h3><div class="grid">
+        ${cell('Risk score', m.risk == null ? null : f1(m.risk), 'national percentile' + (S.lv === 'county' ? '' : ', population-weighted'))}${cell('Expected annual loss', money(n.eal), m.ealpc == null ? '' : '$' + f0(m.ealpc) + ' per resident · US $' + f0(T.eal / US))}
+        ${cell('Social vulnerability', m.sovi == null ? null : f1(m.sovi))}${cell('Community resilience', m.resl == null ? null : f1(m.resl))}
+        ${cell('Disaster declarations since 2000', m.decl == null ? null : f0(m.decl))}${cell('Homes in the floodplain', m.sfha == null ? null : pc1(m.sfha), m.nfipr == null ? '' : pc(m.nfipr) + ' insured')}</div>
+      ${hz.length ? `<table class="l"><tbody><tr><td class="s">Largest hazards (expected annual loss)</td><td></td><td class="n s">Share</td></tr>${hz.map(([nm, v]) => `<tr><td>${esc(nm)}</td><td class="n">${money(v)}</td><td class="n s">${pc(v / n.eal)}</td></tr>`).join('')}</tbody></table>` : ''}
+      <h3>Climate</h3><div class="grid">
+        ${cell('July average high', deg(m.jul))}${cell('January average low', deg(m.jan))}
+        ${cell('Annual precipitation', m.pcp == null ? null : f1(m.pcp) + ' in')}${cell('Cooling · heating degree days', m.cdd == null ? null : f0(m.cdd) + ' · ' + f0(m.hdd))}
+        ${cell('Recent warming', m.warm == null ? null : (m.warm >= 0 ? '+' : '−') + Math.abs(m.warm).toFixed(1) + '°F', '2016–25 vs 1991–2020')}</div>
+      <h3>Air and energy</h3><div class="grid">
+        ${cell('Median air quality index', m.aqi == null ? null : f0(m.aqi), m.aqi == null ? 'no monitor' : (S.lv === 'county' ? '2025' : f0(n.aq_n) + ' monitored ' + (n.aq_n === 1 ? 'county' : 'counties')))}${cell('Unhealthy air days', m.usg == null ? null : f1(m.usg), 'sensitive groups or worse')}
+        ${cell('Large-facility emissions', n.ghg > 0 ? f1(n.ghg / 1e6) + ' Mt CO₂e' : '—', m.ghgpc && n.ghg > 0 ? f1(m.ghgpc) + ' t per resident · ' + f0(n.ghg_n) + ' facilities' : '')}${cell('Power generation', n.gen > 0 ? f1(n.gen / 1e6) + ' TWh' : '—', n.gen > 0 ? pc(m.renw) + ' renewable · ' + pc(m.cfree) + ' carbon-free' : '')}</div>
+      <p class="note">Sources: FEMA National Risk Index (December 2025) and OpenFEMA; NOAA nClimDiv county series; EPA AirData 2025 and GHGRP 2023; EIA-923 2025. Averages for larger areas are population-weighted across counties; losses, emissions and generation are sums.</p>
+      ${strip}${ctys}`;
+  }
+  // Generic flows (Finance deposit control, Public sector contracts, Health patients): one data file per pillar, pairs [from, to, value]
+  const GFL = {
+    tourism: { lab: 'Visitor flows', what: 'air trips', fmt: v => f0(v), arrow: 'travellers from the first fly to the second (first leg of each domestic itinerary)', noLocal: true,
+      inL: 'Air visitors arriving from elsewhere', outL: 'Residents flying elsewhere', allL: 'Air trips: home airport → destination (BTS ticket sample)',
+      st: ['Air trips arriving', 'Air trips by residents', 'Net arriving'], inT: 'Where air visitors come from', outT: 'Where residents fly to', title: 'Air visitor flows (BTS, 2024 Q3 – 2025 Q2)' },
+    industrial: { lab: 'Power plant control', what: 'MW of capacity', fmt: v => f0(v) + ' MW', arrow: 'operators based in the first run power plants in the second',
+      inL: 'Capacity here run by operators based elsewhere', outL: 'Capacity elsewhere run by operators based here', allL: 'Generating capacity: operator’s address → plant',
+      st: ['Capacity here, operators based elsewhere', 'Capacity elsewhere, operators based here', 'Capacity here, operators based here'], inT: 'Where outside operators are based', outT: 'Where operators based here run plants', title: 'Power plant control (EIA-860, 2025)', bankT: 'Largest outside operators here' },
+    finance: { lab: 'Deposit control', what: 'deposits', fmt: v => money(v * 1e6), arrow: 'banks headquartered in the first hold deposits at branches in the second',
+      inL: 'Deposits held here by banks headquartered elsewhere', outL: 'Deposits elsewhere held by banks headquartered here', allL: 'Deposits: bank headquarters → branches',
+      st: ['Held here by banks based elsewhere', 'Held elsewhere by banks based here', 'Held here by banks based here'], inT: 'Largest headquarters of outside banks', outT: 'Where banks based here hold deposits', title: 'Deposit control (FDIC, June 2025)' },
+    public: { lab: 'Contract flows', what: 'contract dollars', fmt: v => money(v * 1e6), arrow: 'contractors based in the first perform federal contract work in the second',
+      inL: 'Contract work here by contractors based elsewhere', outL: 'Contract work elsewhere by contractors based here', allL: 'Federal contracts: contractor’s location → place of performance',
+      st: ['Work here by contractors based elsewhere', 'Work elsewhere by contractors based here', 'Work here by contractors based here'], inT: 'Where outside contractors are based', outT: 'Where contractors based here work', title: 'Federal contract flows (USAspending, FY2025)' },
+    health: { lab: 'Patient flows', what: 'inpatient cases', fmt: v => f0(v), arrow: 'Medicare inpatient cases: patients living in the first treated at hospitals in the second',
+      inL: 'Patients coming here from elsewhere', outL: 'Residents treated elsewhere', allL: 'Medicare inpatients: home → hospital',
+      st: ['Cases here, patients from elsewhere', 'Cases elsewhere, residents of here', 'Cases here, residents of here'], inT: 'Where patients come from', outT: 'Where residents go for care', title: 'Patient flows (CMS, 2025)' },
+  };
+  async function ensureGFlows(pid) { if (!D.gfl) D.gfl = {}; if (!D.gfl[pid]) { const rp = window.Atlas.reg.pillars.find(p => p.id === pid); D.gfl[pid] = await getJSON(rp.files.flows); } }
+  function drawGFlows(pid) {
+    const G = GFL[pid], F = D.gfl[pid], L = F.levels[S.lv], C = centroids(S.lv);
+    let pairs;
+    if (S.sel) { const k = S.sel; pairs = [...L.pairs.filter(p => p[1] === k).slice(0, 15).map(p => [...p, 'in']), ...L.pairs.filter(p => p[0] === k).slice(0, 15).map(p => [...p, 'out'])]; }
+    else pairs = (allTiers() ? L.pairs : L.pairs.filter(p => passNode(p[0]) && passNode(p[1]))).slice(0, S.topN).map(p => [...p, 'in']);
+    const mx = d3.max(pairs, p => p[2]) || 1, ws = d3.scaleSqrt([0, mx], [0, S.sel ? 7 : 6]);
+    const dat = pairs.map(p => { const a = C.get(p[0]), b = C.get(p[1]); if (!a || !b) return null; return { p, d: arc(a, b), w: Math.max(0.6, ws(p[2])) }; }).filter(Boolean);
+    gFl.selectAll('path').data(dat).join('path').attr('class', 'flow').attr('d', d => d.d)
+      .attr('stroke', d => d.p[d.p.length - 1] === 'out' ? css('--flow-out') : css('--flow-in')).attr('stroke-width', d => d.w / Math.sqrt(K))
+      .on('mousemove', (e, d) => {
+        const t = $('#pvtip'); t.innerHTML = `<b>${esc(nameOf(S.lv, d.p[0], true))} → ${esc(nameOf(S.lv, d.p[1], true))}</b><div><span class="v">${G.fmt(d.p[2])}</span> <span class="m">${esc(G.what)}: ${esc(G.arrow)}</span></div>`;
+        t.style.display = 'block'; const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
+      }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
+      .on('click', (e, d) => { e.stopPropagation(); const k = d.p[d.p.length - 1] === 'out' ? d.p[1] : d.p[0]; if (isArea(k)) select(k); });
+  }
+  function gSection(pid, a) {
+    const G = GFL[pid]; if (!G) return '';
+    const rp = window.Atlas.reg.pillars.find(p => p.id === pid); if (!rp || !rp.files || !rp.files.flows) return '';
+    if (!D.gfl || !D.gfl[pid]) return `<h3>${esc(G.title)}</h3><p class="note"><button type="button" class="lnk" data-loadg="${pid}">Load ${esc(G.lab.toLowerCase())}</button></p>`;
+    const F = D.gfl[pid], L = F.levels[S.lv], k = a.k, st = L.stats[k];
+    if (!st) return `<h3>${esc(G.title)}</h3><p class="note">No flows recorded for this area.</p>`;
+    const nm = q => isArea(q) || S.lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(q.replace(/^c(?=\d{5}$)/, ''))}"${q.startsWith('c') || S.lv === 'county' ? ' data-lv="county"' : ''}>${esc(nameOf(S.lv, q, true))}</button>` : esc(nameOf(S.lv, q, true));
+    const ins = L.pairs.filter(p => p[1] === k).slice(0, 6), outs = L.pairs.filter(p => p[0] === k).slice(0, 6), tot = G.noLocal ? 0 : st[0] + st[2];
+    const tb = (title, rows) => rows.length ? `<table class="l"><tbody><tr><td class="s">${title}</td><td></td></tr>${rows.map(r => `<tr><td>${nm(r[0])}</td><td class="n">${G.fmt(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
+    const banks = L.banks && L.banks[k] ? `<table class="l"><tbody><tr><td class="s">${esc(G.bankT || 'Largest outside banking organizations here')}</td><td></td></tr>${L.banks[k].map(b => `<tr><td>${esc(b[0])}</td><td class="n">${G.fmt(b[1])}</td></tr>`).join('')}</tbody></table>` : '';
+    return `<h3>${esc(G.title)}</h3><div class="grid">
+        <div><div class="k">${esc(G.st[0])}</div><div class="v">${G.fmt(st[0])}${tot > 0 ? ` <span class="small">${pc(st[0] / tot)} of the area’s total</span>` : ''}</div></div>
+        <div><div class="k">${esc(G.st[1])}</div><div class="v">${G.fmt(st[1])}</div></div>
+        <div><div class="k">${esc(G.st[2])}</div><div class="v">${G.noLocal && st[2] > 0 ? '+' : ''}${G.noLocal && st[2] < 0 ? '−' + G.fmt(-st[2]) : G.fmt(st[2])}</div></div></div>
+      ${banks}${tb(G.inT, ins.map(p => [p[0], p[2]]))}${tb(G.outT, outs.map(p => [p[1], p[2]]))}
+      <p class="note">${esc(F.note)} Turn on <b>${esc(G.lab)}</b> under Layers to map them.</p>`;
+  }
+  // ---- cross-pillar indices: computed from the other pillars' values at the same level; scores are mean percentiles among areas at that level
+  function indexMap(lv) {
+    if (!D.lab || !D.ho || !D.cl || !D.base) { const e = new Map(); e._nat = { NP: 0, NJ: 0 }; e._empty = true; return e; }
+    const L = agg('labor', lv), H = agg('housing', lv), Cl = agg('climate', lv), B = agg('base', lv);
+    const CORE = new Map(); if (D.core) { const src = lv === 'div' ? (D.core.divs || []).concat(D.core.metros || []) : lv === 'csa' ? (D.core.csas || []).concat(D.core.metros || []) : lv === 'cbsa' ? (D.core.metros || []) : []; src.forEach(r => { if (!CORE.has(r.c)) CORE.set(r.c, r); }); }
+    const MS = D.mflo && D.mflo.levels[lv] ? D.mflo.levels[lv].stats : {};
+    const rows = new Map();
+    for (const a of B.list) {
+      if (!a.k) continue;
+      const l = (L.map.get(a.k) || { m: {} }).m, h = (H.map.get(a.k) || { m: {} }).m, c = (Cl.map.get(a.k) || { m: {} }).m, b = a.m, co = CORE.get(a.k), st = MS[a.k];
+      const pop = a.b.pop;
+      rows.set(a.k, { pay: l.pay, rpp: b.rpp, rent: h.rentm, inc: h.inc, es: l.es, ba: l.ba, a2544: h.a2544, nm: st && pop > 0 ? (st[0] - st[1]) / pop : null,
+        ealpc: c.ealpc, sovi: c.sovi, resl: c.resl, pch: h.pch, jg6: b.jg6, hpi5: h.hpi5, lcs: co && co.cp >= 1 ? co.lcs : null, bs: co && co.cp >= 1 ? co.bs : null, lc: co && co.cp >= 1 ? co.lc : null, big: a.b.pop1664 >= 2000 });
+    }
+    const pct = (key, sign) => { const v = [...rows.values()].filter(r => r.big && r[key] != null && isFinite(r[key])).map(r => sign * r[key]).sort(d3.ascending), n = v.length;
+      return x => x == null || !isFinite(x) || !n ? null : d3.bisectLeft(v, sign * x) / Math.max(1, n - 1); };
+    const P = { nm: pct('nm', 1), a2544: pct('a2544', 1), ba: pct('ba', 1), es: pct('es', 1), eal: pct('ealpc', -1), sovi: pct('sovi', -1), resl: pct('resl', 1), lcs: pct('lcs', 1), esc: pct('es', -1), bs: pct('bs', 1), hpi: pct('hpi5', 1) };
+    const mean = xs => { const v = xs.filter(x => x != null); return v.length >= Math.ceil(xs.length / 2) ? 100 * d3.mean(v) : null; };
+    const nat = agg('housing', 'county').list.reduce((o, a) => { if (a.ho) { o.p20 += a.ho.pop20; o.p25 += a.ho.pop25; } return o; }, { p20: 0, p25: 0 });
+    const NP = nat.p25 / nat.p20 - 1, BB = D.base.rows, bf = D.base.fields, NJ = (() => { let j19 = 0, j25 = 0; for (const v of Object.values(BB)) { j19 += v[bf.indexOf('jobs19')] || 0; j25 += v[bf.indexOf('jobs25')] || 0; } return j25 / j19 - 1; })();
+    const out = new Map();
+    for (const [k, r] of rows) {
+      const m = {};
+      m.rpay = r.pay && r.rpp ? r.pay / (r.rpp / 100) : null; m.rentsh = r.rent && r.inc ? 12 * r.rent / r.inc : null; m.payrent = r.pay && r.rent ? r.pay / (12 * r.rent) : null;
+      m.nm = r.nm; m.talent = mean([P.nm(r.nm), P.a2544(r.a2544), P.ba(r.ba)]);
+      m.resil = mean([P.es(r.es), P.eal(r.ealpc), P.sovi(r.sovi), P.resl(r.resl)]);
+      m.conc = mean([P.esc(r.es), P.lcs(r.lcs), P.bs(r.bs)]); m.lcs = r.lcs; m.bs = r.bs; m.lc = r.lc;
+      const pg = r.pch, jg = r.jg6, hp = P.hpi(r.hpi5);
+      m.gq = pg == null || jg == null ? null : pg < 0 && jg < 0 ? 5 : hp != null && hp >= 0.75 && jg < NJ ? 3 : pg - jg >= 0.03 && pg > NP ? 2 : jg >= NJ + 0.03 && jg >= pg ? 1 : pg > NP && jg > NJ ? 0 : 4;
+      m.pg = pg; m.jg = jg; m.hp5 = r.hpi5;
+      m._p = { nm: P.nm(r.nm), a2544: P.a2544(r.a2544), ba: P.ba(r.ba), es: P.es(r.es), eal: P.eal(r.ealpc), sovi: P.sovi(r.sovi), resl: P.resl(r.resl), esc: P.esc(r.es), lcs: P.lcs(r.lcs), bs: P.bs(r.bs) };
+      m._r = r;
+      out.set(k, m);
+    }
+    out._nat = { NP, NJ };
+    return out;
+  }
+  function ixArea(a, A, strip, ctys) {
+    const m = a.m, P = m._p || {}, r = m._r || {};
+    const cell = (k, v, sub) => `<div><div class="k">${k}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const pr = x => x == null ? '—' : f0(100 * x);
+    const comp = (rows) => `<table class="l"><tbody><tr><td class="s">Component</td><td class="n s">Value</td><td class="n s">Percentile</td></tr>${rows.map(([n, v, q]) => `<tr><td>${esc(n)}</td><td class="n">${v}</td><td class="n">${pr(q)}</td></tr>`).join('')}</tbody></table>`;
+    const fv = (x, f) => x == null || !isFinite(x) ? '—' : f(x);
+    return `<p class="note">Context layer: built from the other pillars, described, not scored. Percentiles are among ${esc(LVL[S.lv])} at this level with 2,000+ residents aged 16–64.</p>
+      <h3>Affordability-adjusted pay</h3><div class="grid">${cell('Real average pay', fv(m.rpay, x => '$' + f0(x)), r.pay ? '$' + f0(r.pay) + ' nominal · prices ' + fv(r.rpp, f1) : '')}${cell('Pay ÷ annual rent', fv(m.payrent, x => f1(x) + '×'))}${cell('Rent share of income', fv(m.rentsh, pc))}</div>
+      <h3>Talent attraction · ${m.talent == null ? '—' : f0(m.talent)}</h3>${comp([['Net domestic migration per resident (IRS 2022–23)', fv(r.nm, pcs), P.nm], ['Share aged 25–44', fv(r.a2544, pc1), P.a2544], ["Bachelor's or higher, adults 25+", fv(r.ba, pc), P.ba]])}
+      <h3>Resilience · ${m.resil == null ? '—' : f0(m.resil)}</h3>${comp([['Economic diversity (effective sectors)', fv(r.es, f1), P.es], ['Hazard loss per resident (lower is better)', fv(r.ealpc, x => '$' + f0(x)), P.eal], ['Social vulnerability (lower is better)', fv(r.sovi, f1), P.sovi], ['Community resilience', fv(r.resl, f1), P.resl]])}
+      <h3>Growth pattern · ${m.gq == null ? '—' : esc(GQ[m.gq][0])}</h3><div class="grid">${cell('Population 2020–25', fv(m.pg, pcs))}${cell('Jobs 2019–25', fv(m.jg, pcs))}${cell('Home prices 2020–25', fv(m.hp5, pcs))}</div>
+      <h3>Concentration risk · ${m.conc == null ? '—' : f0(m.conc)}</h3>${comp([['Sector concentration (fewer effective sectors)', fv(r.es, f1), P.esc], ['Largest company’s share of Corporate Power' + (m.lc ? ' (' + m.lc + ')' : ''), fv(r.lcs, pc), P.lcs], ['Corporate activity run from elsewhere', fv(r.bs, pc), P.bs]])}
+      ${strip}${ctys}`;
+  }
+  function hoNat() {
+    if (D.hoN) return D.hoN;
+    const o = {}; for (const v of Object.values(D.ho.rows)) D.ho.fields.forEach((x, i) => { if (D.ho.additive.includes(x)) o[x] = (o[x] || 0) + v[i]; });
+    return (D.hoN = o);
+  }
+  function hoArea(a, A, strip, ctys) {
+    const m = a.m, n = a.ho, U = D.hol.us, N = hoNat();
+    if (!n) return '<p class="note">No housing and demographic data for this area.</p>';
+    const cell = (k, v, sub) => `<div><div class="k">${k}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const P = v => v == null ? null : pcs(v);
+    const lab = S.lv === 'county' ? 'the county’s own published medians' : 'ACS medians published for this area';
+    return `<p class="note">Context layer: described, not scored.</p>
+      <h3>Growth</h3><div class="grid">
+        ${cell('Population 2025', big(n.pop25))}${cell('Change since 2020', P(m.pch), 'US ' + pcs(N.pop25 / N.pop20 - 1))}
+        ${cell('Net domestic migration', P(m.dmig), big(Math.round(n.dommig)) + ' people')}${cell('Net international migration', P(m.imig), big(Math.round(n.intmig)) + ' people')}
+        ${cell('Natural change', P(m.nat), 'births minus deaths')}${cell('Change 2024–25', P(m.pch1))}</div>
+      <h3>People</h3><div class="grid">
+        ${cell('Median age', m.medage == null ? null : f1(m.medage), 'US ' + f1(U.med_age))}${cell('Under 18 · 65 and over', m.u18 == null ? null : pc(m.u18) + ' · ' + pc(m.a65))}
+        ${cell('Foreign-born', m.fbs == null ? null : pc1(m.fbs), 'US ' + pc1(N.fb / N.fb_u))}${cell('Diversity index', m.divx == null ? null : pc(m.divx))}
+        ${cell('Median household income', m.inc == null ? null : '$' + f0(m.inc), 'US $' + f0(U.med_inc))}${cell('Poverty rate', m.pov == null ? null : pc1(m.pov), 'US ' + pc1(N.pov / N.pov_u))}</div>
+      <h3>Housing</h3><div class="grid">
+        ${cell('Median home value', m.val == null ? null : '$' + f0(m.val), m.vti == null ? '' : f1(m.vti) + '× income')}${cell('Median gross rent', m.rentm == null ? null : '$' + f0(m.rentm), 'US $' + f0(U.med_rent))}
+        ${cell('Rent-burdened renters', m.burd == null ? null : pc(m.burd), 'US ' + pc(N.burd / N.burd_u))}${cell('Homeownership', m.ownr == null ? null : pc(m.ownr), 'US ' + pc(N.own / (N.own + N.rent)))}
+        ${cell('Units permitted 2025', big(n.permits), m.prm == null ? '' : f1(m.prm) + ' per 1,000 residents')}${cell('Home prices since 2020', P(m.hpi5), m.hpi1 == null ? '' : pcs(m.hpi1) + ' in 2024–25')}</div>
+      <p class="note">Medians are ${lab} (ACS 2020–24). Population change and migration: Census Vintage 2025 estimates. Home prices: FHFA county index, weighted by owner-occupied homes.</p>
+      ${migSection(a)}${rgNote('housing', S.lv, a.k)}${strip}${ctys}`;
+  }
+  function hlArea(a, A, strip, ctys) {
+    const m = a.m, n = a.he, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No health data for this area.</p>';
+    const comps = HLTH_COMP.map(([ck, t]) => {
+      const w = D.hl.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const cset = new Set(a.cty);
+    const hs = (D.hdet.hospitals || []).filter(r => cset.has(r[1])).slice(0, 10);
+    const htab = hs.length ? `<h3>Largest hospitals</h3><table class="l"><tbody>${hs.map(r => `<tr><td>${esc(r[0])}${r[3] ? ' <span class="small">major teaching</span>' : ''}</td><td class="n">${f0(r[2])} beds</td></tr>`).join('')}</tbody></table><p class="note">Hospitals with 200 or more beds or a major teaching role (CMS Provider of Services, Q3 2026). Major teaching beds count double in the component.</p>` : '';
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
+    const mtab = cls.length ? `<h3>Health mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs by subsector.</p>` : '';
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Health points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Health care jobs</div><div class="v">${f0(n.carejobs)}</div></div>
+        <div><div class="k">Health care share of jobs</div><div class="v">${m.hsh == null ? '—' : pc1(m.hsh)}</div></div>
+        <div><div class="k">Hospital beds</div><div class="v">${f0(n.beds)}${n.majteach > 0 ? ` <span class="small">${f0(n.majteach)} major teaching hospital${n.majteach > 1 ? 's' : ''}</span>` : ''}</div></div>
+        <div><div class="k">NIH grants FY2025</div><div class="v">${money(n.nih)}</div></div>
+        <div><div class="k">Life sciences jobs</div><div class="v">${f0(n.lsjobs)}</div></div>
+        ${n.phys != null ? `<div><div class="k">Physicians</div><div class="v">${f0(n.phys)} <span class="small">${m.ppk == null ? '' : f2(m.ppk) + ' per 1,000 residents'}</span></div></div>` : ''}</div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${gSection('health', a)}${rgNote('health', S.lv, a.k)}${strip}${mtab}${htab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW cells` : ''}. NIH grants are placed where the work is performed; NIH’s own intramural research in Bethesda is not a grant and is not counted.</p>`;
+  }
+  function pubArea(a, A, strip, ctys) {
+    const m = a.m, n = a.g, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No public sector data for this area.</p>';
+    const comps = PUB_COMP.map(([ck, t]) => {
+      const w = D.pub.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const cset = new Set(a.cty);
+    const labs = (D.pdet.labs || []).map(r => [r[0], d3.sum(Object.entries(r[2]).filter(([f]) => cset.has(f)), e => e[1]) * r[1]]).filter(r => r[1] > 0);
+    const ltab = labs.length ? `<h3>Federal labs (FFRDCs)</h3><table class="l"><tbody>${labs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[1] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">NCSES R&D expenditures FY2025 (Idaho National Laboratory and Green Bank: FY2024). The component takes the square root per lab.</p>` : '';
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
+    const mtab = cls.length ? `<h3>Government employment mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs (federal excluding the Postal Service); military: ACS 2020–24 armed forces members by residence.</p>` : '';
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Public sector points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Federal civilian jobs</div><div class="v">${f0(n.fedjobs)}</div></div>
+        <div><div class="k">Armed forces members</div><div class="v">${f0(n.mil)}</div></div>
+        <div><div class="k">State government jobs</div><div class="v">${f0(n.statejobs)}</div></div>
+        <div><div class="k">Federal contracts FY2025</div><div class="v">${money(n.contracts * 1e6)}</div></div>
+        <div><div class="k">Grants to universities and nonprofits</div><div class="v">${money(n.grants * 1e6)}</div></div></div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${gSection('public', a)}${rgNote('public', S.lv, a.k)}${strip}${mtab}${ltab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW state-government cells` : ''}. Contracts are booked where work is performed as reported by agencies; some large contracts are reported at a contracting office.</p>`;
+  }
+  function indArea(a, A, strip, ctys) {
+    const m = a.m, n = a.y, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No industrial data for this area.</p>';
+    const comps = IND_COMP.map(([ck, t]) => {
+      const w = D.ind.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const cset = new Set(a.cty), X = D.ddet;
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]).slice(0, 6), ct = d3.sum(Object.values(a.c || {}));
+    const mtab = cls.length ? `<h3>Largest manufacturing industries</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)} jobs</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025, 3-digit NAICS; suppressed cells filled.</p>` : '';
+    const rf = (X.refineries || []).filter(r => cset.has(r[1]));
+    const rtab = rf.length ? `<h3>Refineries</h3><table class="l"><tbody>${rf.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${f0(r[2])} b/cd</td></tr>`).join('')}</tbody></table><p class="note">EIA crude distillation capacity, January 1 2026. The component takes the square root per refinery.</p>` : '';
+    const pls = (X.plants || []).filter(r => cset.has(r[1])).slice(0, 5);
+    const cps = (X.clean_plants || []).filter(r => cset.has(r[1])).slice(0, 6);
+    const cptab = cps.length ? `<h3>Largest clean-energy plants</h3><table class="l"><tbody>${cps.map(r => `<tr><td>${esc(r[0])} <span class="small">${esc(Object.keys(r[3]).join(', '))}</span></td><td class="n">${f0(r[2])} MW</td></tr>`).join('')}</tbody></table><p class="note">Wind, solar, battery and geothermal nameplate capacity, operating or under construction (EIA-860 2025). The component takes the square root per plant.</p>` : '';
+    const ptab = pls.length ? `<h3>Largest power plants by generation</h3><table class="l"><tbody>${pls.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${f1(r[2] / 1e6)} TWh</td></tr>`).join('')}</tbody></table><p class="note">EIA-923 2025 net generation. The component takes the square root per plant.</p>` : '';
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Industrial points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per job)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Manufacturing jobs 2025</div><div class="v">${f0(n.mjobs)} <span class="small">${m.msh == null ? '' : pc1(m.msh)}</span></div></div>
+        <div><div class="k">Manufacturing GDP 2024</div><div class="v">${money(n.mgdp * 1e6)}</div></div>
+        <div><div class="k">Extraction GDP 2024</div><div class="v">${n.xgdp > 0 ? money(n.xgdp * 1e6) : '—'}</div></div>
+        <div><div class="k">Net generation 2025</div><div class="v">${n.gen_mwh > 0 ? f1(n.gen_mwh / 1e6) + ' TWh' : '—'}</div></div>
+        <div><div class="k">Refining capacity</div><div class="v">${n.ref_bcd > 0 ? f0(n.ref_bcd) + ' b/cd' : '—'}</div></div>
+        ${n.clean_mw != null ? `<div><div class="k">Clean-energy capacity</div><div class="v">${n.clean_mw > 0 ? f0(n.clean_mw) + ' MW' : '—'}${n.build_mw > 0 ? ` <span class="small">${f0(n.build_mw)} MW building</span>` : ''}</div></div>` : ''}</div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${gSection('industrial', a)}${rgNote('industrial', S.lv, a.k)}${strip}${mtab}${rtab}${ptab}${cptab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from cells filled for suppression (QCEW, BEA)` : ''}.</p>`;
+  }
+  function compArea(a, A, strip) {
+    const m = a.m, k = a.k, lv = S.lv, USPOP = D.base._pop, e = 1000 * a.b.pop / USPOP, W = cwSum() || 1;
+    const rows = CPIL.map(([id, t, pk], i) => { const R = id === 'cpi' ? A.ranks.cp : (agg(id, lv).ranks.pts); const inten = (a.q[id] + 1) / (e + 1);
+      return `<tr><td><i class="dot" style="background:${leadCats()[i].c}"></i>${esc(t)}<span class="small"> · weight ${pc(S.cw[id] / W)}</span></td><td class="n">${f2(a.q[id])}</td><td class="n">${f2(inten)}×</td><td class="n s">${R && R.get(k) ? '#' + R.get(k) : '—'}</td></tr>`; }).join('');
+    const C = D.cdet, pr = profRow(lv, k);
+    const profH = pr ? (() => { const P = profMeta(lv)[pr[0]]; return `<h3>Metro profile</h3><p><i class="dot" style="background:${profCats()[pr[0]].c}"></i><b>${esc(P.name)}</b>${pr[1] > 1 ? ' <span class="small">(with current data, now closer to another profile; the original assignment is kept)</span>' : pr[1] > 0.85 ? ' <span class="small">(borderline: nearly as close to another profile)</span>' : ''}${P.subtypes && P.subtypes.length > 1 ? `<br><span class="small">Subtype:</span> <i class="dot" style="background:${subCats(pr[0])[pr[pr.length - 1]].c}"></i>${esc(P.subtypes[pr[pr.length - 1]].name)} <span class="small">· ${esc(P.subtypes[pr[pr.length - 1]].desc)}</span>` : ''}</p><p class="note">${esc(P.desc)} ${f0(P.n)} ${reclOn(lv) ? esc(LVL[lv]) : 'CBSAs'} share this profile${reclOn(lv) ? ' at this level' : ''}, e.g. ${P.examples.filter(x => x !== k).slice(0, 4).map(x => esc(nameOf(reclOn(lv) ? lv : 'cbsa', x, true))).join(', ')}.</p>`; })()
+      : lv !== 'cbsa' ? '<p class="note">Metro profiles are defined for CBSAs.</p>' : '';
+    return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Composite points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · your weights</span></div>
+      <div class="grid"><div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div><div><div class="k">Leading pillar</div><div class="v">${m.lead == null ? '—' : esc(CPIL[m.lead][1])}</div></div></div>
+      ${profH}
+      <h3>Pillars</h3><table class="l"><tbody><tr><td></td><td class="n s">Points</td><td class="n s">Intensity</td><td class="n s">Rank</td></tr>${rows}</tbody></table>
+      <p class="note">Intensity = points ÷ the area’s population share of 1,000, shrunk by 1 point toward the national rate. Ranks among ${esc(LVL[lv])} in each pillar.</p>
+      ${strip}`;
+  }
+  function tourArea(a, A, strip, ctys) {
+    const m = a.m, n = a.t, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No tourism data for this area.</p>';
+    const comps = TOUR_COMP.map(([ck, t]) => {
+      const w = D.tour.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const cset = new Set(a.cty);
+    const pk = (D.tdet.parks || []).map(r => [r[0], d3.sum(Object.entries(r[2]).filter(([f]) => cset.has(f)), e => e[1]) * r[1], r[4]]).filter(r => r[1] >= 1000).sort((x, y) => y[1] - x[1]).slice(0, 8);
+    const ptab = pk.length ? `<h3>National park units</h3><table class="l"><tbody>${pk.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${big(Math.round(r[1]))}</td></tr>`).join('')}</tbody></table><p class="note">NPS recreation visits 2025 in this area (a park spanning several counties is shared by land area). The component takes the square root per park; NPS groups such as the National Mall memorials count as one destination.</p>` : '';
+    const cx = (D.tdet.complexes || []).map(r => [r[0], d3.sum(Object.entries(r[2]).filter(([f]) => cset.has(f)), e => e[1]), r[3]]).filter(r => r[1] > 0);
+    const ctab = cx.length ? `<h3>Resorts and theme parks</h3><table class="l"><tbody>${cx.map(r => `<tr><td><b>${esc(r[0])}</b>${r[2].length > 1 ? ' <span class="small">' + esc(r[2].map(x => x[0]).join(', ')) + '</span>' : ''}</td><td class="n">${big(r[1])}</td></tr>`).join('')}</tbody></table><p class="note">2025 attendance, TEA Global Experience Index (North America top 20 theme parks and water parks). Each resort counts as one destination under the square-root rule.</p>` : '';
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
+    const mtab = cls.length ? `<h3>Activity mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)} jobs</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs, NAICS 721, 713, 712 and 711, and film, broadcasting and publishing (512, 516, 5131); suppressed cells filled.</p>` : '';
+    const prov = D.tour.version.includes('provisional') ? '<p class="note"><b>Provisional:</b> resort and theme-park complexes (half of Destinations) not loaded; weights rescaled over the loaded data.</p>' : '';
+    return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Tourism points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Lodging jobs 2025</div><div class="v">${f0(n.lodge)}</div></div>
+        <div><div class="k">Visitor-serving excess jobs</div><div class="v">${f0(n.exc)}</div></div>
+        <div><div class="k">Second homes</div><div class="v">${f0(n.home)}</div></div>
+        <div><div class="k">${n.parkatt ? 'Park visits 2025 (NPS · theme parks)' : 'National park visits 2025'}</div><div class="v">${n.visits ? big(n.visits) : '—'}${n.parkatt ? ' · ' + big(n.parkatt) : ''}</div></div>
+        <div><div class="k">Outdoor recreation VA 2024</div><div class="v">${money(n.outva * 1e6)} <span class="small">modelled</span></div></div>
+        ${n.crea != null ? `<div><div class="k">Creative industries jobs 2025</div><div class="v">${f0(n.crea)}</div></div>` : ''}</div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${gSection('tourism', a)}${strip}${mtab}${ctab}${ptab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points measured in the area’s own counties${n.alloc > 0 ? `; ${pc(n.alloc / n.pts)} from outdoor value added shared from state totals` : ''}${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW cells` : ''}.</p>`;
+  }
+  function xPartners(a) {
+    if (!D.xflo) return '';
+    const k = a.k, L = D.xflo.modes.air.levels[S.lv], F = D.xflo.modes.freight;
+    const ap = L.pairs.filter(p => p[0] === k || p[1] === k).slice(0, 6), st = L.stats[k];
+    const air = ap.length ? `<h3>Air connections</h3><table class="l"><tbody>${ap.map(p => { const o = p[0] === k ? p[1] : p[0]; return `<tr><td>${isArea(o) ? `<button type="button" class="lnk" data-lv="${S.lv}" data-k="${o}">${esc(nameOf(S.lv, o, true))}</button>` : esc(nameOf(S.lv, o, true))}</td><td class="n">${big(p[2])}</td></tr>`; }).join('')}</tbody></table><p class="note">Passengers on direct domestic flights to and from each place, both directions (BTS T-100, 2025)${st ? `; ${big(st[0])} in all, to ${f0(st[1])} places` : ''}.</p>` : '';
+    const z = (() => { const c = a.cty.slice().sort((x, y) => (D.base.rows[y] || [0, 0, 0])[2] - (D.base.rows[x] || [0, 0, 0])[2])[0]; return F.county_zone[c]; })();
+    const zp = z ? F.pairs.filter(p => p[0] === z || p[1] === z).slice(0, 6) : [], zs = z && F.stats[z];
+    const frt = zp.length ? `<h3>Freight partners · ${esc(F.zones[z][0])} zone</h3><table class="l"><tbody>${zp.map(p => { const o = p[0] === z ? p[1] : p[0]; return `<tr><td>${esc(F.zones[o][0])}</td><td class="n">${f1((p[2] + p[3]) / 1e3)}M tons</td></tr>`; }).join('')}</tbody></table><p class="note">FAF 2024 tons between this area’s FAF zone and others, both directions${zs ? `; ${f1(zs[0] / 1e3)}M tons to and from other zones${zs[2] != null ? ', ' + f1(zs[2] / 1e3) + 'M within the zone' : ''}` : ''}. Zones are coarser than metros.</p>` : '';
+    return air + frt;
+  }
+  function infraArea(a, A, strip, ctys) {
+    const m = a.m, n = a.x, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No infrastructure data for this area.</p>';
+    const comps = INFRA_COMP.map(([ck, t]) => {
+      const w = D.infra.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const cset = new Set(a.cty), X = D.xdet;
+    const apts = (X.airports || []).filter(r => cset.has(r[2])).slice(0, 8);
+    const atab = apts.length ? `<h3>Airports</h3><table class="l"><thead><tr><th></th><th class="n">Enplanements</th><th class="n">Cargo (lbs)</th></tr></thead><tbody>${apts.map(r => `<tr><td><b>${esc(r[0])}</b> ${esc(r[1])}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td><td class="n">${r[4] ? big(r[4]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">FAA CY2025. The components take the square root per airport.</p>` : '';
+    const prts = (X.ports || []).filter(r => r[1].some(f => cset.has(f)));
+    const ptab = prts.length ? `<h3>Ports</h3><table class="l"><thead><tr><th></th><th class="n">Short tons</th><th class="n">TEUs</th></tr></thead><tbody>${prts.map(r => `<tr><td>${esc(r[0])}${r[1].length > 1 ? ' <span class="small">(split across ' + r[1].length + ' counties)</span>' : ''}</td><td class="n">${big(r[2])}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">Tonnage: USACE 2024; TEUs: BTS 2023. The component takes the square root per port.</p>` : '';
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]).slice(0, 6), ct = d3.sum(Object.values(a.c || {}));
+    const mtab = cls.length ? `<h3>Freight by mode</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">Share of FAF 2024 tons originating or terminating in the area’s FAF zone(s), as allocated; modelled.</p>` : '';
+    const plants = (X.plants || []).filter(r => cset.has(r[1])).slice(0, 5);
+    const ltab = plants.length ? `<h3>Largest power plants</h3><table class="l"><tbody>${plants.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${f0(r[2])} MW</td></tr>`).join('')}</tbody></table><p class="note">EIA-860 2025 nameplate capacity, plants of 100 MW or more. The component takes the square root per plant.</p>` : '';
+    const prov = D.infra.version.includes('provisional') ? '<p class="note"><b>Provisional:</b> broadband uses ACS fixed-broadband subscriptions as a stand-in for FCC gigabit availability.</p>' : '';
+    return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Infrastructure points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per resident)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Enplanements 2025</div><div class="v">${n.enpl ? big(n.enpl) : '—'}</div></div>
+        <div><div class="k">Logistics jobs 2025</div><div class="v">${f0(n.logjobs)}</div></div>
+        <div><div class="k">Logistics share of jobs</div><div class="v">${m.lsh == null ? '—' : pc1(m.lsh)}</div></div>
+        <div><div class="k">Freight 2024 (modelled)</div><div class="v">${big(n.frt_ktons * 1e3)} tons</div></div>
+        <div><div class="k">Generating capacity</div><div class="v">${f0(n.mw)} MW</div></div>
+        <div><div class="k">Gigabit broadband (homes)</div><div class="v">${n.hh > 0 ? pc(n.bbhh / n.hh) : '–'}</div></div><div><div class="k">Mobile 5G (land area)</div><div class="v">${n.area > 0 ? pc(n.m5g / n.area) : '–'}</div></div></div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${strip}${atab}${ptab}${mtab}${xPartners(a)}${ltab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points measured at the area’s own facilities and counties${n.alloc > 0 ? `; ${pc(n.alloc / n.pts)} from freight shared within FAF zones (modelled)` : ''}${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW cells` : ''}.</p>`;
+  }
+  function iflowSec(a) {
+    if (!D.iflo) return '';
+    const L = D.iflo.levels[S.lv], st = L.stats[a.k], k = a.k;
+    if (!st || st[0] < 1) return '';
+    const inn = L.pairs.filter(p => p[1] === k).slice(0, 5), out = L.pairs.filter(p => p[0] === k).slice(0, 5);
+    const li = (o, v) => `<tr><td>${isArea(o) ? `<button type="button" class="lnk" data-k="${esc(o)}">${esc(nameOf(S.lv, o, true))}</button>` : esc(nameOf(S.lv, o, true))}</td><td class="n">${f0(v)}</td></tr>`;
+    const ext = S.lv === 'cbsa' ? (D.iflo.ext_top[k] || []) : [];
+    const etab = ext.length ? `<p class="small">Largest organizations inventing here, headquartered elsewhere</p><table class="l"><tbody>${ext.map(([key, v]) => { const o = D.iflo.orgs[key] || ['?', '', '']; return `<tr><td>${esc(o[0])}${o[2] ? ` <span class="small">${esc(nameOf('cbsa', o[2], true))}</span>` : o[1] === 'foreign' ? ' <span class="small">abroad</span>' : ''}</td><td class="n">${f0(v)}</td></tr>`; }).join('')}</tbody></table>` : '';
+    return `<h3>Patent flows</h3><div class="grid">
+        <div><div class="k">Invented here (assigned)</div><div class="v">${f0(st[0])}</div></div><div><div class="k">R&D branch share</div><div class="v">${pc(st[2] / st[0])}</div></div>
+        <div><div class="k">Directed from here</div><div class="v">${f0(st[3])}</div></div><div><div class="k">Invention control ratio</div><div class="v">${f2(st[3] / st[0])}×</div></div></div>
+      ${etab}
+      ${inn.length ? `<p class="small">HQ areas directing invention here</p><table class="l"><tbody>${inn.map(p => li(p[0], p[2])).join('')}</tbody></table>` : ''}
+      ${out.length ? `<p class="small">Where organizations headquartered here invent</p><table class="l"><tbody>${out.map(p => li(p[1], p[2])).join('')}</tbody></table>` : ''}
+      <p class="note">Utility patents granted 2021–2025, fractional by US inventor and by assignee. Headquarters: CPI HQ for the ${f0(D.iflo.cpi_companies || 1349)} matched companies (52% of assigned patents), otherwise the assignee’s address (universities, labs, smaller firms). R&D branch share = invented here for organizations headquartered elsewhere or abroad.</p>`;
+  }
+  function innoArea(a, A, strip, ctys) {
+    const m = a.m, n = a.i, k = a.k, lv = S.lv;
+    if (!n) return '<p class="note">No innovation data for this area.</p>';
+    const comps = INNO_COMP.map(([ck, t]) => {
+      const w = D.inno.weights[ck.slice(2)] || 0, share = n.pts > 0 ? n[ck] / n.pts : 0, tilt = w ? share / w : 0;
+      if (!w) return `<tr><td>${esc(t)}</td><td class="n s" colspan="2">not loaded yet</td></tr>`;
+      return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
+    }).join('');
+    const lab = D.idet.class_labels || {};
+    const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]).slice(0, 6), ct = d3.sum(Object.values(a.c || {}));
+    const ctab = cls.length ? `<h3>Largest technology classes</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td><b>${esc(c)}</b> ${esc(lab[c] || '')}</td><td class="n">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">Share of the area’s patents (fractional), CPC classes.</p>` : '';
+    const cset = new Set(a.cty);
+    const unis = (D.idet.institutions || []).filter(r => cset.has(r[1])).slice(0, 8);
+    const utab = unis.length ? `<h3>University R&D</h3><table class="l"><tbody>${unis.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2])}</td></tr>`).join('')}</tbody></table><p class="note">NSF HERD FY2024 total R&D as reported; the component takes the square root per institution.</p>` : '';
+    const prov = D.inno.version.includes('provisional') ? '<p class="note"><b>Provisional:</b> patents not loaded yet; points use the other four components.</p>' : '';
+    return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Innovation points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
+      <div class="grid">
+        <div><div class="k">Intensity (per job)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
+        <div><div class="k">Patents 2021–25</div><div class="v">${D.inno.totals.patents > 0 ? f0(n.patents) : '—'}</div></div>
+        <div><div class="k">University R&D FY24</div><div class="v">${n.rd_raw ? money(n.rd_raw) : '—'}</div></div>
+        <div><div class="k">Tech share of jobs</div><div class="v">${m.tsh == null ? '—' : pc1(m.tsh)}</div></div>
+        <div><div class="k">Business applications 2025</div><div class="v">${f0(n.apps)}</div></div>
+        <div><div class="k">Form D sold 2021–25</div><div class="v">${n.formd_raw ? money(n.formd_raw) : '—'}</div></div></div>
+      <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
+      <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
+      ${strip}${iflowSec(a)}${ctab}${utab}${ctys}
+      <h3>Reliability</h3><p class="note">${pc(m.rel)} of points measured in the area’s own counties${n.alloc > 0 ? `; ${pc(n.alloc / n.pts)} allocated from an OEWS area total (tech workforce)` : ''}.</p>`;
+  }
+  function comparePanel() {
+    const A = agg(S.pid, S.lv), lv = S.lv, a = A.map.get(S.sel), b = A.map.get(S.cmp);
+    if (!a || !b) return '<p class="note">No data for one of these areas.</p>';
+    const na = nameOf(lv, a.k, true), nb = nameOf(lv, b.k, true);
+    const head = `<div class="back"><button type="button" class="lnk">← ${esc(na)} only</button></div>
+      <h2>${esc(na)} <span class="vs">and</span> ${esc(nb)}</h2>
+      <div class="chips"><span class="chip">${esc(LV[lv])}</span><span class="chip a">${esc(na)}</span><span class="chip b">${esc(nb)}</span></div>
+      <div class="cmpbar"><button type="button" class="pvbtn" data-act="swap">Swap</button> <button type="button" class="pvbtn" data-act="endcmp">End comparison</button></div>`;
+    const LA = agg('labor', lv), LR = LA.ranks.pts, st = D.flo && D.flo.levels[lv].stats, la = (LA.map.get(a.k) || { m: {} }).m, lb = (LA.map.get(b.k) || { m: {} }).m;
+    const sa = st && st[a.k], sb = st && st[b.k];
+    const row = (label, fa, fb) => `<tr><td>${label}</td><td class="n">${fa}</td><td class="n">${fb}</td></tr>`;
+    const v = (x, f) => x == null || !isFinite(x) ? '—' : f(x);
+    const metrics = `<h3>Side by side</h3><table class="l cmp"><thead><tr><th></th><th class="n">${esc(na)}</th><th class="n">${esc(nb)}</th></tr></thead><tbody>
+      ${row('Labor points', v(la.pts, f2) + (LR.get(a.k) ? ` <span class="small">#${LR.get(a.k)}</span>` : ''), v(lb.pts, f2) + (LR.get(b.k) ? ` <span class="small">#${LR.get(b.k)}</span>` : ''))}
+      ${D.cdet ? (() => { const CR = agg('composite', lv); const ca = CR.map.get(a.k), cb = CR.map.get(b.k); return row('Composite points (your weights)', ca ? f2(ca.m.pts) + ` <span class="small">#${CR.ranks.pts.get(a.k)}</span>` : '—', cb ? f2(cb.m.pts) + ` <span class="small">#${CR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.fin ? (() => { const FR = agg('finance', lv); const fa = FR.map.get(a.k), fb = FR.map.get(b.k); return row('Finance points', fa ? f2(fa.m.pts) + ` <span class="small">#${FR.ranks.pts.get(a.k)}</span>` : '—', fb ? f2(fb.m.pts) + ` <span class="small">#${FR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.hl ? (() => { const HR2 = agg('health', lv); const fa = HR2.map.get(a.k), fb = HR2.map.get(b.k); return row('Health points', fa ? f2(fa.m.pts) + ` <span class="small">#${HR2.ranks.pts.get(a.k)}</span>` : '—', fb ? f2(fb.m.pts) + ` <span class="small">#${HR2.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.pub ? (() => { const GR = agg('public', lv); const ga = GR.map.get(a.k), gb = GR.map.get(b.k); return row('Public sector points', ga ? f2(ga.m.pts) + ` <span class="small">#${GR.ranks.pts.get(a.k)}</span>` : '—', gb ? f2(gb.m.pts) + ` <span class="small">#${GR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.ind ? (() => { const YR = agg('industrial', lv); const ya = YR.map.get(a.k), yb = YR.map.get(b.k); return row('Industrial points', ya ? f2(ya.m.pts) + ` <span class="small">#${YR.ranks.pts.get(a.k)}</span>` : '—', yb ? f2(yb.m.pts) + ` <span class="small">#${YR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.tour ? (() => { const TR = agg('tourism', lv); const ta = TR.map.get(a.k), tb = TR.map.get(b.k); return row('Tourism points', ta ? f2(ta.m.pts) + ` <span class="small">#${TR.ranks.pts.get(a.k)}</span>` : '—', tb ? f2(tb.m.pts) + ` <span class="small">#${TR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.infra ? (() => { const XR = agg('infrastructure', lv); const xa = XR.map.get(a.k), xb = XR.map.get(b.k); return row('Infrastructure points', xa ? f2(xa.m.pts) + ` <span class="small">#${XR.ranks.pts.get(a.k)}</span>` : '—', xb ? f2(xb.m.pts) + ` <span class="small">#${XR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${D.inno ? (() => { const IR = agg('innovation', lv); const ia = IR.map.get(a.k), ib = IR.map.get(b.k); return row('Innovation points', ia ? f2(ia.m.pts) + ` <span class="small">#${IR.ranks.pts.get(a.k)}</span>` : '—', ib ? f2(ib.m.pts) + ` <span class="small">#${IR.ranks.pts.get(b.k)}</span>` : '—'); })() : ''}
+      ${row('Labor intensity (per resident 16–64)', v(la.int, x => f2(x) + '×'), v(lb.int, x => f2(x) + '×'))}
+      ${row('Covered jobs 2025', big(a.b.jobs), big(b.b.jobs))}
+      ${row('Average annual pay', v(la.pay, x => '$' + f0(x)), v(lb.pay, x => '$' + f0(x)))}
+      ${row("Bachelor's or higher (25+)", v(la.ba, pc), v(lb.ba, pc))}
+      ${row('Effective sectors', v(la.es, f1), v(lb.es, f1))}
+      ${row('Population 2025', big(a.b.pop), big(b.b.pop))}
+      ${row('GDP 2024', money(a.b.gdp * 1e6), money(b.b.gdp * 1e6))}
+      ${a.m.rpc != null ? row('Real income per resident 2024', v(a.m.rpc, x => '$' + f0(x)), v(b.m.rpc, x => '$' + f0(x))) + row('Price level (US = 100)', v(a.m.rpp, f1), v(b.m.rpp, f1)) + row('Job growth since 2019', v(a.m.jg6, pcs), v(b.m.jg6, pcs)) + row('Real GDP growth since 2019', v(a.m.gg5, pcs), v(b.m.gg5, pcs)) : ''}
+      ${D.ho ? (() => { const H = agg('housing', lv), ha = (H.map.get(a.k) || { m: {} }).m, hb = (H.map.get(b.k) || { m: {} }).m; return row('Population change 2020–25', v(ha.pch, pcs), v(hb.pch, pcs)) + row('Median household income', v(ha.inc, x => '$' + f0(x)), v(hb.inc, x => '$' + f0(x))) + row('Home value ÷ income', v(ha.vti, x => f1(x) + '×'), v(hb.vti, x => f1(x) + '×')) + row('Median age', v(ha.medage, f1), v(hb.medage, f1)); })() : ''}
+      ${D.cl ? (() => { const Cc = agg('climate', lv), ca = (Cc.map.get(a.k) || { m: {} }).m, cb = (Cc.map.get(b.k) || { m: {} }).m; return row('Hazard loss per resident', v(ca.ealpc, x => '$' + f0(x)), v(cb.ealpc, x => '$' + f0(x))) + row('July average high', v(ca.jul, x => f1(x) + '°F'), v(cb.jul, x => f1(x) + '°F')) + row('Homes in the floodplain', v(ca.sfha, pc1), v(cb.sfha, pc1)); })() : ''}
+      ${row('Corporate Power points', a.cp > 0 ? f2(a.cp) : '—', b.cp > 0 ? f2(b.cp) : '—')}
+      ${sa && sb ? row('Jobs filled by residents', pc(sa[2] / sa[0]), pc(sb[2] / sb[0])) + row('Resident workers who work locally', pc(sa[2] / sa[1]), pc(sb[2] / sb[1])) : ''}
+      </tbody></table>`;
+    if (ATL(lv)) return head + metrics + '<p class="note">Commuting between atlas areas is not shown yet: the commuting files are county to county.</p>';
+    if (!pairReady()) { loadPair(); return head + '<h3>Commuting between them</h3><p class="note">Loading county-to-county commuting data…</p>' + metrics; }
+    const P = pairCalc(), ya = lodesYear(a), yb = lodesYear(b);
+    const yr = ya === yb ? ya : `${ya} (${na}) / ${yb} (${nb})`;
+    const share = (n, d) => d ? pc1(n / d) : '—';
+    const dirCell = (from, to, f, sf, stt) => `<div><div class="k">${esc(from)} → ${esc(to)}</div><div class="v">${f0(f.n)}</div>
+      <div class="small">${share(f.n, sf && sf[1])} of ${esc(from)}’s resident workers · ${share(f.n, stt && stt[0])} of ${esc(to)}’s jobs${f.n ? ` · ${pc(f.hi / f.n)} earn over $3,333/month` : ''}</div></div>`;
+    const net = P.ab.n - P.ba.n, tot = P.ab.n + P.ba.n;
+    const netTxt = !tot ? `No commuters between them in LODES ${esc(yr)}.`
+      : Math.abs(net) < 0.05 * tot ? `The flows roughly balance: ${f0(tot)} workers cross between them each day.`
+      : `${esc(net > 0 ? nb : na)} draws ${f0(Math.abs(net))} more workers from ${esc(net > 0 ? na : nb)} than it sends (${f0(tot)} cross in all).`;
+    const pairsAll = [...P.ab.pairs.map(q => [...q, 'ab']), ...P.ba.pairs.map(q => [...q, 'ba'])].sort((x, y) => y[2] - x[2]).slice(0, 10);
+    const ptab = pairsAll.length > 1 || lv !== 'county' ? `<h3>Largest county pairs</h3><table class="l"><tbody><tr><td class="s">Home county → work county</td><td class="n s">Workers</td></tr>${pairsAll.map(q => `<tr><td><i class="dot ${q[4]}"></i>${esc(nameOf('county', q[0]))} → ${esc(nameOf('county', q[1]))}</td><td class="n">${f0(q[2])}</td></tr>`).join('')}</tbody></table>` : '';
+    return head + `<h3>Commuting between them (LODES ${esc(yr)})</h3>
+      <div class="grid">${dirCell(na, nb, P.ab, sa, sb)}${dirCell(nb, na, P.ba, sb, sa)}</div>
+      <p class="note">${netTxt}</p>${ptab}${metrics}
+      <p class="note">Workers counted at their main job, home → work. LODES adds noise to small cells, so pairs under about 10 workers are approximate.</p>`;
+  }
+  function endCmp() { S.cmp = null; S.picking = false; S.pickNote = ''; sync(); if (S.sel) zoomTo(S.sel); }
+  function pick(k, e) {
+    if (!k) return;
+    if ((S.picking || (e && e.shiftKey)) && S.sel && k !== S.sel) { setCmp(k); return; }
+    if (S.picking) return;
+    select(k === S.sel && !S.cmp ? null : k, true);
+  }
+  function setCmp(k) { S.cmp = k; S.picking = false; S.pickNote = ''; sync(); zoomTo([S.sel, S.cmp]); }
+
+  // ---- state ----
+  function sync() {
+    drawSel(); drawFlows(); panel();
+    const h = hashOf();
+    if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+  }
+  const hashOf = () => S.pid === 'regions' ? rxHash() : S.pid + (S.sel ? '-' + S.lv + '-' + S.sel + (S.cmp ? (ATL(S.lv) ? '~' : '-') + S.cmp : '') : S.lv !== 'cbsa' ? '-' + S.lv : '');
+  function select(k, fromMap) { S.sel = k || null; S.cmp = null; S.picking = false; S.pickNote = ''; sync(); if (S.sel && !fromMap) zoomTo(S.sel); }
+  function zoomTo(k) {
+    if (!W) return;
+    const ks = new Set([].concat(k));
+    const fs = D.feat.filter(f => ks.has(keyOf(f.id, S.lv))); if (!fs.length) return;
+    const [[x0, y0], [x1, y1]] = path.bounds({ type: 'FeatureCollection', features: fs });
+    const s = Math.max(1, Math.min(10, 0.45 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
+    const t = d3.zoomIdentity.translate(W / 2 - s * (x0 + x1) / 2, H / 2 - s * (y0 + y1) / 2).scale(s);
+    svg.transition().duration(500).call(zoom.transform, t);
+  }
+  function setLevel(lv, keepSel) {
+    if (!LV[lv]) return;
+    if (ATL(lv) !== ATL(S.lv)) { const sel = keepSel ? S.sel : null; return show(S.pid, S.pid + '-' + lv + (sel ? '-' + sel : '')); }
+    S.lv = lv; S.cmp = null; S.picking = false; if (!keepSel) S.sel = null;
+    document.querySelectorAll('#pvlv button, #pvlva button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lv)));
+    searchList(); render(); sync();
+  }
+  function searchList() {
+    const m = new Map(), opts = [];
+    for (const lv of ATL(S.lv) ? ATLV : ['cbsa', 'div', 'csa', 'county']) {
+      const A = agg(S.pid, lv);
+      for (const a of A.list) {
+        if (!a.k) continue;
+        if (lv === 'div' && !D.nm.div[a.k]) continue;
+        if (lv === 'csa' && !D.nm.csa[a.k]) continue;
+        const n = nameOf(lv, a.k) + (lv === 'county' ? ' (county)' : lv === 'district' ? ' (district)' : lv === 'subregion' ? ' (subregion)' : lv === 'unit' && a.k.includes('-') ? ' (county piece)' : lv === 'unit' ? ' (county)' : '');
+        if (!m.has(n.toLowerCase())) { m.set(n.toLowerCase(), { lv, k: a.k }); opts.push(n); }
+      }
+    }
+    D.search = m;
+    $('#pvqlist').innerHTML = opts.sort().map(n => `<option value="${esc(n)}">`).join('');
+  }
+
+  // swap county rows and shapes for atlas-unit rows and shapes (and back); every pillar's rows are swapped together
+  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['inno', 'innovation'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['pub', 'public'], ['ind', 'industrial'], ['tour', 'tourism'], ['infra', 'infrastructure']];
+  const DSWAP = [['idet', 'innovation'], ['xdet', 'infrastructure'], ['tdet', 'tourism'], ['ddet', 'industrial'], ['pdet', 'public'], ['fdet', 'finance'], ['hdet', 'health']];
+  let geoOn = false;
+  const D0 = {};
+  async function geoUse(on) {
+    if (on === geoOn) return;
+    const GE = window.AtlasGeo;
+    if (on) {
+      const G = await GE.load();
+      ['ct', 'feat', 'xw', 'sec', ...SWAP.map(x => x[0]), ...DSWAP.map(x => x[0])].forEach(n => { D0[n] = D[n]; });
+      D.ct = G.topo; D.feat = topojson.feature(G.topo, G.topo.objects.counties).features;
+      const byId = new Map(D.feat.map(f => [f.id, f]));
+      D.xw = GE.unitXw(D0.xw, u => { const f = byId.get(u); return f ? d3.geoCentroid(f) : null; });
+      SWAP.forEach(([n, pid]) => { if (D0[n]) D[n] = GE.unitRows(pid, D0[n]); });
+      if (D0.sec) D.sec = Object.assign({}, D0.sec, { rows: GE.unitCols(D0.sec.rows, G.sector_keys) });
+      DSWAP.forEach(([n, pid]) => { if (D0[n] && D0[n].classes) D[n] = Object.assign({}, D0[n], { classes: GE.unitMap(D0[n].classes, G.class_keys[pid]) }); });
+    } else {
+      Object.keys(D0).forEach(n => { D[n] = D0[n]; });
+    }
+    geoOn = on; D.cent = null; D.atlLL = null; D.reg = {}; cache.clear(); laidOut = '';
+  }
+  async function show(pid, h) {
+    build();
+    document.body.dataset.view = 'pillar';
+    const first = S.pid !== pid; S.pid = pid;
+    $('#pvloading').style.display = 'grid'; $('#pvloading').textContent = 'Loading ' + ((window.Atlas.reg.pillars.find(p => p.id === pid) || {}).name || '') + ' data…';
+    try { await ensure(pid); } catch (e) { $('#pvloading').textContent = 'The pillar data could not be loaded: ' + e.message; return; }
+    const lvH = (() => { const q = (h || '').split('-'); return pid === 'regions' ? 'cbsa' : q[1] && LV[q[1]] ? q[1] : (first && pid !== 'regions' ? S.lv : S.lv) || 'cbsa'; })();
+    try { await geoUse(ATL(lvH)); } catch (e) { $('#pvloading').textContent = 'The atlas geography could not be loaded: ' + e.message; return; }
+    $('#pvloading').style.display = 'none';
+    ['#pvm', '#pvlv', '#pvtier', '#pvmode'].forEach(q => { $(q).parentElement.style.display = pid === 'regions' ? 'none' : ''; }); document.querySelector('#pv .pvsearch').style.display = pid === 'regions' ? 'none' : '';
+    if (pid === 'regions') { rxFromHash(h); try { await rxEnsure(); rxRun(); if (RX.res && RX.res.an.length) rxOptionsSoon(); } catch (er) { $('#pvloading').style.display = 'grid'; $('#pvloading').textContent = 'The regions network could not be loaded: ' + er.message; return; } }
+    const flowsHere = pid === 'labor' || ((pid === 'infrastructure' || pid === 'innovation' || pid === 'housing' || GFL[pid]) && reg().files && reg().files.flows);
+    $('#pvflowctl').style.display = flowsHere && !ATL(lvH) ? '' : 'none';
+    if (ATL(lvH)) { S.flows = false; $('#pvflows').checked = false; }
+    const xm = $('#pvxmode');
+    xm.style.display = pid === 'infrastructure' || pid === 'innovation' ? '' : 'none';
+    if (pid === 'infrastructure') { xm.innerHTML = '<option value="air">Air passengers</option><option value="freight">Freight (FAF zones)</option>'; xm.value = S.xmode || 'air'; }
+    if (pid === 'innovation') { xm.innerHTML = '<option value="asg">Company HQ → inventors</option><option value="co">Co-invention</option>'; xm.value = S.imode || 'asg'; }
+    $('#pvflowlab').textContent = pid === 'labor' ? 'Commuting flows' : pid === 'innovation' ? 'Patent flows' : pid === 'housing' ? 'Migration flows' : GFL[pid] ? GFL[pid].lab : 'Flows';
+    if (pid === 'innovation' && reg().files && reg().files.flows) { try { await ensureIFlows(); } catch (e) { } }
+    if (first) { S.flows = false; $('#pvflows').checked = false; }
+    if (pid === 'infrastructure') { try { await ensureXFlows(); } catch (e) { } }
+    const hasPat = D.inno && D.inno.totals.patents > 0;
+    const okM = m => (!m.needs || hasPat) && !(ATL(lvH) && (NOATL.has(m.kind) || m.flows));
+    $('#pvm').innerHTML = MEAS[pid].filter(okM).map(m => `<option value="${m.k}">${esc(m.t)}</option>`).join('');
+    if (S.m[pid] && !MEAS[pid].some(m => m.k === S.m[pid] && okM(m))) S.m[pid] = null;
+    if (!S.m[pid]) S.m[pid] = (MEAS[pid].find(okM) || MEAS[pid][0]).k;
+    $('#pvm').value = S.m[pid];
+    if (meas().flows && !D.flo) { try { await ensureFlows(); } catch (e) { } }
+    if (meas().kind === 'freg' && !D.freg) { try { await ensureFReg(); } catch (e) { } }
+    if (meas().kind === 'mega' && !D.mega) { try { await ensureMega(); } catch (e) { } }
+    if (S.pid === 'indices' && !D.mega) ensureMega().then(() => { if (S.pid === 'indices' && S.sel) panel(); }).catch(() => { });
+    if (meas().kind === 'creg' && !rgData(S.pid)) { try { await ensureRg(S.pid); } catch (e) { } }
+    // hash: pid[-level[-code]]
+    const parts = (h || '').split('-'); let lv = S.lv, sel = first ? null : S.sel, cmp = first ? null : S.cmp;
+    if (parts[1] && LV[parts[1]]) { lv = parts[1]; sel = parts[2] || null; cmp = (sel && parts[3]) || null; if (ATL(lv)) { const r = parts.slice(2).join('-').split('~'); sel = r[0] || null; cmp = (sel && r[1]) || null; } }
+    if (pid === 'regions' && ATL(lv)) { lv = 'cbsa'; sel = null; cmp = null; }
+    S.lv = lv; S.sel = sel; S.cmp = cmp; S.picking = false; markMode();
+    document.querySelectorAll('#pvlv button, #pvlva button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lv)));
+    laidOut = ''; layout(); searchList(); panel(); drawSel(); drawFlows();
+    if (S.sel) zoomTo(S.cmp ? [S.sel, S.cmp] : S.sel); else svg.call(zoom.transform, d3.zoomIdentity);
+    const hh = hashOf();
+    if (location.hash.slice(1) !== hh) { try { history.replaceState(null, '', '#' + hh); } catch (e) { } }
+  }
+  return { show, agg: (pid, lv) => agg(pid, lv), state: S };
+})();
