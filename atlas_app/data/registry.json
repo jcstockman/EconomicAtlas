@@ -15,7 +15,7 @@
    "Places (2026-11-29): the Economic Atlas Map's metro, county-pieces and United States views, area profiles and 46 indicators fold into the atlas as its geography layer and its Context and Outcomes data",
    "Atlas geography across pillars (2026-11-29): every pillar view offers metro areas, subregions, districts and atlas units beside OMB areas; pieces of split counties take county values by allocation key (estimated, interim). Places becomes the Metro Viewer, a metro drill-down with indicators and pillar points; its US view moves to the pillars' atlas-unit level",
    "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points",
-   "Pillars on atlas units (2026-11-29): Economic Base and Housing are rebuilt on atlas units (v2.0), allocated field by field for each figure's own year; the others keep keyed interim values until rebuilt"
+   "Pillars on atlas units (2026-11-29): Economic Base, Housing and Climate are rebuilt on atlas units (v2.0), allocated field by field for each figure's own year; the others keep keyed interim values until rebuilt"
   ],
   "levels": [
    "CBSA",
@@ -2289,7 +2289,7 @@
    "status": "live",
    "kind": "context",
    "phase": 10,
-   "version": "1.0",
+   "version": "2.0 (atlas units)",
    "question": "How exposed places are to natural hazards, what their climate is like and how it is changing, how clean their air is, and how their power is made.",
    "components": [
     {
@@ -2332,10 +2332,11 @@
    "flows": "None",
    "intensity_base": "Not applicable",
    "caveats": "Context layer: no points and not in the Composite. NRI scores are national percentiles for counties; for larger areas they are population-weighted averages, not recomputed percentiles, while expected losses are summed. Air quality covers only the ~920 counties with a monitor reporting 180+ days in 2025. Hawaii has no NOAA county climate series. GHGRP counts direct emissions where large facilities sit (a production, not consumption, measure) and its 2024 data have not been published. FEMA’s National Risk Index website was retired in 2025; the county table comes from FEMA’s public ArcGIS layer (NRI version December 2025).",
-   "notes": "NRI: FEMA National Risk Index counties layer (services.arcgis.com, owner FEMA), version December 2025: RISK_SCORE, EAL_VALT, SOVI_SCORE, RESL_SCORE, hazard EALT fields; exposure = building plus agriculture value. Declarations: OpenFEMA DisasterDeclarationsSummaries v2, declaration dates from 2000-01-01, distinct disaster numbers per area (a declaration covering several counties of a metro counts once), Biological (COVID-19) excluded, statewide (county 000) declarations assigned to every county in the state, Connecticut old-county declarations mapped to planning regions. NFIP: OpenFEMA NfipResidentialPenetrationRates (as of August 2026). Climate: NOAA nClimDiv county monthly tmax, tmin, precipitation, cooling and heating degree days and mean temperature; normals are 1991–2020 averages (25+ complete years); Connecticut planning regions use the former county with most of their land; DC uses the District series; larger areas population-weighted. Air: EPA annual AQI by county 2025, counties with 180+ days of AQI; unhealthy days annualized. GHGRP 2023 Direct Point Emitters placed by facility coordinates (onshore oil and gas production and other basin-level reporters not included). Energy: EIA-923 2025 net generation by reported fuel, plants placed by EIA-860 coordinates; renewable = sun, wind, water, geothermal, wood and other biomass; carbon-free adds nuclear.",
+   "notes": "NRI: FEMA National Risk Index counties layer (services.arcgis.com, owner FEMA), version December 2025: RISK_SCORE, EAL_VALT, SOVI_SCORE, RESL_SCORE, hazard EALT fields; exposure = building plus agriculture value. Declarations: OpenFEMA DisasterDeclarationsSummaries v2, declaration dates from 2000-01-01, distinct disaster numbers per area (a declaration covering several counties of a metro counts once), Biological (COVID-19) excluded, statewide (county 000) declarations assigned to every county in the state, Connecticut old-county declarations mapped to planning regions. NFIP: OpenFEMA NfipResidentialPenetrationRates (as of August 2026). Climate: NOAA nClimDiv county monthly tmax, tmin, precipitation, cooling and heating degree days and mean temperature; normals are 1991–2020 averages (25+ complete years); Connecticut planning regions use the former county with most of their land; DC uses the District series; larger areas population-weighted. Air: EPA annual AQI by county 2025, counties with 180+ days of AQI; unhealthy days annualized. GHGRP 2023 Direct Point Emitters placed by facility coordinates (onshore oil and gas production and other basin-level reporters not included). Energy: EIA-923 2025 net generation by reported fuel, plants placed by EIA-860 coordinates; renewable = sun, wind, water, geothermal, wood and other biomass; carbon-free adds nuclear. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take hazard losses, exposure and scores from FEMA's NRI census tracts (December 2025), climate normals and warming from NOAA nClimGrid-monthly sampled at 2020 tract centres of population (the piece's difference from its county on the grid added to, or its ratio applied to, the county's published value), GHGRP 2023 facilities and EIA-923 2025 plants placed by their coordinates, flood insurance by NRI flood losses and housing units (proxies), and air quality by population (EPA reports the AQI by county). Disaster declarations are made for whole counties, so a piece takes its county's.",
    "files": {
     "counties": "data/pillars/climate/counties.json",
-    "declarations": "data/pillars/climate/declarations.json"
+    "declarations": "data/pillars/climate/declarations.json",
+    "units": "data/pillars/climate/units.json"
    },
    "sheet": "https://claude.ai/artifact/2gS7SC3WPvoCJdrwLsJYEX"
   },
