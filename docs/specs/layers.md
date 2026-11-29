@@ -185,6 +185,29 @@ Pieces add up to their county in every additive field (gap 4×10⁻⁶).
 
 **Not yet on atlas units:** migration flows, which are county to county.
 
+**3. Climate & Environment (v2.0, 2026-11-29).** `regions/pillars/build_climate_units.py` (`make climate`) writes `climate_units.json`, published as `data/pillars/climate/units.json`. Whole-county units keep their published rows. The pieces take each county value times their share from the source that measures the field below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| eal, eal_⟨hazard⟩ (18) · bval | FEMA National Risk Index (December 2025) census tracts: expected annual loss in total and by hazard · building plus agriculture value (the county figures are sums of the same tracts) |
+| risk_w, sovi_w, resl_w, nri_p | tract population: the scores are national percentiles of counties, so a piece takes its county's (tract percentiles are on another scale; rescaled, they ran past 100) |
+| jul_w, jan_w, warm_w | NOAA nClimGrid-monthly (5 km), sampled at the 2020 tract centres of population: the county's published value plus the piece's difference from its county on the grid (July mean maximum and January mean minimum 1991–2020; 2016–25 mean less 1991–2020) |
+| pcp_w, cdd_w, hdd_w | the same grid, as a ratio to the county: annual precipitation 1991–2020; degree days (65 °F) from the monthly normals, with daily means spread normally around them (sd 6 °F) |
+| cl_p, dd_p, warm_p | tract population (NRI) |
+| sfha_str, nfip_sfha, nfip | proxy: NRI expected annual loss from inland and coastal flooding (NRI's flood exposure fields cover almost every building, so they cannot mark the floodplain) |
+| res_str | proxy: housing units, ACS tract sums (Housing on atlas units) |
+| aq_p, aqi_w, usg_w, aq_n | tract population: EPA reports the AQI by county, so pieces carry the county's; the panels count distinct monitored counties |
+| ghg, ghg_pwr, ghg_n | EPA GHGRP 2023 direct point emitters placed by their coordinates in the piece polygons (one just outside goes to the nearest piece of the county it reports): emissions, power plants, facilities |
+| gen, gen_ren, gen_cf | EIA-923 2025 net generation by plant at its EIA-860 2025 coordinates, in three parts each placed by its own plants: renewable, nuclear and the rest (carbon-free = renewable + nuclear; all = the three) |
+
+Disaster declarations are made for whole counties, so a piece takes its county's; until now pieces showed none at the atlas levels. Honolulu is not on the grid, but its county file has no climate normals either (no NOAA county series for Hawaii). Two counties' non-renewable, non-nuclear generation has no placed plant and is shared by population. Net generation can be negative in a piece whose storage plants use more than they make (two pieces).
+
+Pieces add up to their county in every field (gap 2×10⁻⁸).
+
+**What changes:** pieces have their own climate and hazards. July highs in Los Angeles County run from 81.4 °F in the South Bay & Harbor to 98.8 °F in Santa Clarita & Antelope Valley (county 88.8 °F), and its heating degree days from 1,909 to 4,013. Wildfire loss per resident is $374 in San Diego's North County & Backcountry against $7 in Central San Diego & South Bay. Facilities sit where they are: Palo Verde puts 68 TWh in the Far West Valley, and the Ship Channel puts 44.7 Mt CO₂e of Harris County's emissions in East Harris & Bay Area.
+
+**Not on atlas units:** air quality below the county (monitors are not placed), and Climate has no flows.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):

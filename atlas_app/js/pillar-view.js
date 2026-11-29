@@ -809,13 +809,16 @@ window.PillarView = (() => {
       }
     }
     if (pid === 'climate' && D.cl) {
-      const nf = D.cl.fields;
+      const nf = D.cl.fields, iaq = nf.indexOf('aq_n');
       for (const [f, v] of Object.entries(D.cl.rows)) {
         const k = keyOf(f, lv); if (!k) continue;
         const a = out.get(k);
-        if (!a.cl) { a.cl = Object.fromEntries(nf.map(x => [x, 0])); a.dset = new Set(); }
+        if (!a.cl) { a.cl = Object.fromEntries(nf.map(x => [x, 0])); a.dset = new Set(); a.aqc = new Set(); }
         nf.forEach((x, i) => { a.cl[x] += v[i]; });
-        (D.cdec[f] || []).forEach(d => a.dset.add(d));
+        const uc = geoOn && window.AtlasGeo.unit(f) ? window.AtlasGeo.unit(f).county : f;   // the county of an atlas unit
+        if (v[iaq] > 0) { a.aqc.add(uc); a.cl.aq_n = a.aqc.size; }   // monitored counties: distinct counties, not piece shares
+        // declarations are made for whole counties: a piece of a split county takes its county's
+        (D.cdec[f] || D.cdec[uc] || []).forEach(d => a.dset.add(d));
       }
     }
     if (pid === 'health' && D.hl) {
@@ -2049,7 +2052,8 @@ window.PillarView = (() => {
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
       const w2 = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
       const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
-        housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets' }[S.pid] || 'pieces take their own figures';
+        housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets',
+        climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; flood insurance follows flood losses and homes (proxies), air quality is the county\u2019s and disaster declarations are the county\u2019s' }[S.pid] || 'pieces take their own figures';
       return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').split(' ')[0])}): ${how}. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     }
     return `<p class="note atlnote">${what} Keyed piece values are interim, until this pillar is rebuilt on atlas units. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
