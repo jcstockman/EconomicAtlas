@@ -274,7 +274,7 @@ Where QCEW has no jobs for a sector in a county's pieces, the LODES allocation k
 
 A plant goes to the piece containing its coordinates (the nearest piece of the county it reports, if its point falls just outside). Where a source has nothing in a county's pieces, the sector's allocation key is used, then population. Pieces add up to their county in every field (gap 5×10⁻⁵). The manufacturing structure (3-digit industries) stays keyed.
 
-**What changes:** Harris County's refining sits in East Harris & Bay Area (Baytown, Deer Park, Pasadena, Channelview: 3.54 refining points of the county's 5.01), which has 7.21 of its 23.55 points. Los Angeles's refineries (El Segundo, Carson, Torrance, Wilmington) put South Bay & Harbor at 6.67 of the county's 18.05. Riverside's Coachella Valley & Desert holds 2.13 of its 2.47 clean-energy points.
+**What changes:** Harris County's refining sits in East Harris & Bay Area (Baytown, Deer Park, Pasadena, Channelview: 3.54 refining points of the county's 5.01), which has 7.21 of its 23.55 points. Los Angeles's refineries (El Segundo, Carson, Torrance, Wilmington) put South Bay & Harbor at 6.67 of the county's 18.05. Riverside's Coachella Valley & Desert holds 2.13 of its 2.46 clean-energy points.
 
 **Not on atlas units:** power plant control flows (operator to plant), which are county to county.
 
