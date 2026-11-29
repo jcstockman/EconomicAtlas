@@ -296,6 +296,23 @@ Tracts go to districts by their 2020 centre of population (TIGERweb 119th Congre
 
 **Not on atlas units:** contract flows (contractor county to place of performance), which are county to county.
 
+**9. Health & Life Sciences (v2.0, 2026-11-29; Health Care in the adopted map).** `regions/pillars/build_health_units.py` (`make health`) writes `health_units.json` (atlas units and the subareas of pieces), published as `data/pillars/health/units.json`. It keeps the v1 components (decided 2026-11-29): the adopted redesign around regional service (health jobs above the size-class median, non-resident Medicare stays), NIH's move to Universities & Research, and the moves out of Industrial and Public Sector follow later as one step, so nothing is dropped or counted twice in between. Whole counties keep their published rows. The pieces take each county value times their share from the component's source below the county:
+
+| Fields | Piece share of the county from |
+|---|---|
+| p_care, carejobs, hospjobs, fill (25%) | QCEW 2025 NAICS 62 jobs, allocated as for Base |
+| p_hosp, beds, tbeds, majteach (15%) | the county file's hospitals (CMS Provider of Services, Q3 2026) at their ZIP code (CMS Provider of Services file Q2 2025, matched by name within the county: 545 of the 551 hospitals in county pieces; unique single-address ZIPs such as the Cleveland Clinic's 44195 mapped by hand to the ZCTA they sit in; the 6 unmatched by the county's health care jobs key) |
+| p_nih, nih (25%) | USAspending FY2025 NIH project grants and cooperative agreements by place of performance, for the county by 119th congressional district, spread over each county-district part's tracts by health care and education jobs (LODES 8 WAC 2024, NAICS 61, 62) |
+| p_ls, lsjobs, pharma, devices, biotech (20%) | QCEW 2025 NAICS 31–33 (pharma, devices) and 54 (biotech R&D) jobs, allocated as for Base (QCEW has no 4- or 6-digit detail below counties) |
+| p_phys, phys (15%) | CMS Doctors and Clinicians National Downloadable File (October 2026): MDs and DOs, each counted once and split equally across their practice ZIP codes |
+| pop · jobs, alloc | 2025 sub-county population · QCEW total jobs |
+
+A ZIP is spread over its 2020 ZCTA's tracts by health care jobs (LODES, NAICS 62) times the share of each tract's land in the ZCTA. Pieces add up to their county in every field (gap 2×10⁻⁵). The health mix (subsectors) stays keyed.
+
+**What changes:** Uptown Manhattan (Columbia, Mount Sinai) holds 16.12 of Manhattan's 26.30 points, 11.60 of them NIH research. Inner Houston (the Texas Medical Center) has 10.23 of Harris County's 17.21, and Cleveland & Eastern Suburbs (the Cleveland Clinic, University Hospitals) 6.52 of Cuyahoga's 7.35.
+
+**Not on atlas units:** patient flows (Medicare inpatient cases, home ZIP to hospital), which the atlas shows county to county.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
