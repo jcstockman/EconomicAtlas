@@ -56,9 +56,10 @@ venue,36005,Yankee Stadium (Yankees),MLB,46537,81,40.8296,-73.9262,
 venue,36005,Yankee Stadium (NYCFC),MLS,30321,17,40.8296,-73.9262,
 venue,36029,Highmark Stadium,NFL,71608,8.5,42.7738,-78.7870,
 venue,36029,KeyBank Center,NHL,19070,41,42.8750,-78.8764,
-venue,36047,Barclays Center,NBA,17732,41,40.6826,-73.9754,the county file also counts the Knicks here
+venue,36047,Barclays Center,NBA,17732,41,40.6826,-73.9754,
 venue,36059,UBS Arena,NHL,17255,41,40.7114,-73.7256,
 venue,36061,Madison Square Garden,NHL,18006,41,40.7505,-73.9934,
+venue,36061,Madison Square Garden (Knicks),NBA,19812,41,40.7505,-73.9934,county file corrected 2026-11-30 (fix_tourism_counties.py: was counted in Kings)
 venue,36081,Citi Field,MLB,41922,81,40.7571,-73.8458,
 venue,37119,Bank of America Stadium (Panthers),NFL,74867,8.5,35.2258,-80.8528,
 venue,37119,Bank of America Stadium (Charlotte FC),MLS,38000,17,35.2258,-80.8528,
@@ -177,5 +178,6 @@ venue,29510,Energizer Park,MLS,22423,17,38.6316,-90.2105,added for subareas in 5
 venue,22071,Caesars Superdome,NFL,73208,8.5,29.9511,-90.0812,added for subareas in 500k+ metros (2026-11-30)
 venue,22071,Smoothie King Center,NBA,16867,41,29.9490,-90.0821,added for subareas in 500k+ metros (2026-11-30)
 venue,06113,Sutter Health Park,MLB,14014,81,38.5805,-121.5136,"added for subareas in 500k+ metros (2026-11-30); the Athletics' temporary home"
-venue,06041,San Francisco venues as counted in Marin,MLB,41915,81,37.9735,-122.5311,"the v1 county file counts Oracle Park and Chase Center in Marin County (San Francisco has none); kept at San Rafael so Marin's subareas add up to its county total, until the county file is fixed"
-venue,06041,San Francisco venues as counted in Marin (2),NBA,18064,41,37.9735,-122.5311,"see the row above"
+venue,06075,Oracle Park,MLB,41915,81,37.7786,-122.3893,county file corrected 2026-11-30 (fix_tourism_counties.py: was counted in Marin)
+venue,06075,Chase Center,NBA,18064,41,37.7680,-122.3877,county file corrected 2026-11-30 (fix_tourism_counties.py: was counted in Marin)
+venue,34017,Sports Illustrated Stadium,MLS,25000,17,40.7368,-74.1503,county file corrected 2026-11-30 (fix_tourism_counties.py: was counted in Essex)

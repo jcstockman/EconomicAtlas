@@ -89,6 +89,7 @@ finance:                         ## Finance on atlas units: make finance PILLARS
 	$(PY) $(R)/pillars/build_finance_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 
 tourism:                         ## Tourism on atlas units: make tourism PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (NPS, IRS BMF, ACS, venues)
+	$(PY) $(R)/pillars/fix_tourism_counties.py --pillars $(abspath $(PILLARS))
 	$(PY) $(R)/pillars/build_tourism_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 
 industrial:                      ## Industrial on atlas units: make industrial PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (EIA-860/923, refineries)
