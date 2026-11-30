@@ -47,10 +47,11 @@ REF_PT = {   # refineries whose site is a neighbourhood, not a Census place (pla
     "Valero Refining Co California (Wilmington Asphalt Plant)": (33.7790, -118.2400),
     # whole counties with subareas (2026-11-29): refineries named for a city outside their county
     "Flint Hills Resources Lp (Saint Paul)": (44.7745, -93.0316),          # Pine Bend, Rosemount
-    "St Paul Park Refining Co Llc (Saint Paul)": (44.8406, -92.9911),      # St. Paul Park
+    "St Paul Park Refining Co Llc (Saint Paul)": (44.8406, -93.0060),      # St. Paul Park is in Washington County; the county file lists Dakota: its river bank opposite
     "Pdv Midwest Refining Llc (Lemont)": (41.6447, -88.0333),              # Citgo Lemont, Will County
     "Hf Sinclair Tulsa Refining Llc (Tulsa West)": (36.1406, -96.0167),
-    "Hf Sinclair Tulsa Refining Llc (Tulsa East)": (36.1300, -95.9608)}
+    "Hf Sinclair Tulsa Refining Llc (Tulsa East)": (36.1300, -95.9608),
+    "Marathon Petroleum Co Lp (Galveston Bay)": (29.3756, -94.9150)}       # Texas City (subareas in 500k+ metros, 2026-11-30)
 
 
 def norm(s):

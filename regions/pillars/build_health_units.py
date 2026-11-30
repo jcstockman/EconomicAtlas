@@ -49,6 +49,14 @@ USA_COUNTIES = {"09110": ["09003", "09013"]}
 ZIP_FIX = {   # unique (single-address) ZIP codes with no ZCTA -> the ZCTA they sit in (by street address)
     "44195": "44106", "84132": "84112", "06102": "06106", "33677": "33607", "91109": "91105", "28233": "28204", "06050": "06052"}
 NAME_ZIP = {"Endeavor Health Clinical Operations": "60201",   # NorthShore's Evanston Hospital (the name matches no CMS record)
+            # subareas in 500k+ metros (2026-11-30)
+            "North Carolina Baptist Hospital": "27157", "Yale-New Haven Hospital": "06510", "Baylor Scott & White Medical  Center - Temple": "76508",
+            "Summa Health System": "44304", "Bridgeport Hospital": "06610", "St Vincent's Medical Center": "06606", "Multicare Deaconess Hospital": "99204",
+            "Geisinger Wyoming Valley Medical Center": "18711", "Danbury Hospital": "06810", "Norwalk Hospital": "06856",
+            "Umass Memorial Medical Center Inc": "01655", "University Of Toledo Medical Center": "43614", "Stamford Hospital": "06902",
+            "Nkc Health": "64116", "Freeman Health System - Springdale": "72762", "Wilkes-Barre General Hospital": "18764",
+            "High Point Regional Hospital": "27262", "Prisma Health Baptist": "29201", "Regional Hospital Of Scranton": "18510",
+            "Liberty Hospital": "64068", "Greenwich Hospital": "06830",
             # names that match no CMS record in their county (whole-county subareas, 2026-11-29): the hospital's ZIP
             "Christianacare": "19713", "The Nebraska Medical Center": "68105", "Ucsf Medical Center": "94122",
             "Howard University Hospital Corp": "20001", "Hca Houston Healthcare Kingwood": "77339",
