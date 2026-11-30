@@ -51,7 +51,9 @@ REF_PT = {   # refineries whose site is a neighbourhood, not a Census place (pla
     "Pdv Midwest Refining Llc (Lemont)": (41.6447, -88.0333),              # Citgo Lemont, Will County
     "Hf Sinclair Tulsa Refining Llc (Tulsa West)": (36.1406, -96.0167),
     "Hf Sinclair Tulsa Refining Llc (Tulsa East)": (36.1300, -95.9608),
-    "Marathon Petroleum Co Lp (Galveston Bay)": (29.3756, -94.9150)}       # Texas City (subareas in 500k+ metros, 2026-11-30)
+    "Marathon Petroleum Co Lp (Galveston Bay)": (29.3756, -94.9150),       # Texas City (subareas in 500k+ metros, 2026-11-30)
+    "Talley Asphalt Products Inc (Kern)": (35.1449, -119.4274)}           # near Taft, western Kern; approximate (industry-atlas listing, not
+                                                                          # in EIA's 2021 refinery points; 1,700 b/d, asphalt only)
 
 
 def norm(s):
