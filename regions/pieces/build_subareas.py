@@ -6,8 +6,8 @@ same piece with the longest shared boundary (islands: the nearest part of the sa
 residents), so ACS 1-year PUMA estimates and PUMS apply to it directly; otherwise it is a PUMA part.
 
 County subareas (2026-11-29): whole counties (not split into pieces) with COUNTY_MIN+ residents (Vintage 2025) in a
-metropolitan CBSA of METRO_MIN+ residents (OMB 2023 delineation, the Metro Viewer's metro areas) and two or more PUMAs
-get subareas by the same rule; their parent is the county itself (subarea IDs <county_fips>-<PUMA5CE>).
+metropolitan CBSA of METRO_MIN+ residents (OMB 2023 delineation, the Metro Viewer's metro areas) and two or more PUMA
+parts of MIN_PART+ 2020 residents get subareas by the same rule; their parent is the county itself (subarea IDs <county_fips>-<PUMA5CE>).
 
 Reads crosswalk_tract_piece.csv and pieces_summary.csv. Writes next to this script:
   crosswalk_tract_subarea.csv  tract_geoid, piece_id, subarea_id, puma_geoid, assign (puma | absorbed | internal_point);
@@ -33,7 +33,7 @@ import build_groups as bg  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_PART = 30_000  # 2020 residents; smaller PUMA parts join a neighbouring subarea in the same piece
-COUNTY_MIN, METRO_MIN = 400_000, 1_000_000   # whole counties with subareas (decided 2026-11-29)
+COUNTY_MIN, METRO_MIN = 0, 500_000   # whole counties with subareas: 400k+ in 1M+ metros (2026-11-29), every county with 2+ PUMAs in 500k+ metros (2026-11-30)
 EST = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
 DELIN = "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"
 
@@ -60,7 +60,10 @@ def whole_county_parents(piece_counties, puma):
     for c, k in cbsa_of.items():
         if c in piece_counties or c[:2] == "72" or est.get(c, 0) < COUNTY_MIN or cpop[k] < METRO_MIN:
             continue
-        if len({puma.get(t["properties"]["GEOID"]) for t in bx.tracts(c)}) >= 2:
+        inside = collections.Counter()
+        for t in bx.tracts(c):
+            inside[puma.get(t["properties"]["GEOID"])] += t["properties"]["POP100"]
+        if sum(1 for v in inside.values() if v >= MIN_PART) >= 2:   # two PUMA parts that stand as subareas (2026-11-30)
             out[c] = (name[c], est[c])
     return out
 
@@ -75,8 +78,10 @@ def short(name):
     m = re.match(r"NYC-\w+ Community Districts? ([\d &]+)--(.+)", name)
     if m:  # 'NYC-Manhattan Community District 9--Morningside Heights & Hamilton Heights' -> '... (CD 9)'
         return f"{m.group(2)} (CD {m.group(1).strip()})"
-    parts = name.split("--", 1)
-    return parts[1] if len(parts) == 2 and re.search(r"Count(y|ies)|Borough|Parish", parts[0]) else name
+    seg = name.split("--")   # leading regional-body and county segments dropped (since release 1.5.0: also regional bodies)
+    while len(seg) > 1 and re.search(r"Regional Commis+ion|Development District|Council|\bCOG\b|Planning Commission|\bRegion\b|Count(y|ies)|Borough|Parish", seg[0]):
+        seg.pop(0)
+    return "--".join(seg)
 
 
 def short_whole(name):
@@ -84,9 +89,76 @@ def short_whole(name):
     Commission (Northwest)--Cobb County (Southeast)--Smyrna City' -> 'Smyrna City'; 'Boston City--Allston, Brighton &
     Fenway' -> 'Allston, Brighton & Fenway'). Piece subareas keep short() (their names were reviewed in release 1.0)."""
     seg = name.split("--")
-    while len(seg) > 1 and re.search(r"Regional Commission|Development District|Council|Count(y|ies)|Borough|Parish|\bCity\b|\bCo\b", seg[0]):
+    while len(seg) > 1 and re.search(r"Regional Commis+ion|Development District|Council|\bCOG\b|Planning Commission|\bRegion\b|Count(y|ies)|Borough|Parish|\bCity\b|\bCo\b", seg[0]):
         seg.pop(0)
     return "--".join(seg)
+
+
+GAZ_PLACE = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_place_national.zip"
+DIR = r"(?:Far |Inner |Outer )?(?:(?:North|South)(?:east|west)?|East|West|Central|Downtown)(?: Central)?"
+_PROT = None
+
+
+def protected():
+    """({state FIPS: place names that themselves end in 'City' or 'Town'}, {state FIPS: every place name}) from the 2020
+    Gazetteer places file (base names, without 'city', 'town', 'CDP' and the like)."""
+    global _PROT
+    if _PROT is None:
+        import io, zipfile
+        prot, base = collections.defaultdict(set), collections.defaultdict(set)
+        z = zipfile.ZipFile(bx.fetch(GAZ_PLACE))
+        with z.open(z.namelist()[0]) as fh:
+            r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [c.strip() for c in next(r)]
+            gi, ni = h.index("GEOID"), h.index("NAME")
+            for row in r:
+                b = re.sub(r" \(balance\)$", "", row[ni].strip())
+                b = re.sub(r" (city|town|village|borough|CDP|municipality|city and borough|urban county|consolidated government.*|metropolitan government.*|unified government.*|metro township|zona urbana|comunidad)$", "", b)
+                base[row[gi][:2]].add(b.lower()); base[row[gi][:2]].add(b.lower().replace("'", ""))
+                if re.search(r" (City|Town)$", b):
+                    prot[row[gi][:2]].add(b.lower())
+        _PROT = (prot, base)
+    return _PROT
+
+
+def tidy(name, state):
+    """Subarea display names (2026-11-30, release 1.5.0): 'Austin City (Southeast)' -> 'Southeast Austin'; 'Bellflower &
+    Paramount Cities' -> 'Bellflower & Paramount'; 'Houston City (North)--South of Aldine' -> 'North Houston, South of
+    Aldine'; 'LA' -> 'Los Angeles'. 'City' or 'Town' is dropped only where what is left is a place in the state, and the
+    whole is not itself a place (Jersey City, Suisun City and Chicago's New City keep it)."""
+    prot, base = (x.get(state, set()) for x in protected())
+    def drop(m):
+        words = m.group(1).split(" ")
+        for k in range(1, len(words) + 1):
+            if (" ".join(words[-k:]) + " " + m.group(2)).lower() in prot:
+                return m.group(0)
+        for k in range(1, len(words) + 1):
+            if " ".join(words[-k:]).lower() in base or " ".join(words[-k:]).lower().replace("'", "") in base:
+                return m.group(1)
+        return m.group(0)
+    def front(m):
+        pre = m.string[:m.start()].rstrip()
+        if pre and not pre.endswith((",", "&")):
+            return m.group(0)       # 'District of Columbia (East)': the name does not start the phrase
+        if re.match(r"(North|South|East|West|Central)\b", m.group(1)):
+            return m.group(0)       # 'East Baton Rouge Parish (North)' stays as it is
+        return f"{m.group(2)} {m.group(1)}"
+    out = []
+    for seg in name.split("--"):
+        seg = re.sub(r"\bLA\b", "Los Angeles", seg)
+        seg = re.sub(r"^City of ([A-Z][\w.]*(?: [A-Z][\w.]*)?) (" + DIR + r")$", r"\2 \1", seg)   # 'City of Milwaukee Central'
+        seg = re.sub(r"^City of ", "", seg)
+        seg = re.sub(r" \((" + DIR + r")\) (City|Town|Cities|Towns)\b", r" \2 (\1)", seg)   # 'Pompano Beach (South) City'
+        for a, b in (("Lexington-Fayette County", "Lexington"), ("San Buenaventura (Ventura) City", "Ventura"), ("Lake Worth City", "Lake Worth Beach"),
+                     ("Thompson Station town", "Thompson's Station"), ("Wappinger town", "Wappinger")):
+            seg = seg.replace(a, b)   # places renamed, or named differently by the Census Bureau
+        seg = re.sub(r"(\S+) ([Cc]ities|[Tt]owns|Boroughs)(?=$| \(| &|,)", lambda m: m.group(0) if m.group(1) in ("North", "South", "East", "West", "and") else m.group(1), seg)
+        seg = re.sub(r"((?:[A-Z][\w'.]*(?:-[A-Z][\w'.]*)? ){0,2}[A-Z][\w'.]*(?:-[A-Z][\w'.]*)?) ([Cc]ity|[Tt]own|Borough|Municipality)\b", drop, seg)
+        seg = re.sub(r"((?:[A-Z][\w'.-]* ){0,3}[A-Z][\w'.-]*) \((" + DIR + r"(?: & " + DIR + r")?)\)", front, seg)
+        if state == "09":   # Connecticut planning-region PUMA names: 'Western Central' -> 'Western Connecticut (Central)'
+            seg = re.sub(r"^(Western|South Central|Capitol) (North|South|East|West|Central)$",
+                         lambda m: f"{m.group(1)} {'Region' if m.group(1) == 'Capitol' else 'Connecticut'} ({m.group(2)})", seg)
+        out.append(re.sub(r"\s+", " ", seg).strip())
+    return ", ".join(x for x in out if x)
 
 
 def main():
@@ -222,11 +294,32 @@ def main():
         share = pp[main_puma] / puma_pop[main_puma] if puma_pop[main_puma] else 0
         p20 = sum(pop[g] for g in gs); scale = int(summ[pc]["pop2025_est"]) / max(1, int(summ[pc]["pop2020"]))
         exact = share >= 0.99 and pp[main_puma] >= 0.99 * p20
-        nm = (short_whole if len(pc) == 5 else short)(names.get(main_puma, (main_puma, 0))[0]) + ("" if exact else " (part)")
+        nm = tidy((short_whole if len(pc) == 5 else short)(names.get(main_puma, (main_puma, 0))[0]), c[:2])   # kind marks PUMA parts
         rows.append({"subarea_id": s, "piece_id": pc, "county_fips": c, "name": nm, "puma_geoid": main_puma,
                      "kind": "puma" if exact else "puma_part", "puma_share": round(share, 4), "pop2020": p20,
                      "pop2025_est": round(p20 * scale), "jobs_lodes": jobs[s],
                      "absorbed_tracts": sum(1 for g in gs if how[g] == "absorbed")})
+    # two parts of one PUMA in the same parent share a name: each takes the compass direction of its residents' centre from
+    # the parts' common centre ('Bayonne, Kearney & Harrison (north)'); numbered where the directions repeat
+    def centre(sid):
+        gs = members[sid]; w = sum(pop[g] for g in gs) or 1
+        return (sum(ipt[g][0] * pop[g] for g in gs) / w, sum(ipt[g][1] * pop[g] for g in gs) / w)
+    same = collections.defaultdict(list)
+    for r in rows:
+        same[(r["piece_id"], r["name"])].append(r)
+    for (pc, nm), rs in same.items():
+        if len(rs) < 2:
+            continue
+        cs = {r["subarea_id"]: centre(r["subarea_id"]) for r in rs}
+        mx, my = sum(c[0] for c in cs.values()) / len(cs), sum(c[1] for c in cs.values()) / len(cs)
+        lab = {}
+        for sid, (x, y) in cs.items():
+            dx, dy = (x - mx) * 0.8, y - my   # longitude degrees are shorter
+            lab[sid] = ("north" if dy > 0 else "south") if abs(dy) >= abs(dx) else ("east" if dx > 0 else "west")
+        if len(set(lab.values())) < len(lab):
+            lab = {sid: str(i + 1) for i, sid in enumerate(sorted(cs, key=lambda k: -cs[k][1]))}
+        for r in rs:
+            r["name"] = f'{nm} ({lab[r["subarea_id"]]})'
     with open(os.path.join(HERE, "crosswalk_tract_subarea.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["tract_geoid", "piece_id", "subarea_id", "puma_geoid", "assign"])
         for g in sorted(sub_of):

@@ -72,7 +72,7 @@
       return `<div class="inner">
       <div class="kicker"><span class="chip">${esc(at.version)}</span> <span class="chip">Built ${esc(at.built)}</span></div>
       <h2>About the atlas</h2>
-      <p class="lead">One viewer for several economic indices of US metro areas. Every pillar can be shown on the atlas geography (metro areas of 1M+, subregions, districts and atlas units) as well as on OMB areas, and the Metro Viewer drills into one metro area with indicators and pillar points. Corporate Power, Labor Market, Technology &amp; Innovation, Infrastructure &amp; Logistics (provisional), Tourism &amp; Recreation, Industrial &amp; Energy and Public Sector &amp; Institutions are live, with Economic Base as a context layer; the other pillars are planned and listed in the bar above.</p>
+      <p class="lead">One viewer for several economic indices of US metro areas. Every pillar can be shown on the atlas geography (metro areas of 500k+, subregions, districts and atlas units) as well as on OMB areas, and the Metro Viewer drills into one metro area with indicators and pillar points. Corporate Power, Labor Market, Technology &amp; Innovation, Infrastructure &amp; Logistics (provisional), Tourism &amp; Recreation, Industrial &amp; Energy and Public Sector &amp; Institutions are live, with Economic Base as a context layer; the other pillars are planned and listed in the bar above.</p>
       <h3>Pillar contract</h3><p>${esc(at.contract)}</p>
       <h3>Rollup check: county file to the map's metro values</h3><div id="rollcheck">${check}</div>
       <h3>Adopted decisions</h3><ul>${dec}</ul>
@@ -106,7 +106,7 @@
   }
 
   const SUBS = {
-    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>50</b> Context and Outcomes indicators and every pillar\u2019s points. <b>58</b> metro areas of 1M+, <b>1,278</b> subareas (inside county pieces and whole counties of 400k+).',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>50</b> Context and Outcomes indicators and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,620</b> subareas (inside county pieces and whole counties large enough for two or more PUMA parts).',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',

@@ -6,7 +6,7 @@ The atlas publishes one indicator table per level:
 - atlas units (3,315);
 - districts (255);
 - subregions (81);
-- metro areas (58: the 57 CBSAs of 1.0M+ and the rest of Puerto Rico).
+- metro areas (113: the 112 CBSAs of 500k+ and the rest of Puerto Rico; 58, the CBSAs of 1.0M+, until 2026-11-30).
 
 Every level is computed in the same way from additive components per unit. As a result, a district's figures are exactly its units' figures combined, and any other union of units can be computed the same way.
 
@@ -74,7 +74,7 @@ Rounding: dollars and density to whole numbers, minutes to one decimal, percenta
 
 Also written:
 - `indicators_counties.csv`: the 64 counties split into pieces, each the sum of its pieces, for comparison.
-- `indicators_subareas.csv` and `components_subareas.csv` (since 2026-11-29): the 1,278 subareas (918 in county pieces; 360 in whole counties of 400k+ in metro areas of 1M+, since 2026-11-29).
+- `indicators_subareas.csv` and `components_subareas.csv` (since 2026-11-29): the 1,620 subareas (918 in county pieces; 702 in whole counties: 360 of 400k+ in metro areas of 1M+ since 2026-11-29, and 342 more since release 1.5.1, every county with two PUMA parts of 30k+ in a metro area of 500k+).
   - Population, land and ACS components are summed from their tracts. The 2025 estimate is rounded within each piece.
   - QCEW and BEA are the piece's figures shared by subarea keys (`docs/specs/allocation-keys.md`, Subareas).
   - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
@@ -94,7 +94,7 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
 `regions/map.html` (published as "Economic Atlas Map") stays as a reference copy and links to the atlas. It reads `atlas/indicators.json`:
 - **Shading:** in every view, any indicator can shade the map. Colours are national classes: seven classes, each holding a seventh of a national reference set, so one value gets one colour in every view and area.
   - Rates, ratios, medians and changes use all 3,315 atlas units.
-  - Size-dependent counts use every area of the kind drawn: all 255 districts, or all 3,315 units.
+  - Size-dependent counts use every area of the kind drawn: all 314 districts, or all 3,315 units.
   - The geography measures (work inside, residents, jobs in the metro and county views) use all districts or all 157 pieces. The table then shows that indicator in place of its units or population-mix column.
 - **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 50 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
 - **Shading from a profile:** clicking an indicator in a profile shades the map by it.

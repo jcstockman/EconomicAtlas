@@ -1,9 +1,9 @@
 """Checks on the built subregions and districts (docs/specs/subregions-districts.md); exits non-zero on any failure.
 
-  coverage    every atlas unit in a CBSA of 1.0M+ (OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
+  coverage    every atlas unit in a covered CBSA (COVER+, OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
   nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
   sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M
-  view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs of 1.0-2.5M)
+  view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs under 2.5M)
   contiguity  every district and subregion is contiguous (adjacency as in the build)
   totals      populations add up: units -> districts -> subregions -> CBSA
   registry    every ID in use is active in metro_registry.csv and every active ID is in use

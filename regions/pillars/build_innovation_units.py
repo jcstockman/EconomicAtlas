@@ -51,7 +51,7 @@ CENPOP = "https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020
 USA_COUNTIES = {"09110": ["09003", "09013"]}
 HERD_PT = {   # HERD institutions with no IPEDS campus of that name (placed by hand at their sites)
     "Uniformed Services University of the Health Sciences": (38.9997, -77.0855),
-    "Cold Spring Harbor Laboratory": (40.8597, -73.4648),
+    "Cold Spring Harbor Laboratory": (40.8715, -73.4568),   # HERD lists Suffolk; the lab is in Laurel Hollow (Nassau): Cold Spring Harbor hamlet
     "City University of New York, Graduate School of Public Health and Health Policy": (40.8075, -73.9459),
     "Memorial Sloan Kettering Cancer Center, Louis V. Gerstner Jr. Graduate School of Biomedical Sciences": (40.7642, -73.9558),
     # names whose best IPEDS word match within the county is another institution (checked 2026-11-29)
@@ -70,9 +70,12 @@ HERD_PT = {   # HERD institutions with no IPEDS campus of that name (placed by h
     "Marian University, Indianapolis": (39.8160, -86.2028),
     "Trinity College, Hartford": (41.7472, -72.6905),
     "Van Andel Research Institute": (42.9690, -85.6650),                               # whole-county subareas (2026-11-29)
-    "Bryn Mawr College": (40.0280, -75.3150),
+    "Bryn Mawr College": (40.0190, -75.3130),               # HERD lists Delaware County: its side of the campus line
     "Graduate School of the Stowers Institute for Medical Research": (39.0300, -94.5780),
-    "Regis University": (39.7900, -105.0340)}
+    "Regis University": (39.7935, -105.0310),               # HERD lists Adams County: north edge of the campus
+    "State University of New York, University at Albany": (42.6857, -73.8238),      # subareas in 500k+ metros (2026-11-30)
+    "United States Army War College": (40.2093, -77.1726),                          # Carlisle Barracks
+    "Moravian University": (40.6150, -75.4000)}                                     # HERD lists Lehigh County
 SUFFIX = r"\s+(city|town|village|borough|cdp|municipality|city and borough|urban county|consolidated government|" \
          r"metropolitan government|unified government|metro government)\b.*$"
 csv.field_size_limit(1 << 30)

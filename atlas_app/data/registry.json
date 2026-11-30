@@ -19,7 +19,9 @@
    "Universities & Research (2026-11-29): a new Capacities pillar built from the start on counties and atlas units: HERD (45%), federal research grants to non-university nonprofits (20%; NIH counted here once the regroup removes it from Health) and college jobs (35%); shown before the regroup, with a Composite default weight of 0",
    "Pillar regroup (2026-11-29): Talent, Innovation & Venture, Infrastructure, Industrial & Energy, Government & Defense and Health Care rebuilt with the adopted components (v3.0) on counties and atlas units; Health Care 30/30/15/25, the others rescaled; every point pillar shows a size-adjusted measure, log(points + 0.1) on log population fitted on CBSAs (the adopted +1 left most of the size effect in, since most CBSAs have under 1 point), the headline for Talent and Health Care; ids unchanged; Outcomes & Opportunity later",
    "Subareas in whole counties (2026-11-29, release 1.4.2): counties of 400k+ residents in metro areas of 1M+ that are not split into pieces get PUMA subareas too, with the county as parent: 74 counties in 35 metro areas, 360 subareas, 1,278 in all; every pillar places its own sources in them",
-   "Outcomes & Opportunity (2026-11-30): the Cross-Pillar Indices become the Outcomes & Opportunity pillar (id kept), with real median household income, poverty and child poverty, transfers, prime-age employment, participation, unemployment, degrees, life expectancy (CHR 2026, NCHS 2021–23), upward mobility (Opportunity Atlas), health insurance and rent burden on counties and atlas units; rates only, never points. Four new measures join measures.yaml (50 indicators)."
+   "Outcomes & Opportunity (2026-11-30): the Cross-Pillar Indices become the Outcomes & Opportunity pillar (id kept), with real median household income, poverty and child poverty, transfers, prime-age employment, participation, unemployment, degrees, life expectancy (CHR 2026, NCHS 2021–23), upward mobility (Opportunity Atlas), health insurance and rent burden on counties and atlas units; rates only, never points. Four new measures join measures.yaml (50 indicators).",
+   "Metro Viewer at 500k+ (2026-11-30, releases 1.5–1.5.1): the Metro Viewer covers the 112 CBSAs of 500k+ (OMB 2023, Vintage 2025) and the rest of Puerto Rico, 113 metro areas with 314 districts (59 new, curated names; most new metros are one district); every county in those metros with two or more 2020 PUMA parts of 30k+ residents gets subareas (120 more counties, 342 subareas, 1,620 in all); subarea names cleaned of 'City', '(part)' and regional-body prefixes (ids kept)",
+   "Tourism county file corrected (2026-11-30, v1.0.1): San Francisco's Oracle Park and Chase Center had been counted in Marin, the Red Bulls' stadium in Harrison (Hudson) in Essex, and the Knicks' Madison Square Garden games in Kings; seats and culture points moved to the right counties, national total unchanged"
   ],
   "levels": [
    "CBSA",
@@ -44,7 +46,7 @@
    "status": "live",
    "phase": 1,
    "role": "view",
-   "question": "One metro area at a time: the 58 metro areas of 1M+ drilled down to their subregions, districts, atlas units and the 1,278 subareas inside county pieces and whole counties of 400k+, with 50 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
+   "question": "One metro area at a time: the 113 metro areas of 500k+ drilled down to their subregions, districts, atlas units and the 1,620 subareas inside county pieces and whole counties large enough for two or more PUMA parts, with 50 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
    "components": [
     {
      "label": "Atlas units",
@@ -927,7 +929,8 @@
     "counties": "data/pillars/tourism/counties.json",
     "detail": "data/pillars/tourism/detail.json",
     "flows": "data/pillars/tourism/flows.json",
-    "units": "data/pillars/tourism/units.json"
+    "units": "data/pillars/tourism/units.json",
+    "counties_v1": "data/pillars/tourism/counties_v1.json"
    },
    "validation": {
     "level": "CBSA",
@@ -1113,7 +1116,7 @@
     "gate": "Mass tracks population least of the original pillars (log R² 0.66), and intensity per resident is independent of size (ρ = −0.04): Atlantic City (4.9×), Orlando (3.6×), Naples, Las Vegas and Gulfport lead. Creative industries lift Los Angeles, Washington, Seattle, Nashville and Austin.",
     "totals": "Lodging 1.90M jobs; arts, recreation and food service 14.72M jobs, of which 1.91M above the size-class benchmark; 4.74M seasonal housing units; 320.1M national park recreation visits at 361 units (2.9M at territory or unmatched units left out); 153.9M visits at 39 U.S. theme and water parks in 23 resort complexes (TEA top 20 lists; rows sum to 143,053,000 and 14,036,000 against printed totals of 143,055,000 and 14,035,000, Canada’s Wonderland excluded); outdoor recreation value added $696.7B (= BEA US total); museums, zoos, aquariums and botanical gardens: 4,607 with revenue ($20.2B, IRS Business Master File, latest filings); major-league sports: 140 U.S. venues, 167M seats offered per regular season; creative industries 0.94M jobs (film and sound 338k, broadcasting and content 320k, print publishing 229k, independent artists 56k)"
    },
-   "notes": "Lodging and excess: QCEW 2025 private jobs; suppressed county cells filled from the state remainder (lodging in proportion to food-service jobs, other industries to private jobs). Excess benchmark: median NAICS 71 + 722 jobs per resident by county population class (0, 5k, 10k, 25k, 50k, 100k, 250k, 500k, 1M+); excess = jobs above that rate × population. Second homes: ACS 2020–2024 B25004_006. Destinations: NPS 2025 calendar-year recreation visits for 399 units; 290 matched to Census TIGER 2024 NPS area landmarks (K2181) by name and shared across counties by land area, the rest placed by hand (DC memorials, Appalachian Trail, C&O Canal and others); square root per destination after grouping the National Mall memorials and the Manhattan sites. Outdoor economy: BEA ORSA 2024 state value added, shared by QCEW 712 + 713 jobs. Structure from QCEW 721, 713, 712, 711 and film, broadcasting and publishing (512, 516, 5131). Resorts and theme parks: TEA Global Experience Index 2025, North America top 20 theme parks and top 20 water parks (U.S. parks), placed in their counties by hand and grouped into resort complexes (Walt Disney World: 4 theme parks and 2 water parks; Universal Orlando: 3 and 1; Disneyland Resort: 2; SeaWorld Orlando with Aquatica and Discovery Cove; Busch Gardens with Adventure Island; and park-plus-water-park pairs at Knott’s, Cedar Point, Dollywood and Six Flags Magic Mountain); NPS sites and complexes share one square-root pool. Smaller regional parks outside the top 20 lists are not counted. Las Vegas visitor volume (LVCVA) was not reachable; the Strip is reflected through casino-hotel lodging jobs. Culture and sports (added 2026-11-18; museums updated the same day): museums (NTEE A50–A57), zoos and aquariums (D50) and botanical gardens (C41) from the IRS Exempt Organizations Business Master File, latest reported revenue, placed by ZIP code (city where the ZIP has no area; Connecticut by town; the National Gallery of Art moved from its Landover, MD filing address to DC; the CDC Foundation, miscoded as a museum, excluded), √ per institution; this replaces the IMLS Museum Data File 2018, its last edition; major-league venues from current league venue lists (Wikipedia), capacity × regular-season home games, placed by city (consolidated cities, New York boroughs and Truist Park by hand); shared NFL stadiums count both teams. Creative industries (added 2026-11-18): QCEW 2025 private jobs in NAICS 512 (motion picture and sound recording), 516 (broadcasting and content providers, NAICS 2022), 5131 (newspaper, periodical, book and directory publishers) and 7115 (independent artists, writers and performers); suppressed county cells filled from the state remainder in proportion to private jobs. Weights rebalanced to 17.5/17.5/12.5/17.5/10/12.5/12.5. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of split counties and their subareas take lodging, visitor-serving excess, outdoor and creative jobs from QCEW 2025 sectors allocated as for Base, second homes from ACS B25004 tract sums, national parks by the area of their NPS boundary in each piece, resort complexes and major-league venues at their coordinates (venue capacity × home games, checked against each county's seats), and museums, zoos, aquariums and botanical gardens by ZIP (IRS Business Master File; √ per institution). The county file counts the Knicks' Madison Square Garden seats in Kings County, not New York County; pieces keep the county totals.",
+   "notes": "County file corrected 2026-11-30 (v1.0.1, regions/pillars/fix_tourism_counties.py): the v1 file counted Oracle Park and Chase Center in Marin County (San Francisco had no seats) and the Red Bulls' Sports Illustrated Stadium (Harrison, Hudson County) in Essex, and the Knicks' games at Madison Square Garden in Kings; their seats and the matching culture points moved to San Francisco (+1.533 points), Hudson (+0.159) and New York County (+0.305). The original stays published as counties_v1.json. Lodging and excess: QCEW 2025 private jobs; suppressed county cells filled from the state remainder (lodging in proportion to food-service jobs, other industries to private jobs). Excess benchmark: median NAICS 71 + 722 jobs per resident by county population class (0, 5k, 10k, 25k, 50k, 100k, 250k, 500k, 1M+); excess = jobs above that rate × population. Second homes: ACS 2020–2024 B25004_006. Destinations: NPS 2025 calendar-year recreation visits for 399 units; 290 matched to Census TIGER 2024 NPS area landmarks (K2181) by name and shared across counties by land area, the rest placed by hand (DC memorials, Appalachian Trail, C&O Canal and others); square root per destination after grouping the National Mall memorials and the Manhattan sites. Outdoor economy: BEA ORSA 2024 state value added, shared by QCEW 712 + 713 jobs. Structure from QCEW 721, 713, 712, 711 and film, broadcasting and publishing (512, 516, 5131). Resorts and theme parks: TEA Global Experience Index 2025, North America top 20 theme parks and top 20 water parks (U.S. parks), placed in their counties by hand and grouped into resort complexes (Walt Disney World: 4 theme parks and 2 water parks; Universal Orlando: 3 and 1; Disneyland Resort: 2; SeaWorld Orlando with Aquatica and Discovery Cove; Busch Gardens with Adventure Island; and park-plus-water-park pairs at Knott’s, Cedar Point, Dollywood and Six Flags Magic Mountain); NPS sites and complexes share one square-root pool. Smaller regional parks outside the top 20 lists are not counted. Las Vegas visitor volume (LVCVA) was not reachable; the Strip is reflected through casino-hotel lodging jobs. Culture and sports (added 2026-11-18; museums updated the same day): museums (NTEE A50–A57), zoos and aquariums (D50) and botanical gardens (C41) from the IRS Exempt Organizations Business Master File, latest reported revenue, placed by ZIP code (city where the ZIP has no area; Connecticut by town; the National Gallery of Art moved from its Landover, MD filing address to DC; the CDC Foundation, miscoded as a museum, excluded), √ per institution; this replaces the IMLS Museum Data File 2018, its last edition; major-league venues from current league venue lists (Wikipedia), capacity × regular-season home games, placed by city (consolidated cities, New York boroughs and Truist Park by hand); shared NFL stadiums count both teams. Creative industries (added 2026-11-18): QCEW 2025 private jobs in NAICS 512 (motion picture and sound recording), 516 (broadcasting and content providers, NAICS 2022), 5131 (newspaper, periodical, book and directory publishers) and 7115 (independent artists, writers and performers); suppressed county cells filled from the state remainder in proportion to private jobs. Weights rebalanced to 17.5/17.5/12.5/17.5/10/12.5/12.5. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of split counties and their subareas take lodging, visitor-serving excess, outdoor and creative jobs from QCEW 2025 sectors allocated as for Base, second homes from ACS B25004 tract sums, national parks by the area of their NPS boundary in each piece, resort complexes and major-league venues at their coordinates (venue capacity × home games, checked against each county's seats), and museums, zoos, aquariums and botanical gardens by ZIP (IRS Business Master File; √ per institution). The county file counts the Knicks' Madison Square Garden seats in Kings County, not New York County; pieces keep the county totals.",
    "sheet": "https://claude.ai/artifact/SmrQcSvN5krXqtJtqgCkcK"
   },
   {
@@ -2264,7 +2267,7 @@
   "data/pillars/infrastructure/counties.json": 604813,
   "data/pillars/infrastructure/detail.json": 653426,
   "data/pillars/infrastructure/flows.json": 643980,
-  "data/pillars/tourism/counties.json": 523644,
+  "data/pillars/tourism/counties.json": 524066,
   "data/pillars/tourism/detail.json": 414192,
   "data/pillars/composite/profiles.json": 55101,
   "data/pillars/innovation/flows.json": 2596902,
@@ -2296,26 +2299,27 @@
   "data/regions/megaseeded.json": 802105,
   "data/regions/network_div.json": 1064798,
   "data/regions/la_pieces.json": 17470,
-  "data/places/districts.geojson": 780047,
-  "data/places/indicators.json": 1481214,
-  "data/places/metro_units.geojson": 1018400,
-  "data/places/subareas.geojson": 2985570,
-  "data/places/subregions.geojson": 350284,
-  "data/geo/units.json": 371004,
+  "data/places/districts.geojson": 993309,
+  "data/places/indicators.json": 1748430,
+  "data/places/metro_units.geojson": 1346413,
+  "data/places/subareas.geojson": 4394261,
+  "data/places/subregions.geojson": 350293,
+  "data/geo/units.json": 378722,
   "data/geo/units-topo.json": 1231548,
-  "data/geo/subareas.json": 978599,
+  "data/geo/subareas.json": 1271606,
   "data/pillars/base/units.json": 821639,
-  "data/pillars/housing/units.json": 793204,
+  "data/pillars/housing/units.json": 797719,
   "data/pillars/research/counties.json": 254409,
   "data/pillars/research/detail.json": 99558,
-  "data/pillars/research/units.json": 477495,
-  "data/pillars/labor/units.json": 541376,
-  "data/pillars/innovation/units.json": 476542,
-  "data/pillars/infrastructure/units.json": 978425,
-  "data/pillars/industrial/units.json": 821095,
-  "data/pillars/public/units.json": 691510,
-  "data/pillars/health/units.json": 781983,
+  "data/pillars/research/units.json": 533292,
+  "data/pillars/labor/units.json": 592455,
+  "data/pillars/innovation/units.json": 528850,
+  "data/pillars/infrastructure/units.json": 1071539,
+  "data/pillars/industrial/units.json": 898555,
+  "data/pillars/public/units.json": 757455,
+  "data/pillars/health/units.json": 863553,
   "data/pillars/indices/counties.json": 607467,
-  "data/pillars/indices/units.json": 908416
+  "data/pillars/indices/units.json": 982711,
+  "data/pillars/tourism/counties_v1.json": 523644
  }
 }
