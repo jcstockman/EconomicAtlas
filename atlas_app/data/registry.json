@@ -17,7 +17,8 @@
    "Subarea statistics (2026-11-29): the Metro Viewer reaches the 918 subareas of county pieces; tract sums where exact, the allocation keys one level down for QCEW, BEA and pillar points",
    "Pillars on atlas units (2026-11-29): Economic Base, Housing, Climate, Finance, Tourism, Industrial & Energy, Public Sector, Health, Labor Market, Technology & Innovation and Infrastructure & Logistics (v2.0, allocated field by field from each figure's own source) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units, so no pillar keeps keyed interim values",
    "Universities & Research (2026-11-29): a new Capacities pillar built from the start on counties and atlas units: HERD (45%), federal research grants to non-university nonprofits (20%; NIH counted here once the regroup removes it from Health) and college jobs (35%); shown before the regroup, with a Composite default weight of 0",
-   "Pillar regroup (2026-11-29): Talent, Innovation & Venture, Infrastructure, Industrial & Energy, Government & Defense and Health Care rebuilt with the adopted components (v3.0) on counties and atlas units; Health Care 30/30/15/25, the others rescaled; every point pillar shows a size-adjusted measure, log(points + 0.1) on log population fitted on CBSAs (the adopted +1 left most of the size effect in, since most CBSAs have under 1 point), the headline for Talent and Health Care; ids unchanged; Outcomes & Opportunity later"
+   "Pillar regroup (2026-11-29): Talent, Innovation & Venture, Infrastructure, Industrial & Energy, Government & Defense and Health Care rebuilt with the adopted components (v3.0) on counties and atlas units; Health Care 30/30/15/25, the others rescaled; every point pillar shows a size-adjusted measure, log(points + 0.1) on log population fitted on CBSAs (the adopted +1 left most of the size effect in, since most CBSAs have under 1 point), the headline for Talent and Health Care; ids unchanged; Outcomes & Opportunity later",
+   "Subareas in whole counties (2026-11-29, release 1.4.2): counties of 400k+ residents in metro areas of 1M+ that are not split into pieces get PUMA subareas too, with the county as parent: 74 counties in 35 metro areas, 360 subareas, 1,278 in all; every pillar places its own sources in them"
   ],
   "levels": [
    "CBSA",
@@ -2171,7 +2172,7 @@
   "data/geo/areas.json": 418114,
   "data/geo/crosswalk.json": 205412,
   "data/pillars/cpi/core.json": 2285821,
-  "data/pillars/cpi/counties.json": 45709,
+  "data/pillars/cpi/counties.json": 52296,
   "data/pillars/cpi/parity.json": 2127,
   "data/pillars/cpi/regions.json": 559733,
   "data/geo/names.json": 95560,
@@ -2215,23 +2216,23 @@
   "data/regions/network_div.json": 1064798,
   "data/regions/la_pieces.json": 17470,
   "data/places/districts.geojson": 780047,
-  "data/places/indicators.json": 1372308,
+  "data/places/indicators.json": 1481214,
   "data/places/metro_units.geojson": 1018400,
-  "data/places/subareas.geojson": 1993354,
+  "data/places/subareas.geojson": 2985570,
   "data/places/subregions.geojson": 350284,
   "data/geo/units.json": 371004,
   "data/geo/units-topo.json": 1231548,
-  "data/geo/subareas.json": 706487,
+  "data/geo/subareas.json": 978599,
   "data/pillars/base/units.json": 821639,
   "data/pillars/housing/units.json": 793204,
   "data/pillars/research/counties.json": 254409,
   "data/pillars/research/detail.json": 99558,
-  "data/pillars/research/units.json": 418340,
-  "data/pillars/labor/units.json": 487711,
-  "data/pillars/innovation/units.json": 420598,
-  "data/pillars/infrastructure/units.json": 881297,
-  "data/pillars/industrial/units.json": 740467,
-  "data/pillars/public/units.json": 622047,
-  "data/pillars/health/units.json": 696504
+  "data/pillars/research/units.json": 477495,
+  "data/pillars/labor/units.json": 541376,
+  "data/pillars/innovation/units.json": 476542,
+  "data/pillars/infrastructure/units.json": 978425,
+  "data/pillars/industrial/units.json": 821095,
+  "data/pillars/public/units.json": 691510,
+  "data/pillars/health/units.json": 781983
  }
 }

@@ -48,7 +48,15 @@ DAC = ("https://data.cms.gov/provider-data/sites/default/files/resources/52c3f09
 USA_COUNTIES = {"09110": ["09003", "09013"]}
 ZIP_FIX = {   # unique (single-address) ZIP codes with no ZCTA -> the ZCTA they sit in (by street address)
     "44195": "44106", "84132": "84112", "06102": "06106", "33677": "33607", "91109": "91105", "28233": "28204", "06050": "06052"}
-NAME_ZIP = {"Endeavor Health Clinical Operations": "60201"}   # NorthShore's Evanston Hospital (the name matches no CMS record)
+NAME_ZIP = {"Endeavor Health Clinical Operations": "60201",   # NorthShore's Evanston Hospital (the name matches no CMS record)
+            # names that match no CMS record in their county (whole-county subareas, 2026-11-29): the hospital's ZIP
+            "Christianacare": "19713", "The Nebraska Medical Center": "68105", "Ucsf Medical Center": "94122",
+            "Howard University Hospital Corp": "20001", "Hca Houston Healthcare Kingwood": "77339",
+            "Peacehealth Southwest Medical Cente": "98664", "Nemours Children's Hospital, Delaware": "19803",
+            "Montefiore New Rochelle Hospital": "10801", "Trinitas Regional Medical Center": "07202",
+            "Torrance Memorial Medical Center": "90505", "Ucsf Health Stanyan Hospital": "94117",
+            "Merrimack Health Methuen Hospital": "01844", "Providence Holy Cross Medical Center": "91345",
+            "Intermountain Health Lds Hospital": "84103"}
 STOP = {"the", "of", "and", "hospital", "medical", "center", "health", "inc", "llc", "campus", "at", "regional", "system"}
 
 

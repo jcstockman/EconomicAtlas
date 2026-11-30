@@ -79,6 +79,16 @@ def short(name):
     return parts[1] if len(parts) == 2 and re.search(r"Count(y|ies)|Borough|Parish", parts[0]) else name
 
 
+def short_whole(name):
+    """Names of whole-county subareas: leading regional-body, county and city segments dropped ('Atlanta Regional
+    Commission (Northwest)--Cobb County (Southeast)--Smyrna City' -> 'Smyrna City'; 'Boston City--Allston, Brighton &
+    Fenway' -> 'Allston, Brighton & Fenway'). Piece subareas keep short() (their names were reviewed in release 1.0)."""
+    seg = name.split("--")
+    while len(seg) > 1 and re.search(r"Regional Commission|Development District|Council|Count(y|ies)|Borough|Parish|\bCity\b|\bCo\b", seg[0]):
+        seg.pop(0)
+    return "--".join(seg)
+
+
 def main():
     bx.fix_hash_seed()
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
@@ -212,7 +222,7 @@ def main():
         share = pp[main_puma] / puma_pop[main_puma] if puma_pop[main_puma] else 0
         p20 = sum(pop[g] for g in gs); scale = int(summ[pc]["pop2025_est"]) / max(1, int(summ[pc]["pop2020"]))
         exact = share >= 0.99 and pp[main_puma] >= 0.99 * p20
-        nm = short(names.get(main_puma, (main_puma, 0))[0]) + ("" if exact else " (part)")
+        nm = (short_whole if len(pc) == 5 else short)(names.get(main_puma, (main_puma, 0))[0]) + ("" if exact else " (part)")
         rows.append({"subarea_id": s, "piece_id": pc, "county_fips": c, "name": nm, "puma_geoid": main_puma,
                      "kind": "puma" if exact else "puma_part", "puma_share": round(share, 4), "pop2020": p20,
                      "pop2025_est": round(p20 * scale), "jobs_lodes": jobs[s],

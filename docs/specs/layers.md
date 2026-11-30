@@ -469,11 +469,11 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
     Rates, ratios, medians and changes are already normalized, so the control is off for them.
   - **Scale:**
     - *National* keeps the national classes: sevenths of a national reference set, so one value gets one colour in every metro, rural counties included.
-    - *All metros* (since 2026-11-29) uses sevenths of the areas of the kind drawn in all 58 metro areas, so rural counties do not set the scale. For example, it uses New York's subareas against the 1,360 subareas and whole-county units in all metros, and districts against all 255 districts.
-    - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income runs $32k–$200k against the 630 areas of the eleven 5M+ metros, instead of $16k–$182k nationally.
+    - *All metros* (since 2026-11-29) uses sevenths of the areas of the kind drawn in all 58 metro areas, so rural counties do not set the scale. For example, it uses New York's subareas against the 1,646 subareas and whole-county units in all metros, and districts against all 255 districts.
+    - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income is shaded against the subareas and whole-county units of the eleven 5M+ metros instead of all of them.
     - *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro.
-- **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 896 subareas inside the metros' county pieces (2020 PUMA parts), with whole-county units drawn as themselves.
-  - **Profile:** each subarea has the 46 indicators (tract sums where exact; QCEW and BEA keyed from its piece) and every pillar's points, shared from the piece by the same keys one level down (`data/geo/subareas.json`). Each value is ranked among all 918 subareas.
+- **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 1,256 subareas inside the metros' county pieces and, since 2026-11-29, inside whole counties of 400k+ (2020 PUMA parts), with smaller whole-county units drawn as themselves.
+  - **Profile:** each subarea has the 46 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,278 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
   - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers the 58 metro areas. The pieces of Kern, Honolulu and Hidalgo counties lie outside them and appear only at the pillars' atlas-unit level.
