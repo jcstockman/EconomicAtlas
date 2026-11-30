@@ -74,7 +74,7 @@ All five recommendations were adopted on 2026-11-27.
 
 ## Subareas (2026-11-29)
 
-The Metro Viewer reaches the subareas inside county pieces and, since releases 1.4.1–1.4.2, inside whole counties of 400k+ in metro areas of 1M+: 1,278 parts along 2020 PUMA lines (918 in the 157 pieces, 360 in 74 whole counties), each a set of whole tracts. A whole county is its subareas' parent, as a piece is.
+The Metro Viewer reaches the subareas inside county pieces and, since releases 1.4.1–1.5.1, inside whole counties of the Metro Viewer's metro areas (500k+) with two or more PUMA parts of 30k+: 1,620 parts along 2020 PUMA lines (918 in the 157 pieces, 702 in 194 whole counties), each a set of whole tracts. A whole county is its subareas' parent, as a piece is.
 - **Population and ACS:** summed from tracts exactly. The 2025 estimate is rounded within each parent, so a parent's subareas add up to it.
 - **QCEW, BEA and pillar points:** shared from the parent (piece or whole county) by the same keys one level down. `regions/keys/build_subarea_keys.py` (part of `make keys`) runs the key functions of `build_keys.py` with subareas as the areas: LODES jobs and wage-weighted jobs by sector, the ACS-calibrated federal and state keys, ZIP Code Business Patterns establishments, and ACS residence aggregates. It writes `keys_subareas.csv`.
 - **Consistency:** the subarea keys add up to the piece keys exactly for every workplace key. The ACS residence keys differ by 0.02% at the median (2.7% at most for housing services), because withheld aggregates are imputed within the smaller areas; shares are taken within each piece.
