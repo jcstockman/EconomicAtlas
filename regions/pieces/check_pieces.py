@@ -9,7 +9,7 @@ Fails (exit 1) on any of:
   contiguity    each piece one populated land body, apart from islands touching no other piece
   necks         no piece whose main body splits when shrunk by NECK (rule 13)
   job centres   every job core and named district (rule 12) in one piece; APART anchor sets in different pieces
-  subareas      nested in their piece, at least MIN_PART residents, exact-PUMA flags consistent
+  subareas      nested in their piece (or whole county), at least MIN_PART residents, exact-PUMA flags consistent
   files         pieces.geojson and subareas.geojson match the summaries
 usage: python3 check_pieces.py --cache DIR
 """
@@ -139,12 +139,20 @@ def main():
 
     # subareas
     sub_of = {r["tract_geoid"]: r for r in sub}
-    if set(sub_of) != set(piece_of):
-        fail("subareas", f"subarea crosswalk covers {len(sub_of)} tracts, piece crosswalk {len(piece_of)}")
+    # whole counties with subareas (their parent is the county): every 2020 tract of each, in one subarea
+    wsub = {g: r for g, r in sub_of.items() if len(r["piece_id"]) == 5}
+    if set(sub_of) - set(wsub) != set(piece_of):
+        fail("subareas", f"subarea crosswalk covers {len(sub_of) - len(wsub)} piece tracts, piece crosswalk {len(piece_of)}")
     for g, r in sub_of.items():
-        if r["piece_id"] != piece_of.get(g) or not r["subarea_id"].startswith(r["piece_id"] + "-"):
-            fail("subareas", f"{g}: subarea {r['subarea_id']} not nested in piece {piece_of.get(g)}")
+        parent = piece_of.get(g) if g not in wsub else bx.cty(g)
+        if r["piece_id"] != parent or not r["subarea_id"].startswith(r["piece_id"] + "-"):
+            fail("subareas", f"{g}: subarea {r['subarea_id']} not nested in {parent}")
             break
+    for c in sorted({r["piece_id"] for r in wsub.values()}):
+        if {t["properties"]["GEOID"] for t in bx.tracts(c)} != {g for g, r in wsub.items() if r["piece_id"] == c}:
+            fail("subareas", f"{c}: whole-county subareas do not cover exactly its 2020 tracts")
+        if c in {bx.cty(g) for g in piece_of}:
+            fail("subareas", f"{c}: has pieces and whole-county subareas")
     for r in subsum:
         if int(r["pop2020"]) < bs.MIN_PART:
             fail("subareas", f"{r['subarea_id']}: {int(r['pop2020']):,} residents, under {bs.MIN_PART:,}")

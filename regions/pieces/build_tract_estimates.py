@@ -7,7 +7,8 @@ The Census Bureau publishes 2025 estimates for counties and for cities and towns
      with towns or townships), otherwise the incorporated place within the county, otherwise the balance of the county;
   2. block values are summed to tracts and controlled to the county's 2025 estimate (Vintage 2025), so tracts add up to it;
   3. a tract's 2020 base is the county's April 2020 estimates base times the tract's share of the county's 2020 count.
-Counties of 0.92M+ (build_groups.MIN_COUNTY), i.e. every county that has pieces.
+Counties of 0.92M+ (build_groups.MIN_COUNTY), i.e. every county that has pieces, and the whole counties that have
+subareas (build_subareas.whole_county_parents).
 Writes tract_pop2025.csv next to this script: tract_geoid, county_fips, pop2020, est_base2020, pop2025_est (decimals kept;
 users round per piece with piece_pop2025), growth_source (share of the tract's residents by source: cousub/place/county).
 usage: python3 build_tract_estimates.py --cache DIR
@@ -52,10 +53,15 @@ def main():
     import build_groups as bg
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
     a = ap.parse_args(); bx.CACHE = a.cache; bx.fix_hash_seed()
-    county = {}
+    county, allc = {}, {}
     for r in csv.DictReader(open(bx.fetch(EST), encoding="latin-1")):
-        if r["SUMLEV"] == "050" and int(r["POPESTIMATE2025"]) >= bg.MIN_COUNTY:
-            county[r["STATE"] + r["COUNTY"]] = (int(r["ESTIMATESBASE2020"]), int(r["POPESTIMATE2025"]))
+        if r["SUMLEV"] == "050":
+            allc[r["STATE"] + r["COUNTY"]] = (int(r["ESTIMATESBASE2020"]), int(r["POPESTIMATE2025"]))
+            if int(r["POPESTIMATE2025"]) >= bg.MIN_COUNTY:
+                county[r["STATE"] + r["COUNTY"]] = allc[r["STATE"] + r["COUNTY"]]
+    import build_subareas as bs   # and the whole counties that have subareas (2026-11-29)
+    for c in bs.whole_county_parents(set(county), bg.puma_of()):
+        county[c] = allc[c]
     rows = []
     for s2 in sorted({c[:2] for c in county}):
         name, st = bd.STATES[s2]

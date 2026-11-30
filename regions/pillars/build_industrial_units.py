@@ -33,7 +33,9 @@ import argparse, collections, csv, io, json, math, os, re, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces"))
+sys.path.insert(0, HERE)
 import build_crosswalk as bx  # noqa: E402
+import subarea_parents as sp  # noqa: E402
 
 EIA923 = "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
 EIA860 = "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip"
@@ -42,7 +44,13 @@ CLEAN = {"WND": "wind_mw", "SUN": "solar_mw", "MWH": "batt_mw", "GEO": None}
 OPERABLE, BUILDING = {"OP", "SB", "OA", "OS"}, {"U", "V", "TS"}
 REF_PT = {   # refineries whose site is a neighbourhood, not a Census place (placed by hand)
     "Ultramar Inc (Wilmington Refinery)": (33.7856, -118.2507),
-    "Valero Refining Co California (Wilmington Asphalt Plant)": (33.7790, -118.2400)}
+    "Valero Refining Co California (Wilmington Asphalt Plant)": (33.7790, -118.2400),
+    # whole counties with subareas (2026-11-29): refineries named for a city outside their county
+    "Flint Hills Resources Lp (Saint Paul)": (44.7745, -93.0316),          # Pine Bend, Rosemount
+    "St Paul Park Refining Co Llc (Saint Paul)": (44.8406, -92.9911),      # St. Paul Park
+    "Pdv Midwest Refining Llc (Lemont)": (41.6447, -88.0333),              # Citgo Lemont, Will County
+    "Hf Sinclair Tulsa Refining Llc (Tulsa West)": (36.1406, -96.0167),
+    "Hf Sinclair Tulsa Refining Llc (Tulsa East)": (36.1300, -95.9608)}
 
 
 def norm(s):
@@ -98,6 +106,8 @@ def main():
         if u["unit_type"] == "piece":
             pieces[u["county_fips"]].append(u["unit_id"])
     pieces = {c: sorted(ps) for c, ps in pieces.items()}
+    for c in sp.parents():   # whole counties with subareas: their own parent, like a county kept whole as one piece
+        pieces.setdefault(c, [c])
     split = {c: ps for c, ps in pieces.items() if len(ps) > 1}
     pcounty = {p: c for c, ps in pieces.items() for p in ps}
     cname = {u["county_fips"]: u["county"] for u in units}
@@ -211,12 +221,14 @@ def main():
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_pieces_detail.csv"))):
         if r["emplvl"] not in ("", None):
             q[r["piece_id"]][r["naics_sector"]] = float(r["emplvl"])
+    sp.fill_qcew(q, a.pillars)
     qall = {r["unit_id"]: float(r["emplvl"]) for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_units.csv")))
             if r["level"] == "total" and r["emplvl"] not in ("", None)}
     bea = collections.defaultdict(dict)
     for r in csv.DictReader(open(os.path.join(R, "data", "bea_pieces_detail.csv"))):
         if r["table"] == "CAGDP2" and r["line"] in ("3", "6", "12") and r["value"] not in ("", None):
             bea[r["unit_id"]][r["line"]] = float(r["value"])
+    sp.fill_bea(bea, "CAGDP2", ("3", "6", "12"))
     SUBKEY = {"q3133": "jobs_31-33", "q21": "jobs_21", "b12": "jobs_31-33", "b6": "jobs_21", "b3": "jobs_11",
               "qall": "u_jobs", "pop": "u_pop"}
     for p in pcounty:

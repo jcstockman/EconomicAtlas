@@ -33,7 +33,9 @@ import argparse, collections, csv, gzip, json, os, re, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces")); sys.path.insert(0, os.path.join(R, "keys"))
+sys.path.insert(0, HERE)
 import build_crosswalk as bx  # noqa: E402
+import subarea_parents as sp  # noqa: E402
 import build_keys as bk  # noqa: E402
 
 USA = "https://api.usaspending.gov/api/v2/search/spending_by_geography/"
@@ -46,7 +48,15 @@ DAC = ("https://data.cms.gov/provider-data/sites/default/files/resources/52c3f09
 USA_COUNTIES = {"09110": ["09003", "09013"]}
 ZIP_FIX = {   # unique (single-address) ZIP codes with no ZCTA -> the ZCTA they sit in (by street address)
     "44195": "44106", "84132": "84112", "06102": "06106", "33677": "33607", "91109": "91105", "28233": "28204", "06050": "06052"}
-NAME_ZIP = {"Endeavor Health Clinical Operations": "60201"}   # NorthShore's Evanston Hospital (the name matches no CMS record)
+NAME_ZIP = {"Endeavor Health Clinical Operations": "60201",   # NorthShore's Evanston Hospital (the name matches no CMS record)
+            # names that match no CMS record in their county (whole-county subareas, 2026-11-29): the hospital's ZIP
+            "Christianacare": "19713", "The Nebraska Medical Center": "68105", "Ucsf Medical Center": "94122",
+            "Howard University Hospital Corp": "20001", "Hca Houston Healthcare Kingwood": "77339",
+            "Peacehealth Southwest Medical Cente": "98664", "Nemours Children's Hospital, Delaware": "19803",
+            "Montefiore New Rochelle Hospital": "10801", "Trinitas Regional Medical Center": "07202",
+            "Torrance Memorial Medical Center": "90505", "Ucsf Health Stanyan Hospital": "94117",
+            "Merrimack Health Methuen Hospital": "01844", "Providence Holy Cross Medical Center": "91345",
+            "Intermountain Health Lds Hospital": "84103"}
 STOP = {"the", "of", "and", "hospital", "medical", "center", "health", "inc", "llc", "campus", "at", "regional", "system"}
 
 
@@ -96,6 +106,8 @@ def main():
         if u["unit_type"] == "piece":
             pieces[u["county_fips"]].append(u["unit_id"])
     pieces = {c: sorted(ps) for c, ps in pieces.items()}
+    for c in sp.parents():   # whole counties with subareas: their own parent, like a county kept whole as one piece
+        pieces.setdefault(c, [c])
     split = {c: ps for c, ps in pieces.items() if len(ps) > 1}
     pcounty = {p: c for c, ps in pieces.items() for p in ps}
     pop25 = {u["unit_id"]: float(u["pop2025_est"]) for u in units}
@@ -239,6 +251,7 @@ def main():
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_pieces_detail.csv"))):
         if r["emplvl"] not in ("", None):
             q[r["piece_id"]][r["naics_sector"]] = float(r["emplvl"])
+    sp.fill_qcew(q, a.pillars)
     qall = {r["unit_id"]: float(r["emplvl"]) for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_units.csv")))
             if r["level"] == "total" and r["emplvl"] not in ("", None)}
     SUBKEY = {"q62": "jobs_62", "q3133": "jobs_31-33", "q54": "jobs_54", "qall": "u_jobs", "pop": "u_pop"}

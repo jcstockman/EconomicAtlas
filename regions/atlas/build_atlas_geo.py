@@ -182,7 +182,8 @@ def main():
 
     fields, used, fallbacks = {}, set(), {}
     for pid, fmap in FIELDS.items():
-        cf = json.load(open(os.path.join(a.pillars, pid, "counties.json")))
+        cv1 = os.path.join(a.pillars, pid, "counties_v1.json")   # the field keys describe the v1 county files (since the regroup)
+        cf = json.load(open(cv1 if os.path.exists(cv1) else os.path.join(a.pillars, pid, "counties.json")))
         out = {}
         for f in cf["fields"]:
             if f == "pts":

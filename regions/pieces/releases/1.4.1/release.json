@@ -1,0 +1,75 @@
+{
+ "version": "1.4.1",
+ "released": "2026-11-29",
+ "git_commit_of_build_code": "241972a881fdce381c6d2d08037ab97e6e9d75c9",
+ "parameters": {
+  "TARGET": 800000,
+  "LO": 460000,
+  "HI": 1070000,
+  "MIN_COUNTY": 920000,
+  "MU": 1.0,
+  "PUMA_WEIGHT": 3.0,
+  "NECK": 0.0035,
+  "CORE_DENSITY": 10000,
+  "CORE_JOBS": 40000,
+  "WHOLE": [
+   "04019",
+   "06013",
+   "06019",
+   "06029",
+   "13135",
+   "17043",
+   "48157",
+   "48215",
+   "53053"
+  ],
+  "SPLIT": {
+   "06037": [
+    "San Fernando"
+   ]
+  }
+ },
+ "counts": {
+  "counties": 64,
+  "tracts": 27185,
+  "pieces": 157,
+  "subareas": 1278
+ },
+ "checks": [
+  "pass  coverage",
+  "pass  registry",
+  "pass  totals",
+  "pass  size",
+  "pass  contiguity",
+  "pass  necks",
+  "pass  job centres",
+  "pass  subareas",
+  "pass  files",
+  "27,185 tracts, 157 pieces, 1278 subareas, 64 counties"
+ ],
+ "sha256": {
+  "groups.json": "df35958546bc2759209e1eef69f5a2e410adc19ac88b6bb0829bdb9a14564d14",
+  "tract_pop2025.csv": "638acfa07c541f70a1d4853d377865671e4f39364b20e2dc4b3c2625657e5601",
+  "crosswalk_tract_piece.csv": "75c331a2df93ccc3cd495287abb74ae54af2709c68b1e37a1202307cb29a9d1d",
+  "split_tracts.csv": "a1d1f5f4a744db69aab8a281209b6bb1643bcae9b9b505d842cf1c97d6a1fd3f",
+  "pieces_summary.csv": "e593a2f931507ac98a179017c48439d56fb7a57465327f9177b6d34a6d468d68",
+  "pieces.geojson": "a4eec276e11bb227fbf343c9496d032f4239eba223388a6498cf2e55463fca1a",
+  "tract_demographics.csv": "48a8a0999783ad54dd15203890c75e009bddff461ec12130945d198f5b66edff",
+  "piece_demographics.csv": "3cf68f48accbeab11364b477d273599d6320afe819b78e41b55c82e1ad17c2f4",
+  "crosswalk_tract_subarea.csv": "3c6d9ffdadbe87bc6ff60009e6f9fd334f4ed54a9a3e69b407ccc621c244c044",
+  "subareas_summary.csv": "4f36fdfb3e740006478fca4304508587d9ccfda3fcda58bf40ba32cd56800602",
+  "subareas.geojson": "289764f1543395b7671bd2ffcada2a0b63ae942f57f411b6aba4e8701a979ef4",
+  "piece_registry.csv": "ed29e243eb38d0d980c15c4ef28b5b76d7f5937efa484edad04832e81cb3a7ca",
+  "pins.csv": "deca0bdc4e576d93d637db38cc823ae591ca93e5184ad862db134bc576321560",
+  "inputs/manifest.csv": "d40b63e0bf6b687eeb2bc18b38e1892b3108829435aafcb9ba8f9f89ca4493db"
+ },
+ "changes": {
+  "previous": "1.4",
+  "tracts_changed_piece": 0,
+  "tracts_changed_subarea": 0,
+  "residents_moved_2020": 0,
+  "pieces_added": [],
+  "pieces_retired": [],
+  "largest_moves": []
+ }
+}

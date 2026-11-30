@@ -5,8 +5,13 @@ Each piece is cut along 2020 Public Use Microdata Area lines: a subarea is the p
 same piece with the longest shared boundary (islands: the nearest part of the same piece). A subarea is an exact PUMA when it holds the whole PUMA (>= 99% of its 2020
 residents), so ACS 1-year PUMA estimates and PUMS apply to it directly; otherwise it is a PUMA part.
 
+County subareas (2026-11-29): whole counties (not split into pieces) with COUNTY_MIN+ residents (Vintage 2025) in a
+metropolitan CBSA of METRO_MIN+ residents (OMB 2023 delineation, the Metro Viewer's metro areas) and two or more PUMAs
+get subareas by the same rule; their parent is the county itself (subarea IDs <county_fips>-<PUMA5CE>).
+
 Reads crosswalk_tract_piece.csv and pieces_summary.csv. Writes next to this script:
-  crosswalk_tract_subarea.csv  tract_geoid, piece_id, subarea_id, puma_geoid, assign (puma | absorbed | internal_point)
+  crosswalk_tract_subarea.csv  tract_geoid, piece_id, subarea_id, puma_geoid, assign (puma | absorbed | internal_point);
+                               piece_id is the parent unit: a piece, or a whole county (its FIPS)
   Subarea IDs are stable: <piece_id>-<PUMA5CE> of the subarea's PUMA (plus a letter where one PUMA leaves several parts).
   subareas_summary.csv         subarea_id, piece_id, county_fips, name, puma_geoid, kind (puma | puma_part), puma_share,
                                pop2020, pop2025_est, jobs_lodes, absorbed_tracts
@@ -28,6 +33,36 @@ import build_groups as bg  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MIN_PART = 30_000  # 2020 residents; smaller PUMA parts join a neighbouring subarea in the same piece
+COUNTY_MIN, METRO_MIN = 400_000, 1_000_000   # whole counties with subareas (decided 2026-11-29)
+EST = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+DELIN = "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"
+
+
+def whole_county_parents(piece_counties, puma):
+    """{county FIPS: (name, pop2025)} of whole counties that get subareas (see the module note)."""
+    import openpyxl
+    est, name = {}, {}
+    with open(bx.fetch(EST), encoding="latin-1") as fh:
+        for r in csv.DictReader(fh):
+            if r["SUMLEV"] == "050":
+                c = r["STATE"] + r["COUNTY"]; est[c] = int(r["POPESTIMATE2025"]); name[c] = f'{r["CTYNAME"]}, {r["STNAME"]}'
+    rows = list(openpyxl.load_workbook(bx.fetch(DELIN), read_only=True).active.iter_rows(values_only=True))
+    hi = [i for i, r in enumerate(rows) if r and r[0] == "CBSA Code"][0]; h = rows[hi]
+    cbsa_of = {}
+    for r in rows[hi + 1:]:
+        d = dict(zip(h, r))
+        if r and r[0] and str(r[0]).isdigit() and d["Metropolitan/Micropolitan Statistical Area"] == "Metropolitan Statistical Area":
+            cbsa_of[d["FIPS State Code"] + d["FIPS County Code"]] = d["CBSA Code"]
+    cpop = collections.Counter()
+    for c, k in cbsa_of.items():
+        cpop[k] += est.get(c, 0)
+    out = {}
+    for c, k in cbsa_of.items():
+        if c in piece_counties or c[:2] == "72" or est.get(c, 0) < COUNTY_MIN or cpop[k] < METRO_MIN:
+            continue
+        if len({puma.get(t["properties"]["GEOID"]) for t in bx.tracts(c)}) >= 2:
+            out[c] = (name[c], est[c])
+    return out
 
 
 def puma_names():
@@ -44,6 +79,16 @@ def short(name):
     return parts[1] if len(parts) == 2 and re.search(r"Count(y|ies)|Borough|Parish", parts[0]) else name
 
 
+def short_whole(name):
+    """Names of whole-county subareas: leading regional-body, county and city segments dropped ('Atlanta Regional
+    Commission (Northwest)--Cobb County (Southeast)--Smyrna City' -> 'Smyrna City'; 'Boston City--Allston, Brighton &
+    Fenway' -> 'Allston, Brighton & Fenway'). Piece subareas keep short() (their names were reviewed in release 1.0)."""
+    seg = name.split("--")
+    while len(seg) > 1 and re.search(r"Regional Commission|Development District|Council|Count(y|ies)|Borough|Parish|\bCity\b|\bCo\b", seg[0]):
+        seg.pop(0)
+    return "--".join(seg)
+
+
 def main():
     bx.fix_hash_seed()
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
@@ -53,6 +98,14 @@ def main():
     piece_of = {r["tract_geoid"]: r["piece_id"] for r in xw}
     counties = sorted({r["county_fips"] for r in xw})
     puma = bg.puma_of(); names = puma_names()
+    whole = whole_county_parents(set(counties), puma)
+    for c, (nm, p25) in sorted(whole.items()):   # a whole county is its own parent
+        ts = [t["properties"] for t in bx.tracts(c)]
+        for t in ts:
+            piece_of[t["GEOID"]] = c
+        summ[c] = {"piece_id": c, "county": nm.split(",")[0], "piece_name": nm.split(",")[0], "pop2025_est": p25, "pop2020": sum(t["POP100"] for t in ts)}
+    print(f"whole counties with subareas: {len(whole)} ({sum(p for _, p in whole.values()) / 1e6:.1f}M residents)", flush=True)
+    counties = sorted(set(counties) | set(whole))
     pop, ipt = {}, {}
     for c in counties:
         for t in bx.tracts(c):
@@ -62,7 +115,7 @@ def main():
         if g in pop:
             puma_pop[p] += pop[g]
     land = bx.land_tracts(set(counties))
-    sub_of, how = {}, {}
+    sub_of, how, parent_of = {}, {}, {}
     for c in counties:
         gs = [g for g in piece_of if bx.cty(g) == c]
         lg = [g for g in gs if g in land]
@@ -129,7 +182,7 @@ def main():
         for (pc, pu), ids in by_key.items():
             ids = sorted(ids, key=lambda i: -parts[i]["pop"])
             for n, i in enumerate(ids):
-                sid[i] = f"{pc}-{pu}" + ("" if len(ids) == 1 else "abcdefghij"[n])
+                sid[i] = f"{pc}-{pu}" + ("" if len(ids) == 1 else "abcdefghij"[n]); parent_of[sid[i]] = pc
         for g in gs:
             sub_of[g] = sid[sub_of[g]] if isinstance(sub_of[g], int) else sub_of[g]
         print(c, len(alive), "subareas", flush=True)
@@ -161,7 +214,7 @@ def main():
                 year[c] = yr
     rows = []
     for s, gs in sorted(members.items()):
-        pc = s[:8]; c = pc[:5]
+        pc = parent_of[s]; c = pc[:5]
         pp = collections.Counter()
         for g in gs:
             pp[puma[g]] += pop[g]
@@ -169,7 +222,7 @@ def main():
         share = pp[main_puma] / puma_pop[main_puma] if puma_pop[main_puma] else 0
         p20 = sum(pop[g] for g in gs); scale = int(summ[pc]["pop2025_est"]) / max(1, int(summ[pc]["pop2020"]))
         exact = share >= 0.99 and pp[main_puma] >= 0.99 * p20
-        nm = short(names.get(main_puma, (main_puma, 0))[0]) + ("" if exact else " (part)")
+        nm = (short_whole if len(pc) == 5 else short)(names.get(main_puma, (main_puma, 0))[0]) + ("" if exact else " (part)")
         rows.append({"subarea_id": s, "piece_id": pc, "county_fips": c, "name": nm, "puma_geoid": main_puma,
                      "kind": "puma" if exact else "puma_part", "puma_share": round(share, 4), "pop2020": p20,
                      "pop2025_est": round(p20 * scale), "jobs_lodes": jobs[s],

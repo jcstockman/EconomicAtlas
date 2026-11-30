@@ -35,7 +35,9 @@ import argparse, collections, csv, gzip, io, json, math, os, re, sys, time, urll
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces")); sys.path.insert(0, os.path.join(R, "keys"))
+sys.path.insert(0, HERE)
 import build_crosswalk as bx  # noqa: E402
+import subarea_parents as sp  # noqa: E402
 import build_keys as bk  # noqa: E402
 
 PV = "https://api.uspto.gov/api/v1/datasets/products/files/PVGPATDIS/{f}.tsv.zip"
@@ -66,7 +68,11 @@ HERD_PT = {   # HERD institutions with no IPEDS campus of that name (placed by h
     "City University of New York, The, Baruch College": (40.7404, -73.9832),
     "University of Missouri, Saint Louis": (38.7092, -90.3087),
     "Marian University, Indianapolis": (39.8160, -86.2028),
-    "Trinity College, Hartford": (41.7472, -72.6905)}
+    "Trinity College, Hartford": (41.7472, -72.6905),
+    "Van Andel Research Institute": (42.9690, -85.6650),                               # whole-county subareas (2026-11-29)
+    "Bryn Mawr College": (40.0280, -75.3150),
+    "Graduate School of the Stowers Institute for Medical Research": (39.0300, -94.5780),
+    "Regis University": (39.7900, -105.0340)}
 SUFFIX = r"\s+(city|town|village|borough|cdp|municipality|city and borough|urban county|consolidated government|" \
          r"metropolitan government|unified government|metro government)\b.*$"
 csv.field_size_limit(1 << 30)
@@ -130,6 +136,8 @@ def main():
         if u["unit_type"] == "piece":
             pieces[u["county_fips"]].append(u["unit_id"])
     pieces = {c: sorted(ps) for c, ps in pieces.items()}
+    for c in sp.parents():   # whole counties with subareas: their own parent, like a county kept whole as one piece
+        pieces.setdefault(c, [c])
     split = {c: ps for c, ps in pieces.items() if len(ps) > 1}
     pcounty = {p: c for c, ps in pieces.items() for p in ps}
     pop25 = {u["unit_id"]: float(u["pop2025_est"]) for u in units}
