@@ -4,7 +4,8 @@ Life expectancy and upward mobility are published for counties and, with older v
 are moved onto 2020 tracts here, so that atlas units, subareas and every level above are weighted means of 2020 tracts,
 and each county reproduces its own published figure exactly:
   life expectancy  County Health Rankings & Roadmaps, supplemental release of March 2026 (v147: NCHS natality and
-                   mortality files 2021-2023, by county). The pattern inside a county comes from CDC's USALEEP tract
+                   mortality files 2021-2023, by county; figures above 90 years or with intervals wider than 10 years
+                   are not used, and those counties are treated as having none). The pattern inside a county comes from CDC's USALEEP tract
                    estimates (2010-2015, 2010 tracts; none for Maine and Wisconsin): each 2020 tract takes the mean of the
                    2010 tracts it overlaps (by shared land), shifted by its county's offset, the county figure less the
                    residents-weighted mean of its tracts. A tract without a USALEEP estimate takes the county figure; a
@@ -32,6 +33,8 @@ LEEP = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NVSS/USALEEP/CSV
 LEEP_NAME = "usaleep_US_A.csv"
 OA_TRACT = "https://www2.census.gov/ces/opportunity/tract_outcomes_simple.csv"
 OA_COUNTY = "https://www2.census.gov/ces/opportunity/county_outcomes_simple.csv"
+LE_MAX, LE_CI_MAX = 90.0, 10.0   # a county figure above 90 years (resort counties whose residents die elsewhere) or with a 95%
+                                 # interval wider than 10 years (Oliver ND: 79-137) is not used (2026-11-30)
 OA_COUNTY_MAP = {"46113": ["46102"], "02270": ["02158"], "51515": ["51019"], "02261": ["02063", "02066"]}
 
 
@@ -116,12 +119,15 @@ def _shift(raw, county_val, pop, tracts, state_fallback=True):
 def life_expectancy(tracts, pop, rel=None):
     """{2020 tract: life expectancy at birth}, notes. pop: {2020 tract: residents} (the weights)."""
     rel = rel or overlaps()
-    chr_ = {}
+    chr_, dropped = {}, []
     with open(_get(CHR, CHR_NAME), encoding="latin-1") as fh:
         for r in csv.DictReader(fh):
-            v = _num(r["v147_rawvalue"])
-            if r["countycode"] != "000" and v is not None:
-                chr_[r["fipscode"]] = v
+            v, lo, hi = _num(r["v147_rawvalue"]), _num(r["v147_cilow"]), _num(r["v147_cihigh"])
+            if r["countycode"] == "000" or v is None:
+                continue
+            if v > LE_MAX or (lo is not None and hi is not None and hi - lo > LE_CI_MAX):
+                dropped.append(r["fipscode"]); continue   # unreliable: the county takes its tracts' pattern and its state's offset
+            chr_[r["fipscode"]] = v
     leep = {}
     with open(_get(LEEP, LEEP_NAME), encoding="latin-1") as fh:
         for r in csv.DictReader(fh):
@@ -130,7 +136,8 @@ def life_expectancy(tracts, pop, rel=None):
                 leep[r["Tract ID"].zfill(11)] = v
     raw, _ = _to2020(leep, rel, tracts)
     out, notes = _shift(raw, chr_, pop, tracts)
-    notes["CHR counties"] = len(chr_); notes["USALEEP tracts"] = len(leep)
+    notes["CHR counties"] = len(chr_); notes["USALEEP tracts"] = len(leep); notes["CHR figures not used (unreliable)"] = len(dropped)
+    notes["unreliable: " + ",".join(sorted(dropped))] = 1
     return out, notes
 
 
@@ -138,12 +145,14 @@ def mobility(tracts, pop, rel=None):
     """{2020 tract: (upward mobility rank 0-100, children counted)}, notes. pop: {2020 tract: residents}."""
     rel = rel or overlaps()
     kfr, cnt = {}, {}
+    old_code = {"46102": "46113", "02158": "02270"}   # the Opportunity Atlas uses today's codes, the 2010 relationship file the old
     with open(bx.fetch(OA_TRACT), encoding="latin-1") as fh:
         for r in csv.DictReader(fh):
             g = f"{int(r['state']):02d}{int(r['county']):03d}{int(r['tract']):06d}"
+            g = old_code.get(g[:5], g[:5]) + g[5:]
             v, n = _num(r["kfr_pooled_pooled_p25"]), _num(r["pooled_pooled_count"])
-            if v is not None and n:
-                kfr[g] = 100 * v; cnt[g] = n
+            if v is not None:
+                kfr[g] = 100 * v; cnt[g] = n or None   # a suppressed count is weighted by residents (below)
     cty = {}
     with open(bx.fetch(OA_COUNTY), encoding="latin-1") as fh:
         for r in csv.DictReader(fh):
@@ -157,11 +166,19 @@ def mobility(tracts, pop, rel=None):
     for t, w in wts.items():
         for t10, x in w:
             tot[t10] += x
+    # children per resident where both are known, for 2010 tracts whose count is suppressed and for 2020 tracts with no
+    # tract estimate (they take the county figure and are weighted by residents at the national ratio)
+    kn = sum(x for t, w in wts.items() for t10, x in w if cnt.get(t10))
+    R = sum(cnt[t10] for t10 in tot if cnt.get(t10) and tot[t10] > 0) / kn if kn else 0.0
     n20 = collections.Counter()
     for t, w in wts.items():
         for t10, x in w:
             if tot[t10] > 0:
-                n20[t] += cnt[t10] * x / tot[t10]
+                n20[t] += cnt[t10] * x / tot[t10] if cnt.get(t10) else R * x
+    for t in tracts:
+        if n20.get(t, 0) < 1:   # nothing (or a sliver) shared from 2010 tracts: weighted by residents
+            n20[t] = max(n20.get(t, 0), R * pop.get(t, 0))
     out, notes = _shift(raw, cty, n20, tracts)
+    notes["children per resident (suppressed counts)"] = round(R, 4)
     notes["OA counties"] = len(cty); notes["OA tracts"] = len(kfr)
     return {t: (v, n20.get(t, 0.0)) for t, v in out.items()}, notes

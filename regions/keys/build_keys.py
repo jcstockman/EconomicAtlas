@@ -100,19 +100,56 @@ BASE_LABELS = {"B11001_001": "Total", "B25003_002": "Owner occupied", "B25003_00
 # (aggregate / median x owners) over tracts that report both; only then the owner-unit ratio
 
 
+ACS_MEDIAN_TABLES = {"B01002", "B19013", "B19113", "B19301", "B25058", "B25064", "B25077", "B25088"}   # not additive: never filled
+
+
 def acs_table(table, tracts):
-    """Estimates for the given tracts from one ACS 5-year table-based summary file: {tract: {var: value}}."""
-    out = {}
+    """Estimates for the given tracts from one ACS 5-year table-based summary file: {tract: {var: value}}.
+
+    Tracts missing from the file (the 2020-2024 release leaves out 14 of Suffolk County NY's tracts, 76,505 residents in
+    2020, while its county row counts them) take their county's remainder, the county row less the tracts present,
+    shared by 2020 census population (additive tables only; ACS_FILLED records which tracts were filled)."""
+    out, cty = {}, {}
+    val = lambda v: float(v) if v not in ("", "null") and not v.startswith("*") and float(v) >= 0 else None
     with open(bx.fetch(ACS.format(t=table.lower()), f"acsdt5y2024-{table.lower()}.dat"), encoding="latin-1") as fh:
         head = fh.readline().rstrip("\n").split("|")
         for line in fh:
+            if line.startswith("0500000US"):
+                f = line.rstrip("\n").split("|")
+                cty[f[0][9:14]] = {h.replace("_E", "_"): val(v) for h, v in zip(head[1:], f[1:]) if "_E" in h}
+                continue
             if not line.startswith("1400000US"):
                 continue
             f = line.rstrip("\n").split("|"); g = bx.tract_2020(f[0][9:])  # Connecticut: 2022 codes -> 2020
             if g in tracts:
-                out[g] = {h.replace("_E", "_"): float(v) if v not in ("", "null") and not v.startswith("*") and float(v) >= 0 else None
-                          for h, v in zip(head[1:], f[1:]) if "_E" in h}  # None: no estimate (negative annotation codes)
+                out[g] = {h.replace("_E", "_"): val(v) for h, v in zip(head[1:], f[1:]) if "_E" in h}  # None: no estimate (negative annotation codes)
+    missing = collections.defaultdict(list)
+    for g in tracts:
+        if g not in out:
+            missing[g[:5]].append(g)
+    if table.upper() in ACS_MEDIAN_TABLES:
+        return out
+    for c, gs in missing.items():
+        if c not in cty or c.startswith("09"):
+            continue
+        pop = {t["properties"]["GEOID"]: t["properties"]["POP100"] for t in bx.tracts(c)}
+        if any(g not in pop for g in gs) or not sum(pop[g] for g in gs):
+            continue
+        present = [d for g, d in out.items() if g[:5] == c]
+        w = sum(pop[g] for g in gs)
+        for g in gs:
+            row = {}
+            for var, cv in cty[c].items():
+                have = [d.get(var) for d in present]
+                if cv is None or any(x is None for x in have):
+                    row[var] = None; continue
+                row[var] = max(0.0, cv - sum(have)) * pop[g] / w
+            out[g] = row
+            ACS_FILLED.add(g)
     return out
+
+
+ACS_FILLED = set()
 
 
 def lodes_keys(area_of):

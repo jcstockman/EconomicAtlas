@@ -158,6 +158,12 @@ def main():
             fail("subareas", f"{r['subarea_id']}: {int(r['pop2020']):,} residents, under {bs.MIN_PART:,}")
         if r["kind"] == "puma" and float(r["puma_share"]) < 0.99:
             fail("subareas", f"{r['subarea_id']}: flagged exact PUMA with share {r['puma_share']}")
+    # independently of the recorded share: an exact PUMA holds (nearly) all of the PUMA's published 2020 residents
+    pnames = bs.puma_names()
+    for r in subsum:
+        full = pnames.get(r["puma_geoid"], (None, 0))[1]
+        if r["kind"] == "puma" and full and int(r["pop2020"]) < 0.99 * full:
+            fail("subareas", f"{r['subarea_id']}: flagged exact PUMA with {int(r['pop2020']):,} of the PUMA's {full:,} residents")
 
     # files
     for fn, idk, rows in (("pieces.geojson", "piece_id", summ), ("subareas.geojson", "subarea_id", subsum)):
