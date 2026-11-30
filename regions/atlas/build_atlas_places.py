@@ -1,7 +1,7 @@
 """Data files for the Metro Economic Atlas's Metro Viewer (docs/specs/layers.md, Interface; docs/specs/atlas-indicators.md).
 
 The Metro Viewer (js/metro-view.js) shows one metro area at a time, drilled down to subregions, districts and atlas units,
-with the 46 Context and Outcomes indicators (pillar points come from data/geo/units.json, build_atlas_geo.py). This
+with the 50 Context and Outcomes indicators (pillar points come from data/geo/units.json, build_atlas_geo.py). This
 script gathers the files it reads into one folder, published under data/places/ in the atlas (the folder keeps the
 view's first name, Places):
   indicators.json        atlas/indicators.json, unchanged

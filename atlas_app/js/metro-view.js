@@ -1,5 +1,5 @@
 // Metro Viewer: one metro area at a time, drilled down from the metro to its subregions, districts and atlas units (and,
-// later, the subareas inside each county piece and whole county of 400k+). Every area has a profile: the 46 Context and Outcomes indicators
+// later, the subareas inside each county piece and whole county of 400k+). Every area has a profile: the 50 Context and Outcomes indicators
 // (data/places/indicators.json, from regions/atlas/measures.yaml) and every pillar's points, summed from atlas units
 // (js/atlas-geo.js), each ranked among all areas of its kind in the atlas and marked with its tier.
 // Called by js/atlas.js: window.MetroView.show(hash); hash "metro", "metro-<CBSA>" or "metro-<CBSA>-<level>[-<area id>]".
@@ -537,7 +537,7 @@
     const op = $('mv-open'); if (op) op.onchange = () => { if (op.value) location.hash = `${op.value}-${plv}-${id}`; };
   }
   function src() {
-    $('pl-src').innerHTML = 'Indicators: 46 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico). '
+    $('pl-src').innerHTML = 'Indicators: 50 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas. '
       + 'Pillar points: each pillar’s county values summed to atlas units (data/geo/units.json; pieces by allocation key) and up; Puerto Rico has none. Metro areas: the 57 CBSAs of 1.0M+ (OMB July 2023) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
   }
 
