@@ -1,7 +1,7 @@
-// Metro Economic Atlas: map view for county-file pillars (Economic Base, Labor Market, Technology & Innovation, Infrastructure & Logistics, Tourism & Recreation, Industrial & Energy, Public Sector & Institutions) and the user-weighted Composite.
+// Metro Economic Atlas: map view for every pillar except Corporate Power (point pillars, context and outcomes layers; names in data/registry.json), the user-weighted Composite and Regions.
 // Every value is summed from county rows with the 2023 crosswalk, so counties, CBSAs, divisions and CSAs always add up.
-// Atlas levels (atlas units, districts, subregions, metro areas; js/atlas-geo.js): the county rows are swapped for unit rows,
-// where the pieces of split counties take county values by allocation key, and the county shapes for unit shapes.
+// Atlas levels (atlas units, districts, subregions, metro areas; js/atlas-geo.js): the county rows are swapped for unit rows
+// (each pillar's own unit file, registry files.units; keyed county values only for a pillar without one), and the county shapes for unit shapes.
 window.PillarView = (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -226,7 +226,7 @@ window.PillarView = (() => {
       { k: 'vpr', t: 'National park visits per resident', d: 'NPS recreation visits 2025 (shared by park area) ÷ population. Context, not scored.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
     ],
     composite: [
-      { k: 'pts', t: 'Composite points', d: 'Weighted sum of pillar points with your weights (equal by default), rescaled so the nation totals 1,000. A view, not an official ranking.', kind: 'log', f: v => f2(v), rank: true },
+      { k: 'pts', t: 'Composite points', d: 'Weighted sum of pillar points with your weights (by default Corporate Power counts most; see the panel), rescaled so the nation totals 1,000. A view, not an official ranking.', kind: 'log', f: v => f2(v), rank: true },
       { k: 'int', t: 'Intensity (per resident)', d: 'Composite points share ÷ population share. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'prof', t: 'Metro profile', d: 'Seven profiles from clustering the 925 CBSAs on their intensity in each of seven pillars (Finance and Health not yet included), shrunk toward the national mix (κ = 1 point), each split into subtypes. Divisions, CSAs and counties take the nearest profile and subtype on the same measure, or, with the toggle, types re-clustered at that level.', kind: 'cat', cats: profCats, f: v => PROF[v][0] },
       { k: 'lead', t: 'Leading pillar', d: 'The weighted pillar in which the area is most intense relative to its population (shrunk by 1 point toward the national mix).', kind: 'cat', cats: leadCats, f: v => CPIL[v][1] },
@@ -2125,12 +2125,12 @@ window.PillarView = (() => {
   function atlNote() {
     const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => G.isKeyed(u)).length;
     const some = np === ids.length ? (ids.length === 1 ? 'This county piece takes' : `All ${ids.length} of its atlas units are county pieces, which take`) : `${np} of its ${ids.length} atlas units are county pieces, which take`;
-    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+, their 81 subregions and 314 districts, and 3,237 atlas units (the 3,080 smaller counties whole; the 64 largest split into 157 pieces).'
+    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 81 subregions and 314 districts (309 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico (3,080 counties whole; the 64 largest as 157 pieces).'
       : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`
       : 'Made of whole counties: its figures are the counties\u2019 own.';
     const nat = G.native && G.native[S.pid];
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
-      const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+, their 81 subregions and 314 districts, and 3,237 atlas units.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
+      const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 81 subregions and 314 districts (309 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
       const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
         housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets',
         climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; flood insurance follows flood losses and homes (proxies), air quality is the county\u2019s and disaster declarations are the county\u2019s',
@@ -2154,7 +2154,8 @@ window.PillarView = (() => {
   function panel() {
     const host = $('#pvpanel'); if (!D.base) return;
     if (S.pid === 'regions') { const st = host.scrollTop; host.innerHTML = rxPanel(); rxWire(host); host.scrollTop = st; return; }
-    host.innerHTML = (ATL(S.lv) ? atlNote() : '') + (S.sel && S.cmp ? comparePanel() : S.sel ? areaPanel() : natPanel()); host.scrollTop = 0; wire(host);
+    const ln = S.linkNote ? `<p class="note atlnote">${esc(S.linkNote)}</p>` : '';
+    host.innerHTML = ln + (ATL(S.lv) ? atlNote() : '') + (S.sel && S.cmp ? comparePanel() : S.sel ? areaPanel() : natPanel()); host.scrollTop = 0; wire(host);
     const ob = host.querySelector('[data-atlomb]'); if (ob) ob.onclick = () => setLevel('cbsa');
   }
   function thButtons() { const th = thOf(S.pid); return `<div class="seg" role="group" aria-label="Threshold">${(RG[S.pid] || RG.labor).ths.map(t => `<button type="button" data-th="${t}" aria-pressed="${t === th}">${pc(t)}</button>`).join('')}</div>`; }
@@ -2310,7 +2311,7 @@ window.PillarView = (() => {
       <div class="hero"><span class="num">1,000</span><span class="u">points shared across ${f0(Object.keys((PDATA[S.pid] ? PDATA[S.pid]() : D.lab).rows).length)} ${ATL(S.lv) ? 'atlas units' : 'counties'}; ${f0(A.ranks.pts.size)} ${esc(LVL[S.lv])} at this level</span></div>
       <h3>Top ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
-      ${V ? `<h3>Checks</h3><p class="note">Across ${f0(V.n_cbsa)} CBSAs, ${PNAME[S.pid]} points rank-correlate with population at ρ = ${f2(V.spearman_pop)} and with Corporate Power at ρ = ${f2(V.spearman_cpi)}. Population explains ${pc(V.r2_logpop)} of the variance in log points; the rest is what the pillar adds. ${esc(V.gate)} Moving any one weight by ±50% moves top-25 metros by at most ${V.sens_max_shift} places (median ${V.sens_median_shift}); ${esc(V.sens_top10_note.charAt(0).toLowerCase() + V.sens_top10_note.slice(1))} County values add to the published national totals: ${esc(V.totals)}.</p>` : ''}
+      ${V ? `<h3>Checks</h3><p class="note">Across ${f0(V.n_cbsa)} CBSAs, ${PNAME[S.pid]} points rank-correlate with population at ρ = ${f2(V.spearman_pop)} and with Corporate Power at ρ = ${f2(V.spearman_cpi)}. Population explains ${pc(V.r2_logpop)} of the variance in log points; the rest is what the pillar adds. ${esc(V.gate)} Moving any one weight by ±50% moves top-25 metros by at most ${V.sens_max_shift} places${V.sens_median_shift != null ? ` (median ${V.sens_median_shift})` : ''}; ${esc(V.sens_top10_note.charAt(0).toLowerCase() + V.sens_top10_note.slice(1))} County values add to the published national totals: ${esc(V.totals)}.</p>` : ''}
       <h3>Data notes</h3><p class="note">${esc(p.notes || '')}</p>
       ${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county, with component points and inputs: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">${esc(p.name)} Sheet</a> (Index, Components, County values, About).</p>` : ''}`;
   }
@@ -2321,7 +2322,7 @@ window.PillarView = (() => {
     const nm = nameOf(lv, k), kind = kindOf(lv, k);
     const N = A.list.length;
     const head = `<div class="back"><button type="button" class="lnk">← All ${esc(LV[lv].toLowerCase().replace('cbsas', 'CBSAs').replace('csas', 'CSAs'))}</button></div>
-      <h2>${esc(nameOf(lv, k, true))}</h2><div class="full">${esc(nm)}</div>
+      <h2>${esc(nameOf(lv, k, true))}</h2><div class="full">${esc(nm)}${lv === 'district' || lv === 'subregion' ? ` <span class="small">· ${esc(metroIn(lv, k))} metro area</span>` : ''}</div>
       <div class="chips"><span class="chip">${esc(kind)}</span>${a.n > 1 ? `<span class="chip">${a.n} counties</span>` : ''}</div>${TYP[S.pid] ? typNote(S.pid, a) : ''}${S.pid === 'indices' ? megaNote(a) : ''}
       <div class="cmpbar">${S.picking
         ? `<p class="note"><b>Pick a second ${esc(LVU[lv])}</b> on the map or in the search box to compare with ${esc(nameOf(lv, k, true))}. <button type="button" class="lnk" data-act="cancelpick">Cancel</button></p>${S.pickNote ? `<p class="note">${esc(S.pickNote)}</p>` : ''}`
@@ -2342,7 +2343,7 @@ window.PillarView = (() => {
         ${(() => { const r = profRow(lv, k); return r ? `<div><div class="k">Metro profile</div><div class="v"><i class="dot" style="background:${profCats()[r[0]].c}"></i>${esc(PROF[r[0]][0])}${profMeta(lv)[r[0]].subtypes && profMeta(lv)[r[0]].subtypes.length > 1 ? `<div class="small">${esc(profMeta(lv)[r[0]].subtypes[r[r.length - 1]].name)}</div>` : ''}${reclOn(lv) ? '<div class="small">re-clustered at this level</div>' : ''}</div></div>` : ''; })()}
         <div><div class="k">Population rank</div><div class="v">${A.ranks.pop.get(k)}</div></div>
         <div><div class="k">GDP rank</div><div class="v">${A.ranks.gdp.get(k)}</div></div></div>
-      ${lv === 'cbsa' && A.ranks.cp.get(k) ? `<p class="note"><a href="#metro-${esc(k)}">Open in Corporate Power →</a></p>` : ''}`;
+      ${lv === 'cbsa' && A.ranks.cp.get(k) ? `<p class="note"><a href="#cpi-metro-${esc(k)}">Open in Corporate Power →</a></p>` : ''}`;
     const baseGrid = `<div class="grid">
         <div><div class="k">GDP 2024</div><div class="v">${money(b.gdp * 1e6)}</div></div><div><div class="k">Personal income 2024</div><div class="v">${money(b.pi * 1e6)}</div></div>
         <div><div class="k">Population 2025</div><div class="v">${big(b.pop)}</div></div><div><div class="k">Covered jobs 2025</div><div class="v">${big(b.jobs)}</div></div>
@@ -2375,11 +2376,12 @@ window.PillarView = (() => {
     if (S.pid === 'composite') return head + compArea(a, A, strip);
     const l = a.l;
     const comps = LAB_COMP.map(([ck, t]) => {
-      const w = D.lab.weights[ck.slice(2)], share = l[ck] / l.pts, tilt = share / w;
+      const w = D.lab.weights[ck.slice(2)], share = l.pts > 0 ? l[ck] / l.pts : 0, tilt = w ? share / w : 0;
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(l[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const ns = D.sec.labels, st = d3.sum(a.s), US = D.sec.us || (D.sec.us = (() => { const u = new Array(ns.length).fill(0); Object.values(D.sec.rows).forEach(v => v.forEach((x, i) => { u[i] += x; })); return u; })()), ut = d3.sum(US);
-    const secs = a.s.map((x, i) => [i, x]).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([i, x]) => `<tr><td>${esc(ns[i])}</td><td class="n">${pc1(x / st)}</td><td class="n s">${f2((x / st) / (US[i] / ut))}× US</td></tr>`).join('');
+    const secs = st > 0 ? a.s.map((x, i) => [i, x]).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([i, x]) => `<tr><td>${esc(ns[i])}</td><td class="n">${pc1(x / st)}</td><td class="n s">${f2((x / st) / (US[i] / ut))}× US</td></tr>`).join('')
+      : '<tr><td class="s">No jobs by sector: QCEW reports none here, or suppresses every sector.</td></tr>';
     const rel = m.rel, relTxt = `${pc(rel)} of points measured in the area’s own counties${l.alloc > 0 ? `; ${pc(l.alloc / l.pts)} allocated from an OEWS area total` : ''}${l.fill > 0 ? `; ${pc(l.fill / l.pts)} from young-firm hires filled for suppressed QWI cells` : ''}. Jobs, pay and sectors are Economic Base’s (context); college students and jobs are Universities & Research’s.`;
     let comm = '';
     if (D.flo) {
@@ -2573,7 +2575,7 @@ window.PillarView = (() => {
       const m = {};
       m.inc = r.inc; m.rinc = r.inc && r.rpp ? r.inc / (r.rpp / 100) : null;
       m.rpay = r.pay && r.rpp ? r.pay / (r.rpp / 100) : null; m.rentsh = r.rent && r.inc ? 12 * r.rent / r.inc : null; m.payrent = r.pay && r.rent ? r.pay / (12 * r.rent) : null;
-      m.nm = r.nm; m.talent = mean([P.nm(r.nm), P.a2544(r.a2544), P.ba(r.ba)]);
+      m.nm = r.nm; m.talent = r.nm == null && ATL(lv) ? null : mean([P.nm(r.nm), P.a2544(r.a2544), P.ba(r.ba)]);   // atlas levels: no IRS migration, so no score from 2 of 3 inputs
       m.resil = mean([P.es(r.es), P.eal(r.ealpc), P.sovi(r.sovi), P.resl(r.resl)]);
       m.conc = mean([P.esc(r.es), P.lcs(r.lcs), P.bs(r.bs)]); m.lcs = r.lcs; m.bs = r.bs; m.lc = r.lc;
       const pg = r.pch, jg = r.jg6, hp = P.hpi(r.hpi5);
@@ -2602,7 +2604,7 @@ window.PillarView = (() => {
       <p class="note">ACS 2020–24 rates summed from tracts; life expectancy: deaths 2021–23 (NCHS via County Health Rankings), the tract pattern from CDC USALEEP 2010–15; upward mobility: Opportunity Atlas, children born 1978–83 whose parents were at the 25th percentile, their income rank at 31–37.</p>`;
     return `${outs}<p class="note">Cross-pillar indices: built from the other pillars. Percentiles are among ${esc(LVL[S.lv])} at this level with 2,000+ residents aged 16–64.</p>
       <h3>Affordability-adjusted pay</h3><div class="grid">${cell('Real average pay', fv(m.rpay, x => '$' + f0(x)), r.pay ? '$' + f0(r.pay) + ' nominal · prices ' + fv(r.rpp, f1) : '')}${cell('Pay ÷ annual rent', fv(m.payrent, x => f1(x) + '×'))}${cell('Rent share of income', fv(m.rentsh, pc))}</div>
-      <h3>Talent attraction · ${m.talent == null ? '—' : f0(m.talent)}</h3>${comp([['Net domestic migration per resident (IRS 2022–23)', fv(r.nm, pcs), P.nm], ['Share aged 25–44', fv(r.a2544, pc1), P.a2544], ["Bachelor's or higher, adults 25+", fv(r.ba, pc), P.ba]])}
+      <h3>Talent attraction · ${m.talent == null ? '—' : f0(m.talent)}</h3>${ATL(S.lv) ? '<p class="note">Not scored at atlas levels: its migration input (IRS county-to-county flows) has no figures for county pieces, districts or subregions, and a score from the other two inputs alone would not mean the same thing.</p>' : ''}${comp([['Net domestic migration per resident (IRS 2022–23)', fv(r.nm, pcs), P.nm], ['Share aged 25–44', fv(r.a2544, pc1), P.a2544], ["Bachelor's or higher, adults 25+", fv(r.ba, pc), P.ba]])}
       <h3>Resilience · ${m.resil == null ? '—' : f0(m.resil)}</h3>${comp([['Economic diversity (effective sectors)', fv(r.es, f1), P.es], ['Hazard loss per resident (lower is better)', fv(r.ealpc, x => '$' + f0(x)), P.eal], ['Social vulnerability (lower is better)', fv(r.sovi, f1), P.sovi], ['Community resilience', fv(r.resl, f1), P.resl]])}
       <h3>Growth pattern · ${m.gq == null ? '—' : esc(GQ[m.gq][0])}</h3><div class="grid">${cell('Population 2020–25', fv(m.pg, pcs))}${cell('Jobs 2019–25', fv(m.jg, pcs))}${cell('Home prices 2020–25', fv(m.hp5, pcs))}</div>
       <h3>Concentration risk · ${m.conc == null ? '—' : f0(m.conc)}</h3>${comp([['Sector concentration (fewer effective sectors)', fv(r.es, f1), P.esc], ['Largest company’s share of Corporate Power' + (m.lc ? ' (' + m.lc + ')' : ''), fv(r.lcs, pc), P.lcs], ['Corporate activity run from elsewhere', fv(r.bs, pc), P.bs]])}
@@ -2808,8 +2810,8 @@ window.PillarView = (() => {
     const ptab = prts.length ? `<h3>Ports</h3><table class="l"><thead><tr><th></th><th class="n">Short tons</th><th class="n">TEUs</th></tr></thead><tbody>${prts.map(r => `<tr><td>${esc(r[0])}${r[1].length > 1 ? ' <span class="small">(split across ' + r[1].length + ' counties)</span>' : ''}</td><td class="n">${big(r[2])}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">Tonnage: USACE 2024; TEUs: BTS 2023. The component takes the square root per port.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]).slice(0, 6), ct = d3.sum(Object.values(a.c || {}));
     const mtab = cls.length ? `<h3>Freight by mode</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">Share of FAF 2024 tons originating or terminating in the area’s FAF zone(s), as allocated; modelled.</p>` : '';
-    const plants = (X.plants || []).filter(r => cset.has(r[1])).slice(0, 5);
-    const ltab = plants.length ? `<h3>Largest power plants</h3><table class="l"><tbody>${plants.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${f0(r[2])} MW</td></tr>`).join('')}</tbody></table><p class="note">EIA-860 2025 nameplate capacity, plants of 100 MW or more. The component takes the square root per plant.</p>` : '';
+    // power left this pillar in the regroup (2026-11-29): it is counted once, as net generation, in Industrial & Energy
+    const ltab = '';
     const prov = D.infra.version.includes('provisional') ? '<p class="note"><b>Provisional:</b> broadband uses ACS fixed-broadband subscriptions as a stand-in for FCC gigabit availability.</p>' : '';
     return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Infrastructure points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
@@ -2932,6 +2934,7 @@ window.PillarView = (() => {
 
   // ---- state ----
   function sync() {
+    S.linkNote = '';
     drawSel(); drawFlows(); panel();
     const h = hashOf();
     if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) { } }
@@ -2947,12 +2950,31 @@ window.PillarView = (() => {
     const t = d3.zoomIdentity.translate(W / 2 - s * (x0 + x1) / 2, H / 2 - s * (y0 + y1) / 2).scale(s);
     svg.transition().duration(500).call(zoom.transform, t);
   }
+  // the Color-by menu for a pillar at a level: measures built on county flows or regions are left out at atlas levels,
+  // and so is any measure with no value for any area at this level (e.g. CPI-based scores below CBSAs, patent-flow ratios at atlas levels)
+  const LAZY = new Set(['creg', 'freg', 'mega', 'rgx']);   // computed once their data is loaded on demand
+  function fillMeas(pid, lv) {
+    const hasPat = D.inno && D.inno.totals.patents > 0;
+    const A = pid === 'regions' ? null : agg(pid, lv);
+    const hasVal = m => !A || LAZY.has(m.kind) || m.flows || A.list.some(a => a.k && a.m[m.k] != null && (typeof a.m[m.k] !== 'number' || isFinite(a.m[m.k])));
+    const okM = m => (!m.needs || hasPat) && !(ATL(lv) && (NOATL.has(m.kind) || m.flows)) && hasVal(m);
+    $('#pvm').innerHTML = MEAS[pid].filter(okM).map(m => `<option value="${m.k}">${esc(m.t)}</option>`).join('');
+    if (S.m[pid] && !MEAS[pid].some(m => m.k === S.m[pid] && okM(m))) S.m[pid] = null;
+    if (!S.m[pid]) S.m[pid] = (MEAS[pid].find(okM) || MEAS[pid][0]).k;
+    $('#pvm').value = S.m[pid];
+  }
   function setLevel(lv, keepSel) {
     if (!LV[lv]) return;
     if (ATL(lv) !== ATL(S.lv)) { const sel = keepSel ? S.sel : null; return show(S.pid, S.pid + '-' + lv + (sel ? '-' + sel : '')); }
     S.lv = lv; S.cmp = null; S.picking = false; if (!keepSel) S.sel = null;
+    if (S.pid !== 'regions') fillMeas(S.pid, lv);
     document.querySelectorAll('#pvlv button, #pvlva button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lv)));
     searchList(); render(); sync();
+  }
+  // the metro area holding a district or subregion, by its short name (two districts are called Essex County: Boston's and New York's)
+  function metroIn(lv, k) {
+    const G = window.AtlasGeo.data, t = G && (lv === 'district' ? G.districts[k] : G.subregions[k]), c = t && t[1], n = c && D.nm.cbsa[c];
+    return n ? n[1] : c && G.metros[c] ? G.metros[c][0] : 'metro area';
   }
   function searchList() {
     const m = new Map(), opts = [];
@@ -2962,7 +2984,7 @@ window.PillarView = (() => {
         if (!a.k) continue;
         if (lv === 'div' && !D.nm.div[a.k]) continue;
         if (lv === 'csa' && !D.nm.csa[a.k]) continue;
-        const n = nameOf(lv, a.k) + (lv === 'county' ? ' (county)' : lv === 'district' ? ' (district)' : lv === 'subregion' ? ' (subregion)' : lv === 'unit' && a.k.includes('-') ? ' (county piece)' : lv === 'unit' ? ' (county)' : '');
+        const n = nameOf(lv, a.k) + (lv === 'county' ? ' (county)' : lv === 'district' ? ` (district, ${metroIn(lv, a.k)})` : lv === 'subregion' ? ` (subregion, ${metroIn(lv, a.k)})` : lv === 'unit' && a.k.includes('-') ? ` (county piece, ${(window.AtlasGeo.unit(a.k) || {}).st || ''})` : lv === 'unit' ? ' (county)' : '');
         if (!m.has(n.toLowerCase())) { m.set(n.toLowerCase(), { lv, k: a.k }); opts.push(n); }
       }
     }
@@ -3017,12 +3039,7 @@ window.PillarView = (() => {
     if (pid === 'innovation' && reg().files && reg().files.flows) { try { await ensureIFlows(); } catch (e) { } }
     if (first) { S.flows = false; $('#pvflows').checked = false; }
     if (pid === 'infrastructure') { try { await ensureXFlows(); } catch (e) { } }
-    const hasPat = D.inno && D.inno.totals.patents > 0;
-    const okM = m => (!m.needs || hasPat) && !(ATL(lvH) && (NOATL.has(m.kind) || m.flows));
-    $('#pvm').innerHTML = MEAS[pid].filter(okM).map(m => `<option value="${m.k}">${esc(m.t)}</option>`).join('');
-    if (S.m[pid] && !MEAS[pid].some(m => m.k === S.m[pid] && okM(m))) S.m[pid] = null;
-    if (!S.m[pid]) S.m[pid] = (MEAS[pid].find(okM) || MEAS[pid][0]).k;
-    $('#pvm').value = S.m[pid];
+    fillMeas(pid, lvH);
     if (meas().flows && !D.flo) { try { await ensureFlows(); } catch (e) { } }
     if (meas().kind === 'freg' && !D.freg) { try { await ensureFReg(); } catch (e) { } }
     if (meas().kind === 'mega' && !D.mega) { try { await ensureMega(); } catch (e) { } }
@@ -3032,6 +3049,12 @@ window.PillarView = (() => {
     const parts = (h || '').split('-'); let lv = S.lv, sel = first ? null : S.sel, cmp = first ? null : S.cmp;
     if (parts[1] && LV[parts[1]]) { lv = parts[1]; sel = parts[2] || null; cmp = (sel && parts[3]) || null; if (ATL(lv)) { const r = parts.slice(2).join('-').split('~'); sel = r[0] || null; cmp = (sel && r[1]) || null; } }
     if (pid === 'regions' && ATL(lv)) { lv = 'cbsa'; sel = null; cmp = null; }
+    S.linkNote = '';
+    if (pid !== 'regions' && (sel || cmp)) {     // a link to an area that does not exist at this level: say so instead of failing
+      const AM = agg(pid, lv).map, bad = [sel, cmp].filter(x => x && !AM.has(x));
+      if (bad.length) S.linkNote = `The link names ${bad.map(x => `“${x}”`).join(' and ')}, which is not one of the ${LVL[lv]} in this view${bad.includes(sel) ? '' : ', so only the first area is shown'}.`;
+      if (sel && !AM.has(sel)) { sel = null; cmp = null; } else if (cmp && !AM.has(cmp)) cmp = null;
+    }
     S.lv = lv; S.sel = sel; S.cmp = cmp; S.picking = false; markMode();
     document.querySelectorAll('#pvlv button, #pvlva button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lv)));
     laidOut = ''; layout(); searchList(); panel(); drawSel(); drawFlows();
