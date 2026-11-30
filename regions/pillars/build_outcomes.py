@@ -100,16 +100,22 @@ def main():
         for i, x in enumerate(v):
             c[i] += x
     counties = {c: [round(x, 3) for x in v] for c, v in sorted(counties.items())}
-    subs = {sa: row(r, r["piece_id"]) for sa, r in sorted(scomp.items())}
-    # subareas: BEA shared from a combined-area parent by the parent's own shares (none at present)
-    gap = 0.0
+    subs = {sa: row(r) for sa, r in sorted(scomp.items())}
+    # subareas of a parent in a BEA combined area (Prince William VA) have no BEA components of their own: the parent's
+    # personal income and transfers, as shared above, go to them by their 2025 residents
     by_parent = collections.defaultdict(list)
     for sa, r in scomp.items():
         by_parent[r["piece_id"]].append(sa)
+    ipi, itr = list(FIELDS).index("pi"), list(FIELDS).index("trans")
+    for p, ss in by_parent.items():
+        if p in combo_of:
+            w = {sa: float(scomp[sa]["pop2025"] or 0) for sa in ss}; tw = sum(w.values()) or 1
+            for sa in ss:
+                subs[sa][ipi] = round(rows[p][ipi] * w[sa] / tw, 3); subs[sa][itr] = round(rows[p][itr] * w[sa] / tw, 3)
+            notes["combined-area parent shared to subareas by residents: " + p] += 1
+    gap = 0.0
     for p, ss in by_parent.items():
         for i, f in enumerate(FIELDS):
-            if f in ("pi", "trans"):
-                continue
             t, s = rows[p][i], sum(subs[sa][i] for sa in ss)
             gap = max(gap, abs(s - t) / max(abs(t), 1))
     tot = {f: round(sum(v[i] for v in counties.values()), 1) for i, f in enumerate(FIELDS)}

@@ -147,3 +147,7 @@ A second review (2026-11-27) of the 50 medium- and low-confidence names renamed 
 - **Names:** single-district metros are named for the whole metro, as before (Greater Birmingham, Pima County): "Greater <city>" or the county or regional name in local use (Capital Region, Treasure Valley, Pikes Peak Region, Northwest Arkansas, Space Coast, Mid-Hudson Valley). All 59 are curated in `metro_names.csv`.
 - **Unchanged:** the 255 districts and 81 subregions of the 58 earlier metro areas, their IDs, members and names. LODES OD now reads all 50 states and DC (`ABBR`). All checks pass.
 - **Puerto Rico:** its other metros are still below the cover (Ponce 0.26M), so the rest of the island stays one region.
+
+**Review fixes (2026-11-30).**
+- **Baltimore:** subregion 12580-S01 is renamed "Baltimore City, Anne Arundel, Howard & Queen Anne's". Queen Anne's County, across the Chesapeake Bay Bridge, was a member but missing from the name. It is a member because most of its out-commuters work in Anne Arundel.
+- **Districts across water:** a few districts join counties across open water when commuting does: Queen Anne's with Anne Arundel over the Bay Bridge, and Puerto Rico's Vieques and Culebra (above). Districts are grouped by commuting, so these joins stay.

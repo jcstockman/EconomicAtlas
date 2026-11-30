@@ -213,6 +213,15 @@ body[data-view="pillar"] > .toolbar, body[data-view="pillar"] > .app, body[data-
 .pv .legend text { fill: var(--ink-2); }
 .grid .v .small { font-weight: 400; }
 .pv table.l td.n.s:first-child { width: 2.2em; padding-right: 8px; color: var(--muted); }
+@media (max-width: 860px) {
+  /* phones: the pillar toolbar wraps inside the page width (level buttons wrap onto their own rows) */
+  .pv .toolbar .ctl { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+  .pv .toolbar .seg { flex-wrap: wrap; max-width: 100%; }
+  .pv .toolbar .seg button { padding: 5px 8px; }
+  .pv .toolbar select { max-width: calc(100vw - 120px); }
+  .pv .pvsearch, .pv .pvsearch input { max-width: 100%; }
+  .pv .panel { min-width: 0; }
+}
 
 /* Phase 1c: commute regions */
 .pv-reg { fill: none; stroke: var(--ink); stroke-opacity: .75; stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
@@ -240,13 +249,13 @@ table.l.cmp th.n { text-align: right; }
 /* Metro Viewer: one metro area drilled down to subregions, districts, atlas units (and later subareas), with indicators and pillar points */
 :root { --pl-seq-0: #b7d3f6; --pl-seq-1: #86b6ef; --pl-seq-2: #5598e7; --pl-seq-3: #2a78d6; --pl-seq-4: #1c5cab; --pl-seq-5: #104281;
   --pl-g1: #2a78d6; --pl-g2: #eb6834; --pl-g3: #1baf7a; --pl-g4: #eda100; --pl-g5: #e87ba4;
-  --pl-c1: #257de0; --pl-c2: #f47230; --pl-c3: #00b894; --pl-c4: #f2a600; --pl-c5: #ee7fac; --pl-c6: #008a17; --pl-c7: #6a4ce2; --pl-c8: #ec4647; }
+  --pl-c1: #257de0; --pl-c2: #f47230; --pl-c3: #00b894; --pl-c4: #f2a600; --pl-c5: #ee7fac; --pl-c6: #008a17; --pl-c7: #6a4ce2; --pl-c8: #ec4647; --pl-c9: #8f6236; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --pl-g1: #3987e5; --pl-g2: #d95926; --pl-g3: #199e70; --pl-g4: #c98500; --pl-g5: #d55181;
-  --pl-c1: #338ced; --pl-c2: #e76624; --pl-c3: #00a888; --pl-c4: #d28e05; --pl-c5: #e24d8b; --pl-c6: #0aac23; --pl-c7: #9887ef; --pl-c8: #eb6263; } }
+  --pl-c1: #338ced; --pl-c2: #e76624; --pl-c3: #00a888; --pl-c4: #d28e05; --pl-c5: #e24d8b; --pl-c6: #0aac23; --pl-c7: #9887ef; --pl-c8: #eb6263; --pl-c9: #b88a5c; } }
 :root[data-theme="dark"] {
   --pl-g1: #3987e5; --pl-g2: #d95926; --pl-g3: #199e70; --pl-g4: #c98500; --pl-g5: #d55181;
-  --pl-c1: #338ced; --pl-c2: #e76624; --pl-c3: #00a888; --pl-c4: #d28e05; --pl-c5: #e24d8b; --pl-c6: #0aac23; --pl-c7: #9887ef; --pl-c8: #eb6263; }
+  --pl-c1: #338ced; --pl-c2: #e76624; --pl-c3: #00a888; --pl-c4: #d28e05; --pl-c5: #e24d8b; --pl-c6: #0aac23; --pl-c7: #9887ef; --pl-c8: #eb6263; --pl-c9: #b88a5c; }
 .plv { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 body:not([data-view="metro"]) #plv { display: none; }
 body[data-view="metro"] > .toolbar, body[data-view="metro"] > .app, body[data-view="metro"] header .search { display: none; }
@@ -325,7 +334,7 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
 <body>
 <header class="top">
   <h1>Metro Economic Atlas</h1>
-  <div class="sub">Corporate Power: where America's largest companies are run from, and where they operate. Index v19.1: <b>3,071</b> companies, <b>1,000</b> points, <b>711</b> metro and micro areas in <b>178</b> combined areas. Labor Market, Technology &amp; Innovation, Infrastructure &amp; Logistics (provisional), Tourism &amp; Recreation, Industrial &amp; Energy, Public Sector &amp; Institutions and Economic Base are live in the bar below.</div>
+  <div class="sub">Corporate Power: where America's largest companies are run from, and where they operate. Index v19.1: <b>3,071</b> companies, <b>1,000</b> points, <b>711</b> metro and micro areas in <b>178</b> combined areas. The other pillars, context layers and views are in the bar below.</div>
   <div class="search"><input id="q" list="qlist" placeholder="Find a metro or company" autocomplete="off" aria-label="Find a metro or company"><datalist id="qlist"></datalist></div>
 </header>
 <nav class="pillars" id="pillars" aria-label="Atlas pillars"></nav>

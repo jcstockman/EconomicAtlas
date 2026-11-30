@@ -75,7 +75,7 @@ def puma_names():
 
 def short(name):
     """'Clark County (Central)--Spring Valley (West)' -> 'Spring Valley (West)'; keeps names without a county prefix."""
-    m = re.match(r"NYC-\w+ Community Districts? ([\d &]+)--(.+)", name)
+    m = re.match(r"NYC-[\w ]+? Community Districts? ([\d &]+)--(.+)", name)
     if m:  # 'NYC-Manhattan Community District 9--Morningside Heights & Hamilton Heights' -> '... (CD 9)'
         return f"{m.group(2)} (CD {m.group(1).strip()})"
     seg = name.split("--")   # leading regional-body and county segments dropped (since release 1.5.0: also regional bodies)
@@ -120,6 +120,28 @@ def protected():
     return _PROT
 
 
+_PTS = None
+
+
+def place_points():
+    """{state FIPS: {place base name, lower case: [(lon, lat, radius in degrees)]}} from the 2020 Gazetteer places file;
+    the radius is that of a circle of the place's land area."""
+    global _PTS
+    if _PTS is None:
+        import io, math, zipfile
+        _PTS = collections.defaultdict(lambda: collections.defaultdict(list))
+        z = zipfile.ZipFile(bx.fetch(GAZ_PLACE))
+        with z.open(z.namelist()[0]) as fh:
+            r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [c.strip() for c in next(r)]
+            gi, ni, ai, yi, xi = h.index("GEOID"), h.index("NAME"), h.index("ALAND_SQMI"), h.index("INTPTLAT"), h.index("INTPTLONG")
+            for row in r:
+                b = re.sub(r" \(balance\)$", "", row[ni].strip())
+                b = re.sub(r" (city|town|village|borough|CDP|municipality|city and borough|urban county|consolidated government.*|metropolitan government.*|unified government.*|metro township|zona urbana|comunidad)$", "", b)
+                rad = math.sqrt(float(row[ai] or 0) * 2.59 / math.pi) / 111
+                _PTS[row[gi][:2]][b.lower()].append((float(row[xi]), float(row[yi]), rad))
+    return _PTS
+
+
 def tidy(name, state):
     """Subarea display names (2026-11-30, release 1.5.0): 'Austin City (Southeast)' -> 'Southeast Austin'; 'Bellflower &
     Paramount Cities' -> 'Bellflower & Paramount'; 'Houston City (North)--South of Aldine' -> 'North Houston, South of
@@ -128,6 +150,9 @@ def tidy(name, state):
     prot, base = (x.get(state, set()) for x in protected())
     def drop(m):
         words = m.group(1).split(" ")
+        rest = m.string[:m.start()] + m.string[m.end():]
+        if re.search(r"(^|, |& )" + re.escape(m.group(1)) + r"( Townships?)?(,| &|$)", rest):
+            return m.group(0)       # 'Lancaster City, East Lampeter, Lancaster & West Lampeter Townships': the city keeps it
         for k in range(1, len(words) + 1):
             if (" ".join(words[-k:]) + " " + m.group(2)).lower() in prot:
                 return m.group(0)
@@ -139,15 +164,27 @@ def tidy(name, state):
         pre = m.string[:m.start()].rstrip()
         if pre and not pre.endswith((",", "&")):
             return m.group(0)       # 'District of Columbia (East)': the name does not start the phrase
-        if re.match(r"(North|South|East|West|Central)\b", m.group(1)):
-            return m.group(0)       # 'East Baton Rouge Parish (North)' stays as it is
-        return f"{m.group(2)} {m.group(1)}"
+        if re.match(r"(North|South|East|West|Central|The|Greater)\b", m.group(1)):
+            return m.group(0)       # 'East Baton Rouge Parish (North)', 'The Woodlands (North)', 'Greater Hialeah (North)' stay
+        res = f"{m.group(2)} {m.group(1)}"
+        if res.lower() in base or res in m.string[m.end():]:
+            return m.group(0)       # 'Chicago (West)' would read 'West Chicago', another city (or repeat a name later in the phrase)
+        return res
     out = []
     for seg in name.split("--"):
         seg = re.sub(r"\bLA\b", "Los Angeles", seg)
-        seg = re.sub(r"^City of ([A-Z][\w.]*(?: [A-Z][\w.]*)?) (" + DIR + r")$", r"\2 \1", seg)   # 'City of Milwaukee Central'
+        seg = re.sub(r"^City of ([A-Z][\w.]*(?: [A-Z][\w.]*)??) (" + DIR + r")$", r"\2 \1", seg)   # 'City of Milwaukee North Central'
         seg = re.sub(r"^City of ", "", seg)
         seg = re.sub(r" \((" + DIR + r")\) (City|Town|Cities|Towns)\b", r" \2 (\1)", seg)   # 'Pompano Beach (South) City'
+        seg = re.sub(r"\b(NW|NE|SW|SE)\b", lambda m: {"NW": "Northwest", "NE": "Northeast", "SW": "Southwest", "SE": "Southeast"}[m.group(1)], seg)
+        seg = re.sub(r"\((N|S|E|W)\)", lambda m: "(" + {"N": "North", "S": "South", "E": "East", "W": "West"}[m.group(1)] + ")", seg)
+        seg = re.sub(r"\b(N|S|E|W) (?=[A-Z])", lambda m: {"N": "North ", "S": "South ", "E": "East ", "W": "West "}[m.group(1)], seg)
+        seg = re.sub(r"\bTwp\b", "Township", seg)
+        seg = re.sub(r"\s*&\s*", " & ", seg).replace(", &", " &")
+        seg = re.sub(r"^([A-Z][\w.]*(?: [A-Z][\w.]*)?) (" + DIR + r")$", lambda m: f"{m.group(2)} {m.group(1)}" if m.group(1).lower() in base else m.group(0), seg)   # 'Albuquerque Northwest'
+        for a, b in (("Louisville/Jefferson Co", "Louisville"), ("Kearney", "Kearny") if state == "34" else ("", ""), ("Dominquez", "Dominguez"), ("Ingelwood", "Inglewood")):
+            if a:
+                seg = seg.replace(a, b)
         for a, b in (("Lexington-Fayette County", "Lexington"), ("San Buenaventura (Ventura) City", "Ventura"), ("Lake Worth City", "Lake Worth Beach"),
                      ("Thompson Station town", "Thompson's Station"), ("Wappinger town", "Wappinger")):
             seg = seg.replace(a, b)   # places renamed, or named differently by the Census Bureau
@@ -158,7 +195,7 @@ def tidy(name, state):
             seg = re.sub(r"^(Western|South Central|Capitol) (North|South|East|West|Central)$",
                          lambda m: f"{m.group(1)} {'Region' if m.group(1) == 'Capitol' else 'Connecticut'} ({m.group(2)})", seg)
         out.append(re.sub(r"\s+", " ", seg).strip())
-    return ", ".join(x for x in out if x)
+    return ": ".join(x for x in out if x)
 
 
 def main():
@@ -222,12 +259,22 @@ def main():
                         j = part[h]
                         if j != i and j in alive:
                             border[j] += w
-                if border:
+                # its own PUMA's part in the same piece, if one lies within ~15 km, before any other neighbour: Pine Island,
+                # Sanibel and Captiva touch Cape Coral by bridge but belong with the rest of the Barrier Islands (2026-11-30)
+                own = [j for j in alive if j != i and parts[j]["piece"] == parts[i]["piece"] and parts[j]["puma"] == parts[i]["puma"]]
+                if own:
+                    gi = unary_union([land[t] for t in parts[i]["tracts"]])
+                    dj = {j: min(gi.distance(land[t]) for t in parts[j]["tracts"]) for j in own}
+                    own = [j for j in own if dj[j] < 0.15]
+                if own:
+                    j = min(own, key=lambda j: dj[j])
+                elif border:
                     j = border.most_common(1)[0][0]
                 else:  # island: nearest part of the same piece across the water
                     others = [j for j in alive if j != i and parts[j]["piece"] == parts[i]["piece"]]
                     if not others:
                         continue
+                    others = [j for j in others if parts[j]["puma"] == parts[i]["puma"]] or others   # its own PUMA first (2026-11-30)
                     gi = unary_union([land[t] for t in parts[i]["tracts"]])
                     j = min(others, key=lambda j: min(gi.distance(land[t]) for t in parts[j]["tracts"]))
                 for t in parts[i]["tracts"]:
@@ -291,7 +338,8 @@ def main():
         for g in gs:
             pp[puma[g]] += pop[g]
         main_puma = pp.most_common(1)[0][0]
-        share = pp[main_puma] / puma_pop[main_puma] if puma_pop[main_puma] else 0
+        full = names.get(main_puma, (None, 0))[1] or puma_pop[main_puma]   # the whole PUMA's 2020 residents (TIGER), not only
+        share = pp[main_puma] / full if full else 0                           # the part in counties this build cuts (2026-11-30)
         p20 = sum(pop[g] for g in gs); scale = int(summ[pc]["pop2025_est"]) / max(1, int(summ[pc]["pop2020"]))
         exact = share >= 0.99 and pp[main_puma] >= 0.99 * p20
         nm = tidy((short_whole if len(pc) == 5 else short)(names.get(main_puma, (main_puma, 0))[0]), c[:2])   # kind marks PUMA parts
@@ -299,27 +347,86 @@ def main():
                      "kind": "puma" if exact else "puma_part", "puma_share": round(share, 4), "pop2020": p20,
                      "pop2025_est": round(p20 * scale), "jobs_lodes": jobs[s],
                      "absorbed_tracts": sum(1 for g in gs if how[g] == "absorbed")})
-    # two parts of one PUMA in the same parent share a name: each takes the compass direction of its residents' centre from
-    # the parts' common centre ('Bayonne, Kearney & Harrison (north)'); numbered where the directions repeat
-    def centre(sid):
-        gs = members[sid]; w = sum(pop[g] for g in gs) or 1
+    # names, final pass (release 1.5.2, 2026-11-30)
+    def centre(gs):
+        w = sum(pop[g] for g in gs) or 1
         return (sum(ipt[g][0] * pop[g] for g in gs) / w, sum(ipt[g][1] * pop[g] for g in gs) / w)
+    def compass(dx, dy, eight=True):
+        dx *= 0.8   # longitude degrees are shorter
+        import math
+        a = (math.degrees(math.atan2(dy, dx)) + 360) % 360
+        names8 = ["east", "northeast", "north", "northwest", "west", "southwest", "south", "southeast"]
+        return names8[int(((a + 22.5) % 360) // 45)] if eight else ("north" if dy > 0 else "south") if abs(dy) >= abs(dx) else ("east" if dx > 0 else "west")
+    # 1. a whole-county subarea whose PUMA lies mostly outside the county, and whose name names none of the county:
+    #    named for where it lies in the county ('Wilson', eastern Johnston County, becomes 'East Johnston County')
+    cgs = collections.defaultdict(list)
+    for sid, gs in members.items():
+        cgs[parent_of[sid]].extend(gs)
+    for r in rows:
+        pc = r["piece_id"]
+        if len(pc) != 5 or r["puma_share"] >= 0.9:
+            continue
+        cname = summ[pc]["county"].split(",")[0]; base_name = re.sub(r" (County|Parish|Borough|city|Planning Region)$", "", cname)
+        if base_name.lower() in r["name"].lower():
+            continue
+        # the places the name lists ('Wilson', 'Adamsville, Warrior & Graysville'): kept if any lies in or next to the
+        # subarea (within its land radius plus 3 km of a tract's centre), or if the name lists no place at all
+        pts = place_points()[r["county_fips"][:2]]
+        cand = [re.sub(r"^(North|South|East|West|Northeast|Northwest|Southeast|Southwest|Central|Downtown)\s+", "", x).strip()
+                for x in re.split(r",|&|:|/|\(|\)| and ", re.sub(r" (Townships?|Cities|Towns|Villages|Boroughs|City|Town)\b", "", r["name"]))]
+        found = [pts[x.lower()] for x in cand if x and x.lower() in pts]
+        tc = [ipt[g] for g in members[r["subarea_id"]]]
+        if not found or any(min((x - tx) ** 2 + (y - ty) ** 2 for tx, ty in tc) ** 0.5 <= rad + 0.027
+                            for f in found for x, y, rad in f):
+            continue
+        (sx, sy), (cx, cy) = centre(members[r["subarea_id"]]), centre(cgs[pc])
+        spread = max(0.02, (sum((ipt[g][0] - cx) ** 2 + (ipt[g][1] - cy) ** 2 for g in cgs[pc]) / len(cgs[pc])) ** 0.5)
+        d = compass(sx - cx, sy - cy)
+        r["name"] = f"{'Central' if ((sx - cx) ** 2 + (sy - cy) ** 2) ** 0.5 < 0.35 * spread else d.capitalize()} {cname}"
+        r["named_for"] = "county position"
+    # 2. hand names (subarea_names.csv: id,name,note) for what the rules cannot see: places that fell to a neighbouring
+    #    subarea, Census misnomers, run-on PUMA names
+    hand = {}
+    hp = os.path.join(HERE, "subarea_names.csv")
+    if os.path.exists(hp):
+        hand = {x["subarea_id"]: x["name"] for x in csv.DictReader(open(hp))}
+    for r in rows:
+        if r["subarea_id"] in hand:
+            r["name"] = hand[r["subarea_id"]]
+    # 3. repeated names in one metro area (or one parent): parts of a PUMA split across pieces or counties. In different
+    #    counties each takes its county; within a county each takes the compass point of its residents' centre from the
+    #    parts' common centre ('West Phoenix (north)'), numbered where the points repeat
+    suffix = lambda nm, x: f"{nm[:-1]}, {x})" if nm.endswith(")") else f"{nm} ({x})"
+    cbsa = {}
+    mx_ = os.path.join(HERE, "..", "metros", "crosswalk_unit_metro.csv")
+    if os.path.exists(mx_):
+        cbsa = {x["unit_id"]: x["cbsa"] for x in csv.DictReader(open(mx_))}
     same = collections.defaultdict(list)
     for r in rows:
-        same[(r["piece_id"], r["name"])].append(r)
-    for (pc, nm), rs in same.items():
+        same[(cbsa.get(r["piece_id"], r["piece_id"]), r["name"])].append(r)
+    for (_, nm), rs in same.items():
         if len(rs) < 2:
             continue
-        cs = {r["subarea_id"]: centre(r["subarea_id"]) for r in rs}
-        mx, my = sum(c[0] for c in cs.values()) / len(cs), sum(c[1] for c in cs.values()) / len(cs)
-        lab = {}
-        for sid, (x, y) in cs.items():
-            dx, dy = (x - mx) * 0.8, y - my   # longitude degrees are shorter
-            lab[sid] = ("north" if dy > 0 else "south") if abs(dy) >= abs(dx) else ("east" if dx > 0 else "west")
-        if len(set(lab.values())) < len(lab):
-            lab = {sid: str(i + 1) for i, sid in enumerate(sorted(cs, key=lambda k: -cs[k][1]))}
-        for r in rs:
-            r["name"] = f'{nm} ({lab[r["subarea_id"]]})'
+        cty = {r["county_fips"] for r in rs}
+        if len(cty) > 1:
+            for r in rs:
+                r["name"] = suffix(nm, re.sub(r" (County|Parish|city)$", "", summ[r["piece_id"]]["county"].split(",")[0]))
+            sub = collections.defaultdict(list)
+            for r in rs:
+                sub[r["name"]].append(r)
+            groups = [g for g in sub.values() if len(g) > 1]
+        else:
+            groups = [rs]
+        for g in groups:
+            cs = {r["subarea_id"]: centre(members[r["subarea_id"]]) for r in g}
+            mx, my = sum(c[0] for c in cs.values()) / len(cs), sum(c[1] for c in cs.values()) / len(cs)
+            lab = {sid: compass(x - mx, y - my, eight=False) for sid, (x, y) in cs.items()}
+            if len(set(lab.values())) < len(lab):
+                lab = {sid: str(i + 1) for i, sid in enumerate(sorted(cs, key=lambda k: -cs[k][1]))}
+            for r in g:
+                r["name"] = suffix(r["name"], lab[r["subarea_id"]])
+    for r in rows:
+        r.pop("named_for", None)
     with open(os.path.join(HERE, "crosswalk_tract_subarea.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["tract_geoid", "piece_id", "subarea_id", "puma_geoid", "assign"])
         for g in sorted(sub_of):

@@ -1,5 +1,5 @@
-// Metro Viewer: one metro area at a time, drilled down from the metro to its subregions, districts and atlas units (and,
-// later, the subareas inside each county piece and whole county of 400k+). Every area has a profile: the 50 Context and Outcomes indicators
+// Metro Viewer: one metro area at a time, drilled down from the metro to its subregions, districts, atlas units and subareas
+// (2020 PUMA parts inside county pieces, and in whole counties of covered metros with two or more PUMA parts of 30,000+ residents). Every area has a profile: the 50 Context and Outcomes indicators
 // (data/places/indicators.json, from regions/atlas/measures.yaml) and every pillar's points, summed from atlas units
 // (js/atlas-geo.js), each ranked among all areas of its kind in the atlas and marked with its tier.
 // Called by js/atlas.js: window.MetroView.show(hash); hash "metro", "metro-<CBSA>" or "metro-<CBSA>-<level>[-<area id>]".
@@ -12,7 +12,7 @@
   const LEVELS = [['subregion', 'Subregions'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Subareas']];
   const LNAME = { metro: 'Metro area', subregion: 'Subregion', district: 'District', unit: 'Atlas unit', subarea: 'Subarea' };
   const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas' };
-  const PEERS = { metros: 'metro areas', subregions: 'subregions', districts: 'districts', units: 'atlas units', subareas: 'subareas (PUMA parts of county pieces and of whole counties of 400k+)' };
+  const PEERS = { metros: 'metro areas', subregions: 'subregions', districts: 'districts', units: 'atlas units', subareas: 'subareas (PUMA parts of county pieces, and of whole counties with two or more PUMA parts of 30,000+ residents)' };
   // point pillars in the profile (registry ids), with the field holding their points
   const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['innovation', 'Innovation & Venture', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
     ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Industrial & Energy', 'pts'], ['public', 'Government & Defense', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health Care', 'pts'], ['research', 'Universities & Research', 'pts']];
@@ -232,10 +232,14 @@
         .selectAll('option').data(d => d.opts).join('option').attr('value', d => d[0]).text(d => d[1]);
     }
     sel.property('value', state.shade);
-    const isCount = shadeIsCount();
+    const isCount = shadeIsCount(), isPop = shadeIsPop();
     $('mv-norm-f').style.display = $('mv-scale-f').style.display = state.shade === 'group' ? 'none' : '';
-    d3.select('#mv-norm').property('value', isCount ? state.norm[normKey()] : 'none').property('disabled', !isCount)
+    d3.select('#mv-norm option[value="pop"]').property('disabled', isPop).attr('title', isPop ? 'Population per resident is always 1' : null);
+    d3.select('#mv-norm').property('value', isCount ? normNow() : 'none').property('disabled', !isCount)
       .attr('title', isCount ? null : 'Rates, ratios, medians and changes are already normalized');
+    // work inside is measured for districts and subregions only (commuting by district)
+    const wiOff = state.level === 'unit' || state.level === 'subarea';
+    d3.select('#mv-shade option[value="g:work_inside"]').property('disabled', wiOff).text(wiOff ? 'Work inside (districts and subregions only)' : 'Work inside (commuting)');
     setPressed('#mv-scale', 'v', state.scale);
     $('mv-lines-f').style.display = state.level === 'unit' ? '' : 'none';
     $('mv-lines').checked = state.lines;
@@ -304,13 +308,15 @@
     const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
     return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 1,620 subareas', subarea: 'all 1,620 subareas', units: 'all 3,315 atlas units', districts: 'all 314 districts', subregions: 'all 81 subregions', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 subregions', metro: 'the 111 metro areas outside Puerto Rico' };
+  const REF = { subareas: 'all 1,621 subareas', subarea: 'all 1,621 subareas', units: 'all 3,315 atlas units', districts: 'all 314 districts', subregions: 'all 81 subregions', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 subregions', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea' };
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
   const landOf = (l, id) => { const t = IND && IND.land_sqmi && IND.land_sqmi[IND_LEVEL[l]]; return t ? t[id] : null; };
   const metroOf = (l, id) => l === 'metro' ? id : l === 'district' ? (M.dists.get(id) || {}).cbsa : l === 'subregion' ? (M.subs.get(id) || {}).cbsa
     : l === 'unit' ? (window.AtlasGeo.unit(id) || {}).metro : l === 'subarea' && M.subprops.has(id) ? (window.AtlasGeo.unit(M.subprops.get(id).piece_id) || {}).metro : null;
   const normKey = () => state.shade.startsWith('p:') ? 'pil' : 'ind';
+  const shadeIsPop = () => state.shade === 'g:pop2025' || state.shade === 'i:pop2025';
+  const normNow = () => { const n = state.norm[normKey()]; return n === 'pop' && shadeIsPop() ? 'none' : n; };   // population per resident is always 1 (×1,000)
   const shadeIsCount = () => state.shade.startsWith('p:') || state.shade === 'g:pop2025' || (state.shade.startsWith('i:') && IND && catOf(state.shade.slice(2)).kind === 'count');
   const money = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + '$' + (a >= 1e9 ? (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e4 ? fmt(Math.round(a)) : a.toFixed(0)); };
   function measure() {      // the measure shaded, before normalizing: {raw(l, id), count, label, f, col, pil, pid, dollars}
@@ -331,7 +337,7 @@
   }
   function shading() {      // {val(lv, id), sc, label, f, col, ref, note}
     const B = measure(); if (!B) return null;
-    const lv = state.level, norm = B.count ? state.norm[normKey()] : 'none';
+    const lv = state.level, norm = B.count ? normNow() : 'none';
     let val = B.raw, f = B.f, label = B.label, col = B.col, note = '';
     const ok = v => v != null && isFinite(v);
     if (norm === 'pop' && B.pil) {
@@ -373,9 +379,11 @@
   }
   // subregions take categorical slots in ID order; districts the slot of their subregion (or their own in mid-size metros)
   function groupColors() {   // subareas take their piece's colour
-    const m = metro(), slots = d3.range(1, 9).map(i => tok('--pl-c' + i)), out = new Map();
+    const m = metro(), slots = d3.range(1, 10).map(i => tok('--pl-c' + i)), out = new Map();
     const groups = m.big ? m.subregions.map(f => fid('subregion', f)) : m.districts.map(f => fid('district', f));
-    groups.forEach((g, i) => out.set(g, slots[i % 8]));
+    // nine distinct slots (New York has nine subregions); beyond that, evenly spaced hues so no two groups share a colour
+    const extra = groups.length > slots.length ? d3.quantize(t => d3.hsl(360 * t + 20, 0.55, 0.5).formatHex(), groups.length - slots.length) : [];
+    groups.forEach((g, i) => out.set(g, i < slots.length ? slots[i] : extra[i - slots.length]));
     return id => { if (M.subprops.has(id)) id = M.subprops.get(id).piece_id; if (out.has(id)) return out.get(id); const d = M.dists.get(id); if (d) return out.get(d.subregion_id) || out.get(id); const u = M.units.get(id); if (u) { const dd = M.dists.get(u.district); return out.get(dd && dd.subregion_id) || out.get(u.district); } return tok('--nodata'); };
   }
   function redraw() {
@@ -420,7 +428,8 @@
         <div class="small">${state.scale === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : state.scale === 'metros' || state.scale === 'size' ? `${state.scale === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Subregions' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Subregion boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
-        <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+        <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>
+        ${state.shade === 'g:work_inside' && (lv === 'unit' || lv === 'subarea') ? `<div class="small"><b>Work inside</b> is measured for districts and subregions only (commuting by district), so ${lv === 'unit' ? 'atlas units' : 'subareas'} show ${m.big ? 'subregion' : 'district'} colours. Switch the level to Districts${m.big ? ' or Subregions' : ''} to shade by it.</div>` : ''}`);
     }
     if (lv === 'unit' && state.lines) els.legend.append('div').attr('class', 'small').html(`<span class="sw"><i class="ln" style="background:none;border-top:1.5px dashed var(--ink)"></i>Subareas (2020 PUMA parts) in county pieces</span>`);
   }
@@ -479,7 +488,7 @@
     const nPieces = m.units.filter(f => fid('unit', f).includes('-')).length;
     $('pl-head').innerHTML = `<h2>${esc(m.title)}</h2><div class="chips"><span class="chip k">${fmtM(m.pop)} residents</span>${m.big ? `<span class="chip">${m.subregions.length} subregions</span>` : ''}<span class="chip">${m.districts.length} district${m.districts.length > 1 ? 's' : ''}</span><span class="chip">${m.units.length} atlas units${nPieces ? `, ${nPieces} county pieces` : ''}</span></div>
       <p class="note">Drill down: subregions${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → atlas units → subareas. Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread.</p>`;
-    $('pl-key').textContent = lv === 'unit' ? 'Atlas units: whole counties and the pieces of the largest counties. Toggle Subareas to see the parts each county piece is cut into (2020 PUMA lines); their statistics come later.'
+    $('pl-key').textContent = lv === 'unit' ? 'Atlas units: whole counties and the pieces of the largest counties. Toggle Subareas to see the 2020 PUMA parts of the county pieces; the Subareas level shows every subarea (whole counties with two or more PUMA parts of 30,000+ residents too) with its statistics.'
       : 'Greyed rows are areas outside the district view. Colours are national classes, the same in every metro area. Scroll, pinch or use + and − to zoom; drag to pan.';
   }
 
@@ -498,7 +507,7 @@
       : lv === 'unit' && id.includes('-') ? (() => {
         if (!subLoading) loadSubareas().then(() => { if (state.sel && state.sel.id === id) renderProfile(); });
         const n = (M.subareas.get(id.slice(0, 5)) || []).filter(f => f.properties.piece_id === id).length;
-        return `<div class="pl-kids"><span class="pl-of">Subareas:</span> <span class="note">${n ? `${n} parts along 2020 PUMA lines` : 'loading…'}; their statistics are the next step. Toggle Subareas on the map to see them.</span></div>`; })() : '';
+        return `<div class="pl-kids"><span class="pl-of">Subareas:</span> <span class="note">${n ? `${n} parts along 2020 PUMA lines` : 'loading…'}. Switch the level to Subareas for their statistics, or toggle Subareas on the map to see them.</span></div>`; })() : '';
     const sub = lv === 'metro' ? (id === '72999' ? 'Region: Puerto Rico’s municipios outside San Juan-Bayamón-Caguas' : `Metro area, CBSA ${id}`)
       : lv === 'unit' ? (id.includes('-') ? `County piece ${id}` : `County ${id} (a whole-county atlas unit)`) : `${LNAME[lv]} ${id}`;
     const comp = lv === 'metro' ? null : ['metros', state.cbsa];
@@ -529,7 +538,7 @@
     }
     const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];   // pillar views stop at atlas units
     box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${kidHtml}
-      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas. Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are the parent\u2019s figures (a county piece, or a whole county of 400k+) shared by the same allocation keys one level down (estimated); pillar points place each pillar\u2019s own sources (estimated). Open its parent (above) to see it in a pillar.`}</p>
+      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas. Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are the parent\u2019s figures (a county piece, or a whole county with two or more PUMA parts of 30,000+ residents) shared by the same allocation keys one level down (estimated); pillar points place each pillar\u2019s own sources (estimated). Open its parent (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
       <tbody>${rows.join('')}</tbody></table></div>`;
     d3.selectAll('#pl-profile tbody tr[data-shade]').on('click', function () { state.shade = this.dataset.shade; controls(); redraw(); });
@@ -538,7 +547,7 @@
   }
   function src() {
     $('pl-src').innerHTML = 'Indicators: 50 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas. '
-      + 'Pillar points: each pillar’s county values summed to atlas units (data/geo/units.json; pieces by allocation key) and up; Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; 1.0M+ until 2026-11-30) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
+      + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
   }
 
   // ---------- loading and entry ----------

@@ -1,5 +1,5 @@
 // Metro Economic Atlas shell: pillar registry, pillar bar, pillar cards, About, rollup engine.
-// Corporate Power (js/cpi-map.js) keeps its own map; county-file pillars (Phase 1: base, labor) use js/pillar-view.js;
+// Corporate Power (js/cpi-map.js) keeps its own map; every other pillar, layer and the Composite and Regions views use js/pillar-view.js;
 // The Metro Viewer (one metro area drilled down to subregions, districts and atlas units, with indicators and pillar points) uses js/metro-view.js;
 // the atlas geography shared by every pillar (atlas units, districts, subregions, metro areas) is js/atlas-geo.js.
 (() => {
@@ -27,6 +27,15 @@
   window.Atlas = A;
 
   function pillarIds() { return A.reg.pillars.map(p => p.id); }
+  // the live pillars by layer, named as in the registry (so the header and About page never fall behind the bar)
+  function liveText(html) {
+    const e = html ? esc : s => s, live = A.reg.pillars.filter(p => p.status === 'live');
+    const list = xs => { const sep = xs.some(x => x.includes(',')) ? '; ' : ', '; return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(sep) + (sep === '; ' ? '; and ' : ' and ') + xs[xs.length - 1]; };
+    const ctxOf = p => p.role === 'context' || p.kind === 'context';
+    const pts = live.filter(p => !p.role && !p.kind).map(p => e(p.name)), ctx = live.filter(ctxOf).map(p => e(p.name)),
+      out = live.filter(p => p.kind === 'outcomes').map(p => e(p.name)), views = live.filter(p => p.role === 'view').map(p => e(p.name));
+    return `${pts.length} point pillars are live (${list(pts)}), with ${list(ctx)} as context layers${out.length ? `, ${list(out)} as the outcomes layer` : ''} and ${list(views)} as views`;
+  }
 
   function renderBar() {
     const nav = $('#pillars');
@@ -72,11 +81,11 @@
       return `<div class="inner">
       <div class="kicker"><span class="chip">${esc(at.version)}</span> <span class="chip">Built ${esc(at.built)}</span></div>
       <h2>About the atlas</h2>
-      <p class="lead">One viewer for several economic indices of US metro areas. Every pillar can be shown on the atlas geography (metro areas of 500k+, subregions, districts and atlas units) as well as on OMB areas, and the Metro Viewer drills into one metro area with indicators and pillar points. Corporate Power, Labor Market, Technology &amp; Innovation, Infrastructure &amp; Logistics (provisional), Tourism &amp; Recreation, Industrial &amp; Energy and Public Sector &amp; Institutions are live, with Economic Base as a context layer; the other pillars are planned and listed in the bar above.</p>
+      <p class="lead">One viewer for several economic indices of US metro areas. Every pillar can be shown on the atlas geography (metro areas of 500k+, subregions, districts and atlas units) as well as on OMB areas, and the Metro Viewer drills into one metro area with indicators and pillar points. ${liveText(true)}; all are in the bar above.</p>
       <h3>Pillar contract</h3><p>${esc(at.contract)}</p>
       <h3>Rollup check: county file to the map's metro values</h3><div id="rollcheck">${check}</div>
-      <h3>Adopted decisions</h3><ul>${dec}</ul>
-      <h3>Later pillars</h3><ul>${later}</ul>
+      <h3>Adopted decisions</h3><p class="note">In the order adopted; a later decision can supersede an earlier one, as marked.</p><ul>${dec}</ul>
+      ${later ? `<h3>Later pillars</h3><ul>${later}</ul>` : ''}
       <h3>Context layers (shown, never scored)</h3><ul>${ctx}</ul>
       <h3>Files</h3><table class="spec narrow"><tbody>${files}</tbody></table>
       <p class="note">County crosswalk: ${esc(A.data.xwSource || 'OMB July 2023 delineation (List 1)')}. <a href="${esc(at.plan)}" target="_blank" rel="noopener">Read the plan</a>.</p>
@@ -106,7 +115,7 @@
   }
 
   const SUBS = {
-    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>50</b> Context and Outcomes indicators and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,620</b> subareas (inside county pieces and whole counties large enough for two or more PUMA parts).',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>50</b> Context and Outcomes indicators and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents).',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
@@ -121,7 +130,7 @@
     industrial: 'Industrial & Energy: where goods and energy are made, including the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     tourism: 'Tourism, Culture & Recreation: how much of a place\u2019s economy is paid for by visitors, plus the film, media and arts it produces. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     regions: 'Regions: build regions from how places are tied together by commuting, migration, patient travel and other flows. Set anchors, split and merge regions, weight the flows. A tool, not a ranking.',
-    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people, goods and power. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units). Provisional.',
+    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people and goods (airports, ports, freight, logistics and transit) and the broadband that carries data. Power is counted once, in Industrial & Energy. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
   };
   const liveMap = p => p && p.status === 'live' && p.id !== 'cpi';
   function go(id, push, hash) {
@@ -130,7 +139,7 @@
     const p = A.reg.pillars.find(x => x.id === id);
     document.body.dataset.view = id === 'cpi' ? 'map' : id === 'metro' ? 'metro' : liveMap(p) ? 'pillar' : 'card';
     const sub = document.querySelector('header.top .sub');
-    if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpi' ? A.cpiSub : SUBS[id] || 'Economic indices of US metro areas, each sharing 1,000 points across the same 2023 counties and metro areas. Corporate Power, Labor Market, Technology & Innovation, Infrastructure & Logistics (provisional), Tourism & Recreation, Industrial & Energy, Public Sector & Institutions and the Economic Base layer are live; the other pillars are planned.'; }
+    if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpi' ? A.cpiSub : SUBS[id] || esc('Economic indices of US metro areas: each point pillar shares 1,000 points across the same 2023 counties and the atlas geography. ' + liveText(false) + '.'); }
     if (id === 'cpi') {
       if (push && /^(metro|places|base|labor|innovation|infrastructure|tourism|industrial|public|finance|health|research|housing|climate|indices|regions|composite|about)(-|$)/.test(location.hash.slice(1))) {
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
