@@ -20,7 +20,7 @@
    "Pillar regroup (2026-11-29): Talent, Innovation & Venture, Infrastructure, Industrial & Energy, Government & Defense and Health Care rebuilt with the adopted components (v3.0) on counties and atlas units; Health Care 30/30/15/25, the others rescaled; every point pillar shows a size-adjusted measure, log(points + 0.1) on log population fitted on CBSAs (the adopted +1 left most of the size effect in, since most CBSAs have under 1 point), the headline for Talent and Health Care; ids unchanged; Outcomes & Opportunity later",
    "Subareas in whole counties (2026-11-29, release 1.4.2): counties of 400k+ residents in metro areas of 1M+ that are not split into pieces get PUMA subareas too, with the county as parent: 74 counties in 35 metro areas, 360 subareas, 1,278 in all; every pillar places its own sources in them",
    "Outcomes & Opportunity (2026-11-30): the Cross-Pillar Indices become the Outcomes & Opportunity pillar (id kept), with real median household income, poverty and child poverty, transfers, prime-age employment, participation, unemployment, degrees, life expectancy (CHR 2026, NCHS 2021–23), upward mobility (Opportunity Atlas), health insurance and rent burden on counties and atlas units; rates only, never points. Four new measures join measures.yaml (50 indicators).",
-   "Metro Viewer at 500k+ (2026-11-30, release 1.5): the Metro Viewer covers the 112 CBSAs of 500k+ (OMB 2023, Vintage 2025) and the rest of Puerto Rico, 113 metro areas with 314 districts (59 new, curated names; most new metros are one district); every county with two or more 2020 PUMAs in those metros gets subareas (127 more counties, 349 subareas, 1,627 in all); subarea names cleaned of 'City', '(part)' and regional-body prefixes (ids kept)"
+   "Metro Viewer at 500k+ (2026-11-30, releases 1.5–1.5.1): the Metro Viewer covers the 112 CBSAs of 500k+ (OMB 2023, Vintage 2025) and the rest of Puerto Rico, 113 metro areas with 314 districts (59 new, curated names; most new metros are one district); every county in those metros with two or more 2020 PUMA parts of 30k+ residents gets subareas (120 more counties, 342 subareas, 1,620 in all); subarea names cleaned of 'City', '(part)' and regional-body prefixes (ids kept)"
   ],
   "levels": [
    "CBSA",
@@ -45,7 +45,7 @@
    "status": "live",
    "phase": 1,
    "role": "view",
-   "question": "One metro area at a time: the 113 metro areas of 500k+ drilled down to their subregions, districts, atlas units and the 1,627 subareas inside county pieces and every whole county of two or more PUMAs, with 50 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
+   "question": "One metro area at a time: the 113 metro areas of 500k+ drilled down to their subregions, districts, atlas units and the 1,620 subareas inside county pieces and every whole county of two or more PUMAs, with 50 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
    "components": [
     {
      "label": "Atlas units",
