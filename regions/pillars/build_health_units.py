@@ -57,6 +57,8 @@ NAME_ZIP = {"Endeavor Health Clinical Operations": "60201",   # NorthShore's Eva
             "Nkc Health": "64116", "Freeman Health System - Springdale": "72762", "Wilkes-Barre General Hospital": "18702",
             "High Point Regional Hospital": "27262", "Prisma Health Baptist": "29201", "Regional Hospital Of Scranton": "18510",
             "Liberty Hospital": "64068", "Greenwich Hospital": "06830",
+            "Ucsf Health Hyde Hospital": "94109",     # the former Saint Francis Memorial, 900 Hyde St (UCSF Health since 2024)
+            "Valley Children's Hospital": "93730",    # in Madera County (93636), listed in Fresno: Fresno's bank of the San Joaquin opposite
             # names that match no CMS record in their county (whole-county subareas, 2026-11-29): the hospital's ZIP
             "Christianacare": "19713", "The Nebraska Medical Center": "68105", "Ucsf Medical Center": "94122",
             "Howard University Hospital Corp": "20001", "Hca Houston Healthcare Kingwood": "77339",
