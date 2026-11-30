@@ -18,7 +18,8 @@
    "Pillars on atlas units (2026-11-29): Economic Base, Housing, Climate, Finance, Tourism, Industrial & Energy, Public Sector, Health, Labor Market, Technology & Innovation and Infrastructure & Logistics (v2.0, allocated field by field from each figure's own source) and Corporate Power (v19.2, its ledger sites placed in pieces and subareas) are rebuilt on atlas units, so no pillar keeps keyed interim values",
    "Universities & Research (2026-11-29): a new Capacities pillar built from the start on counties and atlas units: HERD (45%), federal research grants to non-university nonprofits (20%; NIH counted here once the regroup removes it from Health) and college jobs (35%); shown before the regroup, with a Composite default weight of 0",
    "Pillar regroup (2026-11-29): Talent, Innovation & Venture, Infrastructure, Industrial & Energy, Government & Defense and Health Care rebuilt with the adopted components (v3.0) on counties and atlas units; Health Care 30/30/15/25, the others rescaled; every point pillar shows a size-adjusted measure, log(points + 0.1) on log population fitted on CBSAs (the adopted +1 left most of the size effect in, since most CBSAs have under 1 point), the headline for Talent and Health Care; ids unchanged; Outcomes & Opportunity later",
-   "Subareas in whole counties (2026-11-29, release 1.4.2): counties of 400k+ residents in metro areas of 1M+ that are not split into pieces get PUMA subareas too, with the county as parent: 74 counties in 35 metro areas, 360 subareas, 1,278 in all; every pillar places its own sources in them"
+   "Subareas in whole counties (2026-11-29, release 1.4.2): counties of 400k+ residents in metro areas of 1M+ that are not split into pieces get PUMA subareas too, with the county as parent: 74 counties in 35 metro areas, 360 subareas, 1,278 in all; every pillar places its own sources in them",
+   "Outcomes & Opportunity (2026-11-30): the Cross-Pillar Indices become the Outcomes & Opportunity pillar (id kept), with real median household income, poverty and child poverty, transfers, prime-age employment, participation, unemployment, degrees, life expectancy (CHR 2026, NCHS 2021–23), upward mobility (Opportunity Atlas), health insurance and rent burden on counties and atlas units; rates only, never points. Four new measures join measures.yaml (50 indicators)."
   ],
   "levels": [
    "CBSA",
@@ -43,7 +44,7 @@
    "status": "live",
    "phase": 1,
    "role": "view",
-   "question": "One metro area at a time: the 58 metro areas of 1M+ drilled down to their subregions, districts, atlas units and the 896 subareas inside county pieces, with 46 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
+   "question": "One metro area at a time: the 58 metro areas of 1M+ drilled down to their subregions, districts, atlas units and the 1,278 subareas inside county pieces and whole counties of 400k+, with 50 Context and Outcomes indicators and every pillar's points for each area, ranked nationally. A view, not a ranking.",
    "components": [
     {
      "label": "Atlas units",
@@ -2000,13 +2001,90 @@
   },
   {
    "id": "indices",
-   "name": "Cross-Pillar Indices",
+   "name": "Outcomes & Opportunity",
    "status": "live",
-   "kind": "context",
+   "kind": "outcomes",
    "phase": 11,
-   "version": "1.0",
-   "question": "What the pillars say together: where pay goes furthest, who attracts talent, who is resilient, how places are growing and how concentrated they are.",
+   "version": "2.0",
+   "question": "How residents are doing, and what the pillars add up to for them: income at local prices, poverty, work, education, health, life expectancy and upward mobility, with the cross-pillar indices (where pay goes furthest, who attracts talent, who is resilient, how places are growing and how concentrated they are).",
    "components": [
+    {
+     "label": "Real median household income",
+     "measure": "Median household income ÷ regional price parity: what the typical household's income buys at national prices",
+     "source": "ACS 2020–2024 (Housing & Demographics), BEA RPP (Economic Base)",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Real income per resident",
+     "measure": "Personal income per resident ÷ regional price parity",
+     "source": "BEA CAINC4, RPP (Economic Base)",
+     "vintage": "2024",
+     "weight": 0
+    },
+    {
+     "label": "Poverty and child poverty",
+     "measure": "Residents, and children under 18, below the poverty line",
+     "source": "ACS B17001, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Transfer share of income",
+     "measure": "Personal current transfer receipts ÷ personal income",
+     "source": "BEA CAINC4",
+     "vintage": "2024",
+     "weight": 0
+    },
+    {
+     "label": "Prime-age employment",
+     "measure": "Employed residents aged 25–54 (armed forces included) ÷ residents 25–54",
+     "source": "ACS B23001, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Labour force participation and unemployment",
+     "measure": "Residents 16+ in the labour force; unemployed ÷ civilian labour force",
+     "source": "ACS B23025, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Bachelor's degree or higher",
+     "measure": "Adults 25+ with a bachelor's or higher",
+     "source": "ACS B15003, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Life expectancy",
+     "measure": "Life expectancy at birth; inside counties the tract pattern of 2010–2015, shifted so each county keeps its published figure",
+     "source": "County Health Rankings & Roadmaps, March 2026 supplement (NCHS mortality); CDC USALEEP",
+     "vintage": "2021–2023 (pattern 2010–2015)",
+     "weight": 0
+    },
+    {
+     "label": "Upward mobility",
+     "measure": "Mean household income rank at 31–37 of children whose parents were at the 25th percentile, by where they grew up; tracts shifted to the county estimate",
+     "source": "Opportunity Atlas (Census Bureau CES)",
+     "vintage": "1978–1983 birth cohorts",
+     "weight": 0
+    },
+    {
+     "label": "Health insurance",
+     "measure": "Civilian non-institutionalized residents without health insurance",
+     "source": "ACS B27010, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Rent burden",
+     "measure": "Renter households paying 30%+ of income on rent",
+     "source": "ACS B25070, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
     {
      "label": "Affordability-adjusted pay",
      "measure": "Real average pay = average annual pay per job (QCEW 2025) ÷ regional price parity (BEA 2024); pay ÷ annual median rent; rent as a share of median household income (ACS 2020–24)",
@@ -2043,12 +2121,15 @@
      "weight": 0
     }
    ],
-   "structure": "None (context layer)",
+   "structure": "None (outcomes layer: rates and medians, never points)",
    "flows": "None (uses the Housing migration flows)",
    "intensity_base": "Not applicable",
-   "caveats": "Context layer: computed in the browser from the other pillars at the chosen level; nothing is added to the Composite. Scores are percentiles among areas at the same level with 2,000+ residents aged 16–64, so a county score and a metro score are not comparable. An index needs at least half of its components; Corporate Power components exist only for metros with 1+ point (and their divisions and CSAs), so counties’ concentration rests on sector concentration alone. Growth-pattern thresholds are the national rates plus 3 percentage points where stated.",
-   "notes": "Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json).",
-   "files": {},
+   "caveats": "Outcomes layer: rates and medians for residents, never points, and nothing is added to the Composite. Every rate is a sum of numerators over a sum of denominators (measures.yaml, weighted_mean), so any area is computed the same way. ACS rates are five-year averages (2020–2024). Life expectancy inside a county follows CDC’s 2010–2015 tract pattern (none for Maine and Wisconsin, where every tract takes the county figure); 21 small counties with neither a county nor a tract estimate have none. Upward mobility describes children who grew up in an area in the 1980s and 1990s, not today’s residents. Puerto Rico has neither measure. The cross-pillar index scores are percentiles among areas at the same level with 2,000+ residents aged 16–64, so a county score and a metro score are not comparable; an index needs at least half of its components; Corporate Power components exist only for metros with 1+ point.",
+   "notes": "Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json).",
+   "files": {
+    "counties": "data/pillars/indices/counties.json",
+    "units": "data/pillars/indices/units.json"
+   },
    "sheet": "https://claude.ai/artifact/Pao8Z6M34rFWpgcCCayctT"
   },
   {
@@ -2233,6 +2314,8 @@
   "data/pillars/infrastructure/units.json": 978425,
   "data/pillars/industrial/units.json": 821095,
   "data/pillars/public/units.json": 691510,
-  "data/pillars/health/units.json": 781983
+  "data/pillars/health/units.json": 781983,
+  "data/pillars/indices/counties.json": 607467,
+  "data/pillars/indices/units.json": 908416
  }
 }

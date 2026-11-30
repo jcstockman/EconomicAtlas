@@ -106,7 +106,7 @@
   }
 
   const SUBS = {
-    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>46</b> Context and Outcomes indicators and every pillar\u2019s points. <b>58</b> metro areas of 1M+, <b>1,278</b> subareas (inside county pieces and whole counties of 400k+).',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>50</b> Context and Outcomes indicators and every pillar\u2019s points. <b>58</b> metro areas of 1M+, <b>1,278</b> subareas (inside county pieces and whole counties of 400k+).',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
@@ -115,7 +115,7 @@
     health: 'Health Care: regional care centres, where patients come from elsewhere, and where drugs and devices are made. Its headline is size-adjusted. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     housing: 'Housing & Demographics: who lives where, how fast places are growing, and what housing costs. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
-    indices: 'Cross-Pillar Indices: affordability-adjusted pay, talent attraction, resilience, growth patterns and concentration risk, built from the other pillars. Described, not ranked.',
+    indices: 'Outcomes & Opportunity: how residents are doing (real income, poverty, prime-age employment, life expectancy, upward mobility) across <b>3,144</b> counties and the atlas geography, with the cross-pillar indices. Rates and medians; described, not ranked.',
     finance: 'Finance & Capital: where money is managed, banked and insured. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     public: 'Government & Defense: federal, military and state government weight, federal contracts and labs. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     industrial: 'Industrial & Energy: where goods and energy are made, including the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',

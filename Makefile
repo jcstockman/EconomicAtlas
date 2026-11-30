@@ -18,6 +18,7 @@
 #   make health PILLARS=.../data/pillars GEO=.../data/geo       Health rebuilt on atlas units (regions/pillars/health_units.json)
 #   make labor PILLARS=.../data/pillars GEO=.../data/geo        Labor rebuilt on atlas units (regions/pillars/labor_units.json)
 #   make innovation PILLARS=.../data/pillars GEO=.../data/geo   Innovation rebuilt on atlas units (regions/pillars/innovation_units.json)
+#   make outcomes PILLARS=.../data/pillars   Outcomes & Opportunity on counties and atlas units, after make atlas (regions/pillars/outcomes_*.json)
 #
 # A source that changed upstream (a new BEA or Census release) stops the build at its pin: rerun with PIECES_REFRESH=1
 # to accept it, then `make inputs` to re-pin. Grouping counties is slow and separate: `make groups FIPS="04013"`.
@@ -29,7 +30,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup outcomes inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -115,6 +116,9 @@ research:                        ## Universities & Research (new pillar): make r
 regroup:                         ## the adopted pillar regroup (after the unit builds): make regroup PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
 	$(PY) $(R)/pillars/build_regroup.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 	for p in labor innovation infrastructure industrial public health; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/regroup/$${p}_counties.json; done
+
+outcomes:                        ## Outcomes & Opportunity (after make atlas, which builds its components): make outcomes PILLARS=<atlas data/pillars>
+	$(PY) $(R)/pillars/build_outcomes.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)

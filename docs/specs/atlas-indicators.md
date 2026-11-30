@@ -44,13 +44,13 @@ Every level is computed in the same way from additive components per unit. As a 
 
 The catalogue lives in `regions/atlas/measures.yaml`, the measure registry: each measure's layer, rollup rule and tiers (`docs/specs/layers.md`). The build reads it from there.
 
-The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 46:
+The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 50:
 
 - **Population:** 2020, 2025, change 2020–25, density.
 - **Age:** shares under 18 and 65 and over.
 - **Origin:** Hispanic; non-Hispanic White, Black and Asian; foreign-born.
-- **Households and income:** households; median household income; poverty rate.
-- **Education and work:** bachelor's degree or higher; labour force participation; unemployment rate; uninsured.
+- **Households and income:** households; median household income; poverty rate; child poverty rate (since 2026-11-30).
+- **Education and work:** bachelor's degree or higher; labour force participation; unemployment rate; uninsured; prime-age (25–54) employment rate (since 2026-11-30).
 - **Housing:** owner-occupied share; median home value; renters paying 30%+ of income on rent; households without a vehicle.
 - **Commuting:** working from home; mean commute time.
 - **QCEW 2024:**
@@ -60,6 +60,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
 - **BEA 2024:**
   - GDP (current and real), and GDP per QCEW job;
   - personal income, per capita personal income, and the share of income from transfers.
+- **Health and mobility** (since 2026-11-30; `outcome_sources.py`, `docs/specs/layers.md` section 15): life expectancy at birth (County Health Rankings March 2026, NCHS 2021–2023, with CDC USALEEP's tract pattern) and upward mobility (Opportunity Atlas), each a weighted mean of 2020 tracts in which every county keeps its published figure. Components `le_weight`, `le_sum`, `mob_weight`, `mob_sum`; a unit with no tract estimate has 0 and 0.
 
 ## Outputs
 
@@ -67,7 +68,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
 
 - `indicator_catalogue.csv`: `indicator_id, label, unit, kind (count | rate | ratio | change | median), numerator, denominator, scale, source, year`.
 - `components_units.csv`: every component for every unit, for re-aggregating to any union of units.
-- `indicators_units.csv`, `indicators_districts.csv`, `indicators_subregions.csv`, `indicators_metros.csv`: one row per area. Each row has its ID, name and parent IDs (CBSA, subregion, district view, number of units, work inside), followed by the 46 indicators.
+- `indicators_units.csv`, `indicators_districts.csv`, `indicators_subregions.csv`, `indicators_metros.csv`: one row per area. Each row has its ID, name and parent IDs (CBSA, subregion, district view, number of units, work inside), followed by the 50 indicators.
 
 Rounding: dollars and density to whole numbers, minutes to one decimal, percentages and ratios to two decimals.
 
@@ -95,7 +96,7 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
   - Rates, ratios, medians and changes use all 3,315 atlas units.
   - Size-dependent counts use every area of the kind drawn: all 255 districts, or all 3,315 units.
   - The geography measures (work inside, residents, jobs in the metro and county views) use all districts or all 157 pieces. The table then shows that indicator in place of its units or population-mix column.
-- **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 46 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
+- **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 50 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
 - **Shading from a profile:** clicking an indicator in a profile shades the map by it.
 - **United States view:** all 3,315 atlas units, from two files built by `build_us_shapes.py`: `atlas/us_units.geojson` (1.9 MB) and `atlas/us_states.geojson` (state borders). They are plain GeoJSON, so the page needs no library beyond d3.
   - **Shapes:** the 8.6 MB unit shapes, simplified topology-aware with mapshaper (keep 8%, coordinates to 0.001°, so neighbours share borders). Alaska and Hawaii are inset by Albers USA, and Puerto Rico in its own inset. A single state gets its own fit (Alaska a conic projection).

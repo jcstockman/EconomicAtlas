@@ -33,14 +33,15 @@ Status: adopted 2026-11-29. The layer organization proposed 2026-11-21 is adopte
 
 ## The registry now
 
-`regions/atlas/measures.yaml` (version 1) holds the 46 indicators of `docs/specs/atlas-indicators.md`:
+`regions/atlas/measures.yaml` (version 1) holds the 50 indicators of `docs/specs/atlas-indicators.md`:
 - **Context/Base:** 20 (QCEW jobs, wages, establishments and industry shares; BEA GDP and personal income).
 - **Context/Housing:** 17 (population, age, origin, households, housing, commuting).
-- **Outcomes & Opportunity:** 9:
+- **Outcomes & Opportunity:** 13 (four added 2026-11-30: child poverty, prime-age employment, life expectancy, upward mobility):
   - median household income;
   - poverty, bachelor's degree, labour force participation, unemployment, uninsured and rent burden;
   - per capita income;
-  - transfer share of income.
+  - transfer share of income;
+  - child poverty, prime-age employment, life expectancy and upward mobility (section 15).
 
 Each entry gives: id, label, layer, group, theme, unit, kind (count, rate, ratio, change, median), rollup rule, numerator and denominator components, scale, tiers, source and year.
 
@@ -120,7 +121,7 @@ It found these problems, each with a proposed change:
 | Capacity | Infrastructure | air passengers, air cargo, ports, freight (FAF, with a key of NAICS 42 and 48–49 only), logistics workforce, transit, broadband at its v1 weight (7.5%) |
 | Outcomes | Outcomes & Opportunity | rates and medians (poverty, median income, real income, prime-age employment, mobility, life expectancy) with the Cross-Pillar Indices |
 
-**Each pillar still needs:** Structure and Flows measures for Talent and Universities & Research, which v1 lacks. Built on 2026-11-29 (Pillars on atlas units, 13 and 14), except Outcomes & Opportunity.
+**Each pillar still needs:** Structure and Flows measures for Talent and Universities & Research, which v1 lacks. Built on 2026-11-29 (Pillars on atlas units, 13 and 14); Outcomes & Opportunity on 2026-11-30 (15).
 
 ## Interface (decided 2026-11-29)
 
@@ -387,7 +388,7 @@ With Infrastructure, every scored pillar is on atlas units; the composite and th
 
 **Pieces:** Uptown Manhattan (Columbia, Mount Sinai, Rockefeller, City College) holds 18.2 of Manhattan's 33.2 points; Inner Houston (Rice, the Texas Medical Center) 14.3 of Harris's 16.6; Cambridge's Inner Core 17.4 of Middlesex's 20.1; Seattle & Shoreline 15.1 of King's 17.1 (Fred Hutch and the University of Washington). Pieces add up to their county in every field (gap 5×10⁻⁷). One limitation comes from Labor's placement: a multi-campus college sits at its single IPEDS address (Collin College's college jobs are all in North Collin).
 
-**14. The regroup (v3.0, 2026-11-29).** `regions/pillars/build_regroup.py` (`make regroup`) rebuilds six pillars with the adopted components, for counties and atlas units at once, writing `regions/pillars/regroup/<id>_counties.json` and `<id>_units.json` (published as each pillar's `counties.json` and `units.json`; the v1 county files stay published as `counties_v1.json`, and the per-pillar unit builders above now read those). Ids and links are unchanged; the display names follow the adopted map. Decisions taken with it: Health Care weights 30/30/15/25; other pillars keep their remaining v1 weights in proportion; Outcomes & Opportunity later; ids kept.
+**14. The regroup (v3.0, 2026-11-29).** `regions/pillars/build_regroup.py` (`make regroup`) rebuilds six pillars with the adopted components, for counties and atlas units at once, writing `regions/pillars/regroup/<id>_counties.json` and `<id>_units.json` (published as each pillar's `counties.json` and `units.json`; the v1 county files stay published as `counties_v1.json`, and the per-pillar unit builders above now read those). Ids and links are unchanged; the display names follow the adopted map. Decisions taken with it: Health Care weights 30/30/15/25; other pillars keep their remaining v1 weights in proportion; Outcomes & Opportunity later (built 2026-11-30, section 15); ids kept.
 
 | Pillar (id) | Components and weights | What changed |
 |---|---|---|
@@ -416,6 +417,31 @@ With Infrastructure, every scored pillar is on atlas units; the composite and th
 Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Boston among large metros (Nantucket and Los Alamos overall); Health Care Durham, Boston, Indianapolis, New York (Rochester, MN overall).
 
 **Caveats.** Non-resident stays are counted against the county, so stays from neighbouring counties of the same metro count (Manhattan hospitals treat the other boroughs); regional health jobs include home care where it is a large employer (Brooklyn). Talent's type still uses the sector mix and its view keeps commuting flows, both adopted for Base. The Composite's metro profiles were clustered on the v1 pillars and are kept as descriptions. Universities & Research is now counted once and takes a Composite default weight of 1.
+
+**15. Outcomes & Opportunity (v2.0, 2026-11-30; Outcomes layer).** `regions/pillars/build_outcomes.py` (`make outcomes`) writes `outcomes_counties.json` and `outcomes_units.json` (atlas units and all 1,278 subareas), published as `data/pillars/indices/counties.json` and `units.json`. The Cross-Pillar Indices view becomes this pillar: id `indices` kept, as in the regroup, display name Outcomes & Opportunity. It is a layer of rates and medians, never points, and adds nothing to the Composite.
+
+*Measures.* Every field is a numerator or a denominator (or a weight and a weighted sum), so every county, CBSA, division, CSA and atlas area is computed by adding rows and dividing (the `weighted_mean` rule).
+
+| Measure | Definition | Source |
+|---|---|---|
+| Real median household income | median household income ÷ regional price parity | Housing & Demographics (ACS 2020–24), Economic Base (BEA RPP 2024) |
+| Real income per resident | personal income per resident ÷ RPP | Economic Base (BEA 2024) |
+| Poverty, child poverty | residents, and children under 18, below the poverty line | ACS B17001 |
+| Transfer share of income | transfer receipts ÷ personal income | BEA CAINC4 2024 (combined Virginia areas shared at the combined area's share) |
+| Prime-age employment | employed 25–54, armed forces included, ÷ residents 25–54 | ACS B23001 |
+| Participation, unemployment, bachelor's+ | as in the indicators | ACS B23025, B15003 |
+| Life expectancy at birth | years | County Health Rankings & Roadmaps, March 2026 supplement (v147: NCHS 2021–2023); tract pattern from CDC USALEEP 2010–2015 |
+| Upward mobility | mean household income rank (0–100) at 31–37 of children whose parents were at the 25th percentile, by where they grew up | Opportunity Atlas, kfr_pooled_pooled_p25, 1978–83 birth cohorts |
+| Uninsured, rent burden | as in the indicators | ACS B27010, B25070 |
+| Cross-pillar indices | real average pay, pay ÷ rent, rent share; talent attraction, resilience, growth pattern, concentration risk; megaregions | computed in the viewer from the other pillars (unchanged from v1.0) |
+
+*Below the county* (`regions/atlas/outcome_sources.py`). ACS counts are tract sums. Life expectancy and mobility are published for 2010 tracts (older vintages) and for counties; each 2020 tract takes the mean of the 2010 tracts it overlaps (Census tract relationship file: shared land for life expectancy; residents in the overlap for mobility, whose children counted are shared the same way). Each tract is then shifted by its county's offset (the published county figure less the weighted mean of its tracts), so every whole county reproduces its published figure exactly (all 3,058 CHR counties checked, gap under 3×10⁻⁷). Tracts without a tract estimate take the county figure (all of Maine and Wisconsin for life expectancy); counties without a county figure take their state's offset. Connecticut's planning regions, which CHR does not report, are built from their tracts. The 21 small counties with neither estimate (11,900 residents) have no life expectancy and no weight in larger areas.
+
+*In the registry.* Four measures join `measures.yaml` (50 indicators): `child_poverty_rate`, `prime_age_employment` (tiers official/derived), `life_expectancy` and `upward_mobility` (official/estimated), so they appear in the Metro Viewer's profiles with every other indicator.
+
+*National values (2020–24 ACS unless stated).* Prime-age employment 79.5%; poverty 12.5%, children 16.1%; life expectancy 77.7 years; mobility rank 40.8; transfers 18.3% of personal income. Subareas add up to their parents within 8×10⁻⁸.
+
+*Caveats.* Mobility describes children who grew up in an area in the 1980s and 1990s, not today's residents, and tract estimates are noisy (the county shift keeps the totals right). The life expectancy pattern inside counties is a decade older than the county figures. Puerto Rico has neither measure. The index scores are percentiles among areas at one level, so county and metro scores are not comparable.
 
 ## Shared geography (decided and built 2026-11-29)
 
@@ -457,7 +483,7 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
 - **Drill-down:** one of the 58 metro areas, from the metro to its subregions (in the 26 of 2.5M+), districts and atlas units. Selecting an area gives a breadcrumb and its child areas; the map can be drawn at any level.
 - **Profile:**
   - each point pillar's points, summed from units, with their intensity (share of points over share of US residents) and a national rank among areas of the same kind;
-  - the 46 indicators by layer, with tiers;
+  - the 50 indicators by layer, with tiers;
   - a link that opens the same area in any pillar.
 - **Shading:** maps shade by any indicator or pillar, with two controls (since 2026-11-29).
   - **Normalize** (counts only: population, households, jobs, establishments, GDP, income, pillar points):
@@ -473,7 +499,7 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
     - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income is shaded against the subareas and whole-county units of the eleven 5M+ metros instead of all of them.
     - *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro.
 - **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 1,256 subareas inside the metros' county pieces and, since 2026-11-29, inside whole counties of 400k+ (2020 PUMA parts), with smaller whole-county units drawn as themselves.
-  - **Profile:** each subarea has the 46 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,278 subareas.
+  - **Profile:** each subarea has the 50 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,278 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
   - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers the 58 metro areas. The pieces of Kern, Honolulu and Hidalgo counties lie outside them and appear only at the pillars' atlas-unit level.

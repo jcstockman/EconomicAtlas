@@ -68,6 +68,21 @@ ACS_COMP = {
 }
 ACS_COMP.update({f"acs_inc_b{i:02d}": ("B19001", [f"{i + 2:03d}"]) for i in range(16)})
 ACS_COMP.update({f"acs_val_b{i:02d}": ("B25075", [f"{i + 2:03d}"]) for i in range(26)})
+# Outcomes & Opportunity (docs/specs/layers.md, 15): prime-age (25-54) employment, armed forces counted as employed;
+# children under 18 for whom poverty status is determined, and those below the poverty line
+_PA = [24, 31, 38, 45, 110, 117, 124, 131]   # B23001 age groups 25-29, 30-34, 35-44, 45-54 (male, female)
+_KB, _KA = list(range(4, 10)) + list(range(18, 24)), list(range(33, 39)) + list(range(47, 53))
+ACS_COMP.update({
+    "acs_pa_pop": ("B23001", [f"{i:03d}" for i in _PA]),
+    "acs_pa_emp": ("B23001", [f"{i + d:03d}" for i in _PA for d in (2, 4)]),   # in armed forces, civilian employed
+    "acs_kid_pov_base": ("B17001", [f"{i:03d}" for i in _KB + _KA]), "acs_kid_poverty": ("B17001", [f"{i:03d}" for i in _KB]),
+})
+# life expectancy and upward mobility on 2020 tracts (outcome_sources.py): weights and weighted sums, so every level is a
+# weighted mean of tracts; a unit without any tract estimate gets 0 and 0 (no value of its own, no weight in larger areas)
+OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-2024 B01001)",
+            "le_sum": "life expectancy at birth x residents (CHR 2026 supplement, NCHS 2021-2023; USALEEP tract pattern)",
+            "mob_weight": "children counted in the Opportunity Atlas (1978-1983 cohorts), shared to 2020 tracts",
+            "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted"}
 
 SUPERSECTORS = {"1011": "Natural resources and mining", "1012": "Construction", "1013": "Manufacturing",
                 "1021": "Trade, transportation and utilities", "1022": "Information", "1023": "Financial activities",
@@ -212,7 +227,7 @@ def main():
     per_tract = {}
     for t, items in sorted(by_table.items()):
         data = bk.acs_table(t, tracts)
-        if t in ("B08301", "B08013"):
+        if t in ("B08301", "B08013", "B01001"):
             per_tract[t] = data
         for name, vs in items:
             s = collections.Counter(); seen = set(); ss_ = collections.Counter(); sseen = set()
@@ -241,6 +256,31 @@ def main():
         comp[k]["acs_commuters"] = commuters[k] if k in seen else None
     for sa in sub_piece:
         scomp[sa]["acs_commuters"] = scom[sa] if sa in sseen else None
+    # life expectancy and upward mobility (outcome_sources.py), weighted by residents and by children counted
+    import outcome_sources as osrc
+    tpop = {g: d.get("B01001_001") or 0.0 for g, d in per_tract["B01001"].items()}
+    rel = osrc.overlaps()
+    le, le_notes = osrc.life_expectancy(tracts, tpop, rel)
+    mob, mob_notes = osrc.mobility(tracts, tpop, rel)
+    print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), flush=True)
+    oc, soc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+    for g in tracts:
+        k, sa = unit_of[g], sub_of.get(g)
+        add = {}
+        if g in le and tpop.get(g, 0) > 0:
+            add["le_weight"] = tpop[g]; add["le_sum"] = le[g] * tpop[g]
+        if g in mob and mob[g][1] > 0:
+            add["mob_weight"] = mob[g][1]; add["mob_sum"] = mob[g][0] * mob[g][1]
+        for n, v in add.items():
+            oc[k][n] += v
+            if sa:
+                soc[sa][n] += v
+    for k in units:
+        for n in OUT_COMP:
+            comp[k][n] = oc[k][n]
+    for sa in sub_piece:
+        for n in OUT_COMP:
+            scomp[sa][n] = soc[sa][n]
 
     # QCEW 2024: total, government, supersectors
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2024_units.csv"))):
@@ -276,7 +316,7 @@ def main():
                     combo_val[cb][name] = data.get(cb, {}).get(l)
     combo_of = {m: cb for cb, ms in combos.items() for m in ms}
 
-    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters", "qcew_estabs", "qcew_jobs", "qcew_wages",
+    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
     with open(os.path.join(HERE, "components_units.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["unit_id"] + names)
