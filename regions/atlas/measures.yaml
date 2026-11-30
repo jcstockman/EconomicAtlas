@@ -731,3 +731,67 @@ measures:
     piece: estimated
   source: BEA CAINC4 2024
   year: '2024'
+- id: child_poverty_rate
+  label: Children under 18 below the poverty line
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_kid_poverty
+  denominator: acs_kid_pov_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B17001
+  year: 2020-2024
+- id: prime_age_employment
+  label: Employed, ages 25 to 54 (armed forces included)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Education and work
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_pa_emp
+  denominator: acs_pa_pop
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B23001
+  year: 2020-2024
+- id: life_expectancy
+  label: Life expectancy at birth
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Health and mobility
+  unit: years
+  kind: ratio
+  rollup: weighted_mean
+  numerator: le_sum
+  denominator: le_weight
+  scale: 1
+  tier:
+    county: official
+    piece: estimated
+  source: County Health Rankings & Roadmaps, March 2026 supplement (NCHS 2021-2023); CDC USALEEP 2010-2015 tract pattern
+  year: 2021-2023
+- id: upward_mobility
+  label: Upward mobility (income rank at 35 of children from the 25th percentile)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Health and mobility
+  unit: rank (0-100)
+  kind: ratio
+  rollup: weighted_mean
+  numerator: mob_sum
+  denominator: mob_weight
+  scale: 1
+  tier:
+    county: official
+    piece: estimated
+  source: Opportunity Atlas (Chetty, Friedman, Hendren, Jones and Porter), kfr_pooled_pooled_p25, 1978-1983 cohorts
+  year: 1978-1983 cohorts (incomes 2014-2015)

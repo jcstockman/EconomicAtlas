@@ -45,3 +45,7 @@ gdp_per_job,GDP per QCEW job,$,ratio,bea_gdp,qcew_jobs,1000,BEA CAGDP2 2024; QCE
 personal_income,Personal income,$ thousands,count,bea_personal_income,,1,BEA CAINC4 2024,2024
 pc_personal_income,Per capita personal income,$,ratio,bea_personal_income,bea_population,1000,BEA CAINC4 2024,2024
 share_income_transfers,Personal income from transfer receipts,%,rate,bea_transfers,bea_personal_income,100,BEA CAINC4 2024,2024
+child_poverty_rate,Children under 18 below the poverty line,%,rate,acs_kid_poverty,acs_kid_pov_base,100,ACS 2020-2024 B17001,2020-2024
+prime_age_employment,"Employed, ages 25 to 54 (armed forces included)",%,rate,acs_pa_emp,acs_pa_pop,100,ACS 2020-2024 B23001,2020-2024
+life_expectancy,Life expectancy at birth,years,ratio,le_sum,le_weight,1,"County Health Rankings & Roadmaps, March 2026 supplement (NCHS 2021-2023); CDC USALEEP 2010-2015 tract pattern",2021-2023
+upward_mobility,Upward mobility (income rank at 35 of children from the 25th percentile),rank (0-100),ratio,mob_sum,mob_weight,1,"Opportunity Atlas (Chetty, Friedman, Hendren, Jones and Porter), kfr_pooled_pooled_p25, 1978-1983 cohorts",1978-1983 cohorts (incomes 2014-2015)
