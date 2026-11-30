@@ -6,8 +6,8 @@ same piece with the longest shared boundary (islands: the nearest part of the sa
 residents), so ACS 1-year PUMA estimates and PUMS apply to it directly; otherwise it is a PUMA part.
 
 County subareas (2026-11-29): whole counties (not split into pieces) with COUNTY_MIN+ residents (Vintage 2025) in a
-metropolitan CBSA of METRO_MIN+ residents (OMB 2023 delineation, the Metro Viewer's metro areas) and two or more PUMAs
-get subareas by the same rule; their parent is the county itself (subarea IDs <county_fips>-<PUMA5CE>).
+metropolitan CBSA of METRO_MIN+ residents (OMB 2023 delineation, the Metro Viewer's metro areas) and two or more PUMA
+parts of MIN_PART+ 2020 residents get subareas by the same rule; their parent is the county itself (subarea IDs <county_fips>-<PUMA5CE>).
 
 Reads crosswalk_tract_piece.csv and pieces_summary.csv. Writes next to this script:
   crosswalk_tract_subarea.csv  tract_geoid, piece_id, subarea_id, puma_geoid, assign (puma | absorbed | internal_point);
@@ -60,7 +60,10 @@ def whole_county_parents(piece_counties, puma):
     for c, k in cbsa_of.items():
         if c in piece_counties or c[:2] == "72" or est.get(c, 0) < COUNTY_MIN or cpop[k] < METRO_MIN:
             continue
-        if len({puma.get(t["properties"]["GEOID"]) for t in bx.tracts(c)}) >= 2:
+        inside = collections.Counter()
+        for t in bx.tracts(c):
+            inside[puma.get(t["properties"]["GEOID"])] += t["properties"]["POP100"]
+        if sum(1 for v in inside.values() if v >= MIN_PART) >= 2:   # two PUMA parts that stand as subareas (2026-11-30)
             out[c] = (name[c], est[c])
     return out
 

@@ -141,3 +141,9 @@ A second review (2026-11-27) of the 50 medium- and low-confidence names renamed 
   - Gurabo: D03 leads once San Juan city is left out.
   - Nothing in the rest-of-island region is close.
 - **Anchors:** Bayamón and Caguas send most of their out-commuters to San Juan, but they anchor their own districts and stay.
+
+**Expansion to 500k+ (2026-11-30).** The Metro Viewer now covers every CBSA of 500k+ (OMB July 2023, Vintage 2025): 112 CBSAs and the rest of Puerto Rico, 113 metro areas (`COVER` in `build_metros.py`; 1.0M+ until now). The 55 new CBSAs (22.9M residents in those of 750k–1M, 17.8M in those of 500–750k) are districted by the same rule, so a metro is one district unless it has two groups of 0.35M+:
+- **Districts:** 314 (206 in the district view), 59 new. Of the new metros, 51 are one district and four are two: Allentown-Bethlehem-Easton (Lehigh & Carbon; Northampton & Warren), New Orleans (Jefferson & River Parishes; New Orleans & St. Bernard), North Port-Bradenton-Sarasota (Sarasota County; Manatee County) and Urban Honolulu (Urban Honolulu & Windward Oahu; Leeward, Central & North Shore Oahu). No new metro reaches 2.5M, so subregions stay at 81.
+- **Names:** single-district metros are named for the whole metro, as before (Greater Birmingham, Pima County): "Greater <city>" or the county or regional name in local use (Capital Region, Treasure Valley, Pikes Peak Region, Northwest Arkansas, Space Coast, Mid-Hudson Valley). All 59 are curated in `metro_names.csv`.
+- **Unchanged:** the 255 districts and 81 subregions of the 58 earlier metro areas, their IDs, members and names. LODES OD now reads all 50 states and DC (`ABBR`). All checks pass.
+- **Puerto Rico:** its other metros are still below the cover (Ponce 0.26M), so the rest of the island stays one region.
