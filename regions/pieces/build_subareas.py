@@ -259,7 +259,16 @@ def main():
                         j = part[h]
                         if j != i and j in alive:
                             border[j] += w
-                if border:
+                # its own PUMA's part in the same piece, if one lies within ~15 km, before any other neighbour: Pine Island,
+                # Sanibel and Captiva touch Cape Coral by bridge but belong with the rest of the Barrier Islands (2026-11-30)
+                own = [j for j in alive if j != i and parts[j]["piece"] == parts[i]["piece"] and parts[j]["puma"] == parts[i]["puma"]]
+                if own:
+                    gi = unary_union([land[t] for t in parts[i]["tracts"]])
+                    dj = {j: min(gi.distance(land[t]) for t in parts[j]["tracts"]) for j in own}
+                    own = [j for j in own if dj[j] < 0.15]
+                if own:
+                    j = min(own, key=lambda j: dj[j])
+                elif border:
                     j = border.most_common(1)[0][0]
                 else:  # island: nearest part of the same piece across the water
                     others = [j for j in alive if j != i and parts[j]["piece"] == parts[i]["piece"]]

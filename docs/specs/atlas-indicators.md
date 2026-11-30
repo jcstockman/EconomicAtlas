@@ -74,7 +74,7 @@ Rounding: dollars and density to whole numbers, minutes to one decimal, percenta
 
 Also written:
 - `indicators_counties.csv`: the 64 counties split into pieces, each the sum of its pieces, for comparison.
-- `indicators_subareas.csv` and `components_subareas.csv` (since 2026-11-29): the 1,620 subareas (918 in county pieces; 702 in whole counties: 360 of 400k+ in metro areas of 1M+ since 2026-11-29, and 342 more since release 1.5.1, every county with two PUMA parts of 30k+ in a metro area of 500k+).
+- `indicators_subareas.csv` and `components_subareas.csv` (since 2026-11-29): the 1,621 subareas (918 in county pieces; 703 in 194 whole counties, every county with two PUMA parts of 30k+ in a metro area of 500k+; release 1.5.3). Suffolk County, NY, tracts missing from the ACS files are filled from the county remainder since 2026-11-30 (`docs/specs/allocation-keys.md`, ACS gaps).
   - Population, land and ACS components are summed from their tracts. The 2025 estimate is rounded within each piece.
   - QCEW and BEA are the piece's figures shared by subarea keys (`docs/specs/allocation-keys.md`, Subareas).
   - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
