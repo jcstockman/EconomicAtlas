@@ -118,7 +118,7 @@
         <div class="ctl"><span>Level</span><div class="seg" id="mv-level" role="group" aria-label="Level">${LEVELS.map(l => `<button type="button" data-v="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('')}</div></div>
         <div class="ctl"><span id="mv-shade-l">Shade by</span><select id="mv-shade" aria-labelledby="mv-shade-l"></select></div>
         <div class="ctl" id="mv-norm-f"><span id="mv-norm-l">Normalize</span><select id="mv-norm" aria-labelledby="mv-norm-l"><option value="none">As published</option><option value="pop">Per resident</option><option value="land">Per square mile</option><option value="metro">Share of metro</option></select></div>
-        <div class="ctl" id="mv-scale-f"><span id="mv-scale-l">Scale</span><div class="seg" id="mv-scale" role="group" aria-labelledby="mv-scale-l"><button type="button" data-v="national" aria-pressed="true" title="National classes: one value gets one colour in every metro (rural areas included)">National</button><button type="button" data-v="metros" aria-pressed="false" title="Relative to areas of the same kind in all 58 metro areas: urban areas only, no rural counties">All metros</button><button type="button" data-v="size" aria-pressed="false" title="Relative to areas of the same kind in metro areas of this one's size class (1–2.5M, 2.5–5M, 5M+)">Similar size</button><button type="button" data-v="metro" aria-pressed="false" title="Rescaled to the areas drawn: shows differences inside this metro">This metro</button></div></div>
+        <div class="ctl" id="mv-scale-f"><span id="mv-scale-l">Scale</span><div class="seg" id="mv-scale" role="group" aria-labelledby="mv-scale-l"><button type="button" data-v="national" aria-pressed="true" title="National classes: one value gets one colour in every metro (rural areas included)">National</button><button type="button" data-v="metros" aria-pressed="false" title="Relative to areas of the same kind in all 113 metro areas: urban areas only, no rural counties">All metros</button><button type="button" data-v="size" aria-pressed="false" title="Relative to areas of the same kind in metro areas of this one's size class (0.5–1M, 1–2.5M, 2.5–5M, 5M+)">Similar size</button><button type="button" data-v="metro" aria-pressed="false" title="Rescaled to the areas drawn: shows differences inside this metro">This metro</button></div></div>
         <label class="tog" id="mv-lines-f"><input type="checkbox" id="mv-lines"> <span id="mv-lines-t">Subareas</span></label>
       </div>
       <div class="app">
@@ -183,8 +183,8 @@
   const metro = () => M.byId.get(state.cbsa);
   const unitName = id => { const u = window.AtlasGeo && window.AtlasGeo.unit(id); return u ? (u.piece ? u.name : `${u.name}, ${u.st}`) : id; };
   // metro size classes for the "Similar size" scale
-  const sizeClass = pop => pop >= 5e6 ? 'l' : pop >= 2.5e6 ? 'm' : 's';
-  const SIZE_LABEL = { s: '1–2.5M residents', m: '2.5–5M residents', l: '5M+ residents' };
+  const sizeClass = pop => pop >= 5e6 ? 'l' : pop >= 2.5e6 ? 'm' : pop >= 1e6 ? 's' : 'xs';
+  const SIZE_LABEL = { xs: '0.5–1M residents', s: '1–2.5M residents', m: '2.5–5M residents', l: '5M+ residents' };
   const KINDS = { subregion: 'subregions', district: 'districts', unit: 'atlas units', subarea: 'subareas and whole-county units' };
   function areasOf(m, lv) {   // the areas of any metro at a level (as areasAt does for the current one)
     if (lv === 'subarea') return m.units.flatMap(f => M.subByPiece.get(fid('unit', f)) || [f]);
@@ -286,7 +286,7 @@
     els.map.call(zoom.transform, t0);
     return { path: d3.geoPath(proj), root: geo, labels, dropped: fitTo.dropped, place: sel => { sel.each(function (d) { this._c = d3.geoPath(proj).centroid(d); }); apply(zoomT && zoomT.key === key ? zoomT.t : t0); } };
   }
-  // Colours. Scales "all metros" and "similar size": sevenths of the areas of the kind drawn in all 58 metro areas, or in the
+  // Colours. Scales "all metros" and "similar size": sevenths of the areas of the kind drawn in all 113 metro areas, or in the
   // metro areas of this one's size class (1-2.5M, 2.5-5M, 5M+), so rural counties do not set the scale. Scale "national": seven classes holding equal numbers of a national reference set, so one value gets one
   // colour in every metro (rates, ratios, medians and changes: all 3,315 atlas units; counts and pillar points: every area
   // in the atlas of the kind drawn). Scale "this metro": sevenths of the areas drawn (seven equal steps between the lowest
@@ -304,7 +304,7 @@
     const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
     return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 1,278 subareas', subarea: 'all 1,278 subareas', units: 'all 3,315 atlas units', districts: 'all 255 districts', subregions: 'all 81 subregions', metros: 'all 58 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 246 districts outside Puerto Rico', subregion: 'all 81 subregions', metro: 'the 56 metro areas outside Puerto Rico' };
+  const REF = { subareas: 'all 1,627 subareas', subarea: 'all 1,627 subareas', units: 'all 3,315 atlas units', districts: 'all 314 districts', subregions: 'all 81 subregions', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 subregions', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea' };
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
   const landOf = (l, id) => { const t = IND && IND.land_sqmi && IND.land_sqmi[IND_LEVEL[l]]; return t ? t[id] : null; };
@@ -352,11 +352,11 @@
     }
     let sc, ref;
     if (state.scale === 'metros' || state.scale === 'size') {
-      // urban reference: areas of the kind drawn in all 58 metro areas, or in those of this metro's size class
+      // urban reference: areas of the kind drawn in all 113 metro areas, or in those of this metro's size class
       const cls = sizeClass(metro().pop), ms = [...M.byId.values()].filter(m => state.scale === 'metros' || sizeClass(m.pop) === cls);
       const vals = ms.flatMap(m => areasOf(m, lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); })).filter(ok);
       sc = vals.length >= CLASSES ? classScale(vals) : stepScale(vals.length ? vals : [0]); sc.metroQ = vals.length >= CLASSES;
-      ref = `the ${fmt(vals.length)} ${KINDS[lv]} in ${state.scale === 'metros' ? 'all 58 metro areas' : `the ${ms.length} metro areas of ${SIZE_LABEL[cls]}`}`;
+      ref = `the ${fmt(vals.length)} ${KINDS[lv]} in ${state.scale === 'metros' ? 'all 113 metro areas' : `the ${ms.length} metro areas of ${SIZE_LABEL[cls]}`}`;
     } else if (state.scale === 'metro') {
       const vals = areasAt(lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); }).filter(ok);
       // sevenths of the areas drawn (robust to one dominant area); equal steps when there are too few areas for sevenths
@@ -538,7 +538,7 @@
   }
   function src() {
     $('pl-src').innerHTML = 'Indicators: 50 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas. '
-      + 'Pillar points: each pillar’s county values summed to atlas units (data/geo/units.json; pieces by allocation key) and up; Puerto Rico has none. Metro areas: the 57 CBSAs of 1.0M+ (OMB July 2023) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
+      + 'Pillar points: each pillar’s county values summed to atlas units (data/geo/units.json; pieces by allocation key) and up; Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; 1.0M+ until 2026-11-30) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
   }
 
   // ---------- loading and entry ----------

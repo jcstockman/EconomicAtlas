@@ -1,4 +1,5 @@
-"""Subregions and districts for the 57 CBSAs of 1.0M+, and the rest of Puerto Rico as one region (docs/specs/subregions-districts.md).
+"""Subregions and districts for the CBSAs of 500k+ (1.0M+ until 2026-11-30), and the rest of Puerto Rico as one region
+(docs/specs/subregions-districts.md).
 
 Districts (0.35-1.5M): every atlas unit of 0.35M+ (a county piece, or a county) is a district; counties under 0.35M
 join, by LODES commuting (their residents' jobs), an adjacent district or small-county group in the same region, until
@@ -9,7 +10,7 @@ is split, and a CBSA without divisions is grouped (into 2 or more), by commuting
 contiguous; the pieces' engine, build_groups.Part): first within the aim of 1.0-2.5M, then 0.6-2.5M, then 0.6-3.5M, each
 number of parts the band allows, keeping the best-scoring valid grouping. Where the greedy district joins leave a district
 outside 0.35-1.5M, that region's districts are made by the same engine (units of 0.35M+ kept apart).
-District view: shown in subregions over 1.5M and in CBSAs of 1.0-2.5M with two or more districts; elsewhere it falls
+District view: shown in subregions over 1.5M and in CBSAs under 2.5M with two or more districts; elsewhere it falls
 through to the subregion or CBSA.
 IDs: subregion <CBSA>-S<nn>, district <CBSA>-D<nn>, tied in metro_registry.csv to an anchor unit (the group's largest),
 kept across rebuilds as for pieces. Figures for districts and subregions are sums of atlas-unit figures.
@@ -40,11 +41,12 @@ ACS_FLOW_STATES = {"72"}
 PR_SAN_JUAN = "41980"
 PR_REST = ("72999", "Puerto Rico outside San Juan-Bayamón-Caguas")  # not an OMB area: the rest of the island as one region  # states whose commuting comes from the ACS flows instead of LODES
 OD = "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/od/{st}_od_{part}_JT00_{yr}.csv.gz"
-ABBR = {"01": "al", "04": "az", "05": "ar", "06": "ca", "08": "co", "09": "ct", "10": "de", "11": "dc", "12": "fl", "13": "ga",
-        "17": "il", "18": "in", "19": "ia", "20": "ks", "21": "ky", "24": "md", "25": "ma", "26": "mi", "27": "mn", "28": "ms",
-        "29": "mo", "31": "ne", "32": "nv", "33": "nh", "34": "nj", "36": "ny", "37": "nc", "39": "oh", "40": "ok", "41": "or",
-        "42": "pa", "44": "ri", "45": "sc", "47": "tn", "48": "tx", "49": "ut", "51": "va", "53": "wa", "54": "wv", "55": "wi"}
-COVER, BIG = 1_000_000, 2_500_000
+ABBR = {"01": "al", "02": "ak", "04": "az", "05": "ar", "06": "ca", "08": "co", "09": "ct", "10": "de", "11": "dc", "12": "fl", "13": "ga", "15": "hi",
+        "16": "id", "17": "il", "18": "in", "19": "ia", "20": "ks", "21": "ky", "22": "la", "23": "me", "24": "md", "25": "ma", "26": "mi", "27": "mn",
+        "28": "ms", "29": "mo", "30": "mt", "31": "ne", "32": "nv", "33": "nh", "34": "nj", "35": "nm", "36": "ny", "37": "nc", "38": "nd", "39": "oh",
+        "40": "ok", "41": "or", "42": "pa", "44": "ri", "45": "sc", "46": "sd", "47": "tn", "48": "tx", "49": "ut", "50": "vt", "51": "va", "53": "wa",
+        "54": "wv", "55": "wi", "56": "wy"}
+COVER, BIG = 500_000, 2_500_000   # covered CBSAs: 1.0M+ until 2026-11-30, then 500k+
 D_LO, D_HI = 350_000, 1_500_000
 S_LO, S_HI, S_AIM_LO, S_AIM_HI = 600_000, 3_500_000, 1_000_000, 2_500_000
 VIEW_MIN = 1_500_000
@@ -71,7 +73,7 @@ def delineation():
     hi = [i for i, r in enumerate(rows) if r and r[0] == "CBSA Code"][0]; h = rows[hi]
     out = [dict(zip(h, r)) for r in rows[hi + 1:] if r and r[0] and str(r[0]).isdigit()]
     out = [d for d in out if d["Metropolitan/Micropolitan Statistical Area"] == "Metropolitan Statistical Area"]
-    # Puerto Rico outside San Juan: its other metros (Ponce 0.26M and smaller) are far below COVER, so the rest of the
+    # Puerto Rico outside San Juan: its other metros (Ponce 0.26M and smaller) are below COVER, so the rest of the
     # island is one region of its own (PR_REST, about 1.16M), districted like a mid-size CBSA
     keep = [d for d in out if d["FIPS State Code"] != "72" or d["CBSA Code"] == PR_SAN_JUAN]
     in_sj = {d["FIPS State Code"] + d["FIPS County Code"] for d in keep if d["FIPS State Code"] == "72"}

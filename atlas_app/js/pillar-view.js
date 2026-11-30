@@ -20,7 +20,7 @@ window.PillarView = (() => {
   const LV = { county: 'Counties', cbsa: 'CBSAs', div: 'Divisions', csa: 'CSAs', unit: 'Atlas units', district: 'Districts', subregion: 'Subregions', metro: 'Metro areas' };
   const OMB = ['county', 'cbsa', 'div', 'csa'], ATLV = ['metro', 'subregion', 'district', 'unit'], ATL = lv => ATLV.includes(lv);
   const NOATL = new Set(['creg', 'freg', 'mega', 'rgx']);   // measures built on county flows or county regions
-  const LVL = { county: 'counties', cbsa: 'CBSAs', div: 'divisions and undivided CBSAs', csa: 'CSAs and CBSAs outside them', unit: 'atlas units', district: 'districts', subregion: 'subregions', metro: 'metro areas of 1M+' };
+  const LVL = { county: 'counties', cbsa: 'CBSAs', div: 'divisions and undivided CBSAs', csa: 'CSAs and CBSAs outside them', unit: 'atlas units', district: 'districts', subregion: 'subregions', metro: 'metro areas of 500k+' };
 
   // ---- measures ----
   const LAB_COMP = [['p_ba25', "Bachelor's degree holders", "Adults 25+ with a bachelor's or higher (ACS 2020–24)"],
@@ -745,7 +745,7 @@ window.PillarView = (() => {
   function nodeOf(f, lv) { const k = keyOf(f, lv); return k || 'c' + f; }
   const isArea = k => k && !k.startsWith('c');
   function nameOf(lv, k, short) {
-    if (ATL(lv)) return k ? window.AtlasGeo.nameOf(lv, k) : 'Outside the 58 metro areas';
+    if (ATL(lv)) return k ? window.AtlasGeo.nameOf(lv, k) : 'Outside the 113 metro areas';
     if (!k) return 'Outside CBSAs';
     if (k.startsWith('c') && k.length === 6) k = k.slice(1), lv = 'county';
     if (lv === 'county') { const x = D.xw[k]; return x ? `${x[0]}, ${D.nm.st[x[1]] || x[1]}` : k; }
@@ -1079,7 +1079,7 @@ window.PillarView = (() => {
     host.innerHTML = `
       <div class="toolbar" role="toolbar" aria-label="Pillar map controls">
         <div class="ctl"><span>Color by</span><select id="pvm" aria-label="Color by"></select></div>
-        <div class="ctl"><span>Level</span><div class="seg" id="pvlv" role="group" aria-label="Geography level (OMB areas)">${OMB.map(k => `<button type="button" data-v="${k}" aria-pressed="false">${LV[k]}</button>`).join('')}</div><span>Atlas</span><div class="seg" id="pvlva" role="group" aria-label="Geography level (atlas geography)" title="The atlas geography: metro areas of 1M+, their subregions and districts, and atlas units (counties, with the largest split into pieces)">${ATLV.map(k => `<button type="button" data-v="${k}" aria-pressed="false">${LV[k]}</button>`).join('')}</div></div>
+        <div class="ctl"><span>Level</span><div class="seg" id="pvlv" role="group" aria-label="Geography level (OMB areas)">${OMB.map(k => `<button type="button" data-v="${k}" aria-pressed="false">${LV[k]}</button>`).join('')}</div><span>Atlas</span><div class="seg" id="pvlva" role="group" aria-label="Geography level (atlas geography)" title="The atlas geography: metro areas of 500k+, their subregions and districts, and atlas units (counties, with the largest split into pieces)">${ATLV.map(k => `<button type="button" data-v="${k}" aria-pressed="false">${LV[k]}</button>`).join('')}</div></div>
         <div class="ctl"><span>Size</span><div class="seg" id="pvtier" role="group" aria-label="Size tiers by population">${TIERS.map(t => `<button type="button" data-v="${t.id}" aria-pressed="true">${t.t}</button>`).join('')}</div></div>
         <div class="ctl"><span>Display</span><div class="seg" id="pvmode" role="group" aria-label="Display"><button type="button" data-v="areas" aria-pressed="true">Areas</button><button type="button" data-v="bubbles" aria-pressed="false">Bubbles</button></div></div>
         <div class="ctl" id="pvflowctl"><span>Layers</span><label class="tog"><input type="checkbox" id="pvflows"> <span id="pvflowlab">Commuting flows</span></label>
@@ -1322,7 +1322,7 @@ window.PillarView = (() => {
     else if (sc.kind === 'chg') ticks = [[0, mz.f(sc.domain[0]) + ' or less'], [0.5, '0'], [1, mz.f(sc.domain[1]) + '+']];
     else if (sc.kind === 'log') ticks = [[0, mz.f(sc.domain[0])], [1, mz.f(sc.domain[1])]];
     else ticks = [[0, mz.f(sc.domain[0]) + (mz.dom ? '' : ' or less')], [1, mz.f(sc.domain[1]) + '+']];
-    const ctx = S.lv === 'county' ? '' : `<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>${S.mode === 'bubbles' ? (ATL(S.lv) ? 'Inside the 58 metro areas' : 'Inside CBSAs') : (ATL(S.lv) ? 'Outside the 58 metro areas' : 'Outside CBSAs')}</span>`;
+    const ctx = S.lv === 'county' ? '' : `<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>${S.mode === 'bubbles' ? (ATL(S.lv) ? 'Inside the 113 metro areas' : 'Inside CBSAs') : (ATL(S.lv) ? 'Outside the 113 metro areas' : 'Outside CBSAs')}</span>`;
     let bubKey = '';
     if (S.mode === 'bubbles') {
       const f = Math.pow(K, -0.75), mx = rScale.domain()[1], smz = MEAS[S.pid].find(m => m.k === sizeK);
@@ -2125,12 +2125,12 @@ window.PillarView = (() => {
   function atlNote() {
     const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => G.isKeyed(u)).length;
     const some = np === ids.length ? (ids.length === 1 ? 'This county piece takes' : `All ${ids.length} of its atlas units are county pieces, which take`) : `${np} of its ${ids.length} atlas units are county pieces, which take`;
-    const what = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units (the 3,080 smaller counties whole; the 64 largest split into 157 pieces).'
+    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+, their 81 subregions and 314 districts, and 3,237 atlas units (the 3,080 smaller counties whole; the 64 largest split into 157 pieces).'
       : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`
       : 'Made of whole counties: its figures are the counties\u2019 own.';
     const nat = G.native && G.native[S.pid];
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
-      const w2 = !k ? 'Atlas geography: the 58 metro areas of 1M+, their 81 subregions and 255 districts, and 3,237 atlas units.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
+      const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+, their 81 subregions and 314 districts, and 3,237 atlas units.' : np ? `${np === ids.length && ids.length === 1 ? 'This county piece takes' : `${np} of its ${ids.length} atlas units are county pieces, which take`} the county\u2019s figures allocated field by field (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
       const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
         housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets',
         climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; flood insurance follows flood losses and homes (proxies), air quality is the county\u2019s and disaster declarations are the county\u2019s',
