@@ -1,10 +1,10 @@
 """Universities & Research: a new pillar (Capacities; docs/specs/layers.md, Adopted pillar map), built on atlas units.
 
 One script writes the county file, its detail and the atlas-unit file. The components are the adopted ones:
-  university R&D (45%)       p_rd, rd, rd_raw, inst  NSF HERD FY2024 total R&D by institution (the 906 institutions of
+  university R&D             p_rd, rd, rd_raw, inst  NSF HERD FY2024 total R&D by institution (the 906 institutions of
                                                      Innovation's county file), sqrt per institution, rescaled to the
                                                      national total
-  nonprofit research (20%)   p_np, np, nih, np_oth   federal research grants FY2025 to non-university nonprofits:
+  nonprofit research         p_np, np, nih, np_oth   federal research grants FY2025 to non-university nonprofits:
                                                      NIH project grants and cooperative agreements to nonprofits (as in
                                                      Innovation), plus the research programs of NSF, NASA, DOE, DoD, NOAA,
                                                      NIST, USDA NIFA and AHRQ (by assistance listing; NSF and DoD awards
@@ -16,6 +16,10 @@ One script writes the county file, its detail and the atlas-unit file. The compo
                                                      state and local; suppressed cells filled), as in Labor's county file
   context                    enr, pop, jobs          on-campus students (IPEDS, as in Labor); 2025 population; QCEW jobs
   pts                                                the sum of the component points (1,000 nationally)
+Weights (version 2.0, 2026-12-01 pillar review): university R&D and nonprofit research share 65% in proportion to their
+national dollars (so a dollar of research counts the same wherever it is performed: about 54% and 11%), with the
+square root taken per institution for both (nonprofit recipients of $5M+ by place of performance); higher education
+35%. Version 1 gave nonprofits a fixed 20%, so each nonprofit dollar counted about eight times a university dollar.
 Structure: the effective number of research institutions (HERD R&D by institution, inverse Herfindahl), with the
 institutions as the classes of the detail file.
 Atlas units: whole counties keep their rows. Pieces of split counties (and the subareas of every county piece) take
@@ -195,6 +199,7 @@ def main():
             continue
         e.update(rid=rid, tot=tot, zip=z, tracts=zip_tracts(z)); kept.append(e)
     oth_c = collections.Counter(); oth_addr = []   # (tracts, amount) placed at the address, for the pieces
+    oth_sq = collections.Counter()   # sqrt per recipient (2026-12-01): each recipient's money times sqrt(total) / total
     detail_np = collections.Counter(); unplaced = 0.0
     for e in kept:
         acty = collections.Counter()
@@ -211,12 +216,12 @@ def main():
         if placed:   # what place of performance leaves out is abroad or unlocated (AURA's work in Chile): not at the address
             unplaced += rest; rest = 0.0
         for c, v in placed.items():
-            oth_c[c] += v; detail_np[(e["name"], c)] += v
+            oth_c[c] += v; detail_np[(e["name"], c)] += v; oth_sq[c] += v * math.sqrt(e["tot"]) / e["tot"]
         if rest > 0:
             if not acty:
                 unplaced += rest; continue
             for c, w in acty.items():
-                oth_c[c] += rest * w; detail_np[(e["name"], c)] += rest * w
+                oth_c[c] += rest * w; detail_np[(e["name"], c)] += rest * w; oth_sq[c] += rest * w * math.sqrt(e["tot"]) / e["tot"]
             oth_addr.append((e["tracts"], rest))
         for c, v in placed.items():   # place-of-performance money in a county with the recipient's address goes to that address
             if c in acty:
@@ -241,6 +246,31 @@ def main():
     for c, v in nih_herd.items():
         nih_c[c] = max(0.0, nih_c[c] - v)
     dropped_amt["HERD reporter (NIH)"] = sum(nih_herd.values())
+    # NIH on the same footing as the rest (sqrt per recipient): recipients of $5M+ by their place of performance, the rest of
+    # each county's NIH money at the average sqrt(total) / total of the smaller recipients
+    nih_big_raw, nih_big_sq, s_sq, s_raw = collections.Counter(), collections.Counter(), 0.0, 0.0
+    for rid, uei, name, amt in recipients("NIH nonprofits", NIH_EX):
+        nm = (name or "").upper()
+        if not amt or amt <= 0 or HERD_NP.search(nm) or FFRDC_GRANTEES.search(nm) or PASS.search(nm):
+            continue
+        if amt >= MIN_POP and uei:
+            for c, v in pop_counties("NIH", NIH_EX, uei).items():
+                if c in nih_c and v > 0:
+                    nih_big_raw[c] += v; nih_big_sq[c] += v * math.sqrt(amt) / amt
+        else:
+            s_sq += math.sqrt(amt); s_raw += amt
+    f_small = s_sq / s_raw if s_raw else 0.0
+    nih_sq = {c: nih_big_sq.get(c, 0.0) * (min(1.0, v / nih_big_raw[c]) if nih_big_raw.get(c) else 0.0) + max(0.0, v - nih_big_raw.get(c, 0.0)) * f_small
+              for c, v in nih_c.items()}
+    # (2026-12-01, pillar review) dollar parity: university R&D and nonprofit research share one weight (65%), each institution
+    # or recipient counting as sqrt(dollars); a nonprofit dollar earned about 8 times a university dollar under the old fixed
+    # 45/20 split, which favoured hospitals run as independent nonprofits over research volume
+    rd_sq = collections.Counter()
+    for n, c, rd in inst:
+        rd_sq[c] += math.sqrt(rd)
+    np_sq = {c: nih_sq.get(c, 0.0) + oth_sq.get(c, 0.0) for c in counties}
+    Srd, Snp = sum(rd_sq.values()), sum(np_sq.values())
+    W = {"rd": 0.65 * Srd / (Srd + Snp), "np": 0.65 * Snp / (Srd + Snp), "he": 0.35}
     T = {"rd": sum(rd_c.values()), "rd_raw": raw_tot, "nih": sum(nih_c.values()), "np_oth": sum(oth_c.values()),
          "hejobs": lab["totals"]["hejobs"], "enr": lab["totals"]["enr"]}
     T["np"] = T["nih"] + T["np_oth"]
@@ -249,7 +279,7 @@ def main():
     for c in counties:
         nih, oth = nih_c.get(c, 0.0), oth_c.get(c, 0.0)
         he, enr = lab["rows"][c][LF["hejobs"]], lab["rows"][c][LF["enr"]]
-        p_rd = 1000 * W["rd"] * rd_c.get(c, 0.0) / T["rd"]; p_np = 1000 * W["np"] * (nih + oth) / T["np"]; p_he = 1000 * W["he"] * he / T["hejobs"]
+        p_rd = 1000 * W["rd"] * rd_sq.get(c, 0.0) / Srd; p_np = 1000 * W["np"] * np_sq.get(c, 0.0) / Snp; p_he = 1000 * W["he"] * he / T["hejobs"]
         b = base["rows"].get(c)
         rows[c] = [round(x, 6 if abs(x) >= 1 else 10) for x in
                    [p_rd + p_np + p_he, p_rd, p_np, p_he, rd_c.get(c, 0.0), rdraw_c.get(c, 0.0), ninst.get(c, 0), nih + oth, nih, oth,
@@ -261,7 +291,7 @@ def main():
               "nih": "NIH grants to nonprofits FY2025 ($)", "np_oth": "Other federal research grants to nonprofits FY2025 ($)",
               "hejobs": "College and university jobs 2025 (QCEW 6112 + 6113)", "enr": "College students on campus (IPEDS 2023-24)",
               "pop": "Population 2025", "jobs": "Covered jobs 2025"}
-    cf = {"pillar": "research", "version": "1.2", "unit": "county (2023 FIPS), 50 states and DC", "fields": fields,
+    cf = {"pillar": "research", "version": "2.0", "unit": "county (2023 FIPS), 50 states and DC", "fields": fields,
           "weights": W, "field_labels": labels, "totals": T, "rows": rows}
     json.dump(cf, open(os.path.join(HERE, "research_counties.json"), "w"), separators=(",", ":"))
     det = {"institutions": [[n, c, rd] for n, c, rd in sorted(inst, key=lambda x: -x[2])],
@@ -381,7 +411,7 @@ def main():
                 srows[s] = rnd(o)
     worst = max(abs(sum(urows[p][i] for p in ps) - rows[c][i]) / abs(rows[c][i])
                 for c, ps in split.items() if c in rows for i in range(len(fields)) if rows[c][i])
-    uf = {"pillar": "research", "version": "1.0 (atlas units)", "unit": "atlas unit: whole counties as published; pieces of "
+    uf = {"pillar": "research", "version": "2.0 (atlas units)", "unit": "atlas unit: whole counties as published; pieces of "
           "the split counties and their subareas from HERD campuses, nonprofit research by district and address, IPEDS campuses",
           "fields": fields, "field_labels": labels, "weights": W, "totals": T,
           "method": {f: SRC.get(f, {"np": "nih + np_oth", "p_np": "np share", "pts": "sum of the component points"}.get(f)) for f in fields},

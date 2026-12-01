@@ -11,7 +11,10 @@ v1 county file (data/pillars/<id>/counties_v1.json, else counties.json) and its 
   Infrastructure                 air 17.5, cargo 10, freight 17.5, ports 15, logistics 15, transit 10, broadband 7.5,
                                  rescaled to 100. Generating capacity leaves (one power measure: Industrial's net
                                  generation). Freight: each FAF zone's tons and value are shared to its counties by
-                                 private jobs in NAICS 42 and 48-49 only (QCEW 2025), not 21 and 31-33.
+                                 private jobs in NAICS 42 and 48-49 only (QCEW 2025), not 21 and 31-33. Since
+                                 2026-12-01 the port sqrt is per port complex (PORT_COMPLEX: San Pedro Bay, Galveston
+                                 Bay, the Lower Mississippi, ...), and transit is sqrt per metro or micropolitan system
+                                 (linear before).
   Industrial & Energy            manufacturing jobs and output less pharmaceuticals and medical devices (3254, 3391:
                                  Health Care's; refining out of output since 2026-12-01) 22.5 + 22.5; agriculture 12.5;
                                  extraction 12.5; refining 7.5; net generation (EIA-923, in proportion to MWh since
@@ -114,6 +117,22 @@ def operator_contracts(name, ueis=None):
     return bx.cached(f"usaspending operator contracts by uei {name} {sorted(ueis) if ueis else ''} FY2025", run, "USAspending FFRDC operator contracts")["r"]
 
 
+# Port complexes (2026-12-01): USACE port areas that share one harbour or channel entrance, or one joint operator; the
+# Infrastructure pillar takes the sqrt per complex. Port areas not listed are complexes of their own.
+PORT_COMPLEX = {n: g for g, ns in {
+    "San Pedro Bay": ["Port of Los Angeles, CA", "Port of Long Beach, CA"],
+    "Galveston Bay": ["Houston Port Authority, TX", "Texas City, TX", "Galveston, TX"],
+    "Sabine-Neches Waterway": ["Beaumont, TX", "Port Arthur, TX", "Orange County Nav District, TX"],
+    "Lower Mississippi River": ["South Louisiana, LA, Port of", "New Orleans, LA", "Port of Greater Baton Rouge, LA",
+                                "Plaquemines Port District, LA"],
+    "Northwest Seaport Alliance": ["Seattle, WA", "Tacoma, WA"],
+    "Lower Columbia River": ["Port of Portland, OR", "Port of Vancouver USA, WA", "Port of Kalama, WA", "Port of Longview, WA"],
+    "Delaware River": ["Philadelphia Regional Port, PA", "South Jersey Port Corp, NJ", "Wilmington, DE"],
+    "San Francisco Bay": ["Port of Oakland, CA", "Richmond, CA", "San Francisco Port, CA", "Redwood City, CA"],
+    "O'ahu": ["Honolulu, O'ahu, HI", "Kalaeloa Barbers Point, HI"],
+}.items() for n in ns}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--pillars", required=True)
     ap.add_argument("--geo")
@@ -143,10 +162,10 @@ def main():
     xw = list(csv.DictReader(open(os.path.join(R, "units", "crosswalk_tract_unit.csv"))))
     t_unit = {r["tract_geoid"]: r["unit_id"] for r in xw}; t_cty = {r["tract_geoid"]: r["county_fips"] for r in xw}
     t_sa = {r["tract_geoid"]: r["subarea_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv")))}
-    tpop = {}
+    tpop, tpt = {}, {}
     with open(bx.fetch("https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt"), encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
-            tpop[r["STATEFP"] + r["COUNTYFP"] + r["TRACTCE"]] = float(r["POPULATION"])
+            g = r["STATEFP"] + r["COUNTYFP"] + r["TRACTCE"]; tpop[g] = float(r["POPULATION"]); tpt[g] = (float(r["LATITUDE"]), float(r["LONGITUDE"]))
     zt = collections.defaultdict(list)
     with open(bx.fetch(bk.ZCTA_TRACT), encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh, delimiter="|"):
@@ -321,10 +340,43 @@ def main():
         n = {f: x[f] for f in F if f in x and not f.startswith("p_") and f not in ("pts", "alloc", "fill", "frt_ktons", "frt_val")}
         z = zone.get(c); s = fkey.get(c, 0.0) / zkey[z] if zkey[z] > 0 else (x["frt_ktons"] / zt_kt[z] if zt_kt[z] else 0.0)
         n["frt_ktons"] = zt_kt[z] * s; n["frt_val"] = zt_val[z] * s
-        for f in ("air", "cargo", "port", "log", "transit"):
+        for f in ("air", "cargo", "log"):
             n["p_" + f] = x["p_" + f] * W[f] / ow[f]
         n["fill"] = x["fill"] * W["log"] / ow["log"]
         NX[c] = n
+    # (2026-12-01, pillar review) ports: the sqrt is taken per port complex (one harbour or channel entrance, or one joint
+    # operator), not per USACE port area, so splitting a harbour between two authorities no longer earns it more points;
+    # each port keeps its share of its complex's points in proportion to its tons (TEUs). A port on several counties is
+    # split equally among them, as in v1.
+    gt, ge = collections.Counter(), collections.Counter()
+    for nm, cs, t, e in xdet["ports"]:
+        g = PORT_COMPLEX.get(nm, nm); gt[g] += t; ge[g] += e
+    assert set(PORT_COMPLEX) <= {x[0] for x in xdet["ports"]}, set(PORT_COMPLEX) - {x[0] for x in xdet["ports"]}
+    St, Se = sum(math.sqrt(v) for v in gt.values()), sum(math.sqrt(v) for v in ge.values())
+    pp = collections.Counter()
+    for nm, cs, t, e in xdet["ports"]:
+        g = PORT_COMPLEX.get(nm, nm)
+        v = 1000 * W["port"] * 0.5 * ((math.sqrt(gt[g]) * t / gt[g] / St if gt[g] else 0.0) + (math.sqrt(ge[g]) * e / ge[g] / Se if ge[g] else 0.0))
+        for c in cs:
+            pp[c] += v / len(cs)
+    # transit: the sqrt per metro or micropolitan area (the urbanized area's system; counties outside CBSAs on their own),
+    # shared to its counties in proportion to their trips (passenger miles), as airports and ports are by facility. v1 was
+    # linear, so New York's system was 40% of the component and transit 91% of Brooklyn's points.
+    import openpyxl, build_subareas as bs
+    drows = list(openpyxl.load_workbook(bx.fetch(bs.DELIN), read_only=True).active.iter_rows(values_only=True))
+    hi = [i for i, r in enumerate(drows) if r and r[0] == "CBSA Code"][0]
+    cbsa = {d["FIPS State Code"] + d["FIPS County Code"]: d["CBSA Code"] for d in (dict(zip(drows[hi], r)) for r in drows[hi + 1:]
+                                                                                  if r and r[0] and str(r[0]).isdigit())}
+    gu, gp = collections.Counter(), collections.Counter()
+    for c, x in X.items():
+        gu[cbsa.get(c, c)] += x["upt"]; gp[cbsa.get(c, c)] += x["pmt"]
+    Su, Sp = sum(math.sqrt(v) for v in gu.values()), sum(math.sqrt(v) for v in gp.values())
+    for c, x in X.items():
+        g = cbsa.get(c, c)
+        NX[c]["p_port"] = pp.get(c, 0.0)
+        NX[c]["p_transit"] = 1000 * W["transit"] * 0.5 * ((math.sqrt(gu[g]) * x["upt"] / gu[g] / Su if gu[g] else 0.0)
+                                                          + (math.sqrt(gp[g]) * x["pmt"] / gp[g] / Sp if gp[g] else 0.0))
+    print(f"  ports: {len(xdet['ports'])} port areas in {len(gt)} complexes; transit: {sum(1 for v in gu.values() if v > 0)} systems by CBSA")
     Tkt, Tval, Tbb = tot(NX, "frt_ktons"), tot(NX, "frt_val"), xc["totals"]["bbhh"]
     for n in NX.values():
         n["p_frt"] = 1000 * W["frt"] * 0.5 * (n["frt_ktons"] / Tkt + n["frt_val"] / Tval)
@@ -332,8 +384,8 @@ def main():
         n["alloc"] = n["p_frt"] + n["p_transit"]
         n["pts"] = sum(n[f] for f in F if f.startswith("p_"))
     T = {f: v for f, v in xc["totals"].items() if f != "mw"} | {"frt_ktons": Tkt, "frt_val": Tval}
-    cf = {"pillar": "infrastructure", "version": "3.0", "unit": xc["unit"], "fields": F, "weights": W, "totals": T,
-          "field_labels": {f: xc["field_labels"].get(f, f) for f in F} | {"p_bb": "Broadband points", "frt_ktons": "Freight originating + terminating 2024, thousand tons (FAF5.7.1, shared by wholesale and transport jobs)"},
+    cf = {"pillar": "infrastructure", "version": "3.1", "unit": xc["unit"], "fields": F, "weights": W, "totals": T,
+          "field_labels": {f: xc["field_labels"].get(f, f) for f in F} | {"p_bb": "Broadband points", "p_port": "Port points (sqrt per port complex)", "p_transit": "Transit points (sqrt per metro or micropolitan system)", "frt_ktons": "Freight originating + terminating 2024, thousand tons (FAF5.7.1, shared by wholesale and transport jobs)"},
           "rows": to_rows(NX, F)}
     ou = ld_units("infrastructure")
     q = collections.defaultdict(dict)
@@ -353,7 +405,7 @@ def main():
     def post(o, FI):
         o[FI["alloc"]] = o[FI["p_frt"]] + o[FI["p_transit"]]; o[FI["pts"]] = sum(o[FI[f]] for f in F if f.startswith("p_"))
     print("Infrastructure"); ur, sr = closing(cf["rows"], F, ou, raw, SRC, post, "infrastructure")
-    write("infrastructure", cf, ur, sr, ou, "Infrastructure: generating capacity removed; broadband 7.5; freight key NAICS 42 and 48-49 (regroup 2026-11-29)")
+    write("infrastructure", cf, ur, sr, ou, "Infrastructure: generating capacity removed; broadband 7.5; freight key NAICS 42 and 48-49 (regroup 2026-11-29); sqrt per port complex and per transit system (2026-12-01)")
 
     # ---------------- Industrial & Energy ----------------
     dc = v1("industrial"); Y = rows_dict(dc); hc = v1("health"); H = rows_dict(hc); ow = dc["weights"]
@@ -561,20 +613,34 @@ def main():
 
     # ---------------- Health Care ----------------
     W = {"reg": 0.30, "stay": 0.30, "phys": 0.15, "ls": 0.25}; ow = hc["weights"]
-    cls_of = lambda p: 0 if p < 5e4 else 1 if p < 2.5e5 else 2 if p < 1e6 else 3
-    by = collections.defaultdict(list)
-    for c, x in H.items():
-        if x["pop"] > 0:
-            by[cls_of(x["pop"])].append(x["carejobs"] / x["pop"])
-    med = {k: statistics.median(v) for k, v in by.items()}
+    # (2026-12-01, pillar review) the benchmark rate of health care jobs per resident is a smooth curve in population, not
+    # four size classes (the median jumped from 19.3 to 32.3 per 1,000 at 50,000 residents): log(rate) on log(population)
+    # across counties of 5,000+ with health jobs, shifted so the curve runs through the median county
+    xy = [(math.log(x["pop"]), math.log(x["carejobs"] / x["pop"])) for x in H.values() if x["pop"] >= 5000 and x["carejobs"] > 0]
+    mx_, my_ = statistics.mean(a for a, _ in xy), statistics.mean(b for _, b in xy)
+    hb = sum((a - mx_) * (b - my_) for a, b in xy) / sum((a - mx_) ** 2 for a, _ in xy); ha = my_ - hb * mx_
+    ha += statistics.median(b - (ha + hb * a) for a, b in xy)
+    rate_of = lambda p: math.exp(ha + hb * math.log(max(p, 1.0)))
+    med = {k: rate_of(p) for k, p in ((0, 2.5e4), (1, 1.5e5), (2, 5e5), (3, 2e6))}   # for the printout: the curve at typical sizes
     ccn_zip = {}
     with open(bx.fetch(POS), encoding="latin-1") as fh:
         for r in csv.DictReader(fh):
             ccn_zip[r["PRVDR_NUM"]] = (r.get("ZIP_CD") or "")[:5]
     zc = {z: collections.Counter() for z in zw}
+    zpt = {}
     for z, ts in zw.items():
+        la = lo = tw = 0.0
         for t, w in ts:
             zc[z][t_cty[t]] += w
+            if t in tpt:
+                pw = w * max(tpop.get(t, 0.0), 1.0); la += tpt[t][0] * pw; lo += tpt[t][1] * pw; tw += pw
+        if tw:
+            zpt[z] = (la / tw, lo / tw)
+    def km(a, b):
+        p1, p2 = math.radians(a[0]), math.radians(b[0]); dl = math.radians(b[1] - a[1]); dp = p2 - p1
+        return 12742 * math.asin(math.sqrt(math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2))
+    NR_KM = 50.0   # (2026-12-01) a stay counts as regional when the patient lives 50 km or more from the hospital: "outside the
+                   # county" counted 54% of its volume from the hospital's own metro (98% for Manhattan)
     nr_c, all_c = collections.Counter(), collections.Counter(); nr_cell = collections.defaultdict(float); miss = 0.0
     with open(bx.fetch(HSAF), encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
@@ -582,9 +648,10 @@ def main():
             hz = ccn_zip.get(r["MEDICARE_PROV_NUM"]); hts = zw.get(hz or "")
             if not hts:
                 miss += n; continue
-            pz = zc.get((r["ZIP_CD_OF_RESIDENCE"] or "")[:5], {})
+            pzip = (r["ZIP_CD_OF_RESIDENCE"] or "")[:5]; pz = zc.get(pzip, {})
+            far = None if pzip not in zpt or hz not in zpt else (1.0 if km(zpt[pzip], zpt[hz]) >= NR_KM else 0.0)
             for t, w in hts:   # the hospital's ZIP, by its tracts
-                c = t_cty[t]; nr = n * w * (1.0 - pz.get(c, 0.0)); all_c[c] += n * w; nr_c[c] += nr
+                c = t_cty[t]; nr = n * w * (far if far is not None else (1.0 - pz.get(c, 0.0))); all_c[c] += n * w; nr_c[c] += nr
                 u = t_unit.get(t)
                 if u in pcounty:
                     nr_cell[u] += nr
@@ -596,7 +663,7 @@ def main():
     NH = {}
     for c, x in H.items():
         n = {f: x[f] for f in ("carejobs", "hospjobs", "beds", "tbeds", "majteach", "lsjobs", "pharma", "devices", "biotech", "phys", "pop", "jobs")}
-        n["regjobs"] = max(0.0, x["carejobs"] - med[cls_of(x["pop"])] * x["pop"]) if x["pop"] > 0 else 0.0
+        n["regjobs"] = max(0.0, x["carejobs"] - rate_of(x["pop"]) * x["pop"]) if x["pop"] > 0 else 0.0
         n["stays"] = all_c.get(c, 0.0); n["stays_nr"] = nr_c.get(c, 0.0)
         n["p_phys"] = x["p_phys"] * W["phys"] / ow["phys"]; n["p_ls"] = x["p_ls"] * W["ls"] / ow["ls"]
         n["fill"] = min(x["fill"], x["p_ls"]) * W["ls"] / ow["ls"]; n["alloc"] = 0.0; NH[c] = n
@@ -605,26 +672,26 @@ def main():
         n["p_reg"] = 1000 * W["reg"] * n["regjobs"] / Tr; n["p_stay"] = 1000 * W["stay"] * n["stays_nr"] / Tn
         n["pts"] = n["p_reg"] + n["p_stay"] + n["p_phys"] + n["p_ls"]
     T = {f: v for f, v in hc["totals"].items() if f != "nih"} | {"regjobs": Tr, "stays_nr": Tn, "stays": tot(NH, "stays")}
-    cf = {"pillar": "health", "version": "3.0", "unit": hc["unit"], "fields": F, "weights": W, "totals": T, "size_class_median": {str(k): v for k, v in med.items()},
+    cf = {"pillar": "health", "version": "3.1", "unit": hc["unit"], "fields": F, "weights": W, "totals": T, "size_class_median": {str(k): v for k, v in med.items()},
           "field_labels": {f: hc["field_labels"].get(f, f) for f in F} | {"pts": "Health Care points", "p_reg": "Regional health jobs points",
                                                                           "p_stay": "Non-resident Medicare stays points",
-                                                                          "regjobs": "Health care jobs above the size-class median rate",
+                                                                          "regjobs": "Health care jobs above the rate expected for the county's population (a curve through the median county)",
                                                                           "stays": "Medicare inpatient cases at the area's hospitals (CMS HSAF 2025)",
-                                                                          "stays_nr": "Medicare inpatient cases by patients from outside the county (CMS HSAF 2025)"},
+                                                                          "stays_nr": "Medicare inpatient cases by patients living 50 km or more from the hospital (CMS HSAF 2025)"},
           "rows": to_rows(NH, F)}
     ou = hu; OF = {f: i for i, f in enumerate(ou["fields"])}
     for area, row in list(ou["rows"].items()) + list(ou["subareas"].items()):
         c = ucounty.get(area) or ucounty.get(sa_piece.get(area, ""))
         if not c or c not in H or H[c]["pop"] <= 0:
             continue
-        raw["rg"][area] = max(0.0, row[OF["carejobs"]] - med[cls_of(H[c]["pop"])] * row[OF["pop"]])
+        raw["rg"][area] = max(0.0, row[OF["carejobs"]] - rate_of(H[c]["pop"]) * row[OF["pop"]])
         raw["nr"][area] = nr_cell.get(area, 0.0)
     SRC = {f: ("old", f) for f in ("p_phys", "p_ls", "carejobs", "hospjobs", "beds", "tbeds", "majteach", "lsjobs", "pharma", "devices",
                                     "biotech", "phys", "pop", "jobs")}
     SRC |= {"p_reg": "rg", "regjobs": "rg", "p_stay": "nr", "stays_nr": "nr", "stays": ("old", "beds"), "fill": ("old", "p_ls")}
     post = lambda o, FI: o.__setitem__(FI["pts"], o[FI["p_reg"]] + o[FI["p_stay"]] + o[FI["p_phys"]] + o[FI["p_ls"]])
-    print(f"Health Care (size-class medians per 1,000 residents {', '.join(f'{1000 * med[k]:.1f}' for k in sorted(med))}; Medicare cases "
-          f"{sum(all_c.values()) / 1e6:.2f}M placed, {Tn / 1e6:.2f}M from outside the county, {miss / 1e3:.0f}k unplaced)")
+    print(f"Health Care (benchmark per 1,000 residents at 25k, 150k, 500k, 2M: {', '.join(f'{1000 * med[k]:.1f}' for k in sorted(med))}; Medicare cases "
+          f"{sum(all_c.values()) / 1e6:.2f}M placed, {Tn / 1e6:.2f}M from 50 km or more, {miss / 1e3:.0f}k unplaced)")
     ur, sr = closing(cf["rows"], F, ou, raw, SRC, post, "health")
     write("health", cf, ur, sr, ou, "Health Care: regional health jobs 30, non-resident Medicare stays 30, physicians 15, life sciences 25 (regroup 2026-11-29)")
 

@@ -493,6 +493,28 @@ A review of every pillar (five reviewers, against the code, the published data a
 - Tourism's culture component description names the IRS Business Master File, not IMLS 2018.
 - Ranked lists of rates use a floor of total residents, not residents aged 16–64. The old floor dropped retiree resorts such as Naples and Atlantic City from the intensity lists.
 
+## Pillar review: method rebuilds (2026-12-01)
+
+The second round of the pillar review changes methods where the review found that a measure rewarded the wrong thing.
+
+**Size-adjusted measure.** The expected points for an area's population now come from a fit on CBSAs of 100,000+ only, on log points: (points + 0.1) ÷ (expected + 0.1). Small places no longer pull the curve, and the result no longer tracks size (rank correlation with population about 0 in every pillar; Talent's median for 1M+ metros is 0.98).
+
+**Universities & Research (2.0): dollar parity.** University R&D and nonprofit research share 65% of the weight in proportion to their national dollars, each institution or recipient counting as √dollars (now about 54% and 11%). Under the fixed 45/20 split a nonprofit research dollar counted about eight times a university dollar, which favoured hospitals run as independent nonprofits. Suffolk (Boston) 49.0 to 20.1 points, Davidson (Nashville) 16.2 to 7.7, King (Seattle) 18.8 to 12.2; Manhattan, Harris and San Diego change little.
+
+**Health Care (3.1): regional stays and a smooth benchmark.**
+- A Medicare stay counts as regional when the patient's home ZIP lies 50 km or more from the hospital's (population-weighted ZIP centres), not when the patient lives outside the county: the county rule counted 54% of its volume from the hospital's own metro, 98% in Manhattan. 3.3M of 15.9M cases are regional. Manhattan 6.1 to 2.5 stay points; Olmsted (Mayo) 1.1 to 1.9; large counties with distant rural catchments (Maricopa, Los Angeles) gain.
+- Regional health jobs are measured above a log-log curve of jobs per resident on population, shifted through the median county, instead of four size-class medians, so a county no longer jumps when it crosses 50k, 250k or 1M.
+
+**Infrastructure (3.1): port complexes and transit systems.**
+- The port square root is taken per port complex (USACE port areas sharing one harbour, channel entrance or joint operator: San Pedro Bay, Galveston Bay, the Sabine–Neches Waterway, the Lower Mississippi, the Northwest Seaport Alliance, the Lower Columbia, the Delaware River, San Francisco Bay, O'ahu), each port keeping its share by tons and TEUs. Los Angeles County's ports 17.3 to 13.7 points; Savannah and Charleston gain.
+- Transit is √ per metro or micropolitan system (CBSA), shared to counties by trips and passenger miles, instead of linear: New York's system falls from 55% of its metro's Infrastructure points to 16% (Brooklyn 14.0 to 3.4 points). New York still leads the component.
+
+**Tourism (counties 1.1, units 2.1): outdoor key and visitor excess.**
+- The outdoor economy (BEA ORSA state totals) is shared to counties by jobs in the outdoor industries only: nature parks (712, all owners), golf (713910), skiing (713920), marinas (713930), RV parks and campgrounds (721211), recreational camps (721214) and scenic transport (487). Casinos, fitness centres and amusement parks no longer drive it (Orange County, FL 3.66 to 0.40 outdoor points). Suppressed QCEW cells are filled by establishments.
+- Visitor-serving excess is measured against daytime population (residents + jobs − 0.93 × employed residents) and income: the median jobs per daytime resident of counties in the same daytime-population class, scaled by (income ÷ the class median)^0.54, the within-class elasticity among counties with below-median lodging. Restaurants serving commuters or well-off residents no longer count as visitor-serving: Manhattan 163k to 21k excess jobs, Travis 20k to 0.3k, San Francisco and Washington to 0; Clark County, NV 37k to 48k. A first try with a fitted size slope extrapolated badly from small counties (Cook's expected rate 0.084 against an actual 0.048) and was dropped.
+
+**Composite (profiles 2.0).** The leading pillar is the one in which the area stands out most once each pillar's log shrunk intensity is standardized among the areas at that level, with a runner-up. The metro profiles are re-clustered on all ten pillars (`regions/pillars/build_profiles.py`): k = 7 brings back the seven types (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30, R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type, among them Los Angeles, now a Resort and visitor economy through Tourism's creative industries. Subtypes are kept only where stable under resampling; Government and military centers has none. Re-clustered levels take the names of the CBSA profiles their centres match.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
