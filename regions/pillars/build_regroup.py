@@ -61,6 +61,7 @@ HSAF = "https://data.cms.gov/sites/default/files/2026-06/5c0137be-b61d-4493-af6b
 POS = "https://data.cms.gov/sites/default/files/2025-08/ab6b6f06-c7e6-49f1-a93d-c4564dfa394f/Hospital_and_Other_data_Q2_2025.csv"
 USA = "https://api.usaspending.gov/api/v2/search/spending_by_geography/"
 HSAF_SUPPRESSED = 3.0
+SAGDP = "https://apps.bea.gov/regional/zip/SAGDP.zip"   # state GDP by industry (SAGDP2: line 31, petroleum and coal products)
 CLEAN = {"WND", "SUN", "MWH", "GEO"}
 OPERABLE, BUILDING = {"OP", "SB", "OA", "OS"}, {"U", "V", "TS"}
 # FFRDC operators: registered recipient name (matched exactly, ignoring "The", punctuation and LLC/Inc), optional
@@ -85,7 +86,10 @@ OPERATORS = {
     "REGENTS OF THE UNIVERSITY OF CALIFORNIA": (None, ["Lawrence Berkeley National Laboratory"]),
     "LELAND STANFORD JUNIOR UNIVERSITY": (None, []), "CARNEGIE MELLON UNIVERSITY": (None, ["Software Engineering Institute"]),
     "RAND CORPORATION": (None, ["National Defense Research Institute", "Project Air Force", "Arroyo Center"]),
-    "CNA CORPORATION": (None, [])}
+    "CNA CORPORATION": (None, []),
+    # (review 2026-12-01) a university-affiliated research centre whose costs are in its university's HERD R&D (Johns
+    # Hopkins: $4.1B, placed in Baltimore city): its contracts come out of Government & Defense like an FFRDC's
+    "JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY": (None, ["Applied Physics Laboratory"])}
 FY25 = [{"start_date": "2024-10-01", "end_date": "2025-09-30"}]
 
 
@@ -488,11 +492,42 @@ def main():
     # (2026-12-01, pillar review) net generation counts in proportion to megawatt-hours, not sqrt per plant, which left the
     # largest nuclear stations near zero (Vogtle: 0.85% of US generation, 0.24 points); and refining comes out of
     # manufacturing GDP, since refinery capacity is its own component: each county's petroleum and coal products value added
-    # is estimated as the national share (BEA, 2024: $174.8B of $2,882.5B manufacturing) spread by distillation capacity
-    Tgen = sum(max(0.0, x["gen_mwh"]) for x in Y.values()); Tref = sum(max(0.0, x["ref_bcd"]) for x in Y.values())
-    REF_SHARE = 174765 / 2882537
-    Tmg0 = sum(x["mgdp"] for x in Y.values())
-    ref_gdp = {c: min(0.9 * x["mgdp"], REF_SHARE * Tmg0 * max(0.0, x["ref_bcd"]) / Tref) if Tref else 0.0 for c, x in Y.items()}
+    # is its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery
+    # counties by distillation capacity, at most 90% of the county's manufacturing GDP. (Review 2026-12-01: the national
+    # share spread by capacity took 90% of manufacturing GDP in 30 of 82 refinery counties, petrochemicals with it.)
+    Tgen = sum(max(0.0, x["gen_mwh"]) for x in Y.values())
+    # The county's other manufacturing keeps at least its jobs x the state's value added per job outside refining (QCEW 324
+    # jobs: disclosed county cells, the state's undisclosed remainder shared by capacity), so petrochemicals stay.
+    st324, stm = {}, {}
+    with zipfile.ZipFile(bx.fetch(SAGDP)) as z, z.open(next(n for n in z.namelist() if n.startswith("SAGDP2__ALL_AREAS"))) as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
+            lc, v = (r.get("LineCode") or "").strip(), (r.get("2024") or "").strip()
+            if lc in ("12", "31") and v not in ("", "(D)", "(NA)"):
+                (st324 if lc == "31" else stm)[r["GeoFIPS"].strip().strip('"')[:2]] = float(v)
+    cap_st, mj_st = collections.Counter(), collections.Counter()
+    for c, x in Y.items():
+        cap_st[c[:2]] += max(0.0, x["ref_bcd"]); mj_st[c[:2]] += max(0.0, x["mjobs"])
+    q324 = [r for r in csv.DictReader(io.TextIOWrapper(open(bx.fetch(QCEW_IND.format(n="324"), "qcew_2025_ind_324.csv"), "rb"), encoding="utf-8")) if r["own_code"] == "5"]
+    rj_st = {r["area_fips"][:2]: float(r["annual_avg_emplvl"]) for r in q324 if r["area_fips"].endswith("000") and r["area_fips"][:2].isdigit() and r["disclosure_code"] != "N"}
+    rj = {r["area_fips"]: float(r["annual_avg_emplvl"]) for r in q324 if r["area_fips"] in Y and r["disclosure_code"] != "N"}
+    for s2 in cap_st:
+        hid = [c for c, x in Y.items() if c[:2] == s2 and c not in rj and x["ref_bcd"] > 0]; hc_ = sum(Y[c]["ref_bcd"] for c in hid)
+        left = max(0.0, rj_st.get(s2, 0.0) - sum(v for c, v in rj.items() if c[:2] == s2))
+        for c in hid:
+            rj[c] = left * Y[c]["ref_bcd"] / hc_ if hc_ else 0.0
+    npj = {s2: max(0.0, stm.get(s2, 0.0) - st324.get(s2, 0.0)) / max(1.0, mj_st[s2] - rj_st.get(s2, 0.0)) for s2 in cap_st}   # $M per job
+    ref_gdp = {}
+    for c, x in Y.items():
+        s2 = c[:2]
+        if not cap_st[s2] or x["ref_bcd"] <= 0:
+            ref_gdp[c] = 0.0; continue
+        floor = max(0.0, x["mjobs"] - rj.get(c, 0.0)) * npj[s2]
+        ref_gdp[c] = max(0.0, min(st324.get(s2, 0.0) * x["ref_bcd"] / cap_st[s2], x["mgdp"] - floor, 0.9 * x["mgdp"]))
+    n_cap = sum(1 for c, x in Y.items() if x["ref_bcd"] > 0 and ref_gdp[c] >= 0.9 * x["mgdp"] - 1e-9)
+    for c in ("48245", "48355", "48167", "22019", "30111", "48201", "22033"):
+        print(f"    {c}: manufacturing GDP ${Y[c]['mgdp'] / 1e3:.2f}B, refining ${ref_gdp[c] / 1e3:.2f}B, refining jobs {rj.get(c, 0):,.0f} of {Y[c]['mjobs']:,.0f}")
+    print(f"  refining out of manufacturing GDP: ${sum(ref_gdp.values()) / 1e3:.1f}B of ${sum(v for k, v in st324.items() if cap_st[k]) / 1e3:.1f}B "
+          f"(the refinery states' BEA 324); counties at the 90% cap: {n_cap} of {sum(1 for x in Y.values() if x['ref_bcd'] > 0)}")
     NY = {}
     for c, x in Y.items():
         n = {f: x[f] for f in ("ag_rec", "minjobs", "xgdp", "gen_mwh", "ref_bcd", "clean_mw", "wind_mw", "solar_mw", "batt_mw", "build_mw", "pop", "jobs")}
@@ -559,11 +594,21 @@ def main():
     hc62 = {r["area_fips"][:2]: float(r["annual_avg_emplvl"]) for r in csv.DictReader(io.TextIOWrapper(open(bx.fetch(QCEW_IND.format(n="62"), "qcew_2025_ind_62.csv"), "rb"), encoding="utf-8"))
             if r["own_code"] == "2" and r["area_fips"].endswith("000") and r["area_fips"][:2].isdigit() and r["disclosure_code"] != "N"}
     sub = collections.Counter(); qs = {}
-    for naics, proxy in (("6112", "he"), ("6113", "he"), ("622", "beds")):
+    # (review 2026-12-01) state-run schools (6111: Hawaii's single statewide district, 32,674 of the nation's 64,918 jobs) are
+    # left out of state government like colleges; where QCEW withholds a state's whole 6113 total (Hawaii, Delaware, DC,
+    # Illinois, Wyoming), the state's public four-year institutions' employees on IPEDS stand in for it
+    for naics, proxy in (("6111", "pop"), ("6112", "he"), ("6113", "he"), ("622", "beds")):
         rows = list(csv.DictReader(io.TextIOWrapper(open(bx.fetch(QCEW_IND.format(n=naics), f"qcew_2025_ind_{naics}.csv"), "rb"), encoding="utf-8")))
         st = {r["area_fips"][:2]: float(r["annual_avg_emplvl"]) for r in rows if r["own_code"] == "2" and r["area_fips"].endswith("000") and r["area_fips"][:2].isdigit()}
         if naics == "622":   # state hospital totals withheld statewide (Michigan): state-owned health care (NAICS 62) instead
             for s2, v in hc62.items():
+                if not st.get(s2):
+                    st[s2] = v
+        if naics == "6113":   # (two-year colleges are local government in many states, so 6112 is not filled this way)
+            ipst = collections.Counter()
+            for fa, v in ip_emp[naics].items():
+                ipst[fa[:2]] += v
+            for s2, v in ipst.items():
                 if not st.get(s2):
                     st[s2] = v
         disc, supp = collections.Counter(), collections.defaultdict(list)
@@ -581,39 +626,50 @@ def main():
         nf = 0
         for s2, fas in supp.items():
             rem = max(0.0, st.get(s2, 0.0) - got[s2])
-            px = [(ip_emp[naics].get(fa, 0.0) if proxy == "he" else st_beds.get(fa, 0.0)) for fa in fas]
+            px = [(ip_emp[naics].get(fa, 0.0) if proxy == "he" else G[fa]["pop"] if proxy == "pop" else st_beds.get(fa, 0.0)) for fa in fas]
             if not sum(px):   # no public institution or state hospital on record: the old proxies
                 px = [(lab.get(fa, {}).get("hejobs", 0.0) if proxy == "he" else H.get(fa, {}).get("beds", 0.0)) for fa in fas]
             tp = sum(px)
             for fa, w in zip(fas, px):
                 sub[fa] += rem * (w / tp if tp else 1.0 / len(fas)); nf += 1
         qs[naics] = (sum(disc.values()), nf)
+    # federal hospitals (VA, military: QCEW 622, own code 1, every county cell disclosed) are counted in Health Care's care
+    # jobs; (review 2026-12-01) they come out of federal civilian jobs here, as state hospitals come out of state government
+    fed_h = collections.Counter()
+    for r in csv.DictReader(io.TextIOWrapper(open(bx.fetch(QCEW_IND.format(n="622"), "qcew_2025_ind_622.csv"), "rb"), encoding="utf-8")):
+        fa = r["area_fips"]
+        if r["own_code"] == "1" and fa.isdigit() and not fa.endswith("000") and fa in G and r["disclosure_code"] != "N":
+            fed_h[fa] += float(r["annual_avg_emplvl"])
     opr_c, opr_by = collections.Counter(), {}
     for name, (ueis, _) in OPERATORS.items():
         r = operator_contracts(name, ueis); opr_by[name] = r
         for c, v in r.items():   # net by county (Fermilab's old operator deobligated as the new one took over)
             if c in G:
                 opr_c[c] += v / 1e6   # $ million, as the county file's contracts
-    F = ["pts", "p_fed", "p_mil", "p_state", "p_con", "p_lab", "fedjobs", "postal", "mil", "statejobs", "state_ex", "localjobs",
+    F = ["pts", "p_fed", "p_mil", "p_state", "p_con", "p_lab", "fedjobs", "fed_hosp", "postal", "mil", "statejobs", "state_ex", "localjobs",
          "contracts", "opr_con", "labrd", "pop", "jobs", "alloc", "fill"]
     NG = {}
     for c, x in G.items():
         n = {f: x[f] for f in ("fedjobs", "postal", "mil", "localjobs", "labrd", "pop", "jobs")}
         n["state_ex"] = min(x["statejobs"], sub.get(c, 0.0)); n["statejobs"] = x["statejobs"] - n["state_ex"]
+        n["fed_hosp"] = min(x["fedjobs"], fed_h.get(c, 0.0)); n["fedjobs"] = x["fedjobs"] - n["fed_hosp"]
         n["opr_con"] = min(max(0.0, x["contracts"]), max(0.0, opr_c.get(c, 0.0))); n["contracts"] = max(0.0, x["contracts"]) - n["opr_con"]
-        for f in ("fed", "mil", "lab"):
+        for f in ("mil", "lab"):
             n["p_" + f] = x["p_" + f] * W[f] / ow[f]
         n["alloc"] = 0.0; NG[c] = n
-    Ts, Tc = tot(NG, "statejobs"), tot(NG, "contracts")
+    Ts, Tc, Tf = tot(NG, "statejobs"), tot(NG, "contracts"), tot(NG, "fedjobs")
     for c, n in NG.items():
         x = G[c]; n["p_state"] = 1000 * W["state"] * n["statejobs"] / Ts; n["p_con"] = 1000 * W["con"] * n["contracts"] / Tc
+        n["p_fed"] = 1000 * W["fed"] * n["fedjobs"] / Tf
         n["fill"] = x["fill"] * (n["p_state"] / x["p_state"]) if x["p_state"] > 0 else 0.0
         n["pts"] = sum(n[f] for f in F if f.startswith("p_"))
-    T = {f: v for f, v in pc["totals"].items() if f != "grants"} | {"statejobs": Ts, "contracts": Tc, "state_ex": tot(NG, "state_ex"), "opr_con": tot(NG, "opr_con")}
+    T = {f: v for f, v in pc["totals"].items() if f != "grants"} | {"statejobs": Ts, "contracts": Tc, "state_ex": tot(NG, "state_ex"), "opr_con": tot(NG, "opr_con"), "fedjobs": Tf, "fed_hosp": tot(NG, "fed_hosp")}
     cf = {"pillar": "public", "version": "3.1", "unit": pc["unit"], "fields": F, "weights": W, "totals": T,
           "field_labels": {f: pc["field_labels"].get(f, f) for f in F} | {"pts": "Government & Defense points",
-                                                                          "statejobs": "State government jobs 2025, less colleges and hospitals (QCEW)",
-                                                                          "state_ex": "State colleges, universities and hospitals jobs 2025 (QCEW 6112, 6113, 622; left out)",
+                                                                          "statejobs": "State government jobs 2025, less schools, colleges and hospitals (QCEW)",
+                                                                          "state_ex": "State schools, colleges, universities and hospitals jobs 2025 (QCEW 6111, 6112, 6113, 622; left out)",
+                                                                          "fedjobs": "Federal civilian jobs 2025, excluding the Postal Service and federal hospitals (QCEW)",
+                                                                          "fed_hosp": "Federal hospital jobs 2025 (VA and military, QCEW 622; left out: counted in Health Care)",
                                                                           "contracts": "Federal contract obligations FY2025 by place of performance, less FFRDC operators, $ million (USAspending)",
                                                                           "opr_con": "FFRDC operator contracts FY2025, $ million (left out: the labs count as R&D)"}, "rows": to_rows(NG, F)}
     ou = ld_units("public"); lu = ld_units("labor"); OF = {f: i for i, f in enumerate(ou["fields"])}
@@ -647,11 +703,12 @@ def main():
             a1 = (lr[LUF] / he_c) if lr and he_c else 0.0; a2 = (hr[HUF] / hj_c) if hr and hj_c else 0.0
             ex = s611 * (0.5 * a1 + 0.5 * a2 if he_c and hj_c else a1 or a2)
         raw["st"][area] = max(0.0, row[OF["statejobs"]] - ex); raw["sx"][area] = ex
+        raw["fh"][area] = hr[HUF] if hr else 0.0   # federal hospital jobs, placed by hospital jobs
         raw["con"][area] = max(0.0, row[OF["contracts"]] - max(0.0, oraw.get(area, 0.0)))
         # operator money in a county with no lab site in its pieces (Stanford's SLAC contracts coded to Santa Clara): by contracts
         raw["opr"][area] = max(0.0, oraw.get(area, 0.0)) if c in site_cty else max(0.0, row[OF["contracts"]])
     SRC = {f: ("old", f) for f in ("p_fed", "p_mil", "p_lab", "fedjobs", "postal", "mil", "localjobs", "labrd", "pop", "jobs")}
-    SRC |= {"p_state": "st", "statejobs": "st", "fill": "st", "state_ex": "sx", "p_con": "con", "contracts": "con", "opr_con": "opr"}
+    SRC |= {"fed_hosp": "fh", "p_state": "st", "statejobs": "st", "fill": "st", "state_ex": "sx", "p_con": "con", "contracts": "con", "opr_con": "opr"}
     post = lambda o, FI: o.__setitem__(FI["pts"], sum(o[FI[f]] for f in F if f.startswith("p_")))
     print(f"Government & Defense (state 6112/6113/622 disclosed jobs {', '.join(f'{k} {v[0]:,.0f} (+{v[1]} filled)' for k, v in qs.items())}; "
           f"operator contracts ${tot(NG, 'opr_con') / 1e3:.1f}B left out)")
@@ -667,12 +724,16 @@ def main():
     mx_, my_ = statistics.mean(a for a, _ in xy), statistics.mean(b for _, b in xy)
     hb = sum((a - mx_) * (b - my_) for a, b in xy) / sum((a - mx_) ** 2 for a, _ in xy); ha = my_ - hb * mx_
     ha += statistics.median(b - (ha + hb * a) for a, b in xy)
-    rate_of = lambda p: math.exp(ha + hb * math.log(max(p, 1.0)))
+    RATE_FLAT = 5e5   # (review 2026-12-01) the curve is held flat above 500,000 residents: extrapolated, it asked more of the largest
+                      # counties than any of them has (Harris, Dallas, Cook, Los Angeles and Maricopa all got no regional jobs)
+    rate_of = lambda p: math.exp(ha + hb * math.log(min(max(p, 1.0), RATE_FLAT)))
     med = {k: rate_of(p) for k, p in ((0, 2.5e4), (1, 1.5e5), (2, 5e5), (3, 2e6))}   # for the printout: the curve at typical sizes
-    ccn_zip = {}
+    ccn_zip, ccn_major = {}, set()
     with open(bx.fetch(POS), encoding="latin-1") as fh:
         for r in csv.DictReader(fh):
             ccn_zip[r["PRVDR_NUM"]] = (r.get("ZIP_CD") or "")[:5]
+            if (r.get("MDCL_SCHL_AFLTN_CD") or "").strip() == "1":   # major medical school affiliation
+                ccn_major.add(r["PRVDR_NUM"])
     zc = {z: collections.Counter() for z in zw}
     zpt = {}
     for z, ts in zw.items():
@@ -688,7 +749,11 @@ def main():
         return 12742 * math.asin(math.sqrt(math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2))
     NR_KM = 50.0   # (2026-12-01) a stay counts as regional when the patient lives 50 km or more from the hospital: "outside the
                    # county" counted 54% of its volume from the hospital's own metro (98% for Manhattan)
-    nr_c, all_c = collections.Counter(), collections.Counter(); nr_cell = collections.defaultdict(float); miss = 0.0
+    NR_FAR = 500.0  # (review 2026-12-01) beyond 500 km a stay counts only at a hospital with a major medical school affiliation
+                    # (CMS POS): far stays at other hospitals are mostly seasonal residents and visitors (out-of-state homes made
+                    # 75% of Lee FL's and 79% of Clark NV's 50 km+ stays), referral patients go to the academic centres
+    nr_c, all_c = collections.Counter(), collections.Counter(); nr_cell, all_cell = collections.defaultdict(float), collections.defaultdict(float); miss = 0.0
+    far_drop = 0.0
     with open(bx.fetch(HSAF), encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
             n = HSAF_SUPPRESSED if r["TOTAL_CASES"] == "*" else num(r["TOTAL_CASES"])
@@ -696,15 +761,18 @@ def main():
             if not hts:
                 miss += n; continue
             pzip = (r["ZIP_CD_OF_RESIDENCE"] or "")[:5]; pz = zc.get(pzip, {})
-            far = None if pzip not in zpt or hz not in zpt else (1.0 if km(zpt[pzip], zpt[hz]) >= NR_KM else 0.0)
+            dk = km(zpt[pzip], zpt[hz]) if pzip in zpt and hz in zpt else None
+            far = None if dk is None else (1.0 if NR_KM <= dk and (dk < NR_FAR or r["MEDICARE_PROV_NUM"] in ccn_major) else 0.0)
+            if dk is not None and dk >= NR_FAR and not far:
+                far_drop += n
             for t, w in hts:   # the hospital's ZIP, by its tracts
                 c = t_cty[t]; nr = n * w * (far if far is not None else (1.0 - pz.get(c, 0.0))); all_c[c] += n * w; nr_c[c] += nr
                 u = t_unit.get(t)
                 if u in pcounty:
-                    nr_cell[u] += nr
+                    nr_cell[u] += nr; all_cell[u] += n * w
                     s = t_sa.get(t)
                     if s:
-                        nr_cell[s] += nr
+                        nr_cell[s] += nr; all_cell[s] += n * w
     F = ["pts", "p_reg", "p_stay", "p_phys", "p_ls", "carejobs", "regjobs", "stays", "stays_nr", "hospjobs", "beds", "tbeds", "majteach",
          "lsjobs", "pharma", "devices", "biotech", "phys", "pop", "jobs", "alloc", "fill"]
     NH = {}
@@ -724,7 +792,7 @@ def main():
                                                                           "p_stay": "Non-resident Medicare stays points",
                                                                           "regjobs": "Health care jobs above the rate expected for the county's population (a curve through the median county)",
                                                                           "stays": "Medicare inpatient cases at the area's hospitals (CMS HSAF 2025)",
-                                                                          "stays_nr": "Medicare inpatient cases by patients living 50 km or more from the hospital (CMS HSAF 2025)"},
+                                                                          "stays_nr": "Medicare inpatient cases by patients living 50 km or more from the hospital; beyond 500 km at major teaching hospitals only (CMS HSAF 2025)"},
           "rows": to_rows(NH, F)}
     ou = hu; OF = {f: i for i, f in enumerate(ou["fields"])}
     for area, row in list(ou["rows"].items()) + list(ou["subareas"].items()):
@@ -732,13 +800,13 @@ def main():
         if not c or c not in H or H[c]["pop"] <= 0:
             continue
         raw["rg"][area] = max(0.0, row[OF["carejobs"]] - rate_of(H[c]["pop"]) * row[OF["pop"]])
-        raw["nr"][area] = nr_cell.get(area, 0.0)
+        raw["nr"][area] = nr_cell.get(area, 0.0); raw["hst"][area] = all_cell.get(area, 0.0)
     SRC = {f: ("old", f) for f in ("p_phys", "p_ls", "carejobs", "hospjobs", "beds", "tbeds", "majteach", "lsjobs", "pharma", "devices",
                                     "biotech", "phys", "pop", "jobs")}
-    SRC |= {"p_reg": "rg", "regjobs": "rg", "p_stay": "nr", "stays_nr": "nr", "stays": ("old", "beds"), "fill": ("old", "p_ls")}
+    SRC |= {"p_reg": "rg", "regjobs": "rg", "p_stay": "nr", "stays_nr": "nr", "stays": "hst", "fill": ("old", "p_ls")}
     post = lambda o, FI: o.__setitem__(FI["pts"], o[FI["p_reg"]] + o[FI["p_stay"]] + o[FI["p_phys"]] + o[FI["p_ls"]])
     print(f"Health Care (benchmark per 1,000 residents at 25k, 150k, 500k, 2M: {', '.join(f'{1000 * med[k]:.1f}' for k in sorted(med))}; Medicare cases "
-          f"{sum(all_c.values()) / 1e6:.2f}M placed, {Tn / 1e6:.2f}M from 50 km or more, {miss / 1e3:.0f}k unplaced)")
+          f"{sum(all_c.values()) / 1e6:.2f}M placed, {Tn / 1e6:.2f}M regional (50 km or more; beyond 500 km at major teaching hospitals only: {far_drop / 1e3:.0f}k left out), {miss / 1e3:.0f}k unplaced)")
     ur, sr = closing(cf["rows"], F, ou, raw, SRC, post, "health")
     write("health", cf, ur, sr, ou, "Health Care: regional health jobs 30, non-resident Medicare stays 30, physicians 15, life sciences 25 (regroup 2026-11-29)")
 

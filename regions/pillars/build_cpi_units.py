@@ -241,6 +241,16 @@ def main():
     for i, l in enumerate(locs):
         for u, _, w in cells[i]:
             cos["c" + ucty[u]][l[0]] += w
+    # (review 2026-12-01) companies present in CBSAs, metropolitan divisions and CSAs: each company once per area (co is not
+    # additive, so the viewer reads these instead of summing counties)
+    lv_cos = {lv: collections.defaultdict(collections.Counter) for lv in ("cbsa", "div", "csa")}
+    for i, l in enumerate(locs):
+        for u, _, w in cells[i]:
+            x = cb(ucty[u])
+            for lv, key in (("cbsa", x[2]), ("div", x[3] or x[2]), ("csa", x[4])):
+                if key:
+                    lv_cos[lv][key][l[0]] += w
+    levels = {lv: {k: round(sum(min(1.0, w) for w in cs.values()), 3) for k, cs in d.items()} for lv, d in lv_cos.items()}
     for u in units:
         k = u["unit_id"]; c = "c" + u["county_fips"]
         if k in rows:
@@ -276,7 +286,7 @@ def main():
     p = os.path.join(HERE, "cpi_units.json")
     json.dump(res, open(p, "w"), separators=(",", ":"))
     pc = os.path.join(HERE, "cpi_counties.json")
-    json.dump(dict(pillar="cpi", unit="county (2023 FIPS)", rows=crows, **meta), open(pc, "w"), separators=(",", ":"))
+    json.dump(dict(pillar="cpi", unit="county (2023 FIPS)", rows=crows, co_levels=levels, **meta), open(pc, "w"), separators=(",", ":"))
     print(f"cpi_units.json: {len(rows):,} units, {len(srows)} subareas ({os.path.getsize(p) / 1e3:.0f} KB); cpi_counties.json: "
           f"{len(crows):,} counties (county file: {len(old):,}); sites {len(locs):,} ({hq_moved} headquarters at EDGAR addresses; {moved} moved by the CBSA rule; "
           f"{n_city:,} city-level sites shared by place jobs; {len(city_place) - n_city:,} city points kept as points); "

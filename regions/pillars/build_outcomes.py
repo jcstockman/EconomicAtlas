@@ -59,8 +59,19 @@ def ers_flags():
     """{county: {field: 0/1}} from the ERS County Typology Codes (2025 edition) and Rural-Urban Continuum Codes (2023)."""
     out = collections.defaultdict(dict); inv = {v: k for k, v in ERS_ATTR.items()}
     for r in csv.DictReader(open(bx.fetch(ERS_TYP, "ers_county_typology_2025.csv"), encoding="utf-8-sig")):
-        if r["Attribute"] in inv:
-            out[r["FIPStxt"].zfill(5)][inv[r["Attribute"]]] = 1 if str(r["Value"]).strip() in ("1", "1.0") else 0
+        v = str(r["Value"]).strip()
+        if r["Attribute"] in inv and v in ("0", "1", "0.0", "1.0"):   # 99 (not coded) and -1 (no data) are left out
+            out[r["FIPStxt"].zfill(5)][inv[r["Attribute"]]] = int(float(v))
+    # (review 2026-12-01) ERS codes Connecticut's types on its eight old counties and marks the nine planning regions 99 (not
+    # coded): each region takes its old counties' flags, weighted by the region's 2020 census tracts in each
+    bx._ct_load(); per = collections.defaultdict(collections.Counter)
+    for t, reg in bx._CTY.items():
+        per[reg][t[:5]] += 1
+    for reg, olds in per.items():
+        n = sum(olds.values())
+        for f in ERS_ATTR:
+            if f not in out[reg] and all(f in out[o] for o in olds):
+                out[reg][f] = sum(out[o][f] * k for o, k in olds.items()) / n
     for r in csv.DictReader(open(bx.fetch(ERS_RUCC, "ers_rucc_2023.csv"), encoding="latin-1")):
         if r["Attribute"] == "RUCC_2023" and str(r["Value"]).strip().isdigit():
             out[r["FIPS"].zfill(5)][f"ru{int(r['Value'])}"] = 1
