@@ -18,6 +18,12 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   le_w, le_s          residents with a life expectancy estimate, and life expectancy x residents (County Health
                       Rankings, March 2026 supplement, NCHS 2021-2023; tract pattern from CDC USALEEP 2010-2015)
   mob_w, mob_s        children counted in the Opportunity Atlas (1978-1983 cohorts), and upward mobility x children
+  hh_u, lt25, ge200   households with an income bracket, under $25,000 and at $200,000+ (B19001), added 2026-12-01
+  ib00-ib15, inc_agg  households in each of the 16 income brackets and aggregate household income (B19001, B19025): the
+                      viewer computes the Gini index of any area from them (regions/atlas/build_indicators.py, gini_from)
+  pl_ad, pl_*         adults 18+ with CDC PLACES tract estimates, and adults x prevalence for six measures (obesity,
+                      diabetes, smoking, frequent mental distress, depression, fair or poor health)
+  acs_pop, st_*       residents, and residents in tracts of each settlement type (urban to rural)
   pi, trans           personal income and transfer receipts, $ thousands (BEA CAINC4 2024; pieces allocated by
                       regions/data/apply_bea.py; BEA's combined areas, Virginia's independent cities with a county and
                       Maui with Kalawao, are shared by Economic Base's personal income at the combined area's transfer share)
@@ -58,6 +64,21 @@ FIELDS = {  # field: (component, label)
     "le_s": ("le_sum", "Life expectancy at birth x residents (CHR March 2026, NCHS 2021-2023; USALEEP tract pattern)"),
     "mob_w": ("mob_weight", "Children counted in the Opportunity Atlas, 1978-1983 cohorts"),
     "mob_s": ("mob_sum", "Upward mobility rank (0-100) x children counted (Opportunity Atlas kfr_pooled_pooled_p25)"),
+    "hh_u": ("acs_hh_inc_base", "Households with an income bracket (ACS 2020-2024 B19001)"),
+    "lt25": ("acs_hh_inc_lt25k", "Households with income under $25,000 (B19001)"),
+    "ge200": ("acs_hh_inc_200k", "Households with income of $200,000 or more (B19001)"),
+    **{f"ib{i:02d}": (f"acs_inc_b{i:02d}", f"Households in income bracket {i + 1} of 16 (B19001), for the Gini index") for i in range(16)},
+    "inc_agg": ("acs_hh_income_agg", "Aggregate household income, $ (B19025), for the Gini index"),
+    "pl_ad": ("places_adults", "Adults 18+ with CDC PLACES estimates (PLACES 2025; Pennsylvania and Kentucky 2024)"),
+    "pl_obes": ("places_obesity", "Adults with obesity (adults x PLACES crude prevalence)"),
+    "pl_diab": ("places_diabetes", "Adults with diagnosed diabetes (PLACES)"),
+    "pl_smok": ("places_smoking", "Adults who currently smoke (PLACES)"),
+    "pl_mhlth": ("places_mental_distress", "Adults with frequent mental distress (PLACES)"),
+    "pl_dep": ("places_depression", "Adults ever told they have depression (PLACES)"),
+    "pl_ghlth": ("places_poor_health", "Adults in fair or poor health (PLACES)"),
+    "acs_pop": ("acs_pop", "Residents (ACS 2020-2024 B01001), the base of the settlement shares"),
+    **{f"st_{t}": (f"settle_{t}", f"Residents in {t.replace('_', ' ')} tracts (atlas settlement type, regions/atlas/tract_sources.py)")
+       for t in ("urban", "dense_suburb", "suburb", "exurb", "small_town", "rural")},
     "pi": ("bea_personal_income", "Personal income, $ thousands (BEA CAINC4 2024)"),
     "trans": ("bea_transfers", "Personal current transfer receipts, $ thousands (BEA CAINC4 2024)"),
 }
@@ -90,7 +111,7 @@ def main():
                 v = pi if f == "pi" else pi * share[combo_of[uid]]; notes[f"BEA combined area shared: {f}"] += 1
             elif v in ("", None):
                 notes[f"missing -> 0: {f}"] += 1; v = 0
-            out.append(round(float(v), 3))
+            v = float(v); out.append(int(round(v)) if abs(v) >= 1000 else round(v, 3))   # whole numbers for large counts
         return out
 
     rows = {k: row(comp[k], k) for k in sorted(units)}
@@ -99,7 +120,7 @@ def main():
         c = counties[units[k]["county_fips"]]
         for i, x in enumerate(v):
             c[i] += x
-    counties = {c: [round(x, 3) for x in v] for c, v in sorted(counties.items())}
+    counties = {c: [int(round(x)) if abs(x) >= 1000 else round(x, 3) for x in v] for c, v in sorted(counties.items())}
     subs = {sa: row(r) for sa, r in sorted(scomp.items())}
     # subareas of a parent in a BEA combined area (Prince William VA) have no BEA components of their own: the parent's
     # personal income and transfers, as shared above, go to them by their 2025 residents
