@@ -164,6 +164,23 @@ table.l td.s { color: var(--muted); font-size: 12px; }
 .pillars .ph { font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 400; }
 .pillars .live { width: 7px; height: 7px; border-radius: 50%; background: var(--site-r); display: inline-block; margin-right: 6px; vertical-align: 1px; }
 .pillars .sp { flex: 1; min-width: 12px; }
+.pv .seg.ord { margin: 2px 0 6px; }
+.pillars button.grp .car { font-size: 10px; margin-left: 5px; color: var(--muted); }
+.pillars button.grp .cur { font-weight: 400; }
+#navmenu { position: fixed; z-index: 60; min-width: 220px; max-width: 280px; background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 6px 24px var(--ring); padding: 4px; display: flex; flex-direction: column; }
+#navmenu button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 5px; font-size: 13px; color: var(--ink); cursor: pointer; }
+#navmenu button:hover, #navmenu button:focus-visible { background: var(--chip); outline: none; }
+#navmenu button[aria-current="page"] { font-weight: 600; }
+.home .hstart { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.home .hbig { text-align: left; border: 1px solid var(--hair); background: var(--surface); border-radius: 10px; padding: 14px 16px; cursor: pointer; color: var(--ink); display: flex; flex-direction: column; gap: 4px; font: inherit; }
+.home .hbig b { font-family: var(--font-display); font-size: 17px; }
+.home .hbig span { color: var(--ink-2); font-size: 13px; line-height: 1.45; }
+.home .hbig:hover, .home .hbig:focus-visible { border-color: var(--ink-2); }
+.hcards { list-style: none; padding: 0; margin: 6px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 18px; }
+.hcards .hc { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.hcards .hc .lnk { text-align: left; padding: 0; font-size: 14px; }
+details.more { margin: 10px 0; border-top: 1px solid var(--hair); padding-top: 8px; }
+details.more > summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 .view { flex: 1; min-height: 0; overflow-y: auto; background: var(--page); padding: 24px 20px 48px; }
 .view .inner { max-width: 960px; }
 .view h2 { font-family: var(--font-display); font-stretch: 78%; font-weight: 750; font-size: 30px; line-height: 1.1; margin: 6px 0 0; }
@@ -250,15 +267,15 @@ table.l.cmp th.n { text-align: right; }
 :root { --pl-seq-0: #b7d3f6; --pl-seq-1: #86b6ef; --pl-seq-2: #5598e7; --pl-seq-3: #2a78d6; --pl-seq-4: #1c5cab; --pl-seq-5: #104281;
   --pl-g1: #2a78d6; --pl-g2: #eb6834; --pl-g3: #1baf7a; --pl-g4: #eda100; --pl-g5: #e87ba4;
   --pl-c1: #257de0; --pl-c2: #f47230; --pl-c3: #00b894; --pl-c4: #f2a600; --pl-c5: #ee7fac; --pl-c6: #008a17; --pl-c7: #6a4ce2; --pl-c8: #ec4647; --pl-c9: #8f6236;
-  --st-urban: #6a2c91; --st-dense: #2b62b0; --st-suburb: #1f8f80; --st-exurb: #9a941f; --st-town: #c06a1f; --st-rural: #5f8a34; }
+  --st-urban: #440154; --st-dense: #414487; --st-suburb: #2a788e; --st-exurb: #22a884; --st-town: #7ad151; --st-rural: #e3cf1b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --pl-g1: #3987e5; --pl-g2: #d95926; --pl-g3: #199e70; --pl-g4: #c98500; --pl-g5: #d55181;
   --pl-c1: #338ced; --pl-c2: #e76624; --pl-c3: #00a888; --pl-c4: #d28e05; --pl-c5: #e24d8b; --pl-c6: #0aac23; --pl-c7: #9887ef; --pl-c8: #eb6263; --pl-c9: #b88a5c;
-  --st-urban: #b47ad8; --st-dense: #6a9ee8; --st-suburb: #47c2b1; --st-exurb: #c9c357; --st-town: #e89a55; --st-rural: #92bd62; } }
+  --st-urban: #b98ee6; --st-dense: #7f93e8; --st-suburb: #4fb6cc; --st-exurb: #4fd3a6; --st-town: #a6e070; --st-rural: #fde725; } }
 :root[data-theme="dark"] {
   --pl-g1: #3987e5; --pl-g2: #d95926; --pl-g3: #199e70; --pl-g4: #c98500; --pl-g5: #d55181;
   --pl-c1: #338ced; --pl-c2: #e76624; --pl-c3: #00a888; --pl-c4: #d28e05; --pl-c5: #e24d8b; --pl-c6: #0aac23; --pl-c7: #9887ef; --pl-c8: #eb6263; --pl-c9: #b88a5c;
-  --st-urban: #b47ad8; --st-dense: #6a9ee8; --st-suburb: #47c2b1; --st-exurb: #c9c357; --st-town: #e89a55; --st-rural: #92bd62; }
+  --st-urban: #b98ee6; --st-dense: #7f93e8; --st-suburb: #4fb6cc; --st-exurb: #4fd3a6; --st-town: #a6e070; --st-rural: #fde725; }
 .plv { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 body:not([data-view="metro"]) #plv { display: none; }
 body[data-view="metro"] > .toolbar, body[data-view="metro"] > .app, body[data-view="metro"] header .search { display: none; }
@@ -372,7 +389,7 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
 </div>
 <div class="app">
   <div class="mapwrap" id="mapwrap">
-    <div class="loading" id="loading" role="status">Loading Corporate Power data…</div>
+    <div class="loading" id="loading" role="status">Loading the Corporate Power company ledger…</div>
     <svg id="map" role="img" aria-label="Map of US metro areas by economic command points"></svg>
     <div class="zoombox"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
     <div class="legend" id="legend"></div>
