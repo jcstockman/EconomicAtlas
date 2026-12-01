@@ -14,7 +14,8 @@ v1 county file (data/pillars/<id>/counties_v1.json, else counties.json) and its 
                                  private jobs in NAICS 42 and 48-49 only (QCEW 2025), not 21 and 31-33. Since
                                  2026-12-01 the port sqrt is per port complex (PORT_COMPLEX: San Pedro Bay, Galveston
                                  Bay, the Lower Mississippi, ...), and transit is sqrt per metro or micropolitan system
-                                 (linear before).
+                                 (linear before). Step 4 (2026-12-01): the 101 land ports of entry with truck traffic
+                                 join the ports (BTS inbound trucks, latest 12 months, 2 TEU each, in the container half).
   Industrial & Energy            manufacturing jobs and output less pharmaceuticals and medical devices (3254, 3391:
                                  Health Care's; refining out of output since 2026-12-01) 22.5 + 22.5; agriculture 12.5;
                                  extraction 12.5; refining 7.5; net generation (EIA-923, in proportion to MWh since
@@ -53,6 +54,9 @@ import build_keys as bk  # noqa: E402
 from build_industrial_units import EIA860, xlsx_rows, zmember, num  # noqa: E402
 
 QCEW_IND = "https://data.bls.gov/cew/data/api/2025/a/industry/{n}.csv"
+BTS_TRUCKS = ("https://data.bts.gov/resource/keg4-3bc2.json?$select=port_name,state,port_code,border,measure,sum(value)%20as%20v,"
+              "max(latitude)%20as%20lat,max(longitude)%20as%20lon&$where=date%20%3E=%20%272025-11-01T00:00:00%27%20AND%20date%20%3C=%20"
+              "%272026-10-01T00:00:00%27%20AND%20measure=%27Trucks%27&$group=port_name,state,port_code,border,measure&$limit=5000")
 HSAF = "https://data.cms.gov/sites/default/files/2026-06/5c0137be-b61d-4493-af6b-63a79b4a314c/Hospital_Service_Area_2025.csv"
 POS = "https://data.cms.gov/sites/default/files/2025-08/ab6b6f06-c7e6-49f1-a93d-c4564dfa394f/Hospital_and_Other_data_Q2_2025.csv"
 USA = "https://api.usaspending.gov/api/v2/search/spending_by_geography/"
@@ -130,6 +134,7 @@ PORT_COMPLEX = {n: g for g, ns in {
     "Delaware River": ["Philadelphia Regional Port, PA", "South Jersey Port Corp, NJ", "Wilmington, DE"],
     "San Francisco Bay": ["Port of Oakland, CA", "Richmond, CA", "San Francisco Port, CA", "Redwood City, CA"],
     "O'ahu": ["Honolulu, O'ahu, HI", "Kalaeloa Barbers Point, HI"],
+    "El Paso–Juárez crossings": ["El Paso, Texas (land port)", "Ysleta, Texas (land port)"],
 }.items() for n in ns}
 
 
@@ -327,6 +332,7 @@ def main():
 
     # ---------------- Infrastructure ----------------
     xc = v1("infrastructure"); X = rows_dict(xc); xdet = v1("infrastructure", "detail"); ow = xc["weights"]
+    xdet["ports"] = [p for p in xdet["ports"] if not p[0].endswith("(land port)")]   # a published detail already carries them
     W = {k: v / 0.925 for k, v in {"air": 0.175, "cargo": 0.1, "frt": 0.175, "port": 0.15, "log": 0.15, "transit": 0.1, "bb": 0.075}.items()}
     sec = v1("labor", "sectors"); si = {s: i for i, s in enumerate(sec["sectors"])}
     fkey = {c: v[si["42"]] + v[si["48-49"]] for c, v in sec["rows"].items()}
@@ -348,17 +354,47 @@ def main():
     # operator), not per USACE port area, so splitting a harbour between two authorities no longer earns it more points;
     # each port keeps its share of its complex's points in proportion to its tons (TEUs). A port on several counties is
     # split equally among them, as in v1.
+    # land border crossings (2026-12-01, step 4): each land port of entry joins the ports as a gateway, its inbound trucks over
+    # the latest 12 months (BTS Border Crossing Entry Data) counted as 2 TEU each in the container half (a trailer carries
+    # about 2 TEU; inbound only, so about half the two-way flow); no tons. Rail crossings are not counted (BTS reports
+    # trains, not containers). Ports that missed every unit (on the river or the line) are moved up to 2 km inland.
+    land, land_at = [], {}
+    for r in json.load(open(bx.fetch(BTS_TRUCKS, "bts_border_trucks_2025_11_2026_10.json"))):
+        if r.get("measure") != "Trucks" or not r.get("lat"):
+            continue
+        lat, lon, hit = float(r["lat"]), float(r["lon"]), None
+        for d in (0.0, 0.005, 0.01, 0.02):
+            for dy, dx in ((0, 0), (-d, 0), (d, 0), (0, -d), (0, d), (-d, -d), (-d, d), (d, -d), (d, d)):
+                hit = at(lat + dy, lon + dx)
+                if hit:
+                    break
+            if hit:
+                break
+        if not hit:
+            continue
+        nm = f"{r['port_name']}, {r['state']} (land port)"
+        land.append([nm, [hit[0]], 0.0, 2.0 * float(r["v"])]); land_at[nm] = hit
+    ports = xdet["ports"] + land
     gt, ge = collections.Counter(), collections.Counter()
-    for nm, cs, t, e in xdet["ports"]:
+    for nm, cs, t, e in ports:
         g = PORT_COMPLEX.get(nm, nm); gt[g] += t; ge[g] += e
-    assert set(PORT_COMPLEX) <= {x[0] for x in xdet["ports"]}, set(PORT_COMPLEX) - {x[0] for x in xdet["ports"]}
+    assert set(PORT_COMPLEX) <= {x[0] for x in ports}, set(PORT_COMPLEX) - {x[0] for x in ports}
     St, Se = sum(math.sqrt(v) for v in gt.values()), sum(math.sqrt(v) for v in ge.values())
-    pp = collections.Counter()
-    for nm, cs, t, e in xdet["ports"]:
+    pp, pland, land_teu = collections.Counter(), collections.Counter(), collections.Counter()
+    for nm, cs, t, e in ports:
         g = PORT_COMPLEX.get(nm, nm)
         v = 1000 * W["port"] * 0.5 * ((math.sqrt(gt[g]) * t / gt[g] / St if gt[g] else 0.0) + (math.sqrt(ge[g]) * e / ge[g] / Se if ge[g] else 0.0))
         for c in cs:
             pp[c] += v / len(cs)
+        if nm in land_at:
+            c, u, sa = land_at[nm]
+            for ar in (u, sa):
+                if ar:
+                    pland[ar] += v; land_teu[ar] += e
+            land_teu["c:" + c] += e
+    json.dump(dict(xdet, ports=sorted(ports, key=lambda p: -(p[2] + p[3] * 10)), land_ports="Land ports of entry (2026-12-01): BTS inbound trucks Nov 2025-Oct 2026 x 2 in the TEU column, no tonnage"),
+              open(os.path.join(HERE, "regroup", "infrastructure_detail.json"), "w"), separators=(",", ":"))
+    print(f"  land ports: {len(land)} placed, {sum(x[3] for x in land) / 2 / 1e6:.2f}M inbound trucks; largest {sorted(land, key=lambda x: -x[3])[0][0]}")
     # transit: the sqrt per metro or micropolitan area (the urbanized area's system; counties outside CBSAs on their own),
     # shared to its counties in proportion to their trips (passenger miles), as airports and ports are by facility. v1 was
     # linear, so New York's system was 40% of the component and transit 91% of Brooklyn's points.
@@ -373,7 +409,7 @@ def main():
     Su, Sp = sum(math.sqrt(v) for v in gu.values()), sum(math.sqrt(v) for v in gp.values())
     for c, x in X.items():
         g = cbsa.get(c, c)
-        NX[c]["p_port"] = pp.get(c, 0.0)
+        NX[c]["p_port"] = pp.get(c, 0.0); NX[c]["port_teu"] = x["port_teu"] + land_teu.get("c:" + c, 0.0)
         NX[c]["p_transit"] = 1000 * W["transit"] * 0.5 * ((math.sqrt(gu[g]) * x["upt"] / gu[g] / Su if gu[g] else 0.0)
                                                           + (math.sqrt(gp[g]) * x["pmt"] / gp[g] / Sp if gp[g] else 0.0))
     print(f"  ports: {len(xdet['ports'])} port areas in {len(gt)} complexes; transit: {sum(1 for v in gu.values() if v > 0)} systems by CBSA")
@@ -385,7 +421,7 @@ def main():
         n["pts"] = sum(n[f] for f in F if f.startswith("p_"))
     T = {f: v for f, v in xc["totals"].items() if f != "mw"} | {"frt_ktons": Tkt, "frt_val": Tval}
     cf = {"pillar": "infrastructure", "version": "3.1", "unit": xc["unit"], "fields": F, "weights": W, "totals": T,
-          "field_labels": {f: xc["field_labels"].get(f, f) for f in F} | {"p_bb": "Broadband points", "p_port": "Port points (sqrt per port complex)", "p_transit": "Transit points (sqrt per metro or micropolitan system)", "frt_ktons": "Freight originating + terminating 2024, thousand tons (FAF5.7.1, shared by wholesale and transport jobs)"},
+          "field_labels": {f: xc["field_labels"].get(f, f) for f in F} | {"p_bb": "Broadband points", "p_port": "Port points (sqrt per port complex; seaports and land ports of entry)", "port_teu": "Container TEUs 2023 (top seaports) and land-port trucks x 2 (BTS, Nov 2025-Oct 2026)", "p_transit": "Transit points (sqrt per metro or micropolitan system)", "frt_ktons": "Freight originating + terminating 2024, thousand tons (FAF5.7.1, shared by wholesale and transport jobs)"},
           "rows": to_rows(NX, F)}
     ou = ld_units("infrastructure")
     q = collections.defaultdict(dict)
@@ -401,11 +437,22 @@ def main():
             raw["fkey"][s] = q[p].get("42", 0.0) * (k42[j] if k42 else 0) + q[p].get("48-49", 0.0) * (k48[j] if k48 else 0)
     SRC = {f: ("old", f) for f in F if f not in ("pts", "alloc", "p_bb", "p_frt", "frt_ktons", "frt_val", "fill")}
     SRC |= {"p_frt": "fkey", "frt_ktons": "fkey", "frt_val": "fkey", "p_bb": ("old", "bbhh"), "fill": ("old", "p_log")}
+    # ports below counties: seaports by the old unit shares (rescaled to the county's new seaport points), land ports where they are
+    OUF = {f: i for i, f in enumerate(ou["fields"])}
+    for area, row in list(ou["rows"].items()) + list(ou["subareas"].items()):
+        c = ucounty.get(area) or ucounty.get(sa_piece.get(area, ""))
+        if not c or c not in X:
+            continue
+        old_c = X[c]["p_port"] * W["port"] / ow["port"]
+        sea_c = NX[c]["p_port"] - sum(v for a, v in pland.items() if (ucounty.get(a) or ucounty.get(sa_piece.get(a, ""))) == c and a in ou["rows"])
+        raw["port"][area] = row[OUF["p_port"]] * W["port"] / ow["port"] * (sea_c / old_c if old_c > 0 else 0.0) + pland.get(area, 0.0)
+        raw["pteu"][area] = row[OUF["port_teu"]] + land_teu.get(area, 0.0)
+    SRC |= {"p_port": "port", "port_teu": "pteu"}
 
     def post(o, FI):
         o[FI["alloc"]] = o[FI["p_frt"]] + o[FI["p_transit"]]; o[FI["pts"]] = sum(o[FI[f]] for f in F if f.startswith("p_"))
     print("Infrastructure"); ur, sr = closing(cf["rows"], F, ou, raw, SRC, post, "infrastructure")
-    write("infrastructure", cf, ur, sr, ou, "Infrastructure: generating capacity removed; broadband 7.5; freight key NAICS 42 and 48-49 (regroup 2026-11-29); sqrt per port complex and per transit system (2026-12-01)")
+    write("infrastructure", cf, ur, sr, ou, "Infrastructure: generating capacity removed; broadband 7.5; freight key NAICS 42 and 48-49 (regroup 2026-11-29); sqrt per port complex and per transit system, land ports of entry (2026-12-01)")
 
     # ---------------- Industrial & Energy ----------------
     dc = v1("industrial"); Y = rows_dict(dc); hc = v1("health"); H = rows_dict(hc); ow = dc["weights"]

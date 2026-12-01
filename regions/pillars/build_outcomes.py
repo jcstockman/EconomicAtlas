@@ -24,6 +24,11 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   pl_ad, pl_*         adults 18+ with CDC PLACES tract estimates, and adults x prevalence for six measures (obesity,
                       diabetes, smoking, frequent mental distress, depression, fair or poor health)
   acs_pop, st_*       residents, and residents in tracts of each settlement type (urban to rural)
+  et_*, ep_*, ru1-ru9 residents (2025) of counties of each USDA ERS type: economic dependence (farming, mining,
+                      manufacturing, government, recreation, nonspecialized) and policy types (low employment, low
+                      education, population loss, persistent poverty, housing stress, retirement destination), County
+                      Typology Codes 2025 edition; and of each Rural-Urban Continuum Code (2023). County types: a unit or
+                      subarea counts its residents under its county's types (added 2026-12-01)
   pi, trans           personal income and transfer receipts, $ thousands (BEA CAINC4 2024; pieces allocated by
                       regions/data/apply_bea.py; BEA's combined areas, Virginia's independent cities with a county and
                       Maui with Kalawao, are shared by Economic Base's personal income at the combined area's transfer share)
@@ -41,6 +46,25 @@ R = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(R, "pieces")); sys.path.insert(0, os.path.join(R, "keys")); sys.path.insert(0, os.path.join(R, "data"))
 import build_crosswalk as bx  # noqa: E402
 import apply_bea as ab  # noqa: E402
+
+ERS_TYP = "https://www.ers.usda.gov/media/6174/ers-county-typology-codes-2025-edition.csv"
+ERS_RUCC = "https://www.ers.usda.gov/media/5768/2023-rural-urban-continuum-codes.csv"
+ERS_ATTR = {"et_farm": "High_Farming_2025", "et_mine": "High_Mining_2025", "et_manu": "High_Manufacturing_2025", "et_gov": "High_Government_2025",
+            "et_rec": "High_Recreation_2025", "et_nonsp": "Nonspecialized_2025", "ep_lowemp": "Low_Employment_2025",
+            "ep_lowed": "Low_PostSecondary_Ed_2025", "ep_poploss": "Population_Loss_2025", "ep_pov": "Persistent_Poverty_1721",
+            "ep_hstress": "Housing_Stress_2025", "ep_retire": "Retirement_Destination_2025"}
+
+
+def ers_flags():
+    """{county: {field: 0/1}} from the ERS County Typology Codes (2025 edition) and Rural-Urban Continuum Codes (2023)."""
+    out = collections.defaultdict(dict); inv = {v: k for k, v in ERS_ATTR.items()}
+    for r in csv.DictReader(open(bx.fetch(ERS_TYP, "ers_county_typology_2025.csv"), encoding="utf-8-sig")):
+        if r["Attribute"] in inv:
+            out[r["FIPStxt"].zfill(5)][inv[r["Attribute"]]] = 1 if str(r["Value"]).strip() in ("1", "1.0") else 0
+    for r in csv.DictReader(open(bx.fetch(ERS_RUCC, "ers_rucc_2023.csv"), encoding="latin-1")):
+        if r["Attribute"] == "RUCC_2023" and str(r["Value"]).strip().isdigit():
+            out[r["FIPS"].zfill(5)][f"ru{int(r['Value'])}"] = 1
+    return out
 
 FIELDS = {  # field: (component, label)
     "pop": ("pop2025", "Residents, July 1 2025 (Census Vintage 2025)"),
@@ -79,6 +103,14 @@ FIELDS = {  # field: (component, label)
     "acs_pop": ("acs_pop", "Residents (ACS 2020-2024 B01001), the base of the settlement shares"),
     **{f"st_{t}": (f"settle_{t}", f"Residents in {t.replace('_', ' ')} tracts (atlas settlement type, regions/atlas/tract_sources.py)")
        for t in ("urban", "dense_suburb", "suburb", "exurb", "small_town", "rural")},
+    **{f: ("ers", f"Residents (2025) of counties ERS types {l} (County Typology Codes, 2025 edition)") for f, (_, l) in
+       {"et_farm": ("High_Farming_2025", "farming-dependent"), "et_mine": ("High_Mining_2025", "mining-dependent"),
+        "et_manu": ("High_Manufacturing_2025", "manufacturing-dependent"), "et_gov": ("High_Government_2025", "government-dependent"),
+        "et_rec": ("High_Recreation_2025", "recreation-dependent"), "et_nonsp": ("Nonspecialized_2025", "nonspecialized"),
+        "ep_lowemp": ("Low_Employment_2025", "low employment"), "ep_lowed": ("Low_PostSecondary_Ed_2025", "low post-secondary education"),
+        "ep_poploss": ("Population_Loss_2025", "population loss"), "ep_pov": ("Persistent_Poverty_1721", "persistent poverty"),
+        "ep_hstress": ("Housing_Stress_2025", "housing stress"), "ep_retire": ("Retirement_Destination_2025", "retirement destination")}.items()},
+    **{f"ru{k}": ("ers", f"Residents (2025) of counties with Rural-Urban Continuum Code {k} (ERS, 2023)") for k in range(1, 10)},
     "pi": ("bea_personal_income", "Personal income, $ thousands (BEA CAINC4 2024)"),
     "trans": ("bea_transfers", "Personal current transfer receipts, $ thousands (BEA CAINC4 2024)"),
 }
@@ -109,12 +141,25 @@ def main():
             if v in ("", None) and f in ("pi", "trans") and uid in combo_of and combo_of[uid] in share:
                 pi = base["rows"][uid][bpi] * 1000
                 v = pi if f == "pi" else pi * share[combo_of[uid]]; notes[f"BEA combined area shared: {f}"] += 1
+            elif n == "ers":
+                v = 0   # filled below from the county's ERS types
             elif v in ("", None):
                 notes[f"missing -> 0: {f}"] += 1; v = 0
             v = float(v); out.append(int(round(v)) if abs(v) >= 1000 else round(v, 3))   # whole numbers for large counts
         return out
 
     rows = {k: row(comp[k], k) for k in sorted(units)}
+    # ERS county types (2026-12-01, step 4): each unit and subarea counts its 2025 residents under its county's types
+    ERS = ers_flags(); ipop = list(FIELDS).index("pop"); ers_f = [(j, f) for j, f in enumerate(FIELDS) if FIELDS[f][0] == "ers"]
+    nofl = set()
+    def ers_fill(vals, cty):
+        fl = ERS.get(cty)
+        if not fl:
+            nofl.add(cty); return
+        for j, f in ers_f:
+            vals[j] = int(round(vals[ipop] * fl.get(f, 0)))
+    for k, v in rows.items():
+        ers_fill(v, units[k]["county_fips"])
     counties = collections.defaultdict(lambda: [0.0] * len(FIELDS))
     for k, v in rows.items():
         c = counties[units[k]["county_fips"]]
@@ -122,6 +167,10 @@ def main():
             c[i] += x
     counties = {c: [int(round(x)) if abs(x) >= 1000 else round(x, 3) for x in v] for c, v in sorted(counties.items())}
     subs = {sa: row(r) for sa, r in sorted(scomp.items())}
+    for sa, v in subs.items():
+        ers_fill(v, units[scomp[sa]["piece_id"]]["county_fips"])
+    if nofl:
+        notes["counties without ERS types"] = len(nofl)
     # subareas of a parent in a BEA combined area (Prince William VA) have no BEA components of their own: the parent's
     # personal income and transfers, as shared above, go to them by their 2025 residents
     by_parent = collections.defaultdict(list)
@@ -145,7 +194,8 @@ def main():
             "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070)",
                         "life_expectancy": "County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021-2023); CDC NCHS USALEEP 2010-2015",
                         "mobility": "Opportunity Atlas tract_outcomes_simple and county_outcomes_simple (Census Bureau CES)",
-                        "bea": f"BEA CAINC4 {year}"}}
+                        "bea": f"BEA CAINC4 {year}",
+                        "ers": "USDA ERS County Typology Codes, 2025 edition (economic dependence 2019-2021, policy types); Rural-Urban Continuum Codes 2023"}}
     json.dump(dict(meta, version="2.0", unit="county (2023 FIPS), 50 states and DC: sums of atlas units", rows=counties),
               open(os.path.join(HERE, "outcomes_counties.json"), "w"), separators=(",", ":"))
     json.dump(dict(meta, version="2.0 (atlas units)", unit="atlas unit: whole counties; pieces of the split counties and their subareas from 2020 tracts (BEA allocated)",
