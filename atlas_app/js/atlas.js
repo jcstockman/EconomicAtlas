@@ -1,5 +1,6 @@
-// Metro Economic Atlas shell: pillar registry, pillar bar, pillar cards, About, rollup engine.
-// Corporate Power (js/cpi-map.js) keeps its own map; every other pillar, layer and the Composite and Regions views use js/pillar-view.js;
+// Metro Economic Atlas shell: pillar registry, grouped pillar bar, Home, About, pillar cards, rollup engine.
+// Every pillar, layer and the Composite and Regions views use js/pillar-view.js; Corporate Power's company ledger map (js/cpi-map.js)
+// opens from its pillar view (#cpi-ledger) and loads its data only then;
 // The Metro Viewer (one metro area drilled down to subregions, districts and atlas units, with indicators and pillar points) uses js/metro-view.js;
 // the atlas geography shared by every pillar (atlas units, districts, subregions, metro areas) is js/atlas-geo.js.
 (() => {
@@ -23,7 +24,7 @@
     return out;
   }
 
-  const A = { rollup, reg: null, data: {}, view: 'cpi' };
+  const A = { rollup, reg: null, data: {}, view: 'home' };
   window.Atlas = A;
 
   function pillarIds() { return A.reg.pillars.map(p => p.id); }
@@ -37,18 +38,55 @@
     return `${pts.length} point pillars are live (${list(pts)}), with ${list(ctx)} as context layers${out.length ? `, ${list(out)} as the outcomes layer` : ''} and ${list(views)} as views`;
   }
 
+  // ---- the bar: Home, Metro Viewer, Pillars (menu), Context (menu), Outcomes, Composite, Regions, About ----
+  const ctxOf = p => p.role === 'context' || p.kind === 'context';
+  function groups() {
+    const P = A.reg.pillars, live = p => p.status === 'live';
+    return [
+      { k: 'home', t: 'Home' },
+      ...P.filter(p => p.id === 'metro').map(p => ({ k: p.id, t: p.name })),
+      { k: 'g:pillars', t: 'Pillars', ids: P.filter(p => !p.role && !p.kind && live(p)).map(p => p.id) },
+      { k: 'g:context', t: 'Context', ids: P.filter(p => ctxOf(p) && live(p)).map(p => p.id) },
+      ...P.filter(p => p.kind === 'outcomes').map(p => ({ k: p.id, t: p.name })),
+      ...P.filter(p => p.role === 'view' && p.id !== 'metro').map(p => ({ k: p.id, t: p.name })),
+    ];
+  }
+  const nameOf = id => (A.reg.pillars.find(p => p.id === id) || {}).name || id;
   function renderBar() {
     const nav = $('#pillars');
-    nav.innerHTML = A.reg.pillars.map(p => {
-      const tag = p.status === 'live' ? '<span class="live" aria-hidden="true"></span>' : '';
-      const ph = p.status === 'live' ? '' : `<span class="ph">Phase ${p.phase}</span>`;
-      return `<button type="button" data-p="${p.id}" title="${esc(p.status === 'live' ? 'Live' : 'Planned, phase ' + p.phase)}">${tag}${esc(p.name)}${ph}</button>`;
-    }).join('') + '<span class="sp"></span><button type="button" data-p="about">About the atlas</button>';
-    nav.querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.p, true));
+    nav.innerHTML = groups().map(g => g.ids
+      ? `<button type="button" class="grp" data-g="${g.k}" aria-haspopup="true" aria-expanded="false">${esc(g.t)}<span class="cur"></span><span class="car" aria-hidden="true">▾</span></button>`
+      : `<button type="button" data-p="${g.k}">${esc(g.t)}</button>`).join('') + '<span class="sp"></span><button type="button" data-p="about">About</button>';
+    nav.querySelectorAll('button[data-p]').forEach(b => b.onclick = () => { closeMenu(); go(b.dataset.p, true); });
+    nav.querySelectorAll('button[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); b.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu(b); });
   }
+  function openMenu(btn) {
+    closeMenu();
+    const g = groups().find(x => x.k === btn.dataset.g), r = btn.getBoundingClientRect(), m = document.createElement('div');
+    m.id = 'navmenu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', g.t);
+    m.innerHTML = g.ids.map(id => `<button type="button" role="menuitem" data-p="${id}" aria-current="${A.view === id || (A.view === 'cpimap' && id === 'cpi') ? 'page' : 'false'}">${esc(nameOf(id))}</button>`).join('');
+    m.style.left = Math.max(8, Math.min(r.left, innerWidth - 280)) + 'px'; m.style.top = (r.bottom + 2) + 'px';
+    document.body.appendChild(m); btn.setAttribute('aria-expanded', 'true');
+    const items = [...m.querySelectorAll('button')];
+    items.forEach((b, i) => { b.onclick = () => { closeMenu(); go(b.dataset.p, true); btn.focus(); };
+      b.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); } else if (e.key === 'Escape') { closeMenu(); btn.focus(); } }; });
+    (items.find(b => b.getAttribute('aria-current') === 'page') || items[0]).focus();
+  }
+  function closeMenu() {
+    const m = document.getElementById('navmenu'); if (m) m.remove();
+    document.querySelectorAll('#pillars button[data-g]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  }
+  document.addEventListener('click', e => { if (!e.target.closest('#navmenu')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', closeMenu);
 
   function mark(id) {
-    document.querySelectorAll('#pillars button').forEach(b => b.setAttribute('aria-current', b.dataset.p === id ? 'page' : 'false'));
+    const cur = id === 'cpimap' ? 'cpi' : id;
+    document.querySelectorAll('#pillars button[data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === cur ? 'page' : 'false'));
+    groups().filter(g => g.ids).forEach(g => {
+      const b = document.querySelector(`#pillars button[data-g="${g.k}"]`); if (!b) return; const on = g.ids.includes(cur);
+      b.setAttribute('aria-current', on ? 'page' : 'false'); b.querySelector('.cur').textContent = on ? ': ' + nameOf(cur) : '';
+    });
   }
 
   function specCard(p) {
@@ -68,33 +106,69 @@
     </div>`;
   }
 
+  // ---- Home: the landing page (light: the registry only) ----
+  function homeCard() {
+    const P = A.reg.pillars.filter(p => p.status === 'live'), at = A.reg.atlas;
+    const card = p => `<li class="hc"><button type="button" class="lnk" data-p="${p.id}"><b>${esc(p.name)}</b></button><span>${esc(p.question || '')}</span></li>`;
+    const sec = (t, note, ps) => ps.length ? `<h3>${t}</h3><p class="note">${note}</p><ul class="hcards">${ps.map(card).join('')}</ul>` : '';
+    return `<div class="inner home">
+      <div class="kicker"><span class="chip">${esc(at.version)}</span> <span class="chip">Built ${esc(at.built)}</span></div>
+      <h2>Metro Economic Atlas</h2>
+      <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized subareas.</p>
+      <div class="hstart">
+        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to subregions, districts, atlas units and subareas, with every pillar and 66 indicators.</span></button>
+        <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the ten pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
+      </div>
+      ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
+      ${sec('Context', 'Described, never scored: the size of each economy, who lives there, and the hazards and climate it faces.', P.filter(ctxOf))}
+      ${sec('Outcomes', 'How residents are doing: rates and medians, not points.', P.filter(p => p.kind === 'outcomes'))}
+      ${sec('Tools', 'Views built from the pillars and the flows between places.', P.filter(p => p.role === 'view' && p.id !== 'metro'))}
+      <h3>How to read the numbers</h3>
+      <dl class="facts">
+        <dt>Points</dt><dd>Every pillar shares 1,000 points nationally, so a metro's points are its share of the US total (10 points = 1%). Points add up: a metro's points are the sum of its counties' or atlas units'.</dd>
+        <dt>Intensity</dt><dd>Share of points ÷ share of residents (or of jobs, where the pillar says so). 1.0 is the national rate; 2.0 means twice the points its size would give.</dd>
+        <dt>Size-adjusted</dt><dd>Points against what areas of the same population usually have (1× = as expected). Used as the headline where a pillar mostly follows population.</dd>
+        <dt>Geography</dt><dd>OMB areas (counties, metro and micro areas, divisions, combined areas) and the atlas geography: metro areas of 500k+, subregions, districts, atlas units (large counties cut into pieces) and subareas inside them.</dd>
+        <dt>Estimated values</dt><dd>Some county-only sources (BEA, QCEW) are shared to pieces and subareas by allocation keys; they are marked estimated or keyed, and keyed values are not ranked.</dd>
+      </dl>
+      <p class="note">Race and ethnicity are never used to rank or type places. <button type="button" class="lnk" data-p="about">About the atlas, sources and method changes</button></p>
+    </div>`;
+  }
+
+  // ---- About: for readers first; the method log, rollup check and files folded below ----
   async function aboutCard() {
-    const r = A.reg, at = r.atlas;
+    const r = A.reg, at = r.atlas, host = $('#view');
     const files = Object.entries(r.files).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="num">${fmtKB(v)}</td></tr>`).join('');
     const dec = at.decisions.map(d => `<li>${esc(d)}</li>`).join('');
     const later = r.later.map(l => `<li><b>${esc(l.name)}</b> (phase ${l.phase}): ${esc(l.sources)}</li>`).join('');
-    const ctx = r.context_layers.map(l => `<li>${esc(l)}</li>`).join('');
-    let check = '<p class="note">Running the rollup check…</p>';
-    const host = $('#view');
-    host.innerHTML = shell();
-    function shell() {
-      return `<div class="inner">
+    const live = r.pillars.filter(p => p.status === 'live' && (p.components || []).length);
+    const srcs = live.map(p => { const u = [...new Set(p.components.map(c => c.source).filter(Boolean))]; return `<tr><td><button type="button" class="lnk" data-p="${p.id}">${esc(p.name)}</button></td><td>${esc(u.join('; '))}</td></tr>`; }).join('');
+    host.innerHTML = `<div class="inner">
       <div class="kicker"><span class="chip">${esc(at.version)}</span> <span class="chip">Built ${esc(at.built)}</span></div>
       <h2>About the atlas</h2>
-      <p class="lead">One viewer for several economic indices of US metro areas. Every pillar can be shown on the atlas geography (metro areas of 500k+, subregions, districts and atlas units) as well as on OMB areas, and the Metro Viewer drills into one metro area with indicators and pillar points. ${liveText(true)}; all are in the bar above.</p>
-      <h3>Pillar contract</h3><p>${esc(at.contract)}</p>
-      <h3>Rollup check: county file to the map's metro values</h3><div id="rollcheck">${check}</div>
-      <h3>Adopted decisions</h3><p class="note">In the order adopted; a later decision can supersede an earlier one, as marked.</p><ul>${dec}</ul>
-      ${later ? `<h3>Later pillars</h3><ul>${later}</ul>` : ''}
-      <h3>Context layers (shown, never scored)</h3><ul>${ctx}</ul>
-      <h3>Files</h3><table class="spec narrow"><tbody>${files}</tbody></table>
-      <p class="note">County crosswalk: ${esc(A.data.xwSource || 'OMB July 2023 delineation (List 1)')}. <a href="${esc(at.plan)}" target="_blank" rel="noopener">Read the plan</a>.</p>
+      <p class="lead">The Metro Economic Atlas measures what US metro economies do (the pillars), the setting they work in (context layers) and how their residents fare (outcomes), on one shared geography. ${liveText(true)}.</p>
+      <h3>How a pillar is built</h3><p>${esc(at.contract)}</p>
+      <p>Every pillar is built on counties and on atlas units at once. Large counties are cut into pieces of about 0.5–1 million residents along tract lines, and pieces and many whole counties into subareas, so a metro area's figures can be read from its neighbourhoods up. Values measured at the site (airports, hospitals, plants, campuses, headquarters) are placed where they are; county-only figures are shared down by allocation keys and marked estimated.</p>
+      <h3>Rules</h3><ul>
+        <li>Each data series counts once, in one pillar.</li>
+        <li>Context layers and outcomes are described, never turned into points.</li>
+        <li>Race and ethnicity are shown as values but never used to rank, type or score places.</li>
+        <li>The Composite and Regions are views you control, not official rankings.</li></ul>
+      <h3>Sources by pillar</h3><table class="spec"><tbody>${srcs}</tbody></table>
+      <details class="more"><summary>Method decisions and changes (${at.decisions.length})</summary><p class="note">In the order adopted; a later decision can supersede an earlier one, as marked.</p><ul>${dec}</ul></details>
+      ${later ? `<details class="more"><summary>Later pillars</summary><ul>${later}</ul></details>` : ''}
+      <details class="more" id="rolldet"><summary>Rollup check: Corporate Power's county file against its company ledger</summary><div id="rollcheck"><p class="note">Running…</p></div></details>
+      <details class="more"><summary>Files</summary><table class="spec narrow"><tbody>${files}</tbody></table></details>
+      <p class="note">County crosswalk: OMB July 2023 delineation (List 1). <a href="${esc(at.plan)}" target="_blank" rel="noopener">Read the plan</a>.</p>
     </div>`;
-    }
+    const det = document.getElementById('rolldet');
+    det.addEventListener('toggle', async () => { if (det.open && !det.dataset.done) { det.dataset.done = '1'; document.getElementById('rollcheck').innerHTML = await rollCheck(); } });
+  }
+  async function rollCheck() {
     try {
-      const [cty, xw, par] = await Promise.all([getJSON('data/pillars/cpi/counties.json'), getJSON('data/geo/crosswalk.json'), getJSON('data/pillars/cpi/parity.json')]);
-      A.data.xwSource = xw.source;
-      const D = A.data.cpi;
+      const cpi = A.reg.pillars.find(p => p.id === 'cpi').files;
+      const [cty, xw, par, core] = await Promise.all([getJSON(cpi.counties), getJSON('data/geo/crosswalk.json'), getJSON(cpi.parity), A.data.cpi ? Promise.resolve(A.data.cpi) : getJSON(cpi.core)]);
+      const D = core;
       const levels = [['CBSA', 'cbsa', D.metros], ['Metropolitan division', 'div', D.divs], ['CSA', 'csa', D.csas]];
       const lines = levels.map(([lab, lv, list]) => {
         const s = rollup(cty.rows, cty.fields, xw.counties, lv);
@@ -107,14 +181,16 @@
         return `<tr><td>${lab}</td><td class="num">${list.length}</td><td class="num">${within}</td><td class="num">${worst.toFixed(3)}</td><td>${ex.length ? esc(ex.join('; ')) : '—'}</td></tr>`;
       }).join('');
       const iss = par.known_issues;
-      check = `<p>The browser adds up the 1,470 county values with the 2023 crosswalk and compares them with the Command points the map computes from the ledger.</p>
+      return `<p>The browser adds up the county values with the 2023 crosswalk and compares them with the Command points the ledger map computes.</p>
         <table class="spec"><thead><tr><th>Level</th><th class="num">Areas</th><th class="num">Within rounding (0.01)</th><th class="num">Largest gap</th><th>Areas off by more than 0.01</th></tr></thead><tbody>${lines}</tbody></table>
         <p class="note">Every gap traces to a CPI coding issue, kept as coded so the atlas matches the map: ${esc(iss.retired_cbsa_codes.note)} ${esc(iss.missing_division.note)} Also: ${esc(iss.reused_cbsa_codes.rows.join('; '))}. ${esc(iss.orlando_coordinates.note)}</p>`;
-    } catch (e) { check = `<p class="note">Rollup check could not run: ${esc(e.message)}</p>`; }
-    if (A.view === 'about') host.innerHTML = shell();
+    } catch (e) { return `<p class="note">Rollup check could not run: ${esc(e.message)}</p>`; }
   }
 
   const SUBS = {
+    home: 'Economic indices of US metro areas: what each metro economy does, how strong it is at it, and how its residents are doing.',
+    cpi: 'Corporate Power: where America\u2019s largest companies are run from, and where they operate. <b>1,000</b> points from <b>3,071</b> companies (\u221arevenue), placed at headquarters, divisions and major sites, summed to counties, metros and the atlas geography. The company ledger, with sectors and control flows, is one link away.',
+    about: 'About the atlas: how pillars are built, the rules they follow, their sources and the record of method changes.',
     metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>66</b> Context and Outcomes indicators (adult health and income inequality among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents).',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
@@ -132,31 +208,48 @@
     regions: 'Regions: build regions from how places are tied together by commuting, migration, patient travel and other flows. Set anchors, split and merge regions, weight the flows. A tool, not a ranking.',
     infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people and goods (airports, ports, freight, logistics and transit) and the broadband that carries data. Power is counted once, in Industrial & Energy. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
   };
-  const liveMap = p => p && p.status === 'live' && p.id !== 'cpi';
+  const liveMap = p => p && p.status === 'live';
+  const LEDGER = /^(cpi-ledger|cpi-metro-\d|cpi-company-|company-)/;   // the company ledger map's own links
   function go(id, push, hash) {
-    if (!pillarIds().includes(id) && id !== 'about') id = 'cpi';
-    A.view = id; mark(id);
+    if (!pillarIds().includes(id) && !['about', 'home', 'cpimap'].includes(id)) id = 'home';
+    A.view = id; mark(id); closeMenu();
     const p = A.reg.pillars.find(x => x.id === id);
-    document.body.dataset.view = id === 'cpi' ? 'map' : id === 'metro' ? 'metro' : liveMap(p) ? 'pillar' : 'card';
+    document.body.dataset.view = id === 'cpimap' ? 'map' : id === 'metro' ? 'metro' : liveMap(p) ? 'pillar' : 'card';
     const sub = document.querySelector('header.top .sub');
-    if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpi' ? A.cpiSub : SUBS[id] || esc('Economic indices of US metro areas: each point pillar shares 1,000 points across the same 2023 counties and the atlas geography. ' + liveText(false) + '.'); }
-    if (id === 'cpi') {
-      if (push && /^(metro|places|base|labor|innovation|infrastructure|tourism|industrial|public|finance|health|research|housing|climate|indices|regions|composite|about)(-|$)/.test(location.hash.slice(1))) {
-        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
-      }
-      return;
+    if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpimap' ? A.cpiSub : SUBS[id] || esc('Economic indices of US metro areas: each point pillar shares 1,000 points across the same 2023 counties and the atlas geography. ' + liveText(false) + '.'); }
+    if (id === 'cpimap') {
+      if (push && !LEDGER.test(location.hash.slice(1))) { try { history.replaceState(null, '', '#cpi-ledger'); } catch (e) { } }
+      bootLedger(); return;
     }
     if (id === 'metro') { window.MetroView.show(push ? id : (hash || id)); return; }
     if (liveMap(p)) { window.PillarView.show(id, push ? id : (hash || id)); return; }
-    if (push && location.hash.slice(1) !== id) { try { history.replaceState(null, '', '#' + id); } catch (e) { } }
+    const want = id === 'home' ? '' : id;
+    if (push && location.hash.slice(1) !== want) { try { history.replaceState(null, '', want ? '#' + want : location.pathname + location.search); } catch (e) { } }
     const host = $('#view'); host.scrollTop = 0;
-    if (id === 'about') aboutCard(); else host.innerHTML = specCard(p);
+    if (id === 'about') aboutCard(); else host.innerHTML = id === 'home' ? homeCard() : specCard(p);
+    host.querySelectorAll('[data-p]').forEach(b => b.onclick = () => go(b.dataset.p, true));
   }
+  A.go = go;
 
   function route() {
     let h = location.hash.slice(1); if (/^places(-|$)/.test(h)) h = h.replace(/^places/, 'metro');   // the view was called Places
-    const id = h.split('-')[0];
-    go((pillarIds().includes(id) && id !== 'cpi') || h === 'about' ? id : 'cpi', false, h);
+    if (LEDGER.test(h)) return go('cpimap', false, h);
+    const id = h.split(/[-!]/)[0];
+    go(!h ? 'home' : (pillarIds().includes(id) || h === 'about') ? id : 'home', false, h);
+  }
+
+  // Corporate Power's company ledger map: its code and data (2.3 MB of company sites) load only when it is opened
+  let ledger = null;
+  function bootLedger() {
+    if (ledger) return ledger;
+    const l = document.getElementById('loading'); if (l) l.textContent = 'Loading the Corporate Power company ledger…';
+    const cpi = A.reg.pillars.find(p => p.id === 'cpi').files;
+    ledger = Promise.all([getJSON(cpi.core), getJSON(cpi.regions), getJSON('data/geo/areas.json')]).then(([core, regions, geo]) => {
+      core.regions = regions; A.data.cpi = core;
+      const ld = document.getElementById('loading'); if (ld) ld.remove();
+      window.CPIMap(core, geo);
+    }).catch(e => { const ld = document.getElementById('loading'); if (ld) ld.textContent = 'The company ledger could not be loaded: ' + e.message; ledger = null; });
+    return ledger;
   }
 
   async function boot() {
@@ -164,15 +257,8 @@
       A.reg = await getJSON('data/registry.json');
       renderBar(); route();
       window.addEventListener('hashchange', route);
-      const cpi = A.reg.pillars.find(p => p.id === 'cpi').files;
-      const [core, regions, geo] = await Promise.all([getJSON(cpi.core), getJSON(cpi.regions), getJSON('data/geo/areas.json')]);
-      core.regions = regions; A.data.cpi = core;
-      document.getElementById('loading').remove();
-      window.CPIMap(core, geo);
-      if (A.view === 'about') aboutCard();
     } catch (e) {
-      const l = document.getElementById('loading');
-      if (l) l.textContent = 'The atlas data could not be loaded: ' + e.message;
+      $('#view').innerHTML = '<div class="inner"><p class="note">The atlas registry could not be loaded: ' + esc(e.message) + '</p></div>';
     }
   }
   boot();

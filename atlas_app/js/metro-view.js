@@ -70,7 +70,7 @@
       .then(async ([G, SA, ...files]) => {
         const GE = window.AtlasGeo;
         // pillars rebuilt on atlas units: their own unit files (registry files.units) replace the keyed rows
-        for (const [pid] of PILLARS) { const p = reg.find(x => x.id === pid); if (p && p.files && p.files.units && !GE.native[pid]) { try { GE.setNative(pid, await getJSON(p.files.units)); } catch (e) { } } }
+        await Promise.all(PILLARS.map(([pid]) => { const p = reg.find(x => x.id === pid); return p && p.files && p.files.units && !GE.native[pid] ? getJSON(p.files.units).then(u => { if (!GE.native[pid]) GE.setNative(pid, u); }).catch(() => { }) : null; }));   // in parallel
         const units = GE.units(), byLv = { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map() };
         PIL = { list: [], val: {}, pop: { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map(), subarea: new Map() }, pieces: { district: new Set(), subregion: new Set(), metro: new Set() } };
         // subareas: a piece's values shared by the same keys one level down (data/geo/subareas.json)
@@ -257,6 +257,8 @@
     state.sel = sel && sel.lv ? sel : { lv: 'metro', id: cbsa };
     if (state.level === 'subarea' || state.sel.lv === 'subarea') loadSubareas();
     zoomT = null; controls(); redraw();
+    // a deep link to an area: bring its profile into view (it sat thousands of pixels down the panel, 2026-12-01)
+    if (sel && sel.lv && sel.lv !== 'metro') { const t0 = Date.now(), tryScroll = () => { const p = $('pl-profile'); if (p && p.offsetTop > 0) p.scrollIntoView({ block: 'start' }); else if (Date.now() - t0 < 8000) setTimeout(tryScroll, 250); }; setTimeout(tryScroll, 50); }
   }
   function setLevel(lv) {
     if (lv === 'subregion' && !metro().big) return;
