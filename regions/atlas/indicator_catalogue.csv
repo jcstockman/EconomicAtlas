@@ -23,22 +23,22 @@ share_rent_burdened,Renters paying 30%+ of income on rent,%,rate,acs_rent_burden
 share_no_vehicle,Households without a vehicle,%,rate,acs_hh_no_vehicle,acs_hh_vehicles_base,100,ACS 2020-2024 B08201,2020-2024
 share_work_home,Workers working from home,%,rate,acs_work_home,acs_workers,100,ACS 2020-2024 B08301,2020-2024
 mean_commute_min,Mean travel time to work (those not working from home),minutes,ratio,acs_travel_minutes,acs_commuters,1,"ACS 2020-2024 B08013, B08301",2020-2024
-qcew_estabs,Establishments,establishments,count,qcew_estabs,,1,BLS QCEW 2024 annual,2024
-qcew_jobs,Jobs (annual average employment),jobs,count,qcew_jobs,,1,BLS QCEW 2024 annual,2024
-qcew_avg_weekly_wage,Average weekly wage,$,ratio,qcew_wages,qcew_job_weeks,1,BLS QCEW 2024 annual,2024
-jobs_per_employed_resident,Jobs per employed resident,ratio,ratio,qcew_jobs,acs_employed,1,QCEW 2024; ACS 2020-2024 B23025,2024 / 2020-2024
-share_jobs_government,"Jobs in government (federal, state, local)",%,rate,qcew_jobs_gov,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1011,Private jobs: Natural resources and mining,%,rate,qcew_jobs_1011,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1012,Private jobs: Construction,%,rate,qcew_jobs_1012,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1013,Private jobs: Manufacturing,%,rate,qcew_jobs_1013,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1021,"Private jobs: Trade, transportation and utilities",%,rate,qcew_jobs_1021,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1022,Private jobs: Information,%,rate,qcew_jobs_1022,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1023,Private jobs: Financial activities,%,rate,qcew_jobs_1023,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1024,Private jobs: Professional and business services,%,rate,qcew_jobs_1024,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1025,Private jobs: Education and health services,%,rate,qcew_jobs_1025,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1026,Private jobs: Leisure and hospitality,%,rate,qcew_jobs_1026,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1027,Private jobs: Other services,%,rate,qcew_jobs_1027,qcew_jobs,100,BLS QCEW 2024 annual,2024
-share_jobs_1029,Private jobs: Unclassified,%,rate,qcew_jobs_1029,qcew_jobs,100,BLS QCEW 2024 annual,2024
+qcew_estabs,Establishments,establishments,count,qcew_estabs,,1,BLS QCEW 2025 annual,2025
+qcew_jobs,Jobs (annual average employment),jobs,count,qcew_jobs,,1,BLS QCEW 2025 annual,2025
+qcew_avg_weekly_wage,Average weekly wage,$,ratio,qcew_wages,qcew_job_weeks,1,BLS QCEW 2025 annual,2025
+jobs_per_employed_resident,Jobs per employed resident,ratio,ratio,qcew_jobs,acs_employed,1,QCEW 2025; ACS 2020-2024 B23025,2025 / 2020-2024
+share_jobs_government,"Jobs in government (federal, state, local)",%,rate,qcew_jobs_gov,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1011,Private jobs: Natural resources and mining,%,rate,qcew_jobs_1011,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1012,Private jobs: Construction,%,rate,qcew_jobs_1012,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1013,Private jobs: Manufacturing,%,rate,qcew_jobs_1013,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1021,"Private jobs: Trade, transportation and utilities",%,rate,qcew_jobs_1021,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1022,Private jobs: Information,%,rate,qcew_jobs_1022,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1023,Private jobs: Financial activities,%,rate,qcew_jobs_1023,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1024,Private jobs: Professional and business services,%,rate,qcew_jobs_1024,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1025,Private jobs: Education and health services,%,rate,qcew_jobs_1025,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1026,Private jobs: Leisure and hospitality,%,rate,qcew_jobs_1026,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1027,Private jobs: Other services,%,rate,qcew_jobs_1027,qcew_jobs,100,BLS QCEW 2025 annual,2025
+share_jobs_1029,Private jobs: Unclassified,%,rate,qcew_jobs_1029,qcew_jobs,100,BLS QCEW 2025 annual,2025
 gdp,GDP (current dollars),$ thousands,count,bea_gdp,,1,BEA CAGDP2 2024,2024
 gdp_real,Real GDP (chained 2017 dollars),$ thousands,count,bea_gdp_real,,1,BEA CAGDP9 2024,2024
 gdp_per_job,GDP per QCEW job,$,ratio,bea_gdp,qcew_jobs,1000,BEA CAGDP2 2024; QCEW 2024,2024

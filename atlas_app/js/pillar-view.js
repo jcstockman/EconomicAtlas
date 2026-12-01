@@ -79,7 +79,7 @@ window.PillarView = (() => {
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['innovation', 'Innovation & Venture', 'p_inn'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Industrial', 'p_ind'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
   const PROF = [['Command centers', '#1c5cab', '#6da7ec'], ['Research hubs', '#7a4fd6', '#a993ee'], ['Industrial, energy and port centers', '#d9622b', '#f07a45'], ['Resort and visitor economies', '#14946a', '#2cc48c'],
-    ['Government and military centers', '#882255', '#e07ab0'], ['Branch and residential metros', '#b07d00', '#d9a520'], ['Balanced', '#d3dde0', '#3e4a4e']];
+    ['Government and military centers', '#882255', '#e07ab0'], ['Branch and residential metros', '#b07d00', '#d9a520'], ['Balanced', '#a9b8bd', '#5b6a6f']];
   const profCats = () => PROF.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   // profile row for an area: CBSAs from the clustering; divisions and CSAs assigned to the nearest profile and subtype centre (undivided CBSAs and CBSAs outside CSAs keep theirs)
   // S.recl: at the division and CSA levels, use types re-clustered at that level instead of the nearest CBSA type
@@ -169,7 +169,7 @@ window.PillarView = (() => {
   function typNote(pid, a) {
     const T = TYP[pid]; if (!T || !a || a.m.typ == null) return '';
     const C = typCats(pid), m = a.m, x = v => `${v >= 10 ? f0(v) : f1(v)}×`;
-    const what = m.typI != null ? `${x(m.typI)} the US rate${T.src === 'share' ? '' : ' for its size'}${m.typ2 != null ? `; also ${esc(C[m.typ2].t.toLowerCase())} (${x(m.typI2)})` : ''}.` : m.typ === T.groups.length + 1 ? `the pillar as a whole is under half the US rate for its size.` : (T.src === 'share' ? 'no group reaches its threshold.' : `no group reaches ${x(T.thr)} the US rate.`);
+    const what = m.typI != null ? `${x(m.typI)} the US rate${T.src === 'share' ? '' : T.src === 'haz' ? ' per resident' : ' for its size'}${m.typ2 != null ? `; also ${esc(C[m.typ2].t.toLowerCase())} (${x(m.typI2)})` : ''}.` : m.typ === T.groups.length + 1 ? (T.src === 'haz' ? `all hazards together are under half the US loss per resident.` : `the pillar as a whole is under half the US rate for its size.`) : (T.src === 'share' ? 'no group reaches its threshold.' : `no group reaches ${x(T.thr)} the US rate.`);
     return `<p class="note"><b>${esc(PNAME[pid])} type:</b> <i class="dot" style="background:${C[m.typ].c}"></i>${esc(C[m.typ].t)}, ${what} <button type="button" class="lnk" data-m="typ">Map types</button></p>`;
   }
   function typPanel(mz) {
@@ -185,7 +185,7 @@ window.PillarView = (() => {
         <table class="l"><tbody>${M.map((a, i) => `<tr><td class="n s">${i + 1}</td><td>${lk(a)}</td><td class="n">${a.m.typI != null ? (a.m.typI >= 10 ? f0(a.m.typI) : f1(a.m.typI)) + '×' : ''}</td><td class="small">${a.m.typ2 != null ? 'also ' + esc(C[a.m.typ2].t.toLowerCase()) : ''}</td></tr>`).join('')}</tbody></table>`; })() : '';
     const how = T.src === 'sec' ? `its share of jobs in each sector group, compared with the US share (covered jobs, QCEW 2025)` : T.src === 'share' ? `its population shares (foreign-born, 65 and over, 25–44, under 18; ACS 2020–24), compared with the US shares` : T.src === 'haz' ? `its expected annual loss per resident from each hazard group, compared with the US (FEMA National Risk Index)` : `its points in each component, compared with what its population would predict at the US rate`;
     const shr = T.src === 'sec' ? ' Small areas are pulled toward the US mix (as if they had 1,000 more jobs at the US mix).' : T.src === 'pts' ? ` Small areas are pulled toward the US mix (½ point at CBSA level, ¼ point for counties).` : '';
-    const rest = T.src === 'sec' || T.src === 'share' ? `${esc(C[G].t)}: no group reaches its threshold.` : `${esc(C[G].t)}: no group reaches ${f1(T.thr)}×${C[G + 1] && T.src !== 'share' ? `; ${esc(C[G + 1].t.toLowerCase())}: the same, with the pillar as a whole under half the US rate for the area’s size` : ''}.`;
+    const rest = T.src === 'sec' || T.src === 'share' ? `${esc(C[G].t)}: no group reaches its threshold.` : `${esc(C[G].t)}: no group reaches ${f1(T.thr)}×${C[G + 1] && T.src !== 'share' ? `; ${esc(C[G + 1].t.toLowerCase())}: the same, with ${T.src === 'haz' ? 'all hazards together under half the US loss per resident' : 'the pillar as a whole under half the US rate for the area’s size'}` : ''}.`;
     return `<div class="chips"><span class="chip k">Typology</span><span class="chip">${esc(PNAME[pid])}</span></div>
       <h2>${esc(PNAME[pid])} types</h2>
       <p class="full">Each ${esc(LVU[S.lv])} is typed by what it is most specialized in: ${how}. The type is the group with the strongest specialization, measured against how much that group varies across areas, so that very concentrated groups do not always win. It must be at least ${T.src === 'share' ? 'the threshold shown below' : f1(T.thr) + '× the US rate'}. ${rest}${shr}</p>
@@ -358,7 +358,7 @@ window.PillarView = (() => {
       { k: 'settle', t: 'Settlement type', d: 'Urban, dense suburb, suburb, exurb, small town or rural: the type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it (urban 5,500+, or a downtown of 10,000+ jobs per square mile; dense suburb 2,500+; suburb 750+; exurb 100+ in metropolitan counties; small town 750+ outside them; rural below). Density, not position: a dense suburb can lie at a metro’s edge.', kind: 'cat', cats: stCats, f: v => STL[v] ? STL[v][0] : '—' },
       { k: 'ers', t: 'ERS economic type', d: 'USDA ERS County Typology Codes, 2025 edition: the dependence type (farming, mining, manufacturing, government or recreation) of more than half the residents, “Two or more types” when more than one qualifies (a county can carry several: 219 do), and nonspecialized otherwise. Connecticut’s planning regions, which ERS does not code, take the types of their old counties, weighted by census tracts. County types: pieces and subareas take their county’s.', kind: 'cat', cats: ersCats, f: v => ERSL[v] ? ERSL[v][0] : '—' },
       { k: 'rucc', t: 'Rural-urban continuum', d: 'USDA ERS Rural-Urban Continuum Codes 2023 (1 = counties of metros of 1M+ … 9 = nonmetro, under 5,000 urban residents, not adjacent to a metro): the code holding the most residents.', kind: 'cat', cats: ruccCats, f: v => RUCL[v] || '—' },
-      { k: 'e_pov', t: 'Residents in persistent-poverty counties', d: 'Share of residents living in counties where 20%+ of residents were poor in 1990, 2000 and 2017–21 (USDA ERS policy type). County-level: pieces take their county’s.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'e_pov', t: 'Residents in persistent-poverty counties', d: 'Share of residents living in counties where 20%+ of residents were poor in each of 1990, 2000, 2007–11 and 2017–21 (USDA ERS policy type). County-level: pieces take their county’s.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'e_loss', t: 'Residents in population-loss counties', d: 'Share of residents in counties whose population fell 1990–2000 and 2000–10 and 2010–20 (USDA ERS policy type, 2025 edition).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'e_lowemp', t: 'Residents in low-employment counties', d: 'Share of residents in counties where under 65% of residents 25–64 were employed, 2017–21 (USDA ERS policy type).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'e_retire', t: 'Residents in retirement-destination counties', d: 'Share of residents in counties whose population 60+ grew 15%+ from in-migration, 2010–20 (USDA ERS policy type).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
@@ -687,8 +687,8 @@ window.PillarView = (() => {
     const cpl = regP('composite'), profiles = () => once('profiles', async () => { if (!D.cdet && cpl && cpl.status === 'live' && cpl.files) { try { D.cdet = await getJSON(cpl.files.profiles); } catch (e) { } } });
     const need = pid === 'composite' ? CPIL.map(([id]) => id) : [];
     await Promise.all([SPEC[pid] ? loadP(pid, true) : null, ...need.map(id => loadP(id, false)), ...(pid === 'indices' ? ['housing', 'climate'].map(id => loadP(id, true)) : []), pid === 'composite' ? profiles() : null]);
-    if (pid === 'indices' && !D.core) { try { D.core = await getJSON('data/pillars/cpi/core.json'); } catch (e) { D.core = { metros: [], divs: [], csas: [] }; } }
-    if (pid === 'indices') { try { await ensureMFlows(); } catch (e) { } }
+    // (review 2026-12-01) the indices' ledger and migration inputs come from one 270 KB file, not the 2.3 MB ledger and 2.3 MB flows
+    if (pid === 'indices' && !D.ixin) { const f = (regP('indices').files || {}).inputs; try { D.ixin = await getJSON(f); } catch (e) { D.ixin = { core: { metros: [], divs: [], csas: [] }, mstats: {} }; } }
     cache.clear();   // drop any aggregate built before a pillar's data had arrived (deep links raced this)
     prefetch();
   }
@@ -1174,7 +1174,7 @@ window.PillarView = (() => {
           <div class="legend" id="pvleg"></div>
           <div class="tip" id="pvtip" role="status"></div>
         </div>
-        <aside class="panel" id="pvpanel" aria-live="polite"></aside>
+        <aside class="panel" id="pvpanel" aria-label="Area details"></aside>
       </div>`;
     document.getElementById('view').before(host);
     $('#pvm').onchange = e => { S.m[S.pid] = e.target.value; applyMeasure(); };
@@ -1613,6 +1613,8 @@ window.PillarView = (() => {
   // ---- panel ----
   const reg = () => window.Atlas.reg.pillars.find(p => p.id === S.pid);
   function rowsTable(A, mz, n) {
+    // (review 2026-12-01) a county's ERS policy type is a flag: at county and atlas-unit level its share is 0% or 100%, so no ranked list
+    if (/^e_/.test(mz.k) && (S.lv === 'county' || S.lv === 'unit')) return { html: '', note: 'Each county is in or out of this USDA type, so counties and atlas units are 0% or 100% and are not listed; switch to metros, divisions, CSAs or the larger atlas levels for shares.' };
     const big = S.lv === 'county' ? 100000 : 250000;
     let list = A.list.filter(a => a.k && a.m[mz.k] != null && isFinite(a.m[mz.k]) && passA(a));
     if (mz.ratio && allTiers()) list = list.filter(a => a.b.pop >= big);   // total residents (a 16–64 floor dropped retiree resorts such as Naples and Atlantic City)
@@ -1637,8 +1639,11 @@ window.PillarView = (() => {
     host.querySelectorAll('[data-msc]').forEach(b => b.onclick = () => { S.msc = b.dataset.msc; S.mreg = null; render(); panel(); });
     host.querySelectorAll('[data-mreg]').forEach(b => b.onclick = () => { S.mreg = b.dataset.mreg === '' ? null : +b.dataset.mreg; render(); panel(); });
     host.querySelectorAll('[data-frk]').forEach(b => b.onclick = () => { S.frk[meas().src] = +b.dataset.frk; render(); panel(); });
-    host.querySelectorAll('[data-cw]').forEach(r => r.onchange = () => { S.cw[r.dataset.cw] = Math.round(+r.value * 10) / 10; if (!cwSum()) S.cw[r.dataset.cw] = 1; render(); panel(); pushHash(); });
-    host.querySelectorAll('[data-cwp]').forEach(r => r.onchange = () => { setShare(r.dataset.cwp, +r.value); render(); panel(); });
+    // (review 2026-12-01) the panel is redrawn on every change: focus and scroll come back to the same control, so the
+    // arrow keys keep moving a slider and typed shares are kept in the link
+    const keep = (sel, fn) => { const sc = [host, host.parentElement].map(e => e ? e.scrollTop : 0); fn(); const el = host.querySelector(sel); if (el) el.focus({ preventScroll: true }); [host, host.parentElement].forEach((e, i) => { if (e) e.scrollTop = sc[i]; }); };
+    host.querySelectorAll('[data-cw]').forEach(r => r.onchange = () => keep(`[data-cw="${r.dataset.cw}"]`, () => { S.cw[r.dataset.cw] = Math.round(+r.value * 10) / 10; if (!cwSum()) S.cw[r.dataset.cw] = 1; render(); panel(); pushHash(); }));
+    host.querySelectorAll('[data-cwp]').forEach(r => r.onchange = () => keep(`[data-cwp="${r.dataset.cwp}"]`, () => { setShare(r.dataset.cwp, +r.value); render(); panel(); pushHash(); }));
     host.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { setCat(b.dataset.catk, +b.dataset.cat); });
     host.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => setSub(+b.dataset.sub));
     host.querySelectorAll('[data-catclear]').forEach(b => b.onclick = () => { S.cat = null; render(); panel(); });
@@ -1912,7 +1917,7 @@ window.PillarView = (() => {
     if (changed && RX.nest.length) { RX.nest = []; RX.show = 0; RX.nestNote = 'Higher levels were cleared because the regions changed.'; }
     if (changed) { rxRun(); RX.opts = null; rxOptionsSoon(); }
     render(); drawSel(); panel();
-    const hh = hashOf(); if (location.hash.slice(1) !== hh) { try { history.replaceState(null, '', '#' + hh); } catch (er) { } }
+    window.Atlas.setHash(hashOf());
   }
   const rxTick = () => new Promise(res => setTimeout(res, 0));
   // warm the distance cache for candidates in small batches, then rank them
@@ -2164,7 +2169,7 @@ window.PillarView = (() => {
     on('[data-rxunit]', 'click', ev => rxSetUnit(ev.currentTarget.dataset.rxunit));
     on('[data-rxtadd]', 'click', ev => rxTierAdd(ev.currentTarget.dataset.rxtadd));
     on('[data-rxdir]', 'click', ev => { const d = ev.currentTarget.dataset.rxdir; if (d === RX.rel[RX.t]) return; rxSave(); RX.rel[RX.t] = d; rxRefresh(true); });
-    { const tn = host.querySelector('#rxtname'); if (tn) tn.onchange = () => { RX.TN[RX.t] = tn.value.trim() || RX.TN[RX.t]; render(); panel(); const hh = hashOf(); try { history.replaceState(null, '', '#' + hh); } catch (er) { } }; }
+    { const tn = host.querySelector('#rxtname'); if (tn) tn.onchange = () => { RX.TN[RX.t] = tn.value.trim() || RX.TN[RX.t]; render(); panel(); window.Atlas.setHash(hashOf()); }; }
     on('[data-rxtier]', 'click', ev => { const t = +ev.currentTarget.dataset.rxtier; if (t === RX.t) return; rxSave(); rxLoad(t); RX.color = 'reg'; rxRefresh(true); });
     on('[data-rxshow]', 'click', ev => { RX.show = +ev.currentTarget.dataset.rxshow; RX.color = 'reg'; rxRefresh(false); });
     on('[data-rxcol]', 'click', ev => { RX.color = ev.currentTarget.dataset.rxcol; RX._sc = null; render(); panel(); });
@@ -2548,6 +2553,7 @@ window.PillarView = (() => {
       .on('click', (e, d) => { e.stopPropagation(); const k = d.p[4] === 'out' ? d.p[1] : d.p[0]; if (isArea(k)) select(k); });
   }
   function migSection(a) {
+    if (ATL(S.lv)) return `<h3>Migration</h3><p class="note">IRS migration flows are county to county: they are shown for counties, CBSAs, metropolitan divisions and CSAs, not for the atlas levels.</p>`;
     if (!D.mflo) return `<h3>Migration</h3><p class="note"><button type="button" class="lnk" id="pvloadmig">Load migration flows (IRS 2022–23)</button></p>`;
     const L = D.mflo.levels[S.lv], k = a.k, st = L.stats[k];
     if (!st) return '';
@@ -2574,16 +2580,18 @@ window.PillarView = (() => {
         ${cell('Risk score', m.risk == null ? null : f1(m.risk), 'national percentile' + (S.lv === 'county' ? '' : ', population-weighted'))}${cell('Expected annual loss', money(n.eal), m.ealpc == null ? '' : '$' + f0(m.ealpc) + ' per resident · US $' + f0(T.eal / US))}
         ${cell('Social vulnerability', m.sovi == null ? null : f1(m.sovi))}${cell('Community resilience', m.resl == null ? null : f1(m.resl))}
         <div style="grid-column:1/-1" class="small">FEMA’s risk score and its social vulnerability score (CDC/ATSDR’s index, which includes a racial and ethnic minority theme) are shown here as FEMA publishes them, but the atlas does not map or rank places by them; the maps use expected loss instead.</div>
-        ${cell('Disaster declarations since 2000', m.decl == null ? null : f0(m.decl))}${cell('Homes in the floodplain', m.sfha == null ? null : pc1(m.sfha), m.nfipr == null ? '' : pc(m.nfipr) + ' insured')}</div>
+        ${cell('Disaster declarations since 2000', m.decl == null ? null : f0(m.decl))}${cell('Homes in the floodplain', m.sfha == null ? null : pc1(m.sfha), m.nfipr == null ? (n.sfha_str > 0 ? '' : 'FEMA count missing') : pc(m.nfipr) + ' insured')}
+        ${n.nfc_n != null ? cell('Flood insurance claims, 2000–25', f0(n.nfc_n), m.nfc == null ? '' : f1(m.nfc) + ' per 1,000 homes · ' + money(n.nfc_paid) + ' paid' + (T.hu ? ' · US ' + f1(1000 * T.nfc_n / T.hu) : '')) : ''}</div>
       ${hz.length ? `<table class="l"><tbody><tr><td class="s">Largest hazards (expected annual loss)</td><td></td><td class="n s">Share</td></tr>${hz.map(([nm, v]) => `<tr><td>${esc(nm)}</td><td class="n">${money(v)}</td><td class="n s">${pc(v / n.eal)}</td></tr>`).join('')}</tbody></table>` : ''}
       <h3>Climate</h3><div class="grid">
         ${cell('July average high', deg(m.jul))}${cell('January average low', deg(m.jan))}
         ${cell('Annual precipitation', m.pcp == null ? null : f1(m.pcp) + ' in')}${cell('Cooling · heating degree days', m.cdd == null ? null : f0(m.cdd) + ' · ' + f0(m.hdd))}
         ${cell('Recent warming', m.warm == null ? null : (m.warm >= 0 ? '+' : '−') + Math.abs(m.warm).toFixed(1) + '°F', '2016–25 vs 1991–2020')}</div>
       <h3>Air and energy</h3><div class="grid">
+        ${n.pm_p != null ? cell('Fine particles (PM2.5)', m.pm25 == null ? null : f1(m.pm25) + ' µg/m³', m.pm25 == null ? 'not modelled (Alaska, Hawaii)' : '2021–22 daily mean, modelled · US ' + (T.pm_p ? f1(T.pm_w / T.pm_p) : '—')) : ''}
         ${cell('Median air quality index', m.aqi == null ? null : f0(m.aqi), m.aqi == null ? 'no monitor' : (S.lv === 'county' ? '2025' : f0(n.aq_n) + ' monitored ' + (n.aq_n === 1 ? 'county' : 'counties')))}${cell('Unhealthy air days', m.usg == null ? null : f1(m.usg), 'sensitive groups or worse')}
         ${cell('Large-facility emissions', n.ghg > 0 ? f1(n.ghg / 1e6) + ' Mt CO₂e' : '—', m.ghgpc && n.ghg > 0 ? f1(m.ghgpc) + ' t per resident · ' + f0(n.ghg_n) + ' facilities' : '')}${cell('Power generation', n.gen > 0 ? f1(n.gen / 1e6) + ' TWh' : '—', n.gen > 0 ? pc(m.renw) + ' renewable · ' + pc(m.cfree) + ' carbon-free' : '')}</div>
-      <p class="note">Sources: FEMA National Risk Index (December 2025) and OpenFEMA; NOAA nClimDiv county series; EPA AirData 2025 and GHGRP 2023; EIA-923 2025. Averages for larger areas are population-weighted across counties; losses, emissions and generation are sums.</p>
+      <p class="note">Sources: FEMA National Risk Index (December 2025) and OpenFEMA (NFIP policies; NFIP claims 2000–2025 by census tract); NOAA nClimDiv county series; CDC/EPA downscaler PM2.5 by tract (2021–22); EPA AirData 2025 and GHGRP 2023; EIA-923 2025. Averages for larger areas are population-weighted; losses, claims, emissions and generation are sums. Claims per home use ACS housing units; the floodplain share is not shown where FEMA’s file has no floodplain count or fewer floodplain structures than policies.</p>
       ${strip}${ctys}`;
   }
   // Generic flows (Finance deposit control, Public sector contracts, Health patients): one data file per pillar, pairs [from, to, value]
@@ -2627,6 +2635,7 @@ window.PillarView = (() => {
   function gSection(pid, a) {
     const G = GFL[pid]; if (!G) return '';
     const rp = window.Atlas.reg.pillars.find(p => p.id === pid); if (!rp || !rp.files || !rp.files.flows) return '';
+    if (ATL(S.lv)) return `<h3>${esc(G.title)}</h3><p class="note">${esc(G.lab)} are built for counties, CBSAs, metropolitan divisions and CSAs, not for the atlas levels: switch the level to see them.</p>`;
     if (!D.gfl || !D.gfl[pid]) return `<h3>${esc(G.title)}</h3><p class="note"><button type="button" class="lnk" data-loadg="${pid}">Load ${esc(G.lab.toLowerCase())}</button></p>`;
     const F = D.gfl[pid], L = F.levels[S.lv], k = a.k, st = L.stats[k];
     if (!st) return `<h3>${esc(G.title)}</h3><p class="note">No flows recorded for this area.</p>`;
@@ -2653,8 +2662,9 @@ window.PillarView = (() => {
   function indexMap(lv) {
     if (!D.lab || !D.ho || !D.cl || !D.base) { const e = new Map(); e._nat = { NP: 0, NJ: 0 }; e._empty = true; return e; }
     const L = agg('labor', lv), H = agg('housing', lv), Cl = agg('climate', lv), B = agg('base', lv);
-    const CORE = new Map(); if (D.core) { const src = lv === 'div' ? (D.core.divs || []).concat(D.core.metros || []) : lv === 'csa' ? (D.core.csas || []).concat(D.core.metros || []) : lv === 'cbsa' ? (D.core.metros || []) : []; src.forEach(r => { if (!CORE.has(r.c)) CORE.set(r.c, r); }); }
-    const MS = D.mflo && D.mflo.levels[lv] ? D.mflo.levels[lv].stats : {};
+    const CR = D.ixin ? D.ixin.core : D.core;
+    const CORE = new Map(); if (CR) { const src = lv === 'div' ? (CR.divs || []).concat(CR.metros || []) : lv === 'csa' ? (CR.csas || []).concat(CR.metros || []) : lv === 'cbsa' ? (CR.metros || []) : []; src.forEach(r => { if (!CORE.has(r.c)) CORE.set(r.c, r); }); }
+    const MS = (D.mflo && D.mflo.levels[lv] ? D.mflo.levels[lv].stats : D.ixin && D.ixin.mstats[lv]) || {};
     const rows = new Map();
     for (const a of B.list) {
       if (!a.k) continue;
@@ -2703,6 +2713,9 @@ window.PillarView = (() => {
       <h3>Health and mobility</h3><div class="grid">${cell('Life expectancy at birth', fv(m.le, x => f1(x) + ' years'), usv(us('le_s', 'le_w'), f1))}${cell('Upward mobility', fv(m.mob, f1), usv(us('mob_s', 'mob_w'), f1) + (m.mob != null ? ' · rank of 100' : ''))}${cell('Without health insurance', fv(m.unins, pc1), usv(us('unins', 'ins_u'), pc1))}</div>
       <h3>Adult health (CDC PLACES)</h3><div class="grid">${cell('Obesity', fv(m.obes, pc1), usv(us('pl_obes', 'pl_ad'), pc1))}${cell('Diabetes', fv(m.diab, pc1), usv(us('pl_diab', 'pl_ad'), pc1))}${cell('Current smoking', fv(m.smok, pc1), usv(us('pl_smok', 'pl_ad'), pc1))}${cell('Frequent mental distress', fv(m.mhlth, pc1), usv(us('pl_mhlth', 'pl_ad'), pc1))}${cell('Depression', fv(m.dep, pc1), usv(us('pl_dep', 'pl_ad'), pc1))}${cell('Fair or poor health', fv(m.ghlth, pc1), usv(us('pl_ghlth', 'pl_ad'), pc1))}</div>
       <h3>Settlement type · ${m.settle == null ? '—' : esc(STL[m.settle][0])}</h3>${m._st ? `<div class="grid">${STL.map(([t], i) => cell(t, pc(m._st[i]))).join('')}</div>` : ''}
+      ${m.ers != null ? `<h3>USDA county types</h3><div class="grid">${cell('Economic type', esc(ERSL[m.ers][0]))}${cell('Rural-urban continuum', m.rucc == null ? null : esc((m.rucc + 1) + ': ' + RUCL[m.rucc]))}
+        ${cell('In persistent-poverty counties', fv(m.e_pov, pc))}${cell('In population-loss counties', fv(m.e_loss, pc))}${cell('In low-employment counties', fv(m.e_lowemp, pc))}${cell('In retirement-destination counties', fv(m.e_retire, pc))}</div>
+        <p class="note">USDA ERS County Typology Codes (2025 edition) and Rural-Urban Continuum Codes (2023), shares of residents by their county’s type${S.lv === 'county' ? '' : '; pieces and subareas take their county’s'}.</p>` : ''}
       <p class="note">ACS 2020–24 rates summed from tracts; adult health: CDC PLACES 2025 model-based tract estimates (Pennsylvania and Kentucky: 2024 release), weighted by adults; settlement type: residents by the type of their tract; life expectancy: deaths 2021–23 (NCHS via County Health Rankings), the tract pattern from CDC USALEEP 2010–15; upward mobility: Opportunity Atlas, children born 1978–83 whose parents were at the 25th percentile, their income rank at 31–37.</p>`;
     return `${outs}<p class="note">Cross-pillar indices: built from the other pillars. Percentiles are among ${esc(LVL[S.lv])} at this level with 2,000+ residents aged 16–64.</p>
       <h3>Affordability-adjusted pay</h3><div class="grid">${cell('Real average pay', fv(m.rpay, x => '$' + f0(x)), r.pay ? '$' + f0(r.pay) + ' nominal · prices ' + fv(r.rpp, f1) : '')}${cell('Pay ÷ annual rent', fv(m.payrent, x => f1(x) + '×'))}${cell('Rent share of income', fv(m.rentsh, pc))}</div>
@@ -2736,6 +2749,9 @@ window.PillarView = (() => {
         ${cell('Median home value', m.val == null ? null : '$' + f0(m.val), m.vti == null ? '' : f1(m.vti) + '× income')}${cell('Median gross rent', m.rentm == null ? null : '$' + f0(m.rentm), 'US $' + f0(U.med_rent))}
         ${cell('Rent-burdened renters', m.burd == null ? null : pc(m.burd), 'US ' + pc(N.burd / N.burd_u))}${cell('Homeownership', m.ownr == null ? null : pc(m.ownr), 'US ' + pc(N.own / (N.own + N.rent)))}
         ${cell('Units permitted 2025', big(n.permits), m.prm == null ? '' : f1(m.prm) + ' per 1,000 residents')}${cell('Home prices since 2020', P(m.hpi5), m.hpi1 == null ? '' : pcs(m.hpi1) + ' in 2024–25')}</div>
+      ${n.hm_app != null ? `<h3>Home-purchase lending, 2024 (HMDA)</h3><div class="grid">${cell('Purchase loans', big(Math.round(n.hm_orig)), m.hmo == null ? '' : f1(m.hmo) + ' per 1,000 households' + (N.hh ? ' · US ' + f1(1000 * N.hm_orig / N.hh) : ''))}
+        ${cell('Denial rate', m.hmden == null ? null : pc1(m.hmden), N.hm_app ? 'US ' + pc1(N.hm_den / N.hm_app) : '')}${cell('Average loan', m.hmavg == null ? null : '$' + f0(m.hmavg), N.hm_orig ? 'US $' + f0(N.hm_amt / N.hm_orig) : '')}</div>
+        <p class="note">Home-purchase applications decided in 2024 and loans originated, by census tract (HMDA, all lenders; race and ethnicity fields not read).</p>` : ''}
       <p class="note">Medians are ${lab} (ACS 2020–24). Population change and migration: Census Vintage 2025 estimates. Home prices: FHFA county index, weighted by owner-occupied homes.</p>
       ${migSection(a)}${rgNote('housing', S.lv, a.k)}${strip}${ctys}`;
   }
@@ -2971,7 +2987,7 @@ window.PillarView = (() => {
     const ctab = cls.length ? `<h3>Largest technology classes</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td><b>${esc(c)}</b> ${esc(lab[c] || '')}</td><td class="n">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">Share of the area’s patents (fractional), CPC classes.</p>` : '';
     const cset = new Set(a.cty);
     const unis = (D.idet.institutions || []).filter(r => cset.has(r[1])).slice(0, 8);
-    const utab = unis.length ? `<h3>University R&D</h3><table class="l"><tbody>${unis.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2])}</td></tr>`).join('')}</tbody></table><p class="note">NSF HERD FY2024 total R&D as reported; the component takes the square root per institution.</p>` : '';
+    const utab = '';   // (review 2026-12-01) university R&D left this pillar for Universities & Research
     const prov = D.inno.version.includes('provisional') ? '<p class="note"><b>Provisional:</b> patents not loaded yet; points use the other four components.</p>' : '';
     return `${prov}<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Innovation & Venture points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
@@ -3053,7 +3069,7 @@ window.PillarView = (() => {
     S.linkNote = '';
     drawSel(); drawFlows(); panel();
     const h = hashOf();
-    if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    window.Atlas.setHash(h);
   }
   // the hash: pid[-level[-code[~code]]][!m=measure&d=a|b&w=weights] (view options after '!', 2026-12-01)
   function optsOf() {
@@ -3070,7 +3086,7 @@ window.PillarView = (() => {
     if (o.d) { S.mode = o.d === 'b' ? 'bubbles' : 'areas'; S.modeUser = true; }
     if (o.w && S.pid === 'composite') { const w = o.w.split(',').map(Number); if (w.length === CPIL.length && w.every(x => x >= 0 && x <= 4) && d3.sum(w) > 0) CPIL.forEach(([id], i) => { S.cw[id] = w[i]; }); }
   }
-  function pushHash() { if (!S.pid || S.pid === 'regions') return; const h = hashOf(); if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) { } } }
+  function pushHash() { if (!S.pid || S.pid === 'regions') return; window.Atlas.setHash(hashOf()); }
   const hashOf = () => S.pid === 'regions' ? rxHash() : S.pid + (S.sel ? '-' + S.lv + '-' + S.sel + (S.cmp ? (ATL(S.lv) ? '~' : '-') + S.cmp : '') : S.lv !== 'cbsa' ? '-' + S.lv : '') + optsOf();
   function select(k, fromMap) { S.sel = k || null; S.cmp = null; S.picking = false; S.pickNote = ''; sync(); if (S.sel && !fromMap) zoomTo(S.sel); }
   function zoomTo(k) {
@@ -3237,7 +3253,7 @@ window.PillarView = (() => {
     laidOut = ''; layout(); searchList(); panel(); drawSel(); drawFlows();
     if (S.sel) zoomTo(S.cmp ? [S.sel, S.cmp] : S.sel); else svg.call(zoom.transform, d3.zoomIdentity);
     const hh = hashOf();
-    if (location.hash.slice(1) !== hh) { try { history.replaceState(null, '', '#' + hh); } catch (e) { } }
+    window.Atlas.setHash(hh);
   }
   return { show, agg: (pid, lv) => agg(pid, lv), state: S };
 })();

@@ -706,7 +706,7 @@ function writeHash() {
   // 'cpi-' prefix: a bare 'metro-<code>' hash belongs to the Metro Viewer (js/atlas.js router)
   if (window.Atlas && window.Atlas.view !== 'cpimap') return;   // the ledger map writes the hash only while it is shown
   const h = S.comp != null ? 'cpi-company-' + S.comp : S.metro ? 'cpi-metro-' + S.metro : 'cpi-ledger';
-  if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+  window.Atlas.setHash(h);
 }
 function readHash() {
   const h = location.hash.slice(1); let m;

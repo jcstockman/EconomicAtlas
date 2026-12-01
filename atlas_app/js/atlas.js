@@ -26,6 +26,14 @@
 
   const A = { rollup, reg: null, data: {}, view: 'home' };
   window.Atlas = A;
+  // (review 2026-12-01) every view writes its state to the hash through here: a new view, level or area adds a history
+  // entry, so Back returns to it; a change of options only (after '!') or the expansion of a short link replaces it
+  A.setHash = function (h) {
+    const cur = location.hash.slice(1); if (cur === h) return;
+    const base = x => x.split('!')[0], cb = base(cur), nb = base(h);
+    const push = cb !== nb && !(cb && nb.startsWith(cb + '-')) && !/^places(-|$)/.test(cb);
+    try { history[push ? 'pushState' : 'replaceState'](null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { }
+  };
 
   function pillarIds() { return A.reg.pillars.map(p => p.id); }
   // the live pillars by layer, named as in the registry (so the header and About page never fall behind the bar)
@@ -87,6 +95,9 @@
       const b = document.querySelector(`#pillars button[data-g="${g.k}"]`); if (!b) return; const on = g.ids.includes(cur);
       b.setAttribute('aria-current', on ? 'page' : 'false'); b.querySelector('.cur').textContent = on ? ': ' + nameOf(cur) : '';
     });
+    // (review 2026-12-01) on a narrow screen the bar scrolls: bring the current entry into view
+    const now = document.querySelector('#pillars [aria-current="page"]'), bar = document.getElementById('pillars');
+    if (now && bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, now.offsetLeft - (bar.clientWidth - now.offsetWidth) / 2);
   }
 
   function specCard(p) {
@@ -217,19 +228,33 @@
     document.body.dataset.view = id === 'cpimap' ? 'map' : id === 'metro' ? 'metro' : liveMap(p) ? 'pillar' : 'card';
     const sub = document.querySelector('header.top .sub');
     if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpimap' ? A.cpiSub : SUBS[id] || esc('Economic indices of US metro areas: each point pillar shares 1,000 points across the same 2023 counties and the atlas geography. ' + liveText(false) + '.'); }
+    landmark(id, p, push);
     if (id === 'cpimap') {
-      if (push && !LEDGER.test(location.hash.slice(1))) { try { history.replaceState(null, '', '#cpi-ledger'); } catch (e) { } }
+      if (push && !LEDGER.test(location.hash.slice(1))) A.setHash('cpi-ledger');
       bootLedger(); return;
     }
     if (id === 'metro') { window.MetroView.show(push ? id : (hash || id)); return; }
     if (liveMap(p)) { window.PillarView.show(id, push ? id : (hash || id)); return; }
     const want = id === 'home' ? '' : id;
-    if (push && location.hash.slice(1) !== want) { try { history.replaceState(null, '', want ? '#' + want : location.pathname + location.search); } catch (e) { } }
+    if (push) A.setHash(want);
     const host = $('#view'); host.scrollTop = 0;
     if (id === 'about') aboutCard(); else host.innerHTML = id === 'home' ? homeCard() : specCard(p);
     host.querySelectorAll('[data-p]').forEach(b => b.onclick = () => go(b.dataset.p, true));
   }
   A.go = go;
+  // (review 2026-12-01) the shown view is the page's main landmark; the title names it; a view opened from the bar or a
+  // card takes the focus, and a short status line (not the whole page) is announced
+  function landmark(id, p, push) {
+    const el = id === 'cpimap' ? document.querySelector('body > .app') : id === 'metro' ? document.getElementById('plv') : p && liveMap(p) ? document.getElementById('pv') : $('#view');
+    const name = id === 'home' ? 'Home' : id === 'about' ? 'About' : id === 'cpimap' ? 'Corporate Power company ledger' : p ? p.name : id;
+    document.title = (id === 'home' ? '' : name + ' · ') + 'Metro Economic Atlas';
+    const st = document.getElementById('srstatus'); if (st) st.textContent = name;
+    const set = e => { document.querySelectorAll('[role="main"]').forEach(x => { if (x !== e) { x.removeAttribute('role'); x.removeAttribute('tabindex'); } }); if (e) { e.setAttribute('role', 'main'); e.setAttribute('tabindex', '-1'); } return e; };
+    const now = set(el);
+    if (!now) setTimeout(() => { const e2 = set(id === 'metro' ? document.getElementById('plv') : document.getElementById('pv')); if (e2 && push) e2.focus({ preventScroll: true }); }, 0);
+    else if (push) setTimeout(() => now.focus({ preventScroll: true }), 0);
+  }
+  document.addEventListener('click', e => { if (e.target && e.target.id === 'skip') { const m = document.querySelector('[role="main"]'); if (m) m.focus(); } });
 
   function route() {
     let h = location.hash.slice(1); if (/^places(-|$)/.test(h)) h = h.replace(/^places/, 'metro');   // the view was called Places
