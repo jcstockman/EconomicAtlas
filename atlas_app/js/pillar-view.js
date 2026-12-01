@@ -22,7 +22,7 @@ window.PillarView = (() => {
   const stCats = () => STL.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   // USDA ERS county types (2026-12-01): economic dependence (2025 edition) and the rural-urban continuum (2023)
   const ERS_K = ['farm', 'mine', 'manu', 'gov', 'rec', 'nonsp'];
-  const ERSL = [['Farming', '#999933', '#aaaa00'], ['Mining', '#882255', '#ee8866'], ['Manufacturing', '#332288', '#77aadd'], ['Government', '#cc6677', '#ffaabb'], ['Recreation', '#117733', '#44bb99'], ['Nonspecialized', '#c9ccc9', '#5b6260']];
+  const ERSL = [['Farming', '#999933', '#aaaa00'], ['Mining', '#882255', '#ee8866'], ['Manufacturing', '#332288', '#77aadd'], ['Government', '#cc6677', '#ffaabb'], ['Recreation', '#117733', '#44bb99'], ['Nonspecialized', '#c9ccc9', '#5b6260'], ['Two or more types', '#aa4499', '#cc88c2']];
   const ersCats = () => ERSL.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   const RUCL = ['Metro 1M+', 'Metro 250k–1M', 'Metro under 250k', 'Nonmetro 20k+, adjacent to a metro', 'Nonmetro 20k+, not adjacent', 'Nonmetro 5k–20k, adjacent', 'Nonmetro 5k–20k, not adjacent', 'Nonmetro under 5k, adjacent', 'Nonmetro under 5k, not adjacent'];
   const RUCC_C = [['#440154', '#b98ee6'], ['#46327e', '#9d8de8'], ['#365c8d', '#6f9fe0'], ['#277f8e', '#4fb6cc'], ['#1fa187', '#4fd3a6'], ['#4ac16d', '#7ad97f'], ['#a0da39', '#b6e65a'], ['#d4d22a', '#e3e04a'], ['#fde725', '#fde725']];
@@ -311,8 +311,8 @@ window.PillarView = (() => {
       { k: 'e_erqk', t: 'Earthquake loss per resident', d: 'NRI expected annual loss from earthquakes ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
       { k: 'resl', t: 'Community resilience score', d: 'NRI community resilience (0–100 national percentile, higher = more resilient). Population-weighted for larger areas.', kind: 'lin', dom: [0, 100], f: v => f1(v), ratio: true },
       { k: 'decl', t: 'Federal disaster declarations since 2000', d: 'Distinct FEMA declarations (major disasters, emergencies, fire management) covering any part of the area, 2000–2026; COVID-19 excluded; statewide declarations count for every county.', kind: 'lin', f: v => f0(v), ratio: true },
-      { k: 'sfha', t: 'Homes in the floodplain', d: 'Share of residential structures in FEMA’s 1%-annual-chance floodplain (Special Flood Hazard Area; OpenFEMA, 2026).', kind: 'lin', f: v => pc1(v), ratio: true },
-      { k: 'nfipr', t: 'Flood insurance take-up in the floodplain', d: 'NFIP residential policies on floodplain structures ÷ floodplain structures (OpenFEMA, 2026).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'sfha', t: 'Homes in the floodplain', d: 'Share of residential structures in FEMA’s 1%-annual-chance floodplain (Special Flood Hazard Area; OpenFEMA NFIP policy penetration file, 2026). Not shown where FEMA records no floodplain structures or fewer than its own floodplain policies (593 counties, all of New York City among them). Below the county, shared by NRI flood loss (estimated).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'nfipr', t: 'Flood insurance take-up in the floodplain', d: 'NFIP residential policies on floodplain structures ÷ floodplain structures (OpenFEMA, 2026). Not shown where the floodplain count is missing or below the policies. Below the county, shared by NRI flood loss (estimated).', kind: 'lin', f: v => pc(v), ratio: true },
       { k: 'jul', t: 'July average high', d: 'NOAA nClimDiv county series, 1991–2020 average of July maximum temperature (°F). Population-weighted for larger areas.', kind: 'lin', f: v => f1(v) + '°F', ratio: true },
       { k: 'jan', t: 'January average low', d: 'NOAA nClimDiv, 1991–2020 average of January minimum temperature (°F).', kind: 'lin', f: v => f1(v) + '°F', ratio: true },
       { k: 'pcp', t: 'Annual precipitation', d: 'NOAA nClimDiv, 1991–2020 average annual precipitation (inches).', kind: 'lin', f: v => f1(v) + ' in', ratio: true },
@@ -356,7 +356,7 @@ window.PillarView = (() => {
       { k: 'dep', t: 'Adults with depression', d: 'Adults ever told by a health professional that they have a depressive disorder: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'ghlth', t: 'Fair or poor health', d: 'Adults rating their own health fair or poor: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'settle', t: 'Settlement type', d: 'Urban, dense suburb, suburb, exurb, small town or rural: the type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it (urban 5,500+, or a downtown of 10,000+ jobs per square mile; dense suburb 2,500+; suburb 750+; exurb 100+ in metropolitan counties; small town 750+ outside them; rural below). Density, not position: a dense suburb can lie at a metro’s edge.', kind: 'cat', cats: stCats, f: v => STL[v] ? STL[v][0] : '—' },
-      { k: 'ers', t: 'ERS economic type', d: 'USDA ERS County Typology Codes, 2025 edition: the county type (farming, mining, manufacturing, government or recreation dependent, or nonspecialized) holding the most residents. A county can carry more than one dependence type; its residents count under each. County types: pieces and subareas take their county’s.', kind: 'cat', cats: ersCats, f: v => ERSL[v] ? ERSL[v][0] : '—' },
+      { k: 'ers', t: 'ERS economic type', d: 'USDA ERS County Typology Codes, 2025 edition: the dependence type (farming, mining, manufacturing, government or recreation) of more than half the residents, “Two or more types” when more than one qualifies (a county can carry several: 219 do), and nonspecialized otherwise. Connecticut’s planning regions, which ERS does not code, take the types of their old counties, weighted by census tracts. County types: pieces and subareas take their county’s.', kind: 'cat', cats: ersCats, f: v => ERSL[v] ? ERSL[v][0] : '—' },
       { k: 'rucc', t: 'Rural-urban continuum', d: 'USDA ERS Rural-Urban Continuum Codes 2023 (1 = counties of metros of 1M+ … 9 = nonmetro, under 5,000 urban residents, not adjacent to a metro): the code holding the most residents.', kind: 'cat', cats: ruccCats, f: v => RUCL[v] || '—' },
       { k: 'e_pov', t: 'Residents in persistent-poverty counties', d: 'Share of residents living in counties where 20%+ of residents were poor in 1990, 2000 and 2017–21 (USDA ERS policy type). County-level: pieces take their county’s.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'e_loss', t: 'Residents in population-loss counties', d: 'Share of residents in counties whose population fell 1990–2000 and 2000–10 and 2010–20 (USDA ERS policy type, 2025 edition).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
@@ -445,9 +445,9 @@ window.PillarView = (() => {
     { k: 'int', t: 'Intensity (per resident)', d: 'Command points share ÷ share of population. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
     { k: 'dp', t: 'Directed points', d: 'The points of every site of the companies headquartered here, wherever the sites are: how much corporate activity is run from this area.', kind: 'log', f: v => f2(v) },
     { k: 'nc', t: 'Net control (directed − located)', d: 'Directed points minus command points located here: positive where more is run from here than sits here.', kind: 'chg', f: v => (v > 0 ? '+' : '') + f2(v) },
-    { k: 'hp', t: 'Headquarters points (US companies)', d: 'Points of US companies headquartered here (their whole value, by headquarters county).', kind: 'log', f: v => f2(v) },
-    { k: 'co', t: 'Companies present', d: 'Companies with a headquarters, division or major site here (a company counts once per county or atlas unit).', kind: 'log', f: v => f0(v) },
-    { k: 'ss', t: 'Secondary sites', d: 'Divisional headquarters, regional offices and major sites placed here.', kind: 'log', f: v => f0(v) },
+    { k: 'hp', t: 'Headquarters points (US companies)', d: 'Points of the headquarters and co-headquarters sites here (US companies; the headquarters share of each company’s points, not its whole value: that is directed points).', kind: 'log', f: v => f2(v) },
+    { k: 'co', t: 'Companies present', d: 'Companies with a headquarters, division or major site here. A company counts once per area, by its share of its sites here in a county or atlas unit (at most 1); CBSAs, divisions and CSAs count each company present once.', kind: 'log', f: v => f0(v) },
+    { k: 'ss', t: 'Secondary sites', d: 'Divisional headquarters, regional offices and major sites placed here. Foreign companies’ US headquarters (379 sites) are not counted here: they count in directed points.', kind: 'log', f: v => f0(v) },
   ];
   const SAP = new Set(['cpi', 'research', 'labor', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health']);
   ['cpi', 'research', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance'].forEach(p => { const i = MEAS[p].findIndex(m => m.k === 'int'); MEAS[p].splice(i + 1, 0, { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population across the CBSAs of 100,000+ residents. 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true }); });
@@ -1011,10 +1011,11 @@ window.PillarView = (() => {
         m.risk = r(n.risk_w, n.nri_p); m.sovi = r(n.sovi_w, n.nri_p); m.resl = r(n.resl_w, n.nri_p);
         m.ealpc = r(n.eal, P); m.ealr = n.bval > 0 ? 1000 * n.eal / n.bval : null;
         m.e_hrcn = r(n.eal_hrcn, P); m.e_fld = r(n.eal_ifld + n.eal_cfld, P); m.e_wfir = r(n.eal_wfir, P); m.e_hwav = r(n.eal_hwav, P); m.e_trnd = r(n.eal_trnd + n.eal_swnd + n.eal_hail, P); m.e_erqk = r(n.eal_erqk, P);
-        m.decl = a.dset ? a.dset.size : null; m.sfha = r(n.sfha_str, n.res_str); m.nfipr = r(n.nfip_sfha, n.sfha_str);
+        m.decl = a.dset ? a.dset.size : null; const fpOk = n.sfha_str > 0 && n.nfip_sfha <= n.sfha_str;   // FEMA's floodplain counts are missing for some counties (all of New York City) and below their own floodplain policies in others
+        m.sfha = fpOk ? r(n.sfha_str, n.res_str) : null; m.nfipr = fpOk ? r(n.nfip_sfha, n.sfha_str) : null;
         m.jul = r(n.jul_w, n.cl_p); m.jan = r(n.jan_w, n.cl_p); m.pcp = r(n.pcp_w, n.cl_p); m.cdd = r(n.cdd_w, n.dd_p); m.hdd = r(n.hdd_w, n.dd_p); m.warm = r(n.warm_w, n.warm_p);
         m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p);
-        if (n.pm_p != null) { m.pm25 = r(n.pm_w, n.pm_p); m.nfc = n.res_str > 0 ? 1000 * n.nfc_n / n.res_str : null; m.nfp = n.res_str > 0 ? n.nfc_paid / n.res_str : null; }
+        if (n.pm_p != null) { m.pm25 = r(n.pm_w, n.pm_p); m.nfc = n.hu > 0 ? 1000 * n.nfc_n / n.hu : null; m.nfp = n.hu > 0 ? n.nfc_paid / n.hu : null; }
         m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
       }
       if (a.oc) {
@@ -1027,7 +1028,7 @@ window.PillarView = (() => {
         const sts = ST_K.map(k => n['st_' + k] || 0), stt = d3.sum(sts); m.settle = stt > 0 ? sts.indexOf(d3.max(sts)) : null; m._st = stt > 0 ? sts.map(x => x / stt) : null;
         if ('et_nonsp' in n) {   // ERS types (residents of counties of each type)
           const P = n.pop || 0, es = ERS_K.map(k => n['et_' + k] || 0), dep = es.slice(0, 5), md = d3.max(dep);
-          m.ers = P > 0 ? (md > 0.5 * P ? dep.indexOf(md) : 5) : null;
+          const over = d3.range(5).filter(i => dep[i] > 0.5 * P); m.ers = P > 0 ? (over.length > 1 ? 6 : over.length ? over[0] : 5) : null;
           const rs = d3.range(1, 10).map(k => n['ru' + k] || 0), rt = d3.sum(rs); m.rucc = rt > 0 ? rs.indexOf(d3.max(rs)) : null;
           m.e_pov = P > 0 ? n.ep_pov / P : null; m.e_loss = P > 0 ? n.ep_poploss / P : null; m.e_lowemp = P > 0 ? n.ep_lowemp / P : null; m.e_retire = P > 0 ? n.ep_retire / P : null;
         }
@@ -1035,6 +1036,8 @@ window.PillarView = (() => {
       if (pid === 'cpi') {
         const n = a.cx || { cp: 0, hp: 0, dp: 0, ss: 0, co: 0 }, USPC = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
         m.pts = n.cp; m.dp = n.dp; m.hp = n.hp; m.co = n.co; m.ss = n.ss; m.nc = n.dp - n.cp;
+        const CL = D.cpiC && D.cpiC.co_levels;   // companies are counted once per CBSA, division or CSA (not the sum of their counties)
+        if (CL && (lv === 'cbsa' || lv === 'div' || lv === 'csa')) { const t = (CL[lv] || {})[a.k] ?? (lv === 'csa' ? (CL.cbsa || {})[a.k] : undefined); if (t != null) m.co = t; }
         m.int = b.pop > 0 ? (n.cp / 1000) / (b.pop / USPC) : null;
         m.ix = 100 * Math.log1p(n.cp) / Math.log1p(mx);
       }
@@ -1059,7 +1062,7 @@ window.PillarView = (() => {
         m.int = n.pop > 0 ? (n.pts / 1000) / (n.pop / USP3) : null;
         const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
         m.rel = n.pts > 0 ? 1 - (n.alloc + n.fill) / n.pts : null;
-        m.gsh = n.jobs > 0 ? (n.fedjobs + n.postal + n.statejobs + n.localjobs) / n.jobs : null; m.cpc = n.pop > 0 ? n.contracts * 1e6 / n.pop : null;
+        m.gsh = n.jobs > 0 ? (n.fedjobs + (n.fed_hosp || 0) + n.postal + n.statejobs + (n.state_ex || 0) + n.localjobs) / n.jobs : null; m.cpc = n.pop > 0 ? n.contracts * 1e6 / n.pop : null;
         m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
       }
       if (a.y) { const _r = (x, y) => y > 0 ? x / y : null; m.cmw = a.y.bo_mw != null ? _r(1000 * a.y.bo_mw, a.y.jobs) : null; m.cbs = a.y.bo_mw ? _r(a.y.build_mw, a.y.bo_mw) : null;

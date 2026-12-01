@@ -44,6 +44,14 @@ import build_keys as bk  # noqa: E402
 ADD = ("cp", "hp", "dp", "ss")
 GAZ = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_place_national.zip"
 CITY_MIN = 3        # a coordinate shared by this many companies is a city point
+HQ_KM = 60          # an EDGAR headquarters address further than this from the ledger's point is not used
+
+
+def km(a, b):
+    import math
+    p1, p2 = math.radians(a[0]), math.radians(b[0]); dl = math.radians(b[1] - a[1])
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
 SUFFIX = r"\s+(city|town|village|borough|cdp|municipality|city and borough|urban county|consolidated government|" \
          r"metropolitan government|unified government|metro government)\b.*$"
 
@@ -85,6 +93,15 @@ def main():
         x = cb(c); in_cbsa[(x[2] or "", None)].append(j); in_cbsa[(x[2] or "", x[3])].append(j)
     near = lambda pt, js: min(js, key=lambda j: U[j][2].distance(pt))
     locs = core["locs"]; site_unit, moved = [], 0
+    # headquarters at their SEC EDGAR business address (build_cpi_hq_addresses.py), when it lies within HQ_KM of the ledger point
+    hq_moved, hqp = 0, os.path.join(HERE, "cpi_hq_addresses.csv")
+    if os.path.exists(hqp):
+        hq = {int(r["company_id"]): (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(open(hqp)) if r["lat"]}
+        for l in locs:
+            g = hq.get(l[0])
+            if g and l[1] in ("H", "C") and km(g, (l[7], l[8])) <= HQ_KM and (round(l[7], 4), round(l[8], 4)) != (round(g[0], 4), round(g[1], 4)):
+                l[7], l[8] = round(g[0], 5), round(g[1], 5); l[10] = "SEC EDGAR business address"; hq_moved += 1
+        json.dump(core, open(os.path.join(HERE, "cpi_core.json"), "w"), separators=(",", ":"))
     cbsa_of = lambda l: "" if l[6] == "NONMETRO" else l[6]   # NONMETRO: a site outside any CBSA
     for l in locs:
         cbsa, lat, lon, div = cbsa_of(l), l[7], l[8], l[12]
@@ -224,6 +241,16 @@ def main():
     for i, l in enumerate(locs):
         for u, _, w in cells[i]:
             cos["c" + ucty[u]][l[0]] += w
+    # (review 2026-12-01) companies present in CBSAs, metropolitan divisions and CSAs: each company once per area (co is not
+    # additive, so the viewer reads these instead of summing counties)
+    lv_cos = {lv: collections.defaultdict(collections.Counter) for lv in ("cbsa", "div", "csa")}
+    for i, l in enumerate(locs):
+        for u, _, w in cells[i]:
+            x = cb(ucty[u])
+            for lv, key in (("cbsa", x[2]), ("div", x[3] or x[2]), ("csa", x[4])):
+                if key:
+                    lv_cos[lv][key][l[0]] += w
+    levels = {lv: {k: round(sum(min(1.0, w) for w in cs.values()), 3) for k, cs in d.items()} for lv, d in lv_cos.items()}
     for u in units:
         k = u["unit_id"]; c = "c" + u["county_fips"]
         if k in rows:
@@ -259,9 +286,9 @@ def main():
     p = os.path.join(HERE, "cpi_units.json")
     json.dump(res, open(p, "w"), separators=(",", ":"))
     pc = os.path.join(HERE, "cpi_counties.json")
-    json.dump(dict(pillar="cpi", unit="county (2023 FIPS)", rows=crows, **meta), open(pc, "w"), separators=(",", ":"))
+    json.dump(dict(pillar="cpi", unit="county (2023 FIPS)", rows=crows, co_levels=levels, **meta), open(pc, "w"), separators=(",", ":"))
     print(f"cpi_units.json: {len(rows):,} units, {len(srows)} subareas ({os.path.getsize(p) / 1e3:.0f} KB); cpi_counties.json: "
-          f"{len(crows):,} counties (county file: {len(old):,}); sites {len(locs):,} ({moved} moved by the CBSA rule; "
+          f"{len(crows):,} counties (county file: {len(old):,}); sites {len(locs):,} ({hq_moved} headquarters at EDGAR addresses; {moved} moved by the CBSA rule; "
           f"{n_city:,} city-level sites shared by place jobs; {len(city_place) - n_city:,} city points kept as points); "
           f"rollup gaps (largest, areas over 0.01) {worst}; largest subarea-sum gap {sub_gap:.1e}; "
           f"largest county changes from the county file: {moves[:12]}; LODES years not 2024: "

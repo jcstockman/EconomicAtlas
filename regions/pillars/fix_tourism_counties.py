@@ -14,7 +14,9 @@ in both counties, and the national total stays at 1,000 points.
 
 Method changes (v1.0.1 -> v1.1, 2026-12-01, pillar review):
   outdoor economy   each state's BEA outdoor recreation value added (the v1 state totals) is shared to its counties by
-                    QCEW 2025 jobs in the outdoor industries only: nature parks and similar (712, all owners), golf
+                    QCEW 2025 jobs in the outdoor industries only: nature parks and similar (712190) and historical
+                    sites (712120), all owners (review 2026-12-01: v1.1 used all of 712, so museums and zoos, scored in
+                    Culture, gave Manhattan 22% of New York State's outdoor value added), golf
                     courses (713910), skiing facilities (713920), marinas (713930), RV parks and campgrounds (721211),
                     recreational camps (721214) and scenic and sightseeing transportation (487), private. v1 used all of
                     712 + 713, so casinos, fitness centres and amusement parks drove the key. Suppressed cells: the
@@ -37,7 +39,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import build_crosswalk as bx  # noqa: E402
 
 QCEW_IND = "https://data.bls.gov/cew/data/api/2025/a/industry/{n}.csv"
-OUTDOOR = {"712": None, "713910": "5", "713920": "5", "713930": "5", "721211": "5", "721214": "5", "487": "5"}   # NAICS: owner (None = all)
+OUTDOOR = {"712190": None, "712120": None, "713910": "5", "713920": "5", "713930": "5", "721211": "5", "721214": "5", "487": "5"}   # NAICS: owner (None = all)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOVES = [  # (from county, to county, seats, what)

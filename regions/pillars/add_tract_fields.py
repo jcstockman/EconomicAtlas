@@ -45,6 +45,7 @@ LABELS = {
     "pm_p": "Residents of tracts with a modelled PM2.5 estimate (ACS 2020-2024)",
     "nfc_n": "NFIP flood insurance claims with a loss in 2000-2025 (OpenFEMA v3, by census tract)",
     "nfc_paid": "Amount paid on NFIP claims with a loss in 2000-2025, $ (building, contents, ICC)",
+    "hu": "Housing units (ACS 2020-2024; as the Housing layer)",
     "hm_app": "Home-purchase mortgage applications with a decision, 2024 (HMDA)",
     "hm_orig": "Home-purchase mortgages originated, 2024 (HMDA)",
     "hm_den": "Home-purchase mortgage applications denied, 2024 (HMDA)",
@@ -147,7 +148,14 @@ def main():
     for u, vals in U.items():
         C[units[u]["county_fips"]].update(vals)
     rnd = lambda f, v: round(v, 1) if f in ("pm_w",) else (round(v) if abs(v) >= 100 else round(v, 3))
-    for pillar, fs in (("climate", ["pm_w", "pm_p", "nfc_n", "nfc_paid"]), ("housing", ["hm_app", "hm_orig", "hm_den", "hm_amt"])):
+    # housing units (ACS 2020-2024, the Housing layer's hu) go to the climate files too: flood claims per 1,000 homes divide
+    # by them (review 2026-12-01: the NFIP file's residential structures ran from 0.14 to 2.95 per housing unit)
+    hcf = json.load(open(os.path.join(a.pillars, "housing", "counties.json"))); huf = json.load(open(os.path.join(HERE, "housing_units.json")))
+    for d, rows in ((hcf, C), (huf, U)):
+        i = d["fields"].index("hu")
+        for k, r in d["rows"].items():
+            rows[k]["hu"] = r[i]
+    for pillar, fs in (("climate", ["pm_w", "pm_p", "nfc_n", "nfc_paid", "hu"]), ("housing", ["hm_app", "hm_orig", "hm_den", "hm_amt"])):
         cf = json.load(open(os.path.join(a.pillars, pillar, "counties.json")))
         uf = json.load(open(os.path.join(HERE, f"{pillar}_units.json")))
         for d, rows in ((cf, C), (uf, U)):
