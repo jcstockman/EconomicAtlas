@@ -5,14 +5,17 @@ published row (data/pillars/tourism/counties.json). The pieces of split counties
 value x their share of the county from the component's source below the county:
   lodging (17.5%)          p_lodge, lodge, food, fill    QCEW 2025 NAICS 72 jobs, allocated as for Base (no 721 below counties)
   visitor-serving excess   p_exc, exc                    the piece's NAICS 71 + 72 jobs above the county's benchmark rate
-  (17.5%)                                                (median jobs per resident of its population class) x its residents
+  (17.5%)                                                (jobs per daytime resident for its daytime population class and
+                                                         income, counties v1.1) x the piece's daytime population (residents
+                                                         + QCEW jobs - k x ACS employed residents, from Outcomes' unit file)
   second homes (12.5%)     p_home, home                  ACS 2020-2024 B25004_006 (seasonal, recreational or occasional),
                                                          summed from tracts (exact)
   destinations (17.5%)     p_dest, visits, parkatt       national parks: each park's county part shared by the area of its
                                                          NPS boundary in each piece (NPS Land Resources Division boundaries);
                                                          small sites and resort complexes at their coordinates
                                                          (tourism_places.csv); p_dest by sqrt per destination, as the points are
-  outdoor economy (10%)    p_out, outva, alloc           QCEW 2025 NAICS 71 jobs (the county figure is shared by 712 + 713)
+  outdoor economy (10%)    p_out, outva, alloc           QCEW 2025 NAICS 71 jobs (the county figure is shared by the outdoor
+                                                         industries since counties v1.1: 712, 713910-30, 721211, 721214, 487)
   culture and sports       p_cult, musrev, seats         museums, zoos, aquariums and botanical gardens (IRS Exempt
   (12.5%)                                                Organizations Business Master File, NTEE A50-A57, D50, C41) by ZIP,
                                                          sqrt per institution; major-league venues at their coordinates,
@@ -27,6 +30,7 @@ A ZIP is spread over its 2020 ZCTA's tracts by population x the share of each tr
 take their piece's QCEW-based values by the subarea keys (data/geo/subareas.json), the rest from the same tracts, park
 boundaries and points (also in the counties kept whole as one piece). Pieces add up exactly to their county in every field. The activity mix stays keyed.
 Writes tourism_units.json next to this script (published as data/pillars/tourism/units.json).
+Needs outcomes_units.json next to this script (make outcomes).
 usage: python3 build_tourism_units.py --cache DIR --pillars DIR [--geo DIR]   (geo: the atlas's data/geo, default DIR/../geo)
 needs shapely.
 """
@@ -220,17 +224,21 @@ def main():
     sp.fill_qcew(q, a.pillars)
     qall = {r["unit_id"]: float(r["emplvl"]) for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2025_units.csv")))
             if r["level"] == "total" and r["emplvl"] not in ("", None)}
-    eb = tc["excess_benchmark"]
-    rate_of = lambda pop: eb["rate"][max(i for i, lo in enumerate(eb["classes"]) if pop >= lo)]
+    # the county's benchmark: NAICS 71 + 722 jobs per daytime resident (counties v1.1); a piece's or subarea's daytime
+    # population is its residents + its jobs - k x its employed residents (ACS, from Outcomes' unit file)
+    eb = tc["excess_benchmark"]; kday = eb["k"]
+    ou = json.load(open(os.path.join(HERE, "outcomes_units.json"))); OUF = {f: i for i, f in enumerate(ou["fields"])}
+    emp = {x: max(0.0, r[OUF["clf"]] - r[OUF["unemp"]]) for x, r in list(ou["rows"].items()) + list(ou["subareas"].items())}
+    daytime = lambda pop, jobs, x: max(0.5 * pop, pop + jobs - kday * emp.get(x, 0.0))
     for c, ps in pieces.items():                # every piece (subareas of counties kept whole as one piece too)
         crow = tc["rows"].get(c)
         if not crow:
             continue
-        rate = rate_of(crow[FI["pop"]])
+        rate = eb["rate"].get(c, 0.0)
         for p in ps:
             j71, j72, j51 = (q[p].get(s, 0.0) for s in ("71", "72", "51"))
             vals = {"q71": j71, "q72": j72, "q51": j51, "qall": qall.get(p, 0.0), "pop": pop25[p],
-                    "exc": max(0.0, j71 + j72 - rate * pop25[p])}
+                    "exc": max(0.0, j71 + j72 - rate * daytime(pop25[p], qall.get(p, 0.0), p))}
             ss = sub_of_piece.get(p, [])
             for k, v in vals.items():
                 raw[p][k] = v
@@ -240,7 +248,7 @@ def main():
                     ks = (sk.get(key[k]) or sk["u_pop"]).get(p)
                     raw[s][k] = vals[k] * (ks[j] if ks else 0.0)
             # subareas' excess: their 71 + 72 jobs above the rate, scaled to the piece's
-            se = [max(0.0, raw[s]["q71"] + raw[s]["q72"] - rate * raw[s]["pop"]) for s in ss]
+            se = [max(0.0, raw[s]["q71"] + raw[s]["q72"] - rate * daytime(raw[s]["pop"], raw[s]["qall"], s)) for s in ss]
             for s, x in zip(ss, se):
                 raw[s]["exc"] = x
 
@@ -308,7 +316,7 @@ def main():
                 srows[s] = [round(x, 6 if abs(x) >= 1 else 10) for x in o]
     worst = max(abs(sum(rows[p][i] for p in ps) - tc["rows"][c][i]) / abs(tc["rows"][c][i])
                 for c, ps in split.items() if c in tc["rows"] for i in range(len(fields)) if tc["rows"][c][i])
-    res = {"pillar": "tourism", "version": "2.0 (atlas units)", "unit": "atlas unit: whole counties as published; pieces of "
+    res = {"pillar": "tourism", "version": "2.1 (atlas units)", "unit": "atlas unit: whole counties as published; pieces of "
            "the split counties and their subareas from QCEW sectors, ACS tracts, park boundaries, venues, resorts and museums",
            "fields": fields, "field_labels": tc.get("field_labels", {}), "weights": tc.get("weights"),
            "method": {f: SRC.get(f, "derived (sum of parts; culture: museums sqrt share and seats share)") for f in fields},
