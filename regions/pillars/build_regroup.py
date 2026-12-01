@@ -23,21 +23,25 @@ v1 county file (data/pillars/<id>/counties_v1.json, else counties.json) and its 
                                  storage and geothermal nameplate MW in service since 2021 or under construction
                                  (EIA-860 2025), sqrt per plant.
   Government & Defense (public)  federal civilian 27.8, military 22.2, state government 16.7, federal contracts 22.2,
-                                 federal labs 11.1. State government less colleges and universities (6112, 6113) and
-                                 hospitals (622), state-owned (QCEW 2025; suppressed county cells filled from the state
-                                 remainder by college jobs and hospital beds). Contracts less the contracts of the FFRDC
-                                 operators (the labs stay here, as their R&D). Grants leave (Universities & Research).
-  Health Care (health)           regional health jobs 30: health care jobs (621 private, 622 all) above the median rate
-                                 per resident of counties of the same size class (<50k, 50k-250k, 250k-1M, 1M+);
-                                 non-resident Medicare stays 30: fee-for-service inpatient cases at the county's
-                                 hospitals by patients whose ZIP is outside the county (CMS Hospital Service Area File
+                                 federal labs 11.1. State government less schools, colleges and universities (6111,
+                                 6112, 6113) and hospitals (622), state-owned (QCEW 2025; suppressed county cells filled
+                                 from the state remainder by public institutions' IPEDS staff and state hospital beds).
+                                 Federal civilian jobs less federal hospitals (622, own code 1: Health Care counts them).
+                                 Contracts less the contracts of the FFRDC operators and Johns Hopkins APL (the labs stay
+                                 here, as their R&D). Grants leave (Universities & Research).
+  Health Care (health)           regional health jobs 30: health care jobs (621 private, 622 all) above the rate per
+                                 resident expected for the county's population (a log-log curve through the median
+                                 county, flat above 500,000 residents); regional Medicare stays 30: fee-for-service
+                                 inpatient cases by patients living 50 km or more from the hospital, beyond 500 km only
+                                 at hospitals with a major medical school affiliation (CMS Hospital Service Area File
                                  2025; suppressed cells of 1-10 counted as 3); physicians 15; life sciences 25 (3254,
                                  3391, 541714). NIH is Universities & Research's; hospital beds are context.
 Atlas units: whole counties keep their county rows. Pieces of split counties and subareas take each county value x
 their share: unchanged fields by their v2.0 unit values; new fields from placed sources (FAF key jobs from the QCEW piece
 file; pharma and devices from Health's unit file; build-out plants at their coordinates; state colleges and hospitals by
 Labor's college jobs and Health's hospital jobs; operator contracts at their lab sites; regional health jobs from each
-area's own jobs and population against its county's size-class median; Medicare stays at the hospitals' ZIP codes).
+area's own jobs and population against the rate expected for its county's population; Medicare stays, all and
+regional, at the hospitals' ZIP codes).
 Pieces add up to their county in every field.
 Writes regroup/<id>_counties.json and regroup/<id>_units.json next to this script.
 usage: python3 build_regroup.py --cache DIR --pillars DIR [--geo DIR]
@@ -293,7 +297,7 @@ def main():
         n["pts"] = n["p_ba25"] + n["p_skilled"] + n["p_dyn"]; NL[c] = n
     T = {f: lc["totals"][f] for f in ("ba25", "skilled", "dyn_h", "dyn_g", "pop1664")}
     cf = {"pillar": "labor", "version": "3.0", "unit": lc["unit"], "fields": F, "weights": W, "totals": T,
-          "field_labels": {f: lc["field_labels"].get(f, f) for f in F} | {"pts": "Talent points", "p_dyn": "Dynamism points"},
+          "field_labels": {f: lc["field_labels"].get(f, f) for f in F} | {"pts": "Talent points", "p_ba25": "Degree holders points", "p_skilled": "Skilled occupations points", "p_dyn": "Dynamism points"},
           "rows": to_rows(NL, F)}
     ou = ld_units("labor")
     SRC = {f: ("old", f) for f in ("p_ba25", "p_skilled", "p_dyn", "ba25", "skilled", "dyn_h", "dyn_g", "pop1664")} | {"alloc": ("old", "p_skilled"), "fill": ("old", "p_dyn")}
@@ -424,7 +428,7 @@ def main():
         n["alloc"] = n["p_frt"] + n["p_transit"]
         n["pts"] = sum(n[f] for f in F if f.startswith("p_"))
     T = {f: v for f, v in xc["totals"].items() if f != "mw"} | {"frt_ktons": Tkt, "frt_val": Tval}
-    cf = {"pillar": "infrastructure", "version": "3.1", "unit": xc["unit"], "fields": F, "weights": W, "totals": T,
+    cf = {"pillar": "infrastructure", "version": "3.2", "unit": xc["unit"], "fields": F, "weights": W, "totals": T,
           "field_labels": {f: xc["field_labels"].get(f, f) for f in F} | {"p_bb": "Broadband points", "p_port": "Port points (sqrt per port complex; seaports and land ports of entry)", "port_teu": "Container TEUs 2023 (top seaports) and land-port trucks x 2 (BTS, Nov 2025-Oct 2026)", "p_transit": "Transit points (sqrt per metro or micropolitan system)", "frt_ktons": "Freight originating + terminating 2024, thousand tons (FAF5.7.1, shared by wholesale and transport jobs)"},
           "rows": to_rows(NX, F)}
     ou = ld_units("infrastructure")

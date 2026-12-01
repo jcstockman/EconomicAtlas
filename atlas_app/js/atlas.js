@@ -93,7 +93,7 @@
     document.querySelectorAll('#pillars button[data-p]').forEach(b => b.setAttribute('aria-current', b.dataset.p === cur ? 'page' : 'false'));
     groups().filter(g => g.ids).forEach(g => {
       const b = document.querySelector(`#pillars button[data-g="${g.k}"]`); if (!b) return; const on = g.ids.includes(cur);
-      b.setAttribute('aria-current', on ? 'page' : 'false'); b.querySelector('.cur').textContent = on ? ': ' + nameOf(cur) : '';
+      b.setAttribute('aria-current', on ? 'page' : 'false'); b.querySelector('.cur').textContent = on ? ': ' + ((A.reg.pillars.find(p => p.id === cur) || {}).short || nameOf(cur)) : '';   // the short name, as the profile strip and Composite use
     });
     // (review 2026-12-01) on a narrow screen the bar scrolls: bring the current entry into view
     const now = document.querySelector('#pillars [aria-current="page"]'), bar = document.getElementById('pillars');
@@ -113,7 +113,7 @@
       <h3>Components${hasW ? ' and starting weights' : ''}</h3>
       <table class="spec"><thead><tr><th>Component</th><th>Measure</th><th>Source</th><th>Vintage</th><th class="num">${hasW ? 'Weight' : ''}</th></tr></thead><tbody>${rows}</tbody></table>
       <dl class="facts">${dl}</dl>
-      <p class="note">This pillar has no data in the atlas yet. When it is built it will share 1,000 points across 2023 counties and add up to the same metro, division, CSA and region levels as Corporate Power. <a href="${esc(A.reg.atlas.plan)}" target="_blank" rel="noopener">Read the plan</a>.</p>
+      <p class="note">This pillar has no data in the atlas yet. When it is built it will share 1,000 points across the 3,144 counties (2023 boundaries) and add up to the same metro, division, CSA and region levels as Corporate Power. <a href="${esc(A.reg.atlas.plan)}" target="_blank" rel="noopener">Read the plan</a>.</p>
     </div>`;
   }
 
@@ -227,7 +227,7 @@
     const p = A.reg.pillars.find(x => x.id === id);
     document.body.dataset.view = id === 'cpimap' ? 'map' : id === 'metro' ? 'metro' : liveMap(p) ? 'pillar' : 'card';
     const sub = document.querySelector('header.top .sub');
-    if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpimap' ? A.cpiSub : SUBS[id] || esc('Economic indices of US metro areas: each point pillar shares 1,000 points across the same 2023 counties and the atlas geography. ' + liveText(false) + '.'); }
+    if (sub) { if (!A.cpiSub) A.cpiSub = sub.innerHTML; sub.innerHTML = id === 'cpimap' ? A.cpiSub : SUBS[id] || esc('Economic indices of US metro areas: each point pillar shares 1,000 points across the same 3,144 counties (2023 boundaries) and the atlas geography. ' + liveText(false) + '.'); }
     landmark(id, p, push);
     if (id === 'cpimap') {
       if (push && !LEDGER.test(location.hash.slice(1))) A.setHash('cpi-ledger');

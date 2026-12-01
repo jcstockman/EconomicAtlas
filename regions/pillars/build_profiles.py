@@ -26,7 +26,10 @@ v1 profiles (2026-11) were clustered on the seven original pillars, with Finance
               median household income, household-weighted mean of member counties; ACS 2020-2024 B25077, B19013,
               B11001), age (median age, population-weighted mean; B01002), ealpc (expected annual natural-hazard loss
               per resident, FEMA NRI via the Climate county file)
-The contrasts are kept from the published file (they compare components, not profiles).
+contrasts   recomputed from the current pillars at CBSA level (2026-12-01, review step 7): intensities are the area's share of
+            the pillar's points over its population share; wages are Economic Base's QCEW 2025 wage mass, logistics jobs
+            Infrastructure's; the branch share is the Corporate Power ledger's; the R&D branch shares come from the
+            2026-11-18 patent assignee flows and keep that table's metros
 Writes composite_profiles.json next to this script (published as data/pillars/composite/profiles.json).
 usage: python3 build_profiles.py --cache DIR --pillars DIR   (DIR: the published data/pillars, for Corporate Power,
        Finance, Base, Climate and the old profiles; the other pillars are read from this folder and regroup/)
@@ -176,6 +179,55 @@ def sub_names(profile, Cs, n):
         if seen[nm] > 1:
             nm = f"{nm}: {LABEL[P[o[1]]]}-leaning" if q != core and hi and d[o[1]] > 0.05 else f"{nm} ({seen[nm]})"
         out.append((nm, ds))
+    return out
+
+
+def contrasts(old, groups, pts, pop, T, pillars):
+    """The Composite panel's four contrast tables, from the current pillars (2026-12-01): which metros stand out on one
+    measure against another."""
+    base = json.load(open(os.path.join(pillars, "base", "counties.json"))); bf = base["fields"]
+    inf = json.load(open(os.path.join(pillars, "infrastructure", "counties.json"))); xf = inf["fields"]
+    core = json.load(open(os.path.join(pillars, "cpi", "core.json")))
+    bs = {m["c"]: m.get("bs") for m in core["metros"]}
+    W = {c: r[bf.index("wages25")] or 0.0 for c, r in base["rows"].items()}; LJ = {c: r[xf.index("logjobs")] or 0.0 for c, r in inf["rows"].items()}
+    TW, TL = sum(W.values()), sum(LJ.values())
+    rows = {}
+    for k, cs in groups.items():
+        P_ = sum(pop.get(c, 0.0) for c in cs); sh = P_ / T if T else 0
+        if sh <= 0:
+            continue
+        it = lambda p: round(sum(pts[p].get(c, 0.0) for c in cs) / 1000 / sh, 2)
+        rows[k] = {"k": k, "pop": round(P_), "talent": it("labor"), "command": it("cpi"), "innov": it("innovation"), "tour": it("tourism"),
+                   "logi": round(sum(LJ.get(c, 0.0) for c in cs) / TL / sh, 2), "wage": round(sum(W.get(c, 0.0) for c in cs) / TW / sh, 2),
+                   "branch": bs.get(k), "cp": round(sum(pts["cpi"].get(c, 0.0) for c in cs), 2)}
+    def rho(xs, ys):
+        def rk(v):
+            o = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0] * len(v)
+            for n_, i in enumerate(o):
+                r[i] = n_
+            return r
+        a_, b_ = rk(xs), rk(ys); n = len(a_); ma, mb = sum(a_) / n, sum(b_) / n
+        return sum((x - ma) * (y - mb) for x, y in zip(a_, b_)) / math.sqrt(sum((x - ma) ** 2 for x in a_) * sum((y - mb) ** 2 for y in b_))
+    O = {c["id"]: c for c in old}; out = []
+    big = [r for r in rows.values() if r["pop"] >= 250000]
+    tc = sorted(big, key=lambda r: -(r["talent"] / max(r["command"], 0.05)))[:12]
+    out.append({"id": "talent_command", "title": "Skilled workforce, few headquarters", "x": "talent", "y": "command", "xl": "Talent intensity (degrees, skilled jobs, dynamism)",
+                "yl": "Corporate Power intensity", "note": "Metros of 250k+ whose Talent intensity (degree holders, skilled occupations and young-firm dynamism) most exceeds their Corporate Power intensity, relative to population.", "rows": tc})
+    if "innov_command" in O:   # R&D branch shares from the patent assignee flows (2026-11-18); the other figures current
+        ic = dict(O["innov_command"]); ic["rows"] = [{**rows.get(r["k"], {}), "rbs": r.get("rbs"), "icr": r.get("icr")} for r in ic["rows"] if r["k"] in rows]
+        ic["note"] = ic["note"].rstrip(".") + ". R&D branch shares from the 2026-11-18 patent flows; the other figures current."
+        out.append(ic)
+    bl = [r for r in rows.values() if r["cp"] >= 2 and r["branch"] is not None]
+    out.append({"id": "branch_logistics", "title": "Run from elsewhere, and logistics", "x": "branch", "y": "logi", "xl": "CPI branch share (run from elsewhere)", "yl": "Logistics workforce intensity",
+                "note": f"Metros with 2+ Corporate Power points and the highest share of it run from elsewhere, with their logistics-jobs intensity. Across those {len(bl)} metros, branch share and logistics intensity rank-correlate at ρ = {rho([r['branch'] for r in bl], [r['logi'] for r in bl]):.2f}.",
+                "rows": sorted(bl, key=lambda r: -r["branch"])[:12]})
+    tw = [r for r in rows.values() if r["pop"] >= 100000 and r["wage"] > 0]
+    out.append({"id": "tour_wage", "title": "Visitors against the local payroll", "x": "tour", "y": "wage", "xl": "Tourism intensity", "yl": "Wage-mass intensity",
+                "note": "Metros of 100k+ with the highest Tourism intensity relative to wage-mass intensity (Economic Base, QCEW 2025 wages): where visitors weigh most against the local payroll.",
+                "rows": sorted(tw, key=lambda r: -(r["tour"] / r["wage"]))[:12]})
+    for c in out:
+        if c["id"] in O and O[c["id"]].get("title"):
+            c["title"] = O[c["id"]]["title"]
     return out
 
 
@@ -381,11 +433,12 @@ def main():
     out["levels_note"] = ("Divisions, CSAs and counties are assigned to the nearest CBSA profile centre, then the nearest subtype centre, on "
                           "the same shrunk intensities; undivided CBSAs and CBSAs outside CSAs keep their CBSA profile.")
     out["corr_points"] = corr_points; out["corr_intensity"] = corr_int
-    out["contrasts"] = old.get("contrasts", [])
+    out["contrasts"] = contrasts(old.get("contrasts", []), G["cbsa"], pts, pop, T, a.pillars)
     out["pillars_desc"] = []
     out["refreshed"] = ("2026-12-01: re-clustered on all ten pillars after the pillar review's method rebuilds (Universities & Research "
-                        "dollar parity, Health Care regional stays, Infrastructure transit and port complexes, Tourism outdoor and excess). "
-                        "The contrasts are kept from 2026-11-18.")
+                        "dollar parity, Health Care regional stays, Infrastructure transit and port complexes, Tourism outdoor and excess), and again "
+                        "after the data fixes of step 5 (Finance headquarters, Health benchmark and catchment, refining, state schools and federal hospitals). "
+                        "The contrasts are recomputed from the current pillars (R&D branch shares from the 2026-11-18 patent flows).")
     out["context_fields"] = old.get("context_fields")
     out["fit_note"] = ("Profile fit = distance to own profile centre ÷ distance to the nearest other centre, on log shrunk intensity "
                        "(at most 1, since every area takes its nearest centre).")

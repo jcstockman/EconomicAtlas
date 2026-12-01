@@ -1,4 +1,4 @@
-// Corporate Power pillar: the v19.1 Metro Power Map code, started by js/atlas.js with its data files.
+// Corporate Power pillar: the v19.2 Metro Power Map code, started by js/atlas.js with its data files.
 window.CPIMap = (D, G) => {
 const M = D.metros, DV = D.divs, CS = D.csas;
 const ALLN = [...M, ...DV, ...CS];
@@ -567,7 +567,7 @@ function nationalPanel() {
     <div class="note">Each company gets points in proportion to √(US revenue), 1,000 in total. 60% sit at its headquarters, 25% are split across divisional HQs and 15% across regional offices and major sites (plants, distribution centers, operations centers). When a company has no sites in a tier, that share stays at HQ. Control flows trace site points back to the metro whose HQ directs them; a foreign company is directed from its US headquarters.</div>
     <div class="note">Click a metro or a flow for detail; search for any company to see its footprint. Metro boundaries follow the 2023 OMB delineations; counties without sites in the data are assigned from the 2020 delineation, so a few outer counties may differ. The Divisions level splits the 11 largest metros into their 37 metropolitan divisions; flows between divisions of one metro then show as control flows, and site-less counties are drawn in the nearest division. The CSAs level merges metros into their 2023 Combined Statistical Areas (176 hold points); metros outside any CSA stay as they are, and flows between metros of one CSA become internal.</div>
     <div class="note">Leading sector is the sector with the most points located in an area, from all companies. Orientation classes an area by how much of what is located there is run from elsewhere (branch share) and by directed ÷ located points; it follows the sector filter, so it can show, for example, where health care is directed from.</div>
-    <div class="note">Sources: company 10-K filings, company websites and press releases, SEC XBRL and annual reports for foreign companies' US revenue. 604 companies (192 points) use estimated revenue; 577 sites were re-verified on the web in Nov 2026; 75 remain known but not re-verified. Index v19, 16 Nov 2026.</div>`;
+    <div class="note">Sources: company 10-K filings, company websites and press releases, SEC XBRL and annual reports for foreign companies' US revenue. 604 companies (192 points) use estimated revenue; 577 sites were re-verified on the web in Nov 2026; 75 remain known but not re-verified. Index v19.2 (atlas units), 1 Dec 2026.</div>`;
 }
 function regionsPanel() {
   const c = rgCut(), L0 = RG.lenses.find(l => l.id === S.rgLens), k = rgKAct(), ty = rgIsTypes();
