@@ -15,7 +15,7 @@
   --surface: #fcfcfb;
   --ink: #0b0b0b;
   --ink-2: #52514e;
-  --muted: #7d7b75;
+  --muted: #6b6963;
   --hair: #e1e0d9;
   --axis: #c3c2b7;
   --land: #ecebe6;
@@ -355,9 +355,22 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
   .plv .toolbar .seg { flex-wrap: wrap; max-width: 100%; }
   .plv .toolbar select { max-width: calc(100vw - 120px); }
 }
+/* (review 2026-12-01) phones: the ledger's buttons wrap, legends stay small and scroll, the bar shows it scrolls */
+@media (max-width: 600px) {
+  body > .toolbar .seg { flex-wrap: wrap; }
+  body > .toolbar { flex-wrap: wrap; }
+  #pvleg, #pl-legend, #legend { max-height: 92px; max-width: calc(100% - 24px); overflow-y: auto; font-size: 11px; padding: 6px 8px; }
+  #pillars { mask-image: linear-gradient(to right, #000 93%, transparent); -webkit-mask-image: linear-gradient(to right, #000 93%, transparent); }
+}
+/* (review 2026-12-01) a skip link and a screen-reader-only status line */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); font: inherit; }
+.skip:focus { top: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[role="main"]:focus { outline: none; }
 </style>
 </head>
 <body>
+<button type="button" class="skip" id="skip">Skip to content</button>
 <header class="top">
   <h1>Metro Economic Atlas</h1>
   <div class="sub">Corporate Power: where America's largest companies are run from, and where they operate. Index v19.1: <b>3,071</b> companies, <b>1,000</b> points, <b>711</b> metro and micro areas in <b>178</b> combined areas. The other pillars, context layers and views are in the bar below.</div>
@@ -395,9 +408,10 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
     <div class="legend" id="legend"></div>
     <div class="tip" id="tip" role="status"></div>
   </div>
-  <aside class="panel" id="panel" aria-live="polite"></aside>
+  <aside class="panel" id="panel"></aside>
 </div>
-<main class="view" id="view" aria-live="polite"></main>
+<div class="view" id="view"></div>
+<div class="sr" id="srstatus" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="js/cpi-map.js"></script>

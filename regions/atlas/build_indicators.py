@@ -6,8 +6,9 @@ Components, per atlas unit:
                county pieces: the county's figures shared by the sub-county method below); land area (2020 Gazetteer)
   ACS          2020-2024 five-year estimates summed from 2020 tracts (every unit is a set of whole tracts); income and
                home-value brackets for estimated medians
-  QCEW 2024    establishments, employment, wages: total, government (federal + state + local), private, and the 11
-               private supersectors (regions/data/qcew_2024_units.csv)
+  QCEW 2025    establishments, employment, wages: total, government (federal + state + local), private, and the 11
+               private supersectors (regions/data/qcew_2025_units.csv; 2024 until 2026-12-01, when the pillar views had
+               moved to 2025)
   BEA 2024     GDP (current, real), personal income and transfers, earnings by place of work (regions/data/bea_units.csv)
 Sub-county population (pieces): 2025 estimates from regions/pieces/build_tract_estimates.py (2020 blocks grown by their
 city or town's 2020-2025 growth in the Census Bureau's sub-county estimates, controlled to the county), carried in
@@ -41,6 +42,7 @@ import build_crosswalk as bx  # noqa: E402
 import build_keys as bk  # noqa: E402
 import apply_bea as ab  # noqa: E402
 import apply_qcew as aq  # noqa: E402
+QCEW_YEAR = "2025"
 
 GAZ = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_tracts_national.zip"
 INC_EDGES = [0, 10e3, 15e3, 20e3, 25e3, 30e3, 35e3, 40e3, 45e3, 50e3, 60e3, 75e3, 100e3, 125e3, 150e3, 200e3, None]  # B19001_002-017
@@ -134,20 +136,26 @@ def county_estimates():
 
 def national_qcew():
     """QCEW components from BLS's national rows (US000): county sums cannot give them, because of withheld cells."""
-    z = zipfile.ZipFile(bx.fetch(aq.SINGLEFILE.format(y=aq.YEAR))); c = {}
+    # (2026-12-01) the 50 states and DC: BLS's national rows less Puerto Rico and the Virgin Islands (state rows 72000, 78000)
+    z = zipfile.ZipFile(bx.fetch(aq.SINGLEFILE.format(y=QCEW_YEAR))); c = collections.Counter()
     with z.open(z.namelist()[0]) as fh:
         for r in csv.DictReader(io.TextIOWrapper(fh)):
-            if r["area_fips"] != "US000":
+            sg = -1 if r["area_fips"] in ("72000", "78000") else 1 if r["area_fips"] == "US000" else 0
+            if not sg:
                 continue
-            a, o, i, e = r["agglvl_code"], r["own_code"], r["industry_code"], float(r["annual_avg_emplvl"])
+            a, o, i, e = r["agglvl_code"], r["own_code"], r["industry_code"], sg * float(r["annual_avg_emplvl"])
+            if sg < 0:   # state rows carry the state aggregation levels: 50 total, 51 ownership, 53 supersector
+                a = {"50": "10", "51": "11", "53": "13"}.get(a, "")
             if a == "10":
-                c.update(qcew_estabs=float(r["annual_avg_estabs"]), qcew_jobs=e, qcew_wages=float(r["total_annual_wages"]), qcew_job_weeks=e * 52)
+                c["qcew_estabs"] += sg * float(r["annual_avg_estabs"]); c["qcew_jobs"] += e; c["qcew_wages"] += sg * float(r["total_annual_wages"]); c["qcew_job_weeks"] += e * 52
             elif a == "11" and o == "5":
-                c["_private"] = e
+                c["_private"] += e
             elif a == "13" and o == "5" and i in SUPERSECTORS:
-                c[f"qcew_jobs_{i}"] = e
+                c[f"qcew_jobs_{i}"] += e
+    c = dict(c)
     c["qcew_jobs_gov"] = c["qcew_jobs"] - c.pop("_private")
     return c
+
 
 
 def median_from(counts, edges):
@@ -343,8 +351,8 @@ def main():
         for n in PLACES_COMP + SETTLE_COMP:
             scomp[sa][n] = sxc[sa][n] if (n.startswith("settle") or sxc[sa]["places_adults"]) else None
 
-    # QCEW 2024: total, government, supersectors
-    for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2024_units.csv"))):
+    # QCEW 2025: total, government, supersectors
+    for r in csv.DictReader(open(os.path.join(R, "data", f"qcew_{QCEW_YEAR}_units.csv"))):
         k = r["unit_id"]; c = comp[k]; e = num(r["emplvl"])
         if r["level"] == "total":
             c["qcew_estabs"] = num(r["estabs"]); c["qcew_jobs"] = e; c["qcew_wages"] = num(r["total_wages"])
@@ -505,8 +513,10 @@ def main():
         blanks[lvl] = {i: sum(r[i] == "" for r in out) for i in iids}
         print(f"{lvl}: {len(out):,} rows", flush=True)
     # national row: every unit (BEA without Puerto Rico, which it does not cover)
-    us = {"area": "United States (50 states, DC and Puerto Rico; BEA figures without Puerto Rico)", "units": len(units),
-          **indicators({**summed(sorted(units), bea_skip=("72",), lenient=True), **national_qcew()})}
+    # (2026-12-01) the 50 states and DC, as the pillar views' national figures (Puerto Rico had been counted outside BEA)
+    us_units = sorted(u for u in units if u[:2] != "72")
+    us = {"area": "United States (50 states and DC)", "units": len(us_units),
+          **indicators({**summed(us_units, lenient=True), **national_qcew()})}
     with open(os.path.join(HERE, "indicators_us.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(us)); w.writeheader(); w.writerow(us)
     # one compact file for the map: catalogue with themes, then values in catalogue order per area and level

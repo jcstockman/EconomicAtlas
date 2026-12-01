@@ -31,7 +31,9 @@
     if (u === '%') return (c.kind === 'change' && v > 0 ? '+' : '') + v.toFixed(1) + '%';
     if (u === '$ thousands') { const d = v * 1000; return d >= 1e12 ? '$' + (d / 1e12).toFixed(2) + 'T' : d >= 1e9 ? '$' + (d / 1e9).toFixed(1) + 'B' : '$' + (d / 1e6).toFixed(0) + 'M'; }
     if (u.startsWith('$')) return '$' + fmt(Math.round(v));
+    if (c.id === 'gini_income') return v.toFixed(3);
     if (u === 'ratio') return v.toFixed(2);
+    if (u === 'years' || /^rank/.test(u)) return v.toFixed(1);   // life expectancy, upward mobility: one decimal
     if (u === 'minutes') return v.toFixed(1) + ' min';
     return fmt(Math.round(v));
   };
@@ -40,7 +42,9 @@
   function rankIn(key, vals, v) {   // vals: all peer values; rank 1 = highest
     if (v == null) return null;
     if (!RANKS.has(key)) RANKS.set(key, vals.filter(x => x != null).map(x => -x).sort((a, b) => a - b));
-    const vs = RANKS.get(key), lo = d3.bisectLeft(vs, -v), hi = d3.bisectRight(vs, -v); return { r: 1 + lo, n: vs.length, tie: hi - lo > 1 };
+    const vs = RANKS.get(key), lo = d3.bisectLeft(vs, -v), hi = d3.bisectRight(vs, -v);
+    if (hi - lo > vs.length / 2) return null;   // a value most areas share (no small-town tracts: 0%) is not ranked
+    return { r: 1 + lo, n: vs.length, tie: hi - lo > 1 };
   }
   // race and ethnicity shares: shown as values, never ranked or mapped in national classes
   const NORANK = new Set(['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian']);
@@ -135,7 +139,7 @@
           <div class="legend" id="pl-legend"></div>
           <div class="tip" id="pl-tip" role="status"></div>
         </div>
-        <aside class="panel" id="pl-panel" aria-live="polite">
+        <aside class="panel" id="pl-panel" aria-label="Area profile">
           <div id="pl-head"></div>
           <div class="pl-tw"><table class="pl-t" id="pl-table"><thead id="pl-thead"></thead><tbody id="pl-rows"></tbody><tfoot id="pl-foot"></tfoot></table></div>
           <p class="note" id="pl-key"></p>
@@ -274,7 +278,7 @@
   function hashNow() {
     if (document.body.dataset.view !== 'metro') return;
     const s = state.sel && state.sel.lv !== 'metro' ? '-' + state.sel.lv + '-' + state.sel.id : '';
-    try { history.replaceState(null, '', '#metro-' + state.cbsa + '-' + state.level + s); } catch (e) { }
+    window.Atlas.setHash('metro-' + state.cbsa + '-' + state.level + s);
   }
   function pickScroll() { const p = $('pl-profile'); if (p && els.panel.scrollTop + 40 < p.offsetTop - 200) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
@@ -515,7 +519,7 @@
 
   // ---------- peers: the areas most like this one ----------
   // Areas of the same level anywhere in the 113 metro areas, ranked by distance across a set of indicators: each indicator
-  // is standardized over all areas of the level (z-scores; incomes, prices, density and ratios on a log scale), and the
+  // is standardized over all areas of the level (z-scores; incomes, wages, home values, GDP per job, density and jobs per resident on a log scale), and the
   // distance is the root mean squared difference over the indicators both areas have (at least 80% of this area's).
   // Race and ethnicity are left out of every set.
   const PEER_SETS = {
@@ -524,7 +528,7 @@
     people: ['People and housing', ['density_2025', 'share_under18', 'share_65plus', 'share_foreign_born', 'share_bachelors', 'share_owner_occupied', 'median_home_value', 'share_rent_burdened', 'share_no_vehicle', 'share_work_home', 'mean_commute_min', 'share_settle_urban', 'share_settle_dense_suburb', 'share_settle_suburb', 'share_settle_exurb', 'share_settle_rural']],
     outcomes: ['Outcomes and health', ['median_hh_income', 'poverty_rate', 'child_poverty_rate', 'gini_income', 'prime_age_employment', 'share_uninsured', 'life_expectancy', 'upward_mobility', 'places_obesity', 'places_diabetes', 'places_smoking', 'places_mental_distress', 'places_poor_health']],
   };
-  const LOGV = new Set(['density_2025', 'median_hh_income', 'median_home_value', 'qcew_avg_weekly_wage', 'gdp_per_job', 'jobs_per_employed_resident']);
+  const LOGV = new Set(['density_2025', 'median_hh_income', 'acs_income_per_resident', 'median_home_value', 'qcew_avg_weekly_wage', 'gdp_per_job', 'jobs_per_employed_resident']);
   const PEERZ = new Map();
   function peerZ(il, set) {     // {ids, z: Map(area -> z-scores)} for every area of the level, cached
     const key = il + '|' + set; if (PEERZ.has(key)) return PEERZ.get(key);
@@ -554,7 +558,7 @@
     const lab = k => { const c = catOf(k); return c ? c.label : k; };
     return `<div class="pl-peers"><span class="pl-of">Most similar ${esc(lv === 'metro' ? 'metro areas' : KINDS[lv] ? KINDS[lv].replace(' and whole-county units', '') : LNAME[lv].toLowerCase() + 's')} on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
       ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const mc = metroOf(lv, p.id); return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(nameOf(lv, p.id))}</button>${lv !== 'metro' ? ` <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span>` : ''} <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${p.diff && Math.abs(p.diff[1]) > 0.5 ? ` · differs most in ${esc((l => l.charAt(0).toLowerCase() + l.slice(1))(lab(p.diff[0]).split(' (')[0]))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(PEER_SETS[set][1].filter(k => IDX.has(k) && !(lv === 'subarea' && KEYED(catOf(k)))).map(lab).join('; '))}.${lv === 'subarea' ? ' Subareas: QCEW and BEA figures (the parent’s, shared by keys) are left out.' : ''} Standardized over all ${esc(PEERS[IND_LEVEL[lv]].split(' (')[0])}; incomes, prices, density and ratios on a log scale. Race and ethnicity are not used.</p></div>`;
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(PEER_SETS[set][1].filter(k => IDX.has(k) && !(lv === 'subarea' && KEYED(catOf(k)))).map(lab).join('; '))}.${lv === 'subarea' ? ' Subareas: QCEW and BEA figures (the parent’s, shared by keys) are left out.' : ''} Standardized over all ${esc(PEERS[IND_LEVEL[lv]].split(' (')[0])}; incomes, wages, home values, GDP per job, density and jobs per resident on a log scale. Race and ethnicity are not used.</p></div>`;
   }
 
   // ---------- profile ----------
@@ -620,7 +624,7 @@
     });
   }
   function src() {
-    $('pl-src').innerHTML = 'Indicators: 66 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
+    $('pl-src').innerHTML = 'Indicators: 66 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
       + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
   }
 
@@ -647,6 +651,10 @@
   function apply(h) {
     const q = parse(h);
     if (q && M.byId.has(q.cbsa)) go(q.cbsa, q.level, q.sel);
+    else if (q && q.cbsa) {   // (review 2026-12-01) a CBSA the Metro Viewer does not cover: say so instead of silently opening another
+      go(state.cbsa || M.order[0].id);
+      els.panel.insertAdjacentHTML('afterbegin', `<p class="note">CBSA ${esc(q.cbsa)} is not one of the 113 metro areas of 500,000+ residents the Metro Viewer covers; showing ${esc(M.byId.get(state.cbsa).title)}. Every CBSA is in the pillar views.</p>`);
+    }
     else if (!state.cbsa) go(M.order[0].id);
     else { controls(); redraw(); }
   }

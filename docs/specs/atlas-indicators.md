@@ -1,6 +1,6 @@
 # Atlas indicators
 
-Status: draft, 2026-11-28. Built on atlas units (pieces release 1.4), QCEW 2024 and BEA 2024 by unit, and the districts and subregions. Scripts and outputs are in `regions/atlas/`.
+Status: draft, 2026-11-28. Built on atlas units (pieces release 1.4), QCEW 2025 (2024 until 2026-12-01) and BEA 2024 by unit, and the districts and subregions. Scripts and outputs are in `regions/atlas/`.
 
 The atlas publishes one indicator table per level:
 - atlas units (3,315);
@@ -15,7 +15,7 @@ Every level is computed in the same way from additive components per unit. As a 
 1. **Components are additive counts per unit.** Each one is summed over the unit's members:
    - **Population:** the 2020 census and the Vintage 2025 estimates (`regions/units`), and land area from the 2020 Gazetteer tracts.
    - **ACS 2020–2024:** five-year estimates summed from 2020 tracts. Every unit is a set of whole tracts, so no allocation is needed.
-   - **QCEW 2024:** establishments, jobs and wages; government jobs; the 11 private supersectors.
+   - **QCEW 2025:** establishments, jobs and wages; government jobs; the 11 private supersectors.
    - **BEA 2024:** GDP (current and real), personal income, transfer receipts, earnings by place of work and population.
 2. **Indicators are components, or ratios of two summed components.**
    - A rate is the sum of its numerators over the sum of its denominators. It is never an average of unit rates.
@@ -53,7 +53,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
 - **Education and work:** bachelor's degree or higher; labour force participation; unemployment rate; uninsured; prime-age (25–54) employment rate (since 2026-11-30).
 - **Housing:** owner-occupied share; median home value; renters paying 30%+ of income on rent; households without a vehicle.
 - **Commuting:** working from home; mean commute time.
-- **QCEW 2024:**
+- **QCEW 2025** (2024 until 2026-12-01, when the pillar views had moved to 2025):
   - establishments, jobs, average weekly wage;
   - jobs per employed resident;
   - government share of jobs, and each private supersector's share.
@@ -110,7 +110,7 @@ Also written:
   - QCEW and BEA are the piece's figures shared by subarea keys (`docs/specs/allocation-keys.md`, Subareas).
   - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
   - Earlier tables are unchanged byte for byte.
-- `indicators_us.csv`: the 50 states, DC and Puerto Rico.
+- `indicators_us.csv`: the 50 states and DC (since 2026-12-01; Puerto Rico had been included outside BEA). QCEW: BLS's national rows less Puerto Rico and the Virgin Islands.
   - BEA figures leave out Puerto Rico, which BEA does not cover.
   - QCEW figures are BLS's national total, which also counts the US Virgin Islands (about 0.03% of jobs), because withheld county cells cannot be added up.
   - An ACS gap in a tiny unit (Kalawao County, 82 residents) is skipped.
@@ -127,7 +127,7 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
   - Rates, ratios, medians and changes use all 3,315 atlas units.
   - Size-dependent counts use every area of the kind drawn: all 314 districts, or all 3,315 units.
   - The geography measures (work inside, residents, jobs in the metro and county views) use all districts or all 157 pieces. The table then shows that indicator in place of its units or population-mix column.
-- **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 50 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
+- **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 66 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
 - **Shading from a profile:** clicking an indicator in a profile shades the map by it.
 - **United States view:** all 3,315 atlas units, from two files built by `build_us_shapes.py`: `atlas/us_units.geojson` (1.9 MB) and `atlas/us_states.geojson` (state borders). They are plain GeoJSON, so the page needs no library beyond d3.
   - **Shapes:** the 8.6 MB unit shapes, simplified topology-aware with mapshaper (keep 8%, coordinates to 0.001°, so neighbours share borders). Alaska and Hawaii are inset by Albers USA, and Puerto Rico in its own inset. A single state gets its own fit (Alaska a conic projection).
