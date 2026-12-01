@@ -20,6 +20,13 @@ window.PillarView = (() => {
   const STL = [['Urban', '#440154', '#b98ee6'], ['Dense suburb', '#414487', '#7f93e8'], ['Suburb', '#2a788e', '#4fb6cc'], ['Exurb', '#22a884', '#4fd3a6'], ['Small town', '#7ad151', '#a6e070'], ['Rural', '#e3cf1b', '#fde725']];   // an ordered ramp (viridis), readable with colour-vision deficiencies
   const ST_K = ['urban', 'dense_suburb', 'suburb', 'exurb', 'small_town', 'rural'];
   const stCats = () => STL.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
+  // USDA ERS county types (2026-12-01): economic dependence (2025 edition) and the rural-urban continuum (2023)
+  const ERS_K = ['farm', 'mine', 'manu', 'gov', 'rec', 'nonsp'];
+  const ERSL = [['Farming', '#999933', '#aaaa00'], ['Mining', '#882255', '#ee8866'], ['Manufacturing', '#332288', '#77aadd'], ['Government', '#cc6677', '#ffaabb'], ['Recreation', '#117733', '#44bb99'], ['Nonspecialized', '#c9ccc9', '#5b6260']];
+  const ersCats = () => ERSL.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
+  const RUCL = ['Metro 1M+', 'Metro 250k–1M', 'Metro under 250k', 'Nonmetro 20k+, adjacent to a metro', 'Nonmetro 20k+, not adjacent', 'Nonmetro 5k–20k, adjacent', 'Nonmetro 5k–20k, not adjacent', 'Nonmetro under 5k, adjacent', 'Nonmetro under 5k, not adjacent'];
+  const RUCC_C = [['#440154', '#b98ee6'], ['#46327e', '#9d8de8'], ['#365c8d', '#6f9fe0'], ['#277f8e', '#4fb6cc'], ['#1fa187', '#4fd3a6'], ['#4ac16d', '#7ad97f'], ['#a0da39', '#b6e65a'], ['#d4d22a', '#e3e04a'], ['#fde725', '#fde725']];
+  const ruccCats = () => RUCL.map((t, i) => ({ t, c: RUCC_C[i][dark() ? 1 : 0] }));
   // Gini index of household income from the 16 B19001 brackets and aggregate income (B19025), as in
   // regions/atlas/build_indicators.py (gini_from): even spread in closed brackets, a Pareto tail in the top one
   const INC_E = [0, 10e3, 15e3, 20e3, 25e3, 30e3, 35e3, 40e3, 45e3, 50e3, 60e3, 75e3, 100e3, 125e3, 150e3, 200e3, null];
@@ -47,7 +54,7 @@ window.PillarView = (() => {
   const INNO_COMP = [['p_inv', 'Invention', 'Utility patents granted 2021–2025, fractional by inventor county (USPTO PatentsView)'], ['p_form', 'Formation', 'Business applications 2025 (Census BFS)'],
     ['p_cap', 'Risk capital', 'Form D amount sold 2021–2025 (operating companies, √ per issuer) and SBIR/STTR awards 2019–2023, half each']];
   const INFRA_COMP = [['p_air', 'Air passengers', 'Enplanements CY2025, √ per airport and rescaled (FAA)'], ['p_cargo', 'Air cargo', 'All-cargo landed weight CY2025, √ per airport and rescaled (FAA)'],
-    ['p_frt', 'Freight', 'Tons and value originating plus terminating 2024 by FAF zone, shared to counties by wholesale and transportation jobs (FAF5.7.1; modelled)'], ['p_port', 'Ports', 'Tonnage 2024 (USACE, 283 port areas) and container TEUs 2023 (BTS), √ per port complex (ports sharing a harbour or operator, such as San Pedro Bay or the Lower Mississippi, count as one) and rescaled'],
+    ['p_frt', 'Freight', 'Tons and value originating plus terminating 2024 by FAF zone, shared to counties by wholesale and transportation jobs (FAF5.7.1; modelled)'], ['p_port', 'Ports', 'Tonnage 2024 (USACE, 283 port areas) and container TEUs 2023 (BTS), plus the 101 land ports of entry with truck traffic (inbound trucks Nov 2025–Oct 2026 × 2 TEU, BTS); √ per port complex (ports sharing a harbour or operator, such as San Pedro Bay or the Lower Mississippi, count as one) and rescaled'],
     ['p_log', 'Logistics workforce', 'Jobs in truck transport, transport support, couriers and warehousing (QCEW 2025, NAICS 484, 488, 492, 493)'], ['p_transit', 'Transit', 'Transit trips and passenger miles, report year 2025 (NTD), allocated within urbanized areas by resident transit commuters (modelled); √ per metro or micropolitan system, shared to its counties by their trips'], ['p_bb', 'Broadband', 'Residential units with 1,000/100 Mbps fixed broadband, any technology (FCC BDC June 2026)']];
   const TOUR_COMP = [['p_lodge', 'Lodging', 'Accommodation jobs 2025 (QCEW NAICS 721)'], ['p_exc', 'Visitor-serving excess', 'Arts, recreation and food-service jobs above what the daytime population (residents plus in-commuters) and income predict (QCEW 2025, ACS 2020–24)'],
     ['p_home', 'Second homes', 'Housing units for seasonal, recreational or occasional use (ACS 2020–2024)'], ['p_dest', 'Destinations', 'National park visits (NPS) and resort and theme-park attendance (TEA top 20 lists), 2025, √ per park or resort complex'],
@@ -288,6 +295,9 @@ window.PillarView = (() => {
       { k: 'prm5', t: 'Apartment share of permits', d: 'Units in buildings with 5+ units ÷ all units permitted, 2025.', kind: 'lin', f: v => pc(v), ratio: true },
       { k: 'hpi5', t: 'Home price change 2020–25', d: 'FHFA all-transactions house price index (annual, county), weighted by owner-occupied homes for larger areas; counties without an index are left out.', kind: 'chg', f: v => pcs(v), ratio: true },
       { k: 'hpi1', t: 'Home price change 2024–25', d: 'FHFA all-transactions house price index (annual, county), weighted by owner-occupied homes.', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'hmo', t: 'Home-purchase mortgages per 1,000 households', d: 'Home-purchase mortgages originated in 2024 (HMDA, by census tract) per 1,000 households (ACS 2020–24). How active the purchase market is.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'hmden', t: 'Mortgage denial rate (home purchase)', d: 'Home-purchase applications denied ÷ applications decided (originated, approved but not accepted, denied), 2024 (HMDA, by census tract).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'hmavg', t: 'Average home-purchase loan', d: 'Amount of home-purchase mortgages originated ÷ number originated, 2024 (HMDA).', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'creg', t: 'Migration sheds (top destination)', d: 'Each unit joins the larger migration centre that receives the most of its domestic out-movers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of out-movers going to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     climate: [
@@ -311,6 +321,9 @@ window.PillarView = (() => {
       { k: 'warm', t: 'Recent warming', d: 'Average temperature 2016–2025 minus the 1991–2020 average (°F), NOAA nClimDiv.', kind: 'chg', f: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°F', ratio: true },
       { k: 'aqi', t: 'Median air quality index', d: 'EPA AirData 2025: median daily AQI, counties with a monitor reporting 180+ days (about 920 counties); population-weighted over monitored counties. Lower is cleaner.', kind: 'lin', f: v => f0(v), ratio: true },
       { k: 'usg', t: 'Unhealthy air days', d: 'EPA AirData 2025: days rated unhealthy for sensitive groups or worse, annualized; monitored counties only.', kind: 'lin', f: v => f1(v), ratio: true },
+      { k: 'pm25', t: 'Fine particles (PM2.5), modelled', d: 'Mean daily PM2.5, µg/m³, 2021–2022, from the CDC/EPA downscaler (monitors and air-quality model) by census tract, weighted by residents: covers every area of the contiguous states, monitored or not. The EPA annual standard is 9.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'nfc', t: 'Flood insurance claims per 1,000 homes, 2000–25', d: 'NFIP claims with a loss in 2000–2025 (OpenFEMA, by census tract) per 1,000 housing units (ACS). Insured losses only: a measure of flooding that reached insured buildings, not of all flood damage.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'nfp', t: 'Flood insurance paid per home, 2000–25', d: 'Amount paid on NFIP claims with a loss in 2000–2025 (building, contents, increased cost of compliance; current dollars) ÷ housing units.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'ghgpc', t: 'Large-facility emissions per resident', d: 'EPA Greenhouse Gas Reporting Program 2023: direct emissions of facilities over 25,000 t CO2e (power plants, refineries, chemicals, cement…) placed at the facility ÷ residents. Not a consumption footprint.', kind: 'lin', f: v => f1(v) + ' t', ratio: true },
       { k: 'renw', t: 'Renewable share of generation', d: 'EIA-923 2025: wind, solar, hydro, geothermal and biomass ÷ net generation at power plants in the area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
       { k: 'cfree', t: 'Carbon-free share of generation', d: 'EIA-923 2025: renewables plus nuclear ÷ net generation at power plants in the area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
@@ -343,6 +356,12 @@ window.PillarView = (() => {
       { k: 'dep', t: 'Adults with depression', d: 'Adults ever told by a health professional that they have a depressive disorder: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'ghlth', t: 'Fair or poor health', d: 'Adults rating their own health fair or poor: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'settle', t: 'Settlement type', d: 'Urban, dense suburb, suburb, exurb, small town or rural: the type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it (urban 5,500+, or a downtown of 10,000+ jobs per square mile; dense suburb 2,500+; suburb 750+; exurb 100+ in metropolitan counties; small town 750+ outside them; rural below). Density, not position: a dense suburb can lie at a metro’s edge.', kind: 'cat', cats: stCats, f: v => STL[v] ? STL[v][0] : '—' },
+      { k: 'ers', t: 'ERS economic type', d: 'USDA ERS County Typology Codes, 2025 edition: the county type (farming, mining, manufacturing, government or recreation dependent, or nonspecialized) holding the most residents. A county can carry more than one dependence type; its residents count under each. County types: pieces and subareas take their county’s.', kind: 'cat', cats: ersCats, f: v => ERSL[v] ? ERSL[v][0] : '—' },
+      { k: 'rucc', t: 'Rural-urban continuum', d: 'USDA ERS Rural-Urban Continuum Codes 2023 (1 = counties of metros of 1M+ … 9 = nonmetro, under 5,000 urban residents, not adjacent to a metro): the code holding the most residents.', kind: 'cat', cats: ruccCats, f: v => RUCL[v] || '—' },
+      { k: 'e_pov', t: 'Residents in persistent-poverty counties', d: 'Share of residents living in counties where 20%+ of residents were poor in 1990, 2000 and 2017–21 (USDA ERS policy type). County-level: pieces take their county’s.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'e_loss', t: 'Residents in population-loss counties', d: 'Share of residents in counties whose population fell 1990–2000 and 2000–10 and 2010–20 (USDA ERS policy type, 2025 edition).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'e_lowemp', t: 'Residents in low-employment counties', d: 'Share of residents in counties where under 65% of residents 25–64 were employed, 2017–21 (USDA ERS policy type).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'e_retire', t: 'Residents in retirement-destination counties', d: 'Share of residents in counties whose population 60+ grew 15%+ from in-migration, 2010–20 (USDA ERS policy type).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'rburd', t: 'Rent-burdened renters', d: 'Renter households paying 30% or more of income on rent (ACS 2020–24 B25070).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'rpay', t: 'Real average pay', d: 'Average annual pay per covered job (QCEW 2025) ÷ local price level (BEA regional price parity 2024): what a typical job pays at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'payrent', t: 'Pay ÷ annual rent', d: 'Average annual pay per job ÷ 12 × median gross rent (ACS 2020–24). Higher = wages go further against housing.', kind: 'lin', q: true, f: v => f1(v) + '×', ratio: true },
@@ -985,6 +1004,7 @@ window.PillarView = (() => {
         m.burd = r(n.burd, n.burd_u); m.ownr = r(n.own, n.own + n.rent); m.vac = r(n.vac, n.hu);
         m.prm = n.pop25 > 0 ? 1000 * n.permits / n.pop25 : null; m.prm5 = r(n.permits5, n.permits);
         m.hpi5 = r(n.hpi_w5, n.hpi_n); m.hpi1 = r(n.hpi_w1, n.hpi_n);
+        if (n.hm_app != null) { m.hmo = n.hh > 0 ? 1000 * n.hm_orig / n.hh : null; m.hmden = r(n.hm_den, n.hm_app); m.hmavg = n.hm_orig > 0 ? n.hm_amt / n.hm_orig : null; }
       }
       if (a.cl) {
         const n = a.cl, r = (x, y) => y > 0 ? x / y : null, P = b.pop;
@@ -994,6 +1014,7 @@ window.PillarView = (() => {
         m.decl = a.dset ? a.dset.size : null; m.sfha = r(n.sfha_str, n.res_str); m.nfipr = r(n.nfip_sfha, n.sfha_str);
         m.jul = r(n.jul_w, n.cl_p); m.jan = r(n.jan_w, n.cl_p); m.pcp = r(n.pcp_w, n.cl_p); m.cdd = r(n.cdd_w, n.dd_p); m.hdd = r(n.hdd_w, n.dd_p); m.warm = r(n.warm_w, n.warm_p);
         m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p);
+        if (n.pm_p != null) { m.pm25 = r(n.pm_w, n.pm_p); m.nfc = n.res_str > 0 ? 1000 * n.nfc_n / n.res_str : null; m.nfp = n.res_str > 0 ? n.nfc_paid / n.res_str : null; }
         m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
       }
       if (a.oc) {
@@ -1004,6 +1025,12 @@ window.PillarView = (() => {
         m.gini = giniOf(n); m.lt25 = r(n.lt25, n.hh_u); m.ge200 = r(n.ge200, n.hh_u);
         m.obes = r(n.pl_obes, n.pl_ad); m.diab = r(n.pl_diab, n.pl_ad); m.smok = r(n.pl_smok, n.pl_ad); m.mhlth = r(n.pl_mhlth, n.pl_ad); m.dep = r(n.pl_dep, n.pl_ad); m.ghlth = r(n.pl_ghlth, n.pl_ad);
         const sts = ST_K.map(k => n['st_' + k] || 0), stt = d3.sum(sts); m.settle = stt > 0 ? sts.indexOf(d3.max(sts)) : null; m._st = stt > 0 ? sts.map(x => x / stt) : null;
+        if ('et_nonsp' in n) {   // ERS types (residents of counties of each type)
+          const P = n.pop || 0, es = ERS_K.map(k => n['et_' + k] || 0), dep = es.slice(0, 5), md = d3.max(dep);
+          m.ers = P > 0 ? (md > 0.5 * P ? dep.indexOf(md) : 5) : null;
+          const rs = d3.range(1, 10).map(k => n['ru' + k] || 0), rt = d3.sum(rs); m.rucc = rt > 0 ? rs.indexOf(d3.max(rs)) : null;
+          m.e_pov = P > 0 ? n.ep_pov / P : null; m.e_loss = P > 0 ? n.ep_poploss / P : null; m.e_lowemp = P > 0 ? n.ep_lowemp / P : null; m.e_retire = P > 0 ? n.ep_retire / P : null;
+        }
       }
       if (pid === 'cpi') {
         const n = a.cx || { cp: 0, hp: 0, dp: 0, ss: 0, co: 0 }, USPC = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
@@ -1214,7 +1241,7 @@ window.PillarView = (() => {
     const vals = A.list.filter(a => a.k && a.m[mz.k] != null && isFinite(a.m[mz.k]) && (!mz.ratio || a.b.pop1664 >= 2000)).map(a => a.m[mz.k]).sort(d3.ascending);
     if (mz.kind === 'log') {
       const mx = vals[vals.length - 1] || 1, pos = vals.filter(v => v > 0), mn = Math.max(vals[Math.floor(vals.length * 0.02)] || mx / 1e4, mx / 1e5);
-      return { kind: 'log', domain: [mn, mx], clipped: pos.length && pos[0] < mn * 0.999, fn: d3.scaleSequentialLog([mn, mx], d3.interpolateRgbBasis(seq)).clamp(true) };
+      return { kind: 'log', domain: [mn, mx], clipped: pos.length && pos[0] < mn * 0.999 && mz.f(pos[0]) !== mz.f(mn), fn: d3.scaleSequentialLog([mn, mx], d3.interpolateRgbBasis(seq)).clamp(true) };
     }
     if (mz.kind === 'freg') return { kind: 'freg', domain: [0, 1], fn: () => css('--nodata') };
     if (mz.kind === 'rgx') return { kind: 'rgx', domain: [0, 1], fn: () => css('--nodata') };
@@ -2573,19 +2600,23 @@ window.PillarView = (() => {
     health: { lab: 'Patient flows', what: 'inpatient cases', fmt: v => f0(v), arrow: 'Medicare inpatient cases: patients living in the first treated at hospitals in the second',
       inL: 'Patients coming here from elsewhere', outL: 'Residents treated elsewhere', allL: 'Medicare inpatients: home → hospital',
       st: ['Cases here, patients from elsewhere', 'Cases elsewhere, residents of here', 'Cases here, residents of here'], inT: 'Where patients come from', outT: 'Where residents go for care', title: 'Patient flows (CMS, 2025)' },
+    // undirected (2026-12-01): each pair once; an area's partners are the areas on either side
+    research: { lab: 'Research collaboration', what: 'co-authorship links', fmt: v => f0(v), arrow: 'works shared by research institutions in the two areas, 2021–2025', sym: true,
+      st: ['Links with other areas', '', 'Links inside the area'], inT: 'Largest collaborating areas', title: 'Research collaboration (OpenAlex, 2021–2025)' },
   };
   async function ensureGFlows(pid) { if (!D.gfl) D.gfl = {}; if (!D.gfl[pid]) { const rp = window.Atlas.reg.pillars.find(p => p.id === pid); D.gfl[pid] = await getJSON(rp.files.flows); } }
   function drawGFlows(pid) {
     const G = GFL[pid], F = D.gfl[pid], L = F.levels[S.lv], C = centroids(S.lv);
     let pairs;
-    if (S.sel) { const k = S.sel; pairs = [...L.pairs.filter(p => p[1] === k).slice(0, 15).map(p => [...p, 'in']), ...L.pairs.filter(p => p[0] === k).slice(0, 15).map(p => [...p, 'out'])]; }
+    if (S.sel && G.sym) { const k = S.sel; pairs = L.pairs.filter(p => p[0] === k || p[1] === k).slice(0, 25).map(p => (p[0] === k ? [p[1], p[0], p[2]] : [...p]).concat('in')); }
+    else if (S.sel) { const k = S.sel; pairs = [...L.pairs.filter(p => p[1] === k).slice(0, 15).map(p => [...p, 'in']), ...L.pairs.filter(p => p[0] === k).slice(0, 15).map(p => [...p, 'out'])]; }
     else pairs = (allTiers() ? L.pairs : L.pairs.filter(p => passNode(p[0]) && passNode(p[1]))).slice(0, S.topN).map(p => [...p, 'in']);
     const mx = d3.max(pairs, p => p[2]) || 1, ws = d3.scaleSqrt([0, mx], [0, S.sel ? 7 : 6]);
     const dat = pairs.map(p => { const a = C.get(p[0]), b = C.get(p[1]); if (!a || !b) return null; return { p, d: arc(a, b), w: Math.max(0.6, ws(p[2])) }; }).filter(Boolean);
     gFl.selectAll('path').data(dat).join('path').attr('class', 'flow').attr('d', d => d.d)
       .attr('stroke', d => d.p[d.p.length - 1] === 'out' ? css('--flow-out') : css('--flow-in')).attr('stroke-width', d => d.w / Math.sqrt(K))
       .on('mousemove', (e, d) => {
-        const t = $('#pvtip'); t.innerHTML = `<b>${esc(nameOf(S.lv, d.p[0], true))} → ${esc(nameOf(S.lv, d.p[1], true))}</b><div><span class="v">${G.fmt(d.p[2])}</span> <span class="m">${esc(G.what)}: ${esc(G.arrow)}</span></div>`;
+        const t = $('#pvtip'); t.innerHTML = `<b>${esc(nameOf(S.lv, d.p[0], true))} ${G.sym ? '↔' : '→'} ${esc(nameOf(S.lv, d.p[1], true))}</b><div><span class="v">${G.fmt(d.p[2])}</span> <span class="m">${esc(G.what)}: ${esc(G.arrow)}</span></div>`;
         t.style.display = 'block'; const r = $('#pvwrap').getBoundingClientRect(); t.style.left = Math.min(e.clientX - r.left + 14, r.width - 290) + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px';
       }).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
       .on('click', (e, d) => { e.stopPropagation(); const k = d.p[d.p.length - 1] === 'out' ? d.p[1] : d.p[0]; if (isArea(k)) select(k); });
@@ -2597,6 +2628,14 @@ window.PillarView = (() => {
     const F = D.gfl[pid], L = F.levels[S.lv], k = a.k, st = L.stats[k];
     if (!st) return `<h3>${esc(G.title)}</h3><p class="note">No flows recorded for this area.</p>`;
     const nm = q => isArea(q) || S.lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(q.replace(/^c(?=\d{5}$)/, ''))}"${q.startsWith('c') || S.lv === 'county' ? ' data-lv="county"' : ''}>${esc(nameOf(S.lv, q, true))}</button>` : esc(nameOf(S.lv, q, true));
+    if (G.sym) {   // undirected: one list of partners
+      const ps = L.pairs.filter(p => p[0] === k || p[1] === k).slice(0, 8).map(p => [p[0] === k ? p[1] : p[0], p[2]]), tt = st[0] + st[2];
+      return `<h3>${esc(G.title)}</h3><div class="grid">
+          <div><div class="k">${esc(G.st[0])}</div><div class="v">${G.fmt(st[0])}${tt > 0 ? ` <span class="small">${pc(st[0] / tt)} of the area’s links</span>` : ''}</div></div>
+          <div><div class="k">${esc(G.st[2])}</div><div class="v">${G.fmt(st[2])}</div></div></div>
+        ${ps.length ? `<table class="l"><tbody><tr><td class="s">${esc(G.inT)}</td><td></td></tr>${ps.map(r => `<tr><td>${nm(r[0])}</td><td class="n">${G.fmt(r[1])}</td></tr>`).join('')}</tbody></table>` : ''}
+        <p class="note">${esc(F.note)} Turn on <b>${esc(G.lab)}</b> under Layers to map them.</p>`;
+    }
     const ins = L.pairs.filter(p => p[1] === k).slice(0, 6), outs = L.pairs.filter(p => p[0] === k).slice(0, 6), tot = G.noLocal ? 0 : st[0] + st[2];
     const tb = (title, rows) => rows.length ? `<table class="l"><tbody><tr><td class="s">${title}</td><td></td></tr>${rows.map(r => `<tr><td>${nm(r[0])}</td><td class="n">${G.fmt(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
     const banks = L.banks && L.banks[k] ? `<table class="l"><tbody><tr><td class="s">${esc(G.bankT || 'Largest outside banking organizations here')}</td><td></td></tr>${L.banks[k].map(b => `<tr><td>${esc(b[0])}</td><td class="n">${G.fmt(b[1])}</td></tr>`).join('')}</tbody></table>` : '';
@@ -2733,7 +2772,7 @@ window.PillarView = (() => {
         <div><div class="k">Effective number of research institutions</div><div class="v">${m.es == null ? '—' : f2(m.es)}</div></div></div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
-      ${strip}${itab}${ntab}${ctys}
+      ${gSection('research', a)}${strip}${itab}${ntab}${ctys}
       <p class="note">Since the regroup (2026-11-29), university R&D, NIH grants and college jobs are counted only here.</p>`;
   }
   function hlArea(a, A, strip, ctys) {
@@ -2881,7 +2920,7 @@ window.PillarView = (() => {
     const apts = (X.airports || []).filter(r => cset.has(r[2])).slice(0, 8);
     const atab = apts.length ? `<h3>Airports</h3><table class="l"><thead><tr><th></th><th class="n">Enplanements</th><th class="n">Cargo (lbs)</th></tr></thead><tbody>${apts.map(r => `<tr><td><b>${esc(r[0])}</b> ${esc(r[1])}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td><td class="n">${r[4] ? big(r[4]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">FAA CY2025. The components take the square root per airport.</p>` : '';
     const prts = (X.ports || []).filter(r => r[1].some(f => cset.has(f)));
-    const ptab = prts.length ? `<h3>Ports</h3><table class="l"><thead><tr><th></th><th class="n">Short tons</th><th class="n">TEUs</th></tr></thead><tbody>${prts.map(r => `<tr><td>${esc(r[0])}${r[1].length > 1 ? ' <span class="small">(split across ' + r[1].length + ' counties)</span>' : ''}</td><td class="n">${big(r[2])}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">Tonnage: USACE 2024; TEUs: BTS 2023. The component takes the square root per port complex.</p>` : '';
+    const ptab = prts.length ? `<h3>Ports</h3><table class="l"><thead><tr><th></th><th class="n">Short tons</th><th class="n">TEUs</th></tr></thead><tbody>${prts.map(r => `<tr><td>${esc(r[0])}${r[1].length > 1 ? ' <span class="small">(split across ' + r[1].length + ' counties)</span>' : ''}</td><td class="n">${r[2] ? big(r[2]) : '—'}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">Tonnage: USACE 2024; TEUs: BTS 2023. Land ports of entry: inbound trucks (BTS, Nov 2025–Oct 2026) counted as 2 TEU each, no tonnage. The component takes the square root per port complex.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]).slice(0, 6), ct = d3.sum(Object.values(a.c || {}));
     const mtab = cls.length ? `<h3>Freight by mode</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">Share of FAF 2024 tons originating or terminating in the area’s FAF zone(s), as allocated; modelled.</p>` : '';
     // power left this pillar in the regroup (2026-11-29): it is counted once, as net generation, in Industrial & Energy
