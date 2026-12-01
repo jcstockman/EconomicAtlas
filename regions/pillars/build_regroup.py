@@ -13,8 +13,9 @@ v1 county file (data/pillars/<id>/counties_v1.json, else counties.json) and its 
                                  generation). Freight: each FAF zone's tons and value are shared to its counties by
                                  private jobs in NAICS 42 and 48-49 only (QCEW 2025), not 21 and 31-33.
   Industrial & Energy            manufacturing jobs and output less pharmaceuticals and medical devices (3254, 3391:
-                                 Health Care's) 22.5 + 22.5; agriculture 12.5; extraction 12.5; refining 7.5; net
-                                 generation (EIA-923, sqrt per plant) 12.5; clean-energy build-out 10: wind, solar,
+                                 Health Care's; refining out of output since 2026-12-01) 22.5 + 22.5; agriculture 12.5;
+                                 extraction 12.5; refining 7.5; net generation (EIA-923, in proportion to MWh since
+                                 2026-12-01; sqrt per plant before) 12.5; clean-energy build-out 10: wind, solar,
                                  storage and geothermal nameplate MW in service since 2021 or under construction
                                  (EIA-860 2025), sqrt per plant.
   Government & Defense (public)  federal civilian 27.8, military 22.2, state government 16.7, federal contracts 22.2,
@@ -38,7 +39,7 @@ Writes regroup/<id>_counties.json and regroup/<id>_units.json next to this scrip
 usage: python3 build_regroup.py --cache DIR --pillars DIR [--geo DIR]
 needs shapely and openpyxl.
 """
-import argparse, collections, csv, io, json, math, os, re, statistics, sys, time, urllib.request
+import argparse, collections, csv, io, json, math, os, re, statistics, sys, time, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
@@ -275,13 +276,29 @@ def main():
     # ---------------- Innovation & Venture ----------------
     ic = v1("innovation"); I = rows_dict(ic); W = {"inv": 0.45, "form": 0.275, "cap": 0.275}
     F = ["pts", "p_inv", "p_form", "p_cap", "patents", "apps", "formd", "formd_raw", "sbir", "jobs", "alloc", "fill"]
-    NI = {}
+    # registered-agent counties (2026-12-01, pillar review): business applications above 50 per 1,000 residents (the 99.5th
+    # percentile; Sheridan WY 1,438, Laramie WY 145, Kent DE 128) are mostly companies formed through registered agents, not
+    # local businesses. Applications are capped at 50 per 1,000 and Form D capital is cut by the same factor.
+    AGENT_CAP = 50.0
+    bc = v1("base"); bpi = bc["fields"].index("pop"); bpop = {c: v[bpi] for c, v in bc["rows"].items()}
+    NI, agents = {}, {}
     for c, x in I.items():
         n = {f: x[f] for f in ("patents", "apps", "formd", "formd_raw", "sbir", "jobs")}
-        n["p_inv"] = x["p_inv"] * W["inv"] / 0.25; n["p_form"] = x["p_form"] * W["form"] / 0.15; n["p_cap"] = x["p_cap"] * W["cap"] / 0.15
-        n["alloc"] = 0.0; n["fill"] = 0.0; n["pts"] = n["p_inv"] + n["p_form"] + n["p_cap"]; NI[c] = n
-    T = {f: ic["totals"][f] for f in ("patents", "apps", "formd", "sbir", "jobs")}
-    cf = {"pillar": "innovation", "version": "3.0", "unit": ic["unit"], "fields": F, "weights": W, "totals": T,
+        pop = bpop.get(c, 0.0); rate = 1000 * n["apps"] / pop if pop > 0 else 0.0
+        if rate > AGENT_CAP:
+            f = AGENT_CAP / rate; agents[c] = (round(rate, 1), round(n["apps"] * (1 - f)))
+            for k in ("apps", "formd", "formd_raw"):
+                n[k] *= f
+        n["p_inv"] = x["p_inv"] * W["inv"] / 0.25
+        n["alloc"] = 0.0; n["fill"] = 0.0; NI[c] = n
+    Ta, Tf, Ts_ = tot(NI, "apps"), tot(NI, "formd"), tot(NI, "sbir")
+    for c, n in NI.items():
+        n["p_form"] = 1000 * W["form"] * n["apps"] / Ta; n["p_cap"] = 1000 * W["cap"] * (0.5 * n["formd"] / Tf + 0.5 * n["sbir"] / Ts_)
+        n["pts"] = n["p_inv"] + n["p_form"] + n["p_cap"]
+    print(f"  registered-agent counties capped at {AGENT_CAP:.0f} applications per 1,000 residents: {len(agents)} "
+          f"({sum(v[1] for v in agents.values()):,} applications left out; largest {sorted(agents.items(), key=lambda kv: -kv[1][1])[:5]})")
+    T = {f: ic["totals"][f] for f in ("patents", "jobs")} | {"apps": Ta, "formd": Tf, "sbir": Ts_}
+    cf = {"pillar": "innovation", "version": "3.1", "unit": ic["unit"], "fields": F, "weights": W, "totals": T,
           "field_labels": {f: ic["field_labels"].get(f, f) for f in F} | {"pts": "Innovation & Venture points"}, "rows": to_rows(NI, F)}
     ou = ld_units("innovation")
     SRC = {f: ("old", f) for f in ("p_inv", "p_form", "p_cap", "patents", "apps", "formd", "formd_raw", "sbir", "jobs")}
@@ -369,14 +386,23 @@ def main():
     Tbos = sum(bos_c.values())
     F = ["pts", "p_mjobs", "p_mgdp", "p_ag", "p_ext", "p_gen", "p_ref", "p_clean", "mjobs", "mgdp", "ag_rec", "minjobs", "xgdp",
          "gen_mwh", "ref_bcd", "bo_mw", "clean_mw", "wind_mw", "solar_mw", "batt_mw", "build_mw", "pop", "jobs", "alloc", "fill"]
+    # (2026-12-01, pillar review) net generation counts in proportion to megawatt-hours, not sqrt per plant, which left the
+    # largest nuclear stations near zero (Vogtle: 0.85% of US generation, 0.24 points); and refining comes out of
+    # manufacturing GDP, since refinery capacity is its own component: each county's petroleum and coal products value added
+    # is estimated as the national share (BEA, 2024: $174.8B of $2,882.5B manufacturing) spread by distillation capacity
+    Tgen = sum(max(0.0, x["gen_mwh"]) for x in Y.values()); Tref = sum(max(0.0, x["ref_bcd"]) for x in Y.values())
+    REF_SHARE = 174765 / 2882537
+    Tmg0 = sum(x["mgdp"] for x in Y.values())
+    ref_gdp = {c: min(0.9 * x["mgdp"], REF_SHARE * Tmg0 * max(0.0, x["ref_bcd"]) / Tref) if Tref else 0.0 for c, x in Y.items()}
     NY = {}
     for c, x in Y.items():
         n = {f: x[f] for f in ("ag_rec", "minjobs", "xgdp", "gen_mwh", "ref_bcd", "clean_mw", "wind_mw", "solar_mw", "batt_mw", "build_mw", "pop", "jobs")}
         h = H.get(c, {}); ls = h.get("pharma", 0.0) + h.get("devices", 0.0)
         n["mjobs"] = max(0.0, x["mjobs"] - ls); n["mgdp"] = x["mgdp"] * (n["mjobs"] / x["mjobs"]) if x["mjobs"] > 0 else x["mgdp"]
+        n["mgdp"] = max(0.0, n["mgdp"] - ref_gdp[c])
         for f in ("ag", "ext", "ref"):
             n["p_" + f] = x["p_" + f]
-        n["p_gen"] = x["p_gen"] * W["gen"] / ow["gen"]; n["bo_mw"] = bo_c.get(c, 0.0)
+        n["p_gen"] = 1000 * W["gen"] * max(0.0, x["gen_mwh"]) / Tgen; n["bo_mw"] = bo_c.get(c, 0.0)
         n["p_clean"] = 1000 * W["clean"] * bos_c.get(c, 0.0) / Tbos; n["alloc"] = 0.0; NY[c] = n
     Tm, Tg = tot(NY, "mjobs"), tot(NY, "mgdp")
     for c, n in NY.items():
@@ -384,9 +410,10 @@ def main():
         n["fill"] = x["fill"] * (n["p_mjobs"] / x["p_mjobs"]) if x["p_mjobs"] > 0 else 0.0
         n["pts"] = sum(n[f] for f in F if f.startswith("p_"))
     T = {f: v for f, v in dc["totals"].items()} | {"mjobs": Tm, "mgdp": Tg, "bo_mw": sum(bo_c.values())}
-    cf = {"pillar": "industrial", "version": "3.0", "unit": dc["unit"], "fields": F, "weights": W, "totals": T,
+    cf = {"pillar": "industrial", "version": "3.1", "unit": dc["unit"], "fields": F, "weights": W, "totals": T,
           "field_labels": {f: dc["field_labels"].get(f, f) for f in F} | {"mjobs": "Manufacturing jobs 2025, less pharmaceuticals and medical devices (QCEW)",
-                                                                          "mgdp": "Manufacturing GDP 2024, less pharmaceuticals and medical devices (BEA, by jobs)",
+                                                                          "mgdp": "Manufacturing GDP 2024, less pharmaceuticals and medical devices (by jobs) and refining (by distillation capacity) (BEA)",
+                                                                          "p_gen": "Net generation points (in proportion to MWh)",
                                                                           "bo_mw": "Clean-energy build-out: MW in service since 2021 or under construction (EIA-860 2025)",
                                                                           "p_clean": "Clean-energy build-out points"}, "rows": to_rows(NY, F)}
     ou = ld_units("industrial"); hu = ld_units("health"); OF = {f: i for i, f in enumerate(ou["fields"])}; HF = {f: i for i, f in enumerate(hu["fields"])}
@@ -395,22 +422,51 @@ def main():
         ls = (hr[HF["pharma"]] + hr[HF["devices"]]) if hr else 0.0
         mj = max(0.0, row[OF["mjobs"]] - ls); raw["mj"][area] = mj
         raw["mg"][area] = row[OF["mgdp"]] * (mj / row[OF["mjobs"]]) if row[OF["mjobs"]] > 0 else row[OF["mgdp"]]
-    SRC = {f: ("old", f) for f in ("p_ag", "p_ext", "p_gen", "p_ref", "ag_rec", "minjobs", "xgdp", "gen_mwh", "ref_bcd", "clean_mw",
+        c_ = ucounty.get(area) or ucounty.get(sa_piece.get(area, ""))   # refining out where the refineries are
+        if c_ in Y and Y[c_]["ref_bcd"] > 0 and ref_gdp.get(c_):
+            raw["mg"][area] = max(0.0, raw["mg"][area] - ref_gdp[c_] * max(0.0, row[OF["ref_bcd"]]) / Y[c_]["ref_bcd"])
+    SRC = {"p_gen": ("old", "gen_mwh")} | {f: ("old", f) for f in ("p_ag", "p_ext", "p_ref", "ag_rec", "minjobs", "xgdp", "gen_mwh", "ref_bcd", "clean_mw",
                                     "wind_mw", "solar_mw", "batt_mw", "build_mw", "pop", "jobs")}
     SRC |= {"p_mjobs": "mj", "mjobs": "mj", "fill": "mj", "p_mgdp": "mg", "mgdp": "mg", "p_clean": "bos", "bo_mw": "bo"}
     post = lambda o, FI: o.__setitem__(FI["pts"], sum(o[FI[f]] for f in F if f.startswith("p_")))
     print(f"Industrial & Energy (build-out plants placed {nbo:,}, {sum(bo_c.values()) / 1e3:,.0f} GW)")
     ur, sr = closing(cf["rows"], F, ou, raw, SRC, post, "industrial")
-    write("industrial", cf, ur, sr, ou, "Industrial & Energy: manufacturing less 3254/3391; net generation 12.5; clean build-out since 2021, 10 (regroup 2026-11-29)")
+    write("industrial", cf, ur, sr, ou, "Industrial & Energy: manufacturing less 3254/3391 and refining; net generation 12.5 (by MWh); clean build-out since 2021, 10 (regroup 2026-11-29)")
 
     # ---------------- Government & Defense ----------------
     pc = v1("public"); G = rows_dict(pc); ow = pc["weights"]
     W = {k: v / 0.9 for k, v in {"fed": 0.25, "mil": 0.2, "state": 0.15, "con": 0.2, "lab": 0.1}.items()}
     lab = rows_dict(v1("labor"))
+    # proxies for state cells QCEW withholds (2026-12-01, pillar review: enrollment and all hospital beds left most of the
+    # University of Michigan, Iowa, Texas A&M and Penn State in "state government"): employees of public institutions
+    # (IPEDS fall 2023 staff, 4-year for 6113, 2-year for 6112) and beds of state-run hospitals (CMS POS)
+    hdz = zipfile.ZipFile(bx.fetch("https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip"))
+    ipc = {}
+    with hdz.open([n for n in hdz.namelist() if n.lower().endswith(".csv")][0]) as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8-sig", errors="replace")):
+            if r["CONTROL"] == "1":
+                ipc[r["UNITID"]] = (r["COUNTYCD"].zfill(5), "6113" if r["ICLEVEL"] == "1" else "6112")
+    eap = zipfile.ZipFile(bx.fetch("https://nces.ed.gov/ipeds/datacenter/data/EAP2023.zip"))
+    ip_emp = {"6112": collections.Counter(), "6113": collections.Counter()}
+    with eap.open([n for n in eap.namelist() if n.lower().endswith(".csv") and "_rv" not in n.lower()][0]) as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8-sig", errors="replace")):
+            if r["EAPCAT"] == "10000" and r["UNITID"] in ipc:
+                c_, lv_ = ipc[r["UNITID"]]; ip_emp[lv_][c_] += float(r["EAPTOT"] or 0)
+    st_beds = collections.Counter()
+    with open(bx.fetch(POS), encoding="latin-1") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("PRVDR_CTGRY_CD") == "01" and r.get("GNRL_CNTL_TYPE_CD") == "06":
+                st_beds[(r.get("FIPS_STATE_CD") or "").zfill(2) + (r.get("FIPS_CNTY_CD") or "").zfill(3)] += float(r.get("BED_CNT") or 0)
+    hc62 = {r["area_fips"][:2]: float(r["annual_avg_emplvl"]) for r in csv.DictReader(io.TextIOWrapper(open(bx.fetch(QCEW_IND.format(n="62"), "qcew_2025_ind_62.csv"), "rb"), encoding="utf-8"))
+            if r["own_code"] == "2" and r["area_fips"].endswith("000") and r["area_fips"][:2].isdigit() and r["disclosure_code"] != "N"}
     sub = collections.Counter(); qs = {}
     for naics, proxy in (("6112", "he"), ("6113", "he"), ("622", "beds")):
         rows = list(csv.DictReader(io.TextIOWrapper(open(bx.fetch(QCEW_IND.format(n=naics), f"qcew_2025_ind_{naics}.csv"), "rb"), encoding="utf-8")))
         st = {r["area_fips"][:2]: float(r["annual_avg_emplvl"]) for r in rows if r["own_code"] == "2" and r["area_fips"].endswith("000") and r["area_fips"][:2].isdigit()}
+        if naics == "622":   # state hospital totals withheld statewide (Michigan): state-owned health care (NAICS 62) instead
+            for s2, v in hc62.items():
+                if not st.get(s2):
+                    st[s2] = v
         disc, supp = collections.Counter(), collections.defaultdict(list)
         for r in rows:
             fa = r["area_fips"]
@@ -426,7 +482,9 @@ def main():
         nf = 0
         for s2, fas in supp.items():
             rem = max(0.0, st.get(s2, 0.0) - got[s2])
-            px = [(lab.get(fa, {}).get("hejobs", 0.0) if proxy == "he" else H.get(fa, {}).get("beds", 0.0)) for fa in fas]
+            px = [(ip_emp[naics].get(fa, 0.0) if proxy == "he" else st_beds.get(fa, 0.0)) for fa in fas]
+            if not sum(px):   # no public institution or state hospital on record: the old proxies
+                px = [(lab.get(fa, {}).get("hejobs", 0.0) if proxy == "he" else H.get(fa, {}).get("beds", 0.0)) for fa in fas]
             tp = sum(px)
             for fa, w in zip(fas, px):
                 sub[fa] += rem * (w / tp if tp else 1.0 / len(fas)); nf += 1
@@ -453,7 +511,7 @@ def main():
         n["fill"] = x["fill"] * (n["p_state"] / x["p_state"]) if x["p_state"] > 0 else 0.0
         n["pts"] = sum(n[f] for f in F if f.startswith("p_"))
     T = {f: v for f, v in pc["totals"].items() if f != "grants"} | {"statejobs": Ts, "contracts": Tc, "state_ex": tot(NG, "state_ex"), "opr_con": tot(NG, "opr_con")}
-    cf = {"pillar": "public", "version": "3.0", "unit": pc["unit"], "fields": F, "weights": W, "totals": T,
+    cf = {"pillar": "public", "version": "3.1", "unit": pc["unit"], "fields": F, "weights": W, "totals": T,
           "field_labels": {f: pc["field_labels"].get(f, f) for f in F} | {"pts": "Government & Defense points",
                                                                           "statejobs": "State government jobs 2025, less colleges and hospitals (QCEW)",
                                                                           "state_ex": "State colleges, universities and hospitals jobs 2025 (QCEW 6112, 6113, 622; left out)",

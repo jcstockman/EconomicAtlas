@@ -49,6 +49,7 @@ child_poverty_rate,Children under 18 below the poverty line,%,rate,acs_kid_pover
 prime_age_employment,"Employed, ages 25 to 54 (armed forces included)",%,rate,acs_pa_emp,acs_pa_pop,100,ACS 2020-2024 B23001,2020-2024
 life_expectancy,Life expectancy at birth,years,ratio,le_sum,le_weight,1,"County Health Rankings & Roadmaps, March 2026 supplement (NCHS 2021-2023); CDC USALEEP 2010-2015 tract pattern",2021-2023
 upward_mobility,Upward mobility (income rank at 31-37 of children from the 25th percentile),rank (0-100),ratio,mob_sum,mob_weight,1,"Opportunity Atlas (Chetty, Friedman, Hendren, Jones and Porter), kfr_pooled_pooled_p25, 1978-1983 cohorts",1978-1983 cohorts (incomes 2014-2015)
+acs_income_per_resident,Household income per resident (ACS aggregate),$ (2024),ratio,acs_hh_income_agg,acs_pop,1,"ACS 2020-2024 B19025 (aggregate household income) and B01001, 2020 tracts",2020-2024
 gini_income,"Income inequality (Gini index of household income, estimated from brackets)",ratio,gini,acs_inc_b*,,1,ACS 2020-2024 B19001 (16 brackets) and B19025 (aggregate household income); exact decomposition with even spread in closed brackets and a Pareto tail in the top one,2020-2024
 share_hh_inc_under25k,"Households with income under $25,000",%,rate,acs_hh_inc_lt25k,acs_hh_inc_base,100,ACS 2020-2024 B19001,2020-2024
 share_hh_inc_200k,"Households with income of $200,000 or more",%,rate,acs_hh_inc_200k,acs_hh_inc_base,100,ACS 2020-2024 B19001,2020-2024

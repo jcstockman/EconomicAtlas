@@ -1,5 +1,5 @@
 // Metro Viewer: one metro area at a time, drilled down from the metro to its subregions, districts, atlas units and subareas
-// (2020 PUMA parts inside county pieces, and in whole counties of covered metros with two or more PUMA parts of 30,000+ residents). Every area has a profile: the 65 Context and Outcomes indicators
+// (2020 PUMA parts inside county pieces, and in whole counties of covered metros with two or more PUMA parts of 30,000+ residents). Every area has a profile: the 66 Context and Outcomes indicators
 // (data/places/indicators.json, from regions/atlas/measures.yaml) and every pillar's points, summed from atlas units
 // (js/atlas-geo.js), each ranked among all areas of its kind in the atlas and marked with its tier.
 // Called by js/atlas.js: window.MetroView.show(hash); hash "metro", "metro-<CBSA>" or "metro-<CBSA>-<level>[-<area id>]".
@@ -40,8 +40,14 @@
   function rankIn(key, vals, v) {   // vals: all peer values; rank 1 = highest
     if (v == null) return null;
     if (!RANKS.has(key)) RANKS.set(key, vals.filter(x => x != null).map(x => -x).sort((a, b) => a - b));
-    const vs = RANKS.get(key); return { r: 1 + d3.bisectLeft(vs, -v), n: vs.length };
+    const vs = RANKS.get(key), lo = d3.bisectLeft(vs, -v), hi = d3.bisectRight(vs, -v); return { r: 1 + lo, n: vs.length, tie: hi - lo > 1 };
   }
+  // race and ethnicity shares: shown as values, never ranked or mapped in national classes
+  const NORANK = new Set(['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian']);
+  // QCEW and BEA figures for subareas are the parent's (a county piece or whole county) shared by allocation keys:
+  // shown greyed, not ranked, not used for peers
+  const KEYED = c => /QCEW|BEA/.test(c.source || '');
+  const rankTxt = rk => rk ? `${rk.tie ? '=' : ''}${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—';
   const indRank = (lvl, iid, v) => rankIn('i|' + lvl + '|' + iid, Object.keys(IND.levels[lvl]).map(k => indVal(lvl, k, iid)), v);
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   const TORD = { official: 0, derived: 1, estimated: 2 };
@@ -227,7 +233,7 @@
     if (sel.selectAll('optgroup').empty() || (IND && sel.selectAll('optgroup[data-k="ind"]').empty())) {
       const groups = [{ label: 'Geography', k: 'geo', opts: [['group', 'Subregion or district colours'], ['g:work_inside', 'Work inside (commuting)'], ['g:settle', 'Settlement type (urban to rural)'], ['g:pop2025', 'Residents, 2025']] },
         { label: 'Pillar intensity (points per resident, US = 1×)', k: 'pil', opts: PILLARS.map(p => ['p:' + p[0], p[1]]) }]
-        .concat(IND ? groupsOf(IND.catalogue).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : []);
+        .concat(IND ? groupsOf(IND.catalogue.filter(c => !NORANK.has(c.id))).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : []);
       sel.selectAll('optgroup').data(groups).join('optgroup').attr('label', d => d.label).attr('data-k', d => d.k)
         .selectAll('option').data(d => d.opts).join('option').attr('value', d => d[0]).text(d => d[1]);
     }
@@ -512,7 +518,7 @@
   // Race and ethnicity are left out of every set.
   const PEER_SETS = {
     overall: ['Overall', ['density_2025', 'pop_change_2020_25', 'median_hh_income', 'poverty_rate', 'share_bachelors', 'share_65plus', 'share_under18', 'share_foreign_born', 'share_owner_occupied', 'unemployment_rate', 'jobs_per_employed_resident', 'life_expectancy', 'gini_income', 'share_settle_urban', 'share_settle_rural']],
-    economy: ['Economy', ['jobs_per_employed_resident', 'qcew_avg_weekly_wage', 'gdp_per_job', 'unemployment_rate', 'prime_age_employment', 'share_jobs_government', 'share_jobs_1011', 'share_jobs_1012', 'share_jobs_1013', 'share_jobs_1021', 'share_jobs_1022', 'share_jobs_1023', 'share_jobs_1024', 'share_jobs_1025', 'share_jobs_1026', 'share_jobs_1027']],
+    economy: ['Economy', ['acs_income_per_resident', 'lf_participation', 'share_work_home', 'mean_commute_min', 'jobs_per_employed_resident', 'qcew_avg_weekly_wage', 'gdp_per_job', 'unemployment_rate', 'prime_age_employment', 'share_jobs_government', 'share_jobs_1011', 'share_jobs_1012', 'share_jobs_1013', 'share_jobs_1021', 'share_jobs_1022', 'share_jobs_1023', 'share_jobs_1024', 'share_jobs_1025', 'share_jobs_1026', 'share_jobs_1027']],
     people: ['People and housing', ['density_2025', 'share_under18', 'share_65plus', 'share_foreign_born', 'share_bachelors', 'share_owner_occupied', 'median_home_value', 'share_rent_burdened', 'share_no_vehicle', 'share_work_home', 'mean_commute_min', 'share_settle_urban', 'share_settle_dense_suburb', 'share_settle_suburb', 'share_settle_exurb', 'share_settle_rural']],
     outcomes: ['Outcomes and health', ['median_hh_income', 'poverty_rate', 'child_poverty_rate', 'gini_income', 'prime_age_employment', 'share_uninsured', 'life_expectancy', 'upward_mobility', 'places_obesity', 'places_diabetes', 'places_smoking', 'places_mental_distress', 'places_poor_health']],
   };
@@ -520,7 +526,7 @@
   const PEERZ = new Map();
   function peerZ(il, set) {     // {ids, z: Map(area -> z-scores)} for every area of the level, cached
     const key = il + '|' + set; if (PEERZ.has(key)) return PEERZ.get(key);
-    const L = IND.levels[il], ks = PEER_SETS[set][1].filter(k => IDX.has(k)), areas = Object.keys(L);
+    const L = IND.levels[il], ks = PEER_SETS[set][1].filter(k => IDX.has(k) && !(il === 'subareas' && KEYED(catOf(k)))), areas = Object.keys(L);
     const tr = (k, v) => v == null || !isFinite(v) ? null : LOGV.has(k) ? (v > 0 ? Math.log(v) : null) : v;
     const st = ks.map(k => { const xs = areas.map(a => tr(k, L[a][IDX.get(k)])).filter(x => x != null); return [d3.mean(xs), d3.deviation(xs) || 1]; });
     const z = new Map(areas.map(a => [a, ks.map((k, j) => { const v = tr(k, L[a][IDX.get(k)]); return v == null ? null : (v - st[j][0]) / st[j][1]; })]));
@@ -546,7 +552,7 @@
     const lab = k => { const c = catOf(k); return c ? c.label : k; };
     return `<div class="pl-peers"><span class="pl-of">Most similar ${esc(lv === 'metro' ? 'metro areas' : KINDS[lv] ? KINDS[lv].replace(' and whole-county units', '') : LNAME[lv].toLowerCase() + 's')} on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
       ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const mc = metroOf(lv, p.id); return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(nameOf(lv, p.id))}</button>${lv !== 'metro' ? ` <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span>` : ''} <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${p.diff && Math.abs(p.diff[1]) > 0.5 ? ` · differs most in ${esc((l => l.charAt(0).toLowerCase() + l.slice(1))(lab(p.diff[0]).split(' (')[0]))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(PEER_SETS[set][1].filter(k => IDX.has(k)).map(lab).join('; '))}. Standardized over all ${esc(PEERS[IND_LEVEL[lv]].split(' (')[0])}; incomes, prices, density and ratios on a log scale. Race and ethnicity are not used.</p></div>`;
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(PEER_SETS[set][1].filter(k => IDX.has(k) && !(lv === 'subarea' && KEYED(catOf(k)))).map(lab).join('; '))}.${lv === 'subarea' ? ' Subareas: QCEW and BEA figures (the parent’s, shared by keys) are left out.' : ''} Standardized over all ${esc(PEERS[IND_LEVEL[lv]].split(' (')[0])}; incomes, prices, density and ratios on a log scale. Race and ethnicity are not used.</p></div>`;
   }
 
   // ---------- profile ----------
@@ -581,16 +587,17 @@
         const mv = comp ? pilVal(p.pid, 'metro', state.cbsa) : null;
         rows.push(`<tr data-shade="p:${p.pid}" class="${cur === 'p:' + p.pid ? 'cur' : ''}" title="Intensity: points per resident against the US">
           <td>${esc(p.name)}<span class="pl-id">intensity ${it == null ? '—' : f2(it) + '×'} US</span></td><td class="n"><span class="pl-tier ${keyed || own ? 'estimated' : ''}" title="${keyed ? esc(TT.estimated + ' (county figures shared among pieces by allocation keys)') : own ? esc(TT.estimated + ' (built on atlas units: the pillar\u2019s own sources placed in this area, by coordinates, ZIPs, tracts or allocated jobs)') : 'Counties’ own values'}">${v == null ? '—' : f2(v)}</span></td>
-          ${comp ? `<td class="n s">${mv == null ? '—' : f2(mv)}</td>` : ''}<td class="n s">1,000</td><td class="n s">${rk ? `${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—'}</td></tr>`);
+          ${comp ? `<td class="n s">${mv == null ? '—' : f2(mv)}</td>` : ''}<td class="n s">1,000</td><td class="n s">${rankTxt(rk)}</td></tr>`);
       }
     } else rows.push(`<tr class="theme"><td colspan="${ncol}">Pillar points: loading…</td></tr>`);
     for (const [grp, cs] of groupsOf(IND.catalogue.map((c, i) => ({ ...c, i })))) {
       rows.push(`<tr class="theme"><td colspan="${ncol}">${esc(grp)}</td></tr>`);
       for (const c of cs) {
-        const x = row ? row[c.i] : null, rk = indRank(il, c.id, x), t = x == null ? null : tierOf(c, il, id);
-        rows.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}" title="${esc(c.source + ', ' + c.year)}">
-          <td>${esc(c.label)}</td><td class="n"><span class="pl-tier ${t || ''}" title="${t ? esc(TT[t]) : ''}">${fmtInd(c, x)}</span></td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
-          <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${rk ? `${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—'}</td></tr>`);
+        const keyed = lv === 'subarea' && KEYED(c), nr = NORANK.has(c.id) || keyed;
+        const x = row ? row[c.i] : null, rk = nr ? null : indRank(il, c.id, x), t = x == null ? null : tierOf(c, il, id);
+        rows.push(`<tr ${NORANK.has(c.id) ? '' : `data-shade="i:${c.id}" `}class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : ''}${NORANK.has(c.id) ? ' · shown, not ranked' : ''}">
+          <td>${esc(c.label)}${keyed ? ' <span class="pl-of">(keyed)</span>' : ''}</td><td class="n"><span class="pl-tier ${t || ''}" title="${t ? esc(TT[t]) : ''}">${fmtInd(c, x)}</span></td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
+          <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${rankTxt(rk)}</td></tr>`);
       }
     }
     const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];   // pillar views stop at atlas units
@@ -611,7 +618,7 @@
     });
   }
   function src() {
-    $('pl-src').innerHTML = 'Indicators: 65 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
+    $('pl-src').innerHTML = 'Indicators: 66 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2024; BEA 2024 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
       + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+.';
   }
 
