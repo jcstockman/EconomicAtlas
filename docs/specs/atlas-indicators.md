@@ -44,7 +44,7 @@ Every level is computed in the same way from additive components per unit. As a 
 
 The catalogue lives in `regions/atlas/measures.yaml`, the measure registry: each measure's layer, rollup rule and tiers (`docs/specs/layers.md`). The build reads it from there.
 
-The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 65 (50 until 2026-12-01):
+The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 66 (50 until 2026-12-01):
 
 - **Population:** 2020, 2025, change 2020–25, density.
 - **Age:** shares under 18 and 65 and over.
@@ -65,6 +65,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
   - the Gini index of household income (`gini_income`, kind `gini`, rollup `recompute`), computed for any area from its added B19001 brackets and B19025 aggregate household income. It uses the exact decomposition G = G_between + Σ (household share × income share × G_within). Households in a closed bracket are spread evenly across it. The open $200,000+ bracket takes the mean that makes the brackets add up to the aggregate, with a Pareto tail of that mean inside it.
   - households under $25,000 and at $200,000+ (rates over all households in B19001).
   - US: Gini 0.482; 15.0% of households under $25,000 and 13.3% at $200,000+.
+  - household income per resident from ACS aggregate household income (B19025 ÷ B01001; since 2026-12-01). It is an exact tract sum at every level, so subareas have a measured income figure, unlike BEA per capita personal income, which subareas take from their parent by allocation keys (US $43,538).
 - **Adult health, CDC PLACES** (since 2026-12-01; `regions/atlas/tract_sources.py`):
   - six model-based crude prevalences among adults: obesity, diagnosed diabetes, current smoking, frequent mental distress (14+ days a month), depression, and fair or poor health.
   - Source: the 2025 release (BRFSS 2023, census tracts on 2023 boundaries). Each tract contributes adults × prevalence, so every area is an adult-weighted mean of its tracts.
@@ -98,7 +99,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
 
 - `indicator_catalogue.csv`: `indicator_id, label, unit, kind (count | rate | ratio | change | median), numerator, denominator, scale, source, year`.
 - `components_units.csv`: every component for every unit, for re-aggregating to any union of units.
-- `indicators_units.csv`, `indicators_districts.csv`, `indicators_subregions.csv`, `indicators_metros.csv`: one row per area. Each row has its ID, name and parent IDs (CBSA, subregion, district view, number of units, work inside), followed by the 65 indicators (and, since 2026-12-01, the settlement type).
+- `indicators_units.csv`, `indicators_districts.csv`, `indicators_subregions.csv`, `indicators_metros.csv`: one row per area. Each row has its ID, name and parent IDs (CBSA, subregion, district view, number of units, work inside), followed by the 66 indicators (and, since 2026-12-01, the settlement type).
 
 Rounding: dollars and density to whole numbers, minutes to one decimal, percentages and ratios to two decimals.
 

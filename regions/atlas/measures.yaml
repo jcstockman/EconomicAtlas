@@ -796,6 +796,22 @@ measures:
     piece: estimated
   source: Opportunity Atlas (Chetty, Friedman, Hendren, Jones and Porter), kfr_pooled_pooled_p25, 1978-1983 cohorts
   year: 1978-1983 cohorts (incomes 2014-2015)
+- id: acs_income_per_resident
+  label: Household income per resident (ACS aggregate)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: $ (2024)
+  kind: ratio
+  rollup: weighted_mean
+  numerator: acs_hh_income_agg
+  denominator: acs_pop
+  scale: 1
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B19025 (aggregate household income) and B01001, 2020 tracts
+  year: 2020-2024
 - id: gini_income
   label: Income inequality (Gini index of household income, estimated from brackets)
   layer: outcomes

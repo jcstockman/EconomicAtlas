@@ -53,6 +53,20 @@ UNIV = re.compile(r"\bUNIVERSIT|\bCOLLEGE\b|INSTITUTE OF TECHNOLOGY|POLYTECHNIC|
 CONSORT = re.compile(r"ASSOCIATION|ASSOCIATED UNIVERSITIES|CORPORATION FOR|CONSORTIUM|UNIVERSITIES SPACE|ALLIANCE")
 AFFIL = re.compile(r"\b(TECH|A ?& ?M|STATE)\b.*\bRESEARCH (CORP|FOUNDATION)")   # university research arms: in HERD
 MIN_REC, MIN_POP = 1e5, 5e6
+# left out of nonprofit research (2026-12-01, pillar review):
+#  operators of NSF's federally funded research centres, whose cooperative agreements fund labs that Government & Defense
+#  already counts as FFRDC R&D (NCAR, NOIRLab, NSO, NRAO and Green Bank)
+FFRDC_GRANTEES = re.compile(r"UNIVERSITY CORPORATION FOR ATMOSPHERIC RESEARCH|ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY|"
+                            r"^ASSOCIATED UNIVERSITIES,? INC")
+#  research institutes that report to HERD, whose R&D the university component already counts (NIH grants included)
+#  (only where HERD covers the institute's research, not just a small graduate school: Sloan Kettering and Stowers stay)
+HERD_NP = re.compile(r"WOODS HOLE OCEANOGRAPHIC|SCRIPPS RESEARCH|COLD SPRING HARBOR|VAN ANDEL|"
+                     r"DESERT RESEARCH INSTITUTE|ICAHN SCHOOL|MOREHOUSE SCHOOL OF MEDICINE|EASTERN VIRGINIA MEDICAL|MGH INSTITUTE")
+#  pass-through manufacturing institutes and other awards that are not research done at the recipient
+PASS = re.compile(r"BIOINDUSTRIAL MANUFACTURING AND DESIGN ECOSYSTEM|NATIONAL CENTER FOR DEFENSE MANUFACTURING|FLEXTECH ALLIANCE|"
+                  r"AMERICAN INSTITUTE OF CHEMICAL ENGINEERS|^SEMI$|TRIBAL ENERGY CONSORTIUM|POWER (&|AND) LIGHT|PWR & LIGHT|ELECTRIC COOPERATIVE")
+HERD_CTY = {"Woods Hole Oceanographic Institution": "25001"}   # ZIP 02543 lies mostly in Dukes (the Elizabeth Islands); WHOI is in Falmouth
+NIH_EX = {"agencies": [{"type": "awarding", "tier": "subtier", "name": "National Institutes of Health"}], "recipient_type_names": ["nonprofit"]}
 
 
 def post(path, body):
@@ -161,13 +175,17 @@ def main():
     for sname, ex in SETS.items():
         for rid, uei, name, amt in recipients(sname, ex):
             e = rec.setdefault(rid, {"uei": uei, "name": name, "by": collections.Counter()}); e["by"][sname] += amt
-    kept, n_univ_name, n_drop = [], 0, collections.Counter()
+    kept, n_univ_name, n_drop, dropped_amt = [], 0, collections.Counter(), collections.Counter()
     for rid, e in rec.items():
         tot = sum(e["by"].values())
         if tot < MIN_REC:
             continue
         if (UNIV.search(e["name"] or "") and not CONSORT.search(e["name"] or "")) or AFFIL.search(e["name"] or ""):
             n_univ_name += 1; continue
+        nm = (e["name"] or "").upper().strip()
+        why = "FFRDC operator" if FFRDC_GRANTEES.search(nm) else "HERD reporter" if HERD_NP.search(nm) else "pass-through or not research" if PASS.search(nm) else None
+        if why:
+            n_drop[why] += 1; dropped_amt[why] += tot; continue
         pr = profile(rid); ty = set(pr["types"])
         if "nonprofit" not in ty or any("higher_education" in t for t in ty) or any("government" in t for t in ty):
             n_drop["not nonprofit" if "nonprofit" not in ty else "higher education" if any("higher_education" in t for t in ty) else "government"] += 1
@@ -205,7 +223,7 @@ def main():
                 oth_addr.append(([(t, w / acty[c]) for t, w in e["tracts"] if t_cty[t] == c], v))
 
     # 2. HERD institutions, sqrt per institution rescaled (as Innovation's research component)
-    inst = [(n, c, rd) for n, c, rd in idet["institutions"] if rd > 0]
+    inst = [(n, HERD_CTY.get(n, c), rd) for n, c, rd in idet["institutions"] if rd > 0]
     raw_tot = sum(rd for *_, rd in inst); sq_tot = sum(math.sqrt(rd) for *_, rd in inst)
     rd_c, rdraw_c, ninst, cls = collections.Counter(), collections.Counter(), collections.Counter(), collections.defaultdict(dict)
     for n, c, rd in inst:
@@ -213,6 +231,16 @@ def main():
 
     # 3. the county file
     nih_c = {c: v[IF["nih_np"]] for c, v in inno["rows"].items()}
+    # NIH grants to HERD-reporting institutes (counted in university R&D) come out, by place of performance
+    nih_herd = collections.Counter()
+    for rid, uei, name, amt in recipients("NIH nonprofits", NIH_EX):
+        if uei and HERD_NP.search((name or "").upper()):
+            for c, v in pop_counties("NIH", NIH_EX, uei).items():
+                if c in nih_c and v > 0:
+                    nih_herd[c] += v
+    for c, v in nih_herd.items():
+        nih_c[c] = max(0.0, nih_c[c] - v)
+    dropped_amt["HERD reporter (NIH)"] = sum(nih_herd.values())
     T = {"rd": sum(rd_c.values()), "rd_raw": raw_tot, "nih": sum(nih_c.values()), "np_oth": sum(oth_c.values()),
          "hejobs": lab["totals"]["hejobs"], "enr": lab["totals"]["enr"]}
     T["np"] = T["nih"] + T["np_oth"]
@@ -233,7 +261,7 @@ def main():
               "nih": "NIH grants to nonprofits FY2025 ($)", "np_oth": "Other federal research grants to nonprofits FY2025 ($)",
               "hejobs": "College and university jobs 2025 (QCEW 6112 + 6113)", "enr": "College students on campus (IPEDS 2023-24)",
               "pop": "Population 2025", "jobs": "Covered jobs 2025"}
-    cf = {"pillar": "research", "version": "1.0", "unit": "county (2023 FIPS), 50 states and DC", "fields": fields,
+    cf = {"pillar": "research", "version": "1.2", "unit": "county (2023 FIPS), 50 states and DC", "fields": fields,
           "weights": W, "field_labels": labels, "totals": T, "rows": rows}
     json.dump(cf, open(os.path.join(HERE, "research_counties.json"), "w"), separators=(",", ":"))
     det = {"institutions": [[n, c, rd] for n, c, rd in sorted(inst, key=lambda x: -x[2])],
@@ -361,7 +389,7 @@ def main():
     json.dump(uf, open(os.path.join(HERE, "research_units.json"), "w"), separators=(",", ":"))
     print(f"research_counties.json: {len(rows):,} counties; HERD {len(inst)} institutions ${raw_tot / 1e9:.1f}B; nonprofit research "
           f"${T['np'] / 1e9:.2f}B (NIH ${T['nih'] / 1e9:.2f}B, other ${T['np_oth'] / 1e9:.2f}B from {len(kept)} recipients; "
-          f"{n_univ_name} universities and their research arms by name, dropped {dict(n_drop)}, abroad or unplaced ${unplaced / 1e6:.1f}M); college jobs {T['hejobs']:,.0f}")
+          f"{n_univ_name} universities and their research arms by name, dropped {dict(n_drop)} (${ {k: round(v / 1e6, 1) for k, v in dropped_amt.items()} }M), abroad or unplaced ${unplaced / 1e6:.1f}M); college jobs {T['hejobs']:,.0f}")
     print(f"research_units.json: {len(urows):,} units, {len(srows)} subareas; largest piece-sum gap {worst:.1e}; HERD split by "
           f"population: {unherd or 'none'}; fallbacks {dict(fb) or 'none'}")
 

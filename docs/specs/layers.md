@@ -33,7 +33,7 @@ Status: adopted 2026-11-29. The layer organization proposed 2026-11-21 is adopte
 
 ## The registry now
 
-`regions/atlas/measures.yaml` (version 1) holds the 65 indicators of `docs/specs/atlas-indicators.md` (50 until 2026-12-01, when income inequality, CDC PLACES adult health and settlement shares joined):
+`regions/atlas/measures.yaml` (version 1) holds the 66 indicators of `docs/specs/atlas-indicators.md` (50 until 2026-12-01, when income inequality, CDC PLACES adult health, settlement shares and ACS income per resident joined):
 - **Context/Base:** 20 (QCEW jobs, wages, establishments and industry shares; BEA GDP and personal income).
 - **Context/Housing:** 17 (population, age, origin, households, housing, commuting).
 - **Outcomes & Opportunity:** 13 (four added 2026-11-30: child poverty, prime-age employment, life expectancy, upward mobility):
@@ -457,6 +457,42 @@ The Outcomes map offers all nine, plus settlement type as a category. Large coun
 
 *Caveats.* Mobility describes children who grew up in an area in the 1980s and 1990s, not today's residents, and tract estimates are noisy (the county shift keeps the totals right). The life expectancy pattern inside counties is a decade older than the county figures. Puerto Rico has neither measure. The index scores are percentiles among areas at one level, so county and metro scores are not comparable.
 
+## Pillar review: first fixes (2026-12-01)
+
+A review of every pillar (five reviewers, against the code, the published data and the app) found the arithmetic sound: every pillar adds to 1,000 points and every piece and subarea adds to its parent. The first round of fixes corrects results that were wrong or that used race.
+
+**Race and ethnicity are not used to rank or type places.**
+- Outcomes' Resilience index used FEMA's social vulnerability score. That score is CDC/ATSDR's index, which includes a racial and ethnic minority theme. The index now uses a low poverty rate (ACS) in its place.
+- Climate's risk score and social vulnerability score (both built on that index) are no longer map measures or ranked lists. The panel still shows them as FEMA publishes them, with a note. The map opens on expected loss.
+- Housing's diversity index is shown in the panel only.
+- The Metro Viewer shows race and ethnicity shares as values, with no rank and no map shading.
+
+**Double counts removed.**
+- Universities & Research, nonprofit research, now leaves out:
+  - the operators of NSF's federally funded research centres (UCAR, AURA, AUI). Their labs (NCAR, NOIRLab, NSO, NRAO) already count in Government & Defense as FFRDC R&D.
+  - research institutes that report to HERD (Woods Hole, Scripps Research, Cold Spring Harbor, Van Andel and others), NIH grants included. Sloan Kettering and Stowers stay, because HERD covers only their graduate schools.
+  - pass-through manufacturing institutes (BioMADE, NCDMM, FlexTech, AIChE, SEMI), the Tribal Energy Consortium and two electric cooperatives.
+  - In all, $1.15B of $7.7B. Woods Hole's university R&D moves from Dukes County (where ZIP 02543 put it) to Barnstable. Boulder falls from 11.3 to 6.3 points and Tucson from 6.1 to 3.8; Boston rises, as the remaining nonprofit research is concentrated there.
+- Industrial & Energy (v3.1): refining comes out of manufacturing GDP, since refinery capacity is its own component. Each county's refining value added is the national share of manufacturing (BEA, 2024: $174.8B of $2,882.5B) spread by distillation capacity, and inside split counties it is taken out where the refineries are.
+
+**Methods corrected.**
+- Industrial & Energy: net generation counts in proportion to MWh. The square root per plant had left the largest nuclear stations near zero: Vogtle had 0.85% of US generation and 0.24 of 125 points, and has 1.17 points now.
+- Government & Defense (v3.1): QCEW withholds state college, university and hospital jobs in many counties.
+  - Those jobs used to be placed by enrollment and all hospital beds, which left most of the big state universities in "state government". They are now placed by employees of public institutions (IPEDS fall 2023 staff: 4-year for 6113, 2-year for 6112) and beds of state-run hospitals (CMS).
+  - Where a state withholds its state-hospital total (Michigan), its state-owned health care total (NAICS 62) stands in.
+  - Washtenaw's remaining state jobs fall from 51,300 to 26,900 (its university hospital is recorded by CMS as nonprofit and cannot be separated), Johnson County, IA from 22,800 to 1,300, and Centre County, PA from 12,000 to 2,300.
+- Innovation & Venture (v3.1): business applications above 50 per 1,000 residents (the 99.5th percentile) come mostly from companies formed through registered agents.
+  - They are capped at 50 per 1,000, and Form D capital is cut by the same factor: 11 counties, 79,081 applications.
+  - Sheridan, WY had 1,438 applications per 1,000 residents and falls from 2.61 to 0.17 points. Kent, DE (128) and Laramie, WY (145) are also capped.
+- Regions: Los Angeles County is whole by default. Split, Riverside (4.8M) outranked every LA piece, so the default hierarchy sent Southern California to Phoenix.
+
+**Smaller fixes.**
+- Metro Viewer subareas: QCEW and BEA figures are the parent's, shared by allocation keys, so they are now greyed, marked "keyed", not ranked and left out of peers. A new measure, household income per resident from ACS aggregate income, gives subareas a measured income: East Harlem shows $35,391 against the keyed $92,091 per capita personal income.
+- Tied values show their rank with "=".
+- Infrastructure's reliability note now names transit as modelled, not freight: Brooklyn's 91% was all transit.
+- Tourism's culture component description names the IRS Business Master File, not IMLS 2018.
+- Ranked lists of rates use a floor of total residents, not residents aged 16–64. The old floor dropped retiree resorts such as Naples and Atlantic City from the intensity lists.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
@@ -497,7 +533,7 @@ The Outcomes map offers all nine, plus settlement type as a category. Large coun
 - **Drill-down:** one of the 113 metro areas (the CBSAs of 500k+ and the rest of Puerto Rico; 58 of 1.0M+ until 2026-11-30), from the metro to its subregions (in the 26 of 2.5M+), districts and atlas units. Selecting an area gives a breadcrumb and its child areas; the map can be drawn at any level.
 - **Profile:**
   - each point pillar's points, summed from units, with their intensity (share of points over share of US residents) and a national rank among areas of the same kind;
-  - the 65 indicators by layer, with tiers, and the area's settlement type (since 2026-12-01);
+  - the 66 indicators by layer, with tiers, and the area's settlement type (since 2026-12-01); race and ethnicity shares are shown but not ranked or mapped, and a subarea's QCEW and BEA figures (the parent's, keyed) are greyed and not ranked;
   - a link that opens the same area in any pillar;
   - **most similar areas** (since 2026-12-01): the six areas of the same level, in any of the 113 metro areas, closest to this one across a chosen set of indicators. The sets are overall, economy, people and housing, and outcomes and health. Race and ethnicity are never used.
     - Each indicator is standardized over all areas of the level (z-scores; incomes, prices, density and jobs per employed resident on a log scale).
@@ -518,7 +554,7 @@ The Outcomes map offers all nine, plus settlement type as a category. Large coun
     - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income is shaded against the subareas and whole-county units of the eleven 5M+ metros instead of all of them.
     - *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro.
 - **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 1,621 subareas inside the metros' county pieces and, since 2026-11-29, inside whole counties (since release 1.5.1, every county with two PUMA parts of 30k+ in a metro area of 500k+; release 1.5.3) (2020 PUMA parts), with smaller whole-county units drawn as themselves.
-  - **Profile:** each subarea has the 65 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,621 subareas.
+  - **Profile:** each subarea has the 66 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,621 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
   - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers 113 metro areas (since 2026-11-30; 58 before). Kern, Honolulu and Hidalgo, whose pieces lay outside the 1.0M+ metros, are now in it (Bakersfield, Urban Honolulu, McAllen); every subarea lies in a covered metro. The *Similar size* scale has a fourth class, 0.5–1M.
