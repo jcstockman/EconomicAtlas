@@ -9,7 +9,8 @@ layers:
 rollups:
   sum: add the members' values
   weighted_mean: add the members' numerators and denominators, then divide (equivalent to a mean weighted by the denominator)
-  recompute: 'recompute from added components: a change from added start and end values, a median from added brackets'
+  recompute: 'recompute from added components: a change from added start and end values, a median or a Gini index from
+    added brackets'
   categorical: 'not added: the members'' categories are listed or the largest one taken'
 tiers:
   official: published for this area by the source agency (or exactly reproduced from it, e.g. county ACS rates from tract
@@ -795,3 +796,254 @@ measures:
     piece: estimated
   source: Opportunity Atlas (Chetty, Friedman, Hendren, Jones and Porter), kfr_pooled_pooled_p25, 1978-1983 cohorts
   year: 1978-1983 cohorts (incomes 2014-2015)
+- id: gini_income
+  label: Income inequality (Gini index of household income, estimated from brackets)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: ratio
+  kind: gini
+  rollup: recompute
+  numerator: acs_inc_b*
+  tier:
+    county: estimated
+    piece: estimated
+  source: ACS 2020-2024 B19001 (16 brackets) and B19025 (aggregate household income); exact decomposition with even
+    spread in closed brackets and a Pareto tail in the top one
+  year: 2020-2024
+- id: share_hh_inc_under25k
+  label: Households with income under $25,000
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_hh_inc_lt25k
+  denominator: acs_hh_inc_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B19001
+  year: 2020-2024
+- id: share_hh_inc_200k
+  label: Households with income of $200,000 or more
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Income and poverty
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_hh_inc_200k
+  denominator: acs_hh_inc_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B19001
+  year: 2020-2024
+- id: places_obesity
+  label: Adults with obesity
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Adult health (CDC PLACES)
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: places_obesity
+  denominator: places_adults
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'CDC PLACES 2025 release (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022), census tracts, crude
+    prevalence'
+  year: '2023'
+- id: places_diabetes
+  label: Adults with diagnosed diabetes
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Adult health (CDC PLACES)
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: places_diabetes
+  denominator: places_adults
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'CDC PLACES 2025 release (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022), census tracts, crude
+    prevalence'
+  year: '2023'
+- id: places_smoking
+  label: Adults who currently smoke
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Adult health (CDC PLACES)
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: places_smoking
+  denominator: places_adults
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'CDC PLACES 2025 release (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022), census tracts, crude
+    prevalence'
+  year: '2023'
+- id: places_mental_distress
+  label: Adults with frequent mental distress (14+ days a month)
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Adult health (CDC PLACES)
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: places_mental_distress
+  denominator: places_adults
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'CDC PLACES 2025 release (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022), census tracts, crude
+    prevalence'
+  year: '2023'
+- id: places_depression
+  label: Adults ever told they have depression
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Adult health (CDC PLACES)
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: places_depression
+  denominator: places_adults
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'CDC PLACES 2025 release (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022), census tracts, crude
+    prevalence'
+  year: '2023'
+- id: places_poor_health
+  label: Adults in fair or poor health
+  layer: outcomes
+  group: Outcomes & Opportunity
+  theme: Adult health (CDC PLACES)
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: places_poor_health
+  denominator: places_adults
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'CDC PLACES 2025 release (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022), census tracts, crude
+    prevalence'
+  year: '2023'
+- id: share_settle_urban
+  label: Residents in urban tracts
+  layer: context
+  group: Housing
+  theme: Settlement type
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: settle_urban
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
+    per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
+  year: 2020-2024
+- id: share_settle_dense_suburb
+  label: Residents in dense suburb tracts
+  layer: context
+  group: Housing
+  theme: Settlement type
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: settle_dense_suburb
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
+    per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
+  year: 2020-2024
+- id: share_settle_suburb
+  label: Residents in suburb tracts
+  layer: context
+  group: Housing
+  theme: Settlement type
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: settle_suburb
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
+    per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
+  year: 2020-2024
+- id: share_settle_exurb
+  label: Residents in exurb tracts
+  layer: context
+  group: Housing
+  theme: Settlement type
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: settle_exurb
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
+    per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
+  year: 2020-2024
+- id: share_settle_small_town
+  label: Residents in small town tracts
+  layer: context
+  group: Housing
+  theme: Settlement type
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: settle_small_town
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
+    per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
+  year: 2020-2024
+- id: share_settle_rural
+  label: Residents in rural tracts
+  layer: context
+  group: Housing
+  theme: Settlement type
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: settle_rural
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
+    per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
+  year: 2020-2024

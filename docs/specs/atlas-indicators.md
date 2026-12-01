@@ -44,7 +44,7 @@ Every level is computed in the same way from additive components per unit. As a 
 
 The catalogue lives in `regions/atlas/measures.yaml`, the measure registry: each measure's layer, rollup rule and tiers (`docs/specs/layers.md`). The build reads it from there.
 
-The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 50:
+The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 65 (50 until 2026-12-01):
 
 - **Population:** 2020, 2025, change 2020–25, density.
 - **Age:** shares under 18 and 65 and over.
@@ -61,6 +61,36 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
   - GDP (current and real), and GDP per QCEW job;
   - personal income, per capita personal income, and the share of income from transfers.
 - **Health and mobility** (since 2026-11-30; `outcome_sources.py`, `docs/specs/layers.md` section 15): life expectancy at birth (County Health Rankings March 2026, NCHS 2021–2023, with CDC USALEEP's tract pattern) and upward mobility (Opportunity Atlas), each a weighted mean of 2020 tracts in which every county keeps its published figure. Components `le_weight`, `le_sum`, `mob_weight`, `mob_sum`; a unit with no tract estimate has 0 and 0.
+- **Income inequality** (since 2026-12-01):
+  - the Gini index of household income (`gini_income`, kind `gini`, rollup `recompute`), computed for any area from its added B19001 brackets and B19025 aggregate household income. It uses the exact decomposition G = G_between + Σ (household share × income share × G_within). Households in a closed bracket are spread evenly across it. The open $200,000+ bracket takes the mean that makes the brackets add up to the aggregate, with a Pareto tail of that mean inside it.
+  - households under $25,000 and at $200,000+ (rates over all households in B19001).
+  - US: Gini 0.482; 15.0% of households under $25,000 and 13.3% at $200,000+.
+- **Adult health, CDC PLACES** (since 2026-12-01; `regions/atlas/tract_sources.py`):
+  - six model-based crude prevalences among adults: obesity, diagnosed diabetes, current smoking, frequent mental distress (14+ days a month), depression, and fair or poor health.
+  - Source: the 2025 release (BRFSS 2023, census tracts on 2023 boundaries). Each tract contributes adults × prevalence, so every area is an adult-weighted mean of its tracts.
+  - The 2025 release has no estimates for Pennsylvania or Kentucky, so their 4,707 tracts come from the 2024 release (BRFSS 2022). Connecticut's planning-region tract codes are matched to the atlas's 2020 codes on the tract number (all 876 populated tracts match).
+  - Food insecurity was left out: the 2025 release lacks it in 11 states, Texas and Florida among them. Puerto Rico is not covered.
+  - PLACES' own county estimates are modelled separately and differ slightly from these tract sums; the values are tier *estimated*.
+  - US: obesity 33.4%, diabetes 12.0%, smoking 13.3%, frequent mental distress 16.8%, depression 22.0%, fair or poor health 20.2%.
+- **Settlement type** (since 2026-12-01; `tract_sources.py`): six shares of residents (ACS B01001) by the type of their tract, plus one category per area, the type holding the most residents (`settlement_type` in the CSVs, `settlement` in `indicators.json`). Each 2020 tract is typed by:
+  - the residents per square mile of land of all tracts whose internal points lie within 3 km of its own. This neighbourhood density is at about the scale of a ZIP code, so one block of townhouses in a suburb does not count as a city; at the tract level alone, 25% of DuPage County and 42% of Fairfax read as urban.
+  - its jobs per square mile (LODES 8 WAC 2024; Michigan 2021; none for Alaska or Puerto Rico).
+  - whether its county is metropolitan (OMB July 2023; Connecticut by planning region).
+
+  The cuts follow Kolko's household-density classes for urban and suburban ZIP codes:
+
+  | Type | Residents per square mile (3 km neighbourhood) |
+  |---|---|
+  | Urban | 5,500+, or a tract with 10,000+ jobs per square mile and 1,000+ jobs (a downtown; 681 tracts) |
+  | Dense suburb | 2,500–5,500, in a metropolitan county |
+  | Suburb | 750–2,500, in a metropolitan county |
+  | Exurb | 100–750, in a metropolitan county |
+  | Small town | 750+, outside metropolitan counties |
+  | Rural | under 100 anywhere, or 100–750 outside metropolitan counties |
+
+  - The classes describe density, not position: a dense suburb can lie at a metro's edge.
+  - US residents: 19.9% urban, 27.5% dense suburb, 21.2% suburb, 12.9% exurb, 2.4% small town, 16.2% rural.
+  - Metro areas: Chicago and New York are urban; Atlanta is suburban; Portland, ME and Lancaster, PA are exurban.
 
 ## Outputs
 
@@ -68,7 +98,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
 
 - `indicator_catalogue.csv`: `indicator_id, label, unit, kind (count | rate | ratio | change | median), numerator, denominator, scale, source, year`.
 - `components_units.csv`: every component for every unit, for re-aggregating to any union of units.
-- `indicators_units.csv`, `indicators_districts.csv`, `indicators_subregions.csv`, `indicators_metros.csv`: one row per area. Each row has its ID, name and parent IDs (CBSA, subregion, district view, number of units, work inside), followed by the 50 indicators.
+- `indicators_units.csv`, `indicators_districts.csv`, `indicators_subregions.csv`, `indicators_metros.csv`: one row per area. Each row has its ID, name and parent IDs (CBSA, subregion, district view, number of units, work inside), followed by the 65 indicators (and, since 2026-12-01, the settlement type).
 
 Rounding: dollars and density to whole numbers, minutes to one decimal, percentages and ratios to two decimals.
 
@@ -106,7 +136,7 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
 
 ## Checks
 
-`check_indicators.py --cache DIR` (writes `check_indicators.csv`) tests three things. All pass on the 2026-11-28 build:
+`check_indicators.py --cache DIR` (writes `check_indicators.csv`) tests four things. All pass on the 2026-12-01 build:
 
 - **Additivity.** District, subregion and metro population, households and jobs equal the sums of their units.
 - **ACS against the county estimates.** For the 3,158 whole-county units, every ACS rate summed from tracts equals the ACS's own county estimate (0.00 points at the median and the 95th percentile). The tract estimates add up exactly to the county.
@@ -114,6 +144,8 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
   - Household income: 0.65% at the median, 3.2% at the 95th percentile, against B19013.
   - Home value: 0.01% and 0.04%, against B25077.
   - The income gap comes from the Census Bureau's finer internal brackets.
+- **Gini index against the published one** (since 2026-12-01). For the 3,158 whole-county units, against B19083, which the Census Bureau computes from microdata: 0.004 at the median and 0.011 at the 95th percentile (limit 0.02). The median signed gap is −0.004.
+  - Brackets alone, with a Pareto tail fitted to the two highest brackets, gave gaps of up to 0.16 in small counties: with few households near the top, the tail swings.
 
 ## Limits and next steps
 

@@ -115,7 +115,7 @@
   }
 
   const SUBS = {
-    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>50</b> Context and Outcomes indicators and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents).',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>65</b> Context and Outcomes indicators (adult health and income inequality among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents).',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',

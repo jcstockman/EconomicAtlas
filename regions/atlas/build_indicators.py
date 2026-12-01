@@ -67,6 +67,9 @@ ACS_COMP = {
     "acs_ins_base": ("B27010", ["001"]), "acs_uninsured": ("B27010", ["017", "033", "050", "066"]),
 }
 ACS_COMP.update({f"acs_inc_b{i:02d}": ("B19001", [f"{i + 2:03d}"]) for i in range(16)})
+# income tails (2026-12-01): households under $25,000 and at $200,000+, of all households with an income bracket
+ACS_COMP.update({"acs_hh_inc_base": ("B19001", ["001"]), "acs_hh_inc_lt25k": ("B19001", ["002", "003", "004", "005"]),
+                 "acs_hh_inc_200k": ("B19001", ["017"]), "acs_hh_income_agg": ("B19025", ["001"])})
 ACS_COMP.update({f"acs_val_b{i:02d}": ("B25075", [f"{i + 2:03d}"]) for i in range(26)})
 # Outcomes & Opportunity (docs/specs/layers.md, 15): prime-age (25-54) employment, armed forces counted as employed;
 # children under 18 for whom poverty status is determined, and those below the poverty line
@@ -84,6 +87,12 @@ OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-20
             "mob_weight": "children counted in the Opportunity Atlas (1978-1983 cohorts), shared to 2020 tracts",
             "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted"}
 
+# CDC PLACES health estimates and the settlement type of each tract (tract_sources.py, 2026-12-01): adults 18+ and adults x
+# prevalence; residents (ACS B01001) of the tracts of each settlement type
+import tract_sources as tsrc  # noqa: E402
+PLACES_COMP = ["places_adults"] + [f"places_{m}" for m in tsrc.PLACES_MEASURES]
+SETTLE_COMP = [f"settle_{t}" for t in tsrc.SETTLEMENT]
+
 SUPERSECTORS = {"1011": "Natural resources and mining", "1012": "Construction", "1013": "Manufacturing",
                 "1021": "Trade, transportation and utilities", "1022": "Information", "1023": "Financial activities",
                 "1024": "Professional and business services", "1025": "Education and health services",
@@ -98,7 +107,7 @@ MEASURES = yaml.safe_load(open(os.path.join(HERE, "measures.yaml")))
 CATALOGUE = [(m["id"], m["label"], m["unit"], m["kind"], m["numerator"], m.get("denominator", ""), m.get("scale", 1), m["source"], m["year"])
              for m in MEASURES["measures"]]
 THEMES = [(t, [m["id"] for m in MEASURES["measures"] if m["theme"] == t]) for t in dict.fromkeys(m["theme"] for m in MEASURES["measures"])]
-RULE = {"count": "sum", "rate": "weighted_mean", "ratio": "weighted_mean", "change": "recompute", "median": "recompute"}
+RULE = {"count": "sum", "rate": "weighted_mean", "ratio": "weighted_mean", "change": "recompute", "median": "recompute", "gini": "recompute"}
 for m in MEASURES["measures"]:  # the build implements these kinds; a kind's rollup must match the registry's rule
     assert RULE.get(m["kind"]) == m["rollup"], f"{m['id']}: kind {m['kind']} with rollup {m['rollup']}"
 
@@ -155,6 +164,32 @@ def median_from(counts, edges):
     return None
 
 
+def gini_from(counts, edges, agg=None):
+    """Gini index of household income from the summed brackets and aggregate household income (B19025), by the exact
+    decomposition G = G_between + sum(household share x income share x G_within) over the brackets. Households in a closed
+    bracket are spread evenly over it (G_within = (hi - lo) / 3(hi + lo)); the open top bracket takes the mean that makes
+    the brackets add up to the aggregate, with a Pareto tail of that mean inside it (alpha = mean / (mean - edge), G_within
+    = 1 / (2 alpha - 1)), or alpha 2.2 when the aggregate leaves too little for it. Within 0.004 of the published county
+    Gini (B19083, from microdata) at the median, 0.011 at the 95th percentile (check_indicators.py)."""
+    tot = sum(counts)
+    if not tot:
+        return None
+    top = edges[-2]
+    means = [(edges[i] + edges[i + 1]) / 2 if edges[i + 1] is not None else None for i in range(len(counts))]
+    gw = [(edges[i + 1] - edges[i]) / (3 * (edges[i + 1] + edges[i])) if edges[i + 1] is not None else None for i in range(len(counts))]
+    low = sum(n * m for n, m in zip(counts, means) if m is not None); n = counts[-1]
+    m = (agg - low) / n if agg and n and agg > low + n * top * 1.1 else top * 2.2 / 1.2
+    alpha = m / (m - top); means[-1] = m; gw[-1] = 1 / (2 * alpha - 1)
+    inc = sum(c * x for c, x in zip(counts, means))
+    if not inc:
+        return None
+    area, cp, ci = 0.0, 0.0, 0.0
+    for c, x in zip(counts, means):
+        p2, i2 = cp + c / tot, ci + c * x / inc
+        area += (p2 - cp) * (ci + i2) / 2; cp, ci = p2, i2
+    return 1 - 2 * area + sum((c / tot) * (c * x / inc) * g for c, x, g in zip(counts, means, gw))
+
+
 def num(x):
     return None if x in ("", None) else float(x)
 
@@ -208,8 +243,11 @@ def main():
     land, sland = collections.Counter(), collections.Counter()
     with z.open(z.namelist()[0]) as fh:
         r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [c.strip() for c in next(r)]
-        gi, li = h.index("GEOID"), h.index("ALAND_SQMI")
+        gi, li, yi, xi = h.index("GEOID"), h.index("ALAND_SQMI"), h.index("INTPTLAT"), h.index("INTPTLONG")
+        tland, tpts = {}, {}
         for row in r:
+            if row[gi] in unit_of:
+                tland[row[gi]] = float(row[li]); tpts[row[gi]] = (float(row[xi]), float(row[yi]))
             if row[gi] in unit_of:
                 land[unit_of[row[gi]]] += float(row[li])
             if row[gi] in sub_of:
@@ -281,6 +319,29 @@ def main():
     for sa in sub_piece:
         for n in OUT_COMP:
             scomp[sa][n] = soc[sa][n]
+    # CDC PLACES (adults x prevalence) and settlement type (residents by type of their tract)
+    pl, pl_notes = tsrc.places(tracts)
+    st, st_notes = tsrc.settlement(tracts, tpop, tland, tpts, county_of=lambda g: units[unit_of[g]]["county_fips"])   # CT: planning regions
+    print("PLACES:", dict(pl_notes), "\nsettlement:", dict(st_notes), flush=True)
+    xc, sxc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+    for g in tracts:
+        k, sa = unit_of[g], sub_of.get(g)
+        add = {}
+        if g in pl and len(pl[g][1]) == len(tsrc.PLACES_MEASURES):
+            ad = pl[g][0]; add["places_adults"] = ad
+            for m_, v in pl[g][1].items():
+                add[f"places_{m_}"] = ad * v / 100
+        add[f"settle_{st[g]}"] = tpop.get(g, 0.0)
+        for n, v in add.items():
+            xc[k][n] += v
+            if sa:
+                sxc[sa][n] += v
+    for k in units:
+        for n in PLACES_COMP + SETTLE_COMP:
+            comp[k][n] = xc[k][n] if (n.startswith("settle") or xc[k]["places_adults"]) else None
+    for sa in sub_piece:
+        for n in PLACES_COMP + SETTLE_COMP:
+            scomp[sa][n] = sxc[sa][n] if (n.startswith("settle") or sxc[sa]["places_adults"]) else None
 
     # QCEW 2024: total, government, supersectors
     for r in csv.DictReader(open(os.path.join(R, "data", "qcew_2024_units.csv"))):
@@ -316,7 +377,7 @@ def main():
                     combo_val[cb][name] = data.get(cb, {}).get(l)
     combo_of = {m: cb for cb, ms in combos.items() for m in ms}
 
-    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
+    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + ["qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
     with open(os.path.join(HERE, "components_units.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["unit_id"] + names)
@@ -381,11 +442,12 @@ def main():
     def indicators(c):
         row = {}
         for iid, _, unit, kind, nu, de, sc, *_ in CATALOGUE:
-            if kind == "median":
+            if kind in ("median", "gini"):
                 pre = nu.rstrip("*"); bins = sorted(n for n in names if n.startswith(pre))
                 vals = [c[b] for b in bins]
-                v = None if any(x is None for x in vals) else median_from(vals, INC_EDGES if "inc" in pre else VAL_EDGES)
-                row[iid] = "" if v is None else round(v)
+                v = None if any(x is None for x in vals) else median_from(vals, INC_EDGES if "inc" in pre else VAL_EDGES) if kind == "median" \
+                    else gini_from(vals, INC_EDGES, c["acs_hh_income_agg"])
+                row[iid] = "" if v is None else round(v) if kind == "median" else round(v, 3)
             elif kind == "count":
                 row[iid] = "" if c[nu] is None else round(c[nu])
             else:
@@ -433,7 +495,10 @@ def main():
         out = []
         for head, ms in rows:
             c = summed(ms) if ms is not None else scomp[head["subarea_id"]]
-            out.append({**head, **indicators(c)})
+            ind = indicators(c)
+            sh = {t: c[f"settle_{t}"] or 0 for t in tsrc.SETTLEMENT}
+            ind["settlement_type"] = max(tsrc.SETTLEMENT, key=lambda t: sh[t]) if sum(sh.values()) else ""
+            out.append({**head, **ind})
             land_of.setdefault(lvl, {})[head[list(head)[0]]] = round(c["land_sqmi"], 3) if c["land_sqmi"] is not None else None
         with open(os.path.join(HERE, f"indicators_{lvl}.csv"), "w", newline="") as fh:
             w = csv.DictWriter(fh, list(out[0])); w.writeheader(); w.writerows(out)
@@ -464,6 +529,12 @@ def main():
             for j, v in enumerate(r):
                 if v is not None:
                     r[j] = float(v) if "." in v else int(v)
+    # settlement type per area: the type of tract holding the most residents (categorical, not added up)
+    js["settlement"] = {"types": tsrc.SETTLEMENT, "labels": [tsrc.SETTLEMENT_LABEL[t] for t in tsrc.SETTLEMENT],
+                        "rule": "the settlement type of tract holding the most residents (ACS 2020-2024)", "levels": {}}
+    for lvl, kc in keycol.items():
+        js["settlement"]["levels"][lvl] = {r[kc]: tsrc.SETTLEMENT.index(r["settlement_type"]) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))
+                                           if r["settlement_type"]}
     js["land_sqmi"] = land_of   # land area per area and level (square miles), for per-square-mile views of counts
     json.dump(js, open(os.path.join(HERE, "indicators.json"), "w"), separators=(",", ":"))
     print(f"indicators.json {os.path.getsize(os.path.join(HERE, 'indicators.json')) / 1e6:.1f} MB", flush=True)

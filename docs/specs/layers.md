@@ -33,7 +33,7 @@ Status: adopted 2026-11-29. The layer organization proposed 2026-11-21 is adopte
 
 ## The registry now
 
-`regions/atlas/measures.yaml` (version 1) holds the 50 indicators of `docs/specs/atlas-indicators.md`:
+`regions/atlas/measures.yaml` (version 1) holds the 65 indicators of `docs/specs/atlas-indicators.md` (50 until 2026-12-01, when income inequality, CDC PLACES adult health and settlement shares joined):
 - **Context/Base:** 20 (QCEW jobs, wages, establishments and industry shares; BEA GDP and personal income).
 - **Context/Housing:** 17 (population, age, origin, households, housing, commuting).
 - **Outcomes & Opportunity:** 13 (four added 2026-11-30: child poverty, prime-age employment, life expectancy, upward mobility):
@@ -447,6 +447,14 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
 
 *National values (2020–24 ACS unless stated).* Prime-age employment 79.5%; poverty 12.5%, children 16.1%; life expectancy 77.7 years; mobility rank 40.8; transfers 18.3% of personal income. Subareas add up to their parents within 8×10⁻⁸.
 
+*Added 2026-12-01.* The pillar file carries the components of nine more measures:
+- the 16 income brackets and aggregate household income, from which the viewer computes the Gini index of any area (as `build_indicators.py` does);
+- households under $25,000 and at $200,000+;
+- adults with CDC PLACES estimates and adults × prevalence for six health measures;
+- residents by settlement type.
+
+The Outcomes map offers all nine, plus settlement type as a category. Large counts are stored as whole numbers, which keeps the unit file at 1.7 MB.
+
 *Caveats.* Mobility describes children who grew up in an area in the 1980s and 1990s, not today's residents, and tract estimates are noisy (the county shift keeps the totals right). The life expectancy pattern inside counties is a decade older than the county figures. Puerto Rico has neither measure. The index scores are percentiles among areas at one level, so county and metro scores are not comparable.
 
 ## Shared geography (decided and built 2026-11-29)
@@ -489,9 +497,14 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
 - **Drill-down:** one of the 113 metro areas (the CBSAs of 500k+ and the rest of Puerto Rico; 58 of 1.0M+ until 2026-11-30), from the metro to its subregions (in the 26 of 2.5M+), districts and atlas units. Selecting an area gives a breadcrumb and its child areas; the map can be drawn at any level.
 - **Profile:**
   - each point pillar's points, summed from units, with their intensity (share of points over share of US residents) and a national rank among areas of the same kind;
-  - the 50 indicators by layer, with tiers;
-  - a link that opens the same area in any pillar.
-- **Shading:** maps shade by any indicator or pillar, with two controls (since 2026-11-29).
+  - the 65 indicators by layer, with tiers, and the area's settlement type (since 2026-12-01);
+  - a link that opens the same area in any pillar;
+  - **most similar areas** (since 2026-12-01): the six areas of the same level, in any of the 113 metro areas, closest to this one across a chosen set of indicators. The sets are overall, economy, people and housing, and outcomes and health. Race and ethnicity are never used.
+    - Each indicator is standardized over all areas of the level (z-scores; incomes, prices, density and jobs per employed resident on a log scale).
+    - The distance is the root mean squared difference over the indicators both areas have, at least 80% of this area's.
+    - Each peer shows its metro, its distance and the indicator on which it differs most. Clicking it opens it, in its own metro if need be.
+    - Example: Chicago's West & Southwest Sides district comes closest overall to North Philadelphia, then Las Vegas.
+- **Shading:** maps shade by any indicator or pillar, with two controls (since 2026-11-29), or by settlement type, a category with its own legend (since 2026-12-01).
   - **Normalize** (counts only: population, households, jobs, establishments, GDP, income, pillar points):
     - as published;
     - per resident (per 1,000 residents or dollars per resident; for pillars, intensity, the default);
@@ -505,7 +518,7 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
     - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income is shaded against the subareas and whole-county units of the eleven 5M+ metros instead of all of them.
     - *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro.
 - **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 1,621 subareas inside the metros' county pieces and, since 2026-11-29, inside whole counties (since release 1.5.1, every county with two PUMA parts of 30k+ in a metro area of 500k+; release 1.5.3) (2020 PUMA parts), with smaller whole-county units drawn as themselves.
-  - **Profile:** each subarea has the 50 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,621 subareas.
+  - **Profile:** each subarea has the 65 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,621 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
   - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers 113 metro areas (since 2026-11-30; 58 before). Kern, Honolulu and Hidalgo, whose pieces lay outside the 1.0M+ metros, are now in it (Bakersfield, Urban Honolulu, McAllen); every subarea lies in a covered metro. The *Similar size* scale has a fourth class, 0.5–1M.
