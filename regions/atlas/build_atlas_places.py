@@ -5,7 +5,7 @@ with the 50 Context and Outcomes indicators (pillar points come from data/geo/un
 script gathers the files it reads into one folder, published under data/places/ in the atlas (the folder keeps the
 view's first name, Places):
   indicators.json        atlas/indicators.json, unchanged
-  districts.geojson      metros/districts.geojson      } coordinates rounded to 0.0001 degrees (about 10 m) and
+  districts.geojson      metros/districts.geojson      } coordinates rounded to 0.0001 degrees (about 10 m; rings that collapse are dropped) and
   subregions.geojson     metros/subregions.geojson     } properties the view does not read dropped; shapes are
   metro_units.geojson    metros/metro_units.geojson    } otherwise unchanged
   subareas.geojson       pieces/subareas.geojson       }
@@ -35,6 +35,22 @@ def rnd(c, nd=4):
     return out
 
 
+def clean(g):
+    """A rounded geometry without the rings the rounding collapsed (fewer than 4 points: slivers of a few metres, which
+    d3 cannot draw and which blanked whole metro maps, e.g. Minneapolis-St. Paul's 33460-D01). A polygon whose outer ring
+    collapsed is dropped with its holes. Returns (geometry, rings dropped)."""
+    polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    out, dropped = [], 0
+    for p in polys:
+        if len(p[0]) < 4:
+            dropped += len(p); continue
+        keep = [p[0]] + [r for r in p[1:] if len(r) >= 4]
+        dropped += len(p) - len(keep); out.append(keep)
+    if not out:
+        raise ValueError("a geometry collapsed entirely under rounding")
+    return ({"type": "Polygon", "coordinates": out[0]} if len(out) == 1 else {"type": "MultiPolygon", "coordinates": out}), dropped
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
@@ -42,8 +58,12 @@ def main():
         shutil.copyfile(os.path.join(R, src), os.path.join(a.out, os.path.basename(src)))
     for src, keep in KEEP.items():
         j = json.load(open(os.path.join(R, src)))
-        feats = [{"type": "Feature", "properties": {k: f["properties"].get(k) for k in keep},
-                  "geometry": {"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])}} for f in j["features"]]
+        feats, dropped = [], 0
+        for f in j["features"]:
+            g, d = clean({"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])})
+            feats.append({"type": "Feature", "properties": {k: f["properties"].get(k) for k in keep}, "geometry": g}); dropped += d
+        if dropped:
+            print(f"{os.path.basename(src)}: {dropped} ring(s) collapsed by rounding dropped")
         json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(a.out, os.path.basename(src)), "w"),
                   separators=(",", ":"))
     for n in sorted(os.listdir(a.out)):
