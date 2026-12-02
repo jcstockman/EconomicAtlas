@@ -9,6 +9,7 @@ view's first name, Places):
   subregions.geojson     metros/subregions.geojson     } properties the view does not read dropped; shapes are
   metro_units.geojson    metros/metro_units.geojson    } otherwise unchanged
   subareas.geojson       pieces/subareas.geojson       }
+  communities/           atlas/communities/ (build_community_files.py: one file per metro and its peers file), copied
 usage: python3 build_atlas_places.py --out DIR
 """
 import argparse, json, os, shutil
@@ -66,8 +67,11 @@ def main():
             print(f"{os.path.basename(src)}: {dropped} ring(s) collapsed by rounding dropped")
         json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(a.out, os.path.basename(src)), "w"),
                   separators=(",", ":"))
+    if os.path.isdir(os.path.join(HERE, "communities")):   # community areas (2026-12-02)
+        shutil.copytree(os.path.join(HERE, "communities"), os.path.join(a.out, "communities"), dirs_exist_ok=True)
     for n in sorted(os.listdir(a.out)):
-        print(f"{n}: {os.path.getsize(os.path.join(a.out, n)) / 1e6:.2f} MB")
+        q = os.path.join(a.out, n)
+        print(f"{n}: {(sum(os.path.getsize(os.path.join(q, x)) for x in os.listdir(q)) if os.path.isdir(q) else os.path.getsize(q)) / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":

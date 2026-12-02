@@ -4,7 +4,7 @@ Status: phase 1 (geography) built, 2026-12-02: 8,769 community areas cover all 5
 (Puerto Rico left out), median 25,192 residents and 6 tracts; geography release 1.6.1 (`regions/pieces/releases/1.6.1/`;
 1.6 had the official areas over 100,000 whole).
 Phase 2 (data) built, 2026-12-02: 42 indicators from tract sums, reliability flags and 111 per-metro files
-(`regions/atlas/communities/`). Phase 3 (the viewer level) is not started. Builds on `county-pieces.md` (pieces and
+(`regions/atlas/communities/`). Phase 3 (the Metro Viewer level) built, 2026-12-02 (atlas v226). Builds on `county-pieces.md` (pieces and
 subareas), `subregions-districts.md` (the Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive
 components).
 
@@ -133,6 +133,33 @@ release (check "community").
   (1 = highest) and one flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). `index.json` lists
   the metros, fields, thresholds and notes. The build checks that every area is in exactly one file with its values
   and shape.
+
+## Phase 3 as built (2026-12-02, atlas v226)
+
+- **Level:** a fifth level button, Community areas, in the Metro Viewer (disabled for the two Puerto Rico areas). The
+  map draws the metro's community areas with atlas-unit, subregion and subarea lines for context; the table groups them
+  under their parent (subarea, or whole county) with residents in thousands and, uncoloured, the number of areas per
+  parent; the breadcrumb runs metro › subregion › district › atlas unit › subarea › community area, and subarea and
+  whole-county profiles list their community areas. Deep links: `#metro-<cbsa>-community[-community-<id>]`.
+- **Loading:** `data/places/communities/<cbsa>.json` is fetched when the level, a community area, a subarea or an atlas
+  unit of that metro is opened (median 99 KB, New York 1.0 MB), and its values go into the viewer's indicator tables,
+  so tooltips, shading and the profile work as at other levels. The peers file (`<cbsa>-peers.json`) is fetched only
+  when a community area's profile is shown.
+- **Profile:** 42 indicators with the metro and US columns. QCEW and BEA rows and the pillar section are left out (a
+  line says so). Ranks come from the build (among all 8,769; none where more than half share the value). ACS values
+  flagged by the build carry * (use with care, CV 0.15–0.30) or † (unreliable, over 0.30, greyed), explained in a
+  tooltip and the profile note. Medians and model-based values are not flagged.
+- **Peers:** the 6 most similar community areas anywhere (the four similarity sets, precomputed by the build with the
+  viewer's method over all 8,769); a peer in another metro opens that metro at the community level.
+- **Shading:** every non-QCEW indicator, settlement type and residents. National classes for counts use the build's
+  septiles of all community areas; rates use the atlas units' national classes, as at other levels; This metro works
+  as elsewhere. All metros and Similar size are disabled at this level (they would need every metro's file), and
+  pillar and QCEW/BEA shades fall back to settlement type.
+- **Phones:** on narrow screens the map-and-profile scroll box now keeps at least 88% of the screen height (with five
+  level buttons and the header it had shrunk to about 220 px).
+- **Tests:** 20 interaction checks (shapes drawn, one file fetched per metro, legends, disabled scales and pillar
+  shades, flags, ranks, peers across metros, children lists, fall-backs, Puerto Rico, no horizontal scroll) pass at
+  1440 px and 390 px, and the 134 earlier routes still pass.
 
 ## What a community area shows (as scoped)
 
