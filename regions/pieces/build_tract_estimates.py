@@ -9,9 +9,11 @@ The Census Bureau publishes 2025 estimates for counties and for cities and towns
   3. a tract's 2020 base is the county's April 2020 estimates base times the tract's share of the county's 2020 count.
 Counties of 0.92M+ (build_groups.MIN_COUNTY), i.e. every county that has pieces, and the whole counties that have
 subareas (build_subareas.whole_county_parents).
+With --metro (2026-12-02, community areas): every county of the 113 metro areas instead, written to
+tract_pop2025_metro.csv (the same method; rows of counties in both files are identical).
 Writes tract_pop2025.csv next to this script: tract_geoid, county_fips, pop2020, est_base2020, pop2025_est (decimals kept;
 users round per piece with piece_pop2025), growth_source (share of the tract's residents by source: cousub/place/county).
-usage: python3 build_tract_estimates.py --cache DIR
+usage: python3 build_tract_estimates.py --cache DIR [--metro]
 """
 import argparse, collections, csv, io, os, zipfile
 
@@ -51,8 +53,9 @@ def piece_pop2025(piece_of, est=None):
 def main():
     import build_demographics as bd
     import build_groups as bg
-    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--metro", action="store_true")
     a = ap.parse_args(); bx.CACHE = a.cache; bx.fix_hash_seed()
+    out = os.path.join(HERE, "tract_pop2025_metro.csv") if a.metro else OUT
     county, allc = {}, {}
     for r in csv.DictReader(open(bx.fetch(EST), encoding="latin-1")):
         if r["SUMLEV"] == "050":
@@ -62,6 +65,9 @@ def main():
     import build_subareas as bs   # and the whole counties that have subareas (2026-11-29)
     for c in bs.whole_county_parents(set(county), bg.puma_of()):
         county[c] = allc[c]
+    if a.metro:   # the counties of the 113 metro areas (Puerto Rico left out, as for community areas)
+        import build_community_areas as bca
+        county = {r["county_fips"]: allc[r["county_fips"]] for r in bca.load_tracts()[0].values()}
     rows = []
     for s2 in sorted({c[:2] for c in county}):
         name, st = bd.STATES[s2]
@@ -108,9 +114,9 @@ def main():
                              "pop2025_est": round(e * grown[t] / cg, 3) if cg else 0.0,
                              "growth_source": ";".join(f"{k}:{v / p20[t]:.2f}" for k, v in sorted(src[t].items())) if p20[t] else ""})
         print(f"{st}: {len(geo):,} blocks", flush=True)
-    with open(OUT, "w", newline="") as fh:
+    with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
-    print(f"tract_pop2025.csv: {len(rows):,} tracts in {len(county)} counties")
+    print(f"{os.path.basename(out)}: {len(rows):,} tracts in {len(county)} counties")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,8 @@
 Status: phase 1 (geography) built, 2026-12-02: 8,769 community areas cover all 55,303 tracts of the 113 metro areas
 (Puerto Rico left out), median 25,192 residents and 6 tracts; geography release 1.6.1 (`regions/pieces/releases/1.6.1/`;
 1.6 had the official areas over 100,000 whole).
-Phases 2–3 (indicators, viewer) are not started. Builds on `county-pieces.md` (pieces and
+Phase 2 (data) built, 2026-12-02: 42 indicators from tract sums, reliability flags and 111 per-metro files
+(`regions/atlas/communities/`). Phase 3 (the viewer level) is not started. Builds on `county-pieces.md` (pieces and
 subareas), `subregions-districts.md` (the Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive
 components).
 
@@ -108,7 +109,32 @@ release (check "community").
 - **Official sets:** each adopted only if it nests in our subareas (no community area crossing a subarea line by more
   than a sliver of residents); otherwise its lines become soft constraints only.
 
-## What a community area shows
+## Phase 2 as built (2026-12-02)
+
+- **Indicators:** `regions/atlas/build_indicators.py` adds a community level (`indicators_communities.csv`,
+  `components_communities.csv`), summed from tracts exactly as subareas are: population (2020 count, April 2020 base,
+  2025 estimate), land, every ACS 2020–2024 component, life expectancy and upward mobility (weighted sums), CDC PLACES and
+  settlement type. That gives 42 of the 66 indicators. The 24 built on QCEW or BEA (jobs, wages, sectors, GDP, personal
+  income) are left out. The 2025 estimate uses the sub-county tract estimates, now made for every metro county
+  (`regions/pieces/tract_pop2025_metro.csv`), and is rounded within each parent, so a parent's areas add up to it. The
+  build checks that population, ACS population and land add up to the parents, and the subarea tables and
+  `indicators.json` stayed the same byte for byte.
+- **Reliability flags:** `regions/atlas/build_community_files.py` flags 22 ACS rate and ratio indicators from the
+  summary files' 90% margins of error. A component's margin is the root sum of squares over its tracts and variables,
+  counting only the largest margin among zero estimates (Census Bureau guidance). Rates use the proportion formula,
+  ratios the ratio formula, and CV = (MOE / 1.645) / value: up to 0.15 reliable, 0.15–0.30 use with care, over 0.30
+  unreliable. Medians, the Gini index, PLACES, life expectancy, mobility and settlement shares carry no flag.
+  Shares of areas flagged unreliable: unemployment 9.8% (82% use with care), child poverty 27%, Black 25%, Asian 33%,
+  no vehicle 23%, $200k+ households 6.6%, poverty 3.7%, uninsured 3.5%. Population structure, degrees, labour-force
+  participation, prime-age employment, owner occupancy, income per resident and commute time are almost all reliable.
+- **Per-metro files:** `regions/atlas/communities/<cbsa>.json`, one for each of the 111 metro areas outside Puerto
+  Rico (18 MB in all; median 96 KB, New York 1.0 MB). Each holds the fields, their national counts, the flagged
+  indicators, per area the name, parent, kind, settlement type, land, values, ranks among all 8,769 community areas
+  (1 = highest) and one flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). `index.json` lists
+  the metros, fields, thresholds and notes. The build checks that every area is in exactly one file with its values
+  and shape.
+
+## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
   PM2.5, NFIP flood claims, HMDA lending, FEMA NRI hazard losses: most of the 66 indicators. ACS 5-year margins at about
@@ -141,4 +167,5 @@ release (check "community").
 - Which other cities' neighbourhood sets nest well enough to adopt (Chicago and New York nest well; the other candidates
   are not yet checked).
 - Licences of each city's neighbourhood data (most are open data; each is recorded with its source, as for pieces).
-- Whether to show ACS margins of error in the profile or only flag unreliable values.
+- Whether to show ACS margins of error in the profile or only flag unreliable values (phase 2 computes flags; the
+  viewer decides how to show them in phase 3).
