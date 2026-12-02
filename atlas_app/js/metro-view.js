@@ -24,7 +24,8 @@
   const IDX = new Map(), RANKS = new Map();
   const M = { byId: new Map(), order: [], subs: new Map(), dists: new Map(), units: new Map(), subareas: new Map(), subByPiece: new Map(), subprops: new Map() };
   // community areas, per metro: file, features, areas by id (with .cbsa and .file), children by parent, peers files
-  const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map() };
+  const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
+    all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
   let indLoading = null;
   const state = { cbsa: null, level: 'district', sel: null, shade: 'group', lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
   let els = null, zoom = null, zoomT = null, W = 640, H = 560, ready = false, pending = null, lastPlace = null, subLoading = null;
@@ -275,10 +276,7 @@
     const cm = state.level === 'community';
     d3.selectAll('#mv-shade optgroup[data-k="pil"] option').property('disabled', cm);
     d3.selectAll('#mv-shade optgroup[data-k="ind"] option').property('disabled', function () { return cm && IND && KEYED(catOf(this.value.slice(2))); });
-    d3.selectAll('#mv-scale button').each(function () { if (this.dataset.t == null) this.dataset.t = this.title; })
-      .property('disabled', function () { return cm && (this.dataset.v === 'metros' || this.dataset.v === 'size'); })
-      .attr('title', function () { return cm && (this.dataset.v === 'metros' || this.dataset.v === 'size') ? 'Not for community areas (it would need every metro’s file); National uses all 8,769' : this.dataset.t; });
-    setPressed('#mv-scale', 'v', scaleNow());
+    setPressed('#mv-scale', 'v', state.scale);
     $('mv-lines-f').style.display = state.level === 'unit' ? '' : 'none';
     $('mv-lines').checked = state.lines;
   }
@@ -287,7 +285,9 @@
     if (state.level !== 'community') return;
     if (state.shade.startsWith('p:') || state.shade === 'g:work_inside' || (state.shade.startsWith('i:') && IND && KEYED(catOf(state.shade.slice(2))))) state.shade = 'g:settle';
   }
-  const scaleNow = () => state.level === 'community' && (state.scale === 'metros' || state.scale === 'size') ? 'national' : state.scale;
+  // community areas: All metros and Similar size need every area's values (communities/all.json, about 0.9 MB compressed),
+  // loaded on first use; until it arrives they show national classes
+  const scaleNow = () => state.level === 'community' && (state.scale === 'metros' || state.scale === 'size') && !COMM.all ? (loadCommAll(), 'national') : state.scale;
   function go(cbsa, level, sel) {
     const m = M.byId.get(cbsa); if (!m) return;
     state.cbsa = cbsa;
@@ -361,10 +361,10 @@
   }
   const REF = { subareas: 'all 1,621 subareas', subarea: 'all 1,621 subareas', units: 'all 3,315 atlas units', districts: 'all 314 districts', subregions: 'all 81 subregions', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 subregions', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea', communities: 'community' };
-  REF.communities = REF.community = 'the community areas of the metros opened so far';
+  REF.communities = REF.community = 'the community areas loaded so far';   // all 8,769 once communities/all.json is in (injectAll)
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
   const landOf = (l, id) => { const t = IND && IND.land_sqmi && IND.land_sqmi[IND_LEVEL[l]]; return t ? t[id] : null; };
-  const metroOf = (l, id) => l === 'community' ? (COMM.byId.get(id) || {}).cbsa : l === 'metro' ? id : l === 'district' ? (M.dists.get(id) || {}).cbsa : l === 'subregion' ? (M.subs.get(id) || {}).cbsa
+  const metroOf = (l, id) => l === 'community' ? ((COMM.byId.get(id) || {}).cbsa || COMM.metroOf.get(id)) : l === 'metro' ? id : l === 'district' ? (M.dists.get(id) || {}).cbsa : l === 'subregion' ? (M.subs.get(id) || {}).cbsa
     : l === 'unit' ? (window.AtlasGeo.unit(id) || {}).metro : l === 'subarea' && M.subprops.has(id) ? (window.AtlasGeo.unit(M.subprops.get(id).piece_id) || {}).metro : null;
   const normKey = () => state.shade.startsWith('p:') ? 'pil' : 'ind';
   const shadeIsPop = () => state.shade === 'g:pop2025' || state.shade === 'i:pop2025';
@@ -427,9 +427,10 @@
     else if (scale === 'metros' || scale === 'size') {
       // urban reference: areas of the kind drawn in all 113 metro areas, or in those of this metro's size class
       const cls = sizeClass(metro().pop), ms = [...M.byId.values()].filter(m => state.scale === 'metros' || sizeClass(m.pop) === cls);
-      const vals = ms.flatMap(m => areasOf(m, lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); })).filter(ok);
+      const idsOf = m => lv === 'community' ? (COMM.idsByMetro.get(m.id) || []) : areasOf(m, lv).map(fe => fid(lv, fe));
+      const vals = ms.flatMap(m => idsOf(m).map(id => val(lvOf(lv, id), id))).filter(ok);
       sc = vals.length >= CLASSES ? classScale(vals) : stepScale(vals.length ? vals : [0]); sc.metroQ = vals.length >= CLASSES;
-      ref = `the ${fmt(vals.length)} ${KINDS[lv]} in ${state.scale === 'metros' ? 'all 113 metro areas' : `the ${ms.length} metro areas of ${SIZE_LABEL[cls]}`}`;
+      ref = `the ${fmt(vals.length)} ${KINDS[lv]} in ${state.scale === 'metros' ? (lv === 'community' ? 'all 111 metro areas outside Puerto Rico' : 'all 113 metro areas') : `the ${ms.filter(m => idsOf(m).length).length} metro areas of ${SIZE_LABEL[cls]}`}`;
     } else if (scale === 'metro') {
       const vals = areasAt(lv).map(fe => { const id = fid(lv, fe); return val(lvOf(lv, id), id); }).filter(ok);
       // sevenths of the areas drawn (robust to one dominant area); equal steps when there are too few areas for sevenths
@@ -438,7 +439,7 @@
       let ids, l;
       if (B.refIds) { ids = B.refIds(); l = lv; }
       else if (B.pil) { l = lv; ids = [...PIL.val[B.pid][lv].keys()]; }
-      else { const il = B.refLv && norm === 'none' ? B.refLv : IND_LEVEL[lv]; l = VLV[il]; ids = Object.keys(IND.levels[il] || {}); }
+      else { const il = B.refLv && norm === 'none' ? B.refLv : IND_LEVEL[lv]; l = VLV[il]; ids = Object.keys(IND.levels[il] || {}); if (il === 'communities' && !COMM.all) loadCommAll(); }
       const vals = ids.map(id => val(l, id)).filter(ok);
       sc = classScale(vals); ref = REF[B.pil ? lv : (B.refLv && norm === 'none' ? B.refLv : IND_LEVEL[lv])] || REF[lv];
     }
@@ -739,6 +740,25 @@
     const p = getJSON(D + 'communities/' + cbsa + '-peers.json').then(d => { COMM.peers.set(cbsa, d); return d; }).catch(() => { COMM.peers.set(cbsa, { peers: {}, pn: {} }); });
     COMM.peerLoading.set(cbsa, p); return p;
   }
+  function loadCommAll() {
+    if (COMM.allLoading) return COMM.allLoading;
+    COMM.allLoading = getJSON(D + 'communities/all.json').then(d => { COMM.all = d; injectAll(); if (visible()) redraw(); return d; }).catch(() => null);
+    return COMM.allLoading;
+  }
+  function injectAll() {   // every community area's values, land and settlement type into the indicator tables
+    const d = COMM.all; if (!d || !IND || d.injected) return; d.injected = true;
+    const L = IND.levels.communities || (IND.levels.communities = {});
+    const land = IND.land_sqmi.communities || (IND.land_sqmi.communities = {});
+    const st = IND.settlement.levels.communities || (IND.settlement.levels.communities = {});
+    const jx = d.fields.map(f => IDX.get(f));
+    d.ids.forEach((id, i) => {
+      COMM.metroOf.set(id, d.m[i]);
+      if (!COMM.idsByMetro.has(d.m[i])) COMM.idsByMetro.set(d.m[i], []); COMM.idsByMetro.get(d.m[i]).push(id);
+      if (!L[id]) { const r = new Array(IND.catalogue.length).fill(null); jx.forEach((j, k) => { if (j != null) r[j] = d.v[i][k]; }); L[id] = r; }
+      land[id] = d.l[i]; if (d.s[i] != null) st[id] = d.s[i];
+    });
+    REF.communities = REF.community = 'all 8,769 community areas';
+  }
   function injectComm(d) {   // a metro's community areas into the indicator tables, in catalogue order
     if (!IND || d.injected) return; d.injected = true;
     const L = IND.levels.communities || (IND.levels.communities = {});
@@ -792,7 +812,7 @@
       apply(pending); pending = null;
       indLoading = getJSON(D + 'indicators.json').then(j => {
         IND = j; j.catalogue.forEach((c, i) => IDX.set(c.id, i));
-        COMM.files.forEach(injectComm); shadeFit();
+        COMM.files.forEach(injectComm); injectAll(); shadeFit();
         WP = Object.fromEntries(Object.entries(j.with_pieces || {}).map(([k, v]) => [k, new Set(v)]));
         controls(); if (visible()) redraw(); else renderProfile();
       }).catch(err => { $('pl-profile').innerHTML = `<p class="note">Could not load the atlas indicators (${esc(err.message)}).</p>`; });

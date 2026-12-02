@@ -19,7 +19,8 @@ and communities/<cbsa>-peers.json (loaded only for a profile):
              community areas, incomes, home values and density on a log scale, root mean squared difference over the
              indicators both have, at least 80% of this area's; race and ethnicity never used)
   pn         {peer id: [name, cbsa]} for the peers in other metro areas
-and communities/index.json: the metro areas with their area counts and file names, the fields, flag thresholds and notes.
+communities/all.json: every area's values (ids, metro, land, settlement type, values in field order), for scales over
+all metros; and communities/index.json: the metro areas with their area counts and file names, the fields, flag thresholds and notes.
 
 Reliability (ACS 2020-2024 margins of error at 90%, from the same table-based summary files): a component's margin is
 the root sum of squares of its tract and variable margins, counting only the largest margin among cells whose estimate
@@ -224,6 +225,10 @@ def main():
         fn = os.path.join(OUT, f"{m}.json")
         json.dump(doc, open(fn, "w"), separators=(",", ":"), ensure_ascii=False)
         sizes.append((os.path.getsize(fn), m)); index[m] = [mname.get(m, m), len(ks), f"{m}.json"]
+    # every area's values in one compact file, for the viewer's All metros, Similar size and per-resident national scales
+    json.dump({"fields": fields, "ids": ids, "m": [head[k]["metro"] for k in ids], "l": [round(float(comp[k]["land_sqmi"] or 0), 3) for k in ids],
+               "s": [settle.get(ind[k]["settlement_type"]) for k in ids], "v": [val[k] for k in ids]},
+              open(os.path.join(OUT, "all.json"), "w"), separators=(",", ":"))
     json.dump({"metros": index, "fields": fields, "flagged": flagged, "thresholds": {"care": CARE, "unreliable": UNRELIABLE},
                "notes": "Community areas (regions/pieces, release " + open(os.path.join(P, "VERSION")).read().strip() + "): indicators summed "
                         "from 2020 tracts; QCEW and BEA figures are not shown at this level. Flags: coefficient of variation of the ACS "
