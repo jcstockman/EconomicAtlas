@@ -3163,16 +3163,20 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_name,pop20
 17031-05-03152-02,North Center,official,17031-05-03152,"Chicago (North): West Ridge, Lincoln Square & North Center (south)",16980,official,North Center,35114,14,1,0.785,41.94796,-87.68192,Chicago city 100%
 17031-05-03153-01,Edgewater,official,17031-05-03153,"Chicago (North): Uptown, Edgewater & Rogers Park (south)",16980,official,Edgewater,56296,17,1,0.752,41.98762,-87.66125,Chicago city 100%
 17031-05-03153-02,Uptown,official,17031-05-03153,"Chicago (North): Uptown, Edgewater & Rogers Park (south)",16980,official,Uptown,57182,12,1,0.576,41.96646,-87.65758,Chicago city 100%
-17031-05-03154-01,Lake View,official,17031-05-03154,Chicago (North): Lake View & Lincoln Park,16980,official,Lake View,103050,34,1,0.64,41.94366,-87.65358,Chicago city 100%
-17031-05-03154-02,Lincoln Park,official,17031-05-03154,Chicago (North): Lake View & Lincoln Park,16980,official,Lincoln Park,70492,20,1,0.515,41.92354,-87.64924,Chicago city 100%
+17031-05-03154-01,Lake View (Northwest),official part,17031-05-03154,Chicago (North): Lake View & Lincoln Park,16980,official part,Lake View,34164,12,1,0.251,41.9504,-87.6592,Chicago city 100%
+17031-05-03154-02,Lake View (South),official part,17031-05-03154,Chicago (North): Lake View & Lincoln Park,16980,official part,Lake View,34707,12,1,0.385,41.93734,-87.6569,Chicago city 100%
+17031-05-03154-03,Lake View (East),official part,17031-05-03154,Chicago (North): Lake View & Lincoln Park,16980,official part,Lake View,34179,10,1,0.452,41.94335,-87.6446,Chicago city 100%
+17031-05-03154-04,Lincoln Park,official,17031-05-03154,Chicago (North): Lake View & Lincoln Park,16980,official,Lincoln Park,70492,20,1,0.515,41.92354,-87.64924,Chicago city 100%
 17031-05-03155-01,Irving Park,official,17031-05-03155,"Northwest Chicago: Logan Square, Irving Park & Avondale",16980,official,Irving Park,51940,15,1,0.442,41.95368,-87.72033,Chicago city 100%
 17031-05-03155-02,Avondale,official,17031-05-03155,"Northwest Chicago: Logan Square, Irving Park & Avondale",16980,official,Avondale,36257,10,1,0.517,41.93753,-87.71354,Chicago city 100%
 17031-05-03155-03,Logan Square,official,17031-05-03155,"Northwest Chicago: Logan Square, Irving Park & Avondale",16980,official,Logan Square,72779,27,1,0.448,41.92222,-87.70188,Chicago city 100%
 17031-05-03159-01,West Town,official,17031-05-03159,Chicago (West): West Town & Near West Side,16980,official,West Town,86659,31,1,0.478,41.90138,-87.67714,Chicago city 100%
 17031-05-03159-02,Near West Side,official,17031-05-03159,Chicago (West): West Town & Near West Side,16980,official,Near West Side,67881,20,1,0.694,41.87639,-87.6591,Chicago city 100%
-17031-05-03160-01,Near North Side,official,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official,Near North Side,105481,21,1,0.417,41.89863,-87.62952,Chicago city 100%
-17031-05-03160-02,Loop,official,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official,Loop,42298,6,1,0.715,41.87853,-87.62611,Chicago city 100%
-17031-05-03160-03,Near South Side,official,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official,Near South Side,28795,5,1,0.666,41.86041,-87.62389,Chicago city 100%
+17031-05-03160-01,Near North Side (Southwest),official part,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official part,Near North Side,35361,6,1,0.38,41.89626,-87.63573,Chicago city 100%
+17031-05-03160-02,Near North Side (North),official part,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official part,Near North Side,34180,8,1,0.326,41.90567,-87.63199,Chicago city 100%
+17031-05-03160-03,Loop,official,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official,Loop,42298,6,1,0.715,41.87853,-87.62611,Chicago city 100%
+17031-05-03160-04,Near North Side (Southeast),official part,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official part,Near North Side,35940,7,1,0.365,41.89426,-87.62106,Chicago city 100%
+17031-05-03160-05,Near South Side,official,17031-05-03160,"Central Chicago: Near North Side, Loop & Near South Side",16980,official,Near South Side,28795,5,1,0.666,41.86041,-87.62389,Chicago city 100%
 17031-06-03106-01,Northbrook,place,17031-06-03106,Northfield & New Trier Townships,16980,generated,,39564,7,1,0.43,42.12602,-87.84558,Northbrook village 82%; Glenview village 8%; Deerfield village 1%
 17031-06-03106-02,West Glenview,place part,17031-06-03106,Northfield & New Trier Townships,16980,generated,,29011,6,1,0.477,42.08195,-87.84712,Glenview village 68%; Prospect Heights city 0%; Northbrook village 0%
 17031-06-03106-03,Glencoe & Northfield,place,17031-06-03106,Northfield & New Trier Townships,16980,generated,,17259,4,1,0.304,42.12038,-87.76999,Glencoe village 51%; Northfield village 32%; Northbrook village 14%
@@ -5452,8 +5456,10 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_name,pop20
 36047-03-04310-01,Bay Ridge,official,36047-03-04310,Bay Ridge & Dyker Heights (CD 10),35620,official,Bay Ridge,86779,28,1,0.556,40.62677,-74.02876,New York city 100%
 36047-03-04310-02,Dyker Heights,official,36047-03-04310,Bay Ridge & Dyker Heights (CD 10),35620,official,Dyker Heights,47540,19,1,0.344,40.62452,-74.00991,New York city 100%
 36047-03-04311-01,Bath Beach,official,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official,Bath Beach,33070,11,1,0.497,40.6041,-74.00655,New York city 100%
-36047-03-04311-02,Bensonhurst,official,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official,Bensonhurst,104934,28,1,0.511,40.61272,-73.99252,New York city 100%
-36047-03-04311-03,Gravesend (West),official,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official,Gravesend (West),60523,16,1,0.505,40.60052,-73.98477,New York city 100%
+36047-03-04311-02,Bensonhurst (Southwest),official part,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official part,Bensonhurst,35930,10,1,0.337,40.60801,-73.99761,New York city 100%
+36047-03-04311-03,Bensonhurst (Northwest),official part,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official part,Bensonhurst,35604,9,1,0.332,40.61645,-73.99575,New York city 100%
+36047-03-04311-04,Gravesend (West),official,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official,Gravesend (West),60523,16,1,0.505,40.60052,-73.98477,New York city 100%
+36047-03-04311-05,Bensonhurst (East),official part,36047-03-04311,Bensonhurst & Bath Beach (CD 11),35620,official part,Bensonhurst,33400,9,1,0.286,40.61382,-73.98361,New York city 100%
 36047-03-04312-01,Sunset Park (East)-Borough Park (West),official,36047-03-04312,Borough Park & Kensington (CD 12),35620,official,Sunset Park (East)-Borough Park (West),35632,10,1,0.555,40.6405,-74.00018,New York city 100%
 36047-03-04312-02,Borough Park,official,36047-03-04312,Borough Park & Kensington (CD 12),35620,official,Borough Park,93905,21,1,0.626,40.63353,-73.98965,New York city 100%
 36047-03-04312-03,Kensington,official,36047-03-04312,Borough Park & Kensington (CD 12),35620,official,Kensington,41758,10,1,0.533,40.64091,-73.97575,New York city 100%
@@ -5550,8 +5556,10 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_name,pop20
 36059-02-03208-04,East Massapequa,place,36059-02-03208,South Oyster Bay,35620,generated,,19865,4,1,0.405,40.67589,-73.43549,East Massapequa CDP 100%
 36059-02-03208-05,Massapequa,place,36059-02-03208,South Oyster Bay,35620,generated,,21355,6,1,0.468,40.6692,-73.4711,Massapequa CDP 100%
 36061-01-04107-01,Upper West Side-Lincoln Square,official,36061-01-04107,Upper West Side (CD 7),35620,official,Upper West Side-Lincoln Square,70697,11,1,0.656,40.7753,-73.98418,New York city 100%
-36061-01-04107-02,Upper West Side (Central),official,36061-01-04107,Upper West Side (CD 7),35620,official,Upper West Side (Central),101767,12,1,0.712,40.78804,-73.97469,New York city 100%
-36061-01-04107-03,Upper West Side-Manhattan Valley,official,36061-01-04107,Upper West Side (CD 7),35620,official,Upper West Side-Manhattan Valley,51880,7,1,0.365,40.7988,-73.96636,New York city 100%
+36061-01-04107-02,"Upper West Side (Central, Southwest)",official part,36061-01-04107,Upper West Side (CD 7),35620,official part,Upper West Side (Central),36304,5,1,0.496,40.78311,-73.97745,New York city 100%
+36061-01-04107-03,"Upper West Side (Central, Northwest)",official part,36061-01-04107,Upper West Side (CD 7),35620,official part,Upper West Side (Central),29907,3,1,0.734,40.79004,-73.97662,New York city 100%
+36061-01-04107-04,"Upper West Side (Central, Northeast)",official part,36061-01-04107,Upper West Side (CD 7),35620,official part,Upper West Side (Central),35556,4,1,0.341,40.79138,-73.97026,New York city 100%
+36061-01-04107-05,Upper West Side-Manhattan Valley,official,36061-01-04107,Upper West Side (CD 7),35620,official,Upper West Side-Manhattan Valley,51880,7,1,0.365,40.7988,-73.96636,New York city 100%
 36061-01-04108-01,Upper East Side-Carnegie Hill,official,36061-01-04108,Upper East Side & Roosevelt Island (CD 8),35620,official,Upper East Side-Carnegie Hill,62410,14,1,0.475,40.7765,-73.95932,New York city 100%
 36061-01-04108-02,Upper East Side-Yorkville,official,36061-01-04108,Upper East Side & Roosevelt Island (CD 8),35620,official,Upper East Side-Yorkville,84046,14,1,0.711,40.77745,-73.94947,New York city 100%
 36061-01-04108-03,Upper East Side-Lenox Hill-Roosevelt Island,official,36061-01-04108,Upper East Side & Roosevelt Island (CD 8),35620,official,Upper East Side-Lenox Hill-Roosevelt Island,85527,14,1,0.425,40.7666,-73.95606,New York city 100%
@@ -5676,11 +5684,15 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_name,pop20
 36081-02-04402-01,Long Island City-Hunters Point,official,36081-02-04402,"Long Island City, Sunnyside & Woodside (CD 2)",35620,official,Long Island City-Hunters Point,32252,10,1,0.276,40.74615,-73.94976,New York city 100%
 36081-02-04402-02,Sunnyside,official,36081-02-04402,"Long Island City, Sunnyside & Woodside (CD 2)",35620,official,Sunnyside,52278,19,1,0.406,40.7423,-73.92035,New York city 100%
 36081-02-04402-03,Woodside,official,36081-02-04402,"Long Island City, Sunnyside & Woodside (CD 2)",35620,official,Woodside,53188,14,1,0.402,40.74384,-73.90167,New York city 100%
-36081-02-04403-01,Jackson Heights,official,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official,Jackson Heights,101848,20,1,0.658,40.75397,-73.8846,New York city 100%
-36081-02-04403-02,East Elmhurst,official,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official,East Elmhurst,33573,10,1,0.547,40.76274,-73.87137,New York city 100%
-36081-02-04403-03,North Corona,official,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official,North Corona,43434,10,1,0.646,40.75368,-73.86311,New York city 100%
-36081-02-04404-01,Elmhurst,official,36081-02-04404,Elmhurst & Corona (CD 4),35620,official,Elmhurst,107864,23,1,0.49,40.74148,-73.87876,New York city 100%
-36081-02-04404-02,Corona,official,36081-02-04404,Elmhurst & Corona (CD 4),35620,official,Corona,73866,18,1,0.269,40.74239,-73.85952,New York city 100%
+36081-02-04403-01,Jackson Heights (West),official part,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official part,Jackson Heights,35295,7,1,0.583,40.75587,-73.89216,New York city 100%
+36081-02-04403-02,Jackson Heights (South),official part,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official part,Jackson Heights,34722,6,1,0.654,40.75117,-73.88415,New York city 100%
+36081-02-04403-03,Jackson Heights (East),official part,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official part,Jackson Heights,31831,7,1,0.496,40.75493,-73.8767,New York city 100%
+36081-02-04403-04,East Elmhurst,official,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official,East Elmhurst,33573,10,1,0.547,40.76274,-73.87137,New York city 100%
+36081-02-04403-05,North Corona,official,36081-02-04403,Jackson Heights & East Elmhurst (CD 3),35620,official,North Corona,43434,10,1,0.646,40.75368,-73.86311,New York city 100%
+36081-02-04404-01,Elmhurst (Northwest),official part,36081-02-04404,Elmhurst & Corona (CD 4),35620,official part,Elmhurst,37129,8,1,0.473,40.74433,-73.88443,New York city 100%
+36081-02-04404-02,Elmhurst (South),official part,36081-02-04404,Elmhurst & Corona (CD 4),35620,official part,Elmhurst,36834,7,1,0.347,40.73628,-73.87855,New York city 100%
+36081-02-04404-03,Elmhurst (Northeast),official part,36081-02-04404,Elmhurst & Corona (CD 4),35620,official part,Elmhurst,33901,8,1,0.483,40.74402,-73.87279,New York city 100%
+36081-02-04404-04,Corona,official,36081-02-04404,Elmhurst & Corona (CD 4),35620,official,Corona,73866,18,1,0.269,40.74239,-73.85952,New York city 100%
 36081-02-04405-01,Ridgewood,official,36081-02-04405,"Ridgewood, Maspeth & Middle Village (CD 5)",35620,official,Ridgewood,66402,19,1,0.445,40.70481,-73.9043,New York city 100%
 36081-02-04405-02,Maspeth,official,36081-02-04405,"Ridgewood, Maspeth & Middle Village (CD 5)",35620,official,Maspeth,43257,20,1,0.289,40.72406,-73.89868,New York city 100%
 36081-02-04405-03,Glendale,official,36081-02-04405,"Ridgewood, Maspeth & Middle Village (CD 5)",35620,official,Glendale,35155,14,1,0.364,40.70237,-73.87982,New York city 100%
@@ -8179,7 +8191,7 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_name,pop20
 49049-49001-02,South Lehi,place part,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,25350,5,1,0.259,40.37981,-111.8597,Lehi city 86%; American Fork city 10%; Saratoga Springs city 3%
 49049-49001-03,Southwest Eagle Mountain,place part,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,23745,4,1,0.385,40.33767,-112.00655,Eagle Mountain city 97%; Cedar Fort town 2%; Fairfield town 1%
 49049-49001-04,Northeast Eagle Mountain,place part,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,23740,3,1,0.424,40.36209,-111.96273,Eagle Mountain city 87%; Saratoga Springs city 13%
-49049-49001-05,Saratoga Springs,place,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,32366,6,1,0.236,40.34614,-111.91166,Saratoga Springs city 100%; Lindon city 0%; American Fork city 0%
+49049-49001-05,Saratoga Springs,place,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,32366,6,1,0.236,40.34614,-111.91166,Saratoga Springs city 100%; Lehi city 0%; Lindon city 0%
 49049-49001-06,Payson,place,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,19917,5,1,0.347,40.03281,-111.73377,Payson city 97%; Spring Lake CDP 3%; Salem city 0%
 49049-49001-07,Santaquin,places,49049-49001,"Saratoga Springs, Payson & Southwest Lehi",39340,generated,,24430,6,1,0.195,40.01225,-111.78085,Santaquin city 56%; Payson city 7%; Genola town 6%
 49049-49002-01,American Fork,place,49049-49002,"Orem, Pleasant Grove, American Fork & Lindon",39340,generated,,30165,7,1,0.581,40.38593,-111.79698,American Fork city 92%; Lehi city 6%; Highland city 2%

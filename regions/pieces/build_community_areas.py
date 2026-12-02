@@ -6,7 +6,9 @@ A level below subareas for the Metro Viewer, built for every tract in the 113 me
   official sets Chicago's 77 community areas and New York City's 2020 neighbourhood tabulation areas (residential ones)
                 are kept as they are. Each tract goes to the area holding most of its 2020 residents (block points); a
                 part of an official area in another parent stays a part when it holds half of the area's residents or
-                15,000 or more, and otherwise joins a neighbouring area in its parent
+                15,000 or more, and otherwise joins a neighbouring area in its parent. An official area of more than
+                100,000 residents is split into ceil(residents / 40,000) parts as generated groups are, named
+                "<area> (<compass>)" from its own centre
   places        a tract's place is the incorporated place or CDP holding most of its 2020 residents (block assignment
                 files x block populations, TIGERweb), when that is at least half of them; outside places, the town or
                 township (a county subdivision that is an active government, FUNCSTAT A) holding half of them
@@ -37,6 +39,7 @@ import build_crosswalk as bx  # noqa: E402
 import build_keys as bk  # noqa: E402
 
 LO, TARGET, HI = 15000, 25000, 40000
+OFFICIAL_SPLIT = 100000   # an official area of more residents is split into ceil(residents / HI) parts
 NYC = ("36005", "36047", "36061", "36081", "36085")
 OFFICIAL = {  # name: (URL, name field, 2020 counties, keep-feature test)
     "Chicago community areas": ("https://data.cityofchicago.org/resource/igwz-8jzy.geojson?$limit=1000", "community", ("17031",),
@@ -354,7 +357,12 @@ def main():
             gen = [c for c in components(rest, adj) for c in (generate(c) if P(c) >= LO else [c])]
             groups = merge_small(groups + gen, lambda g: sliver(g) or (not any(t in official for t in g) and P(g) < LO), cap=10 ** 9)
             for g in groups:
-                areas.append((p, g, "official", name_of(g)) if any(t in official for t in g) else (p, g, "generated", ""))
+                if not any(t in official for t in g):
+                    areas.append((p, g, "generated", ""))
+                elif P(g) > OFFICIAL_SPLIT:   # Elmhurst, Near North Side, Lake View...: parts named after the official area
+                    areas += [(p, x, "official part", name_of(g)) for x in best_split(g, math.ceil(P(g) / HI))]
+                else:
+                    areas.append((p, g, "official", name_of(g)))
         else:
             for g in generate(ts):
                 areas.append((p, g, "whole parent" if len(g) == len(ts) else "generated", ""))
@@ -450,6 +458,12 @@ def main():
         nm = lambda u: base_name(gaz.get(u, u))
         if a["kind"] == "official":
             a["name"], a["rule"] = a["oname"], "official"
+        elif a["kind"] == "official part":
+            whole_g = [t for b in A if b["kind"] == "official part" and b["parent"] == a["parent"] and b["oname"] == a["oname"] for t in b["g"]]
+            o = cy(whole_g); r = math.sqrt(sum(pop[t] * km(cen[t], o) ** 2 for t in whole_g) / max(1, P(whole_g)))
+            d = compass(a["c"], o, r).replace("Far ", "")
+            a["name"] = a["oname"][:-1] + f", {d})" if a["oname"].endswith(")") else f"{a['oname']} ({d})"   # 'Upper West Side (Central, Northeast)'
+            a["rule"] = "official part"
         elif lead and lead[0][1] >= 0.5:
             u = lead[0][0]
             if whole(u):

@@ -2,7 +2,7 @@
 
 Runs check_pieces.py (a release needs every check to pass), then writes releases/<version>/:
   crosswalk_tract_piece.csv, crosswalk_tract_subarea.csv, piece_registry.csv   the release's tract assignments and IDs
-  crosswalk_tract_community.csv   community areas (from release 1.6)
+  crosswalk_tract_community.csv   community areas (from release 1.6); community_changes.csv against the previous release
   release.json   version, date, git commit, build parameters, counts, SHA-256 of every output and of inputs/manifest.csv
   changes.csv    against the previous release: every tract whose piece or subarea changed, with 2020 residents
                  (with a piece-level summary in release.json: IDs added and retired, residents moved)
@@ -76,6 +76,17 @@ def main():
                    "tracts_changed_subarea": sum(1 for r in rows if r["subarea_from"] != r["subarea_to"]),
                    "residents_moved_2020": sum(moved.values()), "pieces_added": sorted(ids1 - ids0), "pieces_retired": sorted(ids0 - ids1),
                    "largest_moves": [{"from": k[0], "to": k[1], "pop2020": v} for k, v in moved.most_common(10)]}
+    pc = os.path.join(rel, prev, "crosswalk_tract_community.csv") if prev else ""
+    if pc and os.path.exists(pc):   # community areas (from 1.6): tracts whose community area changed
+        co, cn = rd(pc), rd(os.path.join(HERE, "crosswalk_tract_community.csv"))
+        ch = [{"tract_geoid": g, "community_from": co.get(g, {}).get("community_id", ""), "community_to": cn.get(g, {}).get("community_id", ""),
+               "pop2020": int((cn.get(g) or co.get(g))["pop2020"])}
+              for g in sorted(set(co) | set(cn)) if co.get(g, {}).get("community_id") != cn.get(g, {}).get("community_id")]
+        with open(os.path.join(out, "community_changes.csv"), "w", newline="") as fh:
+            w = csv.DictWriter(fh, ["tract_geoid", "community_from", "community_to", "pop2020"]); w.writeheader(); w.writerows(ch)
+        ids0, ids1 = {r["community_id"] for r in co.values()}, {r["community_id"] for r in cn.values()}
+        summary.update({"tracts_changed_community": len(ch), "residents_changed_community_2020": sum(r["pop2020"] for r in ch),
+                        "community_areas_added": len(ids1 - ids0), "community_areas_retired": len(ids0 - ids1)})
     try:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
     except OSError:
