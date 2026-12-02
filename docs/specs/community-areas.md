@@ -1,6 +1,8 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: scoped, 2026-12-02. Decisions below are agreed; nothing is built yet. Builds on `county-pieces.md` (pieces and
+Status: phase 1 (geography) built, 2026-12-02: 8,757 community areas cover all 55,303 tracts of the 113 metro areas
+(Puerto Rico left out), median 25,185 residents and 6 tracts; geography release 1.6 (`regions/pieces/releases/1.6/`).
+Phases 2–3 (indicators, viewer) are not started. Builds on `county-pieces.md` (pieces and
 subareas), `subregions-districts.md` (the Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive
 components).
 
@@ -30,7 +32,62 @@ A community area fills the gap between the subarea and the tract (about 4,000 re
    or the larger one. Elsewhere, compass names inside the parent ("Northwest Austin", "Northwest Austin: Anderson
    Mill"). Hand names in a CSV cover what the rules cannot.
 
-## Method (to build)
+## Phase 1 as built (release 1.6, 2026-12-02)
+
+`regions/pieces/build_community_areas.py` writes `crosswalk_tract_community.csv` (tract, community area, parent, unit,
+metro, 2020 residents, the tract's place or town, the official area it falls in), `community_areas_summary.csv` (ID,
+name, how the name was made, parent, kind, residents, tracts, land parts, Polsby-Popper, residents-weighted centre, top
+places) and `community_areas.geojson` (14 MB; split per metro in phase 2). `check_pieces.py` checks them before a
+release (check "community").
+
+- **Inputs:** 2020 blocks of the 632 counties (TIGERweb, one query per county: residents and internal points); the 2020
+  block assignment files (incorporated place or CDP, and county subdivision); county subdivisions that are active
+  governments (2020 Gazetteer, FUNCSTAT A: New England and New York towns, townships in New Jersey, Pennsylvania, the
+  Midwest); the 2020 cartographic tract boundaries (clipped to the shoreline) for which tracts touch; Chicago's
+  community areas and New York City's 2020 NTAs (city open data); USGS GNIS populated places and the 2020 ZCTA-tract
+  relationship file, for names only.
+- **A tract's place:** the incorporated place or CDP holding at least half of its 2020 residents; outside places, the town
+  or township holding half. 44,701 tracts lie in a place and 3,490 more in a town or township.
+- **Touching:** tracts touch when their land polygons share a line, inside the same parent. 145 parts of parents that
+  touch nothing else in it (islands, water-only tracts, a tract cut off by another parent) are linked to the nearest tract.
+- **Grouping (generated areas):** connected runs of tracts of the same place start as groups. A group over 40,000 is split
+  into round(residents / 25,000) contiguous parts: seeds far apart, the smallest part takes its nearest free neighbour
+  in turn, then boundary tracts move to a smaller neighbouring part while that evens them out; if a part still falls
+  outside 15,000–40,000, up to 60 other first seeds are tried and the best kept. A group under 15,000 joins a
+  neighbour: first one where the result stays within 40,000, then one it touches by land rather than by a link across
+  water, then one of the same place, then the smallest. Repeated until sizes hold. A parent under 30,000 stays whole.
+  This replaces the max-p regionalization on commuting ties sketched below: places carry most of the signal and the
+  greedy rules keep the build at 45 seconds; commuting ties were not needed.
+- **Official sets:** each tract of Cook County and of New York City goes to the official area holding most of its
+  residents (block points in the area polygons; NYC parks, cemeteries and airports, which have no residents, are left
+  out). Inside a parent, an official area's tracts are one community area, even across water (City Island, Broad
+  Channel). A part of an official area cut off by a subarea line stays a part when it holds 15,000+ or half of the
+  area's residents; otherwise it joins a neighbouring area of its parent. All 77 Chicago community areas and 197
+  residential NTAs nest well: 6 are split across subareas, and 16,791 of 11.56 million residents (0.15%) end up in
+  another area. Tracts of the parents outside those sets are grouped as above.
+- **Names (how many):** official name (276); a place or town holding half the residents and 90% of its own metro
+  residents inside the area, "A & B" with a second holding a quarter (1,672); a part of a split place, "<compass>
+  <place>" from the place's residents-weighted centre, "Central" within 0.3 of its spread and "Far" beyond 1.5, or
+  "<place> (<compass>)" where the plain form would be another city ("Las Vegas (North)", not North Las Vegas) or the
+  place name starts with a direction (4,902); places of a fifth each or more, "A, B & C" up to 45 characters, townships
+  as "East & West Brandywine Townships" (1,116); the GNIS populated place nearest the centre (730); "<compass>
+  <county>" (61). Names repeated in a metro add the nearest unused GNIS place (": Anderson Mill"), then the ZIP code
+  area holding most residents ("Central Austin (78705)"), then a number (7 left). GNIS names are filtered to plain ones
+  (no historical, numbered, mobile-home, RV, estates or apartment names, at most three words). `community_names.csv`
+  overrides by ID (empty for now).
+- **Results:** generated areas 8,307, all within 15,000–40,000 (5th–95th percentile 18,000–35,600); 174 whole parents
+  (42 under 15,000: small metro counties and subareas); 276 official areas, 2,482 to 107,864 residents (16 under 15,000,
+  127 over 40,000: NYC's NTAs average 42,000 and Chicago's larger community areas reach 100,000). Of the 1,574 places
+  and towns of 15,000–40,000 residents in a metro, 1,256 are kept in one area; most others are cut by subarea lines.
+  Polsby-Popper median 0.29 (1st percentile 0.14; the lowest are coastal and island areas). 25 populated island groups
+  sit in an area they do not touch; no other area is non-contiguous (a tract in two parts, such as an air base, counts
+  as one).
+- **Open:** whether to split the 127 official areas over 40,000 (Elmhurst, Near North Side, Lake View, Bensonhurst,
+  Jackson Heights reach 100,000+) into parts named after the official area; more cities' neighbourhood sets (the
+  candidates above), which would replace compass, GNIS and ZIP names there; hand names for the 7 numbered names and
+  for weak GNIS picks.
+
+## Method (as scoped)
 
 - **Units:** 2020 tracts, with 2020 population (PL 94-171) and the Vintage 2025 tract estimates (`build_tract_estimates.py`
   already covers subarea counties; it would extend to the 450 others).
@@ -76,6 +133,7 @@ A community area fills the gap between the subarea and the tract (about 4,000 re
 
 ## Open questions
 
-- Which cities' neighbourhood sets nest well enough to adopt (to be checked in phase 1).
+- Which other cities' neighbourhood sets nest well enough to adopt (Chicago and New York nest well; the other candidates
+  are not yet checked).
 - Licences of each city's neighbourhood data (most are open data; each is recorded with its source, as for pieces).
 - Whether to show ACS margins of error in the profile or only flag unreliable values.

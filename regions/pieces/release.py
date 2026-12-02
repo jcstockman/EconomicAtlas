@@ -2,6 +2,7 @@
 
 Runs check_pieces.py (a release needs every check to pass), then writes releases/<version>/:
   crosswalk_tract_piece.csv, crosswalk_tract_subarea.csv, piece_registry.csv   the release's tract assignments and IDs
+  crosswalk_tract_community.csv   community areas (from release 1.6)
   release.json   version, date, git commit, build parameters, counts, SHA-256 of every output and of inputs/manifest.csv
   changes.csv    against the previous release: every tract whose piece or subarea changed, with 2020 residents
                  (with a piece-level summary in release.json: IDs added and retired, residents moved)
@@ -12,13 +13,15 @@ usage: python3 release.py --cache DIR --version 1.0
 """
 import argparse, collections, csv, datetime, hashlib, json, os, shutil, subprocess, sys
 
+import build_community_areas as bca
 import build_groups as bg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUTS = ["groups.json", "tract_pop2025.csv", "crosswalk_tract_piece.csv", "split_tracts.csv", "pieces_summary.csv", "pieces.geojson",
            "tract_demographics.csv", "piece_demographics.csv", "crosswalk_tract_subarea.csv", "subareas_summary.csv",
-           "subareas.geojson", "piece_registry.csv", "pins.csv", "inputs/manifest.csv"]
-FROZEN = ["crosswalk_tract_piece.csv", "crosswalk_tract_subarea.csv", "piece_registry.csv"]
+           "subareas.geojson", "piece_registry.csv", "pins.csv", "inputs/manifest.csv", "crosswalk_tract_community.csv",
+           "community_areas_summary.csv", "community_areas.geojson", "community_names.csv"]
+FROZEN = ["crosswalk_tract_piece.csv", "crosswalk_tract_subarea.csv", "piece_registry.csv", "crosswalk_tract_community.csv"]
 
 
 def sha(p):
@@ -81,10 +84,13 @@ def main():
     info = {"version": a.version, "released": datetime.date.today().isoformat(), "git_commit_of_build_code": commit,
             "parameters": {"TARGET": bg.TARGET, "LO": bg.LO, "HI": bg.HI, "MIN_COUNTY": bg.MIN_COUNTY, "MU": bg.MU,
                            "PUMA_WEIGHT": bg.PUMA_WEIGHT, "NECK": bg.NECK, "CORE_DENSITY": bg.CORE_DENSITY, "CORE_JOBS": bg.CORE_JOBS,
-                           "WHOLE": sorted(bg.WHOLE), "SPLIT": bg.SPLIT},
+                           "WHOLE": sorted(bg.WHOLE), "SPLIT": bg.SPLIT,
+                           "COMMUNITY": {"LO": bca.LO, "TARGET": bca.TARGET, "HI": bca.HI, "official": sorted(bca.OFFICIAL)}},
             "counts": {"counties": len({r["county_fips"] for r in xw}), "tracts": len(xw),
                        "pieces": len({r["piece_id"] for r in xw}),
-                       "subareas": len({r["subarea_id"] for r in csv.DictReader(open(os.path.join(HERE, "crosswalk_tract_subarea.csv")))})},
+                       "subareas": len({r["subarea_id"] for r in csv.DictReader(open(os.path.join(HERE, "crosswalk_tract_subarea.csv")))}),
+                       "community_areas": len({r["community_id"] for r in csv.DictReader(open(os.path.join(HERE, "crosswalk_tract_community.csv")))}),
+                       "community_tracts": sum(1 for _ in open(os.path.join(HERE, "crosswalk_tract_community.csv"))) - 1},
             "checks": chk.stdout.strip().splitlines(),
             "sha256": {f: sha(os.path.join(HERE, f)) for f in OUTPUTS if os.path.exists(os.path.join(HERE, f))},
             "changes": summary}
