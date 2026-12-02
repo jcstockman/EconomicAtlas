@@ -3,7 +3,7 @@
 Three quarters of the Corporate Power ledger's sites sit on shared city points. For companies that file with the SEC, the
 business address on EDGAR is the headquarters address. This script:
   1. matches the ledger's companies to SEC filers by name (www.sec.gov/files/company_tickers.json: exact match on a
-     normalized name, then a unique match on its first words), for companies with a US headquarters site (roles H, C);
+     normalized name, then a unique filer sharing its first two words whose name extends it, or the reverse), for companies with a US headquarters site (roles H, C);
   2. reads each matched filer's business address from EDGAR (the company page's Atom feed);
   3. geocodes the addresses with the Census Bureau's batch geocoder (Public_AR_Current).
 Writes cpi_hq_addresses.csv next to this script: ledger company id and name, CIK and SEC name, the address, and its
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "pieces"))
 import build_crosswalk as bx  # noqa: E402
 
 TICKERS = "https://www.sec.gov/files/company_tickers.json"
-ATOM = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-K&dateb=&owner=include&count=1&output=atom"
+ATOM = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-K&dateb=&owner=include&count=10&output=atom"
 GEOCODER = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch"
 DROP = r"\b(the|inc|incorporated|corp|corporation|co|company|companies|ltd|limited|llc|lp|plc|holdings?|group|n\.?v|s\.?a|ag|se|de|del|/de/|/md/|/new/)\b"
 
@@ -76,13 +76,23 @@ def main():
         n = norm(c["n"])
         v = by_norm.get(n)
         if not v:
-            cand = by_first.get(" ".join(n.split()[:2]), [])
-            cand = {x["cik_str"]: x for x in cand}
-            if len(cand) == 1 and len(n.split()) >= 1:
-                v = next(iter(cand.values()))
+            cand = {x["cik_str"]: x for x in by_first.get(" ".join(n.split()[:2]), [])}
+            if len(cand) == 1 and len(n.split()) >= 2:   # one filer shares the first two words, and one name extends the other
+                x = next(iter(cand.values())); m = norm(x["title"])
+                if m.startswith(n) or n.startswith(m):
+                    v = x
         if v:
             match[c["id"]] = v
     print(f"ledger companies with a US headquarters: {len(cos):,}; matched to SEC filers: {len(match):,}")
+    from concurrent.futures import ThreadPoolExecutor   # eight at a time: EDGAR answers take seconds, so this stays under SEC's 10 a second
+    def pre(v):
+        cik = str(v["cik_str"]).zfill(10)
+        try:
+            sec_get(ATOM.format(cik=cik), ua, f"sec_edgar_atom_{cik}.xml")
+        except Exception:
+            pass
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(pre, match.values()))
     rows = []
     for n, (cid, v) in enumerate(sorted(match.items())):
         cik = str(v["cik_str"]).zfill(10)
@@ -95,7 +105,7 @@ def main():
         for ad in x.iter("{http://www.w3.org/2005/Atom}address"):
             if ad.get("type") == "business":
                 g = lambda t: (ad.findtext("a:" + t, default="", namespaces=ns) or "").strip()
-                addr = (g("street1"), g("street2"), g("city"), g("state"), g("zipCode")[:5])
+                addr = (g("street1"), g("street2"), g("city"), g("state"), (g("zip") or g("zipCode"))[:5])
         if not addr or not addr[0]:
             continue
         rows.append({"id": cid, "name": next(c["n"] for c in cos if c["id"] == cid), "cik": cik, "sec_name": v["title"],
