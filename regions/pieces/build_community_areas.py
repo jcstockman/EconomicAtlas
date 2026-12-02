@@ -196,7 +196,8 @@ def inputs(tracts, parent, c20, kids, km):
     official = {}
     for name, (url, key, cos, keep) in OFFICIAL.items():
         feats = [f for f in bx.cached(url, lambda: bx._open(url), name)["features"] if f.get("geometry") and keep(f["properties"])]
-        polys = [(f["properties"][key].title() if key == "community" else f["properties"][key], make_valid(shape(f["geometry"]))) for f in feats]
+        fix = lambda n: {"Ohare": "O'Hare", "Mckinley Park": "McKinley Park"}.get(n.title(), n.title())   # Chicago's names are upper case
+        polys = [(fix(f["properties"][key]) if key == "community" else f["properties"][key], make_valid(shape(f["geometry"]))) for f in feats]
         ptree = STRtree([g for _, g in polys])
         for t in tracts:
             if t[:5] not in cos:
