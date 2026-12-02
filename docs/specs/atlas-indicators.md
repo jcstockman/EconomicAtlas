@@ -110,6 +110,12 @@ Also written:
   - QCEW and BEA are the piece's figures shared by subarea keys (`docs/specs/allocation-keys.md`, Subareas).
   - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
   - Earlier tables are unchanged byte for byte.
+- `indicators_communities.csv` and `components_communities.csv` (since 2026-12-02): the 8,769 community areas (`community-areas.md`, release 1.6.1), groups of whole tracts inside subareas or metro counties.
+  - Population, land, ACS, life expectancy, upward mobility, CDC PLACES and settlement components are summed from their tracts, as for subareas: 42 of the 66 indicators.
+  - The 2025 estimate comes from the sub-county tract estimates for every metro county (`regions/pieces/tract_pop2025_metro.csv`, `build_tract_estimates.py --metro`; rows of the counties with pieces or subareas are identical to `tract_pop2025.csv`), rounded within each parent so its areas add up to it.
+  - QCEW and BEA are left out, with the 24 indicators built on them: at this size they would only be the parent's figures shared by a key.
+  - Community areas add up to their parents (population, ACS population, land; checked). They are not in `indicators.json`; `build_community_files.py` writes one file per metro instead (`communities/<cbsa>.json`, with reliability flags and national ranks).
+  - Subarea tables and `indicators.json` are unchanged byte for byte.
 - `indicators_us.csv`: the 50 states and DC (since 2026-12-01; Puerto Rico had been included outside BEA). QCEW: BLS's national rows less Puerto Rico and the Virgin Islands.
   - BEA figures leave out Puerto Rico, which BEA does not cover.
   - QCEW figures are BLS's national total, which also counts the US Virgin Islands (about 0.03% of jobs), because withheld county cells cannot be added up.

@@ -30,7 +30,9 @@ Writes next to this script:
   indicators_counties.csv           the 64 counties split into pieces (the sum of their pieces), for comparison
   indicators_us.csv                 the 50 states, DC and Puerto Rico (BEA: without Puerto Rico, which it does not cover;
                                     QCEW: BLS's national total, which also counts the US Virgin Islands, about 0.03% of jobs)
-  indicators.json                   all levels in one compact file for the atlas map (regions/map.html)
+  indicators_communities.csv, components_communities.csv   community areas (regions/pieces), from tracts like subareas,
+                                    without QCEW and BEA (and so without the indicators built on them)
+  indicators.json                   all levels but community areas in one compact file for the atlas map (regions/map.html)
 usage: python3 build_indicators.py --cache DIR
 """
 import argparse, collections, csv, io, json, os, sys, zipfile
@@ -215,6 +217,12 @@ def main():
     for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv"))):
         sub_of[r["tract_geoid"]] = r["subarea_id"]; sub_piece[r["subarea_id"]] = r["piece_id"]
     scomp = {k: collections.defaultdict(lambda: None) for k in sub_piece}
+    # community areas (docs/specs/community-areas.md, phase 2): groups of whole tracts inside subareas or metro counties;
+    # every component summed from tracts as for subareas, QCEW and BEA left out (they would only be the parent's, keyed)
+    comm_of = {r["tract_geoid"]: r["community_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_community.csv")))}
+    comm_head = {r["community_id"]: r for r in csv.DictReader(open(os.path.join(R, "pieces", "community_areas_summary.csv")))}
+    ccomp = {k: collections.defaultdict(lambda: None) for k in comm_head}
+    TG = ((sub_of, scomp), (comm_of, ccomp))   # tract groupings: {tract: group}, {group: components}
     for k, u in units.items():
         comp[k]["pop2020"] = float(u["pop2020"]); comp[k]["pop2025"] = float(u["pop2025_est"])
     # April 2020 estimates base: counties from the Census Bureau; pieces from their tracts (regions/pieces/tract_pop2025.csv,
@@ -245,10 +253,26 @@ def main():
             al[sa] += 1
         for sa in ss:
             scomp[sa]["pop2020"] = float(s20[sa]); scomp[sa]["pop_base2020"] = sbase[sa]; scomp[sa]["pop2025"] = float(al[sa])
+    # community areas: the same from the tract estimates of every metro county (tract_pop2025_metro.csv), the 2025 estimate
+    # rounded within each parent (subarea, or county without subareas) so a parent's areas add up to it
+    trm = {r["tract_geoid"]: (int(r["pop2020"]), float(r["est_base2020"]), float(r["pop2025_est"]))
+           for r in csv.DictReader(open(os.path.join(R, "pieces", "tract_pop2025_metro.csv")))}
+    c20, cbase, c25, cpar = collections.Counter(), collections.Counter(), collections.Counter(), collections.defaultdict(list)
+    for g, k in comm_of.items():
+        c20[k] += trm[g][0]; cbase[k] += trm[g][1]; c25[k] += trm[g][2]
+    for k, h in comm_head.items():
+        cpar[h["parent_id"]].append(k)
+    for p, ks in cpar.items():
+        ks.sort(); tot = round((scomp[p] if p in scomp else comp[p])["pop2025"]); raw = sum(c25[k] for k in ks) or 1
+        x = {k: c25[k] * tot / raw for k in ks}; al = {k: int(x[k]) for k in ks}
+        for k in sorted(ks, key=lambda k: -(x[k] - al[k]))[:tot - sum(al.values())]:
+            al[k] += 1
+        for k in ks:
+            ccomp[k]["pop2020"] = float(c20[k]); ccomp[k]["pop_base2020"] = cbase[k]; ccomp[k]["pop2025"] = float(al[k])
 
     # land area: 2020 Gazetteer tracts (square miles)
     z = zipfile.ZipFile(bx.fetch(GAZ))
-    land, sland = collections.Counter(), collections.Counter()
+    land, sland, cland = collections.Counter(), collections.Counter(), collections.Counter()
     with z.open(z.namelist()[0]) as fh:
         r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [c.strip() for c in next(r)]
         gi, li, yi, xi = h.index("GEOID"), h.index("ALAND_SQMI"), h.index("INTPTLAT"), h.index("INTPTLONG")
@@ -260,10 +284,14 @@ def main():
                 land[unit_of[row[gi]]] += float(row[li])
             if row[gi] in sub_of:
                 sland[sub_of[row[gi]]] += float(row[li])
+            if row[gi] in comm_of:
+                cland[comm_of[row[gi]]] += float(row[li])
     for k in units:
         comp[k]["land_sqmi"] = land[k]
     for sa in sub_piece:
         scomp[sa]["land_sqmi"] = sland[sa]
+    for k in comm_head:
+        ccomp[k]["land_sqmi"] = cland[k]
 
     # ACS: sum tracts to units; a unit's component is missing only if no tract has an estimate
     missing_tracts = collections.Counter()
@@ -276,32 +304,36 @@ def main():
         if t in ("B08301", "B08013", "B01001"):
             per_tract[t] = data
         for name, vs in items:
-            s = collections.Counter(); seen = set(); ss_ = collections.Counter(); sseen = set()
+            s = collections.Counter(); seen = set(); gs = [(collections.Counter(), set()) for _ in TG]
             for g, d in data.items():
                 vals = [d.get(f"{t}_{v}") for v in vs]
                 if all(x is not None for x in vals):
                     s[unit_of[g]] += sum(vals); seen.add(unit_of[g])
-                    if g in sub_of:
-                        ss_[sub_of[g]] += sum(vals); sseen.add(sub_of[g])
+                    for (of, _), (ss_, sseen) in zip(TG, gs):
+                        if g in of:
+                            ss_[of[g]] += sum(vals); sseen.add(of[g])
                 else:
                     missing_tracts[name] += 1
             for k in units:
                 comp[k][name] = s[k] if k in seen else None  # tracts without an estimate (mostly empty tracts) count as 0
-            for sa in sub_piece:
-                scomp[sa][name] = ss_[sa] if sa in sseen else None
+            for (_, gc), (ss_, sseen) in zip(TG, gs):
+                for sa in gc:
+                    gc[sa][name] = ss_[sa] if sa in sseen else None
         print(f"ACS {t}: {len(data):,} tracts", flush=True)
     # commuters (workers not working from home) only in tracts with an aggregate travel time, to match its numerator
-    commuters, seen, scom, sseen = collections.Counter(), set(), collections.Counter(), set()
+    commuters, seen, gs = collections.Counter(), set(), [(collections.Counter(), set()) for _ in TG]
     for g, d in per_tract["B08013"].items():
         w = per_tract["B08301"].get(g, {})
         if d.get("B08013_001") is not None and w.get("B08301_001") is not None and w.get("B08301_021") is not None:
             commuters[unit_of[g]] += w["B08301_001"] - w["B08301_021"]; seen.add(unit_of[g])
-            if g in sub_of:
-                scom[sub_of[g]] += w["B08301_001"] - w["B08301_021"]; sseen.add(sub_of[g])
+            for (of, _), (scom, sseen) in zip(TG, gs):
+                if g in of:
+                    scom[of[g]] += w["B08301_001"] - w["B08301_021"]; sseen.add(of[g])
     for k in units:
         comp[k]["acs_commuters"] = commuters[k] if k in seen else None
-    for sa in sub_piece:
-        scomp[sa]["acs_commuters"] = scom[sa] if sa in sseen else None
+    for (_, gc), (scom, sseen) in zip(TG, gs):
+        for sa in gc:
+            gc[sa]["acs_commuters"] = scom[sa] if sa in sseen else None
     # life expectancy and upward mobility (outcome_sources.py), weighted by residents and by children counted
     import outcome_sources as osrc
     tpop = {g: d.get("B01001_001") or 0.0 for g, d in per_tract["B01001"].items()}
@@ -309,9 +341,9 @@ def main():
     le, le_notes = osrc.life_expectancy(tracts, tpop, rel)
     mob, mob_notes = osrc.mobility(tracts, tpop, rel)
     print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), flush=True)
-    oc, soc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+    oc, soc, coc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for g in tracts:
-        k, sa = unit_of[g], sub_of.get(g)
+        k, sa, ca = unit_of[g], sub_of.get(g), comm_of.get(g)
         add = {}
         if g in le and tpop.get(g, 0) > 0:
             add["le_weight"] = tpop[g]; add["le_sum"] = le[g] * tpop[g]
@@ -321,19 +353,24 @@ def main():
             oc[k][n] += v
             if sa:
                 soc[sa][n] += v
+            if ca:
+                coc[ca][n] += v
     for k in units:
         for n in OUT_COMP:
             comp[k][n] = oc[k][n]
     for sa in sub_piece:
         for n in OUT_COMP:
             scomp[sa][n] = soc[sa][n]
+    for ca in comm_head:
+        for n in OUT_COMP:
+            ccomp[ca][n] = coc[ca][n]
     # CDC PLACES (adults x prevalence) and settlement type (residents by type of their tract)
     pl, pl_notes = tsrc.places(tracts)
     st, st_notes = tsrc.settlement(tracts, tpop, tland, tpts, county_of=lambda g: units[unit_of[g]]["county_fips"])   # CT: planning regions
     print("PLACES:", dict(pl_notes), "\nsettlement:", dict(st_notes), flush=True)
-    xc, sxc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+    xc, sxc, cxc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for g in tracts:
-        k, sa = unit_of[g], sub_of.get(g)
+        k, sa, ca = unit_of[g], sub_of.get(g), comm_of.get(g)
         add = {}
         if g in pl and len(pl[g][1]) == len(tsrc.PLACES_MEASURES):
             ad = pl[g][0]; add["places_adults"] = ad
@@ -344,12 +381,17 @@ def main():
             xc[k][n] += v
             if sa:
                 sxc[sa][n] += v
+            if ca:
+                cxc[ca][n] += v
     for k in units:
         for n in PLACES_COMP + SETTLE_COMP:
             comp[k][n] = xc[k][n] if (n.startswith("settle") or xc[k]["places_adults"]) else None
     for sa in sub_piece:
         for n in PLACES_COMP + SETTLE_COMP:
             scomp[sa][n] = sxc[sa][n] if (n.startswith("settle") or sxc[sa]["places_adults"]) else None
+    for ca in comm_head:
+        for n in PLACES_COMP + SETTLE_COMP:
+            ccomp[ca][n] = cxc[ca][n] if (n.startswith("settle") or cxc[ca]["places_adults"]) else None
 
     # QCEW 2025: total, government, supersectors
     for r in csv.DictReader(open(os.path.join(R, "data", f"qcew_{QCEW_YEAR}_units.csv"))):
@@ -426,6 +468,12 @@ def main():
         for sa in sorted(sub_piece):
             w.writerow([sa, sub_piece[sa]] + ["" if scomp[sa][n] is None else round(scomp[sa][n], 3) for n in names])
 
+    with open(os.path.join(HERE, "components_communities.csv"), "w", newline="") as fh:   # no QCEW or BEA columns
+        cn = [n for n in names if not (n.startswith("qcew_") or n in BEA_COMP)]
+        w = csv.writer(fh); w.writerow(["community_id", "parent_id"] + cn)
+        for k in sorted(comm_head):
+            w.writerow([k, comm_head[k]["parent_id"]] + ["" if ccomp[k][n] is None else round(ccomp[k][n], 3) for n in cn])
+
     def summed(members, bea_skip=(), lenient=False):
         out = {}
         ms = set(members)
@@ -498,11 +546,13 @@ def main():
     sj = {f["properties"]["subarea_id"]: f["properties"] for f in json.load(open(os.path.join(R, "pieces", "subareas.geojson")))["features"]}
     levels["subareas"] = [({"subarea_id": sa, "name": sj[sa]["name"], "piece_id": sub_piece[sa], "county_fips": sa[:5], "puma_geoid": sj[sa]["puma_geoid"]},
                            None) for sa in sorted(sub_piece)]
+    levels["communities"] = [({"community_id": k, "name": h["name"], "parent_id": h["parent_id"], "metro": h["metro"], "kind": h["kind"]}, None)
+                             for k, h in sorted(comm_head.items())]
     blanks, land_of = {}, {}
     for lvl, rows in levels.items():
         out = []
         for head, ms in rows:
-            c = summed(ms) if ms is not None else scomp[head["subarea_id"]]
+            c = summed(ms) if ms is not None else scomp[head["subarea_id"]] if "subarea_id" in head else ccomp[head["community_id"]]
             ind = indicators(c)
             sh = {t: c[f"settle_{t}"] or 0 for t in tsrc.SETTLEMENT}
             ind["settlement_type"] = max(tsrc.SETTLEMENT, key=lambda t: sh[t]) if sum(sh.values()) else ""
@@ -530,7 +580,7 @@ def main():
                          "theme": theme_of[i], "layer": mreg[i]["layer"], "group": mreg[i]["group"], "rollup": mreg[i]["rollup"],
                          "tier": mreg[i]["tier"]} for i in order], "us": vals(us), "levels": {},
           "with_pieces": {lvl: sorted(head[list(head)[0]] for head, ms in rows if any(units[m]["unit_type"] == "piece" for m in ms))
-                          for lvl, rows in levels.items() if lvl not in ("units", "subareas")}}
+                          for lvl, rows in levels.items() if lvl not in ("units", "subareas", "communities")}}
     keycol = {"units": "unit_id", "districts": "district_id", "subregions": "subregion_id", "metros": "cbsa", "counties": "county_fips",
               "subareas": "subarea_id"}
     for lvl, kc in keycol.items():
@@ -545,7 +595,8 @@ def main():
     for lvl, kc in keycol.items():
         js["settlement"]["levels"][lvl] = {r[kc]: tsrc.SETTLEMENT.index(r["settlement_type"]) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))
                                            if r["settlement_type"]}
-    js["land_sqmi"] = land_of   # land area per area and level (square miles), for per-square-mile views of counts
+    js["land_sqmi"] = {k: v for k, v in land_of.items() if k in keycol}   # land area per area and level (square miles); community
+    # areas are left out of indicators.json: they go in per-metro files (build_community_files.py)
     json.dump(js, open(os.path.join(HERE, "indicators.json"), "w"), separators=(",", ":"))
     print(f"indicators.json {os.path.getsize(os.path.join(HERE, 'indicators.json')) / 1e6:.1f} MB", flush=True)
     with open(os.path.join(HERE, "indicator_catalogue.csv"), "w", newline="") as fh:
@@ -568,6 +619,14 @@ def main():
                 sv = sum(scomp[sa][n] or 0 for sa in ss); worst = max(worst, abs(sv - pv) / pv)
         if worst > 1e-6:
             bad.append(f"subareas {n} off their piece by up to {worst:.2e}")
+    for n in ("pop2025", "pop2020", "acs_pop", "land_sqmi"):   # community areas add up to their parents
+        worst = 0.0
+        for p, ks in cpar.items():
+            pv = (scomp[p] if p in scomp else comp[p])[n]
+            if pv:
+                worst = max(worst, abs(sum(ccomp[k][n] or 0 for k in ks) - pv) / pv)
+        if worst > 1e-6:
+            bad.append(f"community areas {n} off their parent by up to {worst:.2e}")
     print(f"units pop2025 {us_pop:,.0f}; covered by districts {cov:,.0f}; checks failed: {bad}")
     print("blank values by level (indicators with any):", {lvl: {i: n for i, n in b.items() if n} for lvl, b in blanks.items()})
     print("ACS tracts without an estimate, by component (largest):", missing_tracts.most_common(6))
