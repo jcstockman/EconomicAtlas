@@ -11,6 +11,11 @@ Fails (exit 1) on any of:
   job centres   every job core and named district (rule 12) in one piece; APART anchor sets in different pieces
   subareas      nested in their piece (or whole county), at least MIN_PART residents, exact-PUMA flags consistent
   files         pieces.geojson and subareas.geojson match the summaries
+  community     community areas (build_community_areas.py, release 1.6): every tract of the 113 metro areas (not Puerto
+                Rico) in exactly one, nested in its parent (subarea, or county without subareas); generated areas within
+                15,000-40,000 residents (a whole parent may be smaller); the tracts of each connected by shared
+                lines, apart from populated groups bordering no other area of its parent (islands); names non-empty, unique in the metro, at most 60
+                characters; community_areas.geojson matches the summary
 usage: python3 check_pieces.py --cache DIR
 """
 import argparse, collections, csv, json, os, sys
@@ -18,6 +23,7 @@ import argparse, collections, csv, json, os, sys
 from shapely.geometry import Point
 from shapely.ops import unary_union
 
+import build_community_areas as bca
 import build_crosswalk as bx
 import build_groups as bg
 import build_subareas as bs
@@ -174,13 +180,91 @@ def main():
         if bad:
             fail("files", f"{fn}: pop2020 differs for {bad[:5]}")
 
-    checks = ["coverage", "registry", "totals", "size", "contiguity", "necks", "job centres", "subareas", "files"]
+    community(fail)
+    checks = ["coverage", "registry", "totals", "size", "contiguity", "necks", "job centres", "subareas", "files", "community"]
     for k in checks:
         print(f"{'FAIL' if fails[k] else 'pass'}  {k}" + (f": {len(fails[k])} problem(s)" if fails[k] else ""))
-        for m in fails[k][:10]:
+        for m in fails[k][:10 if k != "community" else 80]:
             print("      ", m)
     print(f"{len(xw):,} tracts, {len(summ)} pieces, {len(subsum)} subareas, {len(counties)} counties")
     sys.exit(1 if any(fails.values()) else 0)
+
+
+def community(fail):
+    from shapely.strtree import STRtree
+    rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
+    cw, cs = rd("crosswalk_tract_community.csv"), rd("community_areas_summary.csv")
+    tracts, parent, metro = bca.load_tracts()
+    of = {}
+    for r in cw:
+        if r["tract_geoid"] in of:
+            fail("community", f"tract {r['tract_geoid']} in two community areas")
+        of[r["tract_geoid"]] = r
+    if set(of) != set(tracts):
+        fail("community", f"{len(set(tracts) - set(of))} metro tracts without a community area, {len(set(of) - set(tracts))} extra")
+    for t, r in of.items():
+        if t in parent and (r["parent_id"] != parent[t] or not r["community_id"].startswith(parent[t] + "-")):
+            fail("community", f"{t}: in {r['community_id']}, parent {parent[t]}")
+    pp = collections.Counter()
+    for r in cw:
+        pp[r["parent_id"]] += int(r["pop2020"])
+    S = {r["community_id"]: r for r in cs}
+    if set(S) != {r["community_id"] for r in cw}:
+        fail("community", "summary and crosswalk list different areas")
+    tot = collections.Counter()
+    for r in cw:
+        tot[r["community_id"]] += int(r["pop2020"])
+    for k, r in S.items():
+        n = int(r["pop2020"])
+        if n != tot[k]:
+            fail("community", f"{k}: summary {n:,} residents, tracts {tot[k]:,}")
+        if r["kind"] != "official" and not bca.LO <= n <= bca.HI and not (r["kind"] == "whole parent" and n < bca.LO):
+            fail("community", f"{k}: {r['kind']} area of {n:,} residents")
+        if not r["name"].strip() or len(r["name"]) > 60:
+            fail("community", f"{k}: name {r['name']!r}")
+    names = collections.Counter((r["metro"], r["name"]) for r in cs)
+    for (m, n), c in names.items():
+        if c > 1:
+            fail("community", f"metro {m}: name {n!r} used {c} times")
+    # contiguity on the shoreline-clipped tract polygons: the tracts of an area connected by shared lines (a tract in several
+    # parts counts as one); a populated group of them apart from the rest may border no other area of the parent (islands)
+    geo = bx.land_tracts(sorted({r["county_fips"] for r in tracts.values()}))
+    pop = {t: int(r["pop2020"]) for t, r in of.items()}
+    by = collections.defaultdict(list)
+    for t, r in of.items():
+        by[r["community_id"]].append(t)
+    ids = sorted(by); shapes = [unary_union([geo[t] for t in by[k] if t in geo]) for k in ids]
+    tree = STRtree(shapes); bad = islands = 0
+    for i, k in enumerate(ids):
+        ts = [t for t in by[k] if t in geo]
+        if len(getattr(shapes[i], "geoms", [shapes[i]])) < 2:
+            continue
+        nb = {t: {u for u in ts if u != t and geo[t].boundary.intersection(geo[u].boundary).length > 1e-6} for t in ts}
+        seen, comps = set(), []
+        for t in ts:
+            if t not in seen:
+                comp, stack = [], [t]; seen.add(t)
+                while stack:
+                    x = stack.pop(); comp.append(x)
+                    for y in nb[x] - seen:
+                        seen.add(y); stack.append(y)
+                comps.append(comp)
+        comps.sort(key=lambda c: -sum(pop[t] for t in c))
+        for comp in comps[1:]:
+            if not sum(pop[t] for t in comp):
+                continue
+            body = unary_union([geo[t] for t in comp])
+            if any(ids[j] != k and S[ids[j]]["parent_id"] == S[k]["parent_id"] and body.boundary.intersection(shapes[j].boundary).length > 1e-6
+                   for j in tree.query(body)):
+                bad += 1
+                if bad <= 20:
+                    fail("community", f"{k}: tracts {', '.join(sorted(comp)[:3])} apart from the rest of the area and bordering other areas")
+            else:
+                islands += 1
+    print(f"community areas: {len(S):,}; {islands} populated island groups (tracts touching nothing else in their parent)")
+    feats = {f["properties"]["community_id"]: f["properties"] for f in json.load(open(os.path.join(HERE, "community_areas.geojson")))["features"]}
+    if set(feats) != set(S):
+        fail("community", f"community_areas.geojson: {len(feats)} features, summary {len(S)}")
 
 
 if __name__ == "__main__":
