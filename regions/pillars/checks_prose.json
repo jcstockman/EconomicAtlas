@@ -1,20 +1,38 @@
 {
- "labor": {"gate": "Points track population almost exactly (ρ 0.97, log R² 0.82), as expected once employment and higher education left, so the size-adjusted measure is the headline. New York, Los Angeles, Chicago, Dallas and Washington lead.",
-           "totals": "Bachelor's+ adults 82.4M (ACS 2020–24); skilled-occupation jobs 38.4M (OEWS May 2025); young-firm hires 16.0M and job gains 6.2M (QWI). 333 of the 1,000 points (skilled occupations) are allocated from OEWS areas to counties."},
- "research": {"gate": "Points track population less closely than most pillars (log R² 0.63; elasticity 1.34: research concentrates in large metros more than population does). Since the method rebuild New York leads (66.3) ahead of Boston (44.5), Los Angeles, Washington and Chicago; university R&D and nonprofit research share one 65% weight by their national √dollars.",
-              "totals": "HERD R&D $117.5B at 906 institutions (FY2024); nonprofit research $6.46B (NIH $4.96B to nonprofits, $1.50B from other agencies' research programs); college and university jobs 3.69M"},
- "innovation": {"gate": "Points follow invention, formation and capital: San Francisco, New York, San Jose, Boston and Los Angeles lead. Business formation lifts Miami (11th), whose employer-ID filings per resident are among the highest of any large metro.",
-                "totals": "Utility patents 2021–2025 707,742 (fractional, US inventors); business applications 2025 5.59M after capping 11 registered-agent counties at 50 per 1,000 residents; Form D 2021–2025 $422B (√ per issuer, rescaled); SBIR/STTR 2019–2023 $19.7B"},
- "infrastructure": {"gate": "New York (44.9), Los Angeles (31.9), Chicago and Houston (27.2 each) and Miami lead. Since the method rebuild ports count √ per port complex, land ports of entry join the ports, and transit counts √ per metro system, so New York no longer leads by double.",
-                    "totals": "Enplanements 964.4M; all-cargo landed weight 183.3B lb; FAF 2024 freight 40.0B tons, $38.0T; ports 2.68B short tons and 61.0M TEU (land ports' trucks at 2 TEU each); logistics jobs 5.22M; transit trips 8.03B; 113.1M households with 100/20 Mbps broadband"},
- "tourism": {"gate": "Mass tracks population least of the pillars with Industrial (log R² 0.64, elasticity 0.94). Los Angeles (56.6) now leads New York (54.7) on its creative industries and visitor economy; Orlando, Washington and Las Vegas follow. Since the method rebuild the visitor-serving excess is measured against daytime population and income, so a city's restaurants feeding commuters no longer count.",
-             "totals": "Lodging 1.90M jobs; arts, recreation and food service 14.7M jobs, of which 1.44M above the daytime-population and income benchmark; 4.74M seasonal housing units; 320.1M national park recreation visits; 153.9M theme and water park visits; outdoor recreation value added $697B (BEA), keyed to nature parks, historical sites and outdoor industries; creative industries 0.94M jobs"},
- "industrial": {"gate": "Houston leads on extraction, refining and generation, ahead of Los Angeles, Chicago, Dallas and New York. Points track population least closely with Tourism (elasticity 0.74), and the top 25 is the most sensitive to the weights (a ±50% change moves a metro up to 18 places).",
-                "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity); extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction"},
- "public": {"gate": "Washington leads far ahead (119 points), then Virginia Beach (military), Dallas–Fort Worth (aircraft contracts in Tarrant County), Los Angeles and San Diego.",
-            "totals": "Federal civilian jobs 1.85M after leaving out the Postal Service and 0.36M at VA and military hospitals (counted in Health Care); armed forces 1.29M; state government jobs 2.47M after leaving out 2.36M at state schools, colleges, universities and hospitals; federal contracts $651B after leaving out $37.9B to FFRDC operators and Johns Hopkins APL; lab R&D $31.9B"},
- "finance": {"gate": "New York leads far ahead (130.8), then Los Angeles, Chicago, Boston and Dallas. Since step 5 bank headquarters sit at their holding company's city (Wells Fargo in San Francisco) and foreign banks at their US headquarters.",
-             "totals": "Finance and insurance jobs 5.57M; deposits $18.0T as booked ($12.2T after the per-branch cap, credit unions $2.09T); bank assets $26.7T at about 4,000 holding companies and independent banks; adviser regulatory assets $161T at SEC-registered advisers"},
- "health": {"gate": "New York leads (75.0), then Boston, Chicago, Philadelphia and Los Angeles. Since step 5 the regional-jobs benchmark is flat above 500,000 residents, so the largest hubs (Houston, Dallas, Chicago) count regional jobs again, and stays from beyond 500 km count only at major teaching hospitals. The size-adjusted measure is the headline.",
-            "totals": "Regional health jobs 3.01M (above a curve through the median county, flat above 500k residents); Medicare inpatient cases 15.8M placed, 2.69M regional (50 km or more; beyond 500 km at major teaching hospitals only); physicians 709,711; life sciences jobs 0.92M"}
+ "labor": {
+  "gate": "Points track population almost exactly (ρ 0.97, log R² 0.82), as expected once employment and higher education left, so the size-adjusted measure is the headline. New York, Los Angeles, Chicago, Dallas and Washington lead.",
+  "totals": "Bachelor's+ adults 82.4M (ACS 2020–24); skilled-occupation jobs 38.4M (OEWS May 2025); young-firm hires 16.0M and job gains 6.2M (QWI). 333 of the 1,000 points (skilled occupations) are allocated from OEWS areas to counties."
+ },
+ "research": {
+  "gate": "Points track population less closely than most pillars (log R² 0.59; elasticity 1.35: research concentrates in large metros more than population does). New York (63.9) leads Boston (44.3), Los Angeles, Chicago and Washington. Since step 8 each institution's and recipient's dollars count as dollars^0.75, so Baltimore (Johns Hopkins) is 9th and Atlanta 10th, ahead of Dallas.",
+  "totals": "HERD R&D $117.5B at 906 institutions (FY2024); nonprofit research $6.46B (NIH $4.96B to nonprofits, $1.50B from other agencies' research programs); college and university jobs 3.69M"
+ },
+ "innovation": {
+  "gate": "Points follow invention, formation and capital: San Francisco, New York, San Jose, Los Angeles and Boston lead. Since step 8 formation counts high-propensity applications (state BFS shares, 22% in Washington to 39% in New York), which lifts New York and California; Miami stays 10th, as Florida's share (31%) is above the US 29.7%.",
+  "totals": "Utility patents 2021–2025 707,742 (fractional, US inventors); business applications 2025 5.59M after capping 11 registered-agent counties, of which an estimated 1.66M high-propensity; Form D 2021–2025 $422B (√ per issuer, rescaled); SBIR/STTR 2019–2023 $19.7B"
+ },
+ "infrastructure": {
+  "gate": "New York (44.9), Los Angeles (31.9), Chicago and Houston (27.2 each) and Miami lead. Since the method rebuild ports count √ per port complex, land ports of entry join the ports, and transit counts √ per metro system, so New York no longer leads by double.",
+  "totals": "Enplanements 964.4M; all-cargo landed weight 183.3B lb; FAF 2024 freight 40.0B tons, $38.0T; ports 2.68B short tons and 61.0M TEU (land ports' trucks at 2 TEU each); logistics jobs 5.22M; transit trips 8.03B; 113.1M households with 100/20 Mbps broadband"
+ },
+ "tourism": {
+  "gate": "Mass tracks population least of the pillars with Industrial (log R² 0.64, elasticity 0.94). Los Angeles (56.6) now leads New York (54.7) on its creative industries and visitor economy; Orlando, Washington and Las Vegas follow. Since the method rebuild the visitor-serving excess is measured against daytime population and income, so a city's restaurants feeding commuters no longer count.",
+  "totals": "Lodging 1.90M jobs; arts, recreation and food service 14.7M jobs, of which 1.44M above the daytime-population and income benchmark; 4.74M seasonal housing units; 320.1M national park recreation visits; 153.9M theme and water park visits; outdoor recreation value added $697B (BEA), keyed to nature parks, historical sites and outdoor industries; creative industries 0.94M jobs"
+ },
+ "industrial": {
+  "gate": "Houston leads on extraction, refining and generation, ahead of Los Angeles, Chicago, Dallas and New York. Points track population least closely with Tourism (elasticity 0.74), and the top 25 is the most sensitive to the weights (a ±50% change moves a metro up to 18 places).",
+  "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity); extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction"
+ },
+ "public": {
+  "gate": "Washington leads far ahead (119 points), then Virginia Beach (military), Dallas–Fort Worth (aircraft contracts in Tarrant County), Los Angeles and San Diego.",
+  "totals": "Federal civilian jobs 1.85M after leaving out the Postal Service and 0.36M at VA and military hospitals (counted in Health Care); armed forces 1.29M; state government jobs 2.47M after leaving out 2.36M at state schools, colleges, universities and hospitals; federal contracts $651B after leaving out $37.9B to FFRDC operators and Johns Hopkins APL; lab R&D $31.9B"
+ },
+ "finance": {
+  "gate": "New York leads far ahead (130.8), then Los Angeles, Chicago, Boston and Dallas. Since step 5 bank headquarters sit at their holding company's city (Wells Fargo in San Francisco) and foreign banks at their US headquarters.",
+  "totals": "Finance and insurance jobs 5.57M; deposits $18.0T as booked ($12.2T after the per-branch cap, credit unions $2.09T); bank assets $26.7T at about 4,000 holding companies and independent banks; adviser regulatory assets $161T at SEC-registered advisers"
+ },
+ "health": {
+  "gate": "New York leads (75.0), then Boston, Chicago, Philadelphia and Los Angeles. Since step 5 the regional-jobs benchmark is flat above 500,000 residents, so the largest hubs (Houston, Dallas, Chicago) count regional jobs again, and stays from beyond 500 km count only at major teaching hospitals. The size-adjusted measure is the headline.",
+  "totals": "Regional health jobs 3.01M (above a curve through the median county, flat above 500k residents); Medicare inpatient cases 15.8M placed, 2.69M regional (50 km or more; beyond 500 km at major teaching hospitals only); physicians 709,711; life sciences jobs 0.92M"
+ }
 }

@@ -51,7 +51,7 @@ window.PillarView = (() => {
   // ---- measures ----
   const LAB_COMP = [['p_ba25', "Bachelor's degree holders", "Adults 25+ with a bachelor's or higher (ACS 2020–24)"],
     ['p_skilled', 'Skilled occupations', 'Management, business, STEM and health-practitioner jobs, all six OEWS groups (OEWS May 2025, allocated to counties)'], ['p_dyn', 'Dynamism', 'Hires and job gains at firms aged 0–5 (QWI, latest four quarters)']];
-  const INNO_COMP = [['p_inv', 'Invention', 'Utility patents granted 2021–2025, fractional by inventor county (USPTO PatentsView)'], ['p_form', 'Formation', 'Business applications 2025 (Census BFS)'],
+  const INNO_COMP = [['p_inv', 'Invention', 'Utility patents granted 2021–2025, fractional by inventor county (USPTO PatentsView)'], ['p_form', 'Formation', 'High-propensity business applications 2025: county applications × the state’s high-propensity share (Census BFS)'],
     ['p_cap', 'Risk capital', 'Form D amount sold 2021–2025 (operating companies, √ per issuer) and SBIR/STTR awards 2019–2023, half each']];
   const INFRA_COMP = [['p_air', 'Air passengers', 'Enplanements CY2025, √ per airport and rescaled (FAA)'], ['p_cargo', 'Air cargo', 'All-cargo landed weight CY2025, √ per airport and rescaled (FAA)'],
     ['p_frt', 'Freight', 'Tons and value originating plus terminating 2024 by FAF zone, shared to counties by wholesale and transportation jobs (FAF5.7.1; modelled)'], ['p_port', 'Ports', 'Tonnage 2024 (USACE, 283 port areas) and container TEUs 2023 (BTS), plus the 101 land ports of entry with truck traffic (inbound trucks Nov 2025–Oct 2026 × 2 TEU, BTS); √ per port complex (ports sharing a harbour or operator, such as San Pedro Bay or the Lower Mississippi, count as one) and rescaled'],
@@ -70,11 +70,11 @@ window.PillarView = (() => {
     ['p_stay', 'Non-resident Medicare stays', 'Medicare fee-for-service inpatient cases at the area’s hospitals by patients living 50 km or more away (CMS Hospital Service Area File 2025)'],
     ['p_phys', 'Physicians', 'Medicare-enrolled physicians (MD and DO) by practice location, each counted once (CMS Doctors and Clinicians file, October 2026)'], ['p_ls', 'Life sciences industry', 'Pharmaceutical manufacturing, medical equipment and biotechnology R&D jobs, NAICS 3254, 3391, 541714 (QCEW 2025)']];
   const finComp = () => FIN_COMP.filter(([k]) => !D.fin || D.fin.fields.includes(k));
-  const RS_COMP = [['p_rd', 'University R&D', 'Higher-education R&D expenditure FY2024 by institution, √ per institution, rescaled (NSF HERD)'],
+  const RS_COMP = [['p_rd', 'University R&D', 'Higher-education R&D expenditure FY2024 by institution, dollars^0.75 per institution, rescaled (NSF HERD)'],
     ['p_np', 'Nonprofit research', 'Federal research grants FY2025 to non-university nonprofits: NIH, plus NSF, NASA, DOE, DoD, NOAA, NIST, USDA and AHRQ research programs (USAspending)'],
     ['p_he', 'Higher education', 'College and university jobs, NAICS 6112 + 6113, private, state and local (QCEW 2025)']];
   const COMP = { research: RS_COMP, labor: LAB_COMP, innovation: INNO_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
-  const PNAME = { cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', innovation: 'Innovation & Venture', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Industrial', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing & Demographics', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
+  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', innovation: 'Innovation & Venture', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Industrial', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing & Demographics', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
   const PDATA = { cpi: () => D.cpiC, research: () => D.rs, innovation: () => D.inno, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['innovation', 'Innovation & Venture', 'p_inn'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Industrial', 'p_ind'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
@@ -100,7 +100,9 @@ window.PillarView = (() => {
   const TYPC = [['#332288', '#77aadd'], ['#cc6677', '#ee8866'], ['#117733', '#44bb99'], ['#88ccee', '#99ddff'], ['#aa4499', '#c39bd3'], ['#44aa99', '#bbcc33'], ['#882255', '#ffaabb'], ['#999933', '#aaaa00'], ['#ddcc77', '#eedd88']];
   const TYPG = { mixed: ['#9aa5a8', '#6b7678'], light: ['#d8dbd8', '#3a4143'] };
   const TYP = {
-    labor: { src: 'sec', K: 1000, thr: 1.3, mixed: 'Diversified', unit: 'share of jobs', basis: 'covered jobs by sector (QCEW 2025)', groups: [
+    // (2026-12-01, review step 8) the sector-mix typology is Economic Base's (it was shown as Talent's type, which said nothing
+    // about degrees, skilled jobs or dynamism); Talent has no type
+    base: { src: 'sec', K: 1000, thr: 1.3, mixed: 'Diversified', unit: 'share of jobs', basis: 'covered jobs by sector (QCEW 2025)', groups: [
       ['Manufacturing', ['31-33']], ['Government', ['GOV']], ['Health and education', ['61', '62']], ['Professional and corporate', ['51', '52', '54', '55']],
       ['Logistics and wholesale', ['42', '48-49']], ['Resort and hospitality', ['71', '72']], ['Mining and energy', ['21', '22']], ['Farming', ['11']], ['Construction and real estate', ['23', '53']]] },
     innovation: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Innovation & Venture component points', groups: [['Invention-led', ['p_inv']], ['Business formation', ['p_form']], ['Venture and SBIR capital', ['p_cap']]] },
@@ -124,7 +126,7 @@ window.PillarView = (() => {
   const TYPN = {}, TYPP = 0.7;   // the lead group must also be in the top 30% of areas for that group
   function typNat(pid) {        // national totals for each group's fields
     if (TYPN[pid]) return TYPN[pid];
-    const T = TYP[pid], src = pid === 'labor' ? D.lab : pid === 'housing' ? D.ho : pid === 'climate' ? D.cl : PDATA[pid] && PDATA[pid](); if (!src) return null;
+    const T = TYP[pid], src = pid === 'base' ? D.lab : pid === 'housing' ? D.ho : pid === 'climate' ? D.cl : PDATA[pid] && PDATA[pid](); if (!src) return null;
     const USPOP = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
     const sum = f => { const i = src.fields.indexOf(f); return i < 0 ? 0 : Object.values(src.rows).reduce((s, v) => s + (v[i] || 0), 0); };
     const N = { USPOP };
@@ -169,7 +171,7 @@ window.PillarView = (() => {
   function typNote(pid, a) {
     const T = TYP[pid]; if (!T || !a || a.m.typ == null) return '';
     const C = typCats(pid), m = a.m, x = v => `${v >= 10 ? f0(v) : f1(v)}×`;
-    const what = m.typI != null ? `${x(m.typI)} the US rate${T.src === 'share' ? '' : T.src === 'haz' ? ' per resident' : ' for its size'}${m.typ2 != null ? `; also ${esc(C[m.typ2].t.toLowerCase())} (${x(m.typI2)})` : ''}.` : m.typ === T.groups.length + 1 ? (T.src === 'haz' ? `all hazards together are under half the US loss per resident.` : `the pillar as a whole is under half the US rate for its size.`) : (T.src === 'share' ? 'no group reaches its threshold.' : `no group reaches ${x(T.thr)} the US rate.`);
+    const what = m.typI != null ? `${x(m.typI)} the US ${T.src === 'sec' ? 'share of jobs' : 'rate'}${T.src === 'share' || T.src === 'sec' ? '' : T.src === 'haz' ? ' per resident' : ' for its size'}${m.typ2 != null ? `; also ${esc(C[m.typ2].t.toLowerCase())} (${x(m.typI2)})` : ''}.` : m.typ === T.groups.length + 1 ? (T.src === 'haz' ? `all hazards together are under half the US loss per resident.` : `the pillar as a whole is under half the US rate for its size.`) : (T.src === 'share' ? 'no group reaches its threshold.' : `no group reaches ${x(T.thr)} the US rate.`);
     return `<p class="note"><b>${esc(PNAME[pid])} type:</b> <i class="dot" style="background:${C[m.typ].c}"></i>${esc(C[m.typ].t)}, ${what} <button type="button" class="lnk" data-m="typ">Map types</button></p>`;
   }
   function typPanel(mz) {
@@ -204,7 +206,7 @@ window.PillarView = (() => {
   function setSub(j) { if (!S.cat) return; S.cat.sub = S.cat.sub === j ? null : j; render(); panel(); }
   const MEAS = {
     labor: [
-      { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population across the CBSAs of 100,000+ residents. 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population within its size class: the CBSAs of 100,000 to 1 million residents, or the 56 of 1 million+ (an area of 1 million+ residents is compared with them). 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'pts', t: 'Talent points', d: 'Share of the 1,000 national points: bachelor’s degree holders, skilled occupations and dynamism, a third each.', kind: 'log', f: v => f2(v), rank: true },
       { k: 'int', t: 'Intensity (per resident 16–64)', d: 'Talent points share ÷ share of the population aged 16–64. 1.0 = national average (the median CBSA is about 0.8, because large metros are above average); above 1 draws more labor-market weight than its working-age residents.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (effective sectors)', d: 'Effective number of NAICS sectors by jobs (inverse Herfindahl over 20 private sectors plus government). Higher = more diversified.', kind: 'lin', dom: [5, 13], f: v => f1(v), ratio: true },
@@ -375,7 +377,7 @@ window.PillarView = (() => {
       { k: 'mega', t: 'Megaregions', d: 'Groups of metros tied together by commuting, migration and patient flows at once (Louvain communities on the combined flows, damped by distance). Choose broad, standard or fine in the panel.', kind: 'mega', f: v => v },
     ],
     health: [
-      { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population across the CBSAs of 100,000+ residents. 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
+      { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population within its size class: the CBSAs of 100,000 to 1 million residents, or the 56 of 1 million+ (an area of 1 million+ residents is compared with them). 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'pts', t: 'Health Care points', d: 'Share of the 1,000 national points: regional health jobs 30%, non-resident Medicare stays 30%, physicians 15%, life sciences 25%.', kind: 'log', f: v => f2(v), rank: true },
       { k: 'int', t: 'Intensity (per resident)', d: 'Health Care points share ÷ share of population. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
       { k: 'es', t: 'Structure (health mix)', d: 'Effective number of health subsectors by jobs: ambulatory care, hospitals, pharmaceuticals, medical devices, biotech R&D (inverse Herfindahl).', kind: 'lin', f: v => f2(v), ratio: true },
@@ -450,8 +452,8 @@ window.PillarView = (() => {
     { k: 'ss', t: 'Secondary sites', d: 'Divisional headquarters, regional offices and major sites placed here. Foreign companies’ US headquarters (379 sites) are not counted here: they count in directed points.', kind: 'log', f: v => f0(v) },
   ];
   const SAP = new Set(['cpi', 'research', 'labor', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health']);
-  ['cpi', 'research', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance'].forEach(p => { const i = MEAS[p].findIndex(m => m.k === 'int'); MEAS[p].splice(i + 1, 0, { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population across the CBSAs of 100,000+ residents. 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true }); });
-  ['research', 'labor', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health', 'housing', 'climate'].forEach(p => MEAS[p].push(TYPMEAS(p)));
+  ['cpi', 'research', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance'].forEach(p => { const i = MEAS[p].findIndex(m => m.k === 'int'); MEAS[p].splice(i + 1, 0, { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population within its size class: the CBSAs of 100,000 to 1 million residents, or the 56 of 1 million+ (an area of 1 million+ residents is compared with them). 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true }); });
+  ['base', 'research', 'innovation', 'infrastructure', 'tourism', 'industrial', 'public', 'finance', 'health', 'housing', 'climate'].forEach(p => MEAS[p].push(TYPMEAS(p)));
 
   const REGC = { light: ['#4f86c6', '#e8a33d', '#5aa469', '#b8608e', '#8d7cc4', '#c9b458'], dark: ['#3f72ad', '#c98a2b', '#4b8d59', '#9d4f78', '#7566ad', '#a8963f'] };
   const FRSRC = { commute: 'Commuting regions', freight: 'Freight regions' };
@@ -1125,12 +1127,13 @@ window.PillarView = (() => {
       });
     }
     // size-adjusted measure (adopted 2026-11-29): (points + 0.1) / (expected + 0.1). Since 2026-12-01 the expected points come from a
-    // fit of log(points) on log population across the CBSAs of 100k+ residents with points: fitting log(points + 0.1) on every
+    // fit of log(points) on log population within the area's size class (CBSAs of 100k–1M, or 1M+; see saFit): fitting log(points + 0.1) on every
     // CBSA let the many tiny ones flatten the slope (Talent 0.85 against a true 1.11), so large metros still scored above 1
     let fit = null;
     if (SAP.has(pid)) {
       fit = lv === 'cbsa' ? saFit([...out.values()]) : agg(pid, 'cbsa').fit;
-      for (const a of out.values()) { const p = a.m.pts, n = a.b.pop; a.m.sa = fit && p != null && n > 0 ? (p + SA_K) / (Math.exp(fit[0] + fit[1] * Math.log(n)) + SA_K) : null; }
+      const ex = n => { const f = n >= SA_BIG && fit.hi ? fit.hi : fit.lo; return Math.exp(f[0] + f[1] * Math.log(n)); };
+      for (const a of out.values()) { const p = a.m.pts, n = a.b.pop; a.m.sa = fit && fit.lo && p != null && n > 0 ? (p + SA_K) / (ex(n) + SA_K) : null; }
     }
     // ranks among real areas (CBSA-level keys exclude counties outside CBSAs automatically: they have no key)
     const list = [...out.values()];
@@ -1143,11 +1146,17 @@ window.PillarView = (() => {
 
   const SA_K = 0.1;   // the size-adjusted measure's constant: most CBSAs have under 1 point, so +1 would leave most of the size effect in
   const SA_MIN = 100000;   // CBSAs the fit uses: 100k+ residents with points
+  // (2026-12-01, review step 8) two size classes, each with its own fit: CBSAs of 100k–1M, and of 1M+ (56 metros). One fit
+  // across both left the largest metros below expected wherever a pillar's slope is above 1 (Corporate Power: New York 0.46×);
+  // by class, the measure's rank correlation with population is near zero within each class in every pillar
+  const SA_BIG = 1e6;
   function saFit(areas) {
-    const xy = areas.filter(a => a.k && a.m && a.m.pts > 0 && a.b.pop >= SA_MIN).map(a => [Math.log(a.b.pop), Math.log(a.m.pts)]);
-    if (xy.length < 10) return null;
-    const mx = d3.mean(xy, d => d[0]), my = d3.mean(xy, d => d[1]), b = d3.sum(xy, d => (d[0] - mx) * (d[1] - my)) / d3.sum(xy, d => (d[0] - mx) ** 2);
-    return [my - b * mx, b];
+    const line = sel => { const xy = areas.filter(a => a.k && a.m && a.m.pts > 0 && sel(a.b.pop)).map(a => [Math.log(a.b.pop), Math.log(a.m.pts)]);
+      if (xy.length < 10) return null;
+      const mx = d3.mean(xy, d => d[0]), my = d3.mean(xy, d => d[1]), b = d3.sum(xy, d => (d[0] - mx) * (d[1] - my)) / d3.sum(xy, d => (d[0] - mx) ** 2);
+      return [my - b * mx, b]; };
+    const lo = line(n => n >= SA_MIN && n < SA_BIG) || line(n => n >= SA_MIN); if (!lo) return null;
+    return { lo, hi: line(n => n >= SA_BIG) };
   }
   // ---- DOM ----
   function build() {

@@ -65,6 +65,7 @@ HSAF = "https://data.cms.gov/sites/default/files/2026-06/5c0137be-b61d-4493-af6b
 POS = "https://data.cms.gov/sites/default/files/2025-08/ab6b6f06-c7e6-49f1-a93d-c4564dfa394f/Hospital_and_Other_data_Q2_2025.csv"
 USA = "https://api.usaspending.gov/api/v2/search/spending_by_geography/"
 HSAF_SUPPRESSED = 3.0
+BFS = "https://www.census.gov/econ/bfs/csv/bfs_monthly.csv"   # Business Formation Statistics, states: BA_BA, BA_HBA
 SAGDP = "https://apps.bea.gov/regional/zip/SAGDP.zip"   # state GDP by industry (SAGDP2: line 31, petroleum and coal products)
 CLEAN = {"WND", "SUN", "MWH", "GEO"}
 OPERABLE, BUILDING = {"OP", "SB", "OA", "OS"}, {"U", "V", "TS"}
@@ -307,7 +308,17 @@ def main():
 
     # ---------------- Innovation & Venture ----------------
     ic = v1("innovation"); I = rows_dict(ic); W = {"inv": 0.45, "form": 0.275, "cap": 0.275}
-    F = ["pts", "p_inv", "p_form", "p_cap", "patents", "apps", "formd", "formd_raw", "sbir", "jobs", "alloc", "fill"]
+    F = ["pts", "p_inv", "p_form", "p_cap", "patents", "apps", "apps_hp", "formd", "formd_raw", "sbir", "jobs", "alloc", "fill"]
+    # (2026-12-01, review step 8) formation counts high-propensity applications (those likely to become employers: Census BFS
+    # BA_HBA), estimated per county as its applications x its state's high-propensity share in 2025 (BFS publishes only all
+    # applications by county). Shares run from 22% (Washington) to 39% (New York); Florida's (31%) is above the US 29.7%, so
+    # Miami's formation points do not fall: its filings carry the state's employer intent.
+    hp = collections.defaultdict(lambda: [0.0, 0.0]); ab = {v.upper(): k for k, v in bk.ST.items()}
+    for r in csv.DictReader(open(bx.fetch(BFS), encoding="utf-8")):
+        if r["sa"] == "U" and r["naics_sector"] == "TOTAL" and r["year"] == "2025" and r["series"] in ("BA_BA", "BA_HBA") and r["geo"] in ab:
+            v = sum(float(r[m]) for m in ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec") if r[m] not in ("", None))
+            hp[ab[r["geo"]]][0 if r["series"] == "BA_BA" else 1] += v
+    hp_sh = {st: h / b_ for st, (b_, h) in hp.items() if b_ > 0}
     # registered-agent counties (2026-12-01, pillar review): business applications above 50 per 1,000 residents (the 99.5th
     # percentile; Sheridan WY 1,438, Laramie WY 145, Kent DE 128) are mostly companies formed through registered agents, not
     # local businesses. Applications are capped at 50 per 1,000 and Form D capital is cut by the same factor.
@@ -321,19 +332,21 @@ def main():
             f = AGENT_CAP / rate; agents[c] = (round(rate, 1), round(n["apps"] * (1 - f)))
             for k in ("apps", "formd", "formd_raw"):
                 n[k] *= f
+        n["apps_hp"] = n["apps"] * hp_sh.get(c[:2], 0.0)
         n["p_inv"] = x["p_inv"] * W["inv"] / 0.25
         n["alloc"] = 0.0; n["fill"] = 0.0; NI[c] = n
-    Ta, Tf, Ts_ = tot(NI, "apps"), tot(NI, "formd"), tot(NI, "sbir")
+    Ta, Th, Tf, Ts_ = tot(NI, "apps"), tot(NI, "apps_hp"), tot(NI, "formd"), tot(NI, "sbir")
+    print(f"  high-propensity share of applications 2025: US {Th / Ta:.1%}; lowest {sorted((round(v, 3), bk.ST[k].upper()) for k, v in hp_sh.items())[:4]}; highest {sorted((round(v, 3), bk.ST[k].upper()) for k, v in hp_sh.items())[-4:]}")
     for c, n in NI.items():
-        n["p_form"] = 1000 * W["form"] * n["apps"] / Ta; n["p_cap"] = 1000 * W["cap"] * (0.5 * n["formd"] / Tf + 0.5 * n["sbir"] / Ts_)
+        n["p_form"] = 1000 * W["form"] * n["apps_hp"] / Th; n["p_cap"] = 1000 * W["cap"] * (0.5 * n["formd"] / Tf + 0.5 * n["sbir"] / Ts_)
         n["pts"] = n["p_inv"] + n["p_form"] + n["p_cap"]
     print(f"  registered-agent counties capped at {AGENT_CAP:.0f} applications per 1,000 residents: {len(agents)} "
           f"({sum(v[1] for v in agents.values()):,} applications left out; largest {sorted(agents.items(), key=lambda kv: -kv[1][1])[:5]})")
-    T = {f: ic["totals"][f] for f in ("patents", "jobs")} | {"apps": Ta, "formd": Tf, "sbir": Ts_}
+    T = {f: ic["totals"][f] for f in ("patents", "jobs")} | {"apps": Ta, "apps_hp": Th, "formd": Tf, "sbir": Ts_}
     cf = {"pillar": "innovation", "version": "3.1", "unit": ic["unit"], "fields": F, "weights": W, "totals": T,
-          "field_labels": {f: ic["field_labels"].get(f, f) for f in F} | {"pts": "Innovation & Venture points"}, "rows": to_rows(NI, F)}
+          "field_labels": {f: ic["field_labels"].get(f, f) for f in F} | {"pts": "Innovation & Venture points", "apps_hp": "High-propensity business applications 2025 (estimated: county applications x the state's BFS high-propensity share)", "p_form": "Business formation points (high-propensity applications)"}, "rows": to_rows(NI, F)}
     ou = ld_units("innovation")
-    SRC = {f: ("old", f) for f in ("p_inv", "p_form", "p_cap", "patents", "apps", "formd", "formd_raw", "sbir", "jobs")}
+    SRC = {f: ("old", f) for f in ("p_inv", "p_form", "p_cap", "patents", "apps", "formd", "formd_raw", "sbir", "jobs")} | {"apps_hp": ("old", "apps")}
     post = lambda o, FI: o.__setitem__(FI["pts"], o[FI["p_inv"]] + o[FI["p_form"]] + o[FI["p_cap"]])
     print("Innovation & Venture"); ur, sr = closing(cf["rows"], F, ou, {}, SRC, post, "innovation")
     write("innovation", cf, ur, sr, ou, "Innovation & Venture: invention 45, risk capital 27.5, formation 27.5 (regroup 2026-11-29)")

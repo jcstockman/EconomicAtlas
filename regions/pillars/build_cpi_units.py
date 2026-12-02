@@ -15,6 +15,10 @@ company there (a coordinate shared by 3+ companies is taken as a city point). Th
                      each (LODES 8 WAC blocks, 2024, Alaska and Michigan 2021; 2020 block assignment): management-of-
                      companies jobs (NAICS 55) for headquarters roles, all jobs for regional offices and major sites. A
                      city that is not a Census place (a township, a neighbourhood) is placed by its point.
+  headquarters       (2026-12-01) a company's headquarters sites (roles H, C) move to its SEC EDGAR business address,
+                     geocoded by the Census Bureau (cpi_hq_addresses.csv, from build_cpi_hq_addresses.py), when that lies
+                     within 60 km of the ledger's point; such a site is then located, not city-level. cpi_core.json is the
+                     ledger with those coordinates (published as data/pillars/cpi/core.json).
 The fields:
   cp   command points located here: the points of every site
   hp   HQ points: the points of headquarters and co-headquarters sites (roles H and C)

@@ -2,7 +2,7 @@
 
 One script writes the county file, its detail and the atlas-unit file. The components are the adopted ones:
   university R&D             p_rd, rd, rd_raw, inst  NSF HERD FY2024 total R&D by institution (the 906 institutions of
-                                                     Innovation's county file), sqrt per institution, rescaled to the
+                                                     Innovation's county file), dollars^0.75 per institution (sqrt until 2026-12-01), rescaled to the
                                                      national total
   nonprofit research         p_np, np, nih, np_oth   federal research grants FY2025 to non-university nonprofits:
                                                      NIH project grants and cooperative agreements to nonprofits (as in
@@ -138,6 +138,14 @@ def v1_counties(pillars, pid):
     return q if os.path.exists(q) else os.path.join(pillars, pid, "counties.json")
 
 
+EXP = 0.75   # (2026-12-01, review step 8) dollars ** 0.75 per institution or recipient: the square root gave the 446 institutions
+             # under $5M 8.6% of university R&D points for 0.58% of the dollars, so many small campuses outweighed large ones
+
+
+def cmp_(x):
+    return x ** EXP
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--pillars", required=True)
     ap.add_argument("--geo")
@@ -216,23 +224,23 @@ def main():
         if placed:   # what place of performance leaves out is abroad or unlocated (AURA's work in Chile): not at the address
             unplaced += rest; rest = 0.0
         for c, v in placed.items():
-            oth_c[c] += v; detail_np[(e["name"], c)] += v; oth_sq[c] += v * math.sqrt(e["tot"]) / e["tot"]
+            oth_c[c] += v; detail_np[(e["name"], c)] += v; oth_sq[c] += v * cmp_(e["tot"]) / e["tot"]
         if rest > 0:
             if not acty:
                 unplaced += rest; continue
             for c, w in acty.items():
-                oth_c[c] += rest * w; detail_np[(e["name"], c)] += rest * w; oth_sq[c] += rest * w * math.sqrt(e["tot"]) / e["tot"]
+                oth_c[c] += rest * w; detail_np[(e["name"], c)] += rest * w; oth_sq[c] += rest * w * cmp_(e["tot"]) / e["tot"]
             oth_addr.append((e["tracts"], rest))
         for c, v in placed.items():   # place-of-performance money in a county with the recipient's address goes to that address
             if c in acty:
                 oth_addr.append(([(t, w / acty[c]) for t, w in e["tracts"] if t_cty[t] == c], v))
 
-    # 2. HERD institutions, sqrt per institution rescaled (as Innovation's research component)
+    # 2. HERD institutions, dollars^0.75 per institution, rescaled
     inst = [(n, HERD_CTY.get(n, c), rd) for n, c, rd in idet["institutions"] if rd > 0]
-    raw_tot = sum(rd for *_, rd in inst); sq_tot = sum(math.sqrt(rd) for *_, rd in inst)
+    raw_tot = sum(rd for *_, rd in inst); sq_tot = sum(cmp_(rd) for *_, rd in inst)
     rd_c, rdraw_c, ninst, cls = collections.Counter(), collections.Counter(), collections.Counter(), collections.defaultdict(dict)
     for n, c, rd in inst:
-        rd_c[c] += math.sqrt(rd) * raw_tot / sq_tot; rdraw_c[c] += rd; ninst[c] += 1; cls[c][n] = round(rd / 1e3, 1)
+        rd_c[c] += cmp_(rd) * raw_tot / sq_tot; rdraw_c[c] += rd; ninst[c] += 1; cls[c][n] = round(rd / 1e3, 1)
 
     # 3. the county file
     nih_c = {c: v[IF["nih_np"]] for c, v in inno["rows"].items()}
@@ -256,9 +264,9 @@ def main():
         if amt >= MIN_POP and uei:
             for c, v in pop_counties("NIH", NIH_EX, uei).items():
                 if c in nih_c and v > 0:
-                    nih_big_raw[c] += v; nih_big_sq[c] += v * math.sqrt(amt) / amt
+                    nih_big_raw[c] += v; nih_big_sq[c] += v * cmp_(amt) / amt
         else:
-            s_sq += math.sqrt(amt); s_raw += amt
+            s_sq += cmp_(amt); s_raw += amt
     f_small = s_sq / s_raw if s_raw else 0.0
     nih_sq = {c: nih_big_sq.get(c, 0.0) * (min(1.0, v / nih_big_raw[c]) if nih_big_raw.get(c) else 0.0) + max(0.0, v - nih_big_raw.get(c, 0.0)) * f_small
               for c, v in nih_c.items()}
@@ -267,7 +275,7 @@ def main():
     # 45/20 split, which favoured hospitals run as independent nonprofits over research volume
     rd_sq = collections.Counter()
     for n, c, rd in inst:
-        rd_sq[c] += math.sqrt(rd)
+        rd_sq[c] += cmp_(rd)
     np_sq = {c: nih_sq.get(c, 0.0) + oth_sq.get(c, 0.0) for c in counties}
     Srd, Snp = sum(rd_sq.values()), sum(np_sq.values())
     W = {"rd": 0.65 * Srd / (Srd + Snp), "np": 0.65 * Snp / (Srd + Snp), "he": 0.35}
@@ -286,7 +294,7 @@ def main():
                     he, enr, b[BF["pop"]] if b else 0.0, lab["rows"][c][LF["emp"]]]]
     T["pop"] = sum(r[fields.index("pop")] for r in rows.values()); T["jobs"] = sum(r[fields.index("jobs")] for r in rows.values())
     labels = {"pts": "Universities & Research points", "p_rd": "University R&D points", "p_np": "Nonprofit research points",
-              "p_he": "Higher education points", "rd": "HERD R&D FY2024, sqrt per institution rescaled ($)",
+              "p_he": "Higher education points", "rd": "HERD R&D FY2024, dollars^0.75 per institution, rescaled ($)",
               "rd_raw": "HERD R&D FY2024 ($)", "inst": "HERD institutions", "np": "Federal research grants to nonprofits FY2025 ($)",
               "nih": "NIH grants to nonprofits FY2025 ($)", "np_oth": "Other federal research grants to nonprofits FY2025 ($)",
               "hejobs": "College and university jobs 2025 (QCEW 6112 + 6113)", "enr": "College students on campus (IPEDS 2023-24)",
@@ -354,7 +362,7 @@ def main():
             cells = at_point(best[1], best[2], c) if best and len(w & best[0]) >= max(1, len(w) // 2) else None
         if not cells:   # Innovation's unplaced institution (Cold Spring Harbor) is split by population, as there
             unherd.append(name); cells = [(p, None, pop25[p] / sum(pop25[q] for q in pieces[c])) for p in pieces[c]]
-        add(cells, "rd", math.sqrt(rd)); add(cells, "rd_raw", rd); add(cells, "inst", 1.0)
+        add(cells, "rd", cmp_(rd)); add(cells, "rd_raw", rd); add(cells, "inst", 1.0)
         for p, s, wt in cells:
             for x in (p, s):
                 if x:
