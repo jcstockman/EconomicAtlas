@@ -1,7 +1,8 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: phase 1 (geography) built, 2026-12-02: 8,757 community areas cover all 55,303 tracts of the 113 metro areas
-(Puerto Rico left out), median 25,185 residents and 6 tracts; geography release 1.6 (`regions/pieces/releases/1.6/`).
+Status: phase 1 (geography) built, 2026-12-02: 8,769 community areas cover all 55,303 tracts of the 113 metro areas
+(Puerto Rico left out), median 25,192 residents and 6 tracts; geography release 1.6.1 (`regions/pieces/releases/1.6.1/`;
+1.6 had the official areas over 100,000 whole).
 Phases 2–3 (indicators, viewer) are not started. Builds on `county-pieces.md` (pieces and
 subareas), `subregions-districts.md` (the Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive
 components).
@@ -32,7 +33,7 @@ A community area fills the gap between the subarea and the tract (about 4,000 re
    or the larger one. Elsewhere, compass names inside the parent ("Northwest Austin", "Northwest Austin: Anderson
    Mill"). Hand names in a CSV cover what the rules cannot.
 
-## Phase 1 as built (release 1.6, 2026-12-02)
+## Phase 1 as built (releases 1.6 and 1.6.1, 2026-12-02)
 
 `regions/pieces/build_community_areas.py` writes `crosswalk_tract_community.csv` (tract, community area, parent, unit,
 metro, 2020 residents, the tract's place or town, the official area it falls in), `community_areas_summary.csv` (ID,
@@ -65,7 +66,12 @@ release (check "community").
   area's residents; otherwise it joins a neighbouring area of its parent. All 77 Chicago community areas and 197
   residential NTAs nest well: 6 are split across subareas, and 16,791 of 11.56 million residents (0.15%) end up in
   another area. Tracts of the parents outside those sets are grouped as above.
-- **Names (how many):** official name (276); a place or town holding half the residents and 90% of its own metro
+- **Official areas over 100,000 (release 1.6.1):** split into ceil(residents / 40,000) contiguous parts as generated groups
+  are, named after the area with a compass word from its own centre: Elmhurst, Near North Side, Bensonhurst, Lake View,
+  Jackson Heights and Upper West Side (Central) each become three parts of 29,900–37,100 residents ("Lake View
+  (Northwest)", "Upper West Side (Central, Northeast)"). 18 parts replace 6 areas (182 tracts, 816,000 residents change
+  area); the largest official area left is Austin (Chicago) at 96,557.
+- **Names (how many, release 1.6):** official name (276); a place or town holding half the residents and 90% of its own metro
   residents inside the area, "A & B" with a second holding a quarter (1,672); a part of a split place, "<compass>
   <place>" from the place's residents-weighted centre, "Central" within 0.3 of its spread and "Far" beyond 1.5, or
   "<place> (<compass>)" where the plain form would be another city ("Las Vegas (North)", not North Las Vegas) or the
@@ -75,15 +81,14 @@ release (check "community").
   area holding most residents ("Central Austin (78705)"), then a number (7 left). GNIS names are filtered to plain ones
   (no historical, numbered, mobile-home, RV, estates or apartment names, at most three words). `community_names.csv`
   overrides by ID (empty for now).
-- **Results:** generated areas 8,307, all within 15,000–40,000 (5th–95th percentile 18,000–35,600); 174 whole parents
-  (42 under 15,000: small metro counties and subareas); 276 official areas, 2,482 to 107,864 residents (16 under 15,000,
-  127 over 40,000: NYC's NTAs average 42,000 and Chicago's larger community areas reach 100,000). Of the 1,574 places
+- **Results (1.6.1):** generated areas 8,307, all within 15,000–40,000 (5th–95th percentile 18,000–35,600); 174 whole parents
+  (42 under 15,000: small metro counties and subareas); 270 official areas, 2,482 to 96,557 residents (16 under 15,000,
+  121 over 40,000: NYC's NTAs average 42,000), and 18 parts of the six largest. Of the 1,574 places
   and towns of 15,000–40,000 residents in a metro, 1,256 are kept in one area; most others are cut by subarea lines.
   Polsby-Popper median 0.29 (1st percentile 0.14; the lowest are coastal and island areas). 25 populated island groups
   sit in an area they do not touch; no other area is non-contiguous (a tract in two parts, such as an air base, counts
   as one).
-- **Open:** whether to split the 127 official areas over 40,000 (Elmhurst, Near North Side, Lake View, Bensonhurst,
-  Jackson Heights reach 100,000+) into parts named after the official area; more cities' neighbourhood sets (the
+- **Open:** whether to split more official areas (121 remain over 40,000; Austin and Borough Park are over 90,000); more cities' neighbourhood sets (the
   candidates above), which would replace compass, GNIS and ZIP names there; hand names for the 7 numbered names and
   for weak GNIS picks.
 
