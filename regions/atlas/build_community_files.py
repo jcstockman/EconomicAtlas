@@ -6,7 +6,7 @@ or BEA), and writes communities/<cbsa>.json next to this script, one per metro a
   fields     indicator ids with values (the catalogue order of indicators.json, without the QCEW and BEA ones)
   n          per field, how many of all community areas have a value (for ranks)
   flagged    the ACS rate and ratio indicators that carry a reliability flag
-  areas      {community_id: {n name, p parent, k kind, s settlement type (index into indicators.json's settlement types),
+  areas      {community_id: {n name, p parent, k kind, o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
              l land in square miles, v values (in field order), r ranks among all community areas (1 = highest; none
              for a value more than half of them share),
              f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable)}}
@@ -206,6 +206,10 @@ def main():
     print(f"shapes: {dropped} ring(s) collapsed by rounding dropped", flush=True)
     mname = {r["cbsa"]: r["name"] for r in csv.DictReader(open(os.path.join(HERE, "indicators_metros.csv")))}
     settle = {t: j for j, t in enumerate(tsrc.SETTLEMENT)}
+    # official neighbourhood sets (release 1.7): the city each set belongs to, for "o": [city, member units] on official areas
+    setcity = {"chicago": "Chicago", "nyc": "New York City"}
+    setcity.update({r["set_id"]: r["city"] for r in csv.DictReader(open(os.path.join(P, "inputs", "official", "registry.csv")))})
+    offo = lambda h: {"o": [setcity.get(h["official_set"], h["official_set"]), h["official_units"]]} if h.get("official_set") else {}
     os.makedirs(OUT, exist_ok=True)
     by_m = collections.defaultdict(list)
     for k, h in head.items():
@@ -216,7 +220,7 @@ def main():
         doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged,
                "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"],
                              "s": settle.get(ind[k]["settlement_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
-                             "v": val[k], "r": ranks[k], "f": flags[k]} for k in ks},
+                             "v": val[k], "r": ranks[k], "f": flags[k], **offo(head[k])} for k in ks},
                "q": qb,
                "geo": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": k}, "geometry": geo[k]} for k in ks if k in geo]}}
         json.dump({"peers": {sname: {k: pe[sname][k] for k in ks} for sname in pe},
