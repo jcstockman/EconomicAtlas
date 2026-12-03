@@ -9,7 +9,7 @@ Components, per atlas unit:
   QCEW 2025    establishments, employment, wages: total, government (federal + state + local), private, and the 11
                private supersectors (regions/data/qcew_2025_units.csv; 2024 until 2026-12-01, when the pillar views had
                moved to 2025)
-  BEA 2024     GDP (current, real), personal income and transfers, earnings by place of work (regions/data/bea_units.csv)
+  BEA 2025     GDP (current, real), personal income and transfers, earnings by place of work (regions/data/bea_units.csv)
 Sub-county population (pieces): 2025 estimates from regions/pieces/build_tract_estimates.py (2020 blocks grown by their
 city or town's 2020-2025 growth in the Census Bureau's sub-county estimates, controlled to the county), carried in
 atlas_units.csv; a piece's 2020 base is the sum of its tracts' bases. BEA population (per capita income) is shared like
@@ -410,7 +410,7 @@ def main():
             for s in SUPERSECTORS:
                 if f"qcew_jobs_{s}" not in c:
                     c[f"qcew_jobs_{s}"] = 0.0  # no row: no private jobs in that supersector
-    # BEA 2024 (combined areas: kept apart, used where a level holds all their members)
+    # BEA, latest year: 2025 since 2026-12-02 (combined areas: kept apart, used where a level holds all their members)
     combos = collections.defaultdict(set)
     for r in csv.DictReader(open(os.path.join(R, "data", "bea_units.csv"))):
         if r["method"].startswith("bea_combined_area"):

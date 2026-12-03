@@ -145,19 +145,55 @@ The pillars are rebuilt one at a time on atlas units, in the order of the adopte
 |---|---|
 | jobs, jobs25 · jobs24 · jobs19 | QCEW total jobs allocated sector by sector, 2025 · 2024 · 2019 (`apply_qcew.py --year`) |
 | wages25 · wages24 | QCEW total wages allocated sector by sector, 2025 · 2024 |
-| gdp | BEA CAGDP2 GDP 2024, allocated by industry |
-| rgdp2024 · rgdp2023 · rgdp2019 | BEA CAGDP9 real GDP allocated by industry, 2024 · 2023 · 2019 (`apply_bea.py --year`) |
-| pi, pi2024, rpi2024 · pi2019 | BEA CAINC4 personal income allocated by component, 2024 · 2019 |
-| pop, pop2024 | 2025 sub-county population estimates |
+| gdp | BEA CAGDP2 GDP 2025 (2024 before 2026-12-02), allocated by industry |
+| rgdp2025 · rgdp2024 · rgdp2019 | BEA CAGDP9 real GDP allocated by industry, 2025 · 2024 · 2019 (`apply_bea.py --year`) |
+| pi, pi2025, rpi2025 · pi2019 | BEA CAINC4 personal income allocated by component, 2025 · 2019 |
+| pop, pop2025 | 2025 sub-county population estimates |
 | pop1664 · ad25 | ACS 16+ less 65+ · ACS 25+, summed from tracts |
 
-Pieces add up to their county in every field (largest gap 8×10⁻¹⁰). Connecticut's Capitol region (09110) has no 2019 QCEW row and no 2019 or 2023 BEA row, so it uses 2024 shares for those years.
+Pieces add up to their county in every field (largest gap 8×10⁻¹⁰). Connecticut's Capitol region (09110) has no 2019 QCEW row and no 2019 BEA row, so it uses 2024 QCEW and 2025 BEA shares for those years.
 
 **Sector structure** moves from Labor into Base, as the adopted map says. QCEW 2025 jobs by sector are on atlas units, in the columns of Labor's `sectors.json`, and the pillar views use them at atlas levels in place of keyed sector rows.
 
 **What changes:** under the interim keys every piece showed its county's growth rate. For example, both Manhattan pieces showed −1.6% jobs and +9.4% real GDP since 2019. Now Midtown & Lower Manhattan shows −1.7% and +9.9%, and Uptown −0.9% and +5.6%. The 16–64 population now follows each piece's age structure (Far West Valley 396k, not the 468k a population key gave).
 
 **Not yet on atlas units:** Base's commuting flows (the flow files are county to county), and Puerto Rico, which the county file leaves out.
+
+**BEA 2025 refresh (2026-12-02).** BEA published 2025 county GDP (CAGDP2, CAGDP9) and personal income (CAINC4, CAINC5N) on 2026-12-02.
+The pieces and inputs were re-pinned in `regions/pieces/inputs/manifest.csv`.
+- **Base county rows.** The Economic Base county file came from the v1 pipeline, which is not in this repository, so its BEA fields were rebuilt by a new script, `regions/pillars/build_base_counties.py` (writes `base_counties.json`, published as `data/pillars/base/counties.json`).
+  - It reads BEA's latest year (Y = 2025, P = Y − 1 = 2024, B = 2019) and keeps the other fields (Census V2025, ACS, QCEW) from the previous file, which is kept as `regions/pillars/inputs/base_counties_2024.json`.
+  - Fields:
+
+    | Field | Source |
+    |---|---|
+    | gdp, pi | 2025, $ millions |
+    | rgdp2019, rgdp2024, rgdp2025 | real GDP, chained 2017 dollars |
+    | pi2019, pi2025 | personal income |
+    | pop2025 | BEA's population, the denominator of income per resident |
+    | rpi2025 | 2025 income ÷ the county's 2024 regional price parity |
+
+  - BEA's 2025 parities were not yet published on 2026-12-02 (MARPP and SARPP still end in 2024).
+  - Run on BEA's 2024 release, the script reproduces the published 2024 file exactly, with three exceptions:
+    - BEA's combined areas, which differ by up to 0.01%;
+    - Chugach and Copper River in 2019, now Valdez-Cordova's 2019 value split by their 2020 shares;
+    - nothing else.
+  - Growth is now 2024–25 for one year and 2019–25 since the pandemic, matching QCEW's 2019 base. The viewer keys `gg5` and `ig5` keep their names for links.
+  - GDP per job is 2025 GDP ÷ 2025 jobs, so the years now match.
+  - Real income per resident is 2025 income at 2024 price levels until the 2025 parities appear.
+- **Base atlas units.** `build_base_units.py` reads `base_counties.json` and BEA's year from it. It allocates pieces with `apply_bea.py` for 2025 (the default, latest year), 2024 and 2019 (`--year`; the 2023 files are retired).
+- **Industrial.** Manufacturing and mining GDP now use BEA 2025 (`regions/pillars/bea_sector.py`), filled as in v1:
+  - published cells as they are;
+  - BEA's combined areas split by the members' jobs in the industry;
+  - suppressed cells share their state's residual by jobs in the industry.
+
+  On BEA's 2024 release this reproduces v1 to within a few cents in all but about 100 counties, and to within 0.1 points everywhere. The manufacturing and extraction points (22.5% · 12.5%) are recomputed from the 2025 values in both `build_industrial_units.py` and the regroup. Refining comes out of 2025 manufacturing GDP by its state's 2025 petroleum and coal value added (SAGDP2 line 31). $85.3B of the refinery states' $141.5B comes out, and 6 of 82 refinery counties reach the 90% cap. Farm receipts stay on CAINC45 2022.
+- **Outcomes and the indicators.** These already read BEA's latest year from `apply_bea.py`: personal income, transfers, GDP, real GDP and per capita income are now 2025 (`measures.yaml`, `build_outcomes.py`).
+- **Not refreshed.** These are separate BEA releases:
+  - regional price parities (2024);
+  - the outdoor recreation satellite account (ORSA 2024, Tourism);
+  - farm receipts (CAINC45 2022);
+  - CAINC35 transfer detail and CAEMP25N, which still end in 2022.
 
 **2. Housing & Demographics (v2.0, 2026-11-29).** `regions/pillars/build_housing_units.py` (`make housing`) writes `housing_units.json`, published as `data/pillars/housing/units.json`. Whole-county units keep their published rows. The pieces take each county value times their share from the source that measures the field:
 
@@ -267,7 +303,7 @@ Where QCEW has no jobs for a sector in a county's pieces, the LODES allocation k
 | Fields | Piece share of the county from |
 |---|---|
 | p_mjobs, mjobs, alloc, fill (22.5%) | QCEW 2025 NAICS 31–33 jobs, allocated as for Base |
-| p_mgdp, mgdp (22.5%) | BEA CAGDP2 2024 manufacturing GDP, allocated by industry as for Base |
+| p_mgdp, mgdp (22.5%) | BEA CAGDP2 2025 manufacturing GDP (2024 before 2026-12-02), allocated by industry as for Base |
 | p_ag, ag_rec (12.5%) | BEA agriculture GDP (farm cash receipts have no source below the county) |
 | p_ext, xgdp · minjobs (12.5%) | BEA mining GDP · QCEW NAICS 21 jobs |
 | p_gen, gen_mwh (7.5%) | EIA-923 2025 net generation by plant (negative set to zero) at the EIA-860 2025 plant coordinates; √ per plant |
@@ -427,7 +463,7 @@ Size-adjusted leaders: Talent New York, San Jose, San Francisco, Washington, Bos
 | Measure | Definition | Source |
 |---|---|---|
 | Real median household income | median household income ÷ regional price parity | Housing & Demographics (ACS 2020–24), Economic Base (BEA RPP 2024) |
-| Real income per resident | personal income per resident ÷ RPP | Economic Base (BEA 2024) |
+| Real income per resident | personal income per resident ÷ RPP | Economic Base (BEA 2025 income, 2024 RPP) |
 | Poverty, child poverty | residents, and children under 18, below the poverty line | ACS B17001 |
 | Transfer share of income | transfer receipts ÷ personal income | BEA CAINC4 2024 (combined Virginia areas shared at the combined area's share) |
 | Prime-age employment | employed 25–54, armed forces included, ÷ residents 25–54 | ACS B23001 |

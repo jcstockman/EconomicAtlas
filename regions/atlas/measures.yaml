@@ -654,8 +654,8 @@ measures:
   tier:
     county: official
     piece: estimated
-  source: BEA CAGDP2 2024
-  year: '2024'
+  source: BEA CAGDP2 2025
+  year: '2025'
 - id: gdp_real
   label: Real GDP (chained 2017 dollars)
   layer: context
@@ -668,8 +668,8 @@ measures:
   tier:
     county: official
     piece: estimated
-  source: BEA CAGDP9 2024
-  year: '2024'
+  source: BEA CAGDP9 2025
+  year: '2025'
 - id: gdp_per_job
   label: GDP per QCEW job
   layer: context
@@ -684,8 +684,8 @@ measures:
   tier:
     county: official
     piece: estimated
-  source: BEA CAGDP2 2024; QCEW 2024
-  year: '2024'
+  source: BEA CAGDP2 2025; QCEW 2025
+  year: '2025'
 - id: personal_income
   label: Personal income
   layer: context
@@ -698,8 +698,8 @@ measures:
   tier:
     county: official
     piece: estimated
-  source: BEA CAINC4 2024
-  year: '2024'
+  source: BEA CAINC4 2025
+  year: '2025'
 - id: pc_personal_income
   label: Per capita personal income
   layer: outcomes
@@ -714,8 +714,8 @@ measures:
   tier:
     county: official
     piece: estimated
-  source: BEA CAINC4 2024
-  year: '2024'
+  source: BEA CAINC4 2025
+  year: '2025'
 - id: share_income_transfers
   label: Personal income from transfer receipts
   layer: outcomes
@@ -730,8 +730,8 @@ measures:
   tier:
     county: official
     piece: estimated
-  source: BEA CAINC4 2024
-  year: '2024'
+  source: BEA CAINC4 2025
+  year: '2025'
 - id: child_poverty_rate
   label: Children under 18 below the poverty line
   layer: outcomes
