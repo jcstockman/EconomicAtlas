@@ -125,9 +125,9 @@
     return `<div class="inner home">
       <div class="kicker"><span class="chip">${esc(at.version)}</span> <span class="chip">Built ${esc(at.built)}</span></div>
       <h2>Metro Economic Atlas</h2>
-      <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized subareas.</p>
+      <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized community areas.</p>
       <div class="hstart">
-        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to subregions, districts, atlas units and subareas, with every pillar and 66 indicators.</span></button>
+        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to subregions, districts, atlas units, subareas and community areas, with every pillar and 66 indicators.</span></button>
         <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the ten pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
@@ -139,7 +139,7 @@
         <dt>Points</dt><dd>Every pillar shares 1,000 points nationally, so a metro's points are its share of the US total (10 points = 1%). Points add up: a metro's points are the sum of its counties' or atlas units'.</dd>
         <dt>Intensity</dt><dd>Share of points ÷ share of residents (or of jobs, where the pillar says so). 1.0 is the national rate; 2.0 means twice the points its size would give.</dd>
         <dt>Size-adjusted</dt><dd>Points against what areas of the same population usually have (1× = as expected). Used as the headline where a pillar mostly follows population.</dd>
-        <dt>Geography</dt><dd>OMB areas (counties, metro and micro areas, divisions, combined areas) and the atlas geography: metro areas of 500k+, subregions, districts, atlas units (large counties cut into pieces) and subareas inside them.</dd>
+        <dt>Geography</dt><dd>OMB areas (counties, metro and micro areas, divisions, combined areas) and the atlas geography: metro areas of 500k+, subregions, districts, atlas units (large counties cut into pieces), subareas inside them, and community areas (official neighbourhoods or like tracts grouped, mostly 12,000–50,000 residents) inside those.</dd>
         <dt>Estimated values</dt><dd>Some county-only sources (BEA, QCEW) are shared to pieces and subareas by allocation keys; they are marked estimated or keyed, and keyed values are not ranked.</dd>
       </dl>
       <p class="note">Race and ethnicity are never used to rank or type places. <button type="button" class="lnk" data-p="about">About the atlas, sources and method changes</button></p>
@@ -159,7 +159,7 @@
       <h2>About the atlas</h2>
       <p class="lead">The Metro Economic Atlas measures what US metro economies do (the pillars), the setting they work in (context layers) and how their residents fare (outcomes), on one shared geography. ${liveText(true)}.</p>
       <h3>How a pillar is built</h3><p>${esc(at.contract)}</p>
-      <p>Every pillar is built on counties and on atlas units at once. Large counties are cut into pieces of about 0.5–1 million residents along tract lines, and pieces and many whole counties into subareas, so a metro area's figures can be read from its neighbourhoods up. Values measured at the site (airports, hospitals, plants, campuses, headquarters) are placed where they are; county-only figures are shared down by allocation keys and marked estimated.</p>
+      <p>Every pillar is built on counties and on atlas units at once. Large counties are cut into pieces of about 0.5–1 million residents along tract lines, and pieces and many whole counties into subareas; community areas (official city neighbourhoods where a city publishes them, elsewhere tracts grouped by likeness within towns, mostly 12,000–50,000 residents) sit inside them (Context and Outcomes indicators only), so a metro area's figures can be read from its neighbourhoods up. Values measured at the site (airports, hospitals, plants, campuses, headquarters) are placed where they are; county-only figures are shared down by allocation keys and marked estimated.</p>
       <h3>Rules</h3><ul>
         <li>Each data series counts once, in one pillar.</li>
         <li>Context layers and outcomes are described, never turned into points.</li>
@@ -202,7 +202,7 @@
     home: 'Economic indices of US metro areas: what each metro economy does, how strong it is at it, and how its residents are doing.',
     cpi: 'Corporate Power: where America\u2019s largest companies are run from, and where they operate. <b>1,000</b> points from <b>3,071</b> companies (\u221arevenue), placed at headquarters, divisions and major sites, summed to counties, metros and the atlas geography. The company ledger, with sectors and control flows, is one link away.',
     about: 'About the atlas: how pillars are built, the rules they follow, their sources and the record of method changes.',
-    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units and subareas, with <b>66</b> Context and Outcomes indicators (adult health and income inequality among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents).',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its subregions, districts, atlas units, subareas and community areas, with <b>66</b> Context and Outcomes indicators (adult health and income inequality among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents) and <b>8,769</b> neighbourhood-sized community areas.',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',
     innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, subregions, districts, atlas units).',

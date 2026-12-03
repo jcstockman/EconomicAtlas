@@ -29,7 +29,7 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
                       education, population loss, persistent poverty, housing stress, retirement destination), County
                       Typology Codes 2025 edition; and of each Rural-Urban Continuum Code (2023). County types: a unit or
                       subarea counts its residents under its county's types (added 2026-12-01)
-  pi, trans           personal income and transfer receipts, $ thousands (BEA CAINC4 2024; pieces allocated by
+  pi, trans           personal income and transfer receipts, $ thousands (BEA CAINC4, latest year: 2025 since 2026-12-02; pieces allocated by
                       regions/data/apply_bea.py; BEA's combined areas, Virginia's independent cities with a county and
                       Maui with Kalawao, are shared by Economic Base's personal income at the combined area's transfer share)
   pop                 residents, July 1 2025 (Census Vintage 2025; pieces by the sub-county method)
@@ -122,8 +122,8 @@ FIELDS = {  # field: (component, label)
         "ep_poploss": ("Population_Loss_2025", "population loss"), "ep_pov": ("Persistent_Poverty_1721", "persistent poverty"),
         "ep_hstress": ("Housing_Stress_2025", "housing stress"), "ep_retire": ("Retirement_Destination_2025", "retirement destination")}.items()},
     **{f"ru{k}": ("ers", f"Residents (2025) of counties with Rural-Urban Continuum Code {k} (ERS, 2023)") for k in range(1, 10)},
-    "pi": ("bea_personal_income", "Personal income, $ thousands (BEA CAINC4 2024)"),
-    "trans": ("bea_transfers", "Personal current transfer receipts, $ thousands (BEA CAINC4 2024)"),
+    "pi": ("bea_personal_income", "Personal income, $ thousands (BEA CAINC4 2025)"),
+    "trans": ("bea_transfers", "Personal current transfer receipts, $ thousands (BEA CAINC4 2025)"),
 }
 
 

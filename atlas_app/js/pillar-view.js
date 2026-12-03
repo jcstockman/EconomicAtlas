@@ -59,8 +59,8 @@ window.PillarView = (() => {
   const TOUR_COMP = [['p_lodge', 'Lodging', 'Accommodation jobs 2025 (QCEW NAICS 721)'], ['p_exc', 'Visitor-serving excess', 'Arts, recreation and food-service jobs above what the daytime population (residents plus in-commuters) and income predict (QCEW 2025, ACS 2020–24)'],
     ['p_home', 'Second homes', 'Housing units for seasonal, recreational or occasional use (ACS 2020–2024)'], ['p_dest', 'Destinations', 'National park visits (NPS) and resort and theme-park attendance (TEA top 20 lists), 2025, √ per park or resort complex'],
     ['p_out', 'Outdoor economy', 'Outdoor recreation value added 2024, state totals shared by jobs in nature parks and historical sites, golf, skiing, marinas, campgrounds and scenic transport (BEA ORSA, QCEW 2025)'], ['p_cult', 'Culture and sports', 'Museum, zoo, aquarium and garden revenue (IRS Business Master File, latest filings, √ per organization) and major-league seats offered per season (NFL, MLB, NBA, NHL, MLS), half each'], ['p_crea', 'Creative industries', 'Film and sound, broadcasting and streaming content, print publishing and independent artists, NAICS 512, 516, 5131, 7115 (QCEW 2025)']];
-  const IND_COMP = [['p_mjobs', 'Manufacturing jobs', 'Private manufacturing jobs, NAICS 31–33, less pharmaceuticals and medical devices (3254, 3391: Health Care) (QCEW 2025)'], ['p_mgdp', 'Manufacturing output', 'Manufacturing GDP 2024 (BEA), less the pharmaceutical and device share of manufacturing jobs and less refining (its state’s petroleum and coal GDP by distillation capacity, keeping other manufacturing at least at the state’s value added per job)'], ['p_ag', 'Agriculture', 'Farm cash receipts from crops and livestock 2022 (BEA CAINC45)'],
-    ['p_ext', 'Extraction', 'Mining, quarrying and oil and gas extraction GDP 2024 (BEA)'], ['p_gen', 'Power generation', 'Net generation 2025, in proportion to megawatt-hours (EIA-923)'], ['p_ref', 'Refining', 'Crude distillation capacity, January 1 2026, √ per refinery and rescaled (EIA)'], ['p_clean', 'Clean-energy build-out', 'Wind, solar, battery and geothermal capacity in service since 2021 or under construction, √ per plant and rescaled (EIA-860 2025)']];
+  const IND_COMP = [['p_mjobs', 'Manufacturing jobs', 'Private manufacturing jobs, NAICS 31–33, less pharmaceuticals and medical devices (3254, 3391: Health Care) (QCEW 2025)'], ['p_mgdp', 'Manufacturing output', 'Manufacturing GDP 2025 (BEA), less the pharmaceutical and device share of manufacturing jobs and less refining (its state’s petroleum and coal GDP by distillation capacity, keeping other manufacturing at least at the state’s value added per job)'], ['p_ag', 'Agriculture', 'Farm cash receipts from crops and livestock 2022 (BEA CAINC45)'],
+    ['p_ext', 'Extraction', 'Mining, quarrying and oil and gas extraction GDP 2025 (BEA)'], ['p_gen', 'Power generation', 'Net generation 2025, in proportion to megawatt-hours (EIA-923)'], ['p_ref', 'Refining', 'Crude distillation capacity, January 1 2026, √ per refinery and rescaled (EIA)'], ['p_clean', 'Clean-energy build-out', 'Wind, solar, battery and geothermal capacity in service since 2021 or under construction, √ per plant and rescaled (EIA-860 2025)']];
   const PUB_COMP = [['p_fed', 'Federal civilian jobs', 'Federal civilian jobs, excluding the Postal Service (QCEW 2025)'], ['p_mil', 'Military', 'Armed forces members by county of residence (ACS 2020–24)'],
     ['p_state', 'State government', 'State government jobs less state colleges, universities and hospitals (QCEW 2025)'], ['p_con', 'Federal contracts', 'Contract obligations FY2025 by place of performance, less the FFRDC operators (USAspending; health-insurance pass-throughs excluded)'],
     ['p_lab', 'Federal labs', 'FFRDC R&D expenditures FY2025, √ per lab and rescaled (NCSES)']];
@@ -270,7 +270,7 @@ window.PillarView = (() => {
       { k: 'msh', t: 'Manufacturing share of jobs', d: 'Manufacturing jobs, less pharmaceuticals and medical devices, ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'cmw', t: 'Clean-energy build-out per 1,000 jobs', d: 'Wind, solar, battery and geothermal MW in service since 2021 or under construction (EIA-860 2025) per 1,000 covered jobs. Context.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
       { k: 'cbs', t: 'Build-out under construction', d: 'Share of the area’s clean-energy build-out that is still under construction (EIA-860 2025). Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
-      { k: 'mgj', t: 'Manufacturing GDP per manufacturing job', d: 'BEA 2024 manufacturing GDP ÷ QCEW 2025 manufacturing jobs. Mixed years; context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'mgj', t: 'Manufacturing GDP per manufacturing job', d: 'BEA 2025 manufacturing GDP ÷ QCEW 2025 manufacturing jobs: matching years; context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'creg', t: 'Power control regions (top operator base)', d: 'Each unit joins the larger operator centre whose operators run the most of its generating capacity, when that share reaches the threshold; chains resolve to the final hub. Shade = share of capacity run from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     housing: [
@@ -337,10 +337,10 @@ window.PillarView = (() => {
     indices: [
       { k: 'rinc', t: 'Real median household income', d: 'Median household income (ACS 2020–24, from Housing & Demographics) ÷ local price level (BEA regional price parity 2024, from Economic Base): what the typical household’s income buys at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'inc', t: 'Median household income', d: 'ACS 2020–24 median, 2024 dollars, as published for each area (atlas areas: from summed income brackets).', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
-      { k: 'rpc', t: 'Real income per resident', d: 'Personal income per resident 2024 ÷ regional price parity (BEA, all items, 2024): what income buys at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'rpc', t: 'Real income per resident', d: 'Personal income per resident 2025 ÷ regional price parity (BEA, all items, 2024; 2025 parities not yet published): what income buys at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'pov', t: 'Poverty rate', d: 'Residents below the poverty line ÷ residents whose poverty status is determined (ACS 2020–24 B17001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'kpov', t: 'Child poverty rate', d: 'Children under 18 below the poverty line ÷ children whose poverty status is determined (ACS 2020–24 B17001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'trsh', t: 'Transfer share of income', d: 'Personal current transfer receipts (Social Security, Medicare, Medicaid, income support, veterans’ and unemployment benefits) ÷ personal income (BEA 2024).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'trsh', t: 'Transfer share of income', d: 'Personal current transfer receipts (Social Security, Medicare, Medicaid, income support, veterans’ and unemployment benefits) ÷ personal income (BEA 2025).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'pemp', t: 'Prime-age employment rate', d: 'Employed residents aged 25–54, armed forces included, ÷ residents aged 25–54 (ACS 2020–24 B23001). Less sensitive to retirement and schooling than the unemployment rate.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'lfp', t: 'Labour force participation (16+)', d: 'Residents 16+ in the labour force ÷ residents 16+ (ACS 2020–24 B23025).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'unemp', t: 'Unemployment rate', d: 'Unemployed ÷ civilian labour force (ACS 2020–24 B23025; five-year average, not the current rate).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
@@ -416,19 +416,19 @@ window.PillarView = (() => {
       { k: 'creg', t: 'Contracting regions (top contractor base)', d: 'Each unit joins the larger contracting centre whose contractors do the most of its federal contract work, when that share reaches the threshold; chains resolve to the final hub. Shade = share of work done by contractors from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     base: [
-      { k: 'gdp', t: 'GDP (2024)', d: 'Current-dollar GDP, BEA county GDP 2024 (2025 due 2026-12-02).', kind: 'log', f: v => money(v * 1e6) },
-      { k: 'pi', t: 'Personal income (2024)', d: 'Total personal income, BEA 2024.', kind: 'log', f: v => money(v * 1e6) },
+      { k: 'gdp', t: 'GDP (2025)', d: 'Current-dollar GDP, BEA county GDP 2025 (released 2026-12-02).', kind: 'log', f: v => money(v * 1e6) },
+      { k: 'pi', t: 'Personal income (2025)', d: 'Total personal income, BEA 2025.', kind: 'log', f: v => money(v * 1e6) },
       { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
       { k: 'jobs', t: 'Covered jobs (2025)', d: 'QCEW annual average employment, 2025.', kind: 'log', f: v => big(v) },
-      { k: 'gpj', t: 'GDP per job', d: 'GDP 2024 ÷ covered jobs 2024 (BEA, QCEW): matching years.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
-      { k: 'pic', t: 'Personal income per resident', d: 'Personal income 2024 ÷ population 2024 (BEA, Census): matching years.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
-      { k: 'rpc', t: 'Real income per resident (2024)', d: 'Personal income per resident 2024 ÷ regional price parity (BEA, all items, 2024): what income buys at national prices. Metro counties use their metro area’s price level; others their state’s nonmetropolitan level.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'gpj', t: 'GDP per job', d: 'GDP 2025 ÷ covered jobs 2025 (BEA, QCEW): matching years.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'pic', t: 'Personal income per resident', d: 'Personal income 2025 ÷ population 2025 (BEA, Census): matching years.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'rpc', t: 'Real income per resident (2025)', d: 'Personal income per resident 2025 ÷ regional price parity (BEA, all items, 2024; 2025 parities not yet published): what income buys at national prices. Metro counties use their metro area’s price level; others their state’s nonmetropolitan level.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'rpp', t: 'Price level (RPP, US = 100)', d: 'BEA regional price parity, all items, 2024: local prices relative to the national average. Larger areas: income-weighted.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'jg1', t: 'Job growth 2024–25', d: 'Change in covered jobs, 2024 to 2025 annual averages (QCEW).', kind: 'chg', f: v => pcs(v), ratio: true },
       { k: 'jg6', t: 'Job growth 2019–25', d: 'Change in covered jobs since 2019, before the pandemic (QCEW). Connecticut planning regions use the state’s 2019 level.', kind: 'chg', f: v => pcs(v), ratio: true },
-      { k: 'gg1', t: 'Real GDP growth 2023–24', d: 'Change in real GDP, chained 2017 dollars (BEA county GDP).', kind: 'chg', f: v => pcs(v), ratio: true },
-      { k: 'gg5', t: 'Real GDP growth 2019–24', d: 'Change in real GDP since 2019, chained 2017 dollars (BEA).', kind: 'chg', f: v => pcs(v), ratio: true },
-      { k: 'ig5', t: 'Personal income growth 2019–24', d: 'Change in total personal income since 2019, current dollars (BEA; national prices rose about 23% over the period).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'gg1', t: 'Real GDP growth 2024–25', d: 'Change in real GDP, chained 2017 dollars (BEA county GDP).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'gg5', t: 'Real GDP growth 2019–25', d: 'Change in real GDP since 2019, chained 2017 dollars (BEA).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'ig5', t: 'Personal income growth 2019–25', d: 'Change in total personal income since 2019, current dollars (BEA; the GDP price index rose about 24% over the period).', kind: 'chg', f: v => pcs(v), ratio: true },
       { k: 'wg1', t: 'Average pay growth 2024–25', d: 'Change in average annual pay per covered job, 2024 to 2025 (QCEW, current dollars).', kind: 'chg', f: v => pcs(v), ratio: true },
     ],
   };
@@ -963,11 +963,11 @@ window.PillarView = (() => {
     for (const a of out.values()) {
       const b = a.b, m = {};
       m.gdp = b.gdp; m.pi = b.pi; m.pop = b.pop; m.jobs = b.jobs;
-      m.gpj = b.jobs24 > 0 ? b.gdp * 1e6 / b.jobs24 : b.jobs > 0 ? b.gdp * 1e6 / b.jobs : null; m.pic = b.pop2024 > 0 ? b.pi * 1e6 / b.pop2024 : b.pop > 0 ? b.pi * 1e6 / b.pop : null;   // matching years (2026-12-01)
+      m.gpj = b.jobs25 > 0 ? b.gdp * 1e6 / b.jobs25 : b.jobs > 0 ? b.gdp * 1e6 / b.jobs : null; m.pic = b.pop2025 > 0 ? b.pi * 1e6 / b.pop2025 : b.pop > 0 ? b.pi * 1e6 / b.pop : null;   // matching years (BEA 2025, 2026-12-02)
       if (b.jobs24 != null) { const g = (x, y) => y > 0 && x > 0 ? x / y - 1 : null;
-        m.jg1 = g(b.jobs25, b.jobs24); m.jg6 = g(b.jobs25, b.jobs19); m.gg1 = g(b.rgdp2024, b.rgdp2023); m.gg5 = g(b.rgdp2024, b.rgdp2019); m.ig5 = g(b.pi2024, b.pi2019);
+        m.jg1 = g(b.jobs25, b.jobs24); m.jg6 = g(b.jobs25, b.jobs19); m.gg1 = g(b.rgdp2025, b.rgdp2024); m.gg5 = g(b.rgdp2025, b.rgdp2019); m.ig5 = g(b.pi2025, b.pi2019);   // gg5, ig5: 2019-25 (keys kept for links)
         m.wg1 = b.jobs24 > 0 && b.jobs25 > 0 ? g(b.wages25 / b.jobs25, b.wages24 / b.jobs24) : null;
-        m.rpc = b.pop2024 > 0 ? b.rpi2024 * 1e3 / b.pop2024 : null; m.rpp = b.rpi2024 > 0 ? 100 * b.pi2024 / b.rpi2024 : null; }
+        m.rpc = b.pop2025 > 0 ? b.rpi2025 * 1e3 / b.pop2025 : null; m.rpp = b.rpi2025 > 0 ? 100 * b.pi2025 / b.rpi2025 : null; }
       if (a.l) {
         const l = a.l; m.pts = l.pts; LAB_COMP.forEach(([k]) => { m[k] = l[k]; });
         m.int = b.pop1664 > 0 ? (l.pts / 1000) / (b.pop1664 / US1664) : null;
@@ -2371,7 +2371,7 @@ window.PillarView = (() => {
       const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
       return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span></div>
         <h2>Economic Base</h2><p class="full">${esc(p.question)}</p>
-        <div class="grid"><div><div class="k">GDP 2024</div><div class="v">${money(sum(0) * 1e6)}</div></div><div><div class="k">Personal income 2024</div><div class="v">${money(sum(1) * 1e6)}</div></div>
+        <div class="grid"><div><div class="k">GDP 2025</div><div class="v">${money(sum(0) * 1e6)}</div></div><div><div class="k">Personal income 2025</div><div class="v">${money(sum(1) * 1e6)}</div></div>
           <div><div class="k">Population 2025</div><div class="v">${big(sum(2))}</div></div><div><div class="k">Covered jobs 2025</div><div class="v">${big(sum(4))}</div></div></div>
         <h3>Largest ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Economic Base Sheet</a>.</p>` : ''}`;
@@ -2446,12 +2446,12 @@ window.PillarView = (() => {
         <div><div class="k">GDP rank</div><div class="v">${A.ranks.gdp.get(k)}</div></div></div>
       ${lv === 'cbsa' && A.ranks.cp.get(k) ? `<p class="note"><a href="#cpi-metro-${esc(k)}">Its companies in the Corporate Power ledger →</a></p>` : ''}`;
     const baseGrid = `<div class="grid">
-        <div><div class="k">GDP 2024</div><div class="v">${money(b.gdp * 1e6)}</div></div><div><div class="k">Personal income 2024</div><div class="v">${money(b.pi * 1e6)}</div></div>
+        <div><div class="k">GDP 2025</div><div class="v">${money(b.gdp * 1e6)}</div></div><div><div class="k">Personal income 2025</div><div class="v">${money(b.pi * 1e6)}</div></div>
         <div><div class="k">Population 2025</div><div class="v">${big(b.pop)}</div></div><div><div class="k">Covered jobs 2025</div><div class="v">${big(b.jobs)}</div></div>
         <div><div class="k">GDP per job</div><div class="v">${m.gpj ? '$' + f0(m.gpj) : '—'}</div></div><div><div class="k">Income per resident</div><div class="v">${m.pic ? '$' + f0(m.pic) : '—'}</div></div>
         ${m.rpc != null ? `<div><div class="k">Real income per resident</div><div class="v">$${f0(m.rpc)} <span class="small">prices ${f1(m.rpp)} (US 100)</span></div></div>
         <div><div class="k">Jobs 2024–25 · since 2019</div><div class="v">${m.jg1 == null ? '—' : pcs(m.jg1)} <span class="small">${m.jg6 == null ? '' : pcs(m.jg6) + ' since 2019'}</span></div></div>
-        <div><div class="k">Real GDP 2023–24 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
+        <div><div class="k">Real GDP 2024–25 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
         <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
     const ctys = a.n > 1 ? (() => {
       const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'innovation' ? (D.inno.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
@@ -2876,8 +2876,8 @@ window.PillarView = (() => {
       <div class="grid">
         <div><div class="k">Intensity (per job)</div><div class="v">${m.int == null ? '—' : f2(m.int) + '×'}</div></div>
         <div><div class="k">Manufacturing jobs 2025</div><div class="v">${f0(n.mjobs)} <span class="small">${m.msh == null ? '' : pc1(m.msh)}; pharma and devices in Health Care</span></div></div>
-        <div><div class="k">Manufacturing GDP 2024</div><div class="v">${money(n.mgdp * 1e6)}</div></div>
-        <div><div class="k">Extraction GDP 2024</div><div class="v">${n.xgdp > 0 ? money(n.xgdp * 1e6) : '—'}</div></div>
+        <div><div class="k">Manufacturing GDP 2025</div><div class="v">${money(n.mgdp * 1e6)}</div></div>
+        <div><div class="k">Extraction GDP 2025</div><div class="v">${n.xgdp > 0 ? money(n.xgdp * 1e6) : '—'}</div></div>
         <div><div class="k">Net generation 2025</div><div class="v">${n.gen_mwh > 0 ? f1(n.gen_mwh / 1e6) + ' TWh' : '—'}</div></div>
         <div><div class="k">Refining capacity</div><div class="v">${n.ref_bcd > 0 ? f0(n.ref_bcd) + ' b/cd' : '—'}</div></div>
         ${n.bo_mw != null ? `<div><div class="k">Clean-energy build-out</div><div class="v">${n.bo_mw > 0 ? f0(n.bo_mw) + ' MW' : '—'}${n.build_mw > 0 ? ` <span class="small">${f0(n.build_mw)} MW building</span>` : ''}</div></div>` : ''}</div>
@@ -3040,8 +3040,8 @@ window.PillarView = (() => {
       ${row("Bachelor's or higher (25+)", v(la.ba, pc), v(lb.ba, pc))}
       ${row('Effective sectors', v(la.es, f1), v(lb.es, f1))}
       ${row('Population 2025', big(a.b.pop), big(b.b.pop))}
-      ${row('GDP 2024', money(a.b.gdp * 1e6), money(b.b.gdp * 1e6))}
-      ${a.m.rpc != null ? row('Real income per resident 2024', v(a.m.rpc, x => '$' + f0(x)), v(b.m.rpc, x => '$' + f0(x))) + row('Price level (US = 100)', v(a.m.rpp, f1), v(b.m.rpp, f1)) + row('Job growth since 2019', v(a.m.jg6, pcs), v(b.m.jg6, pcs)) + row('Real GDP growth since 2019', v(a.m.gg5, pcs), v(b.m.gg5, pcs)) : ''}
+      ${row('GDP 2025', money(a.b.gdp * 1e6), money(b.b.gdp * 1e6))}
+      ${a.m.rpc != null ? row('Real income per resident 2025', v(a.m.rpc, x => '$' + f0(x)), v(b.m.rpc, x => '$' + f0(x))) + row('Price level (US = 100)', v(a.m.rpp, f1), v(b.m.rpp, f1)) + row('Job growth since 2019', v(a.m.jg6, pcs), v(b.m.jg6, pcs)) + row('Real GDP growth since 2019', v(a.m.gg5, pcs), v(b.m.gg5, pcs)) : ''}
       ${D.ho ? (() => { const H = agg('housing', lv), ha = (H.map.get(a.k) || { m: {} }).m, hb = (H.map.get(b.k) || { m: {} }).m; return row('Population change 2020–25', v(ha.pch, pcs), v(hb.pch, pcs)) + row('Median household income', v(ha.inc, x => '$' + f0(x)), v(hb.inc, x => '$' + f0(x))) + row('Home value ÷ income', v(ha.vti, x => f1(x) + '×'), v(hb.vti, x => f1(x) + '×')) + row('Median age', v(ha.medage, f1), v(hb.medage, f1)); })() : ''}
       ${D.cl ? (() => { const Cc = agg('climate', lv), ca = (Cc.map.get(a.k) || { m: {} }).m, cb = (Cc.map.get(b.k) || { m: {} }).m; return row('Hazard loss per resident', v(ca.ealpc, x => '$' + f0(x)), v(cb.ealpc, x => '$' + f0(x))) + row('July average high', v(ca.jul, x => f1(x) + '°F'), v(cb.jul, x => f1(x) + '°F')) + row('Homes in the floodplain', v(ca.sfha, pc1), v(cb.sfha, pc1)); })() : ''}
       ${D.oc ? (() => { const O = agg('indices', lv), oa = (O.map.get(a.k) || { m: {} }).m, ob = (O.map.get(b.k) || { m: {} }).m; return row('Life expectancy at birth', v(oa.le, f1), v(ob.le, f1)) + row('Upward mobility (rank of 100)', v(oa.mob, f1), v(ob.mob, f1)) + row('Prime-age employment', v(oa.pemp, pc1), v(ob.pemp, pc1)) + row('Child poverty rate', v(oa.kpov, pc1), v(ob.kpov, pc1)) + row('Real median household income', v(oa.rinc, x => '$' + f0(x)), v(ob.rinc, x => '$' + f0(x))); })() : ''}

@@ -238,6 +238,11 @@ body[data-view="pillar"] > .toolbar, body[data-view="pillar"] > .app, body[data-
   .pv .toolbar select { max-width: calc(100vw - 120px); }
   .pv .pvsearch, .pv .pvsearch input { max-width: 100%; }
   .pv .panel { min-width: 0; }
+  /* Metro Viewer on phones (2026-12-02): the map and profile scroll box keeps most of the screen however tall the
+     header and the wrapped toolbar are (it had shrunk to about 220 px with five level buttons) */
+  .plv .app { min-height: 88vh; }
+  .plv .toolbar .seg { flex-wrap: wrap; }
+  .plv .toolbar .seg button { padding: 5px 8px; }
 }
 
 /* Phase 1c: commute regions */
@@ -349,6 +354,9 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
 .pl-of { color: var(--muted); font-size: 11px; }
 .pl-tier.derived { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 .pl-tier.estimated { text-decoration: underline dashed var(--muted); text-underline-offset: 3px; }
+.pl-flag { color: var(--muted); font-weight: 600; margin-left: 2px; cursor: help; }
+table.pl-prof td.pl-unrel, table.pl-prof td.pl-unrel .pl-tier { color: var(--muted); font-weight: 400; }
+.pl-loadnote { fill: var(--muted); font-size: 14px; }
 @media (max-width: 860px) {
   .plv .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 62vh auto; overflow-y: auto; }
   .plv .panel { min-width: 0; }

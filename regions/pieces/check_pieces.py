@@ -13,12 +13,12 @@ Fails (exit 1) on any of:
   files         pieces.geojson and subareas.geojson match the summaries
   community     community areas (build_community_areas.py, release 1.6): every tract of the 113 metro areas (not Puerto
                 Rico) in exactly one, nested in its parent (subarea, or county without subareas); generated areas within
-                15,000-40,000 residents (a whole parent may be smaller); the tracts of each connected by shared
-                lines, apart from populated groups bordering no other area of its parent (islands); names non-empty, unique in the metro, at most 60
+                12,000-70,000 residents (official ones up to 75,000); a generated area's tracts connected over land,
+                apart from groups of under 6,000 residents cut off by water; names non-empty, unique in the metro, at most 60
                 characters; community_areas.geojson matches the summary
 usage: python3 check_pieces.py --cache DIR
 """
-import argparse, collections, csv, json, os, sys
+import argparse, collections, csv, json, os, pickle, sys
 
 from shapely.geometry import Point
 from shapely.ops import unary_union
@@ -218,50 +218,47 @@ def community(fail):
         n = int(r["pop2020"])
         if n != tot[k]:
             fail("community", f"{k}: summary {n:,} residents, tracts {tot[k]:,}")
-        if r["kind"] != "official" and not bca.LO <= n <= bca.HI and not (r["kind"] == "whole parent" and n < bca.LO):
-            fail("community", f"{k}: {r['kind']} area of {n:,} residents")
+        if r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
+            fail("community", f"{k}: generated area of {n:,} residents (12,000-70,000)")
+        if r["kind"].startswith("official") and n > 1.25 * bca.OFF_MAX:
+            fail("community", f"{k}: official area of {n:,} residents")
         if not r["name"].strip() or len(r["name"]) > 60:
             fail("community", f"{k}: name {r['name']!r}")
     names = collections.Counter((r["metro"], r["name"]) for r in cs)
     for (m, n), c in names.items():
         if c > 1:
             fail("community", f"metro {m}: name {n!r} used {c} times")
-    # contiguity on the shoreline-clipped tract polygons: the tracts of an area connected by shared lines (a tract in several
-    # parts counts as one); a populated group of them apart from the rest may border no other area of the parent (islands)
-    geo = bx.land_tracts(sorted({r["county_fips"] for r in tracts.values()}))
+    # touching on land (release 1.7): the tracts of a generated area are connected by lines shared over land (rivers and
+    # bays taken out, build_community_areas.land_adjacency); a group apart from the rest is allowed only under 6,000
+    # residents (islands, tracts cut off by water, linked to their nearest part). Official units may span water.
+    adjl = pickle.load(open(os.path.join(bx.CACHE, "community_adj17.pkl"), "rb"))[0]
     pop = {t: int(r["pop2020"]) for t, r in of.items()}
     by = collections.defaultdict(list)
     for t, r in of.items():
         by[r["community_id"]].append(t)
-    ids = sorted(by); shapes = [unary_union([geo[t] for t in by[k] if t in geo]) for k in ids]
-    tree = STRtree(shapes); bad = islands = 0
-    for i, k in enumerate(ids):
-        ts = [t for t in by[k] if t in geo]
-        if len(getattr(shapes[i], "geoms", [shapes[i]])) < 2:
+    bad = islands = 0
+    for k, ts in by.items():
+        if S[k]["kind"].startswith("official"):
             continue
-        nb = {t: {u for u in ts if u != t and geo[t].boundary.intersection(geo[u].boundary).length > 1e-6} for t in ts}
-        seen, comps = set(), []
-        for t in ts:
+        tset = set(ts); seen, comps = set(), []
+        for t in sorted(ts):
             if t not in seen:
                 comp, stack = [], [t]; seen.add(t)
                 while stack:
                     x = stack.pop(); comp.append(x)
-                    for y in nb[x] - seen:
-                        seen.add(y); stack.append(y)
+                    for y in adjl.get(x, ()):
+                        if y in tset and y not in seen:
+                            seen.add(y); stack.append(y)
                 comps.append(comp)
         comps.sort(key=lambda c: -sum(pop[t] for t in c))
         for comp in comps[1:]:
-            if not sum(pop[t] for t in comp):
-                continue
-            body = unary_union([geo[t] for t in comp])
-            if any(ids[j] != k and S[ids[j]]["parent_id"] == S[k]["parent_id"] and body.boundary.intersection(shapes[j].boundary).length > 1e-6
-                   for j in tree.query(body)):
+            if sum(pop[t] for t in comp) >= bca.ISLAND:
                 bad += 1
                 if bad <= 20:
-                    fail("community", f"{k}: tracts {', '.join(sorted(comp)[:3])} apart from the rest of the area and bordering other areas")
+                    fail("community", f"{k}: tracts {', '.join(sorted(comp)[:3])} joined to the area across water")
             else:
                 islands += 1
-    print(f"community areas: {len(S):,}; {islands} populated island groups (tracts touching nothing else in their parent)")
+    print(f"community areas: {len(S):,}; {islands} small groups joined across water (islands, cut-off tracts)")
     feats = {f["properties"]["community_id"]: f["properties"] for f in json.load(open(os.path.join(HERE, "community_areas.geojson")))["features"]}
     if set(feats) != set(S):
         fail("community", f"community_areas.geojson: {len(feats)} features, summary {len(S)}")

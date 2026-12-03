@@ -6,11 +6,21 @@ or BEA), and writes communities/<cbsa>.json next to this script, one per metro a
   fields     indicator ids with values (the catalogue order of indicators.json, without the QCEW and BEA ones)
   n          per field, how many of all community areas have a value (for ranks)
   flagged    the ACS rate and ratio indicators that carry a reliability flag
-  areas      {community_id: {n name, p parent, k kind, s settlement type (index into indicators.json's settlement types),
-             l land in square miles, v values (in field order), r ranks among all community areas (1 = highest),
+  areas      {community_id: {n name, p parent, k kind, o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
+             l land in square miles, v values (in field order), r ranks among all community areas (1 = highest; none
+             for a value more than half of them share),
              f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable)}}
-  geo        the shapes (GeoJSON, coordinates to 4 decimals, about 11 m), property id
-and communities/index.json: the metro areas with their area counts and file names, the fields, flag thresholds and notes.
+  geo        the shapes (GeoJSON, coordinates to 4 decimals, about 11 m, collapsed rings dropped), property id
+  q          per field, the national septile breaks over all community areas [min, 1/7 ... 6/7, max] (the viewer's
+             national colour classes for counts, which one metro's file cannot give)
+and communities/<cbsa>-peers.json (loaded only for a profile):
+  peers      {set: {community_id: [peer id, distance, field index it differs most in (-1: none by over 0.5), ...]}}: the 6 most similar
+             community areas anywhere, by the Metro Viewer's method (js/metro-view.js PEER_SETS: z-scores over all
+             community areas, incomes, home values and density on a log scale, root mean squared difference over the
+             indicators both have, at least 80% of this area's; race and ethnicity never used)
+  pn         {peer id: [name, cbsa]} for the peers in other metro areas
+communities/all.json: every area's values (ids, metro, land, settlement type, values in field order), for scales over
+all metros; and communities/index.json: the metro areas with their area counts and file names, the fields, flag thresholds and notes.
 
 Reliability (ACS 2020-2024 margins of error at 90%, from the same table-based summary files): a component's margin is
 the root sum of squares of its tract and variable margins, counting only the largest margin among cells whose estimate
@@ -33,6 +43,56 @@ import build_indicators as bi  # noqa: E402
 
 OUT = os.path.join(HERE, "communities")
 CARE, UNRELIABLE = 0.15, 0.30
+# the Metro Viewer's similarity sets (js/metro-view.js PEER_SETS; keep in step); QCEW and BEA indicators drop out here
+PEER_SETS = {
+    "overall": ["density_2025", "pop_change_2020_25", "median_hh_income", "poverty_rate", "share_bachelors", "share_65plus", "share_under18",
+                "share_foreign_born", "share_owner_occupied", "unemployment_rate", "jobs_per_employed_resident", "life_expectancy", "gini_income",
+                "share_settle_urban", "share_settle_rural"],
+    "economy": ["acs_income_per_resident", "lf_participation", "share_work_home", "mean_commute_min", "jobs_per_employed_resident", "qcew_avg_weekly_wage",
+                "gdp_per_job", "unemployment_rate", "prime_age_employment", "share_jobs_government"] + [f"share_jobs_{s}" for s in
+                ("1011", "1012", "1013", "1021", "1022", "1023", "1024", "1025", "1026", "1027")],
+    "people": ["density_2025", "share_under18", "share_65plus", "share_foreign_born", "share_bachelors", "share_owner_occupied", "median_home_value",
+               "share_rent_burdened", "share_no_vehicle", "share_work_home", "mean_commute_min", "share_settle_urban", "share_settle_dense_suburb",
+               "share_settle_suburb", "share_settle_exurb", "share_settle_rural"],
+    "outcomes": ["median_hh_income", "poverty_rate", "child_poverty_rate", "gini_income", "prime_age_employment", "share_uninsured", "life_expectancy",
+                 "upward_mobility", "places_obesity", "places_diabetes", "places_smoking", "places_mental_distress", "places_poor_health"],
+}
+LOGV = {"density_2025", "median_hh_income", "acs_income_per_resident", "median_home_value", "qcew_avg_weekly_wage", "gdp_per_job",
+        "jobs_per_employed_resident"}
+
+
+def peers(ids, fields, val, n=6):
+    """{set: {id: [[peer, distance, field differing most], ...]}} over all community areas (numpy, in chunks)."""
+    import numpy as np
+    out = {}
+    for name, ks in PEER_SETS.items():
+        ks = [k for k in ks if k in fields]; js = [fields.index(k) for k in ks]
+        X = np.array([[np.nan if val[i][j] is None else float(val[i][j]) for j in js] for i in ids], dtype=float)
+        for c, k in enumerate(ks):
+            if k in LOGV:
+                col = X[:, c]; X[:, c] = np.where(col > 0, np.log(np.where(col > 0, col, 1)), np.nan)
+        mu, sd = np.nanmean(X, 0), np.nanstd(X, 0, ddof=1); sd[~(sd > 0)] = 1
+        Z = (X - mu) / sd; ok = ~np.isnan(Z); Z0 = np.where(ok, Z, 0.0)
+        res = {}
+        for a in range(0, len(ids), 200):
+            A, Aok = Z0[a:a + 200], ok[a:a + 200]
+            both = Aok[:, None, :] & ok[None, :, :]
+            d2 = np.where(both, (A[:, None, :] - Z0[None, :, :]) ** 2, 0.0)
+            m = both.sum(2); need = np.maximum(1, np.ceil(0.8 * Aok.sum(1)))[:, None]
+            dist = np.where(m >= need, np.sqrt(d2.sum(2) / np.maximum(m, 1)), np.inf)
+            for r in range(A.shape[0]):
+                i = a + r; dist[r, i] = np.inf
+                top = np.argsort(dist[r], kind="stable")[:n]
+                lst = []
+                for t in top:
+                    if not np.isfinite(dist[r, t]):
+                        break
+                    diff = np.where(both[r, t], Z0[t] - A[r], 0.0); jx = int(np.argmax(np.abs(diff)))
+                    lst += [ids[t], round(float(dist[r, t]), 2), fields.index(ks[jx]) if abs(diff[jx]) > 0.5 else -1]
+                res[ids[i]] = lst
+        out[name] = res
+        print(f"peers {name}: {len(ks)} indicators", flush=True)
+    return out
 SPECIAL = {"acs_commuters": [("B08301", "001"), ("B08301", "021")]}   # workers less those working at home
 
 
@@ -123,18 +183,33 @@ def main():
         have = sorted((v[j], k) for k, v in val.items() if v[j] is not None)
         ncount.append(len(have)); have.reverse()
         prev, r = None, 0
+        tie = collections.Counter(x for x, _ in have)
         for pos, (x, k) in enumerate(have, 1):
             if x != prev:
                 r, prev = pos, x
-            ranks[k][j] = r
+            ranks[k][j] = r if tie[x] <= len(have) / 2 else None   # a value most areas share (0% small town) is not ranked, as in the viewer
 
-    # shapes, rounded
-    def rnd(c):
-        return [rnd(x) for x in c] if isinstance(c[0], list) else [round(c[0], 4), round(c[1], 4)]
-    geo = {f["properties"]["community_id"]: {"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])}
-           for f in json.load(open(os.path.join(P, "community_areas.geojson")))["features"]}
+    ids = sorted(head)
+    pe = peers(ids, fields, val)
+    import numpy as np
+    qb = []
+    for j in range(len(fields)):
+        xs = np.array([val[k][j] for k in ids if val[k][j] is not None], dtype=float)
+        qb.append([round(float(x), 4) for x in np.quantile(xs, [i / 7 for i in range(8)])] if len(xs) else None)
+
+    # shapes, rounded to 0.0001 degrees, without the rings the rounding collapses (d3 cannot draw them; build_atlas_places.py)
+    import build_atlas_places as bap
+    geo, dropped = {}, 0
+    for f in json.load(open(os.path.join(P, "community_areas.geojson")))["features"]:
+        g, d = bap.clean({"type": f["geometry"]["type"], "coordinates": bap.rnd(f["geometry"]["coordinates"])})
+        geo[f["properties"]["community_id"]] = g; dropped += d
+    print(f"shapes: {dropped} ring(s) collapsed by rounding dropped", flush=True)
     mname = {r["cbsa"]: r["name"] for r in csv.DictReader(open(os.path.join(HERE, "indicators_metros.csv")))}
     settle = {t: j for j, t in enumerate(tsrc.SETTLEMENT)}
+    # official neighbourhood sets (release 1.7): the city each set belongs to, for "o": [city, member units] on official areas
+    setcity = {"chicago": "Chicago", "nyc": "New York City"}
+    setcity.update({r["set_id"]: r["city"] for r in csv.DictReader(open(os.path.join(P, "inputs", "official", "registry.csv")))})
+    offo = lambda h: {"o": [setcity.get(h["official_set"], h["official_set"]), h["official_units"]]} if h.get("official_set") else {}
     os.makedirs(OUT, exist_ok=True)
     by_m = collections.defaultdict(list)
     for k, h in head.items():
@@ -145,11 +220,19 @@ def main():
         doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged,
                "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"],
                              "s": settle.get(ind[k]["settlement_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
-                             "v": val[k], "r": ranks[k], "f": flags[k]} for k in ks},
+                             "v": val[k], "r": ranks[k], "f": flags[k], **offo(head[k])} for k in ks},
+               "q": qb,
                "geo": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": k}, "geometry": geo[k]} for k in ks if k in geo]}}
+        json.dump({"peers": {sname: {k: pe[sname][k] for k in ks} for sname in pe},
+                   "pn": {x: [head[x]["name"], head[x]["metro"]] for sname in pe for k in ks for x in pe[sname][k][0::3] if head[x]["metro"] != m}},
+                  open(os.path.join(OUT, f"{m}-peers.json"), "w"), separators=(",", ":"), ensure_ascii=False)
         fn = os.path.join(OUT, f"{m}.json")
         json.dump(doc, open(fn, "w"), separators=(",", ":"), ensure_ascii=False)
         sizes.append((os.path.getsize(fn), m)); index[m] = [mname.get(m, m), len(ks), f"{m}.json"]
+    # every area's values in one compact file, for the viewer's All metros, Similar size and per-resident national scales
+    json.dump({"fields": fields, "ids": ids, "m": [head[k]["metro"] for k in ids], "l": [round(float(comp[k]["land_sqmi"] or 0), 3) for k in ids],
+               "s": [settle.get(ind[k]["settlement_type"]) for k in ids], "v": [val[k] for k in ids]},
+              open(os.path.join(OUT, "all.json"), "w"), separators=(",", ":"))
     json.dump({"metros": index, "fields": fields, "flagged": flagged, "thresholds": {"care": CARE, "unreliable": UNRELIABLE},
                "notes": "Community areas (regions/pieces, release " + open(os.path.join(P, "VERSION")).read().strip() + "): indicators summed "
                         "from 2020 tracts; QCEW and BEA figures are not shown at this level. Flags: coefficient of variation of the ACS "
@@ -159,7 +242,8 @@ def main():
     # checks: every area in one file, values as in the table, shapes for all
     seen = collections.Counter()
     for m in by_m:
-        d = json.load(open(os.path.join(OUT, f"{m}.json")))
+        d = json.load(open(os.path.join(OUT, f"{m}.json"))); pp = json.load(open(os.path.join(OUT, f"{m}-peers.json")))
+        assert all(set(pp["peers"][x]) == set(d["areas"]) for x in PEER_SETS), m
         for k, x in d["areas"].items():
             seen[k] += 1
             assert x["v"] == val[k] and len(x["f"]) == len(flagged), k

@@ -71,9 +71,10 @@ shapes:                          ## light US shapes for the map (needs mapshaper
 places:                          ## the Metro Economic Atlas's Places data (atlas_app/README.md): make places OUT=DIR
 	cd $(R)/atlas && $(PY) build_atlas_places.py --out $(abspath $(OUT))
 
-base:                            ## Economic Base on atlas units: make base PILLARS=<atlas data/pillars> (QCEW 2019, 2025; BEA 2019, 2023)
+base:                            ## Economic Base on atlas units: make base PILLARS=<atlas data/pillars> (QCEW 2019, 2025; BEA 2019, 2024, latest)
 	$(PY) $(R)/data/apply_qcew.py --cache $(CACHE) --year 2019 && $(PY) $(R)/data/apply_qcew.py --cache $(CACHE) --year 2025 \
-	  && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) --year 2019 && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) --year 2023 \
+	  && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) --year 2019 && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) --year 2024 \
+	  && $(PY) $(R)/data/apply_bea.py --cache $(CACHE) && $(PY) $(R)/pillars/build_base_counties.py --cache $(CACHE) \
 	  && $(PY) $(R)/pillars/build_base_units.py --pillars $(abspath $(PILLARS))
 
 housing:                         ## Housing on atlas units: make housing PILLARS=<atlas data/pillars> (ACS tracts, FHFA ZIP5 index)

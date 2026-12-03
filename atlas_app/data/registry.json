@@ -77,13 +77,13 @@
     {
      "label": "Context: Base",
      "measure": "20 indicators: establishments, jobs, wages, industry shares, GDP, personal income",
-     "source": "BLS QCEW 2025; BEA 2024 (no Puerto Rico)",
-     "vintage": "2024"
+     "source": "BLS QCEW 2025; BEA 2025 (no Puerto Rico)",
+     "vintage": "2025"
     },
     {
      "label": "Outcomes & Opportunity",
      "measure": "23 rates and medians: median household income, poverty, child poverty, per capita income, transfers, bachelor's degree, participation, prime-age employment, unemployment, uninsured, rent burden, life expectancy, upward mobility; income inequality (Gini), households under $25,000 and at $200,000+; six CDC PLACES adult health measures; household income per resident from ACS aggregate income (exact tract sums, the subarea-level income measure)",
-     "source": "ACS 2020-2024; BEA 2024; County Health Rankings 2026 (NCHS 2021-23) with CDC USALEEP tracts; Opportunity Atlas; CDC PLACES 2025 (2024 for Pennsylvania and Kentucky)",
+     "source": "ACS 2020-2024; BEA 2025; County Health Rankings 2026 (NCHS 2021-23) with CDC USALEEP tracts; Opportunity Atlas; CDC PLACES 2025 (2024 for Pennsylvania and Kentucky)",
      "vintage": "2020-2024"
     },
     {
@@ -140,13 +140,13 @@
      "label": "GDP",
      "measure": "Current-dollar GDP by county",
      "source": "BEA GDP by county",
-     "vintage": "2024; 2025 due 2026-12-02"
+     "vintage": "2025 (BEA release of 2026-12-02)"
     },
     {
      "label": "Personal income",
      "measure": "Total personal income",
      "source": "BEA personal income by county",
-     "vintage": "2024"
+     "vintage": "2025"
     },
     {
      "label": "Population",
@@ -162,8 +162,8 @@
     },
     {
      "label": "Growth",
-     "measure": "Covered jobs 2019, 2024 and 2025 and average pay (QCEW); real GDP 2019, 2023 and 2024 in chained 2017 dollars; personal income 2019 and 2024",
-     "source": "BLS QCEW; BEA county GDP (CAGDP9) and personal income (CAINC1)",
+     "measure": "Covered jobs 2019, 2024 and 2025 and average pay (QCEW); real GDP 2019, 2024 and 2025 in chained 2017 dollars; personal income 2019 and 2025",
+     "source": "BLS QCEW; BEA county GDP (CAGDP9) and personal income (CAINC4)",
      "vintage": "2019–2025",
      "weight": 0
     },
@@ -171,7 +171,7 @@
      "label": "Real income",
      "measure": "Personal income per resident ÷ regional price parity (all items): metropolitan area, or the state’s nonmetropolitan portion",
      "source": "BEA regional price parities (MARPP, PARPP)",
-     "vintage": "2024",
+     "vintage": "2024 parities (2025 not yet published), applied to 2025 income",
      "weight": 0
     }
    ],
@@ -183,7 +183,7 @@
     "counties": "data/pillars/base/counties.json",
     "units": "data/pillars/base/units.json"
    },
-   "notes": "GDP and personal income are BEA 2024 (2025 due 2026-12-02); BEA combines 23 Virginia independent cities with neighbouring counties and Kalawao with Maui: GDP is split by QCEW wages, income by population. Population is Census Vintage 2025 (July 1, 2025); jobs are QCEW 2025 annual averages. 50 states and DC; Puerto Rico is not covered. Growth and real income (added 2026-11-18): jobs and average pay from QCEW 2019, 2024 and 2025 (total covered; Connecticut planning regions and two new Alaska areas take their state’s 2019/2025 ratio); real GDP from BEA CAGDP9 (chained 2017 dollars; 2019 and 2023 for new areas from the state’s ratios); personal income and population from BEA CAINC1 2019 and 2024; real income = personal income ÷ (RPP/100) with BEA 2024 all-items RPPs for metropolitan statistical areas and for each state’s nonmetropolitan portion (Delaware, which has none, uses its state RPP); Virginia’s and Maui’s combined BEA areas split by the base file’s county shares. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take QCEW jobs and wages allocated sector by sector (2019, 2024, 2025), BEA GDP, real GDP and personal income allocated by industry and component (2019, 2023, 2024), population from the sub-county 2025 estimates and ages from ACS tracts. Sector structure (QCEW 2025 jobs by sector) is on atlas units too. Review step 8 (2026-12-01): the sector-mix typology (manufacturing, government, health and education, professional and corporate, and so on, from covered jobs by sector) is Economic Base's type; it had been shown as Talent's.",
+   "notes": "GDP and personal income are BEA 2025 (released 2026-12-02; 2024 before); BEA combines 23 Virginia independent cities with neighbouring counties and Kalawao with Maui: GDP is split by QCEW wages, income by population. Population is Census Vintage 2025 (July 1, 2025); jobs are QCEW 2025 annual averages. 50 states and DC; Puerto Rico is not covered. Growth and real income (added 2026-11-18): jobs and average pay from QCEW 2019, 2024 and 2025 (total covered; Connecticut planning regions and two new Alaska areas take their state’s 2019/2025 ratio); real GDP from BEA CAGDP9 (chained 2017 dollars, 2019, 2024 and 2025; Connecticut's planning regions before 2024 from the state’s ratios, Chugach and Copper River in 2019 from Valdez-Cordova by their 2020 shares); personal income and population from BEA CAINC4 2019 and 2025 (CAINC1 2019 and 2024 before); real income = personal income ÷ (RPP/100) with BEA 2024 all-items RPPs (2025 parities not yet published) for metropolitan statistical areas and for each state’s nonmetropolitan portion (Delaware, which has none, uses its state RPP); Virginia’s and Maui’s combined BEA areas split by the base file’s county shares. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take QCEW jobs and wages allocated sector by sector (2019, 2024, 2025), BEA GDP, real GDP and personal income allocated by industry and component (2019, 2024, 2025; 2019, 2023, 2024 before 2026-12-02), population from the sub-county 2025 estimates and ages from ACS tracts. Sector structure (QCEW 2025 jobs by sector) is on atlas units too. Review step 8 (2026-12-01): the sector-mix typology (manufacturing, government, health and education, professional and corporate, and so on, from covered jobs by sector) is Economic Base's type; it had been shown as Talent's. BEA 2025 refresh (2026-12-02): BEA's 2025 county GDP and personal income replace 2024. The county rows' BEA fields are rebuilt by regions/pillars/build_base_counties.py (the v1 builder is not in the repository; on BEA's 2024 release it reproduces the published file exactly apart from the combined areas, within 0.01%); growth is 2024–25 and 2019–25; GDP per job is 2025 GDP over 2025 jobs.",
    "sheet": "https://claude.ai/artifact/1uVjqdoTfXMRdnAnvqGC4f",
    "short": "Economic Base"
   },
@@ -1111,7 +1111,7 @@
      "label": "Manufacturing output",
      "measure": "Manufacturing GDP by county; suppressed cells filled from the state remainder by manufacturing jobs; combined Virginia areas split by jobs, less the pharmaceutical and device share of manufacturing jobs; less refining (its state’s BEA petroleum and coal GDP by distillation capacity, with a floor for other manufacturing)",
      "source": "BEA county GDP by industry (CAGDP2)",
-     "vintage": "2024",
+     "vintage": "2025",
      "weight": 0.225
     },
     {
@@ -1125,7 +1125,7 @@
      "label": "Extraction",
      "measure": "Mining, quarrying and oil and gas extraction GDP by county",
      "source": "BEA county GDP by industry",
-     "vintage": "2024",
+     "vintage": "2025",
      "weight": 0.125
     },
     {
@@ -1170,116 +1170,116 @@
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.68,
-    "spearman_cpi": 0.713,
-    "r2_logpop": 0.634,
+    "spearman_cpi": 0.712,
+    "r2_logpop": 0.637,
     "elasticity_pop": 0.742,
     "sens_max_shift": 18,
-    "sens_median_shift": 0,
-    "sens_top10_note": "Halving manufacturing jobs brings San Francisco, CA into the top 10; raising manufacturing GDP brings San Jose, CA into the top 10; halving extraction brings San Francisco, CA into the top 10.",
+    "sens_median_shift": 1,
+    "sens_top10_note": "Halving manufacturing jobs brings San Jose, CA and San Francisco, CA into the top 10; raising manufacturing GDP brings San Jose, CA into the top 10; halving agriculture brings San Jose, CA into the top 10; halving extraction brings San Jose, CA into the top 10; 3 other single changes also alter it.",
     "top25": [
      [
       "Houston, TX",
-      35.96
+      35.56
      ],
      [
       "Los Angeles, CA",
-      22.81
+      22.57
      ],
      [
       "Chicago, IL",
-      20.59
+      20.83
      ],
      [
       "Dallas, TX",
-      15.58
+      15.78
      ],
      [
       "New York, NY",
-      14.72
+      14.63
      ],
      [
       "Midland, TX",
-      12.88
+      12.67
      ],
      [
       "Philadelphia, PA",
-      11.98
+      11.83
      ],
      [
       "Phoenix, AZ",
-      11.35
+      11.3
      ],
      [
       "Detroit, MI",
-      10.12
+      9.9
      ],
      [
       "Minneapolis, MN",
-      9.77
-     ],
-     [
-      "San Francisco, CA",
-      9.37
+      9.41
      ],
      [
       "San Jose, CA",
-      8.94
+      9.24
+     ],
+     [
+      "San Francisco, CA",
+      9.02
      ],
      [
       "Atlanta, GA",
-      8.66
+      8.81
      ],
      [
       "Boston, MA",
-      7.98
+      8.37
      ],
      [
       "Bakersfield, CA",
-      7.78
+      7.56
      ],
      [
       "Riverside, CA",
-      7.45
+      7.47
      ],
      [
       "New Orleans, LA",
-      7.3
+      7.32
      ],
      [
       "Seattle, WA",
-      7.05
+      7.06
      ],
      [
       "St. Louis, MO",
-      6.91
+      6.9
      ],
      [
       "Beaumont, TX",
-      6.26
+      6.28
      ],
      [
       "Pittsburgh, PA",
-      5.87
+      5.89
      ],
      [
       "Charlotte, NC",
-      5.75
-     ],
-     [
-      "Cincinnati, OH",
-      5.58
+      5.82
      ],
      [
       "San Antonio, TX",
-      5.51
+      5.68
      ],
      [
-      "Portland, OR",
-      5.49
+      "Cincinnati, OH",
+      5.62
+     ],
+     [
+      "Miami, FL",
+      5.46
      ]
     ]
    },
-   "notes": "Manufacturing and mining jobs: QCEW 2025 private, suppressed county cells filled from the state remainder in proportion to private jobs. Manufacturing and extraction GDP: BEA CAGDP2 2024 (current dollars); suppressed (D) cells filled from the state remainder in proportion to manufacturing (or mining) jobs; BEA’s combined Virginia areas and Maui + Kalawao split by jobs. Power: EIA-923 2025 final net generation summed by plant (negative net generation, e.g. pumped storage, set to zero), plants placed by EIA-860 coordinates; square root per plant (until 2026-12-01; now in proportion to MWh). Refining: EIA Refinery Capacity Report (January 1, 2026) operable atmospheric crude distillation capacity, 124 refineries placed by site town (Census place gazetteer) or by hand; square root per refinery. Structure: QCEW 3-digit manufacturing industries. Overlap with the CPI: Industrial points rank-correlate with CPI plant-site points at ρ = 0.71 across CBSAs, and 87.5% of manufacturing jobs are in CBSAs with at least one CPI plant site; the pillar adds the oil fields (Permian, Bakken) and plants of firms outside the CPI. Agriculture (added 2026-11-18): BEA CAINC45 cash receipts from marketings (crops and livestock), 2022; NASS Census of Agriculture bulk files refuse automated download, BEA publishes the same farm economy annually. No cells suppressed; Connecticut former counties split to planning regions by town land area (Census gazetteer), Virginia combined areas by land area. Clean-energy capacity (added 2026-11-18): EIA-860 2025 generator file, nameplate MW of onshore and offshore wind, solar photovoltaic and thermal, batteries and geothermal; operable generators (status OP, SB, OA, OS) plus proposed generators under construction (U, V, TS); summed by plant, placed by EIA-860 plant coordinates (or county name where coordinates are missing), square root per plant. Weights rebalanced to 22.5/22.5/12.5/12.5/7.5/7.5/15. Regions (added 2026-11-18): “Power control regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components. Whole counties keep their published rows; the pieces of split counties and their subareas take manufacturing and mining jobs (QCEW 2025) and GDP (BEA 2024) allocated as for Base, farm receipts by agriculture GDP, power plants (EIA-923 2025) and wind, solar, battery and geothermal generators (EIA-860 2025) at their plant coordinates, and refineries at their site town; √ per plant or refinery. The adopted pillar map's component changes (pharma and medical devices to Health Care; clean energy as a build-out measure at 10% or less) were not yet applied in v2.0; the regroup below applied them. Regroup (2026-11-29, adopted pillar map): pharmaceuticals and medical devices move to Health Care (manufacturing GDP reduced by their share of manufacturing jobs); one power measure, EIA-923 net generation, at 12.5%; clean energy becomes a build-out measure at 10% (capacity in service since 2021 or under construction, 282 GW at 4,855 plants); manufacturing stays at 45%. 2026-12-01 (pillar review): net generation counts in proportion to MWh (sqrt per plant left the largest nuclear stations near zero: Vogtle 0.35 to 1.17 points); refining comes out of manufacturing GDP (national refining share of manufacturing value added, $174.8B in 2024, spread by distillation capacity), since refinery capacity is its own component. Review step 5 (2026-12-01): refining comes out of manufacturing GDP as its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery counties by capacity, and the county's other manufacturing keeps at least its jobs × the state's value added per job outside refining (QCEW 324 jobs; the state's undisclosed remainder by capacity). $107.0B of the refinery states' $167.4B is taken out; 7 of 82 refinery counties reach the 90% cap (30 before). Jefferson TX keeps $3.06B of $10.55B (was $0.95B).",
+   "notes": "Manufacturing and mining jobs: QCEW 2025 private, suppressed county cells filled from the state remainder in proportion to private jobs. Manufacturing and extraction GDP: BEA CAGDP2 2025 (current dollars; 2024 before 2026-12-02, regions/pillars/bea_sector.py); suppressed (D) cells filled from the state remainder in proportion to manufacturing (or mining) jobs; BEA’s combined Virginia areas and Maui + Kalawao split by jobs. Power: EIA-923 2025 final net generation summed by plant (negative net generation, e.g. pumped storage, set to zero), plants placed by EIA-860 coordinates; square root per plant (until 2026-12-01; now in proportion to MWh). Refining: EIA Refinery Capacity Report (January 1, 2026) operable atmospheric crude distillation capacity, 124 refineries placed by site town (Census place gazetteer) or by hand; square root per refinery. Structure: QCEW 3-digit manufacturing industries. Overlap with the CPI: Industrial points rank-correlate with CPI plant-site points at ρ = 0.71 across CBSAs, and 87.5% of manufacturing jobs are in CBSAs with at least one CPI plant site; the pillar adds the oil fields (Permian, Bakken) and plants of firms outside the CPI. Agriculture (added 2026-11-18): BEA CAINC45 cash receipts from marketings (crops and livestock), 2022; NASS Census of Agriculture bulk files refuse automated download, BEA publishes the same farm economy annually. No cells suppressed; Connecticut former counties split to planning regions by town land area (Census gazetteer), Virginia combined areas by land area. Clean-energy capacity (added 2026-11-18): EIA-860 2025 generator file, nameplate MW of onshore and offshore wind, solar photovoltaic and thermal, batteries and geothermal; operable generators (status OP, SB, OA, OS) plus proposed generators under construction (U, V, TS); summed by plant, placed by EIA-860 plant coordinates (or county name where coordinates are missing), square root per plant. Weights rebalanced to 22.5/22.5/12.5/12.5/7.5/7.5/15. Regions (added 2026-11-18): “Power control regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components. Whole counties keep their published rows; the pieces of split counties and their subareas take manufacturing and mining jobs (QCEW 2025) and GDP (BEA 2025 since 2026-12-02) allocated as for Base, farm receipts by agriculture GDP, power plants (EIA-923 2025) and wind, solar, battery and geothermal generators (EIA-860 2025) at their plant coordinates, and refineries at their site town; √ per plant or refinery. The adopted pillar map's component changes (pharma and medical devices to Health Care; clean energy as a build-out measure at 10% or less) were not yet applied in v2.0; the regroup below applied them. Regroup (2026-11-29, adopted pillar map): pharmaceuticals and medical devices move to Health Care (manufacturing GDP reduced by their share of manufacturing jobs); one power measure, EIA-923 net generation, at 12.5%; clean energy becomes a build-out measure at 10% (capacity in service since 2021 or under construction, 282 GW at 4,855 plants); manufacturing stays at 45%. 2026-12-01 (pillar review): net generation counts in proportion to MWh (sqrt per plant left the largest nuclear stations near zero: Vogtle 0.35 to 1.17 points); refining comes out of manufacturing GDP (national refining share of manufacturing value added, $174.8B in 2024, spread by distillation capacity), since refinery capacity is its own component. Review step 5 (2026-12-01): refining comes out of manufacturing GDP as its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery counties by capacity, and the county's other manufacturing keeps at least its jobs × the state's value added per job outside refining (QCEW 324 jobs; the state's undisclosed remainder by capacity). $107.0B of the refinery states' $167.4B is taken out; 7 of 82 refinery counties reach the 90% cap (30 before). Jefferson TX keeps $3.06B of $10.55B (was $0.95B). BEA 2025 refresh (2026-12-02): manufacturing and extraction GDP are BEA 2025 (filled as before: published cells, combined areas by industry jobs, suppressed cells by the state residual and industry jobs) and refining comes out by the states' 2025 petroleum and coal value added: $85.3B of the refinery states' $141.5B is taken out; 6 of 82 refinery counties reach the 90% cap; Jefferson TX keeps $3.18B of $9.40B manufacturing GDP. Farm receipts stay on CAINC45 2022.",
    "sheet": "https://claude.ai/artifact/ABT6zo5Y5qDVFW3hVpJCM4",
    "short": "Industrial & Energy"
   },
@@ -1959,7 +1959,7 @@
      "label": "Real income per resident",
      "measure": "Personal income per resident ÷ regional price parity",
      "source": "BEA CAINC4, RPP (Economic Base)",
-     "vintage": "2024",
+     "vintage": "2025 income, 2024 parities",
      "weight": 0
     },
     {
@@ -1973,7 +1973,7 @@
      "label": "Transfer share of income",
      "measure": "Personal current transfer receipts ÷ personal income",
      "source": "BEA CAINC4",
-     "vintage": "2024",
+     "vintage": "2025",
      "weight": 0
     },
     {

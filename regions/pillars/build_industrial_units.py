@@ -100,7 +100,8 @@ def main():
     from shapely.geometry import Point, shape
     from shapely.strtree import STRtree
 
-    ic = json.load(open(v1_counties(a.pillars, "industrial")))
+    import bea_sector   # BEA 2025 refresh (2026-12-02): manufacturing and mining GDP for BEA's latest year
+    ic = bea_sector.industrial_v1(v1_counties(a.pillars, "industrial"), bx.fetch("https://apps.bea.gov/regional/zip/CAGDP2.zip"))
     det = json.load(open(os.path.join(a.pillars, "industrial", "detail.json")))
     fields = ic["fields"]; FI = {f: i for i, f in enumerate(fields)}
     units = [u for u in csv.DictReader(open(os.path.join(R, "units", "atlas_units.csv"))) if u["state_fips"] != "72"]

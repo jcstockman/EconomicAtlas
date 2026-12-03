@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUTS = ["groups.json", "tract_pop2025.csv", "crosswalk_tract_piece.csv", "split_tracts.csv", "pieces_summary.csv", "pieces.geojson",
            "tract_demographics.csv", "piece_demographics.csv", "crosswalk_tract_subarea.csv", "subareas_summary.csv",
            "subareas.geojson", "piece_registry.csv", "pins.csv", "inputs/manifest.csv", "crosswalk_tract_community.csv",
-           "community_areas_summary.csv", "community_areas.geojson", "community_names.csv"]
+           "community_areas_summary.csv", "community_areas.geojson", "community_names.csv", "inputs/official/registry.csv"]
 FROZEN = ["crosswalk_tract_piece.csv", "crosswalk_tract_subarea.csv", "piece_registry.csv", "crosswalk_tract_community.csv"]
 
 
@@ -96,7 +96,9 @@ def main():
             "parameters": {"TARGET": bg.TARGET, "LO": bg.LO, "HI": bg.HI, "MIN_COUNTY": bg.MIN_COUNTY, "MU": bg.MU,
                            "PUMA_WEIGHT": bg.PUMA_WEIGHT, "NECK": bg.NECK, "CORE_DENSITY": bg.CORE_DENSITY, "CORE_JOBS": bg.CORE_JOBS,
                            "WHOLE": sorted(bg.WHOLE), "SPLIT": bg.SPLIT,
-                           "COMMUNITY": {"LO": bca.LO, "TARGET": bca.TARGET, "HI": bca.HI, "official": sorted(bca.OFFICIAL)}},
+                           "COMMUNITY": {"MIN_POP": bca.MIN_POP, "MAX_POP": bca.MAX_POP, "STOP_HET": bca.STOP_HET, "GAMMA": bca.GAMMA,
+                                         "OFF_MIN": bca.OFF_MIN, "OFF_MAX": bca.OFF_MAX, "ISLAND": bca.ISLAND, "LAND_MIN_KM": bca.LAND_MIN_KM,
+                                         "official": sorted(bca.OFFICIAL) + sorted(r["set_id"] for r in csv.DictReader(open(os.path.join(bca.OFF_DIR, "registry.csv"))))}},
             "counts": {"counties": len({r["county_fips"] for r in xw}), "tracts": len(xw),
                        "pieces": len({r["piece_id"] for r in xw}),
                        "subareas": len({r["subarea_id"] for r in csv.DictReader(open(os.path.join(HERE, "crosswalk_tract_subarea.csv")))}),

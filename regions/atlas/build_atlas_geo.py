@@ -69,8 +69,8 @@ X = "exact"  # the key measures the same thing as the field: pieces are exact su
 POP, JOBS, WAGES, LAND = "u_pop", "u_jobs", "u_wages", "u_land"
 FIELDS = {
     "base": {"gdp": "u_gdp", "pi": "u_pi", "pop": POP, "pop1664": POP, "jobs": JOBS, "ad25": ("u_pop25", X), "jobs19": JOBS,
-             "jobs24": JOBS, "jobs25": JOBS, "wages24": WAGES, "wages25": WAGES, "rgdp2019": "u_rgdp", "rgdp2023": "u_rgdp",
-             "rgdp2024": "u_rgdp", "pi2019": "u_pi", "pi2024": "u_pi", "pop2024": POP, "rpi2024": "u_pi"},
+             "jobs24": JOBS, "jobs25": JOBS, "wages24": WAGES, "wages25": WAGES, "rgdp2019": "u_rgdp", "rgdp2024": "u_rgdp",
+             "rgdp2025": "u_rgdp", "pi2019": "u_pi", "pi2025": "u_pi", "pop2025": POP, "rpi2025": "u_pi"},   # BEA 2025 (2026-12-02)
     "labor": {"p_emp": JOBS, "emp": JOBS, "p_wages": WAGES, "wages": WAGES, "p_ba25": ("u_ba", X), "ba25": ("u_ba", X),
               "p_skilled": "wages_total", "skilled": "wages_total", "p_dyn": "jobs_private_total", "dyn_h": "jobs_private_total",
               "dyn_g": "jobs_private_total", "p_hied": "jobs_61", "enr": "jobs_61", "deg": "jobs_61", "hejobs": "jobs_61",

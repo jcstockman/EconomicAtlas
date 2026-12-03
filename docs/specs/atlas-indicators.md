@@ -1,6 +1,6 @@
 # Atlas indicators
 
-Status: draft, 2026-11-28. Built on atlas units (pieces release 1.4), QCEW 2025 (2024 until 2026-12-01) and BEA 2024 by unit, and the districts and subregions. Scripts and outputs are in `regions/atlas/`.
+Status: draft, 2026-11-28. Built on atlas units (pieces release 1.4), QCEW 2025 (2024 until 2026-12-01) and BEA 2025 (2024 until 2026-12-02) by unit, and the districts and subregions. Scripts and outputs are in `regions/atlas/`.
 
 The atlas publishes one indicator table per level:
 - atlas units (3,315);
@@ -16,7 +16,7 @@ Every level is computed in the same way from additive components per unit. As a 
    - **Population:** the 2020 census and the Vintage 2025 estimates (`regions/units`), and land area from the 2020 Gazetteer tracts.
    - **ACS 2020–2024:** five-year estimates summed from 2020 tracts. Every unit is a set of whole tracts, so no allocation is needed.
    - **QCEW 2025:** establishments, jobs and wages; government jobs; the 11 private supersectors.
-   - **BEA 2024:** GDP (current and real), personal income, transfer receipts, earnings by place of work and population.
+   - **BEA 2025** (2024 until BEA's county release of 2026-12-02): GDP (current and real), personal income, transfer receipts, earnings by place of work and population.
 2. **Indicators are components, or ratios of two summed components.**
    - A rate is the sum of its numerators over the sum of its denominators. It is never an average of unit rates.
    - **Medians** of household income (B19001, 16 brackets) and of home value (B25075, 26 brackets) are estimated from the summed brackets. The estimate interpolates linearly within the bracket that holds the median; the open top bracket returns its lower edge. This follows the Census Bureau's method for medians of combined areas.
@@ -57,8 +57,8 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
   - establishments, jobs, average weekly wage;
   - jobs per employed resident;
   - government share of jobs, and each private supersector's share.
-- **BEA 2024:**
-  - GDP (current and real), and GDP per QCEW job;
+- **BEA 2025** (2024 until 2026-12-02; `apply_bea.py` reads BEA's latest year):
+  - GDP (current and real), and GDP per QCEW job (now matching years, 2025 over 2025);
   - personal income, per capita personal income, and the share of income from transfers.
 - **Health and mobility** (since 2026-11-30; `outcome_sources.py`, `docs/specs/layers.md` section 15): life expectancy at birth (County Health Rankings March 2026, NCHS 2021–2023, with CDC USALEEP's tract pattern) and upward mobility (Opportunity Atlas), each a weighted mean of 2020 tracts in which every county keeps its published figure. Components `le_weight`, `le_sum`, `mob_weight`, `mob_sum`; a unit with no tract estimate has 0 and 0.
 - **Income inequality** (since 2026-12-01):
@@ -110,7 +110,7 @@ Also written:
   - QCEW and BEA are the piece's figures shared by subarea keys (`docs/specs/allocation-keys.md`, Subareas).
   - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
   - Earlier tables are unchanged byte for byte.
-- `indicators_communities.csv` and `components_communities.csv` (since 2026-12-02): the 8,769 community areas (`community-areas.md`, release 1.6.1), groups of whole tracts inside subareas or metro counties.
+- `indicators_communities.csv` and `components_communities.csv` (since 2026-12-02): the 8,674 community areas (`community-areas.md`, release 1.7; 8,769 in 1.6.1), groups of whole tracts inside subareas or metro counties.
   - Population, land, ACS, life expectancy, upward mobility, CDC PLACES and settlement components are summed from their tracts, as for subareas: 42 of the 66 indicators.
   - The 2025 estimate comes from the sub-county tract estimates for every metro county (`regions/pieces/tract_pop2025_metro.csv`, `build_tract_estimates.py --metro`; rows of the counties with pieces or subareas are identical to `tract_pop2025.csv`), rounded within each parent so its areas add up to it.
   - QCEW and BEA are left out, with the 24 indicators built on them: at this size they would only be the parent's figures shared by a key.
@@ -160,4 +160,4 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
 - **No margins of error.** ACS estimates for small pieces and districts are less precise than for counties; summing the published MOEs (root sum of squares) would give one.
 - **Puerto Rico** has no BEA indicators.
 - **Withheld QCEW supersectors** leave some shares blank, for example Information in 18 metros. A residual allocation (private total minus the published supersectors, shared by the withheld sectors' keys) could fill them.
-- **Years differ by source:** ACS 2020–2024 against QCEW and BEA 2024. Time series are a later step.
+- **Years differ by source:** ACS 2020–2024 against QCEW and BEA 2025. Time series are a later step.

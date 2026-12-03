@@ -476,7 +476,9 @@ def main():
     write("infrastructure", cf, ur, sr, ou, "Infrastructure: generating capacity removed; broadband 7.5; freight key NAICS 42 and 48-49 (regroup 2026-11-29); sqrt per port complex and per transit system, land ports of entry (2026-12-01)")
 
     # ---------------- Industrial & Energy ----------------
-    dc = v1("industrial"); Y = rows_dict(dc); hc = v1("health"); H = rows_dict(hc); ow = dc["weights"]
+    import bea_sector   # BEA 2025 refresh (2026-12-02): manufacturing and mining GDP for BEA's latest year
+    q_ = os.path.join(a.pillars, "industrial", "counties_v1.json")
+    dc = bea_sector.industrial_v1(q_ if os.path.exists(q_) else os.path.join(a.pillars, "industrial", "counties.json"), bx.fetch(bea_sector.CAGDP2)); Y = rows_dict(dc); hc = v1("health"); H = rows_dict(hc); ow = dc["weights"]
     W = {"mjobs": 0.225, "mgdp": 0.225, "ag": 0.125, "ext": 0.125, "gen": 0.125, "ref": 0.075, "clean": 0.10}
     plant = {}
     for r in xlsx_rows(zmember(bx.fetch(EIA860), r"2___Plant_Y2025\.xlsx$"), "Plant", "Plant Code"):
@@ -509,7 +511,7 @@ def main():
     # (2026-12-01, pillar review) net generation counts in proportion to megawatt-hours, not sqrt per plant, which left the
     # largest nuclear stations near zero (Vogtle: 0.85% of US generation, 0.24 points); and refining comes out of
     # manufacturing GDP, since refinery capacity is its own component: each county's petroleum and coal products value added
-    # is its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery
+    # is its state's petroleum and coal products value added (BEA SAGDP2, line 31, BEA's county year: 2025 since 2026-12-02) spread over the state's refinery
     # counties by distillation capacity, at most 90% of the county's manufacturing GDP. (Review 2026-12-01: the national
     # share spread by capacity took 90% of manufacturing GDP in 30 of 82 refinery counties, petrochemicals with it.)
     Tgen = sum(max(0.0, x["gen_mwh"]) for x in Y.values())
@@ -518,7 +520,7 @@ def main():
     st324, stm = {}, {}
     with zipfile.ZipFile(bx.fetch(SAGDP)) as z, z.open(next(n for n in z.namelist() if n.startswith("SAGDP2__ALL_AREAS"))) as fh:
         for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
-            lc, v = (r.get("LineCode") or "").strip(), (r.get("2024") or "").strip()
+            lc, v = (r.get("LineCode") or "").strip(), (r.get(dc["bea_year"]) or "").strip()
             if lc in ("12", "31") and v not in ("", "(D)", "(NA)"):
                 (st324 if lc == "31" else stm)[r["GeoFIPS"].strip().strip('"')[:2]] = float(v)
     cap_st, mj_st = collections.Counter(), collections.Counter()
@@ -563,7 +565,7 @@ def main():
     T = {f: v for f, v in dc["totals"].items()} | {"mjobs": Tm, "mgdp": Tg, "bo_mw": sum(bo_c.values())}
     cf = {"pillar": "industrial", "version": "3.1", "unit": dc["unit"], "fields": F, "weights": W, "totals": T,
           "field_labels": {f: dc["field_labels"].get(f, f) for f in F} | {"mjobs": "Manufacturing jobs 2025, less pharmaceuticals and medical devices (QCEW)",
-                                                                          "mgdp": "Manufacturing GDP 2024, less pharmaceuticals and medical devices (by jobs) and refining (by distillation capacity) (BEA)",
+                                                                          "mgdp": f"Manufacturing GDP {dc['bea_year']}, less pharmaceuticals and medical devices (by jobs) and refining (by distillation capacity) (BEA)",
                                                                           "p_gen": "Net generation points (in proportion to MWh)",
                                                                           "bo_mw": "Clean-energy build-out: MW in service since 2021 or under construction (EIA-860 2025)",
                                                                           "p_clean": "Clean-energy build-out points"}, "rows": to_rows(NY, F)}

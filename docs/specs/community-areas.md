@@ -1,12 +1,13 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: phase 1 (geography) built, 2026-12-02: 8,769 community areas cover all 55,303 tracts of the 113 metro areas
-(Puerto Rico left out), median 25,192 residents and 6 tracts; geography release 1.6.1 (`regions/pieces/releases/1.6.1/`;
-1.6 had the official areas over 100,000 whole).
-Phase 2 (data) built, 2026-12-02: 42 indicators from tract sums, reliability flags and 111 per-metro files
-(`regions/atlas/communities/`). Phase 3 (the viewer level) is not started. Builds on `county-pieces.md` (pieces and
-subareas), `subregions-districts.md` (the Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive
-components).
+Status: release 1.7 (2026-12-02): 8,674 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
+Rico. They are official neighbourhoods in 60 city sets, and elsewhere tracts grouped by likeness within towns, without
+crossing water. Median 24,283 residents, mostly 12,000–50,000 (`regions/pieces/releases/1.7/`; see "Release 1.7"
+below). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
+per-metro files in `regions/atlas/communities/`) and phase 3 (the Metro Viewer level, atlas v226; scales over all
+metros, v227; 1.7 in v228) are built. Builds on `county-pieces.md` (pieces and subareas), `subregions-districts.md` (the
+Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive components). The sections on decisions and
+phases 1–3 describe 1.6 and 1.6.1 as built at the time.
 
 ## Why
 
@@ -129,10 +130,172 @@ release (check "community").
   participation, prime-age employment, owner occupancy, income per resident and commute time are almost all reliable.
 - **Per-metro files:** `regions/atlas/communities/<cbsa>.json`, one for each of the 111 metro areas outside Puerto
   Rico (18 MB in all; median 96 KB, New York 1.0 MB). Each holds the fields, their national counts, the flagged
-  indicators, per area the name, parent, kind, settlement type, land, values, ranks among all 8,769 community areas
+  indicators, per area the name, parent, kind, settlement type, land, values, ranks among all community areas (8,769 in 1.6.1, 8,674 in 1.7)
   (1 = highest) and one flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). `index.json` lists
   the metros, fields, thresholds and notes. The build checks that every area is in exactly one file with its values
   and shape.
+
+## Phase 3 as built (2026-12-02, atlas v226)
+
+- **Level:** a fifth level button, Community areas, in the Metro Viewer (disabled for the two Puerto Rico areas). The
+  map draws the metro's community areas with atlas-unit, subregion and subarea lines for context; the table groups them
+  under their parent (subarea, or whole county) with residents in thousands and, uncoloured, the number of areas per
+  parent; the breadcrumb runs metro › subregion › district › atlas unit › subarea › community area, and subarea and
+  whole-county profiles list their community areas. Deep links: `#metro-<cbsa>-community[-community-<id>]`.
+- **Loading:** `data/places/communities/<cbsa>.json` is fetched when the level, a community area, a subarea or an atlas
+  unit of that metro is opened (median 99 KB, New York 1.0 MB), and its values go into the viewer's indicator tables,
+  so tooltips, shading and the profile work as at other levels. The peers file (`<cbsa>-peers.json`) is fetched only
+  when a community area's profile is shown.
+- **Profile:** 42 indicators with the metro and US columns. QCEW and BEA rows and the pillar section are left out (a
+  line says so). Ranks come from the build (among all 8,769; none where more than half share the value). ACS values
+  flagged by the build carry * (use with care, CV 0.15–0.30) or † (unreliable, over 0.30, greyed), explained in a
+  tooltip and the profile note. Medians and model-based values are not flagged.
+- **Peers:** the 6 most similar community areas anywhere (the four similarity sets, precomputed by the build with the
+  viewer's method over all 8,769); a peer in another metro opens that metro at the community level.
+- **Shading:** every non-QCEW indicator, settlement type and residents. National classes for counts use the build's
+  septiles of all community areas; rates use the atlas units' national classes, as at other levels; This metro works
+  as elsewhere. All metros and Similar size are disabled at this level (they would need every metro's file), and
+  pillar and QCEW/BEA shades fall back to settlement type.
+- **Phones:** on narrow screens the map-and-profile scroll box now keeps at least 88% of the screen height (with five
+  level buttons and the header it had shrunk to about 220 px).
+- **Tests:** 20 interaction checks (shapes drawn, one file fetched per metro, legends, disabled scales and pillar
+  shades, flags, ranks, peers across metros, children lists, fall-backs, Puerto Rico, no horizontal scroll) pass at
+  1440 px and 390 px, and the 134 earlier routes still pass.
+
+## Scales over all metros (atlas v227, 2026-12-02)
+
+- **All metros and Similar size** now work at the community level. The build writes `communities/all.json`: every area's
+  values in one compact file (about 0.9 MB compressed), with its metro, land area and settlement type. The viewer fetches it
+  the first time one of those scales, or a per-resident national scale, is chosen at this level. Until it arrives, the
+  map shows National classes.
+- **Peers** come precomputed in `<cbsa>-peers.json` as [id, distance, metro] triples, with the names of peers in other
+  metros, so a profile needs no other metro's file.
+
+## Release 1.7 (2026-12-02): reviewed and rebuilt for coherence
+
+The user asked for community areas that follow coherent local economic, housing and demographic patterns, use official
+neighbourhoods where they exist, and avoid splitting tracts. Equal sizes matter less. Release 1.7 rebuilds the
+geography to that brief. The pieces and subareas do not change: 0 tracts moved piece or subarea.
+
+### Reviews of 1.6.1
+
+Four reviews ran in parallel, one quantitative, one local and two on official sets. Their reports were working files
+and are not in the repository. What they found:
+
+- **Coherence (quantitative).** The split of each parent into areas explains R² 0.330 of tract-to-tract variation, on 12
+  standardised features with no race or ethnicity. Random contiguous groupings explain 0.290, and a
+  contiguity-constrained Ward clustering explains 0.519. So 1.6.1 captured only 18% of what a feature-aware grouping
+  can gain over random. Two steps caused the loss:
+  - Large places were split by balanced region growing, which did no better than random in 47% of cases.
+  - Small places merged with a neighbour picked by size. In 49% of cases another neighbour was more similar.
+  - Following place lines was the strength (whole places were the most coherent class), so 1.7 keeps it.
+- **Local geography (16 metros, about 470 landmarks).**
+  - Compass names were measured from the city's residents-weighted centre, not from downtown. 13 of 16 downtowns had no
+    "Downtown" name, and compass words landed on real districts with compass names: South and East Boston were swapped,
+    and "South Los Angeles" went on Westchester.
+  - Rivers and bays were crossed, because tracts touching across water counted as neighbours: Lady Bird Lake, Buffalo
+    Bayou, the Trinity, the Duwamish, Commencement Bay and Biscayne Bay.
+- **Official sets (east and west).** About 70 candidate sets were downloaded and checked for nesting, size and licence.
+  58 were adopted, plus Chicago and New York (below).
+
+### Method (`build_community_areas.py`, `community_regions.py`)
+
+1. **Official sets: 60.** These are `inputs/official/registry.csv` (58 sets, slimmed to the name and group fields,
+   coordinates to 5 decimals) plus Chicago's community areas and New York's 2020 NTAs as before. Each row records the
+   source URL, the licence as stated, the file it was downloaded as and a note.
+   - **Membership.** A tract goes to the unit holding most of its 2020 residents (block points), when the set holds at
+     least half of them.
+   - **Parent lines.** A part of a unit cut by a parent line stays when it holds half the unit's residents or 10,000.
+   - **Small units.** Units under 10,000 join their most similar neighbour in the same set: the lowest Ward cost on the
+     tract features, doubled across a group line such as a planning district or NPU.
+   - **Large units.** Units over 60,000 are split by Ward clustering, as big places are.
+   - **Leftovers.** Units still under 10,000 after merging (no land neighbour in their set) are released and grouped
+     like other tracts.
+   - **Locking.** The remaining official units are passed to the grouping as fixed groups.
+2. **Land-only touching.** Two tracts touch only if their shared boundary runs at least 0.15 km over land. The test
+   removes TIGER/Line 2020 AREAWATER polygons of 2 ha or more, buffered by 0.0005°, from the shared line.
+   - **Small cut-off parts.** A part of a parent cut off by water with fewer than 6,000 residents joins the nearest tract
+     of an already settled part (253 links, mostly islands and water-only tracts).
+   - **Large cut-off parts.** Larger parts make their own areas. A part under 12,000 is labelled "cut off by water" (82).
+3. **Features.** The 12 tract features, with no race or ethnicity (ACS 2020–2024):
+   - density (log);
+   - median household income (log);
+   - poverty rate;
+   - bachelor's share;
+   - owner share;
+   - shares under 18 and 65+;
+   - median home value (log);
+   - share of homes built since 2000;
+   - share working from home;
+   - share of households without a vehicle;
+   - labour force participation.
+   Tracts mostly in group quarters (households under 0.15 × residents) are made neutral so that dorms and prisons do not
+   pull areas apart.
+4. **Grouping: place-aware Ward clustering.** Places of 12,000–50,000 stay whole. Larger places are split, and smaller
+   places and tracts outside places are merged with their most similar neighbour, with a penalty for crossing a place
+   line (GAMMA 1.0). Merging stops when an area's within-area spread would exceed 0.5 national SD, within bounds of
+   12,000–50,000 residents. The design matrix is the features plus twice the coordinates scaled by the parent's size,
+   so areas stay compact.
+5. **Names.**
+   - **Official units** keep their official name, tidied (case, "City of", cluster lists). Generic names such as
+     "Downtown", "Central" or "North" take the city ("Downtown Pittsburgh"). Merged units take the group name when the
+     merge fills the group, else "A & B" with downtown first. Parts of split units are "<unit> (<compass>)".
+   - **Generated areas** take place names as before. The tract with the most jobs per square mile (10,000 or more) in a
+     place of 100,000+ is named "Downtown <city>".
+   - **Compass words** are measured from downtown and never produce a district name that is itself a compass phrase
+     (South Boston, West Philadelphia and about 60 others).
+   - **Ties** are broken by a GNIS place (stricter filter), then unused compass points among siblings, then a number.
+   - **Hand names.** `community_names.csv` (anchor tract, name, note) overrides; it is empty.
+
+### Results (release 1.7)
+
+- **Coverage.** 8,674 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto Rico. 761 areas
+  were retired and 666 added. 30,396 tracts changed area. IDs keep the form `<parent>-NN`.
+- **Kinds:**
+
+  | Kind | Areas |
+  |---|---|
+  | generated | 6,273 |
+  | official | 1,009 |
+  | official merged | 675 |
+  | official part | 473 |
+  | whole parent | 162 |
+  | cut off by water | 82 |
+
+  2,157 areas come from official sets, all 60 of which are used: LA County 339, NYC 261, Chicago 89, Houston 84,
+  Philadelphia 76 and down to Hartford 7.
+- **Size.** Median 24,283 residents and 6 tracts. The 10th–90th percentile range is 13,653–42,639, and the full range
+  2,024–70,200: small whole parents at the bottom, official units up to 1.25 × 60,000 at the top.
+- **Coherence.** R² within parents is 0.403, up from 0.321 for 1.6.1 measured the same way.
+- **Compactness.** Polsby-Popper median 0.437, up from 0.29, with 2.9% of areas under 0.2.
+- **Names.** 4 are numbered, and 267 are longer than 32 characters.
+- **Checks.** `check_pieces.py` community check:
+  - generated areas within 12,000 to 1.4 × 50,000;
+  - official areas at most 1.25 × 60,000;
+  - names unique per metro and at most 60 characters;
+  - land connectivity, where only groups under 6,000 may sit apart from the rest of their area.
+
+  The check passes, and so does the rest of `check_pieces.py`.
+- **Viewer (atlas v228).**
+  - Profiles name the kind and, for official areas, the city and member units ("New York City: Elmhurst").
+  - The per-metro files carry `o` [city, units].
+  - The key text now describes the method.
+
+### Sets not used, and caveats
+
+- **Not reached or not usable:**
+  - Fort Worth NPAs: query errors.
+  - Jacksonville: no polygons.
+  - Miami NET areas: connection reset, so Miami's 107 neighbourhoods are merged instead.
+  - Charlotte's Quality of Life NPAs: CC BY-NC-SA, not used. Charlotte's community planning areas are used instead.
+  - Des Moines: all rights reserved.
+- **Copies.**
+  - Providence is a 2013 copy of the city's neighbourhoods (click_that_hood), because data.providenceri.gov is still
+    refused after the hosts were allowed.
+  - San Francisco is the SF GIS weekly mirror of DataSF's Analysis Neighborhoods, because data.sf.gov redirects to a
+    blocked domain.
+- **Licences.** Few sets state a licence. The registry records what each source says. Most are city open-data
+  portals, under open-data terms or a disclaimer.
 
 ## What a community area shows (as scoped)
 
@@ -164,8 +327,8 @@ release (check "community").
 
 ## Open questions
 
-- Which other cities' neighbourhood sets nest well enough to adopt (Chicago and New York nest well; the other candidates
-  are not yet checked).
-- Licences of each city's neighbourhood data (most are open data; each is recorded with its source, as for pieces).
+- More official sets: Fort Worth, Jacksonville, Miami NET areas, and official copies for Providence and San Francisco
+  (see release 1.7).
+- Hand names for the 4 numbered names and for long joined names (267 over 32 characters).
 - Whether to show ACS margins of error in the profile or only flag unreliable values (phase 2 computes flags; the
   viewer decides how to show them in phase 3).
