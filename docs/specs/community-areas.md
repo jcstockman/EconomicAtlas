@@ -1,6 +1,6 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: release 1.7.1 (2026-12-03; 1.7 on 2026-12-02): 8,673 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
+Status: release 1.7.2 (2026-12-03; 1.7 on 2026-12-02): 8,673 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
 Rico. They are official neighbourhoods in 60 city sets, and elsewhere tracts grouped by likeness within towns, without
 crossing water. Median 24,283 residents, mostly 12,000–50,000 (`regions/pieces/releases/1.7/`; see "Release 1.7"
 below). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
@@ -310,6 +310,20 @@ and are not in the repository. What they found:
   - **Jacksonville:** the city's 82 neighbourhood name points (`Promises/PromisesKept/MapServer/21`; their fields follow Precisely's schema, and only names and locations are used). An area takes up to two points nearest its residents' centre: 24 areas, such as Riverside & Avondale, Murray Hill, Mandarin and Beauclerc.
 - **Build.** `build_community_areas.py --reuse --refresh-official` recomputes only the official membership. All checks pass, and the release is `regions/pieces/releases/1.7.1/` (atlas v230).
 
+## Release 1.7.2 (2026-12-03): hand names
+
+`regions/pieces/community_names.csv` now holds 258 hand names, each anchored on the area's most populous tract, with the old name in the note. They cover the 4 numbered names (Las Vegas's Twin Lakes parts) and every name over 32 characters (254). The rules:
+- **A known neighbourhood where the location supports it.** For example:
+  - Roosevelt Island, Hudson Heights, Fort George and Rochdale Village (New York);
+  - Oak Park (Sacramento) and Elmwood & Claremont (Berkeley);
+  - Las Olas Isles and Galt Ocean Mile (Fort Lauderdale);
+  - Great Neck and Pungo (Virginia Beach).
+- **Otherwise, the official unit with one compass word.** For example, "Yorkville (North)", "Lenox Hill (Southwest)", "Antioch-Priest Lake (Northwest)" and "Bedford-Stuyvesant (North)".
+- **Otherwise, the USGS place alone**, without the compass-and-city prefix ("Tortolita", "Broadmoor").
+- **"NE/NW/SE/SW" abbreviations** where only compass words are available ("NE Colorado Springs (West)").
+
+No name is now over 32 characters, none is numbered, and names stay unique within each metro. The boundaries are unchanged (0 tracts move). A hand name follows its anchor tract through later rebuilds. The release check still allows names up to 60 characters, so new long names will need hand names when they appear.
+
 ## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
@@ -341,6 +355,7 @@ and are not in the repository. What they found:
 ## Open questions
 
 - Boundary sets for Fort Worth (if the city repairs its Neighborhood Profile Areas layer) and Jacksonville (none published), and official copies for Providence and San Francisco.
+- Local review of the hand names (release 1.7.2), above all the compass-only ones.
 - Hand names for the 4 numbered names and for long joined names (267 over 32 characters).
 - Whether to show ACS margins of error in the profile or only flag unreliable values (phase 2 computes flags; the
   viewer decides how to show them in phase 3).
