@@ -1,6 +1,6 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: release 1.7 (2026-12-02): 8,674 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
+Status: release 1.7.1 (2026-12-03; 1.7 on 2026-12-02): 8,673 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
 Rico. They are official neighbourhoods in 60 city sets, and elsewhere tracts grouped by likeness within towns, without
 crossing water. Median 24,283 residents, mostly 12,000–50,000 (`regions/pieces/releases/1.7/`; see "Release 1.7"
 below). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
@@ -297,6 +297,19 @@ and are not in the repository. What they found:
 - **Licences.** Few sets state a licence. The registry records what each source says. Most are city open-data
   portals, under open-data terms or a disclaimer.
 
+## Release 1.7.1 (2026-12-03): Miami, Fort Worth and Jacksonville
+
+- **Miami: NET areas.** The city's 11 Neighborhood Enhancement Team areas, published on its own ArcGIS Online, now group its 107 neighbourhoods (`inputs/official/miami__groups.geojson`, from `Net_office_map` layer 1; staff names dropped; no licence stated). Small neighbourhoods merge within their NET area first, and a merge that fills a NET area takes its name: Model City, Little Haiti, Upper Eastside. 30 tracts change area and one area is retired, leaving 8,673. The city's own server for this layer (maps.miamigov.com) still resets the connection.
+- **Fort Worth and Jacksonville: names only.** Neither city publishes a usable neighbourhood boundary set:
+  - Fort Worth's Neighborhood Profile Areas (`CIVIC/NPA/MapServer/0`) fail on every query, and the layer draws nothing on export (checked 2026-12-03).
+  - Jacksonville publishes no neighbourhood or planning-district polygons; its whole server (maps.coj.net) was scanned.
+  - The ArcGIS Online copies for Jacksonville are commercial products (Precisely, LiveBy) and are not used.
+
+  A new file, `inputs/official/name_sets.csv`, lists official neighbourhood names for such cities. Generated areas that are part of the city take those names instead of a compass name; downtown keeps "Downtown":
+  - **Fort Worth:** the 124 registered neighbourhood associations, as polygons (HOAs are left out; organizations cover 41% of the city's land). An area takes the associations holding 15%+ of its residents each (2020 block points, up to two): 15 areas, such as Westcliff, Fairmount, Rosemont and Carter Riverside. The rest of the city keeps compass names.
+  - **Jacksonville:** the city's 82 neighbourhood name points (`Promises/PromisesKept/MapServer/21`; their fields follow Precisely's schema, and only names and locations are used). An area takes up to two points nearest its residents' centre: 24 areas, such as Riverside & Avondale, Murray Hill, Mandarin and Beauclerc.
+- **Build.** `build_community_areas.py --reuse --refresh-official` recomputes only the official membership. All checks pass, and the release is `regions/pieces/releases/1.7.1/` (atlas v230).
+
 ## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
@@ -327,8 +340,7 @@ and are not in the repository. What they found:
 
 ## Open questions
 
-- More official sets: Fort Worth, Jacksonville, Miami NET areas, and official copies for Providence and San Francisco
-  (see release 1.7).
+- Boundary sets for Fort Worth (if the city repairs its Neighborhood Profile Areas layer) and Jacksonville (none published), and official copies for Providence and San Francisco.
 - Hand names for the 4 numbered names and for long joined names (267 over 32 characters).
 - Whether to show ACS margins of error in the profile or only flag unreliable values (phase 2 computes flags; the
   viewer decides how to show them in phase 3).

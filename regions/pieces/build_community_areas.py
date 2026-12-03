@@ -30,13 +30,16 @@ holding the tract, or the county in metro counties without subareas).
                 fill it, else "A & B"; parts of split units "<unit> (<compass>)". Generated areas: a place or town holding
                 half the residents and 90% of its own gives its name (a second whole one with 15%: "A & B"); in a split
                 city the area holding downtown (the tract of most jobs per square mile, 10,000+, in a place of 100,000+)
-                is "Downtown <city>", others "<compass> <city>" measured from downtown ("Central" near it, "Far" well
+                is "Downtown <city>"; in a city with an official name set (inputs/official/name_sets.csv, release 1.7.1:
+                Fort Worth's registered neighbourhood associations, Jacksonville's neighbourhood name points) the others
+                take the names of the neighbourhoods holding most of their residents (15%+ each, up to two) or of the
+                name points nearest their centre; others "<compass> <city>" measured from downtown ("Central" near it, "Far" well
                 out), as "<city> (<compass>)" where the plain form is another place or a known district (South Boston,
                 South LA...); several places: "A, B & C" (big split cities left out of lists); else the USGS GNIS
                 populated place nearest the centre; else "<compass> <county>". At most 32 characters for lists. Repeats
                 in a metro add the nearest GNIS place, then a number. community_names.csv (anchor_tract, name) overrides
 Writes next to this script: crosswalk_tract_community.csv, community_areas_summary.csv, community_areas.geojson.
-usage: python3 build_community_areas.py --cache DIR [--prefetch] [--reuse | --reuse-base]
+usage: python3 build_community_areas.py --cache DIR [--prefetch] [--reuse [--refresh-official] | --reuse-base]
 """
 import argparse, collections, csv, heapq, io, json, math, os, pickle, re, sys, urllib.parse, zipfile
 
@@ -235,6 +238,7 @@ OFF_MIN, OFF_MAX = 10000, 60000          # official units: smaller ones merge wi
 ISLAND = 6000                            # a part of a parent cut off by water with fewer residents joins its nearest part
 WATER_MIN_M2, WATER_BUF, LAND_MIN_KM = 20000, 0.0005, 0.15   # water bodies used, their buffer (deg), land contact to touch
 NAME_MAX = 32
+NS_MIN, NS_TOP = 0.15, 2                 # name sets: a name holds at least 15% of the area's residents; at most two names
 GENERIC = {"downtown", "midtown", "uptown", "central", "central business district", "cbd", "north", "south", "east", "west",
            "northeast", "northwest", "southeast", "southwest", "near north", "near south", "near east", "near west", "inner city"}
 # district names that are compass phrases: never generated for another part of the city (local review, 2026-12-02)
@@ -364,6 +368,41 @@ def official_membership(tracts, pop, sets, c20):
     return out
 
 
+def name_sets(tracts, pop, cen):
+    """Official neighbourhood names for cities without a complete boundary set (inputs/official/name_sets.csv):
+    {place GEOID: {"kind": "polygon", "tract": {tract: {name: residents}}} or {"kind": "point", "pts": [(name, lat, lon)], "tree"}}.
+    Polygon residents come from 2020 block points, as for the official sets."""
+    from shapely.geometry import Point, shape
+    from shapely.strtree import STRtree
+    from shapely.validation import make_valid
+    p = os.path.join(OFF_DIR, "name_sets.csv")
+    out = {}
+    for r in (csv.DictReader(open(p)) if os.path.exists(p) else []):
+        feats = [f for f in json.load(open(os.path.join(OFF_DIR, r["file"])))["features"] if f.get("geometry") and (f["properties"].get(r["name_field"]) or "").strip()]
+        if r["kind"] == "point":
+            pts = [(f["properties"][r["name_field"]].strip(), f["geometry"]["coordinates"][1], f["geometry"]["coordinates"][0]) for f in feats]
+            out[r["place"]] = {"kind": "point", "pts": pts, "tree": STRtree([Point(x, y) for _, y, x in pts])}
+            continue
+        polys = [make_valid(shape(f["geometry"])) for f in feats]; names = [f["properties"][r["name_field"]].strip() for f in feats]
+        tree = STRtree(polys)
+        minx, miny = min(g.bounds[0] for g in polys), min(g.bounds[1] for g in polys)
+        maxx, maxy = max(g.bounds[2] for g in polys), max(g.bounds[3] for g in polys)
+        res = collections.defaultdict(collections.Counter)
+        cos = {t[:5] for t in tracts if minx - 0.1 <= cen[t][1] <= maxx + 0.1 and miny - 0.1 <= cen[t][0] <= maxy + 0.1}
+        for c in sorted(cos):
+            for b, pp, la, lo in county_blocks(c):
+                t = b[:11]
+                if not pp or t not in tracts or not (minx <= lo <= maxx and miny <= la <= maxy):
+                    continue
+                pt = Point(lo, la)
+                for j in tree.query(pt):
+                    if polys[j].covers(pt):
+                        res[t][names[j]] += pp; break
+        out[r["place"]] = {"kind": "polygon", "tract": dict(res)}
+        print(f"name set {r['set_id']}: {len(feats)} polygons, residents in {len(res):,} tracts", flush=True)
+    return out
+
+
 def inputs17(tracts, parent, c20, pop, geo, adj0):
     """Release 1.7 inputs: land adjacency, tract land area and jobs, tract features, official membership."""
     sys.path.insert(0, os.path.join(R, "atlas"))
@@ -442,6 +481,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--prefetch", action="store_true")
     ap.add_argument("--reuse", action="store_true", help="reuse both input stages of the last run")
     ap.add_argument("--reuse-base", action="store_true", help="reuse only the first input stage (blocks, places, shapes)")
+    ap.add_argument("--refresh-official", action="store_true", help="with --reuse: recompute only the official membership (registry changed)")
     a = ap.parse_args(); bx.CACHE = a.cache
     sys.path.insert(0, os.path.join(R, "atlas"))
     import community_regions as cr
@@ -468,6 +508,9 @@ def main():
         pickle.dump((pop, cen, plc, tplace, gaz, geo, adj0, shared, o16, ot16), open(sp, "wb"))
     if a.reuse and os.path.exists(sp17):
         adjl, landlen, land, jobs, Z, off = pickle.load(open(sp17, "rb"))
+        if a.refresh_official:
+            off = official_membership(tracts, pop, official_sets(), c20)
+            pickle.dump((adjl, landlen, land, jobs, Z, off), open(sp17, "wb"))
     else:
         adjl, landlen, land, jobs, Z, off = inputs17(tracts, parent, c20, pop, geo, adj0)
         pickle.dump((adjl, landlen, land, jobs, Z, off), open(sp17, "wb"))
@@ -657,6 +700,27 @@ def name_and_write(areas, L):
         hits = [gn[j] for j in gtree.query(a["poly"], predicate="contains") if not bad(gn[j][0])]
         return min(hits, key=lambda h: (km(a["c"], (h[1], h[2])), h[0]))[0] if hits else ""
 
+    # official neighbourhood names where a city publishes names but no complete boundary set (inputs/official/name_sets.csv):
+    # a generated area that is part of the city takes the names of the neighbourhoods holding most of its residents
+    # (polygons: block points; each name at least NS_MIN of the area's residents, up to two) or of the name points
+    # nearest its residents' centre (points inside the area, up to two), instead of a compass name
+    nsets = name_sets(tracts, pop, cen)
+
+    def hood_names(a, u):
+        ns = nsets.get(u)
+        if not ns:
+            return []
+        if ns["kind"] == "polygon":
+            res = collections.Counter()
+            for t in a["g"]:
+                res.update(ns["tract"].get(t, {}))
+            tot = P(a["g"]) or 1
+            return [n for n, v in res.most_common(NS_TOP) if v >= NS_MIN * tot]
+        if a["poly"] is None:
+            return []
+        hits = [ns["pts"][j] for j in ns["tree"].query(a["poly"], predicate="contains")]
+        return [n for n, _, _ in sorted(hits, key=lambda h: (km(a["c"], (h[1], h[2])), h[0]))[:NS_TOP]]
+
     for a in A:
         g = a["g"]
         if a["kind"].startswith("official"):
@@ -688,6 +752,8 @@ def name_and_write(areas, L):
                 a["name"], a["rule"] = nm(u), "place"
             elif k in downtown and downtown[k] in set(g):
                 a["name"], a["rule"] = f"Downtown {nm(u)}", "downtown"
+            elif hood_names(a, u):
+                a["name"], a["rule"] = join_list(hood_names(a, u)), "official names"
             else:
                 d = compass(a["c"], origin[k], rms[k]); phrase = f"{d} {nm(u)}"
                 paren = phrase.lower() in bases[u[:2]] or phrase.lower() in STOP_PHRASES or phrase.lower() in known[a["metro"]] or \
