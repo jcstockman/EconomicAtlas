@@ -189,6 +189,7 @@ The pieces and inputs were re-pinned in `regions/pieces/inputs/manifest.csv`.
 
   On BEA's 2024 release this reproduces v1 to within a few cents in all but about 100 counties, and to within 0.1 points everywhere. The manufacturing and extraction points (22.5% · 12.5%) are recomputed from the 2025 values in both `build_industrial_units.py` and the regroup. Refining comes out of 2025 manufacturing GDP by its state's 2025 petroleum and coal value added (SAGDP2 line 31). $85.3B of the refinery states' $141.5B comes out, and 6 of 82 refinery counties reach the 90% cap. Farm receipts stay on CAINC45 2022.
 - **Outcomes and the indicators.** These already read BEA's latest year from `apply_bea.py`: personal income, transfers, GDP, real GDP and per capita income are now 2025 (`measures.yaml`, `build_outcomes.py`).
+- **Interim keyed fallback.** `data/geo/units.json` was not rebuilt. Base reads its native unit file, so it is not affected, and `build_atlas_geo.py` already stops on a newer Housing field (`hm_app`, no key) whether or not BEA changes.
 - **Not refreshed.** These are separate BEA releases:
   - regional price parities (2024);
   - the outdoor recreation satellite account (ORSA 2024, Tourism);
