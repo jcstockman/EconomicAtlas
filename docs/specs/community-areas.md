@@ -115,7 +115,7 @@ release (check "community").
 - **Indicators:** `regions/atlas/build_indicators.py` adds a community level (`indicators_communities.csv`,
   `components_communities.csv`), summed from tracts exactly as subareas are: population (2020 count, April 2020 base,
   2025 estimate), land, every ACS 2020–2024 component, life expectancy and upward mobility (weighted sums), CDC PLACES and
-  settlement type. That gives 42 of the 66 indicators. The 24 built on QCEW or BEA (jobs, wages, sectors, GDP, personal
+  settlement type. That gives 46 of the 70 indicators (42 of 66 until 2026-12-04). The 24 built on QCEW or BEA (jobs, wages, sectors, GDP, personal
   income) are left out. The 2025 estimate uses the sub-county tract estimates, now made for every metro county
   (`regions/pieces/tract_pop2025_metro.csv`), and is rounded within each parent, so a parent's areas add up to it. The
   build checks that population, ACS population and land add up to the parents, and the subarea tables and
@@ -131,7 +131,8 @@ release (check "community").
 - **Per-metro files:** `regions/atlas/communities/<cbsa>.json`, one for each of the 111 metro areas outside Puerto
   Rico (18 MB in all; median 96 KB, New York 1.0 MB). Each holds the fields, their national counts, the flagged
   indicators, per area the name, parent, kind, settlement type, land, values, ranks among all community areas (8,769 in 1.6.1, 8,674 in 1.7)
-  (1 = highest) and one flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). `index.json` lists
+  (1 = highest; none for the eight race and ethnicity shares, which also have no septiles, since 2026-12-04) and one
+  flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). `index.json` lists
   the metros, fields, thresholds and notes. The build checks that every area is in exactly one file with its values
   and shape.
 
@@ -146,7 +147,7 @@ release (check "community").
   unit of that metro is opened (median 99 KB, New York 1.0 MB), and its values go into the viewer's indicator tables,
   so tooltips, shading and the profile work as at other levels. The peers file (`<cbsa>-peers.json`) is fetched only
   when a community area's profile is shown.
-- **Profile:** 42 indicators with the metro and US columns. QCEW and BEA rows and the pillar section are left out (a
+- **Profile:** 46 indicators with the metro and US columns. QCEW and BEA rows and the pillar section are left out (a
   line says so). Ranks come from the build (among all 8,769; none where more than half share the value). ACS values
   flagged by the build carry * (use with care, CV 0.15–0.30) or † (unreliable, over 0.30, greyed), explained in a
   tooltip and the profile note. Medians and model-based values are not flagged.
@@ -333,7 +334,7 @@ No name is now over 32 characters, none is numbered, and names stay unique withi
 ## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
-  PM2.5, NFIP flood claims, HMDA lending, FEMA NRI hazard losses: most of the 66 indicators. ACS 5-year margins at about
+  PM2.5, NFIP flood claims, HMDA lending, FEMA NRI hazard losses: most of the 70 indicators. ACS 5-year margins at about
   25,000 residents are wider; indicators whose coefficient of variation passes a threshold are flagged.
 - **With care:** life expectancy (USALEEP, 2010 tracts) and upward mobility (Opportunity Atlas), already moved onto
   2020 tracts; noisier at this size.

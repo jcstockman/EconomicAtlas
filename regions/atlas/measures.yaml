@@ -175,6 +175,70 @@ measures:
     piece: derived
   source: ACS 2020-2024 B03002
   year: 2020-2024
+- id: share_nh_aian
+  label: American Indian and Alaska Native alone, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_aian
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_nh_nhpi
+  label: Native Hawaiian and Pacific Islander alone, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_nhpi
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_nh_other
+  label: Some other race alone, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_other
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
+- id: share_nh_two
+  label: Two or more races, not Hispanic
+  layer: context
+  group: Housing
+  theme: Origin
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: acs_nh_two
+  denominator: acs_hisp_base
+  scale: 100
+  tier:
+    county: official
+    piece: derived
+  source: ACS 2020-2024 B03002
+  year: 2020-2024
 - id: share_foreign_born
   label: Foreign-born residents
   layer: context

@@ -44,11 +44,11 @@ Every level is computed in the same way from additive components per unit. As a 
 
 The catalogue lives in `regions/atlas/measures.yaml`, the measure registry: each measure's layer, rollup rule and tiers (`docs/specs/layers.md`). The build reads it from there.
 
-The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 66 (50 until 2026-12-01):
+The full list is in `indicator_catalogue.csv`, with each indicator's numerator, denominator, scale, source and year. There are 70 (50 until 2026-12-01, 66 until 2026-12-04):
 
 - **Population:** 2020, 2025, change 2020–25, density.
 - **Age:** shares under 18 and 65 and over.
-- **Origin:** Hispanic; non-Hispanic White, Black and Asian; foreign-born.
+- **Origin:** Hispanic; non-Hispanic White, Black, Asian, American Indian and Alaska Native, Native Hawaiian and Pacific Islander, some other race, and two or more races (the last four since 2026-12-04, so the eight shares of ACS B03002 add to 100%); foreign-born. Race and ethnicity are shown, never ranked (`docs/specs/layers.md`).
 - **Households and income:** households; median household income; poverty rate; child poverty rate (since 2026-11-30).
 - **Education and work:** bachelor's degree or higher; labour force participation; unemployment rate; uninsured; prime-age (25–54) employment rate (since 2026-11-30).
 - **Housing:** owner-occupied share; median home value; renters paying 30%+ of income on rent; households without a vehicle.
@@ -111,7 +111,7 @@ Also written:
   - Subareas add up exactly to their pieces; the build checks population, ACS, jobs, wages, GDP, income and land.
   - Earlier tables are unchanged byte for byte.
 - `indicators_communities.csv` and `components_communities.csv` (since 2026-12-02): the 8,673 community areas (`community-areas.md`, release 1.7.1; 8,769 in 1.6.1), groups of whole tracts inside subareas or metro counties.
-  - Population, land, ACS, life expectancy, upward mobility, CDC PLACES and settlement components are summed from their tracts, as for subareas: 42 of the 66 indicators.
+  - Population, land, ACS, life expectancy, upward mobility, CDC PLACES and settlement components are summed from their tracts, as for subareas: 46 of the 70 indicators.
   - The 2025 estimate comes from the sub-county tract estimates for every metro county (`regions/pieces/tract_pop2025_metro.csv`, `build_tract_estimates.py --metro`; rows of the counties with pieces or subareas are identical to `tract_pop2025.csv`), rounded within each parent so its areas add up to it.
   - QCEW and BEA are left out, with the 24 indicators built on them: at this size they would only be the parent's figures shared by a key.
   - Community areas add up to their parents (population, ACS population, land; checked). They are not in `indicators.json`; `build_community_files.py` writes one file per metro instead (`communities/<cbsa>.json`, with reliability flags and national ranks).
@@ -133,7 +133,7 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
   - Rates, ratios, medians and changes use all 3,315 atlas units.
   - Size-dependent counts use every area of the kind drawn: all 314 districts, or all 3,315 units.
   - The geography measures (work inside, residents, jobs in the metro and county views) use all districts or all 157 pieces. The table then shows that indicator in place of its units or population-mix column.
-- **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 66 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
+- **Profiles:** clicking a district, a subregion row, the metro total, a piece or the county total opens a profile of all 70 indicators by theme. Each value is shown next to the metro or county (where there is one) and the US, with the area's rank among all its peers in the atlas: 255 districts, 81 subregions, 58 metro areas, 157 county pieces or 64 split counties.
 - **Shading from a profile:** clicking an indicator in a profile shades the map by it.
 - **United States view:** all 3,315 atlas units, from two files built by `build_us_shapes.py`: `atlas/us_units.geojson` (1.9 MB) and `atlas/us_states.geojson` (state borders). They are plain GeoJSON, so the page needs no library beyond d3.
   - **Shapes:** the 8.6 MB unit shapes, simplified topology-aware with mapshaper (keep 8%, coordinates to 0.001°, so neighbours share borders). Alaska and Hawaii are inset by Albers USA, and Puerto Rico in its own inset. A single state gets its own fit (Alaska a conic projection).

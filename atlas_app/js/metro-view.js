@@ -2,7 +2,7 @@
 // (2020 PUMA parts inside county pieces, and in whole counties of covered metros with two or more PUMA parts of 30,000+ residents)
 // and community areas (official neighbourhoods or like tracts grouped, mostly 12,000-50,000 residents, inside subareas and
 // whole counties; loaded per metro from
-// data/places/communities/<cbsa>.json, regions/atlas/build_community_files.py). Every area has a profile: the 66 Context and Outcomes indicators
+// data/places/communities/<cbsa>.json, regions/atlas/build_community_files.py). Every area has a profile: the 70 Context and Outcomes indicators
 // (data/places/indicators.json, from regions/atlas/measures.yaml) and every pillar's points, summed from atlas units
 // (js/atlas-geo.js), each ranked among all areas of its kind in the atlas and marked with its tier.
 // Called by js/atlas.js: window.MetroView.show(hash); hash "metro", "metro-<CBSA>" or "metro-<CBSA>-<level>[-<area id>]".
@@ -54,8 +54,13 @@
     if (hi - lo > vs.length / 2) return null;   // a value most areas share (no small-town tracts: 0%) is not ranked
     return { r: 1 + lo, n: vs.length, tie: hi - lo > 1 };
   }
-  // race and ethnicity shares: shown as values, never ranked or mapped in national classes
-  const NORANK = new Set(['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian']);
+  // race and ethnicity shares (ACS B03002: Hispanic of any race, then seven groups not Hispanic; together every resident once):
+  // shown as values and mapped on fixed bands, the same for every area, never ranked, typed or used for peers or scores
+  const RACE = ['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian', 'share_nh_aian', 'share_nh_nhpi', 'share_nh_other', 'share_nh_two'];
+  const NORANK = new Set(RACE);
+  const RACE_SHORT = { share_hispanic: 'Hispanic or Latino', share_nh_white: 'White', share_nh_black: 'Black', share_nh_asian: 'Asian', share_nh_aian: 'American Indian and Alaska Native', share_nh_nhpi: 'Native Hawaiian and Pacific Islander', share_nh_other: 'Some other race', share_nh_two: 'Two or more races' };
+  const RACE_BANDS = [1, 5, 10, 25, 50, 75];   // %: seven fixed classes, 0-1, 1-5, 5-10, 10-25, 25-50, 50-75, 75-100
+  const isRaceShade = () => state.shade.startsWith('i:') && NORANK.has(state.shade.slice(2));
   // QCEW and BEA figures for subareas are the parent's (a county piece or whole county) shared by allocation keys:
   // shown greyed, not ranked, not used for peers
   const KEYED = c => /QCEW|BEA/.test(c.source || '');
@@ -260,13 +265,15 @@
     if (sel.selectAll('optgroup').empty() || (IND && sel.selectAll('optgroup[data-k="ind"]').empty())) {
       const groups = [{ label: 'Geography', k: 'geo', opts: [['group', 'Subregion or district colours'], ['g:work_inside', 'Work inside (commuting)'], ['g:settle', 'Settlement type (urban to rural)'], ['g:pop2025', 'Residents, 2025']] },
         { label: 'Pillar intensity (points per resident, US = 1×)', k: 'pil', opts: PILLARS.map(p => ['p:' + p[0], p[1]]) }]
-        .concat(IND ? groupsOf(IND.catalogue.filter(c => !NORANK.has(c.id))).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : []);
+        .concat(IND ? groupsOf(IND.catalogue.filter(c => !NORANK.has(c.id))).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : [])
+        .concat(IND ? [{ label: 'Race and ethnicity (fixed bands, not ranked)', k: 'race', opts: RACE.filter(r => IDX.has(r)).map(r => ['i:' + r, catOf(r).label]) }] : []);
       sel.selectAll('optgroup').data(groups).join('optgroup').attr('label', d => d.label).attr('data-k', d => d.k)
         .selectAll('option').data(d => d.opts).join('option').attr('value', d => d[0]).text(d => d[1]);
     }
     sel.property('value', state.shade);
     const isCount = shadeIsCount(), isPop = shadeIsPop();
-    $('mv-norm-f').style.display = $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' ? 'none' : '';
+    $('mv-norm-f').style.display = state.shade === 'group' || state.shade === 'g:settle' ? 'none' : '';
+    $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' || isRaceShade() ? 'none' : '';   // race and ethnicity: fixed bands only
     d3.select('#mv-norm option[value="pop"]').property('disabled', isPop).attr('title', isPop ? 'Population per resident is always 1' : null);
     d3.select('#mv-norm').property('value', isCount ? normNow() : 'none').property('disabled', !isCount)
       .attr('title', isCount ? null : 'Rates, ratios, medians and changes are already normalized');
@@ -418,6 +425,11 @@
       f = v => ok(v) ? (100 * v).toFixed(1) + '%' : '—'; label = B.label + ', share of its metro'; col = B.col + ' share';
     }
     let sc, ref;
+    if (isRaceShade()) {   // fixed bands, the same for every area and metro: no quantiles, no ranking
+      const q = d3.scaleThreshold().domain(RACE_BANDS).range(ramp());
+      sc = { q, th: [0, ...RACE_BANDS, 100], fixed: true, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
+      return { val, sc, ref: 'fixed bands', label, f, col, note, norm };
+    }
     const scale = scaleNow();
     const cq = lv === 'community' && scale === 'national' && norm === 'none' && !B.pil && !(B.refLv) && (s => s && s.q)(COMM.files.get(state.cbsa));
     if (cq) {   // national septiles of all 8,673 community areas, from the build
@@ -504,7 +516,7 @@
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
         <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
           <span class="pl-v">${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">${scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+        <div class="small">${sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Race and ethnicity are shown, never ranked or used to group places. ACS 2020–2024 (B03002): Hispanic or Latino of any race; the other groups are not Hispanic.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Subregions' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Subregion boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>
@@ -530,6 +542,26 @@
       const f = s.lv === 'subregion' ? metro().subregions.find(x => fid('subregion', x) === s.id) : s.lv === 'district' ? metro().districts.find(x => fid('district', x) === s.id) : metro().units.find(x => fid('unit', x) === s.id);
       if (f) g.append('path').attr('class', 'pl-sel-out').attr('d', state.path(f));
     }
+  }
+  // race and ethnicity in a profile: a composition bar (every resident once) and the shares, with no rank column value
+  function raceRows(lv, id, il, row, comp, ncol, cur) {
+    const cs = RACE.filter(r => IDX.has(r)).map(r => ({ ...catOf(r), i: IDX.get(r) }));
+    if (!cs.length) return [];
+    const vals = cs.map(c => row ? row[c.i] : null), tot = d3.sum(vals.filter(v => v != null));
+    const out = [`<tr class="theme"><td colspan="${ncol}">Race and ethnicity <span class="pl-of">(never ranked; click a share to map it)</span></td></tr>`];
+    if (row && tot > 0) {
+      const segs = cs.map((c, k) => ({ c, v: vals[k] || 0, col: `var(--pl-c${k + 1})` }));
+      const lab = segs.map(g => `${RACE_SHORT[g.c.id]} ${g.v.toFixed(1)}%`).join(', ');
+      out.push(`<tr class="pl-race"><td colspan="${ncol}"><div class="pl-comp" role="img" aria-label="${esc('Residents by race and ethnicity: ' + lab)}">${segs.filter(g => g.v > 0).map(g => `<span style="width:${(100 * g.v / tot).toFixed(3)}%;background:${g.col}" title="${esc(RACE_SHORT[g.c.id] + ': ' + g.v.toFixed(1) + '%')}"></span>`).join('')}</div>
+        <div class="pl-compk">${segs.map(g => `<span><i style="background:${g.col}"></i>${esc(RACE_SHORT[g.c.id])} <b>${g.v.toFixed(1)}%</b></span>`).join('')}</div></td></tr>`);
+    }
+    cs.forEach((c, k) => {
+      const x = vals[k], t = x == null ? null : tierOf(c, il, id), fl = lv === 'community' && x != null ? commFlag(id, c.id) : '0';
+      out.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}" title="${esc(c.source + ', ' + c.year)} · shown, not ranked">
+          <td><i class="pl-ckey" style="background:var(--pl-c${k + 1})"></i>${esc(c.label)}</td><td class="n${fl === '2' ? ' pl-unrel' : ''}"><span class="pl-tier ${t || ''}">${fmtInd(c, x)}</span>${flagMark(fl)}</td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
+          <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s"><span class="pl-of">not ranked</span></td></tr>`);
+    });
+    return out;
   }
   function tipHtml(lv, id) {
     const sh = state.sh, pop = IND ? indVal(IND_LEVEL[lv], id, 'pop2025') : null, par = parentOf(lv, id);   // lv: the area's own level
@@ -669,19 +701,20 @@
           ${comp ? `<td class="n s">${mv == null ? '—' : f2(mv)}</td>` : ''}<td class="n s">1,000</td><td class="n s">${rankTxt(rk)}</td></tr>`);
       }
     } else rows.push(`<tr class="theme"><td colspan="${ncol}">Pillar points: loading…</td></tr>`);
-    for (const [grp, cs] of groupsOf(IND.catalogue.map((c, i) => ({ ...c, i })))) {
+    for (const [grp, cs] of groupsOf(IND.catalogue.map((c, i) => ({ ...c, i })).filter(c => !NORANK.has(c.id)))) {
       rows.push(`<tr class="theme"><td colspan="${ncol}">${esc(grp)}</td></tr>`);
       if (lv === 'community' && cs.every(c => KEYED(c))) { rows.pop(); continue; }   // a group of QCEW or BEA indicators only
       for (const c of cs) {
         if (lv === 'community' && KEYED(c)) continue;   // jobs, wages, GDP, income by place of work: not at this level
-        const keyed = lv === 'subarea' && KEYED(c), nr = NORANK.has(c.id) || keyed;
+        const keyed = lv === 'subarea' && KEYED(c), nr = keyed;
         const x = row ? row[c.i] : null, rk = nr ? null : lv === 'community' ? commRank(id, c.id) : indRank(il, c.id, x), t = x == null ? null : tierOf(c, il, id);
         const fl = lv === 'community' && x != null ? commFlag(id, c.id) : '0';
-        rows.push(`<tr ${NORANK.has(c.id) ? '' : `data-shade="i:${c.id}" `}class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : ''}${NORANK.has(c.id) ? ' · shown, not ranked' : ''}">
+        rows.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : ''}">
           <td>${esc(c.label)}${keyed ? ' <span class="pl-of">(keyed)</span>' : ''}</td><td class="n${fl === '2' ? ' pl-unrel' : ''}"><span class="pl-tier ${t || ''}" title="${t ? esc(TT[t]) : ''}">${fmtInd(c, x)}</span>${flagMark(fl)}</td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
           <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${rankTxt(rk)}</td></tr>`);
       }
     }
+    rows.push(...raceRows(lv, id, il, row, comp, ncol, cur));
     const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];   // pillar views stop at atlas units
     const flagNote = lv === 'community' ? ' <span class="pl-flag">*</span> use with care, <span class="pl-flag">†</span> unreliable: the ACS 2020–2024 margin of error is large for an area this size (coefficient of variation over 0.15, over 0.30; medians, the Gini index, CDC PLACES, life expectancy and mobility are not flagged).' : '';
     const stv = stOf(lv, id), stHtml = stv != null ? `<p class="note">Settlement type: <b>${esc(stLabel(stv))}</b> (the type of tract holding the most residents; shares under Settlement type below).</p>` : '';
@@ -701,7 +734,7 @@
     });
   }
   function src() {
-    $('pl-src').innerHTML = 'Indicators: 66 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2025 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
+    $('pl-src').innerHTML = 'Indicators: 70 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2025 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
       + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–1.5M; subregions 0.6–3.5M in the 26 metro areas of 2.5M+. Community areas (geography release 1.6.1): 8,673 groups of whole tracts of 15,000–40,000 residents inside subareas and whole counties, following places and towns; Chicago’s community areas and New York City’s 2020 neighbourhood tabulation areas kept (the six over 100,000 split in three); names from places, towns, USGS place names and ZIP codes.';
   }
 

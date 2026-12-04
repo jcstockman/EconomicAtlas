@@ -8,11 +8,12 @@ or BEA), and writes communities/<cbsa>.json next to this script, one per metro a
   flagged    the ACS rate and ratio indicators that carry a reliability flag
   areas      {community_id: {n name, p parent, k kind, o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
              l land in square miles, v values (in field order), r ranks among all community areas (1 = highest; none
-             for a value more than half of them share),
+             for a value more than half of them share, and none for race and ethnicity, which are never ranked),
              f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable)}}
   geo        the shapes (GeoJSON, coordinates to 4 decimals, about 11 m, collapsed rings dropped), property id
   q          per field, the national septile breaks over all community areas [min, 1/7 ... 6/7, max] (the viewer's
-             national colour classes for counts, which one metro's file cannot give)
+             national colour classes for counts, which one metro's file cannot give); null for race and ethnicity
+             (mapped on fixed bands)
 and communities/<cbsa>-peers.json (loaded only for a profile):
   peers      {set: {community_id: [peer id, distance, field index it differs most in (-1: none by over 0.5), ...]}}: the 6 most similar
              community areas anywhere, by the Metro Viewer's method (js/metro-view.js PEER_SETS: z-scores over all
@@ -57,6 +58,9 @@ PEER_SETS = {
     "outcomes": ["median_hh_income", "poverty_rate", "child_poverty_rate", "gini_income", "prime_age_employment", "share_uninsured", "life_expectancy",
                  "upward_mobility", "places_obesity", "places_diabetes", "places_smoking", "places_mental_distress", "places_poor_health"],
 }
+# race and ethnicity (ACS B03002): values and reliability flags only, no national rank and no septiles (never ranked,
+# docs/specs/layers.md); the viewer maps them on fixed bands
+NORANK = {"share_hispanic", "share_nh_white", "share_nh_black", "share_nh_asian", "share_nh_aian", "share_nh_nhpi", "share_nh_other", "share_nh_two"}
 LOGV = {"density_2025", "median_hh_income", "acs_income_per_resident", "median_home_value", "qcew_avg_weekly_wage", "gdp_per_job",
         "jobs_per_employed_resident"}
 
@@ -180,6 +184,8 @@ def main():
     val = {k: [None if ind[k][i] == "" else (float(ind[k][i]) if "." in ind[k][i] else int(ind[k][i])) for i in fields] for k in head}
     ranks = {k: [None] * len(fields) for k in head}; ncount = []
     for j in range(len(fields)):
+        if fields[j] in NORANK:
+            ncount.append(sum(1 for v in val.values() if v[j] is not None)); continue
         have = sorted((v[j], k) for k, v in val.items() if v[j] is not None)
         ncount.append(len(have)); have.reverse()
         prev, r = None, 0
@@ -195,6 +201,8 @@ def main():
     qb = []
     for j in range(len(fields)):
         xs = np.array([val[k][j] for k in ids if val[k][j] is not None], dtype=float)
+        if fields[j] in NORANK:
+            qb.append(None); continue
         qb.append([round(float(x), 4) for x in np.quantile(xs, [i / 7 for i in range(8)])] if len(xs) else None)
 
     # shapes, rounded to 0.0001 degrees, without the rings the rounding collapses (d3 cannot draw them; build_atlas_places.py)
