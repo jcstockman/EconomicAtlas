@@ -90,6 +90,10 @@
     const t = WP[lvl] && WP[lvl].has(id) && TORD[c.tier.piece] > TORD[c.tier.county] ? c.tier.piece : c.tier.county;
     return TORD[t] < 1 ? 'derived' : t;
   }
+  // medians in the open top ACS bracket ($200,000+ household income, $2,000,000+ home value) are estimated with a Pareto
+  // tail (regions/atlas/build_indicators.py median_from), not interpolated: shown as estimated, with a note
+  const OPEN_TOP = { median_hh_income: [200000, '$200,000'], median_home_value: [2000000, '$2,000,000'] };
+  const openTop = (c, x) => x != null && OPEN_TOP[c.id] && x > OPEN_TOP[c.id][0] ? `above the top ACS bracket (${OPEN_TOP[c.id][1]} or more), so estimated from a Pareto tail fitted to the brackets and the aggregate (typically within 3% of the Census Bureau’s own medians)` : '';
   const LAYER = { context: 'Context', outcomes: 'Outcomes' };
   const groupLabel = c => c.layer === 'outcomes' ? c.group : `${LAYER[c.layer] || c.layer}: ${c.group}`;
   const groupsOf = cat => d3.groups(cat, groupLabel);
@@ -747,9 +751,9 @@
       for (const c of cs) {
         if (lv === 'community' && KEYED(c)) continue;   // jobs, wages, GDP, income by place of work: not at this level
         const keyed = lv === 'subarea' && KEYED(c), nr = keyed;
-        const x = row ? row[c.i] : null, rk = nr ? null : lv === 'community' ? commRank(id, c.id) : indRank(il, c.id, x), t = x == null ? null : tierOf(c, il, id);
+        const x = row ? row[c.i] : null, rk = nr ? null : lv === 'community' ? commRank(id, c.id) : indRank(il, c.id, x), ot = openTop(c, x), t = x == null ? null : ot ? 'estimated' : tierOf(c, il, id);
         const fl = lv === 'community' && x != null ? commFlag(id, c.id) : '0';
-        rows.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : ''}">
+        rows.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : ''}${ot ? ' · ' + ot : ''}">
           <td>${esc(c.label)}${keyed ? ' <span class="pl-of">(keyed)</span>' : ''}</td><td class="n${fl === '2' ? ' pl-unrel' : ''}"><span class="pl-tier ${t || ''}" title="${t ? esc(TT[t]) : ''}">${fmtInd(c, x)}</span>${flagMark(fl)}</td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
           <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${rankTxt(rk)}</td></tr>`);
       }
