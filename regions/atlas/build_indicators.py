@@ -58,6 +58,8 @@ ACS_COMP = {
     "acs_65plus": ("B01001", [f"{i:03d}" for i in list(range(20, 26)) + list(range(44, 50))]),
     "acs_hisp_base": ("B03002", ["001"]), "acs_hispanic": ("B03002", ["012"]), "acs_nh_white": ("B03002", ["003"]),
     "acs_nh_black": ("B03002", ["004"]), "acs_nh_asian": ("B03002", ["006"]),
+    "acs_nh_aian": ("B03002", ["005"]), "acs_nh_nhpi": ("B03002", ["007"]), "acs_nh_other": ("B03002", ["008"]),
+    "acs_nh_two": ("B03002", ["009"]),   # with the four above and Hispanic, every resident once (2026-12-04)
     "acs_nativity_base": ("B05002", ["001"]), "acs_foreign_born": ("B05002", ["013"]),
     "acs_households": ("B11001", ["001"]),
     "acs_pov_base": ("B17001", ["001"]), "acs_poverty": ("B17001", ["002"]),

@@ -33,7 +33,7 @@ Status: adopted 2026-11-29. The layer organization proposed 2026-11-21 is adopte
 
 ## The registry now
 
-`regions/atlas/measures.yaml` (version 1) holds the 66 indicators of `docs/specs/atlas-indicators.md` (50 until 2026-12-01, when income inequality, CDC PLACES adult health, settlement shares and ACS income per resident joined):
+`regions/atlas/measures.yaml` (version 1) holds the 70 indicators of `docs/specs/atlas-indicators.md` (50 until 2026-12-01, when income inequality, CDC PLACES adult health, settlement shares and ACS income per resident joined; 66 until 2026-12-04, when the remaining race and ethnicity groups joined):
 - **Context/Base:** 20 (QCEW jobs, wages, establishments and industry shares; BEA GDP and personal income).
 - **Context/Housing:** 17 (population, age, origin, households, housing, commuting).
 - **Outcomes & Opportunity:** 13 (four added 2026-11-30: child poverty, prime-age employment, life expectancy, upward mobility):
@@ -498,11 +498,21 @@ The Outcomes map offers all nine, plus settlement type as a category. Large coun
 
 A review of every pillar (five reviewers, against the code, the published data and the app) found the arithmetic sound: every pillar adds to 1,000 points and every piece and subarea adds to its parent. The first round of fixes corrects results that were wrong or that used race.
 
-**Race and ethnicity are not used to rank or type places.**
+**Race and ethnicity are not used to rank or type places** (in the pillars, typologies and indices; the Metro Viewer compares them since 2026-12-04, below).
 - Outcomes' Resilience index used FEMA's social vulnerability score. That score is CDC/ATSDR's index, which includes a racial and ethnic minority theme. The index now uses a low poverty rate (ACS) in its place.
 - Climate's risk score and social vulnerability score (both built on that index) are no longer map measures or ranked lists. The panel still shows them as FEMA publishes them, with a note. The map opens on expected loss.
 - Housing's diversity index is shown in the panel only.
-- The Metro Viewer shows race and ethnicity shares as values, with no rank and no map shading.
+- The Metro Viewer showed race and ethnicity shares as values, with no rank and no map shading. Since 2026-12-04 it shows all eight census groups and, at the owner's decision, compares them like every other indicator, with a switch to leave them out (see below). The pillars, typologies and indices above are unchanged: none uses race or ethnicity.
+
+**Race and ethnicity in the Metro Viewer (2026-12-04, atlas v232; comparisons atlas v233).**
+- **Groups.** ACS 2020–2024 table B03002 counts every resident once: Hispanic or Latino (of any race), and, not Hispanic, White, Black, Asian, American Indian and Alaska Native, Native Hawaiian and Pacific Islander, some other race, and two or more races. The atlas had the first four; the other four joined (`share_nh_aian`, `share_nh_nhpi`, `share_nh_other`, `share_nh_two` in `measures.yaml`), so the eight shares add to 100% in every area. All are summed from tracts like the other ACS rates, and community areas carry the usual reliability flags (small groups in small areas are often flagged).
+- **Profile.** The shares have their own section with a stacked composition bar (one colour per group, labelled with its share) and the metro, US and rank columns.
+- **Compared like the other indicators (v233), while "Compare by race and ethnicity" is on.** The switch sits in the race and ethnicity section and under "most similar areas". It is on by default and remembered per browser.
+  - **Ranks:** among all areas of the level, highest first, as for every indicator; community areas' ranks among all 8,673 come from the build.
+  - **Map shading:** the four Scale options (national classes, all metros, similar size, this metro), as for any rate.
+  - **Most similar areas:** the Overall and People and housing sets add the Hispanic, White, Black and Asian shares. The smaller groups stay out because they are too uncertain in small areas: American Indian and Alaska Native, Native Hawaiian and Pacific Islander and some other race are unreliable in nearly every community area, and two or more races needs care or is unreliable in nearly nine in ten. Economy and Outcomes and health have no race shares. The community build stores both versions (`overall_r`, `people_r`).
+- **With the switch off** (v232's behaviour): no rank; the map uses seven fixed bands, the same for every area, level and metro (0–1%, 1–5%, 5–10%, 10–25%, 25–50%, 50–75%, 75–100% of residents), with the Scale buttons hidden; and the peer sets leave race out.
+- **Never used:** no typology, index, pillar score or community-area grouping uses race or ethnicity.
 
 **Double counts removed.**
 - Universities & Research, nonprofit research, now leaves out:
@@ -672,9 +682,9 @@ Step 8 settles the four method questions the second review left open, after each
 - **Drill-down:** one of the 113 metro areas (the CBSAs of 500k+ and the rest of Puerto Rico; 58 of 1.0M+ until 2026-11-30), from the metro to its subregions (in the 26 of 2.5M+), districts and atlas units. Selecting an area gives a breadcrumb and its child areas; the map can be drawn at any level.
 - **Profile:**
   - each point pillar's points, summed from units, with their intensity (share of points over share of US residents) and a national rank among areas of the same kind;
-  - the 66 indicators by layer, with tiers, and the area's settlement type (since 2026-12-01); race and ethnicity shares are shown but not ranked or mapped, and a subarea's QCEW and BEA figures (the parent's, keyed) are greyed and not ranked;
+  - the 70 indicators by layer, with tiers, and the area's settlement type (since 2026-12-01); race and ethnicity shares in a section of their own with a composition bar (since 2026-12-04), ranked and mapped like the other indicators unless "Compare by race and ethnicity" is off (see Race and ethnicity in the Metro Viewer), and a subarea's QCEW and BEA figures (the parent's, keyed) are greyed and not ranked;
   - a link that opens the same area in any pillar;
-  - **most similar areas** (since 2026-12-01): the six areas of the same level, in any of the 113 metro areas, closest to this one across a chosen set of indicators. The sets are overall, economy, people and housing, and outcomes and health. Race and ethnicity are never used.
+  - **most similar areas** (since 2026-12-01): the six areas of the same level, in any of the 113 metro areas, closest to this one across a chosen set of indicators. The sets are overall, economy, people and housing, and outcomes and health. Race and ethnicity were never used until 2026-12-04; since then overall and people and housing add the Hispanic, White, Black and Asian shares while "Compare by race and ethnicity" is on.
     - Each indicator is standardized over all areas of the level (z-scores; incomes, prices, density and jobs per employed resident on a log scale).
     - The distance is the root mean squared difference over the indicators both areas have, at least 80% of this area's.
     - Each peer shows its metro, its distance and the indicator on which it differs most. Clicking it opens it, in its own metro if need be.
@@ -693,7 +703,7 @@ Step 8 settles the four method questions the second review left open, after each
     - *Similar size* uses the same reference but only in metros of this one's size class: 1–2.5M (32 metros), 2.5–5M or 5M+ (11). For New York's subareas, income is shaded against the subareas and whole-county units of the eleven 5M+ metros instead of all of them.
     - *This metro* rescales to the areas drawn: sevenths of them, or seven equal steps when fewer than seven are drawn. It shows differences inside one metro.
 - **Subareas** (statistics since 2026-11-29): a fourth level, Subareas, draws the 1,621 subareas inside the metros' county pieces and, since 2026-11-29, inside whole counties (since release 1.5.1, every county with two PUMA parts of 30k+ in a metro area of 500k+; release 1.5.3) (2020 PUMA parts), with smaller whole-county units drawn as themselves.
-  - **Profile:** each subarea has the 66 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,621 subareas.
+  - **Profile:** each subarea has the 70 indicators (tract sums where exact; QCEW and BEA keyed from its parent, a piece or whole county) and every pillar's points, each pillar placing its own sources in subareas. Each value is ranked among all 1,621 subareas.
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
   - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers 113 metro areas (since 2026-11-30; 58 before). Kern, Honolulu and Hidalgo, whose pieces lay outside the 1.0M+ metros, are now in it (Bakersfield, Urban Honolulu, McAllen); every subarea lies in a covered metro. The *Similar size* scale has a fourth class, 0.5–1M.

@@ -357,6 +357,19 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
 .pl-flag { color: var(--muted); font-weight: 600; margin-left: 2px; cursor: help; }
 table.pl-prof td.pl-unrel, table.pl-prof td.pl-unrel .pl-tier { color: var(--muted); font-weight: 400; }
 .pl-loadnote { fill: var(--muted); font-size: 14px; }
+.pl-comp { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: var(--nodata); margin: 4px 0 6px; }
+.pl-comp span { display: block; height: 100%; min-width: 1px; }
+.pl-comp span + span { box-shadow: inset 1px 0 0 var(--surface); }
+.pl-compk { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--muted); }
+.pl-compk span { white-space: nowrap; }
+.pl-compk b { color: var(--ink); font-weight: 600; }
+.pl-compk i, .pl-ckey { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: baseline; }
+table.pl-prof tr.pl-race td { cursor: default; font-weight: 400; border-bottom: none; }
+.pl-race .pl-comp, .pl-race .pl-compk { position: sticky; left: 0; }   /* stay in view when a narrow profile table scrolls sideways */
+@media (max-width: 860px) { .pl-race .pl-comp, .pl-race .pl-compk { max-width: calc(100vw - 36px); } }
+table.pl-prof tr.theme .pl-of { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-weight: 400; }
+.pl-racesw { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font: 400 12px/1.3 var(--font-body); text-transform: none; letter-spacing: 0; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.pl-racesw input { margin: 0; accent-color: var(--accent); }
 @media (max-width: 860px) {
   .plv .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 62vh auto; overflow-y: auto; }
   .plv .panel { min-width: 0; }

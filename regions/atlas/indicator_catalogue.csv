@@ -9,6 +9,10 @@ share_hispanic,Hispanic or Latino,%,rate,acs_hispanic,acs_hisp_base,100,ACS 2020
 share_nh_white,"White alone, not Hispanic",%,rate,acs_nh_white,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
 share_nh_black,"Black alone, not Hispanic",%,rate,acs_nh_black,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
 share_nh_asian,"Asian alone, not Hispanic",%,rate,acs_nh_asian,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
+share_nh_aian,"American Indian and Alaska Native alone, not Hispanic",%,rate,acs_nh_aian,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
+share_nh_nhpi,"Native Hawaiian and Pacific Islander alone, not Hispanic",%,rate,acs_nh_nhpi,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
+share_nh_other,"Some other race alone, not Hispanic",%,rate,acs_nh_other,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
+share_nh_two,"Two or more races, not Hispanic",%,rate,acs_nh_two,acs_hisp_base,100,ACS 2020-2024 B03002,2020-2024
 share_foreign_born,Foreign-born residents,%,rate,acs_foreign_born,acs_nativity_base,100,ACS 2020-2024 B05002,2020-2024
 households,Households,households,count,acs_households,,1,ACS 2020-2024 B11001,2020-2024
 median_hh_income,Median household income (estimated from brackets),$ (2024),median,acs_inc_b*,,1,ACS 2020-2024 B19001,2020-2024

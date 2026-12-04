@@ -17,7 +17,8 @@ and communities/<cbsa>-peers.json (loaded only for a profile):
   peers      {set: {community_id: [peer id, distance, field index it differs most in (-1: none by over 0.5), ...]}}: the 6 most similar
              community areas anywhere, by the Metro Viewer's method (js/metro-view.js PEER_SETS: z-scores over all
              community areas, incomes, home values and density on a log scale, root mean squared difference over the
-             indicators both have, at least 80% of this area's; race and ethnicity never used)
+             indicators both have, at least 80% of this area's; overall_r and people_r add the four largest race and
+             ethnicity shares, for the viewer's "Compare by race and ethnicity" switch)
   pn         {peer id: [name, cbsa]} for the peers in other metro areas
 communities/all.json: every area's values (ids, metro, land, settlement type, values in field order), for scales over
 all metros; and communities/index.json: the metro areas with their area counts and file names, the fields, flag thresholds and notes.
@@ -57,6 +58,13 @@ PEER_SETS = {
     "outcomes": ["median_hh_income", "poverty_rate", "child_poverty_rate", "gini_income", "prime_age_employment", "share_uninsured", "life_expectancy",
                  "upward_mobility", "places_obesity", "places_diabetes", "places_smoking", "places_mental_distress", "places_poor_health"],
 }
+# with race and ethnicity (the viewer's "Compare by race and ethnicity" switch, on by default): Overall and People and
+# housing add the four largest groups' shares. The three smallest groups (American Indian and Alaska Native, Native
+# Hawaiian and Pacific Islander, some other race) are unreliable in almost every community area, and two or more races
+# needs care or is unreliable in nearly nine in ten, so they stay out (2026-12-04)
+PEER_RACE = ["share_hispanic", "share_nh_white", "share_nh_black", "share_nh_asian"]
+PEER_SETS["overall_r"] = PEER_SETS["overall"] + PEER_RACE
+PEER_SETS["people_r"] = PEER_SETS["people"] + PEER_RACE
 LOGV = {"density_2025", "median_hh_income", "acs_income_per_resident", "median_home_value", "qcew_avg_weekly_wage", "gdp_per_job",
         "jobs_per_employed_resident"}
 
