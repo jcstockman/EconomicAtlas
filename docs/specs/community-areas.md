@@ -1,7 +1,7 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: release 1.7.3 (2026-12-04; 1.7 on 2026-12-02): 8,673 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
-Rico. They are official neighbourhoods in 60 city sets, and elsewhere tracts grouped by likeness within towns, without
+Status: release 1.7.4 (2026-12-04; 1.7 on 2026-12-02): 8,690 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
+Rico. They are official neighbourhoods in 61 city sets, and elsewhere tracts grouped by likeness within towns, without
 crossing water. Median 24,283 residents, mostly 12,000–50,000 (`regions/pieces/releases/1.7/`; see "Release 1.7"
 below). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
 per-metro files in `regions/atlas/communities/`) and phase 3 (the Metro Viewer level, atlas v226; scales over all
@@ -286,8 +286,8 @@ and are not in the repository. What they found:
 ### Sets not used, and caveats
 
 - **Not reached or not usable:**
-  - Fort Worth NPAs: query errors.
-  - Jacksonville: no polygons.
+  - Fort Worth NPAs: query errors (still on 2026-12-04; the layer returns nothing to query, identify or find).
+  - Jacksonville: no polygons on the city's map server; its neighbourhoods are on the city's ArcGIS Online since release 1.7.4.
   - Miami NET areas: connection reset, so Miami's 107 neighbourhoods are merged instead.
   - Charlotte's Quality of Life NPAs: CC BY-NC-SA, not used. Charlotte's community planning areas are used instead.
   - Des Moines: all rights reserved.
@@ -332,6 +332,16 @@ No name is now over 32 characters, none is numbered, and names stay unique withi
 - **San Francisco:** the 41 Analysis Neighborhoods now come from DataSF itself (data.sf.gov, dataset j2bu-swwd, PDDL 1.0). They replace the SF GIS weekly mirror. data.sfgov.org now redirects to data.sf.gov, and that host was added to the environment's allowlist on 2026-12-04. The names are the same, and the shapes differ by under 0.4%.
 - **Effect:** no tract changes area or official unit, and every output is byte-identical; only the sources in `inputs/official/registry.csv` change. The release (`regions/pieces/releases/1.7.3/`) records the new registry. The atlas is unchanged (v231).
 
+## Release 1.7.4 (2026-12-04): Jacksonville's neighbourhoods
+
+- **Source.** The city's 206 neighbourhoods are published on JaxGIS, the City of Jacksonville's ArcGIS Online (`All_Neighborhoods` layer 0, edited 2026-07; the owner is the GIS coordinator of the city's IT department; no licence stated, the site's use disclaimer applies). They are not on the city's map server (maps.coj.net), which is why release 1.7.1 found none. They are coded by planning district (A18 Gilmore, U15 Tallyrand). The city's six planning districts (the `cpac` layer: Urban Core, Greater Arlington/Beaches, Southeast, Southwest, Northwest, North) group them as Miami's NET areas do (`inputs/official/jacksonville__groups.geojson`; names and numbers only, without the layer's staff contacts).
+- **Names.** The city's name field stops at 21 characters, so some names are cut off, and a few are misspelled. `jacksonville.geojson` keeps the city's text in `NAME_CITY` and uses 24 fixes:
+  - names completed where the city's name points give them (Golden Glades/The Woods), otherwise cut to the last whole part (Beacon Hills, Love Grove, Tiger Hole, Jacksonville Farms);
+  - misspellings corrected where the points or the usual spelling agree: Forest for Forrest (Argyle, Sherwood, Pine, San Jose and others), Chimney Lakes, Hyde Park, Miramar, Sandalwood, Marietta, Atlantic Highlands, Greenfield Manor, Glynlea.
+- **Coverage.** The neighbourhoods cover 58% of the planning districts' land: much of outer Duval is not in any. 204 tracts are in the set. Duval County now has 54 areas (37 before): 49 official (5 single neighbourhoods and 44 merged ones, 137 neighbourhoods in all) and 5 generated (9% of residents), which keep the city's name points (`name_sets.csv`) or compass names. One 1.7.2 hand name was changed: Loretto is now an official unit 8 km away, so the generated area there is "Greenland (South)", after its nearest official unit.
+- **Effect.** 160 tracts, all in Duval, change area; 17 areas are added, none outside Duval changes, and there are 8,690 in all. Every check of `check_pieces.py` passes. Release: `regions/pieces/releases/1.7.4/` (atlas v236).
+- **Fort Worth, checked again.** The Neighborhood Profile Areas layer (`CIVIC/NPA/MapServer/0`) still returns nothing to query, identify or find. No other layer on the city's map server (146 services scanned), on its ArcGIS Online or in its open-data portal (data.fortworthtexas.gov, an ArcGIS Hub that links back to the map server) covers the city with neighbourhoods. The redistricting "communities of interest" are resident submissions that overlap and leave gaps, and the 13 neighbourhood alliances cover only parts of the city. A second city server (mapitwest.fortworthtexas.gov) is not reachable from this environment. Fort Worth keeps names only.
+
 ## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
@@ -362,7 +372,7 @@ No name is now over 32 characters, none is numbered, and names stay unique withi
 
 ## Open questions
 
-- Boundary sets for Fort Worth (if the city repairs its Neighborhood Profile Areas layer) and Jacksonville (none published).
+- A boundary set for Fort Worth (if the city repairs its Neighborhood Profile Areas layer; Jacksonville's came in release 1.7.4).
 - Local review of the hand names (release 1.7.2), above all the compass-only ones.
 - Hand names for the 4 numbered names and for long joined names (267 over 32 characters).
 - Whether to show ACS margins of error in the profile or only flag unreliable values (phase 2 computes flags; the
