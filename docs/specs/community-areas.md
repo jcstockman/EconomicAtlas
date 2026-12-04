@@ -131,8 +131,9 @@ release (check "community").
 - **Per-metro files:** `regions/atlas/communities/<cbsa>.json`, one for each of the 111 metro areas outside Puerto
   Rico (18 MB in all; median 96 KB, New York 1.0 MB). Each holds the fields, their national counts, the flagged
   indicators, per area the name, parent, kind, settlement type, land, values, ranks among all community areas (8,769 in 1.6.1, 8,674 in 1.7)
-  (1 = highest; none for the eight race and ethnicity shares, which also have no septiles, since 2026-12-04) and one
-  flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). `index.json` lists
+  (1 = highest) and one flag digit per flagged indicator, and the shapes (GeoJSON to 4 decimals). The peers files hold six
+  sets since 2026-12-04: the four of the viewer and `overall_r`, `people_r`, which add the Hispanic, White, Black and Asian
+  shares (the viewer's "Compare by race and ethnicity" switch). `index.json` lists
   the metros, fields, thresholds and notes. The build checks that every area is in exactly one file with its values
   and shape.
 

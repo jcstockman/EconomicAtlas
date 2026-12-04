@@ -28,7 +28,7 @@
   const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
     all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
   let indLoading = null;
-  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
+  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', race: true, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
   let els = null, zoom = null, zoomT = null, W = 640, H = 560, ready = false, pending = null, lastPlace = null, subLoading = null;
   const $ = id => document.getElementById(id);
 
@@ -55,12 +55,17 @@
     return { r: 1 + lo, n: vs.length, tie: hi - lo > 1 };
   }
   // race and ethnicity shares (ACS B03002: Hispanic of any race, then seven groups not Hispanic; together every resident once):
-  // shown as values and mapped on fixed bands, the same for every area, never ranked, typed or used for peers or scores
+  // compared like every other indicator (ranks, the four colour scales, Overall and People and housing peers) while
+  // "Compare by race and ethnicity" is on (the default, remembered per browser); off, they are shown with no rank, mapped on
+  // fixed bands the same for every area, and left out of the peer sets. Never used in typologies, indices or pillar scores.
   const RACE = ['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian', 'share_nh_aian', 'share_nh_nhpi', 'share_nh_other', 'share_nh_two'];
   const NORANK = new Set(RACE);
   const RACE_SHORT = { share_hispanic: 'Hispanic or Latino', share_nh_white: 'White', share_nh_black: 'Black', share_nh_asian: 'Asian', share_nh_aian: 'American Indian and Alaska Native', share_nh_nhpi: 'Native Hawaiian and Pacific Islander', share_nh_other: 'Some other race', share_nh_two: 'Two or more races' };
   const RACE_BANDS = [1, 5, 10, 25, 50, 75];   // %: seven fixed classes, 0-1, 1-5, 5-10, 10-25, 25-50, 50-75, 75-100
   const isRaceShade = () => state.shade.startsWith('i:') && NORANK.has(state.shade.slice(2));
+  const fixedShade = () => !state.race && isRaceShade();
+  try { if (localStorage.getItem('atlas.raceCompare') === '0') state.race = false; } catch (e) { }
+  const raceSwitch = () => `<label class="pl-racesw"><input type="checkbox" class="mv-race"${state.race ? ' checked' : ''}> Compare by race and ethnicity</label>`;
   // QCEW and BEA figures for subareas are the parent's (a county piece or whole county) shared by allocation keys:
   // shown greyed, not ranked, not used for peers
   const KEYED = c => /QCEW|BEA/.test(c.source || '');
@@ -266,14 +271,15 @@
       const groups = [{ label: 'Geography', k: 'geo', opts: [['group', 'Subregion or district colours'], ['g:work_inside', 'Work inside (commuting)'], ['g:settle', 'Settlement type (urban to rural)'], ['g:pop2025', 'Residents, 2025']] },
         { label: 'Pillar intensity (points per resident, US = 1×)', k: 'pil', opts: PILLARS.map(p => ['p:' + p[0], p[1]]) }]
         .concat(IND ? groupsOf(IND.catalogue.filter(c => !NORANK.has(c.id))).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : [])
-        .concat(IND ? [{ label: 'Race and ethnicity (fixed bands, not ranked)', k: 'race', opts: RACE.filter(r => IDX.has(r)).map(r => ['i:' + r, catOf(r).label]) }] : []);
+        .concat(IND ? [{ label: 'Race and ethnicity', k: 'race', opts: RACE.filter(r => IDX.has(r)).map(r => ['i:' + r, catOf(r).label]) }] : []);
       sel.selectAll('optgroup').data(groups).join('optgroup').attr('label', d => d.label).attr('data-k', d => d.k)
         .selectAll('option').data(d => d.opts).join('option').attr('value', d => d[0]).text(d => d[1]);
     }
     sel.property('value', state.shade);
+    sel.select('optgroup[data-k="race"]').attr('label', state.race ? 'Race and ethnicity' : 'Race and ethnicity (fixed bands, not compared)');
     const isCount = shadeIsCount(), isPop = shadeIsPop();
     $('mv-norm-f').style.display = state.shade === 'group' || state.shade === 'g:settle' ? 'none' : '';
-    $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' || isRaceShade() ? 'none' : '';   // race and ethnicity: fixed bands only
+    $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' || fixedShade() ? 'none' : '';   // race and ethnicity with comparisons off: fixed bands only
     d3.select('#mv-norm option[value="pop"]').property('disabled', isPop).attr('title', isPop ? 'Population per resident is always 1' : null);
     d3.select('#mv-norm').property('value', isCount ? normNow() : 'none').property('disabled', !isCount)
       .attr('title', isCount ? null : 'Rates, ratios, medians and changes are already normalized');
@@ -425,7 +431,8 @@
       f = v => ok(v) ? (100 * v).toFixed(1) + '%' : '—'; label = B.label + ', share of its metro'; col = B.col + ' share';
     }
     let sc, ref;
-    if (isRaceShade()) {   // fixed bands, the same for every area and metro: no quantiles, no ranking
+    if (isRaceShade()) note = 'ACS 2020–2024 (B03002): Hispanic or Latino of any race; the other groups are not Hispanic.';
+    if (fixedShade()) {   // comparisons off: fixed bands, the same for every area and metro, no quantiles
       const q = d3.scaleThreshold().domain(RACE_BANDS).range(ramp());
       sc = { q, th: [0, ...RACE_BANDS, 100], fixed: true, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
       return { val, sc, ref: 'fixed bands', label, f, col, note, norm };
@@ -516,7 +523,7 @@
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
         <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
           <span class="pl-v">${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">${sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Race and ethnicity are shown, never ranked or used to group places. ACS 2020–2024 (B03002): Hispanic or Latino of any race; the other groups are not Hispanic.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+        <div class="small">${sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Compare by race and ethnicity is off (in the profile), so the shares are not ranked or placed against other areas.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Subregions' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Subregion boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'subregion' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>
@@ -548,7 +555,7 @@
     const cs = RACE.filter(r => IDX.has(r)).map(r => ({ ...catOf(r), i: IDX.get(r) }));
     if (!cs.length) return [];
     const vals = cs.map(c => row ? row[c.i] : null), tot = d3.sum(vals.filter(v => v != null));
-    const out = [`<tr class="theme"><td colspan="${ncol}">Race and ethnicity <span class="pl-of">(never ranked; click a share to map it)</span></td></tr>`];
+    const out = [`<tr class="theme"><td colspan="${ncol}">Race and ethnicity ${raceSwitch()}</td></tr>`];
     if (row && tot > 0) {
       const segs = cs.map((c, k) => ({ c, v: vals[k] || 0, col: `var(--pl-c${k + 1})` }));
       const lab = segs.map(g => `${RACE_SHORT[g.c.id]} ${g.v.toFixed(1)}%`).join(', ');
@@ -557,9 +564,10 @@
     }
     cs.forEach((c, k) => {
       const x = vals[k], t = x == null ? null : tierOf(c, il, id), fl = lv === 'community' && x != null ? commFlag(id, c.id) : '0';
-      out.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}" title="${esc(c.source + ', ' + c.year)} · shown, not ranked">
+      const rk = !state.race ? null : lv === 'community' ? commRank(id, c.id) : indRank(il, c.id, x);
+      out.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}" title="${esc(c.source + ', ' + c.year)}${state.race ? '' : ' · not ranked (Compare by race and ethnicity is off)'}">
           <td><i class="pl-ckey" style="background:var(--pl-c${k + 1})"></i>${esc(c.label)}</td><td class="n${fl === '2' ? ' pl-unrel' : ''}"><span class="pl-tier ${t || ''}">${fmtInd(c, x)}</span>${flagMark(fl)}</td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
-          <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s"><span class="pl-of">not ranked</span></td></tr>`);
+          <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${state.race ? rankTxt(rk) : '<span class="pl-of">not ranked</span>'}</td></tr>`);
     });
     return out;
   }
@@ -609,18 +617,25 @@
   // Areas of the same level anywhere in the 113 metro areas, ranked by distance across a set of indicators: each indicator
   // is standardized over all areas of the level (z-scores; incomes, wages, home values, GDP per job, density and jobs per resident on a log scale), and the
   // distance is the root mean squared difference over the indicators both areas have (at least 80% of this area's).
-  // Race and ethnicity are left out of every set.
+  // Race and ethnicity: Overall and People and housing add the four largest groups' shares while "Compare by race and
+  // ethnicity" is on (PEER_RACE; the smaller groups are too uncertain in small areas); the community build has them as overall_r, people_r.
   const PEER_SETS = {
     overall: ['Overall', ['density_2025', 'pop_change_2020_25', 'median_hh_income', 'poverty_rate', 'share_bachelors', 'share_65plus', 'share_under18', 'share_foreign_born', 'share_owner_occupied', 'unemployment_rate', 'jobs_per_employed_resident', 'life_expectancy', 'gini_income', 'share_settle_urban', 'share_settle_rural']],
     economy: ['Economy', ['acs_income_per_resident', 'lf_participation', 'share_work_home', 'mean_commute_min', 'jobs_per_employed_resident', 'qcew_avg_weekly_wage', 'gdp_per_job', 'unemployment_rate', 'prime_age_employment', 'share_jobs_government', 'share_jobs_1011', 'share_jobs_1012', 'share_jobs_1013', 'share_jobs_1021', 'share_jobs_1022', 'share_jobs_1023', 'share_jobs_1024', 'share_jobs_1025', 'share_jobs_1026', 'share_jobs_1027']],
     people: ['People and housing', ['density_2025', 'share_under18', 'share_65plus', 'share_foreign_born', 'share_bachelors', 'share_owner_occupied', 'median_home_value', 'share_rent_burdened', 'share_no_vehicle', 'share_work_home', 'mean_commute_min', 'share_settle_urban', 'share_settle_dense_suburb', 'share_settle_suburb', 'share_settle_exurb', 'share_settle_rural']],
     outcomes: ['Outcomes and health', ['median_hh_income', 'poverty_rate', 'child_poverty_rate', 'gini_income', 'prime_age_employment', 'share_uninsured', 'life_expectancy', 'upward_mobility', 'places_obesity', 'places_diabetes', 'places_smoking', 'places_mental_distress', 'places_poor_health']],
   };
+  const PEER_RACE = ['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian'];
+  const raceSet = set => state.race && (set === 'overall' || set === 'people');
+  const peerKs = set => PEER_SETS[set][1].concat(raceSet(set) ? PEER_RACE : []);
+  const raceNote = set => set === 'overall' || set === 'people' ? (state.race ? ' Race and ethnicity: the Hispanic, White, Black and Asian shares are included (the smaller groups are too uncertain in small areas).' : ' Race and ethnicity are left out (Compare by race and ethnicity is off).') : ' Race and ethnicity are not part of this set.';
+  // "differs most in ...": the label in lower case, except group names (Hispanic, White, Black, Asian)
+  const diffLab = k => { const c = catOf(k), l = (c ? c.label : k).split(' (')[0]; return NORANK.has(k) ? l : l.charAt(0).toLowerCase() + l.slice(1); };
   const LOGV = new Set(['density_2025', 'median_hh_income', 'acs_income_per_resident', 'median_home_value', 'qcew_avg_weekly_wage', 'gdp_per_job', 'jobs_per_employed_resident']);
   const PEERZ = new Map();
   function peerZ(il, set) {     // {ids, z: Map(area -> z-scores)} for every area of the level, cached
-    const key = il + '|' + set; if (PEERZ.has(key)) return PEERZ.get(key);
-    const L = IND.levels[il], ks = PEER_SETS[set][1].filter(k => IDX.has(k) && !(il === 'subareas' && KEYED(catOf(k)))), areas = Object.keys(L);
+    const key = il + '|' + set + '|' + (raceSet(set) ? 'r' : ''); if (PEERZ.has(key)) return PEERZ.get(key);
+    const L = IND.levels[il], ks = peerKs(set).filter(k => IDX.has(k) && !(il === 'subareas' && KEYED(catOf(k)))), areas = Object.keys(L);
     const tr = (k, v) => v == null || !isFinite(v) ? null : LOGV.has(k) ? (v > 0 ? Math.log(v) : null) : v;
     const st = ks.map(k => { const xs = areas.map(a => tr(k, L[a][IDX.get(k)])).filter(x => x != null); return [d3.mean(xs), d3.deviation(xs) || 1]; });
     const z = new Map(areas.map(a => [a, ks.map((k, j) => { const v = tr(k, L[a][IDX.get(k)]); return v == null ? null : (v - st[j][0]) / st[j][1]; })]));
@@ -643,14 +658,14 @@
     const a = COMM.byId.get(id); if (!a) return '';
     const P = COMM.peers.get(a.cbsa);
     if (!P) { loadCommPeers(a.cbsa).then(() => { if (state.sel && state.sel.id === id) renderProfile(); }); return '<div class="pl-peers"><span class="pl-of">Most similar:</span> <span class="note">loading…</span></div>'; }
-    const set = state.peerSet || 'overall', lst = (P.peers[set] || {})[id] || [], ps = [];
+    const set = state.peerSet || 'overall', lst = (P.peers[raceSet(set) ? set + '_r' : set] || {})[id] || [], ps = [];
     for (let i = 0; i < lst.length; i += 3) ps.push({ id: lst[i], d: lst[i + 1], j: lst[i + 2] });
     const opts = Object.entries(PEER_SETS).map(([k, [t]]) => `<option value="${k}"${k === set ? ' selected' : ''}>${esc(t)}</option>`).join('');
     const lab = k => { const c = catOf(k); return c ? c.label : k; };
     const nm = p => COMM.byId.has(p) ? [COMM.byId.get(p).n, COMM.byId.get(p).cbsa] : P.pn[p] || [p, a.cbsa];
     return `<div class="pl-peers"><span class="pl-of">Most similar community areas on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
-      ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const [n, mc] = nm(p.id); const df = p.j >= 0 ? a.file.fields[p.j] : null; return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(n)}</button> <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span> <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${df ? ` · differs most in ${esc((l => l.charAt(0).toLowerCase() + l.slice(1))(lab(df).split(' (')[0]))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(PEER_SETS[set][1].filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP are not available for community areas and drop out. Standardized over all 8,673 community areas; incomes, home values and density on a log scale. Race and ethnicity are not used.</p></div>`;
+      ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const [n, mc] = nm(p.id); const df = p.j >= 0 ? a.file.fields[p.j] : null; return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(n)}</button> <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span> <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${df ? ` · differs most in ${esc(diffLab(df))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP are not available for community areas and drop out. Standardized over all 8,673 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
   }
   function peersHtml(lv, id) {
     if (lv === 'community') return commPeersHtml(id);
@@ -659,8 +674,8 @@
     const opts = Object.entries(PEER_SETS).map(([k, [t]]) => `<option value="${k}"${k === set ? ' selected' : ''}>${esc(t)}</option>`).join('');
     const lab = k => { const c = catOf(k); return c ? c.label : k; };
     return `<div class="pl-peers"><span class="pl-of">Most similar ${esc(lv === 'metro' ? 'metro areas' : KINDS[lv] ? KINDS[lv].replace(' and whole-county units', '') : LNAME[lv].toLowerCase() + 's')} on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
-      ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const mc = metroOf(lv, p.id); return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(nameOf(lv, p.id))}</button>${lv !== 'metro' ? ` <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span>` : ''} <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${p.diff && Math.abs(p.diff[1]) > 0.5 ? ` · differs most in ${esc((l => l.charAt(0).toLowerCase() + l.slice(1))(lab(p.diff[0]).split(' (')[0]))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(PEER_SETS[set][1].filter(k => IDX.has(k) && !(lv === 'subarea' && KEYED(catOf(k)))).map(lab).join('; '))}.${lv === 'subarea' ? ' Subareas: QCEW and BEA figures (the parent’s, shared by keys) are left out.' : ''} Standardized over all ${esc(PEERS[IND_LEVEL[lv]].split(' (')[0])}; incomes, wages, home values, GDP per job, density and jobs per resident on a log scale. Race and ethnicity are not used.</p></div>`;
+      ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const mc = metroOf(lv, p.id); return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(nameOf(lv, p.id))}</button>${lv !== 'metro' ? ` <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span>` : ''} <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${p.diff && Math.abs(p.diff[1]) > 0.5 ? ` · differs most in ${esc(diffLab(p.diff[0]))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !(lv === 'subarea' && KEYED(catOf(k)))).map(lab).join('; '))}.${lv === 'subarea' ? ' Subareas: QCEW and BEA figures (the parent’s, shared by keys) are left out.' : ''} Standardized over all ${esc(PEERS[IND_LEVEL[lv]].split(' (')[0])}; incomes, wages, home values, GDP per job, density and jobs per resident on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
   }
 
   // ---------- profile ----------
@@ -726,6 +741,10 @@
     d3.selectAll('#pl-profile [data-lv]').on('click', function () { pickArea(this.dataset.lv, this.dataset.id, { level: true }); });
     const op = $('mv-open'); if (op) op.onchange = () => { if (op.value) location.hash = `${op.value}-${plv}-${id}`; };
     const ps = $('mv-peerset'); if (ps) ps.onchange = () => { state.peerSet = ps.value; renderProfile(); };
+    d3.selectAll('#pl-profile input.mv-race').on('change', function () {
+      state.race = this.checked; try { localStorage.setItem('atlas.raceCompare', state.race ? '1' : '0'); } catch (e) { }
+      controls(); redraw();
+    });
     d3.selectAll('#pl-profile [data-peer]').on('click', function () {
       const a = this.dataset.peer, mc = this.dataset.pm;
       if (lv === 'metro') { go(a); return; }

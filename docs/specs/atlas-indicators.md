@@ -48,7 +48,7 @@ The full list is in `indicator_catalogue.csv`, with each indicator's numerator, 
 
 - **Population:** 2020, 2025, change 2020–25, density.
 - **Age:** shares under 18 and 65 and over.
-- **Origin:** Hispanic; non-Hispanic White, Black, Asian, American Indian and Alaska Native, Native Hawaiian and Pacific Islander, some other race, and two or more races (the last four since 2026-12-04, so the eight shares of ACS B03002 add to 100%); foreign-born. Race and ethnicity are shown, never ranked (`docs/specs/layers.md`).
+- **Origin:** Hispanic; non-Hispanic White, Black, Asian, American Indian and Alaska Native, Native Hawaiian and Pacific Islander, some other race, and two or more races (the last four since 2026-12-04, so the eight shares of ACS B03002 add to 100%); foreign-born. In the Metro Viewer race and ethnicity are compared like the other indicators, with a switch to leave them out (`docs/specs/layers.md`).
 - **Households and income:** households; median household income; poverty rate; child poverty rate (since 2026-11-30).
 - **Education and work:** bachelor's degree or higher; labour force participation; unemployment rate; uninsured; prime-age (25–54) employment rate (since 2026-11-30).
 - **Housing:** owner-occupied share; median home value; renters paying 30%+ of income on rent; households without a vehicle.
