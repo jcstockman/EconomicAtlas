@@ -289,7 +289,7 @@ and are not in the repository. What they found:
   - Miami NET areas: connection reset, so Miami's 107 neighbourhoods are merged instead.
   - Charlotte's Quality of Life NPAs: CC BY-NC-SA, not used. Charlotte's community planning areas are used instead.
   - Des Moines: all rights reserved.
-- **Copies.**
+- **Copies** (both replaced by the cities' own sources in release 1.7.3).
   - Providence is a 2013 copy of the city's neighbourhoods (click_that_hood), because data.providenceri.gov is still
     refused after the hosts were allowed.
   - San Francisco is the SF GIS weekly mirror of DataSF's Analysis Neighborhoods, because data.sf.gov redirects to a
