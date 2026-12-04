@@ -28,7 +28,7 @@
   const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
     all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
   let indLoading = null;
-  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', race: true, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
+  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
   let els = null, zoom = null, zoomT = null, W = 640, H = 560, ready = false, pending = null, lastPlace = null, subLoading = null;
   const $ = id => document.getElementById(id);
 
@@ -179,7 +179,7 @@
     after.parentNode.insertBefore(host, after.nextSibling);
     els = { map: d3.select('#pl-map'), rows: d3.select('#pl-rows'), foot: d3.select('#pl-foot'), head: d3.select('#pl-thead'), legend: d3.select('#pl-legend'), tip: $('pl-tip'), panel: $('pl-panel') };
     fmt = d3.format(','); fmtM = v => (v / 1e6).toFixed(2) + 'M'; pct = d3.format('.1%'); f2 = d3.format(',.2f');
-    zoom = d3.zoom().scaleExtent([1, 24]);
+    zoom = d3.zoom().scaleExtent([1, 24]).clickDistance(5).tapDistance(10);   // a click that drifts a few pixels still selects (pans need more)
     els.map.call(zoom).on('dblclick.zoom', null);
     d3.select('#pl-zin').on('click', () => els.map.transition().duration(250).call(zoom.scaleBy, 2));
     d3.select('#pl-zout').on('click', () => els.map.transition().duration(250).call(zoom.scaleBy, 0.5));
@@ -541,7 +541,13 @@
   function highlight(hid) {
     const lv = state.level, s = state.sel;
     els.map.selectAll('path.pl-shape').classed('on', f => fid(lv, f) === hid).classed('sel', f => s && s.lv === lv && fid(lv, f) === s.id);
-    els.map.selectAll('path.pl-shape.on, path.pl-shape.sel').raise();
+    // bring the selected, then the hovered, shape to the top, moving nodes only when the order is wrong: re-inserting the
+    // node under the pointer on every pointermove (two raised nodes always swap) made Chrome drop the click on it
+    const tail = [...new Set([...els.map.selectAll('path.pl-shape.sel').nodes(), ...els.map.selectAll('path.pl-shape.on').nodes()])];
+    if (tail.length) {
+      const par = tail[0].parentNode, kids = par.children, k0 = kids.length - tail.length;
+      if (!tail.every((t, i) => t.parentNode === par && kids[k0 + i] === t)) tail.forEach(t => par.appendChild(t));
+    }
     els.rows.selectAll('tr').classed('on', function () { return this.dataset.id === hid; }).classed('cur', function () { return s && this.dataset.id === s.id; });
     // outline of a selected area above or below the level drawn
     const g = els.map.select('g.pl-selg'); g.selectAll('*').remove();
@@ -584,15 +590,34 @@
     const ids = areasAt(lv).map(f => fid(lv, f));
     const pop = id => IND ? indVal(IND_LEVEL[lvOf(lv, id)], id, 'pop2025') : null;
     const popTxt = (l, v) => l === 'community' ? (v / 1e3).toFixed(1) + 'k' : fmtM(v);   // community areas: thousands
-    els.head.html(`<tr><th>#</th><th>${lv === 'community' ? 'Subarea or county / community area' : lv === 'subarea' ? 'Atlas unit / subarea' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Subregion / district' : LNAME[lv]}</th><th class="n">2025</th>${sh ? `<th class="n" title="${esc(sh.label)}">${esc(sh.col.length > 18 ? sh.col.slice(0, 16) + '…' : sh.col)}</th>` : `<th class="n">${lv === 'community' ? 'Areas' : 'Units'}</th>`}</tr>`);
+    const nUnits = (l, id) => lv === 'community' ? (l === 'community' ? '' : (COMM.byParent.get(id) || []).length) : l === 'subarea' ? '' : l === 'unit' ? 1 : l === 'district' ? (M.dists.get(id) || {}).units : (M.subs.get(id) || {}).units;
+    // sorting (column headings): name A-Z, residents or the shaded measure highest first; a second click reverses, a third
+    // goes back to the areas grouped by their parent. Race and ethnicity with comparisons off are not sorted (no ranking).
+    const valSortOff = sh && sh.sc && sh.sc.fixed;
+    const srt = state.sort && !(state.sort.k === 'val' && valSortOff) ? state.sort : null;
+    const vlab = sh ? sh.col : lv === 'community' ? 'Areas' : 'Units';
+    const th = (k, label, cls, title) => { const on = srt && srt.k === k, off = k === 'val' && valSortOff;
+      return `<th class="${cls}"${on ? ` aria-sort="${srt.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pl-sortb${on ? ' on' : ''}" data-sort="${k}"${off ? ' disabled' : ''} title="${esc(off ? 'Not sorted: Compare by race and ethnicity is off (in the profile)' : title)}">${esc(label)}${on ? (srt.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
+    els.head.html(`<tr><th>#</th>${th('name', srt ? LNAME[lv] : lv === 'community' ? 'Subarea or county / community area' : lv === 'subarea' ? 'Atlas unit / subarea' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Subregion / district' : LNAME[lv], '', 'Sort by name')}${th('pop', '2025', 'n', 'Sort by residents, 2025')}${th('val', vlab.length > 18 ? vlab.slice(0, 16) + '…' : vlab, 'n', 'Sort by ' + (sh ? sh.label : 'number of ' + vlab.toLowerCase()) + ' (pick the measure in Shade by)')}</tr>`);
+    els.head.selectAll('button[data-sort]').on('click', function () {
+      const k = this.dataset.sort, cur = state.sort && state.sort.k === k ? state.sort : null, first = k === 'name' ? 1 : -1;
+      state.sort = !cur ? { k, dir: first } : cur.dir === first ? { k, dir: -first } : null;
+      renderTable(); highlight();
+    });
     const rows = [];
     const grpOf = id => lv === 'community' ? (COMM.byId.get(id) || {}).p : lv === 'subarea' ? (M.subprops.has(id) ? M.subprops.get(id).piece_id : null) : lv === 'unit' ? M.units.get(id).district : lv === 'district' && m.big ? M.dists.get(id).subregion_id : null;
     const groups = d3.groups(ids, grpOf);
-    for (const [g, gs] of groups) {
+    if (srt) {   // one flat list of the areas drawn; areas without a value last
+      const key = srt.k === 'name' ? id => nameOf(lvOf(lv, id), id) : srt.k === 'pop' ? id => pop(id) : sh ? id => sh.val(lvOf(lv, id), id) : id => nUnits(lvOf(lv, id), id);
+      const kv = new Map(ids.map(id => { const v = key(id); return [id, v == null || v === '' || (typeof v === 'number' && !isFinite(v)) ? null : v]; }));
+      const sorted = ids.slice().sort((a, b) => { const x = kv.get(a), y = kv.get(b); if (x == null || y == null) return x == null && y == null ? 0 : x == null ? 1 : -1;
+        return srt.dir * (typeof x === 'string' ? x.localeCompare(y) : x - y); });
+      sorted.forEach(id => rows.push({ kind: 'd', id, lv: lvOf(lv, id) }));
+    }
+    else for (const [g, gs] of groups) {
       if (g) rows.push({ kind: 'sr', id: g, lv: lv === 'community' ? (g.length === 5 ? 'unit' : 'subarea') : lv === 'subarea' ? 'unit' : lv === 'unit' ? 'district' : 'subregion' });
       gs.forEach(id => rows.push({ kind: g ? 'dd' : 'd', id, lv: lvOf(lv, id) }));
     }
-    const nUnits = (l, id) => lv === 'community' ? (l === 'community' ? '' : (COMM.byParent.get(id) || []).length) : l === 'subarea' ? '' : l === 'unit' ? 1 : l === 'district' ? (M.dists.get(id) || {}).units : (M.subs.get(id) || {}).units;
     els.rows.selectAll('tr').remove();
     els.rows.selectAll('tr').data(rows).join('tr').attr('class', r => r.kind).attr('data-id', r => r.id)
       .on('pointerenter', (ev, r) => highlight(r.kind !== 'sr' ? r.id : null)).on('pointerleave', () => highlight())
@@ -607,7 +632,7 @@
     els.foot.select('tr').on('click', () => pickArea('metro', state.cbsa));
     const nPieces = m.units.filter(f => fid('unit', f).includes('-')).length;
     $('pl-head').innerHTML = `<h2>${esc(m.title)}</h2><div class="chips"><span class="chip k">${fmtM(m.pop)} residents</span>${m.big ? `<span class="chip">${m.subregions.length} subregions</span>` : ''}<span class="chip">${m.districts.length} district${m.districts.length > 1 ? 's' : ''}</span><span class="chip">${m.units.length} atlas units${nPieces ? `, ${nPieces} county pieces` : ''}</span></div>
-      <p class="note">Drill down: subregions${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → atlas units → subareas → community areas. Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread.</p>`;
+      <p class="note">Drill down: subregions${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → atlas units → subareas → community areas. Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread. Click a column heading to sort the areas by name, residents or the measure picked in Shade by (again to reverse, a third time to group them by parent).</p>`;
     $('pl-key').textContent = lv === 'community' ? 'Community areas: groups of whole census tracts inside subareas and whole counties that share housing, income, age and work patterns (most hold 12,000–50,000 residents). Where a city publishes official neighbourhoods (60 sets, among them Chicago’s community areas, New York City’s neighbourhood tabulation areas, Los Angeles County’s statistical areas and Houston’s super neighborhoods), its units are kept, small ones joined with their most similar neighbour and large ones split. Fort Worth and Jacksonville publish neighbourhood names but no full boundaries; there, areas take the names of the neighbourhoods they hold. Elsewhere, tracts are grouped by likeness within towns and city lines, and rivers and bays are not crossed. Values are sums of their tracts; jobs, wages, GDP and pillar points are not shown at this level. In the profile, * marks an ACS value to use with care and † one that is unreliable at this size.'
       : lv === 'unit' ? 'Atlas units: whole counties and the pieces of the largest counties. Toggle Subareas to see the 2020 PUMA parts of the county pieces; the Subareas level shows every subarea (whole counties with two or more PUMA parts of 30,000+ residents too) with its statistics.'
       : 'Greyed rows are areas outside the district view. Colours are national classes, the same in every metro area. Scroll, pinch or use + and − to zoom; drag to pan.';
