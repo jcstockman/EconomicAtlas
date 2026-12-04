@@ -8,9 +8,9 @@
 // id = unit id), so the pillar map draws units with the code it uses for counties.
 (function () {
   'use strict';
-  const LEVELS = { unit: 'Atlas units', district: 'Districts', subregion: 'Subregions', metro: 'Metro areas' };
-  const PLURAL = { unit: 'atlas units', district: 'districts', subregion: 'subregions', metro: 'metro areas' };
-  const KIND = { district: 'District', subregion: 'Subregion', metro: 'Metro area' };
+  const LEVELS = { unit: 'Atlas units', district: 'Districts', subregion: 'Metro Divisions', metro: 'Metro areas' };
+  const PLURAL = { unit: 'atlas units', district: 'districts', subregion: 'metro divisions', metro: 'metro areas' };
+  const KIND = { district: 'District', subregion: 'Metro Division', metro: 'Metro area' };
   const getJSON = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
   let G = null, loading = null;
   const U = new Map();          // unit id -> {id, name, county, st, metro, sub, dist, pop, piece}
