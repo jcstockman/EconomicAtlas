@@ -19,7 +19,21 @@ Every level is computed in the same way from additive components per unit. As a 
    - **BEA 2025** (2024 until BEA's county release of 2026-12-02): GDP (current and real), personal income, transfer receipts, earnings by place of work and population.
 2. **Indicators are components, or ratios of two summed components.**
    - A rate is the sum of its numerators over the sum of its denominators. It is never an average of unit rates.
-   - **Medians** of household income (B19001, 16 brackets) and of home value (B25075, 26 brackets) are estimated from the summed brackets. The estimate interpolates linearly within the bracket that holds the median; the open top bracket returns its lower edge. This follows the Census Bureau's method for medians of combined areas.
+   - **Medians** of household income (B19001, 16 brackets) and of home value (B25075, 26 brackets) are estimated from the summed brackets. The estimate interpolates linearly within the bracket that holds the median. This follows the Census Bureau's method for medians of combined areas.
+     - **Open top bracket (since 2026-12-04).** When the median falls in the top bracket ($200,000+ income, $2,000,000+ home value), linear interpolation has no upper edge. It used to return the edge itself, so 179 community areas and 9 subareas tied at $200,000, and 63 and 8 at $2,000,000; no larger area reaches either bracket. The top bracket is now a Pareto tail, and the median is edge × (households in it ÷ half of all)^(1/α). Two estimates of α give two medians, blended geometrically:
+       - **From the two highest brackets.** This estimate runs high. Its α is held at 0.8 or more: where most households are in the top bracket and few in the one below, it falls towards 0 and the median runs away (unbounded, tract estimates reached $1.9M of income and $62M of home value).
+       - **From the top bracket's mean.** The mean is the aggregate (B19025 or B25079) less the closed brackets at their midpoints. This estimate runs low.
+       - **Weights.** The weight on the first is 0.7 for income and 0.2 for home value. The weights and the floor were fitted on tracts (`OPEN_W`, `ALPHA_MIN` in `build_indicators.py`). The Metro Viewer marks these values as estimated.
+     - **Check** (`check_open_medians.py --cache DIR`, against medians the Census Bureau publishes from microdata; only areas whose median is in the open bracket):
+
+       | Test | Areas | Bias | Median error | 90th percentile | Old method (bias) |
+       |---|---|---|---|---|---|
+       | Income, tracts published at $200,000–250,000 | 1,318 | +0.2% | 2.6% | 7.7% | −7.6% |
+       | Income, places (not used to fit) at $200,000–250,000 | 290 | +0.1% | 2.9% | 10.1% | −9.0% |
+       | Income, top bracket moved to $150,000, tracts at $150,000–200,000 | 4,660 | −0.2% | 3.1% | 9.3% | −10.4% |
+       | Home value, top bracket moved to $1.5M, tracts at $1.5–2.0M | 411 | 0.0% | 1.9% | 7.2% | −9.2% |
+
+       Above the published top codes the Census Bureau gives only "250,001+" and "2,000,001+". The estimate is above $250,000 for 400 of 551 such tracts (119 of 174 places), the highest at $347,187 ($361,404 for places). It is above $2,000,000 for all 231 tracts, the highest at $3.4M. Beyond those limits no published figure checks it, so the highest values are the least certain.
 3. **Missing values.** A level's value is missing when any member's component is missing. This happens in three cases:
    - a QCEW or BEA cell withheld at the county;
    - an ACS cell with no estimate;

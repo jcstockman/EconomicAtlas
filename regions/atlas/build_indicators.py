@@ -35,7 +35,7 @@ Writes next to this script:
   indicators.json                   all levels but community areas in one compact file for the atlas map (regions/map.html)
 usage: python3 build_indicators.py --cache DIR
 """
-import argparse, collections, csv, io, json, os, sys, zipfile
+import argparse, collections, csv, io, json, math, os, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
@@ -75,7 +75,8 @@ ACS_COMP = {
 ACS_COMP.update({f"acs_inc_b{i:02d}": ("B19001", [f"{i + 2:03d}"]) for i in range(16)})
 # income tails (2026-12-01): households under $25,000 and at $200,000+, of all households with an income bracket
 ACS_COMP.update({"acs_hh_inc_base": ("B19001", ["001"]), "acs_hh_inc_lt25k": ("B19001", ["002", "003", "004", "005"]),
-                 "acs_hh_inc_200k": ("B19001", ["017"]), "acs_hh_income_agg": ("B19025", ["001"])})
+                 "acs_hh_inc_200k": ("B19001", ["017"]), "acs_hh_income_agg": ("B19025", ["001"]),
+                 "acs_home_value_agg": ("B25079", ["001"])})   # aggregate value, owner-occupied (open-bracket medians, 2026-12-04)
 ACS_COMP.update({f"acs_val_b{i:02d}": ("B25075", [f"{i + 2:03d}"]) for i in range(26)})
 # Outcomes & Opportunity (docs/specs/layers.md, 15): prime-age (25-54) employment, armed forces counted as employed;
 # children under 18 for whom poverty status is determined, and those below the poverty line
@@ -162,8 +163,28 @@ def national_qcew():
 
 
 
-def median_from(counts, edges):
-    """Median of a bracketed distribution, by linear interpolation in the median bracket (open top: its lower edge)."""
+# weight of the two-bracket Pareto estimate in the open top bracket (the rest: the aggregate-based one), and the floor on
+# its alpha, fitted on tract medians the Census Bureau publishes (median_from, check_open_medians.py); income and home
+# value differ because their tails do
+OPEN_W = {"inc": 0.7, "val": 0.2}
+ALPHA_MIN = 0.8
+
+
+def median_from(counts, edges, agg=None, w=0.4):
+    """Median of a bracketed distribution, by linear interpolation in the median bracket (the Census Bureau's method for
+    derived medians). When the median falls in the open top bracket ($200,000+ household income, $2,000,000+ home value)
+    linear interpolation has no upper edge and returned the edge itself, so every such area tied at it (2026-12-04: 179
+    community areas and 9 subareas at $200,000, 63 and 8 at $2,000,000). There the top bracket is taken as a Pareto tail,
+    N(>= x) = n_top (x / edge)^-alpha, so the median is edge x (n_top / (N/2))^(1/alpha). Two estimates of alpha give two
+    medians, blended geometrically (weight w on the first): from the two highest brackets, alpha = ln((n_prev + n_top) /
+    n_top) / ln(edge / prev edge), at least ALPHA_MIN, whose median runs high; and from the top bracket's mean (the
+    aggregate, B19025 or B25079, less the closed brackets at their midpoints; alpha 2.2 when the aggregate leaves too
+    little, as gini_from), alpha = mean / (mean - edge), whose median runs low. The floor matters where most households
+    are in the top bracket and few in the one below: there the two-bracket alpha falls towards 0 and its median runs away
+    (unbounded, tract estimates reached $1.9M of income and $62M of home value). check_open_medians.py tests this against
+    medians the Census Bureau publishes (from microdata): income in the open bracket, tracts 2.6% median error (no bias),
+    places (not used to fit) 2.9%; home value, with the top bracket moved down to $1.5M so published medians lie above
+    it, 1.9%."""
     tot = sum(counts)
     if not tot:
         return None
@@ -171,9 +192,25 @@ def median_from(counts, edges):
     for i, n in enumerate(counts):
         if cum + n >= half and n:
             lo, hi = edges[i], edges[i + 1]
-            return lo if hi is None else lo + (half - cum) / n * (hi - lo)
+            if hi is not None:
+                return lo + (half - cum) / n * (hi - lo)
+            return open_median(counts, edges, agg, w) or lo
         cum += n
     return None
+
+
+def open_median(counts, edges, agg, w):
+    """The median inside the open top bracket (median_from)."""
+    tot, n, top = sum(counts), counts[-1], edges[-2]
+    est = []
+    if counts[-2]:
+        a2 = max(ALPHA_MIN, math.log((counts[-2] + n) / n) / math.log(top / edges[-3]))
+        est.append((w, top * (n / (tot / 2)) ** (1 / a2)))
+    low = sum(k * (edges[i] + edges[i + 1]) / 2 for i, k in enumerate(counts[:-1]))
+    m = (agg - low) / n if agg and agg > low + n * top * 1.1 else top * 2.2 / 1.2
+    est.append((1 - w, top * (n / (tot / 2)) ** ((m - top) / m)))
+    sw = sum(x for x, _ in est)
+    return math.exp(sum(x * math.log(v) for x, v in est) / sw)
 
 
 def gini_from(counts, edges, agg=None):
@@ -503,7 +540,9 @@ def main():
             if kind in ("median", "gini"):
                 pre = nu.rstrip("*"); bins = sorted(n for n in names if n.startswith(pre))
                 vals = [c[b] for b in bins]
-                v = None if any(x is None for x in vals) else median_from(vals, INC_EDGES if "inc" in pre else VAL_EDGES) if kind == "median" \
+                inc = "inc" in pre
+                v = None if any(x is None for x in vals) else median_from(vals, INC_EDGES if inc else VAL_EDGES, c.get("acs_hh_income_agg" if inc else "acs_home_value_agg"),
+                                                                          OPEN_W["inc" if inc else "val"]) if kind == "median" \
                     else gini_from(vals, INC_EDGES, c["acs_hh_income_agg"])
                 row[iid] = "" if v is None else round(v) if kind == "median" else round(v, 3)
             elif kind == "count":
