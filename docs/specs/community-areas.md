@@ -1,6 +1,6 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: release 1.7.2 (2026-12-03; 1.7 on 2026-12-02): 8,673 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
+Status: release 1.7.3 (2026-12-04; 1.7 on 2026-12-02): 8,673 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
 Rico. They are official neighbourhoods in 60 city sets, and elsewhere tracts grouped by likeness within towns, without
 crossing water. Median 24,283 residents, mostly 12,000–50,000 (`regions/pieces/releases/1.7/`; see "Release 1.7"
 below). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
@@ -324,6 +324,12 @@ and are not in the repository. What they found:
 
 No name is now over 32 characters, none is numbered, and names stay unique within each metro. The boundaries are unchanged (0 tracts move). A hand name follows its anchor tract through later rebuilds. The release check still allows names up to 60 characters, so new long names will need hand names when they appear.
 
+## Release 1.7.3 (2026-12-04): official copies for Providence and San Francisco
+
+- **Providence:** the city's 25 neighbourhoods now come from the City of Providence GIS (`PVD_Boundaries` FeatureServer layer 1 on the city's ArcGIS Online, account PVDGIS_Admin; no licence stated). They replace the 2013 click_that_hood copy. The names are the same, and the shapes differ by under 0.3% of any neighbourhood's area.
+- **San Francisco:** the 41 Analysis Neighborhoods now come from DataSF itself (data.sf.gov, dataset j2bu-swwd, PDDL 1.0). They replace the SF GIS weekly mirror. data.sfgov.org now redirects to data.sf.gov, and that host was added to the environment's allowlist on 2026-12-04. The names are the same, and the shapes differ by under 0.4%.
+- **Effect:** no tract changes area or official unit, and every output is byte-identical; only the sources in `inputs/official/registry.csv` change. The release (`regions/pieces/releases/1.7.3/`) records the new registry. The atlas is unchanged (v231).
+
 ## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
@@ -354,7 +360,7 @@ No name is now over 32 characters, none is numbered, and names stay unique withi
 
 ## Open questions
 
-- Boundary sets for Fort Worth (if the city repairs its Neighborhood Profile Areas layer) and Jacksonville (none published), and official copies for Providence and San Francisco.
+- Boundary sets for Fort Worth (if the city repairs its Neighborhood Profile Areas layer) and Jacksonville (none published).
 - Local review of the hand names (release 1.7.2), above all the compass-only ones.
 - Hand names for the 4 numbered names and for long joined names (267 over 32 characters).
 - Whether to show ACS margins of error in the profile or only flag unreliable values (phase 2 computes flags; the
