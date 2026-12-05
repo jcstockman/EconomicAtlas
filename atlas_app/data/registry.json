@@ -29,7 +29,8 @@
    "Review fixes (2026-12-01, step 5): Finance bank headquarters re-placed (Wells Fargo to San Francisco, foreign banks at their US headquarters); Health's regional-jobs benchmark flat above 500k and far Medicare stays only at major teaching hospitals; refining out of manufacturing GDP by state BEA 324 with a floor for other manufacturing; state-run schools and federal hospitals out of Government & Defense, Johns Hopkins APL with the lab operators; Tourism's outdoor key without museums and zoos; flood claims per housing unit and floodplain share hidden where FEMA's counts are missing; ERS 'not coded' read as missing, Connecticut from its old counties, 'Two or more types'; Corporate Power companies counted once per metro.",
    "App fixes (2026-12-01, step 6): views, levels and areas add browser history entries (Back works); Composite sliders keep the keyboard focus and typed shares go in the link; Outcomes loads a 270 KB inputs file instead of the ledger and migration flows; main landmark, skip link, view titles, focus and muted-text contrast; phone layout of the ledger, legends and bar; Metro Viewer on QCEW 2025 with a 50-state-and-DC US figure, finer rounding and no ranks for values most areas share; PM2.5, flood claims, HMDA and USDA types in the area panels and the sources.",
    "Text and checks (2026-12-01, step 7): every point pillar's Checks recomputed from its current county file (regions/pillars/refresh_checks.py) with rewritten summaries; stale method text corrected in the panels, measure descriptions and registry notes (Health's benchmark and catchment, generation in proportion to MWh, refining, outdoor key, transit and ports, Composite links and leading pillar); atlas-level notes no longer contradict themselves; Corporate Power is v19.2 everywhere; the Composite profiles re-clustered on the step-5 data and the contrasts recomputed; the method log gains review steps 1 and 2; HMDA and NFIP fetch scripts committed with their filters.",
-   "Method choices (2026-12-01, step 8): university R&D and nonprofit research count dollars^0.75 per institution, not √; the size-adjusted measure is fitted within two size classes (CBSAs of 100k–1M, and 1M+); Innovation's formation counts high-propensity applications (state BFS shares); the sector typology is Economic Base's, and Talent has no type; Corporate Power headquarters at their SEC EDGAR business addresses (1,598 sites)."
+   "Method choices (2026-12-01, step 8): university R&D and nonprofit research count dollars^0.75 per institution, not √; the size-adjusted measure is fitted within two size classes (CBSAs of 100k–1M, and 1M+); Innovation's formation counts high-propensity applications (state BFS shares); the sector typology is Economic Base's, and Talent has no type; Corporate Power headquarters at their SEC EDGAR business addresses (1,598 sites).",
+   "Method fixes (2026-12-05, review B): Health Care and Professional Services measure regional jobs per metro (CBSA), shared to counties by sector jobs; Professional Services leaves out an estimated 65,000 staff of privately run federal labs (counted in Government & Defense); Government & Defense counts federal contracts less manufacturing, information and professional services ($157B of $697B; owner decision); Finance & Capital drops bank headquarters from the score and shares its 17% in proportion (owner decision); Talent counts skilled occupations where the workers live (ACS C24010), none allocated; the metro profiles standardize the pillars and cluster the CBSAs of 100,000+, k = 8 checked for stability at each build; the Regions engine scales each flow to an average link strength of 1; extraction GDP's booking at company offices is noted, not yet replaced."
   ],
   "levels": [
    "CBSA",
@@ -237,9 +238,9 @@
     },
     {
      "label": "Skilled occupations",
-     "measure": "Management, business and financial, computer and math, architecture and engineering, science, and healthcare-practitioner jobs (SOC 11, 13, 15, 17, 19, 29)",
-     "source": "BLS OEWS, metro and nonmetro areas",
-     "vintage": "May 2025",
+     "measure": "Employed residents 16+ in management, business and financial; computer, engineering and science; and health care practitioner and technical occupations, counted where they live (since review B, 2026-12-05; before, OEWS workplace jobs in SOC 11, 13, 15, 17, 19, 29, allocated from metro and nonmetro areas to counties)",
+     "source": "Census ACS 5-year, table C24010 (tract sums)",
+     "vintage": "2020–2024",
      "weight": 0.3
     },
     {
@@ -260,8 +261,8 @@
    "structure": "Effective number of NAICS sectors by employment (context from Economic Base; Talent has no structure measure of its own yet)",
    "flows": "County-to-county commuting (LEHD LODES8, all jobs); job-to-job moves later",
    "intensity_base": "Population 16–64",
-   "caveats": "QCEW stopped publishing MSA industry detail from 2025 Q3 data; industry mixes are summed from counties, suppressed cells filled and labelled. Until the regroup (2026-11-29), higher education (added 2026-11-18, weight 10%) overlapped Innovation's university research (intensities ρ ≈ 0.79 across metros); it then moved to Universities & Research and research left Innovation, so the overlap is gone. 7.8M students enrolled only online (Western Governors, Southern New Hampshire, Phoenix, Grand Canyon, Liberty and others) were not counted where the institution is based (a note on that former component).",
-   "version": "3.1",
+   "caveats": "QCEW stopped publishing MSA industry detail from 2025 Q3 data; industry mixes are summed from counties, suppressed cells filled and labelled. Until the regroup (2026-11-29), higher education (added 2026-11-18, weight 10%) overlapped Innovation's university research (intensities ρ ≈ 0.79 across metros); it then moved to Universities & Research and research left Innovation, so the overlap is gone. 7.8M students enrolled only online (Western Governors, Southern New Hampshire, Phoenix, Grand Canyon, Liberty and others) were not counted where the institution is based (a note on that former component). Skilled occupations are counted by residence since review B (2026-12-05): OEWS has no areas below metros, so a third of the points were allocated, and workplace jobs counted again what the jobs pillars score; residents put suburbs with many professionals ahead of the job centres they commute to, as degree holders already did.",
+   "version": "3.2",
    "files": {
     "counties": "data/pillars/labor/counties.json",
     "sectors": "data/pillars/labor/sectors.json",
@@ -271,118 +272,118 @@
     "units": "data/pillars/labor/units.json"
    },
    "validation": {
-    "gate": "Points track population almost exactly (ρ 0.97, log R² 0.82), as expected once employment and higher education left, so the size-adjusted measure is the headline. New York, Los Angeles, Chicago, Dallas and Washington lead.",
-    "totals": "Bachelor's+ adults 82.4M (ACS 2020–24); skilled-occupation jobs 38.4M (OEWS May 2025); young-firm hires 16.0M and job gains 6.2M (QWI). 333 of the 1,000 points (skilled occupations) are allocated from OEWS areas to counties.",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "gate": "Points track population almost exactly, as expected for a measure of residents, so the size-adjusted measure is the headline. New York, Los Angeles, Chicago, Dallas and Miami lead.",
+    "totals": "Bachelor's+ adults 82.4M (ACS 2020–24); employed residents in skilled occupations 50.4M (ACS 2020–24 C24010, 31% of employed residents; since review B, by residence, none allocated); young-firm hires 16.0M and job gains 6.2M (QWI); high-propensity business applications 1.66M (BFS 2025)",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.974,
-    "spearman_cpi": 0.689,
-    "r2_logpop": 0.812,
-    "elasticity_pop": 1.115,
-    "sens_max_shift": 1,
+    "spearman_pop": 0.975,
+    "spearman_cpi": 0.684,
+    "r2_logpop": 0.814,
+    "elasticity_pop": 1.106,
+    "sens_max_shift": 2,
     "sens_median_shift": 0,
-    "sens_top10_note": "Raising degree holders brings Boston, MA into the top 10; raising skilled occupations brings Boston, MA into the top 10; halving dynamism brings Boston, MA into the top 10; halving business formation brings Boston, MA into the top 10.",
+    "sens_top10_note": "No single weight change of ±50% changes the top 10.",
     "top25": [
      [
       "New York, NY",
-      73.18
+      72.52
      ],
      [
       "Los Angeles, CA",
-      44.86
+      44.2
      ],
      [
       "Chicago, IL",
-      29.57
+      29.47
      ],
      [
       "Dallas, TX",
-      28.07
+      27.0
      ],
      [
       "Miami, FL",
-      25.74
+      25.56
      ],
      [
       "Washington, DC",
-      25.24
+      24.59
      ],
      [
       "Atlanta, GA",
-      23.09
+      23.1
      ],
      [
       "Houston, TX",
-      22.68
+      22.56
      ],
      [
       "Philadelphia, PA",
-      20.51
+      20.93
      ],
      [
       "San Francisco, CA",
-      19.39
-     ],
-     [
-      "Boston, MA",
       19.35
      ],
      [
+      "Boston, MA",
+      18.53
+     ],
+     [
       "Phoenix, AZ",
-      16.24
+      15.93
      ],
      [
       "Seattle, WA",
-      15.27
+      15.0
      ],
      [
       "Detroit, MI",
-      13.43
-     ],
-     [
-      "Denver, CO",
-      12.81
+      13.35
      ],
      [
       "Minneapolis, MN",
-      12.79
+      12.89
+     ],
+     [
+      "Denver, CO",
+      12.88
      ],
      [
       "Tampa, FL",
-      12.29
+      12.17
      ],
      [
       "San Diego, CA",
-      11.29
-     ],
-     [
-      "Austin, TX",
-      10.72
+      11.28
      ],
      [
       "Riverside, CA",
-      10.52
+      11.06
+     ],
+     [
+      "Austin, TX",
+      10.63
      ],
      [
       "Orlando, FL",
-      10.3
+      10.15
      ],
      [
       "Baltimore, MD",
-      9.54
+      9.47
      ],
      [
       "Charlotte, NC",
-      9.46
-     ],
-     [
-      "San Jose, CA",
-      9.07
+      9.45
      ],
      [
       "St. Louis, MO",
-      8.57
+      8.6
+     ],
+     [
+      "Portland, OR",
+      8.41
      ]
     ]
    },
@@ -442,7 +443,7 @@
    "validation": {
     "gate": "Points track population less closely than most pillars (log R² 0.59; elasticity 1.35: research concentrates in large metros more than population does). New York (63.9) leads Boston (44.3), Los Angeles, Chicago and Washington. Since step 8 each institution's and recipient's dollars count as dollars^0.75, so Baltimore (Johns Hopkins) is 9th and Atlanta 10th, ahead of Dallas.",
     "totals": "HERD R&D $117.5B at 906 institutions (FY2024); nonprofit research $6.46B (NIH $4.96B to nonprofits, $1.50B from other agencies' research programs); college and university jobs 3.69M",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.738,
@@ -793,7 +794,7 @@
    "validation": {
     "gate": "New York (44.9), Los Angeles (31.9), Chicago and Houston (27.2 each) and Miami lead. Since the method rebuild ports count √ per port complex, land ports of entry join the ports, and transit counts √ per metro system, so New York no longer leads by double.",
     "totals": "Enplanements 964.4M; all-cargo landed weight 183.3B lb; FAF 2024 freight 40.0B tons, $38.0T; ports 2.68B short tons and 61.0M TEU (land ports' trucks at 2 TEU each); logistics jobs 5.22M; transit trips 8.03B; 113.1M households with 100/20 Mbps broadband",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.838,
@@ -983,7 +984,7 @@
    "validation": {
     "gate": "Mass tracks population least of the pillars with Industrial (log R² 0.64, elasticity 0.94). Los Angeles (56.6) now leads New York (54.7) on its creative industries and visitor economy; Orlando, Washington and Las Vegas follow. Since the method rebuild the visitor-serving excess is measured against daytime population and income, so a city's restaurants feeding commuters no longer count.",
     "totals": "Lodging 1.90M jobs; arts, recreation and food service 14.7M jobs, of which 1.44M above the daytime-population and income benchmark; 4.74M seasonal housing units; 320.1M national park recreation visits; 153.9M theme and water park visits; outdoor recreation value added $697B (BEA), keyed to nature parks, historical sites and outdoor industries; creative industries 0.94M jobs",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.75,
@@ -1140,8 +1141,9 @@
     "units": "data/pillars/industrial/units.json"
    },
    "validation": {
-    "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity)",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity); extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction",
+    "checked": "2026-12-05 (after review B)",
+    "gate": "Houston leads on extraction, refining and generation, ahead of Los Angeles, Chicago, Dallas and New York. Points track population least closely with Tourism (elasticity 0.74), and the top 25 is the most sensitive to the weights (a ±50% change moves a metro up to 18 places).",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.775,
@@ -1315,7 +1317,7 @@
    "structure": "Types by the mix of its five components (farm economy, oil, gas and mining, power generation, refining, clean-energy build-out)",
    "flows": "Power plant control: operating generating capacity (EIA-860 2025) from the operator’s address to the plant (freight flows are in Infrastructure)",
    "intensity_base": "Jobs",
-   "caveats": "Extraction is concentrated in a few basins, so it moves rankings most. Power is counted once, here, as net generation (Infrastructure does not count generating capacity). The clean-energy build-out overlaps Power generation, which counts output from all fuels, so new renewable plants count in both. Farm receipts are for 2022, the latest in BEA’s file.",
+   "caveats": "Extraction is concentrated in a few basins, so it moves rankings most. Power is counted once, here, as net generation (Infrastructure does not count generating capacity). The clean-energy build-out overlaps Power generation, which counts output from all fuels, so new renewable plants count in both. Farm receipts are for 2022, the latest in BEA’s file. Extraction GDP is booked partly where oil and gas companies have offices, not only at the wells (review B, 2026-12-05): Harris County (Houston) holds 5.8% of US extraction GDP, about as much as Midland (6.0%), and Houston's Energy Corridor piece takes 4.85 extraction points from mining jobs that are mostly office jobs; this overlaps Corporate Power's headquarters. Placing production at the wells needs county oil and gas output from about ten state agencies (Texas RRC, New Mexico OCD, North Dakota, Oklahoma, Colorado, Wyoming, Louisiana, Pennsylvania, Alaska, California), not yet built.",
    "files": {
     "counties": "data/pillars/energy/counties.json",
     "detail": "data/pillars/energy/detail.json",
@@ -1324,7 +1326,7 @@
    },
    "validation": {
     "totals": "Extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.526,
@@ -1445,12 +1447,12 @@
    "name": "Professional Services",
    "status": "live",
    "phase": 6,
-   "version": "1.0",
+   "version": "1.1",
    "question": "Where services are sold to firms elsewhere: law, accounting, architecture and engineering, design, consulting, research and advertising.",
    "components": [
     {
      "label": "Regional professional jobs",
-     "measure": "Professional services jobs (private NAICS 54 less computer systems design, 5415, and biotechnology R&D, 541714) above the rate per resident expected for the county’s population: log(rate) on log(population) across counties of 5,000+, shifted through the median county, held flat above 500,000 residents",
+     "measure": "Professional services jobs (private NAICS 54 less computer systems design, 5415, biotechnology R&D, 541714, and the estimated staff of privately run federal labs) above the rate per resident expected for the population of the area's metro (CBSA; counties outside a CBSA on their own): log(rate) on log(population) across counties of 5,000+, shifted through the median county, held flat above 500,000 residents; each metro's jobs above the rate shared among its counties by their professional jobs (since review B, 2026-12-05)",
      "source": "BLS QCEW (Economic Base’s NAICS 54 county jobs; 4-digit industries for the subtractions)",
      "vintage": "2025",
      "weight": 0.5
@@ -1466,124 +1468,125 @@
    "structure": "Effective number of the eight professional industries by jobs; types by industry mix (legal, accounting, architecture and engineering, consulting, research and development, advertising and design, other)",
    "flows": "None",
    "intensity_base": "Jobs",
-   "caveats": "Jobs above the expected level stand in for services sold to firms elsewhere; QCEW has no data on where clients are. The benchmark is 5.68 professional jobs per 1,000 residents at 25,000 residents, 10.89 at 150,000 and 16.87 from 500,000 up, so about 350 small CBSAs have none above it and no points. Computer systems design (5415) is left out for Technology & Information (stage 3) and biotechnology R&D (541714) counts in Health Care; management of companies (55) stays with Corporate Power’s headquarters. Federal contractors in engineering and consulting count here by their jobs and in Government & Defense by contract dollars. Suppressed 4-digit cells are filled from the state remainder by NAICS 54 jobs; Washington, DC’s private NAICS 54 total is itself suppressed and comes from Economic Base’s fill. No public source on large firms’ offices was usable, so the third candidate component was dropped.",
+   "caveats": "Jobs above the expected level stand in for services sold to firms elsewhere; QCEW has no data on where clients are. The benchmark is 5.68 professional jobs per 1,000 residents at 25,000 residents, 10.89 at 150,000 and 16.87 from 500,000 up, so about 350 small CBSAs have none above it and no points. Computer systems design (5415) is left out for Technology & Information (stage 3) and biotechnology R&D (541714) counts in Health Care; management of companies (55) stays with Corporate Power’s headquarters. Federal contractors in engineering and consulting count here by their jobs; their contract dollars (NAICS 54) no longer count in Government & Defense (review B). Staff of the federal labs run by private operators (Sandia, Los Alamos, Livermore, Oak Ridge, Idaho, Pacific Northwest, NREL, MITRE, Aerospace, RAND and others; university-run labs are in university payrolls, not NAICS 54) are estimated as the operator's FY2025 contract dollars ÷ $330,000 per staff member and taken out of R&D jobs (65,000 jobs), because the labs count in Government & Defense. Regional jobs are measured per metro since review B: county by county, a suburban office park earned regional jobs for serving its own metro. Suppressed 4-digit cells are filled from the state remainder by NAICS 54 jobs; Washington, DC’s private NAICS 54 total is itself suppressed and comes from Economic Base’s fill. No public source on large firms’ offices was usable, so the third candidate component was dropped.",
    "files": {
     "counties": "data/pillars/professional/counties.json",
     "detail": "data/pillars/professional/detail.json",
     "units": "data/pillars/professional/units.json"
    },
    "validation": {
-    "totals": "Professional services jobs 7.39M (NAICS 54 less 1.98M in computer systems design and 263k in biotech R&D); 3.18M above the expected level; pay $892B, regional $431B",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "totals": "Professional services jobs 7.33M (NAICS 54 less 1.98M in computer systems design, 263k in biotech R&D and an estimated 65k staff at privately run federal labs); 2.57M above the expected level per metro; pay $882B, regional $337B",
+    "checked": "2026-12-05 (after review B)",
+    "gate": "New York leads (120.4), then Washington (77.6), Los Angeles (67.7), Chicago and Boston. Since review B (2026-12-05) regional jobs are measured per metro and the staff of privately run federal labs are left out (Los Alamos, Albuquerque and the Tri-Cities fall to near zero), which moves Washington and Los Angeles up and New York and Atlanta down.",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.397,
-    "spearman_cpi": 0.423,
-    "r2_logpop": 0.513,
-    "elasticity_pop": 1.282,
-    "sens_max_shift": 4,
+    "spearman_pop": 0.218,
+    "spearman_cpi": 0.282,
+    "r2_logpop": 0.444,
+    "elasticity_pop": 1.229,
+    "sens_max_shift": 2,
     "sens_median_shift": 0,
     "sens_top10_note": "No single weight change of ±50% changes the top 10.",
     "top25": [
      [
       "New York, NY",
-      132.12
+      120.4
      ],
      [
       "Washington, DC",
-      70.85
+      77.61
      ],
      [
       "Los Angeles, CA",
-      54.92
+      67.67
      ],
      [
       "Chicago, IL",
-      44.7
+      47.6
      ],
      [
       "Boston, MA",
-      39.19
+      44.26
      ],
      [
       "San Francisco, CA",
-      36.76
+      38.94
      ],
      [
       "Houston, TX",
-      31.86
-     ],
-     [
-      "Dallas, TX",
-      30.6
-     ],
-     [
-      "Atlanta, GA",
-      29.53
-     ],
-     [
-      "Denver, CO",
-      25.76
-     ],
-     [
-      "Detroit, MI",
-      25.21
+      33.84
      ],
      [
       "Miami, FL",
-      24.88
+      31.35
+     ],
+     [
+      "Dallas, TX",
+      30.37
+     ],
+     [
+      "Detroit, MI",
+      30.36
+     ],
+     [
+      "Denver, CO",
+      29.4
+     ],
+     [
+      "Atlanta, GA",
+      25.59
      ],
      [
       "Philadelphia, PA",
-      19.17
-     ],
-     [
-      "Austin, TX",
-      16.78
+      21.29
      ],
      [
       "San Jose, CA",
-      16.22
-     ],
-     [
-      "Seattle, WA",
-      16.08
-     ],
-     [
-      "Minneapolis, MN",
-      15.91
+      20.06
      ],
      [
       "San Diego, CA",
-      15.69
+      19.82
+     ],
+     [
+      "Austin, TX",
+      19.22
+     ],
+     [
+      "Seattle, WA",
+      16.61
      ],
      [
       "Tampa, FL",
-      14.85
+      16.08
      ],
      [
       "Baltimore, MD",
-      12.66
+      14.52
+     ],
+     [
+      "Minneapolis, MN",
+      13.49
      ],
      [
       "Orlando, FL",
-      11.51
+      11.44
      ],
      [
-      "Nashville, TN",
-      10.68
+      "Salt Lake City, UT",
+      11.17
      ],
      [
       "Raleigh, NC",
-      9.82
+      11.01
      ],
      [
-      "Charlotte, NC",
-      9.48
-     ],
-     [
-      "Kansas City, MO",
+      "Huntsville, AL",
       9.24
+     ],
+     [
+      "Nashville, TN",
+      9.2
      ]
     ]
    },
@@ -1632,6 +1635,7 @@
    },
    "validation": {
     "totals": "Tech jobs 3.68M (software publishing 571k, telecommunications 537k, data processing and hosting 432k, web search and other information 161k, computer systems design 1.98M); pay $704B; technology patents 329,408 of 707,742",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.884,
@@ -1742,8 +1746,7 @@
       "Salt Lake City, UT",
       6.82
      ]
-    ],
-    "checked": "2026-12-01 (after review steps 1-6)"
+    ]
    },
    "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Technology & Information takes over from it (its links open here), built by regions/pillars/build_tech.py: tech jobs, tech pay and technology invention, a third each. Invention is Innovation & Venture’s fractional patent count by inventor county, split by each patent’s primary CPC class: computing, communication and electronics here; drugs, biotechnology and devices to Health Care; energy technologies and agriculture to Energy & Resources; the rest to Manufacturing. Atlas units: the information industries by NAICS 51 jobs and computer systems design by NAICS 54 jobs (QCEW piece file; subarea keys), patents as placed for Innovation & Venture (inventors by city, shared by degree-holding residents) times the county’s technology share; pieces add up to their counties. Business formation moved to Talent and risk capital (Form D, SBIR/STTR) to Finance & Capital.",
    "short": "Technology"
@@ -1753,7 +1756,7 @@
    "name": "Government & Defense",
    "status": "live",
    "phase": 6,
-   "version": "3.1",
+   "version": "3.2",
    "question": "The weight of federal, military and state government, federal contracting and federal labs.",
    "components": [
     {
@@ -1779,7 +1782,7 @@
     },
     {
      "label": "Federal contracts",
-     "measure": "Contract obligations by place of performance; health-insurance pass-throughs (NAICS 524114: VA Community Care, TRICARE) excluded; negative county totals set to zero; contracts to the operators of the federal labs (FFRDCs) left out, since the labs count by their R&D",
+     "measure": "Contract obligations by place of performance; health-insurance pass-throughs (NAICS 524114: VA Community Care, TRICARE) excluded; negative county totals set to zero; contracts to the operators of the federal labs (FFRDCs) left out, since the labs count by their R&D; since review B (2026-12-05) also less contracts for manufacturing (NAICS 31–33), information (51) and professional, scientific and technical services (54), whose jobs Manufacturing, Technology & Information and Professional Services score (each county keeps its obligations less those sectors, at most its earlier value)",
      "source": "USAspending.gov",
      "vintage": "FY2025",
      "weight": 0.2222
@@ -1796,7 +1799,7 @@
    "structure": "Government employment mix: effective number of public employers by jobs (federal civilian, military, state, local)",
    "flows": "Federal contract flows: FY2025 contract obligations from the contractor’s county to the place-of-performance county (USAspending; top 400 contractor counties, 97% of obligations)",
    "intensity_base": "Population",
-   "caveats": "Contracts follow the place of performance agencies report; some large contracts are booked at a contracting office. Military counts residents, so bases near county lines spread to neighbours. Local government (mostly schools) is shown but not scored: it follows population.",
+   "caveats": "Contracts follow the place of performance agencies report; some large contracts are booked at a contracting office. Military counts residents, so bases near county lines spread to neighbours. Local government (mostly schools) is shown but not scored: it follows population. Since review B (2026-12-05) federal contracts count construction, services other than professional and technical, health care, wholesale and the like ($157B of $697B); the aircraft, shipbuilding, defence electronics and engineering contracts that dominated the measure are left to the industry pillars, so Government & Defense no longer counts the same work twice.",
    "files": {
     "counties": "data/pillars/public/counties.json",
     "detail": "data/pillars/public/detail.json",
@@ -1804,118 +1807,118 @@
     "units": "data/pillars/public/units.json"
    },
    "validation": {
-    "gate": "Washington leads far ahead (119 points), then Virginia Beach (military), Dallas–Fort Worth (aircraft contracts in Tarrant County), Los Angeles and San Diego.",
-    "totals": "Federal civilian jobs 1.85M after leaving out the Postal Service and 0.36M at VA and military hospitals (counted in Health Care); armed forces 1.29M; state government jobs 2.47M after leaving out 2.36M at state schools, colleges, universities and hospitals; federal contracts $651B after leaving out $37.9B to FFRDC operators and Johns Hopkins APL; lab R&D $31.9B",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "gate": "Washington leads far ahead (102.9), then Virginia Beach (military), Los Angeles, San Diego and New York. Since review B (2026-12-05) federal contracts leave out manufacturing, information and professional services, so Dallas–Fort Worth's aircraft contracts no longer count here (9.4 points, was 28.7).",
+    "totals": "Federal civilian jobs 1.85M after leaving out the Postal Service and 0.36M at VA and military hospitals (counted in Health Care); armed forces 1.29M; state government jobs 2.47M after leaving out 2.36M at state schools, colleges, universities and hospitals; federal contracts $157B after leaving out $524B for manufacturing, information and professional services (NAICS 31–33, 51, 54) and $37.9B to FFRDC operators and Johns Hopkins APL; lab R&D $31.9B",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.79,
-    "spearman_cpi": 0.493,
-    "r2_logpop": 0.589,
-    "elasticity_pop": 1.189,
-    "sens_max_shift": 16,
+    "spearman_pop": 0.773,
+    "spearman_cpi": 0.465,
+    "r2_logpop": 0.574,
+    "elasticity_pop": 1.176,
+    "sens_max_shift": 14,
     "sens_median_shift": 1,
-    "sens_top10_note": "Raising military brings Honolulu, HI into the top 10; halving lab R&D brings Honolulu, HI into the top 10.",
+    "sens_top10_note": "Halving lab R&D brings Philadelphia, PA into the top 10.",
     "top25": [
      [
       "Washington, DC",
-      119.18
+      102.89
      ],
      [
       "Virginia Beach, VA",
-      30.6
-     ],
-     [
-      "Dallas, TX",
-      28.74
+      33.03
      ],
      [
       "Los Angeles, CA",
-      26.47
+      29.97
      ],
      [
       "San Diego, CA",
-      25.69
-     ],
-     [
-      "Boston, MA",
-      20.92
+      25.47
      ],
      [
       "New York, NY",
-      20.25
+      21.11
      ],
      [
       "San Francisco, CA",
-      19.61
+      20.49
      ],
      [
       "Chicago, IL",
-      18.36
-     ],
-     [
-      "Baltimore, MD",
-      18.08
+      19.78
      ],
      [
       "Honolulu, HI",
-      15.63
+      18.89
+     ],
+     [
+      "Boston, MA",
+      18.1
+     ],
+     [
+      "Baltimore, MD",
+      15.8
      ],
      [
       "Philadelphia, PA",
-      14.38
-     ],
-     [
-      "Denver, CO",
-      12.27
-     ],
-     [
-      "Seattle, WA",
-      11.85
-     ],
-     [
-      "San Antonio, TX",
-      11.37
-     ],
-     [
-      "Atlanta, GA",
-      10.88
-     ],
-     [
-      "Albuquerque, NM",
-      10.06
-     ],
-     [
-      "Sacramento, CA",
-      9.71
-     ],
-     [
-      "Colorado Springs, CO",
-      9.29
-     ],
-     [
-      "Tucson, AZ",
-      9.13
-     ],
-     [
-      "Houston, TX",
-      8.38
-     ],
-     [
-      "Huntsville, AL",
-      8.37
+      14.25
      ],
      [
       "Knoxville, TN",
-      8.19
+      12.46
+     ],
+     [
+      "Denver, CO",
+      11.8
+     ],
+     [
+      "Albuquerque, NM",
+      11.36
+     ],
+     [
+      "San Antonio, TX",
+      11.25
+     ],
+     [
+      "Seattle, WA",
+      10.96
+     ],
+     [
+      "Atlanta, GA",
+      10.11
+     ],
+     [
+      "Houston, TX",
+      10.02
+     ],
+     [
+      "Sacramento, CA",
+      10.0
+     ],
+     [
+      "Augusta, GA",
+      9.63
+     ],
+     [
+      "Dallas, TX",
+      9.36
+     ],
+     [
+      "Colorado Springs, CO",
+      9.27
+     ],
+     [
+      "Kennewick, WA",
+      9.01
+     ],
+     [
+      "Kansas City, MO",
+      8.36
      ],
      [
       "Fayetteville, NC",
-      8.19
-     ],
-     [
-      "Oklahoma City, OK",
-      8.04
+      8.33
      ]
     ]
    },
@@ -1928,37 +1931,29 @@
    "name": "Finance & Capital",
    "status": "live",
    "phase": 7,
-   "version": "1.1",
-   "question": "Where money is managed, banked and insured: finance jobs, bank deposits, investment advisers and bank headquarters.",
+   "version": "1.2",
+   "question": "Where money is managed, banked and insured: finance jobs, bank deposits, investment advisers and risk capital.",
    "components": [
     {
      "label": "Finance jobs",
      "measure": "Private finance and insurance jobs (NAICS 52); suppressed county cells filled from the state remainder",
      "source": "BLS QCEW, county",
      "vintage": "2025",
-     "weight": 0.255
+     "weight": 0.3072
     },
     {
      "label": "Bank and credit union deposits",
      "measure": "Bank deposits by branch (FDIC) plus credit union shares and deposits spread equally over each credit union’s offices (NCUA); each office capped at $2B so national booking offices (card, online and industrial banks) count as local markets",
      "source": "FDIC Summary of Deposits; NCUA credit union call reports (5300) and branch file",
      "vintage": "June 30, 2025 (banks); June 30, 2026 (credit unions)",
-     "weight": 0.2125
+     "weight": 0.256
     },
     {
      "label": "Investment adviser assets",
      "measure": "Regulatory assets under management of SEC-registered investment advisers, by main office, √ per adviser, rescaled",
      "source": "SEC Form ADV (Information about Registered Investment Advisers)",
      "vintage": "November 2, 2026 (SEC monthly file)",
-     "weight": 0.2125,
-     "compress": "sqrt per facility"
-    },
-    {
-     "label": "Bank headquarters",
-     "measure": "Bank assets summed by holding company and placed at its headquarters (independent banks at their own), √ per holding company, rescaled",
-     "source": "FDIC BankFind institutions",
-     "vintage": "June 30, 2026",
-     "weight": 0.17,
+     "weight": 0.256,
      "compress": "sqrt per facility"
     },
     {
@@ -1966,13 +1961,13 @@
      "measure": "Form D amount sold by operating companies in technology-related industries (pooled funds, real estate, finance, M&A excluded; √ per issuer) and SBIR/STTR award amounts, half each",
      "source": "SEC EDGAR; SBIR.gov",
      "vintage": "Form D 2021–2025; SBIR 2019–2023 (latest in the SBIR.gov file)",
-     "weight": 0.15
+     "weight": 0.1807
     }
    ],
    "structure": "Finance mix: effective number of finance subsectors by jobs (banking and credit, securities and investments, insurance, funds and trusts)",
    "flows": "Deposit control: deposits at each branch (FDIC Summary of Deposits, June 2025, capped at $2B) linked to the headquarters of the bank’s holding company",
    "intensity_base": "Jobs",
-   "caveats": "Deposits are booked at the branch that holds the account: card, online and industrial banks book deposits gathered nationwide at one office (Sioux Falls, Wilmington, Salt Lake City), so each branch is capped at $2B and deposits as booked are shown for context only. Bank charters often sit away from the corporate headquarters (JPMorgan Chase Bank in Ohio, Wells Fargo and Citibank in Sioux Falls), so assets are placed at the holding company’s headquarters. Investment advisers are placed at their main office, not where assets are invested.",
+   "caveats": "Deposits are booked at the branch that holds the account: card, online and industrial banks book deposits gathered nationwide at one office (Sioux Falls, Wilmington, Salt Lake City), so each branch is capped at $2B and deposits as booked are shown for context only. Bank headquarters (17%) left the score in review B (2026-12-05) and its weight was shared among the other components: a holding company books its banks’ assets at its head office wherever the banks operate, and the deposits component already places the branches. Assets headquartered (at the holding company, since charters often sit elsewhere) are shown as context. Investment advisers are placed at their main office, not where assets are invested.",
    "files": {
     "counties": "data/pillars/finance/counties.json",
     "detail": "data/pillars/finance/detail.json",
@@ -1980,118 +1975,118 @@
     "units": "data/pillars/finance/units.json"
    },
    "validation": {
-    "gate": "New York leads far ahead (130.8), then Los Angeles, Chicago, Boston and Dallas. Since step 5 bank headquarters sit at their holding company's city (Wells Fargo in San Francisco) and foreign banks at their US headquarters.",
-    "totals": "Finance and insurance jobs 5.57M; deposits $18.0T as booked ($12.2T after the per-branch cap, credit unions $2.09T); bank assets $26.7T at about 4,000 holding companies and independent banks; adviser regulatory assets $161T at SEC-registered advisers",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "gate": "New York leads far ahead (129.1), then Boston, Los Angeles, San Francisco and Chicago. Since review B (2026-12-05) bank headquarters are context only; their 17% went to jobs, deposits, advisers and risk capital in proportion.",
+    "totals": "Finance and insurance jobs 5.57M; deposits $18.0T as booked ($12.2T after the per-branch cap, credit unions $2.09T); adviser regulatory assets $161T at SEC-registered advisers; Form D $422B and SBIR/STTR $19.7B (risk capital); bank assets $26.7T at about 4,000 holding companies (context, not scored)",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.842,
-    "spearman_cpi": 0.672,
-    "r2_logpop": 0.702,
-    "elasticity_pop": 1.056,
+    "spearman_pop": 0.924,
+    "spearman_cpi": 0.689,
+    "r2_logpop": 0.706,
+    "elasticity_pop": 1.167,
     "sens_max_shift": 6,
     "sens_median_shift": 0,
-    "sens_top10_note": "Raising jobs brings Atlanta, GA into the top 10; raising deposits brings Atlanta, GA into the top 10; halving bank headquarters brings Atlanta, GA into the top 10.",
+    "sens_top10_note": "No single weight change of ±50% changes the top 10.",
     "top25": [
      [
       "New York, NY",
-      122.96
+      129.06
      ],
      [
       "Boston, MA",
-      43.93
+      47.75
      ],
      [
       "Los Angeles, CA",
-      43.14
+      47.69
      ],
      [
       "San Francisco, CA",
-      37.51
+      41.67
      ],
      [
       "Chicago, IL",
-      35.17
-     ],
-     [
-      "Dallas, TX",
-      27.16
+      37.28
      ],
      [
       "Philadelphia, PA",
-      26.87
+      29.55
+     ],
+     [
+      "Dallas, TX",
+      28.83
      ],
      [
       "Miami, FL",
-      21.84
+      24.24
      ],
      [
       "Washington, DC",
-      21.35
-     ],
-     [
-      "Minneapolis, MN",
-      16.16
+      22.95
      ],
      [
       "Atlanta, GA",
-      15.83
+      17.48
      ],
      [
       "Houston, TX",
-      15.08
+      16.24
+     ],
+     [
+      "Minneapolis, MN",
+      15.51
      ],
      [
       "Phoenix, AZ",
-      12.66
+      14.52
      ],
      [
       "Seattle, WA",
-      12.31
-     ],
-     [
-      "Charlotte, NC",
-      12.18
+      13.65
      ],
      [
       "Denver, CO",
-      12.08
+      13.59
      ],
      [
       "San Diego, CA",
-      11.45
+      13.43
      ],
      [
       "San Jose, CA",
-      11.01
-     ],
-     [
-      "St. Louis, MO",
-      10.35
-     ],
-     [
-      "Bridgeport, CT",
-      10.2
+      13.12
      ],
      [
       "Austin, TX",
-      10.07
+      11.72
+     ],
+     [
+      "Bridgeport, CT",
+      11.14
+     ],
+     [
+      "Charlotte, NC",
+      10.86
      ],
      [
       "Tampa, FL",
-      9.33
+      10.46
+     ],
+     [
+      "St. Louis, MO",
+      10.26
      ],
      [
       "Detroit, MI",
-      9.02
+      9.9
+     ],
+     [
+      "Baltimore, MD",
+      8.86
      ],
      [
       "Pittsburgh, PA",
-      8.66
-     ],
-     [
-      "Salt Lake City, UT",
-      8.03
+      8.18
      ]
     ]
    },
@@ -2104,12 +2099,12 @@
    "name": "Health Care",
    "status": "live",
    "phase": 8,
-   "version": "3.2",
+   "version": "3.3",
    "question": "Where health care serves a wider region: care centres, patients from elsewhere, physicians and the life sciences industry.",
    "components": [
     {
      "label": "Regional health jobs",
-     "measure": "Health care jobs (ambulatory care 621, private; hospitals 622, all ownerships) above the rate per resident expected for the county's population: a log-log curve through the counties, shifted to pass through the median county",
+     "measure": "Health care jobs (ambulatory care 621, private; hospitals 622, all ownerships) above the rate per resident expected for the population of the area's metro (CBSA; counties outside a CBSA on their own): a log-log curve through the counties, shifted to pass through the median county, flat above 500,000 residents; each metro's jobs above the rate are shared among its counties by their health care jobs (since review B, 2026-12-05; before, county by county)",
      "source": "BLS QCEW, county",
      "vintage": "2025",
      "weight": 0.27
@@ -2146,7 +2141,7 @@
    "structure": "Health mix: effective number of subsectors by jobs (ambulatory care, hospitals, pharmaceuticals, medical devices, biotech R&D)",
    "flows": "Patient flows: Medicare fee-for-service inpatient cases from the patient’s home ZIP to the hospital (CMS Hospital Service Area File 2025)",
    "intensity_base": "Population",
-   "caveats": "A stay counts as regional when the patient lives 50 km or more from the hospital, and beyond 500 km only at a hospital with a major medical school affiliation; a regional referral within 50 km is not counted. 87% of HSAF rows are suppressed (1–10 cases) and counted as 3. Regional health jobs include home care where it is a large employer (Brooklyn, the Bronx).",
+   "caveats": "A stay counts as regional when the patient lives 50 km or more from the hospital, and beyond 500 km only at a hospital with a major medical school affiliation; a regional referral within 50 km is not counted. 87% of HSAF rows are suppressed (1–10 cases) and counted as 3. Regional health jobs include home care where it is a large employer (Brooklyn, the Bronx). Since review B (2026-12-05) regional jobs are measured per metro: county by county, a suburb with a large hospital earned regional jobs for serving its own metro while the core county lost them to its suburbs' deficit. Regional jobs are already benchmarked against the metro’s size, so the size-adjusted headline adjusts that component a second time; read it with the points.",
    "files": {
     "counties": "data/pillars/health/counties.json",
     "detail": "data/pillars/health/detail.json",
@@ -2154,118 +2149,118 @@
     "units": "data/pillars/health/units.json"
    },
    "validation": {
-    "gate": "New York leads (75.0), then Boston, Chicago, Philadelphia and Los Angeles. Since step 5 the regional-jobs benchmark is flat above 500,000 residents, so the largest hubs (Houston, Dallas, Chicago) count regional jobs again, and stays from beyond 500 km count only at major teaching hospitals. The size-adjusted measure is the headline.",
-    "totals": "Regional health jobs 3.01M (above a curve through the median county, flat above 500k residents); Medicare inpatient cases 15.8M placed, 2.69M regional (50 km or more; beyond 500 km at major teaching hospitals only); physicians 709,711; life sciences jobs 0.92M",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "gate": "New York leads (88.5), then Boston (45.8), Los Angeles, Philadelphia and San Francisco. Since review B (2026-12-05) regional health jobs are measured per metro, so a suburb's hospitals no longer earn regional jobs for serving their own metro: Chicago falls to 20.1 and Dallas–Fort Worth to 14.0. The size-adjusted measure is the headline.",
+    "totals": "Regional health jobs 1.65M (above a curve through the median county, flat above 500k residents, per metro; 3.01M county by county before review B); Medicare inpatient cases 15.8M placed, 2.69M regional (50 km or more; beyond 500 km at major teaching hospitals only); physicians 709,711; life sciences jobs 0.92M",
+    "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.844,
-    "spearman_cpi": 0.657,
-    "r2_logpop": 0.753,
-    "elasticity_pop": 1.186,
-    "sens_max_shift": 6,
+    "spearman_pop": 0.794,
+    "spearman_cpi": 0.633,
+    "r2_logpop": 0.711,
+    "elasticity_pop": 1.099,
+    "sens_max_shift": 9,
     "sens_median_shift": 1,
-    "sens_top10_note": "Raising regional health jobs brings Atlanta, GA into the top 10; halving non-resident stays brings Washington, DC into the top 10; halving life sciences brings Atlanta, GA into the top 10; raising life sciences brings Washington, DC into the top 10.",
+    "sens_top10_note": "Halving regional health jobs brings Minneapolis, MN into the top 10; raising regional health jobs brings Miami, FL into the top 10; halving non-resident stays brings Minneapolis, MN and Miami, FL into the top 10; halving physicians brings Minneapolis, MN into the top 10; 2 other single changes also alter it.",
     "top25": [
      [
       "New York, NY",
-      73.63
+      88.54
      ],
      [
       "Boston, MA",
-      43.3
+      45.83
      ],
      [
       "Los Angeles, CA",
-      27.96
+      27.9
      ],
      [
       "Philadelphia, PA",
-      26.1
+      26.68
      ],
      [
       "San Francisco, CA",
-      25.79
+      24.36
      ],
      [
       "Chicago, IL",
-      24.68
-     ],
-     [
-      "Dallas, TX",
-      18.55
+      20.12
      ],
      [
       "San Diego, CA",
       16.35
      ],
      [
-      "Minneapolis, MN",
-      16.26
+      "Indianapolis, IN",
+      14.38
+     ],
+     [
+      "Dallas, TX",
+      13.96
      ],
      [
       "Houston, TX",
-      15.34
+      13.44
      ],
      [
-      "Washington, DC",
-      14.48
-     ],
-     [
-      "Atlanta, GA",
-      14.13
-     ],
-     [
-      "Indianapolis, IN",
-      13.91
+      "Minneapolis, MN",
+      13.38
      ],
      [
       "Miami, FL",
-      12.62
+      12.83
+     ],
+     [
+      "Washington, DC",
+      11.89
      ],
      [
       "Phoenix, AZ",
-      12.52
-     ],
-     [
-      "St. Louis, MO",
-      11.53
-     ],
-     [
-      "Seattle, WA",
-      10.64
-     ],
-     [
-      "Nashville, TN",
-      10.27
+      10.86
      ],
      [
       "San Jose, CA",
-      9.95
+      10.23
+     ],
+     [
+      "Seattle, WA",
+      10.19
+     ],
+     [
+      "Atlanta, GA",
+      9.72
      ],
      [
       "Columbus, OH",
-      9.32
+      9.23
      ],
      [
-      "Detroit, MI",
-      8.93
+      "St. Louis, MO",
+      8.99
      ],
      [
       "Baltimore, MD",
-      8.92
-     ],
-     [
-      "Pittsburgh, PA",
-      8.88
+      8.86
      ],
      [
       "Durham, NC",
-      8.67
+      8.68
      ],
      [
-      "Tampa, FL",
-      8.56
+      "Rochester, MN",
+      8.5
+     ],
+     [
+      "Detroit, MI",
+      8.35
+     ],
+     [
+      "Pittsburgh, PA",
+      8.28
+     ],
+     [
+      "Nashville, TN",
+      8.25
      ]
     ]
    },
@@ -2879,7 +2874,7 @@
     },
     {
      "label": "Metro profiles",
-     "measure": "Eight clusters (seven until stage 3 of the expansion, 2026-12-05) of the 925 CBSAs on log shrunk intensity in all scored pillars (twelve since 2026-12-05) (κ = 1 point), k-means (50 starts), named by rule; subtypes by k-means within each profile where a split is stable under resampling; other levels take the nearest type and subtype, or with the toggle types re-clustered at that level",
+     "measure": "Eight clusters of the 397 CBSAs of 100,000+ residents on log shrunk intensity in all twelve scored pillars, each pillar standardized (z-score) so every pillar counts alike; κ = 0.25 point toward the typical 100k+ metro; k-means (50 starts), k = 8 checked for stability at each build; the 528 smaller CBSAs take the nearest profile; named by rule; subtypes by k-means within each profile where a split is stable under resampling; other levels take the nearest type and subtype, or, for divisions and CSAs, with the toggle types re-clustered at that level (since review B, 2026-12-05)",
      "source": "All live pillars",
      "vintage": "as pillars"
     },
@@ -2893,11 +2888,11 @@
    "structure": "Leading pillar: the weighted pillar with the highest standardized log intensity (shrunk toward the national mix), with a runner-up",
    "flows": "Not applicable",
    "intensity_base": "Population",
-   "version": "2.3",
+   "version": "3.0",
    "files": {
     "profiles": "data/pillars/composite/profiles.json"
    },
-   "notes": "Stage 3 of the pillar expansion (2026-12-05): Technology & Information replaces Innovation & Venture in the Composite (still twelve pillars at equal weights); links that weight Innovation & Venture give that weight to Technology & Information. Metro profiles version 2.3: with Technology & Information, k = 7 no longer found a resort profile (the resort metros merged into the national mix), so k = 8 is used: the seven familiar profiles come back and the capitals split in two, by rule: the highest Technology & Information centre is Tech and knowledge hubs (13 CBSAs: Washington, Boston, San Francisco, Seattle, San Diego, Denver, Austin, San Jose; technology 2.9×, professional services 2.3×), and Command centers (30: New York, Los Angeles, Chicago, Dallas, Atlanta, Miami, Philadelphia, Detroit) the highest Corporate Power among the rest, with subtypes Corporate and professional capitals and Industrial and medical headquarters. Silhouette 0.29, R² 0.48 against 0.13 for six population-size groups; 61 of 925 CBSAs change profile. Talent and Technology & Information points rank-correlate at 0.91 (both track population); Technology & Information and Professional Services are the closest pair of intensities (0.71). Stage 2 of the pillar expansion (2026-12-05): Professional Services joins, so the Composite has twelve pillars at equal weights. Links with eleven weights (made between stages 1 and 2) are read in that order and Professional Services takes 1; links with ten weights as below. Metro profiles version 2.2 re-clustered on the twelve pillars: silhouette 0.28, R² 0.45 against 0.13 for six population-size groups; 77 of 925 CBSAs change type, most of them (38) from Branch and residential metros to Balanced, since Branch metros stand out by having few professional jobs. Command centers now lead in Professional Services too (1.47×); their subtypes are Corporate and finance capitals and Corporate and government hubs. Innovation & Venture and Professional Services are the closest pair of intensities (0.65). Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
+   "notes": "Metro profiles version 3.0 (review B, 2026-12-05): the profiles had mostly sorted metros by size (κ = 1 point flattened most areas under 100,000 onto the national mix, and Balanced held 546 CBSAs, 437 of them under 100k) and weighted pillars by their spread (Energy about 30 times Talent). Now each pillar's log intensity is standardized, the 397 CBSAs of 100,000+ are clustered and the smaller ones take the nearest centre (their fit shows how clearly), and very small areas are pulled toward the typical metro with κ = 0.25 point. k = 6 to 10 are all stable under resampling (adjusted Rand 0.60–0.77) with silhouettes 0.13–0.15 that move by up to 0.015 between seeds, so the data do not pick k: k = 8 is kept because it keeps the tech and knowledge capitals apart from Command centers, and each build checks that it is still stable and within 0.02 of the best stable silhouette; rebuilds start from the previous centres. Each profile's stability (mean Jaccard overlap across resamples) is in the file. Sizes: Balanced 446, Resort 104, Energy, resource and port 90, Government 89, Research 77, Command 53, Branch 44, Tech and knowledge 22 (New York joins the Tech and knowledge hubs, borderline; Houston moves to Command centers). Command centers is no longer named by elimination: its centre has the highest Corporate Power after the tech hubs are named (1.20× against their 0.92×). R² 0.487 against 0.111 for six population-size groups, on the same standardized measure; no split within a CBSA profile is stable on its 100k+ members, so CBSA profiles have no subtypes in this version (re-clustered levels keep theirs). Counties take Balanced 1,891 times of 3,144 (2,440 before). The re-clustered toggle is no longer offered for counties: county clusters (core counties, suburbs, rural counties) do not match the metro profiles, so their names misled. Stage 3 of the pillar expansion (2026-12-05): Technology & Information replaces Innovation & Venture in the Composite (still twelve pillars at equal weights); links that weight Innovation & Venture give that weight to Technology & Information. Metro profiles version 2.3: with Technology & Information, k = 7 no longer found a resort profile (the resort metros merged into the national mix), so k = 8 is used: the seven familiar profiles come back and the capitals split in two, by rule: the highest Technology & Information centre is Tech and knowledge hubs (13 CBSAs: Washington, Boston, San Francisco, Seattle, San Diego, Denver, Austin, San Jose; technology 2.9×, professional services 2.3×), and Command centers (30: New York, Los Angeles, Chicago, Dallas, Atlanta, Miami, Philadelphia, Detroit) the highest Corporate Power among the rest, with subtypes Corporate and professional capitals and Industrial and medical headquarters. Silhouette 0.29, R² 0.48 against 0.13 for six population-size groups; 61 of 925 CBSAs change profile. Talent and Technology & Information points rank-correlate at 0.91 (both track population); Technology & Information and Professional Services are the closest pair of intensities (0.71). Stage 2 of the pillar expansion (2026-12-05): Professional Services joins, so the Composite has twelve pillars at equal weights. Links with eleven weights (made between stages 1 and 2) are read in that order and Professional Services takes 1; links with ten weights as below. Metro profiles version 2.2 re-clustered on the twelve pillars: silhouette 0.28, R² 0.45 against 0.13 for six population-size groups; 77 of 925 CBSAs change type, most of them (38) from Branch and residential metros to Balanced, since Branch metros stand out by having few professional jobs. Command centers now lead in Professional Services too (1.47×); their subtypes are Corporate and finance capitals and Corporate and government hubs. Innovation & Venture and Professional Services are the closest pair of intensities (0.65). Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
    "sheet": "https://claude.ai/artifact/JJhvMnuqpWBK5NYMr3Mtrq",
    "short": "Composite"
   }

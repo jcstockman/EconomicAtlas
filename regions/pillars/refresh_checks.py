@@ -81,7 +81,7 @@ def main():
         v = checks(pf, cpi, cb, pop_of, short)
         old = P[pid].get("validation") or {}
         new = {**{k: x for k, x in old.items() if k not in v and k not in ("spearman_jobs", "spearman_labor", "spearman_innovation", "intensity_spearman_pop", "intensity_median", "intensity_high", "intensity_low")}, **v}
-        new.update(prose.get(pid, {})); new["checked"] = "2026-12-01 (after review steps 1-6)"
+        new.update(prose.get(pid, {})); new["checked"] = "2026-12-05 (after review B)"
         P[pid]["validation"] = new
         print(f"{pid:15} pop {v['spearman_pop']:.3f} cpi {v['spearman_cpi']:.3f} R2 {v['r2_logpop']:.3f} el {v['elasticity_pop']:.3f} shift max {v['sens_max_shift']} "
               f"med {v['sens_median_shift']}; top5 {v['top25'][:5]}\n   {v['sens_top10_note']}")

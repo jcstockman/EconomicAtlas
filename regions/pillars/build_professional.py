@@ -6,12 +6,16 @@ systems design (5415: Technology & Information's, from stage 3) and biotechnolog
 sciences). Management of companies (55) stays out: headquarters are Corporate Power's.
 
   regional professional jobs (50)  p_reg, regjobs   professional jobs above the rate per resident expected for the
-                                                    county's population: log(rate) on log(population) across counties of
-                                                    5,000+ with professional jobs, shifted through the median county and
-                                                    held flat above 500,000 residents (Health Care's regional jobs method)
+                                                    population of the county's metro area (CBSA; counties outside one
+                                                    alone): log(rate) on log(population) across counties of 5,000+ with
+                                                    professional jobs, shifted through the median county and held flat
+                                                    above 500,000 residents; each metro's excess is shared to its counties
+                                                    by their professional jobs (since review B, 2026-12-05; before, county
+                                                    by county). Health Care's regional jobs method.
   regional professional pay (50)   p_pay, regpay    those jobs x the county's average professional pay (QCEW total wages)
   context                          profjobs, profpay, the eight industries (legal ... other), compsys and biotech (left
-                                   out), pop, jobs
+                                   out), labjobs (left out: estimated staff of privately run federal labs, which count in
+                                   Government & Defense; review B), pop, jobs
 Counties: NAICS 54 jobs are Economic Base's (Labor's sector file: suppressed county cells filled from the county's
 undisclosed jobs). The 4-digit industries (5411-5419) are QCEW's county cells; a suppressed cell takes its state's
 undisclosed remainder in proportion to the county's NAICS 54 jobs, and each county's industries are then scaled to its
@@ -21,7 +25,8 @@ nation's, average when nothing is undisclosed). "fill" = points x the share of t
 filled cells.
 Atlas units: whole counties keep their county row. Pieces take each county value x their share of the county's NAICS 54
 jobs (the QCEW piece file); regional jobs and pay by each piece's own professional jobs and residents against the rate
-expected for its county's population (as Health Care), so pieces add up exactly to their county; subareas the same
+expected for its county's population (split counties are all above the 500,000 at which the rate is flat, so this is
+also the metro's rate), so pieces add up exactly to their county; subareas the same
 within their piece, by the subarea NAICS 54 job key.
 Writes professional_counties.json, professional_units.json and professional_detail.json next to this script
 (published as data/pillars/professional/counties.json, units.json and detail.json).
@@ -37,7 +42,14 @@ import build_crosswalk as bx  # noqa: E402
 import subarea_parents as sp  # noqa: E402
 
 QCEW_IND = "https://data.bls.gov/cew/data/api/2025/a/industry/{n}.csv"
-VERSION = "1.0"
+VERSION = "1.1"
+# (review 2026-12-05) staff of privately run FFRDCs come out of scientific R&D jobs: the labs count in Government &
+# Defense by their R&D. Staff are estimated as the operator's FY2025 obligations in the county ÷ LAB_COST (fully loaded
+# cost per employee: LANL, Sandia and LLNL budgets ÷ headcounts are $300k-360k), at most the county's R&D jobs. Labs run
+# by universities employ university staff (colleges, NAICS 6113), not private NAICS 54, and are left alone here.
+LAB_COST = 330000.0
+UNIV_OPS = {"CALIFORNIA INSTITUTE OF TECHNOLOGY", "MASSACHUSETTS INSTITUTE OF TECHNOLOGY", "REGENTS OF THE UNIVERSITY OF CALIFORNIA",
+            "LELAND STANFORD JUNIOR UNIVERSITY", "CARNEGIE MELLON UNIVERSITY", "JOHNS HOPKINS UNIVERSITY APPLIED PHYSICS LABORATORY"}
 W = {"reg": 0.5, "pay": 0.5}
 IND = [("5411", "legal", "Legal services"), ("5412", "acct", "Accounting and tax"), ("5413", "arch", "Architecture and engineering"),
        ("5414", "design", "Specialized design"), ("5415", "compsys", "Computer systems design"), ("5416", "consult", "Management and technical consulting"),
@@ -45,7 +57,7 @@ IND = [("5411", "legal", "Legal services"), ("5412", "acct", "Accounting and tax
 NET = [k for _, k, _ in IND if k != "compsys"]
 LAB = {k: t for _, k, t in IND} | {"rnd": "Scientific research and development (less biotechnology)"}
 RATE_FLAT = 5e5
-F = ["pts", "p_reg", "p_pay", "profjobs", "regjobs", "profpay", "regpay"] + NET + ["compsys", "biotech", "pop", "jobs", "alloc", "fill"]
+F = ["pts", "p_reg", "p_pay", "profjobs", "regjobs", "profpay", "regpay"] + NET + ["labjobs", "compsys", "biotech", "pop", "jobs", "alloc", "fill"]
 
 
 def rnd(x):
@@ -132,24 +144,46 @@ def main():
         n["profpay"] = sum(cw[c][k] for k in NET if k != "rnd") + wr * n["rnd"]
         fj = sum(n[k] for k in NET if filled[c].get(k))
         n["_fsh"] = fj / n["profjobs"] if n["profjobs"] > 0 else 0.0
-        n["pop"] = pop.get(c, 0.0); n["jobs"] = jobs.get(c, 0.0); NC[c] = n
+        n["pop"] = pop.get(c, 0.0); n["jobs"] = jobs.get(c, 0.0); n["_wr"] = wr; n["labjobs"] = 0.0; NC[c] = n
+    import build_regroup as brg   # FFRDC operators and their obligations by county (cached USAspending queries)
+    staff = collections.Counter()
+    for name, (ueis, _) in brg.OPERATORS.items():
+        if name not in UNIV_OPS:
+            for c, v in brg.operator_contracts(name, ueis).items():
+                staff[c] += v / LAB_COST
+    for c, st in staff.items():
+        if c in NC and st > 0:
+            n = NC[c]; cut = min(st, n["rnd"])
+            n["rnd"] -= cut; n["profjobs"] -= cut; n["profpay"] = max(0.0, n["profpay"] - n["_wr"] * cut); n["labjobs"] = cut
     xy = [(math.log(x["pop"]), math.log(x["profjobs"] / x["pop"])) for x in NC.values() if x["pop"] >= 5000 and x["profjobs"] > 0]
     mx, my = statistics.mean(p for p, _ in xy), statistics.mean(q for _, q in xy)
     hb = sum((p - mx) * (q - my) for p, q in xy) / sum((p - mx) ** 2 for p, _ in xy); ha = my - hb * mx
     ha += statistics.median(q - (ha + hb * p) for p, q in xy)
     rate_of = lambda p: math.exp(ha + hb * math.log(min(max(p, 1.0), RATE_FLAT)))
+    # (review 2026-12-05) the excess is measured for each metro area as one labour market and shared to its counties by
+    # their professional jobs: a county-by-county excess dropped each county's shortfall, so metros of many counties
+    # gained. Counties outside CBSAs stand alone.
+    cbsa_of = {c: v[2] for c, v in json.load(open(os.path.join(geo, "crosswalk.json")))["counties"].items() if v[2]}
+    grp = collections.defaultdict(list)
+    for c in NC:
+        grp[cbsa_of.get(c) or c].append(c)
+    for g, cs in grp.items():
+        J, P = sum(NC[c]["profjobs"] for c in cs), sum(NC[c]["pop"] for c in cs)
+        E = max(0.0, J - rate_of(P) * P) if P > 0 else 0.0
+        for c in cs:
+            NC[c]["regjobs"] = E * NC[c]["profjobs"] / J if J > 0 else 0.0
     for n in NC.values():
-        n["regjobs"] = max(0.0, n["profjobs"] - rate_of(n["pop"]) * n["pop"]) if n["pop"] > 0 else 0.0
         n["regpay"] = n["regjobs"] * (n["profpay"] / n["profjobs"]) if n["profjobs"] > 0 else 0.0
     Tr, Tp = sum(n["regjobs"] for n in NC.values()), sum(n["regpay"] for n in NC.values())
     for n in NC.values():
         n["p_reg"] = 1000 * W["reg"] * n["regjobs"] / Tr; n["p_pay"] = 1000 * W["pay"] * n["regpay"] / Tp
         n["pts"] = n["p_reg"] + n["p_pay"]; n["alloc"] = 0.0; n["fill"] = n["pts"] * n["_fsh"]
     tot = lambda f: sum(n[f] for n in NC.values())
-    T = {f: tot(f) for f in ("profjobs", "regjobs", "profpay", "regpay", "compsys", "biotech", "pop", "jobs")}
+    T = {f: tot(f) for f in ("profjobs", "regjobs", "profpay", "regpay", "labjobs", "compsys", "biotech", "pop", "jobs")}
     labels = {"pts": "Professional Services points", "p_reg": "Regional professional jobs points", "p_pay": "Regional professional pay points",
               "profjobs": "Professional services jobs 2025: private NAICS 54 less computer systems design (5415) and biotechnology R&D (541714) (QCEW)",
-              "regjobs": "Professional jobs above the rate expected for the county's population (a curve through the median county, flat above 500,000)",
+              "regjobs": "Professional jobs above the rate expected for the metro area's population (a curve through the median county, flat above 500,000), shared to its counties by their professional jobs; counties outside CBSAs alone",
+              "labjobs": "Staff of privately run FFRDCs taken out of scientific R&D (operator obligations ÷ $330k; left out: Government & Defense counts the labs)",
               "profpay": "Professional services pay 2025, $ (QCEW total wages)", "regpay": "Regional professional jobs x the area's average professional pay, $",
               "compsys": "Computer systems design jobs (5415; left out: Technology & Information)", "biotech": "Biotechnology R&D jobs (541714; left out: Health Care)",
               "pop": "Population 2025", "jobs": "Covered jobs 2025 (QCEW)", "alloc": "Points allocated by key (none)",

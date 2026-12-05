@@ -7,24 +7,35 @@ Defense, Finance, Health Care, Universities & Research), Industrial & Energy hav
 Professional Services added (stage 2). The v1 profiles (2026-11) were clustered on the
 seven original pillars, with Finance and Health only described.
 
-  intensity   per area and pillar: (pillar points + 1) / (1,000 x population share + 1), which pulls small areas toward
-              the national mix (kappa = 1 point); clustered on its log
-  profiles    k-means, k = 7, 50 starts (k-means++), on the 925 CBSAs outside Puerto Rico (OMB July 2023 delineation,
-              metropolitan and micropolitan). k = 5..10 were tried: 7 kept the seven familiar types and the best
-              balance of fit and silhouette (8 split off a weak "regional health-care centres" group) until stage 3
-              (2026-12-05): with Technology & Information, k = 7 merged the resort metros into the national mix, and
-              k = 8 brings the seven back and splits the capitals into Command centers and Tech and knowledge hubs. Each cluster is
+  intensity   per area and pillar: (pillar points + 0.25 r0) / (1,000 x population share + 0.25), which pulls very small areas
+              toward r0, the typical CBSA of 100,000+ (geometric mean of their intensities; kappa = 0.25 point, about the
+              expected points of an 80,000-resident area). Until review B (2026-12-05): kappa 1 point toward the national
+              mix, which flattened most areas under 100,000 onto it; its log is
+              standardized per pillar (z-score across the CBSAs of 100,000+) so every pillar counts alike (before review B,
+              Energy's spread gave it about 30 times Talent's weight)
+  profiles    k-means, k = 8, 50 starts (k-means++), on the CBSAs of 100,000+ residents (397 of the 925 outside Puerto Rico;
+              OMB July 2023 delineation); smaller CBSAs then take the nearest profile centre (their fit says how clearly).
+              k = 8 is a choice, checked at each build: it must be stable when 80% of the CBSAs are resampled 20 times (mean
+              adjusted Rand index 0.6 or more, the rule the subtypes use) and its silhouette within 0.02 of the best stable k
+              in 6..10, or the build stops for a review of k and the names. The data do not pick k: in review B, k = 6..10
+              were all stable (0.60-0.77) and their silhouettes (0.13-0.15) moved by up to 0.015 between seeds at the same
+              fit; 8 keeps the named profiles apart (with 7, the tech and knowledge capitals join Command centers). A rebuild starts from the previous build's centres (centres_z) as well, and keeps that solution
+              when it fits within 2% of the best random start, so borderline members do not reshuffle. Each profile's
+              stability is the mean Jaccard overlap with its best match across the resamples. Before review B: k-means on
+              all 925 CBSAs, unstandardized, k = 7 then 8 by judgement. Each cluster is
               named by rule, in this order: the highest Corporate Power centre is Command centers, the highest
               Universities & Research Research hubs, the highest Government & Defense Government and military, the
               highest Tourism Resort and visitor economies, the highest mean of Manufacturing and Energy & Resources
               (log centres) Energy, resource and port centers (Industrial, energy and port centers before the split);
               of the last two, the larger is Balanced and the other Branch and residential
-  subtypes    k-means within each profile, k = 2..4, the best silhouette among the splits that are stable when 80% of
+  subtypes    k-means within each profile's CBSAs of 100,000+ (the smaller members take the nearest subtype), k = 2..4, the best silhouette among the splits that are stable when 80% of
               the members are resampled 20 times (mean adjusted Rand index 0.6 or more) with no subtype under 3
               members; none when no split is stable. Named from the pillars that set each subtype apart from its siblings
               (SUBNAME, else "<pillar>-leaning"); the largest subtype is the profile's core (REST) unless it stands well apart
   levels      metropolitan divisions, CSAs and counties take the nearest CBSA profile centre, then the nearest subtype
-              centre; recl: the same method re-run at each of those levels (divisions with the undivided CBSAs, CSAs
+              centre (standardized as for the CBSAs); recl: the same method re-run at each of those levels (areas of 100,000+
+              clustered, the rest assigned); not for counties since review B: county clusters (core
+              counties, suburbs, rural counties) do not match the metro profiles, so their names misled (divisions with the undivided CBSAs, CSAs
               with the CBSAs outside CSAs, counties), each cluster named after the CBSA profile its centre matches
               (the assignment of clusters to profiles with the least total distance between centres)
   fit         distance to the own centre / distance to the nearest other centre (lower = clearer)
@@ -54,23 +65,25 @@ LABEL = {"cpi": "Corporate Power", "labor": "Talent", "tech": "Technology & Info
 ORDER = ["Command centers", "Tech and knowledge hubs", "Research hubs", "Energy, resource and port centers", "Resort and visitor economies",
          "Government and military centers", "Branch and residential metros", "Balanced"]
 DESC = {
-    "Command centers": "Corporate Power and Finance well above the national rate: where large companies are run and financed from. "
-                       "The largest diversified metros, so most other pillars sit near 1.",
+    "Command centers": "Corporate Power well above the national rate, with Finance and Talent slightly above it: where large companies "
+                       "are run from. The large diversified metros, so most other pillars sit near 1, and smaller headquarters towns.",
     "Research hubs": "Universities & Research far above the national rate, with Health Care and Technology & Information above it: university, "
                      "medical-school and federal-lab metros.",
-    "Energy, resource and port centers": "Energy & Resources about twice the national rate, with Infrastructure above it in its "
-                                         "port subtype: extraction, farming, power, refining and ports. Since the 2026-12-05 split, metros "
-                                         "led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning) and Branch-plant metros.",
+    "Energy, resource and port centers": "Energy & Resources and Infrastructure about twice the national rate: extraction, farming, "
+                                         "power, refining, ports and petrochemicals. Metros led by manufacturing alone sit in Balanced.",
     "Resort and visitor economies": "Tourism about twice the national rate: destinations, resorts and second-home metros.",
     "Government and military centers": "Government & Defense more than twice the national rate: federal agencies, bases and "
                                        "state capitals.",
     "Branch and residential metros": "Below the national rate in almost every pillar: places that house more people than they "
                                      "hold export functions (commuter, retirement and branch-plant metros).",
-    "Tech and knowledge hubs": "Technology & Information far above the national rate, with Professional Services, Universities & "
-                               "Research and Finance above it: the tech and knowledge capitals (a profile since 2026-12-05, k = 8).",
-    "Balanced": "Close to the national rate in every pillar: most small metros and micropolitan areas, leaning slightly to industry.",
+    "Tech and knowledge hubs": "Technology & Information, Professional Services and Universities & Research about twice the national "
+                               "rate, with Finance above it: the tech and knowledge capitals, New York among them since review B.",
+    "Balanced": "Near or below the national rate in most pillars, with Manufacturing above it: mid-sized industrial metros and many "
+                "small towns.",
 }
-KAPPA, K, STARTS = 1.0, int(os.environ.get("PROFILE_K", 8)), 50
+KAPPA, STARTS, CORE_POP, KS = 0.25, 50, 1e5, range(6, 11)
+K_FIX = int(os.environ["PROFILE_K"]) if os.environ.get("PROFILE_K") else None   # skip the stability check
+K = 8   # the k the names (ORDER, name_clusters) are written for
 DELIN = "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"
 ACS = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{t}.dat"
 EST = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
@@ -235,8 +248,8 @@ def contrasts(old, groups, pts, pop, T, pillars):
     O = {c["id"]: c for c in old}; out = []
     big = [r for r in rows.values() if r["pop"] >= 250000]
     tc = sorted(big, key=lambda r: -(r["talent"] / max(r["command"], 0.05)))[:12]
-    out.append({"id": "talent_command", "title": "Skilled workforce, few headquarters", "x": "talent", "y": "command", "xl": "Talent intensity (degrees, skilled jobs, dynamism)",
-                "yl": "Corporate Power intensity", "note": "Metros of 250k+ whose Talent intensity (degree holders, skilled occupations and young-firm dynamism) most exceeds their Corporate Power intensity, relative to population.", "rows": tc})
+    out.append({"id": "talent_command", "title": "Skilled workforce, few headquarters", "x": "talent", "y": "command", "xl": "Talent intensity (degree holders, skilled occupations, dynamism, formation)",
+                "yl": "Corporate Power intensity", "note": "Metros of 250k+ whose Talent intensity (degree holders, skilled occupations, young-firm dynamism and business formation) most exceeds their Corporate Power intensity, relative to population.", "rows": tc})
     if "innov_command" in O:   # R&D branch shares from the patent assignee flows (2026-11-18); the other figures current
         ic = dict(O["innov_command"]); ic["rows"] = [{**rows.get(r["k"], {}), "rbs": r.get("rbs"), "icr": r.get("icr")} for r in ic["rows"] if r["k"] in rows]
         ic["note"] = ic["note"].rstrip(".") + ". R&D branch shares from the 2026-11-18 patent flows; the other figures current."
@@ -327,75 +340,135 @@ def main():
     R = {"div": G["div"] | {k: v for k, v in G["cbsa"].items() if k not in divided},
          "csa": G["csa"] | {k: v for k, v in G["cbsa"].items() if k not in in_csa}, "county": G["county"]}
 
+    R0 = np.ones(len(P))   # the intensity small areas are pulled toward (set below: the typical CBSA of 100,000+)
+
     def X_of(groups):
         keys = sorted(groups)
-        X = np.array([[math.log((sum(pts[p].get(c, 0.0) for c in groups[g]) + KAPPA) / (1000 * sum(pop[c] for c in groups[g]) / T + KAPPA))
-                       for p in P] for g in keys])
+        X = np.array([[math.log((sum(pts[p].get(c, 0.0) for c in groups[g]) + KAPPA * R0[j]) / (1000 * sum(pop[c] for c in groups[g]) / T + KAPPA))
+                       for j, p in enumerate(P)] for g in keys])
         return keys, X, np.array([sum(pop[c] for c in groups[g]) for g in keys])
 
     rng = np.random.default_rng(20261201)
+    old = json.load(open(os.path.join(a.pillars, "composite", "profiles.json")))
+    # standardization (review B, 2026-12-05): per pillar, across the CBSAs of 100,000+
+    _, Xc, Wc = X_of(G["cbsa"]); R0 = np.exp(Xc[Wc >= CORE_POP].mean(0))   # first pass: the typical 100k+ CBSA's intensity per pillar
+    _, Xc, Wc = X_of(G["cbsa"]); MU, SD = Xc[Wc >= CORE_POP].mean(0), Xc[Wc >= CORE_POP].std(0)
+    zs = lambda X: (X - MU) / SD
+
+    def boot(Z, k, L, starts=10):
+        """mean ARI of refits on 80% resamples, and per cluster the mean Jaccard overlap with its best match"""
+        aris, jac = [], np.zeros(k)
+        for _ in range(20):
+            s = rng.choice(len(Z), int(0.8 * len(Z)), replace=False)
+            _, Lb, Cb = kmeans(Z[s], k, rng, starts=starts); Lb = nearest(Z[s], Cb)[0]
+            aris.append(ari(L[s].tolist(), Lb.tolist()))
+            for j in range(k):
+                A = set(np.where(L[s] == j)[0].tolist())
+                jac[j] += max((len(A & set(np.where(Lb == q)[0].tolist())) / max(1, len(A | set(np.where(Lb == q)[0].tolist()))) for q in range(k)), default=0) / 20
+        return float(np.mean(aris)), jac
+
+    def choose_k(Z):
+        tab = []
+        for k in KS:
+            _, L, _ = kmeans(Z, k, rng, starts=30); st, _ = boot(Z, k, L)
+            tab.append((k, st, silhouette(Z, L)))
+        ok = [t for t in tab if t[1] >= 0.6]
+        print("  k: " + ", ".join(f"{k} (stability {st:.2f}, silhouette {sl:.3f})" for k, st, sl in tab))
+        top = max((t[2] for t in ok), default=0.0)   # silhouettes within 0.02 of the best are a tie (run-to-run spread)
+        return [t[0] for t in ok if t[2] >= top - 0.02], tab
+
+    def anchored(Z, C0):
+        """Lloyd's iterations from the previous build's centres"""
+        C = C0.copy()
+        for _ in range(300):
+            L = ((Z[:, None] - C[None]) ** 2).sum(-1).argmin(1)
+            Cn = np.array([Z[L == j].mean(0) if (L == j).any() else C[j] for j in range(len(C))])
+            if np.allclose(Cn, C):
+                break
+            C = Cn
+        return ((Z - C[L]) ** 2).sum(), L, C
 
     def cluster(groups, label, ref=None):
-        keys, X, W = X_of(groups)
-        sse, L, C = kmeans(X, K, rng)
+        keys, X, W = X_of(groups); Z = zs(X); core = np.where(W >= CORE_POP)[0]; Zc = Z[core]
+        info = {}
         if ref is None:
-            names = name_clusters(C, L)
+            fine, tab = ([K], None) if K_FIX else choose_k(Zc); info["k_table"] = tab
+            if K not in fine:
+                sys.exit(f"build_profiles: k = {K} is no longer stable, or fits clearly worse than the stable k (acceptable: {fine}); "
+                         "review k and the profile names (PROFILE_K=8 skips this check)")
+        sse, L, C = kmeans(Zc, K, rng)
+        if ref is None and old.get("centres_z") and old.get("pillars") == P and len(old["centres_z"]) == K:
+            C0 = (np.array(old["centres_z"]) * np.array(old["sd"]) + np.array(old["mu"]) - MU) / SD   # previous centres, restandardized
+            sa, La, Ca = anchored(Zc, C0)
+            info["anchored"] = bool(sa <= 1.02 * sse)
+            if info["anchored"]:
+                sse, L, C = sa, La, Ca
+        if ref is None:   # named on log-intensity centres (the docstring's rules), not the standardized ones
+            names = name_clusters(np.array([X[core][L == j].mean(0) for j in range(K)]), L)
         else:   # re-clustered levels: each cluster takes the CBSA profile whose centre it best matches (least total distance)
             import itertools
             dd = np.sqrt(((C[:, None] - ref[None]) ** 2).sum(-1))
             perm = min(itertools.permutations(range(K)), key=lambda q: sum(dd[j, q[j]] for j in range(K)))
             names = {j: ORDER[perm[j]] for j in range(K)}
         idx = {names[j]: ORDER.index(names[j]) for j in range(K)}
-        L = np.array([idx[names[j]] for j in L]); C2 = np.zeros_like(C)
+        C2 = np.zeros_like(C)
         for j in range(K):
             C2[idx[names[j]]] = C[j]
-        C = C2; L, fit = nearest(X, C)
-        sil = silhouette(X, L); r2 = 1 - ((X - C[L]) ** 2).sum() / ((X - X.mean(0)) ** 2).sum()
+        C = C2; Lc = nearest(Zc, C)[0]; L, fit = nearest(Z, C)
+        sil = silhouette(Zc, Lc); r2 = 1 - ((Zc - C[Lc]) ** 2).sum() / ((Zc - Zc.mean(0)) ** 2).sum()
+        jac = boot(Zc, K, Lc)[1] if ref is None else None
         profiles, sub_of = [], np.zeros(len(keys), int)
         for j, nm in enumerate(ORDER):
-            m = np.where(L == j)[0]
-            pr = {"name": nm, "desc": DESC[nm], "n": int(len(m)), "pop": int(W[m].sum()),
-                  "centroid": {p: round(math.exp(v), 2) for p, v in zip(P, C[j])},
+            m = np.where(L == j)[0]; mc = core[Lc == j]
+            pr = {"name": nm, "desc": DESC[nm], "n": int(len(m)), "n_core": int(len(mc)), "pop": int(W[m].sum()),
+                  "centroid": {p: round(math.exp(v), 2) for p, v in zip(P, X[mc].mean(0))} if len(mc) else {},
                   "examples": [keys[i] for i in sorted(m, key=lambda i: -W[i])[:8]],
                   "context": context([c for i in m for c in groups[keys[i]]])}
-            # subtypes
+            if jac is not None:
+                pr["stability"] = round(float(jac[j]), 2)
+            # subtypes, on the profile's areas of 100,000+; the smaller members take the nearest subtype
             best = None
-            if len(m) >= 8:
-                Xm = X[m]
+            if len(mc) >= 8:
+                Zm = Z[mc]
                 for ks in (2, 3, 4):
-                    if len(m) < 3 * ks:
+                    if len(mc) < 3 * ks:
                         continue
-                    _, Ls, Cs = kmeans(Xm, ks, rng, starts=20)
+                    _, Ls, Cs = kmeans(Zm, ks, rng, starts=20)
                     if min(collections.Counter(Ls.tolist()).values()) < 3:
                         continue
                     aris = []
                     for _ in range(20):
-                        s = rng.choice(len(m), int(0.8 * len(m)), replace=False)
-                        _, Lb, Cb = kmeans(Xm[s], ks, rng, starts=5)
-                        aris.append(ari(Ls[s].tolist(), nearest(Xm[s], Cb)[0].tolist()))
+                        s_ = rng.choice(len(mc), int(0.8 * len(mc)), replace=False)
+                        _, Lb, Cb = kmeans(Zm[s_], ks, rng, starts=5)
+                        aris.append(ari(Ls[s_].tolist(), nearest(Zm[s_], Cb)[0].tolist()))
+                    if os.environ.get("PROFILE_DEBUG"):
+                        print(f"    {label} {nm} k={ks}: stability {np.mean(aris):.2f}, sizes {sorted(collections.Counter(Ls.tolist()).values())}")
                     if np.mean(aris) < 0.6:
                         continue
-                    sl = silhouette(Xm, Ls)
+                    sl = silhouette(Zm, Ls)
                     if best is None or sl > best[0]:
                         best = (sl, Ls, Cs, float(np.mean(aris)))
             if best:
                 sl, Ls, Cs, st = best
-                order = np.argsort([-W[m][Ls == q].sum() for q in range(len(Cs))]); remap = {int(q): r for r, q in enumerate(order)}
-                Cs = Cs[order]; Ls = np.array([remap[int(q)] for q in Ls])
+                Lall = nearest(Z[m], Cs)[0]
+                order = np.argsort([-W[m][Lall == q].sum() for q in range(len(Cs))]); remap = {int(q): r for r, q in enumerate(order)}
+                Cs = Cs[order]; Ls = np.array([remap[int(q)] for q in Ls]); Lall = np.array([remap[int(q)] for q in Lall])
+                Xs = np.array([X[mc][Ls == q].mean(0) for q in range(len(Cs))])   # log intensity centres, for names and display
                 pr["sub_silhouette"] = round(sl, 3); pr["sub_stability"] = round(st, 3); pr["subtypes"] = []
-                SN = sub_names(nm, Cs, [int((Ls == q).sum()) for q in range(len(Cs))])
+                SN = sub_names(nm, Xs, [int((Ls == q).sum()) for q in range(len(Cs))])
                 for q in range(len(Cs)):
-                    mm = m[Ls == q]; snm, sds = SN[q]
-                    pr["subtypes"].append({"name": snm, "desc": sds, "n": int(len(mm)), "pop": int(W[mm].sum()),
-                                           "centroid": {p: round(math.exp(v), 2) for p, v in zip(P, Cs[q])},
+                    mm = m[Lall == q]; snm, sds = SN[q]
+                    pr["subtypes"].append({"name": snm, "desc": sds, "n": int(len(mm)), "n_core": int((Ls == q).sum()), "pop": int(W[mm].sum()),
+                                           "centroid": {p: round(math.exp(v), 2) for p, v in zip(P, Xs[q])},
                                            "examples": [keys[i] for i in sorted(mm, key=lambda i: -W[i])[:8]],
                                            "context": context([c for i in mm for c in groups[keys[i]]])})
                     sub_of[mm] = q
                 pr["_C"] = Cs
             profiles.append(pr)
-        print(f"  {label}: {len(keys)} areas, silhouette {sil:.3f}, R2 {r2:.3f}; " +
+        print(f"  {label}: {len(keys)} areas ({len(core)} of 100k+ clustered), silhouette {sil:.3f}, R2 {r2:.3f}{'; anchored' if info.get('anchored') else ''}; " +
               ", ".join(f"{p['name'].split(',')[0].split(' ')[0]} {p['n']} ({len(p.get('subtypes', []))})" for p in profiles))
-        return {"keys": keys, "X": X, "W": W, "L": L, "fit": fit, "C": C, "sub": sub_of, "profiles": profiles, "sil": sil, "r2": r2}
+        return {"keys": keys, "X": X, "Z": Z, "W": W, "L": L, "fit": fit, "C": C, "sub": sub_of, "profiles": profiles, "sil": sil, "r2": r2,
+                "core": core, "Lc": Lc, "info": info}
 
     def rows_for(res, full=True):
         out = {}
@@ -407,9 +480,9 @@ def main():
         return out
 
     def assign(res, groups, full=True):
-        keys, X, W = X_of(groups); L, fit = nearest(X, res["C"]); out = {}
+        keys, X, W = X_of(groups); Z = zs(X); L, fit = nearest(Z, res["C"]); out = {}
         for i, k in enumerate(keys):
-            pr = res["profiles"][L[i]]; s = int(nearest(X[i:i + 1], pr["_C"])[0][0]) if "_C" in pr else 0
+            pr = res["profiles"][L[i]]; s = int(nearest(Z[i:i + 1], pr["_C"])[0][0]) if "_C" in pr else 0
             r = [int(L[i]), round(float(fit[i]), 2)] + ([round(math.exp(v), 3) for v in X[i]] if full else [])
             out[k] = r + [s]
         return out
@@ -417,14 +490,15 @@ def main():
     print("Composite profiles")
     cb = cluster(G["cbsa"], "cbsa")
     recl = {}
-    for lv in ("div", "csa", "county"):
-        rr = cluster(R[lv], f"recl {lv}", ref=cb["C"])
+    for lv in ("div", "csa"):   # not counties (review B): county clusters (core counties, suburbs, rural) do not match the metro
+        rr = cluster(R[lv], f"recl {lv}", ref=cb["C"])     # profiles, so the names would mislead ("Resort" at Tourism 0.58x)
         recl[lv] = {"units": len(rr["keys"]), "silhouette": round(rr["sil"], 3), "profiles": rr["profiles"], "rows": rows_for(rr, lv != "county")}
 
     # correlations across CBSAs (Spearman)
     def rank(v):
         o = np.argsort(v); r = np.empty(len(v)); r[o] = np.arange(len(v)); return r
     keys, X, W = cb["keys"], cb["X"], cb["W"]
+    Zc, Wc_ = cb["Z"][cb["core"]], W[cb["core"]]
     ptsm = np.array([[sum(pts[p].get(c, 0.0) for c in G["cbsa"][g]) for p in P] for g in keys])
     def spear(M):
         Rk = np.column_stack([rank(M[:, j]) for j in range(M.shape[1])]); return np.round(np.corrcoef(Rk.T), 3).tolist()
@@ -432,38 +506,43 @@ def main():
     corr_int = {"cols": P + ["population"], "m": spear(np.column_stack([X, W]))}
     # variance explained by six population-size groups, for comparison
     cuts = [0, 50_000, 100_000, 250_000, 500_000, 1_000_000]
-    grp = np.array([max(i for i, lo in enumerate(cuts) if w >= lo) for w in W])
-    Cg = np.array([X[grp == g].mean(0) for g in range(len(cuts))])
-    r2g = 1 - ((X - Cg[grp]) ** 2).sum() / ((X - X.mean(0)) ** 2).sum()
-
-    old = json.load(open(os.path.join(a.pillars, "composite", "profiles.json")))
-    for pr in cb["profiles"] + [p for v in recl.values() for p in v["profiles"]]:
+    grp = np.array([max(i for i, lo in enumerate(cuts) if w >= lo) for w in Wc_]); gs = sorted(set(grp.tolist()))
+    Cg = {g: Zc[grp == g].mean(0) for g in gs}
+    r2g = 1 - sum(((Zc[i] - Cg[grp[i]]) ** 2).sum() for i in range(len(Zc))) / ((Zc - Zc.mean(0)) ** 2).sum()   # same standardized space, same areas
+    for pr in [p for v in recl.values() for p in v["profiles"]]:
         pr.pop("_C", None)
-    out = {"version": "2.3",
-           "method": f"k-means (k = {K}, {STARTS} starts) on log shrunk intensity per pillar for {len(keys)} CBSAs over all {len(P)} scored pillars: "
-                     "(pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. "
-                     "Clusters are named by rule (highest Corporate Power centre = Command centers, and so on).",
-           "pillars": P, "pillar_labels": {p: LABEL[p] for p in P}, "kappa": KAPPA, "k": K,
+    out = {"version": "3.0",
+           "method": f"k-means (k = {K}, {STARTS} starts) on the {len(cb['core'])} CBSAs of 100,000+ residents over all {len(P)} scored pillars, "
+                     "each pillar's log shrunk intensity standardized (z-score across those CBSAs) so every pillar counts alike: "
+                     f"(pillar points + {KAPPA} r0) / (1,000 × population share + {KAPPA}), κ = {KAPPA} point, r0 the typical 100k+ CBSA's intensity (so very small areas are pulled toward the typical metro, not the national mix). The {len(keys) - len(cb['core'])} smaller CBSAs take the nearest profile "
+                     "centre. k = 8 is a choice checked at each build: stable under resampling (mean adjusted Rand index 0.6+) and within 0.02 silhouette of the best stable k in 6..10 (the data do not pick k: those differences are within the run-to-run spread; see k_table). "
+                     "Clusters are named by rule (highest Technology & Information centre = Tech and knowledge hubs, then highest Corporate Power = Command centers, and so on).",
+           "pillars": P, "pillar_labels": {p: LABEL[p] for p in P}, "kappa": KAPPA, "k": K, "core_min_pop": int(CORE_POP),
+           "k_table": [{"k": k, "stability": round(st, 3), "silhouette": round(sl, 3)} for k, st, sl in (cb["info"].get("k_table") or [])],
+           "anchored": bool(cb["info"].get("anchored", False)),
+           "r0": [round(float(v), 6) for v in R0], "mu": [round(float(v), 6) for v in MU], "sd": [round(float(v), 6) for v in SD], "centres_z": [[round(float(v), 6) for v in c] for c in cb["C"]],
            "silhouette": round(cb["sil"], 3), "r2_profiles": round(cb["r2"], 3), "r2_population_groups": round(float(r2g), 3),
            "profiles": [{k2: v for k2, v in p.items()} for p in cb["profiles"]],
            "cbsa": rows_for(cb), "cbsa_fields": ["profile index", "fit (distance to own centre ÷ next centre; lower = clearer)"]
            + [f"shrunk intensity: {LABEL[p]}" for p in P] + ["subtype index (within profile)"]}
     cbC = cb
-    # nearest CBSA profile and subtype (recompute the subtype centres from their centroids)
-    for pr in cbC["profiles"]:
-        if pr.get("subtypes"):
-            pr["_C"] = np.array([[math.log(s["centroid"][p]) for p in P] for s in pr["subtypes"]])
+    # nearest CBSA profile and subtype (standardized centres kept from the clustering)
     out["div"] = assign(cbC, G["div"]); out["csa"] = assign(cbC, G["csa"]); out["county"] = assign(cbC, G["county"], full=False)
     for pr in cbC["profiles"]:
         pr.pop("_C", None)
     out["profiles"] = cbC["profiles"]
     out["recl"] = recl
     out["levels_note"] = ("Divisions, CSAs and counties are assigned to the nearest CBSA profile centre, then the nearest subtype centre, on "
-                          "the same shrunk intensities; undivided CBSAs and CBSAs outside CSAs keep their CBSA profile.")
+                          "the same standardized shrunk intensities; undivided CBSAs and CBSAs outside CSAs keep their CBSA profile. Re-clustered "
+                          "levels cluster their areas of 100,000+ and assign the rest.")
     out["corr_points"] = corr_points; out["corr_intensity"] = corr_int
     out["contrasts"] = contrasts(old.get("contrasts", []), G["cbsa"], pts, pop, T, a.pillars)
     out["pillars_desc"] = []
-    out["refreshed"] = ("2026-12-05: re-clustered with Technology & Information in place of Innovation & Venture, whose parts moved to "
+    out["refreshed"] = ("2026-12-05 (review B, version 3.0): pillars standardized, the CBSAs of 100,000+ clustered and the smaller ones "
+                        "assigned, κ 0.25 point, k by stability, rebuilds anchored on the previous centres; also after review B's pillar "
+                        "fixes (Health Care and Professional Services excess per metro, Talent skilled occupations by residence, Government "
+                        "contracts less 31-33/51/54, Finance without bank headquarters). "
+                        "2026-12-05: re-clustered with Technology & Information in place of Innovation & Venture, whose parts moved to "
                         "Health Care, Manufacturing, Energy & Resources, Talent and Finance (stage 3). "
                         "2026-12-05: re-clustered on twelve pillars with Professional Services (stage 2). "
                         "2026-12-05: re-clustered on eleven pillars after Industrial & Energy split into Manufacturing and Energy & "
@@ -473,8 +552,8 @@ def main():
                         "after the data fixes of step 5 (Finance headquarters, Health benchmark and catchment, refining, state schools and federal hospitals). "
                         "The contrasts are recomputed from the current pillars (R&D branch shares from the 2026-11-18 patent flows).")
     out["context_fields"] = old.get("context_fields")
-    out["fit_note"] = ("Profile fit = distance to own profile centre ÷ distance to the nearest other centre, on log shrunk intensity "
-                       "(at most 1, since every area takes its nearest centre).")
+    out["fit_note"] = ("Profile fit = distance to own profile centre ÷ distance to the nearest other centre, on standardized log shrunk "
+                       "intensity (at most 1, since every area takes its nearest centre; above 0.85 is borderline).")
     json.dump(out, open(os.path.join(HERE, "composite_profiles.json"), "w"), separators=(",", ":"), ensure_ascii=False)
     onames = [x["name"] for x in old["profiles"]]; nnames = [x["name"] for x in out["profiles"]]
     moved = sum(1 for k, r in out["cbsa"].items() if k in old["cbsa"] and onames[old["cbsa"][k][0]] != nnames[r[0]])

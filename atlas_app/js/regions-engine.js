@@ -18,16 +18,17 @@
     U.forEach((u, i) => { pop[i] = u[2]; lat[i] = u[3]; lon[i] = u[4]; });
     const idx = new Map(U.map((u, i) => [u[0], i])), lw = Float64Array.from(U, u => u[5 + nf] || 0);
     let nb = null, P = null, cache = new Map(), cfg = null;
-    // network weights: each flow's strength (flow ÷ √(totals)) scaled to sum 1, weighted, × exp(−km/λ)
+    // network weights: each flow's strength (flow ÷ √(totals)) scaled to an average of 1 over that flow's links (review B,
+    // 2026-12-05; before, to a sum of 1, so each of contracts' 725 links weighed about 50 times a commuting link), weighted, × exp(−km/λ)
     function configure(c) {
       cfg = Object.assign({ w: { comm: 1, mig: 1, pat: 1 }, lambda: 150, maxd: 450 }, c || {});
       const wk = F.map(f => +(cfg.w[f] || 0)), ws = wk.reduce((a, b) => a + b, 0) || 1;
-      const tot = new Float64Array(nf), s = new Float64Array(E.length * nf);
-      E.forEach((e, q) => { for (let k = 0; k < nf; k++) { const v = e[3 + k]; if (!v || !wk[k]) continue; const t = Math.sqrt(Math.max(T[e[0]][k], 1) * Math.max(T[e[1]][k], 1)), x = v / t; s[q * nf + k] = x; tot[k] += x; } });
+      const tot = new Float64Array(nf), cnt = new Float64Array(nf), s = new Float64Array(E.length * nf);
+      E.forEach((e, q) => { for (let k = 0; k < nf; k++) { const v = e[3 + k]; if (!v || !wk[k]) continue; const t = Math.sqrt(Math.max(T[e[0]][k], 1) * Math.max(T[e[1]][k], 1)), x = v / t; s[q * nf + k] = x; tot[k] += x; cnt[k]++; } });
       nb = Array.from({ length: n }, () => []);
       E.forEach((e, q) => {
         if (e[2] > cfg.maxd) return;
-        let w = 0; for (let k = 0; k < nf; k++) if (tot[k] > 0) w += wk[k] * s[q * nf + k] / tot[k];
+        let w = 0; for (let k = 0; k < nf; k++) if (tot[k] > 0) w += wk[k] * s[q * nf + k] * cnt[k] / tot[k];
         if (!(w > 0)) return; w = w / ws * Math.exp(-e[2] / cfg.lambda);
         nb[e[0]].push([e[1], w]); nb[e[1]].push([e[0], w]);
       });
