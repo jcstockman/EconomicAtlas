@@ -1,18 +1,24 @@
-"""Composite metro profiles on the ten pillars (docs/specs/layers.md, Pillar review: method rebuilds, 2026-12-01).
+"""Composite metro profiles on the scored pillars (docs/specs/layers.md, Pillar review: method rebuilds, 2026-12-01;
+docs/specs/pillar-expansion.md, rebuilt at each pillar stage).
 
-Re-clusters the Composite view's metro profiles on all ten scored pillars (Corporate Power, Talent, Innovation & Venture,
-Infrastructure, Tourism, Industrial & Energy, Government & Defense, Finance, Health Care, Universities & Research). The
-v1 profiles (2026-11) were clustered on the seven original pillars, with Finance and Health only described.
+Re-clusters the Composite view's metro profiles on all scored pillars: since 2026-12-05 twelve (Corporate Power, Talent,
+Technology & Information (Innovation & Venture until stage 3), Infrastructure, Tourism, Manufacturing, Energy & Resources, Professional Services, Government &
+Defense, Finance, Health Care, Universities & Research), Industrial & Energy having split in two (stage 1) and
+Professional Services added (stage 2). The v1 profiles (2026-11) were clustered on the
+seven original pillars, with Finance and Health only described.
 
   intensity   per area and pillar: (pillar points + 1) / (1,000 x population share + 1), which pulls small areas toward
               the national mix (kappa = 1 point); clustered on its log
   profiles    k-means, k = 7, 50 starts (k-means++), on the 925 CBSAs outside Puerto Rico (OMB July 2023 delineation,
-              metropolitan and micropolitan). k = 5..10 were tried: 7 keeps the seven familiar types and the best
-              balance of fit and silhouette (8 splits off a weak "regional health-care centres" group). Each cluster is
+              metropolitan and micropolitan). k = 5..10 were tried: 7 kept the seven familiar types and the best
+              balance of fit and silhouette (8 split off a weak "regional health-care centres" group) until stage 3
+              (2026-12-05): with Technology & Information, k = 7 merged the resort metros into the national mix, and
+              k = 8 brings the seven back and splits the capitals into Command centers and Tech and knowledge hubs. Each cluster is
               named by rule, in this order: the highest Corporate Power centre is Command centers, the highest
               Universities & Research Research hubs, the highest Government & Defense Government and military, the
-              highest Tourism Resort and visitor economies, the highest Industrial & Energy Industrial, energy and port
-              centers; of the last two, the larger is Balanced and the other Branch and residential
+              highest Tourism Resort and visitor economies, the highest mean of Manufacturing and Energy & Resources
+              (log centres) Energy, resource and port centers (Industrial, energy and port centers before the split);
+              of the last two, the larger is Balanced and the other Branch and residential
   subtypes    k-means within each profile, k = 2..4, the best silhouette among the splits that are stable when 80% of
               the members are resampled 20 times (mean adjusted Rand index 0.6 or more) with no subtype under 3
               members; none when no split is stable. Named from the pillars that set each subtype apart from its siblings
@@ -41,27 +47,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "pieces"))
 import build_crosswalk as bx  # noqa: E402
 
-P = ["cpi", "labor", "innovation", "infrastructure", "tourism", "industrial", "public", "finance", "health", "research"]
-LABEL = {"cpi": "Corporate Power", "labor": "Talent", "innovation": "Innovation & Venture", "infrastructure": "Infrastructure",
-         "tourism": "Tourism", "industrial": "Industrial & Energy", "public": "Government & Defense", "finance": "Finance",
+P = ["cpi", "labor", "tech", "infrastructure", "tourism", "industrial", "energy", "professional", "public", "finance", "health", "research"]
+LABEL = {"cpi": "Corporate Power", "labor": "Talent", "tech": "Technology & Information", "infrastructure": "Infrastructure",
+         "tourism": "Tourism", "industrial": "Manufacturing", "energy": "Energy & Resources", "professional": "Professional Services", "public": "Government & Defense", "finance": "Finance",
          "health": "Health Care", "research": "Universities & Research"}
-ORDER = ["Command centers", "Research hubs", "Industrial, energy and port centers", "Resort and visitor economies",
+ORDER = ["Command centers", "Tech and knowledge hubs", "Research hubs", "Energy, resource and port centers", "Resort and visitor economies",
          "Government and military centers", "Branch and residential metros", "Balanced"]
 DESC = {
     "Command centers": "Corporate Power and Finance well above the national rate: where large companies are run and financed from. "
-                       "The largest metros, so most other pillars sit near 1.",
-    "Research hubs": "Universities & Research far above the national rate, with Health Care and Innovation above it: university, "
+                       "The largest diversified metros, so most other pillars sit near 1.",
+    "Research hubs": "Universities & Research far above the national rate, with Health Care and Technology & Information above it: university, "
                      "medical-school and federal-lab metros.",
-    "Industrial, energy and port centers": "Industrial & Energy about twice the national rate, with Infrastructure above it: "
-                                           "manufacturing, refining, extraction and ports.",
+    "Energy, resource and port centers": "Energy & Resources about twice the national rate, with Infrastructure above it in its "
+                                         "port subtype: extraction, farming, power, refining and ports. Since the 2026-12-05 split, metros "
+                                         "led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning) and Branch-plant metros.",
     "Resort and visitor economies": "Tourism about twice the national rate: destinations, resorts and second-home metros.",
     "Government and military centers": "Government & Defense more than twice the national rate: federal agencies, bases and "
                                        "state capitals.",
     "Branch and residential metros": "Below the national rate in almost every pillar: places that house more people than they "
                                      "hold export functions (commuter, retirement and branch-plant metros).",
+    "Tech and knowledge hubs": "Technology & Information far above the national rate, with Professional Services, Universities & "
+                               "Research and Finance above it: the tech and knowledge capitals (a profile since 2026-12-05, k = 8).",
     "Balanced": "Close to the national rate in every pillar: most small metros and micropolitan areas, leaning slightly to industry.",
 }
-KAPPA, K, STARTS = 1.0, 7, 50
+KAPPA, K, STARTS = 1.0, int(os.environ.get("PROFILE_K", 8)), 50
 DELIN = "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"
 ACS = "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{t}.dat"
 EST = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
@@ -116,23 +125,36 @@ def nearest(X, C):
 def name_clusters(C, L):
     """{cluster index: profile name} by the rules in the docstring."""
     col = {p: i for i, p in enumerate(P)}; left = set(range(len(C))); out = {}
+    if len(C) >= 8:   # k = 8 (2026-12-05): the highest Technology & Information centre is Tech and knowledge hubs, named first
+        j = max(left, key=lambda j: C[j, col["tech"]]); out[j] = "Tech and knowledge hubs"; left.discard(j)
     for nm, p in [("Command centers", "cpi"), ("Research hubs", "research"), ("Government and military centers", "public"),
-                  ("Resort and visitor economies", "tourism"), ("Industrial, energy and port centers", "industrial")]:
-        j = max(left, key=lambda j: C[j, col[p]]); out[j] = nm; left.discard(j)
-    a, b = sorted(left, key=lambda j: -(L == j).sum())
-    out[a], out[b] = "Balanced", "Branch and residential metros"
+                  ("Resort and visitor economies", "tourism"), ("Energy, resource and port centers", ("industrial", "energy"))]:
+        ps = p if isinstance(p, tuple) else (p,)
+        j = max(left, key=lambda j: sum(C[j, col[q]] for q in ps) / len(ps)); out[j] = nm; left.discard(j)
+    rest = sorted(left, key=lambda j: -(L == j).sum())
+    out[rest[0]], out[rest[1]] = "Balanced", "Branch and residential metros"
     return out
 
 
 SUBNAME = {   # (profile, the pillar that most sets the subtype apart from its siblings): name
-    ("Command centers", "innovation"): "Tech and venture capitals", ("Command centers", "research"): "Tech and venture capitals",
+    ("Command centers", "tech"): "Corporate and professional capitals", ("Command centers", "research"): "Industrial and medical headquarters",
+    ("Command centers", "health"): "Industrial and medical headquarters", ("Command centers", "industrial"): "Industrial and medical headquarters",
     ("Command centers", "cpi"): "Corporate and finance capitals", ("Command centers", "finance"): "Corporate and finance capitals",
-    ("Command centers", "infrastructure"): "Corporate and logistics hubs", ("Command centers", "industrial"): "Corporate and industrial hubs",
-    ("Research hubs", "health"): "Medical and research centres", ("Research hubs", "innovation"): "Research and venture metros",
+    ("Command centers", "infrastructure"): "Corporate and logistics hubs", 
+    ("Research hubs", "health"): "Medical and research centres", ("Research hubs", "tech"): "Research and tech metros",
     ("Research hubs", "research"): "University towns", ("Research hubs", "public"): "Research and federal-lab metros",
-    ("Industrial, energy and port centers", "infrastructure"): "Port and petrochemical centres",
-    ("Industrial, energy and port centers", "industrial"): "Manufacturing and energy centres",
-    ("Industrial, energy and port centers", "cpi"): "Manufacturing centres with headquarters",
+    ("Energy, resource and port centers", "infrastructure"): "Port and petrochemical centres",
+    ("Energy, resource and port centers", "industrial"): "Manufacturing and energy centres",
+    ("Energy, resource and port centers", "energy"): "Major energy producers", ("Command centers", "energy"): "Corporate and energy hubs",
+    ("Research hubs", "energy"): "Research and resource towns", ("Resort and visitor economies", "energy"): "Resource and amenity towns",
+    ("Government and military centers", "energy"): "Capitals and resource towns", ("Branch and residential metros", "energy"): "Farm and energy towns",
+    ("Balanced", "energy"): "Farm and energy-leaning",
+    ("Command centers", "professional"): "Corporate and professional capitals",
+    ("Tech and knowledge hubs", "tech"): "Tech capitals", ("Tech and knowledge hubs", "research"): "Research and tech capitals",
+    ("Tech and knowledge hubs", "public"): "Government and tech capitals", ("Tech and knowledge hubs", "professional"): "Knowledge-services capitals", ("Command centers", "public"): "Corporate and government hubs", ("Research hubs", "professional"): "Research and consulting metros",
+    ("Government and military centers", "professional"): "Capitals and contractor hubs", ("Branch and residential metros", "professional"): "Professional suburbs",
+    ("Balanced", "professional"): "Professional-services-leaning", ("Resort and visitor economies", "professional"): "Amenity metros with professional services",
+    ("Energy, resource and port centers", "cpi"): "Manufacturing centres with headquarters",
     ("Resort and visitor economies", "infrastructure"): "Destination gateways", ("Resort and visitor economies", "tourism"): "Resort towns",
     ("Resort and visitor economies", "health"): "Amenity and retirement metros", ("Resort and visitor economies", "cpi"): "Amenity metros with headquarters",
     ("Government and military centers", "research"): "Capitals and research", ("Government and military centers", "public"): "Major installations",
@@ -143,24 +165,26 @@ SUBNAME = {   # (profile, the pillar that most sets the subtype apart from its s
 }
 
 REST = {   # the subtype with no pillar clearly above its siblings: the profile's core
-    "Command centers": "Corporate and finance capitals", "Research hubs": "University metros",
-    "Industrial, energy and port centers": "Manufacturing and energy centres", "Resort and visitor economies": "Coastal and amenity metros",
+    "Command centers": "Corporate and finance capitals", "Tech and knowledge hubs": "Tech capitals", "Research hubs": "University metros",
+    "Energy, resource and port centers": "Energy and resource centres", "Resort and visitor economies": "Coastal and amenity metros",
     "Government and military centers": "Bases and capitals", "Branch and residential metros": "Branch and suburban metros",
     "Balanced": "Near the national mix",
 }
-LOWER = {"Branch and residential metros": "Commuter and inland-growth metros", "Balanced": "Slightly below the national mix"}
+LOWER = {"Branch and residential metros": "Commuter and inland-growth metros", "Balanced": "Slightly below the national mix",
+         "Government and military centers": "Smaller capitals and bases"}
 
 
 def sub_names(profile, Cs, n):
     """Names and descriptions of a profile's subtypes, from the pillars that set each apart from its siblings (log centres).
-    The largest subtype is the profile's core unless it stands well apart (a pillar 1.5 times its siblings' or more)."""
+    The largest subtype is the profile's core unless it stands well apart (a pillar 1.5 times its siblings' or more, in which
+    it is also at or above the national rate: being near the national rate where a small sibling is low does not count, 2026-12-05)."""
     D = [Cs[q] - np.delete(Cs, q, 0).mean(0) for q in range(len(Cs))]
     core = max(range(len(Cs)), key=lambda q: n[q])
-    if D[core].max() >= math.log(1.5):
+    if max((D[core][i] for i in range(len(P)) if Cs[core][i] >= 0), default=0) >= math.log(1.5):
         core = None
     out, seen = [], collections.Counter()
     for q, d in enumerate(D):
-        o = np.argsort(-d); hi = [i for i in o[:2] if d[i] > 0.05]; lo = [i for i in o[::-1][:2] if d[i] < -0.05]
+        o = np.argsort(-d); hi = [i for i in o[:2] if d[i] > 0.05 and Cs[q][i] >= 0]; lo = [i for i in o[::-1][:2] if d[i] < -0.05]
         if len(hi) == 2 and d[hi[1]] < 0.5 * d[hi[0]]:
             hi = hi[:1]
         if q == core:
@@ -197,7 +221,7 @@ def contrasts(old, groups, pts, pop, T, pillars):
         if sh <= 0:
             continue
         it = lambda p: round(sum(pts[p].get(c, 0.0) for c in cs) / 1000 / sh, 2)
-        rows[k] = {"k": k, "pop": round(P_), "talent": it("labor"), "command": it("cpi"), "innov": it("innovation"), "tour": it("tourism"),
+        rows[k] = {"k": k, "pop": round(P_), "talent": it("labor"), "command": it("cpi"), "innov": it("tech"), "tour": it("tourism"),
                    "logi": round(sum(LJ.get(c, 0.0) for c in cs) / TL / sh, 2), "wage": round(sum(W.get(c, 0.0) for c in cs) / TW / sh, 2),
                    "branch": bs.get(k), "cp": round(sum(pts["cpi"].get(c, 0.0) for c in cs), 2)}
     def rho(xs, ys):
@@ -216,6 +240,9 @@ def contrasts(old, groups, pts, pop, T, pillars):
     if "innov_command" in O:   # R&D branch shares from the patent assignee flows (2026-11-18); the other figures current
         ic = dict(O["innov_command"]); ic["rows"] = [{**rows.get(r["k"], {}), "rbs": r.get("rbs"), "icr": r.get("icr")} for r in ic["rows"] if r["k"] in rows]
         ic["note"] = ic["note"].rstrip(".") + ". R&D branch shares from the 2026-11-18 patent flows; the other figures current."
+        for kk in ("title", "xl", "yl", "note"):   # Innovation & Venture was dissolved (2026-12-05): the intensity is Technology & Information's
+            if isinstance(ic.get(kk), str):
+                ic[kk] = ic[kk].replace("Innovation & Venture", "Technology & Information").replace("Innovation intensity", "Technology & Information intensity")
         out.append(ic)
     bl = [r for r in rows.values() if r["cp"] >= 2 and r["branch"] is not None]
     out.append({"id": "branch_logistics", "title": "Run from elsewhere, and logistics", "x": "branch", "y": "logi", "xl": "CPI branch share (run from elsewhere)", "yl": "Logistics workforce intensity",
@@ -242,9 +269,10 @@ def main():
     cbsa = {d["FIPS State Code"] + d["FIPS County Code"]: d["CBSA Code"] for d in D}
     div = {d["FIPS State Code"] + d["FIPS County Code"]: d["Metropolitan Division Code"] for d in D if d["Metropolitan Division Code"]}
     csa = {d["FIPS State Code"] + d["FIPS County Code"]: d["CSA Code"] for d in D if d["CSA Code"]}
-    src = {p: os.path.join(HERE, "regroup", f"{p}_counties.json") for p in ("labor", "innovation", "infrastructure", "industrial", "public", "health")}
+    src = {p: os.path.join(HERE, "regroup", f"{p}_counties.json") for p in ("labor", "infrastructure", "industrial", "energy", "public", "health")}
     src |= {"cpi": os.path.join(a.pillars, "cpi", "counties.json"), "finance": os.path.join(a.pillars, "finance", "counties.json"),
-            "research": os.path.join(HERE, "research_counties.json"), "tourism": os.path.join(HERE, "tourism_counties.json")}
+            "research": os.path.join(HERE, "research_counties.json"), "tourism": os.path.join(HERE, "tourism_counties.json"),
+            "professional": os.path.join(HERE, "professional_counties.json"), "tech": os.path.join(HERE, "tech_counties.json")}
     pts = {p: {c: r[0] for c, r in json.load(open(src[p]))["rows"].items()} for p in P}
     base = json.load(open(os.path.join(a.pillars, "base", "counties.json"))); BF = base["fields"].index("pop")
     pop = {c: r[BF] for c, r in base["rows"].items()}
@@ -411,8 +439,8 @@ def main():
     old = json.load(open(os.path.join(a.pillars, "composite", "profiles.json")))
     for pr in cb["profiles"] + [p for v in recl.values() for p in v["profiles"]]:
         pr.pop("_C", None)
-    out = {"version": "2.0",
-           "method": f"k-means (k = {K}, {STARTS} starts) on log shrunk intensity per pillar for {len(keys)} CBSAs over all ten pillars: "
+    out = {"version": "2.3",
+           "method": f"k-means (k = {K}, {STARTS} starts) on log shrunk intensity per pillar for {len(keys)} CBSAs over all {len(P)} scored pillars: "
                      "(pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. "
                      "Clusters are named by rule (highest Corporate Power centre = Command centers, and so on).",
            "pillars": P, "pillar_labels": {p: LABEL[p] for p in P}, "kappa": KAPPA, "k": K,
@@ -435,7 +463,12 @@ def main():
     out["corr_points"] = corr_points; out["corr_intensity"] = corr_int
     out["contrasts"] = contrasts(old.get("contrasts", []), G["cbsa"], pts, pop, T, a.pillars)
     out["pillars_desc"] = []
-    out["refreshed"] = ("2026-12-01: re-clustered on all ten pillars after the pillar review's method rebuilds (Universities & Research "
+    out["refreshed"] = ("2026-12-05: re-clustered with Technology & Information in place of Innovation & Venture, whose parts moved to "
+                        "Health Care, Manufacturing, Energy & Resources, Talent and Finance (stage 3). "
+                        "2026-12-05: re-clustered on twelve pillars with Professional Services (stage 2). "
+                        "2026-12-05: re-clustered on eleven pillars after Industrial & Energy split into Manufacturing and Energy & "
+                        "Resources (docs/specs/pillar-expansion.md, stage 1). "
+                        "2026-12-01: re-clustered on all ten pillars after the pillar review's method rebuilds (Universities & Research "
                         "dollar parity, Health Care regional stays, Infrastructure transit and port complexes, Tourism outdoor and excess), and again "
                         "after the data fixes of step 5 (Finance headquarters, Health benchmark and catchment, refining, state schools and federal hospitals). "
                         "The contrasts are recomputed from the current pillars (R&D branch shares from the 2026-11-18 patent flows).")
@@ -443,9 +476,10 @@ def main():
     out["fit_note"] = ("Profile fit = distance to own profile centre ÷ distance to the nearest other centre, on log shrunk intensity "
                        "(at most 1, since every area takes its nearest centre).")
     json.dump(out, open(os.path.join(HERE, "composite_profiles.json"), "w"), separators=(",", ":"), ensure_ascii=False)
-    moved = sum(1 for k, r in out["cbsa"].items() if k in old["cbsa"] and old["cbsa"][k][0] != r[0])
+    onames = [x["name"] for x in old["profiles"]]; nnames = [x["name"] for x in out["profiles"]]
+    moved = sum(1 for k, r in out["cbsa"].items() if k in old["cbsa"] and onames[old["cbsa"][k][0]] != nnames[r[0]])
     print(f"composite_profiles.json: {len(out['cbsa'])} CBSAs, silhouette {out['silhouette']}, R2 {out['r2_profiles']} "
-          f"(population groups {out['r2_population_groups']}); {moved} CBSAs changed profile from v1")
+          f"(population groups {out['r2_population_groups']}); {moved} CBSAs changed profile name from the previous build")
 
 
 if __name__ == "__main__":

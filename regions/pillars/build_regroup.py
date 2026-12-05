@@ -584,7 +584,14 @@ def main():
     post = lambda o, FI: o.__setitem__(FI["pts"], sum(o[FI[f]] for f in F if f.startswith("p_")))
     print(f"Industrial & Energy (build-out plants placed {nbo:,}, {sum(bo_c.values()) / 1e3:,.0f} GW)")
     ur, sr = closing(cf["rows"], F, ou, raw, SRC, post, "industrial")
-    write("industrial", cf, ur, sr, ou, "Industrial & Energy: manufacturing less 3254/3391 and refining; net generation 12.5 (by MWh); clean build-out since 2021, 10 (regroup 2026-11-29)")
+    # (2026-12-05, docs/specs/pillar-expansion.md stage 1) Industrial & Energy is written as two pillars: Manufacturing
+    # (ID industrial) and Energy & Resources (ID energy), each component's points rescaled to its new weight (split_industrial.py)
+    import split_industrial
+    _uf = {"fields": F, "unit": "atlas unit: whole counties as published; pieces of the split counties and their subareas by each field's source (see regroup notes)",
+           "rows": ur, "subareas": sr}
+    for pid_, (c_, u_) in split_industrial.split(cf, _uf).items():
+        json.dump(c_, open(os.path.join(OUT, f"{pid_}_counties.json"), "w"), separators=(",", ":"))
+        json.dump(u_, open(os.path.join(OUT, f"{pid_}_units.json"), "w"), separators=(",", ":"))
 
     # ---------------- Government & Defense ----------------
     pc = v1("public"); G = rows_dict(pc); ow = pc["weights"]

@@ -35,7 +35,7 @@
     try { history[push ? 'pushState' : 'replaceState'](null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { }
   };
 
-  function pillarIds() { return A.reg.pillars.map(p => p.id); }
+  function pillarIds() { return A.reg.pillars.filter(p => p.status !== 'retired').map(p => p.id); }
   // the live pillars by layer, named as in the registry (so the header and About page never fall behind the bar)
   function liveText(html) {
     const e = html ? esc : s => s, live = A.reg.pillars.filter(p => p.status === 'live');
@@ -43,10 +43,10 @@
     const ctxOf = p => p.role === 'context' || p.kind === 'context';
     const pts = live.filter(p => !p.role && !p.kind).map(p => e(p.name)), ctx = live.filter(ctxOf).map(p => e(p.name)),
       out = live.filter(p => p.kind === 'outcomes').map(p => e(p.name)), views = live.filter(p => p.role === 'view').map(p => e(p.name));
-    return `${pts.length} point pillars are live (${list(pts)}), with ${list(ctx)} as context layers${out.length ? `, ${list(out)} as the outcomes layer` : ''} and ${list(views)} as views`;
+    return `${pts.length} point pillars are live (${list(pts)}), with ${list(ctx)} as context layers${out.length ? `, ${list(out)} as outcomes views` : ''} and ${list(views)} as views`;
   }
 
-  // ---- the bar: Home, Metro Viewer, Pillars (menu), Context (menu), Outcomes, Composite, Regions, About ----
+  // ---- the bar: Home, Metro Viewer, Pillars (menu), Context (menu), Outcomes (menu), Composite, Regions, About ----
   const ctxOf = p => p.role === 'context' || p.kind === 'context';
   function groups() {
     const P = A.reg.pillars, live = p => p.status === 'live';
@@ -55,7 +55,7 @@
       ...P.filter(p => p.id === 'metro').map(p => ({ k: p.id, t: p.name })),
       { k: 'g:pillars', t: 'Pillars', ids: P.filter(p => !p.role && !p.kind && live(p)).map(p => p.id) },
       { k: 'g:context', t: 'Context', ids: P.filter(p => ctxOf(p) && live(p)).map(p => p.id) },
-      ...P.filter(p => p.kind === 'outcomes').map(p => ({ k: p.id, t: p.name })),
+      { k: 'g:outcomes', t: 'Outcomes', ids: P.filter(p => p.kind === 'outcomes' && live(p)).map(p => p.id) },
       ...P.filter(p => p.role === 'view' && p.id !== 'metro').map(p => ({ k: p.id, t: p.name })),
     ];
   }
@@ -128,11 +128,11 @@
       <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized community areas.</p>
       <div class="hstart">
         <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, atlas units, subareas and community areas, with every pillar and 66 indicators.</span></button>
-        <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the ten pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
+        <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
-      ${sec('Context', 'Described, never scored: the size of each economy, who lives there, and the hazards and climate it faces.', P.filter(ctxOf))}
-      ${sec('Outcomes', 'How residents are doing: rates and medians, not points.', P.filter(p => p.kind === 'outcomes'))}
+      ${sec('Context', 'Described, never scored: the size of each economy, its housing, who lives there and how they get to work, what local governments raise and spend, and the hazards and climate it faces.', P.filter(ctxOf))}
+      ${sec('Outcomes', 'How residents are doing, in three views (prosperity, opportunity, health and resilience): rates and medians, not points.', P.filter(p => p.kind === 'outcomes'))}
       ${sec('Tools', 'Views built from the pillars and the flows between places.', P.filter(p => p.role === 'view' && p.id !== 'metro'))}
       <h3>How to read the numbers</h3>
       <dl class="facts">
@@ -205,19 +205,26 @@
     metro: 'Metro Viewer: one metro area at a time, from the metro to its sub-metros, districts, atlas units, subareas and community areas, with <b>70</b> Context and Outcomes indicators (adult health and income inequality among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents) and <b>8,690</b> neighbourhood-sized community areas.',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    composite: 'Composite: your weighting of the ten pillars, with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
+    tech: 'Technology & Information: where software, data and telecommunications are made and run, and where computing and electronics are invented: tech jobs, their pay and technology patents. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    composite: 'Composite: your weighting of the scored pillars (equal by default), with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
     research: 'Universities & Research: where research is done and higher education is a large employer: university R&D, nonprofit research institutes and colleges. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     health: 'Health Care: regional care centres, where patients come from elsewhere, and where drugs and devices are made. Its headline is size-adjusted. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    housing: 'Housing & Demographics: who lives where, how fast places are growing, and what housing costs. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    housing: 'Housing: what housing costs and how much is being built: prices, rents, rent burden, tenure, vacancy, permits and mortgage lending. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    mobility: 'Mobility & Land Use: how people get to work and how long it takes, households without a car, transit use, density and settlement, and commuting flows. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    fiscal: 'Public Finance: what local governments raise and from whom (property, sales and income taxes, charges, state and federal aid), what they spend it on and what they owe, from the 2022 Census of Governments. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    people: 'People & Migration: who lives where and how fast places are growing: births, deaths and migration, age and origin, migration flows, and settlement and USDA county types. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
-    indices: 'Outcomes & Opportunity: how residents are doing (real income, poverty, prime-age employment, life expectancy, upward mobility) across <b>3,144</b> counties and the atlas geography, with the cross-pillar indices. Rates and medians; described, not ranked.',
+    indices: 'Prosperity: how residents are doing for money (real income, poverty and child poverty, inequality, transfers, pay against rent) across <b>3,144</b> counties and the atlas geography. An outcomes view: rates and medians, described, not ranked.',
+    opportunity: 'Opportunity: whether residents can work, learn and get ahead (prime-age employment, unemployment, degrees, upward mobility, talent attraction) across <b>3,144</b> counties and the atlas geography. An outcomes view: rates and medians, described, not ranked.',
+    wellbeing: 'Health & Resilience: life expectancy, health insurance, adult health (CDC PLACES) and the resilience, growth-pattern and concentration-risk indices across <b>3,144</b> counties and the atlas geography. An outcomes view, described, not ranked.',
     finance: 'Finance & Capital: where money is managed, banked and insured. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     public: 'Government & Defense: federal, military and state government weight, federal contracts and labs. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    industrial: 'Industrial & Energy: where goods and energy are made, including the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    industrial: 'Manufacturing: where goods are made, by manufacturing jobs and output (pharmaceuticals and medical devices are Health Care\u2019s). <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    energy: 'Energy & Resources: where food, fuel, minerals and power are produced: farming, mining and oil and gas, power generation, refining and the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    professional: 'Professional Services: where services are sold to firms elsewhere (law, accounting, engineering, design, consulting, research and advertising), by professional jobs above the level the population predicts and their pay. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     tourism: 'Tourism, Culture & Recreation: how much of a place\u2019s economy is paid for by visitors, plus the film, media and arts it produces. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     regions: 'Regions: build regions from how places are tied together by commuting, migration, patient travel and other flows. Set anchors, split and merge regions, weight the flows. A tool, not a ranking.',
-    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people and goods (airports, ports, freight, logistics and transit) and the broadband that carries data. Power is counted once, in Industrial & Energy. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people and goods (airports, ports, freight, logistics and transit) and the broadband that carries data. Power is counted once, in Energy & Resources. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
   };
   const liveMap = p => p && p.status === 'live';
   const LEDGER = /^(cpi-ledger|cpi-metro-\d|cpi-company-|company-)/;   // the company ledger map's own links
@@ -259,6 +266,22 @@
   function route() {
     let h = location.hash.slice(1); if (/^places(-|$)/.test(h)) h = h.replace(/^places/, 'metro');   // the view was called Places
     if (LEDGER.test(h)) return go('cpimap', false, h);
+    // a retired pillar's links open its successor (Innovation & Venture -> Technology & Information, 2026-12-05); a measure the
+    // successor does not have falls back to its default
+    { const id0 = h.split(/[-!]/)[0], rp = A.reg.pillars.find(p => p.id === id0 && p.status === 'retired' && p.successor);
+      if (rp) { h = rp.successor + h.slice(id0.length); try { history.replaceState(null, '', '#' + h); } catch (e) { } } }
+    // commuting moved from Talent to Mobility & Land Use (2026-12-05)
+    if (/^labor[^!]*!(.*&)?m=(jfr|rwh|frc|creg)(&|$)/.test(h)) { h = 'mobility' + h.slice(5); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    // Housing & Demographics split (2026-12-05): its links keep opening Housing, except those showing a People & Migration measure;
+    // Outcomes links showing a settlement or USDA type open People & Migration
+    if (/^housing[^!]*!(.*&)?m=(pch|pch1|dmig|imig|nat|pop25|medage|u18|a2544|a65|fbs|creg|typ)(&|$)/.test(h)) { h = 'people' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    if (/^indices[^!]*!(.*&)?m=(settle|ers|rucc|e_pov|e_loss|e_lowemp|e_retire)(&|$)/.test(h)) { h = 'people' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    // Outcomes split (2026-12-05): Outcomes & Opportunity links keep opening Prosperity (ID indices), except those showing an
+    // Opportunity or a Health & Resilience measure
+    if (/^indices[^!]*!(.*&)?m=(pemp|lfp|unemp|bach|mob|talent|nm)(&|$)/.test(h)) { h = 'opportunity' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    if (/^indices[^!]*!(.*&)?m=(le|unins|obes|diab|smok|mhlth|dep|ghlth|resil|gq|conc)(&|$)/.test(h)) { h = 'wellbeing' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    // Industrial & Energy split (2026-12-05): its links keep opening Manufacturing, except those showing an energy measure
+    if (/^industrial[^!]*!(.*&)?m=(p_ag|p_ext|p_gen|p_ref|p_clean|cmw|cbs|creg)(&|$)/.test(h)) { h = 'energy' + h.slice(10); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     const id = h.split(/[-!]/)[0];
     go(!h ? 'home' : (pillarIds().includes(id) || h === 'about') ? id : 'home', false, h);
   }

@@ -18,8 +18,8 @@
   const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'subareas (PUMA parts of county pieces, and of whole counties with two or more PUMA parts of 30,000+ residents)', communities: 'community areas (8,690 in the 111 metro areas outside Puerto Rico)' };
   const NO_COMM = new Set(['41980', '72999']);   // Puerto Rico: no community areas
   // point pillars in the profile (registry ids), with the field holding their points
-  const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['innovation', 'Innovation & Venture', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
-    ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Industrial & Energy', 'pts'], ['public', 'Government & Defense', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health Care', 'pts'], ['research', 'Universities & Research', 'pts']];
+  const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['tech', 'Technology & Information', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
+    ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Manufacturing', 'pts'], ['energy', 'Energy & Resources', 'pts'], ['professional', 'Professional Services', 'pts'], ['public', 'Government & Defense', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health Care', 'pts'], ['research', 'Universities & Research', 'pts']];
 
   let IND = null, PIL = null, pilLoading = null, WP = {};
   const IDX = new Map(), RANKS = new Map();
