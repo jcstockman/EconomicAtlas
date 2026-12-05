@@ -20,6 +20,8 @@ const ROUTES = [
   ['health-district', 'pillar', /^health-district/, /Health Care/],
   ['energy-csa', 'pillar', /^energy-csa/, /Energy/],
   ['cpi', 'pillar', /^cpi/, /Corporate Power/],
+  ['cpi-metros-35620', 'pillar', /^cpi-metros-35620/, /New York/],
+  ['cpi-metro-35620', 'map', /^cpi-metro-35620/, /ledger|Corporate Power/i],   // the company ledger's old link
   ['housing-cbsa-12420', 'pillar', /^housing-cbsa-12420/, /Austin/],
   ['people-county-04013', 'pillar', /^people-county-04013/, /Maricopa/],
   ['mobility-cbsa-35620', 'pillar', /^mobility-cbsa-35620/, /Getting to work/i],

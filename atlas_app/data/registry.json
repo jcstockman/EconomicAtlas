@@ -1,7 +1,7 @@
 {
  "atlas": {
   "name": "Metro Economic Atlas",
-  "version": "2.0 (pillar review)",
+  "version": "3.0 (pillar expansion)",
   "built": "2026-12-01",
   "plan": "https://claude.ai/artifact/LQeaQMUaJZULf4HwvMFbpL",
   "contract": "Each pillar shares 1,000 national points across the 3,144 counties (2023 boundaries): points = 1000 × Σ w_c × county share of component c. Points add up to CBSAs, metropolitan divisions, CSAs and region nodes. Each pillar reports Mass (points), Intensity (points share ÷ population or jobs share), one Structure measure, Reliability, and Flows where origin–destination data exists.",
@@ -403,7 +403,7 @@
      "measure": "Higher-education R&D expenditure by institution (all sources of funds), dollars^0.75 per institution (√ until 2026-12-01), rescaled to the national total",
      "source": "NSF NCSES Higher Education Research and Development Survey (HERD)",
      "vintage": "FY2024",
-     "weight": 0.5357,
+     "weight": 0.5882,
      "compress": "dollars^0.75 per institution"
     },
     {
@@ -411,7 +411,7 @@
      "measure": "Federal research grants and cooperative agreements to non-university nonprofits (research hospitals and institutes): NIH grants to nonprofits, plus the research programs of NSF, NASA, DOE, DoD, NOAA, NIST, USDA NIFA and AHRQ to recipients whose registration is nonprofit and neither higher education nor government; √ per recipient (recipients of $5M+ by place of performance); dollars^0.75 per recipient",
      "source": "USAspending.gov (awards and recipient profiles)",
      "vintage": "FY2025",
-     "weight": 0.1143
+     "weight": 0.0618
     },
     {
      "label": "Higher education",
