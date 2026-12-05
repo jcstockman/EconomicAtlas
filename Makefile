@@ -30,7 +30,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup professional outcomes inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech outcomes inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -122,6 +122,11 @@ regroup:                         ## the adopted pillar regroup (after the unit b
 professional:                    ## Professional Services (stage 2; after make regroup): make professional PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
 	$(PY) $(R)/pillars/build_professional.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 	$(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/professional_counties.json
+
+tech:                            ## Technology & Information and the dissolution of Innovation & Venture (stage 3; after make professional and make finance): make tech PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
+	$(PY) $(R)/pillars/build_tech.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
+	$(PY) $(R)/pillars/dissolve_innovation.py --pillars $(abspath $(PILLARS))
+	for p in tech; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/$${p}_counties.json; done
 
 outcomes:                        ## Outcomes & Opportunity (after make atlas, which builds its components): make outcomes PILLARS=<atlas data/pillars>
 	$(PY) $(R)/pillars/build_outcomes.py --cache $(CACHE) --pillars $(abspath $(PILLARS))

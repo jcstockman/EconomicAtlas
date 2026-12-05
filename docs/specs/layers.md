@@ -674,6 +674,32 @@ A new Function pillar, ID `professional` (v1.0): services sold to firms elsewher
 - **Composite and profiles.** Twelve pillars at equal weights; eleven-weight links (made between the stages) are read in that order. Profiles v2.2: silhouette 0.28, R² 0.45 (0.13 for population groups); 77 CBSAs change type, 38 of them from Branch and residential metros to Balanced (Branch metros now stand out mainly by having few professional jobs). Command centers lead in Professional Services as well (1.47×). Innovation & Venture and Professional Services are the closest pair of intensities (0.65); the viewer's correlation note now names the closest pair rather than claiming none exceeds 0.6.
 - **Viewer.** Measures: points, intensity per job, size-adjusted, effective industries, reliability, the two components, professional share of jobs, pay per professional job, regional jobs per 1,000 residents, type. Colour: Tol's vibrant blue.
 
+## Pillar expansion, stage 3: Technology & Information; Innovation & Venture dissolved (2026-12-05, atlas v241)
+
+**Patent map.** `regions/pillars/cpc_pillars.py` lists, class by class, which pillar each primary CPC class (3 characters) belongs to. Innovation & Venture's fractional patents (708k granted 2021–2025, by inventor county; the detail file's classes add up to each county's patents) split as: Technology & Information 329k (46.5%: computing, communication, electric elements, semiconductors, storage, circuitry, health ICT, checking and signalling, displays, acoustics, circuit boards, optics, photolithography, MEMS); Health Care 115k (16.2%: medical science, organic chemistry, biochemistry, combinatorial chemistry); Manufacturing 227k (32.0%: every other class, measuring instruments and vehicles included); Energy & Resources 37k (5.2%: agriculture, electric power, drilling and mining, petroleum, wind and water motors, nuclear, steam, fertilisers, gas storage). Atlas units take Innovation & Venture's placed patents (inventors by city, shared by degree-holding residents) times their county's class shares.
+
+**Technology & Information** (new ID `tech`, v1.0; `build_tech.py`, `make tech`): tech jobs, tech pay and technology invention, a third each.
+- Jobs: QCEW 2025 private software publishing (5132, 571k), telecommunications (517, 537k), data processing and hosting (518, 432k), web search and other information (519, 161k) and computer systems design (5415, 1.98M, Professional Services' fill): **3.68M jobs, $704B pay**. Suppressed cells of the four information industries take the state's undisclosed remainder by NAICS 51 jobs and never exceed the county's NAICS 51 jobs. Film, broadcasting and print publishing stay Tourism's; broadband stays Infrastructure's.
+- Units: the information industries by NAICS 51 jobs and computer systems design by NAICS 54 jobs (QCEW piece file; subarea keys), patents as placed. Pieces add to counties within 5e-7.
+- Types by industry mix (five industries; threshold 1.3×, 300 jobs of shrinkage). The patent flows (assignee headquarters to inventors; co-invention) move here unchanged, for all technologies.
+- Checks: leaders San Jose (101), San Francisco (91), New York (72), Seattle (58), Washington (44); by intensity among 250k+, San Jose (12.9×), San Francisco, Boulder, Seattle, Austin. ρ population 0.88, elasticity 1.31; ±50% weight changes move at most San Diego into the top 10.
+
+**The other parts of Innovation & Venture** (`dissolve_innovation.py`, which converts the regroup and Finance files in place and leaves converted files alone):
+
+| Pillar | New component | Weights now |
+|---|---|---|
+| Health Care (v3.2) | invention in drugs, biotech and devices, 10% | regional jobs 27, stays 27, physicians 13.5, life sciences 22.5, invention 10 |
+| Manufacturing (v4.1) | invention in machinery, materials and other goods, 15% | jobs 42.5, output 42.5, invention 15 |
+| Energy & Resources (v4.1) | invention in energy technologies and agriculture, 10% | agriculture, extraction, generation 20.45 each, refining 12.27, build-out 16.36, invention 10 |
+| Talent (v3.1) | business formation (high-propensity applications), 20% | degree holders 30, skilled occupations 30, dynamism 20, formation 20 |
+| Finance & Capital (v1.1) | risk capital (Form D and SBIR/STTR, half each), 15% | jobs 25.5, deposits 21.25, advisers 21.25, bank headquarters 17, risk capital 15 |
+
+Other components keep their points × new weight ÷ old weight. Every file still totals 1,000 and adds up through pieces and subareas. Leaders barely move: Manufacturing Los Angeles, Chicago, Houston; Energy & Resources Houston, Midland, Chicago; Health Care New York, Boston, Los Angeles; Finance New York, Boston, Los Angeles; Talent New York, Los Angeles, Chicago. New typology groups: Medical invention (Health Care), Energy and farm invention (Energy & Resources), Venture and SBIR capital (Finance).
+
+**Links.** The registry keeps Innovation & Venture with `status: retired` and `successor: tech`; `atlas.js` sends any `#innovation…` link to `#tech…` (a measure Technology & Information lacks falls back to its default) and leaves retired pillars out of the bar. In Composite links, an Innovation & Venture weight goes to Technology & Information.
+
+**Composite and profiles (v2.3).** Still twelve pillars at equal weights. With Technology & Information, k = 7 no longer found a resort profile (the resort metros merged into the national mix), so the profiles use **k = 8**: the seven familiar types return and the capitals split by rule into **Tech and knowledge hubs** (the highest Technology & Information centre: 13 CBSAs, Washington, Boston, San Francisco, Seattle, San Diego, Denver, Austin, San Jose; technology 2.9×, professional services 2.3×) and **Command centers** (the highest Corporate Power among the rest: 30, New York, Los Angeles, Chicago, Dallas, Atlanta, Miami, Philadelphia, Detroit), whose subtypes are Corporate and professional capitals and Industrial and medical headquarters. Silhouette 0.29, R² 0.48 (0.13 for population groups); 61 CBSAs change profile. Talent and Technology & Information points rank-correlate at 0.91; Technology & Information and Professional Services are the closest intensities (0.71). The viewer's correlation notes now list the pairs from the data.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):

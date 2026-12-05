@@ -35,7 +35,7 @@
     try { history[push ? 'pushState' : 'replaceState'](null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { }
   };
 
-  function pillarIds() { return A.reg.pillars.map(p => p.id); }
+  function pillarIds() { return A.reg.pillars.filter(p => p.status !== 'retired').map(p => p.id); }
   // the live pillars by layer, named as in the registry (so the header and About page never fall behind the bar)
   function liveText(html) {
     const e = html ? esc : s => s, live = A.reg.pillars.filter(p => p.status === 'live');
@@ -205,7 +205,7 @@
     metro: 'Metro Viewer: one metro area at a time, from the metro to its sub-metros, districts, atlas units, subareas and community areas, with <b>70</b> Context and Outcomes indicators (adult health and income inequality among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>1,621</b> subareas (inside county pieces, and in whole counties with two or more PUMA parts of 30,000+ residents) and <b>8,690</b> neighbourhood-sized community areas.',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    tech: 'Technology & Information: where software, data and telecommunications are made and run, and where computing and electronics are invented: tech jobs, their pay and technology patents. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     composite: 'Composite: your weighting of the scored pillars (equal by default), with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
     research: 'Universities & Research: where research is done and higher education is a large employer: university R&D, nonprofit research institutes and colleges. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     health: 'Health Care: regional care centres, where patients come from elsewhere, and where drugs and devices are made. Its headline is size-adjusted. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
@@ -261,6 +261,10 @@
   function route() {
     let h = location.hash.slice(1); if (/^places(-|$)/.test(h)) h = h.replace(/^places/, 'metro');   // the view was called Places
     if (LEDGER.test(h)) return go('cpimap', false, h);
+    // a retired pillar's links open its successor (Innovation & Venture -> Technology & Information, 2026-12-05); a measure the
+    // successor does not have falls back to its default
+    { const id0 = h.split(/[-!]/)[0], rp = A.reg.pillars.find(p => p.id === id0 && p.status === 'retired' && p.successor);
+      if (rp) { h = rp.successor + h.slice(id0.length); try { history.replaceState(null, '', '#' + h); } catch (e) { } } }
     // Industrial & Energy split (2026-12-05): its links keep opening Manufacturing, except those showing an energy measure
     if (/^industrial[^!]*!(.*&)?m=(p_ag|p_ext|p_gen|p_ref|p_clean|cmw|cbs|creg)(&|$)/.test(h)) { h = 'energy' + h.slice(10); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     const id = h.split(/[-!]/)[0];

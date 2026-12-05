@@ -6,7 +6,8 @@ Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, 
 |---|---|
 | 1. Split Industrial & Energy | done 2026-12-05 (atlas v239; `layers.md`, "Pillar expansion, stage 1") |
 | 2. Professional Services | done 2026-12-05 (atlas v240; `layers.md`, "Pillar expansion, stage 2") |
-| 3–7 | to do |
+| 3. Technology & Information; Innovation & Venture dissolved | done 2026-12-05 (atlas v241; `layers.md`, "Pillar expansion, stage 3") |
+| 4–7 | to do |
 
 ## Target
 
@@ -94,6 +95,11 @@ dissolved into other pillars.
   - **Risk capital** (Form D) to Finance & Capital.
   - The co-invention flows follow invention.
 - `innovation` links then open Technology & Information.
+- **Built 2026-12-05.** Technology & Information: tech jobs, tech pay and technology invention, a third each. The class
+  map is `regions/pillars/cpc_pillars.py` (technology 46.5% of patents, Manufacturing 32.0%, Health Care 16.2%, Energy &
+  Resources 5.2%). Invention weights in the receiving pillars: Health Care 10%, Manufacturing 15%, Energy & Resources 10%;
+  formation 20% of Talent; risk capital (Form D and SBIR/STTR together, as in Innovation & Venture) 15% of Finance. The
+  metro profiles moved to k = 8 (Tech and knowledge hubs split from Command centers).
 
 ### 4. Split Housing & Demographics
 

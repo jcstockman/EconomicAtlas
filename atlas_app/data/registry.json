@@ -233,28 +233,35 @@
      "measure": "Adults 25+ with a bachelor's degree or higher",
      "source": "Census ACS 5-year",
      "vintage": "2020–2024",
-     "weight": 0.3333
+     "weight": 0.3
     },
     {
      "label": "Skilled occupations",
      "measure": "Management, business and financial, computer and math, architecture and engineering, science, and healthcare-practitioner jobs (SOC 11, 13, 15, 17, 19, 29)",
      "source": "BLS OEWS, metro and nonmetro areas",
      "vintage": "May 2025",
-     "weight": 0.3333
+     "weight": 0.3
     },
     {
      "label": "Dynamism",
      "measure": "Hires and job creation at firms aged 0–5",
      "source": "Census QWI, county",
      "vintage": "latest four quarters (2025 Q1–Q4; 2024 Q4–2025 Q3 where a state lags)",
-     "weight": 0.3333
+     "weight": 0.2
+    },
+    {
+     "label": "Business formation",
+     "measure": "High-propensity business applications (those likely to become employers), estimated per county as all EIN applications × the state's high-propensity share (Census BFS BA_HBA ÷ BA_BA, 2025)",
+     "source": "Census BFS annual county file",
+     "vintage": "2025",
+     "weight": 0.2
     }
    ],
    "structure": "Effective number of NAICS sectors by employment (context from Economic Base; Talent has no structure measure of its own yet)",
    "flows": "County-to-county commuting (LEHD LODES8, all jobs); job-to-job moves later",
    "intensity_base": "Population 16–64",
    "caveats": "QCEW stopped publishing MSA industry detail from 2025 Q3 data; industry mixes are summed from counties, suppressed cells filled and labelled. Until the regroup (2026-11-29), higher education (added 2026-11-18, weight 10%) overlapped Innovation's university research (intensities ρ ≈ 0.79 across metros); it then moved to Universities & Research and research left Innovation, so the overlap is gone. 7.8M students enrolled only online (Western Governors, Southern New Hampshire, Phoenix, Grand Canyon, Liberty and others) were not counted where the institution is based (a note on that former component).",
-   "version": "3.0",
+   "version": "3.1",
    "files": {
     "counties": "data/pillars/labor/counties.json",
     "sectors": "data/pillars/labor/sectors.json",
@@ -269,117 +276,117 @@
     "checked": "2026-12-01 (after review steps 1-6)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.97,
-    "spearman_cpi": 0.69,
-    "r2_logpop": 0.816,
-    "elasticity_pop": 1.113,
-    "sens_max_shift": 3,
+    "spearman_pop": 0.974,
+    "spearman_cpi": 0.689,
+    "r2_logpop": 0.812,
+    "elasticity_pop": 1.115,
+    "sens_max_shift": 1,
     "sens_median_shift": 0,
-    "sens_top10_note": "Halving skilled occupations brings San Francisco, CA into the top 10; halving dynamism brings San Francisco, CA into the top 10; raising dynamism brings San Francisco, CA into the top 10.",
+    "sens_top10_note": "Raising degree holders brings Boston, MA into the top 10; raising skilled occupations brings Boston, MA into the top 10; halving dynamism brings Boston, MA into the top 10; halving business formation brings Boston, MA into the top 10.",
     "top25": [
      [
       "New York, NY",
-      73.3
+      73.18
      ],
      [
       "Los Angeles, CA",
-      43.88
+      44.86
      ],
      [
       "Chicago, IL",
-      28.95
+      29.57
      ],
      [
       "Dallas, TX",
-      28.16
-     ],
-     [
-      "Washington, DC",
-      25.69
-     ],
-     [
-      "Houston, TX",
-      22.28
-     ],
-     [
-      "Atlanta, GA",
-      21.4
+      28.07
      ],
      [
       "Miami, FL",
-      20.51
+      25.74
      ],
      [
-      "Boston, MA",
-      20.11
+      "Washington, DC",
+      25.24
+     ],
+     [
+      "Atlanta, GA",
+      23.09
+     ],
+     [
+      "Houston, TX",
+      22.68
      ],
      [
       "Philadelphia, PA",
-      20.04
+      20.51
      ],
      [
       "San Francisco, CA",
-      19.77
+      19.39
      ],
      [
-      "Seattle, WA",
-      16.12
+      "Boston, MA",
+      19.35
      ],
      [
       "Phoenix, AZ",
-      16.09
+      16.24
+     ],
+     [
+      "Seattle, WA",
+      15.27
      ],
      [
       "Detroit, MI",
-      13.5
-     ],
-     [
-      "Minneapolis, MN",
-      13.37
+      13.43
      ],
      [
       "Denver, CO",
-      12.23
+      12.81
      ],
      [
-      "San Diego, CA",
-      11.4
+      "Minneapolis, MN",
+      12.79
      ],
      [
       "Tampa, FL",
-      10.83
+      12.29
+     ],
+     [
+      "San Diego, CA",
+      11.29
      ],
      [
       "Austin, TX",
-      10.5
+      10.72
      ],
      [
       "Riverside, CA",
-      10.4
-     ],
-     [
-      "Baltimore, MD",
-      9.68
-     ],
-     [
-      "San Jose, CA",
-      9.6
-     ],
-     [
-      "Charlotte, NC",
-      9.49
+      10.52
      ],
      [
       "Orlando, FL",
-      9.16
+      10.3
+     ],
+     [
+      "Baltimore, MD",
+      9.54
+     ],
+     [
+      "Charlotte, NC",
+      9.46
+     ],
+     [
+      "San Jose, CA",
+      9.07
      ],
      [
       "St. Louis, MO",
-      8.85
+      8.57
      ]
     ]
    },
-   "notes": "Current method (v3.0): degree holders, skilled occupations and dynamism, a third each. Skilled occupations: OEWS reports metro and nonmetro areas, so each county gets its area’s total in proportion to its QCEW jobs (333 of the 1,000 points are allocated this way); 8 suppressed area cells are filled from the state’s occupation mix. Dynamism: QWI private-sector hires and job gains at firms aged 0–5 (firm ages 0–1, 2–3, 4–5); 613 counties use filled values: those with suppressed or missing cells get the state young-firm rate × private QCEW jobs. Alaska and Michigan have no QWI after 2016 Q1 and 2021 Q3 in this release: each county keeps its rate relative to its state in that state’s latest four quarters, with the level set by the 2025 national rate. Industry structure: 21,231 suppressed county-sector cells (5.6M jobs) are filled from the county’s undisclosed private jobs using the state sector mix. Commuting flows: LODES8 2024 (Alaska 2016, Michigan 2021, by workplace state); Connecticut blocks re-coded from the old counties to the 2023 planning regions with the LODES block crosswalk. Talent counts where adults live (ACS); the other components count where people work. Higher education: IPEDS EFFY2024 (12-month headcount, 2023–24) and EFFY2024_DIST (exclusively distance students removed), C2024_A completions (award levels bachelor's, master's and doctoral; scaled by on-campus share), HD2024 county codes (degree-granting institutions; Connecticut coded to planning regions); QCEW 2025 NAICS 6112 and 6113 for private, state and local ownership, suppressed county cells filled from the state remainder in proportion to on-campus enrollment. (v1: higher education was a component; it left Talent in the 2026-11-29 regroup.) Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup into Talent follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take jobs and wages from QCEW 2025 allocated as for Base, adults 25+ with a bachelor's or higher from ACS tract sums, skilled occupations by jobs earning more than $3,333 a month and dynamism by private jobs at firms aged 0–5 at the workplace (LODES 8 WAC 2024, CE03 and CFA01–03), and higher education from each degree-granting institution at its IPEDS coordinates (on-campus 12-month headcount, degrees scaled by the on-campus share, college jobs by headcount). Regroup (2026-11-29, adopted pillar map): employment and wage mass leave for Economic Base and higher education for Universities & Research; the three remaining components get a third each (v1 18% each, rescaled). Skilled occupations already cover all six OEWS groups (11, 13, 15, 17, 19, 29). The headline is the size-adjusted measure: Talent points track population closely (CBSA ρ 0.97), so (points + 0.1) ÷ (expected points + 0.1) from a fit of log(points + 0.1) on log population across CBSAs is shown first. Commuting flows stay on this view for now (adopted: Economic Base). Review step 8 (2026-12-01): Talent no longer shows a type: the sector-mix typology moved to Economic Base, and a type built on Talent's own three components labelled 883 of 925 CBSAs balanced.",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Talent gains business formation (high-propensity applications, from Innovation & Venture) at 20%, beside dynamism: bachelor’s degree holders and skilled occupations 30% each, dynamism 20%. Current method (v3.0): degree holders, skilled occupations and dynamism, a third each. Skilled occupations: OEWS reports metro and nonmetro areas, so each county gets its area’s total in proportion to its QCEW jobs (333 of the 1,000 points are allocated this way); 8 suppressed area cells are filled from the state’s occupation mix. Dynamism: QWI private-sector hires and job gains at firms aged 0–5 (firm ages 0–1, 2–3, 4–5); 613 counties use filled values: those with suppressed or missing cells get the state young-firm rate × private QCEW jobs. Alaska and Michigan have no QWI after 2016 Q1 and 2021 Q3 in this release: each county keeps its rate relative to its state in that state’s latest four quarters, with the level set by the 2025 national rate. Industry structure: 21,231 suppressed county-sector cells (5.6M jobs) are filled from the county’s undisclosed private jobs using the state sector mix. Commuting flows: LODES8 2024 (Alaska 2016, Michigan 2021, by workplace state); Connecticut blocks re-coded from the old counties to the 2023 planning regions with the LODES block crosswalk. Talent counts where adults live (ACS); the other components count where people work. Higher education: IPEDS EFFY2024 (12-month headcount, 2023–24) and EFFY2024_DIST (exclusively distance students removed), C2024_A completions (award levels bachelor's, master's and doctoral; scaled by on-campus share), HD2024 county codes (degree-granting institutions; Connecticut coded to planning regions); QCEW 2025 NAICS 6112 and 6113 for private, state and local ownership, suppressed county cells filled from the state remainder in proportion to on-campus enrollment. (v1: higher education was a component; it left Talent in the 2026-11-29 regroup.) Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup into Talent follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take jobs and wages from QCEW 2025 allocated as for Base, adults 25+ with a bachelor's or higher from ACS tract sums, skilled occupations by jobs earning more than $3,333 a month and dynamism by private jobs at firms aged 0–5 at the workplace (LODES 8 WAC 2024, CE03 and CFA01–03), and higher education from each degree-granting institution at its IPEDS coordinates (on-campus 12-month headcount, degrees scaled by the on-campus share, college jobs by headcount). Regroup (2026-11-29, adopted pillar map): employment and wage mass leave for Economic Base and higher education for Universities & Research; the three remaining components get a third each (v1 18% each, rescaled). Skilled occupations already cover all six OEWS groups (11, 13, 15, 17, 19, 29). The headline is the size-adjusted measure: Talent points track population closely (CBSA ρ 0.97), so (points + 0.1) ÷ (expected points + 0.1) from a fit of log(points + 0.1) on log population across CBSAs is shown first. Commuting flows stay on this view for now (adopted: Economic Base). Review step 8 (2026-12-01): Talent no longer shows a type: the sector-mix typology moved to Economic Base, and a type built on Talent's own three components labelled 883 of 925 CBSAs balanced.",
    "sheet": "https://claude.ai/artifact/6KejWWaEcsLWY1GSPCXvKb",
    "short": "Talent"
   },
@@ -553,7 +560,7 @@
   {
    "id": "innovation",
    "name": "Innovation & Venture",
-   "status": "live",
+   "status": "retired",
    "phase": 2,
    "question": "Where new technology is invented, new businesses start and risk capital goes.",
    "components": [
@@ -706,9 +713,10 @@
      ]
     ]
    },
-   "notes": "Components as built in v1 and v2 first (invention, research, tech workforce, formation, risk capital); the regroup at the end of these notes removed research and the tech workforce, and with them the overlaps with Talent, Universities & Research, Health Care and Government & Defense. Invention: PatentsView granted patent disambiguated data (USPTO Open Data Portal, grants to 2025-12-31): utility patents granted 2021–2025, withdrawn excluded; each patent is split equally among all its inventors (foreign ones included), and the US inventors’ shares are placed by the inventor location’s county. Locations whose county code is not a 2023 county (Connecticut’s old counties, a few changed codes) are placed by coordinates in the 2023 county shapes; Puerto Rico and other territories are left out. Inventor locations are mostly home addresses, so suburban counties gain. Technology classes: each patent’s primary current CPC class (125 classes). Research: NSF HERD FY2024 total R&D by institution (long and short forms), placed by campus ZIP (Connecticut ZIPs to planning regions with the LODES block crosswalk; 11 unique campus ZIPs placed by hand); square root per institution, rescaled to the national total, so one very large university counts less than proportionally. Tech workforce: OEWS May 2025 major groups 15, 17, 19 (the area files have no minor groups, so social scientists are included), allocated to counties by QCEW jobs within each OEWS area. Formation: Census BFS county business applications, 2025 (all EIN applications; follows population closely). Risk capital: Form D 2021–2025, operating companies in technology-related industry groups only (pooled funds, real estate, banking, insurance, oil and gas, consumer businesses, 'Other' and business combinations excluded; 13 issuers with impossible amounts of $100B+ dropped), one value per offering (largest amount sold), square root per issuer; plus SBIR/STTR award amounts 2019–2023 (the SBIR.gov award file has almost no awards after 2023); half each. Issuer and awardee addresses place the money, which is where companies are registered, not always where they work. Patent flows: PatentsView assignees for 2021–2025 grants; each patent split equally among its assignees and among its inventors (US inventors only). 1,349 CPI companies matched by name (exact, a hand-checked table of subsidiaries and IP-holding entities such as Google LLC for Alphabet and Cilag for Johnson & Johnson, and prefix matches reviewed by hand), covering 336,000 of 708,000 US-invented patents (48%; 52% of assigned patents). Matched companies are placed at their CPI headquarters (foreign companies at their US headquarters); other assignees at their own address; assignees abroad have no US headquarters. Co-invention: each patent with US inventors in two or more counties adds 1, split equally across its county pairs. NIH (added 2026-11-18): FY2025 NIH project grants and cooperative agreements to nonprofits other than universities (research hospitals and institutes such as Mass General, Fred Hutch, Scripps, Mayo, Vanderbilt University Medical Center, CHOP), USAspending by place of performance, 20% of Research. Universities are excluded (HERD covers them) and for-profit firms excluded (SBIR is in Risk capital). (NSF awards to research nonprofits were later counted in Universities & Research, which took over nonprofit research in the regroup.) NIH grants also appeared in Public sector’s federal grants (v1–v2). Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take patents from PatentsView inventor locations (city points, shared through the Census place by its workers with a bachelor's or higher, LODES RAC 2024), university R&D at the HERD institutions' IPEDS coordinates (√ per institution), NIH grants to non-university nonprofits by congressional district within the county, the tech workforce by information and professional-services jobs at the workplace (LODES WAC), and SBIR/STTR awards by company ZIP; business formation and Form D have no source below the county and stay keyed. Regroup (2026-11-29, adopted pillar map): research (HERD and NIH grants to nonprofits) leaves for Universities & Research and the tech workforce (OEWS 15, 17, 19) for Talent, which counts all OEWS occupations once; invention 45, formation 27.5, risk capital 27.5 (v1 25/15/15 rescaled). 2026-12-01 (pillar review): business applications are capped at 50 per 1,000 residents (the 99.5th percentile) and Form D capital cut by the same factor in 11 registered-agent counties (79,081 applications left out: Sheridan WY 1,438 per 1,000, Kent DE 128, Laramie WY 145). Sheridan 2.61 to 0.17 points. Review step 8 (2026-12-01): formation counts high-propensity applications, estimated per county as its applications × its state's 2025 high-propensity share (Census BFS; 22% in Washington to 39% in New York, US 29.7%). Florida's share is 31%, so Miami stays (10th); New York and California gain, Texas, Georgia and Washington lose.",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Its links open Technology & Information. Invention was split by technology (Technology & Information, Health Care, Manufacturing, Energy & Resources), formation moved to Talent and risk capital to Finance & Capital. The text below describes the retired pillar. Components as built in v1 and v2 first (invention, research, tech workforce, formation, risk capital); the regroup at the end of these notes removed research and the tech workforce, and with them the overlaps with Talent, Universities & Research, Health Care and Government & Defense. Invention: PatentsView granted patent disambiguated data (USPTO Open Data Portal, grants to 2025-12-31): utility patents granted 2021–2025, withdrawn excluded; each patent is split equally among all its inventors (foreign ones included), and the US inventors’ shares are placed by the inventor location’s county. Locations whose county code is not a 2023 county (Connecticut’s old counties, a few changed codes) are placed by coordinates in the 2023 county shapes; Puerto Rico and other territories are left out. Inventor locations are mostly home addresses, so suburban counties gain. Technology classes: each patent’s primary current CPC class (125 classes). Research: NSF HERD FY2024 total R&D by institution (long and short forms), placed by campus ZIP (Connecticut ZIPs to planning regions with the LODES block crosswalk; 11 unique campus ZIPs placed by hand); square root per institution, rescaled to the national total, so one very large university counts less than proportionally. Tech workforce: OEWS May 2025 major groups 15, 17, 19 (the area files have no minor groups, so social scientists are included), allocated to counties by QCEW jobs within each OEWS area. Formation: Census BFS county business applications, 2025 (all EIN applications; follows population closely). Risk capital: Form D 2021–2025, operating companies in technology-related industry groups only (pooled funds, real estate, banking, insurance, oil and gas, consumer businesses, 'Other' and business combinations excluded; 13 issuers with impossible amounts of $100B+ dropped), one value per offering (largest amount sold), square root per issuer; plus SBIR/STTR award amounts 2019–2023 (the SBIR.gov award file has almost no awards after 2023); half each. Issuer and awardee addresses place the money, which is where companies are registered, not always where they work. Patent flows: PatentsView assignees for 2021–2025 grants; each patent split equally among its assignees and among its inventors (US inventors only). 1,349 CPI companies matched by name (exact, a hand-checked table of subsidiaries and IP-holding entities such as Google LLC for Alphabet and Cilag for Johnson & Johnson, and prefix matches reviewed by hand), covering 336,000 of 708,000 US-invented patents (48%; 52% of assigned patents). Matched companies are placed at their CPI headquarters (foreign companies at their US headquarters); other assignees at their own address; assignees abroad have no US headquarters. Co-invention: each patent with US inventors in two or more counties adds 1, split equally across its county pairs. NIH (added 2026-11-18): FY2025 NIH project grants and cooperative agreements to nonprofits other than universities (research hospitals and institutes such as Mass General, Fred Hutch, Scripps, Mayo, Vanderbilt University Medical Center, CHOP), USAspending by place of performance, 20% of Research. Universities are excluded (HERD covers them) and for-profit firms excluded (SBIR is in Risk capital). (NSF awards to research nonprofits were later counted in Universities & Research, which took over nonprofit research in the regroup.) NIH grants also appeared in Public sector’s federal grants (v1–v2). Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take patents from PatentsView inventor locations (city points, shared through the Census place by its workers with a bachelor's or higher, LODES RAC 2024), university R&D at the HERD institutions' IPEDS coordinates (√ per institution), NIH grants to non-university nonprofits by congressional district within the county, the tech workforce by information and professional-services jobs at the workplace (LODES WAC), and SBIR/STTR awards by company ZIP; business formation and Form D have no source below the county and stay keyed. Regroup (2026-11-29, adopted pillar map): research (HERD and NIH grants to nonprofits) leaves for Universities & Research and the tech workforce (OEWS 15, 17, 19) for Talent, which counts all OEWS occupations once; invention 45, formation 27.5, risk capital 27.5 (v1 25/15/15 rescaled). 2026-12-01 (pillar review): business applications are capped at 50 per 1,000 residents (the 99.5th percentile) and Form D capital cut by the same factor in 11 registered-agent counties (79,081 applications left out: Sheridan WY 1,438 per 1,000, Kent DE 128, Laramie WY 145). Sheridan 2.61 to 0.17 points. Review step 8 (2026-12-01): formation counts high-propensity applications, estimated per county as its applications × its state's 2025 high-propensity share (Census BFS; 22% in Washington to 39% in New York, US 29.7%). Florida's share is 31%, so Miami stays (10th); New York and California gain, Texas, Georgia and Washington lose.",
    "sheet": "https://claude.ai/artifact/4xFBVZRfRP56N3SJ4JD2EJ",
-   "short": "Innovation & Venture"
+   "short": "Innovation & Venture",
+   "successor": "tech"
   },
   {
    "id": "infrastructure",
@@ -1097,7 +1105,7 @@
    "name": "Manufacturing",
    "status": "live",
    "phase": 6,
-   "version": "4.0",
+   "version": "4.1",
    "question": "Where goods are made, including plants of firms outside the Corporate Power universe.",
    "components": [
     {
@@ -1105,14 +1113,21 @@
      "measure": "Private manufacturing jobs, NAICS 31–33; suppressed county cells filled from the state remainder, less pharmaceuticals and medical devices (NAICS 3254, 3391: Health Care)",
      "source": "BLS QCEW, county",
      "vintage": "2025",
-     "weight": 0.5
+     "weight": 0.425
     },
     {
      "label": "Manufacturing output",
      "measure": "Manufacturing GDP by county; suppressed cells filled from the state remainder by manufacturing jobs; combined Virginia areas split by jobs, less the pharmaceutical and device share of manufacturing jobs; less refining (its state’s BEA petroleum and coal GDP by distillation capacity, with a floor for other manufacturing)",
      "source": "BEA county GDP by industry (CAGDP2)",
      "vintage": "2025",
-     "weight": 0.5
+     "weight": 0.425
+    },
+    {
+     "label": "Invention",
+     "measure": "Utility patents granted 2021–2025 in machinery, materials and other manufactured goods (every class not given to the other pillars, measuring instruments and vehicles included) (primary CPC class; map in regions/pillars/cpc_pillars.py), fractional count: each inventor gets 1/n, placed by the inventor’s county",
+     "source": "USPTO PatentsView (Open Data Portal, granted patent disambiguated data); primary current CPC class",
+     "vintage": "grants 2021–2025",
+     "weight": 0.15
     }
    ],
    "structure": "Effective number of 3-digit manufacturing industries by jobs (21 industries); types by manufacturing industry mix",
@@ -1129,89 +1144,85 @@
     "checked": "2026-12-01 (after review steps 1-6)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.753,
-    "spearman_cpi": 0.784,
-    "r2_logpop": 0.724,
-    "elasticity_pop": 0.928,
-    "sens_max_shift": 3,
+    "spearman_pop": 0.775,
+    "spearman_cpi": 0.79,
+    "r2_logpop": 0.729,
+    "elasticity_pop": 0.947,
+    "sens_max_shift": 2,
     "sens_median_shift": 0,
-    "sens_top10_note": "Raising manufacturing jobs brings Seattle, WA into the top 10; halving manufacturing GDP brings Minneapolis, MN into the top 10.",
+    "sens_top10_note": "Halving inventors brings Atlanta, GA into the top 10.",
     "top25": [
      [
       "Los Angeles, CA",
-      38.1
+      38.89
      ],
      [
       "Chicago, IL",
-      31.65
+      31.01
      ],
      [
       "Houston, TX",
-      28.82
+      28.95
      ],
      [
       "Dallas, TX",
-      26.05
+      25.6
      ],
      [
       "New York, NY",
-      23.16
+      24.66
      ],
      [
       "San Jose, CA",
-      19.67
+      23.4
      ],
      [
       "Detroit, MI",
-      18.43
-     ],
-     [
-      "Boston, MA",
-      15.38
-     ],
-     [
-      "Atlanta, GA",
-      15.27
+      22.56
      ],
      [
       "San Francisco, CA",
-      14.31
+      19.09
+     ],
+     [
+      "Boston, MA",
+      18.44
      ],
      [
       "Seattle, WA",
-      14.19
+      15.75
      ],
      [
-      "Philadelphia, PA",
-      14.16
+      "Atlanta, GA",
+      15.34
      ],
      [
       "Minneapolis, MN",
-      13.58
+      15.11
+     ],
+     [
+      "Philadelphia, PA",
+      14.36
      ],
      [
       "Phoenix, AZ",
-      11.23
-     ],
-     [
-      "Cincinnati, OH",
-      10.26
-     ],
-     [
-      "Portland, OR",
-      9.61
-     ],
-     [
-      "Cleveland, OH",
-      9.33
+      11.81
      ],
      [
       "San Diego, CA",
-      9.28
+      11.2
      ],
      [
-      "St. Louis, MO",
-      9.06
+      "Portland, OR",
+      10.77
+     ],
+     [
+      "Cincinnati, OH",
+      10.74
+     ],
+     [
+      "Cleveland, OH",
+      9.29
      ],
      [
       "Indianapolis, IN",
@@ -1219,27 +1230,31 @@
      ],
      [
       "Milwaukee, WI",
-      8.11
+      8.7
+     ],
+     [
+      "St. Louis, MO",
+      8.67
      ],
      [
       "Charlotte, NC",
-      8.01
-     ],
-     [
-      "Grand Rapids, MI",
-      7.84
+      7.95
      ],
      [
       "Austin, TX",
-      7.54
+      7.91
      ],
      [
-      "Riverside, CA",
-      6.88
+      "Grand Rapids, MI",
+      7.63
+     ],
+     [
+      "Miami, FL",
+      7.41
      ]
     ]
    },
-   "notes": "Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1): Manufacturing keeps the ID industrial and its manufacturing jobs and output, now 50/50 (22.5/22.5 of the old 100); agriculture, extraction, generation, refining and the clean-energy build-out are Energy & Resources’. Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). History of Industrial & Energy: Manufacturing and mining jobs: QCEW 2025 private, suppressed county cells filled from the state remainder in proportion to private jobs. Manufacturing and extraction GDP: BEA CAGDP2 2025 (current dollars; 2024 before 2026-12-02, regions/pillars/bea_sector.py); suppressed (D) cells filled from the state remainder in proportion to manufacturing (or mining) jobs; BEA’s combined Virginia areas and Maui + Kalawao split by jobs. Power: EIA-923 2025 final net generation summed by plant (negative net generation, e.g. pumped storage, set to zero), plants placed by EIA-860 coordinates; square root per plant (until 2026-12-01; now in proportion to MWh). Refining: EIA Refinery Capacity Report (January 1, 2026) operable atmospheric crude distillation capacity, 124 refineries placed by site town (Census place gazetteer) or by hand; square root per refinery. Structure: QCEW 3-digit manufacturing industries. Overlap with the CPI: Industrial points rank-correlate with CPI plant-site points at ρ = 0.71 across CBSAs, and 87.5% of manufacturing jobs are in CBSAs with at least one CPI plant site; the pillar adds the oil fields (Permian, Bakken) and plants of firms outside the CPI. Agriculture (added 2026-11-18): BEA CAINC45 cash receipts from marketings (crops and livestock), 2022; NASS Census of Agriculture bulk files refuse automated download, BEA publishes the same farm economy annually. No cells suppressed; Connecticut former counties split to planning regions by town land area (Census gazetteer), Virginia combined areas by land area. Clean-energy capacity (added 2026-11-18): EIA-860 2025 generator file, nameplate MW of onshore and offshore wind, solar photovoltaic and thermal, batteries and geothermal; operable generators (status OP, SB, OA, OS) plus proposed generators under construction (U, V, TS); summed by plant, placed by EIA-860 plant coordinates (or county name where coordinates are missing), square root per plant. Weights rebalanced to 22.5/22.5/12.5/12.5/7.5/7.5/15. Regions (added 2026-11-18): “Power control regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components. Whole counties keep their published rows; the pieces of split counties and their subareas take manufacturing and mining jobs (QCEW 2025) and GDP (BEA 2025 since 2026-12-02) allocated as for Base, farm receipts by agriculture GDP, power plants (EIA-923 2025) and wind, solar, battery and geothermal generators (EIA-860 2025) at their plant coordinates, and refineries at their site town; √ per plant or refinery. The adopted pillar map's component changes (pharma and medical devices to Health Care; clean energy as a build-out measure at 10% or less) were not yet applied in v2.0; the regroup below applied them. Regroup (2026-11-29, adopted pillar map): pharmaceuticals and medical devices move to Health Care (manufacturing GDP reduced by their share of manufacturing jobs); one power measure, EIA-923 net generation, at 12.5%; clean energy becomes a build-out measure at 10% (capacity in service since 2021 or under construction, 282 GW at 4,855 plants); manufacturing stays at 45%. 2026-12-01 (pillar review): net generation counts in proportion to MWh (sqrt per plant left the largest nuclear stations near zero: Vogtle 0.35 to 1.17 points); refining comes out of manufacturing GDP (national refining share of manufacturing value added, $174.8B in 2024, spread by distillation capacity), since refinery capacity is its own component. Review step 5 (2026-12-01): refining comes out of manufacturing GDP as its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery counties by capacity, and the county's other manufacturing keeps at least its jobs × the state's value added per job outside refining (QCEW 324 jobs; the state's undisclosed remainder by capacity). $107.0B of the refinery states' $167.4B is taken out; 7 of 82 refinery counties reach the 90% cap (30 before). Jefferson TX keeps $3.06B of $10.55B (was $0.95B). BEA 2025 refresh (2026-12-02): manufacturing and extraction GDP are BEA 2025 (filled as before: published cells, combined areas by industry jobs, suppressed cells by the state residual and industry jobs) and refining comes out by the states' 2025 petroleum and coal value added: $85.3B of the refinery states' $141.5B is taken out; 6 of 82 refinery counties reach the 90% cap; Jefferson TX keeps $3.18B of $9.40B manufacturing GDP. Farm receipts stay on CAINC45 2022.",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Manufacturing gains invention in machinery, materials and other manufactured goods at 15%; jobs and output 42.5% each. Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1): Manufacturing keeps the ID industrial and its manufacturing jobs and output, now 50/50 (22.5/22.5 of the old 100); agriculture, extraction, generation, refining and the clean-energy build-out are Energy & Resources’. Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). History of Industrial & Energy: Manufacturing and mining jobs: QCEW 2025 private, suppressed county cells filled from the state remainder in proportion to private jobs. Manufacturing and extraction GDP: BEA CAGDP2 2025 (current dollars; 2024 before 2026-12-02, regions/pillars/bea_sector.py); suppressed (D) cells filled from the state remainder in proportion to manufacturing (or mining) jobs; BEA’s combined Virginia areas and Maui + Kalawao split by jobs. Power: EIA-923 2025 final net generation summed by plant (negative net generation, e.g. pumped storage, set to zero), plants placed by EIA-860 coordinates; square root per plant (until 2026-12-01; now in proportion to MWh). Refining: EIA Refinery Capacity Report (January 1, 2026) operable atmospheric crude distillation capacity, 124 refineries placed by site town (Census place gazetteer) or by hand; square root per refinery. Structure: QCEW 3-digit manufacturing industries. Overlap with the CPI: Industrial points rank-correlate with CPI plant-site points at ρ = 0.71 across CBSAs, and 87.5% of manufacturing jobs are in CBSAs with at least one CPI plant site; the pillar adds the oil fields (Permian, Bakken) and plants of firms outside the CPI. Agriculture (added 2026-11-18): BEA CAINC45 cash receipts from marketings (crops and livestock), 2022; NASS Census of Agriculture bulk files refuse automated download, BEA publishes the same farm economy annually. No cells suppressed; Connecticut former counties split to planning regions by town land area (Census gazetteer), Virginia combined areas by land area. Clean-energy capacity (added 2026-11-18): EIA-860 2025 generator file, nameplate MW of onshore and offshore wind, solar photovoltaic and thermal, batteries and geothermal; operable generators (status OP, SB, OA, OS) plus proposed generators under construction (U, V, TS); summed by plant, placed by EIA-860 plant coordinates (or county name where coordinates are missing), square root per plant. Weights rebalanced to 22.5/22.5/12.5/12.5/7.5/7.5/15. Regions (added 2026-11-18): “Power control regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components. Whole counties keep their published rows; the pieces of split counties and their subareas take manufacturing and mining jobs (QCEW 2025) and GDP (BEA 2025 since 2026-12-02) allocated as for Base, farm receipts by agriculture GDP, power plants (EIA-923 2025) and wind, solar, battery and geothermal generators (EIA-860 2025) at their plant coordinates, and refineries at their site town; √ per plant or refinery. The adopted pillar map's component changes (pharma and medical devices to Health Care; clean energy as a build-out measure at 10% or less) were not yet applied in v2.0; the regroup below applied them. Regroup (2026-11-29, adopted pillar map): pharmaceuticals and medical devices move to Health Care (manufacturing GDP reduced by their share of manufacturing jobs); one power measure, EIA-923 net generation, at 12.5%; clean energy becomes a build-out measure at 10% (capacity in service since 2021 or under construction, 282 GW at 4,855 plants); manufacturing stays at 45%. 2026-12-01 (pillar review): net generation counts in proportion to MWh (sqrt per plant left the largest nuclear stations near zero: Vogtle 0.35 to 1.17 points); refining comes out of manufacturing GDP (national refining share of manufacturing value added, $174.8B in 2024, spread by distillation capacity), since refinery capacity is its own component. Review step 5 (2026-12-01): refining comes out of manufacturing GDP as its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery counties by capacity, and the county's other manufacturing keeps at least its jobs × the state's value added per job outside refining (QCEW 324 jobs; the state's undisclosed remainder by capacity). $107.0B of the refinery states' $167.4B is taken out; 7 of 82 refinery counties reach the 90% cap (30 before). Jefferson TX keeps $3.06B of $10.55B (was $0.95B). BEA 2025 refresh (2026-12-02): manufacturing and extraction GDP are BEA 2025 (filled as before: published cells, combined areas by industry jobs, suppressed cells by the state residual and industry jobs) and refining comes out by the states' 2025 petroleum and coal value added: $85.3B of the refinery states' $141.5B is taken out; 6 of 82 refinery counties reach the 90% cap; Jefferson TX keeps $3.18B of $9.40B manufacturing GDP. Farm receipts stay on CAINC45 2022.",
    "sheet": "https://claude.ai/artifact/ABT6zo5Y5qDVFW3hVpJCM4",
    "short": "Manufacturing"
   },
@@ -1248,7 +1263,7 @@
    "name": "Energy & Resources",
    "status": "live",
    "phase": 6,
-   "version": "4.0",
+   "version": "4.1",
    "question": "Where energy, food and raw materials are produced: farms, oil, gas and mining, power plants, refineries and the clean-energy build-out.",
    "components": [
     {
@@ -1256,21 +1271,21 @@
      "measure": "Farm cash receipts from marketings of crops and livestock; Connecticut’s former counties split to planning regions by town land area; Virginia combined areas split by land area",
      "source": "BEA farm income and expenses (CAINC45)",
      "vintage": "2022 (latest in the BEA file; Census of Agriculture year)",
-     "weight": 0.2273
+     "weight": 0.2045
     },
     {
      "label": "Extraction",
      "measure": "Mining, quarrying and oil and gas extraction GDP by county",
      "source": "BEA county GDP by industry",
      "vintage": "2025",
-     "weight": 0.2273
+     "weight": 0.2045
     },
     {
      "label": "Power generation",
      "measure": "Net generation by plant, in proportion to megawatt-hours (actual output; the atlas’s one power measure since the regroup)",
      "source": "EIA-923; plant locations from EIA-860",
      "vintage": "2025",
-     "weight": 0.2273,
+     "weight": 0.2045,
      "compress": "none (linear in MWh since 2026-12-01)"
     },
     {
@@ -1278,7 +1293,7 @@
      "measure": "Atmospheric crude distillation capacity (barrels per calendar day), √ per refinery, rescaled",
      "source": "EIA Refinery Capacity Report",
      "vintage": "January 1, 2026",
-     "weight": 0.1364,
+     "weight": 0.1227,
      "compress": "sqrt per facility"
     },
     {
@@ -1286,8 +1301,15 @@
      "measure": "Wind, solar, battery and geothermal nameplate capacity in service since 2021 or under construction, √ per plant, rescaled",
      "source": "EIA-860 (generators and plant locations)",
      "vintage": "2025",
-     "weight": 0.1818,
+     "weight": 0.1636,
      "compress": "sqrt per facility"
+    },
+    {
+     "label": "Invention",
+     "measure": "Utility patents granted 2021–2025 in energy technologies and agriculture (power generation and conversion, drilling and mining, petroleum, wind and water motors, nuclear, fertilisers, farming) (primary CPC class; map in regions/pillars/cpc_pillars.py), fractional count: each inventor gets 1/n, placed by the inventor’s county",
+     "source": "USPTO PatentsView (Open Data Portal, granted patent disambiguated data); primary current CPC class",
+     "vintage": "grants 2021–2025",
+     "weight": 0.1
     }
    ],
    "structure": "Types by the mix of its five components (farm economy, oil, gas and mining, power generation, refining, clean-energy build-out)",
@@ -1305,117 +1327,117 @@
     "checked": "2026-12-01 (after review steps 1-6)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.476,
-    "spearman_cpi": 0.485,
-    "r2_logpop": 0.37,
-    "elasticity_pop": 0.628,
-    "sens_max_shift": 15,
+    "spearman_pop": 0.526,
+    "spearman_cpi": 0.528,
+    "r2_logpop": 0.441,
+    "elasticity_pop": 0.675,
+    "sens_max_shift": 20,
     "sens_median_shift": 1,
-    "sens_top10_note": "Raising extraction brings Town of Pecos, TX and Greeley, CO into the top 10; halving refining brings Riverside, CA and Greeley, CO and Town of Pecos, TX and Dallas, TX into the top 10; raising clean-energy build-out brings Riverside, CA into the top 10.",
+    "sens_top10_note": "Halving extraction brings Beaumont, TX into the top 10; raising extraction brings Town of Pecos, TX into the top 10; halving generation brings Beaumont, TX into the top 10; halving refining brings Riverside, CA into the top 10; 4 other single changes also alter it.",
     "top25": [
      [
       "Houston, TX",
-      41.07
+      50.21
      ],
      [
       "Midland, TX",
-      22.57
-     ],
-     [
-      "Bakersfield, CA",
-      12.84
+      20.5
      ],
      [
       "Chicago, IL",
-      11.98
+      13.28
      ],
      [
-      "Phoenix, AZ",
-      11.36
-     ],
-     [
-      "New Orleans, LA",
-      10.38
-     ],
-     [
-      "Philadelphia, PA",
-      9.92
+      "Bakersfield, CA",
+      11.67
      ],
      [
       "Los Angeles, CA",
-      9.87
+      11.63
      ],
      [
-      "Beaumont, TX",
-      9.74
-     ],
-     [
-      "Corpus Christi, TX",
-      9.2
-     ],
-     [
-      "Riverside, CA",
-      7.96
-     ],
-     [
-      "Greeley, CO",
-      7.75
-     ],
-     [
-      "Town of Pecos, TX",
-      7.68
-     ],
-     [
-      "New York, NY",
-      7.64
+      "Phoenix, AZ",
+      11.51
      ],
      [
       "Dallas, TX",
-      7.38
+      10.34
      ],
      [
-      "Oklahoma City, OK",
-      6.07
+      "Philadelphia, PA",
+      10.07
+     ],
+     [
+      "New Orleans, LA",
+      9.5
+     ],
+     [
+      "New York, NY",
+      9.39
+     ],
+     [
+      "Beaumont, TX",
+      8.81
+     ],
+     [
+      "Corpus Christi, TX",
+      8.31
+     ],
+     [
+      "San Francisco, CA",
+      7.72
+     ],
+     [
+      "Riverside, CA",
+      7.49
+     ],
+     [
+      "Greeley, CO",
+      7.1
      ],
      [
       "Minneapolis, MN",
+      6.92
+     ],
+     [
+      "Town of Pecos, TX",
+      6.91
+     ],
+     [
+      "Oklahoma City, OK",
       6.0
      ],
      [
-      "Lake Charles, LA",
-      5.95
-     ],
-     [
-      "Carlsbad, NM",
-      5.56
-     ],
-     [
-      "Hobbs, NM",
-      5.52
+      "St. Louis, MO",
+      5.8
      ],
      [
       "Pittsburgh, PA",
-      5.51
+      5.64
      ],
      [
-      "Fresno, CA",
-      5.41
+      "Denver, CO",
+      5.46
      ],
      [
-      "St. Louis, MO",
-      5.12
+      "Lake Charles, LA",
+      5.37
      ],
      [
-      "Baton Rouge, LA",
-      5.11
+      "Carlsbad, NM",
+      5.01
      ],
      [
-      "San Antonio, TX",
-      5.06
+      "Hobbs, NM",
+      4.98
+     ],
+     [
+      "Miami, FL",
+      4.96
      ]
     ]
    },
-   "notes": "Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1), new ID energy: agriculture, extraction, net generation, refining and the clean-energy build-out in Industrial & Energy’s proportions (12.5 : 12.5 : 12.5 : 7.5 : 10, rescaled to 100: 22.7/22.7/22.7/13.6/18.2). Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). The power plant control flows (EIA-860 operators) and the plant and refinery lists move here. Points from cells filled for suppression are not recorded for this pillar. Sources and methods: see Manufacturing’s notes (Industrial & Energy history).",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Energy & Resources gains invention in energy technologies and agriculture at 10%; its other components keep their points × 0.9. Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1), new ID energy: agriculture, extraction, net generation, refining and the clean-energy build-out in Industrial & Energy’s proportions (12.5 : 12.5 : 12.5 : 7.5 : 10, rescaled to 100: 22.7/22.7/22.7/13.6/18.2). Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). The power plant control flows (EIA-860 operators) and the plant and refinery lists move here. Points from cells filled for suppression are not recorded for this pillar. Sources and methods: see Manufacturing’s notes (Industrial & Energy history).",
    "short": "Energy"
   },
   {
@@ -1452,6 +1474,7 @@
    },
    "validation": {
     "totals": "Professional services jobs 7.39M (NAICS 54 less 1.98M in computer systems design and 263k in biotech R&D); 3.18M above the expected level; pay $892B, regional $431B",
+    "checked": "2026-12-01 (after review steps 1-6)",
     "level": "CBSA",
     "n_cbsa": 925,
     "spearman_pop": 0.397,
@@ -1562,11 +1585,168 @@
       "Kansas City, MO",
       9.24
      ]
-    ],
-    "checked": "2026-12-01 (after review steps 1-6)"
+    ]
    },
    "notes": "New pillar (2026-12-05, docs/specs/pillar-expansion.md stage 2), built by regions/pillars/build_professional.py. Counties: NAICS 54 jobs are Economic Base’s (suppressed cells filled from the county’s undisclosed jobs); each 4-digit industry takes QCEW’s published county cell, or its state’s undisclosed remainder in proportion to NAICS 54 jobs, and is then scaled to the county’s NAICS 54 total; biotechnology R&D is Health Care’s figure, taken out of scientific R&D. Wages: published cells, else jobs × the state’s undisclosed pay per job. Atlas units: pieces and subareas take professional jobs and pay by their NAICS 54 jobs (QCEW piece file; the subarea key), and regional jobs by their own jobs and residents against the rate expected for the county’s population, as Health Care’s regional jobs; pieces add to their county exactly.",
    "short": "Professional"
+  },
+  {
+   "id": "tech",
+   "name": "Technology & Information",
+   "status": "live",
+   "phase": 6,
+   "version": "1.0",
+   "question": "Where software, data and telecommunications are made and run, and where computing and electronics are invented.",
+   "components": [
+    {
+     "label": "Tech jobs",
+     "measure": "Private jobs in software publishing (5132), telecommunications (517), data processing and hosting (518), web search and other information services (519) and computer systems design (5415)",
+     "source": "BLS QCEW",
+     "vintage": "2025",
+     "weight": 0.3333
+    },
+    {
+     "label": "Tech pay",
+     "measure": "Total wages of those jobs",
+     "source": "BLS QCEW",
+     "vintage": "2025",
+     "weight": 0.3333
+    },
+    {
+     "label": "Invention",
+     "measure": "Utility patents granted 2021–2025 in computing, communication, electronics, semiconductors, information storage, optics, displays, signalling and health ICT (primary CPC class; map in regions/pillars/cpc_pillars.py), fractional count: each inventor gets 1/n, placed by the inventor’s county",
+     "source": "USPTO PatentsView (Open Data Portal, granted patent disambiguated data); primary current CPC class",
+     "vintage": "grants 2021–2025",
+     "weight": 0.3333
+    }
+   ],
+   "structure": "Effective number of the five tech industries by jobs; types by industry mix",
+   "flows": "Patent flows (all technologies): from the assignee’s headquarters (CPI HQ for matched companies, else the assignee address) to the inventors’ counties, 2021–2025; co-inventor county pairs",
+   "intensity_base": "Jobs",
+   "caveats": "Telecommunications includes local service jobs (stores, installers) as well as networks. Film, broadcasting and print publishing (512, 516, 5131) stay in Tourism’s creative industries, broadband in Infrastructure. Suppressed QCEW cells are filled from the state remainder by NAICS 51 jobs (computer systems design as in Professional Services). Inventor locations are mostly home addresses, so suburban counties gain invention; the patent flows cover all technologies, as in Innovation & Venture.",
+   "files": {
+    "counties": "data/pillars/tech/counties.json",
+    "detail": "data/pillars/tech/detail.json",
+    "flows": "data/pillars/tech/flows.json",
+    "units": "data/pillars/tech/units.json"
+   },
+   "validation": {
+    "totals": "Tech jobs 3.68M (software publishing 571k, telecommunications 537k, data processing and hosting 432k, web search and other information 161k, computer systems design 1.98M); pay $704B; technology patents 329,408 of 707,742",
+    "level": "CBSA",
+    "n_cbsa": 925,
+    "spearman_pop": 0.884,
+    "spearman_cpi": 0.661,
+    "r2_logpop": 0.597,
+    "elasticity_pop": 1.307,
+    "sens_max_shift": 2,
+    "sens_median_shift": 0,
+    "sens_top10_note": "Halving jobs brings San Diego, CA into the top 10; halving pay brings San Diego, CA into the top 10; raising inventors brings San Diego, CA into the top 10.",
+    "top25": [
+     [
+      "San Jose, CA",
+      100.58
+     ],
+     [
+      "San Francisco, CA",
+      90.8
+     ],
+     [
+      "New York, NY",
+      71.84
+     ],
+     [
+      "Seattle, WA",
+      58.17
+     ],
+     [
+      "Washington, DC",
+      43.63
+     ],
+     [
+      "Dallas, TX",
+      38.88
+     ],
+     [
+      "Boston, MA",
+      36.67
+     ],
+     [
+      "Los Angeles, CA",
+      34.56
+     ],
+     [
+      "Austin, TX",
+      27.88
+     ],
+     [
+      "Atlanta, GA",
+      24.59
+     ],
+     [
+      "San Diego, CA",
+      24.48
+     ],
+     [
+      "Chicago, IL",
+      24.17
+     ],
+     [
+      "Denver, CO",
+      20.62
+     ],
+     [
+      "Philadelphia, PA",
+      14.16
+     ],
+     [
+      "Phoenix, AZ",
+      13.96
+     ],
+     [
+      "Portland, OR",
+      13.22
+     ],
+     [
+      "Miami, FL",
+      12.71
+     ],
+     [
+      "Raleigh, NC",
+      11.1
+     ],
+     [
+      "Houston, TX",
+      10.55
+     ],
+     [
+      "Minneapolis, MN",
+      10.46
+     ],
+     [
+      "Detroit, MI",
+      8.79
+     ],
+     [
+      "Baltimore, MD",
+      8.16
+     ],
+     [
+      "Charlotte, NC",
+      8.16
+     ],
+     [
+      "Tampa, FL",
+      7.82
+     ],
+     [
+      "Salt Lake City, UT",
+      6.82
+     ]
+    ],
+    "checked": "2026-12-01 (after review steps 1-6)"
+   },
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Technology & Information takes over from it (its links open here), built by regions/pillars/build_tech.py: tech jobs, tech pay and technology invention, a third each. Invention is Innovation & Venture’s fractional patent count by inventor county, split by each patent’s primary CPC class: computing, communication and electronics here; drugs, biotechnology and devices to Health Care; energy technologies and agriculture to Energy & Resources; the rest to Manufacturing. Atlas units: the information industries by NAICS 51 jobs and computer systems design by NAICS 54 jobs (QCEW piece file; subarea keys), patents as placed for Innovation & Venture (inventors by city, shared by degree-holding residents) times the county’s technology share; pieces add up to their counties. Business formation moved to Talent and risk capital (Form D, SBIR/STTR) to Finance & Capital.",
+   "short": "Technology"
   },
   {
    "id": "public",
@@ -1748,7 +1928,7 @@
    "name": "Finance & Capital",
    "status": "live",
    "phase": 7,
-   "version": "2.0 (atlas units)",
+   "version": "1.1",
    "question": "Where money is managed, banked and insured: finance jobs, bank deposits, investment advisers and bank headquarters.",
    "components": [
     {
@@ -1756,21 +1936,21 @@
      "measure": "Private finance and insurance jobs (NAICS 52); suppressed county cells filled from the state remainder",
      "source": "BLS QCEW, county",
      "vintage": "2025",
-     "weight": 0.3
+     "weight": 0.255
     },
     {
      "label": "Bank and credit union deposits",
      "measure": "Bank deposits by branch (FDIC) plus credit union shares and deposits spread equally over each credit union’s offices (NCUA); each office capped at $2B so national booking offices (card, online and industrial banks) count as local markets",
      "source": "FDIC Summary of Deposits; NCUA credit union call reports (5300) and branch file",
      "vintage": "June 30, 2025 (banks); June 30, 2026 (credit unions)",
-     "weight": 0.25
+     "weight": 0.2125
     },
     {
      "label": "Investment adviser assets",
      "measure": "Regulatory assets under management of SEC-registered investment advisers, by main office, √ per adviser, rescaled",
      "source": "SEC Form ADV (Information about Registered Investment Advisers)",
      "vintage": "November 2, 2026 (SEC monthly file)",
-     "weight": 0.25,
+     "weight": 0.2125,
      "compress": "sqrt per facility"
     },
     {
@@ -1778,8 +1958,15 @@
      "measure": "Bank assets summed by holding company and placed at its headquarters (independent banks at their own), √ per holding company, rescaled",
      "source": "FDIC BankFind institutions",
      "vintage": "June 30, 2026",
-     "weight": 0.2,
+     "weight": 0.17,
      "compress": "sqrt per facility"
+    },
+    {
+     "label": "Risk capital",
+     "measure": "Form D amount sold by operating companies in technology-related industries (pooled funds, real estate, finance, M&A excluded; √ per issuer) and SBIR/STTR award amounts, half each",
+     "source": "SEC EDGAR; SBIR.gov",
+     "vintage": "Form D 2021–2025; SBIR 2019–2023 (latest in the SBIR.gov file)",
+     "weight": 0.15
     }
    ],
    "structure": "Finance mix: effective number of finance subsectors by jobs (banking and credit, securities and investments, insurance, funds and trusts)",
@@ -1798,117 +1985,117 @@
     "checked": "2026-12-01 (after review steps 1-6)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.838,
-    "spearman_cpi": 0.676,
-    "r2_logpop": 0.708,
-    "elasticity_pop": 1.019,
-    "sens_max_shift": 8,
+    "spearman_pop": 0.842,
+    "spearman_cpi": 0.672,
+    "r2_logpop": 0.702,
+    "elasticity_pop": 1.056,
+    "sens_max_shift": 6,
     "sens_median_shift": 0,
-    "sens_top10_note": "Raising jobs brings Atlanta, GA into the top 10; halving deposits brings Atlanta, GA into the top 10; raising deposits brings Atlanta, GA into the top 10; halving bank headquarters brings Atlanta, GA into the top 10.",
+    "sens_top10_note": "Raising jobs brings Atlanta, GA into the top 10; raising deposits brings Atlanta, GA into the top 10; halving bank headquarters brings Atlanta, GA into the top 10.",
     "top25": [
      [
       "New York, NY",
-      130.77
-     ],
-     [
-      "Los Angeles, CA",
-      39.68
-     ],
-     [
-      "Chicago, IL",
-      37.96
+      122.96
      ],
      [
       "Boston, MA",
-      34.58
+      43.93
      ],
      [
-      "Dallas, TX",
-      29.99
-     ],
-     [
-      "Philadelphia, PA",
-      26.63
+      "Los Angeles, CA",
+      43.14
      ],
      [
       "San Francisco, CA",
-      26.51
+      37.51
+     ],
+     [
+      "Chicago, IL",
+      35.17
+     ],
+     [
+      "Dallas, TX",
+      27.16
+     ],
+     [
+      "Philadelphia, PA",
+      26.87
      ],
      [
       "Miami, FL",
-      22.97
+      21.84
      ],
      [
       "Washington, DC",
-      16.84
+      21.35
      ],
      [
       "Minneapolis, MN",
-      16.72
+      16.16
      ],
      [
       "Atlanta, GA",
-      16.22
+      15.83
      ],
      [
       "Houston, TX",
-      15.37
-     ],
-     [
-      "Charlotte, NC",
-      13.71
+      15.08
      ],
      [
       "Phoenix, AZ",
-      13.34
-     ],
-     [
-      "Bridgeport, CT",
-      11.32
-     ],
-     [
-      "St. Louis, MO",
-      11.2
-     ],
-     [
-      "Denver, CO",
-      10.87
-     ],
-     [
-      "Tampa, FL",
-      10.27
+      12.66
      ],
      [
       "Seattle, WA",
-      10.13
+      12.31
      ],
      [
-      "Detroit, MI",
-      9.99
+      "Charlotte, NC",
+      12.18
      ],
      [
-      "Kansas City, MO",
-      8.78
+      "Denver, CO",
+      12.08
      ],
      [
-      "Pittsburgh, PA",
-      8.78
+      "San Diego, CA",
+      11.45
      ],
      [
-      "Salt Lake City, UT",
-      8.05
+      "San Jose, CA",
+      11.01
+     ],
+     [
+      "St. Louis, MO",
+      10.35
+     ],
+     [
+      "Bridgeport, CT",
+      10.2
      ],
      [
       "Austin, TX",
-      7.89
+      10.07
      ],
      [
-      "Cincinnati, OH",
-      7.53
+      "Tampa, FL",
+      9.33
+     ],
+     [
+      "Detroit, MI",
+      9.02
+     ],
+     [
+      "Pittsburgh, PA",
+      8.66
+     ],
+     [
+      "Salt Lake City, UT",
+      8.03
      ]
     ]
    },
-   "notes": "Finance jobs: QCEW 2025 private NAICS 52 with suppression filled from the state remainder; subsectors 521–525 for the finance mix. Deposits: FDIC Summary of Deposits, June 30 2025, by branch county; each branch capped at $2B (460 branches above it, mostly main offices of national card, online, brokerage and industrial banks). Bank headquarters: FDIC active institutions with assets as of June 30 2026, summed by regulatory high holder (holding company) and placed at its headquarters city via the Census gazetteer (158 small holding companies whose city did not match fall back to their bank’s county); √ per holding company. Connecticut former county codes are split to planning regions by town land area. Investment advisers: SEC Form ADV registered-adviser file of November 2, 2026 (downloaded by the user from sec.gov), item 5F(2)(c) total regulatory assets under management, placed by main-office ZIP code (Census ZCTA–county file, county with most of the ZIP’s land) or city; √ per adviser, rescaled. Regulatory AUM double counts assets that one adviser sub-advises for another, which √ per adviser tempers. Exempt reporting advisers are not included (they do not report AUM). Credit unions (added 2026-11-18): NCUA call report June 2026, total shares and deposits (Acct_018) of 4,299 credit unions ($2.15T), spread equally over each credit union’s offices in the branch file (placed by ZIP code; $2.09T placed), each office capped at $2B like bank branches. Regions (added 2026-11-18): “Banking regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of split counties and their subareas take finance jobs from QCEW 2025 NAICS 52 allocated as for Base, deposits from FDIC branches at their coordinates (June 2025) and credit union offices by ZIP (NCUA June 2026), investment adviser assets from SEC-registered advisers at their main-office ZIP (IAPD feed, November 2026; √ per adviser), and bank assets from holding companies at their headquarters city (FDIC active institutions), the city's Census place shared by its finance jobs (LODES 2024; √ per holding company). ZIPs are spread over their ZCTA's tracts by finance jobs. Review step 5 (2026-12-01): the county file's bank headquarters were re-placed (county file v1.0.1, regions/pillars/fix_finance_counties.py): every holding company in the county with most of its headquarters city's jobs (LODES 2024), foreign parents at their US headquarters (TD Bank US in Camden NJ, Santander Holdings USA in Boston, HSBC USA, UBS Americas and Barclays US in New York), a territory's holding company with its banks in the states only (Popular: New York). Wells Fargo and SoFi move from Marin to San Francisco. Only hq_assets, p_hq and pts change; the national 200 points are unchanged.",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Finance & Capital gains risk capital (Form D by operating companies, √ per issuer, and SBIR/STTR awards, half each, from Innovation & Venture) at 15%; its other components keep their points × 0.85. Finance jobs: QCEW 2025 private NAICS 52 with suppression filled from the state remainder; subsectors 521–525 for the finance mix. Deposits: FDIC Summary of Deposits, June 30 2025, by branch county; each branch capped at $2B (460 branches above it, mostly main offices of national card, online, brokerage and industrial banks). Bank headquarters: FDIC active institutions with assets as of June 30 2026, summed by regulatory high holder (holding company) and placed at its headquarters city via the Census gazetteer (158 small holding companies whose city did not match fall back to their bank’s county); √ per holding company. Connecticut former county codes are split to planning regions by town land area. Investment advisers: SEC Form ADV registered-adviser file of November 2, 2026 (downloaded by the user from sec.gov), item 5F(2)(c) total regulatory assets under management, placed by main-office ZIP code (Census ZCTA–county file, county with most of the ZIP’s land) or city; √ per adviser, rescaled. Regulatory AUM double counts assets that one adviser sub-advises for another, which √ per adviser tempers. Exempt reporting advisers are not included (they do not report AUM). Credit unions (added 2026-11-18): NCUA call report June 2026, total shares and deposits (Acct_018) of 4,299 credit unions ($2.15T), spread equally over each credit union’s offices in the branch file (placed by ZIP code; $2.09T placed), each office capped at $2B like bank branches. Regions (added 2026-11-18): “Banking regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of split counties and their subareas take finance jobs from QCEW 2025 NAICS 52 allocated as for Base, deposits from FDIC branches at their coordinates (June 2025) and credit union offices by ZIP (NCUA June 2026), investment adviser assets from SEC-registered advisers at their main-office ZIP (IAPD feed, November 2026; √ per adviser), and bank assets from holding companies at their headquarters city (FDIC active institutions), the city's Census place shared by its finance jobs (LODES 2024; √ per holding company). ZIPs are spread over their ZCTA's tracts by finance jobs. Review step 5 (2026-12-01): the county file's bank headquarters were re-placed (county file v1.0.1, regions/pillars/fix_finance_counties.py): every holding company in the county with most of its headquarters city's jobs (LODES 2024), foreign parents at their US headquarters (TD Bank US in Camden NJ, Santander Holdings USA in Boston, HSBC USA, UBS Americas and Barclays US in New York), a territory's holding company with its banks in the states only (Popular: New York). Wells Fargo and SoFi move from Marin to San Francisco. Only hq_assets, p_hq and pts change; the national 200 points are unchanged.",
    "sheet": "https://claude.ai/artifact/N6JQsYgF65Zb871ouwcoE8",
    "short": "Finance"
   },
@@ -1917,7 +2104,7 @@
    "name": "Health Care",
    "status": "live",
    "phase": 8,
-   "version": "3.1",
+   "version": "3.2",
    "question": "Where health care serves a wider region: care centres, patients from elsewhere, physicians and the life sciences industry.",
    "components": [
     {
@@ -1925,28 +2112,35 @@
      "measure": "Health care jobs (ambulatory care 621, private; hospitals 622, all ownerships) above the rate per resident expected for the county's population: a log-log curve through the counties, shifted to pass through the median county",
      "source": "BLS QCEW, county",
      "vintage": "2025",
-     "weight": 0.3
+     "weight": 0.27
     },
     {
      "label": "Non-resident Medicare stays",
      "measure": "Medicare fee-for-service inpatient cases at the county's hospitals by patients whose home ZIP centre lies 50 km or more from the hospital's ZIP centre (population-weighted tract points; the county rule where a ZIP is unknown; suppressed cells of 1–10 counted as 3)",
      "source": "CMS Hospital Service Area File; CMS Provider of Services (hospital ZIP)",
      "vintage": "2025",
-     "weight": 0.3
+     "weight": 0.27
     },
     {
      "label": "Physicians",
      "measure": "Medicare-enrolled physicians (MD and DO, plus physician specialties with no credential listed), each counted once by NPI and split equally across their practice addresses (counties; atlas units by practice ZIP)",
      "source": "CMS Doctors and Clinicians National Downloadable File",
      "vintage": "October 2026",
-     "weight": 0.15
+     "weight": 0.135
     },
     {
      "label": "Life sciences industry",
      "measure": "Private jobs in pharmaceutical manufacturing (3254), medical equipment and supplies (3391) and biotechnology R&D (541714); suppressed cells filled from the state remainder",
      "source": "BLS QCEW, county",
      "vintage": "2025",
-     "weight": 0.25
+     "weight": 0.225
+    },
+    {
+     "label": "Invention",
+     "measure": "Utility patents granted 2021–2025 in drugs, biotechnology and medical devices (medical science, organic chemistry, biochemistry and microbiology) (primary CPC class; map in regions/pillars/cpc_pillars.py), fractional count: each inventor gets 1/n, placed by the inventor’s county",
+     "source": "USPTO PatentsView (Open Data Portal, granted patent disambiguated data); primary current CPC class",
+     "vintage": "grants 2021–2025",
+     "weight": 0.1
     }
    ],
    "structure": "Health mix: effective number of subsectors by jobs (ambulatory care, hospitals, pharmaceuticals, medical devices, biotech R&D)",
@@ -1965,118 +2159,118 @@
     "checked": "2026-12-01 (after review steps 1-6)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.837,
-    "spearman_cpi": 0.652,
-    "r2_logpop": 0.756,
-    "elasticity_pop": 1.17,
+    "spearman_pop": 0.844,
+    "spearman_cpi": 0.657,
+    "r2_logpop": 0.753,
+    "elasticity_pop": 1.186,
     "sens_max_shift": 6,
     "sens_median_shift": 1,
-    "sens_top10_note": "Halving regional health jobs brings San Diego, CA into the top 10; halving non-resident stays brings Washington, DC and Minneapolis, MN into the top 10; raising life sciences brings San Diego, CA and Washington, DC into the top 10.",
+    "sens_top10_note": "Raising regional health jobs brings Atlanta, GA into the top 10; halving non-resident stays brings Washington, DC into the top 10; halving life sciences brings Atlanta, GA into the top 10; raising life sciences brings Washington, DC into the top 10.",
     "top25": [
      [
       "New York, NY",
-      74.96
+      73.63
      ],
      [
       "Boston, MA",
-      37.14
-     ],
-     [
-      "Chicago, IL",
-      25.26
-     ],
-     [
-      "Philadelphia, PA",
-      25.25
+      43.3
      ],
      [
       "Los Angeles, CA",
-      24.02
+      27.96
+     ],
+     [
+      "Philadelphia, PA",
+      26.1
      ],
      [
       "San Francisco, CA",
-      19.58
+      25.79
+     ],
+     [
+      "Chicago, IL",
+      24.68
      ],
      [
       "Dallas, TX",
-      19.27
-     ],
-     [
-      "Houston, TX",
-      15.65
-     ],
-     [
-      "Indianapolis, IN",
-      14.92
-     ],
-     [
-      "Atlanta, GA",
-      14.34
-     ],
-     [
-      "Washington, DC",
-      14.06
-     ],
-     [
-      "Minneapolis, MN",
-      13.49
+      18.55
      ],
      [
       "San Diego, CA",
-      13.1
+      16.35
      ],
      [
-      "Phoenix, AZ",
-      12.65
+      "Minneapolis, MN",
+      16.26
+     ],
+     [
+      "Houston, TX",
+      15.34
+     ],
+     [
+      "Washington, DC",
+      14.48
+     ],
+     [
+      "Atlanta, GA",
+      14.13
+     ],
+     [
+      "Indianapolis, IN",
+      13.91
      ],
      [
       "Miami, FL",
-      12.2
+      12.62
+     ],
+     [
+      "Phoenix, AZ",
+      12.52
      ],
      [
       "St. Louis, MO",
-      11.97
-     ],
-     [
-      "Nashville, TN",
-      11.0
-     ],
-     [
-      "Columbus, OH",
-      9.85
-     ],
-     [
-      "Detroit, MI",
-      9.48
+      11.53
      ],
      [
       "Seattle, WA",
-      9.45
+      10.64
+     ],
+     [
+      "Nashville, TN",
+      10.27
+     ],
+     [
+      "San Jose, CA",
+      9.95
+     ],
+     [
+      "Columbus, OH",
+      9.32
+     ],
+     [
+      "Detroit, MI",
+      8.93
      ],
      [
       "Baltimore, MD",
-      8.84
+      8.92
      ],
      [
       "Pittsburgh, PA",
-      8.82
-     ],
-     [
-      "Tampa, FL",
-      8.71
+      8.88
      ],
      [
       "Durham, NC",
-      8.64
+      8.67
      ],
      [
-      "Cleveland, OH",
-      7.55
+      "Tampa, FL",
+      8.56
      ]
     ]
    },
    "sheet": "https://claude.ai/artifact/J7HD47wPw698rfTuoYeneh",
-   "notes": " Physicians (added 2026-11-18): CMS Doctors and Clinicians National Downloadable File (October 30 2026), 709,712 Medicare-enrolled MDs and DOs placed by practice ZIP code; physicians not enrolled in Medicare (some pediatricians, psychiatrists, cash-only practices) are missed. (Weights then 25/15/25/20/15; since the regroup, 2026-11-29: regional jobs 30, stays 30, physicians 15, life sciences 25.) Regions (added 2026-11-18): “Hospital markets” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Patient flows (revised 2026-11-19): Connecticut ZIP codes, coded to the former counties in the Census relationship file, are placed in the planning region holding their centroid (Connecticut was missing before); a ZIP spanning several counties is split by land area weighted by county population density, so independent cities keep their residents. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the adopted redesign around regional service, and NIH's move to Universities & Research, follow later as one step with Industrial, Public Sector and Universities & Research). Whole counties keep their published rows; the pieces of split counties and their subareas take health care and life sciences jobs (QCEW 2025 sectors 62, 31–33, 54) allocated as for Base, hospital beds at each hospital's CMS ZIP code (545 of 551 hospitals in county pieces matched by name), NIH grants from USAspending FY2025 by congressional district within the county spread by health care and education jobs, and Medicare-enrolled MDs and DOs split across their practice ZIP codes. Regroup (2026-11-29, adopted pillar map): rebuilt around regional service, with weights decided on 2026-11-29 (30/30/15/25): regional health jobs (median rates per 1,000 residents 19.3, 32.3, 43.9 and 52.3 by size class) and non-resident Medicare stays (15.9M cases placed with suppressed cells counted as 3; 6.7M by patients from outside the county) replace health care jobs and hospital capacity; NIH grants leave for Universities & Research; physicians and life sciences (3254, 3391, 541714, now including what Industrial gave up) stay. Hospital beds are context. The headline is the size-adjusted measure. Step 2 (2026-12-01): regional stays are those of patients living 50 km or more away rather than outside the county (outside-the-county counted 54% of its volume from the hospital's own metro, 98% in Manhattan): 3.3M of 15.9M cases; Manhattan 6.1 to 2.5 stay points, Olmsted (Mayo) 1.1 to 1.9. The size-class steps for regional jobs are replaced by a smooth log-log curve, so a county no longer jumps when it crosses 50k, 250k or 1M residents. Review step 5 (2026-12-01): the benchmark curve for regional health jobs is held flat above 500,000 residents (extrapolated, it asked more of the largest counties than any had: Harris, Dallas, Cook, Los Angeles and Maricopa got no regional jobs; at 500k and above the benchmark is 48.2 per 1,000). A Medicare stay counts as regional from 50 km, and beyond 500 km only at a hospital with a major medical school affiliation (CMS POS): far stays at other hospitals were mostly seasonal residents (out-of-state homes made 75% of Lee FL's and 79% of Clark NV's 50 km+ stays); 613k far stays left out. Below the county, all stays are placed at the hospital's ZIP like the regional ones, so no piece shows more regional than total stays.",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Health Care gains invention in drugs, biotechnology and medical devices at 10%; its other components keep their points × 0.9.  Physicians (added 2026-11-18): CMS Doctors and Clinicians National Downloadable File (October 30 2026), 709,712 Medicare-enrolled MDs and DOs placed by practice ZIP code; physicians not enrolled in Medicare (some pediatricians, psychiatrists, cash-only practices) are missed. (Weights then 25/15/25/20/15; since the regroup, 2026-11-29: regional jobs 30, stays 30, physicians 15, life sciences 25.) Regions (added 2026-11-18): “Hospital markets” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Patient flows (revised 2026-11-19): Connecticut ZIP codes, coded to the former counties in the Census relationship file, are placed in the planning region holding their centroid (Connecticut was missing before); a ZIP spanning several counties is split by land area weighted by county population density, so independent cities keep their residents. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the adopted redesign around regional service, and NIH's move to Universities & Research, follow later as one step with Industrial, Public Sector and Universities & Research). Whole counties keep their published rows; the pieces of split counties and their subareas take health care and life sciences jobs (QCEW 2025 sectors 62, 31–33, 54) allocated as for Base, hospital beds at each hospital's CMS ZIP code (545 of 551 hospitals in county pieces matched by name), NIH grants from USAspending FY2025 by congressional district within the county spread by health care and education jobs, and Medicare-enrolled MDs and DOs split across their practice ZIP codes. Regroup (2026-11-29, adopted pillar map): rebuilt around regional service, with weights decided on 2026-11-29 (30/30/15/25): regional health jobs (median rates per 1,000 residents 19.3, 32.3, 43.9 and 52.3 by size class) and non-resident Medicare stays (15.9M cases placed with suppressed cells counted as 3; 6.7M by patients from outside the county) replace health care jobs and hospital capacity; NIH grants leave for Universities & Research; physicians and life sciences (3254, 3391, 541714, now including what Industrial gave up) stay. Hospital beds are context. The headline is the size-adjusted measure. Step 2 (2026-12-01): regional stays are those of patients living 50 km or more away rather than outside the county (outside-the-county counted 54% of its volume from the hospital's own metro, 98% in Manhattan): 3.3M of 15.9M cases; Manhattan 6.1 to 2.5 stay points, Olmsted (Mayo) 1.1 to 1.9. The size-class steps for regional jobs are replaced by a smooth log-log curve, so a county no longer jumps when it crosses 50k, 250k or 1M residents. Review step 5 (2026-12-01): the benchmark curve for regional health jobs is held flat above 500,000 residents (extrapolated, it asked more of the largest counties than any had: Harris, Dallas, Cook, Los Angeles and Maricopa got no regional jobs; at 500k and above the benchmark is 48.2 per 1,000). A Medicare stay counts as regional from 50 km, and beyond 500 km only at a hospital with a major medical school affiliation (CMS POS): far stays at other hospitals were mostly seasonal residents (out-of-state homes made 75% of Lee FL's and 79% of Clark NV's 50 km+ stays); 613k far stays left out. Below the county, all stays are placed at the hospital's ZIP like the regional ones, so no piece shows more regional than total stays.",
    "short": "Health Care"
   },
   {
@@ -2476,7 +2670,7 @@
     },
     {
      "label": "Metro profiles",
-     "measure": "Seven clusters of the 925 CBSAs on log shrunk intensity in all scored pillars (twelve since 2026-12-05) (κ = 1 point), k-means (50 starts), named by rule; subtypes by k-means within each profile where a split is stable under resampling; other levels take the nearest type and subtype, or with the toggle types re-clustered at that level",
+     "measure": "Eight clusters (seven until stage 3 of the expansion, 2026-12-05) of the 925 CBSAs on log shrunk intensity in all scored pillars (twelve since 2026-12-05) (κ = 1 point), k-means (50 starts), named by rule; subtypes by k-means within each profile where a split is stable under resampling; other levels take the nearest type and subtype, or with the toggle types re-clustered at that level",
      "source": "All live pillars",
      "vintage": "as pillars"
     },
@@ -2490,11 +2684,11 @@
    "structure": "Leading pillar: the weighted pillar with the highest standardized log intensity (shrunk toward the national mix), with a runner-up",
    "flows": "Not applicable",
    "intensity_base": "Population",
-   "version": "2.2",
+   "version": "2.3",
    "files": {
     "profiles": "data/pillars/composite/profiles.json"
    },
-   "notes": "Stage 2 of the pillar expansion (2026-12-05): Professional Services joins, so the Composite has twelve pillars at equal weights. Links with eleven weights (made between stages 1 and 2) are read in that order and Professional Services takes 1; links with ten weights as below. Metro profiles version 2.2 re-clustered on the twelve pillars: silhouette 0.28, R² 0.45 against 0.13 for six population-size groups; 77 of 925 CBSAs change type, most of them (38) from Branch and residential metros to Balanced, since Branch metros stand out by having few professional jobs. Command centers now lead in Professional Services too (1.47×); their subtypes are Corporate and finance capitals and Corporate and government hubs. Innovation & Venture and Professional Services are the closest pair of intensities (0.65). Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
+   "notes": "Stage 3 of the pillar expansion (2026-12-05): Technology & Information replaces Innovation & Venture in the Composite (still twelve pillars at equal weights); links that weight Innovation & Venture give that weight to Technology & Information. Metro profiles version 2.3: with Technology & Information, k = 7 no longer found a resort profile (the resort metros merged into the national mix), so k = 8 is used: the seven familiar profiles come back and the capitals split in two, by rule: the highest Technology & Information centre is Tech and knowledge hubs (13 CBSAs: Washington, Boston, San Francisco, Seattle, San Diego, Denver, Austin, San Jose; technology 2.9×, professional services 2.3×), and Command centers (30: New York, Los Angeles, Chicago, Dallas, Atlanta, Miami, Philadelphia, Detroit) the highest Corporate Power among the rest, with subtypes Corporate and professional capitals and Industrial and medical headquarters. Silhouette 0.29, R² 0.48 against 0.13 for six population-size groups; 61 of 925 CBSAs change profile. Talent and Technology & Information points rank-correlate at 0.91 (both track population); Technology & Information and Professional Services are the closest pair of intensities (0.71). Stage 2 of the pillar expansion (2026-12-05): Professional Services joins, so the Composite has twelve pillars at equal weights. Links with eleven weights (made between stages 1 and 2) are read in that order and Professional Services takes 1; links with ten weights as below. Metro profiles version 2.2 re-clustered on the twelve pillars: silhouette 0.28, R² 0.45 against 0.13 for six population-size groups; 77 of 925 CBSAs change type, most of them (38) from Branch and residential metros to Balanced, since Branch metros stand out by having few professional jobs. Command centers now lead in Professional Services too (1.47×); their subtypes are Corporate and finance capitals and Corporate and government hubs. Innovation & Venture and Professional Services are the closest pair of intensities (0.65). Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
    "sheet": "https://claude.ai/artifact/JJhvMnuqpWBK5NYMr3Mtrq",
    "short": "Composite"
   }

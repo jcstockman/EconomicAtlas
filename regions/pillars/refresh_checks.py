@@ -13,7 +13,7 @@ import argparse, collections, json, math, os
 from validate_pillar import corr, ranks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PILLARS = ["labor", "research", "innovation", "infrastructure", "tourism", "industrial", "energy", "professional", "public", "finance", "health"]
+PILLARS = ["labor", "research", "tech", "infrastructure", "tourism", "industrial", "energy", "professional", "public", "finance", "health"]
 LABEL = {"jobs": "jobs", "dep": "deposits", "aum": "adviser assets", "hq": "bank headquarters", "rd": "university R&D",
          "np": "nonprofit research", "hied": "college jobs", "he": "college jobs", "ba25": "degree holders", "skilled": "skilled occupations",
          "dyn": "dynamism", "inv": "inventors", "form": "business formation", "cap": "capital", "air": "air",
