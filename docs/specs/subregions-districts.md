@@ -2,6 +2,8 @@
 
 Status: built, 2026-11-27 (`regions/metros/`, from atlas units on pieces release 1.3; first built on 1.0.1). The four decisions at the end were taken as proposed; results are under **Built**.
 
+**Display name (2026-12-04):** the viewer calls subregions **Sub-Metros** since atlas v238 ("Metro Divisions" in v237): labels and headings; "sub-metros" in running text; map and table badges SM1, SM2…. IDs, data files, URLs (`#metro-35620-subregion`) and these specs keep "subregion". OMB's metropolitan divisions are a different geography, shown at the pillar views' **Divisions** level.
+
 Two levels sit between atlas units (`docs/specs/atlas-units.md`) and CBSAs in the 57 largest metros: **subregions** in the 26 CBSAs of 2.5M+, and **districts** (an optional finer view) in those subregions and in mid-size CBSAs. Both are unions of atlas units, so every figure the atlas holds for units (QCEW, BEA, ACS, LODES) adds up to them with no new allocation.
 
 The plan (*Metro Economic Atlas: Index Framework and Integration Plan*, sub-metropolitan units, decided 2026-11-21) set the rules below. They were written when pieces covered counties of 1.5M+ at 0.4–1.5M; pieces now cover counties of 1.0M+ at about 0.8M (0.45–1.1M), which simplifies districts. Overrides of the plan are marked **Change** with the reason.
