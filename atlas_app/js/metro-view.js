@@ -335,7 +335,14 @@
   function hashNow() {
     if (document.body.dataset.view !== 'metro') return;
     const s = state.sel && state.sel.lv !== 'metro' ? '-' + state.sel.lv + '-' + state.sel.id : '';
-    window.Atlas.setHash('metro-' + state.cbsa + '-' + state.level + s);
+    // view options after '!' (review 2026-12-05: Shade, Scale, Normalize and the similarity set were lost from links)
+    const o = [];
+    if (state.shade !== 'group') o.push('s=' + encodeURIComponent(state.shade));
+    if (state.scale !== 'national') o.push('sc=' + state.scale);
+    if (state.norm.ind !== 'none') o.push('ni=' + state.norm.ind);
+    if (state.norm.pil !== 'pop') o.push('np=' + state.norm.pil);
+    if (state.peerSet && state.peerSet !== 'overall') o.push('ps=' + state.peerSet);
+    window.Atlas.setHash('metro-' + state.cbsa + '-' + state.level + s + (o.length ? '!' + o.join('&') : ''), { replace: canon });
   }
   function pickScroll() { const p = $('pl-profile'); if (p && els.panel.scrollTop + 40 < p.offsetTop - 200) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
@@ -442,7 +449,9 @@
       return { val, sc, ref: 'fixed bands', label, f, col, note, norm };
     }
     const scale = scaleNow();
-    const cq = lv === 'community' && scale === 'national' && norm === 'none' && !B.pil && !(B.refLv) && (s => s && s.q)(COMM.files.get(state.cbsa));
+    // community areas are classed among all community areas for every indicator (review 2026-12-05: rates were classed on
+    // atlas units, which put 60-73% of a big city's areas in one class)
+    const cq = lv === 'community' && scale === 'national' && norm === 'none' && !B.pil && (s => s && s.q)(COMM.files.get(state.cbsa));
     if (cq) {   // national septiles of all 8,690 community areas, from the build
       const d = COMM.files.get(state.cbsa), j = d.fields.indexOf(state.shade === 'g:pop2025' ? 'pop2025' : state.shade.slice(2)), th = j >= 0 ? d.q[j] : null;
       if (th) { const q = d3.scaleThreshold().domain(th.slice(1, -1)).range(ramp()); sc = { q, th, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) }; ref = 'all 8,690 community areas'; }
@@ -763,13 +772,13 @@
     const flagNote = lv === 'community' ? ' <span class="pl-flag">*</span> use with care, <span class="pl-flag">†</span> unreliable: the ACS 2020–2024 margin of error is large for an area this size (coefficient of variation over 0.15, over 0.30; medians, the Gini index, CDC PLACES, life expectancy and mobility are not flagged).' : '';
     const stv = stOf(lv, id), stHtml = stv != null ? `<p class="note">Settlement type: <b>${esc(stLabel(stv))}</b> (the type of tract holding the most residents; shares under Settlement type below).</p>` : '';
     box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${stHtml}${kidHtml}${peersHtml(lv, id)}
-      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas.${flagNote} Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.filter(p => p[0] !== 'cpi').map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : lv === 'community' ? `Community areas: population, ACS, life expectancy, mobility, CDC PLACES and settlement figures are sums of their 2020 tracts (the 2025 estimate from the sub-county method, rounded within the parent); jobs, wages, GDP, income by place of work and pillar points are not shown at this level. Open its parent (above) for those.` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are the parent\u2019s figures (a county piece, or a whole county with two or more PUMA parts of 30,000+ residents) shared by the same allocation keys one level down (estimated); pillar points place each pillar\u2019s own sources (estimated). Open its parent (above) to see it in a pillar.`}</p>
+      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas.${flagNote} Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : lv === 'community' ? `Community areas: population, ACS, life expectancy, mobility, CDC PLACES and settlement figures are sums of their 2020 tracts (the 2025 estimate from the sub-county method, rounded within the parent); jobs, wages, GDP, income by place of work and pillar points are not shown at this level. Open its parent (above) for those.` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are the parent\u2019s figures (a county piece, or a whole county with two or more PUMA parts of 30,000+ residents) shared by the same allocation keys one level down (estimated); pillar points place each pillar\u2019s own sources (estimated). Open its parent (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
       <tbody>${rows.join('')}</tbody></table></div>`;
     d3.selectAll('#pl-profile tbody tr[data-shade]').on('click', function () { state.shade = this.dataset.shade; controls(); redraw(); });
     d3.selectAll('#pl-profile [data-lv]').on('click', function () { pickArea(this.dataset.lv, this.dataset.id, { level: true }); });
-    const op = $('mv-open'); if (op) op.onchange = () => { if (op.value) location.hash = `${op.value}-${plv}-${id}`; };
-    const ps = $('mv-peerset'); if (ps) ps.onchange = () => { state.peerSet = ps.value; renderProfile(); };
+    const op = $('mv-open'); if (op) op.onchange = () => { if (op.value) location.hash = `${op.value}-${op.value === 'cpi' && plv === 'metro' ? 'metros' : plv}-${id}`; };
+    const ps = $('mv-peerset'); if (ps) ps.onchange = () => { state.peerSet = ps.value; renderProfile(); hashNow(); };
     d3.selectAll('#pl-profile input.mv-race').on('change', function () {
       state.race = this.checked; try { localStorage.setItem('atlas.raceCompare', state.race ? '1' : '0'); } catch (e) { }
       controls(); redraw();
@@ -860,8 +869,22 @@
     const rest = p.slice(3).join('-'), m = /^(metro|subregion|district|unit|subarea|community)-(.+)$/.exec(rest);
     return { cbsa, level: ['subregion', 'district', 'unit', 'subarea', 'community'].includes(lv) ? lv : null, sel: m ? { lv: m[1], id: m[2] } : null };
   }
-  function apply(h) {
-    const q = parse(h);
+  let canon = false, pendingPush = false;   // true while a link is being opened: its canonical form replaces it in the history
+  function apply(h, push) {
+    canon = !push; try { apply0(h); } finally { canon = false; }
+  }
+  function apply0(h) {
+    const [hb, opt] = (h || '').split('!');
+    if (opt) {
+      const o = Object.fromEntries(opt.split('&').map(x => x.split('=').map(decodeURIComponent))), ok = v => /^[a-z]:?[a-z0-9_:]*$/i.test(v || '');
+      if (ok(o.s)) state.shade = o.s;
+      if (['national', 'metros', 'size', 'metro'].includes(o.sc)) state.scale = o.sc;
+      if (ok(o.ni)) state.norm.ind = o.ni;
+      if (ok(o.np)) state.norm.pil = o.np;
+      if (ok(o.ps)) state.peerSet = o.ps;
+      if (state.shade.startsWith('p:')) loadPillars().then(() => { if (visible()) redraw(); }).catch(() => { });
+    }
+    const q = parse(hb);
     if (q && M.byId.has(q.cbsa)) go(q.cbsa, q.level, q.sel);
     else if (q && q.cbsa) {   // (review 2026-12-01) a CBSA the Metro Viewer does not cover: say so instead of silently opening another
       go(state.cbsa || M.order[0].id);
@@ -891,7 +914,7 @@
       }
       M.order = [...M.byId.values()].sort((a, b) => b.pop - a.pop).map(m => ({ id: m.id, label: `${shortTitle(m.title)} · ${fmtM(m.pop)} · ${m.big ? m.subregions.length + ' sub-metros, ' : ''}${m.districts.length} district${m.districts.length > 1 ? 's' : ''}` }));
       ready = true; $('pl-loading').remove();
-      apply(pending); pending = null;
+      apply(pending, pendingPush); pending = null;
       indLoading = getJSON(D + 'indicators.json').then(j => {
         IND = j; j.catalogue.forEach((c, i) => IDX.set(c.id, i));
         COMM.files.forEach(injectComm); injectAll(); shadeFit();
@@ -902,10 +925,10 @@
     }).catch(err => { const l = $('pl-loading'); if (l) l.textContent = 'The metro data could not be loaded: ' + err.message; });
   }
   window.MetroView = {
-    show(hash) {
-      if (!els) { build(); pending = hash; load(); return; }
-      if (!ready) { pending = hash; return; }
-      apply(hash);
+    show(hash, push) {
+      if (!els) { build(); pending = hash; pendingPush = push; load(); return; }
+      if (!ready) { pending = hash; pendingPush = push; return; }
+      apply(hash, push);
     },
   };
 })();

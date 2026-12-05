@@ -26,12 +26,14 @@
 
   const A = { rollup, reg: null, data: {}, view: 'home' };
   window.Atlas = A;
-  // (review 2026-12-01) every view writes its state to the hash through here: a new view, level or area adds a history
-  // entry, so Back returns to it; a change of options only (after '!') or the expansion of a short link replaces it
-  A.setHash = function (h) {
+  // every view writes its state to the hash through here: a new view, level or area adds a history entry, so Back
+  // returns to it; a change of options only (after '!') replaces it, and so does a view putting a link it was opened
+  // with into its canonical form ({ replace: true }). (Review 2026-12-05: the old rule also replaced when the new hash
+  // only extended the old one, so choosing an area or a level, or drilling down in the Metro Viewer, left no entry.)
+  A.setHash = function (h, opt) {
     const cur = location.hash.slice(1); if (cur === h) return;
     const base = x => x.split('!')[0], cb = base(cur), nb = base(h);
-    const push = cb !== nb && !(cb && nb.startsWith(cb + '-')) && !/^places(-|$)/.test(cb);
+    const push = cb !== nb && !(opt && opt.replace) && !/^places(-|$)/.test(cb);
     try { history[push ? 'pushState' : 'replaceState'](null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { }
   };
 
@@ -127,7 +129,7 @@
       <h2>Metro Economic Atlas</h2>
       <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized community areas.</p>
       <div class="hstart">
-        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, atlas units, subareas and community areas, with every pillar and 66 indicators.</span></button>
+        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, atlas units, subareas and community areas, with every pillar and 70 indicators.</span></button>
         <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
@@ -240,8 +242,8 @@
       if (push && !LEDGER.test(location.hash.slice(1))) A.setHash('cpi-ledger');
       bootLedger(); return;
     }
-    if (id === 'metro') { window.MetroView.show(push ? id : (hash || id)); return; }
-    if (liveMap(p)) { window.PillarView.show(id, push ? id : (hash || id)); return; }
+    if (id === 'metro') { window.MetroView.show(push ? id : (hash || id), push); return; }
+    if (liveMap(p)) { window.PillarView.show(id, push ? id : (hash || id), push); return; }
     const want = id === 'home' ? '' : id;
     if (push) A.setHash(want);
     const host = $('#view'); host.scrollTop = 0;

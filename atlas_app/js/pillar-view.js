@@ -14,7 +14,8 @@ window.PillarView = (() => {
   const money = v => v >= 1e12 ? '$' + f2(v / 1e12) + ' trillion' : v >= 1e9 ? '$' + f1(v / 1e9) + ' billion' : v >= 1e6 ? '$' + f1(v / 1e6) + ' million' : '$' + f0(v);
   const big = v => v >= 1e6 ? f2(v / 1e6) + ' million' : f0(v);
   const pcs = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(100 * v).toFixed(1) + '%';
-  const GQ = [['Balanced growth', '#1c5cab', '#6da7ec'], ['Job-led growth', '#14946a', '#2cc48c'], ['Bedroom growth', '#b07d00', '#d9a520'], ['Overheating prices', '#d9622b', '#f07a45'], ['Steady or slow', '#9aa5a8', '#5f6b6e'], ['Declining', '#882255', '#e07ab0']];
+  // colours checked pairwise under deuteranopia and protanopia (CIEDE2000 of 9 or more, with the no-value grey; review 2026-12-05)
+  const GQ = [['Balanced growth', '#1c5cab', '#6da7ec'], ['Job-led growth', '#009e73', '#2fb38a'], ['Bedroom growth', '#ddcc77', '#e8d36a'], ['Overheating prices', '#d55e00', '#f07a45'], ['Steady or slow', '#8a979b', '#b9c1c4'], ['Declining', '#882255', '#c2558f']];
   const gqCats = () => GQ.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   // settlement type (regions/atlas/tract_sources.py): the type of tract holding the most residents
   const STL = [['Urban', '#440154', '#b98ee6'], ['Dense suburb', '#414487', '#7f93e8'], ['Suburb', '#2a788e', '#4fb6cc'], ['Exurb', '#22a884', '#4fd3a6'], ['Small town', '#7ad151', '#a6e070'], ['Rural', '#e3cf1b', '#fde725']];   // an ordered ramp (viridis), readable with colour-vision deficiencies
@@ -83,8 +84,8 @@ window.PillarView = (() => {
   const PDATA = { cpi: () => D.cpiC, research: () => D.rs, tech: () => D.tech, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, energy: () => D.en, professional: () => D.pro, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['tech', 'Technology & Information', 'p_tech'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Manufacturing', 'p_ind'], ['energy', 'Energy & Resources', 'p_en'], ['professional', 'Professional Services', 'p_pro'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
-  const PROF = [['Command centers', '#1c5cab', '#6da7ec'], ['Tech and knowledge hubs', '#0f8fa8', '#4fd0e8'], ['Research hubs', '#7a4fd6', '#a993ee'], ['Energy, resource and port centers', '#d9622b', '#f07a45'], ['Resort and visitor economies', '#14946a', '#2cc48c'],
-    ['Government and military centers', '#882255', '#e07ab0'], ['Branch and residential metros', '#b07d00', '#d9a520'], ['Balanced', '#a9b8bd', '#5b6a6f']];
+  const PROF = [['Command centers', '#1c5cab', '#4f8fe0'], ['Tech and knowledge hubs', '#56b4e9', '#a8e6ff'], ['Research hubs', '#cc79a7', '#e8a5d0'], ['Energy, resource and port centers', '#e69f00', '#f0a04b'], ['Resort and visitor economies', '#009e73', '#2fb38a'],
+    ['Government and military centers', '#882255', '#b5446b'], ['Branch and residential metros', '#ddcc77', '#f3e7a6'], ['Balanced', '#dfe6e8', '#8d9ca1']];   // checked under colour-vision deficiency (review 2026-12-05)
   const profCats = () => PROF.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   // profile row for an area: CBSAs from the clustering; divisions and CSAs assigned to the nearest profile and subtype centre (undivided CBSAs and CBSAs outside CSAs keep theirs)
   // S.recl: at the division and CSA levels, use types re-clustered at that level instead of the nearest CBSA type
@@ -97,15 +98,17 @@ window.PillarView = (() => {
     return P.subtypes.map((st, j) => { const t = n > 1 ? j / (n - 1) - 0.5 : 0, c = d3.hsl(h.h + 80 * t, Math.min(1, h.s * 1.05), Math.max(0.22, Math.min(0.78, h.l + (j % 2 ? 0.14 : -0.1) * (dark() ? -1 : 1)))); return { t: st.name, c: c.formatHex() }; }); };
   // categorical colours from Paul Tol's muted (light) and light (dark) schemes, built to stay apart with colour-vision deficiencies (2026-12-01)
   // keyed by pillar (2026-12-05), so a new pillar keeps the others' colours; Energy & Resources takes Tol's vibrant orange
-  const LEADC = { cpi: ['#332288', '#77aadd'], labor: ['#6e6d68', '#dddddd'], tech: ['#88ccee', '#99ddff'], infrastructure: ['#44aa99', '#44bb99'], tourism: ['#117733', '#bbcc33'], industrial: ['#999933', '#aaaa00'],
-    energy: ['#bb5500', '#ffaa66'], professional: ['#0077bb', '#33bbee'], public: ['#882255', '#ee8866'], finance: ['#ddcc77', '#eedd88'], health: ['#cc6677', '#ffaabb'], research: ['#aa4499', '#c39bd3'] };
+  // (review 2026-12-05) Talent gets a hue (it was grey, read as no value), and the pairs that merged under colour-vision
+  // deficiency were moved: every pair now differs by CIEDE2000 9 or more under deuteranopia and protanopia
+  const LEADC = { cpi: ['#332288', '#77aadd'], labor: ['#065f74', '#aa705b'], tech: ['#88ccee', '#99ddff'], infrastructure: ['#91555e', '#44bb99'], tourism: ['#117733', '#bbcc33'], industrial: ['#999933', '#1a83db'],
+    energy: ['#b13e06', '#b36d2a'], professional: ['#0077bb', '#428ba1'], public: ['#882255', '#ee8866'], finance: ['#ddcc77', '#eedd88'], health: ['#cc6677', '#ffaabb'], research: ['#aa4499', '#a86c7e'] };
   const leadCats = () => CPIL.map(([id, t]) => ({ t, c: (LEADC[id] || ['#888888', '#aaaaaa'])[dark() ? 1 : 0] }));
   // ---- per-pillar typologies (added 2026-11-19). Each area is typed by the group in which it is most specialized relative to the nation:
   // intensity I = (area's value ÷ what its population (or jobs) would predict at the US rate), shrunk toward 1 for small areas; groups are compared on
   // ln I ÷ (its spread across areas of 20,000+ residents at the same level), so concentrated components (ports, labs) do not always win.
   // The lead group must reach I ≥ thr; otherwise the area is "mixed" (or "light" when the pillar as a whole is under half the US rate).
-  const TYPC = [['#332288', '#77aadd'], ['#cc6677', '#ee8866'], ['#117733', '#44bb99'], ['#88ccee', '#99ddff'], ['#aa4499', '#c39bd3'], ['#44aa99', '#bbcc33'], ['#882255', '#ffaabb'], ['#999933', '#aaaa00'], ['#ddcc77', '#eedd88']];
-  const TYPG = { mixed: ['#9aa5a8', '#6b7678'], light: ['#d8dbd8', '#3a4143'] };
+  const TYPC = [['#332288', '#7d7dde'], ['#cc6677', '#f07a45'], ['#117733', '#2fa37f'], ['#88ccee', '#a8e6ff'], ['#aa4499', '#e8a5d0'], ['#1a83db', '#c3d450'], ['#882255', '#b5446b'], ['#999933', '#8c6d1f'], ['#ddcc77', '#f3e7a6']];   // checked under colour-vision deficiency (review 2026-12-05)
+  const TYPG = { mixed: ['#7d8a8e', '#8d9699'], light: ['#d6dde0', '#2e3436'] };   // apart from the no-value grey (review 2026-12-05)
   const TYP = {
     // (2026-12-01, review step 8) the sector-mix typology is Economic Base's (it was shown as Talent's type, which said nothing
     // about degrees, skilled jobs or dynamism); Talent has no type
@@ -115,7 +118,7 @@ window.PillarView = (() => {
     tech: { src: 'cls', det: 'tkdet', K: 300, thr: 1.3, noun: 'tech', mixed: 'Diversified tech', light: 'Light tech', unit: 'share of tech jobs', basis: 'tech jobs by industry (QCEW 2025)', groups: [
       ['Software publishing', ['Software publishing']], ['Telecommunications', ['Telecommunications']], ['Data processing and hosting', ['Data processing and hosting']],
       ['Web search and information services', ['Web search and other information services']], ['Computer systems design', ['Computer systems design']]] },
-    infrastructure: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Infrastructure component points', groups: [['Air passenger hub', ['p_air']], ['Air cargo hub', ['p_cargo']], ['Freight corridor', ['p_frt']], ['Port', ['p_port']], ['Logistics and warehousing', ['p_log']], ['Transit metro', ['p_transit']], ['Broadband', ['p_bb']]] },
+    infrastructure: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Infrastructure component points', groups: [['Air passenger hub', ['p_air']], ['Air cargo hub', ['p_cargo']], ['Freight corridor', ['p_frt']], ['Port and border crossing', ['p_port']], ['Logistics and warehousing', ['p_log']], ['Transit metro', ['p_transit']]] },
     tourism: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Tourism component points', groups: [['Resort and lodging', ['p_lodge']], ['Visitor-serving', ['p_exc']], ['Second-home', ['p_home']], ['Park and resort destination', ['p_dest']], ['Outdoor recreation', ['p_out']], ['Culture and sports', ['p_cult']], ['Creative production', ['p_crea']]] },
     // Manufacturing types by industry mix (2026-12-05): share of manufacturing jobs in each group of 3-digit industries against the US share
     industrial: { src: 'cls', det: 'ddet', noun: 'manufacturing', K: 500, thr: 1.5, mixed: 'Diversified manufacturing', light: 'Light manufacturing', unit: 'share of manufacturing jobs', basis: 'manufacturing jobs by 3-digit industry (QCEW 2025)', groups: [
@@ -126,8 +129,8 @@ window.PillarView = (() => {
       ['Legal', ['Legal services']], ['Accounting and tax', ['Accounting and tax']], ['Architecture and engineering', ['Architecture and engineering']], ['Consulting', ['Management and technical consulting']],
       ['Research and development', ['Scientific research and development (less biotechnology)']], ['Advertising and design', ['Advertising and public relations', 'Specialized design']], ['Other professional services', ['Other professional services']]] },
     energy: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Energy & Resources component points', groups: [['Farm economy', ['p_ag']], ['Oil, gas and mining', ['p_ext']], ['Power generation', ['p_gen']], ['Refining', ['p_ref']], ['Clean-energy build-out', ['p_clean']], ['Energy and farm invention', ['p_inv']]] },
-    public: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Government & Defense component points', groups: [['Federal civilian', ['p_fed']], ['Military', ['p_mil']], ['State capital', ['p_state']], ['Contractor hub', ['p_con']], ['Federal lab', ['p_lab']]] },
-    finance: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Finance component points', groups: [['Finance and insurance workforce', ['p_jobs']], ['Asset management', ['p_aum']], ['Banking headquarters', ['p_hq']], ['Venture and SBIR capital', ['p_cap']]] },
+    public: { src: 'pts', K: 0.5, thr: 1.3, basis: 'Government & Defense component points', groups: [['Federal civilian', ['p_fed']], ['Military', ['p_mil']], ['State government', ['p_state']], ['Contractor hub', ['p_con']], ['Federal lab', ['p_lab']]] },
+    finance: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Finance component points', groups: [['Finance and insurance workforce', ['p_jobs']], ['Asset management', ['p_aum']], ['Community and regional banking', ['p_hq']], ['Venture and SBIR capital', ['p_cap']]] },
     research: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Universities & Research component points', groups: [['Research university', ['p_rd']], ['Research institutes', ['p_np']], ['College town', ['p_he']]] },
     health: { src: 'pts', K: 0.5, thr: 1.2, basis: 'Health Care component points', groups: [['Regional care centre', ['p_reg']], ['Hospital destination', ['p_stay']], ['Physician centre', ['p_phys']], ['Life sciences industry', ['p_ls']], ['Medical invention', ['p_inv']]] },
     people: { src: 'share', thr: 1.15, mixed: 'Typical mix', basis: 'population shares (ACS 2020–24)', groups: [['Immigrant gateway', ['fb', 'fb_u'], 1.5], ['Retirement', ['a65p', 'acs_pop'], 1.3], ['Young adult', ['a2544', 'acs_pop'], 1.1], ['Family', ['u18', 'acs_pop'], 1.1]] },
@@ -138,7 +141,7 @@ window.PillarView = (() => {
   const TYPMEAS = pid => ({ k: 'typ', t: `${PNAME[pid]} type`, d: `Each area is typed by what it is most specialized in, relative to the nation (${TYP[pid].basis}). See the panel for the method.`, kind: 'cat', cats: () => typCats(pid), f: v => typCats(pid)[v] ? typCats(pid)[v].t : '—', typ: true });
   function typCats(pid) {
     const T = TYP[pid], dk = dark() ? 1 : 0;
-    return T.groups.map(([t], i) => ({ t, c: TYPC[i % TYPC.length][dk] })).concat([{ t: T.mixed || 'Mixed', c: TYPG.mixed[dk] }], T.src === 'pts' || T.src === 'haz' || T.src === 'cls' ? [{ t: T.light || 'Light activity', c: TYPG.light[dk] }] : []);
+    return T.groups.map(([t], i) => ({ t, c: TYPC[i % TYPC.length][dk] })).concat([{ t: T.mixed || 'No clear specialization', c: TYPG.mixed[dk] }], T.src === 'pts' || T.src === 'haz' || T.src === 'cls' ? [{ t: T.light || 'Light activity', c: TYPG.light[dk] }] : []);
   }
   const TYPN = {}, TYPP = 0.7;   // the lead group must also be in the top 30% of areas for that group
   function typNat(pid) {        // national totals for each group's fields
@@ -162,7 +165,7 @@ window.PillarView = (() => {
     if (T.src === 'sec') { if (!a.s) return null; const J = d3.sum(a.s); if (!(J > 0)) return null;
       return { I: T.groups.map((g, i) => { const x = d3.sum(N.ix[i], j => a.s[j]), E = J * N.sh[i]; return (x + T.K * N.sh[i]) / (E + T.K * N.sh[i]); }), all: 1 }; }
     if (T.src === 'cls') { if (!a.c || m.pts == null) return null; const J = d3.sum(Object.values(a.c)); if (!(J > 0)) return null;
-      return { I: T.groups.map(([, cs], i) => { const x = d3.sum(cs, c => a.c[c] || 0), E = J * N.sh[i]; return (x + T.K * N.sh[i]) / (E + T.K * N.sh[i]); }), all: (m.pts + 0.5) / (1000 * ps + 0.5) }; }
+      return { I: T.groups.map(([, cs], i) => { const x = d3.sum(cs, c => a.c[c] || 0), E = J * N.sh[i]; return (x + T.K * N.sh[i]) / (E + T.K * N.sh[i]); }), all: (m.pts + 0.5) / (1000 * ps + 0.5), raw: m.pts / (1000 * ps) }; }
     if (T.src === 'share') { const n = a.ho; if (!n) return null;
       return { I: T.groups.map(([, [x, y]], i) => n[y] > 0 ? (n[x] / n[y]) / N.sh[i] : null), all: 1 }; }
     if (T.src === 'haz') { const n = a.cl; if (!n) return null;
@@ -170,7 +173,7 @@ window.PillarView = (() => {
     if (m.pts == null) return null;
     const K = lv === 'county' ? T.K / 2 : T.K;
     return { I: T.groups.map(([, cs], i) => { const x = d3.sum(cs, c => m[c] || 0), w = N.tot[i] / 1000; return (x + K * w) / (N.tot[i] * ps + K * w); }),
-      all: (m.pts + K) / (1000 * ps + K) };
+      all: (m.pts + K) / (1000 * ps + K), raw: m.pts / (1000 * ps) };
   }
   function typify(pid, lv, list) {
     const T = TYP[pid]; if (!T || !typNat(pid)) return;
@@ -183,8 +186,12 @@ window.PillarView = (() => {
       const m = a.m; m.typ = null; m.typI = null; m.typ2 = null; m.typI2 = null; if (!r) continue;
       const cand = r.I.map((I, i) => [i, I, sco(i, I)]).filter(([i, I, z]) => I != null && I >= (T.src === 'share' ? T.groups[i][2] : T.thr) && (window.TYPZ || T.src === 'share' || z >= TYPP)).sort((x, y) => y[2] - x[2]);
       if (cand[1] && cand[0][2] - cand[1][2] < 0.02 && cand[1][1] > cand[0][1]) cand.splice(0, 2, cand[1], cand[0]);   // near-tie on percentile: the stronger intensity leads
-      if (cand.length) { m.typ = cand[0][0]; m.typI = cand[0][1]; if (cand[1]) { m.typ2 = cand[1][0]; m.typI2 = cand[1][1]; } }
-      else m.typ = T.src === 'sec' || T.src === 'share' ? G : r.all != null && r.all < 0.5 ? G + 1 : G;
+      // light activity first, on the area's own rate (review 2026-12-05: tested on the shrunk rate, which pulls small areas to
+      // the national level, it almost never fired: 311 of 2,676 counties under half the US rate in Universities & Research)
+      const raw = r.raw != null ? r.raw : r.all, hasLight = T.src === 'pts' || T.src === 'cls' || T.src === 'haz';
+      if (hasLight && raw != null && raw < 0.5) m.typ = G + 1;
+      else if (cand.length) { m.typ = cand[0][0]; m.typI = cand[0][1]; if (cand[1]) { m.typ2 = cand[1][0]; m.typI2 = cand[1][1]; } }
+      else m.typ = G;
       m.typV = r.I;
     }
   }
@@ -545,7 +552,7 @@ window.PillarView = (() => {
   const FRSRC = { commute: 'Commuting regions', freight: 'Freight regions' };
 
   // ---- megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and patient flows together (data/regions/megaregions.json)
-  const MEGC = { light: ['#4f86c6', '#e8a33d', '#5aa469', '#b8608e', '#8d7cc4', '#c9b458', '#3fa7a3', '#d0704f'], dark: ['#3f72ad', '#c98a2b', '#4b8d59', '#9d4f78', '#7566ad', '#a8963f', '#2f8a86', '#b35a3b'] };
+  const MEGC = { light: ['#1c5cab', '#e69f00', '#009e73', '#cc79a7', '#56b4e9', '#d55e00', '#ddcc77', '#882255'], dark: ['#4f8fe0', '#f0a04b', '#2fb38a', '#e8a5d0', '#a8e6ff', '#c75a1d', '#f3e7a6', '#b5446b'] };   // neighbours apart under colour-vision deficiency (review 2026-12-05)
   const MSC = [['broad', 'Broad'], ['standard', 'Standard'], ['fine', 'Fine']];
   async function ensureMega() {
     if (D.mega) return;
@@ -1343,7 +1350,7 @@ window.PillarView = (() => {
       const id = b.dataset.v;
       if (S.tiers.has(id)) S.tiers.delete(id); else S.tiers.add(id);
       if (!S.tiers.size) TIERS.forEach(t => S.tiers.add(t.id));
-      render(); drawFlows(); panel();
+      render(); drawFlows(); panel(); pushHash();
     });
     document.querySelectorAll('#pvlv button, #pvlva button').forEach(b => b.onclick = () => setLevel(b.dataset.v));
     $('#pvmode').querySelectorAll('button').forEach(b => b.onclick = () => { S.mode = b.dataset.v; S.modeUser = true; markMode(); render(); drawFlows(); pushHash(); });
@@ -1433,8 +1440,23 @@ window.PillarView = (() => {
       const mxa = d3.quantile(vals.map(Math.abs).sort(d3.ascending), 0.95) || 0.01;
       return { kind: 'chg', domain: [-mxa, mxa], fn: d3.scaleDiverging([-mxa, 0, mxa], div).clamp(true) };
     }
-    const dom = mz.dom || [d3.quantile(vals, 0.03), d3.quantile(vals, 0.97)];
+    // skewed measures (per-resident rates of rare things: park visits, R&D, enplanements...): seven classes of equal
+    // counts, zeros apart when they are common, where a linear ramp put 80-99% of areas in its first fifth. The q flag
+    // marks the measures expected to be skewed; any other measure whose median sits in the outer 15% of its spread
+    // is classed the same way (review 2026-12-05)
+    const q03 = d3.quantile(vals, 0.03), q97 = d3.quantile(vals, 0.97), med = d3.quantile(vals, 0.5);
+    const at = q97 > q03 ? (med - q03) / (q97 - q03) : 0.5;
+    if (!mz.dom && vals.length >= 20 && (mz.q || at < 0.15 || at > 0.85)) return qScale(vals, seq);
+    const dom = mz.dom || [q03, q97];
     return { kind: 'lin', domain: dom, fn: d3.scaleSequential(dom, d3.interpolateRgbBasis(seq)).clamp(true) };
+  }
+  function qScale(vals, seq) {
+    const zeros = vals.filter(v => v === 0).length, zero = vals[0] === 0 && zeros > vals.length / 7;
+    const rest = zero ? vals.filter(v => v !== 0) : vals;
+    const br = rest.length ? [...new Set(d3.range(1, 7).map(i => d3.quantile(rest, i / 7)))].filter(b => b > rest[0] || rest.length < 7) : [];
+    const n = br.length + 1 + (zero ? 1 : 0), cols = n > 1 ? d3.quantize(d3.interpolateRgbBasis(seq), n) : [seq[3]];
+    const fn = v => zero && v === 0 ? cols[0] : cols[Math.min(cols.length - 1, (zero ? 1 : 0) + d3.bisectRight(br, v))];
+    return { kind: 'q', zero, breaks: br, cols, lo: rest[0], hi: rest[rest.length - 1], fn, domain: [vals[0], vals[vals.length - 1]] };
   }
 
   function render() {
@@ -1528,7 +1550,7 @@ window.PillarView = (() => {
     if (S.cmp) outline(S.cmp, ' b');
   }
   function legend(mz, sc) {
-    const el = $('#pvleg'), w = 220, n = 40;
+    const el = $('#pvleg'), w = 220, n = 40; let qLeg = '';
     if (sc.kind === 'rgx') { el.innerHTML = rxLegend(); return; }
     if (sc.kind === 'mega' && D.mega) {
       const L = megaL();
@@ -1565,13 +1587,24 @@ window.PillarView = (() => {
         <div class="row"><span class="sw"><i class="sq" style="background:${HUB[dark() ? 'dark' : 'light']}"></i>Hub, 4+ units</span><span class="sw"><i class="sq" style="background:${HUB2[dark() ? 'dark' : 'light']}"></i>Hub, 2–3 units</span><span class="sw"><i class="sq" style="background:var(--land-metro)"></i>Independent (under ${pc(thOf(S.pid))} to any larger ${esc(RG[S.pid].hubT)})</span><span class="sw"><i class="ln" style="background:var(--ink-2)"></i>Region boundary</span></div>${tierText() ? `<div class="small">Size filter: ${esc(tierText())}</div>` : ''}`;
       return;
     }
+    if (sc.kind === 'q') {
+      const n = sc.cols.length, bw = w / n, labs = [];
+      // boundaries: after the zero class "0", then each break; the ends show the lowest and highest values
+      const bnd = (sc.zero ? [0] : []).concat(sc.breaks);
+      bnd.forEach((b, i) => { const l = mz.f(b); if (!labs.length || labs[labs.length - 1][1] !== l) labs.push([(i + 1) * bw, l]); });
+      const sw = sc.cols.map((c, i) => `<rect x="${i * bw}" y="0" width="${bw - 1}" height="10" fill="${c}"/>`).join('');
+      const tx = labs.map(([x, l], i) => `<text x="${x}" y="${i % 2 ? 34 : 23}" font-size="9.5" fill="currentColor" text-anchor="middle">${esc(l)}</text>`).join('');
+      qLeg = `<svg width="${w + 20}" height="38" aria-hidden="true" style="overflow:visible">${sw}${tx}</svg><div class="small">${n - (sc.zero ? 1 : 0)} classes with equal numbers of areas${sc.zero ? ', and a first class for areas with none' : ''}: lowest ${esc(mz.f(sc.lo))}, highest ${esc(mz.f(sc.hi))}</div>`;
+    }
     let ticks;
     if (sc.kind === 'ratio') ticks = [[0, '½×'], [0.5, mz.k === 'sa' ? '1× (expected)' : '1× (US)'], [1, '2×+']];
     else if (sc.kind === 'chg') ticks = [[0, mz.f(sc.domain[0]) + ' or less'], [0.5, '0'], [1, mz.f(sc.domain[1]) + '+']];
     else if (sc.kind === 'log') ticks = [[0, mz.f(sc.domain[0]) + (sc.clipped ? ' or less' : '')], [1, mz.f(sc.domain[1])]];
     else if (sc.kind === 'seqchg') ticks = [[0, mz.f(sc.domain[0]) + ' or less'], [1, mz.f(sc.domain[1]) + '+']];
     else ticks = [[0, mz.f(sc.domain[0]) + (mz.dom ? '' : ' or less')], [1, mz.f(sc.domain[1]) + '+']];
-    const ctx = S.lv === 'county' ? '' : `<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>${S.mode === 'bubbles' ? (ATL(S.lv) ? 'Inside the 113 metro areas' : 'Inside CBSAs') : (ATL(S.lv) ? 'Outside the 113 metro areas' : 'Outside CBSAs')}</span>`;
+    if (sc.kind === 'ratio') ticks[0][1] = '½× or less';
+    const noVal = `<span class="sw"><i class="sq" style="background:var(--nodata)"></i>No value</span>`;
+    const ctx = noVal + (S.lv === 'county' ? '' : `<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>${S.mode === 'bubbles' ? (ATL(S.lv) ? 'Inside the 113 metro areas' : 'Inside CBSAs') : (ATL(S.lv) ? 'Outside the 113 metro areas' : 'Outside CBSAs')}</span>`);
     let bubKey = '';
     if (S.mode === 'bubbles') {
       const f = Math.pow(K, -0.75), mx = rScale.domain()[1], smz = MEAS[S.pid].find(m => m.k === sizeK);
@@ -1583,8 +1616,8 @@ window.PillarView = (() => {
     }
     const cmpKey = S.cmp && S.sel ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${esc(nameOf(S.lv, S.sel, true))} residents → ${esc(nameOf(S.lv, S.cmp, true))}</span><span class="sw"><i class="ln" style="background:var(--flow-out)"></i>${esc(nameOf(S.lv, S.cmp, true))} residents → ${esc(nameOf(S.lv, S.sel, true))}</span>` : '';
     el.innerHTML = `<div class="lt">${esc(mz.t)}${sc.kind === 'log' ? ' <span class="small">(log scale)</span>' : ''}</div>
-      <svg width="${w}" height="30" aria-hidden="true"><defs><linearGradient id="pvgrad">${stops}</linearGradient></defs><rect x="0" y="0" width="${w}" height="10" rx="2" fill="url(#pvgrad)"/>
-      ${ticks.map(([t, l]) => `<text x="${t * w}" y="24" font-size="11" fill="currentColor" text-anchor="${t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}">${esc(l)}</text>`).join('')}</svg>
+      ${qLeg || `<svg width="${w}" height="30" aria-hidden="true"><defs><linearGradient id="pvgrad">${stops}</linearGradient></defs><rect x="0" y="0" width="${w}" height="10" rx="2" fill="url(#pvgrad)"/>
+      ${ticks.map(([t, l]) => `<text x="${t * w}" y="24" font-size="11" fill="currentColor" text-anchor="${t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}">${esc(l)}</text>`).join('')}</svg>`}
       ${bubKey}${tierText() ? `<div class="small">Size filter: ${esc(tierText())} residents; other areas in grey</div>` : ''}<div class="row">${ctx}${cmpKey}${S.flows && !cmpKey && S.pid === 'tech' ? ((S.imode || 'asg') === 'co' ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>Co-invented patents between areas</span>` : `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${S.sel ? 'Invented here for organizations headquartered elsewhere' : 'Patents: HQ → inventors (curves bend right of travel)'}</span>${S.sel ? '<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>Invented elsewhere for organizations headquartered here</span>' : ''}`) : S.flows && !cmpKey && S.pid === 'infrastructure' ? `<span class="sw"><i class="ln" style="background:var(${(S.xmode || 'air') === 'freight' ? '--flow-out' : '--flow-in'})"></i>${(S.xmode || 'air') === 'freight' ? 'Freight tons between FAF zones (2024)' + (S.sel ? ', zone of the selected area' : '') : 'Air passengers on direct flights (2025)'}</span>` : S.flows && !cmpKey && GFL[S.pid] ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${esc(S.sel ? GFL[S.pid].inL : GFL[S.pid].allL)}</span>${S.sel ? `<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>${esc(GFL[S.pid].outL)}</span>` : ''}` : S.flows && !cmpKey && S.pid === 'people' ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>${S.sel ? 'Moved in (IRS 2022–23)' : 'People moving between areas (IRS 2022–23; curves bend right of travel)'}</span>${S.sel ? '<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>Moved out</span>' : ''}` : S.flows && !cmpKey ? `<span class="sw"><i class="ln" style="background:var(--flow-in)"></i>Commuters, home → work${S.sel ? '' : ' (curves bend right of travel)'}</span>${S.sel ? '<span class="sw"><i class="ln" style="background:var(--flow-out)"></i>Residents working elsewhere</span>' : ''}` : ''}</div>`;
   }
   function tip(e, k, cid) {
@@ -1789,8 +1822,8 @@ window.PillarView = (() => {
   }
   function wire(host) {
     host.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const lv = b.dataset.lv; if (lv && lv !== S.lv) setLevel(lv, true); select(b.dataset.k); });
-    host.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m[S.pid] = b.dataset.m; $('#pvm').value = b.dataset.m; render(); panel(); });
-    host.querySelectorAll('[data-asc]').forEach(b => b.onclick = () => { S.asc = b.dataset.asc === '1'; panel(); });
+    host.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m[S.pid] = b.dataset.m; $('#pvm').value = b.dataset.m; applyMeasure(); });   // updates the link and the display mode too (review 2026-12-05)
+    host.querySelectorAll('[data-asc]').forEach(b => b.onclick = () => { S.asc = b.dataset.asc === '1'; panel(); pushHash(); });
     const back = host.querySelector('.back button'); if (back) back.onclick = () => (S.cmp ? endCmp() : select(null));
     host.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.thp[S.pid] = +b.dataset.th; cache.clear(); render(); panel(); });
     host.querySelectorAll('[data-mmode]').forEach(b => b.onclick = () => { S.mmode = b.dataset.mmode; S.mreg = null; render(); panel(); });
@@ -3440,6 +3473,8 @@ window.PillarView = (() => {
     if (S.m[S.pid] && S.m[S.pid] !== def) o.push('m=' + S.m[S.pid]);
     if (S.modeUser) o.push('d=' + (S.mode === 'bubbles' ? 'b' : 'a'));
     if (S.pid === 'composite' && CPIL.some(([id]) => S.cw[id] !== CW0[id])) o.push('w=' + CPIL.map(([id]) => S.cw[id]).join(','));
+    if (!allTiers()) o.push('t=' + TIERS.filter(t => S.tiers.has(t.id)).map(t => t.id).join(','));   // the Size filter and the sort order (review 2026-12-05)
+    if (S.asc) o.push('o=asc');
     return o.length ? '!' + o.join('&') : '';
   }
   function optsIn(h) {
@@ -3447,11 +3482,15 @@ window.PillarView = (() => {
     const o = Object.fromEntries(q.split('&').map(x => x.split('=')));
     if (o.m && (MEAS[S.pid] || []).some(m => m.k === o.m)) S.m[S.pid] = o.m;
     if (o.d) { S.mode = o.d === 'b' ? 'bubbles' : 'areas'; S.modeUser = true; }
+    if (o.t) { const t = o.t.split(',').filter(x => TIERS.some(y => y.id === x)); if (t.length) { S.tiers.clear(); t.forEach(x => S.tiers.add(x)); } }
+    if (o.o) S.asc = o.o === 'asc';
     if (o.w && S.pid === 'composite') { const w = o.w.split(',').map(Number), ord = w.length === CPIL.length ? CPIL.map(([id]) => id) : CW_ORDERS.find(x => x.length === w.length);
       if (ord && w.every(x => x >= 0 && x <= 4) && d3.sum(w) > 0) { CPIL.forEach(([id]) => { S.cw[id] = 1; }); ord.forEach((id, i) => { const t = id === 'innovation' ? 'tech' : id; if (t in S.cw) S.cw[t] = w[i]; }); } }
   }
   function pushHash() { if (!S.pid || S.pid === 'regions') return; window.Atlas.setHash(hashOf()); }
-  const hashOf = () => S.pid === 'regions' ? rxHash() : S.pid + (S.sel ? '-' + S.lv + '-' + S.sel + (S.cmp ? (ATL(S.lv) ? '~' : '-') + S.cmp : '') : S.lv !== 'cbsa' ? '-' + S.lv : '') + optsOf();
+  // Corporate Power at the metro-area level writes 'metros': #cpi-metro-<cbsa> has always opened the company ledger (review 2026-12-05)
+  const lvTok = () => S.pid === 'cpi' && S.lv === 'metro' ? 'metros' : S.lv;
+  const hashOf = () => S.pid === 'regions' ? rxHash() : S.pid + (S.sel ? '-' + lvTok() + '-' + S.sel + (S.cmp ? (ATL(S.lv) ? '~' : '-') + S.cmp : '') : S.lv !== 'cbsa' ? '-' + S.lv : '') + optsOf();
   function select(k, fromMap) { S.sel = k || null; S.cmp = null; S.picking = false; S.pickNote = ''; sync(); if (S.sel && !fromMap) zoomTo(S.sel); }
   function zoomTo(k) {
     if (!W) return;
@@ -3469,7 +3508,7 @@ window.PillarView = (() => {
   const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Pay and housing cost': ['rpay', 'rburd', 'payrent', 'rentsh'],
     'Work': ['pemp', 'lfp', 'unemp'], 'Skills and mobility': ['bach', 'mob'], 'Attraction': ['talent', 'nm'],
     'Health': ['le', 'unins'], 'Adult health (CDC PLACES)': ['obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Resilience and risk': ['resil', 'conc', 'gq'] };
-  const DEFM = { composite: 'prof', base: 'pic' };   // opening measures where the first is a plain total
+  const DEFM = { composite: 'pts', base: 'pic' };   // the Composite opens on its points, which follow the weights (review 2026-12-05; was the metro profile)   // opening measures where the first is a plain total
   const TYPEK = new Set(['cat', 'creg', 'freg', 'mega', 'rgx', 'group', 'comm']);
   function measGroup(pid, m) {
     if (OCV.has(pid)) { for (const [g, ks] of Object.entries(OC_GRP)) if (ks.includes(m.k)) return g; return TYPEK.has(m.kind) ? 'Types and regions' : 'Place'; }
@@ -3573,14 +3612,16 @@ window.PillarView = (() => {
     CPIL.forEach(c => { c[1] = sh(c[0]) || c[1]; });
     Object.keys(PNAME).forEach(id => { PNAME[id] = sh(id) || PNAME[id]; });
   }
-  async function show(pid, h) {
+  async function show(pid, h, push) {
     build(); syncNames();
-    const hOpts = (h || '').includes('!') ? h : ''; h = (h || '').split('!')[0];
+    const hOpts = (h || '').includes('!') ? h : ''; h = (h || '').split('!')[0].replace(/^([a-z]+)-metros(?=-|$)/, '$1-metro');
     document.body.dataset.view = 'pillar';
     const first = S.pid !== pid; S.pid = pid;
     $('#pvloading').style.display = 'grid'; $('#pvloading').textContent = 'Loading ' + ((window.Atlas.reg.pillars.find(p => p.id === pid) || {}).name || '') + ' data…';
     try { await ensure(pid); } catch (e) { $('#pvloading').textContent = 'The pillar data could not be loaded: ' + e.message; return; }
-    const lvH = (() => { const q = (h || '').split('-'); return pid === 'regions' ? 'cbsa' : q[1] && LV[q[1]] ? q[1] : (first && pid !== 'regions' ? S.lv : S.lv) || 'cbsa'; })();
+    // a link or a Back step names its level (none = CBSAs); a menu choice keeps the level in use (review 2026-12-05)
+    const lvDef = push ? S.lv || 'cbsa' : 'cbsa';
+    const lvH = (() => { const q = (h || '').split('-'); return pid === 'regions' ? 'cbsa' : q[1] && LV[q[1]] ? q[1] : lvDef; })();
     try { await geoUse(ATL(lvH)); } catch (e) { $('#pvloading').textContent = 'The atlas geography could not be loaded: ' + e.message; return; }
     $('#pvloading').style.display = 'none';
     ['#pvm', '#pvlv', '#pvtier', '#pvmode'].forEach(q => { $(q).parentElement.style.display = pid === 'regions' ? 'none' : ''; }); document.querySelector('#pv .pvsearch').style.display = pid === 'regions' ? 'none' : '';
@@ -3604,7 +3645,7 @@ window.PillarView = (() => {
     if (S.pid === 'indices' && !D.mega) ensureMega().then(() => { if (S.pid === 'indices' && S.sel) panel(); }).catch(() => { });
     if (meas().kind === 'creg' && !rgData(S.pid)) { try { await ensureRg(S.pid); } catch (e) { } }
     // hash: pid[-level[-code]]
-    const parts = (h || '').split('-'); let lv = S.lv, sel = first ? null : S.sel, cmp = first ? null : S.cmp;
+    const parts = (h || '').split('-'); let lv = lvDef, sel = first || !push ? null : S.sel, cmp = first || !push ? null : S.cmp;
     if (parts[1] && LV[parts[1]]) { lv = parts[1]; sel = parts[2] || null; cmp = (sel && parts[3]) || null; if (ATL(lv)) { const r = parts.slice(2).join('-').split('~'); sel = r[0] || null; cmp = (sel && r[1]) || null; } }
     if (pid === 'regions' && ATL(lv)) { lv = 'cbsa'; sel = null; cmp = null; }
     S.linkNote = '';
@@ -3618,7 +3659,7 @@ window.PillarView = (() => {
     laidOut = ''; layout(); searchList(); panel(); drawSel(); drawFlows();
     if (S.sel) zoomTo(S.cmp ? [S.sel, S.cmp] : S.sel); else svg.call(zoom.transform, d3.zoomIdentity);
     const hh = hashOf();
-    window.Atlas.setHash(hh);
+    window.Atlas.setHash(hh, { replace: !push });   // a link opened as is keeps its history entry; a menu choice adds one
   }
   return { show, agg: (pid, lv) => agg(pid, lv), state: S };
 })();

@@ -1,17 +1,51 @@
-# Metro Economic Atlas: shell, shared geography, Metro Viewer
+# Metro Economic Atlas: the published app
 
-Published at https://claude.ai/artifact/2dG4oEWsCRYNXv4BZvmQF3. This folder holds the atlas files changed by the geography work (`docs/specs/layers.md`, Shared geography and Interface):
+Published at https://claude.ai/artifact/2dG4oEWsCRYNXv4BZvmQF3. Since 2026-12-05 the whole published tree is
+assembled from this repo, and nothing lives only in the published copy:
 
-- `index.html`: the page, with the Metro Viewer styles;
-- `js/atlas.js`: the shell: grouped pillar bar (Pillars and Context menus), routing, the Home landing page and About. Old `#places` links open the Metro Viewer; `#cpi-ledger`, `#cpi-metro-…` and `#cpi-company-…` open the Corporate Power company ledger;
-- `js/cpi-map.js`: the Corporate Power company ledger map (companies, sectors, control flows, sites), loaded with its 2.3 MB of data only when opened;
-- `js/atlas-geo.js`: the atlas geography shared by every pillar. County rows become atlas-unit rows (pieces of split counties by allocation key), rolled up to districts, subregions and metro areas;
-- `js/pillar-view.js`: the pillar map for every pillar (Corporate Power included since 2026-12-01), with the atlas levels (metro areas, subregions, districts, atlas units) beside counties, CBSAs, divisions and CSAs. It loads a pillar's own files when it is opened and the others' county files in the background; links carry the view options after `!` (`m=` measure, `d=a|b` display, `w=` Composite weights);
-- `js/metro-view.js`: the Metro Viewer (formerly Places). One metro area drilled down to subregions, districts, atlas units, subareas and community areas (loaded per metro from `data/places/communities/`), with the 66 indicators and every pillar's points;
-- `data/registry.json`: the atlas registry.
+```
+make app OUT=/path/to/app        # assemble (atlas_app/build_app.py), with app_manifest.json
+make check-app OUT=/path/to/app  # data checks (regions/check_app.py)
+make test OUT=/path/to/app       # browser smoke tests, 1440 and 390 px (tests/smoke.js; needs Playwright)
+```
 
-The Regions engine (`js/regions-engine.js`) and the pillar data live only in the published atlas. `../atlas_v1/registry.json` is the registry before the fold.
+Publish the assembled `OUT` folder (its `index.html`, with every other file as a supporting file). CI
+(`.github/workflows/check.yml`) runs all three on every push.
 
-Data, rebuilt from the build chain and republished alongside these files:
-- `data/geo/units.json` and `data/geo/units-topo.json`: run `make geo PILLARS=<atlas data/pillars> OUT=<dir>` (`regions/atlas/build_atlas_geo.py`). It needs the pillars' county files, for their field lists.
-- `data/places/`: run `make places OUT=<dir>` (`regions/atlas/build_atlas_places.py`).
+## Where each published file comes from
+
+Every path in the published tree comes from exactly one of these (the build fails on a gap or a clash):
+
+| Kind | Where | What |
+|---|---|---|
+| source | `index.html`, `js/*.js`, `data/registry.json` here | the page, the scripts (shell `atlas.js`, pillar map `pillar-view.js`, Metro Viewer `metro-view.js`, Regions engine `regions-engine.js`, shared geography `atlas-geo.js`, Corporate Power ledger `cpi-map.js`) and the registry |
+| built | `sources.csv` (published path, repo path) | outputs of the builders in `regions/`: every pillar's and view's county, unit and detail files, the profiles, the Metro Viewer's indicator and community files |
+| frozen | `frozen/<published path>` | files no builder in this repo writes: the v1 atlas's `counties_v1.json` and several detail and flows files, the Regions network, benchmark and megaregion files (`data/regions/`), the commuting origin-destination files (`data/pillars/labor/od/`), the atlas geography (`data/geo/`), the Metro Viewer's rounded outlines (`data/places/*.geojson`), the Corporate Power regions and parity files, the Climate declarations, Housing levels and Talent's sectors and higher-education files |
+
+The frozen files are a snapshot of the live atlas at v246 (2026-12-05); the assembled tree then matched the live
+copy byte for byte (382 files), except the stamped registry. A frozen file changes only on purpose: rebuild it (for
+example `make geo` for `data/geo/units*.json`, `make places` for `data/places/`), copy it here and commit. When a
+builder starts writing a published file, move it from `frozen/` to `sources.csv`.
+
+`build_app.py` stamps the registry (`atlas.built` is the commit date, `atlas.commit` the short hash, `+dirty` with
+uncommitted changes, and the listed file sizes are measured) and writes `app_manifest.json` with every file's bytes,
+SHA-256 and origin. `--compare DIR` reports any path whose bytes differ from another copy (index.html is wrapped by
+the publisher, so compare the others).
+
+## Checks
+
+`regions/check_app.py` (exit 1 on failure):
+- every scored pillar's county and unit points sum to 1,000, and component points add to points in every row;
+- atlas units add up to their counties (whole counties equal, pieces sum, subareas sum), for points and component
+  points and for every field a context view lists as additive (rounding allowed per summed part);
+- every file the registry names, and every data path the scripts load by name, exists;
+- no race or ethnicity field among a scored pillar's fields or weights, the metro profiles' inputs, the
+  community-area grouping code or the Metro Viewer's base similarity sets (race shares are only added behind its
+  "Compare by race and ethnicity" switch);
+- `app_manifest.json` matches the tree.
+
+`tests/smoke.js` opens 28 routes (every kind of view, the Metro Viewer, and every retired or split view's old link)
+and fails on a page error, a missing file, NaN or undefined on the page, the wrong view, a link that does not
+redirect, or sideways scrolling.
+
+`../atlas_v1/registry.json` is the registry before the fold.
