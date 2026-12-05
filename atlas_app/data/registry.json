@@ -898,7 +898,7 @@
      ]
     ]
    },
-   "notes": "Air: FAA CY2025 enplanement and all-cargo landed-weight files, airports placed by NASR coordinates in 2023 counties; square root per airport, rescaled, so one hub counts less than proportionally. Freight: FAF5.7.1 2024 tons and real value, originating plus terminating (imports at their zone of entry, exports at their zone of exit; flows within a zone count at both ends), for the 132 FAF zones; each zone is shared to its counties (county centroids in the 2017 CFS area shapes) by private jobs in mining, manufacturing, wholesale and transportation and warehousing (QCEW 2025), so county freight is modelled. Ports: USACE Waterborne Commerce 2024 total tonnage (domestic plus foreign) for 283 port statistical areas; harbor, channel, waterway and summary entries that overlap them are dropped (e.g. Newport News within the Port of Virginia, Gary within Northern Indiana); areas placed in counties from the USACE boundary text, the Census place gazetteer or by hand, multi-county areas split equally. Container TEUs from BTS Port Performance 2023. Square root per port for tonnage and for TEUs, half each (since 2026-12-01: per port complex, with land ports of entry). Logistics: QCEW 2025 private NAICS 484, 488, 492, 493; suppressed county cells filled from the state remainder in proportion to private jobs, and suppressed states from the national remainder. Power (v1–v2; left in the regroup, below): EIA-860 2025 operable generators, nameplate MW, plants placed by coordinates; batteries and other storage excluded; square root per plant, rescaled, as for airports and ports. Broadband: FCC Broadband Data Collection, June 2026 summary by geography (released 10 Nov 2026), residential units served at 1,000/100 Mbps by any technology (satellite reaches none at that tier). Units with service = total units × that share. Until the regroup, digital and power = half this share, half the generating-capacity share; since then broadband alone. Connecticut: BDC reports the 8 former counties; each is split to the 2022 planning regions by ACS 2020–24 households in its towns (Census county-to-town crosswalk). The 100 Mbps upload threshold means the measure is mostly fiber: fiber-built metros such as Reno and Cincinnati exceed 95%, while cable-only areas such as Syracuse and Albany are near 12%. Context, not scored: mobile 5G coverage at 35/3 Mbps (stationary) as a share of land area, from the BDC mobile summary; Connecticut regions take the state share. Flows: T-100 2025 airport pairs placed by NASR coordinates (IATA codes mapped to FAA IDs where they differ, e.g. PBI = DJT); 833M of 848M segment passengers placed, the rest at territory airports. FAF zone flows exclude movements within a zone (10.3B of 20.0B tons), which are reported in each zone’s totals. Transit (added 2026-11-18): NTD report year 2025 unlinked passenger trips and passenger miles by agency (DOT data hub, Time Series 2.2). Agencies report a primary urbanized area; county allocation within the area uses resident transit commuters (ACS 2020–24 B08301_010) times the share of the county’s land in the area (2020 urban area–county relationship file; Connecticut former counties split by town land area). Rural and tribal reporters are placed by agency city; 97 small rows (0.2%) unplaced. Raw counts, not √ per agency: √ would reward agency count over use (since 2026-12-01: √ per metro transit system). Intercity rail (Amtrak) not loaded: amtrak.com refuses automated access. Weights rebalanced to 17.5/10/17.5/15/15/10/15. Atlas units (v2.0, 2026-11-29): whole counties keep their rows; the pieces of split counties take airports at their FAA AIS coordinates (√ per airport), port areas at hand-placed terminal points (√ per port, half tons, half TEUs), freight by QCEW goods-handling jobs (NAICS 21, 31–33, 42, 48–49), logistics by QCEW 48–49 jobs, transit by ACS B08301_010 resident transit commuters, the broadband half by ACS housing units (the 1,000/100 Mbps share stays the county's) and (until the regroup) the power half by EIA-860 operable non-storage capacity at the plant coordinates (√ per plant); subareas the same way. Pieces add up to their county in every field. Regroup (2026-11-29, adopted pillar map): generating capacity leaves (one power measure: Industrial & Energy’s net generation); broadband keeps its v1 7.5% share; the weights are rescaled from 92.5 to 100. Freight zones are now shared to counties by private wholesale and transportation jobs only (NAICS 42, 48–49; QCEW 2025), not mining and manufacturing, which co-loaded freight with Industrial. Step 2 (2026-12-01): the port square root is taken per port complex rather than per USACE port area, so a harbour split between two authorities no longer earns more (Los Angeles County ports 17.3 to 13.7 points); transit is √ per metro or micropolitan system instead of linear, so New York's system falls from 55% of its metro's Infrastructure points to 16% (Brooklyn 14.0 to 3.4 points); New York still leads the component. Step 4 (2026-12-01): land ports of entry join the ports component (BTS inbound trucks, 2 TEU each, in the container half; rail crossings are not counted, since BTS reports trains, not containers). Land ports take about 27% of the component, near surface trade's share of combined sea and land trade by value: Laredo (Webb County) 3.80 port points, Wayne County (Detroit) 3.01, San Diego (Otay Mesa) 2.95, El Paso 2.41; the seaports' container half is shared more widely (Los Angeles County 13.65 to 7.19).",
+   "notes": "Air: FAA CY2025 enplanement and all-cargo landed-weight files, airports placed by NASR coordinates in 2023 counties; square root per airport, rescaled, so one hub counts less than proportionally. Freight: FAF5.7.1 2024 tons and real value, originating plus terminating (imports at their zone of entry, exports at their zone of exit; flows within a zone count at both ends), for the 132 FAF zones; each zone is shared to its counties (county centroids in the 2017 CFS area shapes) by private jobs in mining, manufacturing, wholesale and transportation and warehousing (QCEW 2025), so county freight is modelled. Ports: USACE Waterborne Commerce 2024 total tonnage (domestic plus foreign) for 283 port statistical areas; harbor, channel, waterway and summary entries that overlap them are dropped (e.g. Newport News within the Port of Virginia, Gary within Northern Indiana); areas placed in counties from the USACE boundary text, the Census place gazetteer or by hand, multi-county areas split equally. Container TEUs from BTS Port Performance 2023. Square root per port for tonnage and for TEUs, half each (since 2026-12-01: per port complex, with land ports of entry). Logistics: QCEW 2025 private NAICS 484, 488, 492, 493; suppressed county cells filled from the state remainder in proportion to private jobs, and suppressed states from the national remainder. Power (v1–v2; left in the regroup, below): EIA-860 2025 operable generators, nameplate MW, plants placed by coordinates; batteries and other storage excluded; square root per plant, rescaled, as for airports and ports. Broadband: FCC Broadband Data Collection, June 2026 summary by geography (released 10 Nov 2026), residential units served at 1,000/100 Mbps by any technology (satellite reaches none at that tier). Units with service = total units × that share. Until the regroup, digital and power = half this share, half the generating-capacity share; since then broadband alone. Connecticut: BDC reports the 8 former counties; each is split to the 2022 planning regions by ACS 2020–24 households in its towns (Census county-to-town crosswalk). The 100 Mbps upload threshold means the measure is mostly fiber: fiber-built metros such as Reno and Cincinnati exceed 95%, while cable-only areas such as Syracuse and Albany are near 12%. Context, not scored: mobile 5G coverage at 35/3 Mbps (stationary) as a share of land area, from the BDC mobile summary; Connecticut regions take the state share. Flows: T-100 2025 airport pairs placed by NASR coordinates (IATA codes mapped to FAA IDs where they differ, e.g. PBI = DJT); 833M of 848M segment passengers placed, the rest at territory airports. FAF zone flows exclude movements within a zone (10.3B of 20.0B tons), which are reported in each zone’s totals. Transit (added 2026-11-18): NTD report year 2025 unlinked passenger trips and passenger miles by agency (DOT data hub, Time Series 2.2). Agencies report a primary urbanized area; county allocation within the area uses resident transit commuters (ACS 2020–24 B08301_010) times the share of the county’s land in the area (2020 urban area–county relationship file; Connecticut former counties split by town land area). Rural and tribal reporters are placed by agency city; 97 small rows (0.2%) unplaced. Raw counts, not √ per agency: √ would reward agency count over use (since 2026-12-01: √ per metro transit system). Intercity rail (Amtrak) not loaded: amtrak.com refuses automated access. Weights rebalanced to 17.5/10/17.5/15/15/10/15. Atlas units (v2.0, 2026-11-29): whole counties keep their rows; the pieces of split counties take airports at their FAA AIS coordinates (√ per airport), port areas at hand-placed terminal points (√ per port, half tons, half TEUs), freight by QCEW goods-handling jobs (NAICS 21, 31–33, 42, 48–49), logistics by QCEW 48–49 jobs, transit by ACS B08301_010 resident transit commuters, the broadband half by ACS housing units (the 1,000/100 Mbps share stays the county's) and (until the regroup) the power half by EIA-860 operable non-storage capacity at the plant coordinates (√ per plant); subareas the same way. Pieces add up to their county in every field. Regroup (2026-11-29, adopted pillar map): generating capacity leaves (one power measure: Industrial & Energy’s net generation, Energy & Resources’ since the 2026-12-05 split); broadband keeps its v1 7.5% share; the weights are rescaled from 92.5 to 100. Freight zones are now shared to counties by private wholesale and transportation jobs only (NAICS 42, 48–49; QCEW 2025), not mining and manufacturing, which co-loaded freight with Industrial. Step 2 (2026-12-01): the port square root is taken per port complex rather than per USACE port area, so a harbour split between two authorities no longer earns more (Los Angeles County ports 17.3 to 13.7 points); transit is √ per metro or micropolitan system instead of linear, so New York's system falls from 55% of its metro's Infrastructure points to 16% (Brooklyn 14.0 to 3.4 points); New York still leads the component. Step 4 (2026-12-01): land ports of entry join the ports component (BTS inbound trucks, 2 TEU each, in the container half; rail crossings are not counted, since BTS reports trains, not containers). Land ports take about 27% of the component, near surface trade's share of combined sea and land trade by value: Laredo (Webb County) 3.80 port points, Wayne County (Detroit) 3.01, San Diego (Otay Mesa) 2.95, El Paso 2.41; the seaports' container half is shared more widely (Los Angeles County 13.65 to 7.19).",
    "sheet": "https://claude.ai/artifact/L2yhJSUJ3knZPYovGACuHz",
    "short": "Infrastructure"
   },
@@ -1094,46 +1094,183 @@
   },
   {
    "id": "industrial",
-   "name": "Industrial & Energy",
+   "name": "Manufacturing",
    "status": "live",
    "phase": 6,
-   "version": "3.1",
-   "question": "Where goods and energy are made, including plants of firms outside the Corporate Power universe and the clean-energy build-out.",
+   "version": "4.0",
+   "question": "Where goods are made, including plants of firms outside the Corporate Power universe.",
    "components": [
     {
      "label": "Manufacturing jobs",
      "measure": "Private manufacturing jobs, NAICS 31–33; suppressed county cells filled from the state remainder, less pharmaceuticals and medical devices (NAICS 3254, 3391: Health Care)",
      "source": "BLS QCEW, county",
      "vintage": "2025",
-     "weight": 0.225
+     "weight": 0.5
     },
     {
      "label": "Manufacturing output",
      "measure": "Manufacturing GDP by county; suppressed cells filled from the state remainder by manufacturing jobs; combined Virginia areas split by jobs, less the pharmaceutical and device share of manufacturing jobs; less refining (its state’s BEA petroleum and coal GDP by distillation capacity, with a floor for other manufacturing)",
      "source": "BEA county GDP by industry (CAGDP2)",
      "vintage": "2025",
-     "weight": 0.225
-    },
+     "weight": 0.5
+    }
+   ],
+   "structure": "Effective number of 3-digit manufacturing industries by jobs (21 industries); types by manufacturing industry mix",
+   "flows": "None (power plant control moved to Energy & Resources; freight flows are in Infrastructure)",
+   "intensity_base": "Jobs",
+   "caveats": "BEA suppresses manufacturing GDP in 374 counties (filled from the state remainder by manufacturing jobs). Pharmaceuticals and medical devices are Health Care’s, and refining is out of manufacturing output (Energy & Resources counts refineries). Clean-energy manufacturing investment is not included.",
+   "files": {
+    "counties": "data/pillars/industrial/counties.json",
+    "detail": "data/pillars/industrial/detail.json",
+    "units": "data/pillars/industrial/units.json"
+   },
+   "validation": {
+    "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity)",
+    "level": "CBSA",
+    "n_cbsa": 925,
+    "spearman_pop": 0.753,
+    "spearman_cpi": 0.784,
+    "r2_logpop": 0.724,
+    "elasticity_pop": 0.928,
+    "sens_max_shift": 3,
+    "sens_median_shift": 0,
+    "sens_top10_note": "Raising manufacturing jobs brings Seattle, WA into the top 10; halving manufacturing GDP brings Minneapolis, MN into the top 10.",
+    "top25": [
+     [
+      "Los Angeles, CA",
+      38.1
+     ],
+     [
+      "Chicago, IL",
+      31.65
+     ],
+     [
+      "Houston, TX",
+      28.82
+     ],
+     [
+      "Dallas, TX",
+      26.05
+     ],
+     [
+      "New York, NY",
+      23.16
+     ],
+     [
+      "San Jose, CA",
+      19.67
+     ],
+     [
+      "Detroit, MI",
+      18.43
+     ],
+     [
+      "Boston, MA",
+      15.38
+     ],
+     [
+      "Atlanta, GA",
+      15.27
+     ],
+     [
+      "San Francisco, CA",
+      14.31
+     ],
+     [
+      "Seattle, WA",
+      14.19
+     ],
+     [
+      "Philadelphia, PA",
+      14.16
+     ],
+     [
+      "Minneapolis, MN",
+      13.58
+     ],
+     [
+      "Phoenix, AZ",
+      11.23
+     ],
+     [
+      "Cincinnati, OH",
+      10.26
+     ],
+     [
+      "Portland, OR",
+      9.61
+     ],
+     [
+      "Cleveland, OH",
+      9.33
+     ],
+     [
+      "San Diego, CA",
+      9.28
+     ],
+     [
+      "St. Louis, MO",
+      9.06
+     ],
+     [
+      "Indianapolis, IN",
+      8.7
+     ],
+     [
+      "Milwaukee, WI",
+      8.11
+     ],
+     [
+      "Charlotte, NC",
+      8.01
+     ],
+     [
+      "Grand Rapids, MI",
+      7.84
+     ],
+     [
+      "Austin, TX",
+      7.54
+     ],
+     [
+      "Riverside, CA",
+      6.88
+     ]
+    ],
+    "checked": "2026-12-01 (after review steps 1-6)"
+   },
+   "notes": "Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1): Manufacturing keeps the ID industrial and its manufacturing jobs and output, now 50/50 (22.5/22.5 of the old 100); agriculture, extraction, generation, refining and the clean-energy build-out are Energy & Resources’. Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). History of Industrial & Energy: Manufacturing and mining jobs: QCEW 2025 private, suppressed county cells filled from the state remainder in proportion to private jobs. Manufacturing and extraction GDP: BEA CAGDP2 2025 (current dollars; 2024 before 2026-12-02, regions/pillars/bea_sector.py); suppressed (D) cells filled from the state remainder in proportion to manufacturing (or mining) jobs; BEA’s combined Virginia areas and Maui + Kalawao split by jobs. Power: EIA-923 2025 final net generation summed by plant (negative net generation, e.g. pumped storage, set to zero), plants placed by EIA-860 coordinates; square root per plant (until 2026-12-01; now in proportion to MWh). Refining: EIA Refinery Capacity Report (January 1, 2026) operable atmospheric crude distillation capacity, 124 refineries placed by site town (Census place gazetteer) or by hand; square root per refinery. Structure: QCEW 3-digit manufacturing industries. Overlap with the CPI: Industrial points rank-correlate with CPI plant-site points at ρ = 0.71 across CBSAs, and 87.5% of manufacturing jobs are in CBSAs with at least one CPI plant site; the pillar adds the oil fields (Permian, Bakken) and plants of firms outside the CPI. Agriculture (added 2026-11-18): BEA CAINC45 cash receipts from marketings (crops and livestock), 2022; NASS Census of Agriculture bulk files refuse automated download, BEA publishes the same farm economy annually. No cells suppressed; Connecticut former counties split to planning regions by town land area (Census gazetteer), Virginia combined areas by land area. Clean-energy capacity (added 2026-11-18): EIA-860 2025 generator file, nameplate MW of onshore and offshore wind, solar photovoltaic and thermal, batteries and geothermal; operable generators (status OP, SB, OA, OS) plus proposed generators under construction (U, V, TS); summed by plant, placed by EIA-860 plant coordinates (or county name where coordinates are missing), square root per plant. Weights rebalanced to 22.5/22.5/12.5/12.5/7.5/7.5/15. Regions (added 2026-11-18): “Power control regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components. Whole counties keep their published rows; the pieces of split counties and their subareas take manufacturing and mining jobs (QCEW 2025) and GDP (BEA 2025 since 2026-12-02) allocated as for Base, farm receipts by agriculture GDP, power plants (EIA-923 2025) and wind, solar, battery and geothermal generators (EIA-860 2025) at their plant coordinates, and refineries at their site town; √ per plant or refinery. The adopted pillar map's component changes (pharma and medical devices to Health Care; clean energy as a build-out measure at 10% or less) were not yet applied in v2.0; the regroup below applied them. Regroup (2026-11-29, adopted pillar map): pharmaceuticals and medical devices move to Health Care (manufacturing GDP reduced by their share of manufacturing jobs); one power measure, EIA-923 net generation, at 12.5%; clean energy becomes a build-out measure at 10% (capacity in service since 2021 or under construction, 282 GW at 4,855 plants); manufacturing stays at 45%. 2026-12-01 (pillar review): net generation counts in proportion to MWh (sqrt per plant left the largest nuclear stations near zero: Vogtle 0.35 to 1.17 points); refining comes out of manufacturing GDP (national refining share of manufacturing value added, $174.8B in 2024, spread by distillation capacity), since refinery capacity is its own component. Review step 5 (2026-12-01): refining comes out of manufacturing GDP as its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery counties by capacity, and the county's other manufacturing keeps at least its jobs × the state's value added per job outside refining (QCEW 324 jobs; the state's undisclosed remainder by capacity). $107.0B of the refinery states' $167.4B is taken out; 7 of 82 refinery counties reach the 90% cap (30 before). Jefferson TX keeps $3.06B of $10.55B (was $0.95B). BEA 2025 refresh (2026-12-02): manufacturing and extraction GDP are BEA 2025 (filled as before: published cells, combined areas by industry jobs, suppressed cells by the state residual and industry jobs) and refining comes out by the states' 2025 petroleum and coal value added: $85.3B of the refinery states' $141.5B is taken out; 6 of 82 refinery counties reach the 90% cap; Jefferson TX keeps $3.18B of $9.40B manufacturing GDP. Farm receipts stay on CAINC45 2022.",
+   "sheet": "https://claude.ai/artifact/ABT6zo5Y5qDVFW3hVpJCM4",
+   "short": "Manufacturing"
+  },
+  {
+   "id": "energy",
+   "name": "Energy & Resources",
+   "status": "live",
+   "phase": 6,
+   "version": "4.0",
+   "question": "Where energy, food and raw materials are produced: farms, oil, gas and mining, power plants, refineries and the clean-energy build-out.",
+   "components": [
     {
      "label": "Agriculture",
      "measure": "Farm cash receipts from marketings of crops and livestock; Connecticut’s former counties split to planning regions by town land area; Virginia combined areas split by land area",
      "source": "BEA farm income and expenses (CAINC45)",
      "vintage": "2022 (latest in the BEA file; Census of Agriculture year)",
-     "weight": 0.125
+     "weight": 0.2273
     },
     {
      "label": "Extraction",
      "measure": "Mining, quarrying and oil and gas extraction GDP by county",
      "source": "BEA county GDP by industry",
      "vintage": "2025",
-     "weight": 0.125
+     "weight": 0.2273
     },
     {
      "label": "Power generation",
      "measure": "Net generation by plant, in proportion to megawatt-hours (actual output; the atlas’s one power measure since the regroup)",
      "source": "EIA-923; plant locations from EIA-860",
      "vintage": "2025",
-     "weight": 0.125,
+     "weight": 0.2273,
      "compress": "none (linear in MWh since 2026-12-01)"
     },
     {
@@ -1141,7 +1278,7 @@
      "measure": "Atmospheric crude distillation capacity (barrels per calendar day), √ per refinery, rescaled",
      "source": "EIA Refinery Capacity Report",
      "vintage": "January 1, 2026",
-     "weight": 0.075,
+     "weight": 0.1364,
      "compress": "sqrt per facility"
     },
     {
@@ -1149,139 +1286,137 @@
      "measure": "Wind, solar, battery and geothermal nameplate capacity in service since 2021 or under construction, √ per plant, rescaled",
      "source": "EIA-860 (generators and plant locations)",
      "vintage": "2025",
-     "weight": 0.1,
+     "weight": 0.1818,
      "compress": "sqrt per facility"
     }
    ],
-   "structure": "Effective number of 3-digit manufacturing industries by jobs (21 industries)",
+   "structure": "Types by the mix of its five components (farm economy, oil, gas and mining, power generation, refining, clean-energy build-out)",
    "flows": "Power plant control: operating generating capacity (EIA-860 2025) from the operator’s address to the plant (freight flows are in Infrastructure)",
    "intensity_base": "Jobs",
-   "caveats": "BEA suppresses manufacturing GDP in 374 counties (filled). Extraction is concentrated in a few basins, so it moves rankings most. Since the regroup (2026-11-29) power is counted once, here, as net generation; Infrastructure no longer counts generating capacity. Clean-energy capacity (added 2026-11-18) overlaps Power generation, which counts output from all fuels, so renewable plants count in both. Clean-energy manufacturing investment (Clean Investment Monitor) is not yet included.",
+   "caveats": "Extraction is concentrated in a few basins, so it moves rankings most. Power is counted once, here, as net generation (Infrastructure does not count generating capacity). The clean-energy build-out overlaps Power generation, which counts output from all fuels, so new renewable plants count in both. Farm receipts are for 2022, the latest in BEA’s file.",
    "files": {
-    "counties": "data/pillars/industrial/counties.json",
-    "detail": "data/pillars/industrial/detail.json",
-    "flows": "data/pillars/industrial/flows.json",
-    "units": "data/pillars/industrial/units.json"
+    "counties": "data/pillars/energy/counties.json",
+    "detail": "data/pillars/energy/detail.json",
+    "flows": "data/pillars/energy/flows.json",
+    "units": "data/pillars/energy/units.json"
    },
    "validation": {
-    "gate": "Houston leads on extraction, refining and generation, ahead of Los Angeles, Chicago, Dallas and New York. Points track population least closely with Tourism (elasticity 0.74), and the top 25 is the most sensitive to the weights (a ±50% change moves a metro up to 18 places).",
-    "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity); extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction",
-    "checked": "2026-12-01 (after review steps 1-6)",
+    "totals": "Extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.68,
-    "spearman_cpi": 0.712,
-    "r2_logpop": 0.637,
-    "elasticity_pop": 0.742,
-    "sens_max_shift": 18,
+    "spearman_pop": 0.476,
+    "spearman_cpi": 0.485,
+    "r2_logpop": 0.37,
+    "elasticity_pop": 0.628,
+    "sens_max_shift": 15,
     "sens_median_shift": 1,
-    "sens_top10_note": "Halving manufacturing jobs brings San Jose, CA and San Francisco, CA into the top 10; raising manufacturing GDP brings San Jose, CA into the top 10; halving agriculture brings San Jose, CA into the top 10; halving extraction brings San Jose, CA into the top 10; 3 other single changes also alter it.",
+    "sens_top10_note": "Raising extraction brings Town of Pecos, TX and Greeley, CO into the top 10; halving refining brings Riverside, CA and Greeley, CO and Town of Pecos, TX and Dallas, TX into the top 10; raising clean-energy build-out brings Riverside, CA into the top 10.",
     "top25": [
      [
       "Houston, TX",
-      35.56
-     ],
-     [
-      "Los Angeles, CA",
-      22.57
-     ],
-     [
-      "Chicago, IL",
-      20.83
-     ],
-     [
-      "Dallas, TX",
-      15.78
-     ],
-     [
-      "New York, NY",
-      14.63
+      41.07
      ],
      [
       "Midland, TX",
-      12.67
-     ],
-     [
-      "Philadelphia, PA",
-      11.83
-     ],
-     [
-      "Phoenix, AZ",
-      11.3
-     ],
-     [
-      "Detroit, MI",
-      9.9
-     ],
-     [
-      "Minneapolis, MN",
-      9.41
-     ],
-     [
-      "San Jose, CA",
-      9.24
-     ],
-     [
-      "San Francisco, CA",
-      9.02
-     ],
-     [
-      "Atlanta, GA",
-      8.81
-     ],
-     [
-      "Boston, MA",
-      8.37
+      22.57
      ],
      [
       "Bakersfield, CA",
-      7.56
+      12.84
      ],
      [
-      "Riverside, CA",
-      7.47
+      "Chicago, IL",
+      11.98
+     ],
+     [
+      "Phoenix, AZ",
+      11.36
      ],
      [
       "New Orleans, LA",
-      7.32
+      10.38
      ],
      [
-      "Seattle, WA",
-      7.06
+      "Philadelphia, PA",
+      9.92
      ],
      [
-      "St. Louis, MO",
-      6.9
+      "Los Angeles, CA",
+      9.87
      ],
      [
       "Beaumont, TX",
-      6.28
+      9.74
+     ],
+     [
+      "Corpus Christi, TX",
+      9.2
+     ],
+     [
+      "Riverside, CA",
+      7.96
+     ],
+     [
+      "Greeley, CO",
+      7.75
+     ],
+     [
+      "Town of Pecos, TX",
+      7.68
+     ],
+     [
+      "New York, NY",
+      7.64
+     ],
+     [
+      "Dallas, TX",
+      7.38
+     ],
+     [
+      "Oklahoma City, OK",
+      6.07
+     ],
+     [
+      "Minneapolis, MN",
+      6.0
+     ],
+     [
+      "Lake Charles, LA",
+      5.95
+     ],
+     [
+      "Carlsbad, NM",
+      5.56
+     ],
+     [
+      "Hobbs, NM",
+      5.52
      ],
      [
       "Pittsburgh, PA",
-      5.89
+      5.51
      ],
      [
-      "Charlotte, NC",
-      5.82
+      "Fresno, CA",
+      5.41
+     ],
+     [
+      "St. Louis, MO",
+      5.12
+     ],
+     [
+      "Baton Rouge, LA",
+      5.11
      ],
      [
       "San Antonio, TX",
-      5.68
-     ],
-     [
-      "Cincinnati, OH",
-      5.62
-     ],
-     [
-      "Miami, FL",
-      5.46
+      5.06
      ]
-    ]
+    ],
+    "checked": "2026-12-01 (after review steps 1-6)"
    },
-   "notes": "Manufacturing and mining jobs: QCEW 2025 private, suppressed county cells filled from the state remainder in proportion to private jobs. Manufacturing and extraction GDP: BEA CAGDP2 2025 (current dollars; 2024 before 2026-12-02, regions/pillars/bea_sector.py); suppressed (D) cells filled from the state remainder in proportion to manufacturing (or mining) jobs; BEA’s combined Virginia areas and Maui + Kalawao split by jobs. Power: EIA-923 2025 final net generation summed by plant (negative net generation, e.g. pumped storage, set to zero), plants placed by EIA-860 coordinates; square root per plant (until 2026-12-01; now in proportion to MWh). Refining: EIA Refinery Capacity Report (January 1, 2026) operable atmospheric crude distillation capacity, 124 refineries placed by site town (Census place gazetteer) or by hand; square root per refinery. Structure: QCEW 3-digit manufacturing industries. Overlap with the CPI: Industrial points rank-correlate with CPI plant-site points at ρ = 0.71 across CBSAs, and 87.5% of manufacturing jobs are in CBSAs with at least one CPI plant site; the pillar adds the oil fields (Permian, Bakken) and plants of firms outside the CPI. Agriculture (added 2026-11-18): BEA CAINC45 cash receipts from marketings (crops and livestock), 2022; NASS Census of Agriculture bulk files refuse automated download, BEA publishes the same farm economy annually. No cells suppressed; Connecticut former counties split to planning regions by town land area (Census gazetteer), Virginia combined areas by land area. Clean-energy capacity (added 2026-11-18): EIA-860 2025 generator file, nameplate MW of onshore and offshore wind, solar photovoltaic and thermal, batteries and geothermal; operable generators (status OP, SB, OA, OS) plus proposed generators under construction (U, V, TS); summed by plant, placed by EIA-860 plant coordinates (or county name where coordinates are missing), square root per plant. Weights rebalanced to 22.5/22.5/12.5/12.5/7.5/7.5/15. Regions (added 2026-11-18): “Power control regions” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components. Whole counties keep their published rows; the pieces of split counties and their subareas take manufacturing and mining jobs (QCEW 2025) and GDP (BEA 2025 since 2026-12-02) allocated as for Base, farm receipts by agriculture GDP, power plants (EIA-923 2025) and wind, solar, battery and geothermal generators (EIA-860 2025) at their plant coordinates, and refineries at their site town; √ per plant or refinery. The adopted pillar map's component changes (pharma and medical devices to Health Care; clean energy as a build-out measure at 10% or less) were not yet applied in v2.0; the regroup below applied them. Regroup (2026-11-29, adopted pillar map): pharmaceuticals and medical devices move to Health Care (manufacturing GDP reduced by their share of manufacturing jobs); one power measure, EIA-923 net generation, at 12.5%; clean energy becomes a build-out measure at 10% (capacity in service since 2021 or under construction, 282 GW at 4,855 plants); manufacturing stays at 45%. 2026-12-01 (pillar review): net generation counts in proportion to MWh (sqrt per plant left the largest nuclear stations near zero: Vogtle 0.35 to 1.17 points); refining comes out of manufacturing GDP (national refining share of manufacturing value added, $174.8B in 2024, spread by distillation capacity), since refinery capacity is its own component. Review step 5 (2026-12-01): refining comes out of manufacturing GDP as its state's petroleum and coal products value added (BEA SAGDP2, line 31, 2024) spread over the state's refinery counties by capacity, and the county's other manufacturing keeps at least its jobs × the state's value added per job outside refining (QCEW 324 jobs; the state's undisclosed remainder by capacity). $107.0B of the refinery states' $167.4B is taken out; 7 of 82 refinery counties reach the 90% cap (30 before). Jefferson TX keeps $3.06B of $10.55B (was $0.95B). BEA 2025 refresh (2026-12-02): manufacturing and extraction GDP are BEA 2025 (filled as before: published cells, combined areas by industry jobs, suppressed cells by the state residual and industry jobs) and refining comes out by the states' 2025 petroleum and coal value added: $85.3B of the refinery states' $141.5B is taken out; 6 of 82 refinery counties reach the 90% cap; Jefferson TX keeps $3.18B of $9.40B manufacturing GDP. Farm receipts stay on CAINC45 2022.",
-   "sheet": "https://claude.ai/artifact/ABT6zo5Y5qDVFW3hVpJCM4",
-   "short": "Industrial & Energy"
+   "notes": "Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1), new ID energy: agriculture, extraction, net generation, refining and the clean-energy build-out in Industrial & Energy’s proportions (12.5 : 12.5 : 12.5 : 7.5 : 10, rescaled to 100: 22.7/22.7/22.7/13.6/18.2). Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). The power plant control flows (EIA-860 operators) and the plant and refinery lists move here. Points from cells filled for suppression are not recorded for this pillar. Sources and methods: see Manufacturing’s notes (Industrial & Energy history).",
+   "short": "Energy"
   },
   {
    "id": "public",
@@ -2185,13 +2320,13 @@
    "components": [
     {
      "label": "Weights",
-     "measure": "Weighted sum of the ten pillar points, rescaled to 1,000. Default weights: Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1",
+     "measure": "Weighted sum of the scored pillars' points (eleven since 2026-12-05), rescaled to 1,000. Default weights: equal, every pillar 1 (since 2026-12-05; before, Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial and Finance 1.5; the rest 1)",
      "source": "All live pillars",
      "vintage": "as pillars"
     },
     {
      "label": "Metro profiles",
-     "measure": "Seven clusters of the 925 CBSAs on log shrunk intensity in all ten pillars (κ = 1 point), k-means (50 starts), named by rule; subtypes by k-means within each profile where a split is stable under resampling; other levels take the nearest type and subtype, or with the toggle types re-clustered at that level",
+     "measure": "Seven clusters of the 925 CBSAs on log shrunk intensity in all scored pillars (eleven since 2026-12-05) (κ = 1 point), k-means (50 starts), named by rule; subtypes by k-means within each profile where a split is stable under resampling; other levels take the nearest type and subtype, or with the toggle types re-clustered at that level",
      "source": "All live pillars",
      "vintage": "as pillars"
     },
@@ -2205,11 +2340,11 @@
    "structure": "Leading pillar: the weighted pillar with the highest standardized log intensity (shrunk toward the national mix), with a runner-up",
    "flows": "Not applicable",
    "intensity_base": "Population",
-   "version": "2.0",
+   "version": "2.1",
    "files": {
     "profiles": "data/pillars/composite/profiles.json"
    },
-   "notes": "Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
+   "notes": "Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
    "sheet": "https://claude.ai/artifact/JJhvMnuqpWBK5NYMr3Mtrq",
    "short": "Composite"
   }

@@ -117,7 +117,7 @@ research:                        ## Universities & Research (new pillar): make r
 
 regroup:                         ## the adopted pillar regroup (after the unit builds): make regroup PILLARS=<atlas data/pillars> GEO=<atlas data/geo>
 	$(PY) $(R)/pillars/build_regroup.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
-	for p in labor innovation infrastructure industrial public health; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/regroup/$${p}_counties.json; done
+	for p in labor innovation infrastructure industrial energy public health; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/regroup/$${p}_counties.json; done
 
 outcomes:                        ## Outcomes & Opportunity (after make atlas, which builds its components): make outcomes PILLARS=<atlas data/pillars>
 	$(PY) $(R)/pillars/build_outcomes.py --cache $(CACHE) --pillars $(abspath $(PILLARS))

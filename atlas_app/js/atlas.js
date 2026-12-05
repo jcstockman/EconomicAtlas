@@ -128,7 +128,7 @@
       <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized community areas.</p>
       <div class="hstart">
         <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, atlas units, subareas and community areas, with every pillar and 66 indicators.</span></button>
-        <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the ten pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
+        <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
       ${sec('Context', 'Described, never scored: the size of each economy, who lives there, and the hazards and climate it faces.', P.filter(ctxOf))}
@@ -206,7 +206,7 @@
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     innovation: 'Innovation & Venture: where new technology is invented, new businesses start and risk capital goes. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    composite: 'Composite: your weighting of the ten pillars, with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
+    composite: 'Composite: your weighting of the scored pillars (equal by default), with metro profiles and cross-pillar contrasts. A view, not an official ranking.',
     research: 'Universities & Research: where research is done and higher education is a large employer: university R&D, nonprofit research institutes and colleges. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     health: 'Health Care: regional care centres, where patients come from elsewhere, and where drugs and devices are made. Its headline is size-adjusted. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     housing: 'Housing & Demographics: who lives where, how fast places are growing, and what housing costs. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
@@ -214,10 +214,11 @@
     indices: 'Outcomes & Opportunity: how residents are doing (real income, poverty, prime-age employment, life expectancy, upward mobility) across <b>3,144</b> counties and the atlas geography, with the cross-pillar indices. Rates and medians; described, not ranked.',
     finance: 'Finance & Capital: where money is managed, banked and insured. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     public: 'Government & Defense: federal, military and state government weight, federal contracts and labs. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
-    industrial: 'Industrial & Energy: where goods and energy are made, including the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    industrial: 'Manufacturing: where goods are made, by manufacturing jobs and output (pharmaceuticals and medical devices are Health Care\u2019s). <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    energy: 'Energy & Resources: where food, fuel, minerals and power are produced: farming, mining and oil and gas, power generation, refining and the clean-energy build-out. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     tourism: 'Tourism, Culture & Recreation: how much of a place\u2019s economy is paid for by visitors, plus the film, media and arts it produces. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     regions: 'Regions: build regions from how places are tied together by commuting, migration, patient travel and other flows. Set anchors, split and merge regions, weight the flows. A tool, not a ranking.',
-    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people and goods (airports, ports, freight, logistics and transit) and the broadband that carries data. Power is counted once, in Industrial & Energy. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
+    infrastructure: 'Infrastructure & Logistics: the capacity and use of the networks that move people and goods (airports, ports, freight, logistics and transit) and the broadband that carries data. Power is counted once, in Energy & Resources. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
   };
   const liveMap = p => p && p.status === 'live';
   const LEDGER = /^(cpi-ledger|cpi-metro-\d|cpi-company-|company-)/;   // the company ledger map's own links
@@ -259,6 +260,8 @@
   function route() {
     let h = location.hash.slice(1); if (/^places(-|$)/.test(h)) h = h.replace(/^places/, 'metro');   // the view was called Places
     if (LEDGER.test(h)) return go('cpimap', false, h);
+    // Industrial & Energy split (2026-12-05): its links keep opening Manufacturing, except those showing an energy measure
+    if (/^industrial[^!]*!(.*&)?m=(p_ag|p_ext|p_gen|p_ref|p_clean|cmw|cbs|creg)(&|$)/.test(h)) { h = 'energy' + h.slice(10); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     const id = h.split(/[-!]/)[0];
     go(!h ? 'home' : (pillarIds().includes(id) || h === 'about') ? id : 'home', false, h);
   }

@@ -2,6 +2,11 @@
 
 Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, checked and committed on its own.
 
+| Stage | Status |
+|---|---|
+| 1. Split Industrial & Energy | done 2026-12-05 (atlas v239; `layers.md`, "Pillar expansion, stage 1") |
+| 2–7 | to do |
+
 ## Target
 
 | | Today (atlas v238) | Target |
@@ -49,6 +54,10 @@ dissolved into other pillars.
   GDP), power generation (net MWh), refining capacity and the clean-energy build-out, in their old proportions
   (12.5 : 12.5 : 12.5 : 7.5 : 10, rescaled to 100).
 - Both rebuilt from the same sources and atlas-unit placements; nothing new is fetched.
+- **Built 2026-12-05.** Manufacturing is typed by its industry mix (eight groups of 3-digit industries); Energy & Resources
+  keeps the component groups and takes the power plant control flows and regions. The Composite has eleven pillars with
+  equal weights; the metro profiles were re-clustered, and the energy-led profile is renamed Energy, resource and port
+  centers (its centre: Energy & Resources 2.2×, Manufacturing 1.0×).
 
 ### 2. Professional Services (new, ID `professional`)
 
