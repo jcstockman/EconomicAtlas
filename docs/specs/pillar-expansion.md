@@ -5,7 +5,8 @@ Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, 
 | Stage | Status |
 |---|---|
 | 1. Split Industrial & Energy | done 2026-12-05 (atlas v239; `layers.md`, "Pillar expansion, stage 1") |
-| 2–7 | to do |
+| 2. Professional Services | done 2026-12-05 (atlas v240; `layers.md`, "Pillar expansion, stage 2") |
+| 3–7 | to do |
 
 ## Target
 
@@ -70,6 +71,9 @@ dissolved into other pillars.
   - a measure of large firms' offices, if a usable public source exists.
 - Overlaps: management of companies (NAICS 55) stays out; headquarters are Corporate Power's. Talent counts residents'
   degrees and occupations, not jobs by industry.
+- **Built 2026-12-05.** Components fixed as regional professional jobs 50 and their pay 50 (jobs above the expected rate ×
+  the area's average professional pay); no usable public source on large firms' offices was found, so that candidate was
+  dropped. Typed by industry mix (seven groups of the eight 4-digit industries).
 
 ### 3. Technology & Information (new, ID `tech`); Innovation & Venture dissolved
 

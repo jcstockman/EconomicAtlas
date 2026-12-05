@@ -1,9 +1,10 @@
 """Composite metro profiles on the scored pillars (docs/specs/layers.md, Pillar review: method rebuilds, 2026-12-01;
 docs/specs/pillar-expansion.md, rebuilt at each pillar stage).
 
-Re-clusters the Composite view's metro profiles on all scored pillars: since 2026-12-05 eleven (Corporate Power, Talent,
-Innovation & Venture, Infrastructure, Tourism, Manufacturing, Energy & Resources, Government & Defense, Finance, Health
-Care, Universities & Research), Industrial & Energy having split in two. The v1 profiles (2026-11) were clustered on the
+Re-clusters the Composite view's metro profiles on all scored pillars: since 2026-12-05 twelve (Corporate Power, Talent,
+Innovation & Venture, Infrastructure, Tourism, Manufacturing, Energy & Resources, Professional Services, Government &
+Defense, Finance, Health Care, Universities & Research), Industrial & Energy having split in two (stage 1) and
+Professional Services added (stage 2). The v1 profiles (2026-11) were clustered on the
 seven original pillars, with Finance and Health only described.
 
   intensity   per area and pillar: (pillar points + 1) / (1,000 x population share + 1), which pulls small areas toward
@@ -44,9 +45,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "pieces"))
 import build_crosswalk as bx  # noqa: E402
 
-P = ["cpi", "labor", "innovation", "infrastructure", "tourism", "industrial", "energy", "public", "finance", "health", "research"]
+P = ["cpi", "labor", "innovation", "infrastructure", "tourism", "industrial", "energy", "professional", "public", "finance", "health", "research"]
 LABEL = {"cpi": "Corporate Power", "labor": "Talent", "innovation": "Innovation & Venture", "infrastructure": "Infrastructure",
-         "tourism": "Tourism", "industrial": "Manufacturing", "energy": "Energy & Resources", "public": "Government & Defense", "finance": "Finance",
+         "tourism": "Tourism", "industrial": "Manufacturing", "energy": "Energy & Resources", "professional": "Professional Services", "public": "Government & Defense", "finance": "Finance",
          "health": "Health Care", "research": "Universities & Research"}
 ORDER = ["Command centers", "Research hubs", "Energy, resource and port centers", "Resort and visitor economies",
          "Government and military centers", "Branch and residential metros", "Balanced"]
@@ -141,6 +142,9 @@ SUBNAME = {   # (profile, the pillar that most sets the subtype apart from its s
     ("Research hubs", "energy"): "Research and resource towns", ("Resort and visitor economies", "energy"): "Resource and amenity towns",
     ("Government and military centers", "energy"): "Capitals and resource towns", ("Branch and residential metros", "energy"): "Farm and energy towns",
     ("Balanced", "energy"): "Farm and energy-leaning",
+    ("Command centers", "professional"): "Corporate and professional capitals", ("Command centers", "public"): "Corporate and government hubs", ("Research hubs", "professional"): "Research and consulting metros",
+    ("Government and military centers", "professional"): "Capitals and contractor hubs", ("Branch and residential metros", "professional"): "Professional suburbs",
+    ("Balanced", "professional"): "Professional-services-leaning", ("Resort and visitor economies", "professional"): "Amenity metros with professional services",
     ("Energy, resource and port centers", "cpi"): "Manufacturing centres with headquarters",
     ("Resort and visitor economies", "infrastructure"): "Destination gateways", ("Resort and visitor economies", "tourism"): "Resort towns",
     ("Resort and visitor economies", "health"): "Amenity and retirement metros", ("Resort and visitor economies", "cpi"): "Amenity metros with headquarters",
@@ -254,7 +258,8 @@ def main():
     csa = {d["FIPS State Code"] + d["FIPS County Code"]: d["CSA Code"] for d in D if d["CSA Code"]}
     src = {p: os.path.join(HERE, "regroup", f"{p}_counties.json") for p in ("labor", "innovation", "infrastructure", "industrial", "energy", "public", "health")}
     src |= {"cpi": os.path.join(a.pillars, "cpi", "counties.json"), "finance": os.path.join(a.pillars, "finance", "counties.json"),
-            "research": os.path.join(HERE, "research_counties.json"), "tourism": os.path.join(HERE, "tourism_counties.json")}
+            "research": os.path.join(HERE, "research_counties.json"), "tourism": os.path.join(HERE, "tourism_counties.json"),
+            "professional": os.path.join(HERE, "professional_counties.json")}
     pts = {p: {c: r[0] for c, r in json.load(open(src[p]))["rows"].items()} for p in P}
     base = json.load(open(os.path.join(a.pillars, "base", "counties.json"))); BF = base["fields"].index("pop")
     pop = {c: r[BF] for c, r in base["rows"].items()}
@@ -421,7 +426,7 @@ def main():
     old = json.load(open(os.path.join(a.pillars, "composite", "profiles.json")))
     for pr in cb["profiles"] + [p for v in recl.values() for p in v["profiles"]]:
         pr.pop("_C", None)
-    out = {"version": "2.1",
+    out = {"version": "2.2",
            "method": f"k-means (k = {K}, {STARTS} starts) on log shrunk intensity per pillar for {len(keys)} CBSAs over all {len(P)} scored pillars: "
                      "(pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. "
                      "Clusters are named by rule (highest Corporate Power centre = Command centers, and so on).",
@@ -445,7 +450,8 @@ def main():
     out["corr_points"] = corr_points; out["corr_intensity"] = corr_int
     out["contrasts"] = contrasts(old.get("contrasts", []), G["cbsa"], pts, pop, T, a.pillars)
     out["pillars_desc"] = []
-    out["refreshed"] = ("2026-12-05: re-clustered on eleven pillars after Industrial & Energy split into Manufacturing and Energy & "
+    out["refreshed"] = ("2026-12-05: re-clustered on twelve pillars with Professional Services (stage 2). "
+                        "2026-12-05: re-clustered on eleven pillars after Industrial & Energy split into Manufacturing and Energy & "
                         "Resources (docs/specs/pillar-expansion.md, stage 1). "
                         "2026-12-01: re-clustered on all ten pillars after the pillar review's method rebuilds (Universities & Research "
                         "dollar parity, Health Care regional stays, Infrastructure transit and port complexes, Tourism outdoor and excess), and again "

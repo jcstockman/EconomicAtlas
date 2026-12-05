@@ -19,7 +19,7 @@
   const NO_COMM = new Set(['41980', '72999']);   // Puerto Rico: no community areas
   // point pillars in the profile (registry ids), with the field holding their points
   const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['innovation', 'Innovation & Venture', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
-    ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Manufacturing', 'pts'], ['energy', 'Energy & Resources', 'pts'], ['public', 'Government & Defense', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health Care', 'pts'], ['research', 'Universities & Research', 'pts']];
+    ['tourism', 'Tourism, Culture & Recreation', 'pts'], ['industrial', 'Manufacturing', 'pts'], ['energy', 'Energy & Resources', 'pts'], ['professional', 'Professional Services', 'pts'], ['public', 'Government & Defense', 'pts'], ['finance', 'Finance & Capital', 'pts'], ['health', 'Health Care', 'pts'], ['research', 'Universities & Research', 'pts']];
 
   let IND = null, PIL = null, pilLoading = null, WP = {};
   const IDX = new Map(), RANKS = new Map();

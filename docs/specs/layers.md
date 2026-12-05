@@ -658,6 +658,22 @@ Plan: `docs/specs/pillar-expansion.md`. Industrial & Energy (v3.1) splits in two
 - **Links.** `#industrial…` opens Manufacturing; one that shows an energy measure (`!m=p_gen`, `p_ag`, `p_ext`, `p_ref`, `p_clean`, `cmw`, `cbs`, `creg`) opens Energy & Resources instead (`atlas.js` route).
 - **Metro Viewer.** The profile lists both pillars' points and intensities (the registry's unit files).
 
+## Pillar expansion, stage 2: Professional Services (2026-12-05, atlas v240)
+
+A new Function pillar, ID `professional` (v1.0): services sold to firms elsewhere. `regions/pillars/build_professional.py` (`make professional`) writes `professional_counties.json`, `professional_units.json` and `professional_detail.json` (published as `data/pillars/professional/`).
+
+- **Jobs.** QCEW 2025 private NAICS 54 (9.64M in counties, Economic Base's figures with suppressed cells filled) less computer systems design (5415, 1.98M: Technology & Information's from stage 3) and biotechnology R&D (541714, 263k: Health Care's): **7.39M professional jobs**, pay $892B. Management of companies (55) stays out (Corporate Power's headquarters).
+- **Components (decided at the start of the stage).**
+  - Regional professional jobs, 50: jobs above the rate per resident expected for the county's population (log rate on log population across counties of 5,000+, shifted through the median county, flat above 500,000 residents, as Health Care's regional jobs). Benchmark per 1,000 residents: 5.68 at 25,000, 10.89 at 150,000, 16.87 from 500,000. 3.18M jobs are above it.
+  - Regional professional pay, 50: those jobs × the area's average professional pay ($431B), which favours high-wage centres (San Jose $236k per job, San Francisco $185k, Boston $173k, against $120k nationally).
+  - Dropped: a measure of large firms' offices (no usable public source).
+- **Industries.** The eight 4-digit industries (legal; accounting; architecture and engineering; specialized design; consulting; scientific R&D less biotech; advertising; other) come from QCEW's county cells; a suppressed cell takes its state's undisclosed remainder by NAICS 54 jobs, and each county's industries are scaled to its NAICS 54 total. They give the structure measure (effective industries), the panel's list and the type: legal, accounting and tax, architecture and engineering, consulting, research and development, advertising and design, other, by share of professional jobs against the US share (pulled toward the US mix as if each area had 300 more jobs; threshold 1.3×).
+- **Atlas units.** Pieces take jobs, pay and industries by their share of the county's NAICS 54 jobs (QCEW piece file), and regional jobs and pay by their own professional jobs and residents against the rate for their county's population; subareas the same within their piece by the subarea NAICS 54 key. Pieces add to counties within 4e-7 and subareas to pieces within 6e-7. In the viewer, the industries of pieces use the private NAICS 54 key (`CLASSK`).
+- **Checks (925 CBSAs).** Leaders New York (132), Washington (71), Los Angeles (55), Chicago (45), Boston (39); by intensity among 250k+, Boulder, Huntsville, Washington, Trenton, Durham. About 350 small CBSAs have no jobs above the benchmark and no points, so ρ with population is only 0.40 (ties at zero); elasticity 1.28; no ±50% weight change alters the top 10.
+- **Overlaps.** Federal contractors in engineering and consulting count here by jobs and in Government & Defense by contract dollars. Talent counts residents' degrees and occupations, not jobs by industry.
+- **Composite and profiles.** Twelve pillars at equal weights; eleven-weight links (made between the stages) are read in that order. Profiles v2.2: silhouette 0.28, R² 0.45 (0.13 for population groups); 77 CBSAs change type, 38 of them from Branch and residential metros to Balanced (Branch metros now stand out mainly by having few professional jobs). Command centers lead in Professional Services as well (1.47×). Innovation & Venture and Professional Services are the closest pair of intensities (0.65); the viewer's correlation note now names the closest pair rather than claiming none exceeds 0.6.
+- **Viewer.** Measures: points, intensity per job, size-adjusted, effective industries, reliability, the two components, professional share of jobs, pay per professional job, regional jobs per 1,000 residents, type. Colour: Tol's vibrant blue.
+
 ## Shared geography (decided and built 2026-11-29)
 
 **Decisions** (2026-11-29):
