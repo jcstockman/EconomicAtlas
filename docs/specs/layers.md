@@ -709,6 +709,56 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Review fixes B: methods (2026-12-05, atlas v248)
+
+From the five-reviewer audit; the two owner decisions are marked. Pillar files are converted in place by
+`regions/pillars/apply_review_b.py` (after `dissolve_innovation.py`, in `make tech`), except Professional Services, whose
+builder changed.
+- **Regional jobs per metro (Health Care 3.3, Professional Services 1.1).** The excess over the benchmark rate is now
+  computed for each CBSA (its jobs less the rate for its whole population; counties outside a CBSA on their own) and
+  shared among its counties by their jobs in the sector, then to pieces and subareas the same way, so points still add up.
+  County by county, a suburb with a hospital or an office park earned regional jobs for serving its own metro while the
+  core county lost them to the suburbs' deficit. Health: 1.65M regional jobs (3.01M county by county); New York 88.5
+  (73.6), Chicago 20.1 (24.7), Dallas–Fort Worth 14.0 (18.5). These two pillars are already benchmarked against size, so their
+  size-adjusted headline adjusts that component a second time; the registry says so.
+- **Federal lab staff out of Professional Services.** Privately run FFRDCs (Sandia, Los Alamos, Livermore, Oak Ridge,
+  Idaho, Pacific Northwest, NREL, MITRE, Aerospace, RAND and others) report their staff in NAICS 5417; they count in
+  Government & Defense through the labs. Staff = the operator's FY2025 contract dollars by county ÷ $330,000, taken out
+  of R&D jobs and pay (65,000 jobs). University-run labs (JPL, Lincoln, LBNL, SLAC, SEI, APL) are left as they are: their
+  staff are on university payrolls. Los Alamos, Bernalillo and Benton WA fall to near zero; Washington 77.6 (70.9), New
+  York 120.4 (132.1).
+- **Contracts (Government & Defense 3.2; owner decision: exclude 31–33, 51, 54).** Contract obligations for
+  manufacturing, information and professional, scientific and technical services are left out, since Manufacturing,
+  Technology & Information and Professional Services count those industries' jobs: each county keeps its FY2025
+  obligations less those sectors (USAspending by place of performance), at most its earlier value. $157B of $697B
+  remains. Washington 102.9 (119.2); Dallas–Fort Worth 9.4 (28.7: aircraft contracts in Tarrant County).
+- **Bank headquarters (Finance & Capital 1.2; owner decision: distribute).** Out of the score: a holding company books
+  its banks' assets at its head office wherever they operate, and deposits already place the branches. Its 17% is
+  shared in proportion: jobs 30.7, deposits 25.6, advisers 25.6, risk capital 18.1. Assets headquartered stay as context.
+- **Skilled occupations by residence (Talent 3.2).** Employed residents in management, business and financial;
+  computer, engineering and science; and health practitioner occupations (ACS 2020–24 C24010, tract sums: 50.4M, 31% of
+  employed residents), like the degree holders. The OEWS workplace jobs were allocated from metros (a third of the
+  points) and counted again what the jobs pillars score. Nothing is allocated now.
+- **Metro profiles 3.0.** Each pillar's log shrunk intensity is standardized across the CBSAs of 100,000+ (Energy had
+  about 30 times Talent's weight); those 397 CBSAs are clustered and the 528 smaller ones take the nearest centre; very
+  small areas are pulled toward the typical 100k+ metro with κ = 0.25 point (was 1 point toward the national mix, which
+  made most areas under 100,000 "Balanced"). k = 6..10 are all stable under resampling and their silhouettes move by up
+  to 0.015 between seeds, so the data do not pick k; k = 8 is kept (it keeps the tech capitals apart from Command
+  centers) and checked at each build (stable, and within 0.02 of the best stable silhouette). Rebuilds start from the
+  previous centres (`centres_z`) and keep that solution when within 2% of the best fit. Names come from log-intensity
+  centres; Command centers now has the highest Corporate Power after the tech hubs (1.20× against 0.92×), so it is no
+  longer named by elimination. R² 0.49 against 0.11 for six size groups on the same measure; Balanced 446 CBSAs (546),
+  counties 1,891 (2,440). New York joins Tech and knowledge hubs (borderline), Houston Command centers. No split within a
+  CBSA profile is stable on its 100k+ members, so the CBSA profiles have no subtypes in this version. The re-clustered
+  toggle is no longer offered for counties: county clusters (core counties, suburbs, rural counties) do not match the
+  metro profiles, so their names misled (a "Resort" cluster of affluent suburbs at Tourism 0.58×).
+- **Regions engine.** Each flow's link strengths are scaled to an average of 1 over its own links (they summed to 1, so
+  each of contracts' 725 links weighed about 50 times a commuting link). The network files are frozen and keep their
+  600 km cap; the method text says that long-range flows only shape links within it.
+- **Extraction (not rebuilt).** BEA's extraction GDP is partly booked where oil and gas companies have offices (Harris
+  County holds about as much as Midland). Placing it at the wells needs county production from about ten state agencies;
+  the caveat is in the registry and the Energy panel.
+
 ## Review fixes A: interface (2026-12-05, atlas v247)
 
 From the five-reviewer audit (bugs, colour and stale text; method changes are separate decisions):

@@ -1,7 +1,7 @@
 {
  "labor": {
-  "gate": "Points track population almost exactly (ρ 0.97, log R² 0.82), as expected once employment and higher education left, so the size-adjusted measure is the headline. New York, Los Angeles, Chicago, Dallas and Washington lead.",
-  "totals": "Bachelor's+ adults 82.4M (ACS 2020–24); skilled-occupation jobs 38.4M (OEWS May 2025); young-firm hires 16.0M and job gains 6.2M (QWI). 333 of the 1,000 points (skilled occupations) are allocated from OEWS areas to counties."
+  "gate": "Points track population almost exactly, as expected for a measure of residents, so the size-adjusted measure is the headline. New York, Los Angeles, Chicago, Dallas and Miami lead.",
+  "totals": "Bachelor's+ adults 82.4M (ACS 2020–24); employed residents in skilled occupations 50.4M (ACS 2020–24 C24010, 31% of employed residents; since review B, by residence, none allocated); young-firm hires 16.0M and job gains 6.2M (QWI); high-propensity business applications 1.66M (BFS 2025)"
  },
  "research": {
   "gate": "Points track population less closely than most pillars (log R² 0.59; elasticity 1.35: research concentrates in large metros more than population does). New York (63.9) leads Boston (44.3), Los Angeles, Chicago and Washington. Since step 8 each institution's and recipient's dollars count as dollars^0.75, so Baltimore (Johns Hopkins) is 9th and Atlanta 10th, ahead of Dallas.",
@@ -24,15 +24,19 @@
   "totals": "Manufacturing jobs 11.8M after pharmaceuticals and medical devices; manufacturing GDP $2.58T after those and $107B of refining (state BEA 324 by capacity); extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction"
  },
  "public": {
-  "gate": "Washington leads far ahead (119 points), then Virginia Beach (military), Dallas–Fort Worth (aircraft contracts in Tarrant County), Los Angeles and San Diego.",
-  "totals": "Federal civilian jobs 1.85M after leaving out the Postal Service and 0.36M at VA and military hospitals (counted in Health Care); armed forces 1.29M; state government jobs 2.47M after leaving out 2.36M at state schools, colleges, universities and hospitals; federal contracts $651B after leaving out $37.9B to FFRDC operators and Johns Hopkins APL; lab R&D $31.9B"
+  "gate": "Washington leads far ahead (102.9), then Virginia Beach (military), Los Angeles, San Diego and New York. Since review B (2026-12-05) federal contracts leave out manufacturing, information and professional services, so Dallas–Fort Worth's aircraft contracts no longer count here (9.4 points, was 28.7).",
+  "totals": "Federal civilian jobs 1.85M after leaving out the Postal Service and 0.36M at VA and military hospitals (counted in Health Care); armed forces 1.29M; state government jobs 2.47M after leaving out 2.36M at state schools, colleges, universities and hospitals; federal contracts $157B after leaving out $524B for manufacturing, information and professional services (NAICS 31–33, 51, 54) and $37.9B to FFRDC operators and Johns Hopkins APL; lab R&D $31.9B"
  },
  "finance": {
-  "gate": "New York leads far ahead (130.8), then Los Angeles, Chicago, Boston and Dallas. Since step 5 bank headquarters sit at their holding company's city (Wells Fargo in San Francisco) and foreign banks at their US headquarters.",
-  "totals": "Finance and insurance jobs 5.57M; deposits $18.0T as booked ($12.2T after the per-branch cap, credit unions $2.09T); bank assets $26.7T at about 4,000 holding companies and independent banks; adviser regulatory assets $161T at SEC-registered advisers"
+  "gate": "New York leads far ahead (129.1), then Boston, Los Angeles, San Francisco and Chicago. Since review B (2026-12-05) bank headquarters are context only; their 17% went to jobs, deposits, advisers and risk capital in proportion.",
+  "totals": "Finance and insurance jobs 5.57M; deposits $18.0T as booked ($12.2T after the per-branch cap, credit unions $2.09T); adviser regulatory assets $161T at SEC-registered advisers; Form D $422B and SBIR/STTR $19.7B (risk capital); bank assets $26.7T at about 4,000 holding companies (context, not scored)"
  },
  "health": {
-  "gate": "New York leads (75.0), then Boston, Chicago, Philadelphia and Los Angeles. Since step 5 the regional-jobs benchmark is flat above 500,000 residents, so the largest hubs (Houston, Dallas, Chicago) count regional jobs again, and stays from beyond 500 km count only at major teaching hospitals. The size-adjusted measure is the headline.",
-  "totals": "Regional health jobs 3.01M (above a curve through the median county, flat above 500k residents); Medicare inpatient cases 15.8M placed, 2.69M regional (50 km or more; beyond 500 km at major teaching hospitals only); physicians 709,711; life sciences jobs 0.92M"
+  "gate": "New York leads (88.5), then Boston (45.8), Los Angeles, Philadelphia and San Francisco. Since review B (2026-12-05) regional health jobs are measured per metro, so a suburb's hospitals no longer earn regional jobs for serving their own metro: Chicago falls to 20.1 and Dallas–Fort Worth to 14.0. The size-adjusted measure is the headline.",
+  "totals": "Regional health jobs 1.65M (above a curve through the median county, flat above 500k residents, per metro; 3.01M county by county before review B); Medicare inpatient cases 15.8M placed, 2.69M regional (50 km or more; beyond 500 km at major teaching hospitals only); physicians 709,711; life sciences jobs 0.92M"
+ },
+ "professional": {
+  "gate": "New York leads (120.4), then Washington (77.6), Los Angeles (67.7), Chicago and Boston. Since review B (2026-12-05) regional jobs are measured per metro and the staff of privately run federal labs are left out (Los Alamos, Albuquerque and the Tri-Cities fall to near zero), which moves Washington and Los Angeles up and New York and Atlanta down.",
+  "totals": "Professional services jobs 7.33M (NAICS 54 less 1.98M in computer systems design, 263k in biotech R&D and an estimated 65k staff at privately run federal labs); 2.57M above the expected level per metro; pay $882B, regional $337B"
  }
 }
