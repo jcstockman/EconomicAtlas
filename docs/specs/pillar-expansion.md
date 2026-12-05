@@ -1,6 +1,6 @@
 # Pillar expansion: 12 pillars, 6 context views, 3 outcomes views
 
-Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, checked and committed on its own.
+Status: plan agreed 2026-12-05; all seven stages built 2026-12-05 (atlas v239–v246). Each stage was published, checked and committed on its own.
 
 | Stage | Status |
 |---|---|
@@ -10,7 +10,7 @@ Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, 
 | 4. Housing and People & Migration | done 2026-12-05 (atlas v243; `layers.md`, "Pillar expansion, stage 4") |
 | 5. Mobility & Land Use | done 2026-12-05 (atlas v244; `layers.md`, "Pillar expansion, stage 5") |
 | 6. Public Finance | done 2026-12-05 (atlas v245; `layers.md`, "Pillar expansion, stage 6") |
-| 7 | to do |
+| 7. Outcomes in three views | done 2026-12-05 (atlas v246; `layers.md`, "Pillar expansion, stage 7") |
 
 ## Target
 
@@ -135,6 +135,9 @@ dissolved into other pillars.
   bachelor's degrees, upward mobility, talent attraction.
 - **Health & Resilience** (new ID `wellbeing`): life expectancy, CDC PLACES adult health, health insurance, and the
   resilience, growth-pattern and concentration-risk indices.
+- **Built 2026-12-05** as three views over the Outcomes data files. Real average pay goes with Prosperity (beside pay ÷
+  rent); population and the megaregions stay with Prosperity; net domestic migration goes with Opportunity, beside the
+  talent attraction index it feeds. The bar's Outcomes entry is a menu.
 
 ## Each stage
 

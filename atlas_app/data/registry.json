@@ -2599,12 +2599,12 @@
   },
   {
    "id": "indices",
-   "name": "Outcomes & Opportunity",
+   "name": "Prosperity",
    "status": "live",
    "kind": "outcomes",
    "phase": 11,
-   "version": "2.0",
-   "question": "How residents are doing, and what the pillars add up to for them: income at local prices, poverty, work, education, health, life expectancy and upward mobility, with the cross-pillar indices (where pay goes furthest, who attracts talent, who is resilient, how places are growing and how concentrated they are).",
+   "version": "2.1",
+   "question": "How residents are doing for money: income at local prices, poverty and child poverty, how evenly income is shared, how much comes from transfers, and how far pay goes against rent.",
    "components": [
     {
      "label": "Real median household income",
@@ -2628,12 +2628,56 @@
      "weight": 0
     },
     {
+     "label": "Income inequality",
+     "measure": "Gini index of household income from the 16 income brackets and aggregate household income (even spread in closed brackets, Pareto tail in the top one); households under $25,000 and at $200,000+",
+     "source": "ACS B19001, B19025, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
      "label": "Transfer share of income",
      "measure": "Personal current transfer receipts ÷ personal income",
      "source": "BEA CAINC4",
      "vintage": "2025",
      "weight": 0
     },
+    {
+     "label": "Rent burden",
+     "measure": "Renter households paying 30%+ of income on rent",
+     "source": "ACS B25070, 2020 tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Affordability-adjusted pay",
+     "measure": "Real average pay = average annual pay per job (QCEW 2025) ÷ regional price parity (BEA 2024); pay ÷ annual median rent; rent as a share of median household income (ACS 2020–24)",
+     "source": "Talent, Economic Base, Housing & Demographics",
+     "vintage": "2020–2025",
+     "weight": 0
+    }
+   ],
+   "structure": "None (outcomes layer: rates and medians, never points)",
+   "flows": "None (uses the Housing migration flows)",
+   "intensity_base": "Not applicable",
+   "caveats": "Outcomes layer: rates and medians for residents, never points, and nothing is added to the Composite. Every rate is a sum of numerators over a sum of denominators (measures.yaml, weighted_mean), so any area is computed the same way. ACS rates are five-year averages (2020–2024). Life expectancy inside a county follows CDC’s 2010–2015 tract pattern (none for Maine and Wisconsin, where every tract takes the county figure); 21 small counties with neither a county nor a tract estimate have none. Upward mobility describes children who grew up in an area in the 1980s and 1990s, not today’s residents. Puerto Rico has neither measure. The cross-pillar index scores are percentiles among areas at the same level with 2,000+ residents aged 16–64, so a county score and a metro score are not comparable; an index needs at least half of its components; Corporate Power components exist only for metros with 1+ point.",
+   "notes": "Stage 7 (2026-12-05, docs/specs/pillar-expansion.md): Outcomes & Opportunity split into three outcomes views over the same data files: Prosperity (this view, keeping the ID indices so its links still open), Opportunity (opportunity) and Health & Resilience (wellbeing). Stage 4 (2026-12-05): the settlement types and USDA county types moved to People & Migration. Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json). Added 2026-12-01: income inequality (Gini index, recomputed for any area from its added income brackets and aggregate income; within 0.004 of the published county Gini at the median), households under $25,000 and at $200,000+, six CDC PLACES adult health measures (model-based tract estimates; Pennsylvania and Kentucky, which the 2025 release leaves without estimates, from the 2024 release), and the settlement type of each area. 2026-12-01 (pillar review): Resilience uses a low poverty rate instead of FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. Step 4 (2026-12-01): USDA ERS county types (County Typology Codes 2025 edition: farming, mining, manufacturing, government and recreation dependence, nonspecialized, and the policy types; Rural-Urban Continuum Codes 2023) as residents of counties of each type, so larger areas show the type holding most residents and the share of residents in, for example, persistent-poverty counties. Pieces and subareas take their county's types. Review step 5 (2026-12-01): ERS codes 99 (not coded) and -1 are read as missing, not as 0; Connecticut's planning regions, which ERS does not code, take their old counties' types weighted by census tracts. The economic type map shows 'Two or more types' where more than one dependence type covers over half the residents (219 counties carry two or more).",
+   "files": {
+    "counties": "data/pillars/indices/counties.json",
+    "units": "data/pillars/indices/units.json",
+    "inputs": "data/pillars/indices/inputs.json"
+   },
+   "sheet": "https://claude.ai/artifact/Pao8Z6M34rFWpgcCCayctT",
+   "short": "Prosperity"
+  },
+  {
+   "id": "opportunity",
+   "name": "Opportunity",
+   "status": "live",
+   "kind": "outcomes",
+   "phase": 11,
+   "version": "2.1",
+   "question": "Whether residents can work, learn and get ahead: prime-age employment, labour force participation and unemployment, degrees, upward mobility for children of low-income parents, and whether places attract young, educated movers.",
+   "components": [
     {
      "label": "Prime-age employment",
      "measure": "Employed residents aged 25–54 (armed forces included) ÷ residents 25–54",
@@ -2656,17 +2700,46 @@
      "weight": 0
     },
     {
-     "label": "Life expectancy",
-     "measure": "Life expectancy at birth; inside counties the tract pattern of 2010–2015, shifted so each county keeps its published figure",
-     "source": "County Health Rankings & Roadmaps, March 2026 supplement (NCHS mortality); CDC USALEEP",
-     "vintage": "2021–2023 (pattern 2010–2015)",
-     "weight": 0
-    },
-    {
      "label": "Upward mobility",
      "measure": "Mean household income rank at 31–37 of children whose parents were at the 25th percentile, by where they grew up; tracts shifted to the county estimate",
      "source": "Opportunity Atlas (Census Bureau CES)",
      "vintage": "1978–1983 birth cohorts",
+     "weight": 0
+    },
+    {
+     "label": "Talent attraction",
+     "measure": "Mean percentile of net domestic migration per resident (IRS 2022–23), share aged 25–44 and bachelor’s share of adults 25+",
+     "source": "Housing & Demographics (IRS flows, ACS), Talent",
+     "vintage": "2020–2023",
+     "weight": 0
+    }
+   ],
+   "structure": "None (outcomes layer: rates and medians, never points)",
+   "flows": "None (uses the Housing migration flows)",
+   "intensity_base": "Not applicable",
+   "caveats": "Outcomes layer: rates and medians for residents, never points, and nothing is added to the Composite. Every rate is a sum of numerators over a sum of denominators (measures.yaml, weighted_mean), so any area is computed the same way. ACS rates are five-year averages (2020–2024). Life expectancy inside a county follows CDC’s 2010–2015 tract pattern (none for Maine and Wisconsin, where every tract takes the county figure); 21 small counties with neither a county nor a tract estimate have none. Upward mobility describes children who grew up in an area in the 1980s and 1990s, not today’s residents. Puerto Rico has neither measure. The cross-pillar index scores are percentiles among areas at the same level with 2,000+ residents aged 16–64, so a county score and a metro score are not comparable; an index needs at least half of its components; Corporate Power components exist only for metros with 1+ point.",
+   "notes": "Stage 7 (2026-12-05, docs/specs/pillar-expansion.md): Outcomes & Opportunity split into three outcomes views over the same data files: Prosperity (this view, keeping the ID indices so its links still open), Opportunity (opportunity) and Health & Resilience (wellbeing). Opportunity holds prime-age employment, labour force participation, unemployment, bachelor's degrees, upward mobility, net domestic migration and the talent attraction index. Stage 4 (2026-12-05): the settlement types and USDA county types moved to People & Migration. Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json). Added 2026-12-01: income inequality (Gini index, recomputed for any area from its added income brackets and aggregate income; within 0.004 of the published county Gini at the median), households under $25,000 and at $200,000+, six CDC PLACES adult health measures (model-based tract estimates; Pennsylvania and Kentucky, which the 2025 release leaves without estimates, from the 2024 release), and the settlement type of each area. 2026-12-01 (pillar review): Resilience uses a low poverty rate instead of FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. Step 4 (2026-12-01): USDA ERS county types (County Typology Codes 2025 edition: farming, mining, manufacturing, government and recreation dependence, nonspecialized, and the policy types; Rural-Urban Continuum Codes 2023) as residents of counties of each type, so larger areas show the type holding most residents and the share of residents in, for example, persistent-poverty counties. Pieces and subareas take their county's types. Review step 5 (2026-12-01): ERS codes 99 (not coded) and -1 are read as missing, not as 0; Connecticut's planning regions, which ERS does not code, take their old counties' types weighted by census tracts. The economic type map shows 'Two or more types' where more than one dependence type covers over half the residents (219 counties carry two or more).",
+   "files": {
+    "counties": "data/pillars/indices/counties.json",
+    "units": "data/pillars/indices/units.json",
+    "inputs": "data/pillars/indices/inputs.json"
+   },
+   "short": "Opportunity"
+  },
+  {
+   "id": "wellbeing",
+   "name": "Health & Resilience",
+   "status": "live",
+   "kind": "outcomes",
+   "phase": 11,
+   "version": "2.1",
+   "question": "How healthy residents are and how well places can absorb shocks: life expectancy, health insurance, adult health (CDC PLACES), and the resilience, growth-pattern and concentration-risk indices.",
+   "components": [
+    {
+     "label": "Life expectancy",
+     "measure": "Life expectancy at birth; inside counties the tract pattern of 2010–2015, shifted so each county keeps its published figure",
+     "source": "County Health Rankings & Roadmaps, March 2026 supplement (NCHS mortality); CDC USALEEP",
+     "vintage": "2021–2023 (pattern 2010–2015)",
      "weight": 0
     },
     {
@@ -2677,24 +2750,10 @@
      "weight": 0
     },
     {
-     "label": "Rent burden",
-     "measure": "Renter households paying 30%+ of income on rent",
-     "source": "ACS B25070, 2020 tracts",
-     "vintage": "2020–2024",
-     "weight": 0
-    },
-    {
-     "label": "Affordability-adjusted pay",
-     "measure": "Real average pay = average annual pay per job (QCEW 2025) ÷ regional price parity (BEA 2024); pay ÷ annual median rent; rent as a share of median household income (ACS 2020–24)",
-     "source": "Talent, Economic Base, Housing & Demographics",
-     "vintage": "2020–2025",
-     "weight": 0
-    },
-    {
-     "label": "Talent attraction",
-     "measure": "Mean percentile of net domestic migration per resident (IRS 2022–23), share aged 25–44 and bachelor’s share of adults 25+",
-     "source": "Housing & Demographics (IRS flows, ACS), Talent",
-     "vintage": "2020–2023",
+     "label": "Adult health (CDC PLACES)",
+     "measure": "Obesity, diagnosed diabetes, current smoking, frequent mental distress, depression, fair or poor health: model-based crude prevalence among adults, tract estimates weighted by adults",
+     "source": "CDC PLACES 2025 release (BRFSS 2023); Pennsylvania and Kentucky from the 2024 release (BRFSS 2022)",
+     "vintage": "2023",
      "weight": 0
     },
     {
@@ -2717,34 +2776,19 @@
      "source": "Talent, Corporate Power ledger (v19.2)",
      "vintage": "2025–2026",
      "weight": 0
-    },
-    {
-     "label": "Income inequality",
-     "measure": "Gini index of household income from the 16 income brackets and aggregate household income (even spread in closed brackets, Pareto tail in the top one); households under $25,000 and at $200,000+",
-     "source": "ACS B19001, B19025, 2020 tracts",
-     "vintage": "2020–2024",
-     "weight": 0
-    },
-    {
-     "label": "Adult health (CDC PLACES)",
-     "measure": "Obesity, diagnosed diabetes, current smoking, frequent mental distress, depression, fair or poor health: model-based crude prevalence among adults, tract estimates weighted by adults",
-     "source": "CDC PLACES 2025 release (BRFSS 2023); Pennsylvania and Kentucky from the 2024 release (BRFSS 2022)",
-     "vintage": "2023",
-     "weight": 0
     }
    ],
    "structure": "None (outcomes layer: rates and medians, never points)",
    "flows": "None (uses the Housing migration flows)",
    "intensity_base": "Not applicable",
    "caveats": "Outcomes layer: rates and medians for residents, never points, and nothing is added to the Composite. Every rate is a sum of numerators over a sum of denominators (measures.yaml, weighted_mean), so any area is computed the same way. ACS rates are five-year averages (2020–2024). Life expectancy inside a county follows CDC’s 2010–2015 tract pattern (none for Maine and Wisconsin, where every tract takes the county figure); 21 small counties with neither a county nor a tract estimate have none. Upward mobility describes children who grew up in an area in the 1980s and 1990s, not today’s residents. Puerto Rico has neither measure. The cross-pillar index scores are percentiles among areas at the same level with 2,000+ residents aged 16–64, so a county score and a metro score are not comparable; an index needs at least half of its components; Corporate Power components exist only for metros with 1+ point.",
-   "notes": "Stage 4 (2026-12-05): the settlement types and USDA county types moved to People & Migration. Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json). Added 2026-12-01: income inequality (Gini index, recomputed for any area from its added income brackets and aggregate income; within 0.004 of the published county Gini at the median), households under $25,000 and at $200,000+, six CDC PLACES adult health measures (model-based tract estimates; Pennsylvania and Kentucky, which the 2025 release leaves without estimates, from the 2024 release), and the settlement type of each area. 2026-12-01 (pillar review): Resilience uses a low poverty rate instead of FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. Step 4 (2026-12-01): USDA ERS county types (County Typology Codes 2025 edition: farming, mining, manufacturing, government and recreation dependence, nonspecialized, and the policy types; Rural-Urban Continuum Codes 2023) as residents of counties of each type, so larger areas show the type holding most residents and the share of residents in, for example, persistent-poverty counties. Pieces and subareas take their county's types. Review step 5 (2026-12-01): ERS codes 99 (not coded) and -1 are read as missing, not as 0; Connecticut's planning regions, which ERS does not code, take their old counties' types weighted by census tracts. The economic type map shows 'Two or more types' where more than one dependence type covers over half the residents (219 counties carry two or more).",
+   "notes": "Stage 7 (2026-12-05, docs/specs/pillar-expansion.md): Outcomes & Opportunity split into three outcomes views over the same data files: Prosperity (this view, keeping the ID indices so its links still open), Opportunity (opportunity) and Health & Resilience (wellbeing). Health & Resilience holds life expectancy, health insurance, the six CDC PLACES adult health measures and the resilience, growth-pattern and concentration-risk indices. Stage 4 (2026-12-05): the settlement types and USDA county types moved to People & Migration. Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json). Added 2026-12-01: income inequality (Gini index, recomputed for any area from its added income brackets and aggregate income; within 0.004 of the published county Gini at the median), households under $25,000 and at $200,000+, six CDC PLACES adult health measures (model-based tract estimates; Pennsylvania and Kentucky, which the 2025 release leaves without estimates, from the 2024 release), and the settlement type of each area. 2026-12-01 (pillar review): Resilience uses a low poverty rate instead of FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. Step 4 (2026-12-01): USDA ERS county types (County Typology Codes 2025 edition: farming, mining, manufacturing, government and recreation dependence, nonspecialized, and the policy types; Rural-Urban Continuum Codes 2023) as residents of counties of each type, so larger areas show the type holding most residents and the share of residents in, for example, persistent-poverty counties. Pieces and subareas take their county's types. Review step 5 (2026-12-01): ERS codes 99 (not coded) and -1 are read as missing, not as 0; Connecticut's planning regions, which ERS does not code, take their old counties' types weighted by census tracts. The economic type map shows 'Two or more types' where more than one dependence type covers over half the residents (219 counties carry two or more).",
    "files": {
     "counties": "data/pillars/indices/counties.json",
     "units": "data/pillars/indices/units.json",
     "inputs": "data/pillars/indices/inputs.json"
    },
-   "sheet": "https://claude.ai/artifact/Pao8Z6M34rFWpgcCCayctT",
-   "short": "Outcomes"
+   "short": "Health & Resilience"
   },
   {
    "id": "regions",

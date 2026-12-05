@@ -43,10 +43,10 @@
     const ctxOf = p => p.role === 'context' || p.kind === 'context';
     const pts = live.filter(p => !p.role && !p.kind).map(p => e(p.name)), ctx = live.filter(ctxOf).map(p => e(p.name)),
       out = live.filter(p => p.kind === 'outcomes').map(p => e(p.name)), views = live.filter(p => p.role === 'view').map(p => e(p.name));
-    return `${pts.length} point pillars are live (${list(pts)}), with ${list(ctx)} as context layers${out.length ? `, ${list(out)} as the outcomes layer` : ''} and ${list(views)} as views`;
+    return `${pts.length} point pillars are live (${list(pts)}), with ${list(ctx)} as context layers${out.length ? `, ${list(out)} as outcomes views` : ''} and ${list(views)} as views`;
   }
 
-  // ---- the bar: Home, Metro Viewer, Pillars (menu), Context (menu), Outcomes, Composite, Regions, About ----
+  // ---- the bar: Home, Metro Viewer, Pillars (menu), Context (menu), Outcomes (menu), Composite, Regions, About ----
   const ctxOf = p => p.role === 'context' || p.kind === 'context';
   function groups() {
     const P = A.reg.pillars, live = p => p.status === 'live';
@@ -55,7 +55,7 @@
       ...P.filter(p => p.id === 'metro').map(p => ({ k: p.id, t: p.name })),
       { k: 'g:pillars', t: 'Pillars', ids: P.filter(p => !p.role && !p.kind && live(p)).map(p => p.id) },
       { k: 'g:context', t: 'Context', ids: P.filter(p => ctxOf(p) && live(p)).map(p => p.id) },
-      ...P.filter(p => p.kind === 'outcomes').map(p => ({ k: p.id, t: p.name })),
+      { k: 'g:outcomes', t: 'Outcomes', ids: P.filter(p => p.kind === 'outcomes' && live(p)).map(p => p.id) },
       ...P.filter(p => p.role === 'view' && p.id !== 'metro').map(p => ({ k: p.id, t: p.name })),
     ];
   }
@@ -131,8 +131,8 @@
         <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
-      ${sec('Context', 'Described, never scored: the size of each economy, who lives there, and the hazards and climate it faces.', P.filter(ctxOf))}
-      ${sec('Outcomes', 'How residents are doing: rates and medians, not points.', P.filter(p => p.kind === 'outcomes'))}
+      ${sec('Context', 'Described, never scored: the size of each economy, its housing, who lives there and how they get to work, what local governments raise and spend, and the hazards and climate it faces.', P.filter(ctxOf))}
+      ${sec('Outcomes', 'How residents are doing, in three views (prosperity, opportunity, health and resilience): rates and medians, not points.', P.filter(p => p.kind === 'outcomes'))}
       ${sec('Tools', 'Views built from the pillars and the flows between places.', P.filter(p => p.role === 'view' && p.id !== 'metro'))}
       <h3>How to read the numbers</h3>
       <dl class="facts">
@@ -214,7 +214,9 @@
     fiscal: 'Public Finance: what local governments raise and from whom (property, sales and income taxes, charges, state and federal aid), what they spend it on and what they owe, from the 2022 Census of Governments. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     people: 'People & Migration: who lives where and how fast places are growing: births, deaths and migration, age and origin, migration flows, and settlement and USDA county types. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
-    indices: 'Outcomes & Opportunity: how residents are doing (real income, poverty, prime-age employment, life expectancy, upward mobility) across <b>3,144</b> counties and the atlas geography, with the cross-pillar indices. Rates and medians; described, not ranked.',
+    indices: 'Prosperity: how residents are doing for money (real income, poverty and child poverty, inequality, transfers, pay against rent) across <b>3,144</b> counties and the atlas geography. An outcomes view: rates and medians, described, not ranked.',
+    opportunity: 'Opportunity: whether residents can work, learn and get ahead (prime-age employment, unemployment, degrees, upward mobility, talent attraction) across <b>3,144</b> counties and the atlas geography. An outcomes view: rates and medians, described, not ranked.',
+    wellbeing: 'Health & Resilience: life expectancy, health insurance, adult health (CDC PLACES) and the resilience, growth-pattern and concentration-risk indices across <b>3,144</b> counties and the atlas geography. An outcomes view, described, not ranked.',
     finance: 'Finance & Capital: where money is managed, banked and insured. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     public: 'Government & Defense: federal, military and state government weight, federal contracts and labs. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     industrial: 'Manufacturing: where goods are made, by manufacturing jobs and output (pharmaceuticals and medical devices are Health Care\u2019s). <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
@@ -274,6 +276,10 @@
     // Outcomes links showing a settlement or USDA type open People & Migration
     if (/^housing[^!]*!(.*&)?m=(pch|pch1|dmig|imig|nat|pop25|medage|u18|a2544|a65|fbs|creg|typ)(&|$)/.test(h)) { h = 'people' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     if (/^indices[^!]*!(.*&)?m=(settle|ers|rucc|e_pov|e_loss|e_lowemp|e_retire)(&|$)/.test(h)) { h = 'people' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    // Outcomes split (2026-12-05): Outcomes & Opportunity links keep opening Prosperity (ID indices), except those showing an
+    // Opportunity or a Health & Resilience measure
+    if (/^indices[^!]*!(.*&)?m=(pemp|lfp|unemp|bach|mob|talent|nm)(&|$)/.test(h)) { h = 'opportunity' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
+    if (/^indices[^!]*!(.*&)?m=(le|unins|obes|diab|smok|mhlth|dep|ghlth|resil|gq|conc)(&|$)/.test(h)) { h = 'wellbeing' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     // Industrial & Energy split (2026-12-05): its links keep opening Manufacturing, except those showing an energy measure
     if (/^industrial[^!]*!(.*&)?m=(p_ag|p_ext|p_gen|p_ref|p_clean|cmw|cbs|creg)(&|$)/.test(h)) { h = 'energy' + h.slice(10); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     const id = h.split(/[-!]/)[0];

@@ -709,6 +709,16 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Pillar expansion, stage 7: Outcomes in three views (2026-12-05, atlas v246)
+
+Outcomes & Opportunity is split into three outcomes views (registry `kind: outcomes`) over the **same data files** (`data/pillars/indices/counties.json`, `units.json`, `inputs.json`): nothing is rebuilt, and every rate is computed as before.
+
+- **Prosperity** (keeps the ID `indices`, so its links still open): real median household income, median household income, real income per resident, poverty and child poverty, the transfer share of income, income inequality (Gini) and the households under $25,000 and at $200,000+, real average pay, pay ÷ annual rent, rent as a share of income, rent-burdened renters; population and the megaregions stay here.
+- **Opportunity** (new ID `opportunity`): prime-age employment, labour force participation, unemployment, bachelor's degrees, upward mobility, net domestic migration and the talent attraction index.
+- **Health & Resilience** (new ID `wellbeing`): life expectancy, health insurance, the six CDC PLACES adult health measures, and the resilience, growth-pattern and concentration-risk indices.
+- **Viewer.** One data path for the three (the cross-pillar indices are computed for each from the same inputs); each has its own measure groups, overview (US figures for its measures) and area panel, and each panel links to the same area in the other two and in People & Migration. The bar's Outcomes entry is now a menu like Context.
+- **Links.** `#indices…` opens Prosperity; one showing an Opportunity measure (`pemp`, `lfp`, `unemp`, `bach`, `mob`, `talent`, `nm`) opens Opportunity, and one showing a Health & Resilience measure (`le`, `unins`, the PLACES measures, `resil`, `gq`, `conc`) opens Health & Resilience. Settlement and USDA types still open People & Migration.
+
 ## Pillar expansion, stage 6: Public Finance (2026-12-05, atlas v245)
 
 A new context view (ID `fiscal`, registry `kind: context`; described, not scored): what local governments raise and from whom, what they spend it on and what they owe. Built by `regions/pillars/build_fiscal.py` (`make fiscal`) from the 2022 Census of Governments finance file (individual unit file: 89,851 local governments, fiscal years ending by June 2022); written as `data/pillars/fiscal/counties.json`, `units.json` and `detail.json` (the ten largest governments of each county).

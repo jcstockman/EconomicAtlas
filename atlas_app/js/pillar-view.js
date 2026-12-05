@@ -42,7 +42,8 @@ window.PillarView = (() => {
     cs.forEach((c, i) => { const p2 = cp + c / tot, i2 = ci + c * mean[i] / inc; area += (p2 - cp) * (ci + i2) / 2; cp = p2; ci = i2; });
     return 1 - 2 * area + d3.sum(cs, (c, i) => (c / tot) * (c * mean[i] / inc) * gw[i]);
   }
-  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'fiscal', 'climate', 'indices']), isCtx = pid => CTX.has(pid);
+  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'fiscal', 'climate', 'indices', 'opportunity', 'wellbeing']), isCtx = pid => CTX.has(pid);
+  const OCV = new Set(['indices', 'opportunity', 'wellbeing']);   // the three outcomes views (Prosperity keeps the ID indices), one data file (2026-12-05)
   const LV = { county: 'Counties', cbsa: 'CBSAs', div: 'Divisions', csa: 'CSAs', unit: 'Atlas units', district: 'Districts', subregion: 'Sub-Metros', metro: 'Metro areas' };
   const OMB = ['county', 'cbsa', 'div', 'csa'], ATLV = ['metro', 'subregion', 'district', 'unit'], ATL = lv => ATLV.includes(lv);
   const NOATL = new Set(['creg', 'freg', 'mega', 'rgx']);   // measures built on county flows or county regions
@@ -78,7 +79,7 @@ window.PillarView = (() => {
     ['p_np', 'Nonprofit research', 'Federal research grants FY2025 to non-university nonprofits: NIH, plus NSF, NASA, DOE, DoD, NOAA, NIST, USDA and AHRQ research programs (USAspending)'],
     ['p_he', 'Higher education', 'College and university jobs, NAICS 6112 + 6113, private, state and local (QCEW 2025)']];
   const COMP = { research: RS_COMP, labor: LAB_COMP, tech: TECH_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, energy: EN_COMP, professional: PRO_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
-  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', fiscal: 'Public Finance', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
+  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', fiscal: 'Public Finance', climate: 'Climate & Environment', indices: 'Prosperity', opportunity: 'Opportunity', wellbeing: 'Health & Resilience', composite: 'Composite', regions: 'Regions' };
   const PDATA = { cpi: () => D.cpiC, research: () => D.rs, tech: () => D.tech, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, energy: () => D.en, professional: () => D.pro, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['tech', 'Technology & Information', 'p_tech'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Manufacturing', 'p_ind'], ['energy', 'Energy & Resources', 'p_en'], ['professional', 'Professional Services', 'p_pro'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
@@ -429,33 +430,37 @@ window.PillarView = (() => {
       { k: 'pov', t: 'Poverty rate', d: 'Residents below the poverty line ÷ residents whose poverty status is determined (ACS 2020–24 B17001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'kpov', t: 'Child poverty rate', d: 'Children under 18 below the poverty line ÷ children whose poverty status is determined (ACS 2020–24 B17001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'trsh', t: 'Transfer share of income', d: 'Personal current transfer receipts (Social Security, Medicare, Medicaid, income support, veterans’ and unemployment benefits) ÷ personal income (BEA 2025).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'gini', t: 'Income inequality (Gini index)', d: 'Gini index of household income, 0 (all equal) to 1, from the 16 ACS 2020–24 income brackets (B19001) and aggregate household income (B19025): households spread evenly within each bracket and a Pareto tail in the open top bracket, so any area’s index is recomputed from its added brackets. Within 0.004 of the published county Gini (B19083) at the median.', kind: 'lin', q: true, f: v => v.toFixed(3), ratio: true },
+      { k: 'lt25', t: 'Households under $25,000', d: 'Households with income under $25,000 a year ÷ all households (ACS 2020–24 B19001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'ge200', t: 'Households at $200,000+', d: 'Households with income of $200,000 or more a year ÷ all households (ACS 2020–24 B19001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'rburd', t: 'Rent-burdened renters', d: 'Renter households paying 30% or more of income on rent (ACS 2020–24 B25070).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'rpay', t: 'Real average pay', d: 'Average annual pay per covered job (QCEW 2025) ÷ local price level (BEA regional price parity 2024): what a typical job pays at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'payrent', t: 'Pay ÷ annual rent', d: 'Average annual pay per job ÷ 12 × median gross rent (ACS 2020–24). Higher = wages go further against housing.', kind: 'lin', q: true, f: v => f1(v) + '×', ratio: true },
+      { k: 'rentsh', t: 'Rent as a share of household income', d: '12 × median gross rent ÷ median household income (ACS 2020–24).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
+      { k: 'mega', t: 'Megaregions', d: 'Groups of metros tied together by commuting, migration and patient flows at once (Louvain communities on the combined flows, damped by distance). Choose broad, standard or fine in the panel.', kind: 'mega', f: v => v },
+    ],
+    opportunity: [
       { k: 'pemp', t: 'Prime-age employment rate', d: 'Employed residents aged 25–54, armed forces included, ÷ residents aged 25–54 (ACS 2020–24 B23001). Less sensitive to retirement and schooling than the unemployment rate.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'lfp', t: 'Labour force participation (16+)', d: 'Residents 16+ in the labour force ÷ residents 16+ (ACS 2020–24 B23025).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'unemp', t: 'Unemployment rate', d: 'Unemployed ÷ civilian labour force (ACS 2020–24 B23025; five-year average, not the current rate).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'bach', t: 'Bachelor’s degree or higher (25+)', d: 'Adults 25+ with a bachelor’s degree or higher ÷ adults 25+ (ACS 2020–24 B15003).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'le', t: 'Life expectancy at birth', d: 'Years, deaths 2021–2023 (NCHS, as published by County Health Rankings & Roadmaps, March 2026). Inside counties, the pattern of CDC’s 2010–2015 tract estimates (USALEEP), shifted so each county keeps its own figure; larger areas weighted by residents.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'mob', t: 'Upward mobility', d: 'Children whose parents were at the 25th income percentile: their mean household income rank (0–100) at age 31–37, by where they grew up (Opportunity Atlas, 1978–83 birth cohorts; tracts shifted to the county estimate). 50 = the national middle.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'talent', t: 'Talent attraction score', d: 'Mean percentile (0–100) among areas at this level of: net domestic migration per resident (IRS 2022–23), share aged 25–44 (ACS) and bachelor’s share of adults 25+ (ACS). Who is gaining and holding skilled young adults.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
+      { k: 'nm', t: 'Net domestic migration per resident (IRS)', d: 'IRS county-to-county migration 2022–23: people moving in from elsewhere in the US minus people moving out, per resident.', kind: 'chg', f: v => pcs(v), ratio: true },
+    ],
+    wellbeing: [
+      { k: 'le', t: 'Life expectancy at birth', d: 'Years, deaths 2021–2023 (NCHS, as published by County Health Rankings & Roadmaps, March 2026). Inside counties, the pattern of CDC’s 2010–2015 tract estimates (USALEEP), shifted so each county keeps its own figure; larger areas weighted by residents.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'unins', t: 'Without health insurance', d: 'Civilian non-institutionalized residents without health insurance (ACS 2020–24 B27010).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'gini', t: 'Income inequality (Gini index)', d: 'Gini index of household income, 0 (all equal) to 1, from the 16 ACS 2020–24 income brackets (B19001) and aggregate household income (B19025): households spread evenly within each bracket and a Pareto tail in the open top bracket, so any area’s index is recomputed from its added brackets. Within 0.004 of the published county Gini (B19083) at the median.', kind: 'lin', q: true, f: v => v.toFixed(3), ratio: true },
-      { k: 'lt25', t: 'Households under $25,000', d: 'Households with income under $25,000 a year ÷ all households (ACS 2020–24 B19001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'ge200', t: 'Households at $200,000+', d: 'Households with income of $200,000 or more a year ÷ all households (ACS 2020–24 B19001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'obes', t: 'Adults with obesity', d: 'CDC PLACES 2025 (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022): model-based crude prevalence among adults 18+, by census tract, weighted by adults. Model estimates, not counts; PLACES’ own county estimates are modelled separately and differ slightly.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'diab', t: 'Adults with diagnosed diabetes', d: 'CDC PLACES 2025 tract estimates, weighted by adults 18+ (see Adults with obesity).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'smok', t: 'Adults who currently smoke', d: 'CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'mhlth', t: 'Frequent mental distress', d: 'Adults reporting 14 or more days of poor mental health in the past month: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'dep', t: 'Adults with depression', d: 'Adults ever told by a health professional that they have a depressive disorder: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'ghlth', t: 'Fair or poor health', d: 'Adults rating their own health fair or poor: CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
-      { k: 'rburd', t: 'Rent-burdened renters', d: 'Renter households paying 30% or more of income on rent (ACS 2020–24 B25070).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
-      { k: 'rpay', t: 'Real average pay', d: 'Average annual pay per covered job (QCEW 2025) ÷ local price level (BEA regional price parity 2024): what a typical job pays at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
-      { k: 'payrent', t: 'Pay ÷ annual rent', d: 'Average annual pay per job ÷ 12 × median gross rent (ACS 2020–24). Higher = wages go further against housing.', kind: 'lin', q: true, f: v => f1(v) + '×', ratio: true },
-      { k: 'rentsh', t: 'Rent as a share of household income', d: '12 × median gross rent ÷ median household income (ACS 2020–24).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
-      { k: 'talent', t: 'Talent attraction score', d: 'Mean percentile (0–100) among areas at this level of: net domestic migration per resident (IRS 2022–23), share aged 25–44 (ACS) and bachelor’s share of adults 25+ (ACS). Who is gaining and holding skilled young adults.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
-      { k: 'nm', t: 'Net domestic migration per resident (IRS)', d: 'IRS county-to-county migration 2022–23: people moving in from elsewhere in the US minus people moving out, per resident.', kind: 'chg', f: v => pcs(v), ratio: true },
       { k: 'resil', t: 'Resilience score', d: 'Mean percentile (0–100) of: economic diversity (effective sectors, Economic Base), low hazard loss per resident (FEMA NRI), a low poverty rate (ACS) and high community resilience (NRI). Since 2026-12-01 the poverty rate replaces FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. High = diversified, lightly exposed and well equipped.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
       { k: 'gq', t: 'Growth pattern', d: 'Population change 2020–25, job change 2019–25 and home price change 2020–25 compared with the nation: balanced (both above the national rate), job-led (jobs 3+ points above national and ahead of population), bedroom (population 3+ points ahead of jobs), overheating prices (price growth in the top quarter with jobs below national), declining (population and jobs both falling), or steady.', kind: 'cat', cats: gqCats, f: v => GQ[v] ? GQ[v][0] : '—' },
       { k: 'conc', t: 'Concentration risk score', d: 'Mean percentile (0–100) of: sector concentration (low effective sectors), the largest company’s share of Corporate Power points, and the share of corporate activity run from elsewhere (CPI; metros with 1+ point). High = dependent on few sectors, one firm or outside headquarters.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
-      { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
-      { k: 'mega', t: 'Megaregions', d: 'Groups of metros tied together by commuting, migration and patient flows at once (Louvain communities on the combined flows, damped by distance). Choose broad, standard or fine in the panel.', kind: 'mega', f: v => v },
     ],
     health: [
       { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population within its size class: the CBSAs of 100,000 to 1 million residents, or the 56 of 1 million+ (an area of 1 million+ residents is compared with them). 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
@@ -748,7 +753,7 @@ window.PillarView = (() => {
   const SPEC = { tech: ['tech', 'counties', 'tkdet', 'detail'], infrastructure: ['infra', 'counties', 'xdet', 'detail'], tourism: ['tour', 'counties', 'tdet', 'detail'],
     industrial: ['ind', 'counties', 'ddet', 'detail'], energy: ['en', 'counties', 'edet', 'detail'], professional: ['pro', 'counties', 'prdet', 'detail'], public: ['pub', 'counties', 'pdet', 'detail'], finance: ['fin', 'counties', 'fdet', 'detail'],
     health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'], mobility: ['mob', 'counties', null, null], fiscal: ['fis', 'counties', 'fsdet', 'detail'],
-    climate: ['cl', 'counties', 'cdec', 'declarations'], indices: ['oc', 'counties', null, null] };
+    climate: ['cl', 'counties', 'cdec', 'declarations'], indices: ['oc', 'counties', null, null], opportunity: ['oc', 'counties', null, null], wellbeing: ['oc', 'counties', null, null] };
   const regP = id => window.Atlas.reg.pillars.find(p => p.id === id);
   const inflight = new Map();
   function once(key, fn) { if (!inflight.has(key)) inflight.set(key, fn().catch(e => { inflight.delete(key); throw e; })); return inflight.get(key); }
@@ -770,9 +775,9 @@ window.PillarView = (() => {
     }
     const cpl = regP('composite'), profiles = () => once('profiles', async () => { if (!D.cdet && cpl && cpl.status === 'live' && cpl.files) { try { D.cdet = await getJSON(cpl.files.profiles); } catch (e) { } } });
     const need = pid === 'composite' ? CPIL.map(([id]) => id) : [];
-    await Promise.all([SPEC[pid] ? loadP(pid, true) : null, ...need.map(id => loadP(id, false)), ...(pid === 'indices' ? ['housing', 'climate'].map(id => loadP(id, true)) : []), ...(pid === 'people' ? [loadP('indices', false)] : []), pid === 'composite' ? profiles() : null]);
+    await Promise.all([SPEC[pid] ? loadP(pid, true) : null, ...need.map(id => loadP(id, false)), ...(OCV.has(pid) ? ['housing', 'climate'].map(id => loadP(id, true)) : []), ...(pid === 'people' ? [loadP('indices', false)] : []), pid === 'composite' ? profiles() : null]);
     // (review 2026-12-01) the indices' ledger and migration inputs come from one 270 KB file, not the 2.3 MB ledger and 2.3 MB flows
-    if (pid === 'indices' && !D.ixin) { const f = (regP('indices').files || {}).inputs; try { D.ixin = await getJSON(f); } catch (e) { D.ixin = { core: { metros: [], divs: [], csas: [] }, mstats: {} }; } }
+    if (OCV.has(pid) && !D.ixin) { const f = (regP('indices').files || {}).inputs; try { D.ixin = await getJSON(f); } catch (e) { D.ixin = { core: { metros: [], divs: [], csas: [] }, mstats: {} }; } }
     cache.clear();   // drop any aggregate built before a pillar's data had arrived (deep links raced this)
     prefetch();
   }
@@ -990,7 +995,7 @@ window.PillarView = (() => {
         ((D.cdec && (D.cdec[f] || D.cdec[uc])) || []).forEach(d => a.dset.add(d));
       }
     }
-    if ((pid === 'indices' || pid === 'people') && D.oc) {     // Outcomes & Opportunity (People & Migration: its settlement and USDA types): numerators and denominators, added
+    if ((OCV.has(pid) || pid === 'people') && D.oc) {     // Outcomes & Opportunity (People & Migration: its settlement and USDA types): numerators and denominators, added
       const nf = D.oc.fields;
       for (const [f, v] of Object.entries(D.oc.rows)) {
         const k = keyOf(f, lv); if (!k) continue;
@@ -1079,7 +1084,7 @@ window.PillarView = (() => {
     }
     const USJ = D.tech ? D.tech.totals.jobs : 1, USP = D.infra ? D.infra.totals.pop : D.tour ? D.tour.totals.pop : 1;
     const mx = d3.max([...out.values()], a => pid === 'tech' ? (a.i ? a.i.pts : 0) : pid === 'infrastructure' ? (a.x ? a.x.pts : 0) : pid === 'tourism' ? (a.t ? a.t.pts : 0) : pid === 'industrial' ? (a.y ? a.y.pts : 0) : pid === 'energy' ? (a.en ? a.en.pts : 0) : pid === 'professional' ? (a.pr ? a.pr.pts : 0) : pid === 'public' ? (a.g ? a.g.pts : 0) : pid === 'finance' ? (a.fi ? a.fi.pts : 0) : pid === 'health' ? (a.he ? a.he.pts : 0) : pid === 'research' ? (a.ur ? a.ur.pts : 0) : pid === 'cpi' ? (a.cx ? a.cx.cp : 0) : pid === 'composite' ? (a.q ? d3.sum(CPIL, ([id]) => S.cw[id] * a.q[id]) / (cwSum() || 1) : 0) : a.l ? a.l.pts : 0) || 1;
-    const IXM = pid === 'indices' ? indexMap(lv) : null;
+    const IXM = OCV.has(pid) ? indexMap(lv) : null;
     for (const a of out.values()) {
       const b = a.b, m = {};
       m.gdp = b.gdp; m.pi = b.pi; m.pop = b.pop; m.jobs = b.jobs;
@@ -2437,12 +2442,14 @@ window.PillarView = (() => {
         labor: 'pieces take adults with degrees summed from ACS tracts, skilled occupations by high-earning jobs and dynamism by jobs at young firms where they work (LODES)',
         tech: 'pieces take the information industries by their NAICS 51 jobs and computer systems design by their NAICS 54 jobs (QCEW piece file), and patents by inventors\u2019 cities shared by degree-holding residents',
         indices: 'pieces and subareas take ACS rates summed from tracts, life expectancy and upward mobility from 2010 tracts moved onto 2020 tracts and shifted so each county keeps its published figure, transfers from BEA as Base allocates them, and median income and prices from Housing and Base; the five indices are recomputed from those pillars at each level',
+        opportunity: 'pieces and subareas take ACS rates summed from tracts, life expectancy and upward mobility from 2010 tracts moved onto 2020 tracts and shifted so each county keeps its published figure, transfers from BEA as Base allocates them, and median income and prices from Housing and Base; the five indices are recomputed from those pillars at each level',
+        wellbeing: 'pieces and subareas take ACS rates summed from tracts, life expectancy and upward mobility from 2010 tracts moved onto 2020 tracts and shifted so each county keeps its published figure, transfers from BEA as Base allocates them, and median income and prices from Housing and Base; the five indices are recomputed from those pillars at each level',
         research: 'pieces take university R&D at its IPEDS campuses, NIH grants to nonprofits by congressional district as Innovation places them, other nonprofit research at the recipients\u2019 addresses, and college jobs as Labor places them (IPEDS campuses)',
         infrastructure: 'pieces take airports at their own coordinates, port terminals placed by hand, freight by wholesale and transportation jobs and logistics by transportation jobs, transit by resident transit commuters, and housing units for broadband (the served share stays the county\u2019s)' }[S.pid] || 'pieces take their own figures';
       return `<p class="note atlnote">${w2} ${esc(reg().name)} is built on atlas units (v${esc(String(nat.version || '').replace(/^v/, '').split(' ')[0])}): ${how}. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     }
-    const scored = window.Atlas.reg.pillars.filter(p => !['indices', 'regions', 'composite'].includes(p.id));
-    if ((S.pid === 'composite' || S.pid === 'indices') && scored.every(p => p.files && p.files.units)) {
+    const scored = window.Atlas.reg.pillars.filter(p => !OCV.has(p.id) && !['regions', 'composite'].includes(p.id));
+    if ((S.pid === 'composite' || OCV.has(S.pid)) && scored.every(p => p.files && p.files.units)) {
       const w3 = !k ? what : np ? `${np === ids.length && ids.length === 1 ? 'This is a county piece: its' : `${np} of its ${ids.length} atlas units are county pieces: their`} values come from each pillar\u2019s own sources placed in them (estimated where a source is countywide).` : what;
       return `<p class="note atlnote">${w3} Every pillar it combines is rebuilt on atlas units. <button type="button" class="lnk" data-atlomb="1">Back to OMB areas</button></p>`;
     }
@@ -2566,17 +2573,21 @@ window.PillarView = (() => {
         <h3>Largest ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Economic Base Sheet</a>.</p>` : ''}`;
     }
-    if (S.pid === 'indices') {
+    if (OCV.has(S.pid)) {
       const IX = indexMap(S.lv), NN = IX._nat, cnt = GQ.map(() => 0); A.list.forEach(a => { if (a.k && a.m.gq != null) cnt[a.m.gq]++; });
       const T = D.oc ? D.oc.totals : null, ur = (x, y) => T && T[y] > 0 ? T[x] / T[y] : null, uc = (k, v) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`;
-      const usg = T ? `<h3>United States</h3><div class="grid">${uc('Prime-age employment', pc1(ur('pa_emp', 'pa_pop')))}${uc('Poverty · children', pc1(ur('pov', 'pov_u')) + ' · ' + pc1(ur('kpov', 'kpov_u')))}${uc('Life expectancy', f1(ur('le_s', 'le_w')) + ' years')}${uc('Upward mobility', f1(ur('mob_s', 'mob_w')))}${uc('Median household income', D.hol ? '$' + f0(D.hol.us.med_inc) : '—')}${uc('Transfer share of income', pc1(ur('trans', 'pi')))}</div>` : '';
+      const usg = !T ? '' : `<h3>United States</h3><div class="grid">${S.pid === 'opportunity'
+        ? uc('Prime-age employment', pc1(ur('pa_emp', 'pa_pop'))) + uc('Labour force participation', pc1(ur('lf', 'p16'))) + uc('Unemployment', pc1(ur('unemp', 'clf'))) + uc('Bachelor’s or higher (25+)', pc1(ur('ba', 'p25'))) + uc('Upward mobility', f1(ur('mob_s', 'mob_w')) + ' <span class="small">rank of 100</span>')
+        : S.pid === 'wellbeing'
+        ? uc('Life expectancy', f1(ur('le_s', 'le_w')) + ' years') + uc('Without health insurance', pc1(ur('unins', 'ins_u'))) + uc('Adults with obesity', pc1(ur('pl_obes', 'pl_ad'))) + uc('Frequent mental distress', pc1(ur('pl_mhlth', 'pl_ad'))) + uc('Fair or poor health', pc1(ur('pl_ghlth', 'pl_ad')))
+        : uc('Median household income', D.hol ? '$' + f0(D.hol.us.med_inc) : '—') + uc('Poverty · children', pc1(ur('pov', 'pov_u')) + ' · ' + pc1(ur('kpov', 'kpov_u'))) + uc('Transfer share of income', pc1(ur('trans', 'pi'))) + uc('Rent-burdened renters', pc(ur('burd', 'rent_u'))) + uc('Households under $25k · $200k+', pc1(ur('lt25', 'hh_u')) + ' · ' + pc1(ur('ge200', 'hh_u')))}</div>`;
       return `<div class="chips"><span class="chip k">Outcomes layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
         <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>${usg}
         ${mz.k === 'settle' ? (() => { const sc = STL.map(() => 0); A.list.forEach(a => { if (a.k && a.m.settle != null) sc[a.m.settle]++; }); return `<h3>Settlement types</h3><table class="l"><tbody>${STL.map(([t], i) => `<tr><td><button type="button" class="lnk" data-cat="${i}" data-catk="settle"><i class="dot" style="background:${stCats()[i].c}"></i>${esc(t)}</button></td><td class="n">${f0(sc[i])} ${esc(LVL[S.lv])}</td></tr>`).join('')}</tbody></table><p class="note">${esc(mz.d)} US residents: urban ${pc1(T && T.acs_pop ? T.st_urban / T.acs_pop : null)}, dense suburb ${pc1(T && T.acs_pop ? T.st_dense_suburb / T.acs_pop : null)}, suburb ${pc1(T && T.acs_pop ? T.st_suburb / T.acs_pop : null)}, exurb ${pc1(T && T.acs_pop ? T.st_exurb / T.acs_pop : null)}, small town ${pc1(T && T.acs_pop ? T.st_small_town / T.acs_pop : null)}, rural ${pc1(T && T.acs_pop ? T.st_rural / T.acs_pop : null)}.</p>`; })()
           : mz.kind === 'cat' ? `<h3>Growth patterns</h3><table class="l"><tbody>${GQ.map(([t], i) => `<tr><td><button type="button" class="lnk" data-cat="${i}" data-catk="gq"><i class="dot" style="background:${gqCats()[i].c}"></i>${esc(t)}</button></td><td class="n">${f0(cnt[i])} ${esc(LVL[S.lv])}</td></tr>`).join('')}</tbody></table><p class="note">National benchmarks: population ${pcs(NN.NP)} (2020–25), jobs ${pcs(NN.NJ)} (2019–25).</p>`
           : `<h3>${S.asc && mz.kind !== 'cat' ? 'Lowest' : 'Top'} ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>`}
-        <h3>Outcomes and the cross-pillar indices</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.measure)}</td></tr>`).join('')}</tbody></table>
-        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all scores, components and percentiles: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Outcomes & Opportunity sheet</a>.</p>` : ''}`;
+        <h3>What it shows</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.measure)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all scores, components and percentiles: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Outcomes sheet</a> (all three outcomes views).</p>` : ''}`;
     }
     if (S.pid === 'fiscal') {
       const T = D.fis.totals, r = (x, y) => y > 0 ? x / y : 0, pr = x => '$' + f0(x * 1000 / T.pop22);
@@ -2668,9 +2679,9 @@ window.PillarView = (() => {
         <div><div class="k">Real GDP 2024–25 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
         <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
     const ctys = a.n > 1 ? (() => {
-      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
-      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'indices' ? b.pop : m.pts;
-      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'indices' ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
+      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || OCV.has(S.pid) ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || OCV.has(S.pid) ? b.pop : m.pts;
+      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || OCV.has(S.pid) ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
     })() : '';
     if (S.pid === 'base') {
       const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
@@ -2682,7 +2693,7 @@ window.PillarView = (() => {
     if (S.pid === 'mobility') return head + mobArea(a, A, strip, ctys);
     if (S.pid === 'fiscal') return head + fsArea(a, A, strip, ctys);
     if (S.pid === 'climate') return head + clArea(a, A, strip, ctys);
-    if (S.pid === 'indices') return head + ixArea(a, A, strip, ctys);
+    if (OCV.has(S.pid)) return head + ixArea(a, A, strip, ctys);
     if (S.pid === 'tech') return head + techArea(a, A, strip, ctys);
     if (S.pid === 'infrastructure') return head + infraArea(a, A, strip, ctys);
     if (S.pid === 'tourism') return head + tourArea(a, A, strip, ctys);
@@ -2921,23 +2932,32 @@ window.PillarView = (() => {
     const comp = (rows) => `<table class="l"><tbody><tr><td class="s">Component</td><td class="n s">Value</td><td class="n s">Percentile</td></tr>${rows.map(([n, v, q]) => `<tr><td>${esc(n)}</td><td class="n">${v}</td><td class="n">${pr(q)}</td></tr>`).join('')}</tbody></table>`;
     const fv = (x, f) => x == null || !isFinite(x) ? '—' : f(x);
     const T = D.oc ? D.oc.totals : {}, us = (x, y) => T[y] > 0 ? T[x] / T[y] : null, usv = (x, f) => x == null ? '' : 'US ' + f(x);
-    const outs = `<p class="note">Outcomes layer: rates and medians for residents, described, not scored.</p>
-      <h3>Income and poverty</h3><div class="grid">${cell('Real median household income', fv(m.rinc, x => '$' + f0(x)), m.inc ? '$' + f0(m.inc) + ' nominal' : '')}${cell('Real income per resident', fv(m.rpc, x => '$' + f0(x)))}
-        ${cell('Poverty rate', fv(m.pov, pc1), usv(us('pov', 'pov_u'), pc1))}${cell('Child poverty rate', fv(m.kpov, pc1), usv(us('kpov', 'kpov_u'), pc1))}${cell('Transfer share of income', fv(m.trsh, pc1), usv(us('trans', 'pi'), pc1))}${cell('Rent-burdened renters', fv(m.rburd, pc), usv(us('burd', 'rent_u'), pc))}
-        ${cell('Income inequality (Gini)', fv(m.gini, x => x.toFixed(3)))}${cell('Households under $25k', fv(m.lt25, pc1), usv(us('lt25', 'hh_u'), pc1))}${cell('Households at $200k+', fv(m.ge200, pc1), usv(us('ge200', 'hh_u'), pc1))}</div>
+    const OV = { indices: 'Prosperity', opportunity: 'Opportunity', wellbeing: 'Health & Resilience' };
+    const others = `<p class="note">${Object.entries(OV).filter(([id]) => id !== S.pid).map(([id, t]) => `<a href="#${id}-${S.lv}-${esc(a.k)}">${t}</a>`).join(' · ')} · settlement and USDA county types in <a href="#people-${S.lv}-${esc(a.k)}">People & Migration</a></p>`;
+    const head0 = `<p class="note">Outcomes layer: rates and medians for residents, described, not scored.</p>`;
+    const xnote = `<p class="note">Cross-pillar indices: built from the other pillars. Percentiles are among ${esc(LVL[S.lv])} at this level with 2,000+ residents aged 16–64.</p>`;
+    const srcN = `<p class="note">ACS 2020–24 rates summed from tracts; adult health: CDC PLACES 2025 model-based tract estimates (Pennsylvania and Kentucky: 2024 release), weighted by adults; life expectancy: deaths 2021–23 (NCHS via County Health Rankings), the tract pattern from CDC USALEEP 2010–15; upward mobility: Opportunity Atlas, children born 1978–83 whose parents were at the 25th percentile, their income rank at 31–37.</p>`;
+    if (S.pid === 'opportunity') return `${head0}
       <h3>Work and education</h3><div class="grid">${cell('Prime-age employment (25–54)', fv(m.pemp, pc1), usv(us('pa_emp', 'pa_pop'), pc1))}${cell('Labour force participation', fv(m.lfp, pc1), usv(us('lf', 'p16'), pc1))}
         ${cell('Unemployment rate', fv(m.unemp, pc1), usv(us('unemp', 'clf'), pc1))}${cell('Bachelor’s or higher (25+)', fv(m.bach, pc1), usv(us('ba', 'p25'), pc1))}</div>
-      <h3>Health and mobility</h3><div class="grid">${cell('Life expectancy at birth', fv(m.le, x => f1(x) + ' years'), usv(us('le_s', 'le_w'), f1))}${cell('Upward mobility', fv(m.mob, f1), usv(us('mob_s', 'mob_w'), f1) + (m.mob != null ? ' · rank of 100' : ''))}${cell('Without health insurance', fv(m.unins, pc1), usv(us('unins', 'ins_u'), pc1))}</div>
-      <h3>Adult health (CDC PLACES)</h3><div class="grid">${cell('Obesity', fv(m.obes, pc1), usv(us('pl_obes', 'pl_ad'), pc1))}${cell('Diabetes', fv(m.diab, pc1), usv(us('pl_diab', 'pl_ad'), pc1))}${cell('Current smoking', fv(m.smok, pc1), usv(us('pl_smok', 'pl_ad'), pc1))}${cell('Frequent mental distress', fv(m.mhlth, pc1), usv(us('pl_mhlth', 'pl_ad'), pc1))}${cell('Depression', fv(m.dep, pc1), usv(us('pl_dep', 'pl_ad'), pc1))}${cell('Fair or poor health', fv(m.ghlth, pc1), usv(us('pl_ghlth', 'pl_ad'), pc1))}</div>
-      <p class="note">Settlement types and the USDA county types are in <a href="#people-${S.lv}-${esc(a.k)}">People & Migration</a> (since 2026-12-05).</p>
-      <p class="note">ACS 2020–24 rates summed from tracts; adult health: CDC PLACES 2025 model-based tract estimates (Pennsylvania and Kentucky: 2024 release), weighted by adults; life expectancy: deaths 2021–23 (NCHS via County Health Rankings), the tract pattern from CDC USALEEP 2010–15; upward mobility: Opportunity Atlas, children born 1978–83 whose parents were at the 25th percentile, their income rank at 31–37.</p>`;
-    return `${outs}<p class="note">Cross-pillar indices: built from the other pillars. Percentiles are among ${esc(LVL[S.lv])} at this level with 2,000+ residents aged 16–64.</p>
-      <h3>Affordability-adjusted pay</h3><div class="grid">${cell('Real average pay', fv(m.rpay, x => '$' + f0(x)), r.pay ? '$' + f0(r.pay) + ' nominal · prices ' + fv(r.rpp, f1) : '')}${cell('Pay ÷ annual rent', fv(m.payrent, x => f1(x) + '×'))}${cell('Rent share of income', fv(m.rentsh, pc))}</div>
+      <h3>Upward mobility</h3><div class="grid">${cell('Upward mobility', fv(m.mob, f1), usv(us('mob_s', 'mob_w'), f1) + (m.mob != null ? ' · rank of 100' : ''))}</div>
+      ${xnote}
       <h3>Talent attraction · ${m.talent == null ? '—' : f0(m.talent)}</h3>${ATL(S.lv) ? '<p class="note">Not scored at atlas levels: its migration input (IRS county-to-county flows) has no figures for county pieces, districts or sub-metros, and a score from the other two inputs alone would not mean the same thing.</p>' : ''}${comp([['Net domestic migration per resident (IRS 2022–23)', fv(r.nm, pcs), P.nm], ['Share aged 25–44', fv(r.a2544, pc1), P.a2544], ["Bachelor's or higher, adults 25+", fv(r.ba, pc), P.ba]])}
+      ${srcN}${others}${strip}${ctys}`;
+    if (S.pid === 'wellbeing') return `${head0}
+      <h3>Life expectancy and insurance</h3><div class="grid">${cell('Life expectancy at birth', fv(m.le, x => f1(x) + ' years'), usv(us('le_s', 'le_w'), f1))}${cell('Without health insurance', fv(m.unins, pc1), usv(us('unins', 'ins_u'), pc1))}</div>
+      <h3>Adult health (CDC PLACES)</h3><div class="grid">${cell('Obesity', fv(m.obes, pc1), usv(us('pl_obes', 'pl_ad'), pc1))}${cell('Diabetes', fv(m.diab, pc1), usv(us('pl_diab', 'pl_ad'), pc1))}${cell('Current smoking', fv(m.smok, pc1), usv(us('pl_smok', 'pl_ad'), pc1))}${cell('Frequent mental distress', fv(m.mhlth, pc1), usv(us('pl_mhlth', 'pl_ad'), pc1))}${cell('Depression', fv(m.dep, pc1), usv(us('pl_dep', 'pl_ad'), pc1))}${cell('Fair or poor health', fv(m.ghlth, pc1), usv(us('pl_ghlth', 'pl_ad'), pc1))}</div>
+      ${xnote}
       <h3>Resilience · ${m.resil == null ? '—' : f0(m.resil)}</h3>${comp([['Economic diversity (effective sectors)', fv(r.es, f1), P.es], ['Hazard loss per resident (lower is better)', fv(r.ealpc, x => '$' + f0(x)), P.eal], ['Poverty rate (lower is better)', fv(r.pov, pc1), P.pov], ['Community resilience', fv(r.resl, f1), P.resl]])}
       <h3>Growth pattern · ${m.gq == null ? '—' : esc(GQ[m.gq][0])}</h3><div class="grid">${cell('Population 2020–25', fv(m.pg, pcs))}${cell('Jobs 2019–25', fv(m.jg, pcs))}${cell('Home prices 2020–25', fv(m.hp5, pcs))}</div>
       <h3>Concentration risk · ${m.conc == null ? '—' : f0(m.conc)}</h3>${comp([['Sector concentration (fewer effective sectors)', fv(r.es, f1), P.esc], ['Largest company’s share of Corporate Power' + (m.lc ? ' (' + m.lc + ')' : ''), fv(r.lcs, pc), P.lcs], ['Corporate activity run from elsewhere', fv(r.bs, pc), P.bs]])}
-      ${strip}${ctys}`;
+      ${srcN}${others}${strip}${ctys}`;
+    return `${head0}
+      <h3>Income and poverty</h3><div class="grid">${cell('Real median household income', fv(m.rinc, x => '$' + f0(x)), m.inc ? '$' + f0(m.inc) + ' nominal' : '')}${cell('Real income per resident', fv(m.rpc, x => '$' + f0(x)))}
+        ${cell('Poverty rate', fv(m.pov, pc1), usv(us('pov', 'pov_u'), pc1))}${cell('Child poverty rate', fv(m.kpov, pc1), usv(us('kpov', 'kpov_u'), pc1))}${cell('Transfer share of income', fv(m.trsh, pc1), usv(us('trans', 'pi'), pc1))}${cell('Rent-burdened renters', fv(m.rburd, pc), usv(us('burd', 'rent_u'), pc))}
+        ${cell('Income inequality (Gini)', fv(m.gini, x => x.toFixed(3)))}${cell('Households under $25k', fv(m.lt25, pc1), usv(us('lt25', 'hh_u'), pc1))}${cell('Households at $200k+', fv(m.ge200, pc1), usv(us('ge200', 'hh_u'), pc1))}</div>
+      <h3>Affordability-adjusted pay</h3><div class="grid">${cell('Real average pay', fv(m.rpay, x => '$' + f0(x)), r.pay ? '$' + f0(r.pay) + ' nominal · prices ' + fv(r.rpp, f1) : '')}${cell('Pay ÷ annual rent', fv(m.payrent, x => f1(x) + '×'))}${cell('Rent share of income', fv(m.rentsh, pc))}</div>
+      ${srcN}${others}${strip}${ctys}`;
   }
   function hoNat() {
     if (D.hoN) return D.hoN;
@@ -3446,13 +3466,13 @@ window.PillarView = (() => {
   // and so is any measure with no value for any area at this level (e.g. CPI-based scores below CBSAs, patent-flow ratios at atlas levels)
   const LAZY = new Set(['creg', 'freg', 'mega', 'rgx']);   // computed once their data is loaded on demand
   // measure groups in the Color-by list (2026-12-01): headline, components, context, types; Outcomes by theme
-  const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Work and skills': ['pemp', 'lfp', 'unemp', 'bach', 'rpay'],
-    'Health': ['le', 'unins', 'obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Housing cost': ['rburd', 'payrent', 'rentsh'], 'Mobility and migration': ['mob', 'nm'],
-    'Indices': ['talent', 'resil', 'conc', 'gq'] };
+  const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Pay and housing cost': ['rpay', 'rburd', 'payrent', 'rentsh'],
+    'Work': ['pemp', 'lfp', 'unemp'], 'Skills and mobility': ['bach', 'mob'], 'Attraction': ['talent', 'nm'],
+    'Health': ['le', 'unins'], 'Adult health (CDC PLACES)': ['obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Resilience and risk': ['resil', 'conc', 'gq'] };
   const DEFM = { composite: 'prof', base: 'pic' };   // opening measures where the first is a plain total
   const TYPEK = new Set(['cat', 'creg', 'freg', 'mega', 'rgx', 'group', 'comm']);
   function measGroup(pid, m) {
-    if (pid === 'indices') { for (const [g, ks] of Object.entries(OC_GRP)) if (ks.includes(m.k)) return g; return TYPEK.has(m.kind) ? 'Types and regions' : 'Place'; }
+    if (OCV.has(pid)) { for (const [g, ks] of Object.entries(OC_GRP)) if (ks.includes(m.k)) return g; return TYPEK.has(m.kind) ? 'Types and regions' : 'Place'; }
     if (TYPEK.has(m.kind) || m.k === 'typ') return 'Types and regions';
     if (isCtx(pid)) return 'Measures';
     if (['pts', 'int', 'sa', 'lead'].includes(m.k)) return 'Headline';
@@ -3468,7 +3488,7 @@ window.PillarView = (() => {
     const ms = MEAS[pid].filter(okM), gs = [];
     ms.forEach(m => { const g = measGroup(pid, m); let e = gs.find(x => x[0] === g); if (!e) gs.push(e = [g, []]); e[1].push(m); });
     const opt = m => `<option value="${m.k}">${esc(m.t)}</option>`;
-    const GORD = ['Headline', 'Components', 'Pillar points', 'Structure and reliability', 'Income and poverty', 'Work and skills', 'Health', 'Housing cost', 'Mobility and migration', 'Indices', 'Measures', 'Context (not scored)', 'Place', 'Types and regions'];
+    const GORD = ['Headline', 'Components', 'Pillar points', 'Structure and reliability', 'Income and poverty', 'Pay and housing cost', 'Work', 'Skills and mobility', 'Attraction', 'Health', 'Adult health (CDC PLACES)', 'Resilience and risk', 'Measures', 'Context (not scored)', 'Place', 'Types and regions'];
     gs.sort((x, y) => GORD.indexOf(x[0]) - GORD.indexOf(y[0]));
     $('#pvm').innerHTML = gs.length > 1 ? gs.map(([g, xs]) => `<optgroup label="${esc(g)}">${xs.map(opt).join('')}</optgroup>`).join('') : ms.map(opt).join('');
     if (S.m[pid] && !MEAS[pid].some(m => m.k === S.m[pid] && okM(m))) S.m[pid] = null;
