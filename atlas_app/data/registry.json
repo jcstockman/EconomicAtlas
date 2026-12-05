@@ -2275,31 +2275,24 @@
   },
   {
    "id": "housing",
-   "name": "Housing & Demographics",
+   "name": "Housing",
    "status": "live",
    "kind": "context",
    "phase": 9,
-   "version": "2.0 (atlas units) + step 4",
-   "question": "Who lives where, how fast places are growing and from where, and what housing costs.",
+   "version": "3.0 (Housing & Demographics data)",
+   "question": "What housing costs and how much is being built: prices, rents, burden, tenure, vacancy, permits and mortgage lending.",
    "components": [
-    {
-     "label": "Growth and migration",
-     "measure": "Population change, births, deaths, net domestic and international migration, April 2020 to July 2025",
-     "source": "Census Population Estimates, Vintage 2025",
-     "vintage": "2020–2025",
-     "weight": 0
-    },
-    {
-     "label": "Age, origin and income",
-     "measure": "Median age; under 18, 25–44 and 65+; foreign-born; race and Hispanic origin (diversity index, shown in the panel, not mapped or ranked); median household income; poverty",
-     "source": "Census ACS 5-year (B01001, B01002, B05012, B03002, B19013, B17001)",
-     "vintage": "2020–2024",
-     "weight": 0
-    },
     {
      "label": "Housing cost and tenure",
      "measure": "Median home value and gross rent; rent burden (30%+ of income); homeownership; vacancy",
      "source": "Census ACS 5-year (B25077, B25064, B25070, B25003, B25002, B11001)",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Household income",
+     "measure": "Median household income (the denominator of home value ÷ income)",
+     "source": "Census ACS 5-year (B19013)",
      "vintage": "2020–2024",
      "weight": 0
     },
@@ -2318,13 +2311,6 @@
      "weight": 0
     },
     {
-     "label": "Migration flows",
-     "measure": "People who moved between counties, summed between areas; in-, out- and net migration by origin and destination",
-     "source": "IRS Statistics of Income, county-to-county migration",
-     "vintage": "2022–2023 filing years",
-     "weight": 0
-    },
-    {
      "label": "Home-purchase lending",
      "measure": "Home-purchase applications decided and loans originated in 2024 by census tract: loans per 1,000 households, denial rate, average loan (race and ethnicity fields not read)",
      "source": "CFPB / FFIEC HMDA Snapshot National Loan-Level Dataset",
@@ -2333,18 +2319,75 @@
     }
    ],
    "structure": "None (context layer)",
+   "flows": "None (migration flows moved to People & Migration)",
+   "intensity_base": "Not applicable",
+   "caveats": "Context layer: no points and not in the Composite. Medians are not additive: counties show their own ACS medians and CBSAs, divisions and CSAs show the medians ACS publishes for them (2023 delineations); counts and rates add up from counties. FHFA indexes cover 2,611 counties (those with enough Fannie Mae and Freddie Mac transactions); larger areas weight county price changes by owner-occupied homes. 120 counties have no permit-issuing places in the survey and count as zero permits. ACS figures are five-year averages (2020–2024). Thirteen county medians that ACS does not publish (sample too small: 1 income, 5 home values, 7 rents, e.g. Loving and Kenedy TX, Alpine CA, Kalawao HI) are blank; they had carried the ACS missing-data code −666,666,666 until 2026-11-20. Very small counties can have implausible medians (Loving, TX median age 86.2).",
+   "notes": "Stage 4 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Housing & Demographics split into Housing (this ID) and People & Migration, which share its data files. Housing keeps cost, rents, prices, tenure, vacancy, permits and mortgage lending, with median household income for affordability; poverty is in Outcomes & Opportunity. Population: Census Vintage 2025 county estimates (April 1 2020 base to July 1 2025); migration and natural change summed over the estimate periods (April 2020 to June 2025). ACS 2020–2024 5-year table-based summary file: counties, CBSAs (310), metropolitan divisions (314) and CSAs (330), all on July 2023 delineations with Connecticut planning regions. Diversity index: 1 − Σ share², over Hispanic or Latino and non-Hispanic White, Black, Asian, and other or multiple races. Building permits: Census BPS 2025 annual county file (reported plus imputed), units in 1-unit, 2-unit, 3–4 unit and 5+ unit buildings. Home prices: FHFA HPI for counties (all-transactions, annual, not seasonally adjusted), index 2025 ÷ 2020 and 2025 ÷ 2024. Migration flows: IRS SOI county inflow and outflow files 2022–2023 (exemptions on returns filed in both years at different addresses); flows under 20 returns are suppressed by IRS (in the totals, not in the pairs); pairs under 50 people dropped; moves between counties of the same area are not counted as migration for that area. Regions (added 2026-11-18): “Migration sheds” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take ACS counts summed from 2020 tracts, population from the sub-county estimates (2024 interpolated), births by women 15-44, deaths by residents 65+, international migration by foreign-born residents who entered since 2010 and domestic migration so each piece's accounts close, permits by homes built since 2020, house price change from FHFA's ZIP5 index shifted to the county's, and medians from summed brackets; districts and sub-metros get medians from summed brackets, metro areas the published CBSA medians. 2026-12-01 (pillar review): the diversity index is no longer a map measure with a ranked list; the panel still shows it. Step 4 (2026-12-01): home-purchase mortgage lending from HMDA 2024 by census tract (3.5M originations, $1.36T; denial rate = denied ÷ decided), summed to counties and atlas units; race and ethnicity fields are not used.",
+   "files": {
+    "counties": "data/pillars/housing/counties.json",
+    "levels": "data/pillars/housing/levels.json",
+    "units": "data/pillars/housing/units.json"
+   },
+   "sheet": "https://claude.ai/artifact/VrS8EYMzXx2izwBascaoeX",
+   "short": "Housing"
+  },
+  {
+   "id": "people",
+   "name": "People & Migration",
+   "status": "live",
+   "kind": "context",
+   "phase": 9,
+   "version": "1.0 (Housing & Demographics data)",
+   "question": "Who lives where, how fast places are growing and from where: age, origin, births, deaths and migration, and the type of place.",
+   "components": [
+    {
+     "label": "Growth and migration",
+     "measure": "Population change, births, deaths, net domestic and international migration, April 2020 to July 2025",
+     "source": "Census Population Estimates, Vintage 2025",
+     "vintage": "2020–2025",
+     "weight": 0
+    },
+    {
+     "label": "Age and origin",
+     "measure": "Median age; under 18, 25–44 and 65+; foreign-born; race and Hispanic origin (diversity index, shown in the panel, not mapped or ranked)",
+     "source": "Census ACS 5-year (B01001, B01002, B05012, B03002)",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Migration flows",
+     "measure": "People who moved between counties, summed between areas; in-, out- and net migration by origin and destination",
+     "source": "IRS Statistics of Income, county-to-county migration",
+     "vintage": "2022–2023 filing years",
+     "weight": 0
+    },
+    {
+     "label": "Settlement type",
+     "measure": "Urban, dense suburb, suburb, exurb, small town or rural: the type of census tract holding the most residents (from Outcomes & Opportunity until 2026-12-05)",
+     "source": "Census 2020 tracts and ACS (regions/atlas/tract_sources.py)",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "USDA county types",
+     "measure": "ERS County Typology Codes (economic and policy types) and Rural-Urban Continuum Codes, as shares of residents by their county’s type (from Outcomes & Opportunity until 2026-12-05)",
+     "source": "USDA ERS",
+     "vintage": "2025 typology; 2023 RUCC",
+     "weight": 0
+    }
+   ],
+   "structure": "Population-share types (immigrant gateway, retirement, young adult, family; moved from Housing & Demographics); settlement types and USDA county types",
    "flows": "County-to-county migration, IRS Statistics of Income (tax returns, filing years 2022 to 2023): people (exemptions) who changed county, summed between areas at each level",
    "intensity_base": "Not applicable",
    "caveats": "Context layer: no points and not in the Composite. Medians are not additive: counties show their own ACS medians and CBSAs, divisions and CSAs show the medians ACS publishes for them (2023 delineations); counts and rates add up from counties. FHFA indexes cover 2,611 counties (those with enough Fannie Mae and Freddie Mac transactions); larger areas weight county price changes by owner-occupied homes. 120 counties have no permit-issuing places in the survey and count as zero permits. ACS figures are five-year averages (2020–2024). Thirteen county medians that ACS does not publish (sample too small: 1 income, 5 home values, 7 rents, e.g. Loving and Kenedy TX, Alpine CA, Kalawao HI) are blank; they had carried the ACS missing-data code −666,666,666 until 2026-11-20. Very small counties can have implausible medians (Loving, TX median age 86.2).",
-   "notes": "Population: Census Vintage 2025 county estimates (April 1 2020 base to July 1 2025); migration and natural change summed over the estimate periods (April 2020 to June 2025). ACS 2020–2024 5-year table-based summary file: counties, CBSAs (310), metropolitan divisions (314) and CSAs (330), all on July 2023 delineations with Connecticut planning regions. Diversity index: 1 − Σ share², over Hispanic or Latino and non-Hispanic White, Black, Asian, and other or multiple races. Building permits: Census BPS 2025 annual county file (reported plus imputed), units in 1-unit, 2-unit, 3–4 unit and 5+ unit buildings. Home prices: FHFA HPI for counties (all-transactions, annual, not seasonally adjusted), index 2025 ÷ 2020 and 2025 ÷ 2024. Migration flows: IRS SOI county inflow and outflow files 2022–2023 (exemptions on returns filed in both years at different addresses); flows under 20 returns are suppressed by IRS (in the totals, not in the pairs); pairs under 50 people dropped; moves between counties of the same area are not counted as migration for that area. Regions (added 2026-11-18): “Migration sheds” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take ACS counts summed from 2020 tracts, population from the sub-county estimates (2024 interpolated), births by women 15-44, deaths by residents 65+, international migration by foreign-born residents who entered since 2010 and domestic migration so each piece's accounts close, permits by homes built since 2020, house price change from FHFA's ZIP5 index shifted to the county's, and medians from summed brackets; districts and sub-metros get medians from summed brackets, metro areas the published CBSA medians. 2026-12-01 (pillar review): the diversity index is no longer a map measure with a ranked list; the panel still shows it. Step 4 (2026-12-01): home-purchase mortgage lending from HMDA 2024 by census tract (3.5M originations, $1.36T; denial rate = denied ÷ decided), summed to counties and atlas units; race and ethnicity fields are not used.",
+   "notes": "Stage 4 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Housing & Demographics split into Housing (this ID) and People & Migration, which share its data files. People & Migration takes growth and its components, age and origin, the IRS migration flows and migration sheds, the population-share types, and, from Outcomes & Opportunity, the settlement types and USDA county types. The text below describes the shared Housing & Demographics data. Population: Census Vintage 2025 county estimates (April 1 2020 base to July 1 2025); migration and natural change summed over the estimate periods (April 2020 to June 2025). ACS 2020–2024 5-year table-based summary file: counties, CBSAs (310), metropolitan divisions (314) and CSAs (330), all on July 2023 delineations with Connecticut planning regions. Diversity index: 1 − Σ share², over Hispanic or Latino and non-Hispanic White, Black, Asian, and other or multiple races. Building permits: Census BPS 2025 annual county file (reported plus imputed), units in 1-unit, 2-unit, 3–4 unit and 5+ unit buildings. Home prices: FHFA HPI for counties (all-transactions, annual, not seasonally adjusted), index 2025 ÷ 2020 and 2025 ÷ 2024. Migration flows: IRS SOI county inflow and outflow files 2022–2023 (exemptions on returns filed in both years at different addresses); flows under 20 returns are suppressed by IRS (in the totals, not in the pairs); pairs under 50 people dropped; moves between counties of the same area are not counted as migration for that area. Regions (added 2026-11-18): “Migration sheds” in the Colour-by menu groups areas with the shared method used for Labor’s commute regions: each area joins the larger hub that takes the biggest share of its flow, if that share passes an adjustable threshold, and chains resolve to a final hub. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take ACS counts summed from 2020 tracts, population from the sub-county estimates (2024 interpolated), births by women 15-44, deaths by residents 65+, international migration by foreign-born residents who entered since 2010 and domestic migration so each piece's accounts close, permits by homes built since 2020, house price change from FHFA's ZIP5 index shifted to the county's, and medians from summed brackets; districts and sub-metros get medians from summed brackets, metro areas the published CBSA medians. 2026-12-01 (pillar review): the diversity index is no longer a map measure with a ranked list; the panel still shows it. Step 4 (2026-12-01): home-purchase mortgage lending from HMDA 2024 by census tract (3.5M originations, $1.36T; denial rate = denied ÷ decided), summed to counties and atlas units; race and ethnicity fields are not used.",
    "files": {
     "counties": "data/pillars/housing/counties.json",
     "levels": "data/pillars/housing/levels.json",
     "flows": "data/pillars/housing/flows.json",
     "units": "data/pillars/housing/units.json"
    },
-   "sheet": "https://claude.ai/artifact/VrS8EYMzXx2izwBascaoeX",
-   "short": "Housing"
+   "short": "People"
   },
   {
    "id": "climate",
@@ -2552,27 +2595,13 @@
      "source": "CDC PLACES 2025 release (BRFSS 2023); Pennsylvania and Kentucky from the 2024 release (BRFSS 2022)",
      "vintage": "2023",
      "weight": 0
-    },
-    {
-     "label": "Settlement type",
-     "measure": "Urban, dense suburb, suburb, exurb, small town or rural: the type of tract holding the most residents (residents per square mile within 3 km, downtown jobs, metropolitan status)",
-     "source": "ACS B01001, LODES 2024, 2020 Gazetteer, OMB 2023",
-     "vintage": "2020–2024",
-     "weight": 0
-    },
-    {
-     "label": "USDA county types",
-     "measure": "Residents by their county's ERS economic-dependence and policy types and Rural-Urban Continuum Code",
-     "source": "USDA ERS County Typology Codes (2025 edition), Rural-Urban Continuum Codes (2023)",
-     "vintage": "2025, 2023",
-     "weight": 0
     }
    ],
    "structure": "None (outcomes layer: rates and medians, never points)",
    "flows": "None (uses the Housing migration flows)",
    "intensity_base": "Not applicable",
    "caveats": "Outcomes layer: rates and medians for residents, never points, and nothing is added to the Composite. Every rate is a sum of numerators over a sum of denominators (measures.yaml, weighted_mean), so any area is computed the same way. ACS rates are five-year averages (2020–2024). Life expectancy inside a county follows CDC’s 2010–2015 tract pattern (none for Maine and Wisconsin, where every tract takes the county figure); 21 small counties with neither a county nor a tract estimate have none. Upward mobility describes children who grew up in an area in the 1980s and 1990s, not today’s residents. Puerto Rico has neither measure. The cross-pillar index scores are percentiles among areas at the same level with 2,000+ residents aged 16–64, so a county score and a metro score are not comparable; an index needs at least half of its components; Corporate Power components exist only for metros with 1+ point.",
-   "notes": "Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json). Added 2026-12-01: income inequality (Gini index, recomputed for any area from its added income brackets and aggregate income; within 0.004 of the published county Gini at the median), households under $25,000 and at $200,000+, six CDC PLACES adult health measures (model-based tract estimates; Pennsylvania and Kentucky, which the 2025 release leaves without estimates, from the 2024 release), and the settlement type of each area. 2026-12-01 (pillar review): Resilience uses a low poverty rate instead of FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. Step 4 (2026-12-01): USDA ERS county types (County Typology Codes 2025 edition: farming, mining, manufacturing, government and recreation dependence, nonspecialized, and the policy types; Rural-Urban Continuum Codes 2023) as residents of counties of each type, so larger areas show the type holding most residents and the share of residents in, for example, persistent-poverty counties. Pieces and subareas take their county's types. Review step 5 (2026-12-01): ERS codes 99 (not coded) and -1 are read as missing, not as 0; Connecticut's planning regions, which ERS does not code, take their old counties' types weighted by census tracts. The economic type map shows 'Two or more types' where more than one dependence type covers over half the residents (219 counties carry two or more).",
+   "notes": "Stage 4 (2026-12-05): the settlement types and USDA county types moved to People & Migration. Outcomes & Opportunity built 2026-11-30 (v2.0) on counties and atlas units, with the Cross-Pillar Indices (built 2026-11-18) as its index section: regions/pillars/build_outcomes.py from the indicator components (regions/atlas/build_indicators.py, outcome_sources.py). Counties are sums of atlas units; pieces and subareas are 2020-tract sums (BEA allocated by Economic Base's method). Life expectancy: County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021–2023), every one of the 3,058 county figures reproduced; Connecticut's planning regions from their tracts. Upward mobility: Opportunity Atlas kfr_pooled_pooled_p25 (Chetty, Friedman, Hendren, Jones and Porter 2018). Median household income comes from Housing & Demographics and price levels from Economic Base. Built 2026-11-18. Real average pay uses QCEW 2025 pay with BEA 2024 RPPs (metro areas, else state nonmetropolitan portions). Net domestic migration is IRS 2022–23 (exemptions), per 2025 resident. Percentiles use rank order (ties share the lower rank). Growth-pattern rules, in order: declining (population and jobs both falling); overheating prices (home price growth in the top quarter at this level, with job growth below the national rate); bedroom growth (population at least 3 points ahead of jobs and above the national rate); job-led growth (jobs at least 3 points above the national rate and ahead of population); balanced (both above national); otherwise steady or slow. Megaregions (added 2026-11-19): CBSAs grouped by commuting, migration and Medicare patient flows together, damped by distance; Louvain communities with consensus over 30 runs, at broad, standard and fine scales; a megaregion is a group of 2+ CBSAs with 4 million+ residents (data/regions/megaregions.json). Seeded megaregions (added 2026-11-19): starting from New York, Chicago, Atlanta and San Francisco, each CBSA joins the seed it is most strongly linked to on the same flow network (strongest chain of links), and each pass adds the 250,000+ metro with the weakest linkage as a new seed, up to 50 regions; a re-centred variant re-anchors each region on its largest metro (data/regions/megaseeded.json). Phased splits (default seeded procedure, added 2026-11-19): from the same four hubs, in phases 4 → 8 → 16 → 32 → 50 every region breaks once per phase, the one with the weakest tie between its best two halves first; halves re-anchor on their largest metro and all CBSAs re-join the anchor they link to best after each split. Six-hub megaregions (default seeded view, 2026-11-19): from New York, Atlanta, Chicago, Dallas, Los Angeles and San Francisco, two rounds of splits to 18, reclustered on centres of gravity, then the region with the greatest gravity (mass, or moment as an alternative) breaks round by round until 24. Mass-distance megaregions (default seeded view, 2026-11-19): weighted k-medoids on flow distance (−ln linkage), grown from 1 to 30 regions, each step adding the anchor that most lowers residents × distance, then re-centring every region on its medoid. Rural counties in megaregions (added 2026-11-19): the 1,275 lower-48 counties outside any CBSA join the region they are most tied to by commuting, migration and Medicare patient flows (distance-damped, 450 km limit; nearest CBSA when no flows), so every layer covers the whole lower 48 (data/regions/megarural.json). Added 2026-12-01: income inequality (Gini index, recomputed for any area from its added income brackets and aggregate income; within 0.004 of the published county Gini at the median), households under $25,000 and at $200,000+, six CDC PLACES adult health measures (model-based tract estimates; Pennsylvania and Kentucky, which the 2025 release leaves without estimates, from the 2024 release), and the settlement type of each area. 2026-12-01 (pillar review): Resilience uses a low poverty rate instead of FEMA’s social vulnerability score, which includes a racial and ethnic minority theme. Step 4 (2026-12-01): USDA ERS county types (County Typology Codes 2025 edition: farming, mining, manufacturing, government and recreation dependence, nonspecialized, and the policy types; Rural-Urban Continuum Codes 2023) as residents of counties of each type, so larger areas show the type holding most residents and the share of residents in, for example, persistent-poverty counties. Pieces and subareas take their county's types. Review step 5 (2026-12-01): ERS codes 99 (not coded) and -1 are read as missing, not as 0; Connecticut's planning regions, which ERS does not code, take their old counties' types weighted by census tracts. The economic type map shows 'Two or more types' where more than one dependence type covers over half the residents (219 counties carry two or more).",
    "files": {
     "counties": "data/pillars/indices/counties.json",
     "units": "data/pillars/indices/units.json",

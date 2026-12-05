@@ -7,7 +7,8 @@ Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, 
 | 1. Split Industrial & Energy | done 2026-12-05 (atlas v239; `layers.md`, "Pillar expansion, stage 1") |
 | 2. Professional Services | done 2026-12-05 (atlas v240; `layers.md`, "Pillar expansion, stage 2") |
 | 3. Technology & Information; Innovation & Venture dissolved | done 2026-12-05 (atlas v241; `layers.md`, "Pillar expansion, stage 3") |
-| 4–7 | to do |
+| 4. Housing and People & Migration | done 2026-12-05 (atlas v243; `layers.md`, "Pillar expansion, stage 4") |
+| 5–7 | to do |
 
 ## Target
 
@@ -106,6 +107,8 @@ dissolved into other pillars.
 - **Housing** (keeps the ID `housing`): cost, rents, prices, supply, permits and mortgage lending.
 - **People & Migration** (new ID `people`): age, growth and its components, foreign-born residents and the migration
   flows. The county typologies (settlement type, USDA county types) move here from Outcomes.
+- **Built 2026-12-05** as two views over the same data files. Median household income stays in Housing (for
+  affordability); poverty is Outcomes'. The population-share types move to People & Migration with the migration sheds.
 
 ### 5. Mobility & Land Use (new context view, ID `mobility`)
 
