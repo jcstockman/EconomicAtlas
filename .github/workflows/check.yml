@@ -1,0 +1,28 @@
+# Assemble the published atlas from the repo and check it: data checks (points, additivity, files, race rule,
+# manifest) and browser smoke tests at desktop and phone widths, including old links. Needs no network beyond
+# package installs: frozen files and builder outputs are committed, and the tests serve d3 and topojson locally.
+name: check-app
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Assemble the atlas
+        run: make app OUT=build/app
+      - name: Data checks
+        run: make check-app OUT=build/app
+      - name: Install Playwright
+        run: |
+          cd tests && npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: NODE_PATH=tests/node_modules make test OUT=build/app

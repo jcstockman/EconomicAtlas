@@ -1,0 +1,10 @@
+# Python packages for the build chain (regions/) and the app checks, pinned to the versions the atlas was last built
+# with (2026-12-05, Python 3.13). The app assembly and checks (atlas_app/build_app.py, regions/check_app.py) need only
+# the standard library.
+numpy==2.5.3
+shapely==2.2.0
+openpyxl==3.1.5
+pyshp==3.1.9
+networkx==3.7
+PyYAML==6.0.3
+fsspec==2026.9.0

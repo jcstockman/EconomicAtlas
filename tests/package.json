@@ -1,0 +1,6 @@
+{
+  "name": "economic-atlas-tests",
+  "private": true,
+  "description": "Browser smoke tests for the assembled atlas (node tests/smoke.js DIR)",
+  "dependencies": { "playwright": "1.63.0" }
+}

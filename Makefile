@@ -7,6 +7,8 @@
 #   make atlas MAPSHAPER=/path/to/mapshaper    indicators, checks and the map's US shapes
 #   make places OUT=/path/to/atlas/data/places  the Metro Viewer's data, to republish
 #   make geo PILLARS=.../data/pillars OUT=.../data/geo   the atlas geography shared by every pillar
+#   make app OUT=/path/to/app                the whole published atlas assembled from the repo (atlas_app/build_app.py),
+#                                            with app_manifest.json; then make check-app and make test on the same OUT
 #   make base PILLARS=.../data/pillars    Economic Base rebuilt on atlas units (regions/pillars/base_units.json)
 #   make housing PILLARS=.../data/pillars Housing rebuilt on atlas units (regions/pillars/housing_units.json)
 #   make climate PILLARS=.../data/pillars Climate rebuilt on atlas units (regions/pillars/climate_units.json)
@@ -30,7 +32,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -147,3 +149,14 @@ check:                           ## all checks, without rebuilding
 	cd $(R)/pieces && $(PY) check_pieces.py --cache $(CACHE)
 	cd $(R)/metros && $(PY) check_metros.py --cache $(CACHE)
 	cd $(R)/atlas && $(PY) check_indicators.py --cache $(CACHE)
+
+# ---- the published app (atlas_app/README.md) ----
+app:                             ## assemble the published atlas into OUT: source, builder outputs (atlas_app/sources.csv), frozen files
+	$(PY) atlas_app/build_app.py --out $(abspath $(OUT))
+
+check-app:                       ## data checks over an assembled atlas: points, additivity, files, race, manifest
+	$(PY) $(R)/check_app.py $(abspath $(OUT))
+
+test:                            ## browser smoke tests over an assembled atlas, desktop and phone widths (needs Playwright)
+	node tests/smoke.js $(abspath $(OUT))
+	W=390 node tests/smoke.js $(abspath $(OUT))
