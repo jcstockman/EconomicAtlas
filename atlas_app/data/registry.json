@@ -386,7 +386,7 @@
      ]
     ]
    },
-   "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Talent gains business formation (high-propensity applications, from Innovation & Venture) at 20%, beside dynamism: bachelor’s degree holders and skilled occupations 30% each, dynamism 20%. Current method (v3.0): degree holders, skilled occupations and dynamism, a third each. Skilled occupations: OEWS reports metro and nonmetro areas, so each county gets its area’s total in proportion to its QCEW jobs (333 of the 1,000 points are allocated this way); 8 suppressed area cells are filled from the state’s occupation mix. Dynamism: QWI private-sector hires and job gains at firms aged 0–5 (firm ages 0–1, 2–3, 4–5); 613 counties use filled values: those with suppressed or missing cells get the state young-firm rate × private QCEW jobs. Alaska and Michigan have no QWI after 2016 Q1 and 2021 Q3 in this release: each county keeps its rate relative to its state in that state’s latest four quarters, with the level set by the 2025 national rate. Industry structure: 21,231 suppressed county-sector cells (5.6M jobs) are filled from the county’s undisclosed private jobs using the state sector mix. Commuting flows: LODES8 2024 (Alaska 2016, Michigan 2021, by workplace state); Connecticut blocks re-coded from the old counties to the 2023 planning regions with the LODES block crosswalk. Talent counts where adults live (ACS); the other components count where people work. Higher education: IPEDS EFFY2024 (12-month headcount, 2023–24) and EFFY2024_DIST (exclusively distance students removed), C2024_A completions (award levels bachelor's, master's and doctoral; scaled by on-campus share), HD2024 county codes (degree-granting institutions; Connecticut coded to planning regions); QCEW 2025 NAICS 6112 and 6113 for private, state and local ownership, suppressed county cells filled from the state remainder in proportion to on-campus enrollment. (v1: higher education was a component; it left Talent in the 2026-11-29 regroup.) Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup into Talent follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take jobs and wages from QCEW 2025 allocated as for Base, adults 25+ with a bachelor's or higher from ACS tract sums, skilled occupations by jobs earning more than $3,333 a month and dynamism by private jobs at firms aged 0–5 at the workplace (LODES 8 WAC 2024, CE03 and CFA01–03), and higher education from each degree-granting institution at its IPEDS coordinates (on-campus 12-month headcount, degrees scaled by the on-campus share, college jobs by headcount). Regroup (2026-11-29, adopted pillar map): employment and wage mass leave for Economic Base and higher education for Universities & Research; the three remaining components get a third each (v1 18% each, rescaled). Skilled occupations already cover all six OEWS groups (11, 13, 15, 17, 19, 29). The headline is the size-adjusted measure: Talent points track population closely (CBSA ρ 0.97), so (points + 0.1) ÷ (expected points + 0.1) from a fit of log(points + 0.1) on log population across CBSAs is shown first. Commuting flows stay on this view for now (adopted: Economic Base). Review step 8 (2026-12-01): Talent no longer shows a type: the sector-mix typology moved to Economic Base, and a type built on Talent's own three components labelled 883 of 925 CBSAs balanced.",
+   "notes": "Stage 5 (2026-12-05): the commuting context (jobs filled by residents, resident workers who work here, commute regions and the commuting flows) moved to Mobility & Land Use; Talent's points are unchanged. Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Talent gains business formation (high-propensity applications, from Innovation & Venture) at 20%, beside dynamism: bachelor’s degree holders and skilled occupations 30% each, dynamism 20%. Current method (v3.0): degree holders, skilled occupations and dynamism, a third each. Skilled occupations: OEWS reports metro and nonmetro areas, so each county gets its area’s total in proportion to its QCEW jobs (333 of the 1,000 points are allocated this way); 8 suppressed area cells are filled from the state’s occupation mix. Dynamism: QWI private-sector hires and job gains at firms aged 0–5 (firm ages 0–1, 2–3, 4–5); 613 counties use filled values: those with suppressed or missing cells get the state young-firm rate × private QCEW jobs. Alaska and Michigan have no QWI after 2016 Q1 and 2021 Q3 in this release: each county keeps its rate relative to its state in that state’s latest four quarters, with the level set by the 2025 national rate. Industry structure: 21,231 suppressed county-sector cells (5.6M jobs) are filled from the county’s undisclosed private jobs using the state sector mix. Commuting flows: LODES8 2024 (Alaska 2016, Michigan 2021, by workplace state); Connecticut blocks re-coded from the old counties to the 2023 planning regions with the LODES block crosswalk. Talent counts where adults live (ACS); the other components count where people work. Higher education: IPEDS EFFY2024 (12-month headcount, 2023–24) and EFFY2024_DIST (exclusively distance students removed), C2024_A completions (award levels bachelor's, master's and doctoral; scaled by on-campus share), HD2024 county codes (degree-granting institutions; Connecticut coded to planning regions); QCEW 2025 NAICS 6112 and 6113 for private, state and local ownership, suppressed county cells filled from the state remainder in proportion to on-campus enrollment. (v1: higher education was a component; it left Talent in the 2026-11-29 regroup.) Version 2.0 (2026-11-29): rebuilt on atlas units with its v1 components (the regroup into Talent follows later as one step). Whole counties keep their published rows; the pieces of split counties and their subareas take jobs and wages from QCEW 2025 allocated as for Base, adults 25+ with a bachelor's or higher from ACS tract sums, skilled occupations by jobs earning more than $3,333 a month and dynamism by private jobs at firms aged 0–5 at the workplace (LODES 8 WAC 2024, CE03 and CFA01–03), and higher education from each degree-granting institution at its IPEDS coordinates (on-campus 12-month headcount, degrees scaled by the on-campus share, college jobs by headcount). Regroup (2026-11-29, adopted pillar map): employment and wage mass leave for Economic Base and higher education for Universities & Research; the three remaining components get a third each (v1 18% each, rescaled). Skilled occupations already cover all six OEWS groups (11, 13, 15, 17, 19, 29). The headline is the size-adjusted measure: Talent points track population closely (CBSA ρ 0.97), so (points + 0.1) ÷ (expected points + 0.1) from a fit of log(points + 0.1) on log population across CBSAs is shown first. Commuting flows stay on this view for now (adopted: Economic Base). Review step 8 (2026-12-01): Talent no longer shows a type: the sector-mix typology moved to Economic Base, and a type built on Talent's own three components labelled 883 of 925 CBSAs balanced.",
    "sheet": "https://claude.ai/artifact/6KejWWaEcsLWY1GSPCXvKb",
    "short": "Talent"
   },
@@ -2388,6 +2388,74 @@
     "units": "data/pillars/housing/units.json"
    },
    "short": "People"
+  },
+  {
+   "id": "mobility",
+   "name": "Mobility & Land Use",
+   "short": "Mobility",
+   "status": "live",
+   "kind": "context",
+   "phase": 9,
+   "version": "1.0",
+   "question": "How people get to work and how far they travel, how many households go without a car, and how densely places are built.",
+   "components": [
+    {
+     "label": "Means of transportation to work",
+     "measure": "Workers 16+ who drove alone, carpooled, took public transportation, walked, cycled or worked from home",
+     "source": "Census ACS 5-year (B08301), summed from tracts",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Commute time",
+     "measure": "Mean travel time to work (aggregate minutes ÷ workers not working from home, tracts reporting time) and commutes of an hour or more",
+     "source": "Census ACS 5-year (B08013, B08303)",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Vehicles",
+     "measure": "Households with no vehicle available",
+     "source": "Census ACS 5-year (B08201)",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Transit use",
+     "measure": "Unlinked transit trips per resident (described here; scored in Infrastructure)",
+     "source": "FTA National Transit Database, placed as in Infrastructure",
+     "vintage": "2024",
+     "weight": 0
+    },
+    {
+     "label": "Density and settlement",
+     "measure": "Residents per square mile of land; residents by the settlement type of their tract; jobs per resident",
+     "source": "Census sub-county estimates 2025, 2020 tracts, QCEW 2025",
+     "vintage": "2025",
+     "weight": 0
+    },
+    {
+     "label": "Commuting flows",
+     "measure": "County-to-county commuting, home to work: jobs filled by residents, resident workers who work locally, commute regions and clustered commuting regions (from Talent until 2026-12-05)",
+     "source": "LEHD LODES8, all jobs",
+     "vintage": "2024 (Alaska 2016, Michigan 2021)",
+     "weight": 0
+    }
+   ],
+   "structure": "None (context layer)",
+   "flows": "County-to-county commuting (LEHD LODES8, all jobs): home county to work county, summed between areas",
+   "intensity_base": "Not applicable",
+   "caveats": "Context layer: no points and not in the Composite. ACS figures are five-year averages (2020–2024), so working from home reflects the pandemic years more than the latest single year. Transit trips are placed as in Infrastructure (by agency service area), and are described here while scored there. The LODES commuting file covers main jobs only.",
+   "files": {
+    "counties": "data/pillars/mobility/counties.json",
+    "units": "data/pillars/mobility/units.json",
+    "flows": "data/pillars/labor/flows.json"
+   },
+   "validation": {
+    "totals": "Workers 159.1M: drove alone 68.8%, carpool 8.5%, transit 3.2%, walk 2.4%, bicycle 0.45%, worked from home 15.1%; mean commute 26.4 minutes, 8.6% an hour or more; households with no vehicle 8.4%. County shares equal the atlas indicator tables (regions/atlas/indicators_counties.csv); pieces add to their counties exactly.",
+    "level": "County"
+   },
+   "notes": "New context view (2026-12-05, docs/specs/pillar-expansion.md stage 5), built by regions/pillars/build_mobility.py: ACS commuting and vehicle tables summed from census tracts to counties, atlas units and subareas (Connecticut tracts by planning region; tracts the ACS leaves out take their county's remainder), with land area and 2025 population from the atlas components, covered jobs and transit trips from Infrastructure's files, and settlement types from Outcomes & Opportunity's. Talent's commuting context (jobs filled by residents, resident workers who work here, commute regions, clustered commuting regions and the commuting flows) moved here; Talent's points are unchanged."
   },
   {
    "id": "climate",

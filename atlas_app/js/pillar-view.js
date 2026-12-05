@@ -42,7 +42,7 @@ window.PillarView = (() => {
     cs.forEach((c, i) => { const p2 = cp + c / tot, i2 = ci + c * mean[i] / inc; area += (p2 - cp) * (ci + i2) / 2; cp = p2; ci = i2; });
     return 1 - 2 * area + d3.sum(cs, (c, i) => (c / tot) * (c * mean[i] / inc) * gw[i]);
   }
-  const CTX = new Set(['base', 'housing', 'people', 'climate', 'indices']), isCtx = pid => CTX.has(pid);
+  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'climate', 'indices']), isCtx = pid => CTX.has(pid);
   const LV = { county: 'Counties', cbsa: 'CBSAs', div: 'Divisions', csa: 'CSAs', unit: 'Atlas units', district: 'Districts', subregion: 'Sub-Metros', metro: 'Metro areas' };
   const OMB = ['county', 'cbsa', 'div', 'csa'], ATLV = ['metro', 'subregion', 'district', 'unit'], ATL = lv => ATLV.includes(lv);
   const NOATL = new Set(['creg', 'freg', 'mega', 'rgx']);   // measures built on county flows or county regions
@@ -78,7 +78,7 @@ window.PillarView = (() => {
     ['p_np', 'Nonprofit research', 'Federal research grants FY2025 to non-university nonprofits: NIH, plus NSF, NASA, DOE, DoD, NOAA, NIST, USDA and AHRQ research programs (USAspending)'],
     ['p_he', 'Higher education', 'College and university jobs, NAICS 6112 + 6113, private, state and local (QCEW 2025)']];
   const COMP = { research: RS_COMP, labor: LAB_COMP, tech: TECH_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, energy: EN_COMP, professional: PRO_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
-  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
+  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
   const PDATA = { cpi: () => D.cpiC, research: () => D.rs, tech: () => D.tech, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, energy: () => D.en, professional: () => D.pro, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['tech', 'Technology & Information', 'p_tech'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Manufacturing', 'p_ind'], ['energy', 'Energy & Resources', 'p_en'], ['professional', 'Professional Services', 'p_pro'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
@@ -239,10 +239,6 @@ window.PillarView = (() => {
       ...LAB_COMP.map(([k, t, d]) => ({ k, t: t + ' points', d, kind: 'log', f: v => f2(v) })),
       { k: 'pay', t: 'Average annual pay', d: 'Total covered wages ÷ covered jobs, 2025 (QCEW; Economic Base). Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'ba', t: "Bachelor's or higher, adults 25+", d: 'Share of adults 25+ with a bachelor’s or higher (ACS 2020–24). Context, not scored.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
-      { k: 'jfr', t: 'Jobs filled by residents', d: 'Share of the area’s jobs held by people who also live there (LODES 2024 main jobs; Alaska 2016, Michigan 2021). Lower means more in-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
-      { k: 'rwh', t: 'Resident workers who work here', d: 'Share of employed residents whose main job is in the area (LODES). Lower means more out-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
-      { k: 'frc', t: 'Commuting regions (clustered)', d: 'Regions built from county-to-county commuting (LODES 2024): neighbouring counties merge by flow strength, as in the USDA commuting-zone method. Choose the number of regions in the panel.', kind: 'freg', src: 'commute', f: v => v },
-      { k: 'creg', t: 'Commute regions (top destination)', d: 'Each unit joins the larger job centre that draws the most of its resident workers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of resident workers commuting to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, flows: true },
     ],
     tech: [
       { k: 'pts', t: 'Technology & Information points', d: 'Share of the 1,000 national points: tech jobs, tech pay and technology invention, a third each.', kind: 'log', f: v => f2(v), rank: true },
@@ -352,6 +348,25 @@ window.PillarView = (() => {
       { k: 'e_lowemp', t: 'Residents in low-employment counties', d: 'Share of residents in counties where under 65% of residents 25–64 were employed, 2017–21 (USDA ERS policy type).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'e_retire', t: 'Residents in retirement-destination counties', d: 'Share of residents in counties whose population 60+ grew 15%+ from in-migration, 2010–20 (USDA ERS policy type).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'creg', t: 'Migration sheds (top destination)', d: 'Each unit joins the larger migration centre that receives the most of its domestic out-movers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of out-movers going to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
+    ],
+    mobility: [
+      { k: 'wfh', t: 'Worked from home', d: 'Workers 16+ who worked from home ÷ all workers (ACS 2020–24 B08301).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'drv', t: 'Drove alone to work', d: 'Workers who drove alone ÷ all workers (ACS 2020–24 B08301).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'carp', t: 'Carpooled', d: 'Workers who carpooled ÷ all workers (ACS 2020–24 B08301).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'trn', t: 'Took public transportation', d: 'Workers who took public transportation (bus, subway, rail, ferry) ÷ all workers (ACS 2020–24 B08301).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'wlk', t: 'Walked or cycled', d: 'Workers who walked or rode a bicycle to work ÷ all workers (ACS 2020–24 B08301).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'mins', t: 'Mean commute (minutes)', d: 'Aggregate travel time to work ÷ workers not working from home, in tracts reporting travel time (ACS 2020–24 B08013, B08301).', kind: 'lin', f: v => f1(v), ratio: true },
+      { k: 'l60', t: 'Commutes of an hour or more', d: 'Workers whose commute takes 60 minutes or more ÷ workers not working from home (ACS 2020–24 B08303).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'nov', t: 'Households with no vehicle', d: 'Households with no vehicle available ÷ households (ACS 2020–24 B08201).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'tpc', t: 'Transit trips per resident', d: 'Unlinked passenger trips on the transit systems serving the area, 2024 (NTD, placed as in Infrastructure, where transit is scored) ÷ residents 2025.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'dens', t: 'Residents per square mile', d: 'Population 2025 (sub-county estimates) ÷ land area (2020 tracts).', kind: 'log', f: v => big(v), ratio: true },
+      { k: 'jpr', t: 'Jobs per resident', d: 'Covered jobs 2025 (QCEW) ÷ residents 2025: above 1 the area draws workers in, below 1 it sends them out.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
+      { k: 'urb', t: 'Residents in urban and dense suburban tracts', d: 'Residents of tracts typed urban or dense suburb ÷ residents (settlement types, as in People & Migration).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'settle', t: 'Settlement type', d: 'Urban, dense suburb, suburb, exurb, small town or rural: the type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it (urban 5,500+, or a downtown of 10,000+ jobs per square mile; dense suburb 2,500+; suburb 750+; exurb 100+ in metropolitan counties; small town 750+ outside them; rural below). Density, not position: a dense suburb can lie at a metro’s edge.', kind: 'cat', cats: stCats, f: v => STL[v] ? STL[v][0] : '—' },
+      { k: 'jfr', t: 'Jobs filled by residents', d: 'Share of the area’s jobs held by people who also live there (LODES 2024 main jobs; Alaska 2016, Michigan 2021). Lower means more in-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
+      { k: 'rwh', t: 'Resident workers who work here', d: 'Share of employed residents whose main job is in the area (LODES). Lower means more out-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
+      { k: 'frc', t: 'Commuting regions (clustered)', d: 'Regions built from county-to-county commuting (LODES 2024): neighbouring counties merge by flow strength, as in the USDA commuting-zone method. Choose the number of regions in the panel.', kind: 'freg', src: 'commute', f: v => v },
+      { k: 'creg', t: 'Commute regions (top destination)', d: 'Each unit joins the larger job centre that draws the most of its resident workers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of resident workers commuting to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, flows: true },
     ],
     climate: [
       { k: 'ealpc', t: 'Expected annual loss per resident', d: 'FEMA NRI expected annual loss to buildings, people and agriculture from 18 natural hazards ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
@@ -697,6 +712,7 @@ window.PillarView = (() => {
       how: 'joins the larger contracting centre (more contract work held) whose contractors do the most of the federal contract work performed there, when that share is at least the threshold. Chains resolve to the final hub.',
       note: 'USAspending.gov contract obligations, FY2025, contractor location × place of performance, for the 400 largest recipient counties (97% of contract dollars). Most places have too few outside links to join a region.' },
   };
+  RG.mobility = Object.assign({}, RG.labor);   // commute regions (Talent's until 2026-12-05)
   const thOf = pid => (S.thp && S.thp[pid] != null ? S.thp[pid] : RG[pid] ? RG[pid].th0 : 0.10);
   const rgData = pid => RG[pid] && RG[pid].data();
   async function ensureRg(pid) { const G = RG[pid]; if (!G || G.data()) return; await (G.load ? G.load() : ensureFlows()); cache.clear(); }
@@ -709,7 +725,7 @@ window.PillarView = (() => {
   // which combine pillars, wait for what they combine.
   const SPEC = { tech: ['tech', 'counties', 'tkdet', 'detail'], infrastructure: ['infra', 'counties', 'xdet', 'detail'], tourism: ['tour', 'counties', 'tdet', 'detail'],
     industrial: ['ind', 'counties', 'ddet', 'detail'], energy: ['en', 'counties', 'edet', 'detail'], professional: ['pro', 'counties', 'prdet', 'detail'], public: ['pub', 'counties', 'pdet', 'detail'], finance: ['fin', 'counties', 'fdet', 'detail'],
-    health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'],
+    health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'], mobility: ['mob', 'counties', null, null],
     climate: ['cl', 'counties', 'cdec', 'declarations'], indices: ['oc', 'counties', null, null] };
   const regP = id => window.Atlas.reg.pillars.find(p => p.id === id);
   const inflight = new Map();
@@ -921,6 +937,15 @@ window.PillarView = (() => {
         L.fields.forEach((x, j) => { a.ho[x] = r ? r[j] : null; });
       }
     }
+    if (pid === 'mobility' && D.mob) {
+      const nf = D.mob.fields;
+      for (const [f, v] of Object.entries(D.mob.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.mo) a.mo = Object.fromEntries(nf.map(x => [x, 0]));
+        nf.forEach((x, i) => { a.mo[x] += v[i] || 0; });
+      }
+    }
     if (pid === 'climate' && D.cl) {
       const nf = D.cl.fields, iaq = nf.indexOf('aq_n');
       for (const [f, v] of Object.entries(D.cl.rows)) {
@@ -1083,6 +1108,13 @@ window.PillarView = (() => {
         m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p);
         if (n.pm_p != null) { m.pm25 = r(n.pm_w, n.pm_p); m.nfc = n.hu > 0 ? 1000 * n.nfc_n / n.hu : null; m.nfp = n.hu > 0 ? n.nfc_paid / n.hu : null; }
         m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
+      }
+      if (a.mo) {
+        const n = a.mo, r = (x, y) => y > 0 ? x / y : null;
+        m.wfh = r(n.wfh, n.workers); m.drv = r(n.drove, n.workers); m.carp = r(n.carpool, n.workers); m.trn = r(n.transit, n.workers); m.wlk = r(n.walk + n.bike, n.workers);
+        m.mins = r(n.travel_min, n.commuters); m.l60 = r(n.long60, n.c_base); m.nov = r(n.hh_noveh, n.hh_veh); m.tpc = r(n.upt, n.pop); m.dens = r(n.pop, n.land); m.jpr = r(n.jobs, n.pop);
+        const sts = ST_K.map(k => n['st_' + k] || 0), stt = d3.sum(sts); m.settle = stt > 0 ? sts.indexOf(d3.max(sts)) : null; m._st = stt > 0 ? sts.map(x => x / stt) : null;
+        m.urb = stt > 0 ? (n.st_urban + n.st_dense_suburb) / stt : null;
       }
       if (a.oc) {
         const n = a.oc, r = (x, y) => y > 0 ? x / y : null;
@@ -1610,7 +1642,7 @@ window.PillarView = (() => {
     if (S.pid === 'tech') { if (S.flows && D.iflo && W) drawIFlows(); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
     if (S.pid === 'people') { if (S.flows && D.mflo && W) drawMFlows(); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
     if (GFL[S.pid]) { if (S.flows && D.gfl && D.gfl[S.pid] && W) drawGFlows(S.pid); legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
-    if (!S.flows || !D.flo || S.pid !== 'labor' || !W) { if (D.feat) legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
+    if (!S.flows || !D.flo || S.pid !== 'mobility' || !W) { if (D.feat) legend(meas(), scale(meas(), agg(S.pid, S.lv))); return; }
     const L = D.flo.levels[S.lv], C = centroids(S.lv);  // positions: principal cities (areas), county centres
     let pairs;
     if (S.sel) {
@@ -2351,6 +2383,7 @@ window.PillarView = (() => {
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
       const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 81 sub-metros and 314 districts (309 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico.' : np ? `${np === ids.length && ids.length === 1 ? 'This is a county piece, which takes its' : `${np} of its ${ids.length} atlas units are county pieces, which take their`} own values from the pillar\u2019s sources, as below; a source published only for the whole county is shared by a key (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
       const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
+        mobility: 'pieces and subareas sum their tracts\u2019 ACS commuting and vehicle counts, land area and settlement types; jobs and transit trips as in Infrastructure',
         people: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, and births, deaths and migration estimated so each piece\u2019s accounts close; settlement types from their tracts and USDA types their county\u2019s',
         housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets',
         climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; PM2.5, flood claims (NFIP) and housing units summed from tracts, the floodplain share and flood policies shared by flood losses and homes (estimated), and the AQI and disaster declarations the county\u2019s',
@@ -2505,6 +2538,17 @@ window.PillarView = (() => {
         <h3>Outcomes and the cross-pillar indices</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.measure)}</td></tr>`).join('')}</tbody></table>
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all scores, components and percentiles: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Outcomes & Opportunity sheet</a>.</p>` : ''}`;
     }
+    if (S.pid === 'mobility') {
+      const T = D.mob.totals, r = (x, y) => y > 0 ? x / y : 0;
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
+        <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+        <div class="grid"><div><div class="k">Drove alone</div><div class="v">${pc1(r(T.drove, T.workers))}</div></div><div><div class="k">Worked from home</div><div class="v">${pc1(r(T.wfh, T.workers))}</div></div>
+          <div><div class="k">Public transportation</div><div class="v">${pc1(r(T.transit, T.workers))}</div></div><div><div class="k">Mean commute</div><div class="v">${f1(r(T.travel_min, T.commuters))} min <span class="small">${pc1(r(T.long60, T.c_base))} an hour or more</span></div></div>
+          <div><div class="k">Households with no vehicle</div><div class="v">${pc1(r(T.hh_noveh, T.hh_veh))}</div></div></div>
+        <h3>${S.asc && mz.kind !== 'cat' ? 'Lowest' : 'Top'} ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>`;
+    }
     if (S.pid === 'climate') {
       const T = D.cl.totals, H = D.cl.hazards, US = D.base._pop || (D.base._pop = Object.values(D.base.rows).reduce((s, v) => s + v[2], 0));
       const hz = Object.keys(H).map(h => [H[h], T['eal_' + h]]).sort((x, y) => y[1] - x[1]).slice(0, 6);
@@ -2570,9 +2614,9 @@ window.PillarView = (() => {
         <div><div class="k">Real GDP 2024–25 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
         <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
     const ctys = a.n > 1 ? (() => {
-      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
-      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'climate' || S.pid === 'indices' ? b.pop : m.pts;
-      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'climate' || S.pid === 'indices' ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
+      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'climate' || S.pid === 'indices' ? b.pop : m.pts;
+      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'climate' || S.pid === 'indices' ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
     })() : '';
     if (S.pid === 'base') {
       const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
@@ -2581,6 +2625,7 @@ window.PillarView = (() => {
     }
     if (S.pid === 'housing') return head + hoArea(a, A, strip, ctys);
     if (S.pid === 'people') return head + pplArea(a, A, strip, ctys);
+    if (S.pid === 'mobility') return head + mobArea(a, A, strip, ctys);
     if (S.pid === 'climate') return head + clArea(a, A, strip, ctys);
     if (S.pid === 'indices') return head + ixArea(a, A, strip, ctys);
     if (S.pid === 'tech') return head + techArea(a, A, strip, ctys);
@@ -2604,19 +2649,6 @@ window.PillarView = (() => {
     const secs = st > 0 ? a.s.map((x, i) => [i, x]).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([i, x]) => `<tr><td>${esc(ns[i])}</td><td class="n">${pc1(x / st)}</td><td class="n s">${f2((x / st) / (US[i] / ut))}× US</td></tr>`).join('')
       : '<tr><td class="s">No jobs by sector: QCEW reports none here, or suppresses every sector.</td></tr>';
     const rel = m.rel, relTxt = `${pc(rel)} of points measured in the area’s own counties${l.alloc > 0 ? `; ${pc(l.alloc / l.pts)} allocated from an OEWS area total` : ''}${l.fill > 0 ? `; ${pc(l.fill / l.pts)} from young-firm hires filled for suppressed QWI cells` : ''}. Jobs, pay and sectors are Economic Base’s (context); college students and jobs are Universities & Research’s.`;
-    let comm = '';
-    if (D.flo) {
-      const L = D.flo.levels[lv], s = L.stats[k];
-      if (s) {
-        const ins = L.pairs.filter(q => q[1] === k).slice(0, 5), outs = L.pairs.filter(q => q[0] === k).slice(0, 5);
-        const li = (q, o) => `<tr><td>${isArea(q[o]) || lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(q[o].replace(/^c(?=\d{5}$)/, ''))}"${q[o].startsWith('c') ? ' data-lv="county"' : ''}>${esc(nameOf(lv, q[o], true))}</button>` : esc(nameOf(lv, q[o], true))}</td><td class="n">${f0(q[2])}</td></tr>`;
-        comm = `<h3>Commuting (LODES ${esc(lodesYear(a))})</h3>
-          <div class="grid"><div><div class="k">Jobs filled by residents</div><div class="v">${pc(s[2] / s[0])}</div></div><div><div class="k">Resident workers who work here</div><div class="v">${pc(s[2] / s[1])}</div></div></div>
-          ${ins.length ? `<table class="l"><tbody><tr><td class="s">Largest home areas of in-commuters</td><td></td></tr>${ins.map(q => li(q, 0)).join('')}</tbody></table>` : ''}
-          ${outs.length ? `<table class="l"><tbody><tr><td class="s">Where residents commute to</td><td></td></tr>${outs.map(q => li(q, 1)).join('')}</tbody></table>` : ''}
-          ${rgNote('labor', lv, k)}`;
-      }
-    } else comm = `<h3>Commuting</h3><p class="note"><button type="button" class="lnk" id="pvloadflows">Load commuting flows (LODES)</button></p>`;
     return head + `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Talent points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
         <div><div class="k">Size-adjusted (headline)</div><div class="v">${m.sa == null ? '—' : f2(m.sa) + '×'} <span class="small">expected for its population</span></div></div>
@@ -2630,7 +2662,7 @@ window.PillarView = (() => {
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
       ${strip}
       <h3>Largest sectors by jobs</h3><table class="l"><tbody>${secs}</tbody></table>
-      ${comm}${ctys}
+      <p class="note">Commuting (jobs filled by residents, where residents work, commute regions and flows) is in <a href="#mobility-${lv}-${esc(k)}">Mobility & Land Use</a>.</p>${ctys}
       <h3>Reliability</h3><p class="note">${esc(relTxt)}</p>`;
   }
 
@@ -2876,6 +2908,38 @@ window.PillarView = (() => {
         <p class="note">Home-purchase applications decided in 2024 and loans originated, by census tract (HMDA, all lenders; all liens, occupancies and property types, manufactured homes included; race and ethnicity fields not read).</p>` : ''}
       <p class="note">Medians are ${lab} (ACS 2020–24). Home prices: FHFA county index, weighted by owner-occupied homes. Permits: Census Building Permits Survey 2025.</p>
       ${strip}${ctys}`;
+  }
+  function mobArea(a, A, strip, ctys) {
+    const m = a.m, n = a.mo, k = a.k, lv = S.lv, T = D.mob.totals;
+    if (!n) return '<p class="note">No mobility data for this area.</p>';
+    const cell = (kk, v, sub) => `<div><div class="k">${kk}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const us = (x, y) => y > 0 ? x / y : null, fv = (x, f) => x == null || !isFinite(x) ? null : f(x);
+    let comm = '';
+    if (D.flo) {
+      const L = D.flo.levels[lv], s = L.stats[k];
+      if (s) {
+        const ins = L.pairs.filter(q => q[1] === k).slice(0, 5), outs = L.pairs.filter(q => q[0] === k).slice(0, 5);
+        const li = (q, o) => `<tr><td>${isArea(q[o]) || lv === 'county' ? `<button type="button" class="lnk" data-k="${esc(q[o].replace(/^c(?=\d{5}$)/, ''))}"${q[o].startsWith('c') ? ' data-lv="county"' : ''}>${esc(nameOf(lv, q[o], true))}</button>` : esc(nameOf(lv, q[o], true))}</td><td class="n">${f0(q[2])}</td></tr>`;
+        comm = `<h3>Commuting (LODES ${esc(lodesYear(a))})</h3>
+          <div class="grid"><div><div class="k">Jobs filled by residents</div><div class="v">${pc(s[2] / s[0])}</div></div><div><div class="k">Resident workers who work here</div><div class="v">${pc(s[2] / s[1])}</div></div></div>
+          ${ins.length ? `<table class="l"><tbody><tr><td class="s">Largest home areas of in-commuters</td><td></td></tr>${ins.map(q => li(q, 0)).join('')}</tbody></table>` : ''}
+          ${outs.length ? `<table class="l"><tbody><tr><td class="s">Where residents commute to</td><td></td></tr>${outs.map(q => li(q, 1)).join('')}</tbody></table>` : ''}
+          ${rgNote('mobility', lv, k)}`;
+      }
+    } else comm = `<h3>Commuting</h3><p class="note"><button type="button" class="lnk" id="pvloadflows">Load commuting flows (LODES)</button></p>`;
+    return `<p class="note">Context layer: described, not scored. Transit is scored in Infrastructure; here it is described.</p>
+      <h3>Getting to work</h3><div class="grid">
+        ${cell('Drove alone', fv(m.drv, pc1), 'US ' + pc1(us(T.drove, T.workers)))}${cell('Carpooled', fv(m.carp, pc1), 'US ' + pc1(us(T.carpool, T.workers)))}
+        ${cell('Public transportation', fv(m.trn, pc1), 'US ' + pc1(us(T.transit, T.workers)))}${cell('Walked or cycled', fv(m.wlk, pc1), 'US ' + pc1(us(T.walk + T.bike, T.workers)))}
+        ${cell('Worked from home', fv(m.wfh, pc1), 'US ' + pc1(us(T.wfh, T.workers)))}${cell('Workers 16+', big(n.workers))}</div>
+      <h3>Time and vehicles</h3><div class="grid">
+        ${cell('Mean commute', fv(m.mins, x => f1(x) + ' min'), 'US ' + f1(us(T.travel_min, T.commuters)))}${cell('An hour or more', fv(m.l60, pc1), 'US ' + pc1(us(T.long60, T.c_base)))}
+        ${cell('Households with no vehicle', fv(m.nov, pc1), 'US ' + pc1(us(T.hh_noveh, T.hh_veh)))}${cell('Transit trips per resident', fv(m.tpc, f1), 'US ' + f1(us(T.upt, T.pop)))}</div>
+      <h3>Land use · ${m.settle == null ? '—' : esc(STL[m.settle][0])}</h3><div class="grid">
+        ${cell('Residents per square mile', fv(m.dens, big), 'US ' + big(Math.round(us(T.pop, T.land))))}${cell('Jobs per resident', fv(m.jpr, f2))}
+        ${m._st ? STL.map(([t], i) => cell(t, pc(m._st[i]))).join('') : ''}</div>
+      <p class="note">Commuting: ACS 2020–24 summed from tracts; settlement type: residents by the type of their tract (as in People & Migration).</p>
+      ${comm}${strip}${ctys}`;
   }
   function pplArea(a, A, strip, ctys) {
     const m = a.m, n = a.ho, U = D.hol.us, N = hoNat();
@@ -3343,7 +3407,7 @@ window.PillarView = (() => {
   }
 
   // swap county rows and shapes for atlas-unit rows and shapes (and back); every pillar's rows are swapped together
-  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
+  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
   const DSWAP = [['tkdet', 'tech'], ['xdet', 'infrastructure'], ['tdet', 'tourism'], ['ddet', 'industrial'], ['prdet', 'professional'], ['pdet', 'public'], ['fdet', 'finance'], ['hdet', 'health']];
   let geoOn = false;
   const CLASSK = { professional: 'jobs_private_54', tech: 'jobs_private_51' };   // pillars added after the atlas geography file: their class key
@@ -3403,14 +3467,14 @@ window.PillarView = (() => {
     $('#pvloading').style.display = 'none';
     ['#pvm', '#pvlv', '#pvtier', '#pvmode'].forEach(q => { $(q).parentElement.style.display = pid === 'regions' ? 'none' : ''; }); document.querySelector('#pv .pvsearch').style.display = pid === 'regions' ? 'none' : '';
     if (pid === 'regions') { rxFromHash(h); try { await rxEnsure(); rxRun(); if (RX.res && RX.res.an.length) rxOptionsSoon(); } catch (er) { $('#pvloading').style.display = 'grid'; $('#pvloading').textContent = 'The regions network could not be loaded: ' + er.message; return; } }
-    const flowsHere = pid === 'labor' || ((pid === 'infrastructure' || pid === 'tech' || pid === 'people' || GFL[pid]) && reg().files && reg().files.flows);
+    const flowsHere = pid === 'mobility' || ((pid === 'infrastructure' || pid === 'tech' || pid === 'people' || GFL[pid]) && reg().files && reg().files.flows);
     $('#pvflowctl').style.display = flowsHere && !ATL(lvH) ? '' : 'none';
     if (ATL(lvH)) { S.flows = false; $('#pvflows').checked = false; }
     const xm = $('#pvxmode');
     xm.style.display = pid === 'infrastructure' || pid === 'tech' ? '' : 'none';
     if (pid === 'infrastructure') { xm.innerHTML = '<option value="air">Air passengers</option><option value="freight">Freight (FAF zones)</option>'; xm.value = S.xmode || 'air'; }
     if (pid === 'tech') { xm.innerHTML = '<option value="asg">Company HQ → inventors</option><option value="co">Co-invention</option>'; xm.value = S.imode || 'asg'; }
-    $('#pvflowlab').textContent = pid === 'labor' ? 'Commuting flows' : pid === 'tech' ? 'Patent flows' : pid === 'people' ? 'Migration flows' : GFL[pid] ? GFL[pid].lab : 'Flows';
+    $('#pvflowlab').textContent = pid === 'mobility' ? 'Commuting flows' : pid === 'tech' ? 'Patent flows' : pid === 'people' ? 'Migration flows' : GFL[pid] ? GFL[pid].lab : 'Flows';
     if (pid === 'tech' && reg().files && reg().files.flows) { try { await ensureIFlows(); } catch (e) { } }
     if (first) { S.flows = false; $('#pvflows').checked = false; }
     if (pid === 'infrastructure') { try { await ensureXFlows(); } catch (e) { } }

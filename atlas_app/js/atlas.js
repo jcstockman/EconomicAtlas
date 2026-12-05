@@ -210,6 +210,7 @@
     research: 'Universities & Research: where research is done and higher education is a large employer: university R&D, nonprofit research institutes and colleges. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     health: 'Health Care: regional care centres, where patients come from elsewhere, and where drugs and devices are made. Its headline is size-adjusted. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     housing: 'Housing: what housing costs and how much is being built: prices, rents, rent burden, tenure, vacancy, permits and mortgage lending. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    mobility: 'Mobility & Land Use: how people get to work and how long it takes, households without a car, transit use, density and settlement, and commuting flows. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     people: 'People & Migration: who lives where and how fast places are growing: births, deaths and migration, age and origin, migration flows, and settlement and USDA county types. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     climate: 'Climate & Environment: natural hazard risk, climate, air quality and the energy mix. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     indices: 'Outcomes & Opportunity: how residents are doing (real income, poverty, prime-age employment, life expectancy, upward mobility) across <b>3,144</b> counties and the atlas geography, with the cross-pillar indices. Rates and medians; described, not ranked.',
@@ -266,6 +267,8 @@
     // successor does not have falls back to its default
     { const id0 = h.split(/[-!]/)[0], rp = A.reg.pillars.find(p => p.id === id0 && p.status === 'retired' && p.successor);
       if (rp) { h = rp.successor + h.slice(id0.length); try { history.replaceState(null, '', '#' + h); } catch (e) { } } }
+    // commuting moved from Talent to Mobility & Land Use (2026-12-05)
+    if (/^labor[^!]*!(.*&)?m=(jfr|rwh|frc|creg)(&|$)/.test(h)) { h = 'mobility' + h.slice(5); try { history.replaceState(null, '', '#' + h); } catch (e) { } }
     // Housing & Demographics split (2026-12-05): its links keep opening Housing, except those showing a People & Migration measure;
     // Outcomes links showing a settlement or USDA type open People & Migration
     if (/^housing[^!]*!(.*&)?m=(pch|pch1|dmig|imig|nat|pop25|medage|u18|a2544|a65|fbs|creg|typ)(&|$)/.test(h)) { h = 'people' + h.slice(7); try { history.replaceState(null, '', '#' + h); } catch (e) { } }

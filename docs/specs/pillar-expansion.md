@@ -8,7 +8,8 @@ Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, 
 | 2. Professional Services | done 2026-12-05 (atlas v240; `layers.md`, "Pillar expansion, stage 2") |
 | 3. Technology & Information; Innovation & Venture dissolved | done 2026-12-05 (atlas v241; `layers.md`, "Pillar expansion, stage 3") |
 | 4. Housing and People & Migration | done 2026-12-05 (atlas v243; `layers.md`, "Pillar expansion, stage 4") |
-| 5–7 | to do |
+| 5. Mobility & Land Use | done 2026-12-05 (atlas v244; `layers.md`, "Pillar expansion, stage 5") |
+| 6–7 | to do |
 
 ## Target
 

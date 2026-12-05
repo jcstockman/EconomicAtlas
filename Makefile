@@ -30,7 +30,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech outcomes inputs check
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility outcomes inputs check
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -127,6 +127,9 @@ tech:                            ## Technology & Information and the dissolution
 	$(PY) $(R)/pillars/build_tech.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 	$(PY) $(R)/pillars/dissolve_innovation.py --pillars $(abspath $(PILLARS))
 	for p in tech; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/$${p}_counties.json; done
+
+mobility:                        ## Mobility & Land Use context view (stage 5; after make outcomes and the infrastructure build): make mobility PILLARS=<atlas data/pillars>
+	$(PY) $(R)/pillars/build_mobility.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
 
 outcomes:                        ## Outcomes & Opportunity (after make atlas, which builds its components): make outcomes PILLARS=<atlas data/pillars>
 	$(PY) $(R)/pillars/build_outcomes.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
