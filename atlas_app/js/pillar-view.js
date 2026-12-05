@@ -1742,7 +1742,7 @@ window.PillarView = (() => {
   }
   // ---- Regions pillar: build regions interactively from flow networks (engine in js/regions-engine.js) ----
   const RX = { unit: 'cbsa', anchors: [], pins: {}, col: {}, par: {}, w: { comm: 1, mig: 1, pat: 1, dep: 0, con: 0, ptn: 0, air: 0 }, lambda: 150, maxd: 450, strand: true,
-    click: 'select', sel: null, hist: [], minPop: 50000, opts: null, optGen: 0, busy: '', grow: 20, gm: 'best', sm: 'pair', eng: {}, res: null, hash: null, fixed: null, cN: 30, cMin: 100000, bover: null, B: null, cmp: null, color: 'reg', IX: null, nest: [], show: 0, nM: 8, nm: 'comm', nestNote: '', split: false, nets: {}, t: 2, T: [0, 1, 2, 3].map(() => ({ anchors: [], pins: {}, col: {}, par: {}, fixed: null })), TN: ['Sub-national', 'State', 'Metropolitan', 'District'], rel: ['down', 'down', 'down', 'down'], TC: null, grp: null, ptier: -1 };
+    click: 'select', sel: null, su: null, hist: [], minPop: 50000, opts: null, optGen: 0, busy: '', grow: 20, gm: 'best', sm: 'pair', eng: {}, res: null, hash: null, fixed: null, cN: 30, cMin: 100000, bover: null, B: null, cmp: null, color: 'reg', IX: null, nest: [], show: 0, nM: 8, nm: 'comm', nestNote: '', split: false, nets: {}, t: 2, T: [0, 1, 2, 3].map(() => ({ anchors: [], pins: {}, col: {}, par: {}, fixed: null })), TN: ['Sub-national', 'State', 'Metropolitan', 'District'], rel: ['down', 'down', 'down', 'down'], TC: null, grp: null, ptier: -1 };
   const RXF = { comm: 'Commuting', mig: 'Migration', pat: 'Patient travel', dep: 'Deposit control', con: 'Federal contracts', ptn: 'Patents', air: 'Air trips' };
   const RXU = { cbsa: 'CBSAs', div: 'Divisions', county: 'Counties' };
   const rxUnitOf = (f, unit) => { const x = D.xw[f]; if (!x) return null; return unit === 'county' ? f : unit === 'div' ? (x[3] || x[2] || 'c' + f) : (x[2] || 'c' + f); };
@@ -1796,20 +1796,20 @@ window.PillarView = (() => {
   }
   // the switch: pieces <-> whole county, anchors carried across
   function rxSetSplit(on) {
-    if (on === RX.split) return;
+    if (on === RX.split) return; RX.su = null;
     const whole = RX.unit === 'county' ? '06037' : RX.unit === 'div' ? '31084' : '31080';
     rxPush(); const na = [], seen = new Set(), col = {};
     const cv = c => on ? (c === whole ? 'LA0' : c) : (/^LA\d$/.test(c) ? whole : c);
     RX.anchors.forEach(c => { const n = cv(c); if (!seen.has(n)) { seen.add(n); na.push(n); if (RX.col[c] != null && col[n] == null) col[n] = RX.col[c]; } });
     RX.T.forEach((T, k) => { if (k === RX.t) return; const s2 = new Set(); T.anchors = T.anchors.map(cv).filter(x => !s2.has(x) && s2.add(x)); T.pins = {}; T.col = {}; T.par = {}; T.fixed = null; });
-    RX.split = on; RX.anchors = na; RX.col = col; RX.pins = {}; RX.par = {}; RX.fixed = null; RX.res = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.sel = null;
+    RX.split = on; RX.anchors = na; RX.col = col; RX.pins = {}; RX.par = {}; RX.su = null; RX.fixed = null; RX.res = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.sel = null;
     RX.busy = 'Rebuilding the network…'; panel();
     rxEnsure().then(() => { RX.busy = ''; rxRefresh(true); });
   }
   // assignment, region totals, colours
   // ---- tiers: four nested region sets; the active one is edited, each stays inside the nearest non-empty tier above ----
   function rxSave() { RX.T[RX.t] = { anchors: RX.anchors, pins: RX.pins, col: RX.col, par: RX.par, fixed: RX.fixed }; }
-  function rxLoad(t) { const T = RX.T[t]; RX.t = t; RX.anchors = T.anchors; RX.pins = T.pins; RX.col = T.col; RX.par = T.par; RX.fixed = T.fixed; RX.sel = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.hist = []; }
+  function rxLoad(t) { const T = RX.T[t]; RX.t = t; RX.su = null; RX.anchors = T.anchors; RX.pins = T.pins; RX.col = T.col; RX.par = T.par; RX.fixed = T.fixed; RX.sel = null; RX.opts = null; RX.IX = null; RX.cmp = null; RX.hist = []; }
   const rxParentOf = (t, skip) => { for (let k = t - 1; k >= 0; k--) if (k !== skip && RX.T[k].anchors.length) return k; return -1; };
   // rel[k]: how tier k and the nearest non-empty tier below relate: 'down' = the lower tier fits inside k; 'up' = k is built from whole lower regions
   const rxCP = (t, skip) => { const p = rxParentOf(t, skip); return p >= 0 && RX.rel[p] !== 'up' ? p : -1; };
@@ -1962,6 +1962,8 @@ window.PillarView = (() => {
     gSel.append('path').attr('class', 'pv-rxb').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && noLA(a, b) && rxRegOfF(gid(a)) !== rxRegOfF(gid(b)))));
     if (RX.ptier >= 0) { const P = rxTierRes(RX.ptier), pof = id => { const u = r.e.cu.get(id); return u == null ? -1 : P.lab[u]; }; gSel.append('path').attr('class', 'pv-rxb2').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && noLA(a, b) && pof(gid(a)) !== pof(gid(b))))); }
     if (RX.show > 0 && RX.nest[RX.show - 1]) { const e = r.e, gof = id => { const u = e.cu.get(id); return u == null ? -1 : rxGroupOf(u, RX.show); }; gSel.append('path').attr('class', 'pv-rxb2').attr('d', path(topojson.mesh(D.ct, obj, (a, b) => a !== b && noLA(a, b) && gof(gid(a)) !== gof(gid(b))))); return; }
+    if (RX.su != null && r.e.cty[RX.su]) { const fs = new Set(r.e.cty[RX.su]); const la = RX.LA && r.e.units[RX.su][0].startsWith('LA') ? RX.LA.geo.features.filter(f => f.id === r.e.units[RX.su][0]) : [];
+      gSel.append('path').attr('class', 'pv-rxu').attr('d', path({ type: 'FeatureCollection', features: la.length ? la : D.feat.filter(f => fs.has(f.id)) })); }
     gSel.selectAll('circle.rxa').data(r.an.map((u, i) => ({ u, i, p: proj([r.e.lon[u], r.e.lat[u]]) })).filter(d => d.p)).join('circle').attr('class', 'rxa')
       .attr('cx', d => d.p[0]).attr('cy', d => d.p[1]).attr('r', 3.6 / K).attr('stroke-width', 1.2 / K)
       .on('mousemove', (ev, d) => tipAt(ev, `<b>${esc(rxName(r.e, d.u))}</b><div class="m">Anchor of region ${d.i + 1}</div>`)).on('mouseleave', () => { $('#pvtip').style.display = 'none'; })
@@ -1975,7 +1977,7 @@ window.PillarView = (() => {
     h += `<div><span class="m">Residents:</span> <span class="v">${big(e.pop[u])}</span></div>`;
     if (r && r.an.length && r.lab[u] >= 0) { const g = r.R[r.lab[u]]; h += `<div><span class="m">${esc(RX.TN[RX.t])}:</span> <span class="v">${esc(rxName(e, g.top))}</span> <span class="m">(${big(g.pop)} residents)</span></div>`; if (r.an.includes(u)) h += '<div class="m">Anchor</div>'; RX.TN.forEach((tn, k) => { if (k === RX.t || !RX.T[k].anchors.length) return; const TR = rxTierRes(k); if (!TR || TR.lab[u] < 0) return; const g = rxTierR(TR)[TR.lab[u]]; h += `<div><span class="m">${esc(tn)}:</span> <span class="v">${esc(rxName(e, g.top))}</span></div>`; }); for (let j = 1; j <= RX.nest.length; j++) { const L = RX.nest[j - 1], g = rxGroupOf(u, j); if (g >= 0) h += `<div><span class="m">Level ${j + 1}:</span> <span class="v">${esc(L.names[g])}</span> <span class="m">(${big(L.R[g].pop)})</span></div>`; } if (RX.pins[e.units[u][0]]) h += '<div class="m">Pinned</div>'; }
     { const X = rxIdx(); if (X) { const pl = X.pull[u]; h += `<div><span class="m">Hub pull:</span> <span class="v">${isFinite(pl.hub) ? f2(pl.hub) + '×' : '–'}</span> <span class="m">(jobs ${isFinite(pl.jobs) ? f2(pl.jobs) : '–'}, care ${isFinite(pl.care) ? f2(pl.care) : '–'})</span></div><div><span class="m">Reach:</span> <span class="v">${big(X.reach[u])}</span>${X.par[u] >= 0 ? ` <span class="m">· looks to ${esc(rxName(e, X.par[u]))}</span>` : ''}</div><div><span class="m">Self-containment:</span> <span class="v">${isFinite(X.us[u]) ? pc(X.us[u]) : '–'}</span>${X.int && isFinite(X.int[u]) ? ` <span class="m">· integration</span> <span class="v">${pc(X.int[u])}</span>` : ''}</div>`; } }
-    h += `<div class="m">${RX.click === 'add' ? 'Click to add it as an anchor' : RX.click === 'pin' ? (RX.sel != null ? 'Click to pin it to the selected region' : 'Select a region first, then click to pin') : 'Click to select its region'}</div>`;
+    h += `<div class="m">${RX.click === 'add' ? 'Click to add it as an anchor' : RX.click === 'move' ? 'Click to move it to a neighbouring region' : RX.click === 'pin' ? (RX.sel != null ? 'Click to pin it to the selected region' : 'Select a region first, then click to pin') : 'Click to select its region'}</div>`;
     return h;
   }
   function rxClick(f) {
@@ -1984,6 +1986,7 @@ window.PillarView = (() => {
     if (RX.click === 'add') { rxAdd(code); return; }
     if (RX.click === 'pin') { if (RX.sel == null) return; rxPush(); RX.pins[code] = RX.anchors[RX.sel]; rxRefresh(true); return; }
     const r = RX.res; if (!r || !r.an.length) { RX.click = 'add'; rxAdd(code); return; }
+    if (RX.click === 'move') { RX.su = RX.su === u ? null : u; if (RX.su != null && r.lab[u] >= 0) RX.sel = r.lab[u]; rxRefresh(false); return; }
     const g = r.lab[u]; RX.sel = RX.sel === g ? null : g; rxRefresh(false);
   }
   const rxPush = (keep) => { RX.hist.push({ a: RX.anchors.slice(), p: { ...RX.pins }, f: RX.fixed }); if (!keep) RX.fixed = null; if (RX.hist.length > 100) RX.hist.shift(); };
@@ -1993,6 +1996,36 @@ window.PillarView = (() => {
     if (par === undefined && r && r.an.length && r.lab[u] >= 0) par = RX.anchors[r.lab[u]];
     if (par) RX.par[code] = par;
     RX.anchors.push(code); RX.sel = RX.anchors.length - 1; rxRefresh(true);
+  }
+  // assign a unit to a neighbouring region (2026-12-05): a pin to that region's anchor, kept in the link
+  function rxMove(u, i) {
+    const e = rxE(), r = RX.res; if (!e || !r || i == null || !r.R[i]) return;
+    const code = e.units[u][0], a = RX.anchors[i]; if (!a) return;
+    if (r.an.includes(u) || r.lab[u] === i) return;
+    rxPush(); RX.pins[code] = a; RX.su = u; RX.sel = i; rxRefresh(true);
+  }
+  // the regions a unit borders (its own excluded), with the share of its link weight going to each; regions it may not join
+  // (another region of the tier above, in a top-down tier) are flagged
+  function rxNeighbours(u) {
+    const e = rxE(), r = RX.res; if (!e || !r) return [];
+    const own = r.lab[u], tie = new Map(); let tot = 0;
+    for (const [v, w] of (e.nb && e.nb[u]) || []) { tot += w; const g = r.lab[v]; if (g >= 0) tie.set(g, (tie.get(g) || 0) + w); }
+    const near = new Set(); (e.adj[u] || []).forEach(v => { const g = r.lab[v]; if (g >= 0 && g !== own) near.add(g); });
+    const G = RX.grp;
+    return [...near].map(g => ({ g, tie: tot > 0 ? (tie.get(g) || 0) / tot : 0, ok: !G || G[r.an[g]] === G[u] })).sort((a, b) => (b.ok - a.ok) || (b.tie - a.tie) || (r.R[b.g].pop - r.R[a.g].pop))
+      .concat([{ g: own, tie: tot > 0 ? (tie.get(own) || 0) / tot : 0, own: true }]);
+  }
+  function rxUnitCard() {
+    const e = rxE(), r = RX.res, u = RX.su; if (!e || !r || u == null || u >= e.n) return '';
+    const code = e.units[u][0], own = r.lab[u], pin = RX.pins[code], isA = r.an.includes(u);
+    const L = rxNeighbours(u), mine = L.find(x => x.own), nbrs = L.filter(x => !x.own);
+    const up = RX.rel[RX.t] === 'up' && rxChildOf(RX.t) >= 0, P = RX.ptier >= 0 ? RX.TN[RX.ptier] : '';
+    const rows = nbrs.map(x => `<tr><td><i class="dot" style="background:${rxCol(x.g)}"></i>${esc(rxName(e, r.R[x.g].top))}${x.ok ? '' : ` <span class="small">(another ${esc(P)} region)</span>`}</td><td class="n">${pc(x.tie)}</td><td>${x.ok && !isA && !up ? `<button type="button" class="pvbtn" data-rxmove="${x.g}">Move here</button>` : ''}</td></tr>`).join('');
+    return `<div class="card"><h3>${esc(rxName(e, u))} <button type="button" class="lnk" data-rxact="unsu">Close</button></h3>
+      <p class="small">${big(e.pop[u])} residents · in <button type="button" class="lnk" data-rxsel="${own}"><i class="dot" style="background:${rxCol(own)}"></i>${esc(rxName(e, r.R[own].top))}</button>${mine ? ` (${pc(mine.tie)} of its link weight)` : ''}${pin ? ` · <b>moved by hand</b> <button type="button" class="lnk" data-rxunpin="${esc(code)}">return it to automatic</button>` : ''}</p>
+      ${isA ? '<p class="note">This unit anchors its region; remove the anchor (✕ in the list) or make another unit the anchor before moving it.</p>' : up ? `<p class="note">This tier is built from whole ${esc(RX.TN[rxChildOf(RX.t)])} regions: move units in that tier.</p>` : ''}
+      ${nbrs.length ? `<table class="l"><thead><tr><td class="s">Neighbouring region</td><td class="n s" title="Share of the unit's link weight (commuting, migration, patients and the other flows switched on) going to the region">Ties</td><td></td></tr></thead><tbody>${rows}</tbody></table>
+      <p class="small">Regions the unit borders, with the share of its weighted flow links that go to each. A moved unit is pinned: it stays in its new region while anchors and settings change (stranded pieces are left alone), until you return it to automatic; Undo reverses the move.</p>` : '<p class="note">It borders no other region.</p>'}</div>`;
   }
   function rxRemove(i) { rxPush(); const c = RX.anchors[i]; RX.anchors.splice(i, 1); Object.keys(RX.pins).forEach(k => { if (RX.pins[k] === c) delete RX.pins[k]; }); RX.sel = null; rxRefresh(true); }
   function rxUndo() { const h = RX.hist.pop(); if (!h) return; RX.anchors = h.a; RX.pins = h.p; RX.fixed = h.f || null; RX.sel = null; rxRefresh(true); }
@@ -2170,10 +2203,12 @@ window.PillarView = (() => {
     const csv = rows.map(x => x.map(v => /[",]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `regions-${RX.unit}-${RX.TN[RX.t].toLowerCase().replace(/[^a-z]+/g, '-')}-${r.an.length}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-  const rxHash = () => { rxSave(); const any = RX.T.some(T => T.anchors.length); return 'regions' + (any || RX.unit !== 'cbsa' || RX.split || RX.t !== 2 ? `-a-${RX.unit}-${RX.T.map(T => T.anchors.join('.')).join('_')}-t${RX.t}${RX.split ? '-s' : '-w'}-r${RX.rel.map(x => x === 'up' ? 'u' : 'd').join('')}-n${RX.TN.map(x => encodeURIComponent(x).replace(/-/g, '%2D').replace(/~/g, '%7E')).join('~')}` : ''); };
+  const rxHash = () => { rxSave(); const any = RX.T.some(T => T.anchors.length); return 'regions' + (any || RX.unit !== 'cbsa' || RX.split || RX.t !== 2 ? `-a-${RX.unit}-${RX.T.map(T => T.anchors.join('.')).join('_')}-t${RX.t}${RX.split ? '-s' : '-w'}-r${RX.rel.map(x => x === 'up' ? 'u' : 'd').join('')}-n${RX.TN.map(x => encodeURIComponent(x).replace(/-/g, '%2D').replace(/~/g, '%7E')).join('~')}${RX.T.some(T => Object.keys(T.pins).length) ? '-p' + RX.T.map(T => Object.entries(T.pins).map(([u, a]) => u + ':' + a).join('.')).join('_') : ''}` : ''); };
   function rxFromHash(h) { const p = (h || '').split('-'); if (p[1] === 'a' && RXU[p[2]]) { RX.unit = p[2]; const ts = (p[3] || '').split('_'), nmP = p.slice(4).find(x => /^n./.test(x)), names = nmP ? nmP.slice(1).split('~').map(x => { try { return decodeURIComponent(x); } catch (er) { return x; } }) : null, nt = Math.max(ts.length > 1 ? ts.length : 4, names ? names.length : 0);
       RX.T = Array.from({ length: nt }, (_, k) => ({ anchors: ts.length > 1 ? (ts[k] || '').split('.').filter(Boolean) : k === 2 ? ts[0].split('.').filter(Boolean) : [], pins: {}, col: {}, par: {}, fixed: null }));
-      RX.TN = Array.from({ length: nt }, (_, k) => (names && names[k]) || ['Sub-national', 'State', 'Metropolitan', 'District'][k] || 'Tier ' + (k + 1)); const rlP = p.slice(4).find(x => /^r[du]+$/.test(x)), allUp = p.slice(4).includes('u'); RX.rel = Array.from({ length: nt }, (_, k) => rlP ? (rlP[k + 1] === 'u' ? 'up' : 'down') : allUp ? 'up' : 'down'); const tt = p.slice(4).find(x => /^t\d+$/.test(x)); RX.split = !p.slice(4).includes('w'); /* links: -w whole, -s split; older links without either were split (the old default) */ rxLoad(Math.min(nt - 1, tt ? +tt.slice(1) : 2)); RX.col = {}; RX.par = {}; RX.pins = {}; } }
+      RX.TN = Array.from({ length: nt }, (_, k) => (names && names[k]) || ['Sub-national', 'State', 'Metropolitan', 'District'][k] || 'Tier ' + (k + 1)); const rlP = p.slice(4).find(x => /^r[du]+$/.test(x)), allUp = p.slice(4).includes('u'); RX.rel = Array.from({ length: nt }, (_, k) => rlP ? (rlP[k + 1] === 'u' ? 'up' : 'down') : allUp ? 'up' : 'down'); const tt = p.slice(4).find(x => /^t\d+$/.test(x)); RX.split = !p.slice(4).includes('w'); /* links: -w whole, -s split; older links without either were split (the old default) */
+      const pnP = p.slice(4).find(x => /^p.*:/.test(x)); if (pnP) pnP.slice(1).split('_').forEach((tp, k) => { if (RX.T[k]) tp.split('.').filter(Boolean).forEach(x => { const [u, a] = x.split(':'); if (u && a) RX.T[k].pins[u] = a; }); });   // moved units (2026-12-05)
+      rxLoad(Math.min(nt - 1, tt ? +tt.slice(1) : 2)); RX.col = {}; RX.par = {}; } }
   function rxLegend() {
     const r = RX.res, n = r ? r.an.length : 0;
     if (RX.color !== 'reg') { const sc = rxScale(), st = d3.range(0, 1.0001, 0.1); const g = RX.color === 'reach' ? st.map(t => sc.fn(1e4 * Math.pow(3000, t))) : RX.color === 'hub' ? st.map(t => sc.fn(Math.exp(Math.log(0.5) + t * Math.log(4)))) : st.map(t => sc.fn((RX.color === 'self' ? 0.4 : 0.3) + t * (RX.color === 'self' ? 0.6 : 0.7)));
@@ -2189,7 +2224,7 @@ window.PillarView = (() => {
     const busy = RX.busy ? `<p class="note"><b>${esc(RX.busy)}</b>${RX.busy.startsWith('Building') ? ' <button type="button" class="lnk" data-rxact="stop">Stop</button>' : ''}</p>` : '';
     const units = `<h3>Units</h3>${seg('unit', [['cbsa', 'CBSAs'], ['div', 'Divisions'], ['county', 'Counties']], RX.unit)}<p class="small">${RX.unit === 'cbsa' ? 'Metro and micro areas, plus each county outside them.' : RX.unit === 'div' ? 'As CBSAs, but the 13 metros the Census divides count as their 37 metropolitan divisions.' : 'Every county in the lower 48 states.'} ${f0(e.n)} units.</p><label class="tog"><input type="checkbox" id="rxsplit"${RX.split ? ' checked' : ''}> Split Los Angeles County into four pieces</label>`;
     const colm = `<h3>Colour the map by</h3><div class="lchips" role="group" aria-label="Colour the map by">${Object.entries(RXI).map(([k, t]) => `<button type="button" data-rxcol="${k}" aria-pressed="${RX.color === k}"${k === 'int' && !n ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
-    const clickm = `<h3>Clicking the map</h3>${seg('click', [['select', 'Selects a region'], ['add', 'Adds an anchor'], ['pin', 'Pins to selected']], RX.click)}`;
+    const clickm = `<h3>Clicking the map</h3>${seg('click', [['select', 'Selects a region'], ['move', 'Moves a unit'], ['add', 'Adds an anchor'], ['pin', 'Pins to selected']], RX.click)}${RX.click === 'move' ? '<p class="small">Click a unit, then choose one of the regions it borders.</p>' : ''}`;
     const addBox = `<div class="cmpbar"><input id="rxq" list="rxqlist" placeholder="Add an anchor by name" autocomplete="off" aria-label="Add an anchor by name" style="flex:1"><datalist id="rxqlist">${e.units.filter(u => u[2] >= (RX.unit === 'county' ? 20000 : 0)).map(u => `<option value="${esc(u[1])}">`).join('')}</datalist></div>`;
     const grow = `<h3>Build automatically</h3><div class="cmpbar">Grow to <input type="number" id="rxgrow" min="1" max="600" value="${RX.grow}" style="width:4.5em" aria-label="Number of regions"> regions by <select id="rxgm" aria-label="Method">${opt('best', RX.gm, 'adding the best next anchor')}${opt('largest', RX.gm, 'splitting the largest region')}${opt('weak', RX.gm, 'splitting the loosest region')}</select> <button type="button" class="pvbtn" data-rxact="grow">Go</button></div>
       <div class="cmpbar">Flow communities: about <input type="number" id="rxcn" min="1" max="600" value="${RX.cN}" style="width:4.5em" aria-label="Number of communities"> regions of <select id="rxcmin" aria-label="Smallest community">${[25000, 50000, 100000, 250000, 500000].map(v => opt(String(v), String(RX.cMin), f0(v) + '+')).join('')}</select> <button type="button" class="pvbtn" data-rxact="comm">Go</button></div>
@@ -2204,7 +2239,7 @@ window.PillarView = (() => {
         <p class="small">Anchor ${esc(rxName(e, g.anchor))} · ${big(g.pop)} residents · ${f0(g.n)} units${ins != null ? ` · ${pc(ins)} of resident workers work inside it` : ''}</p>${prt.length ? `<p class="small">Most tied to: ${prt.map(([b]) => `<button type="button" class="lnk" data-rxsel="${b}">${esc(rxName(e, r.R[b].top))}</button>`).join(', ')}. Widest reach inside: ${esc(rxName(e, hubU))}.</p>` : ''}
         <div class="cmpbar">Split it by <select id="rxsm" aria-label="Split method">${opt('pair', RX.sm, 'best pair of anchors')}${opt('best', RX.sm, 'best new anchor inside')}${opt('weak', RX.sm, 'weakest link')}</select> <button type="button" class="pvbtn" data-rxact="split">Split</button></div>
         <div class="cmpbar"><button type="button" class="lnk" data-rxact="merge">Merge it into its neighbours</button> · <button type="button" class="lnk" data-rxact="recentre">Make ${esc(rxName(e, g.top))} its anchor</button></div>
-        <table class="l"><tbody>${mem.slice(0, 12).map(u => `<tr><td>${esc(rxName(e, u))}${RX.pins[e.units[u][0]] ? ' <span class="small">(pinned <button type="button" class="lnk" data-rxunpin="${esc(e.units[u][0])}">unpin</button>)</span>' : ''}</td><td class="n">${big(e.pop[u])}</td></tr>`).join('')}</tbody></table>${mem.length > 12 ? `<p class="small">Largest 12 of ${f0(mem.length)} units.</p>` : ''}</div>`;
+        <table class="l"><tbody>${mem.slice(0, 12).map(u => `<tr${RX.su === u ? ' class="on"' : ''}><td>${esc(rxName(e, u))}${RX.pins[e.units[u][0]] ? ' <span class="small">(pinned <button type="button" class="lnk" data-rxunpin="${esc(e.units[u][0])}">unpin</button>)</span>' : ''}</td><td class="n">${big(e.pop[u])}</td><td>${r.an.includes(u) ? '<span class="small">anchor</span>' : `<button type="button" class="lnk" data-rxsu="${u}" title="Move it to a neighbouring region">move</button>`}</td></tr>`).join('')}</tbody></table>${mem.length > 12 ? `<p class="small">Largest 12 of ${f0(mem.length)} units.</p>` : ''}</div>`;
     })() : '';
     const IX = n ? rxIdx() : null;
     const list = n ? `<h3>Regions by population</h3><table class="l"><thead><tr><td class="s">Region</td><td class="n s">Residents</td><td class="n s">Units</td><td class="n s" title="Resident workers who work inside the region">Self-contained</td><td></td></tr></thead><tbody>${r.R.map((g, i) => [g, i]).sort((a, b) => b[0].pop - a[0].pop).map(([g, i]) => {
@@ -2245,7 +2280,7 @@ window.PillarView = (() => {
     const anchorsTxt = n ? `<p class="small">Anchors in the order added: ${RX.anchors.map(c => esc(rxName(e, e.idx.get(c)))).join(', ')}.</p>` : '';
     return `<h2>Regions</h2><p class="full">Build regions from how places are tied together: where people commute, move house and go to hospital, and optionally where banks, contractors, inventors and air travellers link them. Set anchors and every unit joins the anchor it is most strongly linked to on the flow network.</p>
       ${busy}${units}${tiers}${colm}<h3>Anchors</h3>${addBox}<div class="cmpbar"><button type="button" class="lnk" data-rxact="undo"${RX.hist.length ? '' : ' disabled'}>Undo</button> · <button type="button" class="lnk" data-rxact="clear"${n ? '' : ' disabled'}>Clear this tier</button>${n ? ` · <button type="button" class="lnk" data-rxact="csv">Download CSV</button> · <button type="button" class="lnk" data-rxact="link">Copy link</button>` : ''}</div>
-      ${clickm}${fxn}${kp}${sel}${grow}${list}${opts}${cent}${bench}${flows}${anchorsTxt}
+      ${clickm}${fxn}${kp}${rxUnitCard()}${sel}${grow}${list}${opts}${cent}${bench}${flows}${anchorsTxt}
       <h3>Method</h3><p class="note">Flow distance = −ln of the strongest chain of step shares from the anchor (each step: the share of a unit's links that go to the next unit). Units with no flow path join the nearest anchor on the map. Commuting: LODES8 2024, every county pair; migration: IRS 2022–23; patient travel: Medicare fee-for-service inpatient stays 2025; deposits: FDIC 2025; contracts: USAspending FY2025; patents: PatentsView 2021–25; air trips: DB1B 2024–25. Each unit keeps its 12 strongest links per flow (20 for counties) within 600 km. Lower 48 states and DC.</p>`;
   }
   function rxWire(host) {
@@ -2263,16 +2298,19 @@ window.PillarView = (() => {
     on('[data-rxadd]', 'click', ev => rxAdd(ev.currentTarget.dataset.rxadd));
     on('[data-rxbo]', 'click', ev => { const k = ev.currentTarget.dataset.rxbo; RX.bover = RX.bover === k ? null : k; drawSel(); panel(); });
     on('[data-rxbs]', 'click', ev => rxBenchStart(ev.currentTarget.dataset.rxbs));
+    on('[data-rxsu]', 'click', ev => { const u = +ev.currentTarget.dataset.rxsu; RX.su = RX.su === u ? null : u; rxRefresh(false); });
+    on('[data-rxmove]', 'click', ev => { if (RX.su != null) rxMove(RX.su, +ev.currentTarget.dataset.rxmove); });
     on('[data-rxunpin]', 'click', ev => { rxPush(); delete RX.pins[ev.currentTarget.dataset.rxunpin]; rxRefresh(true); });
     on('[data-rxact]', 'click', async ev => {
       const a = ev.currentTarget.dataset.rxact;
       if (a === 'undo') rxUndo();
-      else if (a === 'clear') { rxPush(); RX.fixed = null; RX.anchors = []; RX.pins = {}; RX.col = {}; RX.par = {}; RX.sel = null; RX.opts = null; rxRefresh(true); }
+      else if (a === 'clear') { rxPush(); RX.fixed = null; RX.anchors = []; RX.pins = {}; RX.col = {}; RX.par = {}; RX.sel = null; RX.su = null; RX.opts = null; rxRefresh(true); }
       else if (a === 'stop') RX.busy = 'stop';
       else if (a === 'grow') { RX.grow = +$('#rxgrow').value || RX.grow; RX.gm = $('#rxgm').value; await rxGrow(RX.grow, RX.gm); }
       else if (a === 'split') { RX.sm = $('#rxsm').value; await rxSplit(RX.sel, RX.sm); }
       else if (a === 'merge') rxRemove(RX.sel);
       else if (a === 'unsel') { RX.sel = null; rxRefresh(false); }
+      else if (a === 'unsu') { RX.su = null; rxRefresh(false); }
       else if (a === 'recentre') { const g = RX.res.R[RX.sel], e = rxE(), old = RX.anchors[RX.sel], nw = e.units[g.top][0]; if (nw !== old && !RX.anchors.includes(nw)) { rxPush(); RX.anchors[RX.sel] = nw; RX.col[nw] = RX.col[old]; rxRefresh(true); } }
       else if (a === 'fillgroup') { RX.nM = +$('#rxnm').value || RX.nM; RX.nm = $('#rxnmeth').value; await rxFillFromBelow(RX.nM, RX.nm); }
       else if (a === 'fillup') rxFillFromAbove();
