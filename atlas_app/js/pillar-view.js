@@ -42,7 +42,7 @@ window.PillarView = (() => {
     cs.forEach((c, i) => { const p2 = cp + c / tot, i2 = ci + c * mean[i] / inc; area += (p2 - cp) * (ci + i2) / 2; cp = p2; ci = i2; });
     return 1 - 2 * area + d3.sum(cs, (c, i) => (c / tot) * (c * mean[i] / inc) * gw[i]);
   }
-  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'climate', 'indices']), isCtx = pid => CTX.has(pid);
+  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'fiscal', 'climate', 'indices']), isCtx = pid => CTX.has(pid);
   const LV = { county: 'Counties', cbsa: 'CBSAs', div: 'Divisions', csa: 'CSAs', unit: 'Atlas units', district: 'Districts', subregion: 'Sub-Metros', metro: 'Metro areas' };
   const OMB = ['county', 'cbsa', 'div', 'csa'], ATLV = ['metro', 'subregion', 'district', 'unit'], ATL = lv => ATLV.includes(lv);
   const NOATL = new Set(['creg', 'freg', 'mega', 'rgx']);   // measures built on county flows or county regions
@@ -78,7 +78,7 @@ window.PillarView = (() => {
     ['p_np', 'Nonprofit research', 'Federal research grants FY2025 to non-university nonprofits: NIH, plus NSF, NASA, DOE, DoD, NOAA, NIST, USDA and AHRQ research programs (USAspending)'],
     ['p_he', 'Higher education', 'College and university jobs, NAICS 6112 + 6113, private, state and local (QCEW 2025)']];
   const COMP = { research: RS_COMP, labor: LAB_COMP, tech: TECH_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, energy: EN_COMP, professional: PRO_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
-  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
+  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', fiscal: 'Public Finance', climate: 'Climate & Environment', indices: 'Outcomes & Opportunity', composite: 'Composite', regions: 'Regions' };
   const PDATA = { cpi: () => D.cpiC, research: () => D.rs, tech: () => D.tech, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, energy: () => D.en, professional: () => D.pro, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['tech', 'Technology & Information', 'p_tech'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Manufacturing', 'p_ind'], ['energy', 'Energy & Resources', 'p_en'], ['professional', 'Professional Services', 'p_pro'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
@@ -367,6 +367,28 @@ window.PillarView = (() => {
       { k: 'rwh', t: 'Resident workers who work here', d: 'Share of employed residents whose main job is in the area (LODES). Lower means more out-commuting. Context, not scored.', kind: 'lin', f: v => pc(v), ratio: true, flows: true },
       { k: 'frc', t: 'Commuting regions (clustered)', d: 'Regions built from county-to-county commuting (LODES 2024): neighbouring counties merge by flow strength, as in the USDA commuting-zone method. Choose the number of regions in the panel.', kind: 'freg', src: 'commute', f: v => v },
       { k: 'creg', t: 'Commute regions (top destination)', d: 'Each unit joins the larger job centre that draws the most of its resident workers, when that share reaches the threshold; chains resolve to the final hub. Shade = share of resident workers commuting to the top destination.', kind: 'creg', f: v => pc(v), ratio: true, flows: true },
+    ],
+    fiscal: [
+      { k: 'fx_tpc', t: 'Local taxes per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Property, sales, income and other taxes.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_ppc', t: 'Property tax per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_psh', t: 'Property tax share of local taxes', d: 'Property taxes ÷ all local taxes (Census of Governments 2022).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'fx_ssh', t: 'Sales tax share of local taxes', d: 'General and selective sales taxes (fuel, utilities, hotels, tobacco...) ÷ all local taxes (Census of Governments 2022).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'fx_ish', t: 'Income tax share of local taxes', d: 'Local individual and corporate income taxes ÷ all local taxes (Census of Governments 2022); most places levy none.', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'fx_rpc', t: 'General revenue per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Taxes, charges, miscellaneous revenue and aid from the state and federal governments; utilities left out. Hospitals, airports and other special districts count where Census places them.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_aid', t: 'State and federal aid share of revenue', d: 'Aid from the state and federal governments ÷ general revenue (Census of Governments 2022).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'fx_epc', t: 'Local spending per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Direct general expenditure (operations, construction, assistance, interest); utilities left out.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_k12', t: 'School spending per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Elementary and secondary education, all governments (school districts and city or county school systems).', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_k12s', t: 'Schools share of local spending', d: 'Elementary and secondary education ÷ direct general expenditure (Census of Governments 2022).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'fx_safe', t: 'Public safety spending per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Police, fire protection and corrections.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_hwy', t: 'Highway spending per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Regular and toll highways, operations and construction.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_hh', t: 'Hospital and health spending per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Public hospitals (including hospital authorities) and health.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_soc', t: 'Welfare and housing spending per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Public welfare, and housing and community development.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_cap', t: 'Construction share of local spending', d: 'Construction ÷ direct general expenditure (Census of Governments 2022).', kind: 'lin', f: v => pc(v), ratio: true },
+      { k: 'fx_dpc', t: 'Local debt per resident', d: 'Long-term debt outstanding at the end of fiscal 2022, all the area\u2019s local governments (Census of Governments 2022) ÷ residents 2022.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_dch', t: 'Change in local debt over the year', d: 'Long-term debt at the end of fiscal 2022 ÷ at its start, less 1 (Census of Governments 2022).', kind: 'lin', f: v => pcs(v), ratio: true },
+      { k: 'fx_int', t: 'Interest share of revenue', d: 'Interest on general debt ÷ general revenue (Census of Governments 2022).', kind: 'lin', f: v => pc1(v), ratio: true },
+      { k: 'fx_upc', t: 'Utility revenue per resident', d: 'Census of Governments 2022 (finance): the area\u2019s local governments summed (counties, municipalities, townships, special districts, school districts), fiscal years ending by June 2022, ÷ residents 2022. Public water, electric, gas and transit systems.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'fx_gov', t: 'Local governments per 10,000 residents', d: 'County, municipal, township, special district and independent school district governments based in the area (2022 Census of Governments; each counted where most of its residents are) per 10,000 residents 2022.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
     ],
     climate: [
       { k: 'ealpc', t: 'Expected annual loss per resident', d: 'FEMA NRI expected annual loss to buildings, people and agriculture from 18 natural hazards ÷ residents.', kind: 'lin', f: v => '$' + f0(v), ratio: true },
@@ -725,7 +747,7 @@ window.PillarView = (() => {
   // which combine pillars, wait for what they combine.
   const SPEC = { tech: ['tech', 'counties', 'tkdet', 'detail'], infrastructure: ['infra', 'counties', 'xdet', 'detail'], tourism: ['tour', 'counties', 'tdet', 'detail'],
     industrial: ['ind', 'counties', 'ddet', 'detail'], energy: ['en', 'counties', 'edet', 'detail'], professional: ['pro', 'counties', 'prdet', 'detail'], public: ['pub', 'counties', 'pdet', 'detail'], finance: ['fin', 'counties', 'fdet', 'detail'],
-    health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'], mobility: ['mob', 'counties', null, null],
+    health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'], mobility: ['mob', 'counties', null, null], fiscal: ['fis', 'counties', 'fsdet', 'detail'],
     climate: ['cl', 'counties', 'cdec', 'declarations'], indices: ['oc', 'counties', null, null] };
   const regP = id => window.Atlas.reg.pillars.find(p => p.id === id);
   const inflight = new Map();
@@ -946,6 +968,15 @@ window.PillarView = (() => {
         nf.forEach((x, i) => { a.mo[x] += v[i] || 0; });
       }
     }
+    if (pid === 'fiscal' && D.fis) {
+      const nf = D.fis.fields;
+      for (const [f, v] of Object.entries(D.fis.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.fs) a.fs = Object.fromEntries(nf.map(x => [x, 0]));
+        nf.forEach((x, i) => { a.fs[x] += v[i] || 0; });
+      }
+    }
     if (pid === 'climate' && D.cl) {
       const nf = D.cl.fields, iaq = nf.indexOf('aq_n');
       for (const [f, v] of Object.entries(D.cl.rows)) {
@@ -1108,6 +1139,14 @@ window.PillarView = (() => {
         m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p);
         if (n.pm_p != null) { m.pm25 = r(n.pm_w, n.pm_p); m.nfc = n.hu > 0 ? 1000 * n.nfc_n / n.hu : null; m.nfp = n.hu > 0 ? n.nfc_paid / n.hu : null; }
         m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
+      }
+      if (a.fs) {
+        const n = a.fs, r = (x, y) => y > 0 ? x / y : null, pr = x => n.pop22 > 0 ? x * 1000 / n.pop22 : null;
+        m.fx_tpc = pr(n.tax); m.fx_ppc = pr(n.tax_prop); m.fx_psh = r(n.tax_prop, n.tax); m.fx_ssh = r(n.tax_gsales + n.tax_ssales, n.tax); m.fx_ish = r(n.tax_inc, n.tax);
+        m.fx_rpc = pr(n.rev_gen); m.fx_aid = r(n.aid_state + n.aid_fed, n.rev_gen); m.fx_epc = pr(n.exp_gen); m.fx_k12 = pr(n.x_k12); m.fx_k12s = r(n.x_k12, n.exp_gen);
+        m.fx_safe = pr(n.x_police + n.x_fire + n.x_correction); m.fx_hwy = pr(n.x_highway); m.fx_hh = pr(n.x_hospital + n.x_health); m.fx_soc = pr(n.x_welfare + n.x_housing);
+        m.fx_cap = r(n.cap_gen, n.exp_gen); m.fx_dpc = pr(n.debt_lt); m.fx_dch = n.debt_lt_beg > 0 ? n.debt_lt / n.debt_lt_beg - 1 : null; m.fx_int = r(n.x_interest, n.rev_gen);
+        m.fx_upc = pr(n.rev_util); m.fx_gov = n.pop22 > 0 ? (n.n_county + n.n_muni + n.n_town + n.n_special + n.n_school) * 1e4 / n.pop22 : null;
       }
       if (a.mo) {
         const n = a.mo, r = (x, y) => y > 0 ? x / y : null;
@@ -2383,6 +2422,7 @@ window.PillarView = (() => {
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
       const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 81 sub-metros and 314 districts (309 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico.' : np ? `${np === ids.length && ids.length === 1 ? 'This is a county piece, which takes its' : `${np} of its ${ids.length} atlas units are county pieces, which take their`} own values from the pillar\u2019s sources, as below; a source published only for the whole county is shared by a key (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
       const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
+        fiscal: 'pieces and subareas take their local governments\u2019 finances by where those governments\u2019 residents live (cities, towns and matched school districts by their 2020 blocks; county governments and special districts by residents)',
         mobility: 'pieces and subareas sum their tracts\u2019 ACS commuting and vehicle counts, land area and settlement types; jobs and transit trips as in Infrastructure',
         people: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, and births, deaths and migration estimated so each piece\u2019s accounts close; settlement types from their tracts and USDA types their county\u2019s',
         housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets',
@@ -2538,6 +2578,20 @@ window.PillarView = (() => {
         <h3>Outcomes and the cross-pillar indices</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.measure)}</td></tr>`).join('')}</tbody></table>
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county with all scores, components and percentiles: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Outcomes & Opportunity sheet</a>.</p>` : ''}`;
     }
+    if (S.pid === 'fiscal') {
+      const T = D.fis.totals, r = (x, y) => y > 0 ? x / y : 0, pr = x => '$' + f0(x * 1000 / T.pop22);
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
+        <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+        <div class="grid"><div><div class="k">Local general revenue</div><div class="v">${money(T.rev_gen * 1e3)} <span class="small">${pr(T.rev_gen)} per resident</span></div></div>
+          <div><div class="k">Local taxes</div><div class="v">${pr(T.tax)} <span class="small">per resident · property ${pc(r(T.tax_prop, T.tax))}</span></div></div>
+          <div><div class="k">State and federal aid</div><div class="v">${pc(r(T.aid_state + T.aid_fed, T.rev_gen))} <span class="small">of general revenue</span></div></div>
+          <div><div class="k">Local spending</div><div class="v">${pr(T.exp_gen)} <span class="small">per resident · schools ${pc(r(T.x_k12, T.exp_gen))}</span></div></div>
+          <div><div class="k">Local debt</div><div class="v">${money(T.debt_lt * 1e3)} <span class="small">${pr(T.debt_lt)} per resident</span></div></div>
+          <div><div class="k">Local governments</div><div class="v">${f0(T.n_county + T.n_muni + T.n_town + T.n_special + T.n_school)}</div></div></div>
+        <h3>${S.asc && mz.kind !== 'cat' ? 'Lowest' : 'Top'} ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>`;
+    }
     if (S.pid === 'mobility') {
       const T = D.mob.totals, r = (x, y) => y > 0 ? x / y : 0;
       return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
@@ -2614,9 +2668,9 @@ window.PillarView = (() => {
         <div><div class="k">Real GDP 2024–25 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
         <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
     const ctys = a.n > 1 ? (() => {
-      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
-      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'climate' || S.pid === 'indices' ? b.pop : m.pts;
-      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'climate' || S.pid === 'indices' ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
+      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'indices' ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'indices' ? b.pop : m.pts;
+      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'indices' ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
     })() : '';
     if (S.pid === 'base') {
       const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
@@ -2626,6 +2680,7 @@ window.PillarView = (() => {
     if (S.pid === 'housing') return head + hoArea(a, A, strip, ctys);
     if (S.pid === 'people') return head + pplArea(a, A, strip, ctys);
     if (S.pid === 'mobility') return head + mobArea(a, A, strip, ctys);
+    if (S.pid === 'fiscal') return head + fsArea(a, A, strip, ctys);
     if (S.pid === 'climate') return head + clArea(a, A, strip, ctys);
     if (S.pid === 'indices') return head + ixArea(a, A, strip, ctys);
     if (S.pid === 'tech') return head + techArea(a, A, strip, ctys);
@@ -2940,6 +2995,49 @@ window.PillarView = (() => {
         ${m._st ? STL.map(([t], i) => cell(t, pc(m._st[i]))).join('') : ''}</div>
       <p class="note">Commuting: ACS 2020–24 summed from tracts; settlement type: residents by the type of their tract (as in People & Migration).</p>
       ${comm}${strip}${ctys}`;
+  }
+  function fsArea(a, A, strip, ctys) {
+    const m = a.m, n = a.fs, T = D.fis.totals;
+    if (!n || !(n.pop22 > 0)) return '<p class="note">No local government finance data for this area.</p>';
+    const cell = (kk, v, sub) => `<div><div class="k">${kk}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const usd = x => x == null || !isFinite(x) ? null : '$' + f0(x), pr = x => x * 1000 / n.pop22, upr = x => x * 1000 / T.pop22;
+    const sh = (x, y) => y > 0 ? x / y : null, ush = (x, y) => 'US ' + pc(sh(x, y));
+    const FN = [['Elementary and secondary education', ['x_k12']], ['Higher education', ['x_higher']], ['Other education and libraries', ['x_oth_edu', 'x_library']],
+      ['Public welfare', ['x_welfare']], ['Hospitals', ['x_hospital']], ['Health', ['x_health']], ['Highways', ['x_highway']],
+      ['Airports, ports, parking and transit subsidies', ['x_air', 'x_port', 'x_parking', 'x_transit_sub']], ['Police', ['x_police']], ['Fire protection', ['x_fire']],
+      ['Corrections', ['x_correction']], ['Inspection and regulation', ['x_inspect']], ['Parks and recreation', ['x_parks']], ['Natural resources', ['x_natres']],
+      ['Housing and community development', ['x_housing']], ['Sewerage', ['x_sewer']], ['Solid waste', ['x_solid']],
+      ['Government administration', ['x_finadmin', 'x_judicial', 'x_buildings', 'x_oth_admin']], ['Interest on general debt', ['x_interest']], ['Other and unallocable', ['x_other']]];
+    const sum = (o, ks) => ks.reduce((t, x) => t + (o[x] || 0), 0);
+    const fn = FN.map(([t, ks]) => [t, sum(n, ks), sum(T, ks)]).filter(r => r[1] > 0 || r[2] > 0);
+    const ngov = n.n_county + n.n_muni + n.n_town + n.n_special + n.n_school;
+    const det = D.fsdet && D.fsdet.counties ? (() => {
+      const byN = new Map();
+      for (const c of new Set(a.cty.map(x => String(x).slice(0, 5)))) for (const r of (D.fsdet.counties[c] || [])) { const k = r[0] + '|' + r[1], o = byN.get(k) || [r[0], r[1], 0, 0, 0]; o[2] += r[2]; o[3] += r[3]; o[4] += r[4]; byN.set(k, o); }
+      const rows = [...byN.values()].sort((x, y) => Math.max(y[2], y[3]) - Math.max(x[2], x[3])).slice(0, 10);
+      const part = ATL(S.lv) && a.cty.some(x => String(x).length > 5);
+      return rows.length ? `<h3>Largest local governments${part ? ' in its count' + (new Set(a.cty.map(x => String(x).slice(0, 5))).size > 1 ? 'ies' : 'y') : ''}</h3><table class="l"><tbody><tr><td class="s">Government</td><td class="s">Type</td><td class="n s">General revenue</td><td class="n s">Long-term debt</td></tr>${rows.map(r => `<tr><td>${esc(r[0].toLowerCase().replace(/(^|[\s(\-\/])([a-z])/g, (q, p1, c) => p1 + c.toUpperCase()))}</td><td class="small">${esc(D.fsdet.types[r[1]] || '')}</td><td class="n">${money(r[2] * 1e3)}</td><td class="n">${r[4] ? money(r[4] * 1e3) : '—'}</td></tr>`).join('')}</tbody></table>${part ? '<p class="note">Whole-county figures for each government (a government in several counties by its residents in each); the totals above are this area\u2019s share.</p>' : ''}` : '';
+    })() : '';
+    return `<p class="note">Context layer: described, not scored. All the area\u2019s local governments summed (counties, cities, towns and townships, special districts, school districts); state governments are left out. Fiscal years ending by June 2022.</p>
+      <h3>Revenue</h3><div class="grid">
+        ${cell('General revenue per resident', usd(m.fx_rpc), 'US ' + usd(upr(T.rev_gen)))}${cell('Local taxes per resident', usd(m.fx_tpc), 'US ' + usd(upr(T.tax)))}
+        ${cell('Property tax', usd(m.fx_ppc), pc(m.fx_psh || 0) + ' of taxes · ' + ush(T.tax_prop, T.tax))}${cell('Sales taxes', usd(pr(n.tax_gsales + n.tax_ssales)), pc(m.fx_ssh || 0) + ' of taxes · ' + ush(T.tax_gsales + T.tax_ssales, T.tax))}
+        ${cell('Income taxes', usd(pr(n.tax_inc)), pc(m.fx_ish || 0) + ' of taxes · ' + ush(T.tax_inc, T.tax))}${cell('Charges and other own revenue', usd(pr(n.charges + n.misc)), 'US ' + usd(upr(T.charges + T.misc)))}
+        ${cell('Aid from the state', usd(pr(n.aid_state)), pc(sh(n.aid_state, n.rev_gen) || 0) + ' of revenue · ' + ush(T.aid_state, T.rev_gen))}${cell('Aid from the federal government', usd(pr(n.aid_fed)), pc(sh(n.aid_fed, n.rev_gen) || 0) + ' of revenue · ' + ush(T.aid_fed, T.rev_gen))}
+        ${cell('Total general revenue', money(n.rev_gen * 1e3))}${cell('Utility revenue per resident', usd(m.fx_upc), 'US ' + usd(upr(T.rev_util)))}</div>
+      <h3>Spending by function · ${usd(m.fx_epc)} per resident <span class="small">US ${usd(upr(T.exp_gen))}</span></h3>
+      <table class="l"><tbody><tr><td class="s">Function</td><td class="n s">Per resident</td><td class="n s">Share</td><td class="n s">US per resident</td></tr>
+        ${fn.map(([t, v, u]) => `<tr><td>${esc(t)}</td><td class="n">${usd(pr(v))}</td><td class="n">${pc(sh(v, n.exp_gen) || 0)}</td><td class="n">${usd(upr(u))}</td></tr>`).join('')}</tbody></table>
+      <p class="note">Direct general expenditure: operations, construction (${pc(m.fx_cap || 0)} of it here, US ${pc(sh(T.cap_gen, T.exp_gen))}), assistance and interest; utilities (${usd(pr(n.x_utility))} per resident) are left out.</p>
+      <h3>Debt</h3><div class="grid">
+        ${cell('Long-term debt per resident', usd(m.fx_dpc), 'US ' + usd(upr(T.debt_lt)))}${cell('Long-term debt', money(n.debt_lt * 1e3))}
+        ${cell('Change over the year', m.fx_dch == null ? null : pcs(m.fx_dch), 'issued ' + money(n.debt_issued * 1e3) + ', retired ' + money(n.debt_retired * 1e3))}${cell('Interest on general debt', m.fx_int == null ? null : pc1(m.fx_int), 'of general revenue · US ' + pc1(sh(T.x_interest, T.rev_gen)))}</div>
+      <h3>Governments</h3><div class="grid">
+        ${cell('Local governments', f0(ngov), m.fx_gov == null ? '' : f1(m.fx_gov) + ' per 10,000 residents · US ' + f1((T.n_county + T.n_muni + T.n_town + T.n_special + T.n_school) * 1e4 / T.pop22))}
+        ${cell('Counties · municipalities', f0(n.n_county) + ' · ' + f0(n.n_muni))}${cell('Towns and townships', f0(n.n_town))}${cell('Special districts', f0(n.n_special))}${cell('School districts', f0(n.n_school))}</div>
+      ${det}
+      <p class="note">Census of Governments 2022 (finance). Money passed between local governments is counted once (by the government that spends it). A government serving several counties is shared by its residents in each (cities by county part; school districts by their boundaries where matched); special districts that serve a wider region (airports, hospital authorities, health plans) count in the county Census places them in. Pieces and subareas: cities, towns and matched school districts by their 2020 block residents, county governments and special districts by residents.</p>
+      ${strip}${ctys}`;
   }
   function pplArea(a, A, strip, ctys) {
     const m = a.m, n = a.ho, U = D.hol.us, N = hoNat();
@@ -3407,7 +3505,7 @@ window.PillarView = (() => {
   }
 
   // swap county rows and shapes for atlas-unit rows and shapes (and back); every pillar's rows are swapped together
-  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
+  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
   const DSWAP = [['tkdet', 'tech'], ['xdet', 'infrastructure'], ['tdet', 'tourism'], ['ddet', 'industrial'], ['prdet', 'professional'], ['pdet', 'public'], ['fdet', 'finance'], ['hdet', 'health']];
   let geoOn = false;
   const CLASSK = { professional: 'jobs_private_54', tech: 'jobs_private_51' };   // pillars added after the atlas geography file: their class key

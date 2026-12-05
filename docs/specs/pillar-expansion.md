@@ -9,7 +9,8 @@ Status: plan, agreed 2026-12-05. Built stage by stage; each stage is published, 
 | 3. Technology & Information; Innovation & Venture dissolved | done 2026-12-05 (atlas v241; `layers.md`, "Pillar expansion, stage 3") |
 | 4. Housing and People & Migration | done 2026-12-05 (atlas v243; `layers.md`, "Pillar expansion, stage 4") |
 | 5. Mobility & Land Use | done 2026-12-05 (atlas v244; `layers.md`, "Pillar expansion, stage 5") |
-| 6–7 | to do |
+| 6. Public Finance | done 2026-12-05 (atlas v245; `layers.md`, "Pillar expansion, stage 6") |
+| 7 | to do |
 
 ## Target
 
@@ -122,6 +123,9 @@ dissolved into other pillars.
 - Local government revenue, taxes (property tax among them), spending by function and debt per resident, from the
   Census of Governments 2022 (finance), with each county area's governments summed. The way a county's figures are
   shared among its pieces is decided at the start of the stage.
+- **Built 2026-12-05.** Pieces and subareas: cities, towns and townships, and school districts matched to their Census
+  boundaries by their 2020 block residents; county governments and special districts by residents. Municipalities in
+  several counties are shared by their residents in each county part.
 
 ### 7. Outcomes in three views
 

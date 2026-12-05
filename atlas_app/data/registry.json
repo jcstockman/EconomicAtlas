@@ -2458,6 +2458,74 @@
    "notes": "New context view (2026-12-05, docs/specs/pillar-expansion.md stage 5), built by regions/pillars/build_mobility.py: ACS commuting and vehicle tables summed from census tracts to counties, atlas units and subareas (Connecticut tracts by planning region; tracts the ACS leaves out take their county's remainder), with land area and 2025 population from the atlas components, covered jobs and transit trips from Infrastructure's files, and settlement types from Outcomes & Opportunity's. Talent's commuting context (jobs filled by residents, resident workers who work here, commute regions, clustered commuting regions and the commuting flows) moved here; Talent's points are unchanged."
   },
   {
+   "id": "fiscal",
+   "name": "Public Finance",
+   "short": "Public Finance",
+   "status": "live",
+   "kind": "context",
+   "phase": 9,
+   "version": "1.0",
+   "question": "What local governments raise and from whom, what they spend it on, and what they owe.",
+   "components": [
+    {
+     "label": "Revenue",
+     "measure": "General revenue: taxes (property, general and selective sales, income, other), current charges, miscellaneous revenue, and aid from the state and federal governments; utility revenue apart",
+     "source": "Census of Governments: Finance (individual unit file), all local governments",
+     "vintage": "2022 (fiscal years ending by June 2022)",
+     "weight": 0
+    },
+    {
+     "label": "Spending by function",
+     "measure": "Direct general expenditure (operations, construction, assistance and subsidies, interest) by function: schools, higher education, welfare, hospitals, health, highways, police, fire, corrections, parks, housing, sewerage, solid waste, administration and others",
+     "source": "Census of Governments: Finance",
+     "vintage": "2022",
+     "weight": 0
+    },
+    {
+     "label": "Debt",
+     "measure": "Long-term debt outstanding at the start and end of the fiscal year, issued and retired; short-term debt; interest on general debt",
+     "source": "Census of Governments: Finance",
+     "vintage": "2022",
+     "weight": 0
+    },
+    {
+     "label": "Governments",
+     "measure": "County, municipal, town and township, special district and independent school district governments, counted where most of their residents are",
+     "source": "Census of Governments: Finance (directory file)",
+     "vintage": "2022",
+     "weight": 0
+    },
+    {
+     "label": "Placement",
+     "measure": "Cities by their residents in each county part; school districts matched to Census boundaries; inside counties split into pieces or subareas, cities, towns and school districts by 2020 block residents, county governments and special districts by residents",
+     "source": "ACS 5-year B01003 (place by county part); 2020 block assignment files and block populations; Census school district gazetteer",
+     "vintage": "2020–2024",
+     "weight": 0
+    },
+    {
+     "label": "Residents",
+     "measure": "Population 2022 for amounts per resident (pieces and subareas by their share of their county's 2025 residents)",
+     "source": "Census county population estimates (vintage 2025)",
+     "vintage": "2022",
+     "weight": 0
+    }
+   ],
+   "structure": "None (context layer)",
+   "flows": "None",
+   "intensity_base": "Not applicable",
+   "caveats": "Context layer: no points and not in the Composite. Local governments only: what state governments raise and spend directly is not placeable and is left out, so places where the state runs more services (or pays for schools) show lower local figures. Money passed between local governments is counted once, by the government that spends it. Special districts serving a wider region (airport and transit authorities, hospital authorities, managed-care plans) count in the county Census places them in, which can lift that county's revenue and spending well above its neighbours'. Insurance trust (pension) revenue and benefits are not in the public-use file. Fiscal years differ by government (most end in June 2022).",
+   "files": {
+    "counties": "data/pillars/fiscal/counties.json",
+    "units": "data/pillars/fiscal/units.json",
+    "detail": "data/pillars/fiscal/detail.json"
+   },
+   "validation": {
+    "totals": "89,851 local governments; general revenue $2,173.3B ($6,507 per resident), taxes $897.0B (property 70.1%), state and federal aid 37.4% of general revenue, direct general expenditure $2,079.7B (schools 40.2%), long-term debt $2,010.0B. Against Census Table 1 (local governments, 2022): general revenue +0.2%, taxes +0.3%, property tax +0.3%, state aid 0.0%, federal aid +2.3%, direct general expenditure +2.7% (the individual unit file is a later revision). Pieces and subareas add to their counties exactly.",
+    "level": "County"
+   },
+   "notes": "New context view (2026-12-05, docs/specs/pillar-expansion.md stage 6), built by regions/pillars/build_fiscal.py from the 2022 Census of Governments finance file (item codes grouped in regions/pillars/cog_items.py). Each county's figures are the sum of its local governments; a municipality in several counties is shared by its residents in each county part, a school district matched to its Census boundary (90.6% of school district revenue matched; community college districts are not) by its residents where blocks are read, special districts of New York City by borough residents. In counties split into pieces or subareas, cities, towns and townships and matched school districts are placed by their 2020 block residents, county governments, special districts and unmatched school districts by residents (2025 estimates)."
+  },
+  {
    "id": "climate",
    "name": "Climate & Environment",
    "status": "live",
