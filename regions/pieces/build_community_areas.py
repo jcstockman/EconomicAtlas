@@ -238,6 +238,7 @@ OFF_MIN, OFF_MAX = 10000, 60000          # official units: smaller ones merge wi
 ISLAND = 6000                            # a part of a parent cut off by water with fewer residents joins its nearest part
 WATER_MIN_M2, WATER_BUF, LAND_MIN_KM = 20000, 0.0005, 0.15   # water bodies used, their buffer (deg), land contact to touch
 NAME_MAX = 32
+OUT = HERE   # output folder (--out)
 NS_MIN, NS_TOP = 0.15, 2                 # name sets: a name holds at least 15% of the area's residents; at most two names
 GENERIC = {"downtown", "midtown", "uptown", "central", "central business district", "cbd", "north", "south", "east", "west",
            "northeast", "northwest", "southeast", "southwest", "near north", "near south", "near east", "near west", "inner city"}
@@ -478,11 +479,20 @@ def tidy_official(n):
 
 
 def main():
+    global MIN_POP, MAX_POP, OFF_MIN, OFF_MAX, OUT
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--prefetch", action="store_true")
     ap.add_argument("--reuse", action="store_true", help="reuse both input stages of the last run")
     ap.add_argument("--reuse-base", action="store_true", help="reuse only the first input stage (blocks, places, shapes)")
     ap.add_argument("--refresh-official", action="store_true", help="with --reuse: recompute only the official membership (registry changed)")
+    # pilots (2026-12-07): other size bounds, a few metro areas, outputs written elsewhere
+    ap.add_argument("--sizes", help="MIN_POP,MAX_POP,OFF_MIN,OFF_MAX (default %d,%d,%d,%d)" % (MIN_POP, MAX_POP, OFF_MIN, OFF_MAX))
+    ap.add_argument("--metros", help="CBSA codes, comma-separated: only their community areas are built")
+    ap.add_argument("--out", help="folder for the outputs (default: next to this script)")
     a = ap.parse_args(); bx.CACHE = a.cache
+    if a.sizes:
+        MIN_POP, MAX_POP, OFF_MIN, OFF_MAX = (int(x) for x in a.sizes.split(","))
+    OUT = a.out or HERE
+    os.makedirs(OUT, exist_ok=True)
     sys.path.insert(0, os.path.join(R, "atlas"))
     import community_regions as cr
     tracts, parent, metro = load_tracts()
@@ -500,6 +510,9 @@ def main():
     kids = collections.defaultdict(list)
     for t in sorted(tracts):
         kids[parent[t]].append(t)
+    if a.metros:
+        keep = set(a.metros.split(","))
+        kids = {p_: ts_ for p_, ts_ in kids.items() if metro[ts_[0]] in keep}
     sp, sp17 = os.path.join(a.cache, "community_inputs.pkl"), os.path.join(a.cache, "community_inputs17.pkl")
     if (a.reuse or a.reuse_base) and os.path.exists(sp):
         pop, cen, plc, tplace, gaz, geo, adj0, shared, _, _ = pickle.load(open(sp, "rb"))
@@ -838,11 +851,11 @@ def name_and_write(areas, L):
             feats.append({"type": "Feature", "properties": {"community_id": a["id"], "name": a["name"], "pop2020": P(g)},
                           "geometry": json.loads(json.dumps(poly.simplify(0.0002, preserve_topology=True).__geo_interface__),
                                                  parse_float=lambda x: round(float(x), 5))})
-    with open(os.path.join(HERE, "crosswalk_tract_community.csv"), "w", newline="") as fh:
+    with open(os.path.join(OUT, "crosswalk_tract_community.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(cw[0])); w.writeheader(); w.writerows(sorted(cw, key=lambda r: r["tract_geoid"]))
-    with open(os.path.join(HERE, "community_areas_summary.csv"), "w", newline="") as fh:
+    with open(os.path.join(OUT, "community_areas_summary.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
-    with open(os.path.join(HERE, "community_areas.geojson"), "w") as fh:
+    with open(os.path.join(OUT, "community_areas.geojson"), "w") as fh:
         json.dump({"type": "FeatureCollection", "features": feats}, fh, separators=(",", ":"))
     # coherence: share of tract variation (12 features) between areas, inside parents
     import numpy as np
