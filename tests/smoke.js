@@ -26,7 +26,10 @@ const ROUTES = [
   ['people-county-04013', 'pillar', /^people-county-04013/, /Maricopa/],
   ['mobility-cbsa-35620', 'pillar', /^mobility-cbsa-35620/, /Getting to work/i],
   ['fiscal-cbsa-35620', 'pillar', /^fiscal-cbsa-35620/, /Spending by function/i],
-  ['climate', 'pillar', /^climate/, /Climate/],
+  ['climate', 'pillar', /^climate/, /Climate & Hazards/],
+  ['environment-cbsa-31080', 'pillar', /^environment-cbsa-31080/, /Large-facility emissions/],
+  ['environment-unit-06037-01!m=tcc', 'pillar', /^environment-unit-06037-01/, /Tree canopy/],
+  ['environment-county-49035!m=hbv', 'pillar', /^environment-county-49035/, /health-based violation/],
   ['indices-cbsa-35620', 'pillar', /^indices-cbsa-35620/, /Real median household income/],
   ['opportunity-cbsa-35620', 'pillar', /^opportunity-cbsa-35620/, /Prime-age/],
   ['wellbeing-unit-48201-04', 'pillar', /^wellbeing-unit-48201-04/, /Life expectancy/],
@@ -42,6 +45,7 @@ const ROUTES = [
   ['indices-cbsa!m=pemp', 'pillar', /^opportunity/, /Opportunity/],
   ['indices-cbsa!m=le', 'pillar', /^wellbeing/, /Health & Resilience/],
   ['industrial-cbsa!m=p_ag', 'pillar', /^energy/, /Energy/],
+  ['climate-cbsa!m=pm25', 'pillar', /^environment/, /Environment & Nature/],
 ];
 
 (async () => {

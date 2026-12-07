@@ -709,6 +709,43 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Environment & Nature additions (2026-12-07, atlas v251)
+
+Stage 2 of the context expansion (docs/specs/context-expansion.md). Environment & Nature now has its own county and
+unit files (`regions/pillars/build_environment.py`, `make environment PILLARS=... RAW=...`), version 3.0. They carry
+the air, emissions and generation fields of the Climate files unchanged (the panel and maps read the same values as
+before) and add these, summed from 2020 census tracts for counties, atlas units and subareas alike:
+
+- **Toxic releases:** EPA TRI 2024 basic data file, on-site releases to air, water and land in pounds, 21,373
+  facilities placed by their coordinates (2.84 billion lb). Map measure: pounds per resident. Reported amounts, not
+  exposure; a few metal mines and smelters hold most of the total.
+- **Superfund sites:** EPA SEMS through Envirofacts, National Priorities List final and proposed (1,355 sites placed
+  in the states and DC). Map measure: sites per 100,000 residents.
+- **Drinking water:** EPA SDWIS through Envirofacts: active community water systems and their population served
+  (49,342 systems), the counties each serves (`geographic_area`, county names matched to FIPS, a system serving several
+  counties split evenly), and health-based violations that began in 2025. 319 million residents served; 14.0 million on
+  a system with a violation (4.4%). 1,223 small systems list no matching county and are left out. A county's figures
+  are shared to its tracts by population, so pieces and subareas take their county's rate (said in the panel).
+- **Protected land:** USGS PAD-US 4.0 GAP status layer (1.47 million polygons): fee and easement land, overlaps
+  counted once, Proclamation boundaries and the layer's private filler left out. Lower 48: rasterized at 120 m on the
+  NLCD grid, GAP 1–2 drawn last so the higher status wins where areas overlap. Alaska and Hawaii: polygons intersected
+  with tracts in equal-area projections (each tract projected on its own; the Aleutians cross the 180th meridian).
+  Share of area (land and inland water). GAP 1–2 county totals agree with USGS's own county tabulation (Los Angeles
+  1,702 vs 1,703 km², Harris 55 vs 55, Hawaii 2,420 vs 2,422, Larimer 1,693 vs 1,654); USGS's tabulation also counts
+  marine and unknown-manager areas, which the atlas leaves out. Leaving those out, the median county ratio of the
+  atlas's total to USGS's is 1.000 (2,020 counties with 50+ km²); the atlas does not count American Indian lands as
+  public land (USGS tabulates 414,000 km²), and counts somewhat more easement land in a few eastern counties.
+  National total 3.50 million km² (37% of area), 1.24 million km² GAP 1–2.
+- **Land cover and tree canopy (lower 48 only):** Annual NLCD 2025 land cover and USFS tree canopy cover 2025 (v2025-6),
+  read through the files' overviews at 120 m (4×4 cells of 30 m). Shares of land (water left out): forest 41–43,
+  wetland 90/95, cropland and pasture 81/82, developed 21–24, shrub/grass/barren 31/52/71. Lower-48 totals: forest 24%,
+  cropland and pasture 24%, developed 7%, wetland 6%; tree canopy 22% of area. Satellite canopy reads low in dense
+  cities (Manhattan 7%).
+
+Viewer: the view loads its own files (data key `env`), counts monitored counties once when areas are added, and gains
+measures for each addition and panel sections Pollution and water and Land and nature. Context only: not ranked, no
+points, no typology.
+
 ## Extraction at the wells (2026-12-07, atlas v249)
 
 Energy & Resources' extraction component no longer uses BEA's county GDP, which booked much of oil and gas at company
