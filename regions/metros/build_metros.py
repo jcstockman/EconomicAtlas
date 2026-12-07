@@ -392,10 +392,10 @@ def main():
     # IDs: registry (anchor unit = group's largest unit), as for pieces
     regp = os.path.join(HERE, "metro_registry.csv")  # read from here; written to OUT
     registry = list(csv.DictReader(open(regp))) if os.path.exists(regp) else []
-    # CBSAs whose districts are drawn again from subareas (redraw_districts.py, run below): their unit-built areas get
+    # CBSAs whose districts are drawn again from community areas (redraw_districts.py, run below): their unit-built areas get
     # temporary IDs here, and their registry rows are left to the redraw
     import redraw_districts as rdd
-    redraw = {region_cbsa[district_region[d]] for d, ks in districts.items() if sum(upop[k] for k in ks) >= rdd.SPLIT_AT}
+    redraw = rdd.redraw_cbsas([{"cbsa": region_cbsa[district_region[d]], "pop2025": sum(upop[k] for k in ks)} for d, ks in districts.items()])
     def assign_ids(groups, level, cbsa_of_group, members):
         out, used = {}, collections.defaultdict(set)
         for i, g in enumerate(sorted((g for g in groups if cbsa_of_group[g] in redraw), key=lambda g: (cbsa_of_group[g], min(members(g))))):

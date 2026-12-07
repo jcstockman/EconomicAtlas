@@ -3,13 +3,16 @@
 Reads the community areas (regions/pieces: crosswalk_tract_community.csv, community_areas_summary.csv,
 community_areas.geojson) and their indicators (indicators_communities.csv, from build_indicators.py: tract sums, no QCEW
 or BEA), and writes communities/<cbsa>.json next to this script, one per metro area:
-  fields     indicator ids with values (the catalogue order of indicators.json, without the QCEW and BEA ones)
+  fields     indicator ids with values (the catalogue order of indicators.json)
   n          per field, how many of all community areas have a value (for ranks)
   flagged    the ACS rate and ratio indicators that carry a reliability flag
   areas      {community_id: {n name, p parent, k kind, o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
              l land in square miles, v values (in field order), r ranks among all community areas (1 = highest; none
              for a value more than half of them share),
-             f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable)}}
+             f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable),
+             sm smoothed values of the flagged indicators (experimental: empirical Bayes towards the parent area's rate)}}
+  modelled   {field: "jobs" (the parent's QCEW jobs shared by LODES workplace jobs) or "model" (pay, output, income shared
+             by keys: experimental)} for the QCEW and BEA indicators (release 1.9)
   geo        the shapes (GeoJSON, coordinates to 4 decimals, about 11 m, collapsed rings dropped), property id
   q          per field, the national septile breaks over all community areas [min, 1/7 ... 6/7, max] (the viewer's
              national colour classes for counts, which one metro's file cannot give)
@@ -44,7 +47,8 @@ import build_indicators as bi  # noqa: E402
 
 OUT = os.path.join(HERE, "communities")
 CARE, UNRELIABLE = 0.15, 0.30
-# the Metro Viewer's similarity sets (js/metro-view.js PEER_SETS; keep in step); QCEW and BEA indicators drop out here
+# the Metro Viewer's similarity sets (js/metro-view.js PEER_SETS; keep in step); the QCEW and BEA indicators drop out here
+# (at this level they are the parent's, shared by keys)
 PEER_SETS = {
     "overall": ["density_2025", "pop_change_2020_25", "median_hh_income", "poverty_rate", "share_bachelors", "share_65plus", "share_under18",
                 "share_foreign_born", "share_owner_occupied", "unemployment_rate", "jobs_per_employed_resident", "life_expectancy", "gini_income",
@@ -73,12 +77,12 @@ LOGV = {"density_2025", "median_hh_income", "acs_income_per_resident", "median_h
         "jobs_per_employed_resident"}
 
 
-def peers(ids, fields, val, n=6):
+def peers(ids, fields, val, n=6, skip=()):
     """{set: {id: [[peer, distance, field differing most], ...]}} over all community areas (numpy, in chunks)."""
     import numpy as np
     out = {}
     for name, ks in PEER_SETS.items():
-        ks = [k for k in ks if k in fields]; js = [fields.index(k) for k in ks]
+        ks = [k for k in ks if k in fields and k not in skip]; js = [fields.index(k) for k in ks]
         X = np.array([[np.nan if val[i][j] is None else float(val[i][j]) for j in js] for i in ids], dtype=float)
         for c, k in enumerate(ks):
             if k in LOGV:
@@ -170,6 +174,7 @@ def main():
         for k in head:
             moe[k][n] = math.sqrt(sq[k] + zmax[k] ** 2)
     flags, tally = {}, collections.defaultdict(collections.Counter)
+    est = {}   # (community, indicator) -> (rate or ratio, standard error, numerator, denominator)
     for k in head:
         out = []
         for i in flagged:
@@ -183,11 +188,30 @@ def main():
                 m = math.sqrt(rad if rad >= 0 else mn * mn + v * v * md * md) / y
             else:
                 m = math.sqrt(mn * mn + v * v * md * md) / y
+            est[(k, i)] = (v, m / 1.645, x, y)
             cv = (m / 1.645) / v if v else (math.inf if m else 0.0)
             f = "2" if cv > UNRELIABLE else "1" if cv > CARE else "0"
             out.append(f); tally[i][f] += 1
         flags[k] = "".join(out)
 
+    # smoothed rates (experimental; release 1.9): each flagged rate or ratio shrunk towards its parent's (the subarea or
+    # unit holding the area: sums over its areas) by empirical Bayes, w = tau^2 / (tau^2 + se^2), with tau^2, the spread of
+    # the areas' true values about their parents', estimated by moments within each metro area (variance of the
+    # differences less the mean sampling variance, floored at a tenth of the latter)
+    par_sum = collections.defaultdict(lambda: [0.0, 0.0])
+    for (k, i), (v, se, x, y) in est.items():
+        q = par_sum[(head[k]["parent_id"], i)]; q[0] += x; q[1] += y
+    by_mi = collections.defaultdict(list)
+    for (k, i), (v, se, x, y) in est.items():
+        q = par_sum[(head[k]["parent_id"], i)]
+        by_mi[(head[k]["metro"], i)].append((k, v, se, q[0] / q[1] if q[1] else v))
+    smooth = collections.defaultdict(dict)
+    for (mt, i), xs in by_mi.items():
+        d2 = sum((v - pr) ** 2 for _, v, _, pr in xs) / len(xs); s2 = sum(se * se for _, _, se, _ in xs) / len(xs)
+        tau2 = max(d2 - s2, 0.1 * s2)
+        for k, v, se, pr in xs:
+            w = tau2 / (tau2 + se * se) if tau2 + se * se > 0 else 1.0
+            smooth[k][i] = pr + w * (v - pr)
     # national ranks (1 = highest) among all community areas with a value
     val = {k: [None if ind[k][i] == "" else (float(ind[k][i]) if "." in ind[k][i] else int(ind[k][i])) for i in fields] for k in head}
     ranks = {k: [None] * len(fields) for k in head}; ncount = []
@@ -202,7 +226,7 @@ def main():
             ranks[k][j] = r if tie[x] <= len(have) / 2 else None   # a value most areas share (0% small town) is not ranked, as in the viewer
 
     ids = sorted(head)
-    pe = peers(ids, fields, val)
+    pe = peers(ids, fields, val, skip={i for i in fields if any(n.startswith("qcew_") or n in bi.BEA_COMP for n in (cat[i][4], cat[i][5]))})
     import numpy as np
     qb = []
     for j in range(len(fields)):
@@ -222,6 +246,18 @@ def main():
     setcity = {"chicago": "Chicago", "nyc": "New York City"}
     setcity.update({r["set_id"]: r["city"] for r in csv.DictReader(open(os.path.join(P, "inputs", "official", "registry.csv")))})
     offo = lambda h: {"o": [setcity.get(h["official_set"], h["official_set"]), h["official_units"]]} if h.get("official_set") else {}
+    def sm_of(k):   # smoothed values in the flagged order, display units and rounding as the indicator's
+        out = []
+        for i in flagged:
+            x = smooth[k].get(i)
+            out.append(None if x is None or val[k][fields.index(i)] is None else round(x * cat[i][6], 2))
+        return out
+    # QCEW and BEA indicators (release 1.9): a community area's jobs are its parent's QCEW jobs shared by LODES jobs counted
+    # at its workplaces; pay, output and income are modelled (the parent's, shared by wage-weighted jobs and residents'
+    # income keys): experimental
+    qb_comp = lambda n: n.startswith("qcew_") or n in bi.BEA_COMP
+    modelled = {i: ("jobs" if all(n.startswith("qcew_jobs") or not qb_comp(n) for n in (cat[i][4], cat[i][5])) else "model")
+                for i in fields if qb_comp(cat[i][4]) or qb_comp(cat[i][5])}
     os.makedirs(OUT, exist_ok=True)
     by_m = collections.defaultdict(list)
     for k, h in head.items():
@@ -229,10 +265,10 @@ def main():
     index, sizes = {}, []
     for m in sorted(by_m):
         ks = sorted(by_m[m])
-        doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged,
+        doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged, "modelled": modelled,
                "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"],
                              "s": settle.get(ind[k]["settlement_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
-                             "v": val[k], "r": ranks[k], "f": flags[k], **offo(head[k])} for k in ks},
+                             "v": val[k], "r": ranks[k], "f": flags[k], "sm": sm_of(k), **offo(head[k])} for k in ks},
                "q": qb,
                "geo": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": k}, "geometry": geo[k]} for k in ks if k in geo]}}
         json.dump({"peers": {sname: {k: pe[sname][k] for k in ks} for sname in pe},
@@ -245,10 +281,12 @@ def main():
     json.dump({"fields": fields, "ids": ids, "m": [head[k]["metro"] for k in ids], "l": [round(float(comp[k]["land_sqmi"] or 0), 3) for k in ids],
                "s": [settle.get(ind[k]["settlement_type"]) for k in ids], "v": [val[k] for k in ids]},
               open(os.path.join(OUT, "all.json"), "w"), separators=(",", ":"))
-    json.dump({"metros": index, "fields": fields, "flagged": flagged, "thresholds": {"care": CARE, "unreliable": UNRELIABLE},
+    json.dump({"metros": index, "fields": fields, "flagged": flagged, "modelled": modelled, "thresholds": {"care": CARE, "unreliable": UNRELIABLE},
                "notes": "Community areas (regions/pieces, release " + open(os.path.join(P, "VERSION")).read().strip() + "): indicators summed "
-                        "from 2020 tracts; QCEW and BEA figures are not shown at this level. Flags: coefficient of variation of the ACS "
-                        "2020-2024 estimate (90% margins of error), over 0.15 use with care, over 0.30 unreliable."},
+                        "from 2020 tracts. QCEW jobs are the parent area's, shared by the LODES jobs counted at the area's workplaces; QCEW "
+                        "pay and BEA output and income are modelled (the parent's, shared by keys): experimental. Flags: coefficient of "
+                        "variation of the ACS 2020-2024 estimate (90% margins of error), over 0.15 use with care, over 0.30 unreliable. "
+                        "Smoothed (sm, experimental): each flagged rate shrunk towards its parent area's by empirical Bayes."},
               open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"))
 
     # checks: every area in one file, values as in the table, shapes for all
@@ -258,7 +296,7 @@ def main():
         assert all(set(pp["peers"][x]) == set(d["areas"]) for x in PEER_SETS), m
         for k, x in d["areas"].items():
             seen[k] += 1
-            assert x["v"] == val[k] and len(x["f"]) == len(flagged), k
+            assert x["v"] == val[k] and len(x["f"]) == len(flagged) == len(x["sm"]), k
         assert len(d["geo"]["features"]) == len(d["areas"]), m
     assert set(seen) == set(head) and max(seen.values()) == 1
     sizes.sort()

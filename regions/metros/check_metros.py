@@ -4,10 +4,13 @@
   nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
   sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M, and none of 0.95M+ (those are redrawn)
   view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs under 2.5M)
-  contiguity  every district and subregion is contiguous (adjacency as in the build; with subareas, shapes within ADJ_BUF)
-  totals      populations add up: units (subareas of split units) -> districts -> subregions -> CBSA
-  split       a unit is split (crosswalk_unit_metro.csv split=True) exactly when crosswalk_subarea_metro.csv places its
-              subareas, all of them, in more than one district or subregion; its row names the district holding most people
+  contiguity  every district and subregion is contiguous (adjacency as in the build: units' shapes within ADJ_BUF;
+              subareas' shapes, with water links; community areas' tract boundaries on land or across water)
+  totals      populations add up: units (community areas, or subareas of split units) -> districts -> subregions -> CBSA
+  split       a unit is split (crosswalk_unit_metro.csv split=True) exactly when its blocks (community areas in CBSAs drawn
+              from them: crosswalk_community_metro.csv; else subareas) lie in more than one district or subregion; its row
+              names the district holding most people; crosswalk_subarea_metro.csv places every subarea of a split unit
+              (the district holding most of its people; split=True when its community areas lie in more than one)
   registry    every ID in use is active in metro_registry.csv and every active ID is in use
   files       GeoJSON features match the summary tables
   names       every area has a curated name (metro_names.csv), unique within its CBSA except a subregion that is a single
@@ -37,6 +40,11 @@ def main():
     rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
     xw, D, S, reg = rd("crosswalk_unit_metro.csv"), rd("districts.csv"), rd("subregions.csv"), rd("metro_registry.csv")
     xs = rd("crosswalk_subarea_metro.csv") if os.path.exists(os.path.join(HERE, "crosswalk_subarea_metro.csv")) else []
+    xc = rd("crosswalk_community_metro.csv") if os.path.exists(os.path.join(HERE, "crosswalk_community_metro.csv")) else []
+    com_rows = collections.defaultdict(list)
+    for r in xc:
+        com_rows[r["unit_id"]].append(r)
+    ccb = {r["cbsa"] for r in xc}
     cbsa_of = {d["FIPS State Code"] + d["FIPS County Code"]: d["CBSA Code"] for d in bm.delineation()}
     cunits = collections.defaultdict(set)
     for k, u in units.items():
@@ -63,6 +71,27 @@ def main():
     blocks = []
     for r in xw:
         split = r.get("split") == "True"
+        if r["cbsa"] in ccb:   # blocks: community areas
+            cs = com_rows[r["unit_id"]]; dp = collections.Counter()
+            if not cs or sum(int(x["pop2025"]) for x in cs) != upop[r["unit_id"]]:
+                fails["totals"].append(f"{r['unit_id']}: community populations do not add up"); continue
+            for x in cs:
+                dp[x["district_id"]] += int(x["pop2025"]); bpop[x["community_id"]] = int(x["pop2025"])
+                blocks.append(dict(x, county_fips=r["county_fips"], block=x["community_id"]))
+            if split != (len({(x["district_id"], x["subregion_id"]) for x in cs}) > 1) or dp.most_common(1)[0][0] != r["district_id"]:
+                fails["split"].append(f"{r['unit_id']} split={r.get('split')}, row district {r['district_id']}, communities in {sorted(dp)}")
+            subs_u = {s_ for s_, f in SA.items() if f["properties"]["piece_id"] == r["unit_id"]}
+            rs = {x["subarea_id"]: x for x in sub_rows.get(r["unit_id"], [])}
+            if set(rs) != (subs_u if split else set()):
+                fails["split"].append(f"{r['unit_id']}: subarea rows {len(rs)} for {len(subs_u) if split else 0} subareas")
+            for sa, x in rs.items():
+                q = collections.Counter()
+                for y in cs:
+                    if y["parent_id"] == sa:
+                        q[y["district_id"]] += int(y["pop2025"])
+                if sum(q.values()) != int(x["pop2025"]) or q.most_common(1)[0][0] != x["district_id"] or (x["split"] == "True") != (len(q) > 1):
+                    fails["split"].append(f"{sa}: subarea row does not match its community areas")
+            continue
         if split != bool(sub_rows.get(r["unit_id"])):
             fails["split"].append(f"{r['unit_id']} split={r.get('split')} with {len(sub_rows.get(r['unit_id'], []))} subarea rows")
         if split:
@@ -113,7 +142,7 @@ def main():
            if f["properties"]["unit_id"] in want}
     adj, _ = bm.adjacency(geo, {c: cunits[c] for c in covered}, upop, sorted(covered))
     # redrawn CBSAs: blocks as in the redraw (every subarea of a unit that has them) and its adjacency (with water links)
-    redrawn = {r["cbsa"] for r in reg if r.get("basis") == "blocks"}
+    redrawn = {r["cbsa"] for r in reg if r.get("basis") in ("blocks", "communities")} - ccb
     mug = {f["properties"]["unit_id"]: shape(f["geometry"]) for f in json.load(open(os.path.join(HERE, "metro_units.geojson")))["features"]}
     xs_of = {r["subarea_id"]: r for r in xs}
     by_piece = collections.defaultdict(list)
@@ -134,9 +163,27 @@ def main():
                 ks = [b for b, v in bl.items() if v[key] == g]
                 if len(rdd.components(ks, A)) > 1:
                     fails["contiguity"].append(f"{name} {g}")
+    if ccb:   # community blocks: touching pairs from tract boundaries, as in the redraw
+        import tract_land as tl
+        t_c = {r["tract_geoid"]: r["community_id"] for r in csv.DictReader(open(os.path.join(bm.HERE, "..", "pieces", "crosswalk_tract_community.csv")))}
+        cof = {r["community_id"]: r for r in xc}
+        touch = collections.defaultdict(dict)
+        for (t, u), (lk, tk) in tl.pairs().items():
+            x, y = t_c.get(t), t_c.get(u)
+            if x in cof and y in cof and x != y and cof[x]["cbsa"] == cof[y]["cbsa"]:
+                touch[x][y] = touch[y][x] = 1.0
+        cg = {f["properties"]["community_id"]: shape(f["geometry"]) for f in json.load(open(os.path.join(bm.HERE, "..", "pieces", "community_areas.geojson")))["features"]
+              if f["properties"]["community_id"] in cof}
+        for c in sorted(ccb):
+            bl = {k: {"geom": cg[k], "d": x["district_id"], "s": x["subregion_id"]} for k, x in cof.items() if x["cbsa"] == c}
+            A = rdd.adjacency(sorted(bl), bl, touch)
+            for name, key in (("district", "d"), ("subregion", "s")):
+                for g in sorted({v[key] for v in bl.values()} - {""}):
+                    if len(rdd.components([b for b, v in bl.items() if v[key] == g], A)) > 1:
+                        fails["contiguity"].append(f"{name} {g}")
     for name, mem in (("district", dmem), ("subregion", smem)):
         for g, ks in mem.items():
-            if g.split("-")[0] in redrawn:
+            if g.split("-")[0] in redrawn or g.split("-")[0] in ccb:
                 continue
             G = nx.Graph(); G.add_nodes_from(ks); G.add_edges_from((k, m) for k in ks for m in adj[k] if m in ks)
             if not nx.is_connected(G):
@@ -179,7 +226,8 @@ def main():
     names = ["coverage", "nesting", "sizes", "view", "contiguity", "totals", "split", "registry", "files", "names"]
     for n in names:
         print(f"{'FAIL' if fails[n] else 'ok  '} {n}" + (f": {len(fails[n])} - {fails[n][:3]}" if fails[n] else ""))
-    print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+), units {len(ids)} ({len(sub_rows)} split, {sum(map(len, sub_rows.values()))} subareas), districts {len(D)} "
+    print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+; {len(ccb)} drawn from {len(xc):,} community areas), units {len(ids)} "
+          f"({sum(r.get('split') == 'True' for r in xw)} split; {len(xs)} subarea rows), districts {len(D)} "
           f"({sum(r['district_view'] == 'True' for r in D)} in the view), subregions {len(S)}")
     sys.exit(1 if any(fails.values()) else 0)
 
