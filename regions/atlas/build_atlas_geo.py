@@ -137,7 +137,10 @@ POSTAL = {"01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO"
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--pillars", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--mapshaper")
+    ap.add_argument("--geography-only", metavar="UNITS_JSON", help="refresh only the geography of an existing units.json (units' "
+                    "metro, subregion and district, the districts, subregions, metros and split-unit parts), keeping its keys and fields")
     a = ap.parse_args()
+    cur = json.load(open(a.geography_only)) if a.geography_only else None
     units = list(csv.DictReader(open(os.path.join(R, "units", "atlas_units.csv"))))
     xw = {r["unit_id"]: r for r in csv.DictReader(open(os.path.join(R, "metros", "crosswalk_unit_metro.csv")))}
     comp = {r["unit_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "components_units.csv")))}
@@ -184,7 +187,7 @@ def main():
         info[r["key_id"]] = [r["description"], r["basis"]]
 
     fields, used, fallbacks = {}, set(), {}
-    for pid, fmap in FIELDS.items():
+    for pid, fmap in ({} if cur else FIELDS).items():
         cv1 = os.path.join(a.pillars, pid, "counties_v1.json")   # the field keys describe the v1 county files (since the regroup)
         cf = json.load(open(cv1 if os.path.exists(cv1) else os.path.join(a.pillars, pid, "counties.json")))
         out = {}
@@ -204,8 +207,11 @@ def main():
                 raise SystemExit(f"{pid}.{f}: unknown key {k}")
             out[f] = ["key", k] + (["exact"] if exact else []); used.add(k)
         fields[pid] = out
-    sec = json.load(open(os.path.join(a.pillars, "labor", "sectors.json")))["sectors"]
-    sector_keys = [SECTOR_KEYS.get(x, f"jobs_private_{x}") for x in sec]
+    if cur:
+        sector_keys = cur["sector_keys"]; used.update(cur["keys"])
+    else:
+        sec = json.load(open(os.path.join(a.pillars, "labor", "sectors.json")))["sectors"]
+        sector_keys = [SECTOR_KEYS.get(x, f"jobs_private_{x}") for x in sec]
     used.update(sector_keys); used.update(CLASS_KEYS.values())
     used.add(POP)
     keys = {}
@@ -259,6 +265,11 @@ def main():
            "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split, "parts": parts,
            "keys": keys, "key_info": {k: info[k] for k in sorted(used)}, "fields": fields, "sector_keys": sector_keys,
            "class_keys": CLASS_KEYS}
+    if cur:
+        cur.update({k: out[k] for k in ("units", "districts", "subregions", "metros", "parts")})
+        json.dump(cur, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
+        print(f"units.json (geography only): {len(rows)} units, {len(districts)} districts, {len(subregions)} subregions, "
+              f"{len(parts)} split units; {os.path.getsize(a.out) / 1e6:.2f} MB"); return
     json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
     sout = os.path.join(os.path.dirname(os.path.abspath(a.out)), "subareas.json")
     json.dump({"note": "Subarea shares of each piece, per key (the same keys as units.json, one level down); a piece's keyed or "

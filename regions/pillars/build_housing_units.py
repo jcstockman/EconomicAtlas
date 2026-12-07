@@ -67,6 +67,7 @@ def fhfa_changes():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--pillars", required=True)
+    ap.add_argument("--levels-only", action="store_true", help="recompute only the district, subregion and metro medians of the existing housing_units.json")
     a = ap.parse_args(); bx.CACHE = a.cache; bx.fix_hash_seed()
     H = json.load(open(os.path.join(a.pillars, "housing", "counties.json")))
     L = json.load(open(os.path.join(a.pillars, "housing", "levels.json")))
@@ -215,6 +216,8 @@ def main():
     # medians for the atlas levels
     mi = [ix[m] for m in L["fields"]]
     levels = {"unit": {k: [r[i] for i in mi] for k, r in rows.items()}, "district": {}, "subregion": {}, "metro": {}}
+    if a.levels_only:   # the published unit medians (with any later fixes) stand
+        levels["unit"] = json.load(open(os.path.join(HERE, "housing_units.json")))["levels"]["unit"]
     # members with weights: a unit split between districts (geography release 1.8) adds its age and rent brackets to
     # each by its part's share of residents (income and home value medians come from the atlas indicators, built by subarea)
     mem = {"district": collections.defaultdict(list), "subregion": collections.defaultdict(list), "metro": collections.defaultdict(list)}
@@ -243,6 +246,11 @@ def main():
                               round(median_from([sum(b[m] * w for m, w in ms) for b in rent_b], RENT_EDGES))]
     for cb in mem["metro"]:
         levels["metro"][cb] = L["cbsa"].get(cb)
+    if a.levels_only:   # geography change (e.g. release 1.8 districts): only the level medians of the published file
+        p = os.path.join(HERE, "housing_units.json"); cur = json.load(open(p))
+        cur["levels"] = {"fields": L["fields"], **levels}
+        json.dump(cur, open(p, "w"), separators=(",", ":"))
+        print("housing_units.json: level medians only: " + ", ".join(f"{k} {len(v)}" for k, v in levels.items())); return
 
     # checks: pieces add up to their county in every additive field; ACS tract sums against the county ACS figures
     worst, acs_gap = 0.0, 0.0

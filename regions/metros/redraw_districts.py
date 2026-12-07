@@ -3,9 +3,15 @@ a district of SPLIT_AT (0.95M) or more, the CBSA's districts are drawn again fro
 regrouped from the new districts. Run by build_metros.py after it writes its unit-level results; it rewrites them in place.
 
 Blocks: the subareas (regions/pieces/subareas.geojson: PUMA parts) of every unit that has them, whole units otherwise.
+Their 2025 populations are the atlas indicators': tract 2025 estimates summed, scaled to the unit's estimate and rounded
+by largest remainder, so district figures here and in the indicator tables agree.
+Frozen assignment: district_blocks.csv (block -> district, subregion; read from next to this script, written with the
+other outputs) holds the released districts. A CBSA it covers keeps them: only the repair pass below runs, moving
+single boundary blocks until every district is within the limits. A CBSA it does not cover is drawn afresh:
 Districts: k contiguous groups of blocks, k = max(districts today, ceil(pop / PART_MAX), round(pop / PART_AIM)), each
 PART_MIN-PART_MAX (0.35-0.9M), from restarts of population-weighted k-means on block centres (made contiguous), each
-improved by moving single boundary blocks while the objective rises:
+improved by moving single boundary blocks while the objective rises, then repaired (any group still outside the limits
+takes or gives single boundary blocks, the best-scoring move first):
     J = commuting kept inside the groups (share of the CBSA's two-way LODES flows between its blocks)
         - W_BAL x imbalance - W_CMP x mean isoperimetric excess - W_UNIT x extra (unit, group) pairs - a size penalty
 Subregions (CBSAs that have them): the new districts grouped by the same method into round(pop / 1.8M) (2+) groups of
@@ -17,6 +23,7 @@ IDs (metro_registry.csv, column basis=blocks): a new district or subregion keeps
 (90%+ of the population of each in the other), else takes the next free number in its CBSA; IDs of unit-built areas
 not kept are marked "redrawn". On later rebuilds a blocks-based ID follows its anchor block (the group's largest).
 Names: metro_names.csv by ID; the automatic name is the two largest blocks'.
+Writes (into the output directory) district_blocks.csv and crosswalk_subarea_metro.csv besides the files it rewrites.
 
 usage: python3 redraw_districts.py --cache DIR [--out DIR]   (normally run by build_metros.py)
 """
@@ -68,15 +75,28 @@ def run(out, cache):
     for f in SA:
         by_unit[f["properties"]["piece_id"]].append(f)
 
-    # blocks of the redrawn CBSAs; subarea populations adjusted (largest subarea) to add up to the unit's
+    # blocks of the redrawn CBSAs. Subarea 2025 populations as the atlas indicators have them: the tract 2025 estimates
+    # summed, scaled to the unit's 2025 estimate and rounded by largest remainder (regions/atlas/build_indicators.py)
+    import build_tract_estimates as te
+    t_sa = {r["tract_geoid"]: r["subarea_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv"))) if r["subarea_id"]}
+    tre, s25 = te.load(), collections.Counter()
+    for t, s in t_sa.items():
+        if t in tre:
+            s25[s] += tre[t][3]
+
+    def sub_pops(u, ss):
+        ss = sorted(ss); tot = upop[u]; raw = sum(s25[sa] for sa in ss) or 1
+        x = {sa: s25[sa] * tot / raw for sa in ss}; al = {sa: int(x[sa]) for sa in ss}
+        for sa in sorted(ss, key=lambda sa: -(x[sa] - al[sa]))[:tot - sum(al.values())]:
+            al[sa] += 1
+        return al
     blk = {}
     for u, r in xw_of.items():
         if r["cbsa"] not in RC:
             continue
         base = {"cbsa": r["cbsa"], "unit": u, "d0": r["district_id"]}
         if by_unit.get(u):
-            fs = by_unit[u]; ps = {f["properties"]["subarea_id"]: int(f["properties"]["pop2025_est"]) for f in fs}
-            top = max(ps, key=ps.get); ps[top] += upop[u] - sum(ps.values())
+            fs = by_unit[u]; ps = sub_pops(u, [f["properties"]["subarea_id"] for f in fs])
             for f in fs:
                 s = f["properties"]["subarea_id"]
                 blk[s] = dict(base, pop=ps[s], geom=shapely.make_valid(shape(f["geometry"])), name=f["properties"]["name"])
@@ -88,7 +108,6 @@ def run(out, cache):
         b["g5070"] = shapely.make_valid(shapely.transform(b["geom"], lambda xy: np.column_stack(tf.transform(xy[:, 0], xy[:, 1]))))
 
     # tracts -> blocks; LODES residents -> jobs between blocks of one CBSA, and residents' jobs by home block
-    t_sa = {r["tract_geoid"]: r["subarea_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv"))) if r["subarea_id"]}
     t_b = {}
     for r in csv.DictReader(open(os.path.join(R, "units", "crosswalk_tract_unit.csv"))):
         t = r["tract_geoid"]; s = t_sa.get(t)
@@ -123,13 +142,20 @@ def run(out, cache):
         bs = set(bs); tot = sum(jobs_of[b] for b in bs)
         return round(sum(n for (h, w), n in flows.items() if h in bs and w in bs) / tot, 4) if tot else None
 
-    # districts
-    groups = {}   # cbsa -> list of block lists
+    # districts: from the frozen assignment (district_blocks.csv, read from next to this script) where it covers the CBSA's
+    # blocks, only repaired to the limits; drawn afresh otherwise
+    fp = os.path.join(HERE, "district_blocks.csv")
+    frozen = {r["block_id"]: r for r in csv.DictReader(open(fp))} if os.path.exists(fp) else {}
+    groups, fsub = {}, {}   # cbsa -> list of block lists; block -> frozen subregion
     for c in sorted(RC):
         bs = sorted(b for b in blk if blk[b]["cbsa"] == c); P = sum(blk[b]["pop"] for b in bs)
         n0 = sum(1 for r in D0 if r["cbsa"] == c)
-        k = max(n0, math.ceil(P / PART_MAX), round(P / PART_AIM))
-        g, info = redistrict(bs, k, blk, two, seed=zlib.crc32(c.encode()) % 1000)
+        if all(b in frozen and frozen[b]["cbsa"] == c for b in bs) and len(bs) == sum(1 for r in frozen.values() if r["cbsa"] == c):
+            init = {b: frozen[b]["district_id"] for b in bs}; fsub.update({b: frozen[b]["subregion_id"] for b in bs})
+            g, info = redistrict(bs, len(set(init.values())), blk, two, init=init)
+        else:
+            k = max(n0, math.ceil(P / PART_MAX), round(P / PART_AIM))
+            g, info = redistrict(bs, k, blk, two, seed=zlib.crc32(c.encode()) % 1000)
         groups[c] = sorted((sorted(x) for x in g), key=lambda x: -max(blk[b]["geom"].centroid.y for b in x))
         print(f"  {c} {title[c][:40]}: {n0} districts -> {len(g)} ({info})", flush=True)
 
@@ -147,8 +173,10 @@ def run(out, cache):
                 Fd[tuple(sorted((dof[x], dof[y])))] += v
         P = sum(v["pop"] for v in pb.values())
         ks = max(2, round(P / SUB_AIM))
-        g, info = redistrict(sorted(pb), ks, pb, dict(Fd), seed=7, lo=SUB_MIN, hi=SUB_MAX, bounded=True,
-                             w=(SUB_W_BAL, 0.0, SUB_W_CMP), restarts=SUB_RESTARTS)
+        fz = {i: collections.Counter(fsub.get(b, "") for b in groups[c][i]).most_common(1)[0][0] for i in pb}
+        init = fz if all(fz.values()) else None   # frozen: each district in the subregion holding most of its blocks
+        g, info = redistrict(sorted(pb), len(set(fz.values())) if init else ks, pb, dict(Fd), seed=7, lo=SUB_MIN, hi=SUB_MAX, bounded=True,
+                             w=(SUB_W_BAL, 0.0, SUB_W_CMP), restarts=SUB_RESTARTS, init=init)
         subs[c] = sorted((sorted(x) for x in g), key=lambda x: -max(pb[i]["geom"].centroid.y for i in x))
         print(f"  {c} subregions: {len(g)} ({info})", flush=True)
 
@@ -250,6 +278,10 @@ def run(out, cache):
                      ("districts.csv", sorted(rows_d, key=lambda r: r["district_id"])), ("subregions.csv", sorted(rows_s, key=lambda r: r["subregion_id"]))):
         with open(os.path.join(out, fn), "w", newline="") as fh:
             w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
+    with open(os.path.join(out, "district_blocks.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, ["block_id", "unit_id", "cbsa", "district_id", "subregion_id"]); w.writeheader()
+        w.writerows({"block_id": b, "unit_id": blk[b]["unit"], "cbsa": blk[b]["cbsa"], "district_id": dist_of_block[b],
+                     "subregion_id": sub_of_block.get(b, "")} for b in sorted(blk))
     with open(os.path.join(out, "metro_registry.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, ["id", "level", "cbsa", "anchor_unit", "status", "since_version", "basis"]); w.writeheader()
         w.writerows(sorted(registry, key=lambda r: r["id"]))
@@ -305,9 +337,10 @@ def pp_of(g, blk):
     return 4 * math.pi * u.area / (u.length ** 2) if u.length else 0.0
 
 
-def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None, bounded=False, w=None, restarts=None):
+def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None, bounded=False, w=None, restarts=None, init=None):
     """Contiguous groups of blocks, k of them, each lo..hi (default PART_MIN..PART_MAX): restarts of population-weighted
-    k-means on block centres made contiguous, each improved by moving single boundary blocks while the objective rises:
+    k-means on block centres made contiguous, each improved by moving single boundary blocks while the objective rises, then repaired (any group still outside the limits
+takes or gives single boundary blocks, the best-scoring move first):
     J = commuting kept inside - W_BAL x imbalance - W_CMP x mean isoperimetric excess (perimeter^2 / 4 pi area - 1,
     perimeters from block perimeters less the shared edges inside a group; bounded: x / (1 + x) = 1 - Polsby-Popper)
     - W_UNIT x extra (unit, group) pairs - a size penalty outside lo..hi. Moves are scored incrementally."""
@@ -416,8 +449,8 @@ def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None, bounded=False, w=None, r
             move(lab, S, members, b, src, dst, aux)
         return lab, total(S)
 
-    rnd = random.Random(seed); best = None
-    for _ in range(restarts):
+    rnd = random.Random(seed); best = (None, dict(init)) if init else None   # init: a given labelling, only repaired
+    for _ in range(0 if init else restarts):
         seeds = [rnd.choice(bs)]
         while len(seeds) < k:   # k-means++ seeding on block centres, weighted by population
             d2 = np.array([min(float(((cen[b] - cen[s_]) ** 2).sum()) for s_ in seeds) * pop[b] for b in bs])
