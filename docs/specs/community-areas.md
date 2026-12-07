@@ -1,9 +1,9 @@
 # Community areas: a Metro Viewer level below subareas
 
-Status: release 1.7.4 (2026-12-04; 1.7 on 2026-12-02): 8,690 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
+Status: release 1.8 (2026-12-07; 1.7 on 2026-12-02): 10,442 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
 Rico. They are official neighbourhoods in 61 city sets, and elsewhere tracts grouped by likeness within towns, without
-crossing water. Median 24,283 residents, mostly 12,000–50,000 (`regions/pieces/releases/1.7/`; see "Release 1.7"
-below). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
+crossing water. Median 20,930 residents, mostly 10,000–35,000 (`regions/pieces/releases/1.8/`; see "Release 1.8"
+below; 1.7 had 8,690 areas, median 24,283, mostly 12,000–50,000). Phase 1 (geography, releases 1.6 and 1.6.1), phase 2 (data: indicators from tract sums, reliability flags,
 per-metro files in `regions/atlas/communities/`) and phase 3 (the Metro Viewer level, atlas v226; scales over all
 metros, v227; 1.7 in v228) are built. Builds on `county-pieces.md` (pieces and subareas), `subregions-districts.md` (the
 Metro Viewer's levels) and `atlas-indicators.md` (indicators from additive components). The sections on decisions and
@@ -341,6 +341,16 @@ No name is now over 32 characters, none is numbered, and names stay unique withi
 - **Coverage.** The neighbourhoods cover 58% of the planning districts' land: much of outer Duval is not in any. 204 tracts are in the set. Duval County now has 54 areas (37 before): 49 official (5 single neighbourhoods and 44 merged ones, 137 neighbourhoods in all) and 5 generated (9% of residents), which keep the city's name points (`name_sets.csv`) or compass names. One 1.7.2 hand name was changed: Loretto is now an official unit 8 km away, so the generated area there is "Greenland (South)", after its nearest official unit.
 - **Effect.** 160 tracts, all in Duval, change area; 17 areas are added, none outside Duval changes, and there are 8,690 in all. Every check of `check_pieces.py` passes. Release: `regions/pieces/releases/1.7.4/` (atlas v236).
 - **Fort Worth, checked again.** The Neighborhood Profile Areas layer (`CIVIC/NPA/MapServer/0`) still returns nothing to query, identify or find. No other layer on the city's map server (146 services scanned), on its ArcGIS Online or in its open-data portal (data.fortworthtexas.gov, an ArcGIS Hub that links back to the map server) covers the city with neighbourhoods. The redistricting "communities of interest" are resident submissions that overlap and leave gaps, and the 13 neighbourhood alliances cover only parts of the city. A second city server (mapitwest.fortworthtexas.gov) is not reachable from this environment. Fort Worth keeps names only.
+
+## Release 1.8 (2026-12-07): smaller areas, 10,000–35,000
+
+Decided 2026-12-07 after a pilot in five metros (Atlanta, Dallas–Fort Worth, Los Angeles, Louisville, Austin): community areas of 10,000–35,000 residents, with official neighbourhoods kept whole up to 45,000.
+- **Rules.** Generated areas: `MIN_POP, MAX_POP` = 10,000, 35,000 (were 12,000, 50,000). Official units: `OFF_MIN, OFF_MAX` = 10,000, 45,000 (were 10,000, 60,000): a larger unit is split, a smaller one merges with its most similar neighbour as before. The method is otherwise that of release 1.7.
+- **Oversized areas.** The clustering may still leave a generated area over the cap when a small remainder has to join it. An area over 1.4 × 35,000 is now split again by the clustering, or, where that keeps it whole (one place, as Bonita Springs or St. Louis Park), cut across its longest axis into the two connected halves nearest in residents, each 10,000 or more (`bisect`). Five areas were split this way.
+- **Results.** 10,442 areas (8,690 in 1.7): 7,717 generated, 890 official, 692 official merged, 952 official parts, 131 whole parents, 60 cut off by water. Residents: median 20,930, p10 11,945, p90 32,755. No generated area is under 10,000; 288 (3.7%) are over 35,000, all under 49,000. Compactness median 0.44 (Polsby–Popper), 2.7% under 0.2. Grouping coherence R² 0.459.
+- **Names.** Names follow the 1.7 rules and the hand names (`community_names.csv`, by a tract inside the area). Two hand names repeated in a metro once their areas split; the other half of each is now named by hand: Paradise Valley (Southwest) in Phoenix, Dessau Fountains (north) in Austin.
+- **Checks.** `check_pieces.py` reads the bounds from the build: generated areas within `MIN_POP`–1.4 × `MAX_POP` (10,000–49,000), official ones at most 1.25 × `OFF_MAX` (56,250). All checks pass. Release: `regions/pieces/releases/1.8/`.
+- **IDs.** Community IDs are positional within their parent and change between releases, as before; `community_changes.csv` in the release lists the tracts that moved.
 
 ## What a community area shows (as scoped)
 
