@@ -1037,7 +1037,11 @@ window.PillarView = (() => {
       }
     }
     if (pid === 'politics' && D.pol) {   // Politics & Religion (2026-12-07): votes, citizens and adherents, all added
-      const nf = D.pol.fields;
+      const nf = D.pol.fields, T = D.pol.totals || {};
+      if (!D.pol._pruned) {   // a file built without 2024 precincts or the Religion Census: those measures are left out of the list
+        D.pol._pruned = true; const drop = new Set([...(T.t24 > 0 ? [] : ['mg24', 'sw24', 'oth24', 'to24']), ...(T.rel_adh > 0 ? [] : ['adh', 'evan', 'cath', 'mprt', 'bprt', 'lds', 'jew', 'mus', 'cngpc'])]);
+        MEAS.politics = MEAS.politics.filter(x => !drop.has(x.k));
+      }
       for (const [f, v] of Object.entries(D.pol.rows)) {
         const k = keyOf(f, lv); if (!k) continue;
         const a = out.get(k);
@@ -1220,7 +1224,7 @@ window.PillarView = (() => {
         const n = a.po, r = (x, y) => y > 0 ? x / y : null;
         m.mg24 = r(n.d24 - n.r24, n.t24); m.mg20 = r(n.d20 - n.r20, n.t20); m.mg16 = r(n.d16 - n.r16, n.t16);
         m.sw24 = m.mg24 != null && m.mg20 != null ? m.mg24 - m.mg20 : null; m.sw20 = m.mg20 != null && m.mg16 != null ? m.mg20 - m.mg16 : null;
-        m.oth24 = r(n.t24 - n.d24 - n.r24, n.t24); m.to24 = r(n.t24, n.cvap); m.to20 = r(n.t20, n.cvap);
+        m.oth24 = r(n.t24 - n.d24 - n.r24, n.t24); m.to24 = n.t24 > 0 ? r(n.t24, n.cvap) : null; m.to20 = n.t20 > 0 ? r(n.t20, n.cvap) : null;
         m.adh = r(n.rel_adh, n.pop); m.evan = r(n.rel_evan, n.pop); m.cath = r(n.rel_cath, n.pop); m.mprt = r(n.rel_mprt, n.pop); m.bprt = r(n.rel_bprt, n.pop);
         m.lds = r(n.rel_lds, n.pop); m.jew = r(n.rel_jew, n.pop); m.mus = r(n.rel_mus, n.pop); m.cngpc = n.pop > 0 ? 1e4 * n.rel_cng / n.pop : null;
         if (!(n.rel_adh > 0)) ['adh', 'evan', 'cath', 'mprt', 'bprt', 'lds', 'jew', 'mus', 'cngpc'].forEach(x => { m[x] = null; });
