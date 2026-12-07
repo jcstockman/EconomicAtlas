@@ -30,16 +30,22 @@ def main():
     xw = list(csv.DictReader(open(os.path.join(bi.R, "metros", "crosswalk_unit_metro.csv"))))
     xsp = os.path.join(bi.R, "metros", "crosswalk_subarea_metro.csv")
     xs = list(csv.DictReader(open(xsp))) if os.path.exists(xsp) else []
-    split_u = {r["unit_id"] for r in xs}
-    vals = {**units, **{r["subarea_id"]: r for r in rd("indicators_subareas.csv")}}
+    xcp = os.path.join(bi.R, "metros", "crosswalk_community_metro.csv")
+    xc = list(csv.DictReader(open(xcp))) if os.path.exists(xcp) else []
+    split_u = {r["unit_id"] for r in xw if r.get("split") == "True"} | {r["unit_id"] for r in xs}
+    split_s = {r["subarea_id"] for r in xs if r.get("split") == "True"}
+    vals = {**units, **{r["subarea_id"]: r for r in rd("indicators_subareas.csv")}, **{r["community_id"]: r for r in rd("indicators_communities.csv")}}
     for lvl, key in (("districts", "district_id"), ("subregions", "subregion_id"), ("metros", "cbsa")):
         mem = collections.defaultdict(list)
-        for r in xw:   # units split between districts add by their subareas
+        for r in xw:   # units split between districts add by their subareas, or by community areas where those are split too
             if r[key] and (key == "cbsa" or r["unit_id"] not in split_u):
                 mem[r[key]].append(r["unit_id"])
         for r in (xs if key != "cbsa" else []):
-            if r[key]:
+            if r[key] and r["subarea_id"] not in split_s:
                 mem[r[key]].append(r["subarea_id"])
+        for r in (xc if key != "cbsa" else []):
+            if r[key] and (r["parent_id"] in split_s or (r["parent_id"] == r["unit_id"] and r["unit_id"] in split_u)):
+                mem[r[key]].append(r["community_id"])
         for r in rd(f"indicators_{lvl}.csv"):
             for i in ("pop2025", "households", "qcew_jobs"):
                 if r[i] == "" or any(vals[m][i] == "" for m in mem[r[key]]):
