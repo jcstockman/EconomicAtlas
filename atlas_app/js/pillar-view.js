@@ -934,6 +934,24 @@ window.PillarView = (() => {
     return out;
   }
 
+  // listed facilities (geography release 1.8). At the atlas levels a facility in a county of two or more blocks (pieces,
+  // subareas) lies in the block or blocks data/geo/list_places.json gives it, so it is listed in the one area holding it
+  // (a unit split between districts no longer lists it in each, and a county piece lists its own); elsewhere, and for a
+  // facility with no location found, it belongs to its county as before. Returns its share (0-1) in area a.
+  function blockArea(b, lv) {
+    const AG = window.AtlasGeo, u = AG.unit(b) ? b : b.slice(0, b.lastIndexOf('-'));
+    if (lv === 'unit') return u;
+    const P = (lv === 'district' || lv === 'subregion') && AG.data && AG.data.parts && AG.data.parts[u];
+    if (P) { const pt = P.find(p => p[2].includes(b)); if (pt) return lv === 'district' ? pt[0] : pt[1]; }
+    return AG.keyOf(u, lv);
+  }
+  function inA(a, cset, key, name, c) {
+    const P = ATL(S.lv) && D.lp && D.lp[key] && D.lp[key][name + '|' + c];
+    if (!P) return cset.has(c) ? 1 : 0;
+    let s = 0; for (const [b, w] of P) if (blockArea(b, S.lv) === a.k) s += w;
+    return s;
+  }
+
   // per-level aggregates, cached
   const cache = new Map();
   function agg(pid, lv) {
@@ -2885,9 +2903,9 @@ window.PillarView = (() => {
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const cset = new Set(a.cty);
-    const hcs = (D.fdet.holding_companies || []).filter(r => cset.has(r[1])).slice(0, 8);
+    const hcs = (D.fdet.holding_companies || []).filter(r => inA(a, cset, 'finance.holding_companies', r[0], r[1]) >= 0.5).slice(0, 8);
     const htab = hcs.length ? `<h3>Largest banking organizations headquartered here</h3><table class="l"><tbody>${hcs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">Bank assets (FDIC, June 2026) summed by holding company and placed at its headquarters. The component takes the square root per holding company.</p>` : '';
-    const advs = (D.fdet.advisers || []).filter(r => cset.has(r[1])).slice(0, 8);
+    const advs = (D.fdet.advisers || []).filter(r => inA(a, cset, 'finance.advisers', r[0], r[1]) >= 0.5).slice(0, 8);
     const atab = advs.length ? `<h3>Largest investment advisers based here</h3><table class="l"><tbody>${advs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">Regulatory assets under management by main office (SEC Form ADV). The component takes the square root per adviser.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const mtab = cls.length ? `<h3>Finance mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 private jobs by finance subsector.</p>` : '';
@@ -3284,7 +3302,7 @@ window.PillarView = (() => {
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const itab = cls.length ? `<h3>Research institutions</h3><table class="l"><tbody>${cls.slice(0, 12).map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${money(v * 1e3)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">HERD FY2024 R&D by institution${cls.length > 12 ? ` (largest 12 of ${cls.length})` : ''}. The structure measure is the effective number of these institutions.</p>` : '';
     const cset = new Set(a.cty);
-    const nps = (D.rsdet.nonprofits || []).filter(r => cset.has(r[1])).slice(0, 8);
+    const nps = (D.rsdet.nonprofits || []).filter(r => inA(a, cset, 'research.nonprofits', r[0], r[1]) >= 0.5).slice(0, 8);
     const ntab = nps.length && (lv !== 'unit' || !geoOn) ? `<h3>Largest nonprofit research recipients</h3><table class="l"><tbody>${nps.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[2])}</td></tr>`).join('')}</tbody></table><p class="note">Federal research grants FY2025 other than NIH, by county (NIH grants to nonprofits are counted in the component but not listed). Recipients of $5M+ by place of performance, others at their address.</p>` : '';
     return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Universities & Research points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
       <div class="grid">
@@ -3307,7 +3325,7 @@ window.PillarView = (() => {
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const cset = new Set(a.cty);
-    const hs = (D.hdet.hospitals || []).filter(r => cset.has(r[1])).slice(0, 10);
+    const hs = (D.hdet.hospitals || []).filter(r => inA(a, cset, 'health.hospitals', r[0], r[1]) >= 0.5).slice(0, 10);
     const htab = hs.length ? `<h3>Largest hospitals</h3><table class="l"><tbody>${hs.map(r => `<tr><td>${esc(r[0])}${r[3] ? ' <span class="small">major teaching</span>' : ''}</td><td class="n">${f0(r[2])} beds</td></tr>`).join('')}</tbody></table><p class="note">Hospitals with 200 or more beds or a major teaching role (CMS Provider of Services, Q3 2026). Beds are context since the regroup; stays measure the draw.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const mtab = cls.length ? `<h3>Health mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs by subsector.</p>` : '';
@@ -3334,7 +3352,7 @@ window.PillarView = (() => {
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const cset = new Set(a.cty);
-    const labs = (D.pdet.labs || []).map(r => [r[0], d3.sum(Object.entries(r[2]).filter(([f]) => cset.has(f)), e => e[1]) * r[1]]).filter(r => r[1] > 0);
+    const labs = (D.pdet.labs || []).map(r => [r[0], d3.sum(Object.entries(r[2]), ([f, w]) => w * inA(a, cset, 'public.labs', r[0], f)) * r[1]]).filter(r => r[1] > 0);
     const ltab = labs.length ? `<h3>Federal labs (FFRDCs)</h3><table class="l"><tbody>${labs.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${money(r[1] * 1e6)}</td></tr>`).join('')}</tbody></table><p class="note">NCSES R&D expenditures FY2025 (Idaho National Laboratory and Green Bank: FY2024). The component takes the square root per lab.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const mtab = cls.length ? `<h3>Government employment mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)}</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs (federal excluding the Postal Service); military: ACS 2020–24 armed forces members by residence.</p>` : '';
@@ -3400,10 +3418,10 @@ window.PillarView = (() => {
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const cset = new Set(a.cty), X = D.edet || {};
-    const rf = (X.refineries || []).filter(r => cset.has(r[1]));
+    const rf = (X.refineries || []).filter(r => inA(a, cset, 'energy.refineries', r[0], r[1]) >= 0.5);
     const rtab = rf.length ? `<h3>Refineries</h3><table class="l"><tbody>${rf.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${f0(r[2])} b/cd</td></tr>`).join('')}</tbody></table><p class="note">EIA crude distillation capacity, January 1 2026. The component takes the square root per refinery.</p>` : '';
-    const pls = (X.plants || []).filter(r => cset.has(r[1])).slice(0, 5);
-    const cps = (X.clean_plants || []).filter(r => cset.has(r[1])).slice(0, 6);
+    const pls = (X.plants || []).filter(r => inA(a, cset, 'energy.plants', r[0], r[1]) >= 0.5).slice(0, 5);
+    const cps = (X.clean_plants || []).filter(r => inA(a, cset, 'energy.clean_plants', r[0], r[1]) >= 0.5).slice(0, 6);
     const cptab = cps.length ? `<h3>Largest clean-energy plants</h3><table class="l"><tbody>${cps.map(r => `<tr><td>${esc(r[0])} <span class="small">${esc(Object.keys(r[3]).join(', '))}</span></td><td class="n">${f0(r[2])} MW</td></tr>`).join('')}</tbody></table><p class="note">Wind, solar, battery and geothermal nameplate capacity, operating or under construction (EIA-860 2025). The component takes the square root per plant.</p>` : '';
     const ptab = pls.length ? `<h3>Largest power plants by generation</h3><table class="l"><tbody>${pls.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${f1(r[2] / 1e6)} TWh</td></tr>`).join('')}</tbody></table><p class="note">EIA-923 2025 net generation. The component counts generation in proportion to megawatt-hours.</p>` : '';
     return `<div class="hero"><span class="num">${f2(m.pts)}</span><span class="u">Energy & Resources points · rank ${A.ranks.pts.get(k)} of ${A.ranks.pts.size} ${esc(LVL[lv])} · index ${f1(m.ix)}</span></div>
@@ -3442,9 +3460,9 @@ window.PillarView = (() => {
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const cset = new Set(a.cty);
-    const pk = (D.tdet.parks || []).map(r => [r[0], d3.sum(Object.entries(r[2]).filter(([f]) => cset.has(f)), e => e[1]) * r[1], r[4]]).filter(r => r[1] >= 1000).sort((x, y) => y[1] - x[1]).slice(0, 8);
+    const pk = (D.tdet.parks || []).map(r => [r[0], d3.sum(Object.entries(r[2]), ([f, w]) => w * inA(a, cset, 'tourism.parks', r[0], f)) * r[1], r[4]]).filter(r => r[1] >= 1000).sort((x, y) => y[1] - x[1]).slice(0, 8);
     const ptab = pk.length ? `<h3>National park units</h3><table class="l"><tbody>${pk.map(r => `<tr><td>${esc(r[0])}</td><td class="n">${big(Math.round(r[1]))}</td></tr>`).join('')}</tbody></table><p class="note">NPS recreation visits 2025 in this area (a park spanning several counties is shared by land area). The component takes the square root per park; NPS groups such as the National Mall memorials count as one destination.</p>` : '';
-    const cx = (D.tdet.complexes || []).map(r => [r[0], d3.sum(Object.entries(r[2]).filter(([f]) => cset.has(f)), e => e[1]), r[3]]).filter(r => r[1] > 0);
+    const cx = (D.tdet.complexes || []).map(r => [r[0], d3.sum(Object.entries(r[2]), ([f, v]) => v * inA(a, cset, 'tourism.complexes', r[0], f)), r[3]]).filter(r => r[1] > 0);
     const ctab = cx.length ? `<h3>Resorts and theme parks</h3><table class="l"><tbody>${cx.map(r => `<tr><td><b>${esc(r[0])}</b>${r[2].length > 1 ? ' <span class="small">' + esc(r[2].map(x => x[0]).join(', ')) + '</span>' : ''}</td><td class="n">${big(r[1])}</td></tr>`).join('')}</tbody></table><p class="note">2025 attendance, TEA Global Experience Index (North America top 20 theme parks and water parks). Each resort counts as one destination under the square-root rule.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]), ct = d3.sum(cls, c => c[1]);
     const mtab = cls.length ? `<h3>Activity mix</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${f0(v)} jobs</td><td class="n s">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">QCEW 2025 jobs, NAICS 721, 713, 712 and 711, and film, broadcasting and publishing (512, 516, 5131); suppressed cells filled.</p>` : '';
@@ -3481,9 +3499,9 @@ window.PillarView = (() => {
       return `<tr><td class="barcell"><button type="button" class="lnk" data-m="${ck}">${esc(t)}</button><span class="bar" style="width:${Math.min(100, 50 * tilt)}%"></span></td><td class="n">${f2(n[ck])}</td><td class="n s">${pc(share)}</td></tr>`;
     }).join('');
     const cset = new Set(a.cty), X = D.xdet;
-    const apts = (X.airports || []).filter(r => cset.has(r[2])).slice(0, 8);
+    const apts = (X.airports || []).filter(r => inA(a, cset, 'infrastructure.airports', r[0], r[2]) >= 0.5).slice(0, 8);
     const atab = apts.length ? `<h3>Airports</h3><table class="l"><thead><tr><th></th><th class="n">Enplanements</th><th class="n">Cargo (lbs)</th></tr></thead><tbody>${apts.map(r => `<tr><td><b>${esc(r[0])}</b> ${esc(r[1])}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td><td class="n">${r[4] ? big(r[4]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">FAA CY2025. The components take the square root per airport.</p>` : '';
-    const prts = (X.ports || []).filter(r => r[1].some(f => cset.has(f)));
+    const prts = (X.ports || []).filter(r => r[1].some(f => inA(a, cset, 'infrastructure.ports', r[0], f) > 0));
     const ptab = prts.length ? `<h3>Ports</h3><table class="l"><thead><tr><th></th><th class="n">Short tons</th><th class="n">TEUs</th></tr></thead><tbody>${prts.map(r => `<tr><td>${esc(r[0])}${r[1].length > 1 ? ' <span class="small">(split across ' + r[1].length + ' counties)</span>' : ''}</td><td class="n">${r[2] ? big(r[2]) : '—'}</td><td class="n">${r[3] ? big(r[3]) : '—'}</td></tr>`).join('')}</tbody></table><p class="note">Tonnage: USACE 2024; TEUs: BTS 2023. Land ports of entry: inbound trucks (BTS, Nov 2025–Oct 2026) counted as 2 TEU each, no tonnage. The component takes the square root per port complex.</p>` : '';
     const cls = Object.entries(a.c || {}).sort((x, y) => y[1] - x[1]).slice(0, 6), ct = d3.sum(Object.values(a.c || {}));
     const mtab = cls.length ? `<h3>Freight by mode</h3><table class="l"><tbody>${cls.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${pc1(v / ct)}</td></tr>`).join('')}</tbody></table><p class="note">Share of FAF 2024 tons originating or terminating in the area’s FAF zone(s), as allocated; modelled.</p>` : '';
@@ -3722,6 +3740,7 @@ window.PillarView = (() => {
     const GE = window.AtlasGeo;
     if (on) {
       const G = await GE.load();
+      if (!D.lp) D.lp = await getJSON('data/geo/list_places.json').catch(() => ({}));
       ['ct', 'feat', 'xw', 'sec', ...SWAP.map(x => x[0]), ...DSWAP.map(x => x[0])].forEach(n => { D0[n] = D[n]; });
       D.ct = G.topo; D.feat = topojson.feature(G.topo, G.topo.objects.counties).features;
       const byId = new Map(D.feat.map(f => [f.id, f]));
