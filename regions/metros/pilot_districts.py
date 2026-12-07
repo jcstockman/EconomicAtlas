@@ -25,14 +25,16 @@ sys.path.insert(0, os.path.join(R, "pieces"))
 import build_crosswalk as bx  # noqa: E402
 
 SPLIT_AT, KEEP_BELOW = 950_000, 1_050_000
-PART_AIM, PART_MIN, PART_KEEP = 850_000, 330_000, 400_000
-W_BAL, W_UNIT, W_BND = 0.6, 0.08, 0.15
+PART_AIM, PART_MIN, PART_MAX, PART_KEEP = 650_000, 350_000, 900_000, 400_000
+W_BAL, W_UNIT, W_BND, W_CMP = 0.6, 0.08, 0.15, float(os.environ.get("PILOT_WCMP", "0.06"))
+RESTARTS = 60
 ST = {"01": "al", "04": "az", "06": "ca", "08": "co", "09": "ct", "10": "de", "11": "dc", "12": "fl", "13": "ga", "17": "il", "18": "in",
       "21": "ky", "22": "la", "24": "md", "25": "ma", "26": "mi", "27": "mn", "29": "mo", "32": "nv", "34": "nj", "36": "ny", "37": "nc",
       "39": "oh", "40": "ok", "41": "or", "42": "pa", "45": "sc", "47": "tn", "48": "tx", "49": "ut", "51": "va", "53": "wa", "55": "wi"}
 
 
 def main():
+    global W_BAL, W_CMP, RESTARTS
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--metros", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args(); bx.CACHE = a.cache; os.makedirs(a.out, exist_ok=True)
     keep = set(a.metros.split(","))
@@ -84,32 +86,76 @@ def main():
     F = bx.cached("pilot district block flows v1 " + a.metros, flows, "LODES 8 OD between district blocks (pilot)")
     F = {tuple(k.split("|")): v for k, v in F.items()}
     out_rows, feats = [], []
-    for d, dd in sorted(D.items()):
-        bs = sorted(b for b in blk if blk[b]["dist"] == d)
+    reg_of = lambda d: D[d]["cbsa"] if os.environ.get("PILOT_LEVEL") == "metro" else (D[d]["subregion_id"] or D[d]["cbsa"])
+    regions = collections.defaultdict(list)
+    for d in D:
+        regions[reg_of(d)].append(d)
+    from pyproj import Transformer
+    tf = Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
+    for b in blk:
+        blk[b]["g5070"] = shapely.make_valid(shapely.transform(blk[b]["geom"], lambda xy: np.column_stack(tf.transform(xy[:, 0], xy[:, 1]))))
+    for rg, ds in sorted(regions.items()):
+        bs = sorted(b for b in blk if blk[b]["dist"] in ds)
         P = sum(blk[b]["pop"] for b in bs)
-        parts = [bs]
-        note = "unchanged (under %.2fM)" % (SPLIT_AT / 1e6)
-        if P >= SPLIT_AT and len(bs) > 1:
-            k = max(2, math.ceil(P / PART_AIM))
-            res = split(bs, k, blk, F)
-            if res is None:
-                note = "kept: no contiguous split with parts of %.2fM+" % (PART_MIN / 1e6)
-            elif P < KEEP_BELOW and min(sum(blk[b]["pop"] for b in g) for g in res) < PART_KEEP:
-                note = "kept: just over the line and no split with parts of %.2fM+" % (PART_KEEP / 1e6)
-            else:
-                parts = res; note = "split into %d" % len(res)
-        elif P >= SPLIT_AT:
-            note = "kept: one block (no subareas)"
-        for i, g in enumerate(parts):
-            gp = sum(blk[b]["pop"] for b in g)
-            ids = d if len(parts) == 1 else f"{d}{'abcdef'[i]}"
-            nm = dd["name"] if len(parts) == 1 else name_of(g, blk)
+        big = [d for d in ds if sum(blk[b]["pop"] for b in bs if blk[b]["dist"] == d) >= SPLIT_AT]
+        if big:
+            k = max(len(ds), math.ceil(P / PART_MAX), round(P / PART_AIM))
+            parts, info = redistrict(bs, k, blk, F, seed=hash(rg) % 1000)
+            note = f"region redrawn: {len(ds)} districts -> {len(parts)} ({info})"
+        else:
+            parts = [[b for b in bs if blk[b]["dist"] == d] for d in sorted(ds)]; note = "unchanged"
+        for i, g in enumerate(sorted(parts, key=lambda g: -max(blk[b]["geom"].centroid.y for b in g))):
+            gp = sum(blk[b]["pop"] for b in g); same = [d for d in ds if set(g) == {b for b in bs if blk[b]["dist"] == d}]
+            ids = same[0] if same else f"{rg}-{i + 1:02d}"
+            nm = D[same[0]]["name"] if same else name_of(g, blk)
             units = sorted({blk[b]["unit"] for b in g})
-            out_rows.append({"district_id": ids, "parent_district": d, "cbsa": dd["cbsa"], "subregion_id": dd["subregion_id"], "name": nm,
-                             "pop2025": round(gp), "blocks": len(g), "units": len(units), "note": note, "members": "; ".join(blk[b]["name"] for b in sorted(g, key=lambda b: -blk[b]["pop"]))})
+            out_rows.append({"district_id": ids, "parent_district": "; ".join(sorted({blk[b]["dist"] for b in g})), "cbsa": D[ds[0]]["cbsa"], "subregion_id": D[ds[0]]["subregion_id"],
+                             "name": nm, "pop2025": round(gp), "blocks": len(g), "units": len(units), "note": note, "pp": round(pp_of(g, blk), 3),
+                             "members": "; ".join(blk[b]["name"] for b in sorted(g, key=lambda b: -blk[b]["pop"])), "members_ids": list(g)})
             geom = unary_union([blk[b]["geom"].buffer(0.0003) for b in g]).buffer(-0.0003).simplify(0.002, preserve_topology=True)
-            feats.append({"type": "Feature", "properties": {"district_id": ids, "parent": d, "cbsa": dd["cbsa"], "name": nm, "pop2025": round(gp), "split": len(parts) > 1},
+            feats.append({"type": "Feature", "properties": {"district_id": ids, "parent": out_rows[-1]["parent_district"], "cbsa": D[ds[0]]["cbsa"], "name": nm,
+                                                            "pop2025": round(gp), "split": not same},
                           "geometry": json.loads(json.dumps(mapping(geom)), parse_float=lambda x: round(float(x), 4))})
+    # sub-metros (PILOT_LEVEL=metro): the new districts of each metro that has sub-metros regrouped by the same method,
+    # as many as it has now, 0.6-3.5M each
+    if os.environ.get("PILOT_LEVEL") == "metro":
+        SUB = collections.defaultdict(set)
+        for d in D.values():
+            if d["subregion_id"]:
+                SUB[d["cbsa"]].add(d["subregion_id"])
+        sfeats = []
+        for c, subs in sorted(SUB.items()):
+            rows = [r for r in out_rows if r["cbsa"] == c]
+            pb = {}
+            for r, f in zip(out_rows, feats):
+                if r["cbsa"] != c:
+                    continue
+                g = [b for b in r["members_ids"]]
+                pb[r["district_id"]] = {"pop": r["pop2025"], "geom": unary_union([blk[b]["geom"] for b in g]), "g5070": unary_union([blk[b]["g5070"] for b in g]),
+                                        "unit": r["district_id"], "name": r["name"], "dist": c, "ids": g}
+            dof = {b: k_ for k_, v in pb.items() for b in v["ids"]}
+            Fd = collections.Counter()
+            for (x, y), v in F.items():
+                if x in dof and y in dof and dof[x] != dof[y]:
+                    Fd[tuple(sorted((dof[x], dof[y])))] += v
+            keep = (W_BAL, W_CMP, RESTARTS); W_BAL, W_CMP, RESTARTS = 1.0, float(os.environ.get("PILOT_SUB_WCMP", "0.3")), 300
+            groups, info = redistrict(sorted(pb), len(subs), pb, dict(Fd), seed=7, lo=1_000_000, hi=3_000_000)
+            W_BAL, W_CMP, RESTARTS = keep
+            for i, g in enumerate(sorted(groups, key=lambda g: -max(pb[x]["geom"].centroid.y for x in g))):
+                sid = f"{c}-S{i + 1:02d}"; gp = sum(pb[x]["pop"] for x in g)
+                for r in out_rows:
+                    if r["district_id"] in g:
+                        r["subregion_id"] = sid
+                for f in feats:
+                    if f["properties"]["district_id"] in g:
+                        f["properties"]["sub"] = sid
+                geom = unary_union([pb[x]["geom"].buffer(0.0005) for x in g]).buffer(-0.0005).simplify(0.002, preserve_topology=True)
+                sfeats.append({"type": "Feature", "properties": {"subregion_id": sid, "cbsa": c, "pop2025": gp, "districts": len(g),
+                                                                 "name": name_of(g, pb)}, "geometry": json.loads(json.dumps(mapping(geom)), parse_float=lambda x: round(float(x), 4))})
+                print(f"   {sid} {gp / 1e6:.2f}M {len(g)} districts pp {pp_of(g, pb):.2f}  {name_of(g, pb)[:60]}")
+        json.dump({"type": "FeatureCollection", "features": sfeats}, open(os.path.join(a.out, "subregions_pilot.geojson"), "w"), separators=(",", ":"))
+    for r in out_rows:
+        r.pop("members_ids", None)
     with open(os.path.join(a.out, "districts_pilot.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, list(out_rows[0])); w.writeheader(); w.writerows(out_rows)
     json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(a.out, "districts_pilot.geojson"), "w"), separators=(",", ":"))
@@ -117,8 +163,8 @@ def main():
         old = [d for d in D.values() if d["cbsa"] == c]; new = [r for r in out_rows if r["cbsa"] == c]
         print(f"{c}: {len(old)} districts -> {len(new)}; largest {max(r['pop2025'] for r in new) / 1e6:.2f}M, smallest {min(r['pop2025'] for r in new) / 1e6:.2f}M")
         for r in new:
-            if r["district_id"] != r["parent_district"] or "kept" in r["note"]:
-                print(f"   {r['district_id']:12} {r['pop2025'] / 1e6:.2f}M {r['blocks']:2} blocks {r['units']} units  {r['name'][:50]:50} {r['note']}")
+            if r["note"] != "unchanged":
+                print(f"   {r['district_id']:12} {r['pop2025'] / 1e6:.2f}M {r['blocks']:2} blocks {r['units']} units pp {r['pp']:.2f}  {r['name'][:46]:46} {r['note']}")
 
 
 def adjacency(bs, blk):
@@ -179,6 +225,114 @@ def split(bs, k, blk, F, A=None):
     ra = split(sorted(ga), k1, blk, F, {x: {y: w for y, w in A[x].items() if y in ga} for x in ga})
     rb = split(sorted(gb), k - k1, blk, F, {x: {y: w for y, w in A[x].items() if y in gb} for x in gb})
     return None if ra is None or rb is None else ra + rb
+
+
+def pp_of(g, blk):
+    """Polsby-Popper compactness of a group of blocks: 4 pi area / perimeter^2 (1 = circle)"""
+    u = unary_union([blk[b]["g5070"].buffer(60) for b in g]).buffer(-60)
+    return 4 * math.pi * u.area / (u.length ** 2) if u.length else 0.0
+
+
+def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None):
+    """Contiguous groups of blocks, k of them, each PART_MIN..PART_MAX: many restarts of population-weighted k-means
+    on block centres made contiguous, each improved by moving single boundary blocks while the objective rises:
+    J = commuting kept inside - W_BAL x imbalance - W_CMP x mean isoperimetric excess (perimeter^2 / 4 pi area - 1,
+    perimeters from block perimeters less the shared edges inside a group) - W_UNIT x extra (unit, group) pairs"""
+    import random
+    lo = lo or PART_MIN; hi = hi or PART_MAX
+    A = adjacency(bs, blk)
+    for x in A:   # shared boundary lengths in metres
+        for y in list(A[x]):
+            A[x][y] = blk[x]["g5070"].boundary.buffer(60).intersection(blk[y]["g5070"].boundary).length or 100.0
+    per = {b: blk[b]["g5070"].length for b in bs}; area = {b: blk[b]["g5070"].area for b in bs}
+    cen = {b: np.array(blk[b]["g5070"].representative_point().coords[0]) for b in bs}
+    pop = {b: blk[b]["pop"] for b in bs}; P = sum(pop.values())
+    fl = {(x, y): v for (x, y), v in F.items() if x in A and y in A}; ftot = sum(fl.values()) or 1
+    nb = collections.defaultdict(dict)
+    for (x, y), v in fl.items():
+        nb[x][y] = nb[x].get(y, 0) + v; nb[y][x] = nb[y].get(x, 0) + v
+
+    def J(lab):
+        G = collections.defaultdict(list)
+        for b, l in lab.items():
+            G[l].append(b)
+        fin = sum(v for (x, y), v in fl.items() if lab[x] == lab[y]) / ftot
+        ps = [sum(pop[b] for b in g) for g in G.values()]
+        if min(ps) < lo or max(ps) > hi:
+            pen = sum(max(0, lo - p) + max(0, p - hi) for p in ps) / P * 10
+        else:
+            pen = 0.0
+        bal = sum(abs(p - P / k) for p in ps) / P
+        iso = 0.0
+        for g in G.values():
+            sg = set(g); pr = sum(per[b] for b in g) - sum(w for b in g for y, w in A[b].items() if y in sg)
+            iso += pr * pr / (4 * math.pi * sum(area[b] for b in g)) - 1
+        units = len({(blk[b]["unit"], l) for b, l in lab.items()}) - len({blk[b]["unit"] for b in bs})
+        return fin - W_BAL * bal - W_CMP * iso / k - W_UNIT * units - pen
+
+    def contiguous_fix(lab):
+        for _ in range(50):
+            changed = False
+            for l in set(lab.values()):
+                g = [b for b in bs if lab[b] == l]
+                comps = components(g, A)
+                if len(comps) > 1:
+                    comps.sort(key=lambda c: -sum(pop[b] for b in c))
+                    for c in comps[1:]:
+                        for b in c:
+                            opts = [lab[y] for y in A[b] if lab[y] != l]
+                            if opts:
+                                lab[b] = max(set(opts), key=opts.count); changed = True
+            if not changed:
+                return lab
+        return lab
+
+    rnd = random.Random(seed); best = None
+    for r in range(RESTARTS):
+        seeds = [rnd.choice(bs)]
+        while len(seeds) < k:   # k-means++ seeding on block centres, weighted by population
+            d2 = np.array([min(float(((cen[b] - cen[s_]) ** 2).sum()) for s_ in seeds) * pop[b] for b in bs])
+            seeds.append(bs[int(np.searchsorted(np.cumsum(d2), rnd.random() * d2.sum()))])
+        C = [cen[s_] for s_ in seeds]
+        for _ in range(15):
+            lab = {b: int(np.argmin([((cen[b] - c) ** 2).sum() for c in C])) for b in bs}
+            C = [np.average([cen[b] for b in bs if lab[b] == i], axis=0, weights=[pop[b] for b in bs if lab[b] == i]) if any(lab[b] == i for b in bs) else C[i] for i in range(k)]
+        lab = contiguous_fix(lab)
+        if len(set(lab.values())) < k:
+            continue
+        cur = J(lab); improved = True
+        while improved:
+            improved = False
+            for b in rnd.sample(bs, len(bs)):
+                l0 = lab[b]
+                for l1 in {lab[y] for y in A[b]} - {l0}:
+                    rest = [x for x in bs if lab[x] == l0 and x != b]
+                    if not rest or len(components(rest, A)) > 1:
+                        continue
+                    lab[b] = l1; v = J(lab)
+                    if v > cur + 1e-9:
+                        cur = v; improved = True; l0 = l1
+                    else:
+                        lab[b] = l0
+        if best is None or cur > best[0]:
+            best = (cur, dict(lab))
+    lab = best[1]; G = collections.defaultdict(list)
+    for b, l in lab.items():
+        G[l].append(b)
+    return list(G.values()), f"objective {best[0]:.3f}"
+
+
+def components(g, A):
+    g = set(g); out = []
+    while g:
+        s = g.pop(); seen = {s}; st = [s]
+        while st:
+            x = st.pop()
+            for y in A[x]:
+                if y in g:
+                    g.discard(y); seen.add(y); st.append(y)
+        out.append(seen)
+    return out
 
 
 def name_of(g, blk):
