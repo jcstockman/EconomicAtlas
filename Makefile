@@ -13,6 +13,7 @@
 #   make housing PILLARS=.../data/pillars Housing rebuilt on atlas units (regions/pillars/housing_units.json)
 #   make climate PILLARS=.../data/pillars Climate rebuilt on atlas units (regions/pillars/climate_units.json)
 #   make environment PILLARS=.../data/pillars RAW=...  Environment & Nature on counties and atlas units (regions/pillars/environment_{counties,units}.json)
+#   make politics PILLARS=.../data/pillars RAW=...  Politics & Religion on counties and atlas units (regions/pillars/politics_{counties,units}.json)
 #   make cpi PILLARS=.../data/pillars     Corporate Power rebuilt on atlas units (regions/pillars/cpi_units.json, cpi_counties.json)
 #   make finance PILLARS=.../data/pillars GEO=.../data/geo   Finance rebuilt on atlas units (regions/pillars/finance_units.json)
 #   make tourism PILLARS=.../data/pillars GEO=.../data/geo   Tourism rebuilt on atlas units (regions/pillars/tourism_units.json)
@@ -33,7 +34,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate environment cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate environment politics cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -88,6 +89,9 @@ climate:                         ## Climate on atlas units: make climate PILLARS
 
 environment:                     ## Environment & Nature on counties and atlas units (after make climate): make environment PILLARS=<atlas data/pillars> RAW=<dir with nlcd_lc_2025.zip, tcc_2025.zip, padus_gap.zip>
 	$(PY) $(R)/pillars/build_environment.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(RAW),--raw $(abspath $(RAW)),--skip-rasters)
+
+politics:                        ## Politics & Religion on counties and atlas units: make politics PILLARS=<atlas data/pillars> RAW=<dir with vest16/, vest20/, cvap2024.zip, tm_2024.csv, nyt2024.*, rcms2020.xlsx>
+	$(PY) $(R)/pillars/build_politics.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) --raw $(abspath $(RAW))
 
 cpi:                             ## Corporate Power on atlas units: make cpi PILLARS=<atlas data/pillars> (ledger sites, Gazetteer places, LODES blocks)
 	$(PY) $(R)/pillars/build_cpi_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS))

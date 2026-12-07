@@ -31,7 +31,7 @@ Three context views (described, never scored) replace or join the current contex
 Hosts: `data.epa.gov` (allowed), `www.sciencebase.gov` and its file store, `www.mrlc.gov` (and the Forest Service
 clearinghouse `data.fs.usda.gov` for canopy). Python: `rasterio` (PyPI) for the rasters.
 
-## Stage 3: Politics & Religion (new context view, ID `politics`)
+## Stage 3: Politics & Religion (new context view, ID `politics`; built 2026-12-07)
 
 | Measure | Source | Placement |
 |---|---|---|

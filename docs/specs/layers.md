@@ -709,6 +709,43 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Politics & Religion (2026-12-07, atlas v252; religion v253)
+
+Stage 3 of the context expansion (docs/specs/context-expansion.md): a new context view, `politics`, built by
+`regions/pillars/build_politics.py` (`make politics PILLARS=... RAW=...`). Every field is a sum over 2020 census tracts,
+so whole-county units equal their county and pieces and subareas add up from their tracts. Context only: never in
+points, typologies, the Composite or community grouping (decided 2026-12-07: treated like the other context views).
+
+- **Presidential votes 2016 and 2020:** Voting and Election Science Team precinct files (Harvard Dataverse, CC BY 4.0;
+  certified results with precinct shapes, one file per state). National totals match the certified results within a
+  few thousand votes (2020: Biden 81,288,217 against 81,283,501 certified; 2016: Clinton 65,851,600 against 65,853,514).
+  2020 county margins match an independent county file to a median of 0.00 points; the 2016 county file disagrees by
+  more than 5 points in 15 counties, where it is the one in error (Poinsett, Arkansas: 5,027 votes there, about 7,700
+  certified).
+- **Presidential votes 2024:** New York Times precinct map, one GeoJSON per state (int.nyt.com; NYT C-UDA, non-commercial,
+  credited in the panel and registry), then scaled within each county to its reported totals (tonmcg county file, MIT):
+  Harris and Trump votes each to their county total, third-party votes by the same coverage factor. Counties the NYT
+  covers for less than half of their two-party vote take their county totals split by the tracts' 2020 votes (listed in
+  the county file's `est24`). Alaska has no usable 2024 precincts (absentee and early votes are reported district-wide):
+  its statewide total is spread by the 2020 pattern. Fallbacks in this build: Alaska, Oklahoma and Tulsa counties
+  (absentee votes reported countywide), ten South Dakota counties and Issaquena, Mississippi. National result as built:
+  Harris 75,006,739, Trump 77,294,799 (certified 75,017,613 and 77,302,580). Puerto Rico has no presidential vote.
+- **Religion (v253):** U.S. Religion Census 2020 county file (ASARB; downloaded from the Association of Religion Data
+  Archives, which asks that ARDA and the collectors be credited, done in the panel and registry). 3,143 counties,
+  161.0 million adherents in 355,998 congregations: Catholic 61.9M, Evangelical Protestant 54.6M, Mainline 17.2M, Black
+  Protestant 7.4M, Latter-day Saints 6.5M, Muslim 4.5M, Jewish 1.4M (Conservative, Reform, Orthodox and other Jewish
+  groups summed), Orthodox Christian 1.2M, other groups 6.4M (ASARB's Other tradition less those three). The file uses
+  2020 counties; each county's figures go to its tracts by population (by the tract's 2020 county, so the old
+  Connecticut counties land in the planning regions), so pieces and subareas carry their county's rates.
+- **Placement:** each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in
+  proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching
+  no tract go to the nearest. Every vote was placed in 2016 and 2020.
+- **Turnout:** all presidential votes ÷ citizens 18 and over (Census CVAP special tabulation, ACS 2020–24, tract totals;
+  the file's race and ethnicity lines are not read). Small areas can exceed 100% where precincts and tracts do not line up.
+- **Viewer:** margins (Democratic minus Republican, share of all votes) and swings on a blue–red diverging scale
+  centred on an even result (blue: Democratic lead or swing; red: Republican), fixed at ±60 points for margins; turnout
+  and third-party share on sequential scales. Measures whose data a build lacks are left out of the list.
+
 ## Environment & Nature additions (2026-12-07, atlas v251)
 
 Stage 2 of the context expansion (docs/specs/context-expansion.md). Environment & Nature now has its own county and
