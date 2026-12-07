@@ -727,7 +727,12 @@ points, typologies, the Composite or community grouping (decided 2026-12-07: tre
   Harris and Trump votes each to their county total, third-party votes by the same coverage factor. Counties the NYT
   covers for less than half of their two-party vote take their county totals split by the tracts' 2020 votes (listed in
   the county file's `est24`). Alaska has no usable 2024 precincts (absentee and early votes are reported district-wide):
-  its statewide total is spread by the 2020 pattern.
+  its statewide total is spread by the 2020 pattern. Fallbacks in this build: Alaska, Oklahoma and Tulsa counties
+  (absentee votes reported countywide), ten South Dakota counties and Issaquena, Mississippi. National result as built:
+  Harris 75,006,739, Trump 77,294,799 (certified 75,017,613 and 77,302,580). Puerto Rico has no presidential vote.
+- **Religion:** the U.S. Religion Census 2020 county file (ASARB, via ARDA) is to follow; its download host was not
+  reachable when v252 was built. The build reads it when `rcms2020.xlsx` is present, and the view shows its measures
+  only then.
 - **Placement:** each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in
   proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching
   no tract go to the nearest. Every vote was placed in 2016 and 2020.

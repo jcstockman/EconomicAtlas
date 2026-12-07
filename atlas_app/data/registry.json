@@ -2658,7 +2658,7 @@
    "kind": "context",
    "phase": 10,
    "version": "1.0 (atlas units)",
-   "question": "How each place voted for president in 2016, 2020 and 2024, how it has swung and how many turned out, and which religious traditions are present.",
+   "question": "How each place voted for president in 2016, 2020 and 2024, how it has swung and how many turned out; religious traditions (U.S. Religion Census 2020) to follow.",
    "components": [
     {
      "label": "Presidential vote 2016 and 2020",
@@ -2680,20 +2680,13 @@
      "source": "Census Bureau CVAP special tabulation from the ACS",
      "vintage": "2020–2024",
      "weight": 0
-    },
-    {
-     "label": "Religion",
-     "measure": "Adherents by religious tradition and congregations by county",
-     "source": "U.S. Religion Census 2020 (ASARB), from the Association of Religion Data Archives (www.theARDA.com)",
-     "vintage": "2020",
-     "weight": 0
     }
    ],
    "structure": "None",
    "flows": "None",
    "intensity_base": "Not applicable",
-   "caveats": "Votes are placed in census tracts by the overlap of precinct and tract, weighted by citizens of voting age, so tract and piece figures are estimates where precincts cross tract lines; turnout in small areas can exceed 100%. Religion Census figures count the adherents that congregations report (or ASARB estimates); groups that did not take part are missing, and pieces and subareas take their county's rates. Context only: never in points, typologies, the Composite or community grouping.",
-   "notes": "Stage 3 of the context expansion (docs/specs/context-expansion.md), 2026-12-07; built by regions/pillars/build_politics.py. Margins are Democratic minus Republican votes as a share of all presidential votes; swings are changes in margin. Blue marks a Democratic lead or swing and red a Republican one. Precincts: each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching no tract go to the nearest. VEST totals match the certified national results within a few thousand votes.",
+   "caveats": "Votes are placed in census tracts by the overlap of precinct and tract, weighted by citizens of voting age, so tract and piece figures are estimates where precincts cross tract lines; turnout in small areas can exceed 100%. Context only: never in points, typologies, the Composite or community grouping.",
+   "notes": "Stage 3 of the context expansion (docs/specs/context-expansion.md), 2026-12-07; built by regions/pillars/build_politics.py. Margins are Democratic minus Republican votes as a share of all presidential votes; swings are changes in margin. Blue marks a Democratic lead or swing and red a Republican one. Precincts: each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching no tract go to the nearest. VEST totals match the certified national results within a few thousand votes. 2024: county totals from the tonmcg file; counties the NYT covers for less than half of their two-party vote (Oklahoma and Tulsa, where absentee votes are reported countywide; ten in South Dakota; Issaquena, Mississippi) and Alaska (no usable 2024 precincts) take those totals by their tracts' 2020 votes. Puerto Rico has no presidential vote. The U.S. Religion Census 2020 (ASARB, via ARDA) is to follow.",
    "files": {
     "counties": "data/pillars/politics/counties.json",
     "units": "data/pillars/politics/units.json"

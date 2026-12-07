@@ -199,6 +199,8 @@ def main():
             if g in t_cty:
                 c = t_cty[g]; V["02" if c[:2] == "02" else c] += np.array(v)
         for c, gs in byc.items():
+            if c[:2] == "72":   # Puerto Rico has no presidential vote
+                continue
             D_, R_, T_ = ctl.get(c, (0.0, 0.0, 0.0)); vd, vr, vt = V[c] if c in V else (0.0, 0.0, 0.0)
             if D_ + R_ <= 0:   # no county total: the precincts as they are
                 D_, R_ = vd, vr
