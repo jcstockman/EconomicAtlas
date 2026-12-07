@@ -39,6 +39,7 @@ const ROUTES = [
   ['composite', 'pillar', /^composite/, /Composite/],
   ['regions', 'pillar', /^regions/, /Regions/],
   ['metro-35620', 'metro', /^metro-35620/, /New York/],
+  ['metro-41620!s=i%3Apres_margin_2024&ps=politics', 'metro', /^metro-41620/, /Politics and religion/],
   ['metro-12420-community', 'metro', /^metro-12420-community/, /Austin/],
   // old links: retired and split views
   ['innovation-cbsa', 'pillar', /^tech/, /Technology/],

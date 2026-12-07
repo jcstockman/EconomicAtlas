@@ -99,6 +99,13 @@ OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-20
 import tract_sources as tsrc  # noqa: E402
 PLACES_COMP = ["places_adults"] + [f"places_{m}" for m in tsrc.PLACES_MEASURES]
 SETTLE_COMP = [f"settle_{t}" for t in tsrc.SETTLEMENT]
+# presidential votes and religion (regions/pillars/build_politics.py, politics_tracts.csv.gz; 2026-12-07): precinct votes
+# placed on tracts, citizens of voting age, Religion Census 2020 adherents shared to tracts by population; Democratic minus
+# Republican votes are kept as one signed component so that a margin is a ratio of two sums
+POL_FILE = os.path.join(R, "pillars", "politics_tracts.csv.gz")
+POL_COMP = {"pol_dmr24": ("d24", "r24"), "pol_t24": "t24", "pol_dmr20": ("d20", "r20"), "pol_t20": "t20", "pol_cvap": "cvap",
+            "rel_adh": "rel_adh", "rel_evan": "rel_evan", "rel_mprt": "rel_mprt", "rel_bprt": "rel_bprt", "rel_cath": "rel_cath",
+            "rel_lds": "rel_lds", "rel_jew": "rel_jew", "rel_mus": "rel_mus", "rel_cng": "rel_cng"}
 
 SUPERSECTORS = {"1011": "Natural resources and mining", "1012": "Construction", "1013": "Manufacturing",
                 "1021": "Trade, transportation and utilities", "1022": "Information", "1023": "Financial activities",
@@ -432,6 +439,31 @@ def main():
         for n in PLACES_COMP + SETTLE_COMP:
             ccomp[ca][n] = cxc[ca][n] if (n.startswith("settle") or cxc[ca]["places_adults"]) else None
 
+    # presidential votes and religion (build_politics.py): tract sums
+    import gzip
+    pc, spc, cpc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+    for r in csv.DictReader(gzip.open(POL_FILE, "rt")):
+        g = r["tract"]
+        if g not in unit_of:
+            continue
+        k, sa, ca = unit_of[g], sub_of.get(g), comm_of.get(g)
+        for n, src in POL_COMP.items():
+            v = float(r[src[0]]) - float(r[src[1]]) if isinstance(src, tuple) else float(r[src])
+            pc[k][n] += v
+            if sa:
+                spc[sa][n] += v
+            if ca:
+                cpc[ca][n] += v
+    for k in units:
+        for n in POL_COMP:
+            comp[k][n] = pc[k][n]
+    for sa in sub_piece:
+        for n in POL_COMP:
+            scomp[sa][n] = spc[sa][n]
+    for ca in comm_head:
+        for n in POL_COMP:
+            ccomp[ca][n] = cpc[ca][n]
+
     # QCEW 2025: total, government, supersectors
     for r in csv.DictReader(open(os.path.join(R, "data", f"qcew_{QCEW_YEAR}_units.csv"))):
         k = r["unit_id"]; c = comp[k]; e = num(r["emplvl"])
@@ -466,7 +498,7 @@ def main():
                     combo_val[cb][name] = data.get(cb, {}).get(l)
     combo_of = {m: cb for cb, ms in combos.items() for m in ms}
 
-    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + ["qcew_estabs", "qcew_jobs", "qcew_wages",
+    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + list(POL_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
     with open(os.path.join(HERE, "components_units.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["unit_id"] + names)

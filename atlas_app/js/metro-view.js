@@ -2,7 +2,7 @@
 // (2020 PUMA parts inside county pieces, and in whole counties of covered metros with two or more PUMA parts of 30,000+ residents)
 // and community areas (official neighbourhoods or like tracts grouped, mostly 12,000-50,000 residents, inside subareas and
 // whole counties; loaded per metro from
-// data/places/communities/<cbsa>.json, regions/atlas/build_community_files.py). Every area has a profile: the 70 Context and Outcomes indicators
+// data/places/communities/<cbsa>.json, regions/atlas/build_community_files.py). Every area has a profile: the 82 Context and Outcomes indicators
 // (data/places/indicators.json, from regions/atlas/measures.yaml) and every pillar's points, summed from atlas units
 // (js/atlas-geo.js), each ranked among all areas of its kind in the atlas and marked with its tier.
 // Called by js/atlas.js: window.MetroView.show(hash); hash "metro", "metro-<CBSA>" or "metro-<CBSA>-<level>[-<area id>]".
@@ -37,6 +37,7 @@
     if (v == null) return '—';
     const u = c.unit;
     if (u === '%') return (c.kind === 'change' && v > 0 ? '+' : '') + v.toFixed(1) + '%';
+    if (u === 'points') return v > 0.05 ? 'D+' + v.toFixed(1) : v < -0.05 ? 'R+' + (-v).toFixed(1) : 'even';   // presidential margins
     if (u === '$ thousands') { const d = v * 1000; return d >= 1e12 ? '$' + (d / 1e12).toFixed(2) + 'T' : d >= 1e9 ? '$' + (d / 1e9).toFixed(1) + 'B' : '$' + (d / 1e6).toFixed(0) + 'M'; }
     if (u.startsWith('$')) return '$' + fmt(Math.round(v));
     if (c.id === 'gini_income') return v.toFixed(3);
@@ -61,7 +62,9 @@
   const RACE = ['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian', 'share_nh_aian', 'share_nh_nhpi', 'share_nh_other', 'share_nh_two'];
   const NORANK = new Set(RACE);
   const RACE_SHORT = { share_hispanic: 'Hispanic or Latino', share_nh_white: 'White', share_nh_black: 'Black', share_nh_asian: 'Asian', share_nh_aian: 'American Indian and Alaska Native', share_nh_nhpi: 'Native Hawaiian and Pacific Islander', share_nh_other: 'Some other race', share_nh_two: 'Two or more races' };
-  const RACE_BANDS = [1, 5, 10, 25, 50, 75];   // %: seven fixed classes, 0-1, 1-5, 5-10, 10-25, 25-50, 50-75, 75-100
+  const RACE_BANDS = [1, 5, 10, 25, 50, 75];
+  const VOTE_BANDS = [-30, -15, -5, 5, 15, 30];
+  const voteShade = () => state.shade.startsWith('i:') && IND && IDX.has(state.shade.slice(2)) && catOf(state.shade.slice(2)).unit === 'points';   // presidential margin, points: R+30 or more ... D+30 or more   // %: seven fixed classes, 0-1, 1-5, 5-10, 10-25, 25-50, 50-75, 75-100
   const isRaceShade = () => state.shade.startsWith('i:') && NORANK.has(state.shade.slice(2));
   const fixedShade = () => !state.race && isRaceShade();
   try { if (localStorage.getItem('atlas.raceCompare') === '0') state.race = false; } catch (e) { }
@@ -283,7 +286,7 @@
     sel.select('optgroup[data-k="race"]').attr('label', state.race ? 'Race and ethnicity' : 'Race and ethnicity (fixed bands, not compared)');
     const isCount = shadeIsCount(), isPop = shadeIsPop();
     $('mv-norm-f').style.display = state.shade === 'group' || state.shade === 'g:settle' ? 'none' : '';
-    $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' || fixedShade() ? 'none' : '';   // race and ethnicity with comparisons off: fixed bands only
+    $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' || fixedShade() || voteShade() ? 'none' : '';   // race and ethnicity with comparisons off: fixed bands only
     d3.select('#mv-norm option[value="pop"]').property('disabled', isPop).attr('title', isPop ? 'Population per resident is always 1' : null);
     d3.select('#mv-norm').property('value', isCount ? normNow() : 'none').property('disabled', !isCount)
       .attr('title', isCount ? null : 'Rates, ratios, medians and changes are already normalized');
@@ -443,6 +446,13 @@
     }
     let sc, ref;
     if (isRaceShade()) note = 'ACS 2020–2024 (B03002): Hispanic or Latino of any race; the other groups are not Hispanic.';
+    if (state.shade.startsWith('i:') && IND && catOf(state.shade.slice(2)).unit === 'points' && norm === 'none') {
+      // presidential margins (2026-12-07): fixed bands centred on an even result, red for a Republican lead and blue for a
+      // Democratic one, the same in every metro, so a colour always means the same margin
+      const q = d3.scaleThreshold().domain(VOTE_BANDS).range(['#a32b2b', '#d65050', '#f0b2aa', '#e6e1d8', '#9ec5f4', '#3987e5', '#184f95']);
+      sc = { q, th: [-100, ...VOTE_BANDS, 100], vote: true, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
+      return { val, sc, ref: 'fixed bands', label, f, col, note, norm };
+    }
     if (fixedShade()) {   // comparisons off: fixed bands, the same for every area and metro, no quantiles
       const q = d3.scaleThreshold().domain(RACE_BANDS).range(ramp());
       sc = { q, th: [0, ...RACE_BANDS, 100], fixed: true, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
@@ -535,8 +545,8 @@
       const th = sh.sc.th;
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
         <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
-          <span class="pl-v">${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">${sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Compare by race and ethnicity is off (in the profile), so the shares are not ranked or placed against other areas.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+          <span class="pl-v">${sh.sc.vote ? 'R+30 or more to D+30 or more' : `${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}`}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
+        <div class="small">${sh.sc.vote ? `Fixed bands centred on an even result, the same for every area and metro: R+30 or more, R+15–30, R+5–15, within 5 points, D+5–15, D+15–30, D+30 or more (red: Republican lead; blue: Democratic lead). Margins are shares of all presidential votes; precinct results placed in census tracts.` : sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Compare by race and ethnicity is off (in the profile), so the shares are not ranked or placed against other areas.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Sub-Metros' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Sub-Metro boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'sub-metro' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>
@@ -662,13 +672,14 @@
     economy: ['Economy', ['acs_income_per_resident', 'lf_participation', 'share_work_home', 'mean_commute_min', 'jobs_per_employed_resident', 'qcew_avg_weekly_wage', 'gdp_per_job', 'unemployment_rate', 'prime_age_employment', 'share_jobs_government', 'share_jobs_1011', 'share_jobs_1012', 'share_jobs_1013', 'share_jobs_1021', 'share_jobs_1022', 'share_jobs_1023', 'share_jobs_1024', 'share_jobs_1025', 'share_jobs_1026', 'share_jobs_1027']],
     people: ['People and housing', ['density_2025', 'share_under18', 'share_65plus', 'share_foreign_born', 'share_bachelors', 'share_owner_occupied', 'median_home_value', 'share_rent_burdened', 'share_no_vehicle', 'share_work_home', 'mean_commute_min', 'share_settle_urban', 'share_settle_dense_suburb', 'share_settle_suburb', 'share_settle_exurb', 'share_settle_rural']],
     outcomes: ['Outcomes and health', ['median_hh_income', 'poverty_rate', 'child_poverty_rate', 'gini_income', 'prime_age_employment', 'share_uninsured', 'life_expectancy', 'upward_mobility', 'places_obesity', 'places_diabetes', 'places_smoking', 'places_mental_distress', 'places_poor_health']],
+    politics: ['Politics and religion', ['pres_margin_2024', 'pres_margin_2020', 'turnout_2024', 'rel_adherents', 'rel_evangelical', 'rel_catholic', 'rel_mainline', 'rel_lds', 'rel_jewish', 'rel_muslim', 'rel_congregations']],   // 2026-12-07; religion is county rates, Black Protestant stays out
   };
   const PEER_RACE = ['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian'];
   const raceSet = set => state.race && (set === 'overall' || set === 'people');
   const peerKs = set => PEER_SETS[set][1].concat(raceSet(set) ? PEER_RACE : []);
   const raceNote = set => set === 'overall' || set === 'people' ? (state.race ? ' Race and ethnicity: the Hispanic, White, Black and Asian shares are included (the smaller groups are too uncertain in small areas).' : ' Race and ethnicity are left out (Compare by race and ethnicity is off).') : ' Race and ethnicity are not part of this set.';
   // "differs most in ...": the label in lower case, except group names (Hispanic, White, Black, Asian)
-  const diffLab = k => { const c = catOf(k), l = (c ? c.label : k).split(' (')[0]; return NORANK.has(k) ? l : l.charAt(0).toLowerCase() + l.slice(1); };
+  const diffLab = k => { const c = catOf(k), l = (c ? c.label : k).split(' (')[0]; return NORANK.has(k) || /^rel_(?!adherents|congregations)/.test(k) ? l : l.charAt(0).toLowerCase() + l.slice(1); };   // traditions keep their capitals
   const LOGV = new Set(['density_2025', 'median_hh_income', 'acs_income_per_resident', 'median_home_value', 'qcew_avg_weekly_wage', 'gdp_per_job', 'jobs_per_employed_resident']);
   const PEERZ = new Map();
   function peerZ(il, set) {     // {ids, z: Map(area -> z-scores)} for every area of the level, cached
@@ -791,7 +802,7 @@
     });
   }
   function src() {
-    $('pl-src').innerHTML = 'Indicators: 70 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2025 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status. '
+    $('pl-src').innerHTML = 'Indicators: 82 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base, Politics & Religion) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2025 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status; presidential votes from precinct results (VEST 2020, New York Times 2024) placed in tracts, turnout per citizen 18+ (CVAP 2020–24); religion from the U.S. Religion Census 2020 (ASARB, via ARDA), county rates shared by population. '
       + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–1.5M; sub-metros 0.6–3.5M in the 26 metro areas of 2.5M+. Community areas (geography release 1.6.1): 8,690 groups of whole tracts of 15,000–40,000 residents inside subareas and whole counties, following places and towns; Chicago’s community areas and New York City’s 2020 neighbourhood tabulation areas kept (the six over 100,000 split in three); names from places, towns, USGS place names and ZIP codes.';
   }
 
