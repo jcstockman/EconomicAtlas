@@ -42,7 +42,7 @@ besides the files it rewrites.
 
 usage: python3 redraw_districts.py --cache DIR [--out DIR]   (normally run by build_metros.py)
 """
-import argparse, collections, csv, gzip, hashlib, json, math, os, pickle, random, sys, zlib
+import argparse, collections, copy, csv, gzip, hashlib, json, math, os, pickle, random, sys, zlib
 
 import numpy as np
 import shapely
@@ -619,7 +619,7 @@ takes or gives single boundary blocks, the best-scoring move first):
             bad = [l for l in sorted(S["pop"]) if not lo <= S["pop"][l] <= hi]
             if not bad:
                 break
-            l = bad[0]; under = S["pop"][l] < lo; opts = []
+            l = bad[0]; under = S["pop"][l] < lo; opts, multi = [], []
             for b in (bs if under else sorted(members[l])):
                 l0 = lab[b]
                 if under and (l0 == l or l not in {lab[y] for y in A[b]}):
@@ -628,9 +628,24 @@ takes or gives single boundary blocks, the best-scoring move first):
                     src, dst = (l0, l) if under else (l, l1)
                     if len(members[src]) == 1 or (under and S["pop"][src] - pop[b] < lo) or (not under and S["pop"][dst] + pop[b] > hi):
                         continue
-                    if len(components(members[src] - {b}, A)) > 1:
+                    cs = components(members[src] - {b}, A)
+                    if len(cs) > 1:   # b holds src together: it may move with the parts it would cut off (below)
+                        cs.sort(key=lambda c: -sum(pop[x] for x in c))
+                        carry = [b] + sorted(x for c in cs[1:] for x in c); cp = sum(pop[x] for x in carry)
+                        if (under and S["pop"][src] - cp >= lo) or (not under and S["pop"][dst] + cp <= hi):
+                            multi.append((b, src, dst, carry))
                         continue
                     dv, aux = delta(lab, S, b, src, dst, members); opts.append((dv, b, src, dst, aux))
+            if not opts and multi:   # no single move: a block with the parts it would cut off, the best-scoring set
+                def score(m):
+                    L2, S2, M2 = dict(lab), copy.deepcopy(S), copy.deepcopy(members)
+                    for x in m[3]:
+                        _, ax = delta(L2, S2, x, m[1], m[2], M2); move(L2, S2, M2, x, m[1], m[2], ax)
+                    return total(S2)
+                b, src, dst, carry = max(multi, key=score)
+                for x in carry:
+                    _, ax = delta(lab, S, x, src, dst, members); move(lab, S, members, x, src, dst, ax)
+                continue
             if not opts:
                 break
             dv, b, src, dst, aux = max(opts, key=lambda t: t[0])
