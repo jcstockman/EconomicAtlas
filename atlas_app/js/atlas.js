@@ -133,7 +133,7 @@
         <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
-      ${sec('Context', 'Described, never scored: the size of each economy, its housing, who lives there and how they get to work, what local governments raise and spend, the hazards and climate it faces, and its air, water, land and nature.', P.filter(ctxOf))}
+      ${sec('Context', 'Described, never scored: the size of each economy, its housing, who lives there and how they get to work, what local governments raise and spend, the hazards and climate it faces, its air, water, land and nature, and how it votes and worships.', P.filter(ctxOf))}
       ${sec('Outcomes', 'How residents are doing, in three views (prosperity, opportunity, health and resilience): rates and medians, not points.', P.filter(p => p.kind === 'outcomes'))}
       ${sec('Tools', 'Views built from the pillars and the flows between places.', P.filter(p => p.role === 'view' && p.id !== 'metro'))}
       <h3>How to read the numbers</h3>
@@ -216,6 +216,7 @@
     fiscal: 'Public Finance: what local governments raise and from whom (property, sales and income taxes, charges, state and federal aid), what they spend it on and what they owe, from the 2022 Census of Governments. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     people: 'People & Migration: who lives where and how fast places are growing: births, deaths and migration, age and origin, migration flows, and settlement and USDA county types. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     climate: 'Climate & Hazards: natural hazard risk and expected losses, disasters, floodplains and flood insurance, climate normals and recent warming. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
+    politics: 'Politics & Religion: presidential votes 2016, 2020 and 2024 from precinct results, swings and turnout, and religious adherents by tradition (U.S. Religion Census 2020). A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked, never in points.',
     environment: 'Environment & Nature: air quality and fine particles, large-facility emissions and the power mix, toxic releases, Superfund sites and drinking-water violations, protected land, land cover and tree canopy. A context layer across <b>3,144</b> counties and the atlas geography; described, not ranked.',
     indices: 'Prosperity: how residents are doing for money (real income, poverty and child poverty, inequality, transfers, pay against rent) across <b>3,144</b> counties and the atlas geography. An outcomes view: rates and medians, described, not ranked.',
     opportunity: 'Opportunity: whether residents can work, learn and get ahead (prime-age employment, unemployment, degrees, upward mobility, talent attraction) across <b>3,144</b> counties and the atlas geography. An outcomes view: rates and medians, described, not ranked.',
