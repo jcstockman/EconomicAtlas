@@ -34,7 +34,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places geo base housing climate environment politics cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places lists geo base housing climate environment politics cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -148,6 +148,9 @@ mobility:                        ## Mobility & Land Use context view (stage 5; a
 
 outcomes:                        ## Outcomes & Opportunity (after make atlas, which builds its components): make outcomes PILLARS=<atlas data/pillars>
 	$(PY) $(R)/pillars/build_outcomes.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
+
+lists:                           ## where listed facilities lie in counties of 2+ blocks: make lists PILLARS=<atlas data/pillars>
+	cd $(R)/atlas && $(PY) build_list_places.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
 
 geo:                             ## the atlas geography for every pillar: make geo PILLARS=<atlas data/pillars> OUT=<atlas data/geo>
 	cd $(R)/atlas && $(PY) build_atlas_geo.py --pillars $(abspath $(PILLARS)) --out $(abspath $(OUT))/units.json --mapshaper $(MAPSHAPER)
