@@ -138,6 +138,22 @@ def run(out, cache):
         if h != w:
             two[tuple(sorted((h, w)))] += n
 
+    # local coherence (review pilot, 2026-12-07): block adjacency from tract boundaries, on land or across water
+    PILOT = set(filter(None, os.environ.get("REDRAW_PILOT", "").split(",")))
+    PW = [float(x) for x in os.environ.get("REDRAW_W", "0.2,0.15,0.3,0.5").split(",")]   # balance, unit, state, water
+    touch, landg = collections.defaultdict(dict), collections.defaultdict(set)
+    if PILOT:
+        import tract_land as tl
+        gp = tl.gaps(); WIDE = float(os.environ.get("REDRAW_WIDE_KM", "0.5"))
+        for (t, u), (lk, tk) in tl.pairs().items():
+            x, y = t_b.get(t), t_b.get(u)
+            if x and y and x != y and blk[x]["cbsa"] == blk[y]["cbsa"]:
+                touch[x][y] = touch[y].get(x, 0.0) + tk * 1000; touch[y][x] = touch[x][y]
+                if tl.special(t) or tl.special(u):   # parks, islands and water tracts do not join land
+                    continue
+                if lk >= 0.15 or gp.get((t, u), 9.0) < WIDE:   # on land, or across a narrow (bridged) river
+                    landg[x].add(y); landg[y].add(x)
+
     def work_inside(bs):
         bs = set(bs); tot = sum(jobs_of[b] for b in bs)
         return round(sum(n for (h, w), n in flows.items() if h in bs and w in bs) / tot, 4) if tot else None
@@ -150,7 +166,36 @@ def run(out, cache):
     for c in sorted(RC):
         bs = sorted(b for b in blk if blk[b]["cbsa"] == c); P = sum(blk[b]["pop"] for b in bs)
         n0 = sum(1 for r in D0 if r["cbsa"] == c)
-        if all(b in frozen and frozen[b]["cbsa"] == c for b in bs) and len(bs) == sum(1 for r in frozen.values() if r["cbsa"] == c):
+        if c in PILOT and os.environ.get("REDRAW_REGIONS"):
+            # coherent parts first: blocks joined on land (or across a narrow river) within one state; a part under REG_MIN
+            # joins the touching part it shares most commuting with; each part then gets its own districts (a part of
+            # REG_MIN up to PART_MIN stands as one district, an exception to the floor)
+            REG_MIN = int(os.environ.get("REDRAW_REG_MIN", "200000"))
+            st_ = lambda b: str(blk[b]["unit"])[:2]
+            sg = {b: {y for y in landg[b] if y in blk and blk[y]["cbsa"] == c and st_(y) == st_(b)} for b in bs}
+            parts = [set(x) for x in components(bs, sg)]
+            while True:
+                small = [x for x in parts if sum(blk[b]["pop"] for b in x) < REG_MIN]
+                if not small or len(parts) == 1:
+                    break
+                x = min(small, key=lambda x: sum(blk[b]["pop"] for b in x)); parts.remove(x)
+                nbr = [y for y in parts if any(z in y for b in x for z in touch.get(b, {}))] or parts
+                fl = lambda y: sum(v for (a_, b_), v in two.items() if (a_ in x and b_ in y) or (a_ in y and b_ in x))
+                y = max(nbr, key=fl); y |= x
+            g, infos = [], []
+            for x in sorted(parts, key=lambda x: -sum(blk[b]["pop"] for b in x)):
+                xb = sorted(x); Px = sum(blk[b]["pop"] for b in xb)
+                kk = max(1, math.ceil(Px / PART_MAX), round(Px / PART_AIM))
+                if kk == 1:
+                    g.append(xb); continue
+                gg, inf = redistrict(xb, kk, blk, two, seed=zlib.crc32(c.encode()) % 1000, adj=touch, land=landg, ws=PW[2], ww=PW[3],
+                                     w=(PW[0], PW[1], W_CMP)); g += gg; infos.append(inf)
+            info = f"{len(parts)} coherent parts; " + "; ".join(infos[:1])
+        elif c in PILOT:
+            k = max(math.ceil(P / PART_MAX), round(P / PART_AIM))
+            g, info = redistrict(bs, k, blk, two, seed=zlib.crc32(c.encode()) % 1000, adj=touch, land=landg, ws=PW[2], ww=PW[3],
+                                 w=(PW[0], PW[1], W_CMP), lo=int(os.environ.get("REDRAW_LO", PART_MIN)))
+        elif all(b in frozen and frozen[b]["cbsa"] == c for b in bs) and len(bs) == sum(1 for r in frozen.values() if r["cbsa"] == c):
             init = {b: frozen[b]["district_id"] for b in bs}; fsub.update({b: frozen[b]["subregion_id"] for b in bs})
             g, info = redistrict(bs, len(set(init.values())), blk, two, init=init)
         else:
@@ -174,9 +219,25 @@ def run(out, cache):
         P = sum(v["pop"] for v in pb.values())
         ks = max(2, round(P / SUB_AIM))
         fz = {i: collections.Counter(fsub.get(b, "") for b in groups[c][i]).most_common(1)[0][0] for i in pb}
-        init = fz if all(fz.values()) else None   # frozen: each district in the subregion holding most of its blocks
-        g, info = redistrict(sorted(pb), len(set(fz.values())) if init else ks, pb, dict(Fd), seed=7, lo=SUB_MIN, hi=SUB_MAX, bounded=True,
-                             w=(SUB_W_BAL, 0.0, SUB_W_CMP), restarts=SUB_RESTARTS, init=init)
+        init = fz if all(fz.values()) and c not in PILOT else None   # frozen: each district in the subregion holding most of its blocks
+        if c in PILOT:   # districts' touching and land pairs from their blocks'; a district's state is its residents' main state
+            dadj, dland = collections.defaultdict(dict), collections.defaultdict(set)
+            for x, ys in touch.items():
+                for y, L in ys.items():
+                    if x in dof and y in dof and dof[x] != dof[y]:
+                        dadj[dof[x]][dof[y]] = dadj[dof[x]].get(dof[y], 0.0) + L
+                        if y in landg[x]:
+                            dland[dof[x]].add(dof[y])
+            for i, g_ in enumerate(groups[c]):
+                sp = collections.Counter()
+                for b in g_:
+                    sp[str(blk[b]["unit"])[:2]] += blk[b]["pop"]
+                pb[i]["state"] = sp.most_common(1)[0][0]
+            g, info = redistrict(sorted(pb), ks, pb, dict(Fd), seed=7, lo=SUB_MIN, hi=SUB_MAX, bounded=True,
+                                 w=(PW[0], 0.0, SUB_W_CMP), restarts=SUB_RESTARTS, adj=dadj, land=dland, ws=PW[2], ww=PW[3])
+        else:
+            g, info = redistrict(sorted(pb), len(set(fz.values())) if init else ks, pb, dict(Fd), seed=7, lo=SUB_MIN, hi=SUB_MAX, bounded=True,
+                                 w=(SUB_W_BAL, 0.0, SUB_W_CMP), restarts=SUB_RESTARTS, init=init)
         subs[c] = sorted((sorted(x) for x in g), key=lambda x: -max(pb[i]["geom"].centroid.y for i in x))
         print(f"  {c} subregions: {len(g)} ({info})", flush=True)
 
@@ -307,10 +368,18 @@ def run(out, cache):
     print(f"redrawn areas without a curated name: {len(miss)} {miss[:10]}")
 
 
-def adjacency(bs, blk):
+def adjacency(bs, blk, adj=None):
     G = {b: {} for b in bs}
+    if adj is not None:   # given touching pairs (from tract boundaries): no shape test
+        for x in bs:
+            for y, L in adj.get(x, {}).items():
+                if y in G:
+                    G[x][y] = G[y][x] = max(L, 0.0005)
+        bs_ = bs
+    else:
+        bs_ = None
     geoms = [blk[b]["geom"] for b in bs]; tree = shapely.STRtree(geoms)
-    for i, x in enumerate(bs):
+    for i, x in enumerate(bs if bs_ is None else []):
         gx = geoms[i]
         for j in tree.query(gx.buffer(0.002)):
             if j <= i:
@@ -337,16 +406,20 @@ def pp_of(g, blk):
     return 4 * math.pi * u.area / (u.length ** 2) if u.length else 0.0
 
 
-def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None, bounded=False, w=None, restarts=None, init=None):
+def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None, bounded=False, w=None, restarts=None, init=None, adj=None, land=None, ws=0.0, ww=0.0):
     """Contiguous groups of blocks, k of them, each lo..hi (default PART_MIN..PART_MAX): restarts of population-weighted
     k-means on block centres made contiguous, each improved by moving single boundary blocks while the objective rises, then repaired (any group still outside the limits
 takes or gives single boundary blocks, the best-scoring move first):
     J = commuting kept inside - W_BAL x imbalance - W_CMP x mean isoperimetric excess (perimeter^2 / 4 pi area - 1,
     perimeters from block perimeters less the shared edges inside a group; bounded: x / (1 + x) = 1 - Polsby-Popper)
-    - W_UNIT x extra (unit, group) pairs - a size penalty outside lo..hi. Moves are scored incrementally."""
+    - W_UNIT x extra (unit, group) pairs - a size penalty outside lo..hi. Moves are scored incrementally.
+    Local coherence (review 2026-12-07; ws, ww > 0): adj, the blocks' touching pairs from tract boundaries (on land or across
+    water, not the PUMA shapes, which run into rivers and bays), replaces the shape adjacency; land, the pairs that touch on
+    land; - ws x extra (state, group) pairs - ww x the share of each group's residents not connected on land to its largest
+    part (summed over groups)."""
     lo = lo or PART_MIN; hi = hi or PART_MAX
     wb, wu, wc = w or (W_BAL, W_UNIT, W_CMP)
-    A = adjacency(bs, blk)
+    A = adjacency(bs, blk, adj)
     for x in A:   # shared boundary lengths in metres
         for y in list(A[x]):
             A[x][y] = blk[x]["g5070"].boundary.buffer(60).intersection(blk[y]["g5070"].boundary).length or 100.0
@@ -359,6 +432,14 @@ takes or gives single boundary blocks, the best-scoring move first):
             nb[x][y] = nb[x].get(y, 0) + v; nb[y][x] = nb[y].get(x, 0) + v; ftot += v
     ftot = ftot or 1.0
     nu = len(set(unit.values()))
+    stt = {b: blk[b].get("state", str(blk[b]["unit"])[:2]) for b in bs}; nst = len(set(stt.values()))
+    LG = {b: (land or {}).get(b, set()) for b in bs}
+
+    def offland(ms):   # share of a group's residents outside its largest land-connected part
+        if not ww or not ms:
+            return 0.0
+        cs = components(ms, LG); t = sum(pop[x] for x in ms) or 1.0
+        return 1.0 - max(sum(pop[x] for x in c) for c in cs) / t
     restarts = restarts or (RESTARTS if len(bs) <= 60 else max(24, RESTARTS // 2))
 
     def pen(p):   # against a typical group's size, so many groups do not dilute it; steep, as the limits are firm
@@ -369,23 +450,28 @@ takes or gives single boundary blocks, the best-scoring move first):
         return x / (1 + x) if bounded else x
 
     def state(lab):
-        S = {"pop": collections.Counter(), "per": collections.Counter(), "area": collections.Counter(), "uc": collections.Counter(), "fin": 0.0}
+        S = {"pop": collections.Counter(), "per": collections.Counter(), "area": collections.Counter(), "uc": collections.Counter(), "fin": 0.0,
+             "sc": collections.Counter(), "off": {}}
+        mem = collections.defaultdict(set)
         for b, l in lab.items():
-            S["pop"][l] += pop[b]; S["per"][l] += per[b]; S["area"][l] += area[b]; S["uc"][(unit[b], l)] += 1
+            S["pop"][l] += pop[b]; S["per"][l] += per[b]; S["area"][l] += area[b]; S["uc"][(unit[b], l)] += 1; S["sc"][(stt[b], l)] += 1
+            mem[l].add(b)
             for y, w_ in A[b].items():
                 if lab[y] == l:
                     S["per"][l] -= w_   # each shared edge inside a group: once from each side
             for y, v in nb[b].items():
                 if lab[y] == l and b < y:
                     S["fin"] += v
+        S["off"] = {l: offland(m) for l, m in mem.items()}
         return S
 
     def total(S):
         ls = list(S["pop"])
         return (S["fin"] / ftot - wb * sum(abs(S["pop"][l] - P / k) for l in ls) / P - wc * sum(iso(S["per"][l], S["area"][l]) for l in ls) / k
-                - wu * (sum(1 for v in S["uc"].values() if v > 0) - nu) - sum(pen(S["pop"][l]) for l in ls))
+                - wu * (sum(1 for v in S["uc"].values() if v > 0) - nu) - sum(pen(S["pop"][l]) for l in ls)
+                - ws * (sum(1 for v in S["sc"].values() if v > 0) - nst) - ww * sum(S["off"].values()))
 
-    def delta(lab, S, b, l0, l1):
+    def delta(lab, S, b, l0, l1, members=None):
         """change in J when b moves from l0 to l1"""
         dfin = (sum(v for y, v in nb[b].items() if lab[y] == l1) - sum(v for y, v in nb[b].items() if lab[y] == l0 and y != b)) / ftot
         p0, p1 = S["pop"][l0], S["pop"][l1]
@@ -396,7 +482,12 @@ takes or gives single boundary blocks, the best-scoring move first):
         diso = (iso(pr0, ar0) + iso(pr1, ar1) - iso(S["per"][l0], S["area"][l0]) - iso(S["per"][l1], S["area"][l1])) / k
         du = (1 if S["uc"][(unit[b], l1)] == 0 else 0) - (1 if S["uc"][(unit[b], l0)] == 1 else 0)
         dpen = pen(p0 - pop[b]) + pen(p1 + pop[b]) - pen(p0) - pen(p1)
-        return dfin - wb * dbal - wc * diso - wu * du - dpen, (pr0, pr1, ar0, ar1)
+        dst = (1 if S["sc"][(stt[b], l1)] == 0 else 0) - (1 if S["sc"][(stt[b], l0)] == 1 else 0)
+        o0 = o1 = None; doff = 0.0
+        if ww and members is not None:
+            o0, o1 = offland(members[l0] - {b}), offland(members[l1] | {b})
+            doff = o0 + o1 - S["off"].get(l0, 0.0) - S["off"].get(l1, 0.0)
+        return dfin - wb * dbal - wc * diso - wu * du - dpen - ws * dst - ww * doff, (pr0, pr1, ar0, ar1, o0, o1)
 
     def contiguous_fix(lab):
         for _ in range(50):
@@ -415,9 +506,12 @@ takes or gives single boundary blocks, the best-scoring move first):
         return lab
 
     def move(lab, S, members, b, l0, l1, aux):
-        pr0, pr1, ar0, ar1 = aux
+        pr0, pr1, ar0, ar1, o0, o1 = aux
         S["pop"][l0] -= pop[b]; S["pop"][l1] += pop[b]; S["per"][l0], S["per"][l1] = pr0, pr1; S["area"][l0], S["area"][l1] = ar0, ar1
-        S["uc"][(unit[b], l0)] -= 1; S["uc"][(unit[b], l1)] += 1
+        S["uc"][(unit[b], l0)] -= 1; S["uc"][(unit[b], l1)] += 1; S["sc"][(stt[b], l0)] -= 1; S["sc"][(stt[b], l1)] += 1
+        if ww:
+            S["off"][l0] = o0 if o0 is not None else offland(members[l0] - {b})
+            S["off"][l1] = o1 if o1 is not None else offland(members[l1] | {b})
         S["fin"] += (sum(v for y, v in nb[b].items() if lab[y] == l1) - sum(v for y, v in nb[b].items() if lab[y] == l0 and y != b))
         lab[b] = l1; members[l0].discard(b); members[l1].add(b)
 
@@ -442,7 +536,7 @@ takes or gives single boundary blocks, the best-scoring move first):
                         continue
                     if len(components(members[src] - {b}, A)) > 1:
                         continue
-                    dv, aux = delta(lab, S, b, src, dst); opts.append((dv, b, src, dst, aux))
+                    dv, aux = delta(lab, S, b, src, dst, members); opts.append((dv, b, src, dst, aux))
             if not opts:
                 break
             dv, b, src, dst, aux = max(opts, key=lambda t: t[0])
@@ -475,7 +569,7 @@ takes or gives single boundary blocks, the best-scoring move first):
                 cands = {lab[y] for y in A[b]} - {l0}
                 if not cands:
                     continue
-                (dv, aux), l1 = max(((delta(lab, S, b, l0, l1), l1) for l1 in sorted(cands)), key=lambda t: t[0][0])
+                (dv, aux), l1 = max(((delta(lab, S, b, l0, l1, members), l1) for l1 in sorted(cands)), key=lambda t: t[0][0])
                 if dv <= 1e-9 or len(components(members[l0] - {b}, A)) > 1:
                     continue
                 move(lab, S, members, b, l0, l1, aux); improved = True
