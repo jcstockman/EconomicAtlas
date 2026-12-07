@@ -125,6 +125,8 @@ def main():
         sfeats = []
         for c, subs in sorted(SUB.items()):
             rows = [r for r in out_rows if r["cbsa"] == c]
+            if all(r["note"] == "unchanged" for r in rows):   # districts not redrawn: today's sub-metros stay
+                continue
             pb = {}
             for r, f in zip(out_rows, feats):
                 if r["cbsa"] != c:
@@ -138,7 +140,8 @@ def main():
                 if x in dof and y in dof and dof[x] != dof[y]:
                     Fd[tuple(sorted((dof[x], dof[y])))] += v
             keep = (W_BAL, W_CMP, RESTARTS); W_BAL, W_CMP, RESTARTS = 1.0, float(os.environ.get("PILOT_SUB_WCMP", "1.2")), 300
-            groups, info = redistrict(sorted(pb), len(subs), pb, dict(Fd), seed=7, lo=1_000_000, hi=3_000_000)
+            ksub = max(2, round(sum(v["pop"] for v in pb.values()) / 1_800_000))
+            groups, info = redistrict(sorted(pb), ksub, pb, dict(Fd), seed=7, lo=1_000_000, hi=3_000_000, bounded=True)
             W_BAL, W_CMP, RESTARTS = keep
             for i, g in enumerate(sorted(groups, key=lambda g: -max(pb[x]["geom"].centroid.y for x in g))):
                 sid = f"{c}-S{i + 1:02d}"; gp = sum(pb[x]["pop"] for x in g)
@@ -160,6 +163,8 @@ def main():
     json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(a.out, "districts_pilot.geojson"), "w"), separators=(",", ":"))
     for c in sorted(keep):
         old = [d for d in D.values() if d["cbsa"] == c]; new = [r for r in out_rows if r["cbsa"] == c]
+        if not new:
+            continue
         print(f"{c}: {len(old)} districts -> {len(new)}; largest {max(r['pop2025'] for r in new) / 1e6:.2f}M, smallest {min(r['pop2025'] for r in new) / 1e6:.2f}M")
         for r in new:
             if r["note"] != "unchanged":
@@ -232,7 +237,7 @@ def pp_of(g, blk):
     return 4 * math.pi * u.area / (u.length ** 2) if u.length else 0.0
 
 
-def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None):
+def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None, bounded=False):
     """Contiguous groups of blocks, k of them, each lo..hi (default PART_MIN..PART_MAX): restarts of population-weighted
     k-means on block centres made contiguous, each improved by moving single boundary blocks while the objective rises:
     J = commuting kept inside - W_BAL x imbalance - W_CMP x mean isoperimetric excess (perimeter^2 / 4 pi area - 1,
@@ -253,13 +258,14 @@ def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None):
             nb[x][y] = nb[x].get(y, 0) + v; nb[y][x] = nb[y].get(x, 0) + v; ftot += v
     ftot = ftot or 1.0
     nu = len(set(unit.values()))
-    restarts = RESTARTS if len(bs) <= 60 else max(8, RESTARTS // 4)
+    restarts = RESTARTS if len(bs) <= 60 else max(24, RESTARTS // 2)
 
-    def pen(p):
-        return (max(0, lo - p) + max(0, p - hi)) / P * 10
+    def pen(p):   # against a typical group's size, so many groups do not dilute it
+        return (max(0, lo - p) + max(0, p - hi)) / (P / k) * 2
 
-    def iso(pr, ar):
-        return pr * pr / (4 * math.pi * ar) - 1 if ar > 0 else 0.0
+    def iso(pr, ar):   # isoperimetric excess; bounded: 1 - Polsby-Popper (0-1), so one awkward shape cannot outweigh size
+        x = pr * pr / (4 * math.pi * ar) - 1 if ar > 0 else 0.0
+        return x / (1 + x) if bounded else x
 
     def state(lab):
         S = {"pop": collections.Counter(), "per": collections.Counter(), "area": collections.Counter(), "uc": collections.Counter(), "fin": 0.0}
