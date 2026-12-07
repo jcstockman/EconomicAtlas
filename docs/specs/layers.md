@@ -709,6 +709,34 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Politics & Religion (2026-12-07, atlas v252)
+
+Stage 3 of the context expansion (docs/specs/context-expansion.md): a new context view, `politics`, built by
+`regions/pillars/build_politics.py` (`make politics PILLARS=... RAW=...`). Every field is a sum over 2020 census tracts,
+so whole-county units equal their county and pieces and subareas add up from their tracts. Context only: never in
+points, typologies, the Composite or community grouping (decided 2026-12-07: treated like the other context views).
+
+- **Presidential votes 2016 and 2020:** Voting and Election Science Team precinct files (Harvard Dataverse, CC BY 4.0;
+  certified results with precinct shapes, one file per state). National totals match the certified results within a
+  few thousand votes (2020: Biden 81,288,217 against 81,283,501 certified; 2016: Clinton 65,851,600 against 65,853,514).
+  2020 county margins match an independent county file to a median of 0.00 points; the 2016 county file disagrees by
+  more than 5 points in 15 counties, where it is the one in error (Poinsett, Arkansas: 5,027 votes there, about 7,700
+  certified).
+- **Presidential votes 2024:** New York Times precinct map, one GeoJSON per state (int.nyt.com; NYT C-UDA, non-commercial,
+  credited in the panel and registry), then scaled within each county to its reported totals (tonmcg county file, MIT):
+  Harris and Trump votes each to their county total, third-party votes by the same coverage factor. Counties the NYT
+  covers for less than half of their two-party vote take their county totals split by the tracts' 2020 votes (listed in
+  the county file's `est24`). Alaska has no usable 2024 precincts (absentee and early votes are reported district-wide):
+  its statewide total is spread by the 2020 pattern.
+- **Placement:** each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in
+  proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching
+  no tract go to the nearest. Every vote was placed in 2016 and 2020.
+- **Turnout:** all presidential votes ÷ citizens 18 and over (Census CVAP special tabulation, ACS 2020–24, tract totals;
+  the file's race and ethnicity lines are not read). Small areas can exceed 100% where precincts and tracts do not line up.
+- **Viewer:** margins (Democratic minus Republican, share of all votes) and swings on a blue–red diverging scale
+  centred on an even result (blue: Democratic lead or swing; red: Republican), fixed at ±60 points for margins; turnout
+  and third-party share on sequential scales. Measures whose data a build lacks are left out of the list.
+
 ## Environment & Nature additions (2026-12-07, atlas v251)
 
 Stage 2 of the context expansion (docs/specs/context-expansion.md). Environment & Nature now has its own county and

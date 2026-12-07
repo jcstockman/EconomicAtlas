@@ -21,7 +21,7 @@ A context view (described, never scored, never in points, typologies or communit
 
 Usage: python3 build_politics.py --cache DIR --pillars <atlas data/pillars> --raw DIR
   RAW holds vest16/*.zip and vest20/*.zip (VEST state files), cvap2024.zip, tm_2024.csv (county 2024 totals) and, when
-  reachable, nyt2024.topojson.gz (or .csv.gz with geometry) and rcms2020.xlsx.
+  reachable, nyt24/<ST>-precincts-with-results.geojson.gz (NYT state files) and rcms2020.xlsx.
 """
 import argparse, collections, csv, glob, gzip, io, json, os, re, sys, zipfile
 
@@ -114,23 +114,22 @@ def vest_year(raw, yy, ids, TG, tarea, w_t):
     return {k: [float(x) for x in v] for k, v in tv.items()}, miss
 
 
-def nyt_2024(path, ids, TG, tarea, w_t):
-    """NYT 2024 precincts (TopoJSON, read by GDAL) placed on tracts state by state; Alaska is left out (NYT: not usable)"""
+def nyt_2024(folder, ids, TG, tarea, w_t):
+    """NYT 2024 precincts (one GeoJSON per state, read by GDAL) placed on tracts state by state; Alaska has none (NYT: not usable)"""
     import pyogrio, shapely
     from pyproj import Transformer
-    meta, _, geom, cols = pyogrio.raw.read(path)
-    D = dict(zip(meta["fields"], cols)); fl = lambda c: np.nan_to_num(np.asarray(D[c], dtype=float))
-    g = shapely.from_wkb(geom); tf = Transformer.from_crs(meta["crs"] or "EPSG:4326", "EPSG:5070", always_xy=True)
-    g = shapely.make_valid(shapely.transform(g, lambda xy: np.column_stack(tf.transform(xy[:, 0], xy[:, 1]))))
-    dem, rep, tot = fl("votes_dem"), fl("votes_rep"), fl("votes_total")
-    stc = np.array([str(x)[:2] for x in D["GEOID"]])   # county FIPS leads the precinct GEOID
     tv = {}; miss = 0.0
-    for st in sorted(set(stc) - {"02"}):
-        k = stc == st
-        o, m = allocate(g[k], [dem[k], rep[k], tot[k]], ids, TG, tarea, w_t, st); miss += m
+    for fp in sorted(glob.glob(os.path.join(folder, "*.geojson.gz"))):
+        meta, _, geom, cols = pyogrio.raw.read("/vsigzip/" + fp)
+        D = dict(zip(meta["fields"], cols)); fl = lambda c: np.nan_to_num(np.asarray(D[c], dtype=float))
+        g = shapely.from_wkb(geom); tf = Transformer.from_crs(meta["crs"] or "EPSG:4326", "EPSG:5070", always_xy=True)
+        g = shapely.make_valid(shapely.transform(g, lambda xy: np.column_stack(tf.transform(xy[:, 0], xy[:, 1]))))
+        dem, rep, tot = fl("votes_dem"), fl("votes_rep"), fl("votes_total")
+        st = ST[os.path.basename(fp)[:2].lower()]
+        o, m = allocate(g, [dem, rep, tot], ids, TG, tarea, w_t, st); miss += m
         for t, v in o.items():
             tv[t] = (tv[t] + v) if t in tv else v
-        print(f"  24 {st}: {int(k.sum()):,} precincts, {tot[k].sum():,.0f} votes", flush=True)
+        print(f"  24 {os.path.basename(fp)[:2]}: {len(g):,} precincts, {tot.sum():,.0f} votes, without a shape {m:,.0f}", flush=True)
     return {"tracts": {k: [float(x) for x in v] for k, v in tv.items()}, "unplaced": miss}
 
 
@@ -181,7 +180,7 @@ def main():
             tv[g][f"d{yy}"] += d; tv[g][f"r{yy}"] += r; tv[g][f"t{yy}"] += t
         print(f"VEST 20{yy}: {sum(v[2] for v in res['tracts'].values()):,.0f} votes on tracts, {res['unplaced']:,.0f} without a shape", flush=True)
     # 2024: NYT precincts scaled to county totals; counties the NYT does not cover take their totals by the tracts' 2020 votes
-    nyt = [p for p in (os.path.join(a.raw, "nyt2024.topojson.gz"),) if os.path.exists(p)]
+    nyt = [p for p in (os.path.join(a.raw, "nyt24"),) if glob.glob(os.path.join(p, "*.geojson.gz"))]
     est24 = []
     if nyt:
         def run24():
@@ -190,7 +189,7 @@ def main():
                 ids, TG = tracts_5070()
             import shapely
             ta = shapely.area(TG); w = np.array([cv.get(i, 0.0) or pop.get(i, 0.0) for i in ids])
-            return nyt_2024("/vsigzip/" + nyt[0], ids, TG, ta, w)
+            return nyt_2024(nyt[0], ids, TG, ta, w)
         res = bx.cached("politics nyt 2024 tracts v1", run24, "New York Times 2024 precinct votes on 2020 tracts")
         ctl = county_2024(a.raw)
         V = collections.defaultdict(lambda: np.zeros(3)); byc = collections.defaultdict(list)
