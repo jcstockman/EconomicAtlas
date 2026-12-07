@@ -28,17 +28,16 @@ SPLIT_AT, KEEP_BELOW = 950_000, 1_050_000
 PART_AIM, PART_MIN, PART_MAX, PART_KEEP = 650_000, 350_000, 900_000, 400_000
 W_BAL, W_UNIT, W_BND, W_CMP = 0.6, 0.08, 0.15, float(os.environ.get("PILOT_WCMP", "0.06"))
 RESTARTS = 60
-ST = {"01": "al", "04": "az", "06": "ca", "08": "co", "09": "ct", "10": "de", "11": "dc", "12": "fl", "13": "ga", "17": "il", "18": "in",
-      "21": "ky", "22": "la", "24": "md", "25": "ma", "26": "mi", "27": "mn", "29": "mo", "32": "nv", "34": "nj", "36": "ny", "37": "nc",
-      "39": "oh", "40": "ok", "41": "or", "42": "pa", "45": "sc", "47": "tn", "48": "tx", "49": "ut", "51": "va", "53": "wa", "55": "wi"}
+from build_metros import ABBR as ST  # noqa: E402  state FIPS -> LODES abbreviation
 
 
 def main():
     global W_BAL, W_CMP, RESTARTS
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--metros", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args(); bx.CACHE = a.cache; os.makedirs(a.out, exist_ok=True)
-    keep = set(a.metros.split(","))
-    D = {d["district_id"]: d for d in csv.DictReader(open(os.path.join(HERE, "districts.csv"))) if d["cbsa"] in keep}
+    allD = list(csv.DictReader(open(os.path.join(HERE, "districts.csv"))))
+    keep = {d["cbsa"] for d in allD} if a.metros == "all" else set(a.metros.split(","))
+    D = {d["district_id"]: d for d in allD if d["cbsa"] in keep}
     xw = [r for r in csv.DictReader(open(os.path.join(HERE, "crosswalk_unit_metro.csv"))) if r["district_id"] in D]
     upop = {r["unit_id"]: float(r["pop2025"]) for r in xw}; udist = {r["unit_id"]: r["district_id"] for r in xw}
     ushape = {f["properties"]["unit_id"]: shape(f["geometry"]) for f in json.load(open(os.path.join(HERE, "metro_units.geojson")))["features"]}
@@ -65,7 +64,7 @@ def main():
             t_b[t] = b
     # commuting between blocks (LODES main and aux: jobs in the state, residents in or out of it)
     def flows():
-        F = collections.Counter(); sts = sorted({t[:2] for t in t_b})
+        F = collections.Counter(); sts = sorted({t[:2] for t in t_b} & set(ST))   # Puerto Rico: no LODES
         for s2 in sts:
             for part in ("main", "aux"):
                 p = None
@@ -138,7 +137,7 @@ def main():
             for (x, y), v in F.items():
                 if x in dof and y in dof and dof[x] != dof[y]:
                     Fd[tuple(sorted((dof[x], dof[y])))] += v
-            keep = (W_BAL, W_CMP, RESTARTS); W_BAL, W_CMP, RESTARTS = 1.0, float(os.environ.get("PILOT_SUB_WCMP", "0.3")), 300
+            keep = (W_BAL, W_CMP, RESTARTS); W_BAL, W_CMP, RESTARTS = 1.0, float(os.environ.get("PILOT_SUB_WCMP", "1.2")), 300
             groups, info = redistrict(sorted(pb), len(subs), pb, dict(Fd), seed=7, lo=1_000_000, hi=3_000_000)
             W_BAL, W_CMP, RESTARTS = keep
             for i, g in enumerate(sorted(groups, key=lambda g: -max(pb[x]["geom"].centroid.y for x in g))):
@@ -234,10 +233,11 @@ def pp_of(g, blk):
 
 
 def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None):
-    """Contiguous groups of blocks, k of them, each PART_MIN..PART_MAX: many restarts of population-weighted k-means
-    on block centres made contiguous, each improved by moving single boundary blocks while the objective rises:
+    """Contiguous groups of blocks, k of them, each lo..hi (default PART_MIN..PART_MAX): restarts of population-weighted
+    k-means on block centres made contiguous, each improved by moving single boundary blocks while the objective rises:
     J = commuting kept inside - W_BAL x imbalance - W_CMP x mean isoperimetric excess (perimeter^2 / 4 pi area - 1,
-    perimeters from block perimeters less the shared edges inside a group) - W_UNIT x extra (unit, group) pairs"""
+    perimeters from block perimeters less the shared edges inside a group) - W_UNIT x extra (unit, group) pairs
+    - a size penalty outside lo..hi. Moves are scored incrementally (only the two groups touched change)."""
     import random
     lo = lo or PART_MIN; hi = hi or PART_MAX
     A = adjacency(bs, blk)
@@ -246,29 +246,50 @@ def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None):
             A[x][y] = blk[x]["g5070"].boundary.buffer(60).intersection(blk[y]["g5070"].boundary).length or 100.0
     per = {b: blk[b]["g5070"].length for b in bs}; area = {b: blk[b]["g5070"].area for b in bs}
     cen = {b: np.array(blk[b]["g5070"].representative_point().coords[0]) for b in bs}
-    pop = {b: blk[b]["pop"] for b in bs}; P = sum(pop.values())
-    fl = {(x, y): v for (x, y), v in F.items() if x in A and y in A}; ftot = sum(fl.values()) or 1
-    nb = collections.defaultdict(dict)
-    for (x, y), v in fl.items():
-        nb[x][y] = nb[x].get(y, 0) + v; nb[y][x] = nb[y].get(x, 0) + v
+    pop = {b: blk[b]["pop"] for b in bs}; P = sum(pop.values()); unit = {b: blk[b]["unit"] for b in bs}
+    nb = collections.defaultdict(dict); ftot = 0.0
+    for (x, y), v in F.items():
+        if x in A and y in A:
+            nb[x][y] = nb[x].get(y, 0) + v; nb[y][x] = nb[y].get(x, 0) + v; ftot += v
+    ftot = ftot or 1.0
+    nu = len(set(unit.values()))
+    restarts = RESTARTS if len(bs) <= 60 else max(8, RESTARTS // 4)
 
-    def J(lab):
-        G = collections.defaultdict(list)
+    def pen(p):
+        return (max(0, lo - p) + max(0, p - hi)) / P * 10
+
+    def iso(pr, ar):
+        return pr * pr / (4 * math.pi * ar) - 1 if ar > 0 else 0.0
+
+    def state(lab):
+        S = {"pop": collections.Counter(), "per": collections.Counter(), "area": collections.Counter(), "uc": collections.Counter(), "fin": 0.0}
         for b, l in lab.items():
-            G[l].append(b)
-        fin = sum(v for (x, y), v in fl.items() if lab[x] == lab[y]) / ftot
-        ps = [sum(pop[b] for b in g) for g in G.values()]
-        if min(ps) < lo or max(ps) > hi:
-            pen = sum(max(0, lo - p) + max(0, p - hi) for p in ps) / P * 10
-        else:
-            pen = 0.0
-        bal = sum(abs(p - P / k) for p in ps) / P
-        iso = 0.0
-        for g in G.values():
-            sg = set(g); pr = sum(per[b] for b in g) - sum(w for b in g for y, w in A[b].items() if y in sg)
-            iso += pr * pr / (4 * math.pi * sum(area[b] for b in g)) - 1
-        units = len({(blk[b]["unit"], l) for b, l in lab.items()}) - len({blk[b]["unit"] for b in bs})
-        return fin - W_BAL * bal - W_CMP * iso / k - W_UNIT * units - pen
+            S["pop"][l] += pop[b]; S["per"][l] += per[b]; S["area"][l] += area[b]; S["uc"][(unit[b], l)] += 1
+            for y, w in A[b].items():
+                if lab[y] == l:
+                    S["per"][l] -= w   # each shared edge inside a group: once from each side
+            for y, v in nb[b].items():
+                if lab[y] == l and b < y:
+                    S["fin"] += v
+        return S
+
+    def total(S):
+        ls = list(S["pop"])
+        return (S["fin"] / ftot - W_BAL * sum(abs(S["pop"][l] - P / k) for l in ls) / P - W_CMP * sum(iso(S["per"][l], S["area"][l]) for l in ls) / k
+                - W_UNIT * (sum(1 for v in S["uc"].values() if v > 0) - nu) - sum(pen(S["pop"][l]) for l in ls))
+
+    def delta(lab, S, b, l0, l1):
+        """change in J when b moves from l0 to l1"""
+        dfin = (sum(v for y, v in nb[b].items() if lab[y] == l1) - sum(v for y, v in nb[b].items() if lab[y] == l0 and y != b)) / ftot
+        p0, p1 = S["pop"][l0], S["pop"][l1]
+        dbal = (abs(p0 - pop[b] - P / k) + abs(p1 + pop[b] - P / k) - abs(p0 - P / k) - abs(p1 - P / k)) / P
+        s0 = sum(w for y, w in A[b].items() if lab[y] == l0 and y != b); s1 = sum(w for y, w in A[b].items() if lab[y] == l1)
+        pr0, pr1 = S["per"][l0] - per[b] + 2 * s0, S["per"][l1] + per[b] - 2 * s1
+        ar0, ar1 = S["area"][l0] - area[b], S["area"][l1] + area[b]
+        diso = (iso(pr0, ar0) + iso(pr1, ar1) - iso(S["per"][l0], S["area"][l0]) - iso(S["per"][l1], S["area"][l1])) / k
+        du = (1 if S["uc"][(unit[b], l1)] == 0 else 0) - (1 if S["uc"][(unit[b], l0)] == 1 else 0)
+        dpen = pen(p0 - pop[b]) + pen(p1 + pop[b]) - pen(p0) - pen(p1)
+        return dfin - W_BAL * dbal - W_CMP * diso - W_UNIT * du - dpen, (pr0, pr1, ar0, ar1, s0, s1)
 
     def contiguous_fix(lab):
         for _ in range(50):
@@ -288,32 +309,41 @@ def redistrict(bs, k, blk, F, seed=0, lo=None, hi=None):
         return lab
 
     rnd = random.Random(seed); best = None
-    for r in range(RESTARTS):
+    for r in range(restarts):
         seeds = [rnd.choice(bs)]
         while len(seeds) < k:   # k-means++ seeding on block centres, weighted by population
             d2 = np.array([min(float(((cen[b] - cen[s_]) ** 2).sum()) for s_ in seeds) * pop[b] for b in bs])
             seeds.append(bs[int(np.searchsorted(np.cumsum(d2), rnd.random() * d2.sum()))])
-        C = [cen[s_] for s_ in seeds]
+        C = np.array([cen[s_] for s_ in seeds]); X = np.array([cen[b] for b in bs]); W = np.array([pop[b] for b in bs])
         for _ in range(15):
-            lab = {b: int(np.argmin([((cen[b] - c) ** 2).sum() for c in C])) for b in bs}
-            C = [np.average([cen[b] for b in bs if lab[b] == i], axis=0, weights=[pop[b] for b in bs if lab[b] == i]) if any(lab[b] == i for b in bs) else C[i] for i in range(k)]
-        lab = contiguous_fix(lab)
+            L = ((X[:, None, :] - C[None, :, :]) ** 2).sum(-1).argmin(1)
+            C = np.array([np.average(X[L == i], axis=0, weights=W[L == i]) if (L == i).any() else C[i] for i in range(k)])
+        lab = contiguous_fix({b: int(l) for b, l in zip(bs, L)})
         if len(set(lab.values())) < k:
             continue
-        cur = J(lab); improved = True
-        while improved:
-            improved = False
+        S = state(lab); members = collections.defaultdict(set)
+        for b, l in lab.items():
+            members[l].add(b)
+        improved = True; passes = 0
+        while improved and passes < 40:
+            improved = False; passes += 1
             for b in rnd.sample(bs, len(bs)):
                 l0 = lab[b]
-                for l1 in {lab[y] for y in A[b]} - {l0}:
-                    rest = [x for x in bs if lab[x] == l0 and x != b]
-                    if not rest or len(components(rest, A)) > 1:
-                        continue
-                    lab[b] = l1; v = J(lab)
-                    if v > cur + 1e-9:
-                        cur = v; improved = True; l0 = l1
-                    else:
-                        lab[b] = l0
+                if len(members[l0]) == 1:
+                    continue
+                cands = {lab[y] for y in A[b]} - {l0}
+                if not cands:
+                    continue
+                scored = sorted(((delta(lab, S, b, l0, l1), l1) for l1 in cands), key=lambda t: -t[0][0])
+                (dv, aux), l1 = scored[0]
+                if dv <= 1e-9 or len(components(members[l0] - {b}, A)) > 1:
+                    continue
+                pr0, pr1, ar0, ar1, s0, s1 = aux
+                S["pop"][l0] -= pop[b]; S["pop"][l1] += pop[b]; S["per"][l0], S["per"][l1] = pr0, pr1; S["area"][l0], S["area"][l1] = ar0, ar1
+                S["uc"][(unit[b], l0)] -= 1; S["uc"][(unit[b], l1)] += 1
+                S["fin"] += (sum(v for y, v in nb[b].items() if lab[y] == l1) - sum(v for y, v in nb[b].items() if lab[y] == l0 and y != b))
+                lab[b] = l1; members[l0].discard(b); members[l1].add(b); improved = True
+        cur = total(S)
         if best is None or cur > best[0]:
             best = (cur, dict(lab))
     lab = best[1]; G = collections.defaultdict(list)
