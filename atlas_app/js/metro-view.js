@@ -118,7 +118,11 @@
         for (const u of units.values()) {
           if (u.st === 'PR') continue;
           PIL.pop.unit.set(u.id, u.pop);
-          for (const lv of ['district', 'subregion', 'metro']) { const k = GE.keyOf(u.id, lv); if (!k) continue; PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop); if (GE.isKeyed(u.id)) PIL.pieces[lv].add(k); }
+          const P = G.parts && G.parts[u.id];   // a unit split between districts (release 1.8) adds to each by its part
+          for (const lv of ['district', 'subregion', 'metro']) {
+            if (P && lv !== 'metro') { P.forEach(([d, s, , sh]) => { const k = lv === 'district' ? d : s; if (k) { PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop * sh.u_pop); PIL.pieces[lv].add(k); } }); continue; }
+            const k = GE.keyOf(u.id, lv); if (!k) continue; PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop); if (GE.isKeyed(u.id)) PIL.pieces[lv].add(k);
+          }
         }
         PILLARS.forEach(([pid, name, field], i) => {
           const cf = files[i]; if (!cf) return;
@@ -140,7 +144,11 @@
             if (u.st === 'PR') continue;
             const r = ur.rows[u.id], v = r ? (r[fi] || 0) : 0; tot += v;
             val.unit.set(u.id, v);
-            for (const lv of ['district', 'subregion', 'metro']) { const k = GE.keyOf(u.id, lv); if (k) val[lv].set(k, (val[lv].get(k) || 0) + v); }
+            const P = G.parts && G.parts[u.id];
+            for (const lv of ['district', 'subregion', 'metro']) {
+              if (P && lv !== 'metro') { P.forEach(([d, s, sas, sh]) => { const k = lv === 'district' ? d : s; if (!k) return; const pv = val.subarea.size ? sas.reduce((t, a) => t + (val.subarea.get(a) || 0), 0) : v * sh.u_pop; val[lv].set(k, (val[lv].get(k) || 0) + pv); }); continue; }
+              const k = GE.keyOf(u.id, lv); if (k) val[lv].set(k, (val[lv].get(k) || 0) + v);
+            }
           }
           PIL.val[pid] = val; PIL.list.push({ pid, name, tot });
         });

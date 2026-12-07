@@ -104,6 +104,24 @@ def load_tracts():
     return tracts, {t: ts.get(t) or r["unit_id"] for t, r in tracts.items()}, {t: um[r["unit_id"]]["cbsa"] for t, r in tracts.items()}
 
 
+def bisect(g, adj, xy, pop):
+    """two connected halves of a group of tracts cut across its longest axis, as even in residents as possible, each of
+    MIN_POP or more; {} when there is none"""
+    import numpy as np
+    P = np.array([xy[t] for t in g]); c = P - P.mean(0)
+    ax = np.linalg.svd(c, full_matrices=False)[2][0]
+    order = [g[i] for i in np.argsort(c @ ax)]
+    tot = sum(pop[t] for t in g); best = None; run = 0
+    for i in range(1, len(order)):
+        run += pop[order[i - 1]]
+        a, b = order[:i], order[i:]
+        if run < MIN_POP or tot - run < MIN_POP:
+            continue
+        if len(components(a, adj)) == 1 and len(components(b, adj)) == 1 and (best is None or abs(2 * run - tot) < best[0]):
+            best = (abs(2 * run - tot), a, b)
+    return {0: best[1], 1: best[2]} if best else {}
+
+
 def components(nodes, adj):
     nodes = set(nodes); seen, out = set(), []
     for s in sorted(nodes):
@@ -229,12 +247,12 @@ def inputs(tracts, parent, c20, kids, km):
     return pop, cen, plc, tplace, gaz, geo, adj, shared, official, off_tot
 
 
-LO, TARGET, HI = 12000, 25000, 50000   # kept for check_pieces.py and release.py: the generated-area bounds
+LO, TARGET, HI = 10000, 20000, 35000   # kept for check_pieces.py and release.py: the generated-area bounds
 AREAWATER = "https://www2.census.gov/geo/tiger/TIGER2020/AREAWATER/tl_2020_{c}_areawater.zip"
 GAZ_TRACT = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_tracts_national.zip"
 OFF_DIR = os.path.join(HERE, "inputs", "official")
-MIN_POP, MAX_POP, STOP_HET, GAMMA = 12000, 50000, 0.5, 1.0   # generated areas (coherence review, 2026-12-02)
-OFF_MIN, OFF_MAX = 10000, 60000          # official units: smaller ones merge with their most similar neighbour, larger split
+MIN_POP, MAX_POP, STOP_HET, GAMMA = 10000, 35000, 0.5, 1.0   # generated areas (release 1.8, 2026-12-07: 10-35k; was 12-50k)
+OFF_MIN, OFF_MAX = 10000, 45000          # official units: smaller ones merge with their most similar neighbour, larger split (was 60k)
 ISLAND = 6000                            # a part of a parent cut off by water with fewer residents joins its nearest part
 WATER_MIN_M2, WATER_BUF, LAND_MIN_KM = 20000, 0.0005, 0.15   # water bodies used, their buffer (deg), land contact to touch
 NAME_MAX = 32
@@ -607,9 +625,20 @@ def main():
             else:
                 kind, members, whole_unit = ("whole parent" if len(g) == len(ts) else "generated"), [], None
             if kind == "generated" and P(g) < MIN_POP and len(comps) > 1:
-                kind = "cut off by water"   # a part of the parent beyond water, too small to reach 12,000 on its own
-            areas.append({"parent": p, "g": g, "kind": kind, "units": members, "unit_tracts": whole_unit,
-                          "links": [e for e in links if e[0] in set(g) or e[1] in set(g)]})
+                kind = "cut off by water"   # a part of the parent beyond water, too small to reach the floor on its own
+            gs = [g]
+            if kind == "generated" and P(g) > 1.4 * MAX_POP:   # (release 1.8) an area left far over the cap by the
+                sl = cr.ward_regions(g, A, X, pop, min_pop=MIN_POP, max_pop=MAX_POP, stop_het=STOP_HET)   # joins: split again
+                parts = collections.defaultdict(list)
+                for t in g:
+                    parts[sl[t]].append(t)
+                if len(parts) < 2:   # the clustering keeps it whole (one place): cut it across its longest axis instead,
+                    parts = bisect(g, A, xy, pop)   # the most even cut leaving both halves connected and over the floor
+                if len(parts) > 1:
+                    gs = sorted(parts.values(), key=min); stats["oversized generated areas split"] += 1
+            for g in gs:
+                areas.append({"parent": p, "g": g, "kind": kind, "units": members, "unit_tracts": whole_unit,
+                              "links": [e for e in links if e[0] in set(g) or e[1] in set(g)]})
     print(f"grouped: {len(areas):,} areas; {dict(stats)}", flush=True)
     return areas, locals()
 

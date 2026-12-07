@@ -215,22 +215,32 @@ def main():
     # medians for the atlas levels
     mi = [ix[m] for m in L["fields"]]
     levels = {"unit": {k: [r[i] for i in mi] for k, r in rows.items()}, "district": {}, "subregion": {}, "metro": {}}
+    # members with weights: a unit split between districts (geography release 1.8) adds its age and rent brackets to
+    # each by its part's share of residents (income and home value medians come from the atlas indicators, built by subarea)
     mem = {"district": collections.defaultdict(list), "subregion": collections.defaultdict(list), "metro": collections.defaultdict(list)}
+    xsp = os.path.join(R, "metros", "crosswalk_subarea_metro.csv")
+    parts = collections.defaultdict(lambda: collections.defaultdict(float))
+    for r in (csv.DictReader(open(xsp)) if os.path.exists(xsp) else []):
+        parts[r["unit_id"]][(r["district_id"], r["subregion_id"])] += float(r["pop2025"])
     for k, r in xw.items():
         if k not in units:
             continue
-        mem["district"][r["district_id"]].append(k); mem["metro"][r["cbsa"]].append(k)
-        if r["subregion_id"]:
-            mem["subregion"][r["subregion_id"]].append(k)
+        mem["metro"][r["cbsa"]].append((k, 1.0))
+        P = parts.get(k) or {(r["district_id"], r["subregion_id"]): 1.0}
+        t = sum(P.values())
+        for (d, sb), v in P.items():
+            mem["district"][d].append((k, v / t))
+            if sb:
+                mem["subregion"][sb].append((k, v / t))
     for lv, il in (("district", "districts"), ("subregion", "subregions")):
         for a_, ms in mem[lv].items():
-            if len(ms) == 1:
-                levels[lv][a_] = levels["unit"][ms[0]]; continue
+            if len(ms) == 1 and ms[0][1] == 1.0:
+                levels[lv][a_] = levels["unit"][ms[0][0]]; continue
             ri = ind[il].get(a_, {})
-            levels[lv][a_] = [round(median_from([sum(b[m] for m in ms) for b in age_b], AGE_EDGES), 1),
+            levels[lv][a_] = [round(median_from([sum(b[m] * w for m, w in ms) for b in age_b], AGE_EDGES), 1),
                               float(ri["median_hh_income"]) if ri.get("median_hh_income") else None,
                               float(ri["median_home_value"]) if ri.get("median_home_value") else None,
-                              round(median_from([sum(b[m] for m in ms) for b in rent_b], RENT_EDGES))]
+                              round(median_from([sum(b[m] * w for m, w in ms) for b in rent_b], RENT_EDGES))]
     for cb in mem["metro"]:
         levels["metro"][cb] = L["cbsa"].get(cb)
 

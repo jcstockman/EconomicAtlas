@@ -924,75 +924,81 @@ window.PillarView = (() => {
     const n = D.nm.cbsa[k]; return n ? (n[2] === 'Metro' ? 'Metropolitan area' : 'Micropolitan area') : '';
   }
 
+  // a pillar file's rows as [id, row, area, class share] at a level: a unit split between districts (geography release
+  // 1.8) gives one entry per district it lies in, its values shared by each field's key (AtlasGeo.entries)
+  function ents(R, lv, p) {
+    if (!R || !R.rows) return [];
+    if (ATL(lv)) return window.AtlasGeo.entries(R, lv, p);
+    const out = [];
+    for (const [f, v] of Object.entries(R.rows)) { const k = keyOf(f, lv); if (k) out.push([f, v, k, 1]); }
+    return out;
+  }
+
   // per-level aggregates, cached
   const cache = new Map();
   function agg(pid, lv) {
     const ck = pid + ':' + lv + (pid === 'composite' ? ':' + (S.recl ? 'r' : 'm') + ':' + CPIL.map(([id]) => S.cw[id]).join(',') : ''); if (cache.has(ck)) return cache.get(ck);
     const out = new Map(), bf = D.base.fields;
+    const byKey = (R, p) => { const m = new Map(); for (const [f, v, k] of ents(R, lv, p)) m.set(f + '|' + k, v); return m; };
+    const cpE = D.cpiC ? byKey(D.cpiC, 'cpi') : new Map(), secE = (pid === 'labor' || pid === 'base') && D.sec ? byKey(D.sec, 'sectors') : new Map();
     const add = (k, f) => {
       let a = out.get(k);
       if (!a) { a = { k, n: 0, b: Object.fromEntries(bf.map(x => [x, 0])), cp: 0, l: null, s: null, i: null, c: null, x: null, t: null, y: null, g: null, cty: [] }; out.set(k, a); }
       return a;
     };
-    for (const [f, v] of Object.entries(D.base.rows)) {
-      const k = keyOf(f, lv); if (!k) continue;
+    for (const [f, v, k, cs] of ents(D.base, lv, 'base')) {
       const a = add(k); a.n++; a.cty.push(f); bf.forEach((x, i) => { a.b[x] += v[i]; });
-      const c = D.cpiC.rows[f]; if (c) a.cp += c[0];
+      const c = cpE.get(f + '|' + k); if (c) a.cp += c[0];
     }
     if (pid === 'labor' || pid === 'base') {
       const lf = D.lab.fields, ns = D.sec.sectors.length;
-      for (const [f, v] of Object.entries(D.lab.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.lab, lv, 'labor')) {
         const a = out.get(k);
         if (!a.l) { a.l = Object.fromEntries(lf.map(x => [x, 0])); a.s = new Array(ns).fill(0); }
         lf.forEach((x, i) => { a.l[x] += v[i]; });
-        const sv = D.sec.rows[f]; if (sv) sv.forEach((x, i) => { a.s[i] += x; });
+        const sv = secE.get(f + '|' + k); if (sv) sv.forEach((x, i) => { a.s[i] += x; });
       }
     }
     if (pid === 'tech' && D.tech) {
       const nf = D.tech.fields, cls = (D.tkdet && D.tkdet.classes) || {}, pcl = (D.tkdet && !ATL(lv) && D.tkdet.patent_classes) || {};
-      for (const [f, v] of Object.entries(D.tech.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.tech, lv, 'tech')) {
         const a = out.get(k);
         if (!a.i) { a.i = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; a.pc = {}; }
         nf.forEach((x, i) => { a.i[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
-        const pv = pcl[f]; if (pv) for (const [c, n] of Object.entries(pv)) a.pc[c] = (a.pc[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
+        const pv = pcl[f]; if (pv) for (const [c, n] of Object.entries(pv)) a.pc[c] = (a.pc[c] || 0) + n * cs;
       }
     }
     const T = D.base.rows, US1664 = Object.values(T).reduce((s, v) => s + v[3], 0);
     if (pid === 'infrastructure' && D.infra) {
       const nf = D.infra.fields, cls = (D.xdet && D.xdet.classes) || {};
-      for (const [f, v] of Object.entries(D.infra.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.infra, lv, 'infrastructure')) {
         const a = out.get(k);
         if (!a.x) { a.x = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.x[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if (pid === 'composite') {
       const src = { cpi: D.cpiC, labor: D.lab, tech: D.tech, infrastructure: D.infra, tourism: D.tour, industrial: D.ind, energy: D.en, professional: D.pro, public: D.pub, finance: D.fin, health: D.hl, research: D.rs };
-      for (const [f] of Object.entries(D.base.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      const srcE = Object.fromEntries(CPIL.map(([id]) => [id, src[id] ? byKey(src[id], id) : new Map()]));
+      for (const [f, , k] of ents(D.base, lv, 'base')) {
         const a = out.get(k); if (!a.q) a.q = Object.fromEntries(CPIL.map(([id]) => [id, 0]));
-        for (const [id] of CPIL) { const r = src[id] && src[id].rows[f]; if (r) a.q[id] += r[0]; }
+        for (const [id] of CPIL) { const r = srcE[id].get(f + '|' + k); if (r) a.q[id] += r[0]; }
       }
     }
     if (pid === 'finance' && D.fin) {
       const nf = D.fin.fields, cls = (D.fdet && D.fdet.classes) || {};
-      for (const [f, v] of Object.entries(D.fin.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.fin, lv, 'finance')) {
         const a = out.get(k);
         if (!a.fi) { a.fi = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.fi[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if ((pid === 'housing' || pid === 'people') && D.ho) {
       const nf = D.ho.fields, ad = new Set(D.ho.additive), mi = D.ho.fields.indexOf('med_age');
-      for (const [f, v] of Object.entries(D.ho.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.ho, lv, 'housing')) {
         const a = out.get(k);
         if (!a.ho) { a.ho = Object.fromEntries(nf.filter(x => ad.has(x)).map(x => [x, 0])); }
         nf.forEach((x, i) => { if (ad.has(x)) a.ho[x] += v[i]; });
@@ -1009,8 +1015,7 @@ window.PillarView = (() => {
     }
     if (pid === 'mobility' && D.mob) {
       const nf = D.mob.fields;
-      for (const [f, v] of Object.entries(D.mob.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.mob, lv, 'mobility')) {
         const a = out.get(k);
         if (!a.mo) a.mo = Object.fromEntries(nf.map(x => [x, 0]));
         nf.forEach((x, i) => { a.mo[x] += v[i] || 0; });
@@ -1018,8 +1023,7 @@ window.PillarView = (() => {
     }
     if (pid === 'fiscal' && D.fis) {
       const nf = D.fis.fields;
-      for (const [f, v] of Object.entries(D.fis.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.fis, lv, 'fiscal')) {
         const a = out.get(k);
         if (!a.fs) a.fs = Object.fromEntries(nf.map(x => [x, 0]));
         nf.forEach((x, i) => { a.fs[x] += v[i] || 0; });
@@ -1027,8 +1031,7 @@ window.PillarView = (() => {
     }
     if (pid === 'environment' && D.env) {   // Environment & Nature (2026-12-07): its own county and unit files; monitored counties counted once
       const nf = D.env.fields, iaq = nf.indexOf('aq_n');
-      for (const [f, v] of Object.entries(D.env.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.env, lv, 'environment')) {
         const a = out.get(k);
         if (!a.ev) { a.ev = Object.fromEntries(nf.map(x => [x, 0])); a.aqc = new Set(); }
         nf.forEach((x, i) => { a.ev[x] += v[i] || 0; });
@@ -1042,8 +1045,7 @@ window.PillarView = (() => {
         D.pol._pruned = true; const drop = new Set([...(T.t24 > 0 ? [] : ['mg24', 'sw24', 'oth24', 'to24']), ...(T.rel_adh > 0 ? [] : ['adh', 'evan', 'cath', 'mprt', 'bprt', 'lds', 'jew', 'mus', 'cngpc'])]);
         MEAS.politics = MEAS.politics.filter(x => !drop.has(x.k));
       }
-      for (const [f, v] of Object.entries(D.pol.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.pol, lv, 'politics')) {
         const a = out.get(k);
         if (!a.po) a.po = Object.fromEntries(nf.map(x => [x, 0]));
         nf.forEach((x, i) => { a.po[x] += v[i] || 0; });
@@ -1051,8 +1053,7 @@ window.PillarView = (() => {
     }
     if (pid === 'climate' && D.cl) {
       const nf = D.cl.fields, iaq = nf.indexOf('aq_n');
-      for (const [f, v] of Object.entries(D.cl.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.cl, lv, 'climate')) {
         const a = out.get(k);
         if (!a.cl) { a.cl = Object.fromEntries(nf.map(x => [x, 0])); a.dset = new Set(); a.aqc = new Set(); }
         nf.forEach((x, i) => { a.cl[x] += v[i]; });
@@ -1064,8 +1065,7 @@ window.PillarView = (() => {
     }
     if ((OCV.has(pid) || pid === 'people') && D.oc) {     // Outcomes & Opportunity (People & Migration: its settlement and USDA types): numerators and denominators, added
       const nf = D.oc.fields;
-      for (const [f, v] of Object.entries(D.oc.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.oc, lv, 'outcomes')) {
         const a = out.get(k);
         if (!a.oc) a.oc = Object.fromEntries(nf.map(x => [x, 0]));
         nf.forEach((x, i) => { a.oc[x] += v[i]; });
@@ -1073,8 +1073,7 @@ window.PillarView = (() => {
     }
     if (pid === 'cpi' && D.cpiC) {
       const nf = D.cpiC.fields;
-      for (const [f, v] of Object.entries(D.cpiC.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.cpiC, lv, 'cpi')) {
         const a = out.get(k); if (!a) continue;
         if (!a.cx) a.cx = Object.fromEntries(nf.map(x => [x, 0]));
         nf.forEach((x, i) => { a.cx[x] += v[i]; });
@@ -1082,58 +1081,52 @@ window.PillarView = (() => {
     }
     if (pid === 'research' && D.rs) {
       const nf = D.rs.fields, cls = (D.rsdet && D.rsdet.classes) || {};
-      for (const [f, v] of Object.entries(D.rs.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.rs, lv, 'research')) {
         const a = out.get(k);
         if (!a.ur) { a.ur = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.ur[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if (pid === 'health' && D.hl) {
       const nf = D.hl.fields, cls = (D.hdet && D.hdet.classes) || {};
-      for (const [f, v] of Object.entries(D.hl.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.hl, lv, 'health')) {
         const a = out.get(k);
         if (!a.he) { a.he = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.he[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if (pid === 'public' && D.pub) {
       const nf = D.pub.fields, cls = (D.pdet && D.pdet.classes) || {};
-      for (const [f, v] of Object.entries(D.pub.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.pub, lv, 'public')) {
         const a = out.get(k);
         if (!a.g) { a.g = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.g[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if (pid === 'industrial' && D.ind) {
       const nf = D.ind.fields, cls = (D.ddet && D.ddet.classes) || {};
-      for (const [f, v] of Object.entries(D.ind.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.ind, lv, 'industrial')) {
         const a = out.get(k);
         if (!a.y) { a.y = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.y[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if (pid === 'professional' && D.pro) {
       const nf = D.pro.fields, cls = (D.prdet && D.prdet.classes) || {};
-      for (const [f, v] of Object.entries(D.pro.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.pro, lv, 'professional')) {
         const a = out.get(k);
         if (!a.pr) { a.pr = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.pr[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     if (pid === 'energy' && D.en) {
       const nf = D.en.fields;
-      for (const [f, v] of Object.entries(D.en.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.en, lv, 'energy')) {
         const a = out.get(k);
         if (!a.en) a.en = Object.fromEntries(nf.map(x => [x, 0]));
         nf.forEach((x, i) => { a.en[x] += v[i]; });
@@ -1141,12 +1134,11 @@ window.PillarView = (() => {
     }
     if (pid === 'tourism' && D.tour) {
       const nf = D.tour.fields, cls = (D.tdet && D.tdet.classes) || {};
-      for (const [f, v] of Object.entries(D.tour.rows)) {
-        const k = keyOf(f, lv); if (!k) continue;
+      for (const [f, v, k, cs] of ents(D.tour, lv, 'tourism')) {
         const a = out.get(k);
         if (!a.t) { a.t = Object.fromEntries(nf.map(x => [x, 0])); a.c = {}; }
         nf.forEach((x, i) => { a.t[x] += v[i]; });
-        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n;
+        const cv = cls[f]; if (cv) for (const [c, n] of Object.entries(cv)) a.c[c] = (a.c[c] || 0) + n * cs;
       }
     }
     const USJ = D.tech ? D.tech.totals.jobs : 1, USP = D.infra ? D.infra.totals.pop : D.tour ? D.tour.totals.pop : 1;

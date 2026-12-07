@@ -546,8 +546,10 @@ def main():
             w.writerow([k, comm_head[k]["parent_id"]] + ["" if ccomp[k][n] is None else round(ccomp[k][n], 3) for n in cn])
 
     def summed(members, bea_skip=(), lenient=False):
+        """component sums over members: atlas units, or subareas (the parts of units split between districts)"""
         out = {}
         ms = set(members)
+        C = lambda m: comp[m] if m in comp else scomp[m]
         for n in names:
             if n in BEA_COMP:
                 vs, used = [], set()
@@ -556,11 +558,11 @@ def main():
                         continue
                     cb = combo_of.get(m)
                     if cb is None:
-                        vs.append(comp[m][n])
+                        vs.append(C(m)[n])
                     elif cb not in used:
                         used.add(cb); vs.append(combo_val[cb].get(n) if combos[cb] <= ms else None)
             else:
-                vs = [comp[m][n] for m in members]
+                vs = [C(m)[n] for m in members]
                 if lenient:  # national row: an ACS gap in a tiny unit (Kalawao) should not blank the US
                     vs = [v for v in vs if v is not None] or [None]
             out[n] = None if any(v is None for v in vs) else sum(vs)
@@ -594,10 +596,21 @@ def main():
     D = {r["district_id"]: r for r in csv.DictReader(open(os.path.join(M, "districts.csv")))}
     S = {r["subregion_id"]: r for r in csv.DictReader(open(os.path.join(M, "subregions.csv")))}
     dmem, smem, cmem, ctitle = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), {}
+    # a unit split between districts (geography release 1.8) adds to each by its subareas there
+    xsp = os.path.join(M, "crosswalk_subarea_metro.csv")
+    xs = list(csv.DictReader(open(xsp))) if os.path.exists(xsp) else []
+    split_u = {r["unit_id"] for r in xs}
     for r in xw:
-        dmem[r["district_id"]].append(r["unit_id"]); cmem[r["cbsa"]].append(r["unit_id"])
+        cmem[r["cbsa"]].append(r["unit_id"])
+        if r["unit_id"] in split_u:
+            continue
+        dmem[r["district_id"]].append(r["unit_id"])
         if r["subregion_id"]:
             smem[r["subregion_id"]].append(r["unit_id"])
+    for r in xs:
+        dmem[r["district_id"]].append(r["subarea_id"])
+        if r["subregion_id"]:
+            smem[r["subregion_id"]].append(r["subarea_id"])
     for d in D.values():
         ctitle[d["cbsa"]] = d["cbsa_title"]
     iids = [c[0] for c in CATALOGUE]
@@ -652,7 +665,7 @@ def main():
     js = {"catalogue": [{"id": i, "label": cat[i][1], "unit": cat[i][2], "kind": cat[i][3], "source": cat[i][7], "year": cat[i][8],
                          "theme": theme_of[i], "layer": mreg[i]["layer"], "group": mreg[i]["group"], "rollup": mreg[i]["rollup"],
                          "tier": mreg[i]["tier"]} for i in order], "us": vals(us), "levels": {},
-          "with_pieces": {lvl: sorted(head[list(head)[0]] for head, ms in rows if any(units[m]["unit_type"] == "piece" for m in ms))
+          "with_pieces": {lvl: sorted(head[list(head)[0]] for head, ms in rows if any(m not in units or units[m]["unit_type"] == "piece" for m in ms))
                           for lvl, rows in levels.items() if lvl not in ("units", "subareas", "communities")}}
     keycol = {"units": "unit_id", "districts": "district_id", "subregions": "subregion_id", "metros": "cbsa", "counties": "county_fips",
               "subareas": "subarea_id"}

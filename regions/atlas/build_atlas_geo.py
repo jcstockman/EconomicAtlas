@@ -6,6 +6,9 @@ and the 58 metro areas) without rebuilding it:
   units        every atlas unit: [unit_id, name, county_fips, state postal, metro (CBSA of the 58, or ""), subregion_id,
                district_id, pop2025]
   districts, subregions, metros   {id: [name, metro, subregion]} for the levels above the units
+  parts        {unit_id: [[district_id, subregion_id, [subarea_id, ...], {key_id: share}], ...]} for the units split between
+               districts (release 1.8): the unit's row names the district holding most of its people; at the district and
+               subregion levels its values are shared among its parts by the same keys, one level down
   split        {county_fips: [piece_id, ...]} for the 64 counties with pieces (55 split into several; 9 kept whole as one
                piece, share 1)
   keys         {key_id: {county_fips: [share per piece]}}: how a county figure is shared among its pieces
@@ -238,9 +241,22 @@ def main():
     metros = {}
     for f in dj:
         metros[f["properties"]["cbsa"]] = [f["properties"]["cbsa_title"], f["properties"]["cbsa"], ""]
+    # split units (geography release 1.8): a unit whose subareas lie in more than one district adds to each district by
+    # its part there: [district, subregion, [subarea ids], {key: the part's share of the unit}] per part
+    parts = {}
+    xsp = os.path.join(R, "metros", "crosswalk_subarea_metro.csv")
+    for r in (csv.DictReader(open(xsp)) if os.path.exists(xsp) else []):
+        u = r["unit_id"]; P = parts.setdefault(u, {})
+        P.setdefault(r["district_id"], [r["district_id"], r["subregion_id"], [], {}])[2].append(r["subarea_id"])
+    for u, P in parts.items():
+        idx = {sa: j for j, sa in enumerate(subs[u])}
+        for pt in P.values():
+            js_ = [idx[sa] for sa in pt[2]]
+            pt[3] = {k: round(sum(skeys[k][u][j] for j in js_), 6) for k in sorted(used)}
+        parts[u] = sorted(P.values())
     out = {"note": "Atlas geography for every pillar: county rows -> atlas units (whole counties unchanged; pieces by key share) "
                    "-> districts, subregions, metro areas. Keyed piece values are interim until each pillar is rebuilt on atlas units.",
-           "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split,
+           "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split, "parts": parts,
            "keys": keys, "key_info": {k: info[k] for k in sorted(used)}, "fields": fields, "sector_keys": sector_keys,
            "class_keys": CLASS_KEYS}
     json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)

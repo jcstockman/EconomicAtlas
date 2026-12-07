@@ -38,7 +38,7 @@ SUB_AIM, SUB_MIN, SUB_MAX = 1_800_000, 1_000_000, 3_000_000
 W_BAL, W_UNIT, W_CMP = 0.6, 0.08, 0.06          # districts
 SUB_W_BAL, SUB_W_CMP = 1.0, 1.0                  # subregions (compactness bounded)
 RESTARTS, SUB_RESTARTS = 60, 300
-W_SIZE = 10.0                                    # size penalty per typical group size outside the limits
+W_SIZE = float(os.environ.get("REDRAW_WSIZE", "10"))                                    # size penalty per typical group size outside the limits
 KEEP_ID = 0.9
 VERSION = "1.8"
 
