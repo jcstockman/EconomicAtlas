@@ -430,6 +430,17 @@ window.PillarView = (() => {
       { k: 'ghgpc', t: 'Large-facility emissions per resident', d: 'EPA Greenhouse Gas Reporting Program 2023: direct emissions of facilities over 25,000 t CO2e (power plants, refineries, chemicals, cement…) placed at the facility ÷ residents. Not a consumption footprint.', kind: 'lin', f: v => f1(v) + ' t', ratio: true },
       { k: 'renw', t: 'Renewable share of generation', d: 'EIA-923 2025: wind, solar, hydro, geothermal and biomass ÷ net generation at power plants in the area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
       { k: 'cfree', t: 'Carbon-free share of generation', d: 'EIA-923 2025: renewables plus nuclear ÷ net generation at power plants in the area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'tri', t: 'Toxic releases per resident', d: 'EPA Toxics Release Inventory 2024: on-site releases to air, water and land (pounds) at reporting facilities, placed by their coordinates, ÷ residents. Large mines and smelters dominate; releases are reported amounts, not exposure.', kind: 'lin', q: true, f: v => f1(v) + ' lb', ratio: true },
+      { k: 'nplpc', t: 'Superfund sites per 100,000 residents', d: 'EPA SEMS: sites on the National Priorities List (final and proposed, December 2026), placed by their coordinates, per 100,000 residents.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'hbv', t: 'Residents on water systems with a health-based violation', d: 'EPA SDWIS: residents served by community water systems with a health-based violation (a contaminant over its limit or a required treatment missed) that began in 2025 ÷ residents served by community water systems. Systems are placed in the counties they serve and their residents shared to pieces by population.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'pad', t: 'Protected and public land', d: 'USGS PAD-US 4.0: land in parks, wilderness, refuges, forests, public lands and conservation easements (fee and easement, overlaps counted once; proclamation boundaries left out) ÷ area.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'pad12', t: 'Land protected for nature (GAP 1–2)', d: 'USGS PAD-US 4.0: land managed for biodiversity (GAP status 1–2: wilderness, nature reserves, most national parks and refuges) ÷ area.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'tcc', t: 'Tree canopy', d: 'USFS tree canopy cover 2025 (v2025-6), read at 120 m: canopy area ÷ area measured. Lower 48 states only.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'lfor', t: 'Forest', d: 'Annual NLCD 2025: deciduous, evergreen and mixed forest (classes 41–43) ÷ land area (water left out), read at 120 m. Lower 48 states only.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'lwet', t: 'Wetlands', d: 'Annual NLCD 2025: woody and herbaceous wetlands (classes 90, 95) ÷ land area. Lower 48 states only.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'lag', t: 'Cropland and pasture', d: 'Annual NLCD 2025: cultivated crops and pasture/hay (classes 81, 82) ÷ land area. Lower 48 states only.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'ldev', t: 'Developed land', d: 'Annual NLCD 2025: developed land of any intensity, open space to high (classes 21–24) ÷ land area. Lower 48 states only.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'lopen', t: 'Shrub, grassland and barren', d: 'Annual NLCD 2025: shrub/scrub, grassland and barren land (classes 31, 52, 71) ÷ land area. Lower 48 states only.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
       { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },    ],
     regions: [
       { k: 'rgx', t: 'Regions', d: 'Regions built from the flow network: set anchors, split and merge regions, and weight the flows.', kind: 'rgx', f: v => v },
@@ -764,7 +775,7 @@ window.PillarView = (() => {
   const SPEC = { tech: ['tech', 'counties', 'tkdet', 'detail'], infrastructure: ['infra', 'counties', 'xdet', 'detail'], tourism: ['tour', 'counties', 'tdet', 'detail'],
     industrial: ['ind', 'counties', 'ddet', 'detail'], energy: ['en', 'counties', 'edet', 'detail'], professional: ['pro', 'counties', 'prdet', 'detail'], public: ['pub', 'counties', 'pdet', 'detail'], finance: ['fin', 'counties', 'fdet', 'detail'],
     health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'], mobility: ['mob', 'counties', null, null], fiscal: ['fis', 'counties', 'fsdet', 'detail'],
-    climate: ['cl', 'counties', 'cdec', 'declarations'], environment: ['cl', 'counties', null, null], indices: ['oc', 'counties', null, null], opportunity: ['oc', 'counties', null, null], wellbeing: ['oc', 'counties', null, null] };
+    climate: ['cl', 'counties', 'cdec', 'declarations'], environment: ['env', 'counties', null, null], indices: ['oc', 'counties', null, null], opportunity: ['oc', 'counties', null, null], wellbeing: ['oc', 'counties', null, null] };
   const regP = id => window.Atlas.reg.pillars.find(p => p.id === id);
   const inflight = new Map();
   function once(key, fn) { if (!inflight.has(key)) inflight.set(key, fn().catch(e => { inflight.delete(key); throw e; })); return inflight.get(key); }
@@ -993,7 +1004,18 @@ window.PillarView = (() => {
         nf.forEach((x, i) => { a.fs[x] += v[i] || 0; });
       }
     }
-    if ((pid === 'climate' || pid === 'environment') && D.cl) {
+    if (pid === 'environment' && D.env) {   // Environment & Nature (2026-12-07): its own county and unit files; monitored counties counted once
+      const nf = D.env.fields, iaq = nf.indexOf('aq_n');
+      for (const [f, v] of Object.entries(D.env.rows)) {
+        const k = keyOf(f, lv); if (!k) continue;
+        const a = out.get(k);
+        if (!a.ev) { a.ev = Object.fromEntries(nf.map(x => [x, 0])); a.aqc = new Set(); }
+        nf.forEach((x, i) => { a.ev[x] += v[i] || 0; });
+        const uc = geoOn && window.AtlasGeo.unit(f) ? window.AtlasGeo.unit(f).county : f;
+        if (v[iaq] > 0) a.aqc.add(uc); a.ev.aq_n = a.aqc.size;
+      }
+    }
+    if (pid === 'climate' && D.cl) {
       const nf = D.cl.fields, iaq = nf.indexOf('aq_n');
       for (const [f, v] of Object.entries(D.cl.rows)) {
         const k = keyOf(f, lv); if (!k) continue;
@@ -1155,6 +1177,14 @@ window.PillarView = (() => {
         m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p);
         if (n.pm_p != null) { m.pm25 = r(n.pm_w, n.pm_p); m.nfc = n.hu > 0 ? 1000 * n.nfc_n / n.hu : null; m.nfp = n.hu > 0 ? n.nfc_paid / n.hu : null; }
         m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
+      }
+      if (a.ev) {
+        const n = a.ev, r = (x, y) => y > 0 ? x / y : null, P = b.pop;
+        m.aqi = r(n.aqi_w, n.aq_p); m.usg = r(n.usg_w, n.aq_p); m.pm25 = r(n.pm_w, n.pm_p);
+        m.ghgpc = r(n.ghg, P); m.renw = r(n.gen_ren, n.gen); m.cfree = r(n.gen_cf, n.gen); m.pop = P;
+        m.tri = r(n.tri_lb, n.pop); m.npl = n.npl_n; m.nplpc = n.pop > 0 ? 1e5 * n.npl_n / n.pop : null; m.hbv = r(n.hbv_pop, n.cws_pop);
+        m.pad = n.area_km2 > 0 ? Math.min(1, n.pad_km2 / n.area_km2) : null; m.pad12 = n.area_km2 > 0 ? Math.min(1, n.pad12_km2 / n.area_km2) : null;
+        m.tcc = r(n.tcc_km2, n.tcc_base); m.lfor = r(n.lc_for, n.lc_km2); m.lwet = r(n.lc_wet, n.lc_km2); m.lag = r(n.lc_ag, n.lc_km2); m.ldev = r(n.lc_dev, n.lc_km2); m.lopen = r(n.lc_open, n.lc_km2);
       }
       if (a.fs) {
         const n = a.fs, r = (x, y) => y > 0 ? x / y : null, pr = x => n.pop22 > 0 ? x * 1000 / n.pop22 : null;
@@ -2469,7 +2499,7 @@ window.PillarView = (() => {
         people: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, and births, deaths and migration estimated so each piece\u2019s accounts close; settlement types from their tracts and USDA types their county\u2019s',
         housing: 'pieces take ACS counts summed from tracts, population from the sub-county estimates, births, deaths and migration estimated so each piece\u2019s accounts close, permits by homes built since 2020, house prices from FHFA\u2019s ZIP-level index, and medians from summed brackets',
         climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; PM2.5, flood claims (NFIP) and housing units summed from tracts, the floodplain share and flood policies shared by flood losses and homes (estimated), and the AQI and disaster declarations the county\u2019s',
-        environment: 'pieces take PM2.5 from the CDC/EPA tract model weighted by residents, air quality from their county\u2019s monitors, and emissions and generation from EPA and EIA facilities placed by their coordinates',
+        environment: 'pieces take PM2.5 from the CDC/EPA tract model weighted by residents, air quality from their county\u2019s monitors, emissions, generation, toxic releases and Superfund sites from facilities and sites placed by their coordinates, land cover, canopy and protected land from their tracts, and drinking-water violations from their county shared by population',
         finance: 'pieces take finance jobs allocated as for Base, deposits from FDIC branches at their coordinates and credit union offices by ZIP, investment adviser assets by main-office ZIP, and bank holding companies at their headquarters city, shared by the city\u2019s finance jobs',
         tourism: 'pieces take lodging, visitor-serving, outdoor and creative jobs allocated as for Base, second homes summed from ACS tracts, national parks by their boundaries, resorts, theme parks and major-league venues at their coordinates, and museums by ZIP',
         industrial: 'pieces take manufacturing jobs (less pharma and devices) and manufacturing GDP allocated as for Base',
@@ -2653,12 +2683,18 @@ window.PillarView = (() => {
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>`;
     }
     if (S.pid === 'environment') {
-      const T = D.cl.totals;
+      const T = D.env.totals, sh = (x, y) => y > 0 ? pc(x / y) : '—';
       return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
         <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
         <div class="grid"><div><div class="k">Fine particles (PM2.5)</div><div class="v">${T.pm_p ? f1(T.pm_w / T.pm_p) + ' µg/m³' : '—'} <span class="small">2021–22, resident-weighted</span></div></div>
           <div><div class="k">Large-facility emissions</div><div class="v">${f0(T.ghg / 1e6)} Mt CO₂e</div></div>
-          <div><div class="k">Renewable share of generation</div><div class="v">${pc(T.gen_ren / T.gen)} <span class="small">${pc(T.gen_cf / T.gen)} carbon-free</span></div></div></div>
+          <div><div class="k">Renewable share of generation</div><div class="v">${pc(T.gen_ren / T.gen)} <span class="small">${pc(T.gen_cf / T.gen)} carbon-free</span></div></div>
+          <div><div class="k">Toxic releases</div><div class="v">${f1(T.tri_lb / 1e9)} bn lb <span class="small">${f0(T.tri_n)} facilities, 2024</span></div></div>
+          <div><div class="k">Superfund (NPL) sites</div><div class="v">${f0(T.npl_n)}</div></div>
+          <div><div class="k">On water systems with a health-based violation</div><div class="v">${pc1(T.hbv_pop / T.cws_pop)} <span class="small">${f1(T.hbv_pop / 1e6)}M residents, 2025</span></div></div>
+          <div><div class="k">Protected and public land</div><div class="v">${sh(T.pad_km2, T.area_km2)} <span class="small">${sh(T.pad12_km2, T.area_km2)} for nature (GAP 1–2)</span></div></div>
+          <div><div class="k">Tree canopy</div><div class="v">${sh(T.tcc_km2, T.tcc_base)} <span class="small">lower 48</span></div></div>
+          <div><div class="k">Forest · cropland · developed</div><div class="v">${sh(T.lc_for, T.lc_km2)} · ${sh(T.lc_ag, T.lc_km2)} · ${sh(T.lc_dev, T.lc_km2)} <span class="small">of land, lower 48</span></div></div></div>
         <h3>${S.asc && mz.kind !== 'cat' ? 'Lowest' : 'Top'} ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
         <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>`;
@@ -2869,15 +2905,24 @@ window.PillarView = (() => {
       ${strip}${ctys}`;
   }
   function envArea(a, A, strip, ctys) {
-    const m = a.m, n = a.cl, T = D.cl.totals;
+    const m = a.m, n = a.ev, T = D.env.totals;
     if (!n) return '<p class="note">No environment data for this area.</p>';
     const cell = (k, v, sub) => `<div><div class="k">${k}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const us = (x, y, f) => y > 0 ? ' · US ' + f(x / y) : '', km = v => f0(v) + ' km²', l48 = n.lc_km2 > 0;
     return `<p class="note">Context layer: described, not scored.</p>
       <h3>Air and energy</h3><div class="grid">
-        ${n.pm_p != null ? cell('Fine particles (PM2.5)', m.pm25 == null ? null : f1(m.pm25) + ' µg/m³', m.pm25 == null ? 'not modelled (Alaska, Hawaii)' : '2021–22 daily mean, modelled · US ' + (T.pm_p ? f1(T.pm_w / T.pm_p) : '—')) : ''}
+        ${cell('Fine particles (PM2.5)', m.pm25 == null ? null : f1(m.pm25) + ' µg/m³', m.pm25 == null ? 'not modelled (Alaska, Hawaii)' : '2021–22 daily mean, modelled' + us(T.pm_w, T.pm_p, f1))}
         ${cell('Median air quality index', m.aqi == null ? null : f0(m.aqi), m.aqi == null ? 'no monitor' : (S.lv === 'county' ? '2025' : f0(n.aq_n) + ' monitored ' + (n.aq_n === 1 ? 'county' : 'counties')))}${cell('Unhealthy air days', m.usg == null ? null : f1(m.usg), 'sensitive groups or worse')}
         ${cell('Large-facility emissions', n.ghg > 0 ? f1(n.ghg / 1e6) + ' Mt CO₂e' : '—', m.ghgpc && n.ghg > 0 ? f1(m.ghgpc) + ' t per resident · ' + f0(n.ghg_n) + ' facilities' : '')}${cell('Power generation', n.gen > 0 ? f1(n.gen / 1e6) + ' TWh' : '—', n.gen > 0 ? pc(m.renw) + ' renewable · ' + pc(m.cfree) + ' carbon-free' : '')}</div>
-      <p class="note">Sources: CDC/EPA downscaler PM2.5 by tract (2021–22); EPA AirData 2025 and GHGRP 2023; EIA-923 2025. Averages for larger areas are population-weighted; emissions and generation are summed. Hazards and climate are in <a href="#climate-${S.lv}-${esc(a.k)}">Climate & Hazards</a>.</p>
+      <h3>Pollution and water</h3><div class="grid">
+        ${cell('Toxic releases', n.tri_lb > 0 ? (n.tri_lb >= 1e6 ? f1(n.tri_lb / 1e6) + 'M lb' : f0(n.tri_lb) + ' lb') : '0', f0(n.tri_n) + ' reporting ' + (n.tri_n === 1 ? 'facility' : 'facilities') + (m.tri != null ? ' · ' + f1(m.tri) + ' lb per resident' + us(T.tri_lb, T.pop, f1) : ''))}
+        ${cell('Superfund (NPL) sites', f0(n.npl_n), 'final and proposed')}
+        ${cell('On water systems with a health-based violation', m.hbv == null ? null : pc1(m.hbv), m.hbv == null ? 'no community water system matched' : '2025 · ' + f0(n.hbv_pop) + ' of ' + f0(n.cws_pop) + ' served' + us(T.hbv_pop, T.cws_pop, pc1) + (geoOn && (a.cty || [a.k]).some(u => window.AtlasGeo.isKeyed(u)) ? ' · county figures shared to pieces by population' : ''))}</div>
+      <h3>Land and nature</h3><div class="grid">
+        ${cell('Protected and public land', m.pad == null ? null : pc(m.pad), m.pad == null ? '' : km(n.pad_km2) + us(T.pad_km2, T.area_km2, pc))}${cell('Protected for nature (GAP 1–2)', m.pad12 == null ? null : pc1(m.pad12), m.pad12 == null ? '' : km(n.pad12_km2))}
+        ${cell('Tree canopy', m.tcc == null ? null : pc(m.tcc), m.tcc == null ? 'lower 48 only' : '2025' + us(T.tcc_km2, T.tcc_base, pc))}
+        ${l48 ? cell('Forest · wetland', pc(m.lfor) + ' · ' + pc1(m.lwet), 'of land area') + cell('Cropland and pasture · developed', pc(m.lag) + ' · ' + pc(m.ldev), 'of land area') + cell('Shrub, grassland and barren', pc(m.lopen), km(n.lc_km2) + ' of land measured') : cell('Land cover', null, 'lower 48 only')}</div>
+      <p class="note">Sources: CDC/EPA downscaler PM2.5 by tract (2021–22); EPA AirData 2025, GHGRP 2023, TRI 2024, SEMS (NPL) and SDWIS (2025 violations); EIA-923 2025; USGS PAD-US 4.0; Annual NLCD 2025 land cover and USFS tree canopy 2025, read at 120 m. Averages for larger areas are population-weighted; emissions, releases, land and generation are summed. Hazards and climate are in <a href="#climate-${S.lv}-${esc(a.k)}">Climate & Hazards</a>.</p>
       ${strip}${ctys}`;
   }
   // Generic flows (Finance deposit control, Public sector contracts, Health patients): one data file per pillar, pairs [from, to, value]
@@ -3590,7 +3635,7 @@ window.PillarView = (() => {
   }
 
   // swap county rows and shapes for atlas-unit rows and shapes (and back); every pillar's rows are swapped together
-  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
+  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['env', 'environment'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
   const DSWAP = [['tkdet', 'tech'], ['xdet', 'infrastructure'], ['tdet', 'tourism'], ['ddet', 'industrial'], ['prdet', 'professional'], ['pdet', 'public'], ['fdet', 'finance'], ['hdet', 'health']];
   let geoOn = false;
   const CLASSK = { professional: 'jobs_private_54', tech: 'jobs_private_51' };   // pillars added after the atlas geography file: their class key

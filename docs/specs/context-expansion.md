@@ -18,15 +18,15 @@ Three context views (described, never scored) replace or join the current contex
 - Both read the same county and unit files (`data/pillars/climate/`), as Housing and People & Migration share theirs.
   Old links to the moved measures (`#climate…!m=aqi|usg|pm25|ghgpc|renw|cfree`) redirect to Environment & Nature.
 
-## Stage 2: Environment & Nature additions
+## Stage 2: Environment & Nature additions (built 2026-12-07)
 
 | Measure | Source | Placement |
 |---|---|---|
 | Toxic releases (lb, and per resident) | EPA Toxics Release Inventory, 2024 facility file | facility coordinates to tracts |
 | Drinking-water health-based violations | EPA SDWIS: violations by public water system, systems by county served | county; pieces by population served (county share) |
 | Superfund (NPL) sites | EPA SEMS / NPL list | site coordinates |
-| Protected and public land (share of land; GAP 1–2 protected share) | USGS PAD-US 4.1 (fee and easement, overlaps removed) | polygon areas intersected with tracts |
-| Land cover: tree canopy, forest, wetland, cropland and pasture, developed shares | NLCD Annual 2024 land cover and USFS tree canopy 2023, read at a coarsened resolution | raster cells to tracts |
+| Protected and public land (share of area; GAP 1–2 protected share) | USGS PAD-US 4.0 GAP status layer (fee and easement, overlaps counted once; proclamation boundaries and private filler left out) | rasterized at 120 m onto the NLCD grid in the lower 48 (GAP 1–2 drawn last); polygons intersected with tracts in Alaska and Hawaii |
+| Land cover: tree canopy, forest, wetland, cropland and pasture, developed shares | Annual NLCD 2025 land cover and USFS tree canopy cover 2025 (v2025-6), read at 120 m (4×4 cells of 30 m) | raster cells to tracts (lower 48 only) |
 
 Hosts: `data.epa.gov` (allowed), `www.sciencebase.gov` and its file store, `www.mrlc.gov` (and the Forest Service
 clearinghouse `data.fs.usda.gov` for canopy). Python: `rasterio` (PyPI) for the rasters.

@@ -2580,8 +2580,8 @@
    "status": "live",
    "kind": "context",
    "phase": 10,
-   "version": "2.0 (atlas units) + step 4",
-   "question": "How clean the air is, what large facilities emit and how power is made; protected land, land cover, toxic releases and drinking water to follow.",
+   "version": "3.0 (atlas units)",
+   "question": "How clean the air and drinking water are, what facilities emit and release, how power is made, and how much land is forest, farmland, wetland, built over or protected.",
    "components": [
     {
      "label": "Air quality",
@@ -2603,16 +2603,51 @@
      "source": "CDC Environmental Public Health Tracking / EPA downscaler (data.cdc.gov vpk8-vfhm)",
      "vintage": "2021–2022",
      "weight": 0
+    },
+    {
+     "label": "Toxic releases",
+     "measure": "On-site releases to air, water and land at reporting facilities (pounds), placed by facility coordinates",
+     "source": "EPA Toxics Release Inventory, basic data file",
+     "vintage": "2024",
+     "weight": 0
+    },
+    {
+     "label": "Superfund sites",
+     "measure": "Sites on the National Priorities List (final and proposed), placed by site coordinates",
+     "source": "EPA SEMS (Envirofacts)",
+     "vintage": "December 2026",
+     "weight": 0
+    },
+    {
+     "label": "Drinking water",
+     "measure": "Residents served by community water systems with a health-based violation that began in 2025",
+     "source": "EPA SDWIS (Envirofacts): water systems, areas served, violations",
+     "vintage": "2025",
+     "weight": 0
+    },
+    {
+     "label": "Protected and public land",
+     "measure": "Fee and easement land (overlaps counted once); GAP 1–2 land managed for biodiversity",
+     "source": "USGS PAD-US 4.0, GAP status flattened layer",
+     "vintage": "2024",
+     "weight": 0
+    },
+    {
+     "label": "Land cover and tree canopy",
+     "measure": "Forest, wetland, cropland and pasture, developed, shrub and grassland shares of land; tree canopy cover (lower 48, read at 120 m)",
+     "source": "Annual NLCD land cover (USGS); USFS tree canopy cover v2025-6",
+     "vintage": "2025",
+     "weight": 0
     }
    ],
    "structure": "None",
    "flows": "None",
    "intensity_base": "Not applicable",
-   "caveats": "Air quality monitors cover about 920 counties; elsewhere the AQI is blank and the modelled PM2.5 (2021–22) is the measure to use. Large-facility emissions are direct emissions at facilities over 25,000 t CO2e (GHGRP 2023), placed where the facility is; the power mix counts generation at plants in the area, not the power residents use.",
-   "notes": "Split from Climate & Environment on 2026-12-07 (docs/specs/context-expansion.md); reads the same county and unit files. NRI: FEMA National Risk Index counties layer (services.arcgis.com, owner FEMA), version December 2025: RISK_SCORE, EAL_VALT, SOVI_SCORE, RESL_SCORE, hazard EALT fields; exposure = building plus agriculture value. Declarations: OpenFEMA DisasterDeclarationsSummaries v2, declaration dates from 2000-01-01, distinct disaster numbers per area (a declaration covering several counties of a metro counts once), Biological (COVID-19) excluded, statewide (county 000) declarations assigned to every county in the state, Connecticut old-county declarations mapped to planning regions. NFIP: OpenFEMA NfipResidentialPenetrationRates (as of August 2026). Climate: NOAA nClimDiv county monthly tmax, tmin, precipitation, cooling and heating degree days and mean temperature; normals are 1991–2020 averages (25+ complete years); Connecticut planning regions use the former county with most of their land; DC uses the District series; larger areas population-weighted. Air: EPA annual AQI by county 2025, counties with 180+ days of AQI; unhealthy days annualized. GHGRP 2023 Direct Point Emitters placed by facility coordinates (onshore oil and gas production and other basin-level reporters not included). Energy: EIA-923 2025 net generation by reported fuel, plants placed by EIA-860 coordinates; renewable = sun, wind, water, geothermal, wood and other biomass; carbon-free adds nuclear. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take hazard losses, exposure and scores from FEMA's NRI census tracts (December 2025), climate normals and warming from NOAA nClimGrid-monthly sampled at 2020 tract centres of population (the piece's difference from its county on the grid added to, or its ratio applied to, the county's published value), GHGRP 2023 facilities and EIA-923 2025 plants placed by their coordinates, flood insurance by NRI flood losses and housing units (proxies), and air quality by population (EPA reports the AQI by county). Disaster declarations are made for whole counties, so a piece takes its county's. 2026-12-01 (pillar review): FEMA’s risk score and social vulnerability score (CDC/ATSDR’s index, with a racial and ethnic minority theme) are no longer mapped or ranked; the panel still shows them as FEMA publishes them, with that note. The map opens on expected loss. Step 4 (2026-12-01), summed from census tracts for counties and atlas units alike: modelled fine particles (PM2.5, mean daily 2021–2022, CDC/EPA downscaler, weighted by residents; every area of the contiguous states, not only the monitored counties) and NFIP flood insurance claims with a loss in 2000–2025 and the amounts paid (OpenFEMA v3, by block group; 1.67M claims, $79.8B; claims on 2010 tracts moved by housing units, claims without a tract shared within their county). These replace the flood-insurance proxies as the measure of insured flooding below counties. Review step 5 (2026-12-01): flood claims and payments per home divide by housing units (ACS, the Housing layer's hu, now in the climate files), not the NFIP file's residential structures. The floodplain share and take-up are not shown where FEMA's file records no floodplain structures or fewer than its own floodplain policies (593 counties, all of New York City); below the county they are shared by NRI flood loss (estimated).",
+   "caveats": "Air quality monitors cover about 920 counties; elsewhere the AQI is blank and the modelled PM2.5 (2021–22) is the measure to use. Large-facility emissions are direct emissions at facilities over 25,000 t CO2e (GHGRP 2023), placed where the facility is; the power mix counts generation at plants in the area, not the power residents use. Toxic releases are amounts facilities report, not exposure, and a few large mines and smelters hold most of the total. Drinking-water violations are counted for the counties a system serves (EPA lists counties, not service areas) and shared to pieces and subareas by population. Land cover and tree canopy cover the lower 48 states only (read at 120 m from 30 m rasters); protected land covers all 50 states.",
+   "notes": "Split from Climate & Environment on 2026-12-07 (docs/specs/context-expansion.md). Version 3.0 (2026-12-07): its own county and unit files (regions/pillars/build_environment.py) carry the air, emissions and generation fields of the Climate files and add, summed from census tracts: TRI 2024 on-site releases, NPL sites, SDWIS community water systems and 2025 health-based violations (by county served, shared to tracts by population), PAD-US 4.0 protected land (rasterized at 120 m in the lower 48 with GAP 1–2 drawn over the rest; polygons intersected with tracts in Alaska and Hawaii), Annual NLCD 2025 land cover and USFS 2025 tree canopy (lower 48, 4×4 cells of 30 m read together). Subareas sum their tracts. NRI: FEMA National Risk Index counties layer (services.arcgis.com, owner FEMA), version December 2025: RISK_SCORE, EAL_VALT, SOVI_SCORE, RESL_SCORE, hazard EALT fields; exposure = building plus agriculture value. Declarations: OpenFEMA DisasterDeclarationsSummaries v2, declaration dates from 2000-01-01, distinct disaster numbers per area (a declaration covering several counties of a metro counts once), Biological (COVID-19) excluded, statewide (county 000) declarations assigned to every county in the state, Connecticut old-county declarations mapped to planning regions. NFIP: OpenFEMA NfipResidentialPenetrationRates (as of August 2026). Climate: NOAA nClimDiv county monthly tmax, tmin, precipitation, cooling and heating degree days and mean temperature; normals are 1991–2020 averages (25+ complete years); Connecticut planning regions use the former county with most of their land; DC uses the District series; larger areas population-weighted. Air: EPA annual AQI by county 2025, counties with 180+ days of AQI; unhealthy days annualized. GHGRP 2023 Direct Point Emitters placed by facility coordinates (onshore oil and gas production and other basin-level reporters not included). Energy: EIA-923 2025 net generation by reported fuel, plants placed by EIA-860 coordinates; renewable = sun, wind, water, geothermal, wood and other biomass; carbon-free adds nuclear. Version 2.0 (2026-11-29): rebuilt on atlas units. Whole counties keep their published rows; the pieces of the 55 split counties take hazard losses, exposure and scores from FEMA's NRI census tracts (December 2025), climate normals and warming from NOAA nClimGrid-monthly sampled at 2020 tract centres of population (the piece's difference from its county on the grid added to, or its ratio applied to, the county's published value), GHGRP 2023 facilities and EIA-923 2025 plants placed by their coordinates, flood insurance by NRI flood losses and housing units (proxies), and air quality by population (EPA reports the AQI by county). Disaster declarations are made for whole counties, so a piece takes its county's. 2026-12-01 (pillar review): FEMA’s risk score and social vulnerability score (CDC/ATSDR’s index, with a racial and ethnic minority theme) are no longer mapped or ranked; the panel still shows them as FEMA publishes them, with that note. The map opens on expected loss. Step 4 (2026-12-01), summed from census tracts for counties and atlas units alike: modelled fine particles (PM2.5, mean daily 2021–2022, CDC/EPA downscaler, weighted by residents; every area of the contiguous states, not only the monitored counties) and NFIP flood insurance claims with a loss in 2000–2025 and the amounts paid (OpenFEMA v3, by block group; 1.67M claims, $79.8B; claims on 2010 tracts moved by housing units, claims without a tract shared within their county). These replace the flood-insurance proxies as the measure of insured flooding below counties. Review step 5 (2026-12-01): flood claims and payments per home divide by housing units (ACS, the Housing layer's hu, now in the climate files), not the NFIP file's residential structures. The floodplain share and take-up are not shown where FEMA's file records no floodplain structures or fewer than its own floodplain policies (593 counties, all of New York City); below the county they are shared by NRI flood loss (estimated).",
    "files": {
-    "counties": "data/pillars/climate/counties.json",
-    "units": "data/pillars/climate/units.json"
+    "counties": "data/pillars/environment/counties.json",
+    "units": "data/pillars/environment/units.json"
    },
    "short": "Environment"
   },
