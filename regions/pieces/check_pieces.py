@@ -13,7 +13,7 @@ Fails (exit 1) on any of:
   files         pieces.geojson and subareas.geojson match the summaries
   community     community areas (build_community_areas.py, release 1.6): every tract of the 113 metro areas (not Puerto
                 Rico) in exactly one, nested in its parent (subarea, or county without subareas); generated areas within
-                12,000-70,000 residents (official ones up to 75,000); a generated area's tracts connected over land,
+                MIN_POP to 1.4 x MAX_POP residents (10,000-49,000 from release 1.8; official ones up to 1.25 x OFF_MAX, 56,250); a generated area's tracts connected over land,
                 apart from groups of under 6,000 residents cut off by water; names non-empty, unique in the metro, at most 60
                 characters; community_areas.geojson matches the summary
 usage: python3 check_pieces.py --cache DIR
@@ -219,7 +219,7 @@ def community(fail):
         if n != tot[k]:
             fail("community", f"{k}: summary {n:,} residents, tracts {tot[k]:,}")
         if r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
-            fail("community", f"{k}: generated area of {n:,} residents (12,000-70,000)")
+            fail("community", f"{k}: generated area of {n:,} residents ({bca.MIN_POP:,}-{1.4 * bca.MAX_POP:,.0f})")
         if r["kind"].startswith("official") and n > 1.25 * bca.OFF_MAX:
             fail("community", f"{k}: official area of {n:,} residents")
         if not r["name"].strip() or len(r["name"]) > 60:

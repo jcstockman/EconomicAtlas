@@ -392,8 +392,14 @@ def main():
     # IDs: registry (anchor unit = group's largest unit), as for pieces
     regp = os.path.join(HERE, "metro_registry.csv")  # read from here; written to OUT
     registry = list(csv.DictReader(open(regp))) if os.path.exists(regp) else []
+    # CBSAs whose districts are drawn again from subareas (redraw_districts.py, run below): their unit-built areas get
+    # temporary IDs here, and their registry rows are left to the redraw
+    import redraw_districts as rdd
+    redraw = {region_cbsa[district_region[d]] for d, ks in districts.items() if sum(upop[k] for k in ks) >= rdd.SPLIT_AT}
     def assign_ids(groups, level, cbsa_of_group, members):
         out, used = {}, collections.defaultdict(set)
+        for i, g in enumerate(sorted((g for g in groups if cbsa_of_group[g] in redraw), key=lambda g: (cbsa_of_group[g], min(members(g))))):
+            out[g] = f"{cbsa_of_group[g]}-{level[0].upper()}T{i + 1:02d}"
         for r in registry:
             if r["level"] == level:
                 used[r["cbsa"]].add(int(r["id"].split(level[0].upper())[-1]))
@@ -401,7 +407,7 @@ def main():
         for g in groups:
             for k in members(g):
                 holder[k] = g
-        for r in sorted((r for r in registry if r["level"] == level and r["status"] == "active"), key=lambda r: r["id"]):
+        for r in sorted((r for r in registry if r["level"] == level and r["status"] == "active" and r["cbsa"] not in redraw), key=lambda r: r["id"]):
             if r["anchor_unit"] not in units:  # the anchor county has since been split: its largest piece takes over
                 alt = [k for k, u in units.items() if u["county_fips"] == r["anchor_unit"][:5]]
                 if alt:
@@ -414,7 +420,7 @@ def main():
             c = cbsa_of_group[g]; n = max(used[c], default=0) + 1; used[c].add(n)
             out[g] = f"{c}-{level[0].upper()}{n:02d}"
             registry.append({"id": out[g], "level": level, "cbsa": c, "anchor_unit": max(members(g), key=lambda k: upop[k]),
-                             "status": "active", "since_version": "1.0"})
+                             "status": "active", "since_version": "1.0", "basis": "units"})
         return out
     dmembers = lambda d: districts[d]
     smembers = lambda s: set().union(*(districts[d] for d in subregions[s]))
@@ -484,8 +490,8 @@ def main():
         with open(os.path.join(OUT, fn), "w", newline="") as fh:
             w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
     with open(os.path.join(OUT, "metro_registry.csv"), "w", newline="") as fh:
-        w = csv.DictWriter(fh, ["id", "level", "cbsa", "anchor_unit", "status", "since_version"]); w.writeheader()
-        w.writerows(sorted(registry, key=lambda r: r["id"]))
+        w = csv.DictWriter(fh, ["id", "level", "cbsa", "anchor_unit", "status", "since_version", "basis"]); w.writeheader()
+        w.writerows(sorted(({**r, "basis": r.get("basis") or "units"} for r in registry), key=lambda r: r["id"]))
     for fn, groups, mem, rows, key in (("districts.geojson", districts, dmembers, rows_d, "district_id"),
                                        ("subregions.geojson", subregions, smembers, rows_s, "subregion_id")):
         props = {r[key]: r for r in rows}
@@ -508,6 +514,8 @@ def main():
     for n in notes:
         print("  ", n)
     print("checks failed:", len(bad), bad[:8])
+    # districts of 0.95M+ and their CBSAs drawn again from subareas (rewrites the files above)
+    rdd.run(OUT, bx.CACHE)
 
 
 def bx_round(o):

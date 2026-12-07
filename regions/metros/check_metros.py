@@ -2,16 +2,18 @@
 
   coverage    every atlas unit in a covered CBSA (COVER+, OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
   nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
-  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M
+  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M, and none of 0.95M+ (those are redrawn)
   view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs under 2.5M)
-  contiguity  every district and subregion is contiguous (adjacency as in the build)
-  totals      populations add up: units -> districts -> subregions -> CBSA
+  contiguity  every district and subregion is contiguous (adjacency as in the build; with subareas, shapes within ADJ_BUF)
+  totals      populations add up: units (subareas of split units) -> districts -> subregions -> CBSA
+  split       a unit is split (crosswalk_unit_metro.csv split=True) exactly when crosswalk_subarea_metro.csv places its
+              subareas, all of them, in more than one district or subregion; its row names the district holding most people
   registry    every ID in use is active in metro_registry.csv and every active ID is in use
   files       GeoJSON features match the summary tables
   names       every area has a curated name (metro_names.csv), unique within its CBSA except a subregion that is a single
               district, which shares that district's name
 
-usage: python3 check_metros.py --cache DIR
+usage: python3 check_metros.py --cache DIR [--dir DIR]
 """
 import argparse, collections, csv, json, os, sys
 
@@ -19,18 +21,22 @@ import networkx as nx
 from shapely.geometry import shape
 
 import build_metros as bm
+import redraw_districts as rdd
 
 HERE = bm.HERE
 
 
 def main():
+    global HERE
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
-    a = ap.parse_args(); bm.bx.CACHE = a.cache
-    U = os.path.join(HERE, "..", "units")
+    ap.add_argument("--dir", default=bm.HERE, help="check the outputs in this directory (default: next to this script)")
+    a = ap.parse_args(); bm.bx.CACHE = a.cache; HERE = a.dir
+    U = os.path.join(bm.HERE, "..", "units")
     units = {u["unit_id"]: u for u in csv.DictReader(open(os.path.join(U, "atlas_units.csv")))}
     upop = {k: int(u["pop2025_est"]) for k, u in units.items()}
     rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
     xw, D, S, reg = rd("crosswalk_unit_metro.csv"), rd("districts.csv"), rd("subregions.csv"), rd("metro_registry.csv")
+    xs = rd("crosswalk_subarea_metro.csv") if os.path.exists(os.path.join(HERE, "crosswalk_subarea_metro.csv")) else []
     cbsa_of = {d["FIPS State Code"] + d["FIPS County Code"]: d["CBSA Code"] for d in bm.delineation()}
     cunits = collections.defaultdict(set)
     for k, u in units.items():
@@ -48,14 +54,39 @@ def main():
         if r["cbsa"] != cbsa_of.get(r["county_fips"]):
             fails["coverage"].append(f"{r['unit_id']} cbsa {r['cbsa']}")
 
+    # blocks: whole units, and the subareas of split units
+    sub_rows = collections.defaultdict(list)
+    for r in xs:
+        sub_rows[r["unit_id"]].append(r)
+    SA = {f["properties"]["subarea_id"]: f for f in json.load(open(os.path.join(bm.HERE, "..", "pieces", "subareas.geojson")))["features"]}
+    bpop = dict(upop)
+    blocks = []
+    for r in xw:
+        split = r.get("split") == "True"
+        if split != bool(sub_rows.get(r["unit_id"])):
+            fails["split"].append(f"{r['unit_id']} split={r.get('split')} with {len(sub_rows.get(r['unit_id'], []))} subarea rows")
+        if split:
+            rs = sub_rows[r["unit_id"]]
+            if {x["subarea_id"] for x in rs} != {s_ for s_, f in SA.items() if f["properties"]["piece_id"] == r["unit_id"]}:
+                fails["split"].append(f"{r['unit_id']}: subarea rows do not cover its subareas")
+            if len({(x["district_id"], x["subregion_id"]) for x in rs}) < 2 or sum(int(x["pop2025"]) for x in rs) != upop[r["unit_id"]]:
+                fails["split"].append(f"{r['unit_id']}: not split, or subarea populations do not add up")
+            dp = collections.Counter()
+            for x in rs:
+                dp[x["district_id"]] += int(x["pop2025"]); bpop[x["subarea_id"]] = int(x["pop2025"])
+                blocks.append(dict(x, county_fips=r["county_fips"], block=x["subarea_id"]))
+            if dp.most_common(1)[0][0] != r["district_id"]:
+                fails["split"].append(f"{r['unit_id']}: row district {r['district_id']} is not its largest part")
+        else:
+            blocks.append(dict(r, block=r["unit_id"]))
     dmem, smem = collections.defaultdict(set), collections.defaultdict(set)
     d_s, d_c, s_c = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(set)
-    for r in xw:
-        dmem[r["district_id"]].add(r["unit_id"]); d_c[r["district_id"]].add(r["cbsa"]); d_s[r["district_id"]].add(r["subregion_id"])
+    for r in blocks:
+        dmem[r["district_id"]].add(r["block"]); d_c[r["district_id"]].add(r["cbsa"]); d_s[r["district_id"]].add(r["subregion_id"])
         if r["subregion_id"]:
-            smem[r["subregion_id"]].add(r["unit_id"]); s_c[r["subregion_id"]].add(r["cbsa"])
+            smem[r["subregion_id"]].add(r["block"]); s_c[r["subregion_id"]].add(r["cbsa"])
         if (r["cbsa"] in big) != bool(r["subregion_id"]):
-            fails["nesting"].append(f"{r['unit_id']}: subregion '{r['subregion_id']}' in CBSA {r['cbsa']}")
+            fails["nesting"].append(f"{r['block']}: subregion '{r['subregion_id']}' in CBSA {r['cbsa']}")
     for d in dmem:
         if len(d_c[d]) > 1 or len(d_s[d]) > 1:
             fails["nesting"].append(f"{d} spans {sorted(d_c[d])} / {sorted(d_s[d])}")
@@ -72,7 +103,7 @@ def main():
             fails["view"].append(r["subregion_id"])
     for r in D:
         view = r["district_view"] == "True"
-        if view and not bm.D_LO <= int(r["pop2025"]) <= bm.D_HI:
+        if (view and not bm.D_LO <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
             fails["sizes"].append(f"{r['district_id']} {int(r['pop2025']):,}")
         expect = (spop[r["subregion_id"]] > bm.VIEW_MIN) if r["subregion_id"] else ndist[r["cbsa"]] >= 2
         if view != expect:
@@ -81,14 +112,38 @@ def main():
     geo = {f["properties"]["unit_id"]: shape(f["geometry"]) for f in json.load(open(os.path.join(U, "atlas_units.geojson")))["features"]
            if f["properties"]["unit_id"] in want}
     adj, _ = bm.adjacency(geo, {c: cunits[c] for c in covered}, upop, sorted(covered))
+    # redrawn CBSAs: blocks as in the redraw (every subarea of a unit that has them) and its adjacency (with water links)
+    redrawn = {r["cbsa"] for r in reg if r.get("basis") == "blocks"}
+    mug = {f["properties"]["unit_id"]: shape(f["geometry"]) for f in json.load(open(os.path.join(HERE, "metro_units.geojson")))["features"]}
+    xs_of = {r["subarea_id"]: r for r in xs}
+    by_piece = collections.defaultdict(list)
+    for s_, f in SA.items():
+        by_piece[f["properties"]["piece_id"]].append(s_)
+    for c in sorted(redrawn):
+        bl = {}
+        for r in xw:
+            if r["cbsa"] != c:
+                continue
+            for s_ in by_piece.get(r["unit_id"], []):
+                x = xs_of.get(s_, r); bl[s_] = {"geom": shape(SA[s_]["geometry"]), "d": x["district_id"], "s": x["subregion_id"]}
+            if not by_piece.get(r["unit_id"]):
+                bl[r["unit_id"]] = {"geom": mug[r["unit_id"]], "d": r["district_id"], "s": r["subregion_id"]}
+        A = rdd.adjacency(sorted(bl), bl)
+        for name, key in (("district", "d"), ("subregion", "s")):
+            for g in sorted({v[key] for v in bl.values()} - {""}):
+                ks = [b for b, v in bl.items() if v[key] == g]
+                if len(rdd.components(ks, A)) > 1:
+                    fails["contiguity"].append(f"{name} {g}")
     for name, mem in (("district", dmem), ("subregion", smem)):
         for g, ks in mem.items():
+            if g.split("-")[0] in redrawn:
+                continue
             G = nx.Graph(); G.add_nodes_from(ks); G.add_edges_from((k, m) for k in ks for m in adj[k] if m in ks)
             if not nx.is_connected(G):
                 fails["contiguity"].append(f"{name} {g}")
 
     for r in D:
-        if int(r["pop2025"]) != sum(upop[k] for k in dmem[r["district_id"]]):
+        if int(r["pop2025"]) != sum(bpop[k] for k in dmem[r["district_id"]]):
             fails["totals"].append(r["district_id"])
     for r in S:
         if spop[r["subregion_id"]] != sum(int(x["pop2025"]) for x in D if x["subregion_id"] == r["subregion_id"]):
@@ -121,10 +176,10 @@ def main():
         if len(xs) > 1 and not (len(xs) == 2 and {x[0] for x in xs} == {"s", "d"} and xs[0][2] == xs[1][2]):
             fails["names"].append(f"'{n}' used by {[x[1] for x in xs]}")
 
-    names = ["coverage", "nesting", "sizes", "view", "contiguity", "totals", "registry", "files", "names"]
+    names = ["coverage", "nesting", "sizes", "view", "contiguity", "totals", "split", "registry", "files", "names"]
     for n in names:
         print(f"{'FAIL' if fails[n] else 'ok  '} {n}" + (f": {len(fails[n])} - {fails[n][:3]}" if fails[n] else ""))
-    print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+), units {len(ids)}, districts {len(D)} "
+    print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+), units {len(ids)} ({len(sub_rows)} split, {sum(map(len, sub_rows.values()))} subareas), districts {len(D)} "
           f"({sum(r['district_view'] == 'True' for r in D)} in the view), subregions {len(S)}")
     sys.exit(1 if any(fails.values()) else 0)
 

@@ -6,6 +6,9 @@ and the 58 metro areas) without rebuilding it:
   units        every atlas unit: [unit_id, name, county_fips, state postal, metro (CBSA of the 58, or ""), subregion_id,
                district_id, pop2025]
   districts, subregions, metros   {id: [name, metro, subregion]} for the levels above the units
+  parts        {unit_id: [[district_id, subregion_id, [subarea_id, ...], {key_id: share}], ...]} for the units split between
+               districts (release 1.8): the unit's row names the district holding most of its people; at the district and
+               subregion levels its values are shared among its parts by the same keys, one level down
   split        {county_fips: [piece_id, ...]} for the 64 counties with pieces (55 split into several; 9 kept whole as one
                piece, share 1)
   keys         {key_id: {county_fips: [share per piece]}}: how a county figure is shared among its pieces
@@ -134,7 +137,10 @@ POSTAL = {"01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO"
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--pillars", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--mapshaper")
+    ap.add_argument("--geography-only", metavar="UNITS_JSON", help="refresh only the geography of an existing units.json (units' "
+                    "metro, subregion and district, the districts, subregions, metros and split-unit parts), keeping its keys and fields")
     a = ap.parse_args()
+    cur = json.load(open(a.geography_only)) if a.geography_only else None
     units = list(csv.DictReader(open(os.path.join(R, "units", "atlas_units.csv"))))
     xw = {r["unit_id"]: r for r in csv.DictReader(open(os.path.join(R, "metros", "crosswalk_unit_metro.csv")))}
     comp = {r["unit_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "components_units.csv")))}
@@ -181,7 +187,7 @@ def main():
         info[r["key_id"]] = [r["description"], r["basis"]]
 
     fields, used, fallbacks = {}, set(), {}
-    for pid, fmap in FIELDS.items():
+    for pid, fmap in ({} if cur else FIELDS).items():
         cv1 = os.path.join(a.pillars, pid, "counties_v1.json")   # the field keys describe the v1 county files (since the regroup)
         cf = json.load(open(cv1 if os.path.exists(cv1) else os.path.join(a.pillars, pid, "counties.json")))
         out = {}
@@ -201,8 +207,11 @@ def main():
                 raise SystemExit(f"{pid}.{f}: unknown key {k}")
             out[f] = ["key", k] + (["exact"] if exact else []); used.add(k)
         fields[pid] = out
-    sec = json.load(open(os.path.join(a.pillars, "labor", "sectors.json")))["sectors"]
-    sector_keys = [SECTOR_KEYS.get(x, f"jobs_private_{x}") for x in sec]
+    if cur:
+        sector_keys = cur["sector_keys"]; used.update(cur["keys"])
+    else:
+        sec = json.load(open(os.path.join(a.pillars, "labor", "sectors.json")))["sectors"]
+        sector_keys = [SECTOR_KEYS.get(x, f"jobs_private_{x}") for x in sec]
     used.update(sector_keys); used.update(CLASS_KEYS.values())
     used.add(POP)
     keys = {}
@@ -238,11 +247,29 @@ def main():
     metros = {}
     for f in dj:
         metros[f["properties"]["cbsa"]] = [f["properties"]["cbsa_title"], f["properties"]["cbsa"], ""]
+    # split units (geography release 1.8): a unit whose subareas lie in more than one district adds to each district by
+    # its part there: [district, subregion, [subarea ids], {key: the part's share of the unit}] per part
+    parts = {}
+    xsp = os.path.join(R, "metros", "crosswalk_subarea_metro.csv")
+    for r in (csv.DictReader(open(xsp)) if os.path.exists(xsp) else []):
+        u = r["unit_id"]; P = parts.setdefault(u, {})
+        P.setdefault(r["district_id"], [r["district_id"], r["subregion_id"], [], {}])[2].append(r["subarea_id"])
+    for u, P in parts.items():
+        idx = {sa: j for j, sa in enumerate(subs[u])}
+        for pt in P.values():
+            js_ = [idx[sa] for sa in pt[2]]
+            pt[3] = {k: round(sum(skeys[k][u][j] for j in js_), 6) for k in sorted(used)}
+        parts[u] = sorted(P.values())
     out = {"note": "Atlas geography for every pillar: county rows -> atlas units (whole counties unchanged; pieces by key share) "
                    "-> districts, subregions, metro areas. Keyed piece values are interim until each pillar is rebuilt on atlas units.",
-           "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split,
+           "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split, "parts": parts,
            "keys": keys, "key_info": {k: info[k] for k in sorted(used)}, "fields": fields, "sector_keys": sector_keys,
            "class_keys": CLASS_KEYS}
+    if cur:
+        cur.update({k: out[k] for k in ("units", "districts", "subregions", "metros", "parts")})
+        json.dump(cur, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
+        print(f"units.json (geography only): {len(rows)} units, {len(districts)} districts, {len(subregions)} subregions, "
+              f"{len(parts)} split units; {os.path.getsize(a.out) / 1e6:.2f} MB"); return
     json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
     sout = os.path.join(os.path.dirname(os.path.abspath(a.out)), "subareas.json")
     json.dump({"note": "Subarea shares of each piece, per key (the same keys as units.json, one level down); a piece's keyed or "

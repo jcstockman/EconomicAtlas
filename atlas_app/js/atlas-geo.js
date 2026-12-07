@@ -31,7 +31,7 @@
   function setNative(pid, nf) { if (nf && nf.rows) native[pid] = nf; }
   // a pillar's county rows -> unit rows (whole counties unchanged, pieces keyed); same object shape as the county file
   function unitRows(pid, cf) {
-    if (native[pid]) { const nf = native[pid]; return Object.assign({}, cf, { rows: nf.rows, fields: nf.fields, unit: nf.unit, version: nf.version }); }
+    if (native[pid]) { const nf = native[pid]; return Object.assign({}, cf, { rows: nf.rows, fields: nf.fields, unit: nf.unit, version: nf.version, subareas: nf.subareas }); }
     if (!G || !cf || !cf.rows) return cf;
     if (cacheRows.has(cf)) return cacheRows.get(cf);
     const F = cf.fields || [], spec = (G.fields && G.fields[pid]) || {}, rows = {};
@@ -91,6 +91,32 @@
     }
     return out;
   }
+  // a pillar file's rows as [id, row, area, class share] at an atlas level. A unit split between districts (geography
+  // release 1.8; units.json parts) gives one entry per district it lies in: its values times the part's share of the unit
+  // by each field's key (sectors by their sector keys; summed subarea rows where the pillar's own unit file has them), and
+  // the class share (the pillar's detail-class key) for detail counts. Other units give one entry with share 1.
+  const entCache = new WeakMap();
+  function entries(R, lv, pid) {
+    const rows = R && R.rows; if (!rows) return [];
+    let c = entCache.get(R); if (!c) { c = {}; entCache.set(R, c); }
+    if (c[lv]) return c[lv];
+    const split = (lv === 'district' || lv === 'subregion') && G && G.parts, out = [];
+    const F = R.fields || [], spec = (G && G.fields && G.fields[pid]) || {}, sub = R.subareas;
+    const CK = (G && G.class_keys) || {}, ck = CK[pid] || (pid === 'tech' ? CK.innovation : null) || 'u_pop';
+    const colKey = i => pid === 'sectors' ? ((G.sector_keys || [])[i] || 'u_pop') : (spec[F[i]] && spec[F[i]][0] === 'key' ? spec[F[i]][1] : 'u_pop');
+    for (const [f, v] of Object.entries(rows)) {
+      const P = split && G.parts[f];
+      if (!P) { const k = keyOf(f, lv); if (k) out.push([f, v, k, 1]); continue; }
+      for (const [d, s, sas, sh] of P) {
+        const k = lv === 'district' ? d : s; if (!k) continue;
+        const exact = sub && sas.every(x => sub[x]);
+        const share = i => { const x = sh[colKey(i)]; return x == null ? sh.u_pop : x; };
+        const pv = Array.isArray(v) ? v.map((x, i) => typeof x !== 'number' ? x : exact ? sas.reduce((t, a) => t + (sub[a][i] || 0), 0) : x * share(i)) : v;
+        out.push([f, pv, k, sh[ck] == null ? sh.u_pop : sh[ck]]);
+      }
+    }
+    c[lv] = out; return out;
+  }
   const keyOf = (f, lv) => { const u = U.get(f); if (!u) return ''; return lv === 'unit' ? f : lv === 'district' ? u.dist : lv === 'subregion' ? u.sub : lv === 'metro' ? u.metro : ''; };
   function nameOf(lv, k) {
     if (!G || !k) return k;
@@ -115,6 +141,6 @@
     if (o.modes) Object.values(o.modes).forEach(padFlows);
     return o;
   }
-  window.AtlasGeo = { LEVELS, PLURAL, isAtlas, load, isKeyed, setNative, native, unitRows, unitMap, unitCols, unitXw, keyOf, nameOf, kindOf, members, padFlows,
+  window.AtlasGeo = { LEVELS, PLURAL, isAtlas, load, isKeyed, setNative, native, unitRows, unitMap, unitCols, unitXw, keyOf, entries, nameOf, kindOf, members, padFlows,
     unit: id => U.get(id), units: () => U, get data() { return G; } };
 })();

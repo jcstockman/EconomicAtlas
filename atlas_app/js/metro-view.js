@@ -15,7 +15,7 @@
   const LEVELS = [['subregion', 'Sub-Metros'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Subareas'], ['community', 'Community areas']];
   const LNAME = { metro: 'Metro area', subregion: 'Sub-Metro', district: 'District', unit: 'Atlas unit', subarea: 'Subarea', community: 'Community area' };
   const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas', community: 'communities' };
-  const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'subareas (PUMA parts of county pieces, and of whole counties with two or more PUMA parts of 30,000+ residents)', communities: 'community areas (8,690 in the 111 metro areas outside Puerto Rico)' };
+  const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'subareas (PUMA parts of county pieces, and of whole counties with two or more PUMA parts of 30,000+ residents)', communities: 'community areas (10,442 in the 111 metro areas outside Puerto Rico)' };
   const NO_COMM = new Set(['41980', '72999']);   // Puerto Rico: no community areas
   // point pillars in the profile (registry ids), with the field holding their points
   const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['tech', 'Technology & Information', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
@@ -74,7 +74,7 @@
   const KEYED = c => /QCEW|BEA/.test(c.source || '');
   const rankTxt = rk => rk ? `${rk.tie ? '=' : ''}${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—';
   const indRank = (lvl, iid, v) => rankIn('i|' + lvl + '|' + iid, Object.keys(IND.levels[lvl]).map(k => indVal(lvl, k, iid)), v);
-  // community areas: ranks among all 8,690, computed by the build (one metro's file cannot give them)
+  // community areas: ranks among all 10,442, computed by the build (one metro's file cannot give them)
   function commRank(id, iid) {
     const a = COMM.byId.get(id); if (!a) return null;
     const j = a.file.fields.indexOf(iid); if (j < 0 || a.r[j] == null) return null;
@@ -118,7 +118,11 @@
         for (const u of units.values()) {
           if (u.st === 'PR') continue;
           PIL.pop.unit.set(u.id, u.pop);
-          for (const lv of ['district', 'subregion', 'metro']) { const k = GE.keyOf(u.id, lv); if (!k) continue; PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop); if (GE.isKeyed(u.id)) PIL.pieces[lv].add(k); }
+          const P = G.parts && G.parts[u.id];   // a unit split between districts (release 1.8) adds to each by its part
+          for (const lv of ['district', 'subregion', 'metro']) {
+            if (P && lv !== 'metro') { P.forEach(([d, s, , sh]) => { const k = lv === 'district' ? d : s; if (k) { PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop * sh.u_pop); PIL.pieces[lv].add(k); } }); continue; }
+            const k = GE.keyOf(u.id, lv); if (!k) continue; PIL.pop[lv].set(k, (PIL.pop[lv].get(k) || 0) + u.pop); if (GE.isKeyed(u.id)) PIL.pieces[lv].add(k);
+          }
         }
         PILLARS.forEach(([pid, name, field], i) => {
           const cf = files[i]; if (!cf) return;
@@ -140,7 +144,11 @@
             if (u.st === 'PR') continue;
             const r = ur.rows[u.id], v = r ? (r[fi] || 0) : 0; tot += v;
             val.unit.set(u.id, v);
-            for (const lv of ['district', 'subregion', 'metro']) { const k = GE.keyOf(u.id, lv); if (k) val[lv].set(k, (val[lv].get(k) || 0) + v); }
+            const P = G.parts && G.parts[u.id];
+            for (const lv of ['district', 'subregion', 'metro']) {
+              if (P && lv !== 'metro') { P.forEach(([d, s, sas, sh]) => { const k = lv === 'district' ? d : s; if (!k) return; const pv = val.subarea.size ? sas.reduce((t, a) => t + (val.subarea.get(a) || 0), 0) : v * sh.u_pop; val[lv].set(k, (val[lv].get(k) || 0) + pv); }); continue; }
+              const k = GE.keyOf(u.id, lv); if (k) val[lv].set(k, (val[lv].get(k) || 0) + v);
+            }
           }
           PIL.val[pid] = val; PIL.list.push({ pid, name, tot });
         });
@@ -387,9 +395,9 @@
     const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
     return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 1,621 subareas', subarea: 'all 1,621 subareas', units: 'all 3,315 atlas units', districts: 'all 314 districts', subregions: 'all 81 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
+  const REF = { subareas: 'all 1,621 subareas', subarea: 'all 1,621 subareas', units: 'all 3,315 atlas units', districts: 'all 365 districts', subregions: 'all 85 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea', communities: 'community' };
-  REF.communities = REF.community = 'the community areas loaded so far';   // all 8,690 once communities/all.json is in (injectAll)
+  REF.communities = REF.community = 'the community areas loaded so far';   // all 10,442 once communities/all.json is in (injectAll)
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
   const landOf = (l, id) => { const t = IND && IND.land_sqmi && IND.land_sqmi[IND_LEVEL[l]]; return t ? t[id] : null; };
   const metroOf = (l, id) => l === 'community' ? ((COMM.byId.get(id) || {}).cbsa || COMM.metroOf.get(id)) : l === 'metro' ? id : l === 'district' ? (M.dists.get(id) || {}).cbsa : l === 'subregion' ? (M.subs.get(id) || {}).cbsa
@@ -462,9 +470,9 @@
     // community areas are classed among all community areas for every indicator (review 2026-12-05: rates were classed on
     // atlas units, which put 60-73% of a big city's areas in one class)
     const cq = lv === 'community' && scale === 'national' && norm === 'none' && !B.pil && (s => s && s.q)(COMM.files.get(state.cbsa));
-    if (cq) {   // national septiles of all 8,690 community areas, from the build
+    if (cq) {   // national septiles of all 10,442 community areas, from the build
       const d = COMM.files.get(state.cbsa), j = d.fields.indexOf(state.shade === 'g:pop2025' ? 'pop2025' : state.shade.slice(2)), th = j >= 0 ? d.q[j] : null;
-      if (th) { const q = d3.scaleThreshold().domain(th.slice(1, -1)).range(ramp()); sc = { q, th, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) }; ref = 'all 8,690 community areas'; }
+      if (th) { const q = d3.scaleThreshold().domain(th.slice(1, -1)).range(ramp()); sc = { q, th, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) }; ref = 'all 10,442 community areas'; }
     }
     if (sc) { /* set above */ }
     else if (scale === 'metros' || scale === 'size') {
@@ -703,7 +711,7 @@
     out.sort((a, b) => a.d - b.d);
     return out.slice(0, n).map(p => ({ ...p, diff: P.ks.map((k, j) => [k, p.za[j] != null && z0[j] != null ? p.za[j] - z0[j] : 0]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0] }));
   }
-  function commPeersHtml(id) {   // precomputed by the build over all 8,690 community areas (data/places/communities/<cbsa>-peers.json)
+  function commPeersHtml(id) {   // precomputed by the build over all 10,442 community areas (data/places/communities/<cbsa>-peers.json)
     const a = COMM.byId.get(id); if (!a) return '';
     const P = COMM.peers.get(a.cbsa);
     if (!P) { loadCommPeers(a.cbsa).then(() => { if (state.sel && state.sel.id === id) renderProfile(); }); return '<div class="pl-peers"><span class="pl-of">Most similar:</span> <span class="note">loading…</span></div>'; }
@@ -714,7 +722,7 @@
     const nm = p => COMM.byId.has(p) ? [COMM.byId.get(p).n, COMM.byId.get(p).cbsa] : P.pn[p] || [p, a.cbsa];
     return `<div class="pl-peers"><span class="pl-of">Most similar community areas on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
       ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const [n, mc] = nm(p.id); const df = p.j >= 0 ? a.file.fields[p.j] : null; return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(n)}</button> <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span> <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${df ? ` · differs most in ${esc(diffLab(df))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP are not available for community areas and drop out. Standardized over all 8,690 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP are not available for community areas and drop out. Standardized over all 10,442 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
   }
   function peersHtml(lv, id) {
     if (lv === 'community') return commPeersHtml(id);
@@ -803,7 +811,7 @@
   }
   function src() {
     $('pl-src').innerHTML = 'Indicators: 82 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base, Politics & Religion) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2025 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status; presidential votes from precinct results (VEST 2020, New York Times 2024) placed in tracts, turnout per citizen 18+ (CVAP 2020–24); religion from the U.S. Religion Census 2020 (ASARB, via ARDA), county rates shared by population. '
-      + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–1.5M; sub-metros 0.6–3.5M in the 26 metro areas of 2.5M+. Community areas (geography release 1.6.1): 8,690 groups of whole tracts of 15,000–40,000 residents inside subareas and whole counties, following places and towns; Chicago’s community areas and New York City’s 2020 neighbourhood tabulation areas kept (the six over 100,000 split in three); names from places, towns, USGS place names and ZIP codes.';
+      + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Districts 0.35–0.9M (geography release 1.8: in the 42 metro areas where a district would reach 0.95M, districts are drawn from subareas by commuting, compactness and size, so 72 atlas units lie in two or more districts; elsewhere whole units of up to 1.5M); sub-metros 0.6–3.5M in the 26 metro areas of 2.5M+, regrouped from the new districts. Community areas (geography release 1.8): 10,442 groups of whole tracts of 10,000–35,000 residents inside subareas and whole counties, following places and towns; official neighbourhoods in 61 cities kept up to 45,000 (larger ones split, smaller ones merged); names from places, towns, official names and USGS place names.';
   }
 
   // ---------- loading and entry ----------
@@ -859,7 +867,7 @@
       if (!L[id]) { const r = new Array(IND.catalogue.length).fill(null); jx.forEach((j, k) => { if (j != null) r[j] = d.v[i][k]; }); L[id] = r; }
       land[id] = d.l[i]; if (d.s[i] != null) st[id] = d.s[i];
     });
-    REF.communities = REF.community = 'all 8,690 community areas';
+    REF.communities = REF.community = 'all 10,442 community areas';
   }
   function injectComm(d) {   // a metro's community areas into the indicator tables, in catalogue order
     if (!IND || d.injected) return; d.injected = true;
