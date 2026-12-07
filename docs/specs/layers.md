@@ -709,6 +709,36 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Extraction at the wells (2026-12-07, atlas v249)
+
+Energy & Resources' extraction component no longer uses BEA's county GDP, which booked much of oil and gas at company
+offices (Harris County held 5.8% of US extraction GDP, as much as Midland, from mostly office jobs).
+`regions/pillars/build_extraction.py` (in `make tech`, after `apply_review_b.py`) keeps BEA's 2025 state totals by
+subsector (SAGDP2) and places them within each state:
+- **Oil and gas extraction (211) and support activities (213)** by each county's 2025 oil and gas output value: oil and
+  condensate at the US crude first purchase price ($63.41/bbl) plus gas at Henry Hub ($3.52/MMBtu), EIA.
+- **Mining except oil and gas (212)** by county QCEW private NAICS 212 jobs; the 85% of county cells that are suppressed
+  share the state's undisclosed jobs by their establishments.
+- A state with no county output keeps BEA's county shares for that part (Illinois, Indiana, Nevada's support activities
+  and other small amounts, $1.7B in all).
+
+County output comes from the state agencies where a script can read their county figures: Texas RRC (the six 2025
+monthly county PDFs still findable, January to May and July: their sum sets the shares), North Dakota DMR, Colorado
+ECMC, Pennsylvania DEP (well records), Wyoming WOGCC, Utah DOGM (all 2025) and CalGEM's 2024 annual report; Alaska from
+EIA (North Slope Borough 98%, Kenai Peninsula the rest). Elsewhere it is EPA's GHGRP Subpart W, reporting year 2023 (the
+latest in Envirofacts): each operator-basin's oil and gas sold, shared among its counties by producing wells. That covers
+New Mexico (its county report sits behind a human-verification page), Louisiana (its site moved to a host not reachable
+here), Oklahoma (production is kept by the Tax Commission), West Virginia, Ohio and the smaller producers. Federal
+offshore production is outside BEA's state totals, so nothing offshore is placed on land. Atlas units within a county keep
+the county's keyed split, scaled to the new value. New fields: `og_val` (oil and gas output value, $ million) and
+`extraction_detail.json` (county output, old and new extraction GDP, source).
+
+Results: oil and gas output $369B in 650 counties. Harris County's extraction falls from $23.2B to $0.4B, Oklahoma
+County's from $2.1B to $0.04B; Martin ($22.2B), Midland ($21.2B), Reeves, Loving and Weld lead. Houston's Energy &
+Resources points fall from 50.2 to 36.8 (refining and power remain), Midland rises from 20.5 to 22.6, Odessa from 5.6 to
+7.2. The metro profiles, re-run from the stored centres, change for 8 CBSAs (Houma and Morgan City, LA, the Gulf service
+bases, leave the energy profile).
+
 ## Review fixes B: methods (2026-12-05, atlas v248)
 
 From the five-reviewer audit; the two owner decisions are marked. Pillar files are converted in place by
