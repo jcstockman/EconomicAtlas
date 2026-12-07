@@ -69,3 +69,15 @@ share_settle_suburb,Residents in suburb tracts,%,rate,settle_suburb,acs_pop,100,
 share_settle_exurb,Residents in exurb tracts,%,rate,settle_exurb,acs_pop,100,"Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties",2020-2024
 share_settle_small_town,Residents in small town tracts,%,rate,settle_small_town,acs_pop,100,"Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties",2020-2024
 share_settle_rural,Residents in rural tracts,%,rate,settle_rural,acs_pop,100,"Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties",2020-2024
+pres_margin_2024,Presidential margin 2024 (Harris minus Trump),points,rate,pol_dmr24,pol_t24,100,"New York Times 2024 precinct results, placed on 2020 tracts by overlap and citizens of voting age and scaled to county totals (regions/pillars/build_politics.py)",2024
+pres_margin_2020,Presidential margin 2020 (Biden minus Trump),points,rate,pol_dmr20,pol_t20,100,"Voting and Election Science Team precinct results (certified), placed on 2020 tracts by overlap and citizens of voting age (regions/pillars/build_politics.py)",2020
+turnout_2024,Turnout 2024 (votes per citizen 18+),%,rate,pol_t24,pol_cvap,100,"Presidential votes 2024 (as above) per citizen 18 and over (Census CVAP, ACS 2020-2024, tract totals)",2024
+rel_adherents,Religious adherents,%,rate,rel_adh,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_evangelical,Evangelical Protestant adherents,%,rate,rel_evan,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_catholic,Catholic adherents,%,rate,rel_cath,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_mainline,Mainline Protestant adherents,%,rate,rel_mprt,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_bprt,Black Protestant adherents,%,rate,rel_bprt,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_lds,Latter-day Saints adherents,%,rate,rel_lds,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_jewish,Jewish adherents,%,rate,rel_jew,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_muslim,Muslim adherents,%,rate,rel_mus,acs_pop,100,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020
+rel_congregations,"Congregations per 10,000 residents","per 10,000 residents",rate,rel_cng,acs_pop,10000,"U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population",2020

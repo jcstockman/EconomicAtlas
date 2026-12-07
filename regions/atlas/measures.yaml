@@ -1127,3 +1127,195 @@ measures:
   source: 'Atlas settlement type of each 2020 tract (regions/atlas/tract_sources.py): ACS 2020-2024 residents within 3 km
     per square mile of land, LODES 2024 jobs, OMB 2023 metropolitan counties'
   year: 2020-2024
+- id: pres_margin_2024
+  label: Presidential margin 2024 (Harris minus Trump)
+  layer: context
+  group: Politics & Religion
+  theme: Presidential vote
+  unit: 'points'
+  kind: rate
+  rollup: weighted_mean
+  numerator: pol_dmr24
+  denominator: pol_t24
+  scale: 100
+  tier:
+    county: derived
+    piece: estimated
+  source: 'New York Times 2024 precinct results, placed on 2020 tracts by overlap and citizens of voting age and scaled to county totals (regions/pillars/build_politics.py)'
+  year: '2024'
+- id: pres_margin_2020
+  label: Presidential margin 2020 (Biden minus Trump)
+  layer: context
+  group: Politics & Religion
+  theme: Presidential vote
+  unit: 'points'
+  kind: rate
+  rollup: weighted_mean
+  numerator: pol_dmr20
+  denominator: pol_t20
+  scale: 100
+  tier:
+    county: derived
+    piece: estimated
+  source: 'Voting and Election Science Team precinct results (certified), placed on 2020 tracts by overlap and citizens of voting age (regions/pillars/build_politics.py)'
+  year: '2020'
+- id: turnout_2024
+  label: Turnout 2024 (votes per citizen 18+)
+  layer: context
+  group: Politics & Religion
+  theme: Presidential vote
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: pol_t24
+  denominator: pol_cvap
+  scale: 100
+  tier:
+    county: estimated
+    piece: estimated
+  source: 'Presidential votes 2024 (as above) per citizen 18 and over (Census CVAP, ACS 2020-2024, tract totals)'
+  year: '2024'
+- id: rel_adherents
+  label: Religious adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_adh
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_evangelical
+  label: Evangelical Protestant adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_evan
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_catholic
+  label: Catholic adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_cath
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_mainline
+  label: Mainline Protestant adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_mprt
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_bprt
+  label: Black Protestant adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_bprt
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_lds
+  label: Latter-day Saints adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_lds
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_jewish
+  label: Jewish adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_jew
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_muslim
+  label: Muslim adherents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_mus
+  denominator: acs_pop
+  scale: 100
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'
+- id: rel_congregations
+  label: Congregations per 10,000 residents
+  layer: context
+  group: Politics & Religion
+  theme: Religion
+  unit: 'per 10,000 residents'
+  kind: rate
+  rollup: weighted_mean
+  numerator: rel_cng
+  denominator: acs_pop
+  scale: 10000
+  tier:
+    county: official
+    piece: estimated
+  source: 'U.S. Religion Census 2020 (ASARB, via ARDA), county figures shared to tracts by population'
+  year: '2020'

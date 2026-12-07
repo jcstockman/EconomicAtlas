@@ -57,6 +57,10 @@ PEER_SETS = {
                "share_settle_suburb", "share_settle_exurb", "share_settle_rural"],
     "outcomes": ["median_hh_income", "poverty_rate", "child_poverty_rate", "gini_income", "prime_age_employment", "share_uninsured", "life_expectancy",
                  "upward_mobility", "places_obesity", "places_diabetes", "places_smoking", "places_mental_distress", "places_poor_health"],
+    # (2026-12-07) presidential votes and religion: margins, turnout and the larger traditions' shares (religion figures are
+    # county rates, so community areas within one county share them); the Black Protestant share stays out of the comparison,
+    # as the race and ethnicity shares do unless the switch adds them
+    "politics": ["pres_margin_2024", "pres_margin_2020", "turnout_2024", "rel_adherents", "rel_evangelical", "rel_catholic", "rel_mainline", "rel_lds", "rel_jewish", "rel_muslim", "rel_congregations"],
 }
 # with race and ethnicity (the viewer's "Compare by race and ethnicity" switch, on by default): Overall and People and
 # housing add the four largest groups' shares. The three smallest groups (American Indian and Alaska Native, Native

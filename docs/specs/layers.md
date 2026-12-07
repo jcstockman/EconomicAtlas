@@ -33,7 +33,7 @@ Status: adopted 2026-11-29. The layer organization proposed 2026-11-21 is adopte
 
 ## The registry now
 
-`regions/atlas/measures.yaml` (version 1) holds the 70 indicators of `docs/specs/atlas-indicators.md` (50 until 2026-12-01, when income inequality, CDC PLACES adult health, settlement shares and ACS income per resident joined; 66 until 2026-12-04, when the remaining race and ethnicity groups joined):
+`regions/atlas/measures.yaml` (version 1) holds the 82 indicators of `docs/specs/atlas-indicators.md` (70 until 2026-12-07, when presidential votes and religion were added; 50 until 2026-12-01, when income inequality, CDC PLACES adult health, settlement shares and ACS income per resident joined; 66 until 2026-12-04, when the remaining race and ethnicity groups joined):
 - **Context/Base:** 20 (QCEW jobs, wages, establishments and industry shares; BEA GDP and personal income).
 - **Context/Housing:** 17 (population, age, origin, households, housing, commuting).
 - **Outcomes & Opportunity:** 13 (four added 2026-11-30: child poverty, prime-age employment, life expectancy, upward mobility):
@@ -708,6 +708,23 @@ Housing & Demographics is split into two context views over the **same data file
 - **People & Migration** (new ID `people`, registry `kind: context`): population and its change, net domestic and international migration, natural change, median age, the age shares, foreign-born share, the IRS migration flows and migration sheds, the population-share types (immigrant gateway, retirement, young adult, family; moved from Housing & Demographics), and, from Outcomes & Opportunity, the settlement type, USDA economic type, rural-urban continuum and the four USDA policy-type shares. The view loads Outcomes' county file for those types; the diversity index stays in the panel only, not mapped or ranked, as before.
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
+
+## Votes and religion in the Metro Viewer (2026-12-07, atlas v254)
+
+The Metro Viewer's indicator tables gain 12 indicators (82 in all; `regions/atlas/measures.yaml`, group Politics &
+Religion): presidential margin 2024 and 2020 (Democratic minus Republican, points of all presidential votes), turnout 2024
+(votes per citizen 18+), religious adherents, Evangelical, Catholic, Mainline, Black Protestant, Latter-day Saints, Jewish
+and Muslim adherents (shares of residents) and congregations per 10,000 residents. `build_politics.py` writes its tract
+values (`regions/pillars/politics_tracts.csv.gz`), and `build_indicators.py` sums them like every other tract component, so
+atlas units, subareas, community areas, districts, sub-metros and metros add up from the same tracts (Democratic minus
+Republican votes are one signed component, so a margin is a ratio of two sums). Margins are shaded in fixed bands centred
+on an even result (R+30 or more, R+15–30, R+5–15, within 5, D+5–15, D+15–30, D+30 or more; red for a Republican lead,
+blue for a Democratic one), the same in every metro; the other indicators use the viewer's usual classes. A fifth
+similarity set, Politics and religion, compares areas on the two margins, turnout, adherents, the Evangelical, Catholic,
+Mainline, Latter-day Saints, Jewish and Muslim shares and congregations (community areas: precomputed in their peers files
+by `build_community_files.py`). The Black Protestant share is shown but left out of the comparison, as the race and
+ethnicity shares are unless the viewer's switch adds them. The other four sets are unchanged. Religion figures are county
+rates, so areas within one county share them.
 
 ## Politics & Religion (2026-12-07, atlas v252; religion v253)
 

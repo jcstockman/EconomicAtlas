@@ -279,6 +279,12 @@ def main():
             if t_sa.get(g):
                 SA[t_sa[g]][f] += v
     rnd = lambda x: round(x, 2)
+    # tract values for the atlas indicator tables (regions/atlas/build_indicators.py), which sum them to units, subareas,
+    # community areas and every larger area
+    with gzip.open(os.path.join(HERE, "politics_tracts.csv.gz"), "wt", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["tract"] + F)
+        for g in sorted(t_unit):
+            w.writerow([g] + [rnd(tv[g].get(f, 0.0)) for f in F])
     base_c = json.load(open(os.path.join(a.pillars, "base", "counties.json")))["rows"]
     base_u = json.load(open(os.path.join(a.pillars, "base", "units.json")))["rows"]
     crows = {c: [rnd(C.get(c, {}).get(f, 0.0)) for f in F] for c in base_c}
