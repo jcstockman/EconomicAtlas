@@ -139,7 +139,7 @@ def main():
             for (x, y), v in F.items():
                 if x in dof and y in dof and dof[x] != dof[y]:
                     Fd[tuple(sorted((dof[x], dof[y])))] += v
-            keep = (W_BAL, W_CMP, RESTARTS); W_BAL, W_CMP, RESTARTS = 1.0, float(os.environ.get("PILOT_SUB_WCMP", "1.2")), 300
+            keep = (W_BAL, W_CMP, RESTARTS); W_BAL, W_CMP, RESTARTS = 1.0, float(os.environ.get("PILOT_SUB_WCMP", "1.0")), 300
             ksub = max(2, round(sum(v["pop"] for v in pb.values()) / 1_800_000))
             groups, info = redistrict(sorted(pb), ksub, pb, dict(Fd), seed=7, lo=1_000_000, hi=3_000_000, bounded=True)
             W_BAL, W_CMP, RESTARTS = keep
