@@ -2,7 +2,8 @@
 
   coverage    every atlas unit in a covered CBSA (COVER+, OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
   nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
-  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M, and none of 0.95M+ (those are redrawn)
+  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M (0.2M+ for a coherent part standing alone,
+              size_exception=True), and none of 0.95M+ (those are redrawn)
   view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs under 2.5M)
   contiguity  every district and subregion is contiguous (adjacency as in the build: units' shapes within ADJ_BUF;
               subareas' shapes, with water links; community areas' tract boundaries on land or across water)
@@ -40,6 +41,7 @@ def main():
     rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
     xw, D, S, reg = rd("crosswalk_unit_metro.csv"), rd("districts.csv"), rd("subregions.csv"), rd("metro_registry.csv")
     xs = rd("crosswalk_subarea_metro.csv") if os.path.exists(os.path.join(HERE, "crosswalk_subarea_metro.csv")) else []
+    nsub_rows = len(xs)
     xc = rd("crosswalk_community_metro.csv") if os.path.exists(os.path.join(HERE, "crosswalk_community_metro.csv")) else []
     com_rows = collections.defaultdict(list)
     for r in xc:
@@ -132,7 +134,8 @@ def main():
             fails["view"].append(r["subregion_id"])
     for r in D:
         view = r["district_view"] == "True"
-        if (view and not bm.D_LO <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
+        lo = rdd.REG_MIN if r.get("size_exception") == "True" else bm.D_LO   # a coherent part of 200k+ standing alone (release 1.9)
+        if (view and not lo <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
             fails["sizes"].append(f"{r['district_id']} {int(r['pop2025']):,}")
         expect = (spop[r["subregion_id"]] > bm.VIEW_MIN) if r["subregion_id"] else ndist[r["cbsa"]] >= 2
         if view != expect:
@@ -174,6 +177,15 @@ def main():
                 touch[x][y] = touch[y][x] = 1.0
         cg = {f["properties"]["community_id"]: shape(f["geometry"]) for f in json.load(open(os.path.join(bm.HERE, "..", "pieces", "community_areas.geojson")))["features"]
               if f["properties"]["community_id"] in cof}
+        import numpy as np, shapely
+        from pyproj import Transformer
+        tf = Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
+        ks_ = sorted(cg); g5 = [shapely.transform(shapely.make_valid(cg[k]), lambda xy: np.column_stack(tf.transform(xy[:, 0], xy[:, 1]))) for k in ks_]
+        tree = shapely.STRtree(g5)
+        for i, k in enumerate(ks_):   # across wider water: within BRIDGE_KM, as in the redraw
+            for j in tree.query(g5[i], predicate="dwithin", distance=rdd.BRIDGE_KM * 1000):
+                if j > i and cof[ks_[j]]["cbsa"] == cof[k]["cbsa"]:
+                    touch[k][ks_[j]] = touch[ks_[j]][k] = 1.0
         for c in sorted(ccb):
             bl = {k: {"geom": cg[k], "d": x["district_id"], "s": x["subregion_id"]} for k, x in cof.items() if x["cbsa"] == c}
             A = rdd.adjacency(sorted(bl), bl, touch)
@@ -227,7 +239,7 @@ def main():
     for n in names:
         print(f"{'FAIL' if fails[n] else 'ok  '} {n}" + (f": {len(fails[n])} - {fails[n][:3]}" if fails[n] else ""))
     print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+; {len(ccb)} drawn from {len(xc):,} community areas), units {len(ids)} "
-          f"({sum(r.get('split') == 'True' for r in xw)} split; {len(xs)} subarea rows), districts {len(D)} "
+          f"({sum(r.get('split') == 'True' for r in xw)} split; {nsub_rows} subarea rows), districts {len(D)} "
           f"({sum(r['district_view'] == 'True' for r in D)} in the view), subregions {len(S)}")
     sys.exit(1 if any(fails.values()) else 0)
 

@@ -66,8 +66,12 @@ VERSION = "1.9"
 # release 1.9 (local coherence): districts from community areas, coherent parts first (land within one state; water of
 # WIDE_KM or more divides), each part under REG_MIN joined to the touching part it shares most commuting with; a part of
 # REG_MIN up to PART_MIN stands as one district
-WIDE_KM, REG_MIN = 0.5, 200_000
+WIDE_KM, REG_MIN, BRIDGE_KM = 0.5, 200_000, 2.0
 C_BAL, C_UNIT, C_SUB, C_STATE, C_WATER = 0.2, 0.15, 0.05, 0.3, 1.0
+COUNTY_PARTS = 1   # counties of PART_MIN+ drawn on their own (1) or not (0)
+C_SUB_STATE = 1.0   # subregions: a state line weighs as much as a group's residents all across wide water
+for _k in [k for k in os.environ.get("REDRAW_SET", "").split(",") if k]:   # trials: NAME=VALUE overrides
+    globals()[_k.split("=")[0]] = type(globals()[_k.split("=")[0]])(_k.split("=")[1])
 PR = {"41980", "72999"}   # Puerto Rico (build_metros.PR_SAN_JUAN, PR_REST): no community areas; keeps its 1.8 districts
 
 
@@ -137,7 +141,7 @@ def run(out, cache):
         al = lr(spop[p] if p in spop else upop[p], {k: c25[k] for k in ks})
         for k in ks:
             u = cinfo[k]["unit_id"]
-            blk[k] = {"cbsa": xw_of[u]["cbsa"], "unit": u, "sub": p, "pop": al[k], "geom": shapely.make_valid(shape(cfeat[k]["geometry"])),
+            blk[k] = {"cbsa": xw_of[u]["cbsa"], "unit": u, "cty": u[:5], "sub": p, "pop": al[k], "geom": shapely.make_valid(shape(cfeat[k]["geometry"])),
                       "name": cfeat[k]["properties"]["name"]}
     miss = [u for u, r in xw_of.items() if r["cbsa"] in CC and not any(True for k in cpar.get(u, ())) and u not in by_unit]
     assert not miss, f"units of redrawn CBSAs without community areas: {miss[:5]}"
@@ -204,6 +208,17 @@ def run(out, cache):
                 continue
             if lk >= 0.15 or gp.get((t, u), 9.0) < WIDE_KM:
                 landg[x].add(y); landg[y].add(x)
+    # across wider water (the Narrows, bays): community blocks of one CBSA within BRIDGE_KM of each other that share no tract
+    # boundary also touch (bridges, ferries); never on land
+    cb = sorted(b for b in blk if blk[b]["cbsa"] in CC); cg = [blk[b]["g5070"] for b in cb]; tree = shapely.STRtree(cg)
+    for i, b in enumerate(cb):
+        for j in tree.query(cg[i], predicate="dwithin", distance=BRIDGE_KM * 1000):
+            y = cb[j]
+            if j > i and blk[y]["cbsa"] == blk[b]["cbsa"] and y not in touch[b]:
+                touch[b][y] = touch[y][b] = 100.0
+    def nearest(x, groups):   # the group holding the block nearest to x (touching none: across wide water)
+        gx = unary_union([blk[b]["g5070"] for b in x])
+        return min(groups, key=lambda y: min(gx.distance(blk[b]["g5070"]) for b in y))
     st_ = lambda b: str(blk[b]["unit"])[:2]
     coh = lambda c: {"adj": touch, "land": landg, "ws": C_STATE, "ww": C_WATER} if c in CC else {}
 
@@ -217,12 +232,17 @@ def run(out, cache):
     frozen = {r["block_id"]: r for r in csv.DictReader(open(fp))} if os.path.exists(fp) else {}
     groups, fsub, FZ = {}, {}, set()   # cbsa -> list of block lists; block -> frozen subregion; frozen CBSAs
     W_C = (C_BAL, C_UNIT, W_CMP, C_SUB)
-    for c in sorted(RC):
+    TEST = set(filter(None, os.environ.get("REDRAW_TEST", "").split(",")))
+    for c in sorted(RC & TEST if TEST else RC):
         bs = sorted(b for b in blk if blk[b]["cbsa"] == c); P = sum(blk[b]["pop"] for b in bs)
         n0 = sum(1 for r in D0 if r["cbsa"] == c); seed = zlib.crc32(c.encode()) % 1000
         if all(b in frozen and frozen[b]["cbsa"] == c for b in bs) and len(bs) == sum(1 for r in frozen.values() if r["cbsa"] == c):
             init = {b: frozen[b]["district_id"] for b in bs}; fsub.update({b: frozen[b]["subregion_id"] for b in bs}); FZ.add(c)
-            g, info = redistrict(bs, len(set(init.values())), blk, two, init=init, **({"w": W_C, **coh(c)} if c in CC else {}))
+            gp = collections.Counter()
+            for b in bs:
+                gp[init[b]] += blk[b]["pop"]
+            lo_ = min(PART_MIN, min(gp.values())) if c in CC and min(gp.values()) >= REG_MIN else PART_MIN   # a frozen part kept whole
+            g, info = redistrict(bs, len(set(init.values())), blk, two, init=init, lo=lo_, **({"w": W_C, **coh(c)} if c in CC else {}))
         elif c in CC:
             # coherent parts: blocks joined on land within one state; parts under REG_MIN join the touching part they share
             # most commuting with; the CBSA's districts, k = max(districts today, ceil(pop / PART_MAX), round(pop / PART_AIM)),
@@ -236,9 +256,34 @@ def run(out, cache):
                 if not small:
                     break
                 x = min(small, key=ppop); parts.remove(x)
-                nbr = [y for y in parts if any(z in y for b in x for z in touch.get(b, {}))] or parts
+                nbr = [y for y in parts if any(z in y for b in x for z in touch.get(b, {}))]
                 fl = lambda y: sum(two.get(tuple(sorted((a_, b_))), 0) for a_ in x for b_ in touch.get(a_, {}) if b_ in y)
-                y = max(nbr, key=lambda y: (fl(y), ppop(y))); y |= x
+                y = max(nbr, key=lambda y: (fl(y), ppop(y))) if nbr else nearest(x, parts); y |= x
+            if COUNTY_PARTS:   # within each part: a county of PART_MIN+ on its own; smaller counties together, joined on land;
+                cp_ = []           # a group of them under PART_MIN joins the touching group it shares most commuting with
+                for x in parts:
+                    cpop = collections.Counter()
+                    for b in x:
+                        cpop[blk[b]["cty"]] += blk[b]["pop"]
+                    big = collections.defaultdict(set)
+                    for b in x:
+                        if cpop[blk[b]["cty"]] >= PART_MIN:
+                            big[blk[b]["cty"]].add(b)
+                    sm = sorted(b for b in x if cpop[blk[b]["cty"]] < PART_MIN)
+                    sub_ = [set(y) for y in components(sm, {b: sg[b] & set(sm) for b in sm})]
+                    for ys in big.values():   # a county's pieces apart from its main one (exclaves: Brookline) are small groups
+                        cs = sorted(components(ys, {b: set(touch.get(b, {})) & ys for b in ys}), key=lambda y: -ppop(y))
+                        sub_ += [set(y) for y in cs]
+                    while len(sub_) > 1:
+                        small = [y for y in sub_ if ppop(y) < PART_MIN]
+                        if not small:
+                            break
+                        y = min(small, key=ppop); sub_.remove(y)
+                        nbr = [z for z in sub_ if any(t in z for b in y for t in touch.get(b, {}))]
+                        fl = lambda z: sum(two.get(tuple(sorted((a_, b_))), 0) for a_ in y for b_ in touch.get(a_, {}) if b_ in z)
+                        z = max(nbr, key=lambda z: (fl(z), ppop(z))) if nbr else nearest(y, sub_); z |= y
+                    cp_ += sub_
+                parts = cp_
             parts.sort(key=lambda x: (-ppop(x), min(x)))
             kk = [max(1, math.ceil(ppop(x) / PART_MAX), round(ppop(x) / PART_AIM)) for x in parts]
             K = max(n0, math.ceil(P / PART_MAX), round(P / PART_AIM))
@@ -252,7 +297,7 @@ def run(out, cache):
                 if k_ == 1:
                     g.append(sorted(x)); continue
                 gg, inf = redistrict(sorted(x), k_, blk, two, seed=seed, w=W_C, **coh(c)); g += gg; infos.append(inf)
-            info = f"{len(parts)} coherent parts ({', '.join(f'{ppop(x) / 1e6:.2f}M' for x in parts[:6])}{', ...' if len(parts) > 6 else ''})"
+            info = f"{len(parts)} parts ({', '.join(f'{ppop(x) / 1e6:.2f}M' for x in parts[:6])}{', ...' if len(parts) > 6 else ''})"
         else:
             k = max(n0, math.ceil(P / PART_MAX), round(P / PART_AIM))
             g, info = redistrict(bs, k, blk, two, seed=seed)
@@ -262,7 +307,7 @@ def run(out, cache):
     # subregions: the new districts regrouped, where the CBSA has subregions; in CC with the state and water terms on the
     # districts' touching and land pairs (from their blocks'), a district's state being its residents' main state
     subs = {}   # cbsa -> list of lists of district indexes
-    for c in sorted(RC):
+    for c in sorted(RC & TEST if TEST else RC):
         if not any(r["cbsa"] == c for r in S0):
             continue
         pb = {i: {"pop": sum(blk[b]["pop"] for b in g), "unit": i, "geom": unary_union([blk[b]["geom"] for b in g]),
@@ -290,11 +335,16 @@ def run(out, cache):
                 for b in g_:
                     sp[st_(b)] += blk[b]["pop"]
                 pb[i]["state"] = sp.most_common(1)[0][0]
-            kw = {"adj": dadj, "land": dland, "ws": C_STATE, "ww": C_WATER}
+            kw = {"adj": dadj, "land": dland, "ws": C_SUB_STATE, "ww": C_WATER}
         g, info = redistrict(sorted(pb), len(set(fz.values())) if init else ks, pb, dict(Fd), seed=7, lo=SUB_MIN, hi=SUB_MAX, bounded=True,
                              w=(C_BAL if c in CC else SUB_W_BAL, 0.0, SUB_W_CMP), restarts=SUB_RESTARTS, init=init, **kw)
         subs[c] = sorted((sorted(x) for x in g), key=lambda x: -max(pb[i]["geom"].centroid.y for i in x))
         print(f"  {c} subregions: {len(g)} ({info})", flush=True)
+
+    if os.environ.get("REDRAW_TEST"):   # trials: dump the groups of the listed CBSAs and stop
+        pickle.dump({"groups": groups, "subs": subs, "blk": {b: {k: v for k, v in x.items() if k not in ("geom", "g5070")} for b, x in blk.items()}},
+                    open(os.path.join(out, "redraw_test.pkl"), "wb"))
+        return
 
     # IDs
     def bpop(bs):
@@ -367,7 +417,7 @@ def run(out, cache):
     np_ = os.path.join(HERE, "metro_names.csv")
     curated = {r["id"]: r["name"] for r in csv.DictReader(open(np_))} if os.path.exists(np_) else {}
     auto = lambda bs: name_of(bs, blk)
-    rows_d = [r for r in D0 if r["cbsa"] not in RC]
+    rows_d = [dict(r, size_exception=False) for r in D0 if r["cbsa"] not in RC]
     rows_s = [r for r in S0 if r["cbsa"] not in RC]
     dist_of_block, sub_of_block, dgeo, sgeo = {}, {}, {}, {}
     for c in sorted(RC):
@@ -388,7 +438,8 @@ def run(out, cache):
             rows_d.append({"district_id": did[i], "cbsa": c, "cbsa_title": title[c], "subregion_id": s, "name": curated.get(did[i], auto(g)),
                            "name_source": "curated" if did[i] in curated else "automatic", "auto_name": auto(g), "pop2025": p,
                            "units": len({blk[b]["unit"] for b in g}), "district_view": sview[s] if s else len(groups[c]) >= 2,
-                           "work_inside": work_inside(g), "members": "; ".join(blk[b]["name"] for b in sorted(g, key=lambda b: -blk[b]["pop"]))})
+                           "work_inside": work_inside(g), "size_exception": c in CC and p < PART_MIN,
+                           "members": "; ".join(blk[b]["name"] for b in sorted(g, key=lambda b: -blk[b]["pop"]))})
             dgeo[did[i]] = g
             for b in g:
                 dist_of_block[b] = did[i]
@@ -515,6 +566,7 @@ takes or gives single boundary blocks, the best-scoring move first):
     per = {b: blk[b]["g5070"].length for b in bs}; area = {b: blk[b]["g5070"].area for b in bs}
     cen = {b: np.array(blk[b]["g5070"].representative_point().coords[0]) for b in bs}
     pop = {b: blk[b]["pop"] for b in bs}; P = sum(pop.values()); unit = {b: blk[b]["unit"] for b in bs}
+    unit = {b: blk[b].get("cty", unit[b]) for b in bs}   # community blocks: counties (a county's pieces count as one)
     sub = {b: blk[b].get("sub", b) for b in bs}; nsub = len(set(sub.values()))
     nb = collections.defaultdict(dict); ftot = 0.0
     for (x, y), v in F.items():
@@ -619,23 +671,28 @@ takes or gives single boundary blocks, the best-scoring move first):
             bad = [l for l in sorted(S["pop"]) if not lo <= S["pop"][l] <= hi]
             if not bad:
                 break
-            l = bad[0]; under = S["pop"][l] < lo; opts, multi = [], []
-            for b in (bs if under else sorted(members[l])):
-                l0 = lab[b]
-                if under and (l0 == l or l not in {lab[y] for y in A[b]}):
-                    continue
-                for l1 in ([l] if under else sorted({lab[y] for y in A[b]} - {l})):
-                    src, dst = (l0, l) if under else (l, l1)
-                    if len(members[src]) == 1 or (under and S["pop"][src] - pop[b] < lo) or (not under and S["pop"][dst] + pop[b] > hi):
+            for l in bad:   # the first group outside the limits that has a move
+                under = S["pop"][l] < lo; opts, multi = [], []
+                for b in (bs if under else sorted(members[l])):
+                    l0 = lab[b]
+                    if under and (l0 == l or l not in {lab[y] for y in A[b]}):
                         continue
-                    cs = components(members[src] - {b}, A)
-                    if len(cs) > 1:   # b holds src together: it may move with the parts it would cut off (below)
-                        cs.sort(key=lambda c: -sum(pop[x] for x in c))
-                        carry = [b] + sorted(x for c in cs[1:] for x in c); cp = sum(pop[x] for x in carry)
-                        if (under and S["pop"][src] - cp >= lo) or (not under and S["pop"][dst] + cp <= hi):
-                            multi.append((b, src, dst, carry))
-                        continue
-                    dv, aux = delta(lab, S, b, src, dst, members); opts.append((dv, b, src, dst, aux))
+                    for l1 in ([l] if under else sorted({lab[y] for y in A[b]} - {l})):
+                        src, dst = (l0, l) if under else (l, l1)
+                        if len(members[src]) == 1 or (under and S["pop"][src] - pop[b] < lo) or (not under and S["pop"][dst] + pop[b] > hi):
+                            continue
+                        cs = components(members[src] - {b}, A)
+                        if len(cs) > 1:   # b holds src together: it may move with the parts it would cut off (below)
+                            cs.sort(key=lambda c: -sum(pop[x] for x in c))
+                            carry = [b] + sorted(x for c in cs[1:] for x in c); cp = sum(pop[x] for x in carry)
+                            if (under and S["pop"][src] - cp >= lo) or (not under and S["pop"][dst] + cp <= hi):
+                                multi.append((b, src, dst, carry))
+                            continue
+                        dv, aux = delta(lab, S, b, src, dst, members); opts.append((dv, b, src, dst, aux))
+                if opts or multi:
+                    break
+            if os.environ.get("REDRAW_DEBUG"):
+                print("    repair", l, "under" if under else "over", {k: S["pop"][k] for k in S["pop"]}, len(opts), len(multi), flush=True)
             if not opts and multi:   # no single move: a block with the parts it would cut off, the best-scoring set
                 def score(m):
                     L2, S2, M2 = dict(lab), copy.deepcopy(S), copy.deepcopy(members)
