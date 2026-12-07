@@ -30,7 +30,8 @@
    "App fixes (2026-12-01, step 6): views, levels and areas add browser history entries (Back works); Composite sliders keep the keyboard focus and typed shares go in the link; Outcomes loads a 270 KB inputs file instead of the ledger and migration flows; main landmark, skip link, view titles, focus and muted-text contrast; phone layout of the ledger, legends and bar; Metro Viewer on QCEW 2025 with a 50-state-and-DC US figure, finer rounding and no ranks for values most areas share; PM2.5, flood claims, HMDA and USDA types in the area panels and the sources.",
    "Text and checks (2026-12-01, step 7): every point pillar's Checks recomputed from its current county file (regions/pillars/refresh_checks.py) with rewritten summaries; stale method text corrected in the panels, measure descriptions and registry notes (Health's benchmark and catchment, generation in proportion to MWh, refining, outdoor key, transit and ports, Composite links and leading pillar); atlas-level notes no longer contradict themselves; Corporate Power is v19.2 everywhere; the Composite profiles re-clustered on the step-5 data and the contrasts recomputed; the method log gains review steps 1 and 2; HMDA and NFIP fetch scripts committed with their filters.",
    "Method choices (2026-12-01, step 8): university R&D and nonprofit research count dollars^0.75 per institution, not √; the size-adjusted measure is fitted within two size classes (CBSAs of 100k–1M, and 1M+); Innovation's formation counts high-propensity applications (state BFS shares); the sector typology is Economic Base's, and Talent has no type; Corporate Power headquarters at their SEC EDGAR business addresses (1,598 sites).",
-   "Method fixes (2026-12-05, review B): Health Care and Professional Services measure regional jobs per metro (CBSA), shared to counties by sector jobs; Professional Services leaves out an estimated 65,000 staff of privately run federal labs (counted in Government & Defense); Government & Defense counts federal contracts less manufacturing, information and professional services ($157B of $697B; owner decision); Finance & Capital drops bank headquarters from the score and shares its 17% in proportion (owner decision); Talent counts skilled occupations where the workers live (ACS C24010), none allocated; the metro profiles standardize the pillars and cluster the CBSAs of 100,000+, k = 8 checked for stability at each build; the Regions engine scales each flow to an average link strength of 1; extraction GDP's booking at company offices is noted, not yet replaced."
+   "Method fixes (2026-12-05, review B): Health Care and Professional Services measure regional jobs per metro (CBSA), shared to counties by sector jobs; Professional Services leaves out an estimated 65,000 staff of privately run federal labs (counted in Government & Defense); Government & Defense counts federal contracts less manufacturing, information and professional services ($157B of $697B; owner decision); Finance & Capital drops bank headquarters from the score and shares its 17% in proportion (owner decision); Talent counts skilled occupations where the workers live (ACS C24010), none allocated; the metro profiles standardize the pillars and cluster the CBSAs of 100,000+, k = 8 checked for stability at each build; the Regions engine scales each flow to an average link strength of 1; extraction GDP's booking at company offices is noted, not yet replaced.",
+   "Extraction at the wells (2026-12-07): Energy & Resources places BEA's state extraction GDP by county oil and gas output value (state agencies' county production, EPA GHGRP where unavailable) and county mining jobs, instead of BEA's county GDP, which booked much of oil and gas at company offices (Harris County fell from $23.2B to $0.4B; Midland, Martin, Reeves and Loving lead)."
   ],
   "levels": [
    "CBSA",
@@ -1265,7 +1266,7 @@
    "name": "Energy & Resources",
    "status": "live",
    "phase": 6,
-   "version": "4.1",
+   "version": "4.2",
    "question": "Where energy, food and raw materials are produced: farms, oil, gas and mining, power plants, refineries and the clean-energy build-out.",
    "components": [
     {
@@ -1277,9 +1278,9 @@
     },
     {
      "label": "Extraction",
-     "measure": "Mining, quarrying and oil and gas extraction GDP by county",
-     "source": "BEA county GDP by industry",
-     "vintage": "2025",
+     "measure": "Mining, quarrying and oil and gas GDP, BEA's state totals by subsector placed where production is: oil and gas extraction (211) and support activities (213) by each county's oil and gas output value (oil and condensate × the US crude first purchase price, $63.41/bbl; gas × Henry Hub, $3.52/MMBtu), mining except oil and gas (212) by county NAICS 212 jobs (suppressed cells from the state remainder by establishments); a state with no county output keeps BEA's county shares (since 2026-12-07; before, BEA's county GDP, which booked much of it at company offices)",
+     "source": "BEA state GDP by industry (SAGDP2); county production: Texas RRC, North Dakota DMR, Colorado ECMC, Pennsylvania DEP, Wyoming WOGCC, Utah DOGM, CalGEM (2024), EIA (Alaska); EPA GHGRP Subpart W 2023 for other states; EIA prices; BLS QCEW",
+     "vintage": "2025 (Texas: six months of 2025; California 2024; EPA states 2023)",
      "weight": 0.2045
     },
     {
@@ -1317,7 +1318,7 @@
    "structure": "Types by the mix of its five components (farm economy, oil, gas and mining, power generation, refining, clean-energy build-out)",
    "flows": "Power plant control: operating generating capacity (EIA-860 2025) from the operator’s address to the plant (freight flows are in Infrastructure)",
    "intensity_base": "Jobs",
-   "caveats": "Extraction is concentrated in a few basins, so it moves rankings most. Power is counted once, here, as net generation (Infrastructure does not count generating capacity). The clean-energy build-out overlaps Power generation, which counts output from all fuels, so new renewable plants count in both. Farm receipts are for 2022, the latest in BEA’s file. Extraction GDP is booked partly where oil and gas companies have offices, not only at the wells (review B, 2026-12-05): Harris County (Houston) holds 5.8% of US extraction GDP, about as much as Midland (6.0%), and Houston's Energy Corridor piece takes 4.85 extraction points from mining jobs that are mostly office jobs; this overlaps Corporate Power's headquarters. Placing production at the wells needs county oil and gas output from about ten state agencies (Texas RRC, New Mexico OCD, North Dakota, Oklahoma, Colorado, Wyoming, Louisiana, Pennsylvania, Alaska, California), not yet built.",
+   "caveats": "Extraction is concentrated in a few basins, so it moves rankings most. Power is counted once, here, as net generation (Infrastructure does not count generating capacity). The clean-energy build-out overlaps Power generation, which counts output from all fuels, so new renewable plants count in both. Farm receipts are for 2022, the latest in BEA’s file. Since 2026-12-07 extraction is placed where it is produced: BEA's county GDP had booked much of it at company offices (Harris County, Houston, held 5.8% of US extraction GDP, as much as Midland; now 0.1%). County output comes from the state agencies where a script can read their county figures (Texas, North Dakota, Colorado, Pennsylvania, Wyoming, Utah, California) and otherwise from EPA's 2023 greenhouse gas reports, which cover operators above the reporting threshold and share each operator-basin's output among its counties by producing wells (New Mexico, whose county report sits behind a human-verification page; Louisiana, whose site moved to a host not reachable here; Oklahoma, whose production is kept by the Tax Commission; West Virginia, Ohio and smaller producers). Texas's shares are from six months of 2025 (January to May, July), California's from 2024. Federal offshore production is outside BEA's state totals. Atlas units within a county keep the county's keyed split.",
    "files": {
     "counties": "data/pillars/energy/counties.json",
     "detail": "data/pillars/energy/detail.json",
@@ -1325,119 +1326,120 @@
     "units": "data/pillars/energy/units.json"
    },
    "validation": {
-    "totals": "Extraction GDP $404B; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction",
+    "totals": "Extraction GDP $398.7B (BEA 2025 state totals, placed by county oil and gas output and mining jobs); oil and gas output $369B at 2025 prices in 650 counties; net generation 4,421 TWh (points in proportion to MWh); crude distillation 18.16M b/cd; farm cash receipts $564.5B; clean-energy build-out 282 GW in service since 2021 or under construction",
     "checked": "2026-12-05 (after review B)",
     "level": "CBSA",
     "n_cbsa": 925,
-    "spearman_pop": 0.526,
-    "spearman_cpi": 0.528,
-    "r2_logpop": 0.441,
-    "elasticity_pop": 0.675,
-    "sens_max_shift": 20,
+    "spearman_pop": 0.531,
+    "spearman_cpi": 0.524,
+    "r2_logpop": 0.436,
+    "elasticity_pop": 0.672,
+    "sens_max_shift": 21,
     "sens_median_shift": 1,
-    "sens_top10_note": "Halving extraction brings Beaumont, TX into the top 10; raising extraction brings Town of Pecos, TX into the top 10; halving generation brings Beaumont, TX into the top 10; halving refining brings Riverside, CA into the top 10; 4 other single changes also alter it.",
+    "sens_top10_note": "Halving agriculture brings New Orleans, LA into the top 10; halving extraction brings New Orleans, LA and Beaumont, TX into the top 10; raising extraction brings Greeley, CO into the top 10; halving generation brings Beaumont, TX and New Orleans, LA into the top 10; 7 other single changes also alter it.",
     "top25": [
      [
       "Houston, TX",
-      50.21
+      36.81
      ],
      [
       "Midland, TX",
-      20.5
+      22.6
      ],
      [
       "Chicago, IL",
-      13.28
+      13.44
      ],
      [
       "Bakersfield, CA",
-      11.67
+      11.94
      ],
      [
       "Los Angeles, CA",
-      11.63
+      11.62
      ],
      [
       "Phoenix, AZ",
-      11.51
-     ],
-     [
-      "Dallas, TX",
-      10.34
+      11.39
      ],
      [
       "Philadelphia, PA",
-      10.07
-     ],
-     [
-      "New Orleans, LA",
-      9.5
+      10.13
      ],
      [
       "New York, NY",
-      9.39
-     ],
-     [
-      "Beaumont, TX",
-      8.81
-     ],
-     [
-      "Corpus Christi, TX",
-      8.31
-     ],
-     [
-      "San Francisco, CA",
-      7.72
-     ],
-     [
-      "Riverside, CA",
-      7.49
-     ],
-     [
-      "Greeley, CO",
-      7.1
-     ],
-     [
-      "Minneapolis, MN",
-      6.92
+      9.33
      ],
      [
       "Town of Pecos, TX",
-      6.91
+      9.26
      ],
      [
-      "Oklahoma City, OK",
-      6.0
+      "Dallas, TX",
+      9.13
+     ],
+     [
+      "New Orleans, LA",
+      9.06
+     ],
+     [
+      "Beaumont, TX",
+      8.76
+     ],
+     [
+      "Greeley, CO",
+      8.24
+     ],
+     [
+      "Corpus Christi, TX",
+      8.03
+     ],
+     [
+      "San Francisco, CA",
+      7.64
+     ],
+     [
+      "Riverside, CA",
+      7.48
+     ],
+     [
+      "Minneapolis, MN",
+      6.9
      ],
      [
       "St. Louis, MO",
-      5.8
+      5.79
      ],
      [
-      "Pittsburgh, PA",
-      5.64
-     ],
-     [
-      "Denver, CO",
-      5.46
-     ],
-     [
-      "Lake Charles, LA",
-      5.37
-     ],
-     [
-      "Carlsbad, NM",
-      5.01
+      "Oklahoma City, OK",
+      5.54
      ],
      [
       "Hobbs, NM",
-      4.98
+      5.31
      ],
      [
-      "Miami, FL",
-      4.96
+      "Lake Charles, LA",
+      5.3
+     ],
+     [
+      "Shreveport, LA",
+      5.24
+     ],
+     [
+      "Pittsburgh, PA",
+      5.2
+     ],
+     [
+      "Big Spring, TX",
+      5.02
+     ],
+     [
+      "Fresno, CA",
+      4.97
      ]
-    ]
+    ],
+    "gate": "Houston leads (36.8, from refining, power and the remaining extraction; it had 50.2 when extraction GDP sat at company offices), then Midland (22.6), Chicago, Bakersfield and Los Angeles. Since 2026-12-07 extraction is placed where oil, gas and minerals are produced."
    },
    "notes": "Stage 3 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Innovation & Venture was dissolved. Energy & Resources gains invention in energy technologies and agriculture at 10%; its other components keep their points × 0.9. Split from Industrial & Energy (2026-12-05, docs/specs/pillar-expansion.md stage 1), new ID energy: agriculture, extraction, net generation, refining and the clean-energy build-out in Industrial & Energy’s proportions (12.5 : 12.5 : 12.5 : 7.5 : 10, rescaled to 100: 22.7/22.7/22.7/13.6/18.2). Every area keeps its shares: points are the old component points × new weight ÷ old weight (regions/pillars/split_industrial.py). The power plant control flows (EIA-860 operators) and the plant and refinery lists move here. Points from cells filled for suppression are not recorded for this pillar. Sources and methods: see Manufacturing’s notes (Industrial & Energy history).",
    "short": "Energy"
@@ -2892,7 +2894,7 @@
    "files": {
     "profiles": "data/pillars/composite/profiles.json"
    },
-   "notes": "Metro profiles version 3.0 (review B, 2026-12-05): the profiles had mostly sorted metros by size (κ = 1 point flattened most areas under 100,000 onto the national mix, and Balanced held 546 CBSAs, 437 of them under 100k) and weighted pillars by their spread (Energy about 30 times Talent). Now each pillar's log intensity is standardized, the 397 CBSAs of 100,000+ are clustered and the smaller ones take the nearest centre (their fit shows how clearly), and very small areas are pulled toward the typical metro with κ = 0.25 point. k = 6 to 10 are all stable under resampling (adjusted Rand 0.60–0.77) with silhouettes 0.13–0.15 that move by up to 0.015 between seeds, so the data do not pick k: k = 8 is kept because it keeps the tech and knowledge capitals apart from Command centers, and each build checks that it is still stable and within 0.02 of the best stable silhouette; rebuilds start from the previous centres. Each profile's stability (mean Jaccard overlap across resamples) is in the file. Sizes: Balanced 446, Resort 104, Energy, resource and port 90, Government 89, Research 77, Command 53, Branch 44, Tech and knowledge 22 (New York joins the Tech and knowledge hubs, borderline; Houston moves to Command centers). Command centers is no longer named by elimination: its centre has the highest Corporate Power after the tech hubs are named (1.20× against their 0.92×). R² 0.487 against 0.111 for six population-size groups, on the same standardized measure; no split within a CBSA profile is stable on its 100k+ members, so CBSA profiles have no subtypes in this version (re-clustered levels keep theirs). Counties take Balanced 1,891 times of 3,144 (2,440 before). The re-clustered toggle is no longer offered for counties: county clusters (core counties, suburbs, rural counties) do not match the metro profiles, so their names misled. Stage 3 of the pillar expansion (2026-12-05): Technology & Information replaces Innovation & Venture in the Composite (still twelve pillars at equal weights); links that weight Innovation & Venture give that weight to Technology & Information. Metro profiles version 2.3: with Technology & Information, k = 7 no longer found a resort profile (the resort metros merged into the national mix), so k = 8 is used: the seven familiar profiles come back and the capitals split in two, by rule: the highest Technology & Information centre is Tech and knowledge hubs (13 CBSAs: Washington, Boston, San Francisco, Seattle, San Diego, Denver, Austin, San Jose; technology 2.9×, professional services 2.3×), and Command centers (30: New York, Los Angeles, Chicago, Dallas, Atlanta, Miami, Philadelphia, Detroit) the highest Corporate Power among the rest, with subtypes Corporate and professional capitals and Industrial and medical headquarters. Silhouette 0.29, R² 0.48 against 0.13 for six population-size groups; 61 of 925 CBSAs change profile. Talent and Technology & Information points rank-correlate at 0.91 (both track population); Technology & Information and Professional Services are the closest pair of intensities (0.71). Stage 2 of the pillar expansion (2026-12-05): Professional Services joins, so the Composite has twelve pillars at equal weights. Links with eleven weights (made between stages 1 and 2) are read in that order and Professional Services takes 1; links with ten weights as below. Metro profiles version 2.2 re-clustered on the twelve pillars: silhouette 0.28, R² 0.45 against 0.13 for six population-size groups; 77 of 925 CBSAs change type, most of them (38) from Branch and residential metros to Balanced, since Branch metros stand out by having few professional jobs. Command centers now lead in Professional Services too (1.47×); their subtypes are Corporate and finance capitals and Corporate and government hubs. Innovation & Venture and Professional Services are the closest pair of intensities (0.65). Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
+   "notes": "Metro profiles re-run after extraction moved to the wells (2026-12-07), starting from the stored centres: 8 CBSAs change profile, among them Houma and Morgan City, LA, and Alice, TX, whose extraction GDP had sat at offshore-service and company offices (Energy, resource and port centers to Balanced); k = 8 still passes the stability check (0.67, best silhouette 0.161). The energy profile now splits into Major energy producers (56) and a Government & Defense-leaning group (29). Metro profiles version 3.0 (review B, 2026-12-05): the profiles had mostly sorted metros by size (κ = 1 point flattened most areas under 100,000 onto the national mix, and Balanced held 546 CBSAs, 437 of them under 100k) and weighted pillars by their spread (Energy about 30 times Talent). Now each pillar's log intensity is standardized, the 397 CBSAs of 100,000+ are clustered and the smaller ones take the nearest centre (their fit shows how clearly), and very small areas are pulled toward the typical metro with κ = 0.25 point. k = 6 to 10 are all stable under resampling (adjusted Rand 0.60–0.77) with silhouettes 0.13–0.15 that move by up to 0.015 between seeds, so the data do not pick k: k = 8 is kept because it keeps the tech and knowledge capitals apart from Command centers, and each build checks that it is still stable and within 0.02 of the best stable silhouette; rebuilds start from the previous centres. Each profile's stability (mean Jaccard overlap across resamples) is in the file. Sizes: Balanced 446, Resort 104, Energy, resource and port 90, Government 89, Research 77, Command 53, Branch 44, Tech and knowledge 22 (New York joins the Tech and knowledge hubs, borderline; Houston moves to Command centers). Command centers is no longer named by elimination: its centre has the highest Corporate Power after the tech hubs are named (1.20× against their 0.92×). R² 0.487 against 0.111 for six population-size groups, on the same standardized measure; no split within a CBSA profile is stable on its 100k+ members, so CBSA profiles have no subtypes in this version (re-clustered levels keep theirs). Counties take Balanced 1,891 times of 3,144 (2,440 before). The re-clustered toggle is no longer offered for counties: county clusters (core counties, suburbs, rural counties) do not match the metro profiles, so their names misled. Stage 3 of the pillar expansion (2026-12-05): Technology & Information replaces Innovation & Venture in the Composite (still twelve pillars at equal weights); links that weight Innovation & Venture give that weight to Technology & Information. Metro profiles version 2.3: with Technology & Information, k = 7 no longer found a resort profile (the resort metros merged into the national mix), so k = 8 is used: the seven familiar profiles come back and the capitals split in two, by rule: the highest Technology & Information centre is Tech and knowledge hubs (13 CBSAs: Washington, Boston, San Francisco, Seattle, San Diego, Denver, Austin, San Jose; technology 2.9×, professional services 2.3×), and Command centers (30: New York, Los Angeles, Chicago, Dallas, Atlanta, Miami, Philadelphia, Detroit) the highest Corporate Power among the rest, with subtypes Corporate and professional capitals and Industrial and medical headquarters. Silhouette 0.29, R² 0.48 against 0.13 for six population-size groups; 61 of 925 CBSAs change profile. Talent and Technology & Information points rank-correlate at 0.91 (both track population); Technology & Information and Professional Services are the closest pair of intensities (0.71). Stage 2 of the pillar expansion (2026-12-05): Professional Services joins, so the Composite has twelve pillars at equal weights. Links with eleven weights (made between stages 1 and 2) are read in that order and Professional Services takes 1; links with ten weights as below. Metro profiles version 2.2 re-clustered on the twelve pillars: silhouette 0.28, R² 0.45 against 0.13 for six population-size groups; 77 of 925 CBSAs change type, most of them (38) from Branch and residential metros to Balanced, since Branch metros stand out by having few professional jobs. Command centers now lead in Professional Services too (1.47×); their subtypes are Corporate and finance capitals and Corporate and government hubs. Innovation & Venture and Professional Services are the closest pair of intensities (0.65). Stage 1 of the pillar expansion (2026-12-05, docs/specs/pillar-expansion.md): Industrial & Energy split into Manufacturing and Energy & Resources, so the Composite has eleven pillars, and the default weights are now equal (every pillar 1), replacing the tiered defaults described below; results shift accordingly. Links with ten weights (made before the split) are read in the old pillar order, and Energy & Resources takes 1. Metro profiles version 2.1 re-clustered on the eleven pillars: silhouette 0.28, R² 0.46 against 0.13 for six population-size groups; 89 of 925 CBSAs change type, most of them (32) from Balanced to the energy-led profile. That profile's centre is led by Energy & Resources (2.2×) with Manufacturing near the national rate (1.0×), so it is renamed Energy, resource and port centers (it was Industrial, energy and port centers) and is named by rule from the higher mean of the Manufacturing and Energy & Resources centres; metros led by manufacturing alone mostly sit in Balanced (Manufacturing-leaning, 99) and Branch-plant metros (80). Subtypes are now named only for pillars in which they are at or above the national rate, and the largest subtype stays the core unless it stands apart in such a pillar. Re-clustered levels: divisions 0.28, CSAs 0.23, counties 0.40 (silhouette); 2,407 of 3,144 counties take Balanced. The text below describes the earlier versions. Composite points = Σ weight × pillar points ÷ Σ weights, computed in the browser from each pillar's county file, so they add up across counties, CBSAs, divisions and CSAs for any weights. Weights run 0–4 per pillar in steps of 0.1, or set as shares; changed weights are kept in the link (e.g. #composite-cbsa!w=4,1,1,1,1,1,1,1,1,1,1,1). Default weights (revised 2026-11-18; Universities & Research added at 1 in the regroup, 2026-11-29): Corporate Power 2; Talent, Innovation & Venture, Infrastructure, Industrial & Energy and Finance 1.5; Tourism, Government & Defense, Health Care and Universities & Research 1, so headquarters count most, and tourism, government and health care, which mostly follow population, least. Before the regroup (2026-11-29), Labor and Innovation partly overlapped (both counted OEWS computer, engineering and science jobs; points ρ = 0.91); the tech workforce now counts once, in Talent. Metro profiles (version 2.0, 2026-12-01): k-means (k = 7, 50 starts) on log shrunk intensity in all ten pillars for the 925 CBSAs outside Puerto Rico: (pillar points + 1) / (1,000 × population share + 1), κ = 1 point, which pulls small areas toward the national mix. k = 5–10 were tried; 7 brings back the seven familiar types with the best balance of fit and silhouette (0.30), and 8 only splits off a weak regional health-care group. The profiles explain 45% of the variance in log intensity, against 9% for six population-size groups. Clusters are named by rule: the highest Corporate Power centre is Command centers, the highest Universities & Research Research hubs, then Government & Defense, Tourism and Industrial & Energy; of the last two, the larger is Balanced. Profiles do not depend on the weights. Subtypes: k-means (k = 2–4) within each profile, kept only where the split is stable when 80% of members are resampled 20 times (mean adjusted Rand 0.6+) and no subtype has under 3 members; each is named from the pillars that set it apart from its siblings, the largest as the profile's core. Divisions and CSAs: the 37 metropolitan divisions and 181 CSAs take the nearest CBSA profile centre, then the nearest subtype centre, on the same shrunk intensities, so types mean the same at every level (undivided CBSAs and CBSAs outside CSAs keep their own). Counties do the same; the shrinkage pulls most small counties toward Balanced (2,468 of 3,144). A toggle on the Divisions, CSA and county levels switches to types re-clustered at that level (k = 7 on the 949 divisions and undivided CBSAs, silhouette 0.33; the 534 CSAs and CBSAs outside them, 0.27; the 3,144 counties, 0.39), each cluster named after the CBSA profile whose centre it matches. Version 1 (2026-11) clustered the seven original pillars, with Finance and Health only described (silhouette 0.40). The invent-here contrast uses the R&D branch share from the patent assignee flows; the contrasts are kept from 2026-11-18. Re-clustered 2026-12-01 on all ten pillars after the step-2 rebuilds: the same seven types come back (Research hubs now led by Universities & Research, 2.18×), silhouette 0.30 (0.40 for the old seven-pillar clustering, whose features had more spread), R² 0.45 against 0.09 for six population-size groups; 117 of 925 CBSAs change type. k = 8 added only a weak regional health-care group. Subtypes are kept only where stable under resampling (mean adjusted Rand 0.6+): Government and military centers has none. Talent and Innovation & Venture points still rank-correlate at 0.95 through population, though they share no inputs; no pair of intensities exceeds 0.6.",
    "sheet": "https://claude.ai/artifact/JJhvMnuqpWBK5NYMr3Mtrq",
    "short": "Composite"
   }
