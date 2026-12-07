@@ -732,7 +732,10 @@ before) and add these, summed from 2020 census tracts for counties, atlas units 
   with tracts in equal-area projections (each tract projected on its own; the Aleutians cross the 180th meridian).
   Share of area (land and inland water). GAP 1–2 county totals agree with USGS's own county tabulation (Los Angeles
   1,702 vs 1,703 km², Harris 55 vs 55, Hawaii 2,420 vs 2,422, Larimer 1,693 vs 1,654); USGS's tabulation also counts
-  marine and unknown-manager areas, which the atlas leaves out.
+  marine and unknown-manager areas, which the atlas leaves out. Leaving those out, the median county ratio of the
+  atlas's total to USGS's is 1.000 (2,020 counties with 50+ km²); the atlas does not count American Indian lands as
+  public land (USGS tabulates 414,000 km²), and counts somewhat more easement land in a few eastern counties.
+  National total 3.50 million km² (37% of area), 1.24 million km² GAP 1–2.
 - **Land cover and tree canopy (lower 48 only):** Annual NLCD 2025 land cover and USFS tree canopy cover 2025 (v2025-6),
   read through the files' overviews at 120 m (4×4 cells of 30 m). Shares of land (water left out): forest 41–43,
   wetland 90/95, cropland and pasture 81/82, developed 21–24, shrub/grass/barren 31/52/71. Lower-48 totals: forest 24%,
