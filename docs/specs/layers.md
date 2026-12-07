@@ -709,7 +709,7 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
-## Politics & Religion (2026-12-07, atlas v252)
+## Politics & Religion (2026-12-07, atlas v252; religion v253)
 
 Stage 3 of the context expansion (docs/specs/context-expansion.md): a new context view, `politics`, built by
 `regions/pillars/build_politics.py` (`make politics PILLARS=... RAW=...`). Every field is a sum over 2020 census tracts,
@@ -730,9 +730,13 @@ points, typologies, the Composite or community grouping (decided 2026-12-07: tre
   its statewide total is spread by the 2020 pattern. Fallbacks in this build: Alaska, Oklahoma and Tulsa counties
   (absentee votes reported countywide), ten South Dakota counties and Issaquena, Mississippi. National result as built:
   Harris 75,006,739, Trump 77,294,799 (certified 75,017,613 and 77,302,580). Puerto Rico has no presidential vote.
-- **Religion:** the U.S. Religion Census 2020 county file (ASARB, via ARDA) is to follow; its download host was not
-  reachable when v252 was built. The build reads it when `rcms2020.xlsx` is present, and the view shows its measures
-  only then.
+- **Religion (v253):** U.S. Religion Census 2020 county file (ASARB; downloaded from the Association of Religion Data
+  Archives, which asks that ARDA and the collectors be credited, done in the panel and registry). 3,143 counties,
+  161.0 million adherents in 355,998 congregations: Catholic 61.9M, Evangelical Protestant 54.6M, Mainline 17.2M, Black
+  Protestant 7.4M, Latter-day Saints 6.5M, Muslim 4.5M, Jewish 1.4M (Conservative, Reform, Orthodox and other Jewish
+  groups summed), Orthodox Christian 1.2M, other groups 6.4M (ASARB's Other tradition less those three). The file uses
+  2020 counties; each county's figures go to its tracts by population (by the tract's 2020 county, so the old
+  Connecticut counties land in the planning regions), so pieces and subareas carry their county's rates.
 - **Placement:** each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in
   proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching
   no tract go to the nearest. Every vote was placed in 2016 and 2020.

@@ -32,6 +32,7 @@ const ROUTES = [
   ['environment-county-49035!m=hbv', 'pillar', /^environment-county-49035/, /health-based violation/],
   ['politics-cbsa-12420', 'pillar', /^politics-cbsa-12420/, /Presidential vote/i],
   ['politics-unit-48201-04!m=sw20', 'pillar', /^politics-unit-48201-04/, /Swing/],
+  ['politics-county-49049!m=lds', 'pillar', /^politics-county-49049/, /Latter-day Saints/],
   ['indices-cbsa-35620', 'pillar', /^indices-cbsa-35620/, /Real median household income/],
   ['opportunity-cbsa-35620', 'pillar', /^opportunity-cbsa-35620/, /Prime-age/],
   ['wellbeing-unit-48201-04', 'pillar', /^wellbeing-unit-48201-04/, /Life expectancy/],

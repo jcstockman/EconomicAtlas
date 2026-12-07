@@ -142,6 +142,42 @@ def county_2024(raw):
     return dict(out)
 
 
+def xlsx_rows(path, sheet=1):
+    """rows of a worksheet as lists of strings (the ARDA file trips openpyxl, so the XML is read directly)"""
+    import xml.etree.ElementTree as ET
+    NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    z = zipfile.ZipFile(path); ss = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(NS + "si"):
+            ss.append("".join(t.text or "" for t in si.iter(NS + "t")))
+    col = lambda ref: sum((ord(c) - 64) * 26 ** i for i, c in enumerate(reversed(re.match(r"[A-Z]+", ref).group())))
+    for r in ET.fromstring(z.read(f"xl/worksheets/sheet{sheet}.xml")).iter(NS + "row"):
+        out = {}
+        for c in r.iter(NS + "c"):
+            v = c.find(NS + "v"); t = c.get("t")
+            if t == "inlineStr":
+                out[col(c.get("r")) - 1] = "".join(x.text or "" for x in c.iter(NS + "t"))
+            elif v is not None:
+                out[col(c.get("r")) - 1] = ss[int(v.text)] if t == "s" else v.text
+        yield [out.get(i) for i in range(max(out) + 1 if out else 0)]
+
+
+def religion(path):
+    """U.S. Religion Census 2020 county file (2020 county FIPS): {fips: {field: value}}"""
+    it = xlsx_rows(path); h = next(it); out = {}
+    for r in it:
+        d = dict(zip(h, r)); n = lambda k: float(d.get(k) or 0)
+        if not d.get("FIPS"):
+            continue
+        jew = sum(n(k) for k in h if k and re.match(r"[A-Z]JUDADH_2020$", k))
+        lds, mus = n("LDSADH_2020"), n("MSLMADH_2020")
+        out[str(d["FIPS"]).zfill(5)] = {"rel_adh": n("TOTADH_2020"), "rel_evan": n("EVANADH_2020"), "rel_mprt": n("MPRTADH_2020"),
+                                        "rel_bprt": n("BPRTADH_2020"), "rel_cath": n("CATHADH_2020"), "rel_orth": n("ORTHADH_2020"),
+                                        "rel_lds": lds, "rel_jew": jew, "rel_mus": mus, "rel_oth": max(n("OTHADH_2020") - lds - jew - mus, 0.0),
+                                        "rel_cng": n("TOTCNG_2020")}
+    return out
+
+
 def cvap_tracts(raw):
     z = zipfile.ZipFile(os.path.join(raw, "cvap2024.zip"))
     out = {}
@@ -179,6 +215,22 @@ def main():
         for g, (d, r, t) in res["tracts"].items():
             tv[g][f"d{yy}"] += d; tv[g][f"r{yy}"] += r; tv[g][f"t{yy}"] += t
         print(f"VEST 20{yy}: {sum(v[2] for v in res['tracts'].values()):,.0f} votes on tracts, {res['unplaced']:,.0f} without a shape", flush=True)
+    # religion: each 2020 county's figures shared to its tracts by population (old Connecticut counties included)
+    rp = os.path.join(a.raw, "rcms2020.xlsx")
+    if os.path.exists(rp):
+        rel = religion(rp)
+        t_c20 = {r["tract_geoid"]: r["county_fips_2020"] for r in xw}
+        cp = collections.Counter()
+        for g in t_unit:
+            cp[t_c20[g]] += pop.get(g, 0.0)
+        miss = sorted(c for c in rel if c not in cp)
+        for g in t_unit:
+            c = t_c20[g]
+            if c in rel and cp[c] > 0:
+                for f, v in rel[c].items():
+                    tv[g][f] = v * pop.get(g, 0.0) / cp[c]
+        print(f"Religion Census 2020: {len(rel):,} counties, {sum(v['rel_adh'] for v in rel.values()) / 1e6:.1f}M adherents; "
+              f"counties not in the atlas: {miss[:10]}; atlas 2020 counties without a row: {sorted(c for c in cp if c not in rel and c[:2] != '72')[:10]}", flush=True)
     # 2024: NYT precincts scaled to county totals; counties the NYT does not cover take their totals by the tracts' 2020 votes
     nyt = [p for p in (os.path.join(a.raw, "nyt24"),) if glob.glob(os.path.join(p, "*.geojson.gz"))]
     est24 = []
