@@ -2549,7 +2549,7 @@ window.PillarView = (() => {
   function atlNote() {
     const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => G.isKeyed(u)).length;
     const some = np === ids.length ? (ids.length === 1 ? 'This county piece takes' : `All ${ids.length} of its atlas units are county pieces, which take`) : `${np} of its ${ids.length} atlas units are county pieces, which take`;
-    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 86 sub-metros and 414 districts (409 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico (3,080 counties whole; the 64 largest as 157 pieces). Since geography release 1.9.1 (districts drawn from community areas, nesting the subareas), 106 units lie in two or more districts; their figures are shared among those districts by their subareas (the pillar\u2019s own subarea values where it has them, otherwise the same keys one level down).'
+    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 86 sub-metros and 414 districts (409 outside Puerto Rico), and 3,353 atlas units outside Puerto Rico (3,075 counties whole; 69 counties as 278 pieces). Since pieces release 2.0, every unit lies in one district: the 106 units that the release 1.9.1 district lines crossed were re-cut into their district parts, from whole subareas.'
       : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`
       : 'Made of whole counties: its figures are the counties\u2019 own.';
     const nat = G.native && G.native[S.pid];

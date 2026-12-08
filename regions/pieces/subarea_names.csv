@@ -1,10 +1,10 @@
 subarea_id,name,note
-06001-01-00114,San Leandro,the San Leandro part of PUMA 00114; Alameda is in the other part and Emeryville and Piedmont in Oakland subareas
-06001-02-00114,Alameda,the Alameda part of PUMA 00114
-06037-02-03774,Malibu,Calabasas Agoura Hills and Westlake Village are in the other part
-06037-03-03774,"Calabasas, Agoura Hills & Westlake Village",
-06037-04-03710,Baldwin Park,Azusa Duarte and Irwindale are in the other part
-06037-08-03710,"Azusa, Duarte & Irwindale",
+06001-02-00114b,San Leandro,the San Leandro part of PUMA 00114; Alameda is in the other part and Emeryville and Piedmont in Oakland subareas
+06001-02-00114a,Alameda,the Alameda part of PUMA 00114
+06037-03-03774a,Malibu,Calabasas Agoura Hills and Westlake Village are in the other part
+06037-03-03774b,"Calabasas, Agoura Hills & Westlake Village",
+06037-08-03710b,Baldwin Park,Azusa Duarte and Irwindale are in the other part
+06037-08-03710a,"Azusa, Duarte & Irwindale",
 06037-04-03711,"San Dimas, Claremont & La Verne",Glendora is in the other part
 06037-08-03711,Glendora,
 06065-02-06509,Perris & Mead Valley,Temescal Valley lies in another subarea
@@ -20,11 +20,11 @@ subarea_id,name,note
 23005-00900,Suburban Cumberland County,the Cumberland County part of the Biddeford & Saco PUMA (both cities are in York County)
 23031-00800,West York County,
 24033-02-01105,Lanham & Springdale,Bowie Kettering and Largo are in the other part
-25021-00902a,Brookline,Milton and Dedham are in the other part
-25021-00902b,Milton & Dedham,
+25021-02-00902a,Brookline,Milton and Dedham are in the other part
+25021-01-00902b,Milton & Dedham,
 28049-01001,"Byram, Terry & Utica",Vicksburg is in Warren County
-32003-01-00402,Nellis AFB & North Sunrise Manor,Mesquite and Moapa Valley are in the other part
-32003-02-00402,"Sunrise Manor, Moapa Valley & Mesquite",
+32003-04-00402,Nellis AFB & North Sunrise Manor,Mesquite and Moapa Valley are in the other part
+32003-06-00402,"Sunrise Manor, Moapa Valley & Mesquite",
 33015-00701,West Rockingham County,the Rockingham County part of the Outer Manchester PUMA
 34017-00605a,Bayonne,Kearny and Harrison are in the other part
 34017-00605b,Kearny & Harrison,
@@ -35,7 +35,7 @@ subarea_id,name,note
 45091-00602,Rock Hill,
 47165-00401,North Sumner County,the Sumner County part of the Springfield & Portland PUMA (Springfield is in Robertson County)
 48201-01-04622,Deer Park & La Porte,Channelview is in the other part
-48201-03-04622,Channelview,
+48201-12-04622,Channelview,
 49035-01-35011,West Salt Lake City,
 49035-01-35014,Taylorsville & Kearns,
 51085-08501,East Hanover County,the Hanover part of a PUMA named for four counties
@@ -49,7 +49,7 @@ subarea_id,name,note
 55133-02502,"Waukesha, Pewaukee & Sussex",
 06065-01-06509,Temescal Valley,the Corona-side part of the Perris PUMA (release 1.5.3)
 36067-00704,South Onondaga County,the Onondaga part of a PUMA named for two counties (release 1.5.3)
-25021-00904,"Weymouth, Braintree & Randolph",1.9.1: Cohasset kept apart (25021-00904b)
-25021-00904b,Cohasset,"1.9.1: a detached part of Norfolk County, joined on land only to Plymouth County"
+25021-01-00904,"Weymouth, Braintree & Randolph",1.9.1: Cohasset kept apart (25021-00904b)
+25021-03-00904b,Cohasset,"1.9.1: a detached part of Norfolk County, joined on land only to Plymouth County"
 53033-03-23308,Federal Way & Des Moines,1.9.1: Vashon Island kept apart (53033-03-23308b)
-53033-03-23308b,Vashon Island,1.9.1: joined by ferry to West Seattle and Tacoma
+53033-06-23308b,Vashon Island,1.9.1: joined by ferry to West Seattle and Tacoma

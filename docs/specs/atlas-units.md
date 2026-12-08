@@ -47,6 +47,12 @@ Inputs go through the pieces loaders, so they are logged and pinned in `regions/
 - **Result:** 74,092 rows. 1,023 tracts (1.5% of 2010 residents) fall in more than one unit; the rest map whole. Residents (308,745,538) and housing units (131,704,730) match the 2010 census; the rows sum to within 9 residents of it (rounding). Every tract's shares sum to 1. LODES 7 year: 2019, except Alaska 2016 and Arkansas and Mississippi 2018 (the latest each publishes).
 - **Use:** counts on 2010 tracts are carried with the share that matches what they count (residents or households with pop_share or hu_share, jobs with jobs_share); a 2010 block file (LODES 7) can instead go block by block through the same relationship files.
 
+## Pieces release 2.0 (2026-12-08): units match the districts
+
+Built from pieces release 2.0 (`docs/specs/county-pieces.md`, Release 2.0): the 106 units that the release 1.9.1 district lines crossed are re-cut into their district parts, built from whole subareas, so every atlas unit now lies in one district and one sub-metro.
+- **Units:** 85,395 tracts and 3,431 units (3,353 outside Puerto Rico): 278 pieces in 69 counties (the 64 counties of 0.92M+, and Norfolk MA, Hamilton OH, Oklahoma OK, Shelby TN and Bernalillo NM, whole until 2.0) and 3,153 county units. Population totals unchanged.
+- **Downstream:** keys (144 for 69 counties), QCEW and BEA by unit, Economic Base, the indicator tables and the metro crosswalks rebuilt on 2.0; districts and sub-metros unchanged (populations within a resident of 1.9.1, from rounding). The other pillar and context files move by `regions/pillars/recut_units.py`: a re-cut unit is the sum of its subareas where the file has subarea values (24 files, exact), otherwise shared from the old units by residents (Climate and Housing counts, modelled; Housing medians recomputed from tract brackets and the indicators).
+
 ## Puerto Rico (2026-11-27)
 
 Puerto Rico's 78 municipios are atlas units, all whole-county units: no municipio reaches the pieces threshold.

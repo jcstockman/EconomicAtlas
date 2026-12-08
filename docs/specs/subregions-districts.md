@@ -84,6 +84,10 @@ Asked for 2026-12-08 ("allow districts down to 250k where it adds local coherenc
 - **Result.** 409 districts in the 111 metros (median 581k; 74 under 350k), 414 in all (295 in the district view); 86 sub-metros. Districts across wide water: 18 (17 in 1.9), across state lines: 10 (11); a crosswalk of every community area, subarea and district now nests exactly: community area ⊂ subarea ⊂ district ⊂ sub-metro.
 - **IDs and names.** A fresh redraw matches IDs only by the 90% rule (no longer following anchor blocks, which kept a few names on areas that had moved). 220 areas changed by more than 10% and took new IDs; 259 areas were named by hand (84 of them reusing names written for an earlier run of the same areas), and three kept names that no longer fit were corrected (Loudoun & Jefferson; Suffolk County; West End & West Fontana). Pillar and context values of the two re-cut subareas are shared between their parts by the community keys (`regions/pillars/split_subareas.py`: jobs for the pillars, residents for the context views; modelled, about 20,000 residents).
 
+## Pieces release 2.0 (2026-12-08): no split units
+
+The atlas units were re-cut at the 1.9.1 district lines (`docs/specs/county-pieces.md`, Release 2.0), so the districts and sub-metros are unchanged but no unit is split any more: `crosswalk_subarea_metro.csv` is empty (header only), every unit has `split` False, and `units.json` has no `parts`. The frozen `district_blocks.csv` and the registry anchors were renamed to the 2.0 community IDs by `recut_pieces.py`; `build_metros.py` (frozen redraw) reproduces the 414 districts and 86 sub-metros, and every check passes.
+
 ## Build and outputs (same machinery as pieces)
 
 - `regions/metros/build_metros.py`: districts, then subregions, from atlas units, LODES county-to-county and piece-to-piece commuting, OMB 2023 delineations and Vintage 2025 populations; contiguity on land; compactness term; job centres stay whole (they already sit inside pieces).

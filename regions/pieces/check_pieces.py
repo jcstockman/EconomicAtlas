@@ -5,7 +5,9 @@ Fails (exit 1) on any of:
   registry      piece IDs active in piece_registry.csv, each anchor tract inside its own piece, names unique per county,
                 names at most NAME_MAX characters, pins applied
   totals        each county's pieces sum to its 2020 census count and its Vintage 2025 estimate
-  size          pieces of split counties within 0.45-1.1M (2025); whole counties within 1.0-1.25M and listed in WHOLE
+  size          pieces of split counties within 0.45-1.1M (2025); whole counties within 1.0-1.25M and listed in WHOLE;
+                from release 2.0, pieces re-cut at the district lines (method district_recut) at most RECUT_MAX (900k), and
+                one under RECUT_SMALL (100k) only where no other piece of its county in its district touches it on land
   contiguity    each piece one populated land body, apart from islands touching no other piece
   necks         no piece whose main body splits when shrunk by NECK (rule 13)
   job centres   every job core and named district (rule 12) in one piece; APART anchor sets in different pieces
@@ -32,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME_MAX = 45
 LO, HI, WHOLE_MAX = 450_000, 1_100_000, 1_250_000
 CAP_MAX = 900_000  # counties in build_groups.CAP (rule 1a)
+RECUT_MAX, RECUT_SMALL = 900_000, 100_000  # release 2.0: pieces re-cut at the 1.9.1 district lines (recut_pieces.py)
 
 
 def main():
@@ -52,7 +55,8 @@ def main():
             fail("coverage", f"tract {r['tract_geoid']} listed twice")
         piece_of[r["tract_geoid"]] = r["piece_id"]
     counties = sorted({r["county_fips"] for r in xw})
-    if set(counties) != set(est):
+    recut = {r["county_fips"] for r in summ if r["method"] == "district_recut"}
+    if set(counties) != set(est) | recut:
         fail("coverage", f"counties built {len(counties)} vs counties with 1.0M+ {len(est)}: {sorted(set(est) ^ set(counties))}")
     pop = {}
     for c in counties:
@@ -92,24 +96,33 @@ def main():
             fail("registry", f"pin {r['tract_geoid']} -> {r['piece_id']} not applied")
 
     # totals and size
+    t25 = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd("tract_pop2025.csv")}
+    small = []
     for c in counties:
         ps = [r for r in summ if r["county_fips"] == c]
         p20 = sum(int(r["pop2020"]) for r in ps); p25 = sum(int(r["pop2025_est"]) for r in ps)
         t20 = sum(v for g, v in pop.items() if bx.cty(g) == c)
         if p20 != t20:
             fail("totals", f"{c}: pieces sum to {p20:,} (2020), tracts to {t20:,}")
-        if abs(p25 - est[c][1]) > len(ps):
-            fail("totals", f"{c}: pieces sum to {p25:,} (2025), estimate {est[c][1]:,}")
-        whole = groups[c]["method"] == "whole"
+        e25 = est[c][1] if c in est else round(sum(t25.get(g, 0) for g in pop if bx.cty(g) == c))
+        if abs(p25 - e25) > len(ps):
+            fail("totals", f"{c}: pieces sum to {p25:,} (2025), estimate {e25:,}")
+        whole = c not in recut and groups[c]["method"] == "whole"
         for r in ps:
             v = int(r["pop2025_est"])
-            if whole:
+            if c in recut:
+                if v > RECUT_MAX:
+                    fail("size", f"{r['piece_id']}: re-cut piece {v:,} over {RECUT_MAX:,}")
+                elif v < RECUT_SMALL:
+                    small.append(r["piece_id"])
+            elif whole:
                 if c not in bg.WHOLE or len(ps) != 1 or not (bg.MIN_COUNTY <= v <= WHOLE_MAX):
                     fail("size", f"{r['piece_id']}: whole county {v:,} not allowed")
             elif not (LO <= v <= (CAP_MAX if c in bg.CAP else HI)):
                 fail("size", f"{r['piece_id']}: {v:,} outside {LO:,}-{(CAP_MAX if c in bg.CAP else HI):,}")
 
     # contiguity, necks, job centres
+    dblocks = list(csv.DictReader(open(os.path.join(HERE, "..", "metros", "district_blocks.csv"))))
     for c in counties:
         land = bx.land_tracts({c})
         assign = {g: (p, None, None) for g, p in piece_of.items() if bx.cty(g) == c and g in land}
@@ -126,18 +139,30 @@ def main():
                     if any(x.intersects(o) for o in others):
                         fail("contiguity", f"{p}: a populated part touches another piece on land")
                         break
+        for p in (q for q in small if q in by):
+            dist = {r["district_id"] for r in dblocks if r["unit_id"] == p}
+            body = unary_union([land[g].buffer(0.0005) for g in by[p]])
+            near = [q for q, hs in by.items() if q != p and dist & {r["district_id"] for r in dblocks if r["unit_id"] == q}
+                    and any(body.intersects(land[g]) for g in hs)]
+            if near:
+                fail("size", f"{p}: re-cut piece under {RECUT_SMALL:,} touches {near} in the same district")
+        apart = {r["tract_geoid"] for r in rd("subarea_apart.csv")}
         for i in bg.necks(assign, land, pop):
+            if c in recut and set(by.get(i, [])) <= apart:   # a re-cut piece that is an island kept apart (Vashon-Maury)
+                notes.append(f"necks: {i} is an island kept apart; its neck is the island's own")
+                continue
             fail("necks", f"{i}: main body joined by a neck under ~{2 * bg.NECK * 111:.1f} km")
-        for lab, nunits, n, tg in (x for x in groups[c].get("job_centres", []) if len(x) == 4):
+        for lab, nunits, n, tg in (x for x in groups.get(c, {}).get("job_centres", []) if len(x) == 4):
             ps = {piece_of[g] for g in tg}
             if len(ps) > 1:
-                fail("job centres", f"{c} {lab}: split across {sorted(ps)}")
+                (notes.append if c in recut else lambda m: fail("job centres", m))(f"{c} {lab}: split across {sorted(ps)}"
+                                                                                    + (" (district line, release 2.0)" if c in recut else ""))
         sets = []
         for lab, pts in bg.APART.get(c, []):
             tg = {g for g in land for x, y in pts if land[g].contains(Point(x, y))}
             ps = {piece_of[g] for g in tg}
             if len(ps) != 1:
-                fail("job centres", f"{c} anchor set {lab} spans {sorted(ps)}")
+                (notes.append if c in recut else lambda m: fail("job centres", m))(f"{c} anchor set {lab} spans {sorted(ps)}")
             sets.append((lab, ps))
         allp = [p for _, ps in sets for p in ps]
         if len(allp) != len(set(allp)):
@@ -187,6 +212,8 @@ def main():
         print(f"{'FAIL' if fails[k] else 'pass'}  {k}" + (f": {len(fails[k])} problem(s)" if fails[k] else ""))
         for m in fails[k][:10 if k != "community" else 80]:
             print("      ", m)
+    for m in notes:
+        print("note ", m)
     print(f"{len(xw):,} tracts, {len(summ)} pieces, {len(subsum)} subareas, {len(counties)} counties")
     sys.exit(1 if any(fails.values()) else 0)
 
