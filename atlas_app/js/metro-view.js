@@ -72,6 +72,9 @@
   // QCEW and BEA figures for subareas are the parent's (a county piece or whole county) shared by allocation keys:
   // shown greyed, not ranked, not used for peers
   const KEYED = c => /QCEW|BEA/.test(c.source || '');
+  // community areas (release 1.9): the job counts and shares are LODES-shared (shown, shaded, ranked); the rest is modelled
+  const COMM_JOBS = id => id === 'qcew_jobs' || id === 'jobs_per_employed_resident' || id.startsWith('share_jobs_');
+  const KEYED_C = c => KEYED(c) && !COMM_JOBS(c.id);
   const rankTxt = rk => rk ? `${rk.tie ? '=' : ''}${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—';
   const indRank = (lvl, iid, v) => rankIn('i|' + lvl + '|' + iid, Object.keys(IND.levels[lvl]).map(k => indVal(lvl, k, iid)), v);
   // community areas: ranks among all 10,442, computed by the build (one metro's file cannot give them)
@@ -82,6 +85,9 @@
   }
   // reliability of a community area's ACS value: '0' reliable, '1' use with care (CV 0.15-0.30), '2' unreliable (CV over 0.30)
   const commFlag = (id, iid) => { const a = COMM.byId.get(id); if (!a) return '0'; const j = a.file.flagged.indexOf(iid); return j < 0 ? '0' : a.f[j]; };
+  // QCEW and BEA indicators of community areas (release 1.9): 'jobs' (LODES-shared) or 'model' (experimental); smoothed rates
+  const commModel = (id, iid) => { const a = COMM.byId.get(id); return a && a.file.modelled ? a.file.modelled[iid] || null : null; };
+  const commSmooth = (id, iid) => { const a = COMM.byId.get(id); if (!a || !a.sm) return null; const j = a.file.flagged.indexOf(iid); return j < 0 ? null : a.sm[j]; };
   const FLAG_T = { 1: 'Use with care: the ACS margin of error is large for an area this size (coefficient of variation 0.15–0.30)', 2: 'Unreliable: the ACS margin of error is very large for an area this size (coefficient of variation over 0.30)' };
   const flagMark = f => f === '1' ? `<span class="pl-flag" title="${FLAG_T[1]}" aria-label="use with care">*</span>` : f === '2' ? `<span class="pl-flag" title="${FLAG_T[2]}" aria-label="unreliable">†</span>` : '';
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
@@ -146,7 +152,9 @@
             val.unit.set(u.id, v);
             const P = G.parts && G.parts[u.id];
             for (const lv of ['district', 'subregion', 'metro']) {
-              if (P && lv !== 'metro') { P.forEach(([d, s, sas, sh]) => { const k = lv === 'district' ? d : s; if (!k) return; const pv = val.subarea.size ? sas.reduce((t, a) => t + (val.subarea.get(a) || 0), 0) : v * sh.u_pop; val[lv].set(k, (val[lv].get(k) || 0) + pv); }); continue; }
+              // a part made of subareas sums their values; one with community areas (a subarea split between districts,
+              // release 1.9) takes the unit's value by the part's key share
+              if (P && lv !== 'metro') { P.forEach(([d, s, sas, sh]) => { const k = lv === 'district' ? d : s; if (!k) return; const kk = spec[field] && spec[field][0] === 'key' ? spec[field][1] : 'u_pop'; const pv = val.subarea.size && sas.every(a => val.subarea.has(a)) ? sas.reduce((t, a) => t + (val.subarea.get(a) || 0), 0) : v * (sh[kk] ?? sh.u_pop); val[lv].set(k, (val[lv].get(k) || 0) + pv); }); continue; }
               const k = GE.keyOf(u.id, lv); if (k) val[lv].set(k, (val[lv].get(k) || 0) + v);
             }
           }
@@ -301,18 +309,18 @@
     // work inside is measured for districts and subregions only (commuting by district)
     const wiOff = state.level === 'unit' || state.level === 'subarea' || state.level === 'community';
     d3.select('#mv-shade option[value="g:work_inside"]').property('disabled', wiOff).text(wiOff ? 'Work inside (districts and sub-metros only)' : 'Work inside (commuting)');
-    // community areas: no pillar points, no QCEW or BEA figures; colour scales over all metros need every metro's file
+    // community areas: no pillar points, no modelled QCEW or BEA figures; colour scales over all metros need every metro's file
     const cm = state.level === 'community';
     d3.selectAll('#mv-shade optgroup[data-k="pil"] option').property('disabled', cm);
-    d3.selectAll('#mv-shade optgroup[data-k="ind"] option').property('disabled', function () { return cm && IND && KEYED(catOf(this.value.slice(2))); });
+    d3.selectAll('#mv-shade optgroup[data-k="ind"] option').property('disabled', function () { return cm && IND && KEYED_C(catOf(this.value.slice(2))); });
     setPressed('#mv-scale', 'v', state.scale);
     $('mv-lines-f').style.display = state.level === 'unit' ? '' : 'none';
     $('mv-lines').checked = state.lines;
   }
-  // a shade that has no value at the community level (pillar points, QCEW and BEA) falls back to settlement type there
+  // a shade that has no value at the community level (pillar points, modelled QCEW and BEA) falls back to settlement type there
   function shadeFit() {
     if (state.level !== 'community') return;
-    if (state.shade.startsWith('p:') || state.shade === 'g:work_inside' || (state.shade.startsWith('i:') && IND && KEYED(catOf(state.shade.slice(2))))) state.shade = 'g:settle';
+    if (state.shade.startsWith('p:') || state.shade === 'g:work_inside' || (state.shade.startsWith('i:') && IND && KEYED_C(catOf(state.shade.slice(2))))) state.shade = 'g:settle';
   }
   // community areas: All metros and Similar size need every area's values (communities/all.json, about 0.9 MB compressed),
   // loaded on first use; until it arrives they show national classes
@@ -395,7 +403,7 @@
     const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
     return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 1,621 subareas', subarea: 'all 1,621 subareas', units: 'all 3,315 atlas units', districts: 'all 365 districts', subregions: 'all 85 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
+  const REF = { subareas: 'all 1,621 subareas', subarea: 'all 1,621 subareas', units: 'all 3,315 atlas units', districts: 'all 386 districts', subregions: 'all 86 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea', communities: 'community' };
   REF.communities = REF.community = 'the community areas loaded so far';   // all 10,442 once communities/all.json is in (injectAll)
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
@@ -722,7 +730,7 @@
     const nm = p => COMM.byId.has(p) ? [COMM.byId.get(p).n, COMM.byId.get(p).cbsa] : P.pn[p] || [p, a.cbsa];
     return `<div class="pl-peers"><span class="pl-of">Most similar community areas on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
       ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const [n, mc] = nm(p.id); const df = p.j >= 0 ? a.file.fields[p.j] : null; return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(n)}</button> <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span> <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${df ? ` · differs most in ${esc(diffLab(df))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP are not available for community areas and drop out. Standardized over all 10,442 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP (shared from the parent area at this level) drop out. Standardized over all 10,442 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
   }
   function peersHtml(lv, id) {
     if (lv === 'community') return commPeersHtml(id);
@@ -775,14 +783,16 @@
     } else rows.push(`<tr class="theme"><td colspan="${ncol}">Pillar points: loading…</td></tr>`);
     for (const [grp, cs] of groupsOf(IND.catalogue.map((c, i) => ({ ...c, i })).filter(c => !NORANK.has(c.id)))) {
       rows.push(`<tr class="theme"><td colspan="${ncol}">${esc(grp)}</td></tr>`);
-      if (lv === 'community' && cs.every(c => KEYED(c))) { rows.pop(); continue; }   // a group of QCEW or BEA indicators only
       for (const c of cs) {
-        if (lv === 'community' && KEYED(c)) continue;   // jobs, wages, GDP, income by place of work: not at this level
-        const keyed = lv === 'subarea' && KEYED(c), nr = keyed;
-        const x = row ? row[c.i] : null, rk = nr ? null : lv === 'community' ? commRank(id, c.id) : indRank(il, c.id, x), ot = openTop(c, x), t = x == null ? null : ot ? 'estimated' : tierOf(c, il, id);
-        const fl = lv === 'community' && x != null ? commFlag(id, c.id) : '0';
-        rows.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : ''}${ot ? ' · ' + ot : ''}">
-          <td>${esc(c.label)}${keyed ? ' <span class="pl-of">(keyed)</span>' : ''}</td><td class="n${fl === '2' ? ' pl-unrel' : ''}"><span class="pl-tier ${t || ''}" title="${t ? esc(TT[t]) : ''}">${fmtInd(c, x)}</span>${flagMark(fl)}</td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
+        // community areas (release 1.9): QCEW jobs are the parent's shared by LODES jobs at the area's workplaces; pay, output
+        // and income are modelled (the parent's shared by keys: experimental), shown greyed and not ranked
+        const cm = lv === 'community' && KEYED(c) ? commModel(id, c.id) : null;
+        const keyed = (lv === 'subarea' && KEYED(c)) || cm === 'model', nr = keyed;
+        const x = row ? row[c.i] : null, rk = nr ? null : lv === 'community' ? commRank(id, c.id) : indRank(il, c.id, x), ot = openTop(c, x), t = x == null ? null : ot ? 'estimated' : cm ? 'estimated' : tierOf(c, il, id);
+        const fl = lv === 'community' && x != null ? commFlag(id, c.id) : '0', sm = fl !== '0' ? commSmooth(id, c.id) : null;
+        const tip = keyed && cm ? ' · modelled (experimental): the parent area’s figure shared by allocation keys, not a measurement of the community area' : keyed ? ' · for a subarea, the parent’s figure shared by allocation keys, not a measurement of the subarea' : cm ? ' · the parent area’s QCEW jobs shared by the LODES jobs counted at this area’s workplaces' : '';
+        rows.push(`<tr data-shade="i:${c.id}" class="${cur === 'i:' + c.id ? 'cur' : ''}${keyed ? ' keyed' : ''}" title="${esc(c.source + ', ' + c.year)}${tip}${ot ? ' · ' + ot : ''}">
+          <td>${esc(c.label)}${cm === 'model' ? ' <span class="pl-of">(modelled)</span>' : cm ? ' <span class="pl-of">(LODES-shared)</span>' : keyed ? ' <span class="pl-of">(keyed)</span>' : ''}</td><td class="n${fl === '2' ? ' pl-unrel' : ''}"><span class="pl-tier ${t || ''}" title="${t ? esc(TT[t]) : ''}">${fmtInd(c, x)}</span>${flagMark(fl)}${sm != null ? `<span class="pl-sm" title="Smoothed (experimental): shrunk towards the parent area’s rate by empirical Bayes, in proportion to the margin of error">smoothed ${fmtInd(c, sm)}</span>` : ''}</td>${comp ? `<td class="n s">${fmtInd(c, indVal(comp[0], comp[1], c.id))}</td>` : ''}
           <td class="n s">${fmtInd(c, IND.us[c.i])}</td><td class="n s">${rankTxt(rk)}</td></tr>`);
       }
     }
@@ -791,7 +801,7 @@
     const flagNote = lv === 'community' ? ' <span class="pl-flag">*</span> use with care, <span class="pl-flag">†</span> unreliable: the ACS 2020–2024 margin of error is large for an area this size (coefficient of variation over 0.15, over 0.30; medians, the Gini index, CDC PLACES, life expectancy and mobility are not flagged).' : '';
     const stv = stOf(lv, id), stHtml = stv != null ? `<p class="note">Settlement type: <b>${esc(stLabel(stv))}</b> (the type of tract holding the most residents; shares under Settlement type below).</p>` : '';
     box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${stHtml}${kidHtml}${peersHtml(lv, id)}
-      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas.${flagNote} Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : lv === 'community' ? `Community areas: population, ACS, life expectancy, mobility, CDC PLACES and settlement figures are sums of their 2020 tracts (the 2025 estimate from the sub-county method, rounded within the parent); jobs, wages, GDP, income by place of work and pillar points are not shown at this level. Open its parent (above) for those.` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are the parent\u2019s figures (a county piece, or a whole county with two or more PUMA parts of 30,000+ residents) shared by the same allocation keys one level down (estimated); pillar points place each pillar\u2019s own sources (estimated). Open its parent (above) to see it in a pillar.`}</p>
+      <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas.${flagNote} Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : lv === 'community' ? `Community areas: population, ACS, life expectancy, mobility, CDC PLACES and settlement figures are sums of their 2020 tracts (the 2025 estimate from the sub-county method, rounded within the parent). Jobs are the parent area’s QCEW jobs shared by the LODES jobs counted at the area’s workplaces; pay, GDP and income are <b>modelled</b> (the parent’s figures shared by allocation keys; experimental, greyed and not ranked). <b>Smoothed</b> values (experimental) beside flagged rates shrink them towards the parent area’s rate by empirical Bayes. Pillar points are not shown at this level: open its parent (above) for those.` : `Subareas: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are the parent\u2019s figures (a county piece, or a whole county with two or more PUMA parts of 30,000+ residents) shared by the same allocation keys one level down (estimated); pillar points place each pillar\u2019s own sources (estimated). Open its parent (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
       <tbody>${rows.join('')}</tbody></table></div>`;
     d3.selectAll('#pl-profile tbody tr[data-shade]').on('click', function () { state.shade = this.dataset.shade; controls(); redraw(); });

@@ -4,7 +4,8 @@ The area panels list named facilities (largest hospitals, banking headquarters, 
 refineries, power plants, parks, theme park complexes, airports, ports) from each pillar's detail file, which places
 each in a county. At the atlas levels a county with pieces or subareas is more than one unit, and a unit split between
 districts is in more than one district, so the county alone cannot say which area holds a facility. This script gives
-each listed facility in such a county its block (the subarea of a unit that has them, else the unit), or several blocks
+each listed facility in such a county its block (the subarea of a unit that has them, else the unit; the community area
+where a subarea or a unit without subareas is split between districts, release 1.9), or several blocks
 with shares for facilities that cover ground or have several sites, from the same sources the pillar builders place
 their points with:
   hospitals          CMS Provider of Services ZIP (name matched within the county, as build_health_units.py) -> the
@@ -47,12 +48,27 @@ def main():
     for f in SA:
         sub_of[f["properties"]["piece_id"]].append(f)
     ugeo = {f["properties"]["unit_id"]: f["geometry"] for f in json.load(open(os.path.join(R, "units", "atlas_units.geojson")))["features"]}
+    # (release 1.9) a subarea split between districts, and a split unit without subareas, by their community areas
+    M = os.path.join(R, "metros")
+    xs_ = list(csv.DictReader(open(os.path.join(M, "crosswalk_subarea_metro.csv"))))
+    split_s = {r["subarea_id"] for r in xs_ if r.get("split") == "True"}
+    split_u = {r["unit_id"] for r in csv.DictReader(open(os.path.join(M, "crosswalk_unit_metro.csv"))) if r.get("split") == "True"}
+    com_of = collections.defaultdict(list)   # parent (subarea or unit) -> its community areas, where they are blocks
+    cpar = {r["community_id"]: r["parent_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "community_areas_summary.csv")))}
+    for f in json.load(open(os.path.join(R, "pieces", "community_areas.geojson")))["features"]:
+        com_of[cpar[f["properties"]["community_id"]]].append(f)
     cblocks = collections.defaultdict(list)   # county -> [(block, geometry)]
+    cb = lambda fs: [(f["properties"]["community_id"], shape(f["geometry"])) for f in fs]
     for k, u in units.items():
         if sub_of.get(k):
-            cblocks[u["county_fips"]] += [(f["properties"]["subarea_id"], shape(f["geometry"])) for f in sub_of[k]]
+            for f in sub_of[k]:
+                sa = f["properties"]["subarea_id"]
+                cblocks[u["county_fips"]] += cb(com_of[sa]) if sa in split_s else [(sa, shape(f["geometry"]))]
+        elif k in split_u:
+            cblocks[u["county_fips"]] += cb(com_of[k])
         else:
             cblocks[u["county_fips"]].append((k, shape(ugeo[k])))
+    blockset = {b for bs in cblocks.values() for b, _ in bs}
     NEED = {c for c, bs in cblocks.items() if len(bs) > 1}
     ct_blocks = [x for c, bs in cblocks.items() if c.startswith("09") for x in bs]
 
@@ -71,10 +87,12 @@ def main():
 
     # tracts: block, county, jobs (all, finance, health care) from LODES WAC
     t_sa = {r["tract_geoid"]: r["subarea_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv"))) if r["subarea_id"]}
+    t_com = {r["tract_geoid"]: r["community_id"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_community.csv")))}
     t_blk, t_cty = {}, {}
     for r in csv.DictReader(open(os.path.join(R, "units", "crosswalk_tract_unit.csv"))):
         if r["unit_id"] in units and units[r["unit_id"]]["county_fips"] in NEED:
-            t_blk[r["tract_geoid"]] = t_sa.get(r["tract_geoid"]) or r["unit_id"]; t_cty[r["tract_geoid"]] = units[r["unit_id"]]["county_fips"]
+            t = r["tract_geoid"]; k = t_com.get(t)
+            t_blk[t] = k if k in blockset else t_sa.get(t) or r["unit_id"]; t_cty[t] = units[r["unit_id"]]["county_fips"]
     jobs = collections.defaultdict(lambda: [0, 0, 0])
     for s2 in sorted({c[:2] for c in NEED}):
         st = bk.ST[s2]

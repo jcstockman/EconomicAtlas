@@ -539,8 +539,28 @@ def main():
         for sa in sorted(sub_piece):
             w.writerow([sa, sub_piece[sa]] + ["" if scomp[sa][n] is None else round(scomp[sa][n], 3) for n in names])
 
-    with open(os.path.join(HERE, "components_communities.csv"), "w", newline="") as fh:   # no QCEW or BEA columns
-        cn = [n for n in names if not (n.startswith("qcew_") or n in BEA_COMP)]
+    # community areas (release 1.9): their parent's (subarea's or unit's) QCEW and BEA figures shared among them by the
+    # community keys (regions/keys/keys_communities.csv) in the same way. Modelled: jobs are LODES counts at the workplace,
+    # but pay, output and income are the parent's, shared by its areas' jobs, wage-weighted jobs and residents' income
+    ckey = {}
+    with open(os.path.join(R, "keys", "keys_communities.csv")) as fh:
+        rr = csv.DictReader(fh); need = sorted({k for ks in SKEY.values() for k in ks})
+        for r in rr:
+            ckey[r["community_id"]] = {k: float(r[k]) for k in need}
+    cpop = {k: ccomp[k]["pop2025"] for k in comm_head}
+    for n in [x for x in names if x.startswith("qcew_") or x in BEA_COMP]:
+        if n == "qcew_job_weeks":
+            continue
+        kv = cpop if n == "bea_population" else {k: sum(ckey.get(k, {}).get(x, 0.0) for x in SKEY[n]) for k in comm_head}
+        for p, ks in cpar.items():
+            v = (scomp[p] if p in scomp else comp[p])[n]; t = sum(kv[k] for k in ks); w = kv if t > 0 else cpop
+            t = t if t > 0 else sum(cpop[k] for k in ks)
+            for k in ks:
+                ccomp[k][n] = None if v is None else v * w[k] / t if t else None
+    for k in comm_head:
+        j = ccomp[k]["qcew_jobs"]; ccomp[k]["qcew_job_weeks"] = None if j is None else j * 52
+    with open(os.path.join(HERE, "components_communities.csv"), "w", newline="") as fh:   # QCEW and BEA columns modelled
+        cn = names
         w = csv.writer(fh); w.writerow(["community_id", "parent_id"] + cn)
         for k in sorted(comm_head):
             w.writerow([k, comm_head[k]["parent_id"]] + ["" if ccomp[k][n] is None else round(ccomp[k][n], 3) for n in cn])
@@ -549,7 +569,7 @@ def main():
         """component sums over members: atlas units, or subareas (the parts of units split between districts)"""
         out = {}
         ms = set(members)
-        C = lambda m: comp[m] if m in comp else scomp[m]
+        C = lambda m: comp[m] if m in comp else scomp[m] if m in scomp else ccomp[m]
         for n in names:
             if n in BEA_COMP:
                 vs, used = [], set()
@@ -596,10 +616,13 @@ def main():
     D = {r["district_id"]: r for r in csv.DictReader(open(os.path.join(M, "districts.csv")))}
     S = {r["subregion_id"]: r for r in csv.DictReader(open(os.path.join(M, "subregions.csv")))}
     dmem, smem, cmem, ctitle = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list), {}
-    # a unit split between districts (geography release 1.8) adds to each by its subareas there
-    xsp = os.path.join(M, "crosswalk_subarea_metro.csv")
+    # a unit split between districts (geography release 1.8) adds to each by its subareas there; a subarea split between
+    # them, or a split unit without subareas (release 1.9: districts drawn from community areas), by its community areas
+    xsp, xcp = os.path.join(M, "crosswalk_subarea_metro.csv"), os.path.join(M, "crosswalk_community_metro.csv")
     xs = list(csv.DictReader(open(xsp))) if os.path.exists(xsp) else []
-    split_u = {r["unit_id"] for r in xs}
+    xc = list(csv.DictReader(open(xcp))) if os.path.exists(xcp) else []
+    split_u = {r["unit_id"] for r in xw if r.get("split") == "True"} | {r["unit_id"] for r in xs}
+    split_s = {r["subarea_id"] for r in xs if r.get("split") == "True"}
     for r in xw:
         cmem[r["cbsa"]].append(r["unit_id"])
         if r["unit_id"] in split_u:
@@ -608,9 +631,16 @@ def main():
         if r["subregion_id"]:
             smem[r["subregion_id"]].append(r["unit_id"])
     for r in xs:
+        if r["subarea_id"] in split_s:
+            continue
         dmem[r["district_id"]].append(r["subarea_id"])
         if r["subregion_id"]:
             smem[r["subregion_id"]].append(r["subarea_id"])
+    for r in xc:
+        if r["parent_id"] in split_s or (r["parent_id"] == r["unit_id"] and r["unit_id"] in split_u):
+            dmem[r["district_id"]].append(r["community_id"])
+            if r["subregion_id"]:
+                smem[r["subregion_id"]].append(r["community_id"])
     for d in D.values():
         ctitle[d["cbsa"]] = d["cbsa_title"]
     iids = [c[0] for c in CATALOGUE]

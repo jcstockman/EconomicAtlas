@@ -6,9 +6,10 @@ and the 58 metro areas) without rebuilding it:
   units        every atlas unit: [unit_id, name, county_fips, state postal, metro (CBSA of the 58, or ""), subregion_id,
                district_id, pop2025]
   districts, subregions, metros   {id: [name, metro, subregion]} for the levels above the units
-  parts        {unit_id: [[district_id, subregion_id, [subarea_id, ...], {key_id: share}], ...]} for the units split between
+  parts        {unit_id: [[district_id, subregion_id, [subarea_id or community_id, ...], {key_id: share}], ...]} for the units split between
                districts (release 1.8): the unit's row names the district holding most of its people; at the district and
-               subregion levels its values are shared among its parts by the same keys, one level down
+               subregion levels its values are shared among its parts by the same keys, one level down (community areas,
+               two levels down, where a subarea is itself split: release 1.9)
   split        {county_fips: [piece_id, ...]} for the 64 counties with pieces (55 split into several; 9 kept whole as one
                piece, share 1)
   keys         {key_id: {county_fips: [share per piece]}}: how a county figure is shared among its pieces
@@ -33,7 +34,7 @@ cover) as TopoJSON in the form of the atlas's counties-2023.json (object "counti
 topology-aware (6% of vertices kept), so the pillar map draws atlas units with its county code.
 usage: python3 build_atlas_geo.py --pillars DIR --out FILE [--mapshaper PATH]   (DIR: the atlas's data/pillars)
 """
-import argparse, csv, json, os, subprocess
+import argparse, collections, csv, json, os, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(HERE, "..")
@@ -249,16 +250,55 @@ def main():
         metros[f["properties"]["cbsa"]] = [f["properties"]["cbsa_title"], f["properties"]["cbsa"], ""]
     # split units (geography release 1.8): a unit whose subareas lie in more than one district adds to each district by
     # its part there: [district, subregion, [subarea ids], {key: the part's share of the unit}] per part
+    # (release 1.9) a subarea split between districts, or a split unit without subareas, adds by its community areas: a
+    # community area's share of the unit is its parent subarea's share times its own share of the subarea, by the same
+    # keys once more (regions/keys/keys_communities.csv, components_communities.csv)
     parts = {}
-    xsp = os.path.join(R, "metros", "crosswalk_subarea_metro.csv")
-    for r in (csv.DictReader(open(xsp)) if os.path.exists(xsp) else []):
+    xsp, xcp = os.path.join(R, "metros", "crosswalk_subarea_metro.csv"), os.path.join(R, "metros", "crosswalk_community_metro.csv")
+    xs_ = list(csv.DictReader(open(xsp))) if os.path.exists(xsp) else []
+    xc_ = list(csv.DictReader(open(xcp))) if os.path.exists(xcp) else []
+    split_s = {r["subarea_id"] for r in xs_ if r.get("split") == "True"}
+    split_u = {r["unit_id"] for r in xw.values() if r.get("split") == "True"}
+    for r in xs_:
+        if r["subarea_id"] not in split_s:
+            u = r["unit_id"]; P = parts.setdefault(u, {})
+            P.setdefault(r["district_id"], [r["district_id"], r["subregion_id"], [], {}])[2].append(r["subarea_id"])
+    cm = [r for r in xc_ if r["parent_id"] in split_s or (r["parent_id"] == r["unit_id"] and r["unit_id"] in split_u)]
+    for r in cm:
         u = r["unit_id"]; P = parts.setdefault(u, {})
-        P.setdefault(r["district_id"], [r["district_id"], r["subregion_id"], [], {}])[2].append(r["subarea_id"])
+        P.setdefault(r["district_id"], [r["district_id"], r["subregion_id"], [], {}])[2].append(r["community_id"])
+    cshare = {}
+    if cm:
+        ccomp = {r["community_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "components_communities.csv")))}
+        ckey = {r["community_id"]: r for r in csv.DictReader(open(os.path.join(R, "keys", "keys_communities.csv")))}
+        cpar = collections.defaultdict(list)
+        for k, r in ccomp.items():
+            cpar[r["parent_id"]].append(k)
+        def ccv(c, k):
+            r = ccomp[c]
+            if k == "u_onh":
+                f = lambda x: float(r[x] or 0)
+                return max(0.0, f("acs_hisp_base") - sum(f(x) for x in ("acs_hispanic", "acs_nh_white", "acs_nh_black", "acs_nh_asian")))
+            v = r[COMP[k][0]] if k in COMP else ckey.get(c, {}).get(k, "")
+            return float(v) if v not in ("", None) else 0.0
+        for p_ in {r["parent_id"] for r in cm}:
+            ks = cpar[p_]
+            for k in sorted(used):
+                vs = [ccv(c, k) for c in ks]; t = sum(vs)
+                if t <= 0:
+                    vs = [ccv(c, POP) for c in ks]; t = sum(vs) or 1.0
+                for c, v in zip(ks, vs):
+                    cshare.setdefault(c, {})[k] = v / t
+    pof = {r["community_id"]: r["parent_id"] for r in cm}
     for u, P in parts.items():
-        idx = {sa: j for j, sa in enumerate(subs[u])}
+        idx = {sa: j for j, sa in enumerate(subs.get(u, []))}
+        def msh(m, k):
+            if m in idx:
+                return skeys[k][u][idx[m]]
+            p_ = pof[m]
+            return cshare[m][k] * (1.0 if p_ == u else skeys[k][u][idx[p_]])
         for pt in P.values():
-            js_ = [idx[sa] for sa in pt[2]]
-            pt[3] = {k: round(sum(skeys[k][u][j] for j in js_), 6) for k in sorted(used)}
+            pt[3] = {k: round(sum(msh(m, k) for m in pt[2]), 6) for k in sorted(used)}
         parts[u] = sorted(P.values())
     out = {"note": "Atlas geography for every pillar: county rows -> atlas units (whole counties unchanged; pieces by key share) "
                    "-> districts, subregions, metro areas. Keyed piece values are interim until each pillar is rebuilt on atlas units.",

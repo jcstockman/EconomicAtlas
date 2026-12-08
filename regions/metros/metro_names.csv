@@ -45,7 +45,7 @@ id,level,name,confidence,note
 16980-D05,district,South Side & Far South Side,high,same area as the piece
 16980-D06,district,Downtown & North Side,high,
 16980-D07,district,Fox Valley & DeKalb,high,"Fox Valley (Aurora, Elgin, St. Charles, Oswego) = Kane+Kendall; DeKalb named"
-16980-D08,district,Will & Grundy,high,
+16980-D08,district,Will County,high,1.9: now all of Will County (Grundy in D27)
 16980-D09,district,Northwest Indiana,high,"Lake, Porter, Jasper, Newton IN; same area as S06"
 16980-D10,district,"Lake County, IL",high,Same area as S07
 16980-D11,district,Northwest Side & North Shore,high,same area as the piece
@@ -110,7 +110,7 @@ id,level,name,confidence,note
 26420-S03,subregion,Inner Houston & Fort Bend,high,"Inner Houston piece, Fort Bend and Austin counties"
 26420-S04,subregion,"West Houston: Cypress, Memorial & Katy",high,"Cypress, Jersey Village & Memorial and Southwest Houston, Alief & Katy pieces; Waller"
 26900-D01,district,"North & East Indianapolis, Madison & Hancock",high,"'& Suburbs' overclaims: the main north suburbs (Carmel, Fishers) are in Hamilton & Tipton"
-26900-D02,district,Hamilton & Tipton,high,
+26900-D02,district,Hamilton County,high,1.9: now all of Hamilton County (Tipton in D04)
 26900-D03,district,"Downtown, West & South Indianapolis, Hendricks & Johnson",high,"Piece name kept whole, so the district holding Downtown says so (as Chicago, Dallas, LA); Hendricks and Johnson are the two largest outer counties. Review 3"
 27260-D01,district,"Southside, the Beaches, St. Johns & Clay",high,"; follows piece rename 1.3.1 (was Southside, Beaches, St. Johns & Clay)"
 27260-D02,district,"Downtown, Northside, Westside & Nassau",high,Baker omitted
@@ -631,3 +631,310 @@ id,level,name,confidence,note
 47900-D14,district,"Stafford, Spotsylvania, Fauquier & Culpeper",medium,"Fredericksburg city (~6%), Warren (~8%), Rappahannock left out"
 47900-S04,subregion,"Loudoun, Prince William & Fredericksburg",medium,"Fredericksburg stands for Stafford-Spotsylvania-Fredericksburg (D14); Jefferson WV, Clarke, Fauquier, Culpeper, Warren unnamed"
 47900-S05,subregion,"Arlington, Alexandria & Fairfax",high,All of Fairfax County plus the inner cities
+16980-D22,district,West & Northwest Sides & Near West Suburbs,medium,"Austin, North Lawndale, Humboldt Park SW, Belmont Cragin, Portage Park, Dunning, Jefferson Park, O'Hare plus Oak Park, Proviso (Maywood, Melrose Park, Bellwood) & Elmwood Park; only 57% of old 'West Side & Near West Suburbs', so not reused"
+16980-D23,district,Northwest Indiana,high,"All of Lake, Porter, Jasper & Newton IN; established name (OMB division plus Newton)"
+16980-D24,district,"Far North Side, Skokie & North Shore",medium,"Norwood Park, West Ridge, Albany Park, Forest Glen (city's Far North Side, part) plus Evanston, Wilmette, Winnetka, Glencoe, Skokie, Niles, Glenview, Northbrook, Park Ridge, Des Plaines; core Northwest Side is in D22 so 'Northwest Side & North Shore' not reused"
+16980-D25,district,"Southwest Side, Bronzeville, Cicero & Berwyn",medium,"Pilsen, Little Village, Bridgeport, Back of the Yards, Gage Park, Brighton Park, Garfield Ridge, Clearing, Chicago Lawn N; Grand Blvd & Douglas (Bronzeville); Englewood now in D26"
+16980-D26,district,South Side & Far South Side,medium,"Hyde Park, Woodlawn, South Shore, Englewood, Chatham, Auburn Gresham, Grand Crossing, Roseland, Pullman, Beverly, Morgan Park, Hegewisch, plus Ashburn/West Lawn & Evergreen Park; Bronzeville is in D25"
+16980-D27,district,"McHenry, Kendall, DeKalb & Grundy",high,All four counties (Kendall/Grundy share incl. far west Joliet & Minooka)
+16980-D28,district,Northwest Cook,high,"Reused: 100% of this is old 'Northwest Cook' (69% of it): Schaumburg, Palatine, Arlington Heights, Mount Prospect, Wheeling, Hoffman Estates, Streamwood, Elk Grove"
+16980-D29,district,South Cook,high,"South suburban Cook (Southland): Calumet City, Dolton, Harvey, Chicago Heights, Tinley Park, Oak Forest, Homewood-Flossmoor, Matteson, Lansing, Park Forest; pairs with Northwest Cook"
+16980-D30,district,Southwest Cook,high,"Oak Lawn, Burbank, Palos, Orland Park, Lemont, Blue Island, Alsip, Chicago Ridge, Western Springs; Mount Greenwood (city, ~4%) included"
+16980-D31,district,South DuPage,high,"Naperville, Downers Grove, Lisle, Woodridge, Darien, Westmont, Hinsdale & DuPage part of Aurora; pairs with North DuPage"
+16980-S12,subregion,"Downtown, North, West & Southwest Sides",medium,"Three city districts; near west suburbs (Oak Park, Proviso, Cicero, Berwyn) left unnamed"
+16980-S13,subregion,"DuPage, Kane, McHenry & Kendall",high,All of DuPage and Kane plus D27; DeKalb (5%) and Grundy (3%) left out
+16980-S14,subregion,"North Shore, Northwest Cook & Lake County",medium,"Lake County IL (D10), Northwest Cook (D28) and D24; Far North Side city neighbourhoods in D24 left unnamed"
+16980-S15,subregion,"South Cook, Southwest Cook & Will",high,Lists the three districts
+16980-S16,subregion,South Side & Northwest Indiana,high,Reused: 100% of this is old S10 (68% of it); Southwest Side now in S12
+17140-D07,district,Northern Kentucky,high,"Kenton, Boone, Campbell, Grant, Pendleton, Gallatin, Bracken; established regional name"
+17140-D08,district,West Side & Dearborn,medium,"Cincinnati's West Side (Westwood, Price Hill, Cheviot, Delhi, Green Twp, Colerain, Harrison, College Hill) plus Dearborn IN; Franklin IN (5%) left out"
+17140-D09,district,"Downtown, Uptown, East Side & North Suburbs",medium,"Downtown, Uptown (Clifton, CUF, Avondale), East Side (Hyde Park, Oakley, Mt Washington, Anderson) and north/northeast suburbs (Reading, Sharonville, Blue Ash, Montgomery, Wyoming, Forest Park)"
+17410-D06,district,"Central Cleveland, West Side & South Suburbs",high,"Reused: 100% of this is old D04 (84% of it); holds Downtown, Ohio City, Tremont, Lakewood, Westlake, Parma, Strongsville, Brecksville"
+17410-D07,district,East Side & Eastern Suburbs,high,"City East Side (Glenville, Hough, Collinwood, Lee-Harvard, Slavic Village) plus Heights, Euclid, Mayfield, Solon, Beachwood and southeast Garfield/Maple Hts & Bedford"
+17410-D08,district,"Lake, Geauga & Ashtabula",high,All three counties
+18140-D06,district,"Delaware, Licking, Fairfield & Union",high,"Reused: 88% of this is old D03 (100% of it); Pickaway, Madison, Morrow, Perry, Hocking (~23%) left out"
+19820-D12,district,South & Central Oakland,medium,"Royal Oak, Southfield, Farmington Hills, Birmingham, Bloomfield, West Bloomfield plus Troy, Rochester Hills, Pontiac, Waterford, Auburn Hills; more than old 'South Oakland'"
+19820-D13,district,South & Central Macomb,high,"Warren, Sterling Heights, Clinton, Shelby & Macomb Twps, Roseville, Eastpointe, St. Clair Shores; north Macomb is in D17, so not 'Macomb County'"
+19820-D14,district,Western Wayne & Downriver,medium,"Canton, Plymouth, Northville, Westland, Romulus, Van Buren plus Downriver (Taylor, Southgate, Wyandotte, Brownstown); Livonia/Redford are in D15"
+19820-D15,district,"Detroit West Side, Dearborn & Livonia",high,"West and southwest Detroit plus Dearborn, Dearborn Heights, Redford & Livonia"
+19820-D16,district,North & West Oakland & Livingston,high,"Novi, Commerce, White Lake, Highland plus Orion, Oxford, Independence; all of Livingston; style as earlier 'South & West Oakland & Livingston'"
+19820-D17,district,"St. Clair, Lapeer & North Macomb",high,"Chesterfield, Washington Twp, Lenox, New Baltimore, Romeo"
+19820-D18,district,"Downtown, East Side & the Grosse Pointes",medium,"Downtown/Midtown Detroit and the east side plus Hamtramck, Highland Park, Harper Woods (unnamed) and the Grosse Pointes"
+19820-S05,subregion,"Oakland, Macomb & Detroit East Side",medium,"Livingston, St. Clair, Lapeer (~15%) left out; Downtown Detroit (in D18) unnamed"
+19820-S06,subregion,"Detroit West Side, Western Wayne & Downriver",medium,"All Wayne except D18; not 'Wayne County' since downtown, east side & Grosse Pointes are in S05; Dearborn unnamed"
+24340-D04,district,"Kent, Ionia, Montcalm & Barry",medium,"Grand Rapids and ~90% of Kent plus three rural counties (8% each, so none dropped); southwest Kent (Byron, Cutlerville, SW Wyoming) is in D05"
+24340-D05,district,Ottawa County & Southwest Kent,high,"All of Ottawa (Holland, Grand Haven, Jenison, Allendale) plus SW Wyoming, Byron Twp, Cutlerville"
+26900-D04,district,"Hendricks, Johnson, Madison & Hancock",medium,"Four largest donut counties; Boone, Morgan, Shelby (~25%) and Brown/Tipton left out for length; 'donut counties' would overclaim Hamilton (D02)"
+26900-D05,district,"Downtown, North & West Indianapolis",high,"Downtown, Near East/Westside, Butler-Tarkington, Meridian-Kessler, Nora, Pike, Wayne Twp, Speedway, Lawrence"
+26900-D06,district,South & East Indianapolis,high,"Perry (Southport), Decatur, Franklin & Warren Twps, Beech Grove, Fountain Square, Irvington"
+28140-D04,district,"Overland Park, Olathe & Miami County",medium,"Most of Johnson County KS (Overland Park, Olathe, Leawood, Prairie Village, Gardner) plus Miami & Linn; Shawnee/Lenexa are in D05 so not 'Johnson County'"
+28140-D05,district,"Wyandotte, Leavenworth, Shawnee & Lenexa",high,Kansas City KS (Wyandotte) and Leavenworth County plus northwest Johnson County
+33340-D04,district,"Waukesha, Washington & Ozaukee",high,"All three counties, the 'WOW counties'"
+33340-D05,district,"Milwaukee North Side, Wauwatosa & North Shore",high,"North Side, Wauwatosa & North Shore piece name with Milwaukee prefix (as D03); includes Lower East Side, Glendale, Whitefish Bay, Shorewood"
+33460-D11,district,"Minneapolis, Bloomington & Southwest Suburbs",medium,"All of Minneapolis plus Bloomington, Richfield, Edina, St. Louis Park, Hopkins, Minnetonka, Eden Prairie"
+33460-D12,district,"Scott, Wright, Carver & Sherburne",high,Le Sueur and Mille Lacs (~10%) left out
+33460-D13,district,Washington County & St. Croix Valley,medium,"Woodbury, Cottage Grove, Stillwater, Forest Lake plus St. Croix & Pierce WI and Chisago; Isanti (8%) left out"
+33460-D14,district,"Brooklyn Park, Maple Grove & Plymouth",high,"Northwest suburban Hennepin (Brooklyn Center, Champlin, Crystal, New Hope, Golden Valley, Rogers, Wayzata)"
+33460-D15,district,Dakota County,high,Single-county rule
+33460-D16,district,Anoka County,high,Single-county rule
+33460-S05,subregion,"Hennepin, Ramsey, Anoka & Washington",high,"All four core counties; St. Croix, Pierce, Chisago, Isanti (~10%) left out"
+33460-S06,subregion,"Dakota, Scott, Wright & Carver",medium,"Sherburne (10%), Le Sueur & Mille Lacs left out; old 'West & South Metro' not reused since west suburbs are now in S05"
+41180-D06,district,West & South County,high,"West and South St. Louis County (Chesterfield, Kirkwood, Webster Groves, Affton, Oakville, Mehlville, Ballwin, Wildwood); established local terms"
+41180-D07,district,"Jefferson, Franklin, Lincoln & Warren",high,All four counties
+41180-D08,district,St. Charles County,high,Single-county rule
+41180-S04,subregion,"St. Louis City, County & St. Charles",high,"St. Louis city, all of St. Louis County and St. Charles County"
+41180-S05,subregion,"Metro East, Jefferson & Franklin",medium,Illinois side plus outer Missouri counties across the river; Lincoln & Warren (~9%) left out
+10900-D03,district,"Northampton, Warren & Carbon",high,"Whole Northampton, Warren and Carbon counties; old 'Northampton & Warren' plus Carbon (13%)"
+10900-D04,district,Lehigh County,high,Single-county rule (whole county)
+14460-D08,district,"Cambridge, Somerville, Malden & Woburn",medium,"Also Medford, Everett, Arlington, Belmont, Watertown, Lexington, Melrose, Reading area; Newton is now in D09"
+14460-D09,district,"Newton, Waltham & MetroWest",high,"MetroWest = Framingham, Natick, Marlborough, Sudbury, Hudson, Ashland, Hopkinton; also Concord, Acton, Weston"
+14460-D10,district,Greater Lowell,high,"Lowell, Billerica, Chelmsford, Dracut, Tewksbury, Westford (Greater Lowell region); Groton, Pepperell, Ayer, Townsend small"
+14460-S03,subregion,Boston & Middlesex,high,"All Middlesex County plus Boston, Chelsea, Revere, Winthrop and Brookline (~3%); 'Boston' for Suffolk as in released S02"
+14460-S04,subregion,Essex & Southeast NH,high,Essex County plus Rockingham and Strafford (southeastern NH)
+14460-S05,subregion,Norfolk & Plymouth,high,Whole counties
+15380-D03,district,"Buffalo, Cheektowaga & Southtowns",high,"Whole city of Buffalo, most of Cheektowaga (~15%), Lackawanna, West Seneca, Orchard Park, Hamburg and the rest of the Southtowns"
+15380-D04,district,Northtowns & Niagara,high,"Northtowns = Amherst, Tonawanda, Kenmore, Clarence, Lancaster, Grand Island; whole Niagara County (37%)"
+25540-D03,district,"Hartford, West Hartford, Manchester & Tolland",medium,"City of Hartford plus north and east suburbs (Windsor, Bloomfield, Simsbury, Farmington, East Hartford, Enfield, Vernon) and all Tolland County; 44 chars"
+25540-D04,district,"New Britain, Southington & Middlesex County",medium,"Also Newington, Wethersfield, Rocky Hill, Glastonbury, Berlin; Middlesex County CT (Middletown, Lower River Valley) whole; Old Lyme (2%) left out"
+35620-D57,district,Middlesex County,high,Single-county rule (whole county)
+35620-D58,district,"Western Queens, Ridgewood & Maspeth",medium,"Astoria, LIC, Sunnyside, Woodside, Jackson Heights, Elmhurst, Corona; Queens CD5 (Ridgewood, Maspeth, Middle Village, Glendale)"
+35620-D59,district,Western Suffolk,medium,"Huntington, Babylon, Smithtown and western Islip (Bay Shore, Brentwood, Central Islip); matches Western Suffolk BOCES area"
+35620-D60,district,Eastern Suffolk,medium,"Brookhaven, the East End and eastern Islip (Sayville, Bohemia, Holbrook); matches Eastern Suffolk BOCES area"
+35620-D61,district,East & Central Bronx,medium,"Bronx CD9-12 (Soundview, Parkchester, Throgs Neck, Co-op City, Pelham Parkway, Wakefield) plus Belmont, Tremont, Morrisania, Crotona"
+35620-D62,district,Hudson County,high,Single-county rule (whole county)
+35620-D63,district,"Flatbush, Borough Park & Midwood",medium,"Also East Flatbush, Kensington, Flatlands-Marine Park, Prospect Lefferts Gardens and south Crown Heights"
+35620-D64,district,Southern Westchester,high,"Yonkers, Mount Vernon, New Rochelle, White Plains, Greenburgh, Scarsdale and the Sound Shore (Rye, Mamaroneck, Port Chester)"
+35620-D65,district,Southwest Brooklyn & Coney Island,medium,"Bay Ridge, Dyker Heights, Bensonhurst, Sunset Park; Gravesend, Brighton Beach, Sheepshead Bay, Coney Island"
+35620-D66,district,"North Brooklyn, Downtown Brooklyn & Bed-Stuy",medium,"North Brooklyn = Williamsburg, Greenpoint, Bushwick; also Park Slope, Carroll Gardens, Fort Greene, Brooklyn Heights; 43 chars"
+35620-D67,district,Town of Hempstead,high,"Reuses released D11 name (100% of this, 86% of it); Levittown-East Meadow are in D68; Long Beach city (~5%) included"
+35620-D68,district,"North Hempstead, Oyster Bay & Levittown",medium,"Whole North Hempstead and Oyster Bay towns, Glen Cove; Levittown and East Meadow (Town of Hempstead, ~17%)"
+35620-D69,district,Ocean County,high,Single-county rule (whole county)
+35620-D70,district,Morris & Sussex,high,Whole counties
+35620-D71,district,Midtown & Lower Manhattan,high,"Manhattan CD1-6 (FiDi, Village, LES, Chelsea, Hell's Kitchen, Murray Hill, Turtle Bay)"
+35620-D72,district,South & West Bronx,high,"Reuses released D40 name (100% of this, 79% of it): Mott Haven, Hunts Point, Concourse, Fordham, Riverdale, Kingsbridge, Norwood"
+35620-D73,district,Monmouth County,high,Single-county rule (whole county)
+35620-D74,district,Union County,high,Single-county rule (whole county)
+35620-D75,district,Southeast Queens & the Rockaways,high,"Reuses released D42 name (100% of this, 82% of it); Howard Beach-Ozone Park moved to D83"
+35620-D76,district,"Harlem, Washington Heights & Inwood",high,"Central, East and West Harlem, Morningside and Hamilton Heights, Washington Heights, Inwood (Manhattan CD9-12)"
+35620-D77,district,Northeast Queens: Flushing & Bayside,high,"Also College Point, Whitestone, Fresh Meadows, Kew Gardens Hills, Douglaston-Little Neck, Jamaica Estates"
+35620-D78,district,Southern Bergen: Hackensack & Fort Lee,medium,"Also Teaneck, Fair Lawn, Garfield, Lodi, Cliffside Park, Palisades Park and the Meadowlands boroughs (Rutherford, Lyndhurst)"
+35620-D79,district,Somerset & Hunterdon,high,Whole counties
+35620-D80,district,East Brooklyn & Crown Heights,high,"East New York, Cypress Hills, Brownsville, Ocean Hill, Canarsie; north Crown Heights and Prospect Heights"
+35620-D81,district,Northern Bergen: Paramus & Ridgewood,medium,"Also Englewood, Tenafly, Bergenfield, Pascack Valley, Mahwah; 'Northern Bergen' avoids North Bergen township (Hudson)"
+35620-D82,district,Upper East & West Sides,high,"UES (Lenox Hill, Yorkville, Carnegie Hill), UWS and Lincoln Square; Roosevelt Island small"
+35620-D83,district,"Forest Hills, Richmond Hill & Ozone Park",high,"Also Rego Park, Kew Gardens, Woodhaven, South Ozone Park, Howard Beach"
+35620-D84,district,Northern Westchester & Putnam,high,"Westchester north of White Plains-Greenburgh (Ossining, Peekskill, Mount Pleasant, Bedford, Yorktown) plus all Putnam"
+35620-D85,district,Rockland County,high,Single-county rule (whole county)
+35620-S21,subregion,"Southern Brooklyn, Staten Island & South Queens",medium,"47 chars; Brooklyn part also has Flatbush, East Brooklyn and Crown Heights; Queens part also Forest Hills-Rego Park"
+35620-S22,subregion,"Central Manhattan, Western Queens & North Brooklyn",medium,"Manhattan is only below Harlem (CD1-8; Upper Manhattan is in S25), so 'Manhattan' overclaims ~1/3; Brooklyn part also Downtown, Bed-Stuy, Park Slope; alt 'Central Manhattan, Western Queens & North Brooklyn'"
+35620-S23,subregion,"Essex, Passaic, Morris & Sussex",high,Whole counties
+35620-S24,subregion,"Middlesex, Union, Somerset & Hunterdon",high,Whole counties
+35620-S25,subregion,Upper Manhattan & the Bronx,high,"Whole Bronx plus Harlem, Washington Heights and Inwood"
+35620-S26,subregion,Bergen & Hudson,high,Whole counties
+35620-S27,subregion,Lower Hudson Valley,high,"Westchester, Rockland, Putnam: established name"
+35620-S28,subregion,Nassau County,high,Whole county
+35620-S29,subregion,Monmouth & Ocean,high,Whole counties
+35620-S30,subregion,Eastern Queens,high,"Northeast Queens (Flushing, Bayside) plus Southeast Queens and the Rockaways"
+37980-D14,district,Northeast & Northwest Philadelphia,high,"Reuses released D11 name (84% of this, 96% of it); also Upper North (Olney, Logan, Hunting Park, Upper Kensington)"
+37980-D15,district,"Center City, North, South & West Philadelphia",high,"Reuses released D10 name (96% of this, 85% of it); also River Wards and Manayunk-Roxborough (~5%)"
+37980-S08,subregion,Philadelphia & Delaware County,high,Whole city plus Delaware County
+37980-S09,subregion,"New Castle, Chester & Cecil Counties",high,'Counties' avoids reading Chester as the city (which is in Delaware County); whole counties
+38300-D06,district,"Pittsburgh, Mon Valley, South & West Hills",medium,"Whole city; South Hills (Mt Lebanon, Bethel Park), West Hills-airport (Robinson, Moon), Mon Valley (McKeesport, West Mifflin); Monroeville area not named"
+38300-D07,district,"Westmoreland, Washington & Fayette",high,Whole counties
+38300-D08,district,"North Hills, Penn Hills & Plum",medium,"North Hills (Ross, Shaler, McCandless, Hampton, Pine) plus Penn Hills, Plum-Oakmont, Fox Chapel, Allegheny Valley (Harrison, West Deer), Sewickley"
+39300-D06,district,Providence County & East Bay,high,"All Providence County plus Bristol County RI (Barrington, Warren, Bristol); East Bay = East Providence plus Bristol County"
+39300-D07,district,"Bristol County, MA",high,Whole county; state tag avoids clash with Bristol RI
+39300-D08,district,"Kent, South County & Newport",high,"Whole Kent, Washington (locally 'South County') and Newport counties"
+40380-D04,district,"Rochester, Monroe & Orleans",medium,"City of Rochester and Monroe County except Pittsford, Perinton, Mendon & Rush (~13% of Monroe, in D05); Orleans 6%"
+40380-D05,district,"Southeast Monroe, Ontario, Wayne & Livingston",high,"Reuses released D02 name (100% of this, 62% of it); southeast Monroe is now Pittsford, Perinton, Mendon, Rush; three whole counties"
+12060-D17,district,"Cherokee, Forsyth & Bartow",high,"Pickens, Lumpkin, Dawson (~13%) left out; Bartow (15%) too large to drop"
+12060-D18,district,"Clayton, Henry, Fayette & Spalding",high,"Butts, Pike small"
+12060-D19,district,Atlanta & South Fulton,high,"Reuses released D12 (89% of this, 100% of it); now also includes Buckhead"
+12060-D20,district,"Paulding, Douglas, Coweta & Carroll",high,"Haralson, Meriwether, Heard small"
+12060-D21,district,"Duluth, Norcross, Lilburn & Snellville",high,South and west Gwinnett; Peachtree Corners also included
+12060-D22,district,"Newton, Walton, Barrow & Rockdale",high,"Morgan, Jasper small"
+12060-D23,district,"North Gwinnett, Lawrenceville & Grayson",high,"Buford, Sugar Hill, Suwanee, Dacula; part of released D11 without Barrow"
+12060-D24,district,North Fulton,high,"Sandy Springs, Roswell, Alpharetta, Johns Creek, Milton; established local name"
+12060-S09,subregion,"Atlanta, DeKalb & South Metro",medium,"South Metro = Clayton, Henry, Fayette, Spalding; east counties (Newton, Walton, Barrow, Rockdale, ~17%) left out"
+12060-S10,subregion,Cobb & West Metro,high,"Reuses released S07 (87% of this, 92% of it)"
+12060-S11,subregion,"North Fulton, Cherokee & Forsyth",high,Bartow and small mountain counties left out
+12060-S12,subregion,Gwinnett County,high,Single-county rule
+12420-D06,district,"Central, South & West Austin",medium,"Travis west of I-35 incl. Lake Travis communities (Lakeway, Bee Cave, Steiner Ranch) and some of northwest Austin"
+12420-D07,district,North Austin & Pflugerville,high,"Reuses released D03 (100% of this, 67% of it); also East Austin and Manor"
+12420-S03,subregion,"Central, South & West Austin, Hays & Bastrop",high,"D06 plus Hays, Bastrop & Caldwell; Caldwell (4%) left out"
+12420-S04,subregion,North Austin & Williamson,high,"Reuses released S01 (100% of this, 84% of it)"
+12580-D08,district,West & North Baltimore County,high,"Towson, Pikesville, Owings Mills, Catonsville, Cockeysville; east side is in D10"
+12580-D09,district,Baltimore City,high,Whole city; Maryland usage distinguishes it from Baltimore County
+12580-D10,district,Harford & East Baltimore County,high,"Bel Air, Aberdeen, Edgewood plus Dundalk, Essex, Middle River, Perry Hall"
+13820-D04,district,"Shelby, St. Clair, Blount & Chilton",medium,"Reuses released D03 (88% of this, 100% of it); Walker (12%) left out because D02 keeps 'Jefferson & Walker'; Bibb small"
+16740-D10,district,"Central, South & East Charlotte",high,"Uptown, South and East Charlotte, Mint Hill, Pineville"
+16740-D11,district,"Union, Cabarrus & Rowan",high,Anson small
+16740-D12,district,"Gaston, Iredell & Lincoln",high,Three whole counties
+16740-D13,district,North & West Charlotte,high,"Reuses released D08 (100% of this, 78% of it); includes Huntersville, Cornelius, Davidson"
+16740-D14,district,"York, Lancaster & Chester",high,South Carolina side; three whole counties
+16740-S05,subregion,"Mecklenburg, Union, Cabarrus & Rowan",high,"All of Mecklenburg plus Union, Cabarrus, Rowan; Anson small"
+16740-S06,subregion,"York, Gaston, Iredell & Lancaster",medium,Lincoln (10%) and Chester (3%) left out
+19100-D19,district,"Central, West & South Fort Worth",high,"Fort Worth inside the north edge plus River Oaks, Forest Hill, Everman; north Fort Worth is in D11"
+19100-D20,district,North Dallas & Irving,high,"Also Farmers Branch, Coppell, Park Cities, north Grand Prairie"
+19100-D21,district,South Collin: Plano & Allen,high,"Reuses released D05 (84% of this, 100% of it); also Wylie, Murphy, south Frisco"
+19100-D22,district,"Ellis, Kaufman, Rockwall & Hunt",high,Four whole counties
+19100-D23,district,Southern Dallas & Best Southwest,medium,"Oak Cliff, South Dallas plus Cedar Hill, DeSoto, Duncanville, Lancaster ('Best Southwest' is local usage); east Grand Prairie left out"
+19100-D24,district,"Garland, Richardson & Northeast Dallas",high,"Rowlett, Sachse also included"
+19100-D25,district,Denton & Flower Mound,high,"Also Corinth, Lake Dallas, Highland Village, Northlake, Roanoke"
+19100-D26,district,East Dallas & Mesquite,high,Also Southeast Dallas and Seagoville
+19100-D27,district,North Collin: McKinney & Celina,high,"Prosper, Princeton, Anna, Melissa; most of Frisco now lies outside, so released 'McKinney & Frisco' not reused"
+19100-D28,district,South Denton County: Carrollton & The Colony,medium,"Reuses released D10 (77% of this, 77% of it); also Lewisville, west Frisco, Little Elm"
+19100-D29,district,"Johnson, Parker & Wise",high,Three whole counties
+19100-S10,subregion,"Tarrant, Johnson, Parker & Wise",high,All of Tarrant plus the three western counties
+19100-S11,subregion,"Dallas, Irving & Garland",medium,Dallas County less East Dallas and Mesquite (in S13); holds most of Dallas city
+19100-S12,subregion,Collin County,high,Single-county rule
+19100-S13,subregion,"East Dallas, Mesquite, Ellis & Kaufman",medium,Rockwall and Hunt (~21%) left out
+19100-S14,subregion,Denton County,high,Single-county rule
+26420-D21,district,North Harris: Spring & Tomball,medium,"Reuses released D19 (59% of this, 100% of it); also Champions, Jersey Village/Northwest Crossing and inner Cy-Fair"
+26420-D22,district,Inner Houston,high,"Reuses released D07 (73% of this, 73% of it)"
+26420-D23,district,"Southwest Houston, Alief & Spring Branch",high,"Sharpstown, Gulfton, Westbury, Brays Oaks; released 'West & Southwest Houston' only 57% of this"
+26420-D24,district,"Cy-Fair, Katy & Waller",high,"Harris-side Katy, Cypress, Energy Corridor/Memorial west; Austin County small"
+26420-D25,district,"Aldine, Greenspoint & Northeast Houston",medium,"Also Northside/Northline, Settegast, Cloverleaf, Northshore"
+26420-D26,district,West Fort Bend: Fulshear & Rosenberg,high,Also Richmond area and Fort Bend part of Cinco Ranch/Katy
+26420-D27,district,Fort Bend: Sugar Land & Missouri City,high,"Reuses released D12 (83% of this, 52% of it); also Mission Bend, Fresno, Stafford"
+26420-D28,district,Brazoria County,high,Single-county rule
+26420-D29,district,Galveston County,high,Single-county rule
+26420-D30,district,Northeast Harris: Humble & Kingwood,high,"Reuses released D17 (100% of this, 59% of it); also Atascocita, Channelview"
+26420-S08,subregion,North Harris & Montgomery,high,"Reuses released S07 (73% of this, 98% of it); now also Aldine/Greenspoint"
+26420-S09,subregion,Inner & Southwest Houston & Sugar Land,medium,"Inner Houston, Southwest Houston/Alief, east Fort Bend; Missouri City left out of label"
+26420-S10,subregion,"Katy, Cy-Fair & West Fort Bend",high,"Katy area spans Harris, Fort Bend, Waller; Austin County small"
+27260-D05,district,"Northside, Westside, Arlington & the Beaches",medium,"Most of Duval outside Southside/Mandarin; Downtown, Riverside, Springfield also included"
+27260-D06,district,"Southside, Mandarin & St. Johns",high,Duval Southside/Mandarin plus all of St. Johns
+27260-D07,district,"Clay, Nassau & Baker",high,Three whole counties
+28940-D04,district,"Blount, Anderson, Loudon & Roane",medium,"Reuses released D03 (90% of this, 100% of it); Campbell, Grainger, Morgan, Union (~25%) left out"
+31140-D04,district,"South & West Louisville, Bullitt & Nelson",medium,"West End, South End, Okolona, airport area; Spencer small"
+31140-D05,district,"East Louisville, Oldham & Shelby",high,"East End, Jeffersontown, Floyd's Fork; Henry small"
+31140-D06,district,Southern Indiana,high,"Clark, Floyd, Harrison, Washington IN; established name; Meade KY (10%) left out"
+32820-D04,district,"Memphis, Germantown & Collierville",medium,"Core, South and East Memphis; Crittenden (West Memphis, Marion, 7%) left out; Frayser/Raleigh/Cordova are in D05"
+32820-D05,district,"Northeast Shelby County, Tipton & Fayette",medium,"Bartlett, Cordova, Raleigh, Frayser, Millington, Arlington"
+32820-D06,district,"DeSoto, Marshall & Tate",high,"Tunica, Benton small; 'North Mississippi' would overclaim"
+33100-D10,district,"West Palm Beach, North County & Glades",high,"Same as released D06 (89%/88%); Wellington, Royal Palm Beach, Jupiter, Belle Glade"
+33100-D11,district,Central Broward: Fort Lauderdale & Sunrise,high,All of released D05 plus NE Hollywood and Dania Beach (16%)
+33100-D12,district,South County: Boca Raton & Boynton Beach,high,Same as released D02 (87%/88%); adds Lake Worth Beach and Greenacres
+33100-D13,district,South Broward,high,"All within released South Broward (85% of it); Davie, Weston, Pembroke Pines, Miramar, Hollywood"
+33100-D14,district,City of Miami & Miami Beach,high,"Downtown, Brickell, Little Havana, Little Haiti, Flagami plus South, Central and North Beach; Brownsville small"
+33100-D15,district,"Coral Gables, Kendall & Westchester",high,"Also Palmetto Bay, Tamiami, Kendale Lakes, Glenvar Heights"
+33100-D16,district,North Dade: Miami Gardens & Aventura,high,"Released North Dade & the Beaches minus Miami Beach; North Miami, Opa-locka, Sunny Isles"
+33100-D17,district,South Dade: Homestead & Cutler Bay,high,"Homestead, Princeton, Naranja, South Miami Heights; The Hammocks and Richmond West (West Kendall edge) not named"
+33100-S04,subregion,Central & South Miami-Dade,medium,"Miami-Dade minus North Dade (D16); Hialeah, City of Miami, Kendall, South Dade"
+33100-S05,subregion,North & Central Broward,high,North Broward (D07) plus Central Broward (D11)
+33100-S06,subregion,South Broward & North Dade,high,D13 South Broward plus D16 North Dade
+34980-D07,district,Davidson County,high,Single-county rule (Nashville-Davidson metro government)
+34980-D08,district,"Williamson, Maury, Dickson & Cheatham",high,Hickman (5%) left out
+34980-D09,district,Rutherford County,high,Single-county rule
+36420-D05,district,"Cleveland, Canadian, Grady & McClain",high,"Norman, Moore, Yukon, Mustang plus the west and south Oklahoma City parts in those counties"
+36420-D06,district,"North Oklahoma City, Edmond & Logan",medium,"Also downtown OKC, Bethany, The Village; Guthrie stands in Logan"
+36420-D07,district,"Midwest City, South & East Oklahoma County",medium,"Del City, Choctaw, Harrah, Jones, southeast OKC; Lincoln County (9%) left out"
+36740-D08,district,West Orange & Tourist Corridor,high,"Same as released D07 (100% of it, 84% of this); adds Winter Park and Maitland"
+36740-D09,district,Orlando & East Orange,high,"All within released D06 (85% of it); UCF, Alafaya, Lake Nona, Meadow Woods"
+40060-D03,district,"Richmond, West Henrico, Goochland & Powhatan",high,"Nearly all of Richmond city plus West End and north Henrico (Short Pump, Glen Allen); Amelia small"
+40060-D04,district,"Hanover, East Henrico & Tri-Cities",high,"Tri-Cities = Petersburg, Hopewell, Colonial Heights with Prince George and Dinwiddie; New Kent, King William small"
+40060-D05,district,Chesterfield County,high,Single-county rule
+41700-D07,district,Inside Loop 410 & Far South Side,medium,"78% inside Loop 410; rest is far south/southwest Bexar (Macdona, Valley Hi, Sandy Oaks)"
+41700-D08,district,North & Northeast San Antonio,high,"Same as released D05 (84%/91%); Stone Oak, Airport area, Universal City, Converse"
+41700-D09,district,Northwest & Far West San Antonio,medium,"Medical Center, UTSA, Alamo Ranch/far west Bexar; old 'Far South Side' part moved to D07"
+41700-S04,subregion,"North San Antonio, Comal & Guadalupe",high,"Same as released S03 (88%/95%); Medina, Wilson, Atascosa, Kendall small"
+41700-S05,subregion,"Central, West & South San Antonio",high,Same as released S01 (95%/88%)
+45300-S03,subregion,"Pinellas, Pasco & Hernando",high,All three counties whole
+45300-S04,subregion,Hillsborough County,high,Single-county rule
+46140-D04,district,Tulsa County,high,Single-county rule
+46140-D05,district,"Rogers, Wagoner, Creek, Osage & Okmulgee",high,"Includes Coweta, Claremore, Sapulpa, Skiatook and edge of Broken Arrow; Pawnee (4%) left out"
+47260-D04,district,"Norfolk, Chesapeake, Portsmouth & Suffolk",high,All four cities whole; Isle of Wight and Currituck NC (~10%) left out
+47260-D05,district,Virginia Beach,high,Whole city
+47900-D15,district,"Rockville, Upcounty & Frederick",medium,"Rockville, Gaithersburg, Germantown, Olney, Damascus plus all Frederick County; avoids highway name 'I-270 Corridor'"
+47900-D16,district,Northern & Central Prince George's,high,"All of released Northern Prince George's plus Bowie, Mitchellville, Forestville"
+47900-D17,district,Downcounty: Silver Spring & Bethesda,high,"All of released D08 (80% of this); adds Potomac, Aspen Hill, Fairland"
+47900-D18,district,North & West Fairfax,high,"Reston, Herndon, McLean, Vienna, Centreville, Chantilly; includes Fairfax city"
+47900-D19,district,South & East Fairfax: Annandale & Springfield,high,"Also Burke, Lorton, Bailey's Crossroads, Mount Vernon area"
+47900-D20,district,Southern Prince George's & Charles,high,"Oxon Hill, Fort Washington, Clinton, Temple Hills plus Waldorf and La Plata"
+47900-D21,district,Arlington & Alexandria,high,Falls Church city (4%) left out
+47900-S06,subregion,"Fairfax, Loudoun, Arlington & Alexandria",high,Jefferson WV (3%) left out
+47900-S07,subregion,"Prince William, Stafford & Spotsylvania",high,"Manassas cities included in Prince William; Fauquier, Culpeper, Warren, Fredericksburg (~19%) left out"
+29820-D06,district,"West Las Vegas, Spring Valley & Paradise",medium,"Las Vegas city west side (Summerlin, Twin Lakes, Charleston; 55% of city) + Spring Valley + north half of Paradise"
+29820-D07,district,Henderson & Enterprise,high,"Henderson (99%) + Enterprise (Mountain's Edge); south Paradise, Boulder City, Laughlin small"
+29820-D08,district,North Las Vegas & East Las Vegas,high,"Released D04 name reused (88% of this, 89% of it); Centennial Hills and Downtown included"
+29820-D09,district,East Valley: Sunrise Manor & Whitney,high,East Valley = local name for the east Las Vegas Valley; Mesquite and Moapa Valley small
+31080-D30,district,"Downtown, Koreatown, Silver Lake & Crenshaw",high,"Also Westlake, East Hollywood, Exposition Park, Baldwin Hills; Hollywood proper is in D34"
+31080-D31,district,"South LA, Inglewood, Hawthorne & Gardena",high,"South Los Angeles (Florence-Firestone, Watts, Vermont) plus Inglewood, Hawthorne, Gardena; Lawndale, Lennox small"
+31080-D32,district,"Southeast Cities, East LA & Compton",high,"Southeast Cities = Huntington Park, South Gate, Bell, Bell Gardens, Lynwood; Downey, Montebello, Paramount not named"
+31080-D33,district,"West & South Valley, Calabasas & Palisades",medium,"West San Fernando Valley + Encino/Sherman Oaks/Studio City; Calabasas, Agoura Hills, Pacific Palisades, Brentwood"
+31080-D34,district,"Westside, Hollywood & Mid-City",medium,"Santa Monica, Culver City, Beverly Hills, West Hollywood, Venice, Westwood; Brentwood/Palisades are in D33"
+31080-D35,district,"Pasadena, NELA & West San Gabriel Valley",high,"Pasadena (96%) + Northeast LA + Alhambra, Monterey Park, San Gabriel, Rosemead; Boyle Heights and El Sereno included"
+31080-D36,district,"El Monte, West Covina, Arcadia & Altadena",medium,"Mid-SGV plus foothills; Baldwin Park, Hacienda Heights, Azusa, Monrovia, La Puente not named"
+31080-D37,district,"Glendale, Burbank & North Hollywood",high,"Released D22 name reused (77% of this, 85% of it); Sun Valley, east Van Nuys, Sunland-Tujunga included"
+31080-D38,district,"Fullerton, Orange, Yorba Linda & East Anaheim",medium,"North and east Anaheim incl. Anaheim Hills (60% of city); La Habra, Placentia, Brea not named"
+31080-D39,district,"Long Beach, Lakewood & Bellflower",high,"All of Long Beach; Cerritos, Artesia, Signal Hill small; Norwalk now in D45"
+31080-D40,district,"Santa Ana, Huntington Beach & Costa Mesa",high,Fountain Valley and west Newport Beach small
+31080-D41,district,"Garden Grove, Westminster & West Anaheim",medium,"West and downtown Anaheim (40% of city); Buena Park, Cypress, Stanton, Seal Beach not named"
+31080-D42,district,"Irvine, Tustin, Newport Beach & Lake Forest",high,North Tustin included; Newport Beach 85%
+31080-D43,district,"Pomona, Diamond Bar, Covina & Glendora",high,"Pomona Valley cities (Claremont, La Verne, San Dimas, Walnut) and Rowland Heights not named"
+31080-D44,district,South Orange County,high,"Mission Viejo, Laguna Niguel, San Clemente, Aliso Viejo, RSM, Dana Point; Lake Forest and Irvine are in D42"
+31080-D45,district,"Whittier, Norwalk & Pico Rivera",high,"South Whittier, La Mirada, Santa Fe Springs not named"
+31080-D46,district,Santa Clarita Valley & Sylmar,high,"Castaic, Stevenson Ranch included; Acton, Lake Los Angeles, Littlerock (~15%) left out"
+31080-D47,district,Northeast Valley & Granada Hills,high,"Northeast San Fernando Valley = Pacoima, Arleta, San Fernando, Panorama City, North Hills"
+31080-S14,subregion,"Long Beach, Gateway Cities, Torrance & Harbor",high,"D23 + D32 + D39 + D45; Gateway Cities = southeast LA County (Downey, Norwalk, Whittier, South Gate); 45 chars"
+31080-S15,subregion,"Central LA, Westside & South LA",high,"D30 + D31 + D34; Inglewood, Hawthorne, Gardena not named"
+31080-S16,subregion,"Anaheim, Santa Ana & Huntington Beach",high,"D38 + D40 + D41; north, west and part of central Orange County; three largest cities"
+31080-S17,subregion,"San Fernando Valley, Glendale & Burbank",medium,D33 + D37; ~70% of the Valley (Northeast Valley in S18); Palisades and Brentwood included
+31080-S18,subregion,North LA County & Northeast Valley,high,D29 + D46 + D47; North LA County = Antelope + Santa Clarita valleys (as in old S03)
+31080-S19,subregion,Irvine & South Orange County,high,D42 + D44; Tustin and Newport Beach not named
+38060-D12,district,"Tempe, Chandler, South Mountain & Ahwatukee",high,Phoenix South Mountain and Ahwatukee villages; west/downtown Mesa (14%) not named
+38060-D13,district,"Mesa, Gilbert & Queen Creek",high,Mesa 77% (downtown and west Mesa in D12)
+38060-D14,district,"Downtown, West Phoenix & Avondale",medium,"Central City, Encanto, Maryvale, Estrella, Laveen villages; south Glendale (~15%) and Tolleson not named"
+38060-D15,district,North Central Phoenix & Camelback East,medium,"All Phoenix: Alhambra, North Mountain/Sunnyslope, south Deer Valley, SW Paradise Valley village, Camelback East (Arcadia)"
+38060-D16,district,"Peoria, Surprise, North Glendale & Sun City",high,El Mirage and Sun City West included
+38060-D17,district,Scottsdale & Northeast Phoenix,high,"Released D07 name reused (85% of this, 60% of it); Fountain Hills, Anthem, Paradise Valley included"
+38060-D18,district,Goodyear & Buckeye,high,"Citrus Park, Palo Verde and far north Surprise small"
+38060-S07,subregion,"Phoenix, Tempe, Chandler & Scottsdale",high,D12 + D14 + D15 + D17; nearly all of Phoenix city; Avondale and west Mesa not named
+38060-S08,subregion,"Mesa, Gilbert & Pinal County",high,D13 + D06; Queen Creek not named
+38060-S09,subregion,"Peoria, Surprise, Goodyear & Buckeye",high,D16 + D18; north Glendale and Sun City not named (Glendale is split with S07)
+40140-D11,district,West End & Fontana,high,"West End = Ontario, Rancho Cucamonga, Chino, Chino Hills, Upland, Montclair; Fontana 84%"
+40140-D12,district,"San Bernardino, Rialto & Redlands",high,"Released D10 name reused (85% of this, 100% of it); Big Bear and Lake Arrowhead mountain towns added"
+40140-D13,district,"Riverside, Corona & Jurupa Valley",high,"Eastvale, Norco, Temescal Valley not named"
+40140-D14,district,"Moreno Valley, Perris, Hemet & the Pass",high,"the Pass = San Gorgonio Pass (Beaumont, Banning); San Jacinto not named"
+40140-D15,district,"Temecula, Murrieta, Menifee & Lake Elsinore",high,French Valley and Wildomar included
+40140-D16,district,High Desert & Morongo Basin,high,"Victor Valley + Barstow; Morongo Basin = Yucca Valley, Twentynine Palms, Joshua Tree; mountains now in D12"
+40140-S07,subregion,"West End, San Bernardino & Riverside",high,D11 + D12 + D13
+40140-S08,subregion,"Moreno Valley, Hemet & Temecula",high,"Released S05 name reused (100% of this, 80% of it)"
+40140-S09,subregion,High Desert & Coachella Valley,high,D16 + D06; same name as the 1.x S03
+40900-D08,district,"Central & South Sacramento, Elk Grove & Yolo",high,"Sacramento city 63% (Downtown, Land Park, South Area); all of Yolo (Davis, Woodland, West Sacramento)"
+40900-D09,district,"Natomas, Arden-Arcade & Citrus Heights",high,"North Sacramento, Carmichael, North Highlands, Antelope, Foothill Farms not named"
+40900-D10,district,"Folsom, Rancho Cordova & El Dorado",high,"All of El Dorado County (El Dorado Hills, Placerville, South Lake Tahoe); Galt and Orangevale small"
+40900-D11,district,Placer County,high,Single-county rule
+41620-D03,district,"Salt Lake City, West Valley & West Jordan",high,"Also Millcreek, Taylorsville, Murray, north Sandy and east bench cities; Tooele now in D04"
+41620-D04,district,"South Jordan, Herriman, Draper & Tooele",high,"Tooele County 21%; Riverton, Bluffdale, south Sandy not named"
+41740-D06,district,"Central San Diego, Clairemont & La Jolla",medium,"Downtown, Uptown, Mid-City, Southeastern (Encanto, Logan Heights), Pacific Beach, Linda Vista, Coronado"
+41740-D07,district,East County,medium,"El Cajon, La Mesa, Santee, Lemon Grove, Lakeside, Spring Valley, Ramona; San Diego's Tierrasanta and Navajo (~16%) included"
+41740-D08,district,"University City, Mira Mesa, Poway & Encinitas",medium,"Northern San Diego city (Carmel Valley, Rancho Penasquitos, Rancho Bernardo, Scripps Ranch) not named; Solana Beach small"
+41740-D09,district,South Bay: Chula Vista & National City,high,"San Diego South Bay usage; Imperial Beach, San Ysidro, Otay Mesa, Skyline-Paradise Hills included"
+41740-S03,subregion,"Central, South Bay & East County",high,"Released S01 name reused (85% of this, 100% of it)"
+41740-S04,subregion,"North County, Mira Mesa & Poway",high,D01 + D08; La Jolla is now in S03 so old S02 name dropped
+41860-D11,district,San Francisco,high,Whole city and county
+41860-D12,district,Central & East Contra Costa,medium,"Concord, Walnut Creek, Martinez + Antioch, Pittsburg, Brentwood; San Ramon Valley (San Ramon, Danville) included"
+41860-D13,district,"Oakland, Berkeley, Alameda & San Leandro",high,"Albany, Emeryville, Piedmont small"
+41860-D14,district,"Fremont, Union City, Newark & West Hayward",high,Tri-City area plus west Hayward (46% of city) and San Lorenzo
+41860-D15,district,"Tri-Valley, Castro Valley & East Hayward",medium,"Alameda County Tri-Valley (Pleasanton, Dublin, Livermore); east Hayward 54%; San Ramon/Danville in D12"
+41860-D16,district,West Contra Costa & Lamorinda,high,"Richmond, San Pablo, El Cerrito, Hercules, Pinole + Lafayette, Orinda, Moraga; west Walnut Creek small"
+41860-D17,district,Marin County,high,Single-county rule; stands alone across the Golden Gate
+41860-S05,subregion,Alameda County,high,D13 + D14 + D15 = whole county
+41860-S06,subregion,Contra Costa County,high,D12 + D16 = whole county
+41940-D06,district,"North County, Sunnyvale & Santa Clara",medium,"North County = Palo Alto, Los Altos, Mountain View; Milpitas, north/west San Jose (Berryessa, Stevens Creek), Campbell not named"
+41940-D07,district,"Central, East & South San Jose",high,"78% of San Jose city (Downtown, Willow Glen, Alum Rock, Evergreen, Blossom Valley, Cambrian)"
+41940-D08,district,"West Valley, South County & San Benito",medium,"West Valley = Cupertino, Saratoga, Los Gatos (Campbell elsewhere); South County = Gilroy, Morgan Hill; Hollister"
+42660-D06,district,"North & Central Seattle, Shoreline & Bothell",high,"Seattle 72% (north, downtown, Capitol Hill, Central Area); Kenmore, Lake Forest Park included"
+42660-D07,district,Eastside,high,"Released D01 name reused (100% of this, 88% of it)"
+42660-D08,district,"North Tacoma, Puyallup & Gig Harbor",medium,"North/central Tacoma (52%); South Hill, Graham, Bonney Lake, Key Peninsula not named; Vashon small"
+42660-D09,district,"South & West Seattle, Renton & Burien",high,"SeaTac, Tukwila, White Center, Skyway included"
+42660-D10,district,"Kent, Federal Way & Auburn",high,"Maple Valley, Des Moines, Covington, Enumclaw not named"
+42660-D11,district,"South Tacoma, Lakewood & Parkland",medium,"South End/Eastside Tacoma (48%); University Place, Spanaway, JBLM included"
+42660-S04,subregion,"Seattle, Eastside & Snohomish County",high,D03 + D06 + D07 + D09; all of Seattle; Renton and Burien not named
+42660-S05,subregion,"Pierce County, Kent & Federal Way",high,D08 + D10 + D11; all of Pierce plus south King (Auburn not named)
+46060-D04,district,"Central & North Tucson, Oro Valley & Marana",medium,Tucson 71%; Casas Adobes and Catalina Foothills included
+46060-D05,district,"East Tucson, Sahuarita & Green Valley",medium,"Vail, Drexel Heights, Valencia West and southwest Tucson not named"
+46520-D03,district,"Urban Honolulu, Windward Oahu & Pearl City",high,"Released D01 area (100% of it) plus Pearl City, Aiea, Moanalua; East Honolulu (Hawaii Kai) included"
+46520-D04,district,"Leeward, Central & North Shore Oahu",high,"Released D02 name reused (100% of this, 80% of it); Ewa/Kapolei, Waipahu, Mililani, Waianae"

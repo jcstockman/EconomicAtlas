@@ -89,6 +89,10 @@ The Metro Viewer reaches the subareas inside county pieces and, since releases 1
 | Transfer receipts | Social Security + SSI/public assistance income |
 | BEA population | the subarea's 2025 estimate |
 
+## Community areas (2026-12-08)
+
+Release 1.9 draws districts from community areas, so a subarea (or a unit without subareas) can lie in two districts, and the Metro Viewer shows QCEW and BEA figures for community areas. `regions/keys/build_community_keys.py` (part of `make keys`) runs the key functions of `build_keys.py` once more with the 10,442 community areas as the areas: LODES jobs and wage-weighted jobs by sector (the pay index calibrated to each county's QCEW 2024 pay from the BLS annual single file), the ACS-calibrated federal and state keys, ZIP Code Business Patterns establishments and ACS residence aggregates. It writes `keys_communities.csv`, one row per community area (columns: community_id, parent_id, county_fips, then a value per key; shares are taken within the parent). The community keys add up to the subarea keys exactly for jobs and within 0.002% for wage-weighted jobs and establishments. A community area's figures are its parent's times its share by the subarea table's keys (above); split parts in `units.json` take the subarea share times the community share. Jobs are direct LODES counts; the rest is modelled and labelled so.
+
 ## Build (2026-11-27)
 
 `regions/keys/build_keys.py --cache DIR` reads the atlas units (pieces release 1.3) and writes, for the 55 split counties (148 pieces):

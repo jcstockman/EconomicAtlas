@@ -939,7 +939,8 @@ window.PillarView = (() => {
   // (a unit split between districts no longer lists it in each, and a county piece lists its own); elsewhere, and for a
   // facility with no location found, it belongs to its county as before. Returns its share (0-1) in area a.
   function blockArea(b, lv) {
-    const AG = window.AtlasGeo, u = AG.unit(b) ? b : b.slice(0, b.lastIndexOf('-'));
+    const AG = window.AtlasGeo; let u = b;
+    while (!AG.unit(u) && u.includes('-')) u = u.slice(0, u.lastIndexOf('-'));   // a subarea's or community area's unit
     if (lv === 'unit') return u;
     const P = (lv === 'district' || lv === 'subregion') && AG.data && AG.data.parts && AG.data.parts[u];
     if (P) { const pt = P.find(p => p[2].includes(b)); if (pt) return lv === 'district' ? pt[0] : pt[1]; }
@@ -2548,12 +2549,12 @@ window.PillarView = (() => {
   function atlNote() {
     const lv = S.lv, k = S.sel, G = window.AtlasGeo, ids = k ? (G.members(lv).get(k) || []) : [], np = ids.filter(u => G.isKeyed(u)).length;
     const some = np === ids.length ? (ids.length === 1 ? 'This county piece takes' : `All ${ids.length} of its atlas units are county pieces, which take`) : `${np} of its ${ids.length} atlas units are county pieces, which take`;
-    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 85 sub-metros and 365 districts (360 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico (3,080 counties whole; the 64 largest as 157 pieces). Since geography release 1.8, 72 units in the largest metros lie in two or more districts; their figures are shared among those districts by their subareas (the pillar\u2019s own subarea values where it has them, otherwise the same keys one level down).'
+    const what = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 86 sub-metros and 386 districts (381 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico (3,080 counties whole; the 64 largest as 157 pieces). Since geography release 1.9 (districts drawn from community areas), 123 units lie in two or more districts; their figures are shared among those districts by their subareas (the pillar\u2019s own subarea values where it has them, otherwise the same keys one level down), or by community areas where a subarea is itself divided (the same keys two levels down: modelled).'
       : np ? `${some} the county\u2019s figures shared by allocation keys (jobs or wages by sector at the workplace, residents, adults with degrees, land): estimated.`
       : 'Made of whole counties: its figures are the counties\u2019 own.';
     const nat = G.native && G.native[S.pid];
     if (nat) {     // rebuilt on atlas units: allocated field by field, no longer interim
-      const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 85 sub-metros and 365 districts (360 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico.' : np ? `${np === ids.length && ids.length === 1 ? 'This is a county piece, which takes its' : `${np} of its ${ids.length} atlas units are county pieces, which take their`} own values from the pillar\u2019s sources, as below; a source published only for the whole county is shared by a key (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
+      const w2 = !k ? 'Atlas geography: the 113 metro areas of 500k+ (111 outside Puerto Rico, which the pillars do not cover), their 86 sub-metros and 386 districts (381 outside Puerto Rico), and 3,237 atlas units outside Puerto Rico.' : np ? `${np === ids.length && ids.length === 1 ? 'This is a county piece, which takes its' : `${np} of its ${ids.length} atlas units are county pieces, which take their`} own values from the pillar\u2019s sources, as below; a source published only for the whole county is shared by a key (estimated).` : 'Made of whole counties: its figures are the counties\u2019 own.';
       const how = { base: 'pieces take QCEW jobs and wages allocated sector by sector and BEA GDP and income by industry and component, each for its own year, population from the sub-county estimates and ages from ACS tracts',
         fiscal: 'pieces and subareas take their local governments\u2019 finances by where those governments\u2019 residents live (cities, towns and matched school districts by their 2020 blocks; county governments and special districts by residents)',
         mobility: 'pieces and subareas sum their tracts\u2019 ACS commuting and vehicle counts, land area and settlement types; jobs and transit trips as in Infrastructure',
