@@ -343,10 +343,11 @@ def main():
     # (the covered metro areas), else missing
     lu_rows = {r["tract_geoid"]: r for r in csv.DictReader(open(os.path.join(R, "pieces", "tract_land_use.csv")))}
     INST = ("military", "airport", "prison", "campus", "hospital", "cemetery", "civic")
+    lu_cov = {r["tract_geoid"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_community.csv")))}
     def lu_of(t):
         r = lu_rows.get(t)
-        if r is None:
-            return None
+        if r is None:   # a covered tract without a land polygon is all water; outside the covered metros, unmeasured
+            return (0.0, 0.0, tland.get(t, 0.0)) if t in lu_cov else None
         L_ = max(1, int(r["land_m2"])); g = tland.get(t, 0.0)
         pk = min(1.0, int(r["park_m2"]) / L_); ins = min(1.0 - pk, sum(int(r[c + "_m2"]) for c in INST) / L_)
         return g * pk, g * ins, g * max(0.0, 1.0 - pk - ins)

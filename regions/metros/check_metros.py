@@ -185,6 +185,7 @@ def main():
         import tract_land as tl
         t_c = {r["tract_geoid"]: r["community_id"] for r in csv.DictReader(open(os.path.join(bm.HERE, "..", "pieces", "crosswalk_tract_community.csv")))}
         cof = {r["community_id"]: r for r in xc}
+        cs_kind = {r["community_id"]: r["kind"] for r in csv.DictReader(open(os.path.join(bm.HERE, "..", "pieces", "community_areas_summary.csv")))}
         touch = collections.defaultdict(dict)
         for (t, u), (lk, tk) in tl.pairs().items():
             x, y = t_c.get(t), t_c.get(u)
@@ -206,7 +207,11 @@ def main():
             A = rdd.adjacency(sorted(bl), bl, touch)
             for name, key in (("district", "d"), ("subregion", "s")):
                 for g in sorted({v[key] for v in bl.values()} - {""}):
-                    if len(rdd.components([b for b, v in bl.items() if v[key] == g], A)) > 1:
+                    cs = rdd.components([b for b, v in bl.items() if v[key] == g], A)
+                    # a special land-use area cut off from the rest of its district (release 2.2: the unpopulated Northwestern
+                    # Hawaiian Islands) rides with it, as cut-off groups of under 6,000 residents do in the community check
+                    cs = [x for x in cs if not (len(x) == 1 and cs_kind.get(next(iter(x))) == "special" and float(cof[next(iter(x))]["pop2025"] or 0) < 6000)] if len(cs) > 1 else cs
+                    if len(cs) > 1:
                         fails["contiguity"].append(f"{name} {g}")
     for name, mem in (("district", dmem), ("subregion", smem)):
         for g, ks in mem.items():

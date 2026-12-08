@@ -5,8 +5,9 @@ layers/<cbsa>.json, published as data/places/layers/<cbsa>.json and loaded when 
   water    inland water: TIGER/Line 2020 AREAWATER of the metro's counties, bodies of WATER_MIN+ (lakes, reservoirs, wide
            rivers, bays), merged and clipped to the metro's land and water outline
   land     parks and institutional land (regions/pieces/build_land_use.py: TIGER AREALM, TIGER MIL, PAD-US 4.0) of
-           LAND_MIN+, as {c: class, n: name}; features of one class touching each other are not merged, so a park's name
-           stays with it
+           LAND_MIN+ (20 ha), as {c: class, n: name}, simplified at LAND_SIMPLIFY; features of one class touching each
+           other are not merged, so a park's name stays with it. In its own file, layers/<cbsa>-land.json (the largest
+           layer), loaded only when the viewer turns it on
   centres  business centres (regions/metros/build_job_centres.py): outlines {id, k: kind, n: name, j: jobs} and points
            [lon, lat, id, kind, name, jobs] at their job-weighted centres
 Coordinates are rounded to 4 decimals (about 10 m) after simplifying (SIMPLIFY degrees, topology kept per feature).
@@ -26,7 +27,7 @@ import build_crosswalk as bx  # noqa: E402
 
 UA = "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_ua20_500k.zip"
 AREAWATER = "https://www2.census.gov/geo/tiger/TIGER2020/AREAWATER/tl_2020_{c}_areawater.zip"
-WATER_MIN, LAND_MIN, SIMPLIFY = 250_000, 100_000, 0.0003   # m2, m2, degrees
+WATER_MIN, LAND_MIN, SIMPLIFY, LAND_SIMPLIFY = 250_000, 200_000, 0.0003, 0.0004   # m2, m2, degrees, degrees
 
 
 def m2(g):   # rough area in m2 of a lon/lat geometry
@@ -111,10 +112,10 @@ def main():
         Lf = []
         for i in sorted(l_tree.query(outline[c], predicate="intersects")):
             cls, n, _ = feats[i]
-            g = polys(lgeo[i].intersection(outline[c])).simplify(SIMPLIFY)
+            g = polys(lgeo[i].intersection(outline[c])).simplify(LAND_SIMPLIFY)
             if not g.is_empty and m2(g) >= LAND_MIN:
                 Lf.append({"type": "Feature", "properties": {"c": cls, "n": n}, "geometry": rnd(g)})
-        out["land"] = {"type": "FeatureCollection", "features": Lf}
+        land_out = {"cbsa": c, "land": {"type": "FeatureCollection", "features": Lf}}   # its own file: loaded only when the layer is on
         # business centres
         rows = [r for r in jc if r["cbsa"] == c]
         out["centres"] = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": r["centre_id"], "k": r["kind"], "n": r["name"], "j": int(r["jobs"])},
@@ -122,7 +123,9 @@ def main():
         out["points"] = [[float(r["lon"]), float(r["lat"]), r["centre_id"], r["kind"], r["name"], int(r["jobs"])] for r in rows]
         p = os.path.join(a.out, f"{c}.json")
         json.dump(out, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
-        sizes[c] = os.path.getsize(p)
+        pl = os.path.join(a.out, f"{c}-land.json")
+        json.dump(land_out, open(pl, "w"), separators=(",", ":"), ensure_ascii=False)
+        sizes[c] = os.path.getsize(p) + os.path.getsize(pl)
         print(f"  {c}: urban {len(U)}, water {len(W)}, land {len(Lf)}, centres {len(rows)}; {sizes[c] / 1e6:.2f} MB", flush=True)
     print(f"layers: {len(sizes)} metros, {sum(sizes.values()) / 1e6:.1f} MB in all, largest {max(sizes.values()) / 1e6:.2f} MB")
 
