@@ -267,10 +267,10 @@ def main():
     if a.levels_only:   # geography change (e.g. release 1.8 districts): only the level medians of the published file
         p = os.path.join(HERE, "housing_units.json"); cur = json.load(open(p))
         cur["levels"] = {"fields": L["fields"], **levels}
-        for p in new_units:   # the new units' rows carry the same medians
-            if p in cur["rows"]:
-                for m, v in zip(L["fields"], levels["unit"][p]):
-                    cur["rows"][p][cur["fields"].index(m)] = v
+        for u in new_units:   # the new units' rows carry the same medians
+            if u in cur["rows"]:
+                for m, v in zip(L["fields"], levels["unit"][u]):
+                    cur["rows"][u][cur["fields"].index(m)] = v
         json.dump(cur, open(p, "w"), separators=(",", ":"))
         print("housing_units.json: level medians only: " + ", ".join(f"{k} {len(v)}" for k, v in levels.items())); return
 

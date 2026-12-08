@@ -308,18 +308,20 @@ def main():
     sout = os.path.join(os.path.dirname(os.path.abspath(a.out)), "subareas.json")
     snote = ("Subarea shares of each piece, per key (the same keys as units.json, one level down); a piece's keyed or "
              "whole-county values times these shares give its subareas' values.")
-    if cur:
-        cur.update({k: out[k] for k in ("units", "districts", "subregions", "metros", "parts")})
+    if cur:   # the counties with pieces and their keys change too (pieces releases, e.g. 2.0); the field rules stand
+        cur.update({k: out[k] for k in ("units", "districts", "subregions", "metros", "parts", "split", "keys")})
+        cur["key_info"] = {k: info[k] for k in sorted(used)}
         json.dump(cur, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
         json.dump({"note": snote, "subareas": subs, "skeys": skeys}, open(sout, "w"), separators=(",", ":"))   # subareas change too (pieces releases)
         print(f"units.json (geography only): {len(rows)} units, {len(districts)} districts, {len(subregions)} subregions, "
-              f"{len(parts)} split units; {os.path.getsize(a.out) / 1e6:.2f} MB"); return
-    json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
-    json.dump({"note": snote, "subareas": subs, "skeys": skeys}, open(sout, "w"), separators=(",", ":"))
+              f"{len(split)} counties with pieces, {len(parts)} split units; {os.path.getsize(a.out) / 1e6:.2f} MB")
+    else:
+        json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
+        json.dump({"note": snote, "subareas": subs, "skeys": skeys}, open(sout, "w"), separators=(",", ":"))
+        n = sum(len(v) for v in fields.values())
+        print(f"{os.path.basename(a.out)}: {len(rows):,} units, {len(split)} split counties, {len(keys)} keys, {n} pillar fields "
+              f"({sum(1 for v in fields.values() for s in v.values() if 'exact' in s)} exact); {os.path.getsize(a.out) / 1e3:.0f} KB")
     print(f"subareas.json: {sum(len(v) for v in subs.values())} subareas in {len(subs)} pieces; {os.path.getsize(sout) / 1e3:.0f} KB")
-    n = sum(len(v) for v in fields.values())
-    print(f"{os.path.basename(a.out)}: {len(rows):,} units, {len(split)} split counties, {len(keys)} keys, {n} pillar fields "
-          f"({sum(1 for v in fields.values() for s in v.values() if 'exact' in s)} exact); {os.path.getsize(a.out) / 1e3:.0f} KB")
     if a.mapshaper:
         topo = os.path.join(os.path.dirname(os.path.abspath(a.out)), "units-topo.json")
         subprocess.run([a.mapshaper, "-i", os.path.join(R, "units", "atlas_units.geojson"), "-filter", 'state_fips != "72"',
