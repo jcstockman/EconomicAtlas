@@ -518,8 +518,10 @@ def run(out, cache):
                        "pop2025": blk[b]["pop"]})
     for fn, rows in (("crosswalk_unit_metro.csv", XW), ("crosswalk_subarea_metro.csv", xs), ("crosswalk_community_metro.csv", xc),
                      ("districts.csv", sorted(rows_d, key=lambda r: r["district_id"])), ("subregions.csv", sorted(rows_s, key=lambda r: r["subregion_id"]))):
+        hdr = list(rows[0]) if rows else {   # no unit split between districts (pieces release 2.0): header only
+            "crosswalk_subarea_metro.csv": ["subarea_id", "unit_id", "cbsa", "subregion_id", "district_id", "district_view", "pop2025", "split"]}[fn]
         with open(os.path.join(out, fn), "w", newline="") as fh:
-            w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
+            w = csv.DictWriter(fh, hdr); w.writeheader(); w.writerows(rows)
     with open(os.path.join(out, "district_blocks.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, ["block_id", "unit_id", "cbsa", "district_id", "subregion_id"]); w.writeheader()
         w.writerows({"block_id": b, "unit_id": blk[b]["unit"], "cbsa": blk[b]["cbsa"], "district_id": dist_of_block[b],

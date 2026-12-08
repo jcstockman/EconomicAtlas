@@ -387,7 +387,7 @@
   }
   // Colours. Scales "all metros" and "similar size": sevenths of the areas of the kind drawn in all 113 metro areas, or in the
   // metro areas of this one's size class (1-2.5M, 2.5-5M, 5M+), so rural counties do not set the scale. Scale "national": seven classes holding equal numbers of a national reference set, so one value gets one
-  // colour in every metro (rates, ratios, medians and changes: all 3,315 atlas units; counts and pillar points: every area
+  // colour in every metro (rates, ratios, medians and changes: all 3,431 atlas units; counts and pillar points: every area
   // in the atlas of the kind drawn). Scale "this metro": sevenths of the areas drawn (seven equal steps between the lowest
   // and highest when fewer than seven are drawn), to show the differences inside one metro.
   // Normalize (counts only: population, households, jobs, establishments, GDP, income, pillar points): as published, per
@@ -403,7 +403,7 @@
     const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
     return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 1,623 subareas', subarea: 'all 1,623 subareas', units: 'all 3,315 atlas units', districts: 'all 414 districts', subregions: 'all 86 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
+  const REF = { subareas: 'all 1,623 subareas', subarea: 'all 1,623 subareas', units: 'all 3,431 atlas units', districts: 'all 414 districts', subregions: 'all 86 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,237 atlas units outside Puerto Rico', district: 'all 309 districts outside Puerto Rico', subregion: 'all 81 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea', communities: 'community' };
   REF.communities = REF.community = 'the community areas loaded so far';   // all 10,442 once communities/all.json is in (injectAll)
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;

@@ -1,5 +1,5 @@
 // Atlas geography, shared by every pillar and the Metro Viewer (docs/specs/layers.md, Shared geography).
-// data/geo/units.json (regions/atlas/build_atlas_geo.py) lists the 3,315 atlas units, their districts, subregions and metro
+// data/geo/units.json (regions/atlas/build_atlas_geo.py) lists the 3,431 atlas units, their districts, subregions and metro
 // areas, and the allocation keys that share county figures among the pieces of the 55 split counties. Every pillar is now
 // rebuilt on atlas units and publishes its own unit file (registry files.units), which replaces the keyed rows; the keys
 // remain the fallback for a pillar without one (a whole-county unit takes its county's row unchanged; a piece takes county

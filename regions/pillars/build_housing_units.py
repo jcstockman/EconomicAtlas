@@ -216,8 +216,18 @@ def main():
     # medians for the atlas levels
     mi = [ix[m] for m in L["fields"]]
     levels = {"unit": {k: [r[i] for i in mi] for k, r in rows.items()}, "district": {}, "subregion": {}, "metro": {}}
+    new_units = []
     if a.levels_only:   # the published unit medians (with any later fixes) stand
         levels["unit"] = json.load(open(os.path.join(HERE, "housing_units.json")))["levels"]["unit"]
+        # units new since the published file (pieces release 2.0 re-cut): their medians from brackets and the indicators
+        for p in units:
+            if p not in levels["unit"]:
+                ri = ind["units"].get(p, {})
+                levels["unit"][p] = [round(median_from([b[p] for b in age_b], AGE_EDGES), 1) if sum(b[p] for b in age_b) else None,
+                                     float(ri["median_hh_income"]) if ri.get("median_hh_income") else None,
+                                     float(ri["median_home_value"]) if ri.get("median_home_value") else None,
+                                     round(median_from([b[p] for b in rent_b], RENT_EDGES)) if sum(b[p] for b in rent_b) else None]
+                new_units.append(p)
     # members with weights: a unit split between districts (geography release 1.8) adds its age and rent brackets to
     # each by its part's share of residents (income and home value medians come from the atlas indicators, built by subarea)
     mem = {"district": collections.defaultdict(list), "subregion": collections.defaultdict(list), "metro": collections.defaultdict(list)}
@@ -257,6 +267,10 @@ def main():
     if a.levels_only:   # geography change (e.g. release 1.8 districts): only the level medians of the published file
         p = os.path.join(HERE, "housing_units.json"); cur = json.load(open(p))
         cur["levels"] = {"fields": L["fields"], **levels}
+        for p in new_units:   # the new units' rows carry the same medians
+            if p in cur["rows"]:
+                for m, v in zip(L["fields"], levels["unit"][p]):
+                    cur["rows"][p][cur["fields"].index(m)] = v
         json.dump(cur, open(p, "w"), separators=(",", ":"))
         print("housing_units.json: level medians only: " + ", ".join(f"{k} {len(v)}" for k, v in levels.items())); return
 

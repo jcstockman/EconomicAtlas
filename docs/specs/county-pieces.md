@@ -740,6 +740,14 @@ Sixteen district and subregion names that repeat these follow them in `regions/m
   - Central, South & West Phoenix (0.73M)
 - **Other counties:** no piece outside Maricopa moved or broke a size rule. All checks pass.
 
+**Release 2.0 (2026-12-08): atlas units re-cut at the district lines.** In 1.9.1, 106 atlas units still lay in two or more districts (101 county pieces and 5 whole counties: Norfolk MA, Hamilton OH, Oklahoma OK, Shelby TN, Bernalillo NM), so a unit's figures had to be shared across districts. `recut_pieces.py` makes each such unit its district parts:
+- **Parts from whole subareas.** Each part is the unit's subareas (and so community areas) in one district; districts nest subareas since 1.9.1, so no tract is cut.
+- **Small parts join.** A part under 100k (2025) joins the largest touching part of the same county in the same district (16 joined). Three parts stay small because nothing of their county in their district touches them on land: Brookline (64,494; joined on land only to Boston and Newton), Vashon Island (10,890) and Cohasset (8,554).
+- **IDs.** A part holding an old piece's anchor tract keeps that ID (the largest part first); the others take the next unused number in the county. The five whole counties become counties with pieces (Norfolk 3, the others 2). Subareas and community areas keep their suffixes under the new parent; where two parts of one PUMA cut by an old piece line land in the same new unit (13 cases, e.g. San Leandro and Alameda), they stay two subareas lettered a and b, largest first. `recut_map.csv` maps every old unit, subarea and community ID to its new one, for files keyed by them.
+- **Names.** All 226 re-cut units were named after a local review, county by county: 104 keep an old ID, but most of those now hold under 80% of their old residents, so only 33 kept their names. Three names are low-confidence: East Denton County: Oak Point & West Prosper, North Houston & Greenwood Forest, and Cy-Fair & Champion Forest.
+- **Result:** 226 units from 110 (106 split and 4 small ones joined into them); 278 pieces in 69 counties (was 157 in 64), from 8,554 to 899,596 residents; 3,431 atlas units (was 3,315); 122 IDs added and 1 retired (06037-10 Crenshaw & South Central, now split between USC & Historic South-Central and Crenshaw, Baldwin Hills & Vermont Square); 7,411 tracts changed piece. No district or sub-metro changed, and none now splits a unit.
+- **Checks.** `check_pieces.py` takes re-cut pieces: at most 900k, and one under 100k only where no other piece of its county in its district touches it on land. A job centre or anchor set that a district line now crosses (Downtown Miami and Brickell, the Las Vegas Strip, North Dallas and five more) is a note, not a failure, because district lines decide. Vashon's neck (the Vashon–Maury isthmus) is a note too.
+
 **Editing later.**
 - Rename a piece: edit `piece_name` in `piece_registry.csv`, re-run `build_crosswalk.py` and the later steps (about 15 minutes).
 - Move single tracts: add `tract_geoid, piece_id, note` rows to `pins.csv` (applied after grouping and repair), re-run `build_crosswalk.py` onward. `check_pieces.py` catches pins that break contiguity, size or a job centre.
@@ -754,7 +762,7 @@ Sixteen district and subregion names that repeat these follow them in `regions/m
 - **coverage:** every 2020 tract of each county at the threshold (0.92M+) in exactly one piece and one subarea.
 - **registry:** every piece ID active, each anchor inside its own piece, names unique per county and at most 45 characters, no unnamed new piece, pins applied.
 - **totals:** each county's pieces sum to its 2020 count and its Vintage 2025 estimate.
-- **size:** split-county pieces within 0.45–1.1M (2025); whole counties 1.0–1.25M and listed as whole.
+- **size:** split-county pieces within 0.45–1.1M (2025); whole counties 1.0–1.25M and listed as whole; pieces re-cut at district lines (release 2.0) at most 0.9M, and under 100k only where cut off from the rest of their county's district.
 - **contiguity:** one populated land body per piece, apart from islands that touch no other piece.
 - **necks:** no piece joined by a strip narrower than about 700 m (rule 13).
 - **job centres:** every job core and named district in one piece; anchor sets in different pieces (rule 12).
