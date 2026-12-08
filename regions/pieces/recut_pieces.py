@@ -45,6 +45,10 @@ def wr(p, rows, cols=None):
         w = csv.DictWriter(fh, cols or list(rows[0]), lineterminator=nl); w.writeheader(); w.writerows(rows)
 
 
+NEW_COUNTY = {"25021": "Norfolk, Massachusetts", "35001": "Bernalillo, New Mexico", "39061": "Hamilton, Ohio",
+              "40109": "Oklahoma, Oklahoma", "47157": "Shelby, Tennessee"}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
     a = ap.parse_args(); bx.CACHE = a.cache
@@ -138,6 +142,17 @@ def main():
         if s and s not in sub_new:
             assert s.startswith(ou + "-"), (s, ou)
             sub_new[s] = nu + s[len(ou):]
+    # two parts of one PUMA cut by an old piece line can land in the same new piece: they stay two subareas, lettered
+    # a, b (largest first), as build_subareas.py letters PUMA parts within one parent
+    clash = collections.defaultdict(list)
+    for s, n in sub_new.items():
+        clash[n].append(s)
+    for n, ss in clash.items():
+        if len(ss) > 1:
+            assert not n[-1].isalpha(), (n, ss)
+            for i, s in enumerate(sorted(ss, key=lambda s: -float(ssum[s]["pop2025_est"]))):
+                sub_new[s] = n + "abcdefgh"[i]
+    assert len(set(sub_new.values())) == len(sub_new)
     for t, nu in unit_new.items():
         r = tc.get(t)
         if not r:
@@ -159,7 +174,7 @@ def main():
         t = r["tract_geoid"]
         if t in unit_new:
             r.update(piece_id=unit_new[t], piece_name=newname[unit_new[t]])
-            if unit_new[t] != tu[t]["unit_id"] or r["method"] == "":
+            if unit_new[t] != tu[t]["unit_id"] or r["method"] in ("", "whole"):
                 r.update(method="district_recut", source_id="districts_1.9.1")
     pxw.sort(key=lambda r: (r["county_fips"], r["piece_id"], r["tract_geoid"]))
     wr(os.path.join(HERE, "crosswalk_tract_piece.csv"), pxw)
@@ -185,6 +200,7 @@ def main():
     keep = [r for r in psum if r["piece_id"] not in set(unit_new.values()) and r["piece_id"] not in {tu[t]["unit_id"] for t in unit_new}]
     t20 = {r["tract_geoid"]: int(r["pop2020"]) for r in rd(os.path.join(HERE, "tract_pop2025_metro.csv"))}
     cname = {r["county_fips"]: r["county"] for r in psum}
+    cname.update(NEW_COUNTY)  # whole counties re-cut: not in the 1.9.1 summary
     for pid in sorted(set(unit_new.values())):
         tsx = [t for t, v in unit_new.items() if v == pid]; c = tu[tsx[0]]["county_fips"]
         keep.append({"piece_id": pid, "county_fips": c, "county": cname.get(c, ""), "piece_name": newname[pid],
