@@ -10,7 +10,7 @@ metropolitan CBSA of METRO_MIN+ residents (OMB 2023 delineation, the Metro Viewe
 parts of MIN_PART+ 2020 residents get subareas by the same rule; their parent is the county itself (subarea IDs <county_fips>-<PUMA5CE>).
 
 Reads crosswalk_tract_piece.csv and pieces_summary.csv. Writes next to this script:
-  crosswalk_tract_subarea.csv  tract_geoid, piece_id, subarea_id, puma_geoid, assign (puma | absorbed | internal_point);
+  crosswalk_tract_subarea.csv  tract_geoid, piece_id, subarea_id, puma_geoid, assign (puma | absorbed | internal_point | apart);
                                piece_id is the parent unit: a piece, or a whole county (its FIPS)
   Subarea IDs are stable: <piece_id>-<PUMA5CE> of the subarea's PUMA (plus a letter where one PUMA leaves several parts).
   subareas_summary.csv         subarea_id, piece_id, county_fips, name, puma_geoid, kind (puma | puma_part), puma_share,
@@ -224,6 +224,7 @@ def main():
         if g in pop:
             puma_pop[p] += pop[g]
     land = bx.land_tracts(set(counties))
+    APART = {r["tract_geoid"]: r for r in csv.DictReader(open(os.path.join(HERE, "subarea_apart.csv")))}
     sub_of, how, parent_of = {}, {}, {}
     for c in counties:
         gs = [g for g in piece_of if bx.cty(g) == c]
@@ -304,6 +305,9 @@ def main():
                 sid[i] = f"{pc}-{pu}" + ("" if len(ids) == 1 else "abcdefghij"[n]); parent_of[sid[i]] = pc
         for g in gs:
             sub_of[g] = sid[sub_of[g]] if isinstance(sub_of[g], int) else sub_of[g]
+        for g in gs:   # small parts cut off by water that districts cannot share with their subarea: kept apart (subarea_apart.csv)
+            if g in APART:
+                sub_of[g] = sub_of[g] + APART[g]["suffix"]; how[g] = "apart"; parent_of[sub_of[g]] = piece_of[g]
         print(c, len(alive), "subareas", flush=True)
     # summary figures
     members = collections.defaultdict(list)

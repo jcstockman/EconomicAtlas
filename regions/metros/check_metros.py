@@ -2,7 +2,7 @@
 
   coverage    every atlas unit in a covered CBSA (COVER+, OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
   nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
-  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M (0.2M+ for a coherent part standing alone,
+  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M (0.25M+ where drawn from community areas; 0.2M+ for a part standing alone,
               size_exception=True), and none of 0.95M+ (those are redrawn)
   view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs under 2.5M)
   contiguity  every district and subregion is contiguous (adjacency as in the build: units' shapes within ADJ_BUF;
@@ -134,7 +134,7 @@ def main():
             fails["view"].append(r["subregion_id"])
     for r in D:
         view = r["district_view"] == "True"
-        lo = rdd.REG_MIN if r.get("size_exception") == "True" else bm.D_LO   # a coherent part of 200k+ standing alone (release 1.9)
+        lo = rdd.REG_MIN if r.get("size_exception") == "True" else rdd.PART_MIN if r["cbsa"] in ccb else bm.D_LO   # 1.9: a part of 200k+ alone; 1.9.1: 250k floor
         if (view and not lo <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
             fails["sizes"].append(f"{r['district_id']} {int(r['pop2025']):,}")
         expect = (spop[r["subregion_id"]] > bm.VIEW_MIN) if r["subregion_id"] else ndist[r["cbsa"]] >= 2
