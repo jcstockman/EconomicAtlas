@@ -159,8 +159,9 @@ def main():
             fail("subareas", f"{c}: whole-county subareas do not cover exactly its 2020 tracts")
         if c in {bx.cty(g) for g in piece_of}:
             fail("subareas", f"{c}: has pieces and whole-county subareas")
+    apart = {r["subarea_id"] for r in xs if r.get("assign") == "apart"} if (xs := rd("crosswalk_tract_subarea.csv")) else set()
     for r in subsum:
-        if int(r["pop2020"]) < bs.MIN_PART:
+        if int(r["pop2020"]) < bs.MIN_PART and r["subarea_id"] not in apart:   # kept apart by hand (subarea_apart.csv, 1.9.1)
             fail("subareas", f"{r['subarea_id']}: {int(r['pop2020']):,} residents, under {bs.MIN_PART:,}")
         if r["kind"] == "puma" and float(r["puma_share"]) < 0.99:
             fail("subareas", f"{r['subarea_id']}: flagged exact PUMA with share {r['puma_share']}")

@@ -4782,12 +4782,12 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_set,offici
 25021-00903-03,South Quincy,place part,25021-00903,Quincy,14460,generated,,,28614,7,1,0.361,0.467,0,42.24174,-71.0109,Quincy city 100%
 25021-00903-04,Northeast Quincy,place part,25021-00903,Quincy,14460,generated,,,27503,6,1,0.208,0.485,0,42.26776,-70.99721,Quincy city 100%
 25021-00903-05,Southeast Quincy,place part,25021-00903,Quincy,14460,generated,,,11131,2,1,0.327,0.334,0,42.24675,-70.98552,Quincy city 100%
-25021-00904-01,Cohasset,place,25021-00904,"Weymouth, Braintree, Randolph & Cohasset",14460,cut off by water,,,8381,2,1,0.657,0.184,0,42.23897,-70.81327,
-25021-00904-02,South Braintree Town,place part,25021-00904,"Weymouth, Braintree, Randolph & Cohasset",14460,generated,,,15345,3,1,0.422,0.324,0,42.18963,-71.00337,Braintree Town city 100%
-25021-00904-03,North Braintree Town,place part,25021-00904,"Weymouth, Braintree, Randolph & Cohasset",14460,generated,,,23798,6,1,0.34,0.42,0,42.21957,-70.99051,Braintree Town city 100%
-25021-00904-04,South Weymouth Town,place part,25021-00904,"Weymouth, Braintree, Randolph & Cohasset",14460,generated,,,25198,6,1,0.661,0.525,0,42.17532,-70.95017,Weymouth Town city 100%
-25021-00904-05,North Weymouth Town,place part,25021-00904,"Weymouth, Braintree, Randolph & Cohasset",14460,generated,,,32239,7,1,0.335,0.434,0,42.2221,-70.94243,Weymouth Town city 100%; Quincy city 0%
-25021-00904-06,Randolph Town,place,25021-00904,"Weymouth, Braintree, Randolph & Cohasset",14460,generated,,,34984,6,1,0.608,0.36,0,42.17446,-71.05213,Randolph Town city 100%
+25021-00904-01,South Braintree Town,place part,25021-00904,"Weymouth, Braintree & Randolph",14460,generated,,,15345,3,1,0.422,0.324,0,42.18963,-71.00337,Braintree Town city 100%
+25021-00904-02,North Braintree Town,place part,25021-00904,"Weymouth, Braintree & Randolph",14460,generated,,,23798,6,1,0.34,0.42,0,42.21957,-70.99051,Braintree Town city 100%
+25021-00904-03,South Weymouth Town,place part,25021-00904,"Weymouth, Braintree & Randolph",14460,generated,,,25198,6,1,0.661,0.525,0,42.17532,-70.95017,Weymouth Town city 100%
+25021-00904-04,North Weymouth Town,place part,25021-00904,"Weymouth, Braintree & Randolph",14460,generated,,,32239,7,1,0.335,0.434,0,42.2221,-70.94243,Weymouth Town city 100%; Quincy city 0%
+25021-00904-05,Randolph Town,place,25021-00904,"Weymouth, Braintree & Randolph",14460,generated,,,34984,6,1,0.608,0.36,0,42.17446,-71.05213,Randolph Town city 100%
+25021-00904b-01,Cohasset,place,25021-00904b,Cohasset,14460,whole parent,,,8381,2,1,0.657,0.184,0,42.23897,-70.81327,
 25021-00905-01,Norwood,place,25021-00905,"Norwood, Stoughton & Canton",14460,generated,,,31611,7,1,0.632,0.405,0,42.18672,-71.20303,Norwood CDP 100%
 25021-00905-02,Canton,place,25021-00905,"Norwood, Stoughton & Canton",14460,generated,,,24370,6,1,0.615,0.388,0,42.16532,-71.13111,
 25021-00905-03,Stoughton,place,25021-00905,"Norwood, Stoughton & Canton",14460,generated,,,29281,7,1,0.552,0.446,0,42.1254,-71.10609,
@@ -10187,13 +10187,13 @@ community_id,name,name_rule,parent_id,parent_name,metro,kind,official_set,offici
 53033-03-23307-04,Southwest Auburn,place part,53033-03-23307,Auburn & Lakeland,42660,generated,,,11871,2,1,0.382,0.494,0,47.2816,-122.21898,Auburn city 99%; Pacific city 0%
 53033-03-23307-05,Southeast Auburn,place part,53033-03-23307,Auburn & Lakeland,42660,generated,,,24255,5,1,0.254,0.48,0,47.28622,-122.17191,Auburn city 77%; Lake Holm CDP 0%
 53033-03-23307-06,Lakeland South,places,53033-03-23307,Auburn & Lakeland,42660,generated,,,31732,7,1,0.299,0.413,0,47.27136,-122.26404,Lakeland South CDP 41%; Pacific city 23%; Auburn city 17%
-53033-03-23308-01,Vashon,place,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,11055,2,1,0.208,0.27,0,47.42117,-122.46613,Vashon CDP 100%
-53033-03-23308-02,Central Des Moines,place part,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,28173,5,1,0.294,0.521,0,47.38515,-122.30989,Des Moines city 91%; Kent city 4%; Federal Way city 4%
-53033-03-23308-03,North Federal Way,place part,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,16931,4,1,0.514,0.549,0,47.32863,-122.33899,Federal Way city 97%; Des Moines city 3%
-53033-03-23308-04,Northeast Federal Way,place part,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,15416,3,1,0.7,0.512,0,47.3458,-122.30437,Federal Way city 100%
-53033-03-23308-05,Southwest Federal Way (South),place part,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,22405,4,1,0.3,0.371,0,47.29228,-122.36039,Federal Way city 100%; Milton city 0%
-53033-03-23308-06,Southwest Federal Way (North),place part,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,27962,5,1,0.337,0.49,0,47.30883,-122.35444,Federal Way city 100%
-53033-03-23308-07,East Federal Way,place part,53033-03-23308,"Federal Way, Des Moines & Vashon Island",42660,generated,,,13320,3,1,0.31,0.404,0,47.31454,-122.31366,Federal Way city 100%
+53033-03-23308-01,Central Des Moines,place part,53033-03-23308,Federal Way & Des Moines,42660,generated,,,28173,5,1,0.294,0.521,0,47.38515,-122.30989,Des Moines city 91%; Kent city 4%; Federal Way city 4%
+53033-03-23308-02,North Federal Way,place part,53033-03-23308,Federal Way & Des Moines,42660,generated,,,16931,4,1,0.514,0.549,0,47.32863,-122.33899,Federal Way city 97%; Des Moines city 3%
+53033-03-23308-03,Northeast Federal Way,place part,53033-03-23308,Federal Way & Des Moines,42660,generated,,,15416,3,1,0.7,0.512,0,47.3458,-122.30437,Federal Way city 100%
+53033-03-23308-04,Southwest Federal Way (South),place part,53033-03-23308,Federal Way & Des Moines,42660,generated,,,22405,4,1,0.3,0.371,0,47.29228,-122.36039,Federal Way city 100%; Milton city 0%
+53033-03-23308-05,Southwest Federal Way (North),place part,53033-03-23308,Federal Way & Des Moines,42660,generated,,,27962,5,1,0.337,0.49,0,47.30883,-122.35444,Federal Way city 100%
+53033-03-23308-06,East Federal Way,place part,53033-03-23308,Federal Way & Des Moines,42660,generated,,,13320,3,1,0.31,0.404,0,47.31454,-122.31366,Federal Way city 100%
+53033-03-23308b-01,Vashon,place,53033-03-23308b,Vashon Island,42660,whole parent,,,11055,2,1,0.208,0.27,0,47.42117,-122.46613,Vashon CDP 100%
 53033-03-23309-01,West Kent,place part,53033-03-23309,Kent,42660,generated,,,36527,8,1,0.248,0.684,0,47.38087,-122.26717,Kent city 96%; SeaTac city 1%; Lakeland North CDP 1%
 53033-03-23309-02,Central Kent,place part,53033-03-23309,Kent,42660,generated,,,33939,7,1,0.325,0.471,0,47.38522,-122.20598,Kent city 100%
 53033-03-23309-03,Northeast Kent,place part,53033-03-23309,Kent,42660,generated,,,33769,7,1,0.393,0.327,0,47.4113,-122.18627,Kent city 87%; Renton city 4%

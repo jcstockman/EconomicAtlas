@@ -1,6 +1,8 @@
-"""Redrawn districts (geography release 1.9; docs/specs/subregions-districts.md): in every CBSA where build_metros.py leaves
-a district of SPLIT_AT (0.95M) or more, or two or more districts (outside Puerto Rico), the CBSA's districts are drawn again
-from smaller blocks, and its subregions regrouped from the new districts. Run by build_metros.py after it writes its
+"""Redrawn districts (geography release 1.9.1; docs/specs/subregions-districts.md): in every CBSA outside Puerto Rico (and
+any where build_metros.py leaves a district of SPLIT_AT, 0.95M, or more) the districts are drawn again from smaller blocks,
+and the subregions regrouped from the new districts. Release 1.9.1: districts down to PART_MIN (250k, was 350k), drawn
+from whole subareas wherever that fits the limits (subareas first, below), so districts nest the subareas; a rebuild that
+changes the rules runs with REDRAW_FRESH=1 (draws afresh, the frozen file still naming today's areas for the IDs). Run by build_metros.py after it writes its
 unit-level results; it rewrites them in place.
 
 Blocks: the community areas (regions/pieces/community_areas.geojson, 10-35k; official neighbourhoods to 45k). Their 2025
@@ -17,7 +19,8 @@ within one state; a part under REG_MIN (200k) joins the touching part it shares 
 Districts: k = max(districts today, ceil(pop / PART_MAX), round(pop / PART_AIM)) shared among the parts (each part
 max(1, ceil(pop / PART_MAX), round(pop / PART_AIM)), any left over to the part whose districts stay largest, if they stay
 PART_MIN or more); a part with one district is one district (a part of REG_MIN up to PART_MIN is the exception to the
-floor); in the others k contiguous groups of blocks, each PART_MIN-PART_MAX (0.35-0.9M), from restarts of
+floor); in the others k contiguous groups, each PART_MIN-PART_MAX (0.25-0.9M), first of whole subareas (or whole units
+without subareas), and only where no such grouping fits the limits of community areas, from restarts of
 population-weighted k-means on block centres (made contiguous), each improved by moving single boundary blocks while the
 objective rises, then repaired (any group still outside the limits takes or gives single boundary blocks, the best-scoring
 move first):
@@ -55,19 +58,19 @@ sys.path.insert(0, os.path.join(R, "pieces"))
 import build_crosswalk as bx  # noqa: E402
 
 SPLIT_AT = 950_000
-PART_AIM, PART_MIN, PART_MAX = 650_000, 350_000, 900_000
+PART_AIM, PART_MIN, PART_MAX = 650_000, 250_000, 900_000   # floor 350k until release 1.9.1
 SUB_AIM, SUB_MIN, SUB_MAX = 1_800_000, 1_000_000, 3_000_000
 W_BAL, W_UNIT, W_CMP = 0.6, 0.08, 0.06          # districts
 SUB_W_BAL, SUB_W_CMP = 1.0, 1.0                  # subregions (compactness bounded)
 RESTARTS, SUB_RESTARTS = 60, 300
 W_SIZE = 10.0                                    # size penalty per typical group size outside the limits
 KEEP_ID = 0.9
-VERSION = "1.9"
+VERSION = "1.9.1"
 # release 1.9 (local coherence): districts from community areas, coherent parts first (land within one state; water of
 # WIDE_KM or more divides), each part under REG_MIN joined to the touching part it shares most commuting with; a part of
 # REG_MIN up to PART_MIN stands as one district
 WIDE_KM, REG_MIN, BRIDGE_KM = 0.5, 200_000, 2.0
-C_BAL, C_UNIT, C_SUB, C_STATE, C_WATER = 0.2, 0.15, 0.05, 0.3, 1.0
+C_BAL, C_UNIT, C_SUB, C_STATE, C_WATER = 0.2, 0.15, 0.5, 0.3, 1.0   # subarea term 0.05 until 1.9.1
 COUNTY_PARTS = 1   # counties of PART_MIN+ drawn on their own (1) or not (0)
 C_SUB_STATE = 1.0   # subregions: a state line weighs as much as a group's residents all across wide water
 for _k in [k for k in os.environ.get("REDRAW_SET", "").split(",") if k]:   # trials: NAME=VALUE overrides
@@ -78,8 +81,7 @@ PR = {"41980", "72999"}   # Puerto Rico (build_metros.PR_SAN_JUAN, PR_REST): no 
 def redraw_cbsas(rows):
     """CBSAs whose districts are drawn here: a unit-built district of SPLIT_AT or more, or (release 1.9) two or more
     districts outside Puerto Rico. rows: dicts with cbsa and pop2025, one per unit-built district"""
-    n = collections.Counter(r["cbsa"] for r in rows)
-    return {r["cbsa"] for r in rows if int(r["pop2025"]) >= SPLIT_AT} | {c for c, k in n.items() if k >= 2 and c not in PR}
+    return {r["cbsa"] for r in rows if int(r["pop2025"]) >= SPLIT_AT} | {r["cbsa"] for r in rows if r["cbsa"] not in PR}   # 1.9.1: every metro
 
 
 def run(out, cache):
@@ -216,6 +218,39 @@ def run(out, cache):
             y = cb[j]
             if j > i and blk[y]["cbsa"] == blk[b]["cbsa"] and y not in touch[b]:
                 touch[b][y] = touch[y][b] = 100.0
+    def subarea_first(bs, k_, seed):
+        """districts of the part bs (community blocks) drawn from coarse blocks, one per parent (subarea or unit), when
+        every district then lies within the limits; their community lists, else None"""
+        by_p = collections.defaultdict(list)
+        for b in bs:
+            by_p[blk[b]["sub"]].append(b)
+        if len(by_p) < k_:
+            return None
+        cb_ = {}
+        for p_, ms in by_p.items():
+            u = blk[ms[0]]["unit"]
+            cb_[p_] = {"cbsa": blk[ms[0]]["cbsa"], "unit": u, "cty": u[:5], "sub": p_, "pop": sum(blk[m]["pop"] for m in ms),
+                       "geom": unary_union([blk[m]["geom"] for m in ms]), "g5070": unary_union([blk[m]["g5070"] for m in ms]),
+                       "name": max(ms, key=lambda m: blk[m]["pop"])}
+        par = {b: blk[b]["sub"] for b in bs}
+        F2, A2, L2 = collections.Counter(), collections.defaultdict(dict), collections.defaultdict(set)
+        for (a_, b_), v in two.items():
+            if a_ in par and b_ in par and par[a_] != par[b_]:
+                F2[tuple(sorted((par[a_], par[b_])))] += v
+        for a_ in bs:
+            for b_, L in touch.get(a_, {}).items():
+                if b_ in par and par[a_] != par[b_]:
+                    A2[par[a_]][par[b_]] = A2[par[a_]].get(par[b_], 0.0) + L
+                    if b_ in landg[a_]:
+                        L2[par[a_]].add(par[b_])
+        try:
+            gg, _ = redistrict(sorted(cb_), k_, cb_, dict(F2), seed=seed, w=W_C, adj=A2, land=L2, ws=C_STATE, ww=C_WATER)
+        except SystemExit:
+            return None
+        if not all(PART_MIN <= sum(cb_[p_]["pop"] for p_ in g_) <= PART_MAX for g_ in gg):
+            return None
+        return [[m for p_ in g_ for m in by_p[p_]] for g_ in gg]
+
     def nearest(x, groups):   # the group holding the block nearest to x (touching none: across wide water)
         gx = unary_union([blk[b]["g5070"] for b in x])
         return min(groups, key=lambda y: min(gx.distance(blk[b]["g5070"]) for b in y))
@@ -230,13 +265,14 @@ def run(out, cache):
     # blocks, only repaired to the limits; drawn afresh otherwise
     fp = os.path.join(HERE, "district_blocks.csv")
     frozen = {r["block_id"]: r for r in csv.DictReader(open(fp))} if os.path.exists(fp) else {}
+    FRESH = os.environ.get("REDRAW_FRESH") == "1"   # a release that changes the rules: draw afresh (the frozen file still names today's areas for the IDs)
     groups, fsub, FZ = {}, {}, set()   # cbsa -> list of block lists; block -> frozen subregion; frozen CBSAs
     W_C = (C_BAL, C_UNIT, W_CMP, C_SUB)
     TEST = set(filter(None, os.environ.get("REDRAW_TEST", "").split(",")))
     for c in sorted(RC & TEST if TEST else RC):
         bs = sorted(b for b in blk if blk[b]["cbsa"] == c); P = sum(blk[b]["pop"] for b in bs)
         n0 = sum(1 for r in D0 if r["cbsa"] == c); seed = zlib.crc32(c.encode()) % 1000
-        if all(b in frozen and frozen[b]["cbsa"] == c for b in bs) and len(bs) == sum(1 for r in frozen.values() if r["cbsa"] == c):
+        if not (FRESH and c in CC) and all(b in frozen and frozen[b]["cbsa"] == c for b in bs) and len(bs) == sum(1 for r in frozen.values() if r["cbsa"] == c):
             init = {b: frozen[b]["district_id"] for b in bs}; fsub.update({b: frozen[b]["subregion_id"] for b in bs}); FZ.add(c)
             gp = collections.Counter()
             for b in bs:
@@ -296,7 +332,12 @@ def run(out, cache):
             for x, k_ in zip(parts, kk):
                 if k_ == 1:
                     g.append(sorted(x)); continue
-                gg, inf = redistrict(sorted(x), k_, blk, two, seed=seed, w=W_C, **coh(c)); g += gg; infos.append(inf)
+                # subareas first (1.9.1): drawn from whole subareas (whole units where a unit has none) if that fits the
+                # limits, so districts nest the subareas; from community areas otherwise
+                gg = subarea_first(sorted(x), k_, seed)
+                if gg is None:
+                    gg, inf = redistrict(sorted(x), k_, blk, two, seed=seed, w=W_C, **coh(c)); infos.append(inf)
+                g += gg
             info = f"{len(parts)} parts ({', '.join(f'{ppop(x) / 1e6:.2f}M' for x in parts[:6])}{', ...' if len(parts) > 6 else ''})"
         else:
             k = max(n0, math.ceil(P / PART_MAX), round(P / PART_AIM))
@@ -389,8 +430,8 @@ def run(out, cache):
         rows = [r for r in registry if r["level"] == level and r["cbsa"] == c]
         holder = {b: i for i, g in enumerate(gs) for b in g}
         basis = "communities" if c in CC else "blocks"
-        for r in sorted(rows, key=lambda r: r["id"]):   # IDs drawn on today's blocks follow their anchor block
-            if r["status"] == "active" and r["basis"] == basis and r["anchor_unit"] in holder:
+        for r in sorted(rows, key=lambda r: r["id"]):   # IDs drawn on today's blocks follow their anchor block (a rebuild
+            if not (FRESH and c in CC) and r["status"] == "active" and r["basis"] == basis and r["anchor_unit"] in holder:   # from the frozen file; drawn afresh: the 90% match)
                 i = holder[r["anchor_unit"]]
                 if i in ids:
                     r["status"] = "retired"
