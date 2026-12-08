@@ -352,6 +352,14 @@ Decided 2026-12-07 after a pilot in five metros (Atlanta, Dallas–Fort Worth, L
 - **Checks.** `check_pieces.py` reads the bounds from the build: generated areas within `MIN_POP`–1.4 × `MAX_POP` (10,000–49,000), official ones at most 1.25 × `OFF_MAX` (56,250). All checks pass. Release: `regions/pieces/releases/1.8/`.
 - **IDs.** Community IDs are positional within their parent and change between releases, as before; `community_changes.csv` in the release lists the tracts that moved.
 
+## Release 1.9 (2026-12-08): finer data, labelled
+
+- **Districts from community areas.** Districts are now drawn from community areas (subregions-districts.md, Release 1.9), so every community area lies in one district and one sub-metro.
+- **Jobs (direct).** `regions/keys/build_community_keys.py` counts LODES 8 workplace jobs (all, private, federal, state and local, by NAICS sector) in each community area's census blocks. A community area's QCEW jobs are its parent's (subarea or unit) shared by those counts, so the job figures and sector shares are shown and ranked ("LODES-shared").
+- **Modelled (experimental).** QCEW pay and establishments and BEA GDP and income are the parent's shared by the community keys (wage-weighted jobs with the QCEW-calibrated pay index, ZIP Code Business Patterns establishments, ACS residence income), as for subareas one level up. The Metro Viewer shows them greyed, marked "(modelled)", and does not rank them or use them for similarity.
+- **Smoothed rates (experimental).** Beside each ACS rate flagged use with care or unreliable, the profile shows a smoothed value: the rate shrunk towards its parent's (the sum over the parent's community areas) by empirical Bayes, w = τ² ÷ (τ² + se²), where se comes from the ACS margin and τ² (the spread of true rates about their parents') is estimated by moments within each metro area, floored at a tenth of the mean sampling variance. Unemployment and child poverty move most; poverty and income shares, which vary more between areas, little. The raw value, its flag and rank are unchanged.
+- **Files.** `communities/<cbsa>.json` gains `modelled` ({field: "jobs" or "model"}) and per area `sm` (smoothed values in the flagged order); `components_communities.csv` gains the QCEW and BEA columns.
+
 ## What a community area shows (as scoped)
 
 - **Exact (tract sums):** population and every ACS 2020–2024 indicator, LODES jobs, CDC PLACES, settlement type,
@@ -360,7 +368,7 @@ Decided 2026-12-07 after a pilot in five metros (Atlanta, Dallas–Fort Worth, L
 - **With care:** life expectancy (USALEEP, 2010 tracts) and upward mobility (Opportunity Atlas), already moved onto
   2020 tracts; noisier at this size.
 - **Not shown:** QCEW and BEA figures (jobs, wages, GDP, income by place of work), which would only be the parent's
-  shared by a key.
+  shared by a key. (Release 1.9 shows them, jobs shared by LODES counts and the rest labelled modelled.)
 - **Pillars: not in the first round.** Each pillar places its own sources down to subareas; extending that to community
   areas is a second round, starting with the pillars that place point locations (Corporate Power, Health Care,
   Universities & Research, Tourism).

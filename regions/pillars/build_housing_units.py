@@ -223,8 +223,16 @@ def main():
     mem = {"district": collections.defaultdict(list), "subregion": collections.defaultdict(list), "metro": collections.defaultdict(list)}
     xsp = os.path.join(R, "metros", "crosswalk_subarea_metro.csv")
     parts = collections.defaultdict(lambda: collections.defaultdict(float))
+    xcp = os.path.join(R, "metros", "crosswalk_community_metro.csv")   # release 1.9: by community areas where drawn from them
+    xc = list(csv.DictReader(open(xcp))) if os.path.exists(xcp) else []
+    split_u = {k for k, r in xw.items() if r.get("split") == "True"}
+    for r in xc:
+        if r["unit_id"] in split_u:
+            parts[r["unit_id"]][(r["district_id"], r["subregion_id"])] += float(r["pop2025"])
+    xcu = {x["unit_id"] for x in xc}
     for r in (csv.DictReader(open(xsp)) if os.path.exists(xsp) else []):
-        parts[r["unit_id"]][(r["district_id"], r["subregion_id"])] += float(r["pop2025"])
+        if r["unit_id"] not in xcu:
+            parts[r["unit_id"]][(r["district_id"], r["subregion_id"])] += float(r["pop2025"])
     for k, r in xw.items():
         if k not in units:
             continue
