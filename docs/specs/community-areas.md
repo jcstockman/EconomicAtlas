@@ -146,7 +146,7 @@ release (check "community").
   whole-county profiles list their community areas. Deep links: `#metro-<cbsa>-community[-community-<id>]`.
 - **Loading:** `data/places/communities/<cbsa>.json` is fetched when the level, a community area, a subarea or an atlas
   unit of that metro is opened (median 99 KB, New York 1.0 MB), and its values go into the viewer's indicator tables,
-  so tooltips, shading and the profile work as at other levels. The peers file (`<cbsa>-peers.json`) is fetched only
+  so tooltips, shading and the profile work as at other levels. The peers bundle (`peers-<nn>.json`, several metros per file; release 2.2) is fetched only
   when a community area's profile is shown.
 - **Profile:** 46 indicators with the metro and US columns. QCEW and BEA rows and the pillar section are left out (a
   line says so). Ranks come from the build (among all 8,769; none where more than half share the value). ACS values
@@ -170,7 +170,7 @@ release (check "community").
   values in one compact file (about 0.9 MB compressed), with its metro, land area and settlement type. The viewer fetches it
   the first time one of those scales, or a per-resident national scale, is chosen at this level. Until it arrives, the
   map shows National classes.
-- **Peers** come precomputed in `<cbsa>-peers.json` as [id, distance, metro] triples, with the names of peers in other
+- **Peers** come precomputed in bundles of metros, `peers-<nn>.json` (`{cbsa: {peers, pn}}`, up to 2 MB, named in `index.json` as each metro's fourth entry), as [id, distance, metro] triples, with the names of peers in other
   metros, so a profile needs no other metro's file.
 
 ## Release 1.7 (2026-12-02): reviewed and rebuilt for coherence

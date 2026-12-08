@@ -34,6 +34,7 @@
   const DETAIL = [['water', 'Water'], ['centres', 'Business centres'], ['land', 'Parks & institutions'], ['urban', 'Urban area']];
   const detail = (() => { const d = { water: true, centres: true, land: false, urban: false }; try { Object.assign(d, JSON.parse(localStorage.getItem('mv-detail') || '{}')); } catch (e) { /* storage off */ } return d; })();
   const LAYERS = new Map();   // cbsa -> {data} or a promise
+  const LAND = new Map();     // land bundle file -> promise of {cbsa: land features}
   const LU_LABEL = { park: 'park or open space', airport: 'airport', military: 'military base', campus: 'campus', prison: 'prison', cemetery: 'cemetery', hospital: 'hospital campus', civic: 'civic centre', other: 'industrial, port or rail land' };
   const CTR_KIND = { cbd: 'Central business district', major: 'Major business centre', centre: 'Business centre' };
   const isSpecial = id => (COMM.byId.get(id) || {}).k === 'special';
@@ -763,7 +764,7 @@
     out.sort((a, b) => a.d - b.d);
     return out.slice(0, n).map(p => ({ ...p, diff: P.ks.map((k, j) => [k, p.za[j] != null && z0[j] != null ? p.za[j] - z0[j] : 0]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0] }));
   }
-  function commPeersHtml(id) {   // precomputed by the build over all 10,843 community areas (data/places/communities/<cbsa>-peers.json)
+  function commPeersHtml(id) {   // precomputed by the build over all 10,843 community areas (data/places/communities/peers-<nn>.json, bundles of metros)
     const a = COMM.byId.get(id); if (!a || a.k === 'special') return '';   // special land-use areas have no peers
     const P = COMM.peers.get(a.cbsa);
     if (!P) { loadCommPeers(a.cbsa).then(() => { if (state.sel && state.sel.id === id) renderProfile(); }); return '<div class="pl-peers"><span class="pl-of">Most similar:</span> <span class="note">loading…</span></div>'; }
@@ -900,27 +901,41 @@
     COMM.loading.set(cbsa, p);
     return p;
   }
-  function detailNow() {   // this metro's map detail when any layer is on (starts loading it if needed); land comes in its own file
+  function detailNow() {   // this metro's map detail when any layer is on (starts loading it if needed); land comes in bundles of metros
     if (!DETAIL.some(([k]) => detail[k]) || !state.cbsa || state.cbsa.startsWith('72')) return null;
-    const c = state.cbsa, x = LAYERS.get(c);
-    if (!x) {
+    const c = state.cbsa;
+    if (!LAYERS.has(c)) {
       LAYERS.set(c, { p: getJSON(D + 'layers/' + c + '.json').then(d => {
         for (const k of ['urban', 'water', 'centres']) d[k].features.forEach(f => rewind(f.geometry));
-        d.land = (LAYERS.get(c) || {}).land || null; LAYERS.set(c, { data: d, land: d.land }); if (visible()) redraw();
+        d.land = null; LAYERS.set(c, { data: d }); if (visible()) redraw();
       }).catch(() => LAYERS.set(c, { data: null })) });
     }
     const y = LAYERS.get(c);
-    if (detail.land && y && !y.land && !y.landP) {
-      y.landP = getJSON(D + 'layers/' + c + '-land.json').then(d => {
-        d.land.features.forEach(f => rewind(f.geometry));
-        const z = LAYERS.get(c); z.land = d.land; if (z.data) z.data.land = d.land; if (visible()) redraw();
-      }).catch(() => { const z = LAYERS.get(c); z.land = { features: [] }; if (z.data) z.data.land = z.land; });
+    if (detail.land && y.data && !y.data.land && !y.landP) {
+      const fn = y.data.land_file;
+      if (!fn) y.data.land = { features: [] };
+      else {
+        if (!LAND.has(fn)) LAND.set(fn, getJSON(D + 'layers/' + fn).then(b => {
+          for (const fc of Object.values(b)) fc.features.forEach(f => rewind(f.geometry));
+          return b;
+        }));
+        y.landP = LAND.get(fn).then(b => { y.data.land = b[c] || { features: [] }; if (visible()) redraw(); })
+          .catch(() => { y.data.land = { features: [] }; });
+      }
     }
-    return y && y.data ? y.data : null;
+    return y.data || null;
   }
   function loadCommPeers(cbsa) {
     if (COMM.peerLoading.has(cbsa)) return COMM.peerLoading.get(cbsa);
-    const p = getJSON(D + 'communities/' + cbsa + '-peers.json').then(d => { COMM.peers.set(cbsa, d); return d; }).catch(() => { COMM.peers.set(cbsa, { peers: {}, pn: {} }); });
+    // peers come in bundles of metros (communities/peers-<nn>.json; communities/index.json names each metro's): one fetch fills several
+    COMM.index = COMM.index || getJSON(D + 'communities/index.json');
+    const p = COMM.index.then(ix => {
+      const fn = ((ix.metros || {})[cbsa] || [])[3];
+      if (!fn) throw new Error('no peers bundle');
+      COMM.bundles = COMM.bundles || new Map();
+      if (!COMM.bundles.has(fn)) COMM.bundles.set(fn, getJSON(D + 'communities/' + fn));
+      return COMM.bundles.get(fn);
+    }).then(b => { for (const [m, d] of Object.entries(b)) COMM.peers.set(m, d); return b[cbsa]; }).catch(() => { COMM.peers.set(cbsa, { peers: {}, pn: {} }); });
     COMM.peerLoading.set(cbsa, p); return p;
   }
   function loadCommAll() {

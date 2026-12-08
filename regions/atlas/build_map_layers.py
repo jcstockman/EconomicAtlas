@@ -6,12 +6,12 @@ layers/<cbsa>.json, published as data/places/layers/<cbsa>.json and loaded when 
            rivers, bays), merged and clipped to the metro's land and water outline
   land     parks and institutional land (regions/pieces/build_land_use.py: TIGER AREALM, TIGER MIL, PAD-US 4.0) of
            LAND_MIN+ (20 ha), as {c: class, n: name}, simplified at LAND_SIMPLIFY; features of one class touching each
-           other are not merged, so a park's name stays with it. In its own file, layers/<cbsa>-land.json (the largest
+           other are not merged, so a park's name stays with it. In bundles of metros, layers/land-<nn>.json (the largest
            layer), loaded only when the viewer turns it on
   centres  business centres (regions/metros/build_job_centres.py): outlines {id, k: kind, n: name, j: jobs} and points
            [lon, lat, id, kind, name, jobs] at their job-weighted centres
 Coordinates are rounded to 4 decimals (about 10 m) after simplifying (SIMPLIFY degrees, topology kept per feature).
-usage: python3 build_map_layers.py --cache DIR [--out DIR]   (default out: layers/ next to this script)
+usage: python3 build_map_layers.py --cache DIR [--out DIR] [--bundle-only]   (default out: layers/ next to this script)
 """
 import argparse, collections, csv, io, json, os, pickle, sys, zipfile
 
@@ -60,10 +60,40 @@ def polys(g):
     return unary_union(parts) if parts else shapely.Polygon()
 
 
+LAND_BUNDLE = 2_500_000   # land documents are packed into layers/land-<nn>.json bundles of about this many bytes, in CBSA order,
+                          # to keep the app's file count down; each metro's main file names its bundle (land_file)
+
+
+def bundle_land(out, land):
+    """land: {cbsa: land FeatureCollection}. Writes the bundles, adds land_file to each main file, removes old per-metro files."""
+    for fn in os.listdir(out):
+        if fn.endswith("-land.json") or (fn.startswith("land-") and fn.endswith(".json")):
+            os.remove(os.path.join(out, fn))
+    bundles, cur, size = [], {}, 0
+    for c in sorted(land):
+        n = len(json.dumps(land[c], separators=(",", ":"), ensure_ascii=False).encode())
+        if cur and size + n > LAND_BUNDLE:
+            bundles.append(cur); cur, size = {}, 0
+        cur[c] = land[c]; size += n
+    if cur:
+        bundles.append(cur)
+    for i, b in enumerate(bundles, 1):
+        fn = f"land-{i:02d}.json"
+        json.dump(b, open(os.path.join(out, fn), "w"), separators=(",", ":"), ensure_ascii=False)
+        for c in b:
+            p = os.path.join(out, f"{c}.json"); d = json.load(open(p)); d["land_file"] = fn
+            json.dump(d, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
+    print(f"land: {len(land)} metros in {len(bundles)} bundles")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--out", default=os.path.join(HERE, "layers"))
+    ap.add_argument("--bundle-only", action="store_true", help="only repack existing per-metro <cbsa>-land.json files into bundles")
     a = ap.parse_args(); bx.CACHE = a.cache
     os.makedirs(a.out, exist_ok=True)
+    if a.bundle_only:
+        land = {fn[:-10]: json.load(open(os.path.join(a.out, fn)))["land"] for fn in os.listdir(a.out) if fn.endswith("-land.json")}
+        bundle_land(a.out, land); return
     mu = json.load(open(os.path.join(R, "metros", "metro_units.geojson")))["features"]
     outline, counties = collections.defaultdict(list), collections.defaultdict(set)
     for f in mu:
@@ -78,7 +108,7 @@ def main():
     jc = list(csv.DictReader(open(os.path.join(R, "metros", "job_centres.csv"))))
     jg = {f["properties"]["centre_id"]: f for f in json.load(open(os.path.join(R, "metros", "job_centres.geojson")))["features"]}
     wcache = {}
-    sizes = {}
+    sizes, land = {}, {}
     for c in sorted(outline):
         box = outline[c].buffer(0.01)
         out = {"cbsa": c}
@@ -115,7 +145,7 @@ def main():
             g = polys(lgeo[i].intersection(outline[c])).simplify(LAND_SIMPLIFY)
             if not g.is_empty and m2(g) >= LAND_MIN:
                 Lf.append({"type": "Feature", "properties": {"c": cls, "n": n}, "geometry": rnd(g)})
-        land_out = {"cbsa": c, "land": {"type": "FeatureCollection", "features": Lf}}   # its own file: loaded only when the layer is on
+        land[c] = {"type": "FeatureCollection", "features": Lf}   # bundled apart: loaded only when the layer is on
         # business centres
         rows = [r for r in jc if r["cbsa"] == c]
         out["centres"] = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": r["centre_id"], "k": r["kind"], "n": r["name"], "j": int(r["jobs"])},
@@ -123,10 +153,9 @@ def main():
         out["points"] = [[float(r["lon"]), float(r["lat"]), r["centre_id"], r["kind"], r["name"], int(r["jobs"])] for r in rows]
         p = os.path.join(a.out, f"{c}.json")
         json.dump(out, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
-        pl = os.path.join(a.out, f"{c}-land.json")
-        json.dump(land_out, open(pl, "w"), separators=(",", ":"), ensure_ascii=False)
-        sizes[c] = os.path.getsize(p) + os.path.getsize(pl)
+        sizes[c] = os.path.getsize(p) + len(json.dumps(land[c], separators=(",", ":"), ensure_ascii=False).encode())
         print(f"  {c}: urban {len(U)}, water {len(W)}, land {len(Lf)}, centres {len(rows)}; {sizes[c] / 1e6:.2f} MB", flush=True)
+    bundle_land(a.out, land)
     print(f"layers: {len(sizes)} metros, {sum(sizes.values()) / 1e6:.1f} MB in all, largest {max(sizes.values()) / 1e6:.2f} MB")
 
 
