@@ -6,7 +6,8 @@ or BEA), and writes communities/<cbsa>.json next to this script, one per metro a
   fields     indicator ids with values (the catalogue order of indicators.json)
   n          per field, how many of all community areas have a value (for ranks)
   flagged    the ACS rate and ratio indicators that carry a reliability flag
-  areas      {community_id: {n name, p parent, k kind, o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
+  areas      {community_id: {n name, p parent, k kind (special: a special land-use area, release 2.2, ranked and classed
+             with the others for counts only), u its land use (special areas), o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
              l land in square miles, v values (in field order), r ranks among all community areas (1 = highest; none
              for a value more than half of them share),
              f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable),
@@ -215,8 +216,13 @@ def main():
     # national ranks (1 = highest) among all community areas with a value
     val = {k: [None if ind[k][i] == "" else (float(ind[k][i]) if "." in ind[k][i] else int(ind[k][i])) for i in fields] for k in head}
     ranks = {k: [None] * len(fields) for k in head}; ncount = []
+    # special land-use areas (release 2.2: parks, airports, bases, campuses... carved out of the neighbourhoods): ranked and
+    # classed with the others for counts only, so their residents' rates do not count among residential areas'
+    special = {k for k in head if head[k]["kind"] == "special"}
+    cnt = [cat[i][3] == "count" for i in fields]
+    rk_ok = lambda k, j: cnt[j] or k not in special
     for j in range(len(fields)):
-        have = sorted((v[j], k) for k, v in val.items() if v[j] is not None)
+        have = sorted((v[j], k) for k, v in val.items() if v[j] is not None and rk_ok(k, j))
         ncount.append(len(have)); have.reverse()
         prev, r = None, 0
         tie = collections.Counter(x for x, _ in have)
@@ -226,11 +232,14 @@ def main():
             ranks[k][j] = r if tie[x] <= len(have) / 2 else None   # a value most areas share (0% small town) is not ranked, as in the viewer
 
     ids = sorted(head)
-    pe = peers(ids, fields, val, skip={i for i in fields if any(n.startswith("qcew_") or n in bi.BEA_COMP for n in (cat[i][4], cat[i][5]))})
+    pe = peers([k for k in ids if k not in special], fields, val, skip={i for i in fields if any(n.startswith("qcew_") or n in bi.BEA_COMP for n in (cat[i][4], cat[i][5]))})
+    for sname in pe:   # special land-use areas: no peers
+        for k in special:
+            pe[sname][k] = []
     import numpy as np
     qb = []
     for j in range(len(fields)):
-        xs = np.array([val[k][j] for k in ids if val[k][j] is not None], dtype=float)
+        xs = np.array([val[k][j] for k in ids if val[k][j] is not None and rk_ok(k, j)], dtype=float)
         qb.append([round(float(x), 4) for x in np.quantile(xs, [i / 7 for i in range(8)])] if len(xs) else None)
 
     # shapes, rounded to 0.0001 degrees, without the rings the rounding collapses (d3 cannot draw them; build_atlas_places.py)
@@ -266,7 +275,7 @@ def main():
     for m in sorted(by_m):
         ks = sorted(by_m[m])
         doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged, "modelled": modelled,
-               "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"],
+               "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"], **({"u": head[k]["land_use"]} if head[k].get("land_use") else {}),
                              "s": settle.get(ind[k]["settlement_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
                              "v": val[k], "r": ranks[k], "f": flags[k], "sm": sm_of(k), **offo(head[k])} for k in ks},
                "q": qb,

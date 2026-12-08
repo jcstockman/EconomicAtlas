@@ -5,7 +5,9 @@ Government sources only (public domain):
       hospitals and nursing homes; airports; cemeteries; jails and prisons; government and convention centres
   TIGER/Line 2020 MIL (military installations, national)
   PAD-US 4.0 (USGS; the flattened GAP analysis file, as regions/pillars/build_environment.py reads it): every public or
-      protected area (GAP status 1-4), without the private fill and proclamation boundaries
+      protected area (GAP status 1-4) held in fee or designated, without the private fill, proclamation boundaries and
+      easements (agricultural and conservation easements are private land, not parks: around Lancaster, PA they cover
+      1,260 km2 against 376 km2 of land held in fee)
 Classes, in priority order where they overlap (a base's golf course counts as military; a park inside a campus as campus):
   military, airport, prison, campus, hospital, cemetery, civic (government, convention and cultural centres), park
   (parks, open space, golf, zoos and PAD-US lands)
@@ -113,7 +115,7 @@ def main():
         col = dict(zip(list(meta["fields"]), fields))
         tr = pad_to_hi if hi else pad_to5070
         for gap, cat, mt, un, wkb in zip(col["GAP_Sts"], col["Category"], col["Mang_Type"], col["Unit_Nm"], geoms):
-            if str(gap)[:1] in "1234" and cat != "Proclamation" and not (cat == "Other" and mt == "PVT") and un != "Private Private Land":
+            if str(gap)[:1] in "1234" and cat not in ("Proclamation", "Easement", "Marine") and not (cat == "Other" and mt == "PVT") and un != "Private Private Land":
                 g = shapely.make_valid(from_wkb(wkb))
                 g = shapely.transform(g, lambda xy: np.column_stack(tr.transform(xy[:, 0], xy[:, 1])))
                 fs.append(("military" if mt == "FED" and "Department of Defense" in str(un) else "park", str(un or ""), g))

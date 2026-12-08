@@ -10,12 +10,13 @@ neighbourhood's figures.
                      (subarea, or county without subareas) and one community area's metro, holding MIN_KM2+ of land.
                      Each takes a new community ID under its parent (the next unused number), kind "special", its land use
                      (the class with most land; "other" for industrial, port and rail land without a landmark) and the
-                     name of its largest landmark (special_area_names.csv overrides, by the area's largest tract)
+                     name of its largest landmark (special_area_names.csv, by tract: name and land use after a local
+                     review, override them)
   the rest           a community area that loses tracts keeps its ID on its largest remaining connected part (by
                      residents); another part of MIN_POP+ residents becomes an area of its own (new ID, the old name with
                      the part's main place), a smaller one joins the touching area of the same parent it shares most
-                     boundary with while that stays within 1.4 x MAX_POP (or stays with the largest part where none
-                     does); a generated area left under MIN_POP joins the smallest touching area of its parent within
+                     boundary with while that stays within 1.4 x MAX_POP, or, where none does, stays with the largest
+                     part (under ISLAND residents) or becomes an area of its own (kind "reduced by a special area"); a generated area left under MIN_POP joins the smallest touching area of its parent within
                      the cap, or stays, as kind "reduced by a special area"
 Districts and sub-metros are unchanged: every new area lies in its old area's district (regions/metros/district_blocks.csv
 gains a row per new area, and loses those of areas that are gone).
@@ -101,12 +102,14 @@ def main():
                 cls[x] += int(L[t][f"{x}_m2"]) if t in L else 0
         lu = cls.most_common(1)[0][0] if cls and cls.most_common(1)[0][1] > 0.25 * sum(land(t) for t in c) else "other"
         big = max(c, key=lambda t: (int(L[t]["nonres_m2"]) if t in L else 0, land(t), t))
-        nm = curated.get(big, {}).get("name") or (L[big]["top_name"] if big in L else "")
+        cur_ = next((curated[t] for t in sorted(c, key=lambda t: (t != big, t)) if t in curated), {})
+        nm = cur_.get("name") or (L[big]["top_name"] if big in L else "")
+        lu = cur_.get("land_use") or lu
         old = collections.Counter(tc[t]["community_id"] for t in c).most_common(1)[0][0]
         if not nm:
             nm = f"{S[old]['name']} ({ {'other': 'industrial and port land'}.get(lu, lu)})"
         special[k] = {"g": sorted(c), "parent": par, "land_use": lu, "name": nm, "old": old, "metro": tc[big]["metro"], "big": big,
-                      "rule": "special: curated" if big in curated else "special: landmark" if L.get(big, {}).get("top_name") else "special: area"}
+                      "rule": "special: curated" if cur_ else "special: landmark" if L.get(big, {}).get("top_name") else "special: area"}
         for t in c:
             new_of[t] = k
     # the rest of each area touched
@@ -146,6 +149,12 @@ def main():
             nb = [(n, x) for x, n in touching(c, k).items() if cpop[x] + P <= CAP]
             if nb:
                 to = max(nb)[1]; merged += 1; move(c, to)
+            elif P >= bca.ISLAND:   # too large to ride along cut off: an area of its own, kind "reduced by a special area"
+                nk = new_id(S[k]["parent_id"]); plc = collections.Counter(tc[t]["place"] for t in c).most_common(1)[0][0]
+                parts_new[nk] = {"g": sorted(c), "from": k, "name": f"{S[k]['name']} ({plc})" if plc else f"{S[k]['name']} (part)", "reduced": True}
+                for t in c:
+                    new_of[t] = nk
+                cpop[k] -= P; cpop[nk] += P
             else:
                 stuck += 1
     # an area left under MIN_POP joins the smallest touching area of its parent that stays within the cap, or stays as it is
@@ -189,7 +198,7 @@ def main():
     for k, s in special.items():
         fill(k, S[s["old"]], s["name"], s["rule"], "special", s["land_use"])
     for k, s in parts_new.items():
-        fill(k, S[s["from"]], s["name"], "split by a special area", S[s["from"]]["kind"], "")
+        fill(k, S[s["from"]], s["name"], "split by a special area", "reduced by a special area" if s.get("reduced") else S[s["from"]]["kind"], "")
     changed = {m["old_id"] for m in moves} | {m["new_id"] for m in moves}
     for k in sorted(changed - set(special) - set(parts_new) - set(gone)):
         g = mem[k]; out[k]["pop2020"] = sum(pop[t] for t in g); out[k]["tracts"] = len(g)

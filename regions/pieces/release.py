@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUTS = ["groups.json", "tract_pop2025.csv", "crosswalk_tract_piece.csv", "split_tracts.csv", "pieces_summary.csv", "pieces.geojson",
            "tract_demographics.csv", "piece_demographics.csv", "crosswalk_tract_subarea.csv", "subareas_summary.csv",
            "subareas.geojson", "piece_registry.csv", "pins.csv", "inputs/manifest.csv", "crosswalk_tract_community.csv",
-           "community_areas_summary.csv", "community_areas.geojson", "community_names.csv", "inputs/official/registry.csv", "inputs/official/name_sets.csv"]
+           "community_areas_summary.csv", "community_areas.geojson", "community_names.csv", "inputs/official/registry.csv", "inputs/official/name_sets.csv", "tract_land_use.csv", "special_area_names.csv"]
 FROZEN = ["crosswalk_tract_piece.csv", "crosswalk_tract_subarea.csv", "piece_registry.csv", "crosswalk_tract_community.csv"]
 
 
