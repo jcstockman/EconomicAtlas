@@ -1,6 +1,8 @@
-"""Redrawn districts (geography release 1.9; docs/specs/subregions-districts.md): in every CBSA where build_metros.py leaves
-a district of SPLIT_AT (0.95M) or more, or two or more districts (outside Puerto Rico), the CBSA's districts are drawn again
-from smaller blocks, and its subregions regrouped from the new districts. Run by build_metros.py after it writes its
+"""Redrawn districts (geography release 1.9.1; docs/specs/subregions-districts.md): in every CBSA outside Puerto Rico (and
+any where build_metros.py leaves a district of SPLIT_AT, 0.95M, or more) the districts are drawn again from smaller blocks,
+and the subregions regrouped from the new districts. Release 1.9.1: districts down to PART_MIN (250k, was 350k), drawn
+from whole subareas wherever that fits the limits (subareas first, below), so districts nest the subareas; a rebuild that
+changes the rules runs with REDRAW_FRESH=1 (draws afresh, the frozen file still naming today's areas for the IDs). Run by build_metros.py after it writes its
 unit-level results; it rewrites them in place.
 
 Blocks: the community areas (regions/pieces/community_areas.geojson, 10-35k; official neighbourhoods to 45k). Their 2025
@@ -17,7 +19,8 @@ within one state; a part under REG_MIN (200k) joins the touching part it shares 
 Districts: k = max(districts today, ceil(pop / PART_MAX), round(pop / PART_AIM)) shared among the parts (each part
 max(1, ceil(pop / PART_MAX), round(pop / PART_AIM)), any left over to the part whose districts stay largest, if they stay
 PART_MIN or more); a part with one district is one district (a part of REG_MIN up to PART_MIN is the exception to the
-floor); in the others k contiguous groups of blocks, each PART_MIN-PART_MAX (0.35-0.9M), from restarts of
+floor); in the others k contiguous groups, each PART_MIN-PART_MAX (0.25-0.9M), first of whole subareas (or whole units
+without subareas), and only where no such grouping fits the limits of community areas, from restarts of
 population-weighted k-means on block centres (made contiguous), each improved by moving single boundary blocks while the
 objective rises, then repaired (any group still outside the limits takes or gives single boundary blocks, the best-scoring
 move first):
@@ -427,8 +430,8 @@ def run(out, cache):
         rows = [r for r in registry if r["level"] == level and r["cbsa"] == c]
         holder = {b: i for i, g in enumerate(gs) for b in g}
         basis = "communities" if c in CC else "blocks"
-        for r in sorted(rows, key=lambda r: r["id"]):   # IDs drawn on today's blocks follow their anchor block
-            if r["status"] == "active" and r["basis"] == basis and r["anchor_unit"] in holder:
+        for r in sorted(rows, key=lambda r: r["id"]):   # IDs drawn on today's blocks follow their anchor block (a rebuild
+            if not (FRESH and c in CC) and r["status"] == "active" and r["basis"] == basis and r["anchor_unit"] in holder:   # from the frozen file; drawn afresh: the 90% match)
                 i = holder[r["anchor_unit"]]
                 if i in ids:
                     r["status"] = "retired"

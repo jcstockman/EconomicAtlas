@@ -305,16 +305,17 @@ def main():
            "units": rows, "districts": districts, "subregions": subregions, "metros": metros, "split": split, "parts": parts,
            "keys": keys, "key_info": {k: info[k] for k in sorted(used)}, "fields": fields, "sector_keys": sector_keys,
            "class_keys": CLASS_KEYS}
+    sout = os.path.join(os.path.dirname(os.path.abspath(a.out)), "subareas.json")
+    snote = ("Subarea shares of each piece, per key (the same keys as units.json, one level down); a piece's keyed or "
+             "whole-county values times these shares give its subareas' values.")
     if cur:
         cur.update({k: out[k] for k in ("units", "districts", "subregions", "metros", "parts")})
         json.dump(cur, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
+        json.dump({"note": snote, "subareas": subs, "skeys": skeys}, open(sout, "w"), separators=(",", ":"))   # subareas change too (pieces releases)
         print(f"units.json (geography only): {len(rows)} units, {len(districts)} districts, {len(subregions)} subregions, "
               f"{len(parts)} split units; {os.path.getsize(a.out) / 1e6:.2f} MB"); return
     json.dump(out, open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
-    sout = os.path.join(os.path.dirname(os.path.abspath(a.out)), "subareas.json")
-    json.dump({"note": "Subarea shares of each piece, per key (the same keys as units.json, one level down); a piece's keyed or "
-                       "whole-county values times these shares give its subareas' values.", "subareas": subs, "skeys": skeys},
-              open(sout, "w"), separators=(",", ":"))
+    json.dump({"note": snote, "subareas": subs, "skeys": skeys}, open(sout, "w"), separators=(",", ":"))
     print(f"subareas.json: {sum(len(v) for v in subs.values())} subareas in {len(subs)} pieces; {os.path.getsize(sout) / 1e3:.0f} KB")
     n = sum(len(v) for v in fields.values())
     print(f"{os.path.basename(a.out)}: {len(rows):,} units, {len(split)} split counties, {len(keys)} keys, {n} pillar fields "
