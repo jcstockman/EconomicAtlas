@@ -1,279 +1,499 @@
 piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_est
-04013-01,04013,"Maricopa, Arizona","Buckeye, Goodyear & Avondale","West Maricopa County & Northwest Gila River Indian Community / Goodyear, West Glendale & Northwest Litchfield Park (south) / Central Avondale & Central Litchfield Park",district_recut,380066,460308
-04013-02,04013,"Maricopa, Arizona","Gilbert, Chandler & Queen Creek",South Gilbert & Queen Creek / North Gilbert / South Chandler,district_recut,583119,631085
-04013-03,04013,"Maricopa, Arizona",Glendale & South Peoria,North Glendale / South & Central Peoria / South Glendale,district_recut,407418,428106
-04013-04,04013,"Maricopa, Arizona",Scottsdale & Northeast Phoenix,"North Scottsdale, Far Northeast Phoenix & Cave Creek / Southwest Scottsdale & Paradise Valley / Southeast Scottsdale & Fountain Hills",district_recut,475520,484196
-04013-05,04013,"Maricopa, Arizona",Mesa,Mesa / unincorporated,inferred,551372,563185
-04013-07,04013,"Maricopa, Arizona","West Phoenix: Maryvale, Estrella & Laveen",Southwest Phoenix & Tolleson / Phoenix: West Maryvale / Phoenix: East Maryvale,district_recut,384828,400719
-04013-08,04013,"Maricopa, Arizona","Tempe, Ahwatukee & West Chandler",North Tempe / South Tempe & Northwest Chandler / Phoenix: Ahwatukee & South Mountain (east),district_recut,313597,323443
-04013-09,04013,"Maricopa, Arizona","North Phoenix, Anthem & North Peoria",Far North Phoenix & Northwest Peoria / North Phoenix,district_recut,271864,283169
-04013-10,04013,"Maricopa, Arizona","Surprise, El Mirage & Sun City",Central Surprise / El Mirage & Sun City,district_recut,245465,278429
-04013-11,04013,"Maricopa, Arizona",North Central Phoenix: Alhambra & Sunnyslope,"Northeast Central Phoenix / Phoenix (Uptown, east) / Phoenix (Uptown, west)",district_recut,266431,276196
-04013-12,04013,"Maricopa, Arizona",Downtown & South Phoenix,South Phoenix / Phoenix: Downtown & Sky Harbor International Airport / Phoenix: Ahwatukee & South Mountain (west),district_recut,241120,249966
-04013-13,04013,"Maricopa, Arizona",North Mountain & Moon Valley,West Phoenix (north) / Northwest Central Phoenix,district_recut,179773,186362
-04013-14,04013,"Maricopa, Arizona",Camelback East: Arcadia & Biltmore,East Phoenix,district_recut,119995,124393
-04019-01,04019,"Pima, Arizona","Tucson, Catalina Foothills & Oro Valley",Southeast Tucson / Northwest Tucson / Tucson (South),district_recut,794702,808990
-04019-02,04019,"Pima, Arizona","Marana, Green Valley & West Tucson",West Tucson & Marana / West Pima County,district_recut,248731,265695
-06001-01,06001,"Alameda, California","Fremont, Hayward & Union City","Northeast Fremont & East Union City / Southeast Fremont / Newark, West Union City & West Fremont",district_recut,549518,532516
-06001-02,06001,"Alameda, California",Oakland & Berkeley,Berkeley & Albany / Oakland (Elmhurst/Central/East Oakland) / Oakland (Oakland Hills),district_recut,780081,769280
-06001-03,06001,"Alameda, California",Tri-Valley & Castro Valley,Pleasanton & West Dublin / Livermore & East Dublin / Castro Valley & Ashland,district_recut,352754,334834
-06013-01,06013,"Contra Costa, California","Richmond, Concord & Antioch","South Concord, East Walnut Creek & Clayton / Richmond (North), Hercules & El Cerrito / Southwest Richmond & San Pablo",district_recut,896563,895024
-06013-02,06013,"Contra Costa, California","San Ramon Valley, Brentwood & Oakley",San Ramon & Danville / Brentwood & Oakley,district_recut,269364,275046
-06019-01,06019,"Fresno, California","Fresno, Clovis & the Westside","North Fresno / Southwest Fresno / Selma, Kerman & Coalinga",district_recut,875219,899596
-06019-02,06019,"Fresno, California","Sanger, Reedley & Parlier","Sanger, Reedley & Parlier",district_recut,133435,135860
-06029-01,06029,"Kern, California","Southeast Bakersfield, Oildale & East Kern","Ridgecrest, Arvin, Tehachapi & California City / Southeast Bakersfield",district_recut,306583,307019
-06029-02,06029,"Kern, California","Bakersfield, Delano & Wasco","Southwest Bakersfield / Northeast Bakersfield / Delano, Wasco & Shafter",district_recut,602652,620049
+01073-01,01073,"Jefferson, Alabama","Birmingham, Hoover & Bessemer","Birmingham / Hoover / Bessemer, Hueytown & McCalla",district_part,449103,441179
+01073-02,01073,"Jefferson, Alabama","Center Point, Gardendale & Forestdale","Center Point, Gardendale & Forestdale / Trussville, Irondale & Leeds",district_part,225618,224563
+01089-01,01089,"Madison, Alabama","Meridianville, Harvest & Hazel Green","Meridianville, Harvest & Hazel Green / Madison & Triana",district_part,210911,241060
+01089-02,01089,"Madison, Alabama",Huntsville,Huntsville,district_part,177242,192456
+04013-02,04013,"Maricopa, Arizona","Gilbert, Chandler & Queen Creek",Chandler / Gilbert / Queen Creek,district_part,635631,684353
+04013-05,04013,"Maricopa, Arizona",Mesa,Mesa: Far East Mesa / Mesa: Downtown & West Mesa / Mesa: Northeast Mesa,district_part,539506,550999
+04013-07,04013,"Maricopa, Arizona","West Phoenix: Maryvale, Estrella & Laveen",Phoenix: Maryvale / Phoenix: Estrella & La Terraza / Phoenix: Laveen,district_part,399632,414350
+04013-15,04013,"Maricopa, Arizona",North Phoenix,Phoenix: Paradise Valley Village & Sunnyslope / Phoenix: North Paradise Valley & Desert View / Phoenix: Deer Valley,district_part,623920,646793
+04013-16,04013,"Maricopa, Arizona","Glendale, Peoria & Surprise",Glendale / Peoria / Surprise,district_part,588196,642558
+04013-17,04013,"Maricopa, Arizona","Buckeye, Goodyear & Avondale",Buckeye / Goodyear / Avondale & Tolleson,district_part,506150,590775
+04013-18,04013,"Maricopa, Arizona","Scottsdale, Tempe & North Valley","Scottsdale & Paradise Valley / Tempe & Fountain Hills / Anthem, New River & Desert View",district_part,577419,589447
+04013-19,04013,"Maricopa, Arizona","Central Phoenix, South Mountain & Ahwatukee",Phoenix: Ahwatukee Foothills / Phoenix: Alhambra & Encanto / Phoenix: Camelback East,district_part,550114,570285
+04019-03,04019,"Pima, Arizona","Catalina Foothills, Marana & Green Valley","Sahuarita, Green Valley & Vail / Casas Adobes & Catalina Foothills / Drexel Heights, Flowing Wells & Valencia West",district_part,503292,528878
+04019-04,04019,"Pima, Arizona",South & East Tucson,Tucson: Far East & Civano / Tucson: Emery Park & Southwest / Tucson: Eastside & Kingston Knolls,district_part,327674,331259
+04019-05,04019,"Pima, Arizona",Central & North Tucson,Tucson: Kleindale & Northeast / Tucson: Downtown & Amphitheater,district_part,212467,214549
+05007-01,05007,"Benton, Arkansas",Benton County,"Siloam Springs, Centerton & Lowell / Bentonville & Bella Vista / Rogers",district_part,280582,328687
+05007-02,05007,"Benton, Arkansas",Springdale,Springdale,district_part,3751,3867
+05035-01,05035,"Crittenden, Arkansas",West Memphis,West Memphis,district_part,25845,24625
+05035-02,05035,"Crittenden, Arkansas",Marion & Earle,Marion & Earle,district_part,22318,21585
+05119-01,05119,"Pulaski, Arkansas","North Little Rock, Jacksonville & Sherwood","North Little Rock, Jacksonville & Sherwood",district_part,207117,208968
+05119-02,05119,"Pulaski, Arkansas",Little Rock,Little Rock: West & Southwest / Little Rock: Downtown & Central,district_part,189868,193457
+05119-03,05119,"Pulaski, Arkansas","Benton, Bryant & Hot Springs Village","Benton, Bryant & Hot Springs Village",district_part,2140,2186
+06001-01,06001,"Alameda, California","Fremont, Hayward & Union City","Hayward, Union City & Newark / Fremont",district_part,516366,501551
+06001-04,06001,"Alameda, California","Oakland, Berkeley & Alameda","East Oakland & Alameda / Oakland: Fruitvale, Eastlake & North Hills / Berkeley, Albany & Emeryville",district_part,687693,682635
+06001-05,06001,"Alameda, California","Tri-Valley, Castro Valley & San Leandro","San Leandro, Castro Valley & San Lorenzo / Pleasanton & Dublin / Livermore",district_part,478294,452444
+06013-03,06013,"Contra Costa, California","Richmond, Martinez & Lamorinda","Martinez, San Pablo & Hercules / Richmond / Pleasant Hill, Lafayette & Orinda",district_part,430091,426296
+06013-04,06013,"Contra Costa, California","Walnut Creek, San Ramon Valley & Brentwood","Brentwood, Oakley & Discovery Bay / Walnut Creek & Danville / San Ramon",district_part,386659,391974
+06013-05,06013,"Contra Costa, California","Concord, Pittsburg & Antioch",Concord / Antioch / Pittsburg & Bay Point,district_part,349177,351800
+06019-03,06019,"Fresno, California","Clovis & Kerman, Coalinga & Mendota","Clovis / Kerman, Coalinga & Mendota / Reedley, Selma & Parlier",district_part,357430,371927
+06019-04,06019,"Fresno, California",North & West Fresno,Fresno: Bullard & Highway City / Fresno: Downtown & Southwest / Fresno: Woodward Park,district_part,352750,359095
+06019-05,06019,"Fresno, California",Central & East Fresno,Fresno: Hoover & Mayfair / Fresno: Roosevelt & Sunnyside / Fresno: Tower District & Roosevelt,district_part,298474,304434
+06029-03,06029,"Kern, California",Bakersfield,Bakersfield: Downtown & Wible Orchard / Bakersfield: Gosford & Old River / Bakersfield: Stockdale & Northeast,district_part,364696,379457
+06029-04,06029,"Kern, California","Oildale, East Bakersfield & East Kern","Oildale, Mayfair & La Cresta / East Niles, Hillcrest & Potomac Park / California City, Tehachapi & Mojave",district_part,328204,327749
+06029-05,06029,"Kern, California","Delano, Wasco & Shafter","Delano, Wasco & McFarland / Lamont & Taft / Rosedale & Greenacres",district_part,216335,219863
 06037-01,06037,"Los Angeles, California","Torrance, Beach Cities & Harbor","Los Angeles (South/San Pedro) / Redondo Beach, Manhattan Beach & Hermosa Beach / Torrance",district_recut,686250,655416
-06037-02,06037,"Los Angeles, California",Westside,"Los Angeles (Southwest/Marina del Rey & Westchester) & Culver City / Los Angeles (West Los Angeles, Century City & Palms) / Los Angeles (Central/Westwood & West Los Angeles)",district_recut,590745,580078
 06037-03,06037,"Los Angeles, California","West Valley, Calabasas & Brentwood","Los Angeles (Northwest/Canoga Park, Winnetka & Woodland Hills) / Los Angeles (Northwest/Chatsworth & Porter Ranch) / Los Angeles (Northwest/Encino & Tarzana)",district_recut,677619,667851
-06037-04,06037,"Los Angeles, California",East San Gabriel Valley & Pomona,"Pomona / West Covina / San Dimas, Claremont & La Verne",district_recut,712126,679307
-06037-05,06037,"Los Angeles, California",East Valley & Burbank,"Los Angeles (Northeast/Sunland, Sun Valley & Tujunga) / Los Angeles (Northeast/North Hollywood & Valley Village) / Burbank",district_recut,440287,433517
-06037-06,06037,"Los Angeles, California","Downtown, Koreatown & Silver Lake","Los Angeles (East Central/Silver Lake, Echo Park & Westlake) / Los Angeles (East Central & Hollywood) / Los Angeles (Central/Koreatown)",district_recut,609513,605005
-06037-07,06037,"Los Angeles, California","Long Beach, Lakewood & Cerritos","Lakewood, Cerritos, Artesia & Hawaiian Gardens / North Long Beach / East Long Beach",district_recut,721944,691531
-06037-08,06037,"Los Angeles, California","Pasadena, Alhambra & Foothill Cities","Arcadia, San Gabriel & Temple City / Pasadena / Azusa, Duarte & Irwindale",district_recut,735043,705991
-06037-09,06037,"Los Angeles, California","Antelope Valley, Castaic & Stevenson Ranch",Palmdale / Lancaster / Castaic,district_recut,472121,451931
-06037-11,06037,"Los Angeles, California","Watts, Compton & Southeast Cities","South Gate & Lynwood / Los Angeles (South Central/Watts, south) / Compton & West Rancho Dominguez",district_recut,922263,880359
-06037-12,06037,"Los Angeles, California","East LA, Montebello & Pico Rivera",Pico Rivera & Montebello / East Los Angeles,district_recut,258340,243977
-06037-13,06037,"Los Angeles, California","Whittier, Norwalk & La Mirada",La Mirada & Santa Fe Springs / Whittier & Hacienda Heights (west) / Norwalk,district_recut,415705,392699
-06037-14,06037,"Los Angeles, California","Inglewood, Hawthorne & Gardena","Gardena, Lawndale & West Athens / Hawthorne / Inglewood",district_recut,394360,372314
-06037-15,06037,"Los Angeles, California","Crenshaw, Baldwin Hills & Vermont Square",Los Angeles (Central/West Adams & Baldwin Hills) / Los Angeles (South Central/Westmont),district_recut,292152,289258
-06037-16,06037,"Los Angeles, California",Northeast LA & Boyle Heights,"Los Angeles (Mount Washington, Highland Park & Glassell Park) / Los Angeles (East Central/Central City & Boyle Heights, east)",district_recut,281679,279456
-06037-17,06037,"Los Angeles, California",Santa Clarita,North Santa Clarita / South Santa Clarita,district_recut,237165,232334
+06037-09,06037,"Los Angeles, California","Antelope Valley, Castaic & Stevenson Ranch","Palmdale, Castaic & Sun Village / Lancaster",district_part,445072,426820
+06037-14,06037,"Los Angeles, California","Inglewood, Hawthorne & Gardena","Hawthorne, Gardena & Lawndale / Inglewood, Westmont & Lennox",district_part,373400,351509
 06037-18,06037,"Los Angeles, California",Glendale & the Crescenta Valley,Glendale / North San Gabriel Valley Region (west),district_recut,237113,225298
-06037-19,06037,"Los Angeles, California","Mid-Wilshire, Hancock Park & West Hollywood",Los Angeles (Central/Hancock Park & Mid-Wilshire) / West Hollywood & Beverly Hills (east),district_recut,224742,221738
-06037-20,06037,"Los Angeles, California","Pacoima, Sylmar & San Fernando","Los Angeles (North Central/Arleta & Pacoima) & San Fernando / Los Angeles (North Central/Granada Hills & Sylmar, east)",district_recut,221914,219867
-06037-21,06037,"Los Angeles, California",Van Nuys & Sherman Oaks,Los Angeles (North Central/Van Nuys & North Sherman Oaks) / Central Los Angeles (west),district_recut,211655,210090
-06037-22,06037,"Los Angeles, California",USC & Historic South-Central,Los Angeles (Southeast/East Vernon) / Los Angeles (Central/Univ. of Southern California & Exposition Park),district_recut,208925,207380
-06037-23,06037,"Los Angeles, California","Granada Hills, Panorama City & North Hills","Los Angeles (North Central/Mission Hills & Panorama City) / Los Angeles (North Central/Granada Hills & Sylmar, west)",district_recut,204096,202586
-06037-24,06037,"Los Angeles, California",El Monte & South El Monte,El Monte & South El Monte,district_recut,136195,130796
-06037-25,06037,"Los Angeles, California",Monterey Park & Rosemead,Monterey Park & Rosemead,district_recut,122057,116156
-06059-01,06059,"Orange, California","Newport-Mesa, Lake Forest & Aliso Viejo","Newport Beach, Aliso Viejo & Laguna Woods / Costa Mesa & Fountain Valley (south) / Lake Forest, North Irvine & Silverado (south)",district_recut,393353,383222
-06059-02,06059,"Orange, California","North County: Anaheim, Fullerton & Orange","East Anaheim / Fullerton & Placentia / Yorba Linda, La Habra & Brea",district_recut,735414,722442
-06059-03,06059,"Orange, California",West County: Huntington Beach & Garden Grove,Huntington Beach / Garden Grove / Westminster,inferred,766859,751326
-06059-04,06059,"Orange, California",Santa Ana,East Santa Ana / West Santa Ana,district_recut,302061,306779
-06059-05,06059,"Orange, California",Irvine & Tustin,Central Irvine / Northwest Irvine & Tustin / South Irvine,district_recut,425830,434345
-06059-06,06059,"Orange, California",South County: Mission Viejo & San Clemente,"San Clemente, Laguna Niguel & San Juan Capistrano / Mission Viejo and Laguna Hills / Rancho Santa Margarita & Ladera Ranch",district_recut,414807,405010
-06059-07,06059,"Orange, California",West Anaheim,West Anaheim,district_recut,148665,146383
-06065-01,06065,"Riverside, California","Riverside, Corona & Jurupa Valley",Jurupa Valley & Eastvale / West Riverside / East Riverside,district_recut,774975,799908
-06065-02,06065,"Riverside, California","Temecula, Murrieta & Hemet",Murrieta & Wildomar / Temecula / Hemet & East Hemet,district_recut,686519,736511
-06065-03,06065,"Riverside, California",Coachella Valley & Desert,Indio / unincorporated / Palm Springs,official,478406,501221
-06065-04,06065,"Riverside, California","Banning, Beaumont & San Jacinto","San Jacinto, Beaumont, Banning & Calimesa / South Moreno Valley (east)",district_recut,239580,257645
-06065-05,06065,"Riverside, California",North & West Moreno Valley,North Moreno Valley / South Moreno Valley (west),district_recut,142912,147022
-06065-06,06065,"Riverside, California",Lake Elsinore & Canyon Lake,Lake Elsinore & Canyon Lake,district_recut,95793,102610
-06067-01,06067,"Sacramento, California","Sacramento, Elk Grove & Rancho Cordova",South Sacramento / Land Park-Pocket-Meadowview / Laguna,official,825851,849195
-06067-02,06067,"Sacramento, California","Natomas, Arden-Arcade & Citrus Heights","North Highlands, Foothill Farms & McClellan Park / North Sacramento, Antelope & Rio Linda / Sacramento (Northwest/Natomas)",district_recut,640476,639446
-06067-03,06067,"Sacramento, California",Folsom & Orangevale,"Folsom, Orangevale & East Fair Oaks",district_recut,118728,129819
-06071-01,06071,"San Bernardino, California",San Bernardino Valley,West San Bernardino / Redlands & Yucaipa / East Fontana,district_recut,799406,810174
-06071-02,06071,"San Bernardino, California","West End: Ontario, Rancho & Chino",Ontario / Rancho Cucamonga / Chino,official,660377,680282
-06071-03,06071,"San Bernardino, California",High Desert & Mountains,Victorville / Hesperia / unincorporated,official,607206,613606
-06071-04,06071,"San Bernardino, California",West Fontana,West Fontana,district_recut,114665,120029
-06073-01,06073,"San Diego, California",Escondido & San Marcos,East Escondido / San Marcos & West Escondido,district_recut,270524,264594
-06073-02,06073,"San Diego, California",South Bay & Southeastern San Diego,West Chula Vista & National City / East Chula Vista / San Diego (Southeast/Encanto & Skyline),district_recut,634170,635467
-06073-03,06073,"San Diego, California","Pacific Beach, La Jolla & Mira Mesa",San Diego (Southwest/Central Coastal) / San Diego (Northwest/Del Mar Mesa) / San Diego (Central/Mira Mesa & University Heights),district_recut,486544,493984
-06073-05,06073,"San Diego, California",East County & Mid-City,"El Cajon & Santee / San Diego (Central/Mid-City) / Lemon Grove, La Presa & Spring Valley",district_recut,648178,636125
-06073-06,06073,"San Diego, California","Oceanside, Carlsbad & Vista","Oceanside & Camp Pendleton / Fallbrook, Alpine & Valley Center / Carlsbad",district_recut,583388,570411
-06073-07,06073,"San Diego, California","Encinitas, Poway & Rancho Bernardo",San Diego (Northwest/San Dieguito) & Encinitas / San Diego (Northeast/Rancho Bernardo) & Poway,district_recut,308544,308069
-06073-08,06073,"San Diego, California","Downtown, Uptown & North Park",San Diego (Central/Centre City & Balboa Park),district_recut,201054,204771
-06073-09,06073,"San Diego, California","Clairemont, Kearny Mesa & Linda Vista",San Diego (Central/Clairemont & Kearny Mesa),district_recut,166232,168826
-06085-01,06085,"Santa Clara, California",Central San Jose & Willow Glen,Central San Jose / North San Jose (south) / San Jose (South Central/Branham) & Cambrian Park,district_recut,451589,441183
-06085-02,06085,"Santa Clara, California","Sunnyvale, Mountain View & Palo Alto",Sunnyvale / Mountain View & Los Altos / Palo Alto & Los Altos Hills,district_recut,496796,501582
-06085-03,06085,"Santa Clara, California",East San Jose & Milpitas,San Jose (North Valley/East San Jose) / East Central San Jose & Alum Rock / San Jose (Berryessa) & Milpitas,district_recut,415154,405942
-06085-04,06085,"Santa Clara, California",West Valley & West San Jose,"Cupertino, Saratoga & Los Gatos / West Central San Jose & Campbell / Santa Clara (south)",district_recut,330984,325471
-06085-05,06085,"Santa Clara, California",South County & Almaden Valley,"Gilroy, Morgan Hill & South San Jose / San Jose (Southwest/Almaden Valley)",district_recut,241736,240213
-09110-01,09110,"Capitol Planning Region, Connecticut","Hartford, West Hartford & Glastonbury","Hartford / Glastonbury, Wethersfield, Rocky Hill & Newington / Capitol Region (West, south)",district_recut,344619,349447
-09110-02,09110,"Capitol Planning Region, Connecticut",North & East of Hartford,Manchester town / East Hartford town / Enfield town,official,476293,485513
-09110-03,09110,"Capitol Planning Region, Connecticut","New Britain, Southington & Berlin","New Britain, Southington, Berlin & Plainville",district_recut,155336,159154
-12011-01,12011,"Broward, Florida",South Broward: Pembroke Pines & Miramar,South Hollywood & East Pembroke Pines / West Pembroke Pines / West Miramar & Southwest Pembroke Pines,district_recut,549004,569087
-12011-02,12011,"Broward, Florida",Central Broward: Fort Lauderdale & Sunrise,Fort Lauderdale / Plantation / Sunrise,official,605551,626138
-12011-03,12011,"Broward, Florida",North Broward: Coral Springs & Pompano Beach,Coral Springs / Pompano Beach / Deerfield Beach,official,558049,578417
-12011-04,12011,"Broward, Florida","Davie, North Hollywood & Dania Beach",Davie & Cooper City / North Hollywood & Dania Beach,district_recut,231771,239675
-12031-01,12031,"Duval, Florida","Southside, Arlington & the Beaches",Jacksonville / Jacksonville Beach / Atlantic Beach,official,552523,588270
-12031-02,12031,"Duval, Florida","Downtown, Northside & Westside",Jacksonville,official,443044,474693
-12057-01,12057,"Hillsborough, Florida",Tampa & Northwest Hillsborough,Northwest Hillsborough County / Central Tampa / North Central Hillsborough County,district_recut,668884,720496
-12057-02,12057,"Hillsborough, Florida","Brandon, Plant City & South County",Brandon / Riverview / unincorporated,official,605205,655173
-12057-03,12057,"Hillsborough, Florida","New Tampa, USF & Temple Terrace",North Tampa,district_recut,185673,198446
-12086-01,12086,"Miami-Dade, Florida",West Kendall & Tamiami,"The Hammocks (West), West Richmond West & Country Walk / Southwest Kendale Lakes & South Kendall West / South Tamiami Trail Region, Tamiami",district_recut,352478,359681
-12086-02,12086,"Miami-Dade, Florida",North Dade: Miami Gardens & Aventura,"Opa-Locka, West Little River & Brownsville / Miami Gardens / Aventura, Sunny Isles Beach, North Miami Beach (East)",district_recut,547475,557422
-12086-03,12086,"Miami-Dade, Florida",Hialeah & Doral,Hialeah / Doral / Fountainebleau,official,542759,562901
-12086-04,12086,"Miami-Dade, Florida",City of Miami & Key Biscayne,Downtown Miami / Miami (South) & Key Biscayne Village / Miami (West),district_recut,398462,439192
-12086-05,12086,"Miami-Dade, Florida","Coral Gables, Westchester & Kendall","South Miami, Westchester & Coral Terrace / Coral Gables, Pinecrest Village & South Kendall / North Kendall, Sunset & Westwood Lakes",district_recut,374057,381988
-12086-06,12086,"Miami-Dade, Florida",South Dade & Homestead,South Miami Heights / North Homestead & North Florida City / Cutler Bay & Palmetto Bay Village (south),district_recut,322190,331283
-12086-07,12086,"Miami-Dade, Florida","Miami Beach, Little Haiti & Liberty City","Miami Beach, Surfside & Bay Harbor Islands / Miami (North, north)",district_recut,164346,169562
-12095-01,12095,"Orange, Florida",Orlando & East Orange,"South Central Orlando, Conway & Pine Castle / Northeast Orange County / Orlando (Univ. of Central Florida) & Union Park",district_recut,804160,855334
-12095-02,12095,"Orange, Florida",West Orange & Tourist Corridor,unincorporated / Apopka / Horizon West,official,466171,501537
-12095-03,12095,"Orange, Florida",Pine Hills & West Orlando,Orlando (West Downtown) & Southeast Pine Hills / Northwest Orange County (south),district_recut,159577,171130
-12099-01,12099,"Palm Beach, Florida",South County: Boca Raton & Boynton Beach,unincorporated / Boca Raton / Boynton Beach,official,702365,735211
-12099-02,12099,"Palm Beach, Florida","West Palm Beach, North County & Glades",unincorporated / West Palm Beach / Palm Beach Gardens,official,789826,840515
-12103-01,12103,"Pinellas, Florida",St. Petersburg & South Pinellas,St. Petersburg / unincorporated / Pinellas Park,official,486214,486415
-12103-02,12103,"Pinellas, Florida",Clearwater & North Pinellas,North Pinellas County / South & Central Clearwater / North Central Pinellas County,district_recut,347889,340409
-12103-03,12103,"Pinellas, Florida",Greater Largo,Greater Largo,district_recut,125004,121739
-13121-01,13121,"Fulton, Georgia",Atlanta & South Fulton,Atlanta / South Fulton / East Point,inferred,599581,633032
-13121-02,13121,"Fulton, Georgia","Roswell, Alpharetta & Johns Creek",Roswell & Milton / Johns Creek & Alpharetta,district_recut,282971,280375
-13121-03,13121,"Fulton, Georgia",Sandy Springs & North Buckhead,Sandy Springs / North Atlanta (north),district_recut,184158,185384
-13135-01,13135,"Gwinnett, Georgia","Gwinnett: Lawrenceville, Duluth & Sugar Hill",Duluth / Sugar Hill / Central Gwinnett County,district_recut,688426,732849
-13135-02,13135,"Gwinnett, Georgia",South Gwinnett: Snellville & Lilburn,Snellville / Lilburn,district_recut,268636,285250
-15003-01,15003,"Honolulu, Hawaii","Urban Honolulu, Windward Oahu & Pearl City",Tantalus to Waikiki / Koolaupoko / Nuuanu to Kalihi,district_recut,624936,608121
-15003-02,15003,"Honolulu, Hawaii","Leeward, Central & North Shore Oahu",Central Oahu / Ewa / Rural Oahu,district_recut,391572,380582
-17031-01,17031,"Cook, Illinois",South & Southwest Suburbs,Worth & Calumet Townships / Thornton Township / Bloom & Rich Townships,district_recut,778051,758484
-17031-02,17031,"Cook, Illinois",Northwest Suburbs: Schaumburg & Palatine,North & East Wheeling Township / Palatine & Barrington Townships / Elk Grove & Southwest Wheeling Townships,district_recut,618813,604214
-17031-03,17031,"Cook, Illinois",Near West Suburbs: Oak Park & Proviso,"Oak Park, Riverside, River Forest & Southeast Proviso Townships / North & West Proviso Township",district_recut,235045,227701
-17031-04,17031,"Cook, Illinois",South Side & Far South Side,"South Chicago: Hyde Park, Grand Boulevard, Woodlawn, Douglas & Kenwood / South Chicago: Chicago Lawn, Greater Grand Crossing & West Englewood/Englewood / South Chicago: Roseland, Chatham, West Pullman, Calumet Heights & Avalon Park",district_recut,747128,742390
-17031-05,17031,"Cook, Illinois",Downtown & North Side,Chicago: Near North Side / Chicago: Lake View / Chicago: West Town,official,854718,850063
-17031-06,17031,"Cook, Illinois","Far North Side, Evanston & North Shore","Evanston & East Niles Townships / Northfield & New Trier Townships / Chicago (North): West Ridge, Lincoln Square & North Center (north)",district_recut,446877,439816
-17031-07,17031,"Cook, Illinois","Southwest Side, Cicero & Berwyn","Southwest Chicago: South Lawndale, Brighton Park & Gage Park / Cicero & Berwyn Townships / Southwest Chicago: Ashburn, Garfield Ridge, West Lawn, Clearing & West Elsdon (north)",district_recut,439094,430739
-17031-08,17031,"Cook, Illinois",Far Northwest Side & Albany Park,"Northwest Chicago: Portage Park, Dunning & Jefferson Park / Northwest Chicago: Albany Park, Norwood Park, Forest Glen, North Park & O'Hare",district_recut,291981,289694
-17031-09,17031,"Cook, Illinois","Austin, North Lawndale & Humboldt Park","Chicago (West): Austin, North Lawndale & East/West Garfield Park / Chicago (West): Belmont Cragin, Humboldt Park, Hermosa & Montclare (east)",district_recut,222949,221735
-17031-10,17031,"Cook, Illinois","Des Plaines, Park Ridge & Niles",Maine & West Niles Townships,district_recut,165610,161169
-17031-11,17031,"Cook, Illinois","Bridgeport, Pilsen & Back of the Yards","Southwest Chicago: New City, Lower West Side, Bridgeport & McKinley Park",district_recut,140979,140211
-17031-12,17031,"Cook, Illinois","Belmont Cragin, Hermosa & Montclare","Chicago (West): Belmont Cragin, Humboldt Park, Hermosa & Montclare (west)",district_recut,116579,115944
-17031-13,17031,"Cook, Illinois","O'Hare, Franklin Park & Norridge",Leyden & Norwood Park Townships,district_recut,109180,106464
-17031-14,17031,"Cook, Illinois","Burbank, Justice & Western Springs",Lyons & Stickney Townships (south),district_recut,108537,106001
-17043-01,17043,"DuPage, Illinois",North & West DuPage,"Wayne, South Bloomingdale & North Winfield Townships / York Township / Naperville & South Winfield Townships",district_recut,663916,664937
-17043-02,17043,"DuPage, Illinois",Southeast DuPage: Downers Grove & Lisle,Downers Grove Township / Lisle Township,district_recut,268961,269361
-18097-01,18097,"Marion, Indiana",North & East Indianapolis,Indianapolis (balance) / Lawrence / Beech Grove,official,516491,524838
-18097-02,18097,"Marion, Indiana",West & South Indianapolis,Perry & South & East Decatur Townships & South Indianapolis / Wayne & Northwest Decatur Townships & West Indianapolis,district_recut,307163,312090
-18097-03,18097,"Marion, Indiana",Downtown & Central Indianapolis,Center Township & Central Indianapolis,district_recut,153549,155268
-24031-01,24031,"Montgomery, Maryland",I-270 Corridor & Upcounty,unincorporated / Germantown / Rockville,official,573109,580331
-24031-02,24031,"Montgomery, Maryland","Silver Spring, Wheaton & Aspen Hill","Wheaton, Aspen Hill & Glenmont / Fairland, Colesville & White Oak / Takoma Park & Silver Spring",district_recut,381679,386125
-24031-03,24031,"Montgomery, Maryland",Bethesda & Chevy Chase,South Bethesda & Chevy Chase,district_recut,107273,108126
-24033-01,24033,"Prince George's, Maryland","Bowie, Suitland & Oxon Hill","Bowie, Kettering & Largo / Oxon Hill, Hillcrest Heights & Temple Hills / Seat Pleasant, Capitol Heights & Landover (south)",district_recut,356120,357156
-24033-02,24033,"Prince George's, Maryland",Northern Prince George's,unincorporated / Chillum / Laurel,official,480020,481732
-24033-03,24033,"Prince George's, Maryland","Clinton, Fort Washington & Brandywine","Clinton, Fort Washington & Rosaryville",district_recut,131061,131486
+06037-26,06037,"Los Angeles, California",San Gabriel Valley,"Glendora, Covina & Claremont / Pasadena & Altadena / Arcadia, San Gabriel & Temple City",district_part,908070,872088
+06037-27,06037,"Los Angeles, California","Westside, Hollywood & Mid-City","Venice, Westchester & Culver City / Los Angeles: Bel Air, Westwood & West Los Angeles / Los Angeles: Miracle Mile & Mid-Wilshire",district_part,747029,736891
+06037-28,06037,"Los Angeles, California","Compton, Downey & Southeast Cities","Florence-Graham, Huntington Park & Bell / Downey & Bell Gardens / Compton, Willowbrook & West Rancho Dominguez",district_part,738389,697845
+06037-29,06037,"Los Angeles, California",Santa Clarita & Northeast Valley,"Santa Clarita / San Fernando, Sylmar & Mission Hills / Los Angeles: Panorama City, Arleta & Pacoima",district_part,690224,679900
+06037-30,06037,"Los Angeles, California","Burbank, North Hollywood & Sherman Oaks","Los Angeles: Sun Valley, Sunland & Tujunga / Los Angeles: Sherman Oaks & Studio City / Los Angeles: Van Nuys",district_part,651942,643607
+06037-31,06037,"Los Angeles, California","Whittier, Norwalk & Lakewood","Norwalk, Bellflower & Cerritos / Whittier, Hacienda Heights & Los Nietos / South Whittier, La Mirada & Santa Fe Springs",district_part,657630,621145
+06037-32,06037,"Los Angeles, California","Hollywood, Koreatown & West Adams","Los Angeles: Koreatown & Melrose / Los Angeles: University Park, Pico-Union & West Adams / Los Angeles: Hollywood & Los Feliz",district_part,606593,599080
+06037-33,06037,"Los Angeles, California","West Covina, Pomona & Diamond Bar","West Covina, La Puente & Valinda / Pomona / Diamond Bar, Rowland Heights & Walnut",district_part,619767,591096
+06037-34,06037,"Los Angeles, California","Downtown, Northeast Los Angeles & Boyle","Los Angeles: Highland Park, Eagle Rock & Glassell Park / Los Angeles: Westlake, Echo Park & Lincoln Heights / Los Angeles: Boyle Heights & Chinatown",district_part,561982,557686
+06037-35,06037,"Los Angeles, California","Crenshaw, South Los Angeles & Watts","Los Angeles: Baldwin Hills, Leimert Park & Hyde Park / Los Angeles: Florence & Vermont Square / Los Angeles: Watts & Green Meadows",district_part,496986,492577
+06037-36,06037,"Los Angeles, California",Long Beach,"Long Beach: North Long Beach & Bixby Knolls / Long Beach: Los Altos, Cambodia Town & Wrigley / Long Beach: Belmont Shore & Bluff Park",district_part,480019,463085
+06037-37,06037,"Los Angeles, California","East Los Angeles, Alhambra & Montebello","Alhambra, Monterey Park & South Pasadena / Montebello & Pico Rivera / East Los Angeles & Commerce",district_part,435924,413042
+06059-08,06059,"Orange, California","Santa Ana, Orange & East Anaheim","Santa Ana / Orange / Yorba Linda, Placentia & Brea",district_part,770632,769911
+06059-09,06059,"Orange, California","Huntington Beach, Garden Grove & Westminster","Huntington Beach & Fountain Valley / Cypress, Stanton & Seal Beach / Garden Grove",district_part,698969,686103
+06059-10,06059,"Orange, California","Irvine, Newport-Mesa & Tustin",Irvine: Central & Northeast / Irvine: East & Southeast / Tustin & North Tustin,district_part,623954,626371
+06059-11,06059,"Orange, California",South Orange County,"San Clemente, Rancho Santa Margarita & San Juan Capistrano / Aliso Viejo, Laguna Hills & Laguna Beach / Laguna Niguel & Dana Point",district_part,604288,590517
+06059-12,06059,"Orange, California","Fullerton, West Anaheim & Buena Park",Fullerton & La Habra / Anaheim: West Anaheim & Downtown / Buena Park & La Palma,district_part,489146,476606
+06061-01,06061,"Placer, California","Roseville, Rocklin & Lincoln",Roseville / Lincoln & West Roseville / Rocklin,district_part,295448,328692
+06061-02,06061,"Placer, California","Loomis, Meadow Vista & North Lake Tahoe","Loomis, Meadow Vista & North Lake Tahoe / North Auburn & Auburn",district_part,109291,113389
+06065-07,06065,"Riverside, California","Temecula, Murrieta & Lake Elsinore","Temecula & French Valley / Lake Elsinore, Wildomar & Lakeland Village / Murrieta",district_part,504586,541345
+06065-08,06065,"Riverside, California","Moreno Valley, Perris & Mead Valley","Moreno Valley / Temescal Valley, Mead Valley & El Sobrante / Perris & Nuevo",district_part,431826,456571
+06065-09,06065,"Riverside, California",Coachella Valley & Blythe,"Indio, Palm Desert & Coachella / Cathedral City, Desert Hot Springs & Rancho Mirage / Blythe & Garnet",district_part,415139,435310
+06065-10,06065,"Riverside, California","Hemet, Beaumont & Palm Springs","Palm Springs, Idyllwild & Anza / Beaumont, Banning & Calimesa / San Jacinto, East Hemet & Valle Vista",district_part,391583,421088
+06065-11,06065,"Riverside, California","Corona, Jurupa Valley & Eastvale",Corona & Norco / Jurupa Valley / Eastvale,district_part,362771,370271
+06065-12,06065,"Riverside, California",City of Riverside,"Riverside: La Sierra, Arlanza & Magnolia Center / Riverside: Downtown & Southeast",district_part,312280,320331
+06067-04,06067,"Sacramento, California","Arden-Arcade, Carmichael & Rancho Cordova","Antelope, North Highlands & Foothill Farms / Rancho Cordova & Rosemont / Arden-Arcade",district_part,453820,457937
+06067-05,06067,"Sacramento, California","Downtown, Natomas & East Sacramento","Sacramento: North Sacramento & South Natomas / Sacramento: Natomas / Sacramento: Downtown, Midtown & East Sacramento",district_part,278291,284313
+06067-06,06067,"Sacramento, California",Elk Grove & Florin,"Elk Grove / Florin, Parkway & Lemon Hill",district_part,269662,277690
+06067-07,06067,"Sacramento, California",Folsom & Citrus Heights,Folsom / Citrus Heights / Orangevale & Fair Oaks,district_part,238212,247738
+06067-08,06067,"Sacramento, California",South Sacramento,"Sacramento: South Sacramento & Pocket / Sacramento: Oak Park, Land Park & Fruitridge",district_part,238438,243607
+06067-09,06067,"Sacramento, California","Vineyard, Galt & Wilton","Vineyard, Galt & Wilton",district_part,106632,107175
+06071-05,06071,"San Bernardino, California","San Bernardino, Redlands & Mountains","San Bernardino / Redlands, Yucaipa & Loma Linda / Highland, Big Bear & Lake Arrowhead",district_part,654001,653301
+06071-06,06071,"San Bernardino, California","Fontana, Rancho Cucamonga & Rialto",Fontana / Rancho Cucamonga / Rialto,district_part,611891,629897
+06071-07,06071,"San Bernardino, California","Ontario, Chino & Upland",Ontario / Chino & Chino Hills / Upland & Montclair,district_part,470569,486296
+06071-08,06071,"San Bernardino, California",Victor Valley,"Victorville, Apple Valley & Adelanto / Hesperia, Crestline & Muscoy",district_part,445193,454597
+06073-10,06073,"San Diego, California",South Bay,"Chula Vista / La Mesa, National City & Spring Valley / Otay Mesa, San Ysidro & Imperial Beach",district_part,675442,672008
+06073-11,06073,"San Diego, California",Central & Southeastern San Diego,"San Diego: Encanto, Paradise Hills & Skyline / San Diego: City Heights, College Area & Normal Heights / San Diego: Point Loma, Ocean Beach & Downtown",district_part,606302,615748
+06073-12,06073,"San Diego, California","La Jolla, Clairemont & Mira Mesa","San Diego: Clairemont & Pacific Beach / San Diego: Mira Mesa & Rancho Peñasquitos / San Diego: University City, Carmel Valley & La Jolla",district_part,524287,532317
+06073-13,06073,"San Diego, California",Inland North County & Backcountry,"Escondido & Poway / Fallbrook, Camp Pendleton & Valley Center / Alpine, Jamul & Campo",district_part,425628,413830
+06073-14,06073,"San Diego, California","Oceanside, Carlsbad & Vista",Oceanside / Carlsbad / Vista,district_part,384511,377816
+06073-15,06073,"San Diego, California","Encinitas, San Marcos & Rancho Bernardo","Encinitas, Solana Beach & Black Mountain Ranch / San Diego: Rancho Bernardo, Scripps Ranch & Sabre Springs / San Marcos",district_part,346555,345701
+06073-16,06073,"San Diego, California","El Cajon, Santee & Ramona","Santee, Ramona & Lakeside / El Cajon, Rancho San Diego & Bostonia",district_part,335909,324828
+06075-01,06075,"San Francisco, California",West & Central San Francisco,"San Francisco: Sunset, Ingleside & Outer Mission / San Francisco: Richmond & Presidio / San Francisco: Marina, Pacific Heights & Castro",district_part,505586,477884
+06075-02,06075,"San Francisco, California",Downtown & Southeast San Francisco,"San Francisco: Mission, Bayview & Excelsior / San Francisco: Nob Hill, Chinatown & Tenderloin / San Francisco: Financial District & Mission Bay",district_part,365632,345598
+06075-03,06075,"San Francisco, California",East Oakland & Alameda,East Oakland & Alameda,district_part,2747,2596
+06077-01,06077,"San Joaquin, California",Stockton,Stockton: North Side / Stockton: Northwest & Lincoln Village / Stockton: Downtown & South Stockton,district_part,329478,333366
+06077-02,06077,"San Joaquin, California","Tracy, Manteca & Lathrop",Manteca & Ripon / Tracy & Mountain House / Lathrop,district_part,270006,306870
+06077-03,06077,"San Joaquin, California","Lodi, Escalon & Garden Acres","Country Club, Garden Acres & Escalon / Lodi",district_part,179749,183580
+06081-01,06081,"San Mateo, California","San Mateo, Redwood City & Menlo Park","San Mateo & Foster City / San Carlos, Belmont & Half Moon Bay / Menlo Park, East Palo Alto & North Fair Oaks",district_part,442156,429825
+06081-02,06081,"San Mateo, California","Daly City, South San Francisco & San Bruno","Daly City & South San Francisco / San Bruno, Pacifica & Burlingame",district_part,322286,313743
+06085-06,06085,"Santa Clara, California","West San Jose, Willow Glen & Almaden","San Jose: Communications Hill & Thousand Oaks / San Jose: Blossom Valley & Almaden / San Jose: Los Arboles, Oak Grove & Silver Creek",district_part,543631,531033
+06085-07,06085,"Santa Clara, California","Downtown, East Side & North San Jose",San Jose: Alum Rock & East Hills / San Jose: Evergreen / San Jose: South University & Japantown,district_part,496682,485476
+06085-08,06085,"Santa Clara, California","Sunnyvale, Santa Clara & Cupertino","Sunnyvale / Santa Clara / Los Gatos, Campbell & Saratoga",district_part,482851,484221
+06085-09,06085,"Santa Clara, California","Gilroy, Morgan Hill & San Martin","Gilroy, Morgan Hill & San Martin / Mountain View & Los Altos / Palo Alto & Stanford",district_part,413095,413661
+06099-01,06099,"Stanislaus, California","Turlock, Ceres & Oakdale","Riverbank, Oakdale & Salida / Patterson, Newman & Keyes / Turlock",district_part,324168,327896
+06099-02,06099,"Stanislaus, California",Modesto,Modesto: Downtown & Northeast / Modesto: Northwest & Southwest,district_part,228710,229823
+06111-01,06111,"Ventura, California","Ventura, Camarillo & Santa Paula","Santa Paula, Moorpark & Fillmore / Ventura / Camarillo",district_part,345131,341684
+06111-02,06111,"Ventura, California",Thousand Oaks & Simi Valley,Simi Valley & Oak Park / Thousand Oaks,district_part,274865,268569
+06111-03,06111,"Ventura, California",Oxnard & Port Hueneme,Oxnard & Port Hueneme,district_part,223847,220598
+08001-01,08001,"Adams, Colorado",Adams County,"Thornton, Commerce City & Northglenn / Westminster, Federal Heights & Sherrelwood / Brighton",district_part,471745,493460
+08001-02,08001,"Adams, Colorado",Aurora: City Center & Fitzsimons,Aurora: City Center & Fitzsimons,district_part,43805,56091
+08001-03,08001,"Adams, Colorado",Southeast Aurora & Elbert County,Southeast Aurora & Elbert County,district_part,4022,5116
+08005-01,08005,"Arapahoe, Colorado",Aurora: Four Square Mile & Heather Ridge,Aurora: Four Square Mile & Heather Ridge / Aurora: City Center & Fitzsimons,district_part,312286,321360
+08005-02,08005,"Arapahoe, Colorado","Littleton, Englewood & Cherry Creek","Littleton, Englewood & Cherry Creek / Centennial / Southeast Aurora & Elbert County",district_part,311130,319427
+08005-03,08005,"Arapahoe, Colorado","Castle Rock, Parker & Lone Tree","Castle Rock, Parker & Lone Tree",district_part,21164,22470
+08005-04,08005,"Arapahoe, Colorado",Denver: University Park & Hampden,Denver: University Park & Hampden,district_part,10490,10563
+08031-01,08031,"Denver, Colorado",East Denver,"Denver: Park Hill, Montclair & Lowry / Denver: University Park & Hampden / Denver: Green Valley Ranch & Montbello",district_part,370715,383715
+08031-02,08031,"Denver, Colorado",Downtown & West Denver,"Denver: Bear Valley, Westwood & Ruby Hill / Denver: Five Points & Highland / Denver: Downtown & Capitol Hill",district_part,344807,356898
+08041-01,08041,"El Paso, Colorado",El Paso & Teller,"Security-Widefield, Cimarron Hills & Ellicott / Fountain, Fort Carson & Black Forest",district_part,253335,264243
+08041-02,08041,"El Paso, Colorado",North Colorado Springs,Colorado Springs: Northeast / Colorado Springs: Northwest & Pikeview / Colorado Springs: Far Northeast,district_part,248327,256565
+08041-03,08041,"El Paso, Colorado",Central Colorado Springs,Colorado Springs: Downtown & Broadmoor / Colorado Springs: Knob Hill & Southeast / Colorado Springs: Papeton & East,district_part,228733,236232
+09110-04,09110,"Capitol Planning Region, Connecticut",East of the River,"Manchester, East Hartford & Glastonbury / South Windsor, Ellington & Tolland / Vernon, Storrs & Coventry",district_part,393915,401541
+09110-05,09110,"Capitol Planning Region, Connecticut","Hartford, West Hartford & Farmington Valley","Hartford / Avon, Suffield & Simsbury / West Hartford",district_part,321606,325989
+09110-06,09110,"Capitol Planning Region, Connecticut","New Britain, Farmington & Plainville","New Britain, Farmington & Plainville / Newington, Wethersfield & Rocky Hill / Southington & Berlin",district_part,260727,266586
+09170-01,09170,"South Central Connecticut Planning Region, Connecticut","New Haven, Hamden & Milford","New Haven / West Haven, Milford & Orange / Hamden, North Haven & Woodbridge",district_part,355737,362845
+09170-02,09170,"South Central Connecticut Planning Region, Connecticut","Meriden, Wallingford & Shoreline","East Haven, Branford & Guilford / Meriden & Wallingford",district_part,214750,215896
+09190-01,09190,"Western Connecticut Planning Region, Connecticut","Greenwich, Stamford & Norwalk","Stamford / Norwalk & Darien / New Canaan, Wilton & Weston",district_part,388291,401101
+09190-02,09190,"Western Connecticut Planning Region, Connecticut",Greater Danbury,"Danbury / Ridgefield, Bethel & Newtown / New Milford, Brookfield & New Fairfield",district_part,232258,239381
+12009-01,12009,"Brevard, Florida",South Brevard,"Palm Bay / West Melbourne, Satellite Beach & Melbourne Beach / Melbourne",district_part,312102,353070
+12009-02,12009,"Brevard, Florida",North & Central Brevard,"Merritt Island, Rockledge & Port St. John / Titusville, Cocoa Beach & Cape Canaveral",district_part,294510,310912
+12011-03,12011,"Broward, Florida",North Broward: Coral Springs & Pompano Beach,"Coral Springs, Coconut Creek & Parkland / Tamarac, Margate & North Lauderdale / Pompano Beach & Lighthouse Point",district_part,614506,636597
+12011-05,12011,"Broward, Florida",South Broward,"Hollywood, Hallandale Beach & Dania Beach / Pembroke Pines / Davie & Cooper City",district_part,783326,811379
+12011-06,12011,"Broward, Florida","Fort Lauderdale, Plantation & Sunrise","Fort Lauderdale / Oakland Park, Lauderdale Lakes & Wilton Manors / Plantation",district_part,546543,565341
+12031-03,12031,"Duval, Florida","Downtown, Northside & Westside","Jacksonville: Northside & Oceanway / Jacksonville: Cedar Hills, Murray Hill & Argyle / Jacksonville: Mandarin, Riverside & Ortega",district_part,449006,481198
+12031-04,12031,"Duval, Florida","Southside, Arlington & the Beaches",Jacksonville: East Arlington / Jacksonville: Regency & Southside Estates / Jacksonville: Baymeadows & Deerwood,district_part,434194,465324
+12031-05,12031,"Duval, Florida","Nocatee, Palm Valley & Jacksonville Beach","Nocatee, Palm Valley & Jacksonville Beach",district_part,62588,63208
+12031-06,12031,"Duval, Florida",West Jacksonville & Baker County,West Jacksonville & Baker County,district_part,49779,53232
+12033-01,12033,"Escambia, Florida",Escambia County,"Bellview, West Pensacola & Warrington / Ensley, Ferry Pass & Brent / Beulah & Gonzalez",district_part,318966,330758
+12033-02,12033,"Escambia, Florida","Navarre, Midway & Gulf Breeze","Navarre, Midway & Gulf Breeze",district_part,2939,3076
+12057-04,12057,"Hillsborough, Florida",Northwest Hillsborough,"University, Carrollwood & Lake Magdalene / Town 'n' Country & Egypt Lake-Leto / Citrus Park, Keystone & Westchase",district_part,384620,415669
+12057-05,12057,"Hillsborough, Florida",Tampa,Tampa: North Tampa & New Tampa / Tampa: Seminole Heights & West Tampa / Tampa: South Tampa,district_part,377886,405583
+12057-06,12057,"Hillsborough, Florida","Brandon, Plant City & Temple Terrace","Brandon & Palm River-Clair Mel / Plant City & Wimauma / East Lake-Orient Park, Temple Terrace & Thonotosassa",district_part,370802,400017
+12057-07,12057,"Hillsborough, Florida",Riverview & South County,"Riverview, Valrico & Fish Hawk / Sun City Center, Ruskin & Apollo Beach",district_part,310904,336042
+12057-08,12057,"Hillsborough, Florida",Wesley Chapel & Land O' Lakes,Wesley Chapel & Land O' Lakes,district_part,15550,16803
+12071-01,12071,"Lee, Florida","Fort Myers, Estero & Bonita Springs",South Fort Myers & Fort Myers Beach / Fort Myers / Bonita Springs,district_part,332853,373747
+12071-02,12071,"Lee, Florida",Lehigh Acres & North Fort Myers,Lehigh Acres / North Fort Myers & Pine Island,district_part,231368,264329
+12071-03,12071,"Lee, Florida",Cape Coral,Cape Coral: South Cape & Sanibel / Cape Coral: North Cape,district_part,196601,237531
+12081-01,12081,"Manatee, Florida","Bradenton, Lakewood Ranch & Parrish","Lakewood Ranch, Parrish & Palmetto / Bradenton",district_part,231948,268324
+12081-02,12081,"Manatee, Florida","South Bradenton, Bayshore Gardens & Palma","South Bradenton, Bayshore Gardens & Palma Sola",district_part,167762,199876
+12086-08,12086,"Miami-Dade, Florida","Kendall, Westchester & Coral Gables","Coral Gables, Westchester & Fountainebleau / Kendale Lakes, Tamiami & Kendall West / Kendall, Palmetto Bay & Pinecrest",district_part,839186,856160
+12086-09,12086,"Miami-Dade, Florida",North Dade & Miami Beach,"Miami Gardens, Golden Glades & Ives Estates / West Little River, Opa-locka & Pinewood / Aventura, North Miami Beach & Sunny Isles Beach",district_part,738311,749909
+12086-10,12086,"Miami-Dade, Florida","Hialeah, Doral & South Dade","Hialeah & Miami Springs / Aladdin City & Gateway West / Princeton, Leisure City & Goulds",district_part,680698,704974
+12086-11,12086,"Miami-Dade, Florida",City of Miami,"Miami: Flagami & Coconut Grove / Miami: Model City & Grapeland Heights / Miami: Brickell, Downtown & Little Havana",district_part,443572,490986
+12095-04,12095,"Orange, Florida",East Orange & Lake Nona,"Meadow Woods, Lake Nona & Oak Ridge / Azalea Park, Rio Pinar & Goldenrod / Alafaya & Union Park",district_part,538095,571264
+12095-05,12095,"Orange, Florida","Apopka, Pine Hills & Winter Park","Pine Hills, Apopka & Ocoee / Winter Park, Maitland & Fairview Shores",district_part,305166,330129
+12095-06,12095,"Orange, Florida",Orlando,"Orlando: Conway, Engelwood & Audubon Park / Orlando: MetroWest & Kirkman / Orlando: Downtown & College Park",district_part,303815,328442
+12095-07,12095,"Orange, Florida",West Orange & Tourist Corridor,"Hunters Creek, Dr. Phillips & Bay Hill / Horizon West, Winter Garden & Lake Butler",district_part,282832,298166
+12097-01,12097,"Osceola, Florida",Osceola County,"St. Cloud & Buenaventura Lakes / Poinciana, Four Corners & Celebration / Kissimmee",district_part,381751,473293
+12097-02,12097,"Osceola, Florida","Meadow Woods, Lake Nona & Oak Ridge","Meadow Woods, Lake Nona & Oak Ridge",district_part,6905,8425
+12099-03,12099,"Palm Beach, Florida","Boca Raton, Delray Beach & Boynton Beach",Delray Beach & West Delray / Greenacres & Palm Springs / West Boca & Sandalfoot Cove,district_part,813145,852136
+12099-04,12099,"Palm Beach, Florida","West Palm Beach, Wellington & North County","Wellington, Royal Palm Beach & The Acreage / Westgate, Lake Clarke Shores & Century Village / Palm Beach Gardens, Riviera Beach & North Palm Beach",district_part,679046,723590
+12103-02,12103,"Pinellas, Florida",Clearwater & North Pinellas,"Palm Harbor & Dunedin / Clearwater / East Lake, Tarpon Springs & Safety Harbor",district_part,333251,325709
+12103-04,12103,"Pinellas, Florida","Largo, Pinellas Park & Seminole","Pinellas Park, Lealman & Seminole / Largo / Walsingham, Bardmoor & Treasure Island",district_part,334246,326667
+12103-05,12103,"Pinellas, Florida",St. Petersburg,"St. Petersburg / Gulfport, St. Pete Beach & South Pasadena",district_part,291610,296187
+12105-01,12105,"Polk, Florida","Winter Haven, Bartow & Lake Wales","Winter Haven, Lake Wales & Cypress Gardens / Bartow, Highland City & Fort Meade",district_part,320220,379990
+12105-02,12105,"Polk, Florida",Lakeland & West Polk,"Lakeland / Lakeland Highlands, Fuller Heights & Medulla",district_part,227125,259577
+12105-03,12105,"Polk, Florida","Poinciana, Haines City & Auburndale","Poinciana, Auburndale & Four Corners / Haines City & Davenport",district_part,177701,235224
+12111-01,12111,"St. Lucie, Florida",Port St. Lucie,Port St. Lucie: Northeast / Port St. Lucie: Northwest / Port St. Lucie: South,district_part,191355,249112
+12111-02,12111,"St. Lucie, Florida",Lakewood Park & Indian River Estates,Lakewood Park & Indian River Estates / Fort Pierce,district_part,137871,153337
+12115-01,12115,"Sarasota, Florida","Sarasota, Fruitville & Palmer Ranch","Laurel, Fruitville & Palmer Ranch / Sarasota Springs, Bee Ridge & Gulf Gate / Sarasota",district_part,253388,268621
+12115-02,12115,"Sarasota, Florida","Venice, North Port & Englewood","Venice, Englewood & South Venice / North Port",district_part,175859,206701
+12115-03,12115,"Sarasota, Florida","South Bradenton, Bayshore Gardens & Palma","South Bradenton, Bayshore Gardens & Palma Sola",district_part,4759,4635
+12127-01,12127,"Volusia, Florida",West & Southeast Volusia,"New Smyrna Beach, DeBary & Edgewater / Deltona / DeLand & Orange City",district_part,237563,260147
+12127-02,12127,"Volusia, Florida","Daytona Beach, Port Orange & Ormond Beach",Port Orange & South Daytona / Daytona Beach / Ormond Beach & Holly Hill,district_part,214131,237129
+12127-03,12127,"Volusia, Florida","De Leon Springs, Glenwood & Ormond-by-the-Sea","De Leon Springs, Glenwood & Ormond-by-the-Sea",district_part,101849,109297
+13067-01,13067,"Cobb, Georgia",Cobb County,"Marietta, Kennesaw & Acworth / South Cobb, Vinings & Fair Oaks / East Cobb",district_part,588647,607452
+13067-02,13067,"Cobb, Georgia",West Cobb & Powder Springs,West Cobb & Powder Springs,district_part,177502,185893
+13089-01,13089,"DeKalb, Georgia",DeKalb County,"Stone Mountain, Candler-McAfee & Gresham Park / Brookhaven, Dunwoody & Tucker / Decatur, North Druid Hills & North Decatur",district_part,731579,739091
+13089-02,13089,"DeKalb, Georgia",Atlanta: Downtown & Grant Park,Atlanta: Downtown & Grant Park / Atlanta: Midtown & Old Fourth Ward,district_part,32803,35303
+13121-04,13121,"Fulton, Georgia",Atlanta,Atlanta: Cascade & Collier Heights / Atlanta: Buckhead / Atlanta: Downtown & Grant Park,district_part,462152,489499
+13121-05,13121,"Fulton, Georgia",North Fulton,"Johns Creek, Alpharetta & Milton / Sandy Springs / Roswell",district_part,391292,385605
+13121-06,13121,"Fulton, Georgia",South Fulton,"South Fulton, East Point & Union City",district_part,213266,223687
+13135-03,13135,"Gwinnett, Georgia",East Gwinnett,"Lawrenceville / Snellville & Grayson / Dacula, Hog Mountain & Mulberry",district_part,471619,502476
+13135-04,13135,"Gwinnett, Georgia",West Gwinnett,"Duluth, Peachtree Corners & Norcross / Lilburn & Mountain Park",district_part,403722,425224
+13135-05,13135,"Gwinnett, Georgia","Sugar Hill, Suwanee & Buford","Sugar Hill, Suwanee & Buford",district_part,81721,90399
+15003-03,15003,"Honolulu, Hawaii","Windward, East Honolulu & Pearl City","East Honolulu, Kailua & Kaneohe / Pearl City, Aiea & Halawa / Mililani Mauka, Wahiawa & North Shore",district_part,353925,343992
+15003-04,15003,"Honolulu, Hawaii",Urban Honolulu,"Honolulu: Kalihi, Liliha & Moanalua / Honolulu: Manoa, Makiki & Nuuanu / Honolulu: Waikiki, Kaimuki & Moiliili",district_part,352128,342970
+15003-05,15003,"Honolulu, Hawaii",Leeward & Central Oahu,"Waipahu, Mililani Town & Schofield Barracks / Kapolei, Makakilo & Waianae / Ewa Gentry, Ewa Beach & Ocean Pointe",district_part,310455,301742
+16001-01,16001,"Ada, Idaho","Meridian & Kuna & Eagle, Star & Garden City","Meridian & Kuna / Eagle, Star & Garden City / South Ada & Owyhee",district_part,275604,323812
+16001-02,16001,"Ada, Idaho",Boise,Boise: Southeast & Southwest Boise / Boise: West Boise / Boise: Downtown & North End,district_part,219363,222329
+17031-01,17031,"Cook, Illinois",South & Southwest Suburbs,"Orland Park, Tinley Park & Oak Forest / Calumet City, Dolton & South Holland / Oak Lawn, Blue Island & Mount Greenwood",district_part,767314,748013
+17031-15,17031,"Cook, Illinois",Northwest & West Sides,"Chicago: Dunning & Norwood Park / Chicago: Irving Park, Avondale & Logan Square / Chicago: Austin, Belmont Cragin & Hermosa",district_part,878406,873013
+17031-16,17031,"Cook, Illinois","North Shore, Skokie & Des Plaines","Glenview, Northbrook & Wilmette / Evanston & Skokie / Chicago: Rogers Park & West Ridge",district_part,687385,673966
+17031-17,17031,"Cook, Illinois",Downtown & North Side,Chicago: Uptown & Edgewater / Chicago: Lincoln Park & Lakeview / Chicago: Near North Side & West Town,district_part,621045,617663
+17031-18,17031,"Cook, Illinois",Southwest Side,"Chicago: Clearing, Ashburn & Beverly / Chicago: Chicago Lawn, Gage Park & McKinley Park / Chicago: West Elsdon, Brighton Park & Little Village",district_part,580662,576830
+17031-19,17031,"Cook, Illinois",South Side & Far South Side,"Chicago: Englewood, Chatham & South Shore / Chicago: Roseland, Pullman & Hegewisch / Chicago: Hyde Park, Kenwood & Douglas",district_part,555939,552911
+17031-20,17031,"Cook, Illinois","Schaumburg, Arlington Heights & Palatine","Arlington Heights, Palatine & Rolling Meadows / Hoffman Estates & Streamwood / Schaumburg & Elk Grove Village",district_part,522753,509954
+17031-21,17031,"Cook, Illinois",Oak Park & Near West Suburbs,"Melrose Park, Maywood & Brookfield / Oak Park, Elmwood Park & River Grove",district_part,331966,321841
+17031-22,17031,"Cook, Illinois","Cicero, Berwyn & Burbank","Cicero & Berwyn / Burbank, Bridgeview & La Grange",district_part,301411,291873
+17031-23,17031,"Cook, Illinois",Elgin,Elgin,district_part,28660,28559
+17043-03,17043,"DuPage, Illinois","Naperville, Wheaton & Elmhurst","Wheaton, Lombard & Glen Ellyn / Elmhurst, Addison & Bensenville / Woodridge, Darien & Hinsdale",district_part,731419,732722
+17043-04,17043,"DuPage, Illinois","Carol Stream, Bartlett & East Aurora","Carol Stream, Bartlett & East Aurora",district_part,201458,201576
+17097-01,17097,"Lake, Illinois","Waukegan, Mundelein & Highland Park","Waukegan, Gurnee & Zion / Mundelein, North Chicago & Libertyville / Highland Park, Buffalo Grove & Deerfield",district_part,455495,458826
+17097-02,17097,"Lake, Illinois","Lake Zurich, Wauconda & Barrington","Lake Zurich, Wauconda & Barrington / Round Lake Beach, Antioch & Lindenhurst",district_part,258847,260513
+17197-01,17197,"Will, Illinois","Bolingbrook, Plainfield & New Lenox","Bolingbrook, Plainfield & Romeoville / New Lenox, Frankfort & Mokena",district_part,425359,437923
+17197-02,17197,"Will, Illinois",Joliet & Shorewood,Joliet & Shorewood,district_part,214872,217157
+17197-03,17197,"Will, Illinois",Naperville,Naperville,district_part,56124,57173
+18097-04,18097,"Marion, Indiana",Indianapolis: Far Eastside & Near Eastside,Indianapolis: Far Eastside & Near Eastside / Lawrence & Geist / Indianapolis: Franklin Township & Beech Grove,district_part,439788,446576
+18097-05,18097,"Marion, Indiana",North Indianapolis,Indianapolis: Butler-Tarkington & Crown Hill / Indianapolis: New Augusta & Eagle Creek / Indianapolis: Meridian-Kessler & Near Northside,district_part,318155,322805
+18097-06,18097,"Marion, Indiana",West & South Indianapolis,Indianapolis: Downtown & Southwest / Indianapolis: Ben Davis & Speedway,district_part,219260,222815
+19153-01,19153,"Polk, Iowa",Des Moines,Des Moines: East Side & South Side / Des Moines: West Side & Downtown,district_part,213343,211693
+19153-02,19153,"Polk, Iowa","Ankeny, Johnston & Grimes","Ankeny, Johnston & Grimes / Altoona, Newton & Pleasant Hill",district_part,183938,204940
+19153-03,19153,"Polk, Iowa","Urbandale, Clive & Windsor Heights","Urbandale, Clive & Windsor Heights / West Des Moines / Indianola, Norwalk & Winterset",district_part,95120,99913
+20091-01,20091,"Johnson, Kansas",Johnson County,Olathe & Gardner / North Overland Park / Shawnee,district_part,475413,499082
+20091-02,20091,"Johnson, Kansas",South Overland Park & Leawood,South Overland Park & Leawood,district_part,134450,137824
+20173-01,20173,"Sedgwick, Kansas",Wichita,Wichita: West Wichita / Wichita: Downtown & South Wichita / Wichita: Central & Northeast,district_part,380333,384311
+20173-02,20173,"Sedgwick, Kansas","Derby, Haysville & Mulvane","Derby, Haysville & Mulvane / Newton, Maize & Bel Aire",district_part,143491,154122
+21067-01,21067,"Fayette, Kentucky",Lexington: East & Southeast,Lexington: East & Southeast / Lexington: Downtown & Northeast,district_part,211219,215921
+21067-02,21067,"Fayette, Kentucky",Lexington: Southwest & Gardenside,Lexington: Southwest & Gardenside,district_part,111351,113830
+21111-01,21111,"Jefferson, Kentucky",Central Louisville & East End,Louisville: East Side & St. Matthews / Louisville: West End & Downtown / Louisville: Iroquois Park,district_part,395185,401193
+21111-02,21111,"Jefferson, Kentucky",South End & Floyds Fork,Louisville: Preston Highway & McNeely Lake / Louisville: Floyds Fork & Northeast / Louisville: Bardstown Road & Buechel,district_part,387784,394029
+22033-01,22033,"East Baton Rouge, Louisiana",Baton Rouge,Baton Rouge: Eastgate & Sherwood Forest / Baton Rouge: Downtown & North Baton Rouge / Baton Rouge: University Acres & Southeast,district_part,225762,222079
+22033-02,22033,"East Baton Rouge, Louisiana",Central & Zachary,Central & Zachary,district_part,128939,130797
+22033-03,22033,"East Baton Rouge, Louisiana","Shenandoah, Gardere & Oak Hills Place","Shenandoah, Gardere & Oak Hills Place",district_part,102080,103305
+22051-01,22051,"Jefferson, Louisiana",Metairie & West Bank,"Metairie / Marrero, Estelle & River Ridge / Harvey, Terrytown & Gretna",district_part,374333,366275
+22051-02,22051,"Jefferson, Louisiana","Kenner, Luling & Destrehan","Kenner, Luling & Destrehan",district_part,66448,65123
+22071-01,22071,"Orleans, Louisiana",New Orleans,"New Orleans: New Orleans East & Gentilly / New Orleans: Algiers & Downtown / New Orleans: Mid-City, Lakeview & Treme",district_part,371975,350816
+22071-02,22071,"Orleans, Louisiana","Chalmette, Meraux & Village de L'Est","Chalmette, Meraux & Village de L'Est",district_part,12022,11338
+24005-01,24005,"Baltimore, Maryland",Baltimore County,"Owings Mills, Randallstown & Reisterstown / Towson, Parkville & Carney / Catonsville, Woodlawn & Arbutus",district_part,580456,575779
+24005-02,24005,"Baltimore, Maryland","Dundalk, Essex & Middle River","Dundalk, Essex & Middle River / Perry Hall, Rosedale & White Marsh",district_part,274079,271871
+24031-04,24031,"Montgomery, Maryland","Bethesda, Silver Spring & Wheaton","Aspen Hill, Olney & Glenmont / Wheaton & North Bethesda / Silver Spring & Takoma Park",district_part,567789,573993
+24031-05,24031,"Montgomery, Maryland","Montgomery Village, Clarksburg & Damascus","Montgomery Village, Clarksburg & Damascus / Germantown & Poolesville / Potomac & North Potomac",district_part,494272,500589
+24033-04,24033,"Prince George's, Maryland",Northern & Central Prince George's,"Bowie, Mitchellville & Kettering / Landover, New Carrollton & Bladensburg / Laurel, South Laurel & Greenbelt",district_part,701363,703692
+24033-05,24033,"Prince George's, Maryland","Suitland, Oxon Hill & Camp Springs","Suitland, Oxon Hill & Camp Springs / Clinton, Fort Washington & Brandywine",district_part,265838,266682
+25005-01,25005,"Bristol, Massachusetts","Attleboro, Taunton & Somerset","Somerset, Seekonk & Swansea / Attleboro & North Attleborough / Taunton & Raynham",district_part,307516,317509
+25005-02,25005,"Bristol, Massachusetts","Fall River, Dartmouth & Westport","Fall River, Dartmouth & Westport / New Bedford & Fairhaven",district_part,271684,276131
 25017-01,25017,"Middlesex, Massachusetts","Cambridge, Somerville & Malden","Woburn, Melrose & Reading / Somerville & Everett / Malden & Medford",district_recut,668446,687639
-25017-02,25017,"Middlesex, Massachusetts","MetroWest, Lexington & Burlington","West Central Middlesex County / Lexington, Burlington & Wilmington / Framingham & Marlborough",district_recut,459861,468168
-25017-03,25017,"Middlesex, Massachusetts",Greater Lowell,"Outside Lowell / Lowell / Billerica, Tewksbury & Dracut",district_recut,349554,358445
-25017-04,25017,"Middlesex, Massachusetts",Newton & Waltham,Newton & Waltham,district_recut,154141,155727
+25017-05,25017,"Middlesex, Massachusetts","Newton, Waltham & MetroWest","Marlborough, Acton & Hudson / Framingham, Ashland & Hopkinton / Waltham & Lexington",district_part,549893,558540
+25017-06,25017,"Middlesex, Massachusetts",Greater Lowell,"Lowell & Dracut / Billerica, Tewksbury & Burlington / Chelmsford, Westford & Tyngsborough",district_part,413663,423800
 25021-01,25021,"Norfolk, Massachusetts","Norfolk County: Quincy, Needham & Franklin","Weymouth, Braintree & Randolph / Franklin, Walpole & Foxborough / Norwood, Stoughton & Canton",district_recut,654409,666701
 25021-02,25021,"Norfolk, Massachusetts",Brookline,Brookline,district_recut,63191,64494
 25021-03,25021,"Norfolk, Massachusetts",Cohasset,Cohasset,district_recut,8381,8554
-26125-01,26125,"Oakland, Michigan","Royal Oak, Birmingham & the Bloomfields",Southeast Oakland County / Birmingham & Bloomfield Area,district_recut,346411,346819
-26125-02,26125,"Oakland, Michigan",North Oakland: Troy & Pontiac,unincorporated / Troy / Rochester Hills,official,473393,481829
-26125-03,26125,"Oakland, Michigan","Southfield, Novi & West Oakland",Farmington & Southfield Area / West Oakland County / Southwest Oakland County,district_recut,454591,459688
-26163-01,26163,"Wayne, Michigan",Western Wayne & Downriver,"Northwest Wayne County / Dearborn & Dearborn Heights / Westland, Garden City, Inkster & Wayne",district_recut,910031,883533
-26163-02,26163,"Wayne, Michigan",Detroit & the Grosse Pointes,North Central Detroit / South Central & Southeast Detroit / I-94 Corridor,district_recut,583905,586808
-26163-03,26163,"Wayne, Michigan",Northwest Detroit,Northwest Detroit,district_recut,154586,156929
-26163-04,26163,"Wayne, Michigan",Livonia & Redford,Livonia & Redford Charter Township,district_recut,145039,141769
-27053-01,27053,"Hennepin, Minnesota",North & West Suburbs,"Champlin, Rogers & Lake Minnetonka / Brooklyn Park, East Maple Grove & Osseo / Plymouth, West Maple Grove & Medicine Lake",district_recut,478016,481793
-27053-02,27053,"Hennepin, Minnesota",Minneapolis & Bloomington,Minneapolis / Bloomington / Richfield,official,562987,562149
-27053-03,27053,"Hennepin, Minnesota",Southwest Suburbs: Edina & Minnetonka,"Edina, St. Louis Park & Hopkins / Eden Prairie & Minnetonka",district_recut,240562,240841
-29189-01,29189,"St. Louis, Missouri",North County: Ferguson & Florissant,St. Louis County (Inner Ring North) / Northeast St. Louis County,district_recut,287991,282686
-29189-02,29189,"St. Louis, Missouri",West & South St. Louis County,unincorporated / Wildwood / Oakville,official,490065,485438
-29189-03,29189,"St. Louis, Missouri",Central & Northwest St. Louis County,Northwest St. Louis County / St. Louis County (Inner Ring Central),district_recut,226069,222787
-32003-01,32003,"Clark, Nevada",Centennial Hills & Northwest Las Vegas,Northwest Las Vegas Valley / Northeast Las Vegas & North Las Vegas (Outer),district_recut,294828,314070
-32003-02,32003,"Clark, Nevada",Henderson & East Valley,"East Henderson & Boulder (east) / Whitney, South Sunrise Manor & Northeast Paradise (north) / West Henderson",district_recut,593971,638447
-32003-03,32003,"Clark, Nevada",Strip & Southwest Valley,South Paradise & Enterprise / West Spring Valley / Northwest Paradise & Winchester,district_recut,578225,595459
-32003-04,32003,"Clark, Nevada","North Las Vegas, Downtown & East Las Vegas",Greater North Las Vegas / Southeast Las Vegas / Nellis AFB & North Sunrise Manor,district_recut,413142,453238
-32003-05,32003,"Clark, Nevada",Summerlin North & Central Las Vegas,Southwest Las Vegas / South Central Las Vegas,district_recut,286946,301813
-32003-06,32003,"Clark, Nevada","East Sunrise Manor, Moapa Valley & Mesquite","Sunrise Manor, Moapa Valley & Mesquite",district_recut,98349,104200
-34003-01,34003,"Bergen, New Jersey","Hackensack, Teaneck & Fair Lawn","Fair Lawn, Garfield & Lodi / Hackensack & Teaneck",district_recut,238782,244723
-34003-02,34003,"Bergen, New Jersey",North & West Bergen,Englewood city / Bergenfield borough / Paramus borough,official,455392,465562
-34003-03,34003,"Bergen, New Jersey",Southern Bergen: Fort Lee & Rutherford,"Fort Lee, Cliffside Park & Palisades Park / Rutherford, North Arlington & Hasbrouck Heights",district_recut,261558,266741
-35001-01,35001,"Bernalillo, New Mexico",Albuquerque & South Valley,Southeast Albuquerque / Southwest Albuquerque / Albuquerque Near Northeast,district_recut,546454,539365
-35001-02,35001,"Bernalillo, New Mexico",Northwest Albuquerque,Northwest Albuquerque,district_recut,129990,128236
-36005-01,36005,"Bronx, New York",South & East Bronx,BX09 Soundview-Parkchester / BX12 Wakefield-Williamsbridge-Eastchester / BX10 Co-op City-Throgs Neck,official,941687,899277
-36005-02,36005,"Bronx, New York",West & Northwest Bronx,BX04 Highbridge-Concourse / BX07 Fordham-Bedford Park-Norwood / BX05 Morris Heights-Mount Hope,official,530967,507055
-36029-01,36029,"Erie, New York","Amherst, Cheektowaga & Lancaster",Central Erie County / North Central Erie County / Northeast Erie County,district_recut,378353,377931
-36029-02,36029,"Erie, New York",Buffalo & Southtowns,Buffalo / unincorporated / Lackawanna,official,466729,461734
+25025-01,25025,"Suffolk, Massachusetts",Boston: Dorchester & Mattapan,"Boston: Dorchester & Mattapan / Brookline, Jamaica Plain & Roslindale / Boston: Allston-Brighton & Fenway",district_part,470825,468668
+25025-02,25025,"Suffolk, Massachusetts","Central Boston, Chelsea & Revere","Boston: East Boston, Charlestown & Back Bay / Revere, Chelsea & Winthrop / Boston: Downtown & South Boston",district_part,327111,323223
+25027-01,25027,"Worcester, Massachusetts","Shrewsbury, Milford & Southbridge","Southbridge, Auburn & Oxford / Shrewsbury, Westborough & Northborough / Milford, Uxbridge & Blackstone",district_part,351370,362956
+25027-02,25027,"Worcester, Massachusetts","Fitchburg, Leominster & Gardner","Leominster, Fitchburg & Clinton / Holden, Spencer & Rutland / Gardner, Athol & Winchendon",district_part,304223,311678
+25027-03,25027,"Worcester, Massachusetts",Worcester,Worcester: Downtown & South Worcester / Worcester: North Worcester,district_part,206518,213868
+26081-01,26081,"Kent, Michigan","Grand Rapids, Wyoming & Kentwood","Grand Rapids / Wyoming / Gaines, Cutlerville & Byron Center",district_part,384686,391389
+26081-02,26081,"Kent, Michigan","Walker, Plainfield & Grandville","Walker, Plainfield & Grandville / Forest Hills, Caledonia & East Grand Rapids",district_part,273288,283843
+26099-01,26099,"Macomb, Michigan","Sterling Heights, Clinton & Macomb Township","Clinton, Harrison & Mount Clemens / Sterling Heights / Macomb Township",district_part,451186,457285
+26099-02,26099,"Macomb, Michigan",South Macomb,"St. Clair Shores, Roseville & Eastpointe / Warren & Center Line",district_part,303644,298302
+26099-03,26099,"Macomb, Michigan","Chesterfield, Washington & New Baltimore","Chesterfield, Washington & New Baltimore",district_part,126387,130634
+26125-04,26125,"Oakland, Michigan","Troy, Pontiac & North Oakland","Troy, Bloomfield & Birmingham / Waterford & Pontiac / Independence, Orion & Oxford",district_part,650999,662280
+26125-05,26125,"Oakland, Michigan",South Oakland,"Farmington Hills & West Bloomfield / Royal Oak, Madison Heights & Ferndale / Southfield, Oak Park & Beverly Hills",district_part,434061,431916
+26125-06,26125,"Oakland, Michigan","Commerce, Lyon & Milford & Novi & Wixom","Commerce, Lyon & Milford / Novi & Wixom",district_part,189335,194141
+26163-05,26163,"Wayne, Michigan",Western Wayne & Dearborn,"Westland, Dearborn Heights & Garden City / Canton, Plymouth & Northville / Livonia & Redford",district_part,633942,617121
+26163-06,26163,"Wayne, Michigan",Downriver,"Taylor, Brownstown & Van Buren / Lincoln Park, Southgate & Allen Park",district_part,425987,413113
+26163-07,26163,"Wayne, Michigan",Detroit East Side & Grosse Pointes,"East Side Detroit, Hamtramck & Grosse Pointes / Detroit: Downtown, Midtown & East Riverfront",district_part,376403,376162
+26163-08,26163,"Wayne, Michigan",West Side & Southwest Detroit,"Detroit: Grandmont, Palmer Park & Evergreen / Detroit: Southwest & Springwells",district_part,357229,362642
+27053-04,27053,"Hennepin, Minnesota",Suburban Hennepin,"Eden Prairie, Minnetonka & St. Louis Park / Brooklyn Park & Brooklyn Center / Edina & Richfield",district_part,654808,643372
+27053-05,27053,"Hennepin, Minnesota",Minneapolis,"Minneapolis: Powderhorn, Uptown & Nokomis / Minneapolis: Northeast, University & Cedar-Riverside / Minneapolis: North Side & Downtown",district_part,435566,436149
+27053-06,27053,"Hennepin, Minnesota","Maple Grove, Champlin & Dayton","Maple Grove, Champlin & Dayton / Lake Minnetonka & Rogers",district_part,191191,205264
+28049-01,28049,"Hinds, Mississippi","Jackson & Clinton, Byram & Crystal Springs","Jackson / Clinton, Byram & Crystal Springs",district_part,224362,208784
+28049-02,28049,"Hinds, Mississippi","Pearl, Brandon & Fannin","Pearl, Brandon & Fannin",district_part,3380,3104
+28089-01,28089,"Madison, Mississippi","Livingston, Yazoo City & Durant","Livingston, Yazoo City & Durant",district_part,54985,60871
+28089-02,28089,"Madison, Mississippi",Madison & Ridgeland,Madison & Ridgeland,district_part,54160,55427
+29047-01,29047,"Clay, Missouri",Kansas City North & Gladstone,Kansas City North & Gladstone / Kansas City: Shoal Creek & The Coves,district_part,158434,164559
+29047-02,29047,"Clay, Missouri","Liberty, Kearney & Smithville","Liberty, Kearney & Smithville / Parkville & Platte City",district_part,94901,100473
+29095-01,29095,"Jackson, Missouri",Eastern Jackson County,"Independence & Raytown / Lee's Summit & Grandview / Blue Springs, Grain Valley & Oak Grove",district_part,403345,414923
+29095-02,29095,"Jackson, Missouri",Kansas City: Blue Hills & Hickman Mills,Kansas City: Blue Hills & Hickman Mills / Kansas City: Downtown & Plaza / Kansas City: Waldo & Country Club,district_part,313859,318071
+29165-01,29165,"Platte, Missouri",Parkville & Platte City,Parkville & Platte City,district_part,60767,65992
+29165-02,29165,"Platte, Missouri",Kansas City: Shoal Creek & The Coves,Kansas City: Shoal Creek & The Coves / Kansas City North & Gladstone,district_part,45951,48408
+29189-02,29189,"St. Louis, Missouri",West & South St. Louis County,"Chesterfield, Wildwood & Ballwin / Oakville, Kirkwood & Mehlville / Affton, Webster Groves & Maplewood",district_part,500874,495665
+29189-04,29189,"St. Louis, Missouri",North & Mid-County,"Florissant, Old Jamestown & Spanish Lake / University City, Clayton & Overland / Hazelwood, Maryland Heights & Creve Coeur",district_part,503251,495246
+31055-01,31055,"Douglas, Nebraska",Omaha,Omaha: West Omaha / Omaha: Northwest Omaha / Omaha: South & Central Omaha,district_part,476060,474856
+31055-02,31055,"Douglas, Nebraska","Elkhorn, Blair & Wahoo","Elkhorn, Blair & Wahoo / Bellevue, Papillion & La Vista",district_part,108466,131604
+32003-07,32003,"Clark, Nevada","Sunrise Manor, Paradise & Whitney",South Sunrise Manor & Whitney / East Paradise & Winchester / Sunrise Manor,district_part,404526,416799
+32003-08,32003,"Clark, Nevada",Henderson & Boulder City,Henderson: East & Lake Las Vegas / Henderson: Downtown & Central / Henderson: Northeast,district_part,353628,390708
+32003-09,32003,"Clark, Nevada",Summerlin & Centennial Hills,Las Vegas: Centennial Hills & Kyle Canyon / Las Vegas: Lone Mountain / Las Vegas: Summerlin North & Angel Park,district_part,351722,369950
+32003-10,32003,"Clark, Nevada",North Las Vegas & Mesquite,North Las Vegas: Central & East / North Las Vegas: South / North Las Vegas: West,district_part,292139,333450
+32003-11,32003,"Clark, Nevada",Downtown & Central Las Vegas,Las Vegas: Twin Lakes & Rancho / Las Vegas: Downtown & East Las Vegas / Las Vegas: West Las Vegas & Charleston,district_part,305930,322008
+32003-12,32003,"Clark, Nevada",Spring Valley & Summerlin South,West Spring Valley & Summerlin South / East Spring Valley / Northwest Paradise & Winchester,district_part,285836,294436
+32003-13,32003,"Clark, Nevada",Enterprise & South Paradise,Mountain's Edge & West Enterprise / East Enterprise / South Paradise,district_part,271680,279877
+32031-01,32031,"Washoe, Nevada",Reno,Reno: Downtown & Northwest / Reno: South Reno & Southeast / Reno: Central & Airport,district_part,261324,279843
+32031-02,32031,"Washoe, Nevada","Sparks, Sun Valley & Spanish Springs","Sparks, Sun Valley & Spanish Springs / Incline Village, Cold Springs & Lemmon Valley",district_part,225168,229543
+34003-04,34003,"Bergen, New Jersey",Northern & Central Bergen,"Hackensack, Fair Lawn & Garfield / Bergenfield, Dumont & New Milford / Ridgewood, Mahwah & Wyckoff",district_part,554661,567961
+34003-05,34003,"Bergen, New Jersey","Fort Lee, Teaneck & South Bergen","Cliffside Park, Lodi & Lyndhurst / Teaneck, Fort Lee & Englewood",district_part,401071,409065
+34007-01,34007,"Camden, New Jersey",Camden County,"Camden, Pennsauken & Cherry Hill / Gloucester Township, Voorhees & Lindenwold / Collingswood, Bellmawr & Gloucester City",district_part,420273,429411
+34007-02,34007,"Camden, New Jersey","Sicklerville, Winslow & Berlin","Sicklerville, Winslow & Berlin",district_part,103212,106388
+34023-01,34023,"Middlesex, New Jersey","New Brunswick, Monroe & Old Bridge","New Brunswick, East Brunswick & North Brunswick / Old Bridge & Sayreville / Monroe, South Brunswick & Plainsboro",district_part,439085,449977
+34023-02,34023,"Middlesex, New Jersey","Edison, Woodbridge & Piscataway","Perth Amboy, Woodbridge & Carteret / Edison, Metuchen & Highland Park / Piscataway & South Plainfield",district_part,424077,433358
+35001-03,35001,"Bernalillo, New Mexico",Albuquerque: Northwest Mesa,Albuquerque: Northwest Mesa / Albuquerque: Southwest Mesa / Albuquerque: Downtown & Old Town,district_part,288575,284623
+35001-04,35001,"Bernalillo, New Mexico",Northeast Heights,Albuquerque: Near Heights & East Gateway / Albuquerque: Far Northeast Heights / Albuquerque: Mid Heights & Foothills,district_part,275125,271314
+35001-05,35001,"Bernalillo, New Mexico","South Valley, North Valley & East Mountains","South Valley, North Valley & East Mountains",district_part,112744,111664
+35043-01,35043,"Sandoval, New Mexico",Rio Rancho,Rio Rancho,district_part,108097,118499
+35043-02,35043,"Sandoval, New Mexico","Corrales, Bernalillo & Placitas","Corrales, Bernalillo & Placitas",district_part,40737,41066
+36001-01,36001,"Albany, New York",Albany County,"Albany / Cohoes, Loudonville & Latham / Colonie & Roessleville",district_part,216270,220161
+36001-02,36001,"Albany, New York","Bethlehem, Guilderland & Cobleskill","Bethlehem, Guilderland & Cobleskill",district_part,98578,101064
+36005-03,36005,"Bronx, New York",South & East Bronx,"The Bronx: Mott Haven, Concourse & Highbridge / The Bronx: Soundview & West Farms / The Bronx: Morris Heights & Mount Hope",district_part,919711,878291
+36005-04,36005,"Bronx, New York",North Bronx & Riverdale,"The Bronx: Williamsbridge, Wakefield & Co-op City / The Bronx: Riverdale, Fordham & Kingsbridge / The Bronx: Norwood, Bedford Park & Allerton",district_part,552943,528041
 36029-03,36029,"Erie, New York","Tonawanda, Kenmore & Grand Island",Northwest Erie County,district_recut,109154,107076
-36047-01,36047,"Kings, New York","North, Central & Downtown Brooklyn",Williamsburg & Greenpoint (CD 1) / Bedford-Stuyvesant (CD 3) / Downtown Brooklyn & Fort Greene (CD 2),district_recut,851755,826193
-36047-02,36047,"Kings, New York","East Flatbush, Canarsie & East New York",Canarsie & Flatlands (CD 18) / East New York & Cypress Hills (CD 5) / East Flatbush (CD 17),district_recut,768128,745076
-36047-03,36047,"Kings, New York","Borough Park, Bensonhurst & Midwood",Borough Park & Kensington (CD 12) / Bensonhurst & Bath Beach (CD 11) / Flatbush & Midwood (CD 14),district_recut,571369,554222
-36047-04,36047,"Kings, New York",Sheepshead Bay & Coney Island,Sheepshead Bay & East Gravesend (CD 15) / Coney Island & Brighton Beach (CD 13),district_recut,276797,268490
-36047-05,36047,"Kings, New York","Sunset Park, Bay Ridge & Dyker Heights",Bay Ridge & Dyker Heights (CD 10) / Sunset Park & Windsor Terrace (CD 7),district_recut,268025,259981
-36059-01,36059,"Nassau, New York",Town of Hempstead,North Central Hempstead: Meadowbrook Corridor / Northwest Hempstead / West Central Hempstead,district_recut,714335,716088
-36059-02,36059,"Nassau, New York",North Hempstead & Oyster Bay,Hicksville / Glen Cove / Plainview,official,567336,568207
-36059-03,36059,"Nassau, New York",East Meadow & Levittown,Northeast Hempstead,district_recut,114103,114644
-36061-01,36061,"New York, New York","Harlem, Washington Heights & Inwood",Washington Heights & Inwood (CD 12) / Harlem (CD 10) / Morningside Heights & Hamilton Heights (CD 9),district_recut,429698,422244
-36061-02,36061,"New York, New York",Midtown & Lower Manhattan,MN03 Lower East Side-Chinatown / MN06 East Midtown-Murray Hill / MN04 Chelsea-Hell's Kitchen,official,682455,670617
-36061-03,36061,"New York, New York",Upper West Side & East Harlem,Upper West Side (CD 7) / East Harlem (CD 11),district_recut,350115,344042
-36061-04,36061,"New York, New York",Upper East Side & Roosevelt Island,Upper East Side & Roosevelt Island (CD 8),district_recut,231983,227959
-36081-01,36081,"Queens, New York",Southeast Queens & the Rockaways,"Jamaica, St. Albans & Hollis (CD 12) / Queens Village, Bellerose & Rosedale (CD 13) / The Rockaways (CD 14)",district_recut,581594,570162
-36081-02,36081,"Queens, New York",Western Queens,Astoria & Queensbridge (CD 1) / Elmhurst & Corona (CD 4) / Jackson Heights & East Elmhurst (CD 3),district_recut,691334,677745
-36081-03,36081,"Queens, New York",Northeast Queens: Flushing & Bayside,QN07 Flushing-Murray Hill-Whitestone / QN08 Fresh Meadows-Hillcrest-Briarwood / QN11 Auburndale-Bayside-Douglaston,official,551282,540446
-36081-04,36081,"Queens, New York","Forest Hills, Richmond Hill & Ozone Park","Kew Gardens, Richmond Hill & Woodhaven (CD 9) / South Ozone Park & Howard Beach (CD 10) / Forest Hills & Rego Park (CD 6)",district_recut,401960,394059
-36081-05,36081,"Queens, New York","Ridgewood, Maspeth & Middle Village","Ridgewood, Maspeth & Middle Village (CD 5)",district_recut,179294,175770
-36103-01,36103,"Suffolk, New York","Western Suffolk: Islip, Babylon & Huntington",Northwest Islip / Northwest Babylon / Smithtown,district_recut,776091,780411
-36103-02,36103,"Suffolk, New York",Eastern Suffolk: Brookhaven & East End,Brookhaven / Southampton / Riverhead,official,647336,662829
-36103-03,36103,"Suffolk, New York","Sayville, Holbrook & Ronkonkoma",Islip (East),district_recut,102493,102850
-36119-01,36119,"Westchester, New York",Northern Westchester,Northwest Westchester County / Northeast Westchester County,district_recut,292160,291625
-36119-02,36119,"Westchester, New York",Southern Westchester: Yonkers & New Rochelle,Yonkers / New Rochelle / Mount Vernon,official,462918,467747
-36119-03,36119,"Westchester, New York","White Plains, Greenburgh & Rye",White Plains & Rye / Central Westchester County,district_recut,249379,256371
-37119-01,37119,"Mecklenburg, North Carolina",Central & South Charlotte,Charlotte / Matthews / Mint Hill,inferred,576401,636808
-37119-02,37119,"Mecklenburg, North Carolina",North & West Charlotte,"Huntersville, Cornelius & Davidson / Northwest Charlotte / Northeast Charlotte (north)",district_recut,421903,466955
-37119-03,37119,"Mecklenburg, North Carolina",Southwest Charlotte & Steele Creek,South Matthews (west) / Southwest Charlotte (west),district_recut,117178,129620
-37183-01,37183,"Wake, North Carolina",Raleigh & North Wake,Raleigh / unincorporated / Wake Forest,official,668085,742594
-37183-02,37183,"Wake, North Carolina",Southwest Wake: Cary & Apex,unincorporated / Cary / Apex,official,461325,514641
-39035-01,39035,"Cuyahoga, Ohio",Cleveland & Eastern Suburbs,"Cleveland (East) & Bratenahl Village / Shaker Heights, Solon, Mayfield Heights & Lyndhurst / Euclid, Cleveland Heights & South Euclid",district_recut,665433,646828
-39035-02,39035,"Cuyahoga, Ohio",West & South Suburbs,Parma / Lakewood / Strongsville,official,493109,482400
-39035-03,39035,"Cuyahoga, Ohio",West Cleveland: West Park & Edgewater,West Cleveland,district_recut,106275,103697
-39049-01,39049,"Franklin, Ohio",Central & West Columbus,Columbus / unincorporated / Dublin,inferred,681033,700825
-39049-02,39049,"Franklin, Ohio",East Columbus: Westerville & Gahanna,Columbus / unincorporated / Gahanna,inferred,642774,660711
-39061-01,39061,"Hamilton, Ohio","Cincinnati, Blue Ash & Loveland","Central Cincinnati / East Cincinnati & Norwood / Sharonville, Blue Ash, Springdale & Reading",district_recut,452044,456450
-39061-02,39061,"Hamilton, Ohio","Cincinnati West Side, Colerain & Forest Park","Forest Park, White Oak & Finneytown / Mack & Dent / West Cincinnati",district_recut,378595,381968
-40109-01,40109,"Oklahoma, Oklahoma","Oklahoma City, Midwest City & Del City","Northwest Oklahoma City, Bethany & Warr Acres / East Central Oklahoma City / Midwest City, Del City, East Oklahoma City & Choctaw",district_recut,634728,651873
-40109-02,40109,"Oklahoma, Oklahoma",Edmond & North Oklahoma City,Edmond & North Oklahoma City,district_recut,161564,170252
-42003-01,42003,"Allegheny, Pennsylvania","Pittsburgh, North Hills & East","North Pittsburgh / Monroeville, Plum & Wilkinsburg / Franklin Park & Allison Park",district_recut,658979,647770
-42003-02,42003,"Allegheny, Pennsylvania","South Hills, West Hills & Mon Valley",unincorporated / Bethel Park municipality / Baldwin borough,official,479655,464010
-42003-03,42003,"Allegheny, Pennsylvania",South Pittsburgh & West End,South Pittsburgh,district_recut,111944,113256
-42101-01,42101,"Philadelphia, Pennsylvania","North, Northeast & Northwest Philadelphia",Philadelphia (Central and Lower Northeast) / Far Northeast Philadelphia / Philadelphia (Upper North),district_recut,851879,836201
-42101-02,42101,"Philadelphia, Pennsylvania","Center City, South & West Philadelphia",Central / South / West,official,577260,566636
-42101-03,42101,"Philadelphia, Pennsylvania",River Wards & Lower North Philadelphia,Philadelphia (Lower North and River Wards),district_recut,174658,171444
-47157-01,47157,"Shelby, Tennessee","Memphis, Germantown & Collierville",Collierville & Germantown / Memphis (Central Riverside) / Memphis (Central Midtown),district_recut,818218,797229
-47157-02,47157,"Shelby, Tennessee","Bartlett, Millington & Lakeland","North & East Bartlett, Millington & Lakeland",district_recut,111526,112997
-48029-01,48029,"Bexar, Texas",Northwest & Far West San Antonio,Far Northwest San Antonio & Helotes / West San Antonio: Between Loop TX-1604 & Loop I-410 / Northwest San Antonio & Leon Valley,district_recut,521206,558321
-48029-02,48029,"Bexar, Texas",Inside Loop 410,San Antonio / Lackland AFB / Alamo Heights,official,672470,725037
-48029-03,48029,"Bexar, Texas",North & Northeast San Antonio,San Antonio / unincorporated / Timberwood Park,official,659330,708993
-48029-04,48029,"Bexar, Texas",Far South Side,Far South San Antonio,district_recut,156318,167737
-48085-01,48085,"Collin, Texas",South Collin: Plano & Allen,"Allen, Murphy, East Plano & Parker / North Dallas, South Plano & North Richardson / West Plano",district_recut,513434,537184
-48085-02,48085,"Collin, Texas",North Collin: McKinney & Celina,East Collin County (north) / McKinney / Celina & Prosper,district_recut,447771,637517
-48085-03,48085,"Collin, Texas",East Frisco,East Frisco,district_recut,103260,122478
-48113-01,48113,"Dallas, Texas",Southern Dallas & Best Southwest,Central Grand Prairie & Southwest Dallas / DeSoto & Lancaster / Cedar Hill & Duncanville,district_recut,651892,665905
-48113-02,48113,"Dallas, Texas","Mesquite, Southeast Dallas & Seagoville",East Dallas & West Mesquite: South of I-30 & West of I-635 / Central & Southeast Mesquite / Southeast Dallas (east),district_recut,418557,428538
-48113-03,48113,"Dallas, Texas",North Dallas & Downtown,"Far North Dallas: Southeast Carrollton & Addison, North of I-635 / Downtown Dallas: North of I-30 / North Dallas: South of I-635 & West of US-75",district_recut,468780,476369
-48113-04,48113,"Dallas, Texas",Garland & Rowlett,Rowlett & Northeast Garland / South Garland / Northwest Garland & East Richardson,district_recut,392682,405146
-48113-05,48113,"Dallas, Texas","Irving, Coppell & North Grand Prairie","Central Irving & Northwest Dallas / South Irving & North Grand Prairie / North Irving, Coppell & Southwest Carrollton",district_recut,368889,370498
-48113-06,48113,"Dallas, Texas",Northeast Dallas & South Richardson,Far North Dallas & Southwest Richardson / Northeast Dallas: East of US-75 / Northeast Dallas & North Mesquite: North of I-30 & West of I-635 (west),district_recut,312739,314941
-48121-01,48121,"Denton, Texas","Denton, Lewisville & Flower Mound",Denton / Lewisville / unincorporated,official,498986,581374
-48121-02,48121,"Denton, Texas","West Frisco, Carrollton & The Colony","West Frisco, The Colony & Little Elm / North Carrollton & North Dallas",district_recut,332652,378112
-48121-03,48121,"Denton, Texas",East Denton County: Oak Point & West Prosper,"Denton (Outer, east)",district_recut,74784,109860
-48157-01,48157,"Fort Bend, Texas",Northwest Fort Bend: Fulshear & Cinco Ranch,"Northwest Fort Bend County / Southwest Mission Bend, Cinco Ranch & Four Corners",district_recut,331430,439986
-48157-02,48157,"Fort Bend, Texas","Sugar Land, Missouri City & Rosenberg","South Fort Bend County / Rosenberg, Pecan Grove & New Territory / Sugar Land & Stafford",district_recut,491349,535205
-48201-01,48201,"Harris, Texas","Pasadena, Southeast Houston & Bay Area","Southeast Houston & Webster / Southeast Houston, Southeast Pasadena, South La Porte & East Seabrook / North & Central Pasadena-Inside Beltway TX-8",district_recut,628800,644413
-48201-02,48201,"Harris, Texas",Far Northwest Harris: Cypress & Hockley,Far Northwest Harris County / South of US-290 & West of TX-6 / West Houston-North of US-90 & West of TX-6 (north),district_recut,275442,305198
-48201-03,48201,"Harris, Texas","Northeast Harris: Humble, Kingwood & Aldine","North Houston, Humble & Atascocita / Far Northeast Houston / Northeast Houston: Between Loop I-610 & Beltway TX-8",district_recut,511390,550186
-48201-04,48201,"Harris, Texas",Central & South Houston,"West Central Houston: South of I-10 & Inside Loop I-610 / South Central Houston: South of US-59, West of I-45 & Inside Loop I-610 / Southwest Houston: Between Loop I-610 & Beltway TX-8",district_recut,741146,772510
-48201-05,48201,"Harris, Texas",West & Southwest Houston: Alief & Sharpstown,"West Houston: Westpark Tollway, West of Beltway TX-8 / Southwest Houston: East of TX-6 & West of Beltway TX-8 / West Houston: Westpark Tollway, Between Loop I-610 & Beltway TX-8",district_recut,557234,583251
-48201-06,48201,"Harris, Texas",North Harris: Spring & Tomball,"Tomball & The Woodlands (Southwest) / Spring / North of FM-1960, West of I-45 & East of TX-249",district_recut,470892,522113
-48201-07,48201,"Harris, Texas",Katy & Far West Houston,West Houston: South of I-10 & West of TX-6 / Northeast Katy / West Houston-North of US-90 & West of TX-6 (south),district_recut,298574,330378
-48201-08,48201,"Harris, Texas",Northwest Houston & Jersey Village,Northwest Houston: Between Loop I-610 & Beltway TX-8 / Jersey Village-Between Beltway TX-8 & FM-1960 (west) / West Houston: East of TX-6 & West of Beltway TX-8 (north),district_recut,231295,249218
-48201-09,48201,"Harris, Texas",North Houston & Greenwood Forest,North Houston: West of Aldine & Inside Beltway TX-8 / Jersey Village-Between Beltway TX-8 & FM-1960 (east),district_recut,141644,155109
-48201-10,48201,"Harris, Texas",Greenspoint & North I-45 Corridor,"North Houston-I-45, Between Beltway TX-8 & FM-1960",district_recut,138807,151844
-48201-11,48201,"Harris, Texas",Spring Branch & Memorial Villages,West Houston & Spring Valley Village: Between Loop I-610 & Beltway TX-8 / West Houston & Hunters Creek Village: Between Loop I-610 & Beltway TX-8 (north),district_recut,139865,145423
-48201-12,48201,"Harris, Texas","Channelview, Cloverleaf & Northshore","East Houston, Galena Park, Jacinto & Cloverleaf (north) / Channelview",district_recut,129927,142064
-48201-13,48201,"Harris, Texas","The Heights, Near Northside & Fifth Ward",North Central Houston: North of I-10 & Inside Loop I-610,district_recut,129365,134871
-48201-14,48201,"Harris, Texas",Baytown & Highlands,Baytown,district_recut,125250,130957
-48201-15,48201,"Harris, Texas","Northline, Acres Home & Independence Heights",North Houston: South of Aldine & Inside Beltway TX-8,district_recut,113585,119254
-48201-16,48201,"Harris, Texas",Cy-Fair & Champion Forest,North of US-290 & North of FM-1960 (west),district_recut,97929,108239
-48215-01,48215,"Hidalgo, Texas","McAllen, Mission & Edinburg",Edinburg / McAllen / North & West Hidalgo County,district_recut,507141,541036
-48215-02,48215,"Hidalgo, Texas",East Hidalgo: Pharr & Weslaco,"Pharr, San Juan & Hidalgo / Alamo & Donna / Weslaco & Mercedes",district_recut,363640,380513
-48439-01,48439,"Tarrant, Texas",Fort Worth,Fort Worth / unincorporated / Benbrook,official,793774,872888
-48439-02,48439,"Tarrant, Texas",Northeast Tarrant: Mid-Cities & Alliance,Fort Worth / North Richland Hills / Euless,official,724423,753533
-48439-03,48439,"Tarrant, Texas",Arlington & Mansfield,Arlington / Grand Prairie / Mansfield,official,592443,622045
-48453-01,48453,"Travis, Texas","Northeast Austin, Pflugerville & Manor","Pflugerville, Manor & Wells Branch / North Austin / Northeast Austin (north)",district_recut,448075,492875
-48453-02,48453,"Travis, Texas",Central & South Austin,"Southeast Austin / Southwest Austin, Lost Creek & Barton Creek / South Austin",district_recut,565014,594455
-48453-03,48453,"Travis, Texas",Northwest Austin & Lake Travis,"Northwest Austin / Travis County (West, South & Outside Austin, north) / Central Austin (north)",district_recut,277099,302339
-49035-01,49035,"Salt Lake, Utah","Salt Lake City, West Valley & Millcreek",Salt Lake City / West Valley City / Taylorsville,inferred,641903,662036
-49035-02,49035,"Salt Lake, Utah","South Valley: South Jordan, Herriman & Draper","South Jordan, Herriman, Bluffdale & Riverton / Northwest Draper & South Sandy",district_recut,308872,327993
-49035-03,49035,"Salt Lake, Utah","West Jordan, North Sandy & Cottonwood Heights","West Jordan / North Sandy, Cottonwood Heights & Midvale",district_recut,234463,230887
-51059-01,51059,"Fairfax, Virginia",South & East County: Annandale & Springfield,"Annandale, West Falls Church & Bailey's Crossroads / Woodlawn, Rose Hill & Mount Vernon / Fairfax & Burke",district_recut,580625,589256
-51059-02,51059,"Fairfax, Virginia",North & West County: Reston & Tysons,"North Reston & Franklin Farm / Vienna, Oakton & East Fair Oaks / McLean & Idylwood",district_recut,569684,578617
-53033-01,53033,"King, Washington",Eastside,"Sammamish / Kirkland - South / Duvall, Carnation, Skykomish, and Northeast King County",official,650367,671111
-53033-02,53033,"King, Washington","Central Seattle, North Seattle & Shoreline",Northeast Seattle / North Seattle / Northwest Seattle,district_recut,586865,628812
-53033-03,53033,"King, Washington","South King: Kent, Auburn & Federal Way","Kent / Maple Valley, Covington & Enumclaw / Auburn & Lakeland",district_recut,517393,516508
-53033-04,53033,"King, Washington","Renton, Burien & SeaTac","Renton, Fairwood, Bryn Mawr & Skyway / Burien, SeaTac, Tukwila & White Center",district_recut,298951,299325
-53033-05,53033,"King, Washington","West Seattle, Beacon Hill & Rainier Valley",Seattle (West Seattle-Industrial) / Southeast Seattle,district_recut,205044,218293
-53033-06,53033,"King, Washington",Vashon Island,Vashon Island,district_recut,11055,10890
-53053-01,53053,"Pierce, Washington","Lakewood, University Place & South Tacoma",Lakewood & University Place / South Tacoma / Peninsula Region & JBLM (south),district_recut,252766,257572
-53053-02,53053,"Pierce, Washington","North Tacoma, Puyallup & Spanaway","Puyallup & South Hill / Graham, Elk Plain & Prairie Ridge / North Tacoma",district_recut,668364,688716
-55079-01,55079,"Milwaukee, Wisconsin","North Side, Wauwatosa & North Shore",Milwaukee / Wauwatosa / Whitefish Bay,inferred,470120,461270
-55079-02,55079,"Milwaukee, Wisconsin","South Side, West Allis & South Suburbs",Milwaukee / West Allis / Greenfield,inferred,469369,462946
+36029-04,36029,"Erie, New York","Amherst, Cheektowaga & Lancaster","Amherst & Eggertsville / Cheektowaga & Depew / Lancaster, Clarence & Alden",district_part,315943,315708
+36029-05,36029,"Erie, New York",Buffalo,Buffalo: North Buffalo & Masten Park / Buffalo: West Side & Elmwood / Buffalo: South Buffalo & Broadway Fillmore,district_part,278349,274849
+36029-06,36029,"Erie, New York",Southtowns,"Hamburg, Evans & Eden / Orchard Park, Elma & Aurora / West Seneca & Lackawanna",district_part,250790,249108
+36047-06,36047,"Kings, New York","Crown Heights, East New York & Canarsie","Brooklyn: Prospect Heights & East Flatbush / Brooklyn: Crown Heights & Prospect Lefferts Gardens / Brooklyn: Canarsie, Flatlands & Marine Park",district_part,951741,923179
+36047-07,36047,"Kings, New York","Bensonhurst, Midwood & Coney Island",Brooklyn: Flatbush & Ditmas Park / Brooklyn: Bensonhurst & Gravesend / Brooklyn: Sheepshead Bay & Manhattan Beach,district_part,740930,718694
+36047-08,36047,"Kings, New York","Bay Ridge, Borough Park & Park Slope",Brooklyn: Bay Ridge & Dyker Heights / Brooklyn: Borough Park / Brooklyn: Park Slope & Carroll Gardens,district_part,535078,519020
+36047-09,36047,"Kings, New York","Williamsburg, Downtown Brooklyn & Bed-Stuy","Brooklyn: Bed-Stuy & Crown Heights North / Brooklyn: Williamsburg & Greenpoint / Brooklyn: Downtown, Brooklyn Heights & Clinton Hill",district_part,508325,493070
+36055-01,36055,"Monroe, New York","Greece, Brockport & Orleans","Greece, Brockport & Orleans / Rochester: Maplewood, Charlotte & Northeast / Rochester: Downtown & South Wedge",district_part,353129,347668
+36055-02,36055,"Monroe, New York","Irondequoit, Webster & Penfield","Irondequoit, Webster & Penfield / Henrietta & Brighton / Chili, Gates & Ogden",district_part,321884,319351
+36055-03,36055,"Monroe, New York",Perinton & Pittsford,Perinton & Pittsford,district_part,84430,83487
+36059-04,36059,"Nassau, New York","North Hempstead, Oyster Bay & Levittown","Garden City, Great Neck & Port Washington / Hicksville, Plainview & Bethpage / Levittown, East Meadow & North Bellmore",district_part,866732,868977
+36059-05,36059,"Nassau, New York",Southwest Nassau,"Freeport, Baldwin & Merrick / Elmont, Franklin Square & West Hempstead / Valley Stream & the Five Towns",district_part,529042,529962
+36061-05,36061,"New York, New York","Harlem, Washington Heights & Upper West Side",Manhattan: Hamilton Heights & West Harlem / Manhattan: East Harlem & Central Harlem / Manhattan: Washington Heights & Inwood,district_part,712657,700295
+36061-06,36061,"New York, New York",Midtown & Upper East Side,Manhattan: Yorkville & Carnegie Hill / Manhattan: Hell's Kitchen & Lincoln Square / Manhattan: Turtle Bay & Lenox Hill,district_part,424862,417492
+36061-07,36061,"New York, New York",Lower Manhattan,"Manhattan: East Village & Lower East Side / Manhattan: Financial District & Chinatown / Manhattan: Tribeca, SoHo & West Village",district_part,368666,362271
+36061-08,36061,"New York, New York","Chelsea, Flatiron & Murray Hill","Manhattan: Murray Hill, Kips Bay & Gramercy / Manhattan: Chelsea & Flatiron / Manhattan: Times Square & Garment District",district_part,188066,184804
+36067-01,36067,"Onondaga, New York","Syracuse & Cicero, Manlius & DeWitt","Syracuse / Cicero, Manlius & DeWitt / Onondaga, Fairmount & Pompey",district_part,292801,285998
+36067-02,36067,"Onondaga, New York","Clay, Salina & North Syracuse","Clay, Salina & North Syracuse / Camillus, Baldwinsville & Skaneateles",district_part,183715,180586
+36081-06,36081,"Queens, New York","Astoria, Jackson Heights & Flushing",Queens: Whitestone & Bay Terrace / Queens: Woodside & Sunnyside / Queens: Jackson Heights & Ditmars-Steinway,district_part,912705,894765
+36081-07,36081,"Queens, New York",Southeast Queens & the Rockaways,"Queens: Jamaica, Hollis & St. Albans / Queens: Cambria Heights & South Jamaica / Queens: The Rockaways & Springfield Gardens",district_part,769704,754575
+36081-08,36081,"Queens, New York","Ridgewood, Forest Hills & Ozone Park","Queens: Ridgewood, Maspeth & Middle Village / Queens: Ozone Park & South Richmond Hill / Queens: Kew Gardens, Woodhaven & Briarwood",district_part,723055,708843
+36103-01,36103,"Suffolk, New York","Western Suffolk: Islip, Babylon & Huntington","Huntington, Commack & Dix Hills / West Babylon, West Islip & Lindenhurst / Central Islip, Smithtown & Hauppauge",district_part,738491,742851
+36103-04,36103,"Suffolk, New York",Eastern Suffolk,"Riverhead, Southampton & East Hampton / Coram, Rocky Point & Miller Place / Shirley, Medford & East Patchogue",district_part,787429,803239
+36119-01,36119,"Westchester, New York",Northern Westchester,"Peekskill, Cortlandt & Yorktown / Ossining, New Castle & Mount Pleasant",district_part,291039,290521
+36119-04,36119,"Westchester, New York",Southern Westchester,"Yonkers / New Rochelle & Mamaroneck / Port Chester, Harrison & Rye",district_part,713418,725222
+37063-01,37063,"Durham, North Carolina",Durham,Durham: Downtown & North Durham / Durham: East Durham / Durham: South Durham & RTP,district_part,265478,285151
+37063-02,37063,"Durham, North Carolina",Person County & Oak Grove,Person County & Oak Grove / Carrboro & Hillsborough / Chapel Hill,district_part,59355,62089
+37067-01,37067,"Forsyth, North Carolina",Winston-Salem & West Forsyth,"Winston-Salem: Reynolda & Southwest / Winston-Salem: Downtown, North & East / Clemmons & Lewisville",district_part,243640,254449
+37067-02,37067,"Forsyth, North Carolina",Winston-Salem: Ardmore & South Side,Winston-Salem: Ardmore & South Side / Kernersville & Stokes County,district_part,138950,147269
+37081-01,37081,"Guilford, North Carolina",Greensboro,Greensboro: Northwest & Guilford College / Greensboro: South & Southwest / Greensboro: Downtown & Northeast,district_part,286307,295383
+37081-02,37081,"Guilford, North Carolina","Summerfield, Stokesdale & McLeansville","Summerfield, Stokesdale & McLeansville",district_part,148386,154789
+37081-03,37081,"Guilford, North Carolina",High Point,High Point,district_part,106606,112062
+37119-04,37119,"Mecklenburg, North Carolina",Uptown & East Charlotte,"Northeast Charlotte, Matthews & Mint Hill / Charlotte: East Side / Charlotte: Uptown & Enderly Park",district_part,403163,445521
+37119-05,37119,"Mecklenburg, North Carolina",North & West Charlotte,"Charlotte: West Side / Huntersville, Cornelius & Davidson / Charlotte: University City",district_part,357360,395811
+37119-06,37119,"Mecklenburg, North Carolina",South Charlotte,Charlotte: Montclaire & Pineville / Charlotte: Inner South & Southwest / Charlotte: Sardis & Southeast,district_part,354959,392051
+37183-03,37183,"Wake, North Carolina","Cary, Apex & Holly Springs","Apex, Fuquay-Varina & Holly Springs / Cary",district_part,315500,358967
+37183-04,37183,"Wake, North Carolina","Downtown, North & Southeast Raleigh",Raleigh: North Raleigh & Forestville / Raleigh: Midtown & Five Points / Raleigh: Southeast & Downtown,district_part,287626,311266
+37183-05,37183,"Wake, North Carolina",West Raleigh & Morrisville,Northwest Raleigh & Morrisville / Raleigh: West Raleigh & Mordecai,district_part,217794,235419
+37183-06,37183,"Wake, North Carolina","Wendell, Knightdale & Zebulon & Wake Forest","Wendell, Knightdale & Zebulon / Wake Forest",district_part,189311,218976
+37183-07,37183,"Wake, North Carolina",Garner & Southern Wake,Garner & Southern Wake,district_part,119179,132606
+39035-04,39035,"Cuyahoga, Ohio","Parma, Euclid & the Heights","Euclid, South Euclid & Mayfield Heights / Parma, Parma Heights & Brooklyn / Cleveland Heights & Shaker Heights",district_part,499702,484773
+39035-05,39035,"Cuyahoga, Ohio",City of Cleveland,"Cleveland: West Park & Detroit-Shoreway / Cleveland: Downtown, Ohio City & Old Brooklyn / Cleveland: Union-Miles & Slavic Village",district_part,374162,365091
+39035-06,39035,"Cuyahoga, Ohio","West Shore, North Olmsted & Berea","Lakewood, Westlake & Rocky River / North Olmsted, Brook Park & Berea",district_part,249053,243275
+39035-07,39035,"Cuyahoga, Ohio",Strongsville & North Royalton,Strongsville & North Royalton,district_part,77813,76567
+39035-08,39035,"Cuyahoga, Ohio","Solon, Beachwood & Pepper Pike","Solon, Beachwood & Pepper Pike",district_part,64087,63219
+39041-01,39041,"Delaware, Ohio",Sunbury & Hyatts & Powell & North Westerville,Sunbury & Hyatts / Powell & North Westerville / Delaware & Mount Gilead,district_part,196813,223738
+39041-02,39041,"Delaware, Ohio",Columbus: North Linden & Far North,Columbus: North Linden & Far North,district_part,17311,18294
+39045-01,39045,"Fairfield, Ohio","Lancaster, Pickerington & New Lexington","Lancaster, Pickerington & New Lexington",district_part,145941,156148
+39045-02,39045,"Fairfield, Ohio",Columbus: Southeast & Far East,Columbus: Southeast & Far East,district_part,12980,13604
+39049-03,39049,"Franklin, Ohio",West Side & Northwest Columbus,Columbus: Hilltop & Franklinton / Columbus: Far Northwest & Worthington / Columbus: Clintonville,district_part,385266,396260
+39049-04,39049,"Franklin, Ohio","Northland, Linden & Westerville",Columbus: Northland & Westerville / Columbus: South Linden & University District / Columbus: North Linden & Far North,district_part,330036,338498
+39049-05,39049,"Franklin, Ohio","Downtown, East Side & South Side","Columbus: Whitehall, Eastland & Far South / Columbus: Southeast & Far East / Columbus: Downtown, Near East & Bexley",district_part,275483,282038
+39049-06,39049,"Franklin, Ohio","Dublin, Upper Arlington & Hilliard","Dublin, Upper Arlington & Hilliard / Grove City & London",district_part,239876,248308
+39049-07,39049,"Franklin, Ohio",Gahanna & New Albany,"Gahanna & New Albany / Reynoldsburg, Pataskala & Johnstown",district_part,93146,96432
+39061-03,39061,"Hamilton, Ohio",Cincinnati,"Cincinnati: Avondale, Hartwell & Norwood / Cincinnati: Westwood & Price Hill / Cincinnati: Downtown, Hyde Park & Oakley",district_part,341086,346358
+39061-04,39061,"Hamilton, Ohio","Blue Ash, Forest Park & Indian Hill","Anderson, Indian Hill & Loveland / Forest Park, Finneytown & North College Hill / Blue Ash, Reading & Springdale",district_part,295562,296192
+39061-05,39061,"Hamilton, Ohio","Green Township, Delhi & Colerain","Green Township, Delhi & Colerain",district_part,193991,195868
+39095-01,39095,"Lucas, Ohio",Toledo,Toledo: South Toledo & Reynolds Corners / Toledo: West Toledo & Northwest / Toledo: Downtown & North Toledo,district_part,273836,266463
+39095-02,39095,"Lucas, Ohio","Sylvania, Maumee & Monclova","Sylvania, Maumee & Monclova / Bowling Green, Perrysburg & Oregon",district_part,157443,156884
+39113-01,39113,"Montgomery, Ohio","Dayton, Kettering & Centerville","Centerville, Miamisburg & West Carrollton / Dayton / Kettering & Oakwood",district_part,355116,356430
+39113-02,39113,"Montgomery, Ohio","Trotwood, Vandalia & Englewood","Trotwood, Vandalia & Englewood",district_part,113685,114201
+39113-03,39113,"Montgomery, Ohio",Huber Heights & Riverside,Huber Heights & Riverside,district_part,68508,68967
+39153-01,39153,"Summit, Ohio",Summit County,Akron / Green & Tallmadge / Cuyahoga Falls & Munroe Falls,district_part,375443,374172
+39153-02,39153,"Summit, Ohio","Twinsburg, Macedonia & Richfield","Twinsburg, Macedonia & Richfield / Stow & Hudson",district_part,164985,164204
+40017-01,40017,"Canadian, Oklahoma",Oklahoma City: West Side,Oklahoma City: West Side / Southwest Oklahoma City & Mustang,district_part,69352,84701
+40017-02,40017,"Canadian, Oklahoma","Far West Oklahoma City, El Reno & Piedmont","Far West Oklahoma City, El Reno & Piedmont",district_part,55208,67102
+40017-03,40017,"Canadian, Oklahoma","Northwest Oklahoma City, Yukon & Bethany","Northwest Oklahoma City, Yukon & Bethany",district_part,29845,35386
+40027-01,40027,"Cleveland, Oklahoma",Norman & McClain & Moore,Norman & McClain / Moore,district_part,224657,230014
+40027-02,40027,"Cleveland, Oklahoma",Oklahoma City: Southeast & Tinker,Oklahoma City: Southeast & Tinker,district_part,65811,68666
+40027-03,40027,"Cleveland, Oklahoma","Far West Oklahoma City, El Reno & Piedmont","Far West Oklahoma City, El Reno & Piedmont",district_part,5060,5293
+40109-03,40109,"Oklahoma, Oklahoma",North Oklahoma City & Yukon,"Northwest Oklahoma City, Yukon & Bethany / Downtown Oklahoma City & The Village / Oklahoma City: North Side & Britton",district_part,324494,333734
+40109-04,40109,"Oklahoma, Oklahoma","Midwest City, Del City & Choctaw & Edmond","Midwest City, Del City & Choctaw / Edmond / Far West Oklahoma City, El Reno & Piedmont",district_part,254130,263265
+40109-05,40109,"Oklahoma, Oklahoma",Southwest Oklahoma City & Mustang,Southwest Oklahoma City & Mustang / Oklahoma City: South Side & Valley Brook / Oklahoma City: Southeast & Tinker,district_part,217668,225126
+40113-01,40113,"Osage, Oklahoma","Sand Springs, Sapulpa & Bristow","Sand Springs, Sapulpa & Bristow",district_part,40415,41387
+40113-02,40113,"Osage, Oklahoma",Tulsa: Downtown & North Tulsa,Tulsa: Downtown & North Tulsa,district_part,5403,5407
+40143-01,40143,"Tulsa, Oklahoma",City of Tulsa,Tulsa: Brookside & South Tulsa / Tulsa: Downtown & North Tulsa / Tulsa: Southeast & Woodland Hills,district_part,391951,395011
+40143-02,40143,"Tulsa, Oklahoma","Bixby, Jenks & Glenpool","Bixby, Jenks & Glenpool / Owasso & Collinsville / Sand Springs, Sapulpa & Bristow",district_part,181434,199099
+40143-03,40143,"Tulsa, Oklahoma",Broken Arrow: South & West,Broken Arrow: South & West,district_part,95894,104673
+41051-01,41051,"Multnomah, Oregon",East Portland & Gresham,"Portland: Mt. Tabor, Laurelhurst & Concordia / Portland: Lents, Hazelwood & Parkrose / Gresham & Fairview",district_part,506129,494158
+41051-02,41051,"Multnomah, Oregon","North, Northwest & Southwest Portland","Portland: North, Northwest & Irvington / Portland: Downtown, Southwest Hills & Sellwood",district_part,303778,295858
+41051-03,41051,"Multnomah, Oregon","Beaverton, Aloha & Cedar Mill","Beaverton, Aloha & Cedar Mill",district_part,5521,5375
+41067-01,41067,"Washington, Oregon","Beaverton, Tigard & Tualatin","Beaverton, Aloha & Cedar Mill / Tigard, Tualatin & Sherwood",district_part,388215,391624
+41067-02,41067,"Washington, Oregon",Hillsboro,"Hillsboro / Bethany, Forest Grove & Columbia County",district_part,212157,220084
+42003-04,42003,"Allegheny, Pennsylvania","North Hills, West Hills & South Hills","Ross, Allison Park & McCandless / Mount Lebanon, Bethel Park & Upper St. Clair / South Fayette, Scott & Carnegie",district_part,475332,461994
+42003-05,42003,"Allegheny, Pennsylvania",Pittsburgh,"Pittsburgh: Squirrel Hill & Oakland / Pittsburgh: South Side, Carrick & Brookline / Pittsburgh: East Liberty, Shadyside & Bloomfield",district_part,306365,310337
+42003-06,42003,"Allegheny, Pennsylvania","Penn Hills, Monroeville & Allegheny Valley","Penn Hills, Monroeville & Plum / West Deer, Richland & Harrison / Wilkinsburg, Munhall & Swissvale",district_part,277605,268462
+42003-07,42003,"Allegheny, Pennsylvania","Baldwin, West Mifflin & McKeesport","Baldwin, West Mifflin & McKeesport",district_part,191276,184243
+42071-01,42071,"Lancaster, Pennsylvania","Ephrata, Lititz & Hempfield","Hempfield, Manor & Mount Joy / Ephrata & Lititz",district_part,306886,311997
+42071-02,42071,"Lancaster, Pennsylvania",Lancaster City & Southern End,"Manheim Township & East Lampeter / Millersville, Strasburg & Quarryville / Lancaster",district_part,246098,251162
+42077-01,42077,"Lehigh, Pennsylvania",Allentown & Southern Lehigh,"Allentown / Upper Saucon, Lower Macungie & Emmaus",district_part,229972,234211
+42077-02,42077,"Lehigh, Pennsylvania","South Whitehall, Upper Macungie & Whitehall","South Whitehall, Upper Macungie & Whitehall",district_part,124813,129253
+42077-03,42077,"Lehigh, Pennsylvania",Bethlehem,Bethlehem,district_part,19772,20919
+42091-01,42091,"Montgomery, Pennsylvania",Eastern Montgomery County,"Hatfield, Lansdale & Montgomery Township / Abington, Cheltenham & Upper Moreland / Horsham, Upper Dublin & Whitemarsh",district_part,468419,480217
+42091-02,42091,"Montgomery, Pennsylvania",Western Montgomery County,"Norristown, Lower Merion & King of Prussia / Pottstown, Limerick & New Hanover / Upper Providence, Skippack & Perkiomen",district_part,388134,397426
+42095-01,42095,"Northampton, Pennsylvania",Bethlehem & Easton,"Easton, Palmer & Bethlehem Township / Bethlehem",district_part,196637,204581
+42095-02,42095,"Northampton, Pennsylvania","Hanover Township, Northampton & Moore","Hanover Township, Northampton & Moore",district_part,116314,119830
+42101-04,42101,"Philadelphia, Pennsylvania",North & Northeast Philadelphia,"Philadelphia: Mayfair, Lawndale & Olney / Philadelphia: Tacony, Holmesburg & Pennypack / Philadelphia: Far Northeast",district_part,842760,827250
+42101-05,42101,"Philadelphia, Pennsylvania","West, South & Northwest Philadelphia","Philadelphia: Strawberry Mansion & Wynnefield / Philadelphia: Mount Airy, Chestnut Hill & Roxborough / Philadelphia: East Passyunk & Bella Vista",district_part,761037,747031
+44005-01,44005,"Newport, Rhode Island","Newport, Portsmouth & Middletown","Newport, Portsmouth & Middletown",district_part,80084,77646
+44005-02,44005,"Newport, Rhode Island",Kent & South County,"North Kingstown, South Kingstown & Narragansett",district_part,5559,5405
+44007-01,44007,"Providence, Rhode Island",Providence,"Providence / Pawtucket, East Providence & Central Falls",district_part,336260,343746
+44007-02,44007,"Providence, Rhode Island","Cranston, Woonsocket & North Providence","Woonsocket, Lincoln & Cumberland / North Providence, Johnston & Burrillville / Cranston",district_part,324481,334433
+45015-01,45015,"Berkeley, South Carolina",Berkeley County,"Moncks Corner & Sangaree / Goose Creek, Hanahan & Ladson",district_part,217729,261251
+45015-02,45015,"Berkeley, South Carolina",Charleston,Charleston,district_part,12132,13415
+45019-01,45019,"Charleston, South Carolina",Charleston & Mount Pleasant,Charleston / Mount Pleasant,district_part,253443,266904
+45019-02,45019,"Charleston, South Carolina",North Charleston & Summerville & Hollywood,North Charleston / Summerville & Hollywood,district_part,146161,160142
+45019-03,45019,"Charleston, South Carolina","Goose Creek, Hanahan & Ladson","Goose Creek, Hanahan & Ladson",district_part,8631,9154
+45045-01,45045,"Greenville, South Carolina","Greenville, Greer & Taylors","Greer, Taylors & Berea / Five Forks & Wade Hampton / Greenville",district_part,363163,398717
+45045-02,45045,"Greenville, South Carolina","Simpsonville, Mauldin & Gantt","Simpsonville, Mauldin & Gantt",district_part,162371,184408
+45063-01,45063,"Lexington, South Carolina",Lexington County,"Lexington, West Columbia & Red Bank",district_part,177946,191606
+45063-02,45063,"Lexington, South Carolina","Seven Oaks, Dutchman Shores & Saluda","Seven Oaks, Dutchman Shores & Saluda",district_part,116045,125982
+45079-01,45079,"Richland, South Carolina","Killian, St. Andrews & Dentsville","Killian, St. Andrews & Dentsville / North Springs, Capitol View & St. Matthews",district_part,298066,308618
+45079-02,45079,"Richland, South Carolina",Columbia,Columbia,district_part,118081,126338
+47037-01,47037,"Davidson, Tennessee",East & Southeast Nashville,Nashville: East Nashville & Madison / Nashville: Antioch & Priest Lake / Nashville: Southeast & Radnor,district_part,428586,448167
+47037-02,47037,"Davidson, Tennessee",Northwest Nashville & Robertson,"Nashville: Bellevue, West Nashville & Green Hills / North Nashville, Bordeaux & Cheatham County / Nashville: Downtown & Midtown",district_part,287298,297737
+47065-01,47065,"Hamilton, Tennessee",Chattanooga,Chattanooga: East Chattanooga & Avondale / East Ridge & Southeast Chattanooga / Chattanooga: Downtown & Red Bank,district_part,207250,219833
+47065-02,47065,"Hamilton, Tennessee","Harrison, Soddy-Daisy & Dunlap","Harrison, Soddy-Daisy & Dunlap",district_part,158957,171000
+47093-01,47093,"Knox, Tennessee",Knoxville,"Knoxville: West & Northwest / Knoxville: Downtown, North & East Knoxville",district_part,186983,198248
+47093-02,47093,"Knox, Tennessee","North Knox, Grainger & Union","North Knox, Grainger & Union",district_part,105971,113743
+47093-03,47093,"Knox, Tennessee",Farragut & West Knox,Farragut & West Knox,district_part,104202,111702
+47093-04,47093,"Knox, Tennessee",South Knox,South Knox,district_part,81815,87760
+47157-03,47157,"Shelby, Tennessee","Cordova, Raleigh & East Memphis",Memphis: Cordova & East Memphis / Memphis: Raleigh & North Cordova / Memphis: Southeast & Parkway Village,district_part,318125,308814
+47157-04,47157,"Shelby, Tennessee","Whitehaven, Germantown & Collierville",Collierville & Germantown / Memphis: Whitehaven & Westwood,district_part,255687,250519
+47157-05,47157,"Shelby, Tennessee","Downtown, Midtown & North Memphis",Memphis: North Memphis & Frayser / Memphis: Midtown & South Memphis,district_part,204758,198680
+47157-06,47157,"Shelby, Tennessee","Lakeland, Arlington & Millington & Bartlett","Lakeland, Arlington & Millington / Bartlett",district_part,151174,152213
+48027-01,48027,"Bell, Texas",Temple & Belton,"Harker Heights & Belton / Temple / Fort Cavazos, Union Grove & Oscar",district_part,220170,243188
+48027-02,48027,"Bell, Texas",Killeen,Killeen,district_part,150477,159060
+48029-05,48029,"Bexar, Texas","Downtown, Westside & Southside","San Antonio: Far West Side & Lackland / San Antonio: Westside / San Antonio: Fort Sam Houston, Southeast Side & Brooks",district_part,537472,580359
+48029-06,48029,"Bexar, Texas",Northwest Side & Alamo Heights,San Antonio: Northwest Side & Leon Valley / San Antonio: UTSA & Cross Mountain / San Antonio: North Central & Alamo Heights,district_part,513417,552337
+48029-07,48029,"Bexar, Texas","Stone Oak, Far North Side & Airport",San Antonio: Stone Oak / San Antonio: Far North Side / San Antonio: Airport Area & Northeast Side,district_part,371919,401283
+48029-08,48029,"Bexar, Texas",Outer Bexar County,"Far West Bexar & Helotes / Macdona, Sandy Oaks & Sayers",district_part,300893,320174
+48029-09,48029,"Bexar, Texas","Kirby, Windcrest & Eastern Bexar County","Kirby, Windcrest & Eastern Bexar County / Universal City, Converse & Live Oak",district_part,197937,212392
+48029-10,48029,"Bexar, Texas",Timberwood Park & Northern Bexar County,Timberwood Park & Northern Bexar County,district_part,87686,93544
+48085-04,48085,"Collin, Texas","McKinney, Frisco & Celina",McKinney / Frisco / Celina & Prosper,district_part,361526,479494
+48085-05,48085,"Collin, Texas","Allen, Wylie & Melissa","Melissa, Princeton & Anna / Allen / Wylie & Murphy",district_part,329482,432770
+48085-06,48085,"Collin, Texas",Plano & Richardson,East Plano & Richardson / Plano & Far North Dallas,district_part,373457,384914
+48091-01,48091,"Comal, Texas","Canyon Lake, Boerne & Garden Ridge","Canyon Lake, Boerne & Garden Ridge",district_part,104269,131144
+48091-02,48091,"Comal, Texas",New Braunfels,New Braunfels,district_part,57232,78022
+48113-07,48113,"Dallas, Texas",Oak Cliff & Southern Dallas,Dallas: Southeast Dallas & Kleberg / Dallas: Ledbetter Hills & Far Southwest / Dallas: Oak Cliff & West Dallas,district_part,641897,652610
+48113-08,48113,"Dallas, Texas",North & East Dallas,Dallas: East Dallas / Park Cities & Northwest Dallas / Dallas: Northeast Dallas,district_part,606596,616156
+48113-09,48113,"Dallas, Texas",Best Southwest & Mesquite,"Mesquite & Balch Springs / DeSoto, Cedar Hill & Duncanville / Grand Prairie: East Side",district_part,546064,561872
+48113-10,48113,"Dallas, Texas","Garland, Richardson & Rowlett",Garland / Rowlett & Sachse / Richardson,district_part,405958,416579
+48113-11,48113,"Dallas, Texas","Irving, Coppell & Farmers Branch","North Irving & Coppell / Irving: South Irving / Carrollton, Farmers Branch & Addison",district_part,413024,414180
+48121-04,48121,"Denton, Texas",Denton & Flower Mound,"Denton & Corinth / Northlake, Oak Point & Paloma Creek / Flower Mound, Trophy Club & Roanoke",district_part,500848,615937
+48121-05,48121,"Denton, Texas","Lewisville, Carrollton & West Frisco","Carrollton, The Colony & Far North Dallas / West Frisco & Little Elm / Lewisville",district_part,405574,453409
+48141-01,48141,"El Paso, Texas",Central & East El Paso,El Paso: Eastside & Aero Vista / El Paso: Cielo Vista / El Paso: Central,district_part,309724,311486
+48141-02,48141,"El Paso, Texas",Lower Valley & Horizon City,"Horizon City, Fort Bliss & Fabens / El Paso: Mission Valley / Socorro, San Elizario & Sparks",district_part,294720,302856
+48141-03,48141,"El Paso, Texas",Westside & Northeast El Paso,El Paso: Westside & Canutillo / El Paso: Northeast,district_part,261213,263516
+48157-03,48157,"Fort Bend, Texas","Sugar Land, Missouri City & Mission Bend","Mission Bend & Four Corners / Missouri City, Fort Bend Houston & Fresno / Sugar Land",district_part,462076,503892
+48157-04,48157,"Fort Bend, Texas","Fulshear, Rosenberg & Sienna","Rosenberg, Pecan Grove & Sienna / Fulshear & Cinco Ranch",district_part,360703,471299
+48167-01,48167,"Galveston, Texas","Pearland, Galveston & Friendswood","Pearland, Galveston & Friendswood / League City / Texas City, Dickinson & Bacliff",district_part,347912,369229
+48167-02,48167,"Galveston, Texas","Dayton, Cleveland & Liberty","Dayton, Cleveland & Liberty",district_part,2770,2978
+48201-01,48201,"Harris, Texas","Pasadena, Southeast Houston & Bay Area","Houston: Golfcrest & Hobby / La Porte, Deer Park & Seabrook / Pasadena & South Houston",district_part,589010,603934
+48201-17,48201,"Harris, Texas","Spring, Klein & Greenspoint",Spring & Greenspoint / Tomball & Louetta / Champions & Willowbrook,district_part,760544,838863
+48201-18,48201,"Harris, Texas","Alief, Westchase & Spring Branch","Houston: Alief & Westchase / Houston: Spring Branch & Memorial / Houston: Sharpstown, Braeburn & Brays Oaks",district_part,631171,659902
+48201-19,48201,"Harris, Texas","Katy, Cinco Ranch & Mission Bend & Cypress","Katy, Cinco Ranch & Mission Bend / Cypress / North Katy",district_part,574016,635576
+48201-20,48201,"Harris, Texas","Bellaire, Third Ward & Sunnyside","Bellaire, West University & Central Southwest / Houston: Astrodome, Sunnyside & South Park / Houston: Third Ward & Museum Park",district_part,588425,613363
+48201-21,48201,"Harris, Texas","Downtown, Heights & Northside","Houston: Inwood, Fairbanks & Brookhollow / Houston: Northside & Fifth Ward / Houston: Uptown, River Oaks & Memorial Park",district_part,558934,583765
+48201-22,48201,"Harris, Texas","Kingwood, Humble & Northeast Houston",Aldine & Oakwilde / Kingwood & Lake Houston / Atascocita & Humble,district_part,458474,493519
+48201-23,48201,"Harris, Texas","Channelview, Northshore & Cloverleaf","Channelview, Northshore & Cloverleaf / Baytown & Highlands",district_part,294967,313500
+48201-24,48201,"Harris, Texas",Northwest Harris,Greenwood Forest & Willowood / Cy-Fair & Jersey Village,district_part,275604,302605
+48215-03,48215,"Hidalgo, Texas",McAllen & Mission,"McAllen / Alton, Palmview & La Joya / Mission",district_part,317185,337034
+48215-04,48215,"Hidalgo, Texas","Edinburg, Pharr & San Juan","Edinburg / Pharr & Hidalgo / San Juan, Alamo & Donna",district_part,276316,292668
+48215-05,48215,"Hidalgo, Texas",Weslaco & Mid-Valley,"Muniz, South Alamo & Midway North / Elsa, Edcouch & Mila Doce / Weslaco, Mercedes & Progreso",district_part,277280,291848
+48439-04,48439,"Tarrant, Texas",South Fort Worth & Mansfield,"Mansfield, Benbrook & Crowley / Fort Worth: Rosemont, Westcliff & Hallmark / Fort Worth: Ridglea, Como & Wedgwood",district_part,623191,692196
+48439-05,48439,"Tarrant, Texas",Northeast Tarrant & East Fort Worth,"North Richland Hills, Haltom City & Hurst / Grapevine, Keller & Southlake / Fort Worth: Riverside, Diamond Hill & Handley",district_part,589895,601910
+48439-06,48439,"Tarrant, Texas",Arlington & Grand Prairie,Arlington: South Arlington / Arlington: East Arlington / Arlington: Downtown & North Arlington,district_part,474626,488019
+48439-07,48439,"Tarrant, Texas",North & Northwest Fort Worth,"Fort Worth: North Side, Ridgmar & Saginaw / Fort Worth: Far North Side",district_part,422928,466342
+48453-04,48453,"Travis, Texas",West Austin & Lake Travis,"Steiner Ranch, Lakeway & Bee Cave / Austin: Hyde Park, North University & Crestview / Austin: Oak Hill, Barton Hills & South Lamar",district_part,429167,461086
+48453-05,48453,"Travis, Texas",Downtown & South Austin,"Austin: Manchaca, Garrison Park & Westgate / Austin: Riverside, Montopolis & Onion Creek / Austin: Downtown, Bouldin Creek & Zilker",district_part,365643,381529
+48453-06,48453,"Travis, Texas","Austin: East Austin, Mueller & Springdale","Austin: East Austin, Mueller & Springdale / Austin: Far North Austin & Pond Springs",district_part,251436,261996
+48453-07,48453,"Travis, Texas","Pflugerville, Hutto & Manor","Pflugerville, Hutto & Manor",district_part,196639,230880
+48453-08,48453,"Travis, Texas","Kyle, Wimberley & Belterra","Kyle, Wimberley & Belterra",district_part,47303,54179
+48491-01,48491,"Williamson, Texas",Williamson County,Georgetown & Brushy Creek / Round Rock / Leander & Cedar Park,district_part,486079,600367
+48491-02,48491,"Williamson, Texas","Pflugerville, Hutto & Manor","Pflugerville, Hutto & Manor",district_part,62394,81237
+48491-03,48491,"Williamson, Texas",Austin: Far North Austin & Pond Springs,Austin: Far North Austin & Pond Springs,district_part,60544,71223
+49035-04,49035,"Salt Lake, Utah","West Valley, West Jordan & Taylorsville","West Jordan, Taylorsville & Magna / West Valley City, Kearns & South Salt Lake",district_part,418838,418697
+49035-05,49035,"Salt Lake, Utah",Sandy & Midvale,"Sandy & Midvale / Draper, Riverton & Bluffdale / South Jordan",district_part,386964,403698
+49035-06,49035,"Salt Lake, Utah","Salt Lake City, Millcreek & Murray","Murray, Holladay & Cottonwood Heights / Salt Lake City: Sugar House & East Bench / Millcreek",district_part,379436,398521
+49049-01,49049,"Utah, Utah","Spanish Fork, Springville & Eagle Mountain","Spanish Fork, Springville & Payson / Eagle Mountain & Saratoga Springs",district_part,229478,298545
+49049-02,49049,"Utah, Utah",North Utah County,"Lehi / American Fork, Highland & Cedar Hills / Pleasant Grove, Vineyard & Lindon",district_part,214459,248789
+49049-03,49049,"Utah, Utah",Provo & Orem,Provo / Orem,district_part,215462,212525
+51041-01,51041,"Chesterfield, Virginia","Midlothian, Brandermill & Swift Creek","Midlothian, Brandermill & Swift Creek / Chester, Hopewell & Meadowbrook",district_part,215506,234778
+51041-02,51041,"Chesterfield, Virginia","Bon Air, Manchester & Falling Creek","Bon Air, Manchester & Falling Creek",district_part,149042,162370
+51059-03,51059,"Fairfax, Virginia",South & East Fairfax,"Fort Hunt, Woodlawn & Lorton / Annandale, West Falls Church & Bailey's Crossroads / Burke, Springfield & West Springfield",district_part,670680,680621
+51059-04,51059,"Fairfax, Virginia",North & West Fairfax,"Reston, Herndon & Great Falls / Fair Oaks, Chantilly & Franklin Farm / McLean, Tysons & Idylwood",district_part,479629,487252
+51153-01,51153,"Prince William, Virginia","Manassas, Gainesville & Linton Hall","Manassas, Gainesville & Linton Hall / Lake Ridge & Woodbridge",district_part,320320,333967
+51153-02,51153,"Prince William, Virginia","Dale City, Montclair & Dumfries","Dale City, Montclair & Dumfries",district_part,161884,168999
+51810-01,51810,"Virginia Beach city, Virginia",Virginia Beach,Virginia Beach: Bayside & Great Neck / Virginia Beach: Landstown & Pungo / Virginia Beach: Kempsville,district_part,448138,442546
+51810-02,51810,"Virginia Beach city, Virginia","Suffolk, Smithfield & Grassfield","Suffolk, Smithfield & Grassfield",district_part,11332,11191
+53033-04,53033,"King, Washington","Renton, Burien & SeaTac","Burien, SeaTac & Tukwila / Renton, Fairwood & Newcastle",district_part,293533,293878
+53033-07,53033,"King, Washington",North Seattle & Shoreline,"Seattle: Ballard, Greenwood & Shoreline / Seattle: Northgate, Ravenna & Laurelhurst / Seattle: Queen Anne & Magnolia",district_part,456713,490244
+53033-08,53033,"King, Washington","Kent, Federal Way & Covington","Kent & Des Moines / Federal Way & Vashon / Covington, Enumclaw & East Renton Highlands",district_part,372831,372857
+53033-09,53033,"King, Washington","Central, South & West Seattle","Seattle: West Seattle & Rainier Beach / Seattle: First Hill, Beacon Hill & Columbia City / Seattle: Capitol Hill & Central Area",district_part,335196,356861
+53033-10,53033,"King, Washington","Bellevue & Issaquah, Snoqualmie & Duvall","Bellevue / Issaquah, Snoqualmie & Duvall / Sammamish & Union Hill-Novelty Hill",district_part,342681,344747
+53033-11,53033,"King, Washington","Kirkland, Redmond & Bothell","Kirkland & Mercer Island / Bothell, Kenmore & Cottage Lake / Redmond",district_part,307686,326364
+53033-12,53033,"King, Washington",Auburn & Maple Valley,Auburn & Maple Valley,district_part,161035,159988
+53053-03,53053,"Pierce, Washington","Tacoma, Lakewood & Puyallup","Tacoma / Lakewood, University Place & Fort Lewis / Puyallup, Northeast Tacoma & Edgewood",district_part,659710,677767
+53053-04,53053,"Pierce, Washington","South Hill, Bonney Lake & Lake Tapps","South Hill, Bonney Lake & Lake Tapps / Graham, Frederickson & Elk Plain",district_part,261420,268521
+53061-01,53061,"Snohomish, Washington","Everett, Lynnwood & Edmonds","Lynnwood, Edmonds & Mountlake Terrace / Everett / Mill Creek, Martha Lake & Mukilteo",district_part,528498,549560
+53061-02,53061,"Snohomish, Washington","Snohomish, Monroe & Stanwood","Snohomish, Monroe & Stanwood / Marysville, Lake Stevens & Arlington",district_part,299459,321096
+53063-01,53063,"Spokane, Washington","Mead, Deer Park & Liberty Lake","Mead, Deer Park & Liberty Lake / Spokane Valley",district_part,321053,338183
+53063-02,53063,"Spokane, Washington",Spokane,Spokane: North Side / Spokane: Downtown & South Hill,district_part,218286,220161
+55025-01,55025,"Dane, Wisconsin","Middleton, Waunakee & Mount Horeb","Middleton, Waunakee & Mount Horeb / Stoughton, Cottage Grove & McFarland / Fitchburg, Verona & Oregon",district_part,282772,300017
+55025-02,55025,"Dane, Wisconsin",Madison,Madison: West Side / Madison: East & North Side / Madison: Downtown & South Madison,district_part,278732,290358
+55079-03,55079,"Milwaukee, Wisconsin",City of Milwaukee,Milwaukee: Northwest Side / Milwaukee: North Side & Sherman Park / Milwaukee: Bay View & Far South Side,district_part,577477,561957
+55079-04,55079,"Milwaukee, Wisconsin","Wauwatosa, West Allis & South Suburbs","Franklin, Greenfield & Greendale / Oak Creek, South Milwaukee & Cudahy / West Allis",district_part,294421,294259
+55079-05,55079,"Milwaukee, Wisconsin","Glendale, Whitefish Bay & Shorewood","Glendale, Whitefish Bay & Shorewood",district_part,67591,67999

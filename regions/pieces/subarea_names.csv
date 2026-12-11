@@ -1,55 +1,1845 @@
 subarea_id,name,note
-06001-02-00114b,San Leandro,the San Leandro part of PUMA 00114; Alameda is in the other part and Emeryville and Piedmont in Oakland subareas
-06001-02-00114a,Alameda,the Alameda part of PUMA 00114
-06037-03-03774a,Malibu,Calabasas Agoura Hills and Westlake Village are in the other part
-06037-03-03774b,"Calabasas, Agoura Hills & Westlake Village",
-06037-08-03710b,Baldwin Park,Azusa Duarte and Irwindale are in the other part
-06037-08-03710a,"Azusa, Duarte & Irwindale",
-06037-04-03711,"San Dimas, Claremont & La Verne",Glendora is in the other part
-06037-08-03711,Glendora,
-06065-02-06509,Perris & Mead Valley,Temescal Valley lies in another subarea
-08005-01401,Central Aurora,Census name Adams/Arapahoe Counties--Aurora (North & Central)
-08059-00601,Westminster,the Jefferson County part of the Broomfield PUMA
-12011-01-01117,"Weston, South Sunrise, West Davie & Southwest Ranches",
-12011-02-01105,"Tamarac, North Lauderdale & North Sunrise",
-12011-03-01105,"Tamarac, North Lauderdale & North Sunrise",
-12011-02-01116,"Wilton Manors, North Fort Lauderdale & Oakland Park",
-12011-03-01115,Coral Springs,
-12086-02-08605,"North Miami, Miami Shores & Biscayne Park",
-20173-01301,"Northwest Wichita, Valley Center & Goddard",Newton is in Harvey County
-23005-00900,Suburban Cumberland County,the Cumberland County part of the Biddeford & Saco PUMA (both cities are in York County)
-23031-00800,West York County,
-24033-02-01105,Lanham & Springdale,Bowie Kettering and Largo are in the other part
-25021-02-00902a,Brookline,Milton and Dedham are in the other part
-25021-01-00902b,Milton & Dedham,
-28049-01001,"Byram, Terry & Utica",Vicksburg is in Warren County
-32003-04-00402,Nellis AFB & North Sunrise Manor,Mesquite and Moapa Valley are in the other part
-32003-06-00402,"Sunrise Manor, Moapa Valley & Mesquite",
-33015-00701,West Rockingham County,the Rockingham County part of the Outer Manchester PUMA
-34017-00605a,Bayonne,Kearny and Harrison are in the other part
-34017-00605b,Kearny & Harrison,
-37183-01-01206,Northwest Raleigh,Morrisville is in the other part
-37183-02-01206,Morrisville,
-44007-00106,"Pawtucket, Central Falls & East Providence",
-45091-00601,Fort Mill & Tega Cay,
-45091-00602,Rock Hill,
-47165-00401,North Sumner County,the Sumner County part of the Springfield & Portland PUMA (Springfield is in Robertson County)
-48201-01-04622,Deer Park & La Porte,Channelview is in the other part
-48201-12-04622,Channelview,
-49035-01-35011,West Salt Lake City,
-49035-01-35014,Taylorsville & Kearns,
-51085-08501,East Hanover County,the Hanover part of a PUMA named for four counties
-51085-14501,West Hanover County,the Hanover part of a PUMA named for three counties
-53033-01-23305,"Sammamish, Issaquah & Mercer Island",Newcastle lies in another subarea
-55025-02102,"Madison, Middleton, Monona, Shorewood Hills & Maple Bluff",
-55025-02103,"Fitchburg, Verona & Southwest Dane County",
-55025-02104,"Sun Prairie, Waunakee, McFarland & Northeast Dane County",
-55025-02105,Rural Dane County,
-55133-02501,West & South Waukesha County,
-55133-02502,"Waukesha, Pewaukee & Sussex",
-06065-01-06509,Temescal Valley,the Corona-side part of the Perris PUMA (release 1.5.3)
-36067-00704,South Onondaga County,the Onondaga part of a PUMA named for two counties (release 1.5.3)
-25021-01-00904,"Weymouth, Braintree & Randolph",1.9.1: Cohasset kept apart (25021-00904b)
-25021-03-00904b,Cohasset,"1.9.1: a detached part of Norfolk County, joined on land only to Plymouth County"
-53033-03-23308,Federal Way & Des Moines,1.9.1: Vashon Island kept apart (53033-03-23308b)
-53033-06-23308b,Vashon Island,1.9.1: joined by ferry to West Seattle and Tacoma
+10420-SD001,"Barberton, New Franklin & Norton",geography 3.0: review
+10420-SD002,Akron,geography 3.0: review
+10420-SD003,Cuyahoga Falls & Munroe Falls,geography 3.0: review
+10420-SD004,Green & Tallmadge,geography 3.0: review
+10420-SD005,"Twinsburg, Macedonia & Richfield",geography 3.0: review
+10420-SD006,Stow & Hudson,geography 3.0: review
+10420-SD007,"Kent, Aurora & Streetsboro",geography 3.0: review
+10580-SD001,"Milton, Ballston & Greenfield",geography 3.0: review
+10580-SD002,"Clifton Park, Halfmoon & Waterford",geography 3.0: review
+10580-SD003,"Saratoga Springs, Wilton & Malta",geography 3.0: review
+10580-SD004,"Troy, Brunswick & East Greenbush",geography 3.0: review
+10580-SD005,"Bethlehem, Guilderland & Cobleskill",geography 3.0: review
+10580-SD006,"Rotterdam, Niskayuna & Glenville",geography 3.0: review
+10580-SD007,Schenectady,geography 3.0: review
+10580-SD008,Colonie & Roessleville,geography 3.0: review
+10580-SD009,Albany,geography 3.0: review
+10580-SD010,"Cohoes, Loudonville & Latham",geography 3.0: review
+10740-SD001,Albuquerque: Southwest Mesa,geography 3.0: review
+10740-SD002,Albuquerque: Northwest Mesa,geography 3.0: review
+10740-SD003,Rio Rancho,geography 3.0: review
+10740-SD004,Albuquerque: Downtown & Old Town,geography 3.0: review
+10740-SD005,Albuquerque: Far Northeast Heights,geography 3.0: review
+10740-SD006,Albuquerque: Near Heights & East Gateway,geography 3.0: review
+10740-SD007,Albuquerque: Mid Heights & Foothills,geography 3.0: review
+10740-SD008,"Corrales, Bernalillo & Placitas",geography 3.0: review
+10740-SD009,"Los Lunas, Belen & Torrance County",geography 3.0: review
+10740-SD010,"South Valley, North Valley & East Mountains",geography 3.0: review
+10900-SD001,"Upper Saucon, Lower Macungie & Emmaus",geography 3.0: review
+10900-SD002,Allentown,geography 3.0: review
+10900-SD003,"Hanover Township, Northampton & Moore",geography 3.0: review
+10900-SD004,"Phillipsburg, Washington & Hackettstown",geography 3.0: review
+10900-SD005,Bethlehem,geography 3.0: review
+10900-SD006,"Easton, Palmer & Bethlehem Township",geography 3.0: review
+10900-SD007,Carbon County,geography 3.0: review
+10900-SD008,"South Whitehall, Upper Macungie & Whitehall",geography 3.0: review
+12060-SD001,"Decatur, North Druid Hills & North Decatur",geography 3.0: review
+12060-SD002,"Brookhaven, Dunwoody & Tucker",geography 3.0: review
+12060-SD003,"Stone Mountain, Candler-McAfee & Gresham Park",geography 3.0: review
+12060-SD004,Stonecrest & Redan,geography 3.0: review
+12060-SD005,"Carrollton, Bremen & Tallapoosa",geography 3.0: review
+12060-SD006,Paulding County,geography 3.0: review
+12060-SD007,Douglas County,geography 3.0: review
+12060-SD008,Coweta County,geography 3.0: review
+12060-SD009,West Cobb & Powder Springs,geography 3.0: review
+12060-SD010,Peachtree City & Fayetteville,geography 3.0: review
+12060-SD011,"Griffin, Zebulon & Greenville",geography 3.0: review
+12060-SD012,Clayton County,geography 3.0: review
+12060-SD013,"McDonough, Stockbridge & Locust Grove",geography 3.0: review
+12060-SD014,"Marietta, Kennesaw & Acworth",geography 3.0: review
+12060-SD015,Smyrna & Mableton,geography 3.0: review
+12060-SD016,"South Cobb, Vinings & Fair Oaks",geography 3.0: review
+12060-SD017,East Cobb,geography 3.0: review
+12060-SD018,Atlanta: Cascade & Collier Heights,geography 3.0: review
+12060-SD019,Atlanta: Buckhead,geography 3.0: review
+12060-SD020,Atlanta: Midtown & Old Fourth Ward,geography 3.0: review
+12060-SD021,Atlanta: Downtown & Grant Park,geography 3.0: review
+12060-SD022,Rockdale County,geography 3.0: review
+12060-SD023,Covington & Jackson,geography 3.0: review
+12060-SD024,"Monroe, Loganville & Madison",geography 3.0: review
+12060-SD025,"Winder, Auburn & Bethlehem",geography 3.0: review
+12060-SD026,Lawrenceville,geography 3.0: review
+12060-SD027,Snellville & Grayson,geography 3.0: review
+12060-SD028,"Dacula, Hog Mountain & Mulberry",geography 3.0: review
+12060-SD029,"Jasper, Dahlonega & Dawsonville",geography 3.0: review
+12060-SD030,South Forsyth,geography 3.0: review
+12060-SD031,Cumming & West Forsyth,geography 3.0: review
+12060-SD032,"Sugar Hill, Suwanee & Buford",geography 3.0: review
+12060-SD033,"Duluth, Peachtree Corners & Norcross",geography 3.0: review
+12060-SD034,Lilburn & Mountain Park,geography 3.0: review
+12060-SD035,Bartow County,geography 3.0: review
+12060-SD036,"Woodstock, Canton & Holly Springs",geography 3.0: review
+12060-SD037,Sandy Springs,geography 3.0: review
+12060-SD038,Roswell,geography 3.0: review
+12060-SD039,"Johns Creek, Alpharetta & Milton",geography 3.0: review
+12060-SD040,"South Fulton, East Point & Union City",geography 3.0: review
+12260-SD001,"Grovetown, Harlem & Thomson",geography 3.0: review
+12260-SD002,Martinez & Evans,geography 3.0: review
+12260-SD003,"Aiken, North Augusta & Edgefield",geography 3.0: review
+12260-SD004,South Augusta & Waynesboro,geography 3.0: review
+12260-SD005,Augusta: Downtown & West Augusta,geography 3.0: review
+12420-SD001,Leander & Cedar Park,geography 3.0: review
+12420-SD002,Georgetown & Brushy Creek,geography 3.0: review
+12420-SD003,Round Rock,geography 3.0: review
+12420-SD004,"Pflugerville, Hutto & Manor",geography 3.0: review
+12420-SD005,"Bastrop, Lockhart & Luling",geography 3.0: review
+12420-SD006,"Steiner Ranch, Lakeway & Bee Cave",geography 3.0: review
+12420-SD007,"Austin: Oak Hill, Barton Hills & South Lamar",geography 3.0: review
+12420-SD008,"Austin: Hyde Park, North University & Crestview",geography 3.0: review
+12420-SD009,"Austin: Manchaca, Garrison Park & Westgate",geography 3.0: review
+12420-SD010,"Austin: Riverside, Montopolis & Onion Creek",geography 3.0: review
+12420-SD011,"Austin: Downtown, Bouldin Creek & Zilker",geography 3.0: review
+12420-SD012,San Marcos,geography 3.0: review
+12420-SD013,"Kyle, Wimberley & Belterra",geography 3.0: review
+12420-SD014,Austin: Far North Austin & Pond Springs,geography 3.0: review
+12420-SD015,"Austin: East Austin, Mueller & Springdale",geography 3.0: review
+12540-SD001,Bakersfield: Fruitvale & Northwest,geography 3.0: review
+12540-SD002,Bakersfield: Gosford & Old River,geography 3.0: review
+12540-SD003,Bakersfield: Downtown & Wible Orchard,geography 3.0: review
+12540-SD004,Bakersfield: Stockdale & Northeast,geography 3.0: review
+12540-SD005,"Oildale, Mayfair & La Cresta",geography 3.0: review
+12540-SD006,"East Niles, Hillcrest & Potomac Park",geography 3.0: review
+12540-SD007,"Arvin, Bear Valley Springs & Lake Isabella",geography 3.0: review
+12540-SD008,Rosamond,geography 3.0: review
+12540-SD009,"California City, Tehachapi & Mojave",geography 3.0: review
+12540-SD010,Ridgecrest,geography 3.0: review
+12540-SD011,"Delano, Wasco & McFarland",geography 3.0: review
+12540-SD012,Shafter,geography 3.0: review
+12540-SD013,Lamont & Taft,geography 3.0: review
+12540-SD014,Rosedale & Greenacres,geography 3.0: review
+12580-SD001,"Severn, Odenton & Crofton",geography 3.0: review
+12580-SD002,"Glen Burnie, Pasadena & Ferndale",geography 3.0: review
+12580-SD003,"Parole, Edgewater & Shady Side",geography 3.0: review
+12580-SD004,"Severna Park, Annapolis & Arnold",geography 3.0: review
+12580-SD005,Queen Anne's County,geography 3.0: review
+12580-SD006,Carroll County,geography 3.0: review
+12580-SD007,"Ellicott City, Fulton & North Laurel",geography 3.0: review
+12580-SD008,"Columbia, Ilchester & Elkridge",geography 3.0: review
+12580-SD009,"Baltimore: Hampden, Guilford & Park Heights",geography 3.0: review
+12580-SD010,Baltimore: West Baltimore & Midtown,geography 3.0: review
+12580-SD011,"Baltimore: Fells Point, Canton & Highlandtown",geography 3.0: review
+12580-SD012,"Baltimore: Govans, Belair-Edison & Charles Village",geography 3.0: review
+12580-SD013,"Owings Mills, Randallstown & Reisterstown",geography 3.0: review
+12580-SD014,"Pikesville, Milford Mill & Lochearn",geography 3.0: review
+12580-SD015,"Catonsville, Woodlawn & Arbutus",geography 3.0: review
+12580-SD016,"Towson, Parkville & Carney",geography 3.0: review
+12580-SD017,"Perry Hall, Rosedale & White Marsh",geography 3.0: review
+12580-SD018,"Dundalk, Essex & Middle River",geography 3.0: review
+12580-SD019,"Edgewood, Havre de Grace & Joppatowne",geography 3.0: review
+12580-SD020,Bel Air & Aberdeen,geography 3.0: review
+12940-SD001,Central & Zachary,geography 3.0: review
+12940-SD002,"Prairieville, Gonzales & St. Amant",geography 3.0: review
+12940-SD003,"Shenandoah, Gardere & Oak Hills Place",geography 3.0: review
+12940-SD004,Livingston Parish,geography 3.0: review
+12940-SD005,Baton Rouge: University Acres & Southeast,geography 3.0: review
+12940-SD006,Baton Rouge: Downtown & North Baton Rouge,geography 3.0: review
+12940-SD007,Baton Rouge: Eastgate & Sherwood Forest,geography 3.0: review
+13820-SD001,Walker County,geography 3.0: review
+13820-SD002,"Center Point, Gardendale & Forestdale",geography 3.0: review
+13820-SD003,"Trussville, Irondale & Leeds",geography 3.0: review
+13820-SD004,St. Clair & Blount,geography 3.0: review
+13820-SD005,"Bessemer, Hueytown & McCalla",geography 3.0: review
+13820-SD006,Hoover,geography 3.0: review
+13820-SD007,Birmingham,geography 3.0: review
+13820-SD008,"Vestavia Hills, Homewood & Mountain Brook",geography 3.0: review
+13820-SD009,Chilton & Bibb,geography 3.0: review
+13820-SD010,"Alabaster, Calera & Pelham",geography 3.0: review
+13820-SD011,"South Hoover, Chelsea & Meadowbrook",geography 3.0: review
+14260-SD001,Caldwell & Middleton,geography 3.0: review
+14260-SD002,Nampa,geography 3.0: review
+14260-SD003,Meridian & Kuna,geography 3.0: review
+14260-SD004,"Eagle, Star & Garden City",geography 3.0: review
+14260-SD005,South Ada & Owyhee,geography 3.0: review
+14260-SD006,Emmett & Robie Creek,geography 3.0: review
+14260-SD007,Boise: West Boise,geography 3.0: review
+14260-SD008,Boise: Downtown & North End,geography 3.0: review
+14260-SD009,Boise: Southeast & Southwest Boise,geography 3.0: review
+14460-SD001,"Lawrence, Methuen & Andover",geography 3.0: review
+14460-SD002,"Haverhill, Newburyport & Amesbury",geography 3.0: review
+14460-SD003,Lynn & Swampscott,geography 3.0: review
+14460-SD004,"Peabody, Salem & Saugus",geography 3.0: review
+14460-SD005,"Beverly, Gloucester & Ipswich",geography 3.0: review
+14460-SD006,"Franklin, Bellingham & Medway",geography 3.0: review
+14460-SD007,"Needham, Norwood & Wellesley",geography 3.0: review
+14460-SD008,"Stoughton, Walpole & Foxborough",geography 3.0: review
+14460-SD009,"Weymouth, Braintree & Randolph",geography 3.0: review
+14460-SD010,Quincy,geography 3.0: review
+14460-SD011,Brockton & Bridgewater,geography 3.0: review
+14460-SD012,"Pembroke, Rockland & Abington",geography 3.0: review
+14460-SD013,"Hingham, Marshfield & Scituate",geography 3.0: review
+14460-SD014,"Plymouth, Wareham & Middleborough",geography 3.0: review
+14460-SD015,"Salem, Derry & Londonderry, NH",geography 3.0: review
+14460-SD016,"Raymond, Hampstead & Plaistow",geography 3.0: review
+14460-SD017,"Dover, Rochester & Durham",geography 3.0: review
+14460-SD018,"Portsmouth, Exeter & Hampton",geography 3.0: review
+14460-SD019,"Arlington, Watertown & Belmont",geography 3.0: review
+14460-SD020,"Woburn, Wakefield & Reading",geography 3.0: review
+14460-SD021,Cambridge,geography 3.0: review
+14460-SD022,Somerville,geography 3.0: review
+14460-SD023,"Malden, Medford & Everett",geography 3.0: review
+14460-SD024,"Marlborough, Acton & Hudson",geography 3.0: review
+14460-SD025,"Framingham, Ashland & Hopkinton",geography 3.0: review
+14460-SD026,"Natick, Sudbury & Weston",geography 3.0: review
+14460-SD027,Waltham & Lexington,geography 3.0: review
+14460-SD028,Newton,geography 3.0: review
+14460-SD029,"Brookline, Jamaica Plain & Roslindale",geography 3.0: review
+14460-SD030,Boston: Allston-Brighton & Fenway,geography 3.0: review
+14460-SD031,Boston: Dorchester & Mattapan,geography 3.0: review
+14460-SD032,"Chelmsford, Westford & Tyngsborough",geography 3.0: review
+14460-SD033,Lowell & Dracut,geography 3.0: review
+14460-SD034,"Billerica, Tewksbury & Burlington",geography 3.0: review
+14460-SD035,"Boston: East Boston, Charlestown & Back Bay",geography 3.0: review
+14460-SD036,Boston: Downtown & South Boston,geography 3.0: review
+14460-SD037,"Revere, Chelsea & Winthrop",geography 3.0: review
+14860-SD001,Fairfield,geography 3.0: review
+14860-SD002,Bridgeport,geography 3.0: review
+14860-SD003,"Stratford, Trumbull & Monroe",geography 3.0: review
+14860-SD004,Greenwich,geography 3.0: review
+14860-SD005,Stamford,geography 3.0: review
+14860-SD006,Norwalk & Darien,geography 3.0: review
+14860-SD007,"New Canaan, Wilton & Weston",geography 3.0: review
+14860-SD008,Danbury,geography 3.0: review
+14860-SD009,"New Milford, Brookfield & New Fairfield",geography 3.0: review
+14860-SD010,"Ridgefield, Bethel & Newtown",geography 3.0: review
+15380-SD001,"Niagara Falls, North Tonawanda & Wheatfield",geography 3.0: review
+15380-SD002,"Tonawanda, Kenmore & Grand Island",geography 3.0: review
+15380-SD003,"Lockport, Newfane & Pendleton",geography 3.0: review
+15380-SD004,Amherst & Eggertsville,geography 3.0: review
+15380-SD005,Cheektowaga & Depew,geography 3.0: review
+15380-SD006,"Lancaster, Clarence & Alden",geography 3.0: review
+15380-SD007,Buffalo: West Side & Elmwood,geography 3.0: review
+15380-SD008,Buffalo: North Buffalo & Masten Park,geography 3.0: review
+15380-SD009,Buffalo: South Buffalo & Broadway Fillmore,geography 3.0: review
+15380-SD010,"Hamburg, Evans & Eden",geography 3.0: review
+15380-SD011,West Seneca & Lackawanna,geography 3.0: review
+15380-SD012,"Orchard Park, Elma & Aurora",geography 3.0: review
+15980-SD001,"Iona, Cypress Lake & McGregor",geography 3.0: review
+15980-SD002,South Fort Myers & Fort Myers Beach,geography 3.0: review
+15980-SD003,Fort Myers,geography 3.0: review
+15980-SD004,Estero & San Carlos Park,geography 3.0: review
+15980-SD005,Bonita Springs,geography 3.0: review
+15980-SD006,North Fort Myers & Pine Island,geography 3.0: review
+15980-SD007,Lehigh Acres,geography 3.0: review
+15980-SD008,Cape Coral: North Cape,geography 3.0: review
+15980-SD009,Cape Coral: South Cape & Sanibel,geography 3.0: review
+16700-SD001,"Goose Creek, Hanahan & Ladson",geography 3.0: review
+16700-SD002,Moncks Corner & Sangaree,geography 3.0: review
+16700-SD003,Summerville & Hollywood,geography 3.0: review
+16700-SD004,North Charleston,geography 3.0: review
+16700-SD005,Charleston,geography 3.0: review
+16700-SD006,Mount Pleasant,geography 3.0: review
+16740-SD001,Statesville & North Iredell,geography 3.0: review
+16740-SD002,Mooresville,geography 3.0: review
+16740-SD003,Concord,geography 3.0: review
+16740-SD004,Kannapolis & Harrisburg,geography 3.0: review
+16740-SD005,Rowan County,geography 3.0: review
+16740-SD006,Gastonia,geography 3.0: review
+16740-SD007,Lincoln County,geography 3.0: review
+16740-SD008,"Mount Holly, Belmont & Cherryville",geography 3.0: review
+16740-SD009,Charlotte: Uptown & Enderly Park,geography 3.0: review
+16740-SD010,Charlotte: East Side,geography 3.0: review
+16740-SD011,"Northeast Charlotte, Matthews & Mint Hill",geography 3.0: review
+16740-SD012,Lancaster County,geography 3.0: review
+16740-SD013,Union & Anson,geography 3.0: review
+16740-SD014,Charlotte: West Side,geography 3.0: review
+16740-SD015,"Huntersville, Cornelius & Davidson",geography 3.0: review
+16740-SD016,Charlotte: University City,geography 3.0: review
+16740-SD017,Charlotte: Inner South & Southwest,geography 3.0: review
+16740-SD018,Charlotte: Montclaire & Pineville,geography 3.0: review
+16740-SD019,Charlotte: Sardis & Southeast,geography 3.0: review
+16740-SD020,"Lake Wylie, Tega Cay & Chester",geography 3.0: review
+16740-SD021,Rock Hill & Fort Mill,geography 3.0: review
+16860-SD001,"LaFayette, Chickamauga & Trenton",geography 3.0: review
+16860-SD002,"Harrison, Soddy-Daisy & Dunlap",geography 3.0: review
+16860-SD003,Catoosa County,geography 3.0: review
+16860-SD004,Chattanooga: Downtown & Red Bank,geography 3.0: review
+16860-SD005,Chattanooga: East Chattanooga & Avondale,geography 3.0: review
+16860-SD006,East Ridge & Southeast Chattanooga,geography 3.0: review
+16980-SD001,Hammond & East Chicago,geography 3.0: review
+16980-SD002,"Schererville, Munster & Highland",geography 3.0: review
+16980-SD003,"Crown Point, Cedar Lake & Lowell",geography 3.0: review
+16980-SD004,"Gary, Merrillville & Hobart",geography 3.0: review
+16980-SD005,"Portage, Valparaiso & Chesterton",geography 3.0: review
+16980-SD006,"Orland Park, Tinley Park & Oak Forest",geography 3.0: review
+16980-SD007,"Oak Lawn, Blue Island & Mount Greenwood",geography 3.0: review
+16980-SD008,"Park Forest, Matteson & Hazel Crest",geography 3.0: review
+16980-SD009,"Calumet City, Dolton & South Holland",geography 3.0: review
+16980-SD010,"Lansing, Chicago Heights & Homewood",geography 3.0: review
+16980-SD011,Chicago: Dunning & Norwood Park,geography 3.0: review
+16980-SD012,"Chicago: Austin, Belmont Cragin & Hermosa",geography 3.0: review
+16980-SD013,"Chicago: Irving Park, Avondale & Logan Square",geography 3.0: review
+16980-SD014,"Chicago: Albany Park, North Park & Forest Glen",geography 3.0: review
+16980-SD015,Chicago: Humboldt Park & Garfield Park,geography 3.0: review
+16980-SD016,Naperville,geography 3.0: review
+16980-SD017,"Glendale Heights, Bloomingdale & Roselle",geography 3.0: review
+16980-SD018,"Wheaton, Lombard & Glen Ellyn",geography 3.0: review
+16980-SD019,Downers Grove & Lisle,geography 3.0: review
+16980-SD020,"Woodridge, Darien & Hinsdale",geography 3.0: review
+16980-SD021,"Elmhurst, Addison & Bensenville",geography 3.0: review
+16980-SD022,South Elgin & Campton Hills,geography 3.0: review
+16980-SD023,Carpentersville & Hampshire,geography 3.0: review
+16980-SD024,"Aurora, Montgomery & Sugar Grove",geography 3.0: review
+16980-SD025,"St. Charles, Geneva & Batavia",geography 3.0: review
+16980-SD026,Elgin,geography 3.0: review
+16980-SD027,"Carol Stream, Bartlett & East Aurora",geography 3.0: review
+16980-SD028,Des Plaines & Mount Prospect,geography 3.0: review
+16980-SD029,"Park Ridge, Morton Grove & Niles",geography 3.0: review
+16980-SD030,"Glenview, Northbrook & Wilmette",geography 3.0: review
+16980-SD031,Evanston & Skokie,geography 3.0: review
+16980-SD032,Chicago: Rogers Park & West Ridge,geography 3.0: review
+16980-SD033,Chicago: Uptown & Edgewater,geography 3.0: review
+16980-SD034,Chicago: Lincoln Park & Lakeview,geography 3.0: review
+16980-SD035,Chicago: Near North Side & West Town,geography 3.0: review
+16980-SD036,Chicago: Near West Side & South Loop,geography 3.0: review
+16980-SD037,Chicago: Loop,geography 3.0: review
+16980-SD038,"McHenry, Huntley & Harvard",geography 3.0: review
+16980-SD039,"Crystal Lake, Lake in the Hills & Woodstock",geography 3.0: review
+16980-SD040,"Lake Zurich, Wauconda & Barrington",geography 3.0: review
+16980-SD041,"Round Lake Beach, Antioch & Lindenhurst",geography 3.0: review
+16980-SD042,"Chicago: West Elsdon, Brighton Park & Little Village",geography 3.0: review
+16980-SD043,"Chicago: Clearing, Ashburn & Beverly",geography 3.0: review
+16980-SD044,"Chicago: Chicago Lawn, Gage Park & McKinley Park",geography 3.0: review
+16980-SD045,"Chicago: Hyde Park, Kenwood & Douglas",geography 3.0: review
+16980-SD046,"Chicago: Englewood, Chatham & South Shore",geography 3.0: review
+16980-SD047,"Chicago: Roseland, Pullman & Hegewisch",geography 3.0: review
+16980-SD048,DeKalb & Sycamore,geography 3.0: review
+16980-SD049,"Oswego, Yorkville & Morris",geography 3.0: review
+16980-SD050,Joliet & Shorewood,geography 3.0: review
+16980-SD051,Hoffman Estates & Streamwood,geography 3.0: review
+16980-SD052,Schaumburg & Elk Grove Village,geography 3.0: review
+16980-SD053,"Arlington Heights, Palatine & Rolling Meadows",geography 3.0: review
+16980-SD054,"Wheeling, Buffalo Grove & Prospect Heights",geography 3.0: review
+16980-SD055,"Mundelein, North Chicago & Libertyville",geography 3.0: review
+16980-SD056,"Waukegan, Gurnee & Zion",geography 3.0: review
+16980-SD057,"Highland Park, Buffalo Grove & Deerfield",geography 3.0: review
+16980-SD058,"Bolingbrook, Plainfield & Romeoville",geography 3.0: review
+16980-SD059,"New Lenox, Frankfort & Mokena",geography 3.0: review
+16980-SD060,"Melrose Park, Maywood & Brookfield",geography 3.0: review
+16980-SD061,"Oak Park, Elmwood Park & River Grove",geography 3.0: review
+16980-SD062,"Burbank, Bridgeview & La Grange",geography 3.0: review
+16980-SD063,Cicero & Berwyn,geography 3.0: review
+17140-SD001,"Oxford, Seven Mile & Beckett Ridge",geography 3.0: review
+17140-SD002,Hamilton & Fairfield,geography 3.0: review
+17140-SD003,West Chester & Liberty Township,geography 3.0: review
+17140-SD004,"Middletown, Monroe & Trenton",geography 3.0: review
+17140-SD005,"Francisville, Hebron & Walton",geography 3.0: review
+17140-SD006,"Florence, Burlington & Oakbrook",geography 3.0: review
+17140-SD007,"Covington, Independence & Erlanger",geography 3.0: review
+17140-SD008,"Fort Thomas, Alexandria & Williamstown",geography 3.0: review
+17140-SD009,"Milford, Mount Repose & Summerside",geography 3.0: review
+17140-SD010,"Amelia, Bethel & Mount Orab",geography 3.0: review
+17140-SD011,Mason & Lebanon,geography 3.0: review
+17140-SD012,Landen & South Lebanon,geography 3.0: review
+17140-SD013,"Springboro, Franklin & Carlisle",geography 3.0: review
+17140-SD014,Cincinnati: Westwood & Price Hill,geography 3.0: review
+17140-SD015,"Cincinnati: Clifton, Northside & College Hill",geography 3.0: review
+17140-SD016,"Cincinnati: Avondale, Hartwell & Norwood",geography 3.0: review
+17140-SD017,"Cincinnati: Downtown, Hyde Park & Oakley",geography 3.0: review
+17140-SD018,"Forest Park, Finneytown & North College Hill",geography 3.0: review
+17140-SD019,"Blue Ash, Reading & Springdale",geography 3.0: review
+17140-SD020,"Anderson, Indian Hill & Loveland",geography 3.0: review
+17140-SD021,"Bright, Greendale & Lawrenceburg",geography 3.0: review
+17140-SD022,"Green Township, Delhi & Colerain",geography 3.0: review
+17410-SD001,Lorain,geography 3.0: review
+17410-SD002,"Elyria, Amherst & Oberlin",geography 3.0: review
+17410-SD003,"North Ridgeville, Avon Lake & Avon",geography 3.0: review
+17410-SD004,"Solon, Beachwood & Pepper Pike",geography 3.0: review
+17410-SD005,"Willoughby, Eastlake & Willowick",geography 3.0: review
+17410-SD006,Mentor & Painesville,geography 3.0: review
+17410-SD007,Geauga County,geography 3.0: review
+17410-SD008,Concord & Madison,geography 3.0: review
+17410-SD009,Ashtabula County,geography 3.0: review
+17410-SD010,"Parma, Parma Heights & Brooklyn",geography 3.0: review
+17410-SD011,"Broadview Heights, Brecksville & Seven Hills",geography 3.0: review
+17410-SD012,Cleveland Heights & Shaker Heights,geography 3.0: review
+17410-SD013,"Garfield Heights, Maple Heights & Warrensville Heights",geography 3.0: review
+17410-SD014,"Euclid, South Euclid & Mayfield Heights",geography 3.0: review
+17410-SD015,Cleveland: West Park & Detroit-Shoreway,geography 3.0: review
+17410-SD016,"Cleveland: Downtown, Ohio City & Old Brooklyn",geography 3.0: review
+17410-SD017,Cleveland: Union-Miles & Slavic Village,geography 3.0: review
+17410-SD018,"Cleveland: Glenville, Hough & Collinwood",geography 3.0: review
+17410-SD019,Medina County,geography 3.0: review
+17410-SD020,Strongsville & North Royalton,geography 3.0: review
+17410-SD021,"North Olmsted, Brook Park & Berea",geography 3.0: review
+17410-SD022,"Lakewood, Westlake & Rocky River",geography 3.0: review
+17820-SD001,"Fountain, Fort Carson & Black Forest",geography 3.0: review
+17820-SD002,"Security-Widefield, Cimarron Hills & Ellicott",geography 3.0: review
+17820-SD003,Colorado Springs: Northwest & Pikeview,geography 3.0: review
+17820-SD004,Colorado Springs: Far Northeast,geography 3.0: review
+17820-SD005,Colorado Springs: Northeast,geography 3.0: review
+17820-SD006,Colorado Springs: Downtown & Broadmoor,geography 3.0: review
+17820-SD007,Colorado Springs: Papeton & East,geography 3.0: review
+17820-SD008,Colorado Springs: Knob Hill & Southeast,geography 3.0: review
+17900-SD001,"Killian, St. Andrews & Dentsville",geography 3.0: review
+17900-SD002,"North Springs, Capitol View & St. Matthews",geography 3.0: review
+17900-SD003,"Camden, Lugoff & Winnsboro",geography 3.0: review
+17900-SD004,"Seven Oaks, Dutchman Shores & Saluda",geography 3.0: review
+17900-SD005,Columbia,geography 3.0: review
+17900-SD006,"Lexington, West Columbia & Red Bank",geography 3.0: review
+18140-SD001,Gahanna & New Albany,geography 3.0: review
+18140-SD002,"Reynoldsburg, Pataskala & Johnstown",geography 3.0: review
+18140-SD003,"Lancaster, Pickerington & New Lexington",geography 3.0: review
+18140-SD004,Newark & Heath,geography 3.0: review
+18140-SD005,Marysville & Jerome,geography 3.0: review
+18140-SD006,Grove City & London,geography 3.0: review
+18140-SD007,"Dublin, Upper Arlington & Hilliard",geography 3.0: review
+18140-SD008,Circleville & Ashville,geography 3.0: review
+18140-SD009,Columbus: Westland,geography 3.0: review
+18140-SD010,Columbus: Hilltop & Franklinton,geography 3.0: review
+18140-SD011,Columbus: Far Northwest & Worthington,geography 3.0: review
+18140-SD012,Columbus: Clintonville,geography 3.0: review
+18140-SD013,Columbus: North Linden & Far North,geography 3.0: review
+18140-SD014,Columbus: South Linden & University District,geography 3.0: review
+18140-SD015,Columbus: Northland & Westerville,geography 3.0: review
+18140-SD016,"Columbus: Downtown, Near East & Bexley",geography 3.0: review
+18140-SD017,"Columbus: Whitehall, Eastland & Far South",geography 3.0: review
+18140-SD018,Columbus: Southeast & Far East,geography 3.0: review
+18140-SD019,Delaware & Mount Gilead,geography 3.0: review
+18140-SD020,Sunbury & Hyatts,geography 3.0: review
+18140-SD021,Powell & North Westerville,geography 3.0: review
+19100-SD001,"Waxahachie, Midlothian & Ennis",geography 3.0: review
+19100-SD002,"Rockwall, Fate & Royse City",geography 3.0: review
+19100-SD003,Forney & Terrell,geography 3.0: review
+19100-SD004,Greenville & Commerce,geography 3.0: review
+19100-SD005,"Fort Worth: Ridglea, Como & Wedgwood",geography 3.0: review
+19100-SD006,"Fort Worth: Rosemont, Westcliff & Hallmark",geography 3.0: review
+19100-SD007,"Fort Worth: Fairmount, Polytechnic & Meadowbrook",geography 3.0: review
+19100-SD008,"Mansfield, Benbrook & Crowley",geography 3.0: review
+19100-SD009,Dallas: Ledbetter Hills & Far Southwest,geography 3.0: review
+19100-SD010,Dallas: Oak Cliff & West Dallas,geography 3.0: review
+19100-SD011,Dallas: Downtown & South Dallas,geography 3.0: review
+19100-SD012,Dallas: Southeast Dallas & Kleberg,geography 3.0: review
+19100-SD013,Park Cities & Northwest Dallas,geography 3.0: review
+19100-SD014,Dallas: North Dallas,geography 3.0: review
+19100-SD015,Dallas: Northeast Dallas,geography 3.0: review
+19100-SD016,Dallas: East Dallas,geography 3.0: review
+19100-SD017,"Flower Mound, Trophy Club & Roanoke",geography 3.0: review
+19100-SD018,Denton & Corinth,geography 3.0: review
+19100-SD019,"Northlake, Oak Point & Paloma Creek",geography 3.0: review
+19100-SD020,"Fort Worth: Riverside, Diamond Hill & Handley",geography 3.0: review
+19100-SD021,"North Richland Hills, Haltom City & Hurst",geography 3.0: review
+19100-SD022,"Grapevine, Keller & Southlake",geography 3.0: review
+19100-SD023,Euless & Bedford,geography 3.0: review
+19100-SD024,Grand Prairie: East Side,geography 3.0: review
+19100-SD025,"DeSoto, Cedar Hill & Duncanville",geography 3.0: review
+19100-SD026,Lancaster & Seagoville,geography 3.0: review
+19100-SD027,Mesquite & Balch Springs,geography 3.0: review
+19100-SD028,Arlington: Downtown & North Arlington,geography 3.0: review
+19100-SD029,Arlington: South Arlington,geography 3.0: review
+19100-SD030,Arlington: East Arlington,geography 3.0: review
+19100-SD031,Grand Prairie: West Side,geography 3.0: review
+19100-SD032,"Weatherford, Decatur & Bridgeport",geography 3.0: review
+19100-SD033,"Cleburne, Burleson & Joshua",geography 3.0: review
+19100-SD034,Frisco,geography 3.0: review
+19100-SD035,Celina & Prosper,geography 3.0: review
+19100-SD036,McKinney,geography 3.0: review
+19100-SD037,"Fort Worth: North Side, Ridgmar & Saginaw",geography 3.0: review
+19100-SD038,Fort Worth: Far North Side,geography 3.0: review
+19100-SD039,Lewisville,geography 3.0: review
+19100-SD040,"Carrollton, The Colony & Far North Dallas",geography 3.0: review
+19100-SD041,West Frisco & Little Elm,geography 3.0: review
+19100-SD042,Allen,geography 3.0: review
+19100-SD043,Wylie & Murphy,geography 3.0: review
+19100-SD044,"Melissa, Princeton & Anna",geography 3.0: review
+19100-SD045,Richardson,geography 3.0: review
+19100-SD046,Garland,geography 3.0: review
+19100-SD047,Rowlett & Sachse,geography 3.0: review
+19100-SD048,North Irving & Coppell,geography 3.0: review
+19100-SD049,Irving: South Irving,geography 3.0: review
+19100-SD050,"Carrollton, Farmers Branch & Addison",geography 3.0: review
+19100-SD051,Plano & Far North Dallas,geography 3.0: review
+19100-SD052,East Plano & Richardson,geography 3.0: review
+19430-SD001,"Centerville, Miamisburg & West Carrollton",geography 3.0: review
+19430-SD002,Dayton,geography 3.0: review
+19430-SD003,Kettering & Oakwood,geography 3.0: review
+19430-SD004,Huber Heights & Riverside,geography 3.0: review
+19430-SD005,"Beavercreek, Fairborn & Xenia",geography 3.0: review
+19430-SD006,"Trotwood, Vandalia & Englewood",geography 3.0: review
+19430-SD007,"Troy, Piqua & Tipp City",geography 3.0: review
+19660-SD001,DeLand & Orange City,geography 3.0: review
+19660-SD002,Deltona,geography 3.0: review
+19660-SD003,"New Smyrna Beach, DeBary & Edgewater",geography 3.0: review
+19660-SD004,"De Leon Springs, Glenwood & Ormond-by-the-Sea",geography 3.0: review
+19660-SD005,Palm Coast & Flagler Beach,geography 3.0: review
+19660-SD006,Ormond Beach & Holly Hill,geography 3.0: review
+19660-SD007,Daytona Beach,geography 3.0: review
+19660-SD008,Port Orange & South Daytona,geography 3.0: review
+19740-SD001,Highlands Ranch & Castle Pines,geography 3.0: review
+19740-SD002,"Castle Rock, Parker & Lone Tree",geography 3.0: review
+19740-SD003,South Lakewood & Park County,geography 3.0: review
+19740-SD004,"North Lakewood, Wheat Ridge & Golden",geography 3.0: review
+19740-SD005,"Dakota Ridge, Ken Caryl & Columbine",geography 3.0: review
+19740-SD006,"Arvada, Broomfield & Westminster",geography 3.0: review
+19740-SD007,"Westminster, Federal Heights & Sherrelwood",geography 3.0: review
+19740-SD008,"Thornton, Commerce City & Northglenn",geography 3.0: review
+19740-SD009,Brighton,geography 3.0: review
+19740-SD010,"Denver: Park Hill, Montclair & Lowry",geography 3.0: review
+19740-SD011,Denver: University Park & Hampden,geography 3.0: review
+19740-SD012,Denver: Green Valley Ranch & Montbello,geography 3.0: review
+19740-SD013,Aurora: City Center & Fitzsimons,geography 3.0: review
+19740-SD014,Aurora: Four Square Mile & Heather Ridge,geography 3.0: review
+19740-SD015,"Denver: Bear Valley, Westwood & Ruby Hill",geography 3.0: review
+19740-SD016,Denver: Five Points & Highland,geography 3.0: review
+19740-SD017,Denver: Downtown & Capitol Hill,geography 3.0: review
+19740-SD018,"Littleton, Englewood & Cherry Creek",geography 3.0: review
+19740-SD019,Centennial,geography 3.0: review
+19740-SD020,Southeast Aurora & Elbert County,geography 3.0: review
+19780-SD001,"Waukee, Adel & Perry",geography 3.0: review
+19780-SD002,West Des Moines,geography 3.0: review
+19780-SD003,"Urbandale, Clive & Windsor Heights",geography 3.0: review
+19780-SD004,"Indianola, Norwalk & Winterset",geography 3.0: review
+19780-SD005,"Ankeny, Johnston & Grimes",geography 3.0: review
+19780-SD006,"Altoona, Newton & Pleasant Hill",geography 3.0: review
+19780-SD007,Des Moines: West Side & Downtown,geography 3.0: review
+19780-SD008,Des Moines: East Side & South Side,geography 3.0: review
+19820-SD001,"White Lake, Highland & Springfield",geography 3.0: review
+19820-SD002,Waterford & Pontiac,geography 3.0: review
+19820-SD003,"Independence, Orion & Oxford",geography 3.0: review
+19820-SD004,"Troy, Bloomfield & Birmingham",geography 3.0: review
+19820-SD005,"Rochester Hills, Auburn Hills & Rochester",geography 3.0: review
+19820-SD006,"Canton, Plymouth & Northville",geography 3.0: review
+19820-SD007,Livonia & Redford,geography 3.0: review
+19820-SD008,"Westland, Dearborn Heights & Garden City",geography 3.0: review
+19820-SD009,Dearborn,geography 3.0: review
+19820-SD010,Shelby Township & Utica,geography 3.0: review
+19820-SD011,Sterling Heights,geography 3.0: review
+19820-SD012,Macomb Township,geography 3.0: review
+19820-SD013,"Clinton, Harrison & Mount Clemens",geography 3.0: review
+19820-SD014,Farmington Hills & West Bloomfield,geography 3.0: review
+19820-SD015,"Southfield, Oak Park & Beverly Hills",geography 3.0: review
+19820-SD016,"Royal Oak, Madison Heights & Ferndale",geography 3.0: review
+19820-SD017,"Taylor, Brownstown & Van Buren",geography 3.0: review
+19820-SD018,"Lincoln Park, Southgate & Allen Park",geography 3.0: review
+19820-SD019,Livingston County,geography 3.0: review
+19820-SD020,"Commerce, Lyon & Milford",geography 3.0: review
+19820-SD021,Novi & Wixom,geography 3.0: review
+19820-SD022,Lapeer County,geography 3.0: review
+19820-SD023,"Chesterfield, Washington & New Baltimore",geography 3.0: review
+19820-SD024,St. Clair County,geography 3.0: review
+19820-SD025,"Detroit: Downtown, Midtown & East Riverfront",geography 3.0: review
+19820-SD026,"East Side Detroit, Hamtramck & Grosse Pointes",geography 3.0: review
+19820-SD027,"Detroit: Grandmont, Palmer Park & Evergreen",geography 3.0: review
+19820-SD028,Detroit: Southwest & Springwells,geography 3.0: review
+19820-SD029,Warren & Center Line,geography 3.0: review
+19820-SD030,"St. Clair Shores, Roseville & Eastpointe",geography 3.0: review
+20500-SD001,Chatham County,geography 3.0: review
+20500-SD002,Carrboro & Hillsborough,geography 3.0: review
+20500-SD003,Chapel Hill,geography 3.0: review
+20500-SD004,Person County & Oak Grove,geography 3.0: review
+20500-SD005,Durham: Downtown & North Durham,geography 3.0: review
+20500-SD006,Durham: South Durham & RTP,geography 3.0: review
+20500-SD007,Durham: East Durham,geography 3.0: review
+21340-SD001,El Paso: Central,geography 3.0: review
+21340-SD002,El Paso: Cielo Vista,geography 3.0: review
+21340-SD003,El Paso: Eastside & Aero Vista,geography 3.0: review
+21340-SD004,El Paso: Mission Valley,geography 3.0: review
+21340-SD005,"Socorro, San Elizario & Sparks",geography 3.0: review
+21340-SD006,"Horizon City, Fort Bliss & Fabens",geography 3.0: review
+21340-SD007,El Paso: Westside & Canutillo,geography 3.0: review
+21340-SD008,El Paso: Northeast,geography 3.0: review
+22220-SD001,"Siloam Springs, Centerton & Lowell",geography 3.0: review
+22220-SD002,Bentonville & Bella Vista,geography 3.0: review
+22220-SD003,Rogers,geography 3.0: review
+22220-SD004,Fayetteville,geography 3.0: review
+22220-SD005,Springdale,geography 3.0: review
+22220-SD006,"Prairie Grove, Elkins & Huntsville",geography 3.0: review
+23420-SD001,"Kerman, Coalinga & Mendota",geography 3.0: review
+23420-SD002,Madera & Chowchilla,geography 3.0: review
+23420-SD003,"Oakhurst, Coarsegold & Yosemite Lakes",geography 3.0: review
+23420-SD004,Clovis,geography 3.0: review
+23420-SD005,"Reedley, Selma & Parlier",geography 3.0: review
+23420-SD006,Fresno: Bullard & Highway City,geography 3.0: review
+23420-SD007,Fresno: Downtown & Southwest,geography 3.0: review
+23420-SD008,Fresno: Woodward Park,geography 3.0: review
+23420-SD009,Sanger,geography 3.0: review
+23420-SD010,Auberry & Yokuts Valley,geography 3.0: review
+23420-SD011,Fresno: Hoover & Mayfair,geography 3.0: review
+23420-SD012,Fresno: Tower District & Roosevelt,geography 3.0: review
+23420-SD013,Fresno: Roosevelt & Sunnyside,geography 3.0: review
+24340-SD001,Holland & Park Township,geography 3.0: review
+24340-SD002,"Grand Haven, Allendale & Spring Lake",geography 3.0: review
+24340-SD003,"Georgetown, Jenison & Zeeland",geography 3.0: review
+24340-SD004,"Walker, Plainfield & Grandville",geography 3.0: review
+24340-SD005,"Forest Hills, Caledonia & East Grand Rapids",geography 3.0: review
+24340-SD006,Barry County,geography 3.0: review
+24340-SD007,Montcalm County,geography 3.0: review
+24340-SD008,Ionia County,geography 3.0: review
+24340-SD009,Wyoming,geography 3.0: review
+24340-SD010,"Gaines, Cutlerville & Byron Center",geography 3.0: review
+24340-SD011,Grand Rapids,geography 3.0: review
+24340-SD012,Kentwood,geography 3.0: review
+24660-SD001,Greensboro: Northwest & Guilford College,geography 3.0: review
+24660-SD002,Greensboro: South & Southwest,geography 3.0: review
+24660-SD003,Greensboro: Downtown & Northeast,geography 3.0: review
+24660-SD004,High Point,geography 3.0: review
+24660-SD005,Randolph County,geography 3.0: review
+24660-SD006,"Summerfield, Stokesdale & McLeansville",geography 3.0: review
+24660-SD007,Rockingham County,geography 3.0: review
+24860-SD001,Pickens County,geography 3.0: review
+24860-SD002,Anderson County,geography 3.0: review
+24860-SD003,Greenville,geography 3.0: review
+24860-SD004,"Greer, Taylors & Berea",geography 3.0: review
+24860-SD005,Five Forks & Wade Hampton,geography 3.0: review
+24860-SD006,"Simpsonville, Mauldin & Gantt",geography 3.0: review
+24860-SD007,Laurens County,geography 3.0: review
+25420-SD001,"Carlisle, Silver Spring & South Middleton",geography 3.0: review
+25420-SD002,"Hampden, East Pennsboro & Perry County",geography 3.0: review
+25420-SD003,"Upper Allen, Lower Allen & New Cumberland",geography 3.0: review
+25420-SD004,Harrisburg,geography 3.0: review
+25420-SD005,Susquehanna & Lower Paxton,geography 3.0: review
+25420-SD006,South Hanover & Upper Dauphin,geography 3.0: review
+25420-SD007,"Swatara, Hershey & Middletown",geography 3.0: review
+25540-SD001,Southington & Berlin,geography 3.0: review
+25540-SD002,"New Britain, Farmington & Plainville",geography 3.0: review
+25540-SD003,"Newington, Wethersfield & Rocky Hill",geography 3.0: review
+25540-SD004,"Middletown, Cromwell & Portland",geography 3.0: review
+25540-SD005,"Clinton, Old Saybrook & East Haddam",geography 3.0: review
+25540-SD006,Enfield & Windsor Locks,geography 3.0: review
+25540-SD007,"Manchester, East Hartford & Glastonbury",geography 3.0: review
+25540-SD008,"South Windsor, Ellington & Tolland",geography 3.0: review
+25540-SD009,"Vernon, Storrs & Coventry",geography 3.0: review
+25540-SD010,"Avon, Suffield & Simsbury",geography 3.0: review
+25540-SD011,West Hartford,geography 3.0: review
+25540-SD012,Windsor & Bloomfield,geography 3.0: review
+25540-SD013,Hartford,geography 3.0: review
+26420-SD001,Magnolia & Pinehurst,geography 3.0: review
+26420-SD002,The Woodlands,geography 3.0: review
+26420-SD003,Conroe,geography 3.0: review
+26420-SD004,"Willis, Panorama Village & Roman Forest",geography 3.0: review
+26420-SD005,Porter & Porter Heights,geography 3.0: review
+26420-SD006,"Brookshire, Sealy & Waller",geography 3.0: review
+26420-SD007,"Katy, Cinco Ranch & Mission Bend",geography 3.0: review
+26420-SD008,Cypress,geography 3.0: review
+26420-SD009,North Katy,geography 3.0: review
+26420-SD010,Houston: Golfcrest & Hobby,geography 3.0: review
+26420-SD011,Pasadena & South Houston,geography 3.0: review
+26420-SD012,"La Porte, Deer Park & Seabrook",geography 3.0: review
+26420-SD013,"Channelview, Northshore & Cloverleaf",geography 3.0: review
+26420-SD014,Baytown & Highlands,geography 3.0: review
+26420-SD015,"Dayton, Cleveland & Liberty",geography 3.0: review
+26420-SD016,Champions & Willowbrook,geography 3.0: review
+26420-SD017,Tomball & Louetta,geography 3.0: review
+26420-SD018,Klein,geography 3.0: review
+26420-SD019,Spring & Greenspoint,geography 3.0: review
+26420-SD020,"Lake Jackson, Angleton & Clute",geography 3.0: review
+26420-SD021,"West Pearland, Alvin & Iowa Colony",geography 3.0: review
+26420-SD022,League City,geography 3.0: review
+26420-SD023,"Pearland, Galveston & Friendswood",geography 3.0: review
+26420-SD024,"Texas City, Dickinson & Bacliff",geography 3.0: review
+26420-SD025,Houston: Alief & Westchase,geography 3.0: review
+26420-SD026,Houston: Briar Forest & West Oaks,geography 3.0: review
+26420-SD027,Houston: Spring Branch & Memorial,geography 3.0: review
+26420-SD028,"Houston: Sharpstown, Braeburn & Brays Oaks",geography 3.0: review
+26420-SD029,Houston: Gulfton & Upper Kirby,geography 3.0: review
+26420-SD030,"Bellaire, West University & Central Southwest",geography 3.0: review
+26420-SD031,Houston: Third Ward & Museum Park,geography 3.0: review
+26420-SD032,"Houston: Astrodome, Sunnyside & South Park",geography 3.0: review
+26420-SD033,"Houston: Uptown, River Oaks & Memorial Park",geography 3.0: review
+26420-SD034,"Houston: Inwood, Fairbanks & Brookhollow",geography 3.0: review
+26420-SD035,Houston: Northside & Fifth Ward,geography 3.0: review
+26420-SD036,"Houston: Downtown, Midtown & Montrose",geography 3.0: review
+26420-SD037,Mission Bend & Four Corners,geography 3.0: review
+26420-SD038,Sugar Land,geography 3.0: review
+26420-SD039,"Missouri City, Fort Bend Houston & Fresno",geography 3.0: review
+26420-SD040,Houston: East Houston & Settegast,geography 3.0: review
+26420-SD041,Aldine & Oakwilde,geography 3.0: review
+26420-SD042,Atascocita & Humble,geography 3.0: review
+26420-SD043,Kingwood & Lake Houston,geography 3.0: review
+26420-SD044,Fulshear & Cinco Ranch,geography 3.0: review
+26420-SD045,"Rosenberg, Pecan Grove & Sienna",geography 3.0: review
+26420-SD046,Cy-Fair & Jersey Village,geography 3.0: review
+26420-SD047,Greenwood Forest & Willowood,geography 3.0: review
+26620-SD001,Athens & East Limestone,geography 3.0: review
+26620-SD002,Madison & Triana,geography 3.0: review
+26620-SD003,"Meridianville, Harvest & Hazel Green",geography 3.0: review
+26620-SD004,Huntsville,geography 3.0: review
+26900-SD001,Indianapolis: University Heights & Irvington,geography 3.0: review
+26900-SD002,Indianapolis: Franklin Township & Beech Grove,geography 3.0: review
+26900-SD003,Indianapolis: Far Eastside & Near Eastside,geography 3.0: review
+26900-SD004,Lawrence & Geist,geography 3.0: review
+26900-SD005,"Greenfield, McCordsville & Fortville",geography 3.0: review
+26900-SD006,Westfield,geography 3.0: review
+26900-SD007,Carmel,geography 3.0: review
+26900-SD008,Noblesville & Cicero,geography 3.0: review
+26900-SD009,Fishers,geography 3.0: review
+26900-SD010,"Anderson, Elwood & Alexandria",geography 3.0: review
+26900-SD011,Indianapolis: New Augusta & Eagle Creek,geography 3.0: review
+26900-SD012,Indianapolis: Butler-Tarkington & Crown Hill,geography 3.0: review
+26900-SD013,Indianapolis: Meridian-Kessler & Near Northside,geography 3.0: review
+26900-SD014,"Mooresville, Martinsville & Brown County",geography 3.0: review
+26900-SD015,Greenwood,geography 3.0: review
+26900-SD016,"Franklin, Shelbyville & Bargersville",geography 3.0: review
+26900-SD017,"Plainfield, Brownsburg & Avon",geography 3.0: review
+26900-SD018,"Zionsville, Whitestown & Lebanon",geography 3.0: review
+26900-SD019,Indianapolis: Ben Davis & Speedway,geography 3.0: review
+26900-SD020,Indianapolis: Downtown & Southwest,geography 3.0: review
+27140-SD001,"Livingston, Yazoo City & Durant",geography 3.0: review
+27140-SD002,"Pearl, Brandon & Fannin",geography 3.0: review
+27140-SD003,Forest & Morton,geography 3.0: review
+27140-SD004,"Clinton, Byram & Crystal Springs",geography 3.0: review
+27140-SD005,Jackson,geography 3.0: review
+27140-SD006,Madison & Ridgeland,geography 3.0: review
+27260-SD001,Jacksonville: Chimney Lakes & Jacksonville Heights,geography 3.0: review
+27260-SD002,"Jacksonville: Cedar Hills, Murray Hill & Argyle",geography 3.0: review
+27260-SD003,Jacksonville: Downtown & Springfield,geography 3.0: review
+27260-SD004,Jacksonville: Northside & Oceanway,geography 3.0: review
+27260-SD005,"Jacksonville: Mandarin, Riverside & Ortega",geography 3.0: review
+27260-SD006,Jacksonville: Arlington & Englewood,geography 3.0: review
+27260-SD007,"Jacksonville: San Jose, Sunbeam & Greenland",geography 3.0: review
+27260-SD008,Jacksonville: Regency & Southside Estates,geography 3.0: review
+27260-SD009,Jacksonville: Baymeadows & Deerwood,geography 3.0: review
+27260-SD010,Jacksonville: East Arlington,geography 3.0: review
+27260-SD011,West Jacksonville & Baker County,geography 3.0: review
+27260-SD012,"Middleburg, Green Cove Springs & Asbury Lake",geography 3.0: review
+27260-SD013,"Oakleaf Plantation, Lakeside & Fleming Island",geography 3.0: review
+27260-SD014,Nassau County,geography 3.0: review
+27260-SD015,Fruit Cove & World Golf Village,geography 3.0: review
+27260-SD016,"Nocatee, Palm Valley & Jacksonville Beach",geography 3.0: review
+27260-SD017,Greater St. Augustine & Flagler Estates,geography 3.0: review
+27260-SD018,St. Augustine & St. Augustine Shores,geography 3.0: review
+28140-SD001,Kansas City: Waldo & Country Club,geography 3.0: review
+28140-SD002,Kansas City: Downtown & Plaza,geography 3.0: review
+28140-SD003,Kansas City: Shoal Creek & The Coves,geography 3.0: review
+28140-SD004,Kansas City North & Gladstone,geography 3.0: review
+28140-SD005,Kansas City: Blue Hills & Hickman Mills,geography 3.0: review
+28140-SD006,Olathe & Gardner,geography 3.0: review
+28140-SD007,Shawnee,geography 3.0: review
+28140-SD008,Lenexa,geography 3.0: review
+28140-SD009,North Overland Park,geography 3.0: review
+28140-SD010,"Prairie Village, Mission & Merriam",geography 3.0: review
+28140-SD011,"Leavenworth, Lansing & Tonganoxie",geography 3.0: review
+28140-SD012,"Kansas City, Kansas",geography 3.0: review
+28140-SD013,Parkville & Platte City,geography 3.0: review
+28140-SD014,"Liberty, Kearney & Smithville",geography 3.0: review
+28140-SD015,Independence & Raytown,geography 3.0: review
+28140-SD016,Lee's Summit & Grandview,geography 3.0: review
+28140-SD017,"Blue Springs, Grain Valley & Oak Grove",geography 3.0: review
+28140-SD018,South Overland Park & Leawood,geography 3.0: review
+28140-SD019,"Raymore, Belton & Harrisonville",geography 3.0: review
+28660-SD001,Lampasas County,geography 3.0: review
+28660-SD002,Copperas Cove & Gatesville,geography 3.0: review
+28660-SD003,Killeen,geography 3.0: review
+28660-SD004,"Fort Cavazos, Union Grove & Oscar",geography 3.0: review
+28660-SD005,Harker Heights & Belton,geography 3.0: review
+28660-SD006,Temple,geography 3.0: review
+28880-SD001,"Middletown, Wallkill & Port Jervis",geography 3.0: review
+28880-SD002,"Kiryas Joel, Warwick & Monroe",geography 3.0: review
+28880-SD003,"Town of Newburgh, Montgomery & Walden",geography 3.0: review
+28880-SD004,"Newburgh, New Windsor & Woodbury",geography 3.0: review
+28880-SD005,"Poughkeepsie, LaGrange & Pleasant Valley",geography 3.0: review
+28880-SD006,"East Fishkill, Fishkill & Beacon",geography 3.0: review
+28880-SD007,Northern & Eastern Dutchess,geography 3.0: review
+28940-SD001,Anderson & Campbell,geography 3.0: review
+28940-SD002,"North Knox, Grainger & Union",geography 3.0: review
+28940-SD003,Roane & Morgan,geography 3.0: review
+28940-SD004,Loudon County,geography 3.0: review
+28940-SD005,Farragut & West Knox,geography 3.0: review
+28940-SD006,South Knox,geography 3.0: review
+28940-SD007,Blount County,geography 3.0: review
+28940-SD008,Knoxville: West & Northwest,geography 3.0: review
+28940-SD009,"Knoxville: Downtown, North & East Knoxville",geography 3.0: review
+29460-SD001,"Bartow, Highland City & Fort Meade",geography 3.0: review
+29460-SD002,"Winter Haven, Lake Wales & Cypress Gardens",geography 3.0: review
+29460-SD003,"Lakeland Highlands, Fuller Heights & Medulla",geography 3.0: review
+29460-SD004,Lakeland,geography 3.0: review
+29460-SD005,"Poinciana, Auburndale & Four Corners",geography 3.0: review
+29460-SD006,Haines City & Davenport,geography 3.0: review
+29540-SD001,"Hempfield, Manor & Mount Joy",geography 3.0: review
+29540-SD002,Ephrata & Lititz,geography 3.0: review
+29540-SD003,Lancaster,geography 3.0: review
+29540-SD004,Manheim Township & East Lampeter,geography 3.0: review
+29540-SD005,"Millersville, Strasburg & Quarryville",geography 3.0: review
+29820-SD001,East Paradise & Winchester,geography 3.0: review
+29820-SD002,Sunrise Manor,geography 3.0: review
+29820-SD003,South Sunrise Manor & Whitney,geography 3.0: review
+29820-SD004,Henderson: Downtown & Central,geography 3.0: review
+29820-SD005,Henderson: Northeast,geography 3.0: review
+29820-SD006,Henderson: East & Lake Las Vegas,geography 3.0: review
+29820-SD007,"Boulder City, South Henderson & Laughlin",geography 3.0: review
+29820-SD008,Las Vegas: Summerlin North & Angel Park,geography 3.0: review
+29820-SD009,Las Vegas: Centennial Hills & Kyle Canyon,geography 3.0: review
+29820-SD010,Las Vegas: Lone Mountain,geography 3.0: review
+29820-SD011,North Las Vegas: West,geography 3.0: review
+29820-SD012,Moapa Valley,geography 3.0: review
+29820-SD013,North Las Vegas: South,geography 3.0: review
+29820-SD014,North Las Vegas: Central & East,geography 3.0: review
+29820-SD015,Mesquite,geography 3.0: review
+29820-SD016,Las Vegas: Twin Lakes & Rancho,geography 3.0: review
+29820-SD017,Las Vegas: West Las Vegas & Charleston,geography 3.0: review
+29820-SD018,Las Vegas: Downtown & East Las Vegas,geography 3.0: review
+29820-SD019,West Spring Valley & Summerlin South,geography 3.0: review
+29820-SD020,East Spring Valley,geography 3.0: review
+29820-SD021,Northwest Paradise & Winchester,geography 3.0: review
+29820-SD022,Mountain's Edge & West Enterprise,geography 3.0: review
+29820-SD023,East Enterprise,geography 3.0: review
+29820-SD024,South Paradise,geography 3.0: review
+30460-SD001,Lexington: Downtown & Northeast,geography 3.0: review
+30460-SD002,Lexington: East & Southeast,geography 3.0: review
+30460-SD003,Winchester & Paris,geography 3.0: review
+30460-SD004,"Nicholasville, Versailles & Wilmore",geography 3.0: review
+30460-SD005,Georgetown & Scott County,geography 3.0: review
+30460-SD006,Lexington: Southwest & Gardenside,geography 3.0: review
+30780-SD001,"Benton, Bryant & Hot Springs Village",geography 3.0: review
+30780-SD002,Conway: Central & Northwest,geography 3.0: review
+30780-SD003,"Vilonia, Greenbrier & Perryville",geography 3.0: review
+30780-SD004,"North Little Rock, Jacksonville & Sherwood",geography 3.0: review
+30780-SD005,"Cabot, Ward & Lonoke",geography 3.0: review
+30780-SD006,Little Rock: West & Southwest,geography 3.0: review
+30780-SD007,Little Rock: Downtown & Central,geography 3.0: review
+31080-SD001,"Manhattan Beach, Hermosa Beach & El Segundo",geography 3.0: review
+31080-SD002,"Torrance, Redondo Beach & Rancho Palos Verdes",geography 3.0: review
+31080-SD003,"Los Angeles: San Pedro, Wilmington & Harbor City",geography 3.0: review
+31080-SD004,Carson & West Carson,geography 3.0: review
+31080-SD005,Santa Monica,geography 3.0: review
+31080-SD006,"Los Angeles: Bel Air, Westwood & West Los Angeles",geography 3.0: review
+31080-SD007,"Venice, Westchester & Culver City",geography 3.0: review
+31080-SD008,"Los Angeles: Mid-City, Palms & Cheviot Hills",geography 3.0: review
+31080-SD009,Los Angeles: Miracle Mile & Mid-Wilshire,geography 3.0: review
+31080-SD010,"Calabasas, Agoura Hills & Malibu",geography 3.0: review
+31080-SD011,"Los Angeles: West Hills, Canoga Park & Winnetka",geography 3.0: review
+31080-SD012,Los Angeles: Reseda & South Canoga Park,geography 3.0: review
+31080-SD013,"Los Angeles: Woodland Hills, Encino & Pacific Palisades",geography 3.0: review
+31080-SD014,Los Angeles: Northridge & Lake Balboa,geography 3.0: review
+31080-SD015,Santa Clarita,geography 3.0: review
+31080-SD016,Los Angeles: Granada Hills & North Hills,geography 3.0: review
+31080-SD017,"Los Angeles: Panorama City, Arleta & Pacoima",geography 3.0: review
+31080-SD018,"San Fernando, Sylmar & Mission Hills",geography 3.0: review
+31080-SD019,Los Angeles: Sherman Oaks & Studio City,geography 3.0: review
+31080-SD020,Los Angeles: Van Nuys,geography 3.0: review
+31080-SD021,Los Angeles: North Hollywood & Valley Village,geography 3.0: review
+31080-SD022,"Los Angeles: Sun Valley, Sunland & Tujunga",geography 3.0: review
+31080-SD023,Burbank,geography 3.0: review
+31080-SD024,Lancaster,geography 3.0: review
+31080-SD025,"Palmdale, Castaic & Sun Village",geography 3.0: review
+31080-SD026,Pasadena & Altadena,geography 3.0: review
+31080-SD027,"Arcadia, San Gabriel & Temple City",geography 3.0: review
+31080-SD028,"El Monte, Rosemead & South El Monte",geography 3.0: review
+31080-SD029,"Azusa, Monrovia & Duarte",geography 3.0: review
+31080-SD030,"Glendora, Covina & Claremont",geography 3.0: review
+31080-SD031,Santa Ana,geography 3.0: review
+31080-SD032,Anaheim: East Anaheim & Anaheim Hills,geography 3.0: review
+31080-SD033,"Yorba Linda, Placentia & Brea",geography 3.0: review
+31080-SD034,Orange,geography 3.0: review
+31080-SD035,"Compton, Willowbrook & West Rancho Dominguez",geography 3.0: review
+31080-SD036,"Florence-Graham, Huntington Park & Bell",geography 3.0: review
+31080-SD037,South Gate,geography 3.0: review
+31080-SD038,Lynwood & Paramount,geography 3.0: review
+31080-SD039,Downey & Bell Gardens,geography 3.0: review
+31080-SD040,"Cypress, Stanton & Seal Beach",geography 3.0: review
+31080-SD041,Westminster,geography 3.0: review
+31080-SD042,Huntington Beach & Fountain Valley,geography 3.0: review
+31080-SD043,Garden Grove,geography 3.0: review
+31080-SD044,Costa Mesa,geography 3.0: review
+31080-SD045,Newport Beach,geography 3.0: review
+31080-SD046,Irvine: Southwest,geography 3.0: review
+31080-SD047,Tustin & North Tustin,geography 3.0: review
+31080-SD048,Irvine: Central & Northeast,geography 3.0: review
+31080-SD049,Irvine: East & Southeast,geography 3.0: review
+31080-SD050,Lakewood & Hawaiian Gardens,geography 3.0: review
+31080-SD051,"Norwalk, Bellflower & Cerritos",geography 3.0: review
+31080-SD052,"South Whittier, La Mirada & Santa Fe Springs",geography 3.0: review
+31080-SD053,"Whittier, Hacienda Heights & Los Nietos",geography 3.0: review
+31080-SD054,West Hollywood & Beverly Hills,geography 3.0: review
+31080-SD055,Los Angeles: Hollywood & Los Feliz,geography 3.0: review
+31080-SD056,Los Angeles: Koreatown & Melrose,geography 3.0: review
+31080-SD057,"Los Angeles: University Park, Pico-Union & West Adams",geography 3.0: review
+31080-SD058,"Baldwin Park, West Puente Valley & Vincent",geography 3.0: review
+31080-SD059,"West Covina, La Puente & Valinda",geography 3.0: review
+31080-SD060,"Diamond Bar, Rowland Heights & Walnut",geography 3.0: review
+31080-SD061,Pomona,geography 3.0: review
+31080-SD062,"Aliso Viejo, Laguna Hills & Laguna Beach",geography 3.0: review
+31080-SD063,Laguna Niguel & Dana Point,geography 3.0: review
+31080-SD064,Lake Forest,geography 3.0: review
+31080-SD065,Mission Viejo,geography 3.0: review
+31080-SD066,"San Clemente, Rancho Santa Margarita & San Juan Capistrano",geography 3.0: review
+31080-SD067,Los Angeles: Downtown & Vernon Central,geography 3.0: review
+31080-SD068,"Los Angeles: Westlake, Echo Park & Lincoln Heights",geography 3.0: review
+31080-SD069,"Los Angeles: Highland Park, Eagle Rock & Glassell Park",geography 3.0: review
+31080-SD070,Los Angeles: Boyle Heights & Chinatown,geography 3.0: review
+31080-SD071,"Los Angeles: Baldwin Hills, Leimert Park & Hyde Park",geography 3.0: review
+31080-SD072,Los Angeles: Florence & Vermont Square,geography 3.0: review
+31080-SD073,Los Angeles: Watts & Green Meadows,geography 3.0: review
+31080-SD074,Buena Park & La Palma,geography 3.0: review
+31080-SD075,Anaheim: West Anaheim & Downtown,geography 3.0: review
+31080-SD076,Fullerton & La Habra,geography 3.0: review
+31080-SD077,Long Beach: North Long Beach & Bixby Knolls,geography 3.0: review
+31080-SD078,Long Beach: Belmont Shore & Bluff Park,geography 3.0: review
+31080-SD079,"Long Beach: Los Altos, Cambodia Town & Wrigley",geography 3.0: review
+31080-SD080,East Los Angeles & Commerce,geography 3.0: review
+31080-SD081,"Alhambra, Monterey Park & South Pasadena",geography 3.0: review
+31080-SD082,Montebello & Pico Rivera,geography 3.0: review
+31080-SD083,"Inglewood, Westmont & Lennox",geography 3.0: review
+31080-SD084,"Hawthorne, Gardena & Lawndale",geography 3.0: review
+31080-SD085,"Glendale, La Cañada Flintridge & La Crescenta",geography 3.0: review
+31140-SD001,Meade County,geography 3.0: review
+31140-SD002,Corydon & Salem,geography 3.0: review
+31140-SD003,New Albany & Galena,geography 3.0: review
+31140-SD004,"Jeffersonville, Clarksville & Charlestown",geography 3.0: review
+31140-SD005,"Mount Washington, Shepherdsville & Hillview",geography 3.0: review
+31140-SD006,"La Grange, Buckner & Crestwood",geography 3.0: review
+31140-SD007,Bardstown & Spencer County,geography 3.0: review
+31140-SD008,"Shelbyville, Simpsonville & Eminence",geography 3.0: review
+31140-SD009,Louisville: West End & Downtown,geography 3.0: review
+31140-SD010,Louisville: Iroquois Park,geography 3.0: review
+31140-SD011,Louisville: East Side & St. Matthews,geography 3.0: review
+31140-SD012,"Jeffersontown, Middletown & Hurstbourne",geography 3.0: review
+31140-SD013,Louisville: Dixie Highway & Riverport,geography 3.0: review
+31140-SD014,Louisville: Preston Highway & McNeely Lake,geography 3.0: review
+31140-SD015,Louisville: Bardstown Road & Buechel,geography 3.0: review
+31140-SD016,Louisville: Floyds Fork & Northeast,geography 3.0: review
+31540-SD001,"Monroe, Dodgeville & Brodhead",geography 3.0: review
+31540-SD002,"Middleton, Waunakee & Mount Horeb",geography 3.0: review
+31540-SD003,"Fitchburg, Verona & Oregon",geography 3.0: review
+31540-SD004,"Sun Prairie, DeForest & Portage",geography 3.0: review
+31540-SD005,"Stoughton, Cottage Grove & McFarland",geography 3.0: review
+31540-SD006,Madison: West Side,geography 3.0: review
+31540-SD007,Madison: Downtown & South Madison,geography 3.0: review
+31540-SD008,Madison: East & North Side,geography 3.0: review
+32580-SD001,"Alton, Palmview & La Joya",geography 3.0: review
+32580-SD002,Mission,geography 3.0: review
+32580-SD003,McAllen,geography 3.0: review
+32580-SD004,Pharr & Hidalgo,geography 3.0: review
+32580-SD005,Edinburg,geography 3.0: review
+32580-SD006,"San Juan, Alamo & Donna",geography 3.0: review
+32580-SD007,"Elsa, Edcouch & Mila Doce",geography 3.0: review
+32580-SD008,"Muniz, South Alamo & Midway North",geography 3.0: review
+32580-SD009,"Weslaco, Mercedes & Progreso",geography 3.0: review
+32820-SD001,West Memphis,geography 3.0: review
+32820-SD002,Southaven & Olive Branch,geography 3.0: review
+32820-SD003,"Horn Lake, Hernando & Senatobia",geography 3.0: review
+32820-SD004,Memphis: Cordova & East Memphis,geography 3.0: review
+32820-SD005,Memphis: Southeast & Parkway Village,geography 3.0: review
+32820-SD006,Memphis: Raleigh & North Cordova,geography 3.0: review
+32820-SD007,Marion & Earle,geography 3.0: review
+32820-SD008,Bartlett,geography 3.0: review
+32820-SD009,"Lakeland, Arlington & Millington",geography 3.0: review
+32820-SD010,"Covington, Oakland & Atoka",geography 3.0: review
+32820-SD011,Memphis: Whitehaven & Westwood,geography 3.0: review
+32820-SD012,Collierville & Germantown,geography 3.0: review
+32820-SD013,Memphis: North Memphis & Frayser,geography 3.0: review
+32820-SD014,Memphis: Midtown & South Memphis,geography 3.0: review
+33100-SD001,"Coral Springs, Coconut Creek & Parkland",geography 3.0: review
+33100-SD002,"Tamarac, Margate & North Lauderdale",geography 3.0: review
+33100-SD003,Deerfield Beach,geography 3.0: review
+33100-SD004,Pompano Beach & Lighthouse Point,geography 3.0: review
+33100-SD005,"The Hammocks, Richmond West & Country Walk",geography 3.0: review
+33100-SD006,"Kendale Lakes, Tamiami & Kendall West",geography 3.0: review
+33100-SD007,Cutler Bay & South Miami Heights,geography 3.0: review
+33100-SD008,"Kendall, Palmetto Bay & Pinecrest",geography 3.0: review
+33100-SD009,"Coral Gables, Westchester & Fountainebleau",geography 3.0: review
+33100-SD010,West Boca & Sandalfoot Cove,geography 3.0: review
+33100-SD011,Greenacres & Palm Springs,geography 3.0: review
+33100-SD012,Delray Beach & West Delray,geography 3.0: review
+33100-SD013,Boca Raton,geography 3.0: review
+33100-SD014,"Boynton Beach, Lake Worth Beach & Lantana",geography 3.0: review
+33100-SD015,Weston & Southwest Ranches,geography 3.0: review
+33100-SD016,Pembroke Pines,geography 3.0: review
+33100-SD017,Miramar,geography 3.0: review
+33100-SD018,Davie & Cooper City,geography 3.0: review
+33100-SD019,"Hollywood, Hallandale Beach & Dania Beach",geography 3.0: review
+33100-SD020,Country Club & Miami Lakes,geography 3.0: review
+33100-SD021,"Miami Gardens, Golden Glades & Ives Estates",geography 3.0: review
+33100-SD022,"West Little River, Opa-locka & Pinewood",geography 3.0: review
+33100-SD023,"North Miami, Bay Harbor Islands & Surfside",geography 3.0: review
+33100-SD024,"Aventura, North Miami Beach & Sunny Isles Beach",geography 3.0: review
+33100-SD025,Miami Beach & Key Biscayne,geography 3.0: review
+33100-SD026,"Wellington, Royal Palm Beach & The Acreage",geography 3.0: review
+33100-SD027,"Jupiter, Jupiter Farms & Tequesta",geography 3.0: review
+33100-SD028,"Westgate, Lake Clarke Shores & Century Village",geography 3.0: review
+33100-SD029,"Palm Beach Gardens, Riviera Beach & North Palm Beach",geography 3.0: review
+33100-SD030,West Palm Beach,geography 3.0: review
+33100-SD031,Aladdin City & Gateway West,geography 3.0: review
+33100-SD032,Homestead & Florida City,geography 3.0: review
+33100-SD033,"Princeton, Leisure City & Goulds",geography 3.0: review
+33100-SD034,Doral & Hialeah Gardens,geography 3.0: review
+33100-SD035,Hialeah & Miami Springs,geography 3.0: review
+33100-SD036,Sunrise,geography 3.0: review
+33100-SD037,Plantation,geography 3.0: review
+33100-SD038,Lauderhill,geography 3.0: review
+33100-SD039,"Oakland Park, Lauderdale Lakes & Wilton Manors",geography 3.0: review
+33100-SD040,Fort Lauderdale,geography 3.0: review
+33100-SD041,Miami: Flagami & Coconut Grove,geography 3.0: review
+33100-SD042,Miami: Model City & Grapeland Heights,geography 3.0: review
+33100-SD043,"Miami: Brickell, Downtown & Little Havana",geography 3.0: review
+33100-SD044,Miami: Edgewater & Little Haiti,geography 3.0: review
+33340-SD001,Milwaukee: Northwest Side,geography 3.0: review
+33340-SD002,Milwaukee: North Side & Sherman Park,geography 3.0: review
+33340-SD003,Milwaukee: Near South Side,geography 3.0: review
+33340-SD004,Milwaukee: Bay View & Far South Side,geography 3.0: review
+33340-SD005,"Milwaukee: East Side, Riverwest & Midtown",geography 3.0: review
+33340-SD006,"Oconomowoc, Delafield & Hartland",geography 3.0: review
+33340-SD007,Waukesha,geography 3.0: review
+33340-SD008,"New Berlin, Muskego & Mukwonago",geography 3.0: review
+33340-SD009,"Brookfield, Pewaukee & Elm Grove",geography 3.0: review
+33340-SD010,Menomonee Falls & Sussex,geography 3.0: review
+33340-SD011,"Germantown, Hartford & Jackson",geography 3.0: review
+33340-SD012,West Bend & Kewaskum,geography 3.0: review
+33340-SD013,"Mequon, Cedarburg & Grafton",geography 3.0: review
+33340-SD014,"Glendale, Whitefish Bay & Shorewood",geography 3.0: review
+33340-SD015,Wauwatosa,geography 3.0: review
+33340-SD016,West Allis,geography 3.0: review
+33340-SD017,"Franklin, Greenfield & Greendale",geography 3.0: review
+33340-SD018,"Oak Creek, South Milwaukee & Cudahy",geography 3.0: review
+33460-SD001,"Roseville, Shoreview & New Brighton",geography 3.0: review
+33460-SD002,St. Paul: Highland Park & Midway,geography 3.0: review
+33460-SD003,"St. Paul: East Side, North End & Downtown",geography 3.0: review
+33460-SD004,"Maplewood, White Bear Lake & Vadnais Heights",geography 3.0: review
+33460-SD005,"Lakeville, Burnsville & Apple Valley",geography 3.0: review
+33460-SD006,"Eagan, West St. Paul & Mendota Heights",geography 3.0: review
+33460-SD007,"Inver Grove Heights, Rosemount & Farmington",geography 3.0: review
+33460-SD008,"Woodbury, Cottage Grove & Stillwater",geography 3.0: review
+33460-SD009,"Hudson, River Falls & New Richmond",geography 3.0: review
+33460-SD010,"St. Michael, Otsego & Monticello",geography 3.0: review
+33460-SD011,"Chaska, Chanhassen & Victoria",geography 3.0: review
+33460-SD012,Lake Minnetonka & Rogers,geography 3.0: review
+33460-SD013,"Shakopee, Savage & Prior Lake",geography 3.0: review
+33460-SD014,"Maple Grove, Champlin & Dayton",geography 3.0: review
+33460-SD015,Plymouth,geography 3.0: review
+33460-SD016,"Eden Prairie, Minnetonka & St. Louis Park",geography 3.0: review
+33460-SD017,"Crystal, Golden Valley & New Hope",geography 3.0: review
+33460-SD018,Brooklyn Park & Brooklyn Center,geography 3.0: review
+33460-SD019,Edina & Richfield,geography 3.0: review
+33460-SD020,Bloomington,geography 3.0: review
+33460-SD021,"Elk River, Big Lake & Cambridge",geography 3.0: review
+33460-SD022,"Blaine, Fridley & Columbia Heights",geography 3.0: review
+33460-SD023,"Coon Rapids, Andover & Ramsey",geography 3.0: review
+33460-SD024,Minneapolis: North Side & Downtown,geography 3.0: review
+33460-SD025,"Minneapolis: Powderhorn, Uptown & Nokomis",geography 3.0: review
+33460-SD026,"Minneapolis: Northeast, University & Cedar-Riverside",geography 3.0: review
+33700-SD001,"Patterson, Newman & Keyes",geography 3.0: review
+33700-SD002,Ceres,geography 3.0: review
+33700-SD003,"Riverbank, Oakdale & Salida",geography 3.0: review
+33700-SD004,Turlock,geography 3.0: review
+33700-SD005,Modesto: Northwest & Southwest,geography 3.0: review
+33700-SD006,Modesto: Downtown & Northeast,geography 3.0: review
+34980-SD001,Smyrna & La Vergne,geography 3.0: review
+34980-SD002,Murfreesboro,geography 3.0: review
+34980-SD003,Outer Rutherford & Cannon,geography 3.0: review
+34980-SD004,Dickson & Hickman,geography 3.0: review
+34980-SD005,Columbia & Spring Hill,geography 3.0: review
+34980-SD006,"Brentwood, Spring Hill & Nolensville",geography 3.0: review
+34980-SD007,Franklin,geography 3.0: review
+34980-SD008,Hendersonville & Portland,geography 3.0: review
+34980-SD009,Gallatin,geography 3.0: review
+34980-SD010,Lebanon & Mount Juliet,geography 3.0: review
+34980-SD011,Green Hill & Gladeville,geography 3.0: review
+34980-SD012,"Lafayette, Carthage & Hartsville",geography 3.0: review
+34980-SD013,Nashville: Southeast & Radnor,geography 3.0: review
+34980-SD014,Nashville: East Nashville & Madison,geography 3.0: review
+34980-SD015,"Nashville: Donelson, Hermitage & Glencliff",geography 3.0: review
+34980-SD016,Nashville: Antioch & Priest Lake,geography 3.0: review
+34980-SD017,"North Nashville, Bordeaux & Cheatham County",geography 3.0: review
+34980-SD018,"Nashville: Bellevue, West Nashville & Green Hills",geography 3.0: review
+34980-SD019,"Springfield, White House & Greenbrier",geography 3.0: review
+34980-SD020,Nashville: Downtown & Midtown,geography 3.0: review
+35300-SD001,"West Haven, Milford & Orange",geography 3.0: review
+35300-SD002,New Haven,geography 3.0: review
+35300-SD003,"Hamden, North Haven & Woodbridge",geography 3.0: review
+35300-SD004,Meriden & Wallingford,geography 3.0: review
+35300-SD005,"East Haven, Branford & Guilford",geography 3.0: review
+35380-SD001,Metairie,geography 3.0: review
+35380-SD002,"Marrero, Estelle & River Ridge",geography 3.0: review
+35380-SD003,"Harvey, Terrytown & Gretna",geography 3.0: review
+35380-SD004,Belle Chasse & Plaquemines Parish,geography 3.0: review
+35380-SD005,"New Orleans: Uptown, Carrollton & Central City",geography 3.0: review
+35380-SD006,"New Orleans: Mid-City, Lakeview & Treme",geography 3.0: review
+35380-SD007,New Orleans: Algiers & Downtown,geography 3.0: review
+35380-SD008,New Orleans: New Orleans East & Gentilly,geography 3.0: review
+35380-SD009,"LaPlace, Reserve & Lutcher",geography 3.0: review
+35380-SD010,"Kenner, Luling & Destrehan",geography 3.0: review
+35380-SD011,"Chalmette, Meraux & Village de L'Est",geography 3.0: review
+35620-SD001,"Irvington, Livingston & Maplewood",geography 3.0: review
+35620-SD002,"Verona, Cedar Grove & Caldwell",geography 3.0: review
+35620-SD003,"East Orange, West Orange & Orange",geography 3.0: review
+35620-SD004,Newark: South & West Wards,geography 3.0: review
+35620-SD005,"Belleville, Nutley & Montclair",geography 3.0: review
+35620-SD006,"Newark: Downtown, Ironbound & North Ward",geography 3.0: review
+35620-SD007,Queens: Astoria & Long Island City,geography 3.0: review
+35620-SD008,Queens: Jackson Heights & Ditmars-Steinway,geography 3.0: review
+35620-SD009,Queens: Woodside & Sunnyside,geography 3.0: review
+35620-SD010,Queens: Flushing & North Corona,geography 3.0: review
+35620-SD011,Queens: Whitestone & Bay Terrace,geography 3.0: review
+35620-SD012,"The Bronx: Mott Haven, Concourse & Highbridge",geography 3.0: review
+35620-SD013,The Bronx: Morris Heights & Mount Hope,geography 3.0: review
+35620-SD014,"The Bronx: Hunts Point, Melrose & Morrisania",geography 3.0: review
+35620-SD015,The Bronx: Soundview & West Farms,geography 3.0: review
+35620-SD016,"The Bronx: Throgs Neck, Pelham Bay & Morris Park",geography 3.0: review
+35620-SD017,"Garden City, Great Neck & Port Washington",geography 3.0: review
+35620-SD018,Hempstead & Uniondale,geography 3.0: review
+35620-SD019,"Glen Cove, Syosset & Oyster Bay",geography 3.0: review
+35620-SD020,"Hicksville, Plainview & Bethpage",geography 3.0: review
+35620-SD021,"Levittown, East Meadow & North Bellmore",geography 3.0: review
+35620-SD022,Massapequa & Wantagh,geography 3.0: review
+35620-SD023,Queens: Cambria Heights & South Jamaica,geography 3.0: review
+35620-SD024,Queens: The Rockaways & Springfield Gardens,geography 3.0: review
+35620-SD025,"Queens: Jamaica, Hollis & St. Albans",geography 3.0: review
+35620-SD026,"Queens: Douglaston, Fresh Meadows & Bellerose",geography 3.0: review
+35620-SD027,"Stony Point, Suffern & West Haverstraw",geography 3.0: review
+35620-SD028,"Spring Valley, New City & Monsey",geography 3.0: review
+35620-SD029,"Nanuet, Pearl River & Valley Cottage",geography 3.0: review
+35620-SD030,"Ossining, New Castle & Mount Pleasant",geography 3.0: review
+35620-SD031,"Peekskill, Cortlandt & Yorktown",geography 3.0: review
+35620-SD032,Putnam County,geography 3.0: review
+35620-SD033,Brooklyn: Bensonhurst & Gravesend,geography 3.0: review
+35620-SD034,"Brooklyn: Coney Island, Brighton Beach & Homecrest",geography 3.0: review
+35620-SD035,Brooklyn: Flatbush & Ditmas Park,geography 3.0: review
+35620-SD036,Brooklyn: Sheepshead Bay & Manhattan Beach,geography 3.0: review
+35620-SD037,"Queens: Ridgewood, Maspeth & Middle Village",geography 3.0: review
+35620-SD038,Queens: Corona & Elmhurst,geography 3.0: review
+35620-SD039,Queens: Ozone Park & South Richmond Hill,geography 3.0: review
+35620-SD040,"Queens: Kew Gardens, Woodhaven & Briarwood",geography 3.0: review
+35620-SD041,Manhattan: Upper West Side,geography 3.0: review
+35620-SD042,Manhattan: Hamilton Heights & West Harlem,geography 3.0: review
+35620-SD043,Manhattan: East Harlem & Central Harlem,geography 3.0: review
+35620-SD044,Manhattan: Washington Heights & Inwood,geography 3.0: review
+35620-SD045,"Ridgewood, Mahwah & Wyckoff",geography 3.0: review
+35620-SD046,"Hackensack, Fair Lawn & Garfield",geography 3.0: review
+35620-SD047,"Bergenfield, Dumont & New Milford",geography 3.0: review
+35620-SD048,Valley Stream & the Five Towns,geography 3.0: review
+35620-SD049,"Elmont, Franklin Square & West Hempstead",geography 3.0: review
+35620-SD050,"Rockville Centre, Lynbrook & East Rockaway",geography 3.0: review
+35620-SD051,Long Beach & Oceanside,geography 3.0: review
+35620-SD052,"Freeport, Baldwin & Merrick",geography 3.0: review
+35620-SD053,"The Bronx: Riverdale, Fordham & Kingsbridge",geography 3.0: review
+35620-SD054,"The Bronx: Norwood, Bedford Park & Allerton",geography 3.0: review
+35620-SD055,"The Bronx: Williamsbridge, Wakefield & Co-op City",geography 3.0: review
+35620-SD056,Brooklyn: Bay Ridge & Dyker Heights,geography 3.0: review
+35620-SD057,Brooklyn: Borough Park,geography 3.0: review
+35620-SD058,Brooklyn: Park Slope & Carroll Gardens,geography 3.0: review
+35620-SD059,"Brooklyn: Downtown, Brooklyn Heights & Clinton Hill",geography 3.0: review
+35620-SD060,Brooklyn: Williamsburg & Greenpoint,geography 3.0: review
+35620-SD061,Brooklyn: Bed-Stuy & Crown Heights North,geography 3.0: review
+35620-SD062,"Monroe, South Brunswick & Plainsboro",geography 3.0: review
+35620-SD063,"New Brunswick, East Brunswick & North Brunswick",geography 3.0: review
+35620-SD064,Old Bridge & Sayreville,geography 3.0: review
+35620-SD065,Piscataway & South Plainfield,geography 3.0: review
+35620-SD066,"Edison, Metuchen & Highland Park",geography 3.0: review
+35620-SD067,"Perth Amboy, Woodbridge & Carteret",geography 3.0: review
+35620-SD068,Manhattan: Hell's Kitchen & Lincoln Square,geography 3.0: review
+35620-SD069,Manhattan: Turtle Bay & Lenox Hill,geography 3.0: review
+35620-SD070,Manhattan: Yorkville & Carnegie Hill,geography 3.0: review
+35620-SD071,"Cliffside Park, Lodi & Lyndhurst",geography 3.0: review
+35620-SD072,"Teaneck, Fort Lee & Englewood",geography 3.0: review
+35620-SD073,"Manhattan: Tribeca, SoHo & West Village",geography 3.0: review
+35620-SD074,Manhattan: Financial District & Chinatown,geography 3.0: review
+35620-SD075,Manhattan: East Village & Lower East Side,geography 3.0: review
+35620-SD076,Manhattan: Chelsea & Flatiron,geography 3.0: review
+35620-SD077,Manhattan: Times Square & Garment District,geography 3.0: review
+35620-SD078,"Manhattan: Murray Hill, Kips Bay & Gramercy",geography 3.0: review
+35620-SD079,"Wayne, West Milford & Hawthorne",geography 3.0: review
+35620-SD080,Paterson,geography 3.0: review
+35620-SD081,Clifton & Passaic,geography 3.0: review
+35620-SD082,Staten Island: South Shore,geography 3.0: review
+35620-SD083,Staten Island: Port Richmond & New Springville,geography 3.0: review
+35620-SD084,"Staten Island: St. George, Stapleton & New Dorp",geography 3.0: review
+35620-SD085,"Deer Park, Melville & Wyandanch",geography 3.0: review
+35620-SD086,"Huntington, Commack & Dix Hills",geography 3.0: review
+35620-SD087,"West Babylon, West Islip & Lindenhurst",geography 3.0: review
+35620-SD088,Brentwood & Bay Shore,geography 3.0: review
+35620-SD089,"Central Islip, Smithtown & Hauppauge",geography 3.0: review
+35620-SD090,"Islip, Sayville & East Islip",geography 3.0: review
+35620-SD091,"Centereach, Selden & Stony Brook",geography 3.0: review
+35620-SD092,"Holbrook, Ronkonkoma & Farmingville",geography 3.0: review
+35620-SD093,"Coram, Rocky Point & Miller Place",geography 3.0: review
+35620-SD094,"Shirley, Medford & East Patchogue",geography 3.0: review
+35620-SD095,"Riverhead, Southampton & East Hampton",geography 3.0: review
+35620-SD096,Bayonne,geography 3.0: review
+35620-SD097,Jersey City,geography 3.0: review
+35620-SD098,"North Bergen, West New York & Kearny",geography 3.0: review
+35620-SD099,"Union City, Hoboken & Weehawken",geography 3.0: review
+35620-SD100,Yonkers,geography 3.0: review
+35620-SD101,"Greenburgh, Tarrytown & Dobbs Ferry",geography 3.0: review
+35620-SD102,Mount Vernon & Pelham,geography 3.0: review
+35620-SD103,New Rochelle & Mamaroneck,geography 3.0: review
+35620-SD104,White Plains & Scarsdale,geography 3.0: review
+35620-SD105,"Port Chester, Harrison & Rye",geography 3.0: review
+35620-SD106,"Berkeley, Lacey & Barnegat",geography 3.0: review
+35620-SD107,Lakewood & Jackson,geography 3.0: review
+35620-SD108,Toms River,geography 3.0: review
+35620-SD109,Brick & Point Pleasant,geography 3.0: review
+35620-SD110,"Randolph, Washington & Mount Olive",geography 3.0: review
+35620-SD111,Sussex County,geography 3.0: review
+35620-SD112,"Rockaway, Dover & Denville",geography 3.0: review
+35620-SD113,"Morristown, Chatham & Madison",geography 3.0: review
+35620-SD114,Parsippany & East Hanover,geography 3.0: review
+35620-SD115,"Boonton, Pompton Plains & Lincoln Park",geography 3.0: review
+35620-SD116,Manalapan & Freehold,geography 3.0: review
+35620-SD117,"Middletown, Marlboro & Hazlet",geography 3.0: review
+35620-SD118,Howell & Wall,geography 3.0: review
+35620-SD119,"Neptune, Asbury Park & Ocean Township",geography 3.0: review
+35620-SD120,"Long Branch, Eatontown & Rumson",geography 3.0: review
+35620-SD121,"Plainfield, Westfield & Scotch Plains",geography 3.0: review
+35620-SD122,"Linden, Rahway & Cranford",geography 3.0: review
+35620-SD123,"Union, Hillside & Springfield",geography 3.0: review
+35620-SD124,Elizabeth,geography 3.0: review
+35620-SD125,Hunterdon County,geography 3.0: review
+35620-SD126,"Hillsborough, Franklin & Montgomery",geography 3.0: review
+35620-SD127,"Bridgewater, North Plainfield & Bernards",geography 3.0: review
+35620-SD128,Brooklyn: Prospect Heights & East Flatbush,geography 3.0: review
+35620-SD129,Brooklyn: Crown Heights & Prospect Lefferts Gardens,geography 3.0: review
+35620-SD130,"Brooklyn: Canarsie, Flatlands & Marine Park",geography 3.0: review
+35620-SD131,Brooklyn: Bushwick & Cypress Hills,geography 3.0: review
+35620-SD132,Brooklyn: East New York & Brownsville,geography 3.0: review
+35840-SD001,Sarasota,geography 3.0: review
+35840-SD002,"Sarasota Springs, Bee Ridge & Gulf Gate",geography 3.0: review
+35840-SD003,"Laurel, Fruitville & Palmer Ranch",geography 3.0: review
+35840-SD004,Bradenton,geography 3.0: review
+35840-SD005,"Lakewood Ranch, Parrish & Palmetto",geography 3.0: review
+35840-SD006,"Venice, Englewood & South Venice",geography 3.0: review
+35840-SD007,North Port,geography 3.0: review
+35840-SD008,"South Bradenton, Bayshore Gardens & Palma Sola",geography 3.0: review
+36260-SD001,"Syracuse, Clearfield & Clinton",geography 3.0: review
+36260-SD002,Layton & South Weber,geography 3.0: review
+36260-SD003,"Kaysville, Farmington & Centerville",geography 3.0: review
+36260-SD004,"Bountiful, North Salt Lake & Woods Cross",geography 3.0: review
+36260-SD005,"West Haven, Hooper & Plain City",geography 3.0: review
+36260-SD006,"Roy, Riverdale & Washington Terrace",geography 3.0: review
+36260-SD007,Ogden,geography 3.0: review
+36260-SD008,"South Ogden, Pleasant View & North Ogden",geography 3.0: review
+36420-SD001,"Far West Oklahoma City, El Reno & Piedmont",geography 3.0: review
+36420-SD002,Edmond,geography 3.0: review
+36420-SD003,"Midwest City, Del City & Choctaw",geography 3.0: review
+36420-SD004,Logan & Lincoln,geography 3.0: review
+36420-SD005,Oklahoma City: West Side,geography 3.0: review
+36420-SD006,Southwest Oklahoma City & Mustang,geography 3.0: review
+36420-SD007,Oklahoma City: Southeast & Tinker,geography 3.0: review
+36420-SD008,Oklahoma City: South Side & Valley Brook,geography 3.0: review
+36420-SD009,"Northwest Oklahoma City, Yukon & Bethany",geography 3.0: review
+36420-SD010,Downtown Oklahoma City & The Village,geography 3.0: review
+36420-SD011,Oklahoma City: North Side & Britton,geography 3.0: review
+36420-SD012,Grady County,geography 3.0: review
+36420-SD013,Moore,geography 3.0: review
+36420-SD014,Norman & McClain,geography 3.0: review
+36540-SD001,"Elkhorn, Blair & Wahoo",geography 3.0: review
+36540-SD002,"Gretna, Chalco & Plattsmouth",geography 3.0: review
+36540-SD003,"Bellevue, Papillion & La Vista",geography 3.0: review
+36540-SD004,"Council Bluffs, Glenwood & Missouri Valley",geography 3.0: review
+36540-SD005,Omaha: Millard & Far West Omaha,geography 3.0: review
+36540-SD006,Omaha: West Omaha,geography 3.0: review
+36540-SD007,Omaha: Northwest Omaha,geography 3.0: review
+36540-SD008,Omaha: South & Central Omaha,geography 3.0: review
+36540-SD009,Omaha: Downtown & North Omaha,geography 3.0: review
+36740-SD001,"Altamonte Springs, Casselberry & Wekiwa Springs",geography 3.0: review
+36740-SD002,"Sanford, Lake Mary & Heathrow",geography 3.0: review
+36740-SD003,Winter Springs & Oviedo,geography 3.0: review
+36740-SD004,"Poinciana, Four Corners & Celebration",geography 3.0: review
+36740-SD005,Kissimmee,geography 3.0: review
+36740-SD006,St. Cloud & Buenaventura Lakes,geography 3.0: review
+36740-SD007,"Leesburg, Tavares & Lady Lake",geography 3.0: review
+36740-SD008,"Clermont, Four Corners & Groveland",geography 3.0: review
+36740-SD009,"Mount Plymouth, Mascotte & Howey-in-the-Hills",geography 3.0: review
+36740-SD010,"Meadow Woods, Lake Nona & Oak Ridge",geography 3.0: review
+36740-SD011,"Azalea Park, Rio Pinar & Goldenrod",geography 3.0: review
+36740-SD012,Alafaya & Union Park,geography 3.0: review
+36740-SD013,"University, Bithlo & Wedgefield",geography 3.0: review
+36740-SD014,"Pine Hills, Apopka & Ocoee",geography 3.0: review
+36740-SD015,"Winter Park, Maitland & Fairview Shores",geography 3.0: review
+36740-SD016,Orlando: MetroWest & Kirkman,geography 3.0: review
+36740-SD017,Orlando: Downtown & College Park,geography 3.0: review
+36740-SD018,"Orlando: Conway, Engelwood & Audubon Park",geography 3.0: review
+36740-SD019,"Horizon West, Winter Garden & Lake Butler",geography 3.0: review
+36740-SD020,"Hunters Creek, Dr. Phillips & Bay Hill",geography 3.0: review
+37100-SD001,Ventura,geography 3.0: review
+37100-SD002,"Santa Paula, Moorpark & Fillmore",geography 3.0: review
+37100-SD003,Camarillo,geography 3.0: review
+37100-SD004,Thousand Oaks,geography 3.0: review
+37100-SD005,Simi Valley & Oak Park,geography 3.0: review
+37100-SD006,Oxnard & Port Hueneme,geography 3.0: review
+37340-SD001,Palm Bay,geography 3.0: review
+37340-SD002,Melbourne,geography 3.0: review
+37340-SD003,"West Melbourne, Satellite Beach & Melbourne Beach",geography 3.0: review
+37340-SD004,"Titusville, Cocoa Beach & Cape Canaveral",geography 3.0: review
+37340-SD005,"Merritt Island, Rockledge & Port St. John",geography 3.0: review
+37860-SD001,Beulah & Gonzalez,geography 3.0: review
+37860-SD002,"Bellview, West Pensacola & Warrington",geography 3.0: review
+37860-SD003,"Ensley, Ferry Pass & Brent",geography 3.0: review
+37860-SD004,Pensacola,geography 3.0: review
+37860-SD005,"Pace, Milton & Allentown",geography 3.0: review
+37860-SD006,"Navarre, Midway & Gulf Breeze",geography 3.0: review
+37980-SD001,Cecil County,geography 3.0: review
+37980-SD002,"Newark, Bear & Middletown",geography 3.0: review
+37980-SD003,"Brandywine Hundred, Hockessin & Pike Creek",geography 3.0: review
+37980-SD004,Wilmington,geography 3.0: review
+37980-SD005,"Hilltown, Quakertown & Perkasie",geography 3.0: review
+37980-SD006,"Warminster, Doylestown & Warrington",geography 3.0: review
+37980-SD007,"Lower Makefield, Middletown & Northampton",geography 3.0: review
+37980-SD008,Bensalem,geography 3.0: review
+37980-SD009,"Levittown, Bristol & Falls",geography 3.0: review
+37980-SD010,"Concord, Middletown & Bethel",geography 3.0: review
+37980-SD011,"Chester, Upper Chichester & Village Green",geography 3.0: review
+37980-SD012,"Haverford, Radnor & Marple",geography 3.0: review
+37980-SD013,"Springfield, Darby & Ridley",geography 3.0: review
+37980-SD014,"Upper Darby, Drexel Hill & Lansdowne",geography 3.0: review
+37980-SD015,"Coatesville, Kennett & New Garden",geography 3.0: review
+37980-SD016,"Downingtown, Exton & Honey Brook",geography 3.0: review
+37980-SD017,"West Goshen, West Chester & West Whiteland",geography 3.0: review
+37980-SD018,"Tredyffrin, Phoenixville & East Goshen",geography 3.0: review
+37980-SD019,"Mount Laurel, Willingboro & Maple Shade",geography 3.0: review
+37980-SD020,Evesham & Medford,geography 3.0: review
+37980-SD021,"Burlington, Bordentown & Browns Mills",geography 3.0: review
+37980-SD022,"Philadelphia: Fishtown, Kensington & Old City",geography 3.0: review
+37980-SD023,"Philadelphia: Mayfair, Lawndale & Olney",geography 3.0: review
+37980-SD024,"Philadelphia: Hunting Park, Nicetown & Frankford",geography 3.0: review
+37980-SD025,"Philadelphia: Tacony, Holmesburg & Pennypack",geography 3.0: review
+37980-SD026,Philadelphia: Far Northeast,geography 3.0: review
+37980-SD027,"Philadelphia: Grays Ferry, Point Breeze & Kingsessing",geography 3.0: review
+37980-SD028,Philadelphia: University City & Cobbs Creek,geography 3.0: review
+37980-SD029,Philadelphia: Strawberry Mansion & Wynnefield,geography 3.0: review
+37980-SD030,"Philadelphia: Mount Airy, Chestnut Hill & Roxborough",geography 3.0: review
+37980-SD031,Philadelphia: East Passyunk & Bella Vista,geography 3.0: review
+37980-SD032,"Deptford, Glassboro & Salem County",geography 3.0: review
+37980-SD033,"Washington Township, Monroe & Franklin",geography 3.0: review
+37980-SD034,"Sicklerville, Winslow & Berlin",geography 3.0: review
+37980-SD035,"Hatfield, Lansdale & Montgomery Township",geography 3.0: review
+37980-SD036,"Horsham, Upper Dublin & Whitemarsh",geography 3.0: review
+37980-SD037,"Abington, Cheltenham & Upper Moreland",geography 3.0: review
+37980-SD038,"Collingswood, Bellmawr & Gloucester City",geography 3.0: review
+37980-SD039,"Camden, Pennsauken & Cherry Hill",geography 3.0: review
+37980-SD040,"Gloucester Township, Voorhees & Lindenwold",geography 3.0: review
+37980-SD041,"Pottstown, Limerick & New Hanover",geography 3.0: review
+37980-SD042,"Upper Providence, Skippack & Perkiomen",geography 3.0: review
+37980-SD043,"Norristown, Lower Merion & King of Prussia",geography 3.0: review
+38060-SD001,Maricopa,geography 3.0: review
+38060-SD002,"Casa Grande, Eloy & Arizona City",geography 3.0: review
+38060-SD003,"San Tan Valley, Apache Junction & Gold Canyon",geography 3.0: review
+38060-SD004,"Florence, Coolidge & South San Tan Valley",geography 3.0: review
+38060-SD005,Chandler,geography 3.0: review
+38060-SD006,Gilbert,geography 3.0: review
+38060-SD007,Queen Creek,geography 3.0: review
+38060-SD008,Mesa: Downtown & West Mesa,geography 3.0: review
+38060-SD009,Mesa: Northeast Mesa,geography 3.0: review
+38060-SD010,Mesa: Far East Mesa,geography 3.0: review
+38060-SD011,Phoenix: Deer Valley,geography 3.0: review
+38060-SD012,Phoenix: North Mountain,geography 3.0: review
+38060-SD013,Phoenix: Paradise Valley Village & Sunnyslope,geography 3.0: review
+38060-SD014,Phoenix: North Paradise Valley & Desert View,geography 3.0: review
+38060-SD015,Surprise,geography 3.0: review
+38060-SD016,Peoria,geography 3.0: review
+38060-SD017,Glendale,geography 3.0: review
+38060-SD018,Buckeye,geography 3.0: review
+38060-SD019,Goodyear,geography 3.0: review
+38060-SD020,"El Mirage, Citrus Park & Youngtown",geography 3.0: review
+38060-SD021,Sun City & Sun City West,geography 3.0: review
+38060-SD022,Avondale & Tolleson,geography 3.0: review
+38060-SD023,"Anthem, New River & Desert View",geography 3.0: review
+38060-SD024,Tempe & Fountain Hills,geography 3.0: review
+38060-SD025,Scottsdale & Paradise Valley,geography 3.0: review
+38060-SD026,Phoenix: Alhambra & Encanto,geography 3.0: review
+38060-SD027,Phoenix: Downtown & South Mountain,geography 3.0: review
+38060-SD028,Phoenix: Ahwatukee Foothills,geography 3.0: review
+38060-SD029,Phoenix: Camelback East,geography 3.0: review
+38060-SD030,Phoenix: Maryvale,geography 3.0: review
+38060-SD031,Phoenix: Laveen,geography 3.0: review
+38060-SD032,Phoenix: Estrella & La Terraza,geography 3.0: review
+38300-SD001,Connellsville & Uniontown,geography 3.0: review
+38300-SD002,"Hempfield, North Huntingdon & Greensburg",geography 3.0: review
+38300-SD003,"Murrysville, New Kensington & Lower Burrell",geography 3.0: review
+38300-SD004,"Kittanning, East Franklin & Manor",geography 3.0: review
+38300-SD005,"Unity, Derry & Latrobe",geography 3.0: review
+38300-SD006,"Moon, North Fayette & Findlay",geography 3.0: review
+38300-SD007,"Franklin Park, Pine & Marshall",geography 3.0: review
+38300-SD008,"South Fayette, Scott & Carnegie",geography 3.0: review
+38300-SD009,"Robinson, Kennedy & Bellevue",geography 3.0: review
+38300-SD010,"Mount Lebanon, Bethel Park & Upper St. Clair",geography 3.0: review
+38300-SD011,"Ross, Allison Park & McCandless",geography 3.0: review
+38300-SD012,"New Castle, Neshannock & Shenango",geography 3.0: review
+38300-SD013,"Economy, Beaver Falls & New Brighton",geography 3.0: review
+38300-SD014,"Hopewell, Center & Aliquippa",geography 3.0: review
+38300-SD015,"Cranberry, Adams & Butler",geography 3.0: review
+38300-SD016,Cecil & Canonsburg,geography 3.0: review
+38300-SD017,"North Strabane, Washington & South Strabane",geography 3.0: review
+38300-SD018,"Peters, McMurray & Nottingham",geography 3.0: review
+38300-SD019,"Baldwin, West Mifflin & McKeesport",geography 3.0: review
+38300-SD020,"Pittsburgh: North Side, Downtown & West End",geography 3.0: review
+38300-SD021,"Pittsburgh: South Side, Carrick & Brookline",geography 3.0: review
+38300-SD022,Pittsburgh: Squirrel Hill & Oakland,geography 3.0: review
+38300-SD023,"Pittsburgh: East Liberty, Shadyside & Bloomfield",geography 3.0: review
+38300-SD024,"Wilkinsburg, Munhall & Swissvale",geography 3.0: review
+38300-SD025,"West Deer, Richland & Harrison",geography 3.0: review
+38300-SD026,"Penn Hills, Monroeville & Plum",geography 3.0: review
+38860-SD001,"South Portland, Westbrook & Scarborough",geography 3.0: review
+38860-SD002,Portland,geography 3.0: review
+38860-SD003,"Brunswick, Windham & Falmouth",geography 3.0: review
+38860-SD004,"Sanford, Buxton & Lebanon",geography 3.0: review
+38860-SD005,"Wells, Kittery & Berwick",geography 3.0: review
+38860-SD006,"Biddeford, Saco & Kennebunk",geography 3.0: review
+38900-SD001,"Orchards, Hazel Dell & Battle Ground",geography 3.0: review
+38900-SD002,Vancouver,geography 3.0: review
+38900-SD003,"Camas, Ridgefield & Washougal",geography 3.0: review
+38900-SD004,"Lake Oswego, Wilsonville & Canby",geography 3.0: review
+38900-SD005,"Oregon City, West Linn & Milwaukie",geography 3.0: review
+38900-SD006,Happy Valley & Damascus,geography 3.0: review
+38900-SD007,"Sandy, Molalla & Estacada",geography 3.0: review
+38900-SD008,"Portland: Mt. Tabor, Laurelhurst & Concordia",geography 3.0: review
+38900-SD009,"Portland: Lents, Hazelwood & Parkrose",geography 3.0: review
+38900-SD010,Gresham & Fairview,geography 3.0: review
+38900-SD011,Troutdale & Wood Village,geography 3.0: review
+38900-SD012,"Beaverton, Aloha & Cedar Mill",geography 3.0: review
+38900-SD013,"Tigard, Tualatin & Sherwood",geography 3.0: review
+38900-SD014,McMinnville & Newberg,geography 3.0: review
+38900-SD015,"Bethany, Forest Grove & Columbia County",geography 3.0: review
+38900-SD016,Hillsboro,geography 3.0: review
+38900-SD017,"Portland: North, Northwest & Irvington",geography 3.0: review
+38900-SD018,"Portland: Downtown, Southwest Hills & Sellwood",geography 3.0: review
+38940-SD001,Lakewood Park & Indian River Estates,geography 3.0: review
+38940-SD002,Fort Pierce,geography 3.0: review
+38940-SD003,"Palm City, Jensen Beach & Stuart",geography 3.0: review
+38940-SD004,"Hobe Sound, Port Salerno & Indiantown",geography 3.0: review
+38940-SD005,Port St. Lucie: Northwest,geography 3.0: review
+38940-SD006,Port St. Lucie: South,geography 3.0: review
+38940-SD007,Port St. Lucie: Northeast,geography 3.0: review
+39300-SD001,Providence,geography 3.0: review
+39300-SD002,"Pawtucket, East Providence & Central Falls",geography 3.0: review
+39300-SD003,"Newport, Portsmouth & Middletown",geography 3.0: review
+39300-SD004,"Fall River, Dartmouth & Westport",geography 3.0: review
+39300-SD005,New Bedford & Fairhaven,geography 3.0: review
+39300-SD006,"North Providence, Johnston & Burrillville",geography 3.0: review
+39300-SD007,"Woonsocket, Lincoln & Cumberland",geography 3.0: review
+39300-SD008,Cranston,geography 3.0: review
+39300-SD009,Attleboro & North Attleborough,geography 3.0: review
+39300-SD010,"Somerset, Seekonk & Swansea",geography 3.0: review
+39300-SD011,"Easton, Mansfield & Norton",geography 3.0: review
+39300-SD012,Taunton & Raynham,geography 3.0: review
+39300-SD013,"Westerly, Hopkinton & Charlestown",geography 3.0: review
+39300-SD014,"Coventry, West Warwick & East Greenwich",geography 3.0: review
+39300-SD015,"North Kingstown, South Kingstown & Narragansett",geography 3.0: review
+39300-SD016,Warwick,geography 3.0: review
+39340-SD001,Eagle Mountain & Saratoga Springs,geography 3.0: review
+39340-SD002,"Spanish Fork, Springville & Payson",geography 3.0: review
+39340-SD003,Lehi,geography 3.0: review
+39340-SD004,"American Fork, Highland & Cedar Hills",geography 3.0: review
+39340-SD005,"Pleasant Grove, Vineyard & Lindon",geography 3.0: review
+39340-SD006,Orem,geography 3.0: review
+39340-SD007,Provo,geography 3.0: review
+39580-SD001,Garner & Southern Wake,geography 3.0: review
+39580-SD002,"Benson, Four Oaks & Willow Spring",geography 3.0: review
+39580-SD003,"Clayton, Selma & Smithfield",geography 3.0: review
+39580-SD004,"Apex, Fuquay-Varina & Holly Springs",geography 3.0: review
+39580-SD005,Cary,geography 3.0: review
+39580-SD006,Raleigh: Midtown & Five Points,geography 3.0: review
+39580-SD007,Raleigh: Southeast & Downtown,geography 3.0: review
+39580-SD008,Raleigh: North Raleigh & Forestville,geography 3.0: review
+39580-SD009,Wake Forest,geography 3.0: review
+39580-SD010,"Wendell, Knightdale & Zebulon",geography 3.0: review
+39580-SD011,Franklin County,geography 3.0: review
+39580-SD012,Northwest Raleigh & Morrisville,geography 3.0: review
+39580-SD013,Raleigh: West Raleigh & Mordecai,geography 3.0: review
+39900-SD001,"Incline Village, Cold Springs & Lemmon Valley",geography 3.0: review
+39900-SD002,"Sparks, Sun Valley & Spanish Springs",geography 3.0: review
+39900-SD003,"Dayton, Yerington & Smith Valley",geography 3.0: review
+39900-SD004,Fernley & Silver Springs,geography 3.0: review
+39900-SD005,Reno: Central & Airport,geography 3.0: review
+39900-SD006,Reno: Downtown & Northwest,geography 3.0: review
+39900-SD007,Reno: South Reno & Southeast,geography 3.0: review
+40060-SD001,"Midlothian, Brandermill & Swift Creek",geography 3.0: review
+40060-SD002,"Petersburg, Colonial Heights & Dinwiddie",geography 3.0: review
+40060-SD003,"Chester, Hopewell & Meadowbrook",geography 3.0: review
+40060-SD004,"Prince George, Fort Lee & Sussex",geography 3.0: review
+40060-SD005,"Short Pump, Wyndham & Innsbrook",geography 3.0: review
+40060-SD006,Tuckahoe & Gayton,geography 3.0: review
+40060-SD007,"Glen Allen, Laurel & Lakeside",geography 3.0: review
+40060-SD008,"Highland Springs, Sandston & New Kent",geography 3.0: review
+40060-SD009,"Powhatan, Goochland & Amelia",geography 3.0: review
+40060-SD010,"Bon Air, Manchester & Falling Creek",geography 3.0: review
+40060-SD011,Mechanicsville & Ashland,geography 3.0: review
+40060-SD012,"Richmond: Huguenot, Manchester & Museum District",geography 3.0: review
+40060-SD013,Richmond: The Fan & Northside,geography 3.0: review
+40060-SD014,Richmond: East End & South Side,geography 3.0: review
+40140-SD001,San Bernardino,geography 3.0: review
+40140-SD002,"Highland, Big Bear & Lake Arrowhead",geography 3.0: review
+40140-SD003,"Redlands, Yucaipa & Loma Linda",geography 3.0: review
+40140-SD004,Barstow & Lenwood,geography 3.0: review
+40140-SD005,"Fort Irwin, Silver Lakes & Needles",geography 3.0: review
+40140-SD006,"Twentynine Palms, Yucca Valley & Joshua Tree",geography 3.0: review
+40140-SD007,Rancho Cucamonga,geography 3.0: review
+40140-SD008,Fontana,geography 3.0: review
+40140-SD009,Rialto,geography 3.0: review
+40140-SD010,"Colton, Bloomington & Grand Terrace",geography 3.0: review
+40140-SD011,"Lake Elsinore, Wildomar & Lakeland Village",geography 3.0: review
+40140-SD012,Murrieta,geography 3.0: review
+40140-SD013,Menifee,geography 3.0: review
+40140-SD014,Temecula & French Valley,geography 3.0: review
+40140-SD015,Chino & Chino Hills,geography 3.0: review
+40140-SD016,Upland & Montclair,geography 3.0: review
+40140-SD017,Ontario,geography 3.0: review
+40140-SD018,"Temescal Valley, Mead Valley & El Sobrante",geography 3.0: review
+40140-SD019,Moreno Valley,geography 3.0: review
+40140-SD020,Perris & Nuevo,geography 3.0: review
+40140-SD021,"Victorville, Apple Valley & Adelanto",geography 3.0: review
+40140-SD022,"Hesperia, Crestline & Muscoy",geography 3.0: review
+40140-SD023,"Cathedral City, Desert Hot Springs & Rancho Mirage",geography 3.0: review
+40140-SD024,"Indio, Palm Desert & Coachella",geography 3.0: review
+40140-SD025,Blythe & Garnet,geography 3.0: review
+40140-SD026,Hemet,geography 3.0: review
+40140-SD027,"Beaumont, Banning & Calimesa",geography 3.0: review
+40140-SD028,"San Jacinto, East Hemet & Valle Vista",geography 3.0: review
+40140-SD029,"Palm Springs, Idyllwild & Anza",geography 3.0: review
+40140-SD030,Eastvale,geography 3.0: review
+40140-SD031,Corona & Norco,geography 3.0: review
+40140-SD032,Jurupa Valley,geography 3.0: review
+40140-SD033,"Riverside: La Sierra, Arlanza & Magnolia Center",geography 3.0: review
+40140-SD034,Riverside: Downtown & Southeast,geography 3.0: review
+40380-SD001,"Greece, Brockport & Orleans",geography 3.0: review
+40380-SD002,"Rochester: Maplewood, Charlotte & Northeast",geography 3.0: review
+40380-SD003,Rochester: Downtown & South Wedge,geography 3.0: review
+40380-SD004,"Chili, Gates & Ogden",geography 3.0: review
+40380-SD005,"Geneseo, Livonia & Avon",geography 3.0: review
+40380-SD006,Henrietta & Brighton,geography 3.0: review
+40380-SD007,"Irondequoit, Webster & Penfield",geography 3.0: review
+40380-SD008,Perinton & Pittsford,geography 3.0: review
+40380-SD009,"Canandaigua, Victor & Geneva",geography 3.0: review
+40380-SD010,Wayne County,geography 3.0: review
+40900-SD001,Citrus Heights,geography 3.0: review
+40900-SD002,Orangevale & Fair Oaks,geography 3.0: review
+40900-SD003,Folsom,geography 3.0: review
+40900-SD004,North Auburn & Auburn,geography 3.0: review
+40900-SD005,El Dorado Hills & Cameron Park,geography 3.0: review
+40900-SD006,"Loomis, Meadow Vista & North Lake Tahoe",geography 3.0: review
+40900-SD007,"South Lake Tahoe, Placerville & Diamond Springs",geography 3.0: review
+40900-SD008,Arden-Arcade,geography 3.0: review
+40900-SD009,"Antelope, North Highlands & Foothill Farms",geography 3.0: review
+40900-SD010,Carmichael,geography 3.0: review
+40900-SD011,Rancho Cordova & Rosemont,geography 3.0: review
+40900-SD012,"Woodland, Winters & Esparto",geography 3.0: review
+40900-SD013,Davis,geography 3.0: review
+40900-SD014,West Sacramento,geography 3.0: review
+40900-SD015,"Vineyard, Galt & Wilton",geography 3.0: review
+40900-SD016,Lincoln & West Roseville,geography 3.0: review
+40900-SD017,Roseville,geography 3.0: review
+40900-SD018,Rocklin,geography 3.0: review
+40900-SD019,Granite Bay,geography 3.0: review
+40900-SD020,Sacramento: Natomas,geography 3.0: review
+40900-SD021,"Sacramento: Downtown, Midtown & East Sacramento",geography 3.0: review
+40900-SD022,Sacramento: North Sacramento & South Natomas,geography 3.0: review
+40900-SD023,"Florin, Parkway & Lemon Hill",geography 3.0: review
+40900-SD024,Elk Grove,geography 3.0: review
+40900-SD025,Sacramento: South Sacramento & Pocket,geography 3.0: review
+40900-SD026,"Sacramento: Oak Park, Land Park & Fruitridge",geography 3.0: review
+41180-SD001,St. Louis,geography 3.0: review
+41180-SD002,Warrenton & Troy,geography 3.0: review
+41180-SD003,Wentzville & Lake St. Louis,geography 3.0: review
+41180-SD004,O'Fallon & St. Peters,geography 3.0: review
+41180-SD005,St. Charles,geography 3.0: review
+41180-SD006,"Chesterfield, Wildwood & Ballwin",geography 3.0: review
+41180-SD007,"Oakville, Kirkwood & Mehlville",geography 3.0: review
+41180-SD008,"Affton, Webster Groves & Maplewood",geography 3.0: review
+41180-SD009,"Hazelwood, Maryland Heights & Creve Coeur",geography 3.0: review
+41180-SD010,"University City, Clayton & Overland",geography 3.0: review
+41180-SD011,"Florissant, Old Jamestown & Spanish Lake",geography 3.0: review
+41180-SD012,"Granite City, Edwardsville & Collinsville",geography 3.0: review
+41180-SD013,"Alton, Godfrey & Bethalto",geography 3.0: review
+41180-SD014,"Union, Washington & Sullivan",geography 3.0: review
+41180-SD015,"Arnold, Imperial & Festus",geography 3.0: review
+41180-SD016,St. Clair & Monroe,geography 3.0: review
+41620-SD001,Grantsville & Wendover,geography 3.0: review
+41620-SD002,Tooele & Stansbury Park,geography 3.0: review
+41620-SD003,Herriman,geography 3.0: review
+41620-SD004,South Jordan,geography 3.0: review
+41620-SD005,"Draper, Riverton & Bluffdale",geography 3.0: review
+41620-SD006,Sandy & Midvale,geography 3.0: review
+41620-SD007,"West Jordan, Taylorsville & Magna",geography 3.0: review
+41620-SD008,"West Valley City, Kearns & South Salt Lake",geography 3.0: review
+41620-SD009,"Salt Lake City: Rose Park, Glendale & Poplar Grove",geography 3.0: review
+41620-SD010,"Salt Lake City: Downtown, Avenues & Central City",geography 3.0: review
+41620-SD011,Salt Lake City: Sugar House & East Bench,geography 3.0: review
+41620-SD012,"Murray, Holladay & Cottonwood Heights",geography 3.0: review
+41620-SD013,Millcreek,geography 3.0: review
+41700-SD001,San Antonio: Far West Side & Lackland,geography 3.0: review
+41700-SD002,San Antonio: Westside,geography 3.0: review
+41700-SD003,San Antonio: Downtown & Southside,geography 3.0: review
+41700-SD004,"San Antonio: Fort Sam Houston, Southeast Side & Brooks",geography 3.0: review
+41700-SD005,San Antonio: Northwest Side & Leon Valley,geography 3.0: review
+41700-SD006,San Antonio: UTSA & Cross Mountain,geography 3.0: review
+41700-SD007,San Antonio: Medical Center & Near Northwest,geography 3.0: review
+41700-SD008,San Antonio: North Central & Alamo Heights,geography 3.0: review
+41700-SD009,"Kirby, Windcrest & Eastern Bexar County",geography 3.0: review
+41700-SD010,"Universal City, Converse & Live Oak",geography 3.0: review
+41700-SD011,New Braunfels,geography 3.0: review
+41700-SD012,"Cibolo, Seguin & Schertz",geography 3.0: review
+41700-SD013,"Lakehills, Hondo & Pleasanton",geography 3.0: review
+41700-SD014,Timberwood Park & Northern Bexar County,geography 3.0: review
+41700-SD015,"Canyon Lake, Boerne & Garden Ridge",geography 3.0: review
+41700-SD016,San Antonio: Far North Side,geography 3.0: review
+41700-SD017,San Antonio: Stone Oak,geography 3.0: review
+41700-SD018,San Antonio: Airport Area & Northeast Side,geography 3.0: review
+41700-SD019,Far West Bexar & Helotes,geography 3.0: review
+41700-SD020,"Macdona, Sandy Oaks & Sayers",geography 3.0: review
+41740-SD001,"Otay Mesa, San Ysidro & Imperial Beach",geography 3.0: review
+41740-SD002,"La Mesa, National City & Spring Valley",geography 3.0: review
+41740-SD003,Chula Vista,geography 3.0: review
+41740-SD004,"San Diego: Point Loma, Ocean Beach & Downtown",geography 3.0: review
+41740-SD005,"San Diego: Uptown, Linda Vista & Mission Valley",geography 3.0: review
+41740-SD006,"San Diego: City Heights, College Area & Normal Heights",geography 3.0: review
+41740-SD007,"San Diego: Encanto, Paradise Hills & Skyline",geography 3.0: review
+41740-SD008,"San Diego: University City, Carmel Valley & La Jolla",geography 3.0: review
+41740-SD009,San Diego: Clairemont & Pacific Beach,geography 3.0: review
+41740-SD010,San Diego: Mira Mesa & Rancho Peñasquitos,geography 3.0: review
+41740-SD011,"San Diego: Navajo, Tierrasanta & Serra Mesa",geography 3.0: review
+41740-SD012,"Fallbrook, Camp Pendleton & Valley Center",geography 3.0: review
+41740-SD013,Escondido & Poway,geography 3.0: review
+41740-SD014,"Alpine, Jamul & Campo",geography 3.0: review
+41740-SD015,Oceanside,geography 3.0: review
+41740-SD016,Carlsbad,geography 3.0: review
+41740-SD017,Vista,geography 3.0: review
+41740-SD018,"Encinitas, Solana Beach & Black Mountain Ranch",geography 3.0: review
+41740-SD019,San Marcos,geography 3.0: review
+41740-SD020,"San Diego: Rancho Bernardo, Scripps Ranch & Sabre Springs",geography 3.0: review
+41740-SD021,"El Cajon, Rancho San Diego & Bostonia",geography 3.0: review
+41740-SD022,"Santee, Ramona & Lakeside",geography 3.0: review
+41860-SD001,San Rafael & Novato,geography 3.0: review
+41860-SD002,"Mill Valley, Corte Madera & Tiburon",geography 3.0: review
+41860-SD003,"Hayward, Union City & Newark",geography 3.0: review
+41860-SD004,Fremont,geography 3.0: review
+41860-SD005,"Berkeley, Albany & Emeryville",geography 3.0: review
+41860-SD006,"Oakland: North Oakland, Downtown & West Oakland",geography 3.0: review
+41860-SD007,"Oakland: Fruitvale, Eastlake & North Hills",geography 3.0: review
+41860-SD008,East Oakland & Alameda,geography 3.0: review
+41860-SD009,San Francisco: Richmond & Presidio,geography 3.0: review
+41860-SD010,"San Francisco: Sunset, Ingleside & Outer Mission",geography 3.0: review
+41860-SD011,"San Francisco: Marina, Pacific Heights & Castro",geography 3.0: review
+41860-SD012,"San Leandro, Castro Valley & San Lorenzo",geography 3.0: review
+41860-SD013,Pleasanton & Dublin,geography 3.0: review
+41860-SD014,Livermore,geography 3.0: review
+41860-SD015,"San Carlos, Belmont & Half Moon Bay",geography 3.0: review
+41860-SD016,San Mateo & Foster City,geography 3.0: review
+41860-SD017,Redwood City,geography 3.0: review
+41860-SD018,"Menlo Park, East Palo Alto & North Fair Oaks",geography 3.0: review
+41860-SD019,Richmond,geography 3.0: review
+41860-SD020,"Martinez, San Pablo & Hercules",geography 3.0: review
+41860-SD021,"Pleasant Hill, Lafayette & Orinda",geography 3.0: review
+41860-SD022,Walnut Creek & Danville,geography 3.0: review
+41860-SD023,San Ramon,geography 3.0: review
+41860-SD024,"Brentwood, Oakley & Discovery Bay",geography 3.0: review
+41860-SD025,Concord,geography 3.0: review
+41860-SD026,Pittsburg & Bay Point,geography 3.0: review
+41860-SD027,Antioch,geography 3.0: review
+41860-SD028,"San Francisco: Nob Hill, Chinatown & Tenderloin",geography 3.0: review
+41860-SD029,"San Francisco: Mission, Bayview & Excelsior",geography 3.0: review
+41860-SD030,San Francisco: Financial District & Mission Bay,geography 3.0: review
+41860-SD031,Daly City & South San Francisco,geography 3.0: review
+41860-SD032,"San Bruno, Pacifica & Burlingame",geography 3.0: review
+41940-SD001,San Jose: Stevens Creek & San Tomas,geography 3.0: review
+41940-SD002,San Jose: Willow Glen & Cambrian,geography 3.0: review
+41940-SD003,San Jose: Communications Hill & Thousand Oaks,geography 3.0: review
+41940-SD004,San Jose: Blossom Valley & Almaden,geography 3.0: review
+41940-SD005,"San Jose: Los Arboles, Oak Grove & Silver Creek",geography 3.0: review
+41940-SD006,San Jose: North San Jose & Berryessa,geography 3.0: review
+41940-SD007,San Jose: Downtown & Rose Garden,geography 3.0: review
+41940-SD008,San Jose: Alum Rock & East Hills,geography 3.0: review
+41940-SD009,San Jose: South University & Japantown,geography 3.0: review
+41940-SD010,San Jose: Evergreen,geography 3.0: review
+41940-SD011,Cupertino,geography 3.0: review
+41940-SD012,Sunnyvale,geography 3.0: review
+41940-SD013,"Los Gatos, Campbell & Saratoga",geography 3.0: review
+41940-SD014,Santa Clara,geography 3.0: review
+41940-SD015,Palo Alto & Stanford,geography 3.0: review
+41940-SD016,Mountain View & Los Altos,geography 3.0: review
+41940-SD017,Milpitas,geography 3.0: review
+41940-SD018,"Gilroy, Morgan Hill & San Martin",geography 3.0: review
+41940-SD019,Hollister & Ridgemark,geography 3.0: review
+42540-SD001,Hazleton & Hazle Township,geography 3.0: review
+42540-SD002,"Wilkes-Barre, Nanticoke & Mountain Top",geography 3.0: review
+42540-SD003,"Kingston, Pittston & Back Mountain",geography 3.0: review
+42540-SD004,Scranton,geography 3.0: review
+42540-SD005,"Dunmore, Carbondale & the Abingtons",geography 3.0: review
+42660-SD001,"Gig Harbor, Artondale & Fox Island",geography 3.0: review
+42660-SD002,"Lakewood, University Place & Fort Lewis",geography 3.0: review
+42660-SD003,Tacoma,geography 3.0: review
+42660-SD004,Parkland & Spanaway,geography 3.0: review
+42660-SD005,"Puyallup, Northeast Tacoma & Edgewood",geography 3.0: review
+42660-SD006,Bellevue,geography 3.0: review
+42660-SD007,"Marysville, Lake Stevens & Arlington",geography 3.0: review
+42660-SD008,"Snohomish, Monroe & Stanwood",geography 3.0: review
+42660-SD009,Sammamish & Union Hill-Novelty Hill,geography 3.0: review
+42660-SD010,"Issaquah, Snoqualmie & Duvall",geography 3.0: review
+42660-SD011,"Lynnwood, Edmonds & Mountlake Terrace",geography 3.0: review
+42660-SD012,"Mill Creek, Martha Lake & Mukilteo",geography 3.0: review
+42660-SD013,Everett,geography 3.0: review
+42660-SD014,"Eastmont, Mill Creek East & Silver Firs",geography 3.0: review
+42660-SD015,"Seattle: Ballard, Greenwood & Shoreline",geography 3.0: review
+42660-SD016,Seattle: Queen Anne & Magnolia,geography 3.0: review
+42660-SD017,"Seattle: Northgate, Ravenna & Laurelhurst",geography 3.0: review
+42660-SD018,"Graham, Frederickson & Elk Plain",geography 3.0: review
+42660-SD019,"South Hill, Bonney Lake & Lake Tapps",geography 3.0: review
+42660-SD020,Auburn & Maple Valley,geography 3.0: review
+42660-SD021,Federal Way & Vashon,geography 3.0: review
+42660-SD022,Kent & Des Moines,geography 3.0: review
+42660-SD023,"Covington, Enumclaw & East Renton Highlands",geography 3.0: review
+42660-SD024,Seattle: West Seattle & Rainier Beach,geography 3.0: review
+42660-SD025,Seattle: Capitol Hill & Central Area,geography 3.0: review
+42660-SD026,"Seattle: First Hill, Beacon Hill & Columbia City",geography 3.0: review
+42660-SD027,Kirkland & Mercer Island,geography 3.0: review
+42660-SD028,"Bothell, Kenmore & Cottage Lake",geography 3.0: review
+42660-SD029,Redmond,geography 3.0: review
+42660-SD030,"Burien, SeaTac & Tukwila",geography 3.0: review
+42660-SD031,"Renton, Fairwood & Newcastle",geography 3.0: review
+44060-SD001,Stevens County,geography 3.0: review
+44060-SD002,"Mead, Deer Park & Liberty Lake",geography 3.0: review
+44060-SD003,Spokane Valley,geography 3.0: review
+44060-SD004,Spokane: North Side,geography 3.0: review
+44060-SD005,Spokane: Downtown & South Hill,geography 3.0: review
+44180-SD001,Republic & Willard,geography 3.0: review
+44180-SD002,Springfield,geography 3.0: review
+44180-SD003,Nixa & Ozark,geography 3.0: review
+44180-SD004,"Marshfield, Bolivar & Buffalo",geography 3.0: review
+44700-SD001,Stockton: Northwest & Lincoln Village,geography 3.0: review
+44700-SD002,Stockton: North Side,geography 3.0: review
+44700-SD003,Stockton: Downtown & South Stockton,geography 3.0: review
+44700-SD004,Tracy & Mountain House,geography 3.0: review
+44700-SD005,Lathrop,geography 3.0: review
+44700-SD006,Manteca & Ripon,geography 3.0: review
+44700-SD007,Lodi,geography 3.0: review
+44700-SD008,"Country Club, Garden Acres & Escalon",geography 3.0: review
+45060-SD001,"Onondaga, Fairmount & Pompey",geography 3.0: review
+45060-SD002,Syracuse,geography 3.0: review
+45060-SD003,"Cicero, Manlius & DeWitt",geography 3.0: review
+45060-SD004,Madison County,geography 3.0: review
+45060-SD005,"Camillus, Baldwinsville & Skaneateles",geography 3.0: review
+45060-SD006,Oswego County,geography 3.0: review
+45060-SD007,"Clay, Salina & North Syracuse",geography 3.0: review
+45300-SD001,Clearwater,geography 3.0: review
+45300-SD002,Palm Harbor & Dunedin,geography 3.0: review
+45300-SD003,"East Lake, Tarpon Springs & Safety Harbor",geography 3.0: review
+45300-SD004,"Holiday, Elfers & New Port Richey",geography 3.0: review
+45300-SD005,Bayonet Point & Jasmine Estates,geography 3.0: review
+45300-SD006,"Zephyrhills, Shady Hills & Trinity",geography 3.0: review
+45300-SD007,Wesley Chapel & Land O' Lakes,geography 3.0: review
+45300-SD008,"Citrus Park, Keystone & Westchase",geography 3.0: review
+45300-SD009,Town 'n' Country & Egypt Lake-Leto,geography 3.0: review
+45300-SD010,"University, Carrollwood & Lake Magdalene",geography 3.0: review
+45300-SD011,Tampa: South Tampa,geography 3.0: review
+45300-SD012,Tampa: Seminole Heights & West Tampa,geography 3.0: review
+45300-SD013,Tampa: North Tampa & New Tampa,geography 3.0: review
+45300-SD014,"East Lake-Orient Park, Temple Terrace & Thonotosassa",geography 3.0: review
+45300-SD015,Brandon & Palm River-Clair Mel,geography 3.0: review
+45300-SD016,Plant City & Wimauma,geography 3.0: review
+45300-SD017,"Sun City Center, Ruskin & Apollo Beach",geography 3.0: review
+45300-SD018,"Riverview, Valrico & Fish Hawk",geography 3.0: review
+45300-SD019,"Walsingham, Bardmoor & Treasure Island",geography 3.0: review
+45300-SD020,Largo,geography 3.0: review
+45300-SD021,"Pinellas Park, Lealman & Seminole",geography 3.0: review
+45300-SD022,"Gulfport, St. Pete Beach & South Pasadena",geography 3.0: review
+45300-SD023,St. Petersburg,geography 3.0: review
+45300-SD024,Spring Hill & Brooksville,geography 3.0: review
+45780-SD001,"Sylvania, Maumee & Monclova",geography 3.0: review
+45780-SD002,"Bowling Green, Perrysburg & Oregon",geography 3.0: review
+45780-SD003,Toledo: West Toledo & Northwest,geography 3.0: review
+45780-SD004,Toledo: South Toledo & Reynolds Corners,geography 3.0: review
+45780-SD005,Toledo: Downtown & North Toledo,geography 3.0: review
+46060-SD001,"Picture Rocks, Avra Valley & Sells",geography 3.0: review
+46060-SD002,Marana,geography 3.0: review
+46060-SD003,"Drexel Heights, Flowing Wells & Valencia West",geography 3.0: review
+46060-SD004,Casas Adobes & Catalina Foothills,geography 3.0: review
+46060-SD005,"Sahuarita, Green Valley & Vail",geography 3.0: review
+46060-SD006,"Oro Valley, Tanque Verde & Catalina",geography 3.0: review
+46060-SD007,Tucson: Emery Park & Southwest,geography 3.0: review
+46060-SD008,Tucson: Eastside & Kingston Knolls,geography 3.0: review
+46060-SD009,Tucson: Far East & Civano,geography 3.0: review
+46060-SD010,Tucson: Downtown & Amphitheater,geography 3.0: review
+46060-SD011,Tucson: Kleindale & Northeast,geography 3.0: review
+46140-SD001,Tulsa: Downtown & North Tulsa,geography 3.0: review
+46140-SD002,Tulsa: Brookside & South Tulsa,geography 3.0: review
+46140-SD003,Tulsa: East Tulsa,geography 3.0: review
+46140-SD004,Tulsa: Southeast & Woodland Hills,geography 3.0: review
+46140-SD005,"Sand Springs, Sapulpa & Bristow",geography 3.0: review
+46140-SD006,"Bixby, Jenks & Glenpool",geography 3.0: review
+46140-SD007,Owasso & Collinsville,geography 3.0: review
+46140-SD008,Broken Arrow: South & West,geography 3.0: review
+46140-SD009,"Claremore, Catoosa & Verdigris",geography 3.0: review
+46140-SD010,"Coweta, Wagoner & East Broken Arrow",geography 3.0: review
+46520-SD001,"Mililani Mauka, Wahiawa & North Shore",geography 3.0: review
+46520-SD002,"Pearl City, Aiea & Halawa",geography 3.0: review
+46520-SD003,"East Honolulu, Kailua & Kaneohe",geography 3.0: review
+46520-SD004,"Honolulu: Kalihi, Liliha & Moanalua",geography 3.0: review
+46520-SD005,"Honolulu: Downtown, Palama & Kakaako",geography 3.0: review
+46520-SD006,"Honolulu: Manoa, Makiki & Nuuanu",geography 3.0: review
+46520-SD007,"Honolulu: Waikiki, Kaimuki & Moiliili",geography 3.0: review
+46520-SD008,"Kapolei, Makakilo & Waianae",geography 3.0: review
+46520-SD009,"Waipahu, Mililani Town & Schofield Barracks",geography 3.0: review
+46520-SD010,"Ewa Gentry, Ewa Beach & Ocean Pointe",geography 3.0: review
+47260-SD001,Williamsburg & James City,geography 3.0: review
+47260-SD002,Newport News,geography 3.0: review
+47260-SD003,York County & Gloucester,geography 3.0: review
+47260-SD004,Hampton & Poquoson,geography 3.0: review
+47260-SD005,Virginia Beach: Kempsville,geography 3.0: review
+47260-SD006,Virginia Beach: Bayside & Great Neck,geography 3.0: review
+47260-SD007,Virginia Beach: Kings Grant & Seatack,geography 3.0: review
+47260-SD008,Virginia Beach: Landstown & Pungo,geography 3.0: review
+47260-SD009,"Suffolk, Smithfield & Grassfield",geography 3.0: review
+47260-SD010,Chesapeake: West Chesapeake,geography 3.0: review
+47260-SD011,Chesapeake: Central & North Chesapeake,geography 3.0: review
+47260-SD012,Chesapeake: Great Bridge,geography 3.0: review
+47260-SD013,"Currituck, Camden & Gates",geography 3.0: review
+47260-SD014,Portsmouth,geography 3.0: review
+47260-SD015,Norfolk: Naval Base & Willoughby,geography 3.0: review
+47260-SD016,Norfolk: Downtown & Ghent,geography 3.0: review
+47260-SD017,Norfolk: Norview & Park Place,geography 3.0: review
+47900-SD001,Washington: Upper Northwest,geography 3.0: review
+47900-SD002,"Washington: Columbia Heights, Brightwood & Takoma",geography 3.0: review
+47900-SD003,"Washington: Downtown, West End & Southwest",geography 3.0: review
+47900-SD004,"Washington: Brookland, Ivy City & Shaw",geography 3.0: review
+47900-SD005,Washington: East of the River,geography 3.0: review
+47900-SD006,Jefferson County,geography 3.0: review
+47900-SD007,"Leesburg, Lansdowne & South Riding",geography 3.0: review
+47900-SD008,"Ashburn, Sterling & Brambleton",geography 3.0: review
+47900-SD009,Arlington: West Arlington & Shirlington,geography 3.0: review
+47900-SD010,Alexandria,geography 3.0: review
+47900-SD011,Arlington: East Arlington,geography 3.0: review
+47900-SD012,Frederick,geography 3.0: review
+47900-SD013,"Ballenger Creek, Urbana & Brunswick",geography 3.0: review
+47900-SD014,Germantown & Poolesville,geography 3.0: review
+47900-SD015,Gaithersburg,geography 3.0: review
+47900-SD016,Potomac & North Potomac,geography 3.0: review
+47900-SD017,"Montgomery Village, Clarksburg & Damascus",geography 3.0: review
+47900-SD018,Rockville & Redland,geography 3.0: review
+47900-SD019,"Burke Centre, Fairfax Station & Newington Forest",geography 3.0: review
+47900-SD020,"Oakton, Fairfax City & Merrifield",geography 3.0: review
+47900-SD021,"Burke, Springfield & West Springfield",geography 3.0: review
+47900-SD022,"Annandale, West Falls Church & Bailey's Crossroads",geography 3.0: review
+47900-SD023,"Fort Hunt, Woodlawn & Lorton",geography 3.0: review
+47900-SD024,"Chillum, College Park & Hyattsville",geography 3.0: review
+47900-SD025,"Landover, New Carrollton & Bladensburg",geography 3.0: review
+47900-SD026,"Laurel, South Laurel & Greenbelt",geography 3.0: review
+47900-SD027,"Bowie, Mitchellville & Kettering",geography 3.0: review
+47900-SD028,"Fauquier, Culpeper & Warren",geography 3.0: review
+47900-SD029,"Manassas, Gainesville & Linton Hall",geography 3.0: review
+47900-SD030,Lake Ridge & Woodbridge,geography 3.0: review
+47900-SD031,Bethesda & Chevy Chase,geography 3.0: review
+47900-SD032,Wheaton & North Bethesda,geography 3.0: review
+47900-SD033,"Aspen Hill, Olney & Glenmont",geography 3.0: review
+47900-SD034,Silver Spring & Takoma Park,geography 3.0: review
+47900-SD035,"Fairland, Colesville & White Oak",geography 3.0: review
+47900-SD036,Fredericksburg & Spotsylvania,geography 3.0: review
+47900-SD037,Stafford County,geography 3.0: review
+47900-SD038,"Dale City, Montclair & Dumfries",geography 3.0: review
+47900-SD039,Centreville,geography 3.0: review
+47900-SD040,"Fair Oaks, Chantilly & Franklin Farm",geography 3.0: review
+47900-SD041,"Reston, Herndon & Great Falls",geography 3.0: review
+47900-SD042,"McLean, Tysons & Idylwood",geography 3.0: review
+47900-SD043,Charles County,geography 3.0: review
+47900-SD044,"Suitland, Oxon Hill & Camp Springs",geography 3.0: review
+47900-SD045,"Clinton, Fort Washington & Brandywine",geography 3.0: review
+48620-SD001,Wichita: West Wichita,geography 3.0: review
+48620-SD002,Wichita: Downtown & South Wichita,geography 3.0: review
+48620-SD003,Wichita: Central & Northeast,geography 3.0: review
+48620-SD004,Wichita: East Wichita,geography 3.0: review
+48620-SD005,"Newton, Maize & Bel Aire",geography 3.0: review
+48620-SD006,"Derby, Haysville & Mulvane",geography 3.0: review
+48620-SD007,"Andover, El Dorado & Augusta",geography 3.0: review
+49180-SD001,Davie & Yadkin,geography 3.0: review
+49180-SD002,Davidson County,geography 3.0: review
+49180-SD003,Clemmons & Lewisville,geography 3.0: review
+49180-SD004,Winston-Salem: Reynolda & Southwest,geography 3.0: review
+49180-SD005,"Winston-Salem: Downtown, North & East",geography 3.0: review
+49180-SD006,Winston-Salem: Ardmore & South Side,geography 3.0: review
+49180-SD007,Kernersville & Stokes County,geography 3.0: review
+49340-SD001,"Southbridge, Auburn & Oxford",geography 3.0: review
+49340-SD002,"Grafton, Millbury & Northbridge",geography 3.0: review
+49340-SD003,"Shrewsbury, Westborough & Northborough",geography 3.0: review
+49340-SD004,"Milford, Uxbridge & Blackstone",geography 3.0: review
+49340-SD005,"Gardner, Athol & Winchendon",geography 3.0: review
+49340-SD006,"Holden, Spencer & Rutland",geography 3.0: review
+49340-SD007,"Leominster, Fitchburg & Clinton",geography 3.0: review
+49340-SD008,Worcester: North Worcester,geography 3.0: review
+49340-SD009,Worcester: Downtown & South Worcester,geography 3.0: review

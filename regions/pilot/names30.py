@@ -103,7 +103,7 @@ def main():
                 p_ = plain(cname.get(o2, ""))
                 if p_ and p_ not in ns:
                     ns.append(p_)
-            names[("community", k)] = join(ns[:2]); src[("community", k)] = "drawn on"
+            n2 = join(ns[:2]); names[("community", k)] = n2 if len(n2) <= 44 else ns[0] if ns else n2; src[("community", k)] = "drawn on"
     parts = collections.defaultdict(list)
     for k, o in part_of.items():
         parts[o].append(k)
@@ -178,11 +178,12 @@ def main():
                 names[(r["level"], r["id"])] = r["name"].strip(); src[(r["level"], r["id"])] = "review"
     # repeats in a metro: a compass part among namesakes, then a number
     mem = {"community": CM, "subdistrict": SD, "district": DM, "submetro": members("subregion_id")}
+    metro_of = {lv: {k: G[ts[0]]["cbsa"] for k, ts in m_.items()} for lv, m_ in mem.items()}   # kept community IDs start with a county code
     for lv in ("community", "subdistrict", "district", "submetro"):
         grp = collections.defaultdict(list)
         for (l, k), n in names.items():
             if l == lv:
-                grp[(k[:5], n)].append(k)
+                grp[(metro_of[lv][k], n)].append(k)
         for (cb, n), ks in grp.items():
             if len(ks) < 2:
                 continue
@@ -191,10 +192,16 @@ def main():
             sp = max(math.hypot(xy(mem[lv][k])[0] - c0[0], xy(mem[lv][k])[1] - c0[1]) for k in ks)
             for k in free:
                 c = xy(mem[lv][k]); names[(lv, k)] = f"{n} ({compass(c[0] - c0[0], c[1] - c0[1], central=0.25 * sp)})"
+        dbl = re.compile(r"^(.*) \(([^()]+)\) \(([^()]+)\)$")   # two compass parts: one qualifier
+        for (l, k), n in list(names.items()):
+            m_ = dbl.match(n) if l == lv else None
+            if m_:
+                base, q1, q2 = m_.groups()
+                names[(l, k)] = f"{base} ({q1} 2)" if q1 == q2 else f"{base} ({q1}, {q2})"
         grp = collections.defaultdict(list)
         for (l, k), n in names.items():
             if l == lv:
-                grp[(k[:5], n)].append(k)
+                grp[(metro_of[lv][k], n)].append(k)
         for (cb, n), ks in grp.items():
             if len(ks) > 1:
                 for i, k in enumerate(sorted(ks)[1:], 2):

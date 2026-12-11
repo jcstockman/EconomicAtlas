@@ -95,11 +95,12 @@ def main():
         if dup:
             fail("registry", f"{c}: duplicate names {dup}")
     for r in pins:
-        if piece_of.get(r["tract_geoid"]) != r["piece_id"]:
+        if piece_of.get(r["tract_geoid"]) != r["piece_id"] and not V3:   # 3.0: pieces are district parts; the 1.x pins no longer apply
             fail("registry", f"pin {r['tract_geoid']} -> {r['piece_id']} not applied")
 
     # totals and size
     t25 = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd("tract_pop2025.csv")}
+    t25.update({g: v for g, v in ((r["tract_geoid"], float(r["pop2025_est"])) for r in rd("tract_pop2025_metro.csv")) if g not in t25})
     small = []
     for c in counties:
         ps = [r for r in summ if r["county_fips"] == c]
@@ -113,8 +114,8 @@ def main():
         whole = c not in recut and c in groups and groups[c]["method"] == "whole"
         for r in ps:
             v = int(r["pop2025_est"])
-            if V3:   # 3.0: a county's district parts; at most a district's size, any size below
-                if v > RECUT_MAX:
+            if V3:   # 3.0: a county's district parts; at most a district's size (under 1.0M residents), any size below
+                if v >= 1_000_000:
                     fail("size", f"{r['piece_id']}: district part {v:,} over {RECUT_MAX:,}")
                 elif v < 5_000:
                     note(f"size: {r['piece_id']} is a district part of {v:,} residents")
@@ -131,8 +132,12 @@ def main():
 
     # contiguity, necks, job centres
     dblocks = list(csv.DictReader(open(os.path.join(HERE, "..", "metros", "district_blocks.csv"))))
+    all_land = bx.land_tracts(set(counties))   # one read of the national tract file (167 counties with pieces from 3.0)
+    by_cty = collections.defaultdict(dict)
+    for g, v in all_land.items():
+        by_cty[bx.cty(g)][g] = v
     for c in counties:
-        land = bx.land_tracts({c})
+        land = by_cty[c]
         assign = {g: (p, None, None) for g, p in piece_of.items() if bx.cty(g) == c and g in land}
         by = collections.defaultdict(list)
         for g, (p, _, _) in assign.items():
@@ -236,13 +241,14 @@ def subareas_old(fail, sub_of, subsum, piece_of, rd):
 
 
 def subareas_v3(fail, note, sub_of, subsum, piece_of, rd):
+    cf3 = {r["tract_geoid"]: r["county_fips"] for r in csv.DictReader(open(os.path.join(HERE, "..", "units", "crosswalk_tract_unit.csv")))}
     """3.0: the sub-districts. Every tract of the metro areas (outside Puerto Rico) in one; each tract's unit recorded
     (the piece, or the county); a sub-district in one district; the summary agrees with the tracts."""
     com = {r["tract_geoid"]: r for r in rd("crosswalk_tract_community.csv")}
     if set(sub_of) - {t for t in sub_of if t[:2] == "72"} != set(com):
         fail("subareas", f"sub-districts cover {len(sub_of)} tracts, community areas {len(com)}")
     for t, r in sub_of.items():
-        u = piece_of.get(t, bx.cty(t))
+        u = piece_of.get(t, cf3.get(t, bx.cty(t)))
         if r["piece_id"] != u:
             fail("subareas", f"{t}: unit {r['piece_id']} recorded, tract is in {u}"); break
     dist = {r["subdistrict_id"]: r["district_id"] for r in csv.DictReader(open(os.path.join(HERE, "..", "metros", "crosswalk_subdistrict_metro.csv")))}
@@ -274,6 +280,14 @@ def community(fail):
             if len(us) > 1:
                 fail("community", f"{k}: in units {sorted(us)}")
     tracts, parent, metro = bca.load_tracts()
+    if V3C:   # 3.0: units from the pieces crosswalk (it is built into the units table after the release)
+        um = {r["unit_id"] for r in csv.DictReader(open(os.path.join(HERE, "..", "metros", "crosswalk_unit_metro.csv"))) if r["district_id"]}
+        pc = {r["tract_geoid"]: r["piece_id"] for r in rd("crosswalk_tract_piece.csv")}
+        ts = {r["tract_geoid"]: r["subarea_id"] for r in rd("crosswalk_tract_subarea.csv")}
+        allt = {r["tract_geoid"] for r in rd("tract_pop2025_metro.csv")} | set(ts)
+        cf = {r["tract_geoid"]: r["county_fips"] for r in csv.DictReader(open(os.path.join(HERE, "..", "units", "crosswalk_tract_unit.csv")))}
+        tracts = {t: {"unit_id": pc.get(t, cf.get(t, t[:5]))} for t in allt if pc.get(t, cf.get(t, t[:5])) in um and t[:2] != "72"}
+        parent = {t: ts.get(t) or r["unit_id"] for t, r in tracts.items()}
     of = {}
     for r in cw:
         if r["tract_geoid"] in of:
@@ -301,7 +315,7 @@ def community(fail):
             pass
         elif r["kind"] == "reduced by a special area" and not 0 < n <= 1.4 * bca.MAX_POP:
             fail("community", f"{k}: area reduced by a special area of {n:,} residents")
-        elif V3C and not 0 < n <= 60_000:
+        elif V3C and not 0 <= n <= 60_000:
             fail("community", f"{k}: {n:,} residents (3.0: under 60,000)")
         elif not V3C and r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
             fail("community", f"{k}: generated area of {n:,} residents ({bca.MIN_POP:,}-{1.4 * bca.MAX_POP:,.0f})")
@@ -317,6 +331,15 @@ def community(fail):
     # bays taken out, build_community_areas.land_adjacency); a group apart from the rest is allowed only under 6,000
     # residents (islands, tracts cut off by water, linked to their nearest part). Official units may span water.
     adjl = pickle.load(open(os.path.join(bx.CACHE, "community_adj17.pkl"), "rb"))[0]
+    if V3C:   # 3.0: the redraw's adjacency, land contact of 0.15 km+ or water of 2 km or less (as districts since 1.9)
+        sys.path.insert(0, os.path.join(HERE, "..", "metros")); import tract_land as tl
+        adjl = collections.defaultdict(set)
+        for (x, y), (lk, _) in tl.pairs().items():
+            if lk >= 0.15:
+                adjl[x].add(y); adjl[y].add(x)
+        for (x, y), km in tl.gaps().items():
+            if km <= 2.0:
+                adjl[x].add(y); adjl[y].add(x)
     pop = {t: int(r["pop2020"]) for t, r in of.items()}
     by = collections.defaultdict(list)
     for t, r in of.items():

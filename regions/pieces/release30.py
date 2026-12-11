@@ -560,8 +560,118 @@ def pops():
     print(f"2025 residents set from the units for {len(cp)} community areas")
 
 
+def piece_name(cands, limit=45):
+    """the first name that fits: three, two or one of the largest sub-districts, else the district's name"""
+    for n in cands:
+        if n and len(n) <= limit:
+            return n
+    return cands[-1][:limit].rsplit(" ", 1)[0] if cands and cands[-1] else ""
+
+
+def rename():
+    """Names from out/names30.csv into every 3.0 file (no geometry rebuilt), and names of the pieces new in 3.0 recomputed
+    (at most 45 characters). Run after a review changes names30.csv."""
+    NM = {(r["level"], r["id"]): r["name"] for r in rd(os.path.join(PO, "names30.csv"))}
+    t25 = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd(os.path.join(HERE, "tract_pop2025_metro.csv"))}
+    G = {r["tract_geoid"]: r for r in rd(os.path.join(PO, "geo30_tracts.csv"))}
+    reg = rd(os.path.join(HERE, "piece_registry.csv"))
+    pxw = rd(os.path.join(HERE, "crosswalk_tract_piece.csv"))
+    pts = collections.defaultdict(list)
+    for r in pxw:
+        pts[r["piece_id"]].append(r["tract_geoid"])
+    dpop = collections.Counter()
+    for t, r in G.items():
+        dpop[r["district_id"]] += t25.get(t, 0)
+    pname = {}
+    frozen = os.path.exists(os.path.join(HERE, "releases", VERSION, "piece_registry.csv"))   # a frozen release keeps its piece names
+    for r in reg:
+        if not frozen and r["status"] == "active" and r["since_version"] == VERSION and pts.get(r["piece_id"]):
+            ts = pts[r["piece_id"]]; sp = collections.Counter(); d = G[ts[0]]["district_id"]
+            for t in ts:
+                sp[G[t]["subdistrict_id"]] += t25.get(t, 0)
+            top = [NM[("subdistrict", k)] for k, _ in sp.most_common(3)]
+            dn = NM[("district", d)]
+            whole = sum(t25.get(t, 0) for t in ts) >= 0.9 * dpop[d]
+            pname[r["piece_id"]] = piece_name(([dn] if whole else []) + [join(top[:3]), join(top[:2]), top[0], dn])
+            r["piece_name"] = pname[r["piece_id"]]
+    # names unique within each county
+    seen = collections.Counter((r["county_fips"], r["piece_name"]) for r in reg if r["status"] == "active")
+    for r in reg:
+        if r["status"] == "active" and seen[(r["county_fips"], r["piece_name"])] > 1 and r["piece_id"] in pname:
+            r["piece_name"] = pname[r["piece_id"]] = piece_name([r["piece_name"][:38] + " " + r["piece_id"][-2:]])
+    wr(os.path.join(HERE, "piece_registry.csv"), reg)
+    allp = {r["piece_id"]: r["piece_name"] for r in reg if r["status"] == "active"}
+    for r in pxw:
+        r["piece_name"] = allp.get(r["piece_id"], r["piece_name"])
+    wr(os.path.join(HERE, "crosswalk_tract_piece.csv"), pxw)
+    ps = rd(os.path.join(HERE, "pieces_summary.csv"))
+    for r in ps:
+        r["piece_name"] = allp.get(r["piece_id"], r["piece_name"])
+    wr(os.path.join(HERE, "pieces_summary.csv"), ps)
+    g = json.load(open(os.path.join(HERE, "pieces.geojson")))
+    for f in g["features"]:
+        f["properties"]["name"] = allp.get(f["properties"]["piece_id"], f["properties"]["name"])
+    json.dump(g, open(os.path.join(HERE, "pieces.geojson"), "w"), separators=(",", ":"))
+    cs = rd(os.path.join(HERE, "community_areas_summary.csv"))
+    for r in cs:
+        r["name"] = NM.get(("community", r["community_id"]), r["name"]); r["parent_name"] = NM.get(("subdistrict", r["parent_id"]), r["parent_name"])
+    wr(os.path.join(HERE, "community_areas_summary.csv"), cs)
+    g = json.load(open(os.path.join(HERE, "community_areas.geojson")))
+    for f in g["features"]:
+        f["properties"]["name"] = NM.get(("community", f["properties"]["community_id"]), f["properties"]["name"])
+    json.dump(g, open(os.path.join(HERE, "community_areas.geojson"), "w"), separators=(",", ":"))
+    ss = rd(os.path.join(HERE, "subareas_summary.csv"))
+    for r in ss:
+        r["name"] = NM.get(("subdistrict", r["subarea_id"]), r["name"])
+    wr(os.path.join(HERE, "subareas_summary.csv"), ss)
+    sn = rd(os.path.join(HERE, "subarea_names.csv"))
+    for r in sn:
+        r["name"] = NM.get(("subdistrict", r["subarea_id"]), r["name"])
+    wr(os.path.join(HERE, "subarea_names.csv"), sn)
+    g = json.load(open(os.path.join(HERE, "subareas.geojson")))
+    for f in g["features"]:
+        p_ = f["properties"]; p_["name"] = NM.get(("subdistrict", p_["subarea_id"]), p_["name"]); p_["piece_name"] = allp.get(p_["piece_id"], p_.get("piece_name"))
+    json.dump(g, open(os.path.join(HERE, "subareas.geojson"), "w"), separators=(",", ":"))
+    sx = rd(os.path.join(M, "crosswalk_subdistrict_metro.csv"))
+    for r in sx:
+        r["name"] = NM.get(("subdistrict", r["subdistrict_id"]), r["name"])
+    wr(os.path.join(M, "crosswalk_subdistrict_metro.csv"), sx)
+    sdp = collections.defaultdict(list)
+    for r in sx:
+        sdp[r["district_id"]].append((-int(r["pop2025"]), r["name"]))
+    for fn, key, lv in (("districts", "district_id", "district"), ("subregions", "subregion_id", "submetro")):
+        rows = rd(os.path.join(M, fn + ".csv"))
+        for r in rows:
+            if (lv, r[key]) in NM:
+                r["name"] = NM[(lv, r[key])]
+                if lv == "district":
+                    r["members"] = "; ".join(n for _, n in sorted(sdp[r[key]]))
+        wr(os.path.join(M, fn + ".csv"), rows)
+        by = {r[key]: r for r in rows}
+        g = json.load(open(os.path.join(M, fn + ".geojson")))
+        for f in g["features"]:
+            k = f["properties"][key]
+            if (lv, k) in NM:
+                f["properties"]["name"] = by[k]["name"]
+                if lv == "district":
+                    f["properties"]["members"] = by[k]["members"]
+        json.dump(g, open(os.path.join(M, fn + ".geojson"), "w"), separators=(",", ":"))
+    mn = rd(os.path.join(M, "metro_names.csv"))
+    for r in mn:
+        lv = "district" if r["level"] == "district" else "submetro"
+        r["name"] = NM.get((lv, r["id"]), r["name"])
+    wr(os.path.join(M, "metro_names.csv"), mn)
+    pl = rd(os.path.join(M, "subregion_plan.csv"))
+    for r in pl:
+        r["name"] = NM.get(("submetro", r["submetro"]), r["name"])
+    wr(os.path.join(M, "subregion_plan.csv"), pl)
+    print(f"names written; {len(pname)} piece names (new in 3.0) recomputed, longest {max(map(len, allp.values()))} characters")
+
+
 if __name__ == "__main__":
-    if "--pops" in sys.argv:
+    if "--names" in sys.argv:
+        rename()
+    elif "--pops" in sys.argv:
         pops()
     else:
         main()

@@ -1,282 +1,758 @@
 piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
-04013-01,04013,04013061013,"Buckeye, Goodyear & Avondale",active,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was Central & West Phoenix); renamed after local review (was Outer West Valley: Surprise & Goodyear); 2.0: re-cut at the 1.9.1 district lines
-04013-02,04013,04013522903,"Gilbert, Chandler & Queen Creek",active,1.0,"1.4: Maricopa re-split on sub-county 2025 estimates (was Tempe, Chandler & South Mountain); 2.0: re-cut at the 1.9.1 district lines"
-04013-03,04013,04013104215,Glendale & South Peoria,active,1.0,"1.4: Maricopa re-split on sub-county 2025 estimates (was West Valley); renamed after local review (was North Phoenix, Glendale & Peoria); 2.0: re-cut at the 1.9.1 district lines"
-04013-04,04013,04013103206,Scottsdale & Northeast Phoenix,active,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was North Phoenix); 2.0: re-cut at the 1.9.1 district lines
-04013-05,04013,04013420710,Mesa,active,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was Mesa & Gilbert)
+01073-01,01073,01073012703,"Birmingham, Hoover & Bessemer",active,3.0,3.0: a district part of its county (geography release 3.0)
+01073-02,01073,01073011114,"Center Point, Gardendale & Forestdale",active,3.0,3.0: a district part of its county (geography release 3.0)
+01089-01,01089,01089010905,"Meridianville, Harvest & Hazel Green",active,3.0,3.0: a district part of its county (geography release 3.0)
+01089-02,01089,01089010612,Huntsville,active,3.0,3.0: a district part of its county (geography release 3.0)
+04013-01,04013,04013061013,"Buckeye, Goodyear & Avondale",retired,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was Central & West Phoenix); renamed after local review (was Outer West Valley: Surprise & Goodyear); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-02,04013,04013522903,"Gilbert, Chandler & Queen Creek",active,1.0,"1.4: Maricopa re-split on sub-county 2025 estimates (was Tempe, Chandler & South Mountain); 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)"
+04013-03,04013,04013104215,Glendale & South Peoria,retired,1.0,"1.4: Maricopa re-split on sub-county 2025 estimates (was West Valley); renamed after local review (was North Phoenix, Glendale & Peoria); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut"
+04013-04,04013,04013103206,Scottsdale & Northeast Phoenix,retired,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was North Phoenix); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-05,04013,04013420710,Mesa,active,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was Mesa & Gilbert); 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
 04013-06,04013,04013611500,"Scottsdale, Paradise Valley & Camelback East",retired,1.0,retired in 1.4: anchor tract no longer marks its own piece
-04013-07,04013,04013107201,"West Phoenix: Maryvale, Estrella & Laveen",active,1.4,1.4: Maricopa re-split on sub-county 2025 estimates (was Phoenix / unincorporated / Tolleson); 2.0: re-cut at the 1.9.1 district lines
-04013-08,04013,04013116712,"Tempe, Ahwatukee & West Chandler",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04013-09,04013,04013611500,"North Phoenix, Anthem & North Peoria",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04013-10,04013,04013061034,"Surprise, El Mirage & Sun City",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04013-11,04013,04013106900,North Central Phoenix: Alhambra & Sunnyslope,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04013-12,04013,04013116612,Downtown & South Phoenix,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04013-13,04013,04013104000,North Mountain & Moon Valley,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04013-14,04013,04013113701,Camelback East: Arcadia & Biltmore,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-04019-01,04019,04019000800,"Tucson, Catalina Foothills & Oro Valley",active,1.0,2.0: re-cut at the 1.9.1 district lines
-04019-02,04019,04019004648,"Marana, Green Valley & West Tucson",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06001-01,06001,06001435103,"Fremont, Hayward & Union City",active,1.0,renamed 1.3.1 (was Southern Alameda & Tri-Valley): local review; 2.0: re-cut at the 1.9.1 district lines
-06001-02,06001,06001405200,Oakland & Berkeley,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06001-03,06001,06001450751,Tri-Valley & Castro Valley,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06013-01,06013,06013338201,"Richmond, Concord & Antioch",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06013-02,06013,06013355115,"San Ramon Valley, Brentwood & Oakley",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06019-01,06019,06019002601,"Fresno, Clovis & the Westside",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06019-02,06019,06019006700,"Sanger, Reedley & Parlier",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06029-01,06029,06029003208,"Southeast Bakersfield, Oildale & East Kern",active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines
-06029-02,06029,06029002820,"Bakersfield, Delano & Wasco",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
+04013-07,04013,04013107201,"West Phoenix: Maryvale, Estrella & Laveen",active,1.4,1.4: Maricopa re-split on sub-county 2025 estimates (was Phoenix / unincorporated / Tolleson); 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+04013-08,04013,04013116712,"Tempe, Ahwatukee & West Chandler",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-09,04013,04013611500,"North Phoenix, Anthem & North Peoria",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-10,04013,04013061034,"Surprise, El Mirage & Sun City",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-11,04013,04013106900,North Central Phoenix: Alhambra & Sunnyslope,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-12,04013,04013116612,Downtown & South Phoenix,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-13,04013,04013104000,North Mountain & Moon Valley,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-14,04013,04013113701,Camelback East: Arcadia & Biltmore,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04013-15,04013,04013611500,North Phoenix,active,3.0,3.0: a district part of its county (geography release 3.0)
+04013-16,04013,04013061034,"Glendale, Peoria & Surprise",active,3.0,3.0: a district part of its county (geography release 3.0)
+04013-17,04013,04013050612,"Buckeye, Goodyear & Avondale",active,3.0,3.0: a district part of its county (geography release 3.0)
+04013-18,04013,04013610700,"Scottsdale, Tempe & North Valley",active,3.0,3.0: a district part of its county (geography release 3.0)
+04013-19,04013,04013116712,"Central Phoenix, South Mountain & Ahwatukee",active,3.0,3.0: a district part of its county (geography release 3.0)
+04019-01,04019,04019000800,"Tucson, Catalina Foothills & Oro Valley",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04019-02,04019,04019004648,"Marana, Green Valley & West Tucson",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+04019-03,04019,04019004335,"Catalina Foothills, Marana & Green Valley",active,3.0,3.0: a district part of its county (geography release 3.0)
+04019-04,04019,04019004063,South & East Tucson,active,3.0,3.0: a district part of its county (geography release 3.0)
+04019-05,04019,04019002000,Central & North Tucson,active,3.0,3.0: a district part of its county (geography release 3.0)
+05007-01,05007,05007021304,Benton County,active,3.0,3.0: a district part of its county (geography release 3.0)
+05007-02,05007,05007021314,Springdale,active,3.0,3.0: a district part of its county (geography release 3.0)
+05035-01,05035,05035030201,West Memphis,active,3.0,3.0: a district part of its county (geography release 3.0)
+05035-02,05035,05035030804,Marion & Earle,active,3.0,3.0: a district part of its county (geography release 3.0)
+05119-01,05119,05119003202,"North Little Rock, Jacksonville & Sherwood",active,3.0,3.0: a district part of its county (geography release 3.0)
+05119-02,05119,05119004220,Little Rock,active,3.0,3.0: a district part of its county (geography release 3.0)
+05119-03,05119,05119004104,"Benton, Bryant & Hot Springs Village",active,3.0,3.0: a district part of its county (geography release 3.0)
+06001-01,06001,06001435103,"Fremont, Hayward & Union City",active,1.0,renamed 1.3.1 (was Southern Alameda & Tri-Valley): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+06001-02,06001,06001405200,Oakland & Berkeley,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06001-03,06001,06001450751,Tri-Valley & Castro Valley,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06001-04,06001,06001422800,"Oakland, Berkeley & Alameda",active,3.0,3.0: a district part of its county (geography release 3.0)
+06001-05,06001,06001450751,"Tri-Valley, Castro Valley & San Leandro",active,3.0,3.0: a district part of its county (geography release 3.0)
+06013-01,06013,06013338201,"Richmond, Concord & Antioch",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06013-02,06013,06013355115,"San Ramon Valley, Brentwood & Oakley",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06013-03,06013,06013382000,"Richmond, Martinez & Lamorinda",active,3.0,3.0: a district part of its county (geography release 3.0)
+06013-04,06013,06013355115,"Walnut Creek, San Ramon Valley & Brentwood",active,3.0,3.0: a district part of its county (geography release 3.0)
+06013-05,06013,06013355201,"Concord, Pittsburg & Antioch",active,3.0,3.0: a district part of its county (geography release 3.0)
+06019-01,06019,06019002601,"Fresno, Clovis & the Westside",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06019-02,06019,06019006700,"Sanger, Reedley & Parlier",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06019-03,06019,06019005912,"Clovis & Kerman, Coalinga & Mendota",active,3.0,3.0: a district part of its county (geography release 3.0)
+06019-04,06019,06019004212,North & West Fresno,active,3.0,3.0: a district part of its county (geography release 3.0)
+06019-05,06019,06019005805,Central & East Fresno,active,3.0,3.0: a district part of its county (geography release 3.0)
+06029-01,06029,06029003208,"Southeast Bakersfield, Oildale & East Kern",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06029-02,06029,06029002820,"Bakersfield, Delano & Wasco",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06029-03,06029,06029003208,Bakersfield,active,3.0,3.0: a district part of its county (geography release 3.0)
+06029-04,06029,06029006202,"Oildale, East Bakersfield & East Kern",active,3.0,3.0: a district part of its county (geography release 3.0)
+06029-05,06029,06029004101,"Delano, Wasco & Shafter",active,3.0,3.0: a district part of its county (geography release 3.0)
 06037-01,06037,06037980005,"Torrance, Beach Cities & Harbor",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-02,06037,06037702501,Westside,active,1.0,2.0: re-cut at the 1.9.1 district lines
+06037-02,06037,06037702501,Westside,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06037-03,06037,06037131801,"West Valley, Calabasas & Brentwood",active,1.0,renamed 1.3.1 (was West San Fernando Valley): local review; 2.0: re-cut at the 1.9.1 district lines
-06037-04,06037,06037408005,East San Gabriel Valley & Pomona,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-05,06037,06037102105,East Valley & Burbank,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-06,06037,06037211420,"Downtown, Koreatown & Silver Lake",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-07,06037,06037571201,"Long Beach, Lakewood & Cerritos",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-08,06037,06037431800,"Pasadena, Alhambra & Foothill Cities",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-09,06037,06037910814,"Antelope Valley, Castaic & Stevenson Ranch",active,1.0,2.0: re-cut at the 1.9.1 district lines
+06037-04,06037,06037408005,East San Gabriel Valley & Pomona,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-05,06037,06037102105,East Valley & Burbank,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-06,06037,06037211420,"Downtown, Koreatown & Silver Lake",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-07,06037,06037571201,"Long Beach, Lakewood & Cerritos",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-08,06037,06037431800,"Pasadena, Alhambra & Foothill Cities",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-09,06037,06037910814,"Antelope Valley, Castaic & Stevenson Ranch",active,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
 06037-10,06037,06037532900,Crenshaw & South Central,retired,1.0,2.0: retired in the district re-cut
-06037-11,06037,06037242202,"Watts, Compton & Southeast Cities",active,1.0,"renamed 1.3.1 (was South LA, Compton & Southeast Cities): local review; 2.0: re-cut at the 1.9.1 district lines"
-06037-12,06037,06037500800,"East LA, Montebello & Pico Rivera",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06037-13,06037,06037502303,"Whittier, Norwalk & La Mirada",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-14,06037,06037600100,"Inglewood, Hawthorne & Gardena",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-15,06037,06037238000,"Crenshaw, Baldwin Hills & Vermont Square",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-16,06037,06037181000,Northeast LA & Boyle Heights,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-17,06037,06037920121,Santa Clarita,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
+06037-11,06037,06037242202,"Watts, Compton & Southeast Cities",retired,1.0,"renamed 1.3.1 (was South LA, Compton & Southeast Cities): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut"
+06037-12,06037,06037500800,"East LA, Montebello & Pico Rivera",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-13,06037,06037502303,"Whittier, Norwalk & La Mirada",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-14,06037,06037600100,"Inglewood, Hawthorne & Gardena",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+06037-15,06037,06037238000,"Crenshaw, Baldwin Hills & Vermont Square",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-16,06037,06037181000,Northeast LA & Boyle Heights,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-17,06037,06037920121,Santa Clarita,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06037-18,06037,06037300800,Glendale & the Crescenta Valley,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-19,06037,06037700200,"Mid-Wilshire, Hancock Park & West Hollywood",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-20,06037,06037320300,"Pacoima, Sylmar & San Fernando",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-21,06037,06037127400,Van Nuys & Sherman Oaks,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-22,06037,06037228800,USC & Historic South-Central,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-23,06037,06037120400,"Granada Hills, Panorama City & North Hills",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-24,06037,06037433103,El Monte & South El Monte,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06037-25,06037,06037482002,Monterey Park & Rosemead,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06059-01,06059,06059062646,"Newport-Mesa, Lake Forest & Aliso Viejo",active,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines
-06059-02,06059,06059011601,"North County: Anaheim, Fullerton & Orange",active,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-06059-03,06059,06059099241,West County: Huntington Beach & Garden Grove,active,1.0,renamed in 1.2 (0.9M cap)
-06059-04,06059,06059074405,Santa Ana,active,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-06059-05,06059,06059062614,Irvine & Tustin,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06059-06,06059,06059032059,South County: Mission Viejo & San Clemente,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06059-07,06059,06059086901,West Anaheim,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06065-01,06065,06065031702,"Riverside, Corona & Jurupa Valley",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06065-02,06065,06065042726,"Temecula, Murrieta & Hemet",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06065-03,06065,06065045233,Coachella Valley & Desert,active,1.0,
-06065-04,06065,06065043823,"Banning, Beaumont & San Jacinto",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06065-05,06065,06065042212,North & West Moreno Valley,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06065-06,06065,06065043001,Lake Elsinore & Canyon Lake,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06067-01,06067,06067005101,"Sacramento, Elk Grove & Rancho Cordova",active,1.0,
-06067-02,06067,06067007503,"Natomas, Arden-Arcade & Citrus Heights",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06067-03,06067,06067008508,Folsom & Orangevale,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06071-01,06071,06071004902,San Bernardino Valley,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06071-02,06071,06071001501,"West End: Ontario, Rancho & Chino",active,1.0,
-06071-03,06071,06071009712,High Desert & Mountains,active,1.0,
-06071-04,06071,06071002602,West Fontana,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06073-01,06073,06073020023,Escondido & San Marcos,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06073-02,06073,06073012101,South Bay & Southeastern San Diego,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06073-03,06073,06073009706,"Pacific Beach, La Jolla & Mira Mesa",active,1.0,"renamed in 1.2 (0.9M cap); renamed 1.3.1 (was La Jolla, Mira Mesa, Poway & Encinitas): local review; 2.0: re-cut at the 1.9.1 district lines"
+06037-19,06037,06037700200,"Mid-Wilshire, Hancock Park & West Hollywood",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-20,06037,06037320300,"Pacoima, Sylmar & San Fernando",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-21,06037,06037127400,Van Nuys & Sherman Oaks,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-22,06037,06037228800,USC & Historic South-Central,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-23,06037,06037120400,"Granada Hills, Panorama City & North Hills",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-24,06037,06037433103,El Monte & South El Monte,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-25,06037,06037482002,Monterey Park & Rosemead,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06037-26,06037,06037406103,San Gabriel Valley,active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-27,06037,06037265301,"Westside, Hollywood & Mid-City",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-28,06037,06037550700,"Compton, Downey & Southeast Cities",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-29,06037,06037920121,Santa Clarita & Northeast Valley,active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-30,06037,06037310900,"Burbank, North Hollywood & Sherman Oaks",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-31,06037,06037502303,"Whittier, Norwalk & Lakewood",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-32,06037,06037700200,"Hollywood, Koreatown & West Adams",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-33,06037,06037401707,"West Covina, Pomona & Diamond Bar",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-34,06037,06037207902,"Downtown, Northeast Los Angeles & Boyle",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-35,06037,06037240700,"Crenshaw, South Los Angeles & Watts",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-36,06037,06037577000,Long Beach,active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-37,06037,06037482002,"East Los Angeles, Alhambra & Montebello",active,3.0,3.0: a district part of its county (geography release 3.0)
+06059-01,06059,06059062646,"Newport-Mesa, Lake Forest & Aliso Viejo",retired,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06059-02,06059,06059011601,"North County: Anaheim, Fullerton & Orange",retired,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06059-03,06059,06059099241,West County: Huntington Beach & Garden Grove,retired,1.0,renamed in 1.2 (0.9M cap); 3.0: retired in the geography 3.0 re-cut
+06059-04,06059,06059074405,Santa Ana,retired,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06059-05,06059,06059062614,Irvine & Tustin,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06059-06,06059,06059032059,South County: Mission Viejo & San Clemente,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06059-07,06059,06059086901,West Anaheim,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06059-08,06059,06059086303,"Santa Ana, Orange & East Anaheim",active,3.0,3.0: a district part of its county (geography release 3.0)
+06059-09,06059,06059076103,"Huntington Beach, Garden Grove & Westminster",active,3.0,3.0: a district part of its county (geography release 3.0)
+06059-10,06059,06059062614,"Irvine, Newport-Mesa & Tustin",active,3.0,3.0: a district part of its county (geography release 3.0)
+06059-11,06059,06059052422,South Orange County,active,3.0,3.0: a district part of its county (geography release 3.0)
+06059-12,06059,06059086701,"Fullerton, West Anaheim & Buena Park",active,3.0,3.0: a district part of its county (geography release 3.0)
+06061-01,06061,06061021323,"Roseville, Rocklin & Lincoln",active,3.0,3.0: a district part of its county (geography release 3.0)
+06061-02,06061,06061021203,"Loomis, Meadow Vista & North Lake Tahoe",active,3.0,3.0: a district part of its county (geography release 3.0)
+06065-01,06065,06065031702,"Riverside, Corona & Jurupa Valley",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06065-02,06065,06065042726,"Temecula, Murrieta & Hemet",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06065-03,06065,06065045233,Coachella Valley & Desert,retired,1.0,3.0: retired in the geography 3.0 re-cut
+06065-04,06065,06065043823,"Banning, Beaumont & San Jacinto",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06065-05,06065,06065042212,North & West Moreno Valley,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06065-06,06065,06065043001,Lake Elsinore & Canyon Lake,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06065-07,06065,06065042733,"Temecula, Murrieta & Lake Elsinore",active,3.0,3.0: a district part of its county (geography release 3.0)
+06065-08,06065,06065042300,"Moreno Valley, Perris & Mead Valley",active,3.0,3.0: a district part of its county (geography release 3.0)
+06065-09,06065,06065044507,Coachella Valley & Blythe,active,3.0,3.0: a district part of its county (geography release 3.0)
+06065-10,06065,06065043823,"Hemet, Beaumont & Palm Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
+06065-11,06065,06065040609,"Corona, Jurupa Valley & Eastvale",active,3.0,3.0: a district part of its county (geography release 3.0)
+06065-12,06065,06065040901,City of Riverside,active,3.0,3.0: a district part of its county (geography release 3.0)
+06067-01,06067,06067005101,"Sacramento, Elk Grove & Rancho Cordova",retired,1.0,3.0: retired in the geography 3.0 re-cut
+06067-02,06067,06067007503,"Natomas, Arden-Arcade & Citrus Heights",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06067-03,06067,06067008508,Folsom & Orangevale,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06067-04,06067,06067007430,"Arden-Arcade, Carmichael & Rancho Cordova",active,3.0,3.0: a district part of its county (geography release 3.0)
+06067-05,06067,06067007105,"Downtown, Natomas & East Sacramento",active,3.0,3.0: a district part of its county (geography release 3.0)
+06067-06,06067,06067009331,Elk Grove & Florin,active,3.0,3.0: a district part of its county (geography release 3.0)
+06067-07,06067,06067008508,Folsom & Citrus Heights,active,3.0,3.0: a district part of its county (geography release 3.0)
+06067-08,06067,06067009608,South Sacramento,active,3.0,3.0: a district part of its county (geography release 3.0)
+06067-09,06067,06067009502,"Vineyard, Galt & Wilton",active,3.0,3.0: a district part of its county (geography release 3.0)
+06071-01,06071,06071004902,San Bernardino Valley,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06071-02,06071,06071001501,"West End: Ontario, Rancho & Chino",retired,1.0,3.0: retired in the geography 3.0 re-cut
+06071-03,06071,06071009712,High Desert & Mountains,retired,1.0,3.0: retired in the geography 3.0 re-cut
+06071-04,06071,06071002602,West Fontana,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06071-05,06071,06071010402,"San Bernardino, Redlands & Mountains",active,3.0,3.0: a district part of its county (geography release 3.0)
+06071-06,06071,06071002308,"Fontana, Rancho Cucamonga & Rialto",active,3.0,3.0: a district part of its county (geography release 3.0)
+06071-07,06071,06071001906,"Ontario, Chino & Upland",active,3.0,3.0: a district part of its county (geography release 3.0)
+06071-08,06071,06071002706,Victor Valley,active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-01,06073,06073020023,Escondido & San Marcos,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-02,06073,06073012101,South Bay & Southeastern San Diego,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-03,06073,06073009706,"Pacific Beach, La Jolla & Mira Mesa",retired,1.0,"renamed in 1.2 (0.9M cap); renamed 1.3.1 (was La Jolla, Mira Mesa, Poway & Encinitas): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut"
 06073-04,06073,06073008366,"La Jolla, Poway & Encinitas",retired,1.0,retired in 1.2: anchor tract no longer marks its own piece
-06073-05,06073,06073002904,East County & Mid-City,active,1.2,named in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-06073-06,06073,06073018700,"Oceanside, Carlsbad & Vista",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06073-07,06073,06073017065,"Encinitas, Poway & Rancho Bernardo",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06073-08,06073,06073003800,"Downtown, Uptown & North Park",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06073-09,06073,06073008507,"Clairemont, Kearny Mesa & Linda Vista",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06085-01,06085,06085512024,Central San Jose & Willow Glen,active,1.0,2.0: re-cut at the 1.9.1 district lines
-06085-02,06085,06085505007,"Sunnyvale, Mountain View & Palo Alto",active,1.0,2.0: re-cut at the 1.9.1 district lines
-06085-03,06085,06085504505,East San Jose & Milpitas,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06085-04,06085,06085506900,West Valley & West San Jose,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-06085-05,06085,06085512308,South County & Almaden Valley,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-09110-01,09110,09003520400,"Hartford, West Hartford & Glastonbury",active,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines
-09110-02,09110,09013881200,North & East of Hartford,active,1.1,renamed in 1.3 (name review)
-09110-03,09110,09003400300,"New Britain, Southington & Berlin",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12011-01,12011,12011110308,South Broward: Pembroke Pines & Miramar,active,1.0,2.0: re-cut at the 1.9.1 district lines
-12011-02,12011,12011060402,Central Broward: Fort Lauderdale & Sunrise,active,1.0,
-12011-03,12011,12011020101,North Broward: Coral Springs & Pompano Beach,active,1.0,
-12011-04,12011,12011090700,"Davie, North Hollywood & Dania Beach",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12031-01,12031,12031014414,"Southside, Arlington & the Beaches",active,1.0,"renamed 1.3.1 (was Southside, Arlington & Beaches): local review"
-12031-02,12031,12031002702,"Downtown, Northside & Westside",active,1.0,
-12057-01,12057,12057000601,Tampa & Northwest Hillsborough,active,1.0,2.0: re-cut at the 1.9.1 district lines
-12057-02,12057,12057013407,"Brandon, Plant City & South County",active,1.0,renamed 1.3.1 (was Brandon & South County): local review
-12057-03,12057,12057011019,"New Tampa, USF & Temple Terrace",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12086-01,12086,12086019401,West Kendall & Tamiami,active,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines
-12086-02,12086,12086000306,North Dade: Miami Gardens & Aventura,active,1.0,renamed 1.3.1 (was Northeast Dade & the Beaches): local review; 2.0: re-cut at the 1.9.1 district lines
-12086-03,12086,12086013700,Hialeah & Doral,active,1.0,
-12086-04,12086,12086006401,City of Miami & Key Biscayne,active,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-12086-05,12086,12086007704,"Coral Gables, Westchester & Kendall",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12086-06,12086,12086011015,South Dade & Homestead,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12086-07,12086,12086003801,"Miami Beach, Little Haiti & Liberty City",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12095-01,12095,12095013603,Orlando & East Orange,active,1.0,2.0: re-cut at the 1.9.1 district lines
-12095-02,12095,12095014814,West Orange & Tourist Corridor,active,1.0,
-12095-03,12095,12095014601,Pine Hills & West Orlando,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-12099-01,12099,12099005952,South County: Boca Raton & Boynton Beach,active,1.0,
-12099-02,12099,12099980100,"West Palm Beach, North County & Glades",active,1.0,
-12103-01,12103,12103024505,St. Petersburg & South Pinellas,active,1.3,named in 1.3
-12103-02,12103,12103027404,Clearwater & North Pinellas,active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines
-12103-03,12103,12103025207,Greater Largo,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-13121-01,13121,13121007602,Atlanta & South Fulton,active,1.0,
-13121-02,13121,13121011436,"Roswell, Alpharetta & Johns Creek",active,1.0,2.0: re-cut at the 1.9.1 district lines
-13121-03,13121,13121009900,Sandy Springs & North Buckhead,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-13135-01,13135,13135050558,"Gwinnett: Lawrenceville, Duluth & Sugar Hill",active,1.0,2.0: re-cut at the 1.9.1 district lines
-13135-02,13135,13135050738,South Gwinnett: Snellville & Lilburn,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-15003-01,15003,15003006704,"Urban Honolulu, Windward Oahu & Pearl City",active,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines
-15003-02,15003,15003011500,"Leeward, Central & North Shore Oahu",active,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines
-17031-01,17031,17031824300,South & Southwest Suburbs,active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-17031-02,17031,17031805110,Northwest Suburbs: Schaumburg & Palatine,active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-17031-03,17031,17031812301,Near West Suburbs: Oak Park & Proviso,active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-17031-04,17031,17031670200,South Side & Far South Side,active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-17031-05,17031,17031832300,Downtown & North Side,active,1.0,
-17031-06,17031,17031020302,"Far North Side, Evanston & North Shore",active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-17031-07,17031,17031815500,"Southwest Side, Cicero & Berwyn",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-08,17031,17031150200,Far Northwest Side & Albany Park,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-09,17031,17031250500,"Austin, North Lawndale & Humboldt Park",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-10,17031,17031806002,"Des Plaines, Park Ridge & Niles",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-11,17031,17031841100,"Bridgeport, Pilsen & Back of the Yards",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-12,17031,17031831600,"Belmont Cragin, Hermosa & Montclare",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-13,17031,17031811100,"O'Hare, Franklin Park & Norridge",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17031-14,17031,17031820101,"Burbank, Justice & Western Springs",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-17043-01,17043,17043841401,North & West DuPage,active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines
-17043-02,17043,17043845100,Southeast DuPage: Downers Grove & Lisle,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-18097-01,18097,18097390409,North & East Indianapolis,active,1.1,named in 1.1 (threshold lowered to 0.95M)
-18097-02,18097,18097380103,West & South Indianapolis,active,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines
-18097-03,18097,18097391002,Downtown & Central Indianapolis,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-24031-01,24031,24031700731,I-270 Corridor & Upcounty,active,1.0,
-24031-02,24031,24031703902,"Silver Spring, Wheaton & Aspen Hill",active,1.0,2.0: re-cut at the 1.9.1 district lines
-24031-03,24031,24031705800,Bethesda & Chevy Chase,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-24033-01,24033,24033800701,"Bowie, Suitland & Oxon Hill",active,1.1,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines
-24033-02,24033,24033980000,Northern Prince George's,active,1.1,named in 1.1 (threshold lowered to 0.95M)
-24033-03,24033,24033801311,"Clinton, Fort Washington & Brandywine",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
+06073-05,06073,06073002904,East County & Mid-City,retired,1.2,named in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-06,06073,06073018700,"Oceanside, Carlsbad & Vista",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-07,06073,06073017065,"Encinitas, Poway & Rancho Bernardo",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-08,06073,06073003800,"Downtown, Uptown & North Park",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-09,06073,06073008507,"Clairemont, Kearny Mesa & Linda Vista",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06073-10,06073,06073013317,South Bay,active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-11,06073,06073002904,Central & Southeastern San Diego,active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-12,06073,06073008305,"La Jolla, Clairemont & Mira Mesa",active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-13,06073,06073018700,Inland North County & Backcountry,active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-14,06073,06073019303,"Oceanside, Carlsbad & Vista",active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-15,06073,06073017065,"Encinitas, San Marcos & Rancho Bernardo",active,3.0,3.0: a district part of its county (geography release 3.0)
+06073-16,06073,06073009400,"El Cajon, Santee & Ramona",active,3.0,3.0: a district part of its county (geography release 3.0)
+06075-01,06075,06075035300,West & Central San Francisco,active,3.0,3.0: a district part of its county (geography release 3.0)
+06075-02,06075,06075060701,Downtown & Southeast San Francisco,active,3.0,3.0: a district part of its county (geography release 3.0)
+06075-03,06075,06075017903,East Oakland & Alameda,active,3.0,3.0: a district part of its county (geography release 3.0)
+06077-01,06077,06077003219,Stockton,active,3.0,3.0: a district part of its county (geography release 3.0)
+06077-02,06077,06077005119,"Tracy, Manteca & Lathrop",active,3.0,3.0: a district part of its county (geography release 3.0)
+06077-03,06077,06077005131,"Lodi, Escalon & Garden Acres",active,3.0,3.0: a district part of its county (geography release 3.0)
+06081-01,06081,06081610303,"San Mateo, Redwood City & Menlo Park",active,3.0,3.0: a district part of its county (geography release 3.0)
+06081-02,06081,06081605000,"Daly City, South San Francisco & San Bruno",active,3.0,3.0: a district part of its county (geography release 3.0)
+06085-01,06085,06085512024,Central San Jose & Willow Glen,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06085-02,06085,06085505007,"Sunnyvale, Mountain View & Palo Alto",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06085-03,06085,06085504505,East San Jose & Milpitas,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06085-04,06085,06085506900,West Valley & West San Jose,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06085-05,06085,06085512308,South County & Almaden Valley,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+06085-06,06085,06085502902,"West San Jose, Willow Glen & Almaden",active,3.0,3.0: a district part of its county (geography release 3.0)
+06085-07,06085,06085505006,"Downtown, East Side & North San Jose",active,3.0,3.0: a district part of its county (geography release 3.0)
+06085-08,06085,06085505403,"Sunnyvale, Santa Clara & Cupertino",active,3.0,3.0: a district part of its county (geography release 3.0)
+06085-09,06085,06085513000,"Gilroy, Morgan Hill & San Martin",active,3.0,3.0: a district part of its county (geography release 3.0)
+06099-01,06099,06099000202,"Turlock, Ceres & Oakdale",active,3.0,3.0: a district part of its county (geography release 3.0)
+06099-02,06099,06099001400,Modesto,active,3.0,3.0: a district part of its county (geography release 3.0)
+06111-01,06111,06111000800,"Ventura, Camarillo & Santa Paula",active,3.0,3.0: a district part of its county (geography release 3.0)
+06111-02,06111,06111007506,Thousand Oaks & Simi Valley,active,3.0,3.0: a district part of its county (geography release 3.0)
+06111-03,06111,06111005004,Oxnard & Port Hueneme,active,3.0,3.0: a district part of its county (geography release 3.0)
+08001-01,08001,08001008538,Adams County,active,3.0,3.0: a district part of its county (geography release 3.0)
+08001-02,08001,08001008000,Aurora: City Center & Fitzsimons,active,3.0,3.0: a district part of its county (geography release 3.0)
+08001-03,08001,08001008354,Southeast Aurora & Elbert County,active,3.0,3.0: a district part of its county (geography release 3.0)
+08005-01,08005,08005083100,Aurora: Four Square Mile & Heather Ridge,active,3.0,3.0: a district part of its county (geography release 3.0)
+08005-02,08005,08005085900,"Littleton, Englewood & Cherry Creek",active,3.0,3.0: a district part of its county (geography release 3.0)
+08005-03,08005,08005085100,"Castle Rock, Parker & Lone Tree",active,3.0,3.0: a district part of its county (geography release 3.0)
+08005-04,08005,08005006854,Denver: University Park & Hampden,active,3.0,3.0: a district part of its county (geography release 3.0)
+08031-01,08031,08031008388,East Denver,active,3.0,3.0: a district part of its county (geography release 3.0)
+08031-02,08031,08031004602,Downtown & West Denver,active,3.0,3.0: a district part of its county (geography release 3.0)
+08041-01,08041,08041007603,El Paso & Teller,active,3.0,3.0: a district part of its county (geography release 3.0)
+08041-02,08041,08041005122,North Colorado Springs,active,3.0,3.0: a district part of its county (geography release 3.0)
+08041-03,08041,08041006502,Central Colorado Springs,active,3.0,3.0: a district part of its county (geography release 3.0)
+09110-01,09110,09003520400,"Hartford, West Hartford & Glastonbury",retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+09110-02,09110,09013881200,North & East of Hartford,retired,1.1,renamed in 1.3 (name review); 3.0: retired in the geography 3.0 re-cut
+09110-03,09110,09003400300,"New Britain, Southington & Berlin",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+09110-04,09110,09013881200,East of the River,active,3.0,3.0: a district part of its county (geography release 3.0)
+09110-05,09110,09003468101,"Hartford, West Hartford & Farmington Valley",active,3.0,3.0: a district part of its county (geography release 3.0)
+09110-06,09110,09003492600,"New Britain, Farmington & Plainville",active,3.0,3.0: a district part of its county (geography release 3.0)
+09170-01,09170,09009165900,"New Haven, Hamden & Milford",active,3.0,3.0: a district part of its county (geography release 3.0)
+09170-02,09170,09009194201,"Meriden, Wallingford & Shoreline",active,3.0,3.0: a district part of its county (geography release 3.0)
+09190-01,09190,09001043800,"Greenwich, Stamford & Norwalk",active,3.0,3.0: a district part of its county (geography release 3.0)
+09190-02,09190,09005253200,Greater Danbury,active,3.0,3.0: a district part of its county (geography release 3.0)
+12009-01,12009,12009071348,South Brevard,active,3.0,3.0: a district part of its county (geography release 3.0)
+12009-02,12009,12009064128,North & Central Brevard,active,3.0,3.0: a district part of its county (geography release 3.0)
+12011-01,12011,12011110308,South Broward: Pembroke Pines & Miramar,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12011-02,12011,12011060402,Central Broward: Fort Lauderdale & Sunrise,retired,1.0,3.0: retired in the geography 3.0 re-cut
+12011-03,12011,12011020101,North Broward: Coral Springs & Pompano Beach,active,1.0,3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+12011-04,12011,12011090700,"Davie, North Hollywood & Dania Beach",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12011-05,12011,12011110361,South Broward,active,3.0,3.0: a district part of its county (geography release 3.0)
+12011-06,12011,12011050301,"Fort Lauderdale, Plantation & Sunrise",active,3.0,3.0: a district part of its county (geography release 3.0)
+12031-01,12031,12031014414,"Southside, Arlington & the Beaches",retired,1.0,"renamed 1.3.1 (was Southside, Arlington & Beaches): local review; 3.0: retired in the geography 3.0 re-cut"
+12031-02,12031,12031002702,"Downtown, Northside & Westside",retired,1.0,3.0: retired in the geography 3.0 re-cut
+12031-03,12031,12031013723,"Downtown, Northside & Westside",active,3.0,3.0: a district part of its county (geography release 3.0)
+12031-04,12031,12031015926,"Southside, Arlington & the Beaches",active,3.0,3.0: a district part of its county (geography release 3.0)
+12031-05,12031,12031014423,"Nocatee, Palm Valley & Jacksonville Beach",active,3.0,3.0: a district part of its county (geography release 3.0)
+12031-06,12031,12031010301,West Jacksonville & Baker County,active,3.0,3.0: a district part of its county (geography release 3.0)
+12033-01,12033,12033003603,Escambia County,active,3.0,3.0: a district part of its county (geography release 3.0)
+12033-02,12033,12033002500,"Navarre, Midway & Gulf Breeze",active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-01,12057,12057000601,Tampa & Northwest Hillsborough,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12057-02,12057,12057013407,"Brandon, Plant City & South County",retired,1.0,renamed 1.3.1 (was Brandon & South County): local review; 3.0: retired in the geography 3.0 re-cut
+12057-03,12057,12057011019,"New Tampa, USF & Temple Terrace",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12057-04,12057,12057011616,Northwest Hillsborough,active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-05,12057,12057011019,Tampa,active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-06,12057,12057013913,"Brandon, Plant City & Temple Terrace",active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-07,12057,12057013916,Riverview & South County,active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-08,12057,12057010216,Wesley Chapel & Land O' Lakes,active,3.0,3.0: a district part of its county (geography release 3.0)
+12071-01,12071,12071050311,"Fort Myers, Estero & Bonita Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
+12071-02,12071,12071040301,Lehigh Acres & North Fort Myers,active,3.0,3.0: a district part of its county (geography release 3.0)
+12071-03,12071,12071010404,Cape Coral,active,3.0,3.0: a district part of its county (geography release 3.0)
+12081-01,12081,12081002023,"Bradenton, Lakewood Ranch & Parrish",active,3.0,3.0: a district part of its county (geography release 3.0)
+12081-02,12081,12081000805,"South Bradenton, Bayshore Gardens & Palma",active,3.0,3.0: a district part of its county (geography release 3.0)
+12086-01,12086,12086019401,West Kendall & Tamiami,retired,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12086-02,12086,12086000306,North Dade: Miami Gardens & Aventura,retired,1.0,renamed 1.3.1 (was Northeast Dade & the Beaches): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12086-03,12086,12086013700,Hialeah & Doral,retired,1.0,3.0: retired in the geography 3.0 re-cut
+12086-04,12086,12086006401,City of Miami & Key Biscayne,retired,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12086-05,12086,12086007704,"Coral Gables, Westchester & Kendall",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12086-06,12086,12086011015,South Dade & Homestead,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12086-07,12086,12086003801,"Miami Beach, Little Haiti & Liberty City",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12086-08,12086,12086019902,"Kendall, Westchester & Coral Gables",active,3.0,3.0: a district part of its county (geography release 3.0)
+12086-09,12086,12086009803,North Dade & Miami Beach,active,3.0,3.0: a district part of its county (geography release 3.0)
+12086-10,12086,12086012701,"Hialeah, Doral & South Dade",active,3.0,3.0: a district part of its county (geography release 3.0)
+12086-11,12086,12086003710,City of Miami,active,3.0,3.0: a district part of its county (geography release 3.0)
+12095-01,12095,12095013603,Orlando & East Orange,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12095-02,12095,12095014814,West Orange & Tourist Corridor,retired,1.0,3.0: retired in the geography 3.0 re-cut
+12095-03,12095,12095014601,Pine Hills & West Orlando,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12095-04,12095,12095016802,East Orange & Lake Nona,active,3.0,3.0: a district part of its county (geography release 3.0)
+12095-05,12095,12095017506,"Apopka, Pine Hills & Winter Park",active,3.0,3.0: a district part of its county (geography release 3.0)
+12095-06,12095,12095016735,Orlando,active,3.0,3.0: a district part of its county (geography release 3.0)
+12095-07,12095,12095017111,West Orange & Tourist Corridor,active,3.0,3.0: a district part of its county (geography release 3.0)
+12097-01,12097,12097042800,Osceola County,active,3.0,3.0: a district part of its county (geography release 3.0)
+12097-02,12097,12097042201,"Meadow Woods, Lake Nona & Oak Ridge",active,3.0,3.0: a district part of its county (geography release 3.0)
+12099-01,12099,12099005952,South County: Boca Raton & Boynton Beach,retired,1.0,3.0: retired in the geography 3.0 re-cut
+12099-02,12099,12099980100,"West Palm Beach, North County & Glades",retired,1.0,3.0: retired in the geography 3.0 re-cut
+12099-03,12099,12099007774,"Boca Raton, Delray Beach & Boynton Beach",active,3.0,3.0: a district part of its county (geography release 3.0)
+12099-04,12099,12099007850,"West Palm Beach, Wellington & North County",active,3.0,3.0: a district part of its county (geography release 3.0)
+12103-01,12103,12103024505,St. Petersburg & South Pinellas,retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
+12103-02,12103,12103027404,Clearwater & North Pinellas,active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+12103-03,12103,12103025207,Greater Largo,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+12103-04,12103,12103024505,"Largo, Pinellas Park & Seminole",active,3.0,3.0: a district part of its county (geography release 3.0)
+12103-05,12103,12103024406,St. Petersburg,active,3.0,3.0: a district part of its county (geography release 3.0)
+12105-01,12105,12105014501,"Winter Haven, Bartow & Lake Wales",active,3.0,3.0: a district part of its county (geography release 3.0)
+12105-02,12105,12105012127,Lakeland & West Polk,active,3.0,3.0: a district part of its county (geography release 3.0)
+12105-03,12105,12105012502,"Poinciana, Haines City & Auburndale",active,3.0,3.0: a district part of its county (geography release 3.0)
+12111-01,12111,12111382112,Port St. Lucie,active,3.0,3.0: a district part of its county (geography release 3.0)
+12111-02,12111,12111382126,Lakewood Park & Indian River Estates,active,3.0,3.0: a district part of its county (geography release 3.0)
+12115-01,12115,12115001403,"Sarasota, Fruitville & Palmer Ranch",active,3.0,3.0: a district part of its county (geography release 3.0)
+12115-02,12115,12115002716,"Venice, North Port & Englewood",active,3.0,3.0: a district part of its county (geography release 3.0)
+12115-03,12115,12115000802,"South Bradenton, Bayshore Gardens & Palma",active,3.0,3.0: a district part of its county (geography release 3.0)
+12127-01,12127,12127090306,West & Southeast Volusia,active,3.0,3.0: a district part of its county (geography release 3.0)
+12127-02,12127,12127083207,"Daytona Beach, Port Orange & Ormond Beach",active,3.0,3.0: a district part of its county (geography release 3.0)
+12127-03,12127,12127090204,"De Leon Springs, Glenwood & Ormond-by-the-Sea",active,3.0,3.0: a district part of its county (geography release 3.0)
+13067-01,13067,13067031004,Cobb County,active,3.0,3.0: a district part of its county (geography release 3.0)
+13067-02,13067,13067031506,West Cobb & Powder Springs,active,3.0,3.0: a district part of its county (geography release 3.0)
+13089-01,13089,13089021306,DeKalb County,active,3.0,3.0: a district part of its county (geography release 3.0)
+13089-02,13089,13089020802,Atlanta: Downtown & Grant Park,active,3.0,3.0: a district part of its county (geography release 3.0)
+13121-01,13121,13121007602,Atlanta & South Fulton,retired,1.0,3.0: retired in the geography 3.0 re-cut
+13121-02,13121,13121011436,"Roswell, Alpharetta & Johns Creek",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+13121-03,13121,13121009900,Sandy Springs & North Buckhead,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+13121-04,13121,13121001002,Atlanta,active,3.0,3.0: a district part of its county (geography release 3.0)
+13121-05,13121,13121011510,North Fulton,active,3.0,3.0: a district part of its county (geography release 3.0)
+13121-06,13121,13121010526,South Fulton,active,3.0,3.0: a district part of its county (geography release 3.0)
+13135-01,13135,13135050558,"Gwinnett: Lawrenceville, Duluth & Sugar Hill",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+13135-02,13135,13135050738,South Gwinnett: Snellville & Lilburn,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+13135-03,13135,13135050617,East Gwinnett,active,3.0,3.0: a district part of its county (geography release 3.0)
+13135-04,13135,13135050427,West Gwinnett,active,3.0,3.0: a district part of its county (geography release 3.0)
+13135-05,13135,13135050116,"Sugar Hill, Suwanee & Buford",active,3.0,3.0: a district part of its county (geography release 3.0)
+15003-01,15003,15003006704,"Urban Honolulu, Windward Oahu & Pearl City",retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+15003-02,15003,15003011500,"Leeward, Central & North Shore Oahu",retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+15003-03,15003,15003007400,"Windward, East Honolulu & Pearl City",active,3.0,3.0: a district part of its county (geography release 3.0)
+15003-04,15003,15003006704,Urban Honolulu,active,3.0,3.0: a district part of its county (geography release 3.0)
+15003-05,15003,15003011500,Leeward & Central Oahu,active,3.0,3.0: a district part of its county (geography release 3.0)
+16001-01,16001,16001010407,"Meridian & Kuna & Eagle, Star & Garden City",active,3.0,3.0: a district part of its county (geography release 3.0)
+16001-02,16001,16001002000,Boise,active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-01,17031,17031824300,South & Southwest Suburbs,active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+17031-02,17031,17031805110,Northwest Suburbs: Schaumburg & Palatine,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-03,17031,17031812301,Near West Suburbs: Oak Park & Proviso,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-04,17031,17031670200,South Side & Far South Side,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-05,17031,17031832300,Downtown & North Side,retired,1.0,3.0: retired in the geography 3.0 re-cut
+17031-06,17031,17031020302,"Far North Side, Evanston & North Shore",retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-07,17031,17031815500,"Southwest Side, Cicero & Berwyn",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-08,17031,17031150200,Far Northwest Side & Albany Park,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-09,17031,17031250500,"Austin, North Lawndale & Humboldt Park",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-10,17031,17031806002,"Des Plaines, Park Ridge & Niles",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-11,17031,17031841100,"Bridgeport, Pilsen & Back of the Yards",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-12,17031,17031831600,"Belmont Cragin, Hermosa & Montclare",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-13,17031,17031811100,"O'Hare, Franklin Park & Norridge",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-14,17031,17031820101,"Burbank, Justice & Western Springs",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17031-15,17031,17031831600,Northwest & West Sides,active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-16,17031,17031020702,"North Shore, Skokie & Des Plaines",active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-17,17031,17031081800,Downtown & North Side,active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-18,17031,17031842800,Southwest Side,active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-19,17031,17031841100,South Side & Far South Side,active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-20,17031,17031804202,"Schaumburg, Arlington Heights & Palatine",active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-21,17031,17031811100,Oak Park & Near West Suburbs,active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-22,17031,17031823703,"Cicero, Berwyn & Burbank",active,3.0,3.0: a district part of its county (geography release 3.0)
+17031-23,17031,17031804403,Elgin,active,3.0,3.0: a district part of its county (geography release 3.0)
+17043-01,17043,17043841401,North & West DuPage,retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17043-02,17043,17043845100,Southeast DuPage: Downers Grove & Lisle,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+17043-03,17043,17043846504,"Naperville, Wheaton & Elmhurst",active,3.0,3.0: a district part of its county (geography release 3.0)
+17043-04,17043,17043841401,"Carol Stream, Bartlett & East Aurora",active,3.0,3.0: a district part of its county (geography release 3.0)
+17097-01,17097,17097861504,"Waukegan, Mundelein & Highland Park",active,3.0,3.0: a district part of its county (geography release 3.0)
+17097-02,17097,17097860906,"Lake Zurich, Wauconda & Barrington",active,3.0,3.0: a district part of its county (geography release 3.0)
+17197-01,17197,17197883505,"Bolingbrook, Plainfield & New Lenox",active,3.0,3.0: a district part of its county (geography release 3.0)
+17197-02,17197,17197881108,Joliet & Shorewood,active,3.0,3.0: a district part of its county (geography release 3.0)
+17197-03,17197,17197880323,Naperville,active,3.0,3.0: a district part of its county (geography release 3.0)
+18097-01,18097,18097390409,North & East Indianapolis,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: retired in the geography 3.0 re-cut
+18097-02,18097,18097380103,West & South Indianapolis,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+18097-03,18097,18097391002,Downtown & Central Indianapolis,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+18097-04,18097,18097390409,Indianapolis: Far Eastside & Near Eastside,active,3.0,3.0: a district part of its county (geography release 3.0)
+18097-05,18097,18097310306,North Indianapolis,active,3.0,3.0: a district part of its county (geography release 3.0)
+18097-06,18097,18097380103,West & South Indianapolis,active,3.0,3.0: a district part of its county (geography release 3.0)
+19153-01,19153,19153010602,Des Moines,active,3.0,3.0: a district part of its county (geography release 3.0)
+19153-02,19153,19153010216,"Ankeny, Johnston & Grimes",active,3.0,3.0: a district part of its county (geography release 3.0)
+19153-03,19153,19153011027,"Urbandale, Clive & Windsor Heights",active,3.0,3.0: a district part of its county (geography release 3.0)
+20091-01,20091,20091053801,Johnson County,active,3.0,3.0: a district part of its county (geography release 3.0)
+20091-02,20091,20091053302,South Overland Park & Leawood,active,3.0,3.0: a district part of its county (geography release 3.0)
+20173-01,20173,20173010301,Wichita,active,3.0,3.0: a district part of its county (geography release 3.0)
+20173-02,20173,20173010302,"Derby, Haysville & Mulvane",active,3.0,3.0: a district part of its county (geography release 3.0)
+21067-01,21067,21067003913,Lexington: East & Southeast,active,3.0,3.0: a district part of its county (geography release 3.0)
+21067-02,21067,21067004208,Lexington: Southwest & Gardenside,active,3.0,3.0: a district part of its county (geography release 3.0)
+21111-01,21111,21111007501,Central Louisville & East End,active,3.0,3.0: a district part of its county (geography release 3.0)
+21111-02,21111,21111011605,South End & Floyds Fork,active,3.0,3.0: a district part of its county (geography release 3.0)
+22033-01,22033,22033004031,Baton Rouge,active,3.0,3.0: a district part of its county (geography release 3.0)
+22033-02,22033,22033004605,Central & Zachary,active,3.0,3.0: a district part of its county (geography release 3.0)
+22033-03,22033,22033004026,"Shenandoah, Gardere & Oak Hills Place",active,3.0,3.0: a district part of its county (geography release 3.0)
+22051-01,22051,22051025202,Metairie & West Bank,active,3.0,3.0: a district part of its county (geography release 3.0)
+22051-02,22051,22051020502,"Kenner, Luling & Destrehan",active,3.0,3.0: a district part of its county (geography release 3.0)
+22071-01,22071,22071012102,New Orleans,active,3.0,3.0: a district part of its county (geography release 3.0)
+22071-02,22071,22071001750,"Chalmette, Meraux & Village de L'Est",active,3.0,3.0: a district part of its county (geography release 3.0)
+24005-01,24005,24005404202,Baltimore County,active,3.0,3.0: a district part of its county (geography release 3.0)
+24005-02,24005,24005411309,"Dundalk, Essex & Middle River",active,3.0,3.0: a district part of its county (geography release 3.0)
+24031-01,24031,24031700731,I-270 Corridor & Upcounty,retired,1.0,3.0: retired in the geography 3.0 re-cut
+24031-02,24031,24031703902,"Silver Spring, Wheaton & Aspen Hill",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+24031-03,24031,24031705800,Bethesda & Chevy Chase,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+24031-04,24031,24031701415,"Bethesda, Silver Spring & Wheaton",active,3.0,3.0: a district part of its county (geography release 3.0)
+24031-05,24031,24031700210,"Montgomery Village, Clarksburg & Damascus",active,3.0,3.0: a district part of its county (geography release 3.0)
+24033-01,24033,24033800701,"Bowie, Suitland & Oxon Hill",retired,1.1,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+24033-02,24033,24033980000,Northern Prince George's,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: retired in the geography 3.0 re-cut
+24033-03,24033,24033801311,"Clinton, Fort Washington & Brandywine",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+24033-04,24033,24033980000,Northern & Central Prince George's,active,3.0,3.0: a district part of its county (geography release 3.0)
+24033-05,24033,24033801311,"Suitland, Oxon Hill & Camp Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
+25005-01,25005,25005632200,"Attleboro, Taunton & Somerset",active,3.0,3.0: a district part of its county (geography release 3.0)
+25005-02,25005,25005646101,"Fall River, Dartmouth & Westport",active,3.0,3.0: a district part of its county (geography release 3.0)
 25017-01,25017,25017350702,"Cambridge, Somerville & Malden",active,1.0,2.0: re-cut at the 1.9.1 district lines
-25017-02,25017,25017363105,"MetroWest, Lexington & Burlington",active,1.0,2.0: re-cut at the 1.9.1 district lines
-25017-03,25017,25017314301,Greater Lowell,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-25017-04,25017,25017368400,Newton & Waltham,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
+25017-02,25017,25017363105,"MetroWest, Lexington & Burlington",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+25017-03,25017,25017314301,Greater Lowell,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+25017-04,25017,25017368400,Newton & Waltham,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+25017-05,25017,25017368400,"Newton, Waltham & MetroWest",active,3.0,3.0: a district part of its county (geography release 3.0)
+25017-06,25017,25017314301,Greater Lowell,active,3.0,3.0: a district part of its county (geography release 3.0)
 25021-01,25021,25021417901,"Norfolk County: Quincy, Needham & Franklin",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
 25021-02,25021,25021400800,Brookline,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
 25021-03,25021,25021423102,Cohasset,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-26125-01,26125,26125156900,"Royal Oak, Birmingham & the Bloomfields",active,1.0,2.0: re-cut at the 1.9.1 district lines
-26125-02,26125,26125141002,North Oakland: Troy & Pontiac,active,1.0,
-26125-03,26125,26125138302,"Southfield, Novi & West Oakland",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-26163-01,26163,26163570800,Western Wayne & Downriver,active,1.0,2.0: re-cut at the 1.9.1 district lines
-26163-02,26163,26163553800,Detroit & the Grosse Pointes,active,1.0,renamed 1.3.1 (was Detroit & Grosse Pointes): local review; 2.0: re-cut at the 1.9.1 district lines
-26163-03,26163,26163545800,Northwest Detroit,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-26163-04,26163,26163554300,Livonia & Redford,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-27053-01,27053,27053026505,North & West Suburbs,active,1.0,2.0: re-cut at the 1.9.1 district lines
-27053-02,27053,27053109400,Minneapolis & Bloomington,active,1.0,
-27053-03,27053,27053023502,Southwest Suburbs: Edina & Minnetonka,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-29189-01,29189,29189210912,North County: Ferguson & Florissant,active,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines
-29189-02,29189,29189217702,West & South St. Louis County,active,1.1,named in 1.1 (threshold lowered to 0.95M)
-29189-03,29189,29189216300,Central & Northwest St. Louis County,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-32003-01,32003,32003003646,Centennial Hills & Northwest Las Vegas,active,1.0,2.0: re-cut at the 1.9.1 district lines
-32003-02,32003,32003005114,Henderson & East Valley,active,1.0,2.0: re-cut at the 1.9.1 district lines
-32003-03,32003,32003002962,Strip & Southwest Valley,active,1.0,2.0: re-cut at the 1.9.1 district lines
-32003-04,32003,32003006001,"North Las Vegas, Downtown & East Las Vegas",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-32003-05,32003,32003001004,Summerlin North & Central Las Vegas,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-32003-06,32003,32003004921,"East Sunrise Manor, Moapa Valley & Mesquite",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-34003-01,34003,34003052100,"Hackensack, Teaneck & Fair Lawn",active,1.1,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines
-34003-02,34003,34003035100,North & West Bergen,active,1.1,named in 1.1 (threshold lowered to 0.95M)
-34003-03,34003,34003018200,Southern Bergen: Fort Lee & Rutherford,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-35001-01,35001,35001004737,Albuquerque & South Valley,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-35001-02,35001,35001940601,Northwest Albuquerque,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36005-01,36005,36005023600,South & East Bronx,active,1.0,
-36005-02,36005,36005025100,West & Northwest Bronx,active,1.0,
-36029-01,36029,36029014206,"Amherst, Cheektowaga & Lancaster",active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines
-36029-02,36029,36029013501,Buffalo & Southtowns,active,1.3,named in 1.3
+25025-01,25025,25025140400,Boston: Dorchester & Mattapan,active,3.0,3.0: a district part of its county (geography release 3.0)
+25025-02,25025,25025170702,"Central Boston, Chelsea & Revere",active,3.0,3.0: a district part of its county (geography release 3.0)
+25027-01,25027,25027756102,"Shrewsbury, Milford & Southbridge",active,3.0,3.0: a district part of its county (geography release 3.0)
+25027-02,25027,25027713100,"Fitchburg, Leominster & Gardner",active,3.0,3.0: a district part of its county (geography release 3.0)
+25027-03,25027,25027730600,Worcester,active,3.0,3.0: a district part of its county (geography release 3.0)
+26081-01,26081,26081014805,"Grand Rapids, Wyoming & Kentwood",active,3.0,3.0: a district part of its county (geography release 3.0)
+26081-02,26081,26081010602,"Walker, Plainfield & Grandville",active,3.0,3.0: a district part of its county (geography release 3.0)
+26099-01,26099,26099224001,"Sterling Heights, Clinton & Macomb Township",active,3.0,3.0: a district part of its county (geography release 3.0)
+26099-02,26099,26099268000,South Macomb,active,3.0,3.0: a district part of its county (geography release 3.0)
+26099-03,26099,26099215500,"Chesterfield, Washington & New Baltimore",active,3.0,3.0: a district part of its county (geography release 3.0)
+26125-01,26125,26125156900,"Royal Oak, Birmingham & the Bloomfields",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+26125-02,26125,26125141002,North Oakland: Troy & Pontiac,retired,1.0,3.0: retired in the geography 3.0 re-cut
+26125-03,26125,26125138302,"Southfield, Novi & West Oakland",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+26125-04,26125,26125128900,"Troy, Pontiac & North Oakland",active,3.0,3.0: a district part of its county (geography release 3.0)
+26125-05,26125,26125156200,South Oakland,active,3.0,3.0: a district part of its county (geography release 3.0)
+26125-06,26125,26125138302,"Commerce, Lyon & Milford & Novi & Wixom",active,3.0,3.0: a district part of its county (geography release 3.0)
+26163-01,26163,26163570800,Western Wayne & Downriver,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+26163-02,26163,26163553800,Detroit & the Grosse Pointes,retired,1.0,renamed 1.3.1 (was Detroit & Grosse Pointes): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+26163-03,26163,26163545800,Northwest Detroit,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+26163-04,26163,26163554300,Livonia & Redford,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+26163-05,26163,26163564504,Western Wayne & Dearborn,active,3.0,3.0: a district part of its county (geography release 3.0)
+26163-06,26163,26163590401,Downriver,active,3.0,3.0: a district part of its county (geography release 3.0)
+26163-07,26163,26163552801,Detroit East Side & Grosse Pointes,active,3.0,3.0: a district part of its county (geography release 3.0)
+26163-08,26163,26163545800,West Side & Southwest Detroit,active,3.0,3.0: a district part of its county (geography release 3.0)
+27053-01,27053,27053026505,North & West Suburbs,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+27053-02,27053,27053109400,Minneapolis & Bloomington,retired,1.0,3.0: retired in the geography 3.0 re-cut
+27053-03,27053,27053023502,Southwest Suburbs: Edina & Minnetonka,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+27053-04,27053,27053026616,Suburban Hennepin,active,3.0,3.0: a district part of its county (geography release 3.0)
+27053-05,27053,27053104901,Minneapolis,active,3.0,3.0: a district part of its county (geography release 3.0)
+27053-06,27053,27053026910,"Maple Grove, Champlin & Dayton",active,3.0,3.0: a district part of its county (geography release 3.0)
+28049-01,28049,28049010304,"Jackson & Clinton, Byram & Crystal Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
+28049-02,28049,28049001400,"Pearl, Brandon & Fannin",active,3.0,3.0: a district part of its county (geography release 3.0)
+28089-01,28089,28089030402,"Livingston, Yazoo City & Durant",active,3.0,3.0: a district part of its county (geography release 3.0)
+28089-02,28089,28089030301,Madison & Ridgeland,active,3.0,3.0: a district part of its county (geography release 3.0)
+29047-01,29047,29047021313,Kansas City North & Gladstone,active,3.0,3.0: a district part of its county (geography release 3.0)
+29047-02,29047,29047021900,"Liberty, Kearney & Smithville",active,3.0,3.0: a district part of its county (geography release 3.0)
+29095-01,29095,29095013904,Eastern Jackson County,active,3.0,3.0: a district part of its county (geography release 3.0)
+29095-02,29095,29095014300,Kansas City: Blue Hills & Hickman Mills,active,3.0,3.0: a district part of its county (geography release 3.0)
+29165-01,29165,29165030401,Parkville & Platte City,active,3.0,3.0: a district part of its county (geography release 3.0)
+29165-02,29165,29165030207,Kansas City: Shoal Creek & The Coves,active,3.0,3.0: a district part of its county (geography release 3.0)
+29189-01,29189,29189210912,North County: Ferguson & Florissant,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+29189-02,29189,29189217702,West & South St. Louis County,active,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+29189-03,29189,29189216300,Central & Northwest St. Louis County,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+29189-04,29189,29189217600,North & Mid-County,active,3.0,3.0: a district part of its county (geography release 3.0)
+31055-01,31055,31055003000,Omaha,active,3.0,3.0: a district part of its county (geography release 3.0)
+31055-02,31055,31055007318,"Elkhorn, Blair & Wahoo",active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-01,32003,32003003646,Centennial Hills & Northwest Las Vegas,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+32003-02,32003,32003005114,Henderson & East Valley,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+32003-03,32003,32003002962,Strip & Southwest Valley,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+32003-04,32003,32003006001,"North Las Vegas, Downtown & East Las Vegas",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+32003-05,32003,32003001004,Summerlin North & Central Las Vegas,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+32003-06,32003,32003004921,"East Sunrise Manor, Moapa Valley & Mesquite",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+32003-07,32003,32003006001,"Sunrise Manor, Paradise & Whitney",active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-08,32003,32003005347,Henderson & Boulder City,active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-09,32003,32003003314,Summerlin & Centennial Hills,active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-10,32003,32003003613,North Las Vegas & Mesquite,active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-11,32003,32003003415,Downtown & Central Las Vegas,active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-12,32003,32003005858,Spring Valley & Summerlin South,active,3.0,3.0: a district part of its county (geography release 3.0)
+32003-13,32003,32003005828,Enterprise & South Paradise,active,3.0,3.0: a district part of its county (geography release 3.0)
+32031-01,32031,32031002611,Reno,active,3.0,3.0: a district part of its county (geography release 3.0)
+32031-02,32031,32031003106,"Sparks, Sun Valley & Spanish Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
+34003-01,34003,34003052100,"Hackensack, Teaneck & Fair Lawn",retired,1.1,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+34003-02,34003,34003035100,North & West Bergen,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: retired in the geography 3.0 re-cut
+34003-03,34003,34003018200,Southern Bergen: Fort Lee & Rutherford,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+34003-04,34003,34003035100,Northern & Central Bergen,active,3.0,3.0: a district part of its county (geography release 3.0)
+34003-05,34003,34003054400,"Fort Lee, Teaneck & South Bergen",active,3.0,3.0: a district part of its county (geography release 3.0)
+34007-01,34007,34007603400,Camden County,active,3.0,3.0: a district part of its county (geography release 3.0)
+34007-02,34007,34007608403,"Sicklerville, Winslow & Berlin",active,3.0,3.0: a district part of its county (geography release 3.0)
+34023-01,34023,34023008214,"New Brunswick, Monroe & Old Bridge",active,3.0,3.0: a district part of its county (geography release 3.0)
+34023-02,34023,34023000300,"Edison, Woodbridge & Piscataway",active,3.0,3.0: a district part of its county (geography release 3.0)
+35001-01,35001,35001004737,Albuquerque & South Valley,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+35001-02,35001,35001940601,Northwest Albuquerque,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+35001-03,35001,35001940601,Albuquerque: Northwest Mesa,active,3.0,3.0: a district part of its county (geography release 3.0)
+35001-04,35001,35001003722,Northeast Heights,active,3.0,3.0: a district part of its county (geography release 3.0)
+35001-05,35001,35001003600,"South Valley, North Valley & East Mountains",active,3.0,3.0: a district part of its county (geography release 3.0)
+35043-01,35043,35043010731,Rio Rancho,active,3.0,3.0: a district part of its county (geography release 3.0)
+35043-02,35043,35043010601,"Corrales, Bernalillo & Placitas",active,3.0,3.0: a district part of its county (geography release 3.0)
+36001-01,36001,36001013604,Albany County,active,3.0,3.0: a district part of its county (geography release 3.0)
+36001-02,36001,36001014616,"Bethlehem, Guilderland & Cobleskill",active,3.0,3.0: a district part of its county (geography release 3.0)
+36005-01,36005,36005023600,South & East Bronx,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36005-02,36005,36005025100,West & Northwest Bronx,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36005-03,36005,36005021001,South & East Bronx,active,3.0,3.0: a district part of its county (geography release 3.0)
+36005-04,36005,36005027900,North Bronx & Riverdale,active,3.0,3.0: a district part of its county (geography release 3.0)
+36029-01,36029,36029014206,"Amherst, Cheektowaga & Lancaster",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36029-02,36029,36029013501,Buffalo & Southtowns,retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
 36029-03,36029,36029007303,"Tonawanda, Kenmore & Grand Island",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36047-01,36047,36047024300,"North, Central & Downtown Brooklyn",active,1.0,renamed 1.3.1 (was North Brooklyn & Downtown): local review; 2.0: re-cut at the 1.9.1 district lines
-36047-02,36047,36047072200,"East Flatbush, Canarsie & East New York",active,1.0,2.0: re-cut at the 1.9.1 district lines
-36047-03,36047,36047023800,"Borough Park, Bensonhurst & Midwood",active,1.0,2.0: re-cut at the 1.9.1 district lines
-36047-04,36047,36047032600,Sheepshead Bay & Coney Island,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36047-05,36047,36047010000,"Sunset Park, Bay Ridge & Dyker Heights",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36059-01,36059,36059412800,Town of Hempstead,active,1.0,2.0: re-cut at the 1.9.1 district lines
-36059-02,36059,36059304204,North Hempstead & Oyster Bay,active,1.0,
-36059-03,36059,36059408300,East Meadow & Levittown,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36061-01,36061,36061021800,"Harlem, Washington Heights & Inwood",active,1.0,2.0: re-cut at the 1.9.1 district lines
-36061-02,36061,36061005200,Midtown & Lower Manhattan,active,1.0,
-36061-03,36061,36061018900,Upper West Side & East Harlem,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36061-04,36061,36061013800,Upper East Side & Roosevelt Island,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36081-01,36081,36081019000,Southeast Queens & the Rockaways,active,1.0,2.0: re-cut at the 1.9.1 district lines
-36081-02,36081,36081026502,Western Queens,active,1.0,2.0: re-cut at the 1.9.1 district lines
-36081-03,36081,36081120701,Northeast Queens: Flushing & Bayside,active,1.0,
-36081-04,36081,36081088400,"Forest Hills, Richmond Hill & Ozone Park",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36081-05,36081,36081061301,"Ridgewood, Maspeth & Middle Village",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36103-01,36103,36103201200,"Western Suffolk: Islip, Babylon & Huntington",active,1.0,2.0: re-cut at the 1.9.1 district lines
-36103-02,36103,36103158710,Eastern Suffolk: Brookhaven & East End,active,1.0,
-36103-03,36103,36103147804,"Sayville, Holbrook & Ronkonkoma",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-36119-01,36119,36119012102,Northern Westchester,active,1.0,2.0: re-cut at the 1.9.1 district lines
-36119-02,36119,36119004500,Southern Westchester: Yonkers & New Rochelle,active,1.0,
-36119-03,36119,36119010500,"White Plains, Greenburgh & Rye",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-37119-01,37119,37119002004,Central & South Charlotte,active,1.0,
-37119-02,37119,37119005406,North & West Charlotte,active,1.0,2.0: re-cut at the 1.9.1 district lines
-37119-03,37119,37119005926,Southwest Charlotte & Steele Creek,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-37183-01,37183,37183052704,Raleigh & North Wake,active,1.0,
-37183-02,37183,37183053405,Southwest Wake: Cary & Apex,active,1.0,
-39035-01,39035,39035119402,Cleveland & Eastern Suburbs,active,1.0,renamed 1.3.1 (was Cleveland & East Side): local review; 2.0: re-cut at the 1.9.1 district lines
-39035-02,39035,39035138108,West & South Suburbs,active,1.0,
-39035-03,39035,39035124100,West Cleveland: West Park & Edgewater,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-39049-01,39049,39049006410,Central & West Columbus,active,1.0,
-39049-02,39049,39049980000,East Columbus: Westerville & Gahanna,active,1.0,
-39061-01,39061,39061024322,"Cincinnati, Blue Ash & Loveland",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-39061-02,39061,39061026002,"Cincinnati West Side, Colerain & Forest Park",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-40109-01,40109,40109108535,"Oklahoma City, Midwest City & Del City",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-40109-02,40109,40109108106,Edmond & North Oklahoma City,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-42003-01,42003,42003101800,"Pittsburgh, North Hills & East",active,1.0,2.0: re-cut at the 1.9.1 district lines
-42003-02,42003,42003473300,"South Hills, West Hills & Mon Valley",active,1.0,renamed 1.3.1 (was South Hills & Mon Valley): local review
-42003-03,42003,42003191800,South Pittsburgh & West End,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-42101-01,42101,42101029100,"North, Northeast & Northwest Philadelphia",active,1.0,"renamed 1.3.1 (was North, Northeast & Northwest Philly): local review; 2.0: re-cut at the 1.9.1 district lines"
-42101-02,42101,42101036901,"Center City, South & West Philadelphia",active,1.0,
-42101-03,42101,42101015300,River Wards & Lower North Philadelphia,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-47157-01,47157,47157021541,"Memphis, Germantown & Collierville",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-47157-02,47157,47157020836,"Bartlett, Millington & Lakeland",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48029-01,48029,48029181727,Northwest & Far West San Antonio,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48029-02,48029,48029170200,Inside Loop 410,active,1.0,
-48029-03,48029,48029121122,North & Northeast San Antonio,active,1.0,
-48029-04,48029,48029172002,Far South Side,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48085-01,48085,48085031611,South Collin: Plano & Allen,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48085-02,48085,48085030545,North Collin: McKinney & Celina,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48085-03,48085,48085030511,East Frisco,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48113-01,48113,48113010704,Southern Dallas & Best Southwest,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48113-02,48113,48113017819,"Mesquite, Southeast Dallas & Seagoville",active,1.0,2.0: re-cut at the 1.9.1 district lines
-48113-03,48113,48113013102,North Dallas & Downtown,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48113-04,48113,48113019042,Garland & Rowlett,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48113-05,48113,48113014126,"Irving, Coppell & North Grand Prairie",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48113-06,48113,48113008000,Northeast Dallas & South Richardson,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48121-01,48121,48121021512,"Denton, Lewisville & Flower Mound",active,1.0,renamed 1.3.1 (was Denton & Lewisville): local review
-48121-02,48121,48121021535,"West Frisco, Carrollton & The Colony",active,1.0,2.0: re-cut at the 1.9.1 district lines
-48121-03,48121,48121020128,East Denton County: Oak Point & West Prosper,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48157-01,48157,48157673202,Northwest Fort Bend: Fulshear & Cinco Ranch,active,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines
-48157-02,48157,48157675502,"Sugar Land, Missouri City & Rosenberg",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-01,48201,48201322701,"Pasadena, Southeast Houston & Bay Area",active,1.0,2.0: re-cut at the 1.9.1 district lines
-48201-02,48201,48201541302,Far Northwest Harris: Cypress & Hockley,active,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines
-48201-03,48201,48201223001,"Northeast Harris: Humble, Kingwood & Aldine",active,1.0,2.0: re-cut at the 1.9.1 district lines
-48201-04,48201,48201412202,Central & South Houston,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48201-05,48201,48201432302,West & Southwest Houston: Alief & Sharpstown,active,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines
-48201-06,48201,48201553601,North Harris: Spring & Tomball,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48201-07,48201,48201542902,Katy & Far West Houston,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-08,48201,48201551703,Northwest Houston & Jersey Village,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-09,48201,48201533802,North Houston & Greenwood Forest,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-10,48201,48201240706,Greenspoint & North I-45 Corridor,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-11,48201,48201521900,Spring Branch & Memorial Villages,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-12,48201,48201252306,"Channelview, Cloverleaf & Northshore",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-13,48201,48201210500,"The Heights, Near Northside & Fifth Ward",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-14,48201,48201253800,Baytown & Highlands,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-15,48201,48201533100,"Northline, Acres Home & Independence Heights",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48201-16,48201,48201554408,Cy-Fair & Champion Forest,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48215-01,48215,48215023803,"McAllen, Mission & Edinburg",active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines
-48215-02,48215,48215023529,East Hidalgo: Pharr & Weslaco,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-48439-01,48439,48439123301,Fort Worth,active,1.0,
-48439-02,48439,48439113210,Northeast Tarrant: Mid-Cities & Alliance,active,1.0,
-48439-03,48439,48439111525,Arlington & Mansfield,active,1.0,
-48453-01,48453,48453032400,"Northeast Austin, Pflugerville & Manor",active,1.0,2.0: re-cut at the 1.9.1 district lines
-48453-02,48453,48453001308,Central & South Austin,active,1.0,2.0: re-cut at the 1.9.1 district lines
-48453-03,48453,48453036600,Northwest Austin & Lake Travis,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-49035-01,49035,49035113311,"Salt Lake City, West Valley & Millcreek",active,1.0,renamed 1.3.1 (was Salt Lake City & West Valley): local review
-49035-02,49035,49035113012,"South Valley: South Jordan, Herriman & Draper",active,1.0,2.0: re-cut at the 1.9.1 district lines
-49035-03,49035,49035114303,"West Jordan, North Sandy & Cottonwood Heights",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-51059-01,51059,51059430700,South & East County: Annandale & Springfield,active,1.0,renamed 1.3.1 (was Eastern Fairfax: Annandale & Springfield): local review; 2.0: re-cut at the 1.9.1 district lines
-51059-02,51059,51059481600,North & West County: Reston & Tysons,active,1.0,2.0: re-cut at the 1.9.1 district lines
-53033-01,53033,53033023403,Eastside,active,1.0,renamed in 1.2 (0.9M cap)
-53033-02,53033,53033006701,"Central Seattle, North Seattle & Shoreline",active,1.0,2.0: re-cut at the 1.9.1 district lines
-53033-03,53033,53033029102,"South King: Kent, Auburn & Federal Way",active,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines
-53033-04,53033,53033028802,"Renton, Burien & SeaTac",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-53033-05,53033,53033009500,"West Seattle, Beacon Hill & Rainier Valley",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-53033-06,53033,53033027701,Vashon Island,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-53053-01,53053,53053072908,"Lakewood, University Place & South Tacoma",active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines
-53053-02,53053,53053071412,"North Tacoma, Puyallup & Spanaway",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
-55079-01,55079,55079000600,"North Side, Wauwatosa & North Shore",active,1.3,named in 1.3
-55079-02,55079,55079150100,"South Side, West Allis & South Suburbs",active,1.3,named in 1.3; renamed 1.3.1 (was South Side & South Suburbs): local review
+36029-04,36029,36029014206,"Amherst, Cheektowaga & Lancaster",active,3.0,3.0: a district part of its county (geography release 3.0)
+36029-05,36029,36029004300,Buffalo,active,3.0,3.0: a district part of its county (geography release 3.0)
+36029-06,36029,36029013501,Southtowns,active,3.0,3.0: a district part of its county (geography release 3.0)
+36047-01,36047,36047024300,"North, Central & Downtown Brooklyn",retired,1.0,renamed 1.3.1 (was North Brooklyn & Downtown): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36047-02,36047,36047072200,"East Flatbush, Canarsie & East New York",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36047-03,36047,36047023800,"Borough Park, Bensonhurst & Midwood",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36047-04,36047,36047032600,Sheepshead Bay & Coney Island,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36047-05,36047,36047010000,"Sunset Park, Bay Ridge & Dyker Heights",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36047-06,36047,36047030500,"Crown Heights, East New York & Canarsie",active,3.0,3.0: a district part of its county (geography release 3.0)
+36047-07,36047,36047032600,"Bensonhurst, Midwood & Coney Island",active,3.0,3.0: a district part of its county (geography release 3.0)
+36047-08,36047,36047010000,"Bay Ridge, Borough Park & Park Slope",active,3.0,3.0: a district part of its county (geography release 3.0)
+36047-09,36047,36047055500,"Williamsburg, Downtown Brooklyn & Bed-Stuy",active,3.0,3.0: a district part of its county (geography release 3.0)
+36055-01,36055,36055015200,"Greece, Brockport & Orleans",active,3.0,3.0: a district part of its county (geography release 3.0)
+36055-02,36055,36055013103,"Irondequoit, Webster & Penfield",active,3.0,3.0: a district part of its county (geography release 3.0)
+36055-03,36055,36055011707,Perinton & Pittsford,active,3.0,3.0: a district part of its county (geography release 3.0)
+36059-01,36059,36059412800,Town of Hempstead,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36059-02,36059,36059304204,North Hempstead & Oyster Bay,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36059-03,36059,36059408300,East Meadow & Levittown,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36059-04,36059,36059303600,"North Hempstead, Oyster Bay & Levittown",active,3.0,3.0: a district part of its county (geography release 3.0)
+36059-05,36059,36059413900,Southwest Nassau,active,3.0,3.0: a district part of its county (geography release 3.0)
+36061-01,36061,36061021800,"Harlem, Washington Heights & Inwood",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36061-02,36061,36061005200,Midtown & Lower Manhattan,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36061-03,36061,36061018900,Upper West Side & East Harlem,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36061-04,36061,36061013800,Upper East Side & Roosevelt Island,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36061-05,36061,36061024500,"Harlem, Washington Heights & Upper West Side",active,3.0,3.0: a district part of its county (geography release 3.0)
+36061-06,36061,36061013800,Midtown & Upper East Side,active,3.0,3.0: a district part of its county (geography release 3.0)
+36061-07,36061,36061004400,Lower Manhattan,active,3.0,3.0: a district part of its county (geography release 3.0)
+36061-08,36061,36061006600,"Chelsea, Flatiron & Murray Hill",active,3.0,3.0: a district part of its county (geography release 3.0)
+36067-01,36067,36067016300,"Syracuse & Cicero, Manlius & DeWitt",active,3.0,3.0: a district part of its county (geography release 3.0)
+36067-02,36067,36067011401,"Clay, Salina & North Syracuse",active,3.0,3.0: a district part of its county (geography release 3.0)
+36081-01,36081,36081019000,Southeast Queens & the Rockaways,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36081-02,36081,36081026502,Western Queens,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36081-03,36081,36081120701,Northeast Queens: Flushing & Bayside,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36081-04,36081,36081088400,"Forest Hills, Richmond Hill & Ozone Park",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36081-05,36081,36081061301,"Ridgewood, Maspeth & Middle Village",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36081-06,36081,36081001902,"Astoria, Jackson Heights & Flushing",active,3.0,3.0: a district part of its county (geography release 3.0)
+36081-07,36081,36081046200,Southeast Queens & the Rockaways,active,3.0,3.0: a district part of its county (geography release 3.0)
+36081-08,36081,36081045500,"Ridgewood, Forest Hills & Ozone Park",active,3.0,3.0: a district part of its county (geography release 3.0)
+36103-01,36103,36103201200,"Western Suffolk: Islip, Babylon & Huntington",active,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+36103-02,36103,36103158710,Eastern Suffolk: Brookhaven & East End,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36103-03,36103,36103147804,"Sayville, Holbrook & Ronkonkoma",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36103-04,36103,36103158015,Eastern Suffolk,active,3.0,3.0: a district part of its county (geography release 3.0)
+36119-01,36119,36119012102,Northern Westchester,active,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+36119-02,36119,36119004500,Southern Westchester: Yonkers & New Rochelle,retired,1.0,3.0: retired in the geography 3.0 re-cut
+36119-03,36119,36119010500,"White Plains, Greenburgh & Rye",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+36119-04,36119,36119010500,Southern Westchester,active,3.0,3.0: a district part of its county (geography release 3.0)
+37063-01,37063,37063001808,Durham,active,3.0,3.0: a district part of its county (geography release 3.0)
+37063-02,37063,37063002100,Person County & Oak Grove,active,3.0,3.0: a district part of its county (geography release 3.0)
+37067-01,37067,37067004007,Winston-Salem & West Forsyth,active,3.0,3.0: a district part of its county (geography release 3.0)
+37067-02,37067,37067003703,Winston-Salem: Ardmore & South Side,active,3.0,3.0: a district part of its county (geography release 3.0)
+37081-01,37081,37081012803,Greensboro,active,3.0,3.0: a district part of its county (geography release 3.0)
+37081-02,37081,37081017200,"Summerfield, Stokesdale & McLeansville",active,3.0,3.0: a district part of its county (geography release 3.0)
+37081-03,37081,37081014407,High Point,active,3.0,3.0: a district part of its county (geography release 3.0)
+37119-01,37119,37119002004,Central & South Charlotte,retired,1.0,3.0: retired in the geography 3.0 re-cut
+37119-02,37119,37119005406,North & West Charlotte,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+37119-03,37119,37119005926,Southwest Charlotte & Steele Creek,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+37119-04,37119,37119005627,Uptown & East Charlotte,active,3.0,3.0: a district part of its county (geography release 3.0)
+37119-05,37119,37119005604,North & West Charlotte,active,3.0,3.0: a district part of its county (geography release 3.0)
+37119-06,37119,37119005926,South Charlotte,active,3.0,3.0: a district part of its county (geography release 3.0)
+37183-01,37183,37183052704,Raleigh & North Wake,retired,1.0,3.0: retired in the geography 3.0 re-cut
+37183-02,37183,37183053405,Southwest Wake: Cary & Apex,retired,1.0,3.0: retired in the geography 3.0 re-cut
+37183-03,37183,37183053428,"Cary, Apex & Holly Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
+37183-04,37183,37183054121,"Downtown, North & Southeast Raleigh",active,3.0,3.0: a district part of its county (geography release 3.0)
+37183-05,37183,37183053522,West Raleigh & Morrisville,active,3.0,3.0: a district part of its county (geography release 3.0)
+37183-06,37183,37183054402,"Wendell, Knightdale & Zebulon & Wake Forest",active,3.0,3.0: a district part of its county (geography release 3.0)
+37183-07,37183,37183053109,Garner & Southern Wake,active,3.0,3.0: a district part of its county (geography release 3.0)
+39035-01,39035,39035119402,Cleveland & Eastern Suburbs,retired,1.0,renamed 1.3.1 (was Cleveland & East Side): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+39035-02,39035,39035138108,West & South Suburbs,retired,1.0,3.0: retired in the geography 3.0 re-cut
+39035-03,39035,39035124100,West Cleveland: West Park & Edgewater,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+39035-04,39035,39035136101,"Parma, Euclid & the Heights",active,3.0,3.0: a district part of its county (geography release 3.0)
+39035-05,39035,39035107701,City of Cleveland,active,3.0,3.0: a district part of its county (geography release 3.0)
+39035-06,39035,39035189111,"West Shore, North Olmsted & Berea",active,3.0,3.0: a district part of its county (geography release 3.0)
+39035-07,39035,39035186107,Strongsville & North Royalton,active,3.0,3.0: a district part of its county (geography release 3.0)
+39035-08,39035,39035184108,"Solon, Beachwood & Pepper Pike",active,3.0,3.0: a district part of its county (geography release 3.0)
+39041-01,39041,39041011604,Sunbury & Hyatts & Powell & North Westerville,active,3.0,3.0: a district part of its county (geography release 3.0)
+39041-02,39041,39041012400,Columbus: North Linden & Far North,active,3.0,3.0: a district part of its county (geography release 3.0)
+39045-01,39045,39045030601,"Lancaster, Pickerington & New Lexington",active,3.0,3.0: a district part of its county (geography release 3.0)
+39045-02,39045,39045032701,Columbus: Southeast & Far East,active,3.0,3.0: a district part of its county (geography release 3.0)
+39049-01,39049,39049006410,Central & West Columbus,retired,1.0,3.0: retired in the geography 3.0 re-cut
+39049-02,39049,39049980000,East Columbus: Westerville & Gahanna,retired,1.0,3.0: retired in the geography 3.0 re-cut
+39049-03,39049,39049001121,West Side & Northwest Columbus,active,3.0,3.0: a district part of its county (geography release 3.0)
+39049-04,39049,39049007209,"Northland, Linden & Westerville",active,3.0,3.0: a district part of its county (geography release 3.0)
+39049-05,39049,39049007398,"Downtown, East Side & South Side",active,3.0,3.0: a district part of its county (geography release 3.0)
+39049-06,39049,39049006241,"Dublin, Upper Arlington & Hilliard",active,3.0,3.0: a district part of its county (geography release 3.0)
+39049-07,39049,39049009390,Gahanna & New Albany,active,3.0,3.0: a district part of its county (geography release 3.0)
+39061-01,39061,39061024322,"Cincinnati, Blue Ash & Loveland",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+39061-02,39061,39061026002,"Cincinnati West Side, Colerain & Forest Park",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+39061-03,39061,39061004900,Cincinnati,active,3.0,3.0: a district part of its county (geography release 3.0)
+39061-04,39061,39061024322,"Blue Ash, Forest Park & Indian Hill",active,3.0,3.0: a district part of its county (geography release 3.0)
+39061-05,39061,39061026002,"Green Township, Delhi & Colerain",active,3.0,3.0: a district part of its county (geography release 3.0)
+39095-01,39095,39095007204,Toledo,active,3.0,3.0: a district part of its county (geography release 3.0)
+39095-02,39095,39095009204,"Sylvania, Maumee & Monclova",active,3.0,3.0: a district part of its county (geography release 3.0)
+39113-01,39113,39113040406,"Dayton, Kettering & Centerville",active,3.0,3.0: a district part of its county (geography release 3.0)
+39113-02,39113,39113125000,"Trotwood, Vandalia & Englewood",active,3.0,3.0: a district part of its county (geography release 3.0)
+39113-03,39113,39113090304,Huber Heights & Riverside,active,3.0,3.0: a district part of its county (geography release 3.0)
+39153-01,39153,39153532902,Summit County,active,3.0,3.0: a district part of its county (geography release 3.0)
+39153-02,39153,39153533501,"Twinsburg, Macedonia & Richfield",active,3.0,3.0: a district part of its county (geography release 3.0)
+40017-01,40017,40017301003,Oklahoma City: West Side,active,3.0,3.0: a district part of its county (geography release 3.0)
+40017-02,40017,40017300805,"Far West Oklahoma City, El Reno & Piedmont",active,3.0,3.0: a district part of its county (geography release 3.0)
+40017-03,40017,40017300901,"Northwest Oklahoma City, Yukon & Bethany",active,3.0,3.0: a district part of its county (geography release 3.0)
+40027-01,40027,40027200800,Norman & McClain & Moore,active,3.0,3.0: a district part of its county (geography release 3.0)
+40027-02,40027,40027202205,Oklahoma City: Southeast & Tinker,active,3.0,3.0: a district part of its county (geography release 3.0)
+40027-03,40027,40027201700,"Far West Oklahoma City, El Reno & Piedmont",active,3.0,3.0: a district part of its county (geography release 3.0)
+40109-01,40109,40109108535,"Oklahoma City, Midwest City & Del City",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+40109-02,40109,40109108106,Edmond & North Oklahoma City,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+40109-03,40109,40109108535,North Oklahoma City & Yukon,active,3.0,3.0: a district part of its county (geography release 3.0)
+40109-04,40109,40109108106,"Midwest City, Del City & Choctaw & Edmond",active,3.0,3.0: a district part of its county (geography release 3.0)
+40109-05,40109,40109107406,Southwest Oklahoma City & Mustang,active,3.0,3.0: a district part of its county (geography release 3.0)
+40113-01,40113,40113940001,"Sand Springs, Sapulpa & Bristow",active,3.0,3.0: a district part of its county (geography release 3.0)
+40113-02,40113,40113940006,Tulsa: Downtown & North Tulsa,active,3.0,3.0: a district part of its county (geography release 3.0)
+40143-01,40143,40143009006,City of Tulsa,active,3.0,3.0: a district part of its county (geography release 3.0)
+40143-02,40143,40143006708,"Bixby, Jenks & Glenpool",active,3.0,3.0: a district part of its county (geography release 3.0)
+40143-03,40143,40143007510,Broken Arrow: South & West,active,3.0,3.0: a district part of its county (geography release 3.0)
+41051-01,41051,41051008100,East Portland & Gresham,active,3.0,3.0: a district part of its county (geography release 3.0)
+41051-02,41051,41051004003,"North, Northwest & Southwest Portland",active,3.0,3.0: a district part of its county (geography release 3.0)
+41051-03,41051,41051007001,"Beaverton, Aloha & Cedar Mill",active,3.0,3.0: a district part of its county (geography release 3.0)
+41067-01,41067,41067030801,"Beaverton, Tigard & Tualatin",active,3.0,3.0: a district part of its county (geography release 3.0)
+41067-02,41067,41067031509,Hillsboro,active,3.0,3.0: a district part of its county (geography release 3.0)
+42003-01,42003,42003101800,"Pittsburgh, North Hills & East",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+42003-02,42003,42003473300,"South Hills, West Hills & Mon Valley",retired,1.0,renamed 1.3.1 (was South Hills & Mon Valley): local review; 3.0: retired in the geography 3.0 re-cut
+42003-03,42003,42003191800,South Pittsburgh & West End,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+42003-04,42003,42003409001,"North Hills, West Hills & South Hills",active,3.0,3.0: a district part of its county (geography release 3.0)
+42003-05,42003,42003141400,Pittsburgh,active,3.0,3.0: a district part of its county (geography release 3.0)
+42003-06,42003,42003526101,"Penn Hills, Monroeville & Allegheny Valley",active,3.0,3.0: a district part of its county (geography release 3.0)
+42003-07,42003,42003491101,"Baldwin, West Mifflin & McKeesport",active,3.0,3.0: a district part of its county (geography release 3.0)
+42071-01,42071,42071012601,"Ephrata, Lititz & Hempfield",active,3.0,3.0: a district part of its county (geography release 3.0)
+42071-02,42071,42071014000,Lancaster City & Southern End,active,3.0,3.0: a district part of its county (geography release 3.0)
+42077-01,42077,42077006302,Allentown & Southern Lehigh,active,3.0,3.0: a district part of its county (geography release 3.0)
+42077-02,42077,42077006203,"South Whitehall, Upper Macungie & Whitehall",active,3.0,3.0: a district part of its county (geography release 3.0)
+42077-03,42077,42077009500,Bethlehem,active,3.0,3.0: a district part of its county (geography release 3.0)
+42091-01,42091,42091200602,Eastern Montgomery County,active,3.0,3.0: a district part of its county (geography release 3.0)
+42091-02,42091,42091207800,Western Montgomery County,active,3.0,3.0: a district part of its county (geography release 3.0)
+42095-01,42095,42095017607,Bethlehem & Easton,active,3.0,3.0: a district part of its county (geography release 3.0)
+42095-02,42095,42095017704,"Hanover Township, Northampton & Moore",active,3.0,3.0: a district part of its county (geography release 3.0)
+42101-01,42101,42101029100,"North, Northeast & Northwest Philadelphia",retired,1.0,"renamed 1.3.1 (was North, Northeast & Northwest Philly): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut"
+42101-02,42101,42101036901,"Center City, South & West Philadelphia",retired,1.0,3.0: retired in the geography 3.0 re-cut
+42101-03,42101,42101015300,River Wards & Lower North Philadelphia,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+42101-04,42101,42101035500,North & Northeast Philadelphia,active,3.0,3.0: a district part of its county (geography release 3.0)
+42101-05,42101,42101015300,"West, South & Northwest Philadelphia",active,3.0,3.0: a district part of its county (geography release 3.0)
+44005-01,44005,44005040400,"Newport, Portsmouth & Middletown",active,3.0,3.0: a district part of its county (geography release 3.0)
+44005-02,44005,44005041300,Kent & South County,active,3.0,3.0: a district part of its county (geography release 3.0)
+44007-01,44007,44007002400,Providence,active,3.0,3.0: a district part of its county (geography release 3.0)
+44007-02,44007,44007013002,"Cranston, Woonsocket & North Providence",active,3.0,3.0: a district part of its county (geography release 3.0)
+45015-01,45015,45015020711,Berkeley County,active,3.0,3.0: a district part of its county (geography release 3.0)
+45015-02,45015,45015020407,Charleston,active,3.0,3.0: a district part of its county (geography release 3.0)
+45019-01,45019,45019002107,Charleston & Mount Pleasant,active,3.0,3.0: a district part of its county (geography release 3.0)
+45019-02,45019,45019005800,North Charleston & Summerville & Hollywood,active,3.0,3.0: a district part of its county (geography release 3.0)
+45019-03,45019,45019003106,"Goose Creek, Hanahan & Ladson",active,3.0,3.0: a district part of its county (geography release 3.0)
+45045-01,45045,45045002503,"Greenville, Greer & Taylors",active,3.0,3.0: a district part of its county (geography release 3.0)
+45045-02,45045,45045002811,"Simpsonville, Mauldin & Gantt",active,3.0,3.0: a district part of its county (geography release 3.0)
+45063-01,45063,45063021030,Lexington County,active,3.0,3.0: a district part of its county (geography release 3.0)
+45063-02,45063,45063021040,"Seven Oaks, Dutchman Shores & Saluda",active,3.0,3.0: a district part of its county (geography release 3.0)
+45079-01,45079,45079010107,"Killian, St. Andrews & Dentsville",active,3.0,3.0: a district part of its county (geography release 3.0)
+45079-02,45079,45079002800,Columbia,active,3.0,3.0: a district part of its county (geography release 3.0)
+47037-01,47037,47037015634,East & Southeast Nashville,active,3.0,3.0: a district part of its county (geography release 3.0)
+47037-02,47037,47037013600,Northwest Nashville & Robertson,active,3.0,3.0: a district part of its county (geography release 3.0)
+47065-01,47065,47065011321,Chattanooga,active,3.0,3.0: a district part of its county (geography release 3.0)
+47065-02,47065,47065011311,"Harrison, Soddy-Daisy & Dunlap",active,3.0,3.0: a district part of its county (geography release 3.0)
+47093-01,47093,47093004900,Knoxville,active,3.0,3.0: a district part of its county (geography release 3.0)
+47093-02,47093,47093005100,"North Knox, Grainger & Union",active,3.0,3.0: a district part of its county (geography release 3.0)
+47093-03,47093,47093004606,Farragut & West Knox,active,3.0,3.0: a district part of its county (geography release 3.0)
+47093-04,47093,47093005704,South Knox,active,3.0,3.0: a district part of its county (geography release 3.0)
+47157-01,47157,47157021541,"Memphis, Germantown & Collierville",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+47157-02,47157,47157020836,"Bartlett, Millington & Lakeland",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+47157-03,47157,47157021124,"Cordova, Raleigh & East Memphis",active,3.0,3.0: a district part of its county (geography release 3.0)
+47157-04,47157,47157021541,"Whitehaven, Germantown & Collierville",active,3.0,3.0: a district part of its county (geography release 3.0)
+47157-05,47157,47157010220,"Downtown, Midtown & North Memphis",active,3.0,3.0: a district part of its county (geography release 3.0)
+47157-06,47157,47157020836,"Lakeland, Arlington & Millington & Bartlett",active,3.0,3.0: a district part of its county (geography release 3.0)
+48027-01,48027,48027020301,Temple & Belton,active,3.0,3.0: a district part of its county (geography release 3.0)
+48027-02,48027,48027022504,Killeen,active,3.0,3.0: a district part of its county (geography release 3.0)
+48029-01,48029,48029181727,Northwest & Far West San Antonio,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48029-02,48029,48029170200,Inside Loop 410,retired,1.0,3.0: retired in the geography 3.0 re-cut
+48029-03,48029,48029121122,North & Northeast San Antonio,retired,1.0,3.0: retired in the geography 3.0 re-cut
+48029-04,48029,48029172002,Far South Side,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48029-05,48029,48029131401,"Downtown, Westside & Southside",active,3.0,3.0: a district part of its county (geography release 3.0)
+48029-06,48029,48029181902,Northwest Side & Alamo Heights,active,3.0,3.0: a district part of its county (geography release 3.0)
+48029-07,48029,48029191807,"Stone Oak, Far North Side & Airport",active,3.0,3.0: a district part of its county (geography release 3.0)
+48029-08,48029,48029172002,Outer Bexar County,active,3.0,3.0: a district part of its county (geography release 3.0)
+48029-09,48029,48029131615,"Kirby, Windcrest & Eastern Bexar County",active,3.0,3.0: a district part of its county (geography release 3.0)
+48029-10,48029,48029182101,Timberwood Park & Northern Bexar County,active,3.0,3.0: a district part of its county (geography release 3.0)
+48085-01,48085,48085031611,South Collin: Plano & Allen,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48085-02,48085,48085030545,North Collin: McKinney & Celina,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48085-03,48085,48085030511,East Frisco,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48085-04,48085,48085030307,"McKinney, Frisco & Celina",active,3.0,3.0: a district part of its county (geography release 3.0)
+48085-05,48085,48085031003,"Allen, Wylie & Melissa",active,3.0,3.0: a district part of its county (geography release 3.0)
+48085-06,48085,48085031639,Plano & Richardson,active,3.0,3.0: a district part of its county (geography release 3.0)
+48091-01,48091,48091310904,"Canyon Lake, Boerne & Garden Ridge",active,3.0,3.0: a district part of its county (geography release 3.0)
+48091-02,48091,48091310502,New Braunfels,active,3.0,3.0: a district part of its county (geography release 3.0)
+48113-01,48113,48113010704,Southern Dallas & Best Southwest,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48113-02,48113,48113017819,"Mesquite, Southeast Dallas & Seagoville",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48113-03,48113,48113013102,North Dallas & Downtown,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48113-04,48113,48113019042,Garland & Rowlett,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48113-05,48113,48113014126,"Irving, Coppell & North Grand Prairie",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48113-06,48113,48113008000,Northeast Dallas & South Richardson,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48113-07,48113,48113012000,Oak Cliff & Southern Dallas,active,3.0,3.0: a district part of its county (geography release 3.0)
+48113-08,48113,48113012302,North & East Dallas,active,3.0,3.0: a district part of its county (geography release 3.0)
+48113-09,48113,48113016623,Best Southwest & Mesquite,active,3.0,3.0: a district part of its county (geography release 3.0)
+48113-10,48113,48113019042,"Garland, Richardson & Rowlett",active,3.0,3.0: a district part of its county (geography release 3.0)
+48113-11,48113,48113013729,"Irving, Coppell & Farmers Branch",active,3.0,3.0: a district part of its county (geography release 3.0)
+48121-01,48121,48121021512,"Denton, Lewisville & Flower Mound",retired,1.0,renamed 1.3.1 (was Denton & Lewisville): local review; 3.0: retired in the geography 3.0 re-cut
+48121-02,48121,48121021535,"West Frisco, Carrollton & The Colony",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48121-03,48121,48121020128,East Denton County: Oak Point & West Prosper,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48121-04,48121,48121020314,Denton & Flower Mound,active,3.0,3.0: a district part of its county (geography release 3.0)
+48121-05,48121,48121020109,"Lewisville, Carrollton & West Frisco",active,3.0,3.0: a district part of its county (geography release 3.0)
+48141-01,48141,48141010368,Central & East El Paso,active,3.0,3.0: a district part of its county (geography release 3.0)
+48141-02,48141,48141010370,Lower Valley & Horizon City,active,3.0,3.0: a district part of its county (geography release 3.0)
+48141-03,48141,48141010213,Westside & Northeast El Paso,active,3.0,3.0: a district part of its county (geography release 3.0)
+48157-01,48157,48157673202,Northwest Fort Bend: Fulshear & Cinco Ranch,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48157-02,48157,48157675502,"Sugar Land, Missouri City & Rosenberg",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48157-03,48157,48157672901,"Sugar Land, Missouri City & Mission Bend",active,3.0,3.0: a district part of its county (geography release 3.0)
+48157-04,48157,48157673202,"Fulshear, Rosenberg & Sienna",active,3.0,3.0: a district part of its county (geography release 3.0)
+48167-01,48167,48167723300,"Pearland, Galveston & Friendswood",active,3.0,3.0: a district part of its county (geography release 3.0)
+48167-02,48167,48167723900,"Dayton, Cleveland & Liberty",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-01,48201,48201322701,"Pasadena, Southeast Houston & Bay Area",active,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+48201-02,48201,48201541302,Far Northwest Harris: Cypress & Hockley,retired,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-03,48201,48201223001,"Northeast Harris: Humble, Kingwood & Aldine",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-04,48201,48201412202,Central & South Houston,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-05,48201,48201432302,West & Southwest Houston: Alief & Sharpstown,retired,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-06,48201,48201553601,North Harris: Spring & Tomball,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-07,48201,48201542902,Katy & Far West Houston,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-08,48201,48201551703,Northwest Houston & Jersey Village,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-09,48201,48201533802,North Houston & Greenwood Forest,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-10,48201,48201240706,Greenspoint & North I-45 Corridor,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-11,48201,48201521900,Spring Branch & Memorial Villages,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-12,48201,48201252306,"Channelview, Cloverleaf & Northshore",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-13,48201,48201210500,"The Heights, Near Northside & Fifth Ward",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-14,48201,48201253800,Baytown & Highlands,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-15,48201,48201533100,"Northline, Acres Home & Independence Heights",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-16,48201,48201554408,Cy-Fair & Champion Forest,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48201-17,48201,48201555503,"Spring, Klein & Greenspoint",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-18,48201,48201450700,"Alief, Westchase & Spring Branch",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-19,48201,48201542902,"Katy, Cinco Ranch & Mission Bend & Cypress",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-20,48201,48201330802,"Bellaire, Third Ward & Sunnyside",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-21,48201,48201980200,"Downtown, Heights & Northside",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-22,48201,48201232305,"Kingwood, Humble & Northeast Houston",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-23,48201,48201252306,"Channelview, Northshore & Cloverleaf",active,3.0,3.0: a district part of its county (geography release 3.0)
+48201-24,48201,48201551703,Northwest Harris,active,3.0,3.0: a district part of its county (geography release 3.0)
+48215-01,48215,48215023803,"McAllen, Mission & Edinburg",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48215-02,48215,48215023529,East Hidalgo: Pharr & Weslaco,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48215-03,48215,48215024128,McAllen & Mission,active,3.0,3.0: a district part of its county (geography release 3.0)
+48215-04,48215,48215023803,"Edinburg, Pharr & San Juan",active,3.0,3.0: a district part of its county (geography release 3.0)
+48215-05,48215,48215023529,Weslaco & Mid-Valley,active,3.0,3.0: a district part of its county (geography release 3.0)
+48439-01,48439,48439123301,Fort Worth,retired,1.0,3.0: retired in the geography 3.0 re-cut
+48439-02,48439,48439113210,Northeast Tarrant: Mid-Cities & Alliance,retired,1.0,3.0: retired in the geography 3.0 re-cut
+48439-03,48439,48439111525,Arlington & Mansfield,retired,1.0,3.0: retired in the geography 3.0 re-cut
+48439-04,48439,48439111319,South Fort Worth & Mansfield,active,3.0,3.0: a district part of its county (geography release 3.0)
+48439-05,48439,48439113622,Northeast Tarrant & East Fort Worth,active,3.0,3.0: a district part of its county (geography release 3.0)
+48439-06,48439,48439111522,Arlington & Grand Prairie,active,3.0,3.0: a district part of its county (geography release 3.0)
+48439-07,48439,48439114109,North & Northwest Fort Worth,active,3.0,3.0: a district part of its county (geography release 3.0)
+48453-01,48453,48453032400,"Northeast Austin, Pflugerville & Manor",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48453-02,48453,48453001308,Central & South Austin,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48453-03,48453,48453036600,Northwest Austin & Lake Travis,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+48453-04,48453,48453036600,West Austin & Lake Travis,active,3.0,3.0: a district part of its county (geography release 3.0)
+48453-05,48453,48453002407,Downtown & South Austin,active,3.0,3.0: a district part of its county (geography release 3.0)
+48453-06,48453,48453043900,"Austin: East Austin, Mueller & Springdale",active,3.0,3.0: a district part of its county (geography release 3.0)
+48453-07,48453,48453045900,"Pflugerville, Hutto & Manor",active,3.0,3.0: a district part of its county (geography release 3.0)
+48453-08,48453,48453002216,"Kyle, Wimberley & Belterra",active,3.0,3.0: a district part of its county (geography release 3.0)
+48491-01,48491,48491020329,Williamson County,active,3.0,3.0: a district part of its county (geography release 3.0)
+48491-02,48491,48491020810,"Pflugerville, Hutto & Manor",active,3.0,3.0: a district part of its county (geography release 3.0)
+48491-03,48491,48491020311,Austin: Far North Austin & Pond Springs,active,3.0,3.0: a district part of its county (geography release 3.0)
+49035-01,49035,49035113311,"Salt Lake City, West Valley & Millcreek",retired,1.0,renamed 1.3.1 (was Salt Lake City & West Valley): local review; 3.0: retired in the geography 3.0 re-cut
+49035-02,49035,49035113012,"South Valley: South Jordan, Herriman & Draper",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+49035-03,49035,49035114303,"West Jordan, North Sandy & Cottonwood Heights",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+49035-04,49035,49035114303,"West Valley, West Jordan & Taylorsville",active,3.0,3.0: a district part of its county (geography release 3.0)
+49035-05,49035,49035112827,Sandy & Midvale,active,3.0,3.0: a district part of its county (geography release 3.0)
+49035-06,49035,49035104200,"Salt Lake City, Millcreek & Murray",active,3.0,3.0: a district part of its county (geography release 3.0)
+49049-01,49049,49049010120,"Spanish Fork, Springville & Eagle Mountain",active,3.0,3.0: a district part of its county (geography release 3.0)
+49049-02,49049,49049010212,North Utah County,active,3.0,3.0: a district part of its county (geography release 3.0)
+49049-03,49049,49049001802,Provo & Orem,active,3.0,3.0: a district part of its county (geography release 3.0)
+51041-01,51041,51041101009,"Midlothian, Brandermill & Swift Creek",active,3.0,3.0: a district part of its county (geography release 3.0)
+51041-02,51041,51041101003,"Bon Air, Manchester & Falling Creek",active,3.0,3.0: a district part of its county (geography release 3.0)
+51059-01,51059,51059430700,South & East County: Annandale & Springfield,retired,1.0,renamed 1.3.1 (was Eastern Fairfax: Annandale & Springfield): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+51059-02,51059,51059481600,North & West County: Reston & Tysons,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+51059-03,51059,51059421400,South & East Fairfax,active,3.0,3.0: a district part of its county (geography release 3.0)
+51059-04,51059,51059470900,North & West Fairfax,active,3.0,3.0: a district part of its county (geography release 3.0)
+51153-01,51153,51153901900,"Manassas, Gainesville & Linton Hall",active,3.0,3.0: a district part of its county (geography release 3.0)
+51153-02,51153,51153901212,"Dale City, Montclair & Dumfries",active,3.0,3.0: a district part of its county (geography release 3.0)
+51810-01,51810,51810040404,Virginia Beach,active,3.0,3.0: a district part of its county (geography release 3.0)
+51810-02,51810,51810046400,"Suffolk, Smithfield & Grassfield",active,3.0,3.0: a district part of its county (geography release 3.0)
+53033-01,53033,53033023403,Eastside,retired,1.0,renamed in 1.2 (0.9M cap); 3.0: retired in the geography 3.0 re-cut
+53033-02,53033,53033006701,"Central Seattle, North Seattle & Shoreline",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+53033-03,53033,53033029102,"South King: Kent, Auburn & Federal Way",retired,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+53033-04,53033,53033028802,"Renton, Burien & SeaTac",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+53033-05,53033,53033009500,"West Seattle, Beacon Hill & Rainier Valley",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+53033-06,53033,53033027701,Vashon Island,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+53033-07,53033,53033020500,North Seattle & Shoreline,active,3.0,3.0: a district part of its county (geography release 3.0)
+53033-08,53033,53033031603,"Kent, Federal Way & Covington",active,3.0,3.0: a district part of its county (geography release 3.0)
+53033-09,53033,53033008600,"Central, South & West Seattle",active,3.0,3.0: a district part of its county (geography release 3.0)
+53033-10,53033,53033032704,"Bellevue & Issaquah, Snoqualmie & Duvall",active,3.0,3.0: a district part of its county (geography release 3.0)
+53033-11,53033,53033032313,"Kirkland, Redmond & Bothell",active,3.0,3.0: a district part of its county (geography release 3.0)
+53033-12,53033,53033030801,Auburn & Maple Valley,active,3.0,3.0: a district part of its county (geography release 3.0)
+53053-01,53053,53053072908,"Lakewood, University Place & South Tacoma",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+53053-02,53053,53053071412,"North Tacoma, Puyallup & Spanaway",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
+53053-03,53053,53053072908,"Tacoma, Lakewood & Puyallup",active,3.0,3.0: a district part of its county (geography release 3.0)
+53053-04,53053,53053071412,"South Hill, Bonney Lake & Lake Tapps",active,3.0,3.0: a district part of its county (geography release 3.0)
+53061-01,53061,53061052107,"Everett, Lynnwood & Edmonds",active,3.0,3.0: a district part of its county (geography release 3.0)
+53061-02,53061,53061053301,"Snohomish, Monroe & Stanwood",active,3.0,3.0: a district part of its county (geography release 3.0)
+53063-01,53063,53063010401,"Mead, Deer Park & Liberty Lake",active,3.0,3.0: a district part of its county (geography release 3.0)
+53063-02,53063,53063001400,Spokane,active,3.0,3.0: a district part of its county (geography release 3.0)
+55025-01,55025,55025010702,"Middleton, Waunakee & Mount Horeb",active,3.0,3.0: a district part of its county (geography release 3.0)
+55025-02,55025,55025001606,Madison,active,3.0,3.0: a district part of its county (geography release 3.0)
+55079-01,55079,55079000600,"North Side, Wauwatosa & North Shore",retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
+55079-02,55079,55079150100,"South Side, West Allis & South Suburbs",retired,1.3,named in 1.3; renamed 1.3.1 (was South Side & South Suburbs): local review; 3.0: retired in the geography 3.0 re-cut
+55079-03,55079,55079021700,City of Milwaukee,active,3.0,3.0: a district part of its county (geography release 3.0)
+55079-04,55079,55079150100,"Wauwatosa, West Allis & South Suburbs",active,3.0,3.0: a district part of its county (geography release 3.0)
+55079-05,55079,55079060200,"Glendale, Whitefish Bay & Shorewood",active,3.0,3.0: a district part of its county (geography release 3.0)
