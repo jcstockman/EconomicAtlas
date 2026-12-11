@@ -36,7 +36,10 @@ OUT = os.path.join(HERE, "out")
 WJ = 1 / 3
 TYPE_T = {"urban": (15e3, 8e3, 25e3), "dense_suburb": (20e3, 10e3, 35e3), "suburb": (20e3, 10e3, 35e3),
           "exurb": (15e3, 8e3, 25e3), "rural": (10e3, 5e3, 20e3), "small_town": (20e3, 10e3, 35e3), "": (20e3, 10e3, 35e3)}
-SD_T, SD_LO, SD_HI, SD_WHOLE = 175e3, 80e3, 250e3, 1.25 * 250e3
+# sub-district sizes by metro tier (activity at 3:1): 2.5M+ metros (those with sub-metros) about 150k (cut at 175k,
+# 80-250k, a compact town whole to 1.25 x 250k); smaller metros, whose districts are 300-400k, about 100k (cut at
+# 115k, 55-170k, whole to 1.25 x 170k)
+SD_TIERS = {"large": (175e3, 80e3, 250e3), "small": (115e3, 55e3, 170e3)}
 SM_MAX = 4.5e6
 URBANISH = ("urban", "dense_suburb")
 # compactness (2026-12-11, "slightly loosen keep-towns-whole in favour of compactness"): C = A^2 / (2 pi I), the settled
@@ -150,6 +153,7 @@ def dominant(ts, T):
 
 def build(g, sm_frame):
     T = g.T
+    SD_T, SD_LO, SD_HI = SD_TIERS["large" if g.P >= 2.5e6 else "small"]; SD_WHOLE = 1.25 * SD_HI
     lat0 = sum(r["y"] for r in T.values()) / len(T); kx = 111.32 * math.cos(math.radians(lat0))
     mom = {}
     for t, r in T.items():
@@ -174,9 +178,32 @@ def build(g, sm_frame):
             best = c.most_common(1)[0][0]
             for t in ts:
                 frame[t] = best
+    # ---- enclaves: towns ringed only by the core city (or by it and other enclaves) are integrated into the core, whole
+    enclave = set()
+    if g.core in big_principal:
+        jt = collections.defaultdict(set)
+        for t, r in T.items():
+            if r["jur"] and r["jur"] != g.core:
+                jt[r["jur"]].add(t)
+        cand = set(jt)
+        changed = True
+        while changed:
+            changed = False
+            for j in list(cand):
+                out = {n for t in jt[j] for n in g.nbrs(t)} - jt[j]
+                if not out or any(T[n]["jur"] != g.core and T[n]["jur"] not in cand for n in out):
+                    cand.discard(j); changed = True
+        enclave = cand
+        core_frame = collections.Counter(frame[t] for t, r in T.items() if r["jur"] == g.core).most_common(1)[0][0]
+        for j in enclave:
+            for t in jt[j]:
+                frame[t] = core_frame
+        g.enclaves = sorted(next(T[t]["jname"] for t in jt[j]) for j in enclave)
     # ---- cells
     def cellkey(t):
         r = T[t]
+        if r["jur"] in enclave:
+            return (frame[t], g.core)
         # the core is the built-up principal city: its exurban and rural fringe (annexed farmland, desert, forest) is
         # drawn with the county around it, so it can join the suburbs it touches (compactness over whole towns)
         core_like = r["jur"] in big_principal and r["st"] not in ("exurb", "rural")
@@ -554,6 +581,7 @@ def main():
             did = f"{m}-P{k:02d}"; sid = f"{did}-{sd_num[i]:02d}"; cmid = f"{sid}-{cm_num[c]:02d}"
             smid = f"{m}-PS{sm_ids[frame[t]]:02d}" if frame[t] != "M" else ""
             tw.writerow([t, m, cmid, sid, did, smid]); g.T[t]["new"] = (cmid, sid, did, smid)
+        print(f"   enclaves in the core: {', '.join(getattr(g, 'enclaves', [])) or 'none'}")
         print(f"{m} {titles[m]}: target {Tg/1e3:.0f}k ({lo/1e3:.0f}-{hi/1e3:.0f}k); community areas {len(by)} "
               f"(today {len({r['comm'] for r in mr})}), sub-districts {len(sds)} (subareas today {len({r['sub'] for r in mr if r['sub']})}), "
               f"districts {len(blocks)} (today {len({r['dist'] for r in mr})}), sub-metros {len(sm_ids) if any(f != 'M' for f in sm_ids) else 0}", flush=True)

@@ -1,4 +1,4 @@
-# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v2)
+# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v3)
 
 A pilot redraw in five metro areas (New York, Atlanta, Phoenix, Las Vegas, Oklahoma City) under the rules the owner chose after the geography review (published review page, "Geography redraw review"). Nothing here replaces released geography: the pilot lives in `regions/pilot/` and its outputs in `regions/pilot/out/`. A national redraw would follow the owner's review of these five.
 
@@ -54,6 +54,18 @@ Owner request: slightly loosen keeping towns whole in favour of compactness. Com
 | Oklahoma City | 0.60 | 0.49 | 0.58 | 1 / 1 / 1 (the city, over the ceiling) |
 
 Sub-districts split no town that fits in any of the five (18 split by PUMA subareas today). Districts: New York 34, Atlanta 12, Phoenix 9, Las Vegas 8, Oklahoma City 4. Phoenix and Oklahoma City stay a little below today's compactness: Pinal County's scattered towns and the long West Valley cities, and Oklahoma City's built-up area, are hard to draw compactly while kept whole. The loosening's one cost in towns: Warr Acres (three tracts) is split between Oklahoma City's north core district and the Canadian County district; Yukon, Bethany and Mustang now join that suburban district instead of the core.
+
+## v3 (2026-12-11): enclaves join the core; sub-district size by metro size
+
+- **Enclaves.** Before cells are drawn, an incorporated town whose outside neighbours are all core-city tracts (or tracts of other such towns, found to a fixed point) is an enclave. It takes the core's frame and joins the core cell, whole. In the pilot only Oklahoma City has them: Bethany, Yukon, Warr Acres, The Village and Nichols Hills join the north core district and Mustang the south one. Warr Acres, split in v2, is whole.
+- **Sub-district tiers** (`SD_TIERS`). Metros of 2.5M+ residents keep 150k-class sub-districts (175k cut, 80–250k at 3:1, whole up to 1.25 × 250k). Smaller metros get 100k-class ones (115k cut, 55–170k, whole up to 1.25 × 170k), giving 3–4 sub-districts per district instead of 2. New York, Atlanta and Phoenix are unchanged. Las Vegas goes from 15 to 23 sub-districts (median 105k), Oklahoma City from 8 to 14 (median 92k).
+
+| District compactness | Today | v2 | v3 |
+|---|---|---|---|
+| Las Vegas | 0.50 | 0.61 | 0.53 |
+| Oklahoma City | 0.60 | 0.58 | 0.59 |
+
+Las Vegas settles into 7 districts instead of 8, so the scattered outlying district (Mesquite, Laughlin, Moapa, Boulder City; 0.06 in v2 too) carries 401k with part of Sunrise Manor. Proposed before going national: attach each outlying town to the nearest district it touches by road and record it as a shape exception (Pinal County in Phoenix has the same cause).
 
 ## Outputs
 
