@@ -34,6 +34,20 @@ def main():
         for r in csv.DictReader(open(p, encoding="utf-8")):
             rev.append({k.strip(): (v or "").strip() for k, v in r.items() if k})
     names = {(r["level"], r["id"]): r["name"] for r in rev if r.get("action") in ("name", "rename") and r.get("level") in ("sd", "district")}
+    # names of a later, fully named run (NAMES_FROM, e.g. out31c/final): matched the same way, they come first
+    nf = os.environ.get("NAMES_FROM")
+    amap2, names2 = {}, {}
+    if nf:
+        tn = {r["tract_geoid"]: r for r in csv.DictReader(open(os.path.join(HERE, nf, "tracts31.csv")))}
+        names2 = {(r["level"], r["id"]): r["name"] for r in csv.DictReader(open(os.path.join(HERE, nf, "names31.csv"))) if r["name"] != "FIXME"}
+        for lvl, col in (("sd", "subdistrict_id"), ("district", "district_id")):
+            aa = collections.Counter(); bb = collections.Counter(); ov = collections.Counter()
+            for t, r in tb.items():
+                a, b = tn[t][col], r[col]; v = act[t]
+                aa[a] += v; bb[b] += v; ov[(a, b)] += v
+            for (a, b), v in ov.items():
+                if v >= 0.9 * aa[a] and v >= 0.9 * bb[b]:
+                    amap2[(lvl, b)] = a
     out = []
     areas = list(csv.DictReader(open(os.path.join(B, "areas31.csv"))))
     unnamed = []
@@ -41,6 +55,9 @@ def main():
         lvl = "sd" if x["level"] == "sd" else "district"
         a = amap.get((lvl, x["id"]))
         nm = names.get((lvl, a)) if a else None
+        a2 = amap2.get((lvl, x["id"]))
+        if a2 and names2.get((lvl, a2)):
+            nm, a = names2[(lvl, a2)], f"{nf}:{a2}"
         if nm:
             out.append(dict(cbsa=x["cbsa"], level=lvl, id=x["id"], action="name" if not x["kept"] == "1" else "rename", name=nm, move_to="", note=f"carried from {a}"))
         elif x["kept"] != "1":

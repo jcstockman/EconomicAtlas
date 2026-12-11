@@ -57,7 +57,7 @@ def main():
     bands = {}
     for m in P:
         big = P[m] >= 2.5e6; Tg = pr.district_target(P[m])
-        bands[m] = ((60e3, 300e3) if big else (40e3, 210e3), (max(150e3, 0.5 * Tg), min(950e3, 1.6 * Tg)))
+        bands[m] = ((50e3, 300e3) if big else (35e3, 210e3), (max(120e3, 0.4 * Tg), min(950e3, 1.6 * Tg)))   # floors -20% (2026-12-11)
     rev = []
     for p in sorted(glob.glob(os.path.join(O, "review", "group*.csv"))):
         for r in csv.DictReader(open(p, encoding="utf-8")):

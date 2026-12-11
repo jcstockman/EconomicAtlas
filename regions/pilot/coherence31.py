@@ -28,13 +28,13 @@ sys.path.insert(0, HERE)
 import pilot_redraw as pr  # noqa: E402
 
 OUT = os.path.join(HERE, "out31")
-SD_BANDS = {"large": (150e3, float(os.environ.get("SD_FLOOR_L", 60e3)), 300e3),
-            "small": (100e3, float(os.environ.get("SD_FLOOR_S", 40e3)), 210e3)}   # target, floor, ceiling (activity)
+SD_BANDS = {"large": (150e3, float(os.environ.get("SD_FLOOR_L", 50e3)), 300e3),
+            "small": (100e3, float(os.environ.get("SD_FLOOR_S", 35e3)), 210e3)}   # target, floor, ceiling (activity)
 # district floor: max(D_FLOOR_ABS, D_FLOOR_REL x target)
-D_FLOOR_ABS, D_FLOOR_REL = float(os.environ.get("D_FLOOR_ABS", 150e3)), float(os.environ.get("D_FLOOR_REL", 0.5))
+D_FLOOR_ABS, D_FLOOR_REL = float(os.environ.get("D_FLOOR_ABS", 120e3)), float(os.environ.get("D_FLOOR_REL", 0.4))
 W_TOWN, W_CTY, W_PUMA, W_MIX, W_SIZE = 1.0, 1.0, 0.5, 1.0, 0.6
 W_CMP = {"sd": 3.0, "d": 6.0}
-COHERENT = float(os.environ.get("COHERENT", 1.25))   # above the floor, a pair merges only if its cost is under this
+COHERENT = float(os.environ.get("COHERENT", 1.75))   # above the floor, a pair merges only if its cost is under this
 # shape on full land (every tract its whole land area): rings round a core city and areas strung across mountains or
 # desert score low; a merge whose land shape falls under LAND_MIN and is clearly worse than both parts is refused
 LAND_MIN = {"sd": 0.20, "d": 0.15}

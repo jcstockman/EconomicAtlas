@@ -32,7 +32,10 @@ for m, ds in sorted(tree.items()):
                      + "; ".join(f"{nm[('community', c)]} {pop[c]/1e3:.0f}k" + (f" [{cn[c]['places'][:60]}]" if cn[c].get("places") else "") for c in cs))
     out[m] = "\n".join(L)
 os.makedirs(os.path.join(HERE, os.environ.get("OUT31", "out31b"), "briefs2"), exist_ok=True)
-ms = sorted(out); half = len(ms) // 2
-for g, sel in ((1, ms[:half]), (2, ms[half:])):
+ms = sorted(out); NG = int(os.environ.get("NGROUPS", 2))
+tot = sum(len(out[m]) for m in ms); groups = [[] for _ in range(NG)]; acc = 0
+for m in ms:
+    groups[min(NG - 1, int(acc / tot * NG))].append(m); acc += len(out[m])
+for g, sel in enumerate(groups, 1):
     open(os.path.join(HERE, os.environ.get("OUT31", "out31b"), "briefs2", f"names{g}.txt"), "w").write("\n\n".join(out[m] for m in sel) + "\n")
     print(g, len(sel), sum(len(out[m]) for m in sel))
