@@ -28,11 +28,14 @@ usage: python3 release30.py --cache DIR
 import argparse, collections, csv, json, math, os, pickle, gzip, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-R = os.path.join(HERE, ".."); M = os.path.join(R, "metros"); PO = os.path.join(R, "pilot", "out")
+R = os.path.join(HERE, ".."); M = os.path.join(R, "metros"); PO = os.path.join(R, "pilot", os.environ.get("PILOT_OUT", "out"))
 sys.path[:0] = [HERE, M]
 import build_crosswalk as bx  # noqa: E402
 
-VERSION = "3.0"
+VERSION = os.environ.get("GEO_VERSION", "3.0")   # 3.1: GEO_VERSION=3.1 PILOT_OUT=out31r (coherence run, pilot/prep31.py)
+MAPFILE = f"release{VERSION.replace('.', '')}_map.csv"
+# district size limits for size_exception: 3.0 max(200k, 0.6 T) to min(900k, 1.4 T); 3.1 (floors 20% lower) max(120k, 0.4 T) to min(950k, 1.6 T)
+LIM = (120e3, 0.4, 950e3, 1.6) if VERSION != "3.0" else (200e3, 0.6, 900e3, 1.4)
 
 
 def rd(p):
@@ -140,7 +143,7 @@ def main():
             pxw.append(o)
         else:
             pxw.append({"tract_geoid": t, "county_fips": t[:5] if t[:5] in piece_counties else tu[t]["county_fips"], "piece_id": u,
-                        "piece_name": unit_name[u], "method": "district_part", "source_id": "geography_3.0", "assign": "nested", "pop2020_share": "1.0"})
+                        "piece_name": unit_name[u], "method": "district_part", "source_id": f"geography_{VERSION}", "assign": "nested", "pop2020_share": "1.0"})
     for r in pxw:
         if r["piece_id"] in unit_name:
             r["piece_name"] = unit_name[r["piece_id"]]
@@ -152,14 +155,14 @@ def main():
         if u not in regd:
             at = max(um[u], key=p25)
             reg.append({"piece_id": u, "county_fips": u[:5], "anchor_tract": at, "piece_name": unit_name[u], "status": "active",
-                        "since_version": VERSION, "note": "3.0: a district part of its county (geography release 3.0)"})
+                        "since_version": VERSION, "note": f"{VERSION}: a district part of its county (geography release {VERSION})"})
         else:
             regd[u]["piece_name"] = unit_name[u]
             if u in changed_unit:
-                regd[u]["note"] = (regd[u]["note"] + "; " if regd[u]["note"] else "") + "3.0: re-cut at the 3.0 district lines (kept ID: 90% match)"
+                regd[u]["note"] = (regd[u]["note"] + "; " if regd[u]["note"] else "") + f"{VERSION}: re-cut at the {VERSION} district lines (kept ID: 90% match)"
     for r in reg:
         if r["status"] == "active" and r["piece_id"] not in ids_now:
-            r["status"] = "retired"; r["note"] = (r["note"] + "; " if r["note"] else "") + "3.0: retired in the geography 3.0 re-cut"
+            r["status"] = "retired"; r["note"] = (r["note"] + "; " if r["note"] else "") + f"{VERSION}: retired in the geography {VERSION} re-cut"
     reg.sort(key=lambda r: r["piece_id"])
     wr(os.path.join(HERE, "piece_registry.csv"), reg)
     psum_old = {r["piece_id"]: r for r in rd(os.path.join(HERE, "pieces_summary.csv"))}
@@ -203,7 +206,7 @@ def main():
                      "pop2025_est": round(sum(p25(t) for t in ts)), "jobs_lodes": round(sum(jobs(t) for t in ts)), "absorbed_tracts": 0,
                      "district_id": G[next(iter(ts))]["district_id"], "units": ";".join(u for u, _ in uu.most_common())})
     wr(os.path.join(HERE, "subareas_summary.csv"), ssum)
-    wr(os.path.join(HERE, "subarea_names.csv"), [{"subarea_id": r["subarea_id"], "name": r["name"], "note": "geography 3.0: " + NM[("subdistrict", r["subarea_id"])]["source"]} for r in ssum])
+    wr(os.path.join(HERE, "subarea_names.csv"), [{"subarea_id": r["subarea_id"], "name": r["name"], "note": f"geography {VERSION}: " + NM[("subdistrict", r["subarea_id"])]["source"]} for r in ssum])
 
     # ---- community areas
     cxw_old = {r["tract_geoid"]: r for r in rd(os.path.join(HERE, "crosswalk_tract_community.csv"))}
@@ -301,7 +304,7 @@ def main():
 
     # ---- ID map for files keyed by 2.2 IDs (residents of each old -> new pair)
     OLD_S = {r["tract_geoid"]: r for r in sxw_old}
-    with open(os.path.join(HERE, "release30_map.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, MAPFILE), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["kind", "old_id", "new_id", "pop2025"])
         acc = collections.Counter()
         for t in G:
@@ -409,7 +412,7 @@ def metros(a, G, NM, nm, unit_of, um, SD, CM, tu, p25, dissolve, feature, units2
         mp[r["cbsa"]] += float(INP[t]["pop"]); mj[r["cbsa"]] += float(INP[t]["jobs"])
     act = lambda ts: sum((float(INP[t]["pop"]) + pr.WJ * float(INP[t]["jobs"])) * mp[G[t]["cbsa"]] / (mp[G[t]["cbsa"]] + pr.WJ * mj[G[t]["cbsa"]]) for t in ts)
     def limits(cb):
-        Tg = pr.district_target(mp[cb]); return max(200e3, 0.6 * Tg), min(900e3, 1.4 * Tg)
+        Tg = pr.district_target(mp[cb]); return max(LIM[0], LIM[1] * Tg), min(LIM[2], LIM[3] * Tg)
     drows = [r for d, r in d_old.items() if r["cbsa"] not in covered]
     for d, ts in sorted(D.items()):
         cb = dcb[d]; P = round(sum(p25(t) for t in ts)); lo, hi = limits(cb)
@@ -436,11 +439,11 @@ def metros(a, G, NM, nm, unit_of, um, SD, CM, tu, p25, dissolve, feature, units2
     for k, ts in sorted(list(D.items()) + list(S.items())):
         if k not in have:
             reg.append({"id": k, "level": "district" if "-D" in k else "subregion", "cbsa": k[:5], "anchor_unit": G[anchor(ts)]["community_id"],
-                        "status": "active", "since_version": VERSION, "basis": "communities_3.0"})
+                        "status": "active", "since_version": VERSION, "basis": f"communities_{VERSION}"})
         else:
             for r in reg:
                 if r["id"] == k:
-                    r["anchor_unit"] = G[anchor(ts)]["community_id"]; r["basis"] = "communities_3.0"
+                    r["anchor_unit"] = G[anchor(ts)]["community_id"]; r["basis"] = f"communities_{VERSION}"
     reg.sort(key=lambda r: (r["cbsa"], r["level"], r["id"]))
     wr(os.path.join(M, "metro_registry.csv"), reg)
     names = [r for r in rd(os.path.join(M, "metro_names.csv")) if r["id"][:5] not in covered or r["id"] in live]
@@ -449,11 +452,11 @@ def metros(a, G, NM, nm, unit_of, um, SD, CM, tu, p25, dissolve, feature, units2
         if r["id"] in live:
             lv = "district" if "-D" in r["id"] else "submetro"
             if NM[(lv, r["id"])]["source"] not in ("kept",):
-                r["name"] = nm(lv, r["id"]); r["note"] = "3.0: " + NM[(lv, r["id"])]["source"]
+                r["name"] = nm(lv, r["id"]); r["note"] = f"{VERSION}: " + NM[(lv, r["id"])]["source"]
     for k in sorted(live - ndone):
         lv = "district" if "-D" in k else "submetro"
         names.append({"id": k, "level": "district" if lv == "district" else "subregion", "name": nm(lv, k), "confidence": "high",
-                      "note": "3.0: " + NM[(lv, k)]["source"]})
+                      "note": f"{VERSION}: " + NM[(lv, k)]["source"]})
     names.sort(key=lambda r: r["id"])
     wr(os.path.join(M, "metro_names.csv"), names)
     # frozen assignment (community areas) and the sub-metro plan
@@ -463,7 +466,7 @@ def metros(a, G, NM, nm, unit_of, um, SD, CM, tu, p25, dissolve, feature, units2
         t0 = next(iter(ts))
         db.append({"block_id": k, "unit_id": unit_of[t0], "cbsa": G[t0]["cbsa"], "district_id": G[t0]["district_id"], "subregion_id": G[t0]["subregion_id"]})
     wr(os.path.join(M, "district_blocks.csv"), db, list(db_old[0]))
-    plan = [{"cbsa": dcb[d], "district_id": d, "submetro": dsub[d], "name": nm("submetro", dsub[d]), "note": "geography 3.0"} for d in sorted(D) if dsub[d]]
+    plan = [{"cbsa": dcb[d], "district_id": d, "submetro": dsub[d], "name": nm("submetro", dsub[d]), "note": f"geography {VERSION}"} for d in sorted(D) if dsub[d]]
     wr(os.path.join(M, "subregion_plan.csv"), plan, ["cbsa", "district_id", "submetro", "name", "note"])
     # shapes
     dg = json.load(open(os.path.join(M, "districts.geojson"))); sg = json.load(open(os.path.join(M, "subregions.geojson")))

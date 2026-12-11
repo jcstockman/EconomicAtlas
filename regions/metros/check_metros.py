@@ -156,7 +156,9 @@ def main():
         lo = rdd.REG_MIN if r.get("size_exception") == "True" else rdd.PART_MIN if r["cbsa"] in ccb else bm.D_LO   # 1.9: a part of 200k+ alone; 1.9.1: 250k floor
         if V3:   # 3.0: sizes by metro size at 3:1 (residents + jobs/3); residents under 1.0M, a floor only where not an exception
             p_ = int(r["pop2025"])
-            if p_ >= 1_000_000 or (p_ < 150_000 and r.get("size_exception") != "True"):
+            # (3.1, floors 20% lower: residents from 100k; the activity floor is checked as size_exception by the installer)
+            if p_ >= 1_000_000 or (p_ < (100_000 if open(os.path.join(bm.HERE, "..", "pieces", "VERSION")).read().strip() >= "3.1" else 150_000)
+                                   and r.get("size_exception") != "True"):
                 fails["sizes"].append(f"{r['district_id']} {p_:,}")
         elif (view and not lo <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
             fails["sizes"].append(f"{r['district_id']} {int(r['pop2025']):,}")
