@@ -100,7 +100,7 @@
   const KEYED_C = c => KEYED(c) && !COMM_JOBS(c.id);
   const rankTxt = rk => rk ? `${rk.tie ? '=' : ''}${ord(rk.r)}<span class="pl-of">/${fmt(rk.n)}</span>` : '—';
   const indRank = (lvl, iid, v) => rankIn('i|' + lvl + '|' + iid, Object.keys(IND.levels[lvl]).map(k => indVal(lvl, k, iid)), v);
-  // community areas: ranks among all 10,843, computed by the build (one metro's file cannot give them)
+  // community areas: ranks among all 13,736, computed by the build (one metro's file cannot give them)
   function commRank(id, iid) {
     const a = COMM.byId.get(id); if (!a) return null;
     const j = a.file.fields.indexOf(iid); if (j < 0 || a.r[j] == null) return null;
@@ -471,7 +471,7 @@
   }
   const REF = { subareas: 'all 1,844 sub-districts', subarea: 'all 1,844 sub-districts', units: 'all 3,553 atlas units', districts: 'all 551 districts', subregions: 'all 95 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,475 atlas units outside Puerto Rico', district: 'all 546 districts outside Puerto Rico', subregion: 'all 95 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea', communities: 'community' };
-  REF.communities = REF.community = 'the community areas loaded so far';   // all 10,843 once communities/all.json is in (injectAll)
+  REF.communities = REF.community = 'the community areas loaded so far';   // all 13,736 once communities/all.json is in (injectAll)
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;
   const landOf = (l, id) => { const t = IND && IND.land_sqmi && IND.land_sqmi[IND_LEVEL[l]]; return t ? t[id] : null; };
   const metroOf = (l, id) => l === 'community' ? ((COMM.byId.get(id) || {}).cbsa || COMM.metroOf.get(id)) : l === 'metro' ? id : l === 'district' ? (M.dists.get(id) || {}).cbsa : l === 'subregion' ? (M.subs.get(id) || {}).cbsa
@@ -545,9 +545,9 @@
     // community areas are classed among all community areas for every indicator (review 2026-12-05: rates were classed on
     // atlas units, which put 60-73% of a big city's areas in one class)
     const cq = lv === 'community' && scale === 'national' && norm === 'none' && !B.pil && (s => s && s.q)(COMM.files.get(state.cbsa));
-    if (cq) {   // national septiles of all 10,843 community areas, from the build
+    if (cq) {   // national septiles of all 13,736 community areas, from the build
       const d = COMM.files.get(state.cbsa), j = d.fields.indexOf(state.shade === 'g:pop2025' ? 'pop2025' : state.shade.slice(2)), th = j >= 0 ? d.q[j] : null;
-      if (th) { const q = d3.scaleThreshold().domain(th.slice(1, -1)).range(ramp()); sc = { q, th, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) }; ref = 'all 10,843 community areas'; }
+      if (th) { const q = d3.scaleThreshold().domain(th.slice(1, -1)).range(ramp()); sc = { q, th, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) }; ref = 'all 13,736 community areas'; }
     }
     if (sc) { /* set above */ }
     else if (scale === 'metros' || scale === 'size') {
@@ -854,7 +854,7 @@
     out.sort((a, b) => a.d - b.d);
     return out.slice(0, n).map(p => ({ ...p, diff: P.ks.map((k, j) => [k, p.za[j] != null && z0[j] != null ? p.za[j] - z0[j] : 0]).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0] }));
   }
-  function commPeersHtml(id) {   // precomputed by the build over all 10,843 community areas (data/places/communities/peers-<nn>.json, bundles of metros)
+  function commPeersHtml(id) {   // precomputed by the build over all 13,736 community areas (data/places/communities/peers-<nn>.json, bundles of metros)
     const a = COMM.byId.get(id); if (!a || a.k === 'special') return '';   // special land-use areas have no peers
     const P = COMM.peers.get(a.cbsa);
     if (!P) { loadCommPeers(a.cbsa).then(() => { if (state.sel && state.sel.id === id) renderProfile(); }); return '<div class="pl-peers"><span class="pl-of">Most similar:</span> <span class="note">loading…</span></div>'; }
@@ -865,7 +865,7 @@
     const nm = p => COMM.byId.has(p) ? [COMM.byId.get(p).n, COMM.byId.get(p).cbsa] : P.pn[p] || [p, a.cbsa];
     return `<div class="pl-peers"><span class="pl-of">Most similar community areas on</span> <select id="mv-peerset" aria-label="Similarity measures">${opts}</select>
       ${ps.length ? `<ol class="pl-peerlist">${ps.map(p => { const [n, mc] = nm(p.id); const df = p.j >= 0 ? a.file.fields[p.j] : null; return `<li><button type="button" class="lnk" data-peer="${esc(p.id)}" data-pm="${esc(mc)}">${esc(n)}</button> <span class="pl-of">${esc(shortTitle(M.byId.get(mc).title))}</span> <span class="pl-of" title="Root mean squared difference of standardized indicators; 0 = identical">· distance ${p.d.toFixed(2)}${df ? ` · differs most in ${esc(diffLab(df))}` : ''}</span></li>`; }).join('')}</ol>` : '<p class="note">No comparable areas (too few indicators with values).</p>'}
-      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP (shared from the parent area at this level) drop out. Standardized over all 10,843 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
+      <p class="note">${esc(PEER_SETS[set][0])}: ${esc(peerKs(set).filter(k => IDX.has(k) && !KEYED(catOf(k))).map(lab).join('; '))}. Jobs, wages and GDP (shared from the parent area at this level) drop out. Standardized over all 13,736 community areas; incomes, home values and density on a log scale.${esc(raceNote(set))} ${raceSwitch()}</p></div>`;
   }
   function peersHtml(lv, id) {
     if (lv === 'community') return commPeersHtml(id);
@@ -1046,7 +1046,7 @@
       if (!L[id]) { const r = new Array(IND.catalogue.length).fill(null); jx.forEach((j, k) => { if (j != null) r[j] = d.v[i][k]; }); L[id] = r; }
       land[id] = d.l[i]; if (d.s[i] != null) st[id] = d.s[i];
     });
-    REF.communities = REF.community = 'all 10,843 community areas';
+    REF.communities = REF.community = 'all 13,736 community areas';
   }
   function injectComm(d) {   // a metro's community areas into the indicator tables, in catalogue order
     if (!IND || d.injected) return; d.injected = true;

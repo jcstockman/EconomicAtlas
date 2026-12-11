@@ -1,5 +1,7 @@
 # Community areas: a Metro Viewer level below subareas
 
+**Geography release 3.0 (2026-12-11):** 13,736 community areas (median 15.7k residents; 405 special land-use areas), sized by settlement type (urban 15k, suburban 20k, exurban 15k, rural 10k; towns under 35k whole) and nested in the new sub-districts; kept 2.2 areas keep their IDs and names, new ones are `<sub-district>-<nn>`. See `geography-pilot.md`.
+
 Status: release 1.8 (2026-12-07; 1.7 on 2026-12-02): 10,442 community areas cover all 55,303 tracts of the 111 metro areas outside Puerto
 Rico. They are official neighbourhoods in 61 city sets, and elsewhere tracts grouped by likeness within towns, without
 crossing water. Median 20,930 residents, mostly 10,000–35,000 (`regions/pieces/releases/1.8/`; see "Release 1.8"
