@@ -42,12 +42,15 @@ TYPE_T = {"urban": (15e3, 8e3, 25e3), "dense_suburb": (20e3, 10e3, 35e3), "subur
 SD_TIERS = {"large": (175e3, 80e3, 250e3), "small": (115e3, 55e3, 170e3)}
 SM_MAX = 4.5e6
 URBANISH = ("urban", "dense_suburb")
+OUTLYING_KM = 25   # an outlying sub-district's centre is this far from every urban-majority sub-district
+OUTLYING_MAX = 60e3   # and has under this much activity (residents + jobs/3)
 # compactness (2026-12-11, "slightly loosen keep-towns-whole in favour of compactness"): C = A^2 / (2 pi I), the settled
 # land squared over its moment of inertia about its centre (1 for a disc, near 0 for long or scattered shapes), from
 # tract internal points, each tract a disc of its land but at most its residents / 100 per square mile, so empty
 # desert, forest and farmland do not decide a shape. A town stays whole only when its shape scores
 # COMPACT_MIN or more; merges weigh a town line (W_TOWN) against the compactness lost (W_COMPACT).
 COMPACT_MIN, W_TOWN, W_COMPACT = 0.30, 0.6, 2.0
+W_COMPACT_D = float(os.environ.get("W_COMPACT_D", 8.0))   # compactness weighs more in the district merge (national run: 0.636 -> 0.646 for 3 more towns split)
 
 
 def msum(ms):
@@ -118,29 +121,40 @@ def comps(nodes, nb):
 
 
 def split_balanced(units, k, w, xy, nb):
-    """cut a set of units into k contiguous parts of about equal weight: recursive bisection along the longer axis,
-    with stray pieces of a cut handed to the touching part"""
+    """cut a set of units into k contiguous parts of about equal weight: recursive bisection, trying both axes and the
+    cut points around the weight target, with stray pieces of a cut handed to the touching part; the most even wins"""
     units = set(units)
     if k <= 1 or len(units) <= 1:
         return [units]
-    xs = [xy(u)[0] for u in units]; ys = [xy(u)[1] for u in units]
-    lat = sum(ys) / len(ys); kx = math.cos(math.radians(lat))
-    axis = 0 if (max(xs) - min(xs)) * kx >= (max(ys) - min(ys)) else 1
-    order = sorted(units, key=lambda u: xy(u)[axis]); tot = sum(w(u) for u in units); k1 = k // 2; acc = 0.0; a = set()
-    for u in order:
-        if acc >= tot * k1 / k and a:
-            break
-        a.add(u); acc += w(u)
-    b = units - a
-    for side, other in ((a, b), (b, a)):   # keep each side connected: smaller components go to the other side
-        cs = comps(side, lambda u: nb(u) & side)
-        if len(cs) > 1:
-            cs.sort(key=lambda c: -sum(w(u) for u in c))
-            for c in cs[1:]:
-                if any(nb(u) & other for u in c):
-                    side -= c; other |= c
-    if not a or not b:
+    ys = [xy(u)[1] for u in units]; kx = math.cos(math.radians(sum(ys) / len(ys)))
+    tot = sum(w(u) for u in units); k1 = k // 2; goal = tot * k1 / k
+    xs = [xy(u)[0] for u in units]
+    long_ax = 0 if (max(xs) - min(xs)) * kx >= (max(ys) - min(ys)) else 1
+    best = {}
+    for axis in (long_ax, 1 - long_ax):
+        order = sorted(units, key=lambda u: xy(u)[axis] * (kx if axis == 0 else 1)); acc = 0.0; cum = []
+        for u in order:
+            acc += w(u); cum.append(acc)
+        n0 = min(range(len(order) - 1), key=lambda n: abs(cum[n] - goal)) if len(order) > 1 else 0
+        for n in range(max(0, n0 - 2), min(len(order) - 1, n0 + 3)):
+            a = set(order[:n + 1]); b = units - a
+            for side, other in ((a, b), (b, a)):   # keep each side connected: smaller components go to the other side
+                cs = comps(side, lambda u: nb(u) & side)
+                if len(cs) > 1:
+                    cs.sort(key=lambda c: -sum(w(u) for u in c))
+                    for c in cs[1:]:
+                        if any(nb(u) & other for u in c):
+                            side -= c; other |= c
+            if not a or not b:
+                continue
+            err = abs(sum(w(u) for u in a) - goal)
+            if axis not in best or err < best[axis][0]:
+                best[axis] = (err, a, b)
+    if not best:
         return [units]
+    # the longer axis keeps parts compact; the other is used only when the longer one cannot cut within 15% of the goal
+    pick = best[long_ax] if long_ax in best and best[long_ax][0] <= 0.15 * goal else min(best.values(), key=lambda x: x[0])
+    _, a, b = pick
     return split_balanced(a, k1, w, xy, nb) + split_balanced(b, k - k1, w, xy, nb)
 
 
@@ -200,13 +214,53 @@ def build(g, sm_frame):
                 frame[t] = core_frame
         g.enclaves = sorted(next(T[t]["jname"] for t in jt[j]) for j in enclave)
     # ---- cells
+    # a principal city's built-up area is one cell; only its largest connected piece counts (with the enclaves it rings),
+    # and detached parts (Kingwood and Clear Lake in Houston) are drawn with their county
+    built = collections.defaultdict(set)
+    for t, r in T.items():
+        if r["jur"] in big_principal and r["st"] not in ("exurb", "rural"):
+            built[(frame[t], r["jur"])].add(t)
+    detached = set()
+    for (f_, j), ts in built.items():
+        if j == g.core:
+            ts = ts | {t for t, r in T.items() if r["jur"] in enclave}
+        cs = sorted(comps(ts, lambda x: g.nbrs(x) & ts), key=lambda c: -sum(T[t]["pop"] for t in c))
+        for c in cs[1:]:
+            c = {t for t in c if T[t]["jur"] == j}
+            detached |= c
+            # it takes the sub-metro of the areas around it, so it can join a district it touches
+            around = collections.Counter(frame[n] for t in c for n in g.nbrs(t) if n not in c and T[n]["jur"] != j)
+            if around:
+                f2 = around.most_common(1)[0][0]
+                for t in c:
+                    frame[t] = f2
+    # every sub-metro in one piece: a part cut off from its sub-metro (Culver City once Los Angeles is kept whole) takes
+    # the sub-metro around it; islands with no neighbour stay
+    for _ in range(3):
+        moved = False
+        byf = collections.defaultdict(set)
+        for t in T:
+            byf[frame[t]].add(t)
+        for f_, ts in byf.items():
+            if f_ == "M":
+                continue
+            cs = sorted(comps(ts, lambda x: g.nbrs(x) & ts), key=lambda c: -sum(T[t]["pop"] + 1 for t in c))
+            for c in cs[1:]:
+                around = collections.Counter(frame[n] for t in c for n in g.nbrs(t) if n not in ts)
+                if around:
+                    f2 = around.most_common(1)[0][0]
+                    for t in c:
+                        frame[t] = f2
+                    moved = True
+        if not moved:
+            break
     def cellkey(t):
         r = T[t]
         if r["jur"] in enclave:
             return (frame[t], g.core)
         # the core is the built-up principal city: its exurban and rural fringe (annexed farmland, desert, forest) is
         # drawn with the county around it, so it can join the suburbs it touches (compactness over whole towns)
-        core_like = r["jur"] in big_principal and r["st"] not in ("exurb", "rural")
+        core_like = r["jur"] in big_principal and r["st"] not in ("exurb", "rural") and t not in detached
         return (frame[t], r["jur"] if core_like else (r["t"][:2], r["county"]))
     cell = {t: cellkey(t) for t in T}
     # soft unit for communities: town, else CDP, else the county remainder
@@ -311,10 +365,18 @@ def build(g, sm_frame):
     for t, c in comm.items():
         by[c].append(t)
     act = lambda ts: sum(T[t]["act"] for t in ts)
+    # adjacency of community areas from each area's main connected piece only: stray tracts (empty water placed by
+    # nearness, island fragments) would otherwise link areas that do not touch
+    main_t = set()
+    for c, ts in by.items():
+        st = set(ts)
+        main_t |= max(comps(st, lambda x: g.nbrs(x) & st), key=lambda q: (sum(T[t]["pop"] for t in q), len(q)))
     cm_nb = collections.defaultdict(set)
     for t, c in comm.items():
+        if t not in main_t:
+            continue
         for n in g.nbrs(t):
-            if n in comm and comm[n] != c:
+            if n in comm and comm[n] != c and n in main_t:
                 cm_nb[c].add(comm[n])
     def skey(c):
         ts = by[c]; j = collections.Counter()
@@ -335,6 +397,8 @@ def build(g, sm_frame):
     for ce in core_cells:
         cs = {c for c, ts in by.items() if cell[ts[0]] == ce}
         A = sum(cm_act[c] for c in cs)
+        if A < lo:
+            continue   # a principal city under the district floor is no core of its own: it is drawn like any town
         parts = [cs] if A <= hi else split_balanced(cs, max(1, round(A / Tg)), cm_act.get, cm_xy.get, lambda c: cm_nb[c] & cs)
         for n, p_ in enumerate(parts):
             for c in p_:
@@ -414,6 +478,26 @@ def build(g, sm_frame):
         if others:
             h = min(others, key=lambda h: (sd_xy_of(h)[0] - x0) ** 2 + (sd_xy_of(h)[1] - y0) ** 2)
             h |= s; sd_groups.remove(s)
+    # sub-districts the merges overfilled past the whole-town limit are re-cut by community areas
+    for s_ in [s_ for s_ in sd_groups if len(s_) > 1 and sum(cm_act[c] for c in s_) > 1.03 * SD_WHOLE]:
+        parts = split_balanced(s_, math.ceil(sum(cm_act[c] for c in s_) / SD_T), cm_act.get, cm_xy.get, lambda c: cm_nb[c] & s_)
+        if len(parts) > 1:
+            sd_groups.remove(s_); sd_groups += [set(p_) for p_ in parts]
+    # repair: a detached fragment of a sub-district (left by a cut or an orphan merge) moves to a touching sub-district
+    # in the frame, the smallest; islands with no touching neighbour stay where they are
+    for _ in range(3):
+        moved = False
+        for s in list(sd_groups):
+            cs = sorted(comps(s, lambda c: cm_nb[c] & s), key=lambda q: -sum(cm_act[c] + 1 for c in q))
+            for q in cs[1:]:
+                nbr = set().union(*(cm_nb[c] for c in q)) - s
+                cand = [h for h in sd_groups if h is not s and h & nbr and sd_meta(h)[0] == sd_meta(q)[0]]
+                if cand:
+                    h = min(cand, key=lambda h: sum(cm_act[c] for c in h))
+                    h |= q; s -= q; moved = True
+        sd_groups = [s for s in sd_groups if s]
+        if not moved:
+            break
     sd_of = {}
     for i, s in enumerate(sd_groups):
         for c in s:
@@ -444,6 +528,27 @@ def build(g, sm_frame):
         cty_act[(sd_frame[i], sd_cty[i])] += sd_act[i]
     sd_part = {i: collections.Counter(cm_part.get(c) for c in sd_groups[i]).most_common(1)[0][0] for i in sd_ts}
     is_core = {i: sd_part[i] is not None for i in sd_ts}
+    # outlying towns: small, mostly exurban or rural sub-districts far from the urban body sit out the district build and
+    # afterwards join the touching district whose nearest sub-district is closest (a stand-in for nearest by road)
+    def km(a, b):
+        return math.hypot((a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)), a[1] - b[1]) * 111.32
+    urb_sd = [i for i in sd_ts if sd_urb[i] >= 0.5]
+    outlying = set()
+    if urb_sd:
+        for i in sd_ts:
+            if not is_core[i] and sd_urb[i] < 0.25 and sd_act[i] < OUTLYING_MAX and (
+                    min(km(sd_xy[i], sd_xy[j]) for j in urb_sd) > OUTLYING_KM or cidx(sd_mom[i]) < 0.1):   # far, or itself scattered
+                outlying.add(i)
+        fa = collections.Counter(); fo = collections.Counter()
+        for i in sd_ts:
+            fa[sd_frame[i]] += sd_act[i]; fo[sd_frame[i]] += sd_act[i] * (i in outlying)
+        outlying = {i for i in outlying if fa[sd_frame[i]] - fo[sd_frame[i]] >= lo and fo[sd_frame[i]] <= 0.2 * fa[sd_frame[i]]}
+        grew = True
+        while grew:   # a small sub-district reached only through outlying ones is outlying too
+            grew = False
+            for i in sd_ts:
+                if i not in outlying and not is_core[i] and sd_act[i] < OUTLYING_MAX and sd_nb[i] and sd_nb[i] <= outlying:
+                    outlying.add(i); grew = True
     # blocks: core groups first, then towns of several sub-districts that fit, else single sub-districts
     blocks = []
     core_sd = [i for i in sd_ts if is_core[i]]
@@ -457,8 +562,9 @@ def build(g, sm_frame):
     for i in sd_ts:
         if not is_core[i] and not sd_jur[i].startswith("U"):
             town[(sd_frame[i], sd_jur[i])].add(i)
-    used = set().union(*(b["sd"] for b in blocks)) if blocks else set()
+    used = (set().union(*(b["sd"] for b in blocks)) if blocks else set()) | outlying
     for k, s in town.items():
+        s = s - outlying
         if len(s) > 1 and sum(sd_act[i] for i in s) <= hi and cidx(msum(sd_mom[i] for i in s)) >= COMPACT_MIN:
             for comp in comps(s, lambda i: sd_nb[i] & s):
                 blocks.append({"sd": comp, "core": False}); used |= comp
@@ -491,7 +597,7 @@ def build(g, sm_frame):
     def cost(b, c):
         d = math.hypot((b["xy"][0] - c["xy"][0]) * math.cos(math.radians(b["xy"][1])), b["xy"][1] - c["xy"][1]) * 111
         return ((b["A"] + c["A"]) / Tg + 1.0 * abs(b["urb"] - c["urb"]) + 0.005 * d + (0.5 if b["cty"] != c["cty"] else 0)
-                + W_COMPACT * (1 - cidx(msum([b["mom"], c["mom"]]))))
+                + W_COMPACT_D * (1 - cidx(msum([b["mom"], c["mom"]]))))
     while True:
         open_ = sorted([b for b in blocks if not b["core"] and b["A"] < 0.85 * Tg], key=lambda b: b["A"])
         merged = False
@@ -507,6 +613,20 @@ def build(g, sm_frame):
         if not merged:
             break
     def recut():
+        # a core that took in hemmed-in leftovers and went over the ceiling is re-cut evenly with its sister core parts
+        cores = collections.defaultdict(list)
+        for b in blocks:
+            if b["core"]:
+                cores[next(sd_part[i][0] for i in b["sd"] if sd_part[i] is not None)].append(b)
+        for ce, bs in cores.items():
+            if any(b["A"] > hi for b in bs):
+                u = set().union(*(b["sd"] for b in bs)); A = sum(b["A"] for b in bs)
+                parts = split_balanced(u, max(len(bs) + 1, round(A / Tg)), sd_act.get, sd_xy.get, lambda i: sd_nb[i] & u)
+                if len(parts) > len(bs):
+                    for b in bs:
+                        blocks.remove(b)
+                    for p_ in parts:
+                        blocks.append(binfo({"sd": set(p_), "core": True}))
         for b in [b for b in blocks if not b["core"] and b["A"] > hi and len(b["sd"]) > 1]:   # still over the ceiling: re-cut
             parts = split_balanced(b["sd"], max(2, round(b["A"] / Tg)), sd_act.get, sd_xy.get, lambda i: sd_nb[i] & b["sd"])
             if len(parts) > 1:
@@ -533,13 +653,55 @@ def build(g, sm_frame):
     recut()
     for b in sorted([b for b in blocks if b["A"] < 0.25 * lo], key=lambda b: b["A"]):   # isolated: the nearest district
         others = [c for c in blocks if c is not b and c["frame"] == b["frame"] and c["A"] >= 0.25 * lo]
+        others = [c for c in others if touching(b, c)] or others   # a touching district first
         if others:
             c = min(others, key=lambda c: (c["xy"][0] - b["xy"][0]) ** 2 + (c["xy"][1] - b["xy"][1]) ** 2)
             c["sd"] |= b["sd"]; binfo(c); blocks.remove(b)
+    # repair: a detached fragment of a district moves to a touching district in the frame, the smallest
+    for _ in range(3):
+        moved = False
+        for b in list(blocks):
+            cs = sorted(comps(b["sd"], lambda i: sd_nb[i] & b["sd"]), key=lambda q: -sum(sd_act[i] + 1 for i in q))
+            for q in cs[1:]:
+                cand = [c for c in blocks if c is not b and c["frame"] == b["frame"] and any(sd_nb[i] & c["sd"] for i in q)]
+                if cand:
+                    c = min(cand, key=lambda c: c["A"])
+                    c["sd"] |= q; b["sd"] -= q; binfo(c); moved = True
+            if b["sd"]:
+                binfo(b)
+        blocks[:] = [b for b in blocks if b["sd"]]
+        if not moved:
+            break
+    recut()
+    attached = []
+    todo = set(outlying)
+    while todo:
+        step = []
+        for i in todo:
+            cand = [b for b in blocks if b["frame"] == sd_frame[i] and sd_nb[i] & b["sd"]]
+            if cand:
+                cand = [b for b in cand if b["A"] + sd_act[i] <= hi] or cand   # a district with room first
+                b = min(cand, key=lambda b: min(km(sd_xy[i], sd_xy[j]) for j in b["sd"]))
+                step.append((i, b, min(km(sd_xy[i], sd_xy[j]) for j in b["sd"])))
+        if not step:   # cut off by water or another frame: the nearest district in the frame
+            for i in todo:
+                cand = [b for b in blocks if b["frame"] == sd_frame[i]] or blocks
+                b = min(cand, key=lambda b: min(km(sd_xy[i], sd_xy[j]) for j in b["sd"]))
+                step.append((i, b, 0))
+        i, b, _ = min(step, key=lambda x: x[2])   # closest first, so chains of outlying towns attach in order
+        b["sd"].add(i); b["A"] += sd_act[i]; todo.discard(i); attached.append((i, b))
+    for b in {id(b): b for _, b in attached}.values():
+        binfo(b)
+    recut()   # a district the outlying towns pushed past the ceiling is re-cut with them
+    g.sd_nb = sd_nb
+    g.outlying = [(i, sd_jur[i], round(sd_act[i]), round(min(km(sd_xy[i], sd_xy[j]) for j in urb_sd))) for i, _ in attached]
     return frame, comm, special_ids, by, sd_groups, sd_of, blocks, (Tg, lo, hi)
 
 
 def main():
+    if os.environ.get("PYTHONHASHSEED") != "0":   # set iteration order decides ties: fix it so runs are reproducible
+        os.environ["PYTHONHASHSEED"] = "0"
+        os.execv(sys.executable, [sys.executable] + sys.argv)
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
     ap.add_argument("--metros", default="35620,12060,38060,29820,36420")
     a = ap.parse_args()
@@ -556,8 +718,9 @@ def main():
     titles = {r["cbsa"]: r["cbsa_title"] for r in csv.DictReader(open(os.path.join(R, "metros", "districts.csv")))}
     os.makedirs(OUT, exist_ok=True)
     tw = csv.writer(open(os.path.join(OUT, "pilot_tracts.csv"), "w")); tw.writerow(["tract_geoid", "cbsa", "community", "subdistrict", "district", "submetro"])
-    areas = []
-    for m in a.metros.split(","):
+    areas = []; exc = []
+    metros = sorted({r["metro"] for r in rows}) if a.metros == "all" else a.metros.split(",")
+    for m in metros:
         mr = [r for r in rows if r["metro"] == m]
         g = G(mr, pairs, gaps, titles[m])
         sm_frame = {r["t"]: r["sm"] for r in mr if r["sm"]}
@@ -582,6 +745,9 @@ def main():
             smid = f"{m}-PS{sm_ids[frame[t]]:02d}" if frame[t] != "M" else ""
             tw.writerow([t, m, cmid, sid, did, smid]); g.T[t]["new"] = (cmid, sid, did, smid)
         print(f"   enclaves in the core: {', '.join(getattr(g, 'enclaves', [])) or 'none'}")
+        print(f"   outlying towns attached: {', '.join(f'{j} {a/1e3:.0f}k' for _, j, a, _ in g.outlying) or 'none'}")
+        for i, j, a_, d in g.outlying:
+            k = dist_of_sd[i]; exc.append(dict(cbsa=m, subdistrict=f"{m}-P{k:02d}-{sd_num[i]:02d}", district=f"{m}-P{k:02d}", jur=j, act=a_, km_from_urban=d))
         print(f"{m} {titles[m]}: target {Tg/1e3:.0f}k ({lo/1e3:.0f}-{hi/1e3:.0f}k); community areas {len(by)} "
               f"(today {len({r['comm'] for r in mr})}), sub-districts {len(sds)} (subareas today {len({r['sub'] for r in mr if r['sub']})}), "
               f"districts {len(blocks)} (today {len({r['dist'] for r in mr})}), sub-metros {len(sm_ids) if any(f != 'M' for f in sm_ids) else 0}", flush=True)
@@ -598,6 +764,8 @@ def main():
                                   urban=round(c["st_urban"] / max(c["pop"], 1), 3), dense=round(c["st_dense_suburb"] / max(c["pop"], 1), 3),
                                   tracts=c["tracts"], special=int(c["special"] == c["tracts"])))
     w = csv.DictWriter(open(os.path.join(OUT, "pilot_areas.csv"), "w"), fieldnames=list(areas[0])); w.writeheader(); w.writerows(areas)
+    w = csv.DictWriter(open(os.path.join(OUT, "pilot_shape_exceptions.csv"), "w"), fieldnames=["cbsa", "subdistrict", "district", "jur", "act", "km_from_urban"])
+    w.writeheader(); w.writerows(exc)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v3)
+# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v3 and national run)
 
 A pilot redraw in five metro areas (New York, Atlanta, Phoenix, Las Vegas, Oklahoma City) under the rules the owner chose after the geography review (published review page, "Geography redraw review"). Nothing here replaces released geography: the pilot lives in `regions/pilot/` and its outputs in `regions/pilot/out/`. A national redraw would follow the owner's review of these five.
 
@@ -66,6 +66,25 @@ Sub-districts split no town that fits in any of the five (18 split by PUMA subar
 | Oklahoma City | 0.60 | 0.58 | 0.59 |
 
 Las Vegas settles into 7 districts instead of 8, so the scattered outlying district (Mesquite, Laughlin, Moapa, Boulder City; 0.06 in v2 too) carries 401k with part of Sunrise Manor. Proposed before going national: attach each outlying town to the nearest district it touches by road and record it as a shape exception (Pinal County in Phoenix has the same cause).
+
+## National run (2026-12-11): all 111 metros, outlying towns
+
+`python3 regions/pilot/pilot_redraw.py --cache <cache> --metros all`. The build re-executes itself with `PYTHONHASHSEED=0`, so runs are reproducible (set order decides ties).
+
+**Outlying towns.** A sub-district under `OUTLYING_MAX` (60k at 3:1), under 25% urban or dense suburb, whose centre is over `OUTLYING_KM` (25 km) from every urban-majority sub-district or whose own compactness is under 0.1, sits out the district build (as do small sub-districts reached only through outlying ones; at most 20% of a frame's activity). Afterwards each joins the touching district whose nearest sub-district is closest, a district with room first, closest towns first so chains attach in order. They are listed in `out/pilot_shape_exceptions.csv` (37 in 26 metros) and left out of compactness in every version compared.
+
+**Fixes the first national run needed** (it left 45 districts under the floor, 9 over the ceiling and 76 areas in pieces):
+
+- A principal city under the district floor is not a core (Lancaster, 55k).
+- A core district that takes in hemmed-in leftovers and passes the ceiling is re-cut evenly with its sister core parts (El Paso, Fresno).
+- `split_balanced` tries the cut points around the target on both axes and keeps the longer axis unless it misses by more than 15%.
+- Only the largest connected built-up piece of a principal city is its core cell; detached parts (Houston's Kingwood, Clear Lake) go with their county and take the sub-metro around them.
+- Every sub-metro is made contiguous: a cut-off part joins the sub-metro around it (Culver City once Los Angeles is kept whole).
+- Community-area adjacency comes from each area's main connected piece, so stray water tracts placed by nearness do not link areas that do not touch. Fragments of sub-districts and districts move to a touching area in the frame; isolated leftovers join a touching district first.
+- Sub-districts overfilled past the whole-town limit are re-cut; districts are re-cut after outlying towns join.
+- Compactness weighs 8 (`W_COMPACT_D`) instead of 2 in the district merge: national district compactness 0.636 → 0.646 for 3 more towns split by districts.
+
+**Results** (today → redrawn): community areas 10,843 → 13,778; subareas 1,623 → sub-districts 1,846; districts 409 → 544. Towns of 30k+ split by sub-districts 230 → 63, by districts 67 → 41. District compactness (population-weighted metro mean, settled land) 0.653 → 0.646; where the district count changes by at most one (25 metros with 3+ today) 0.686 → 0.670, as good or better in 11. Districts over the ceiling: 0. Under the floor: 9, all hemmed in (Southwest Fulton, two in Cook, Southeast Harris, Glendale, Southwest Los Angeles, West Memphis, Marin, Hernando). Areas joined only across water wider than 2 km: 39, of which five have 5k+ residents off the main piece (Gig Harbor peninsula, Queen Anne's County, a Puget Sound island, Jamestown RI, Sanibel FL). Names are provisional: 3,954 community areas, 24 sub-districts and 45 districts carry a number to tell repeats apart.
 
 ## Outputs
 
