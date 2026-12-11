@@ -79,6 +79,53 @@ measures:
     piece: derived
   source: Vintage 2025; 2020 Gazetteer
   year: '2025'
+- id: net_density_2025
+  label: Residents per square mile of residential land, 2025
+  layer: context
+  group: Housing
+  theme: Population
+  unit: per sq mi
+  kind: ratio
+  rollup: weighted_mean
+  numerator: pop2025
+  denominator: resland_sqmi
+  tier:
+    county: derived
+    piece: derived
+  source: Vintage 2025; land less parks and institutional land (TIGER landmarks, TIGER military, PAD-US 4.0); covered metros only
+  year: '2025'
+- id: share_land_parks
+  label: Parks and open space, share of land
+  layer: context
+  group: Housing
+  theme: Population
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: park_sqmi
+  denominator: land_sqmi
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: TIGER/Line 2020 landmarks (parks, golf courses, zoos) and PAD-US 4.0; covered metros only
+  year: '2020-2024'
+- id: share_land_institutional
+  label: Institutional land (campuses, hospitals, airports, bases, prisons, cemeteries), share of land
+  layer: context
+  group: Housing
+  theme: Population
+  unit: '%'
+  kind: rate
+  rollup: weighted_mean
+  numerator: inst_sqmi
+  denominator: land_sqmi
+  scale: 100
+  tier:
+    county: derived
+    piece: derived
+  source: TIGER/Line 2020 landmarks and military installations; covered metros only
+  year: '2020'
 - id: share_under18
   label: Residents under 18
   layer: context

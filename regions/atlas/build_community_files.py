@@ -6,7 +6,8 @@ or BEA), and writes communities/<cbsa>.json next to this script, one per metro a
   fields     indicator ids with values (the catalogue order of indicators.json)
   n          per field, how many of all community areas have a value (for ranks)
   flagged    the ACS rate and ratio indicators that carry a reliability flag
-  areas      {community_id: {n name, p parent, k kind, o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
+  areas      {community_id: {n name, p parent, k kind (special: a special land-use area, release 2.2, ranked and classed
+             with the others for counts only), u its land use (special areas), o [city, official units] (official areas only), s settlement type (index into indicators.json's settlement types),
              l land in square miles, v values (in field order), r ranks among all community areas (1 = highest; none
              for a value more than half of them share),
              f flags (one digit per flagged indicator: 0 reliable, 1 use with care, 2 unreliable),
@@ -16,7 +17,8 @@ or BEA), and writes communities/<cbsa>.json next to this script, one per metro a
   geo        the shapes (GeoJSON, coordinates to 4 decimals, about 11 m, collapsed rings dropped), property id
   q          per field, the national septile breaks over all community areas [min, 1/7 ... 6/7, max] (the viewer's
              national colour classes for counts, which one metro's file cannot give)
-and communities/<cbsa>-peers.json (loaded only for a profile):
+and the peers (loaded only for a profile), in bundles of metros communities/peers-<nn>.json ({cbsa: document}; index.json
+names each metro's bundle; release 2.2, as an artifact version holds at most 511 files):
   peers      {set: {community_id: [peer id, distance, field index it differs most in (-1: none by over 0.5), ...]}}: the 6 most similar
              community areas anywhere, by the Metro Viewer's method (js/metro-view.js PEER_SETS: z-scores over all
              community areas, incomes, home values and density on a log scale, root mean squared difference over the
@@ -73,6 +75,7 @@ PEER_SETS = {
 PEER_RACE = ["share_hispanic", "share_nh_white", "share_nh_black", "share_nh_asian"]
 PEER_SETS["overall_r"] = PEER_SETS["overall"] + PEER_RACE
 PEER_SETS["people_r"] = PEER_SETS["people"] + PEER_RACE
+PEER_BUNDLE = 2_000_000   # bytes per peers bundle
 LOGV = {"density_2025", "median_hh_income", "acs_income_per_resident", "median_home_value", "qcew_avg_weekly_wage", "gdp_per_job",
         "jobs_per_employed_resident"}
 
@@ -215,8 +218,13 @@ def main():
     # national ranks (1 = highest) among all community areas with a value
     val = {k: [None if ind[k][i] == "" else (float(ind[k][i]) if "." in ind[k][i] else int(ind[k][i])) for i in fields] for k in head}
     ranks = {k: [None] * len(fields) for k in head}; ncount = []
+    # special land-use areas (release 2.2: parks, airports, bases, campuses... carved out of the neighbourhoods): ranked and
+    # classed with the others for counts only, so their residents' rates do not count among residential areas'
+    special = {k for k in head if head[k]["kind"] == "special"}
+    cnt = [cat[i][3] == "count" for i in fields]
+    rk_ok = lambda k, j: cnt[j] or k not in special
     for j in range(len(fields)):
-        have = sorted((v[j], k) for k, v in val.items() if v[j] is not None)
+        have = sorted((v[j], k) for k, v in val.items() if v[j] is not None and rk_ok(k, j))
         ncount.append(len(have)); have.reverse()
         prev, r = None, 0
         tie = collections.Counter(x for x, _ in have)
@@ -226,11 +234,14 @@ def main():
             ranks[k][j] = r if tie[x] <= len(have) / 2 else None   # a value most areas share (0% small town) is not ranked, as in the viewer
 
     ids = sorted(head)
-    pe = peers(ids, fields, val, skip={i for i in fields if any(n.startswith("qcew_") or n in bi.BEA_COMP for n in (cat[i][4], cat[i][5]))})
+    pe = peers([k for k in ids if k not in special], fields, val, skip={i for i in fields if any(n.startswith("qcew_") or n in bi.BEA_COMP for n in (cat[i][4], cat[i][5]))})
+    for sname in pe:   # special land-use areas: no peers
+        for k in special:
+            pe[sname][k] = []
     import numpy as np
     qb = []
     for j in range(len(fields)):
-        xs = np.array([val[k][j] for k in ids if val[k][j] is not None], dtype=float)
+        xs = np.array([val[k][j] for k in ids if val[k][j] is not None and rk_ok(k, j)], dtype=float)
         qb.append([round(float(x), 4) for x in np.quantile(xs, [i / 7 for i in range(8)])] if len(xs) else None)
 
     # shapes, rounded to 0.0001 degrees, without the rings the rounding collapses (d3 cannot draw them; build_atlas_places.py)
@@ -262,21 +273,36 @@ def main():
     by_m = collections.defaultdict(list)
     for k, h in head.items():
         by_m[h["metro"]].append(k)
-    index, sizes = {}, []
+    index, sizes, peer_docs = {}, [], {}
     for m in sorted(by_m):
         ks = sorted(by_m[m])
         doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged, "modelled": modelled,
-               "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"],
+               "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"], **({"u": head[k]["land_use"]} if head[k].get("land_use") else {}),
                              "s": settle.get(ind[k]["settlement_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
                              "v": val[k], "r": ranks[k], "f": flags[k], "sm": sm_of(k), **offo(head[k])} for k in ks},
                "q": qb,
                "geo": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": k}, "geometry": geo[k]} for k in ks if k in geo]}}
-        json.dump({"peers": {sname: {k: pe[sname][k] for k in ks} for sname in pe},
-                   "pn": {x: [head[x]["name"], head[x]["metro"]] for sname in pe for k in ks for x in pe[sname][k][0::3] if head[x]["metro"] != m}},
-                  open(os.path.join(OUT, f"{m}-peers.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        peer_docs[m] = {"peers": {sname: {k: pe[sname][k] for k in ks} for sname in pe},
+                        "pn": {x: [head[x]["name"], head[x]["metro"]] for sname in pe for k in ks for x in pe[sname][k][0::3] if head[x]["metro"] != m}}
         fn = os.path.join(OUT, f"{m}.json")
         json.dump(doc, open(fn, "w"), separators=(",", ":"), ensure_ascii=False)
         sizes.append((os.path.getsize(fn), m)); index[m] = [mname.get(m, m), len(ks), f"{m}.json"]
+    # peers in bundles of metros (release 2.2: an artifact version holds at most 511 files): peers-<nn>.json, {cbsa: the metro's
+    # peers document}, metros in CBSA order up to PEER_BUNDLE bytes; index.json gives each metro its bundle
+    for f in os.listdir(OUT):
+        if f.endswith("-peers.json") or (f.startswith("peers-") and f.endswith(".json")):
+            os.remove(os.path.join(OUT, f))
+    bundles, cur, size = [], {}, 0
+    for m in sorted(peer_docs):
+        n = len(json.dumps(peer_docs[m], separators=(",", ":"), ensure_ascii=False).encode())
+        if cur and size + n > PEER_BUNDLE:
+            bundles.append(cur); cur, size = {}, 0
+        cur[m] = peer_docs[m]; size += n
+    bundles.append(cur)
+    for i, b in enumerate(bundles, 1):
+        json.dump(b, open(os.path.join(OUT, f"peers-{i:02d}.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        for m in b:
+            index[m].append(f"peers-{i:02d}.json")
     # every area's values in one compact file, for the viewer's All metros, Similar size and per-resident national scales
     json.dump({"fields": fields, "ids": ids, "m": [head[k]["metro"] for k in ids], "l": [round(float(comp[k]["land_sqmi"] or 0), 3) for k in ids],
                "s": [settle.get(ind[k]["settlement_type"]) for k in ids], "v": [val[k] for k in ids]},
@@ -292,7 +318,7 @@ def main():
     # checks: every area in one file, values as in the table, shapes for all
     seen = collections.Counter()
     for m in by_m:
-        d = json.load(open(os.path.join(OUT, f"{m}.json"))); pp = json.load(open(os.path.join(OUT, f"{m}-peers.json")))
+        d = json.load(open(os.path.join(OUT, f"{m}.json"))); pp = json.load(open(os.path.join(OUT, index[m][3])))[m]
         assert all(set(pp["peers"][x]) == set(d["areas"]) for x in PEER_SETS), m
         for k, x in d["areas"].items():
             seen[k] += 1

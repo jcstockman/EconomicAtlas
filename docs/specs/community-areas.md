@@ -146,7 +146,7 @@ release (check "community").
   whole-county profiles list their community areas. Deep links: `#metro-<cbsa>-community[-community-<id>]`.
 - **Loading:** `data/places/communities/<cbsa>.json` is fetched when the level, a community area, a subarea or an atlas
   unit of that metro is opened (median 99 KB, New York 1.0 MB), and its values go into the viewer's indicator tables,
-  so tooltips, shading and the profile work as at other levels. The peers file (`<cbsa>-peers.json`) is fetched only
+  so tooltips, shading and the profile work as at other levels. The peers bundle (`peers-<nn>.json`, several metros per file; release 2.2) is fetched only
   when a community area's profile is shown.
 - **Profile:** 46 indicators with the metro and US columns. QCEW and BEA rows and the pillar section are left out (a
   line says so). Ranks come from the build (among all 8,769; none where more than half share the value). ACS values
@@ -170,7 +170,7 @@ release (check "community").
   values in one compact file (about 0.9 MB compressed), with its metro, land area and settlement type. The viewer fetches it
   the first time one of those scales, or a per-resident national scale, is chosen at this level. Until it arrives, the
   map shows National classes.
-- **Peers** come precomputed in `<cbsa>-peers.json` as [id, distance, metro] triples, with the names of peers in other
+- **Peers** come precomputed in bundles of metros, `peers-<nn>.json` (`{cbsa: {peers, pn}}`, up to 2 MB, named in `index.json` as each metro's fourth entry), as [id, distance, metro] triples, with the names of peers in other
   metros, so a profile needs no other metro's file.
 
 ## Release 1.7 (2026-12-02): reviewed and rebuilt for coherence
@@ -359,6 +359,15 @@ Decided 2026-12-07 after a pilot in five metros (Atlanta, Dallas–Fort Worth, L
 - **Modelled (experimental).** QCEW pay and establishments and BEA GDP and income are the parent's shared by the community keys (wage-weighted jobs with the QCEW-calibrated pay index, ZIP Code Business Patterns establishments, ACS residence income), as for subareas one level up. The Metro Viewer shows them greyed, marked "(modelled)", and does not rank them or use them for similarity.
 - **Smoothed rates (experimental).** Beside each ACS rate flagged use with care or unreliable, the profile shows a smoothed value: the rate shrunk towards its parent's (the sum over the parent's community areas) by empirical Bayes, w = τ² ÷ (τ² + se²), where se comes from the ACS margin and τ² (the spread of true rates about their parents') is estimated by moments within each metro area, floored at a tenth of the mean sampling variance. Unemployment and child poverty move most; poverty and income shares, which vary more between areas, little. The raw value, its flag and rank are unchanged.
 - **Files.** `communities/<cbsa>.json` gains `modelled` ({field: "jobs" or "model"}) and per area `sm` (smoothed values in the flagged order); `components_communities.csv` gains the QCEW and BEA columns.
+
+## Release 2.2 (2026-12-08): land use and special land-use areas
+
+Owner request: detail in the Metro Viewer and large parks and institutional land accounted for at the community-area level. Owner decisions: measure and carve out; government sources only; job-density business centres.
+- **Land use per tract** (`regions/pieces/build_land_use.py` -> `tract_land_use.csv`, every tract of the 111 covered metros outside Puerto Rico). Sources, all public domain: TIGER/Line 2020 area landmarks (parks of every tier, golf courses, zoos; universities and schools; hospitals and nursing homes; airports; cemeteries; jails and prisons; government, convention and cultural centres), TIGER/Line 2020 military installations, and PAD-US 4.0 lands held in fee or designated. PAD-US easements are left out: agricultural and conservation easements are private land, not parks (around Lancaster, PA they cover 1,260 km2 against 376 km2 held in fee). Classes, in priority where they overlap: military, airport, prison, campus, hospital, cemetery, civic, park. Each tract's land is its cartographic boundary polygon (shoreline-clipped), measured in Albers. Parks and open space are 24.5% of the covered tracts' land, military 2.3%, the rest under 0.2% each.
+- **Special land-use areas** (`carve_special_areas.py`, pieces release 2.2). A tract qualifies if it is one of the Census Bureau's special land-use tracts (numbers 9800-9899) or has 1 km2+ of land, 75%+ of it parks or institutional land, and under 1,000 residents. Qualifying tracts connected on land inside one parent form a special area if they hold 1 km2+ of land. **402** special areas: 123 parks, 105 industrial, port or rail land, 77 airports, 44 bases, 20 prisons, 20 campuses, 6 cemeteries, 4 hospital campuses, 3 civic sites; 467 tracts, 217,984 residents (base, campus and prison housing). Each takes a new ID under its parent, kind `special` and a `land_use` column. Names and land uses come from a local review of every area (`special_area_names.csv`, by tract): "Central Park", "JFK Airport", "Port Newark-Elizabeth", "Fort Barfoot (Fort Pickett)".
+- **The rest.** An area that loses tracts keeps its ID on its largest remaining connected part. A part of 10,000+ residents becomes an area of its own; a smaller one joins the touching area of its parent it shares most boundary with, within 49,000. Where none touches, a part of under 6,000 stays with its area, and a larger one becomes an area of kind `reduced by a special area` (3). A generated area left under 10,000 joins its smallest neighbour in the parent (7). Districts and sub-metros are unchanged: every new area lies in its old area's district.
+- **Result:** 10,843 community areas (10,441 residential, 402 special). All checks pass. Release 2.2 also freezes `tract_land_use.csv` and `special_area_names.csv`.
+- **In the data:** three new indicators at every level, from tract land use: parks and open space share of land, institutional share of land, and residents per square mile of residential land (net density: land less parks and institutional land). Special areas are ranked and classed with the others for counts only: their residents' rates are shown but kept out of the ranks, the national classes and the peer sets, and the viewer hatches them when shading by a rate.
 
 ## What a community area shows (as scoped)
 

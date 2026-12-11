@@ -2,9 +2,11 @@
 
   coverage    every atlas unit in a covered CBSA (COVER+, OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
   nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
-  sizes       subregions 0.6-3.5M; districts in the district view 0.35-1.5M (0.25M+ where drawn from community areas; 0.2M+ for a part standing alone,
+  sizes       subregions 0.6-3.5M (natural sub-metros of subregion_plan.csv, release 2.1: two or more districts, PLAN_LO-PLAN_HI
+              0.5-4.5M); districts in the district view 0.35-1.5M (0.25M+ where drawn from community areas; 0.2M+ for a part standing alone,
               size_exception=True), and none of 0.95M+ (those are redrawn)
-  view        district view = subregion over 1.5M (CBSAs of 2.5M+), or two or more districts (CBSAs under 2.5M)
+  view        district view = subregion over 1.5M (CBSAs of 2.5M+; a natural sub-metro: two or more districts), or two or more
+              districts (CBSAs under 2.5M)
   contiguity  every district and subregion is contiguous (adjacency as in the build: units' shapes within ADJ_BUF;
               subareas' shapes, with water links; community areas' tract boundaries on land or across water)
   totals      populations add up: units (community areas, or subareas of split units) -> districts -> subregions -> CBSA
@@ -28,6 +30,9 @@ import build_metros as bm
 import redraw_districts as rdd
 
 HERE = bm.HERE
+
+
+PLAN_LO, PLAN_HI = 500_000, 4_500_000   # natural sub-metros (release 2.1): a soft range; two or more districts is the rule
 
 
 def main():
@@ -127,17 +132,27 @@ def main():
 
     spop = {r["subregion_id"]: int(r["pop2025"]) for r in S}
     ndist = collections.Counter(r["cbsa"] for r in D)
+    nsd = collections.Counter(r["subregion_id"] for r in D if r["subregion_id"])
+    plan, _ = rdd.load_plan()
+    sview = {}
     for r in S:
-        if not bm.S_LO <= spop[r["subregion_id"]] <= bm.S_HI:
-            fails["sizes"].append(f"{r['subregion_id']} {spop[r['subregion_id']]:,}")
-        if (r["district_view"] == "True") != (spop[r["subregion_id"]] > bm.VIEW_MIN):
-            fails["view"].append(r["subregion_id"])
+        s_, p_ = r["subregion_id"], spop[r["subregion_id"]]
+        if r["cbsa"] in plan:   # natural sub-metros (release 2.1)
+            if nsd[s_] < 2 or not PLAN_LO <= p_ <= PLAN_HI:
+                fails["sizes"].append(f"{s_} {p_:,}, {nsd[s_]} districts")
+            sview[s_] = nsd[s_] >= 2
+        else:
+            if not bm.S_LO <= p_ <= bm.S_HI:
+                fails["sizes"].append(f"{s_} {p_:,}")
+            sview[s_] = p_ > bm.VIEW_MIN
+        if (r["district_view"] == "True") != sview[s_]:
+            fails["view"].append(s_)
     for r in D:
         view = r["district_view"] == "True"
         lo = rdd.REG_MIN if r.get("size_exception") == "True" else rdd.PART_MIN if r["cbsa"] in ccb else bm.D_LO   # 1.9: a part of 200k+ alone; 1.9.1: 250k floor
         if (view and not lo <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
             fails["sizes"].append(f"{r['district_id']} {int(r['pop2025']):,}")
-        expect = (spop[r["subregion_id"]] > bm.VIEW_MIN) if r["subregion_id"] else ndist[r["cbsa"]] >= 2
+        expect = sview[r["subregion_id"]] if r["subregion_id"] else ndist[r["cbsa"]] >= 2
         if view != expect:
             fails["view"].append(r["district_id"])
 
@@ -170,6 +185,7 @@ def main():
         import tract_land as tl
         t_c = {r["tract_geoid"]: r["community_id"] for r in csv.DictReader(open(os.path.join(bm.HERE, "..", "pieces", "crosswalk_tract_community.csv")))}
         cof = {r["community_id"]: r for r in xc}
+        cs_kind = {r["community_id"]: r["kind"] for r in csv.DictReader(open(os.path.join(bm.HERE, "..", "pieces", "community_areas_summary.csv")))}
         touch = collections.defaultdict(dict)
         for (t, u), (lk, tk) in tl.pairs().items():
             x, y = t_c.get(t), t_c.get(u)
@@ -191,7 +207,11 @@ def main():
             A = rdd.adjacency(sorted(bl), bl, touch)
             for name, key in (("district", "d"), ("subregion", "s")):
                 for g in sorted({v[key] for v in bl.values()} - {""}):
-                    if len(rdd.components([b for b, v in bl.items() if v[key] == g], A)) > 1:
+                    cs = rdd.components([b for b, v in bl.items() if v[key] == g], A)
+                    # a special land-use area cut off from the rest of its district (release 2.2: the unpopulated Northwestern
+                    # Hawaiian Islands) rides with it, as cut-off groups of under 6,000 residents do in the community check
+                    cs = [x for x in cs if not (len(x) == 1 and cs_kind.get(next(iter(x))) == "special" and float(cof[next(iter(x))]["pop2025"] or 0) < 6000)] if len(cs) > 1 else cs
+                    if len(cs) > 1:
                         fails["contiguity"].append(f"{name} {g}")
     for name, mem in (("district", dmem), ("subregion", smem)):
         for g, ks in mem.items():

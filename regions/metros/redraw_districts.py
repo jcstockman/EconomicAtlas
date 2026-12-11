@@ -28,7 +28,9 @@ move first):
         - C_BAL x imbalance - W_CMP x mean isoperimetric excess - C_UNIT x extra (unit, group) pairs
         - C_SUB x extra (subarea, group) pairs - C_STATE x extra (state, group) pairs
         - C_WATER x share of each group's residents off its largest land-joined part (summed) - a size penalty
-Subregions (CBSAs that have them): the new districts grouped by the same method into round(pop / 1.8M) (2+) groups of
+Subregions (release 2.1): natural sub-metros, the districts grouped as subregion_plan.csv lists (curated unions of two or
+more districts: boroughs, counties, valleys), wherever the CBSA's districts are frozen. Otherwise (before 2.1, or a
+CBSA without a plan): the new districts grouped by the same method into round(pop / 1.8M) (2+) groups of
 1-3M, with the compactness term bounded (1 - Polsby-Popper) and weighted more, and the state and water terms on the
 districts' touching and land pairs.
 A unit can lie in more than one district ("split"): crosswalk_unit_metro.csv gives it the district and subregion holding
@@ -84,7 +86,17 @@ def redraw_cbsas(rows):
     return {r["cbsa"] for r in rows if int(r["pop2025"]) >= SPLIT_AT} | {r["cbsa"] for r in rows if r["cbsa"] not in PR}   # 1.9.1: every metro
 
 
+def load_plan():
+    """subregion_plan.csv (release 2.1): natural sub-metros as curated unions of districts: {cbsa: {district: key}}, names"""
+    plan, names = collections.defaultdict(dict), {}
+    p = os.path.join(HERE, "subregion_plan.csv")
+    for r in (csv.DictReader(open(p)) if os.path.exists(p) else []):
+        plan[r["cbsa"]][r["district_id"]] = r["submetro"]; names[(r["cbsa"], r["submetro"])] = r["name"]
+    return plan, names
+
+
 def run(out, cache):
+    PLAN, PNAME = load_plan()
     import build_metros as bm
     rd = lambda f: list(csv.DictReader(open(os.path.join(out, f))))
     D0, S0, XW = rd("districts.csv"), rd("subregions.csv"), rd("crosswalk_unit_metro.csv")
@@ -348,8 +360,21 @@ def run(out, cache):
     # subregions: the new districts regrouped, where the CBSA has subregions; in CC with the state and water terms on the
     # districts' touching and land pairs (from their blocks'), a district's state being its residents' main state
     subs = {}   # cbsa -> list of lists of district indexes
+    plan_name = {}   # (cbsa, frozenset of district indexes) -> curated sub-metro name (subregion_plan.csv, release 2.1)
     for c in sorted(RC & TEST if TEST else RC):
         if not any(r["cbsa"] == c for r in S0):
+            continue
+        if c in PLAN and c in FZ:   # natural sub-metros: curated unions of the (frozen) districts
+            fdid = {i: collections.Counter(frozen[b]["district_id"] for b in g).most_common(1)[0][0] for i, g in enumerate(groups[c])}
+            if set(fdid.values()) != set(PLAN[c]) or len(set(fdid.values())) != len(fdid):
+                raise SystemExit(f"{c}: subregion_plan.csv districts {sorted(set(PLAN[c]) ^ set(fdid.values()))} do not match the districts")
+            byk = collections.defaultdict(list)
+            for i, d in fdid.items():
+                byk[PLAN[c][d]].append(i)
+            subs[c] = sorted((sorted(x) for x in byk.values()), key=lambda x: -max(blk[b]["geom"].centroid.y for i in x for b in groups[c][i]))
+            for k, x in byk.items():
+                plan_name[(c, frozenset(x))] = PNAME[(c, k)]
+            print(f"  {c} subregions: {len(subs[c])} (subregion_plan.csv)", flush=True)
             continue
         pb = {i: {"pop": sum(blk[b]["pop"] for b in g), "unit": i, "geom": unary_union([blk[b]["geom"] for b in g]),
                   "g5070": unary_union([blk[b]["g5070"] for b in g])} for i, g in enumerate(groups[c])}
@@ -467,9 +492,11 @@ def run(out, cache):
         sub_of = {i: sids[j] for j, x in enumerate(subs.get(c, [])) for i in x}
         for j, x in enumerate(subs.get(c, [])):
             bs = [b for i in x for b in groups[c][i]]; p = bpop(bs)
-            rows_s.append({"subregion_id": sids[j], "cbsa": c, "cbsa_title": title[c], "name": curated.get(sids[j], auto(bs)),
-                           "name_source": "curated" if sids[j] in curated else "automatic", "auto_name": auto(bs), "pop2025": p,
-                           "units": len({blk[b]["unit"] for b in bs}), "districts": len(x), "district_view": p > bm.VIEW_MIN, "work_inside": work_inside(bs)})
+            pn = plan_name.get((c, frozenset(x)))
+            rows_s.append({"subregion_id": sids[j], "cbsa": c, "cbsa_title": title[c], "name": pn or curated.get(sids[j], auto(bs)),
+                           "name_source": "curated" if pn or sids[j] in curated else "automatic", "auto_name": auto(bs), "pop2025": p,
+                           "units": len({blk[b]["unit"] for b in bs}), "districts": len(x),
+                           "district_view": len(x) >= 2 if pn else p > bm.VIEW_MIN, "work_inside": work_inside(bs)})
             sgeo[sids[j]] = bs
             for b in bs:
                 sub_of_block[b] = sids[j]

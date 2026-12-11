@@ -15,7 +15,8 @@ Fails (exit 1) on any of:
   files         pieces.geojson and subareas.geojson match the summaries
   community     community areas (build_community_areas.py, release 1.6): every tract of the 113 metro areas (not Puerto
                 Rico) in exactly one, nested in its parent (subarea, or county without subareas); generated areas within
-                MIN_POP to 1.4 x MAX_POP residents (10,000-49,000 from release 1.8; official ones up to 1.25 x OFF_MAX, 56,250); a generated area's tracts connected over land,
+                MIN_POP to 1.4 x MAX_POP residents (10,000-49,000 from release 1.8; official ones up to 1.25 x OFF_MAX, 56,250; special
+                land-use areas, release 2.2, any size); a generated area's tracts connected over land,
                 apart from groups of under 6,000 residents cut off by water; names non-empty, unique in the metro, at most 60
                 characters; community_areas.geojson matches the summary
 usage: python3 check_pieces.py --cache DIR
@@ -246,7 +247,11 @@ def community(fail):
         n = int(r["pop2020"])
         if n != tot[k]:
             fail("community", f"{k}: summary {n:,} residents, tracts {tot[k]:,}")
-        if r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
+        if r["kind"] == "special":   # special land-use areas (release 2.2): carved by land use, any size; 1 km2+ of land checked by the carve
+            pass
+        elif r["kind"] == "reduced by a special area" and not 0 < n <= 1.4 * bca.MAX_POP:
+            fail("community", f"{k}: area reduced by a special area of {n:,} residents")
+        elif r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
             fail("community", f"{k}: generated area of {n:,} residents ({bca.MIN_POP:,}-{1.4 * bca.MAX_POP:,.0f})")
         if r["kind"].startswith("official") and n > 1.25 * bca.OFF_MAX:
             fail("community", f"{k}: official area of {n:,} residents")

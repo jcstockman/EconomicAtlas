@@ -125,6 +125,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 14460-S03,subregion,14460,25025-00801-04,active,1.9,communities
 14460-S04,subregion,14460,25009-00702-05,active,1.9,communities
 14460-S05,subregion,14460,25021-01-00904-05,active,1.9,communities
+14460-S06,subregion,14460,25017-03-00603-03,active,1.9.1,communities
 14860-D01,district,14860,09190,redrawn,1.0,units
 14860-D02,district,14860,09120-20802-07,redrawn,1.8,communities
 14860-D03,district,14860,09190-20903-01,redrawn,1.8,communities
@@ -165,6 +166,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 16740-S06,subregion,16740,37097-05,redrawn,1.9,communities
 16740-S07,subregion,16740,37097-05,active,1.9.1,communities
 16740-S08,subregion,16740,37179-05401-01,active,1.9.1,communities
+16740-S09,subregion,16740,37119-01-03103-02,active,1.9.1,communities
 16860-D01,district,16860,47065-03403-05,active,1.0,communities
 16980-D01,district,16980,17031-02,redrawn,1.0,units
 16980-D02,district,16980,17031-01-03114,redrawn,1.0,blocks
@@ -225,8 +227,11 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 16980-S16,subregion,16980,17031-04-03166-01,active,1.9,communities
 16980-S17,subregion,16980,17031-08-03156-02,active,1.9.1,communities
 16980-S18,subregion,16980,17043-01-04301-04,active,1.9.1,communities
-16980-S19,subregion,16980,17031-11-03162-05,active,1.9.1,communities
+16980-S19,subregion,16980,17031-11-03162-05,retired,1.9.1,communities
 16980-S20,subregion,16980,17111-11102-01,active,1.9.1,communities
+16980-S21,subregion,16980,17031-01-03117-04,active,1.9.1,communities
+16980-S22,subregion,16980,17031-02-03105-02,active,1.9.1,communities
+16980-S23,subregion,16980,17197-19701-03,active,1.9.1,communities
 17140-D01,district,17140,39061,redrawn,1.0,units
 17140-D02,district,17140,39017,redrawn,1.0,units
 17140-D03,district,17140,39061-04703,redrawn,1.8,blocks
@@ -356,6 +361,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 19820-S06,subregion,19820,26163-01-03201-02,redrawn,1.9,communities
 19820-S07,subregion,19820,26125-03-02905-01,active,1.9.1,communities
 19820-S08,subregion,19820,26099-03002-05,active,1.9.1,communities
+19820-S09,subregion,19820,26163-01-03201-02,active,1.9.1,communities
 20500-D01,district,20500,37063,redrawn,1.0,units
 20500-D02,district,20500,37063-01301-06,active,1.9.1,communities
 20500-D03,district,20500,37135-02,active,1.9.1,communities
@@ -440,6 +446,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 26420-S11,subregion,26420,48201-05-04613a-01,active,1.9.1,communities
 26420-S12,subregion,26420,48339-04501-07,active,1.9.1,communities
 26420-S13,subregion,26420,48157-01-04906-03,active,1.9.1,communities
+26420-S14,subregion,26420,48167-04701-02,active,1.9.1,communities
 26620-D01,district,26620,01089-00403-05,active,1.0,communities
 26900-D01,district,26900,18097-01,redrawn,1.0,units
 26900-D02,district,26900,18057-01801-03,active,1.0,communities
@@ -580,6 +587,8 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 31080-S21,subregion,31080,06037-11-03751b-01,active,1.9.1,communities
 31080-S22,subregion,31080,06037-16-03735-06,active,1.9.1,communities
 31080-S23,subregion,31080,06037-04-03716-01,active,1.9.1,communities
+31080-S24,subregion,31080,06037-21-03775-01,active,1.9.1,communities
+31080-S25,subregion,31080,06037-13-03739a-04,active,1.9.1,communities
 31140-D01,district,31140,21111,redrawn,1.0,units
 31140-D02,district,31140,21111-01706,redrawn,1.8,blocks
 31140-D03,district,31140,21111-01704,redrawn,1.8,blocks
@@ -628,7 +637,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 33100-S03,subregion,33100,12099-01-09906-04,active,1.0,communities
 33100-S04,subregion,33100,12086-04-08611-01,active,1.9,communities
 33100-S05,subregion,33100,12011-03-01103-03,active,1.9,communities
-33100-S06,subregion,33100,12086-02-08604-02,active,1.9,communities
+33100-S06,subregion,33100,12086-02-08604-02,retired,1.9,communities
 33340-D01,district,33340,55079-01,redrawn,1.0,units
 33340-D02,district,33340,55133,redrawn,1.0,units
 33340-D03,district,33340,55079-02-02808-04,active,1.0,communities
@@ -805,8 +814,11 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 35620-S30,subregion,35620,36081-01-04412-03,redrawn,1.9,communities
 35620-S31,subregion,35620,36047-01-04301-05,active,1.9.1,communities
 35620-S32,subregion,35620,36081-01-04412-03,active,1.9.1,communities
-35620-S33,subregion,35620,36081-02-04403-06,active,1.9.1,communities
-35620-S34,subregion,35620,36047-02-04309-02,active,1.9.1,communities
+35620-S33,subregion,35620,36081-02-04403-06,retired,1.9.1,communities
+35620-S34,subregion,35620,36047-02-04309-02,retired,1.9.1,communities
+35620-S35,subregion,35620,36061-02-04103-04,active,1.9.1,communities
+35620-S36,subregion,35620,36059-01-03212-04,active,1.9.1,communities
+35620-S37,subregion,35620,34031-00502-03,active,1.9.1,communities
 35840-D01,district,35840,12115-11503-01,active,1.0,communities
 35840-D02,district,35840,12081-08103-02,active,1.0,communities
 36260-D01,district,36260,49011,redrawn,1.0,units
@@ -978,7 +990,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 40140-S06,subregion,40140,06071-02-07111,redrawn,1.8,blocks
 40140-S07,subregion,40140,06071-02-07112-04,active,1.9,communities
 40140-S08,subregion,40140,06065-04-06507-04,active,1.9,communities
-40140-S09,subregion,40140,06071-03-07101-02,active,1.9,communities
+40140-S09,subregion,40140,06071-03-07101-02,retired,1.9,communities
 40380-D01,district,40380,36055,redrawn,1.0,units
 40380-D02,district,40380,36055-00906,redrawn,1.8,blocks
 40380-D03,district,40380,36055-00904,redrawn,1.8,blocks
@@ -1017,7 +1029,9 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 41180-S02,subregion,41180,29510,retired,1.0,units
 41180-S03,subregion,41180,29189-02,redrawn,1.0,units
 41180-S04,subregion,41180,29183-01801-05,active,1.9,communities
-41180-S05,subregion,41180,29099-02102-05,active,1.9,communities
+41180-S05,subregion,41180,29099-02102-05,retired,1.9,communities
+41180-S06,subregion,41180,29189-02-01904-01,active,1.9.1,communities
+41180-S07,subregion,41180,17119-11901-07,active,1.9.1,communities
 41620-D01,district,41620,49035-01,redrawn,1.0,units
 41620-D02,district,41620,49035-02,redrawn,1.0,units
 41620-D03,district,41620,49035-03-35016-04,active,1.9,communities
@@ -1121,6 +1135,7 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 42660-S03,subregion,42660,53061,redrawn,1.0,units
 42660-S04,subregion,42660,53061-26102-04,active,1.9,communities
 42660-S05,subregion,42660,53053-02-25305-01,active,1.9,communities
+42660-S06,subregion,42660,53033-05-23312-05,active,1.9.1,communities
 44060-D01,district,44060,53063-26301-02,active,1.0,communities
 44180-D01,district,44180,29077-02702-04,active,1.0,communities
 44700-D01,district,44700,06077-07709-04,active,1.0,communities
@@ -1137,7 +1152,8 @@ id,level,cbsa,anchor_unit,status,since_version,basis
 45300-S01,subregion,45300,12057-01,redrawn,1.0,units
 45300-S02,subregion,45300,12103-01,redrawn,1.0,units
 45300-S03,subregion,45300,12053-04,active,1.9,communities
-45300-S04,subregion,45300,12057-01-05704-05,active,1.9,communities
+45300-S04,subregion,45300,12057-01-05704-05,retired,1.9,communities
+45300-S05,subregion,45300,12103-03-10304-04,active,1.9.1,communities
 45780-D01,district,45780,39051-01,active,1.0,communities
 46060-D01,district,46060,04019-01,redrawn,1.0,units
 46060-D02,district,46060,04019-01-01909,redrawn,1.8,blocks

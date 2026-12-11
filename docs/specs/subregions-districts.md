@@ -88,6 +88,41 @@ Asked for 2026-12-08 ("allow districts down to 250k where it adds local coherenc
 
 The atlas units were re-cut at the 1.9.1 district lines (`docs/specs/county-pieces.md`, Release 2.0), so the districts and sub-metros are unchanged but no unit is split any more: `crosswalk_subarea_metro.csv` is empty (header only), every unit has `split` False, and `units.json` has no `parts`. The frozen `district_blocks.csv` and the registry anchors were renamed to the 2.0 community IDs by `recut_pieces.py`; `build_metros.py` (frozen redraw) reproduces the 414 districts and 86 sub-metros, and every check passes.
 
+## Release 2.1 (2026-12-08): natural sub-metros
+
+Owner request: sub-metros that reflect natural subdivisions (New York's boroughs, Los Angeles's valleys), with a less rigid size, each still large enough for two or more districts.
+- **Method.** Districts are unchanged. In the 26 metro areas of 2.5M+, sub-metros are curated unions of districts in `regions/metros/subregion_plan.csv` (`cbsa, district_id, submetro, name, note`), read by `redraw_districts.py` in place of the commuting regrouping (frozen districts only). A local review, metro by metro, grouped districts by boroughs and big cities (or clear halves of them), counties, valleys and regions with names residents use, then official planning regions, with commuting as supporting evidence; contiguous on land or across 2 km or less of bridged water; a state line crossed only where the area is one (Northwest Indiana with the Southland, Southern New Jersey, Clark County WA, York County SC, New Castle DE with Chester County).
+- **Rules and checks.** Two or more districts each; a soft 0.5-4.5M (`check_metros.py` PLAN_LO, PLAN_HI); every sub-metro shows its districts (district view = two or more districts), so 381 districts are in the view (295 before). Names come from the plan (curated); the old subregion rows of these metros left `metro_names.csv`.
+- **Owner decisions.** Natural subdivisions over the 1-3M band. Staten Island joins Brooklyn: 28% of its resident workers commute to Brooklyn districts, 26% to Manhattan, under 5% to any New Jersey district.
+- **Result.** 95 sub-metros (86 before), from 0.67M (Metro East, St. Louis) to 3.16M (Brooklyn & Staten Island). Residents working inside their sub-metro: 51.2% (population-weighted), against 54.2% for the commuting-drawn set, the price of natural lines and more sub-metros.
+  - New York: Brooklyn & Staten Island (3.16M, 5); Queens (2.36M, 4); Bergen & Hudson (1.71M, 3); Manhattan (1.66M, 3); Suffolk County (1.55M, 2); Essex & Union (1.50M, 2); Lower Hudson Valley (1.47M, 3); The Bronx (1.41M, 2); Nassau County (1.40M, 2); Middlesex, Somerset & Hunterdon (1.37M, 2); Monmouth & Ocean (1.32M, 2); Passaic, Morris & Sussex (1.20M, 2)
+  - Los Angeles: North Orange County (1.93M, 3); San Gabriel Valley (1.88M, 3); South LA (1.54M, 2); Westside & South Bay (1.46M, 2); Central LA & Eastside (1.32M, 2); San Fernando Valley (1.31M, 2); Irvine & South Orange County (1.22M, 2); Santa Clarita & Antelope Valley (1.11M, 2); Long Beach & Gateway Cities (1.08M, 2)
+  - Chicago: Chicago North & West Sides (1.81M, 3); Southland & Northwest Indiana (1.49M, 2); DuPage & Kane (1.46M, 3); Chicago South Side (1.42M, 2); North & Northwest Cook (1.21M, 2); Lake & McHenry (1.04M, 2); Will & Kendall (1.01M, 2)
+  - Dallas: Dallas County (2.66M, 4); Tarrant County (2.25M, 3); Collin County (1.30M, 2); Outer Counties (1.20M, 2); Denton County (1.07M, 2)
+  - Houston: Central Houston (2.16M, 3); North Harris & Montgomery (2.11M, 3); Fort Bend & West Harris (1.71M, 3); East Harris & Bay Area (1.13M, 2); Galveston & Brazoria (0.79M, 2)
+  - Atlanta: Cobb, Cherokee & West Metro (1.90M, 3); Fulton & DeKalb (1.87M, 3); Gwinnett & Forsyth (1.41M, 3); Southern Crescent (1.30M, 3)
+  - Washington: Fairfax, Loudoun & Arlington (2.13M, 4); DC & Prince George's (1.84M, 3); Montgomery & Frederick (1.38M, 3); Prince William & Fredericksburg (1.12M, 2)
+  - Miami: Miami-Dade (2.80M, 5); Broward (2.01M, 3); Palm Beach (1.58M, 2)
+  - Philadelphia: Philadelphia & Delaware County (2.16M, 3); Montgomery & Bucks (1.53M, 2); South Jersey (1.40M, 3); Wilmington & Chester County (1.25M, 2)
+  - Phoenix: Phoenix, Tempe & Scottsdale (1.93M, 3); East Valley & Pinal County (1.73M, 3); West Valley (1.57M, 2)
+  - Boston: Boston & Cambridge (1.54M, 2); Essex & Southeast NH (1.29M, 2); Norfolk & Plymouth (1.22M, 2); Lowell & MetroWest (0.98M, 2)
+  - Riverside: Riverside County (2.54M, 4); San Bernardino County (2.22M, 3)
+  - San Francisco: San Francisco, Peninsula & Marin (1.82M, 3); Alameda County (1.64M, 3); Contra Costa County (1.17M, 2)
+  - Detroit: Wayne County (1.77M, 3); Oakland & Livingston (1.49M, 2); Macomb & St. Clair (1.14M, 2)
+  - Seattle: Eastside & Snohomish County (1.54M, 2); Pierce County & South King (1.47M, 3); Seattle, Renton & Burien (1.15M, 2)
+  - Minneapolis: Minneapolis & West Metro (2.36M, 4); St. Paul & East Metro (1.43M, 3)
+  - Tampa: Hillsborough, Pasco & Hernando (2.47M, 3); Pinellas (0.95M, 2)
+  - San Diego: Central, South Bay & East County (2.14M, 3); North County (1.14M, 2)
+  - Denver: Denver, North & West Metro (1.99M, 3); South Metro Denver (1.10M, 2)
+  - Orlando: Orange County (1.53M, 2); Seminole, Lake & Osceola (1.43M, 3)
+  - Charlotte: Mecklenburg (1.23M, 2); Cabarrus, Iredell & Gaston (0.96M, 2); York, Lancaster & Union (0.74M, 2)
+  - Baltimore: Baltimore City, County & Harford (1.68M, 3); Anne Arundel, Howard & Carroll (1.17M, 2)
+  - St. Louis: St. Louis City & County (1.27M, 3); St. Charles & Jefferson (0.87M, 2); Metro East (0.67M, 2)
+  - San Antonio: Central & West San Antonio (1.45M, 2); North San Antonio & New Braunfels (1.36M, 2)
+  - Austin: Williamson & North Austin (1.42M, 2); Central Austin & Hays (1.20M, 2)
+  - Portland: Portland & Vancouver (1.34M, 2); Washington & Clackamas Counties (1.20M, 2)
+- **Mismatches flagged by the review** (districts that straddle a natural line; districts were not changed): Los Angeles's central district and the Westside are one district each, so they pair with the Eastside and the South Bay; the northeast San Fernando Valley sits in the Santa Clarita district; Pacific Palisades and Brentwood sit in the West Valley district; Chicago's D36 and D34 take in near west suburbs (Melrose Park, Cicero, Berwyn); Seattle keeps the city whole at the cost of splitting South King County; Atlanta's D27 rings the east and south. Low-confidence groupings worth the owner's eye: Orlando's Seminole, Lake & Osceola (three counties joined through Lake), Dallas-Fort Worth's Outer Counties (Ellis and Parker with Kaufman and Rockwall), and Charlotte's three smaller sub-metros.
+
 ## Build and outputs (same machinery as pieces)
 
 - `regions/metros/build_metros.py`: districts, then subregions, from atlas units, LODES county-to-county and piece-to-piece commuting, OMB 2023 delineations and Vintage 2025 populations; contiguity on land; compactness term; job centres stay whole (they already sit inside pieces).

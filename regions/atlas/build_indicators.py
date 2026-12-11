@@ -338,6 +338,30 @@ def main():
         scomp[sa]["land_sqmi"] = sland[sa]
     for k in comm_head:
         ccomp[k]["land_sqmi"] = cland[k]
+    # land use (release 2.2; regions/pieces/build_land_use.py): parks and institutional land, as each tract's share of its
+    # land polygon times its Gazetteer land; residential land is the rest. Only where every tract of the area is measured
+    # (the covered metro areas), else missing
+    lu_rows = {r["tract_geoid"]: r for r in csv.DictReader(open(os.path.join(R, "pieces", "tract_land_use.csv")))}
+    INST = ("military", "airport", "prison", "campus", "hospital", "cemetery", "civic")
+    lu_cov = {r["tract_geoid"] for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_community.csv")))}
+    def lu_of(t):
+        r = lu_rows.get(t)
+        if r is None:   # a covered tract without a land polygon is all water; outside the covered metros, unmeasured
+            return (0.0, 0.0, tland.get(t, 0.0)) if t in lu_cov else None
+        L_ = max(1, int(r["land_m2"])); g = tland.get(t, 0.0)
+        pk = min(1.0, int(r["park_m2"]) / L_); ins = min(1.0 - pk, sum(int(r[c + "_m2"]) for c in INST) / L_)
+        return g * pk, g * ins, g * max(0.0, 1.0 - pk - ins)
+    for grp, cmp_ in ((unit_of, comp), (sub_of, scomp), (comm_of, ccomp)):
+        acc, miss = collections.defaultdict(lambda: [0.0, 0.0, 0.0]), set()
+        for t, k in grp.items():
+            v = lu_of(t)
+            if v is None:
+                miss.add(k); continue
+            for i in range(3):
+                acc[k][i] += v[i]
+        for k in cmp_:
+            ok = k in acc and k not in miss
+            cmp_[k]["park_sqmi"], cmp_[k]["inst_sqmi"], cmp_[k]["resland_sqmi"] = (acc[k] if ok else (None, None, None))
 
     # ACS: sum tracts to units; a unit's component is missing only if no tract has an estimate
     missing_tracts = collections.Counter()
@@ -498,7 +522,7 @@ def main():
                     combo_val[cb][name] = data.get(cb, {}).get(l)
     combo_of = {m: cb for cb, ms in combos.items() for m in ms}
 
-    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + list(POL_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
+    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi", "park_sqmi", "inst_sqmi", "resland_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + list(POL_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
     with open(os.path.join(HERE, "components_units.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["unit_id"] + names)
