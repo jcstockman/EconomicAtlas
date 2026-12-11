@@ -12,7 +12,7 @@ PUMA subareas by sub-districts, so most metro units and every subarea change. Va
                 the sum of its tracts' shares; a non-additive field comes from the 2.2 unit holding most of its weight
   sub-districts the "subareas" rows become the 3.0 sub-districts, each the sum of its tracts' shares
   classes       (research) institution counts by class shared the same way, kept to three decimals
-Rows of 2.2 units that no longer exist are dropped; additive totals are checked (within 0.2%) before a file is written.
+Unit rows are rescaled so each old unit keeps its totals. Rows of 2.2 units that no longer exist are dropped; additive totals are checked (within 0.2%) before a file is written.
 Reads regions/pilot/base22/crosswalk_tract_unit.csv and regions/pieces/releases/2.2/crosswalk_tract_subarea.csv (2.2),
 regions/units/crosswalk_tract_unit.csv and regions/pieces/crosswalk_tract_subarea.csv (3.0, after build_units.py).
 usage: python3 move30.py --cache DIR   (idempotent: a file already on 3.0 units is left alone)
@@ -80,21 +80,45 @@ def main():
         C = d.get("classes") if isinstance(d.get("classes"), dict) else None
         cu = collections.defaultdict(collections.Counter); cs = collections.defaultdict(collections.Counter)
         has_u, has_s = set(), set()
+        # unit rows: tract shares rescaled so each old unit keeps its own totals (a file's sub-district rows need not
+        # add up exactly to its unit rows); a field the shares miss in an old unit falls back to unit-level shares
+        Wu = collections.Counter()
+        for t in ou:
+            Wu[ou[t]] += w(t)
+        den = collections.defaultdict(lambda: [0.0] * len(fields))
+        for t in moved:
+            k = fine(t); v = val(k)
+            if v is None or not W[k]:
+                continue
+            for i in ia:
+                if num(v[i]):
+                    den[ou[t]][i] += v[i] * w(t) / W[k]
         for t in set(moved) | set(nsd):
             k = fine(t); v = val(k)
+            if t in moved:
+                o = ou[t]; ro = rows.get(o); has_u.add(nu[t]); lead[nu[t]][o] += w(t)
+                if ro is not None and Wu[o]:
+                    row = acc_u[nu[t]]
+                    for i in ia:
+                        if not num(ro[i]):
+                            continue
+                        x = v[i] * w(t) / W[k] if v is not None and W[k] and num(v[i]) else 0.0
+                        dn = den[o][i]
+                        row[i] += x * ro[i] / dn if abs(dn) > 1e-9 * (abs(ro[i]) + 1) else ro[i] * w(t) / Wu[o]
             if v is None or not W[k]:
                 continue
             sh = w(t) / W[k]
             targets = []
             if t in moved:
-                targets.append((acc_u, nu[t], cu)); has_u.add(nu[t]); lead[nu[t]][ou[t]] += w(t)
+                targets.append((None, nu[t], cu))
             if t in nsd:
                 targets.append((acc_s, nsd[t], cs)); has_s.add(nsd[t])
             for acc, key, cc in targets:
-                row = acc[key]
-                for i in ia:
-                    if num(v[i]):
-                        row[i] += v[i] * sh
+                if acc is not None:
+                    row = acc[key]
+                    for i in ia:
+                        if num(v[i]):
+                            row[i] += v[i] * sh
                 if C and k in C:
                     for inst, x in C[k].items():
                         cc[key][inst] += x * sh
@@ -111,6 +135,13 @@ def main():
             for i in range(len(fields)):
                 if i not in ia:
                     rows[u][i] = rows0.get(lu, [None] * len(fields))[i]
+        # points are the sum of their p_ components (rescaled one by one above)
+        if "pts" in fields:
+            ip = fields.index("pts"); comp = [j for j, x in enumerate(fields) if x.startswith("p_") and j in ia]
+            if comp and ip in ia:
+                for u in has_u:
+                    if num(rows[u][ip]):
+                        rows[u][ip] = round(sum(rows[u][j] or 0.0 for j in comp), 6)
         tot1 = [sum(rows[o][i] for o in rows if num(rows[o][i])) for i in ia]
         gap = max((abs(x - y) / z for x, y, z in zip(tot0, tot1, abs0) if z), default=0.0)
         assert gap < 0.002, (name, gap)

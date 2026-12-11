@@ -3595,6 +3595,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 05033,gini_income,0.425,0.4296,-0.0046,index
 05033,share_hh_inc_under25k,17.28,17.28,0.0,points
 05033,share_hh_inc_200k,4.59,4.59,-0.0,points
+05035,share_under18,26.99,26.99,-0.0,points
+05035,share_65plus,15.28,15.28,0.0,points
+05035,share_hispanic,3.29,3.29,0.0,points
+05035,share_nh_white,38.78,38.78,0.0,points
+05035,share_nh_black,50.86,50.86,-0.0,points
+05035,share_nh_asian,0.76,0.76,0.0,points
+05035,share_nh_aian,0.1,0.1,0.0,points
+05035,share_nh_nhpi,0.0,0.0,0.0,points
+05035,share_nh_other,0.04,0.04,0.0,points
+05035,share_nh_two,6.18,6.18,-0.0,points
+05035,share_foreign_born,2.14,2.14,0.0,points
+05035,median_hh_income,56068,55358,1.28,% of published
+05035,poverty_rate,20.99,20.99,-0.0,points
+05035,share_bachelors,16.99,16.99,0.0,points
+05035,lf_participation,62.38,62.38,-0.0,points
+05035,unemployment_rate,10.23,10.23,0.0,points
+05035,share_uninsured,9.57,9.57,0.0,points
+05035,share_owner_occupied,57.35,57.35,-0.0,points
+05035,median_home_value,160189,160200,-0.01,% of published
+05035,share_rent_burdened,45.31,45.31,0.0,points
+05035,share_no_vehicle,10.69,10.69,-0.0,points
+05035,share_work_home,7.06,7.06,-0.0,points
+05035,mean_commute_min,22.6,22.55,0.05,minutes
+05035,child_poverty_rate,30.46,30.46,0.0,points
+05035,prime_age_employment,71.58,71.58,-0.0,points
+05035,acs_income_per_resident,27322,27322.2,-0.2,$ (2024)
+05035,gini_income,0.447,0.4548,-0.0078,index
+05035,share_hh_inc_under25k,23.38,23.38,-0.0,points
+05035,share_hh_inc_200k,4.07,4.07,0.0,points
 05037,share_under18,23.73,23.73,0.0,points
 05037,share_65plus,18.88,18.88,0.0,points
 05037,share_hispanic,2.28,2.28,-0.0,points
@@ -5915,6 +5944,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 06057,gini_income,0.482,0.4846,-0.0026,index
 06057,share_hh_inc_under25k,14.66,14.66,0.0,points
 06057,share_hh_inc_200k,17.01,17.01,0.0,points
+06061,share_under18,21.78,21.78,0.0,points
+06061,share_65plus,20.47,20.47,-0.0,points
+06061,share_hispanic,15.71,15.71,0.0,points
+06061,share_nh_white,65.5,65.5,-0.0,points
+06061,share_nh_black,1.56,1.56,-0.0,points
+06061,share_nh_asian,9.07,9.07,-0.0,points
+06061,share_nh_aian,0.16,0.16,-0.0,points
+06061,share_nh_nhpi,0.15,0.15,-0.0,points
+06061,share_nh_other,0.65,0.65,-0.0,points
+06061,share_nh_two,7.19,7.19,0.0,points
+06061,share_foreign_born,12.67,12.67,-0.0,points
+06061,median_hh_income,115958,115998,-0.03,% of published
+06061,poverty_rate,6.76,6.76,0.0,points
+06061,share_bachelors,43.18,43.18,0.0,points
+06061,lf_participation,61.16,61.16,-0.0,points
+06061,unemployment_rate,4.8,4.8,0.0,points
+06061,share_uninsured,3.18,3.18,0.0,points
+06061,share_owner_occupied,74.77,74.77,-0.0,points
+06061,median_home_value,688146,688100,0.01,% of published
+06061,share_rent_burdened,57.94,57.94,0.0,points
+06061,share_no_vehicle,4.18,4.18,0.0,points
+06061,share_work_home,22.68,22.68,0.0,points
+06061,mean_commute_min,27.4,27.38,0.02,minutes
+06061,child_poverty_rate,5.92,5.92,-0.0,points
+06061,prime_age_employment,80.81,80.81,-0.0,points
+06061,acs_income_per_resident,56616,56615.81,0.19,$ (2024)
+06061,gini_income,0.446,0.4467,-0.0007,index
+06061,share_hh_inc_under25k,9.59,9.59,-0.0,points
+06061,share_hh_inc_200k,24.38,24.38,0.0,points
 06063,share_under18,17.18,17.18,0.0,points
 06063,share_65plus,31.48,31.48,0.0,points
 06063,share_hispanic,10.29,10.29,0.0,points
@@ -8148,35 +8206,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 08125,gini_income,0.468,0.4672,0.0008,index
 08125,share_hh_inc_under25k,20.23,20.23,-0.0,points
 08125,share_hh_inc_200k,7.45,7.45,-0.0,points
-09120,share_under18,22.1,22.1,-0.0,points
-09120,share_65plus,16.04,16.04,0.0,points
-09120,share_hispanic,26.66,26.66,0.0,points
-09120,share_nh_white,51.93,51.93,0.0,points
-09120,share_nh_black,11.27,11.27,-0.0,points
-09120,share_nh_asian,5.09,5.09,0.0,points
-09120,share_nh_aian,0.08,0.08,-0.0,points
-09120,share_nh_nhpi,0.0,0.0,0.0,points
-09120,share_nh_other,1.49,1.49,0.0,points
-09120,share_nh_two,3.49,3.49,0.0,points
-09120,share_foreign_born,22.49,22.49,0.0,points
-09120,median_hh_income,90456,89667,0.88,% of published
-09120,poverty_rate,12.44,12.44,-0.0,points
-09120,share_bachelors,41.74,41.74,-0.0,points
-09120,lf_participation,66.57,66.57,0.0,points
-09120,unemployment_rate,7.33,7.33,-0.0,points
-09120,share_uninsured,8.56,8.56,0.0,points
-09120,share_owner_occupied,65.27,65.27,-0.0,points
-09120,median_home_value,428752,428800,-0.01,% of published
-09120,share_rent_burdened,58.68,58.68,0.0,points
-09120,share_no_vehicle,11.18,11.18,0.0,points
-09120,share_work_home,15.08,15.08,0.0,points
-09120,mean_commute_min,31.3,31.31,-0.01,minutes
-09120,child_poverty_rate,16.98,16.98,-0.0,points
-09120,prime_age_employment,79.78,79.78,-0.0,points
-09120,acs_income_per_resident,50546,50546.46,-0.46,$ (2024)
-09120,gini_income,0.522,0.5203,0.0017,index
-09120,share_hh_inc_under25k,14.9,14.9,-0.0,points
-09120,share_hh_inc_200k,20.69,20.69,0.0,points
 09130,share_under18,16.7,16.7,-0.0,points
 09130,share_65plus,22.22,22.22,-0.0,points
 09130,share_hispanic,7.82,7.82,-0.0,points
@@ -10845,6 +10874,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 13065,gini_income,0.507,0.5117,-0.0047,index
 13065,share_hh_inc_under25k,29.49,29.49,0.0,points
 13065,share_hh_inc_200k,4.12,4.12,0.0,points
+13067,share_under18,22.57,22.57,-0.0,points
+13067,share_65plus,13.65,13.65,-0.0,points
+13067,share_hispanic,15.07,15.07,-0.0,points
+13067,share_nh_white,47.08,47.08,-0.0,points
+13067,share_nh_black,26.38,26.38,-0.0,points
+13067,share_nh_asian,5.45,5.45,0.0,points
+13067,share_nh_aian,0.06,0.06,-0.0,points
+13067,share_nh_nhpi,0.03,0.03,-0.0,points
+13067,share_nh_other,0.91,0.91,-0.0,points
+13067,share_nh_two,5.0,5.0,-0.0,points
+13067,share_foreign_born,16.51,16.51,-0.0,points
+13067,median_hh_income,103240,102738,0.49,% of published
+13067,poverty_rate,8.74,8.74,0.0,points
+13067,share_bachelors,50.77,50.77,0.0,points
+13067,lf_participation,70.45,70.45,-0.0,points
+13067,unemployment_rate,4.53,4.53,-0.0,points
+13067,share_uninsured,11.99,11.99,-0.0,points
+13067,share_owner_occupied,67.02,67.02,-0.0,points
+13067,median_home_value,407164,407200,-0.01,% of published
+13067,share_rent_burdened,50.12,50.12,-0.0,points
+13067,share_no_vehicle,3.89,3.89,-0.0,points
+13067,share_work_home,23.56,23.56,-0.0,points
+13067,mean_commute_min,29.4,29.44,-0.04,minutes
+13067,child_poverty_rate,10.96,10.96,0.0,points
+13067,prime_age_employment,84.27,84.27,-0.0,points
+13067,acs_income_per_resident,52061,52060.99,0.01,$ (2024)
+13067,gini_income,0.445,0.4464,-0.0014,index
+13067,share_hh_inc_under25k,9.18,9.18,0.0,points
+13067,share_hh_inc_200k,19.74,19.74,0.0,points
 13069,share_under18,24.55,24.55,0.0,points
 13069,share_65plus,14.58,14.58,0.0,points
 13069,share_hispanic,13.52,13.52,-0.0,points
@@ -14874,35 +14932,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 16025,gini_income,0.42,0.4234,-0.0034,index
 16025,share_hh_inc_under25k,10.54,10.54,-0.0,points
 16025,share_hh_inc_200k,9.19,9.19,0.0,points
-16027,share_under18,26.73,26.73,-0.0,points
-16027,share_65plus,14.54,14.54,-0.0,points
-16027,share_hispanic,26.0,26.0,0.0,points
-16027,share_nh_white,67.09,67.09,-0.0,points
-16027,share_nh_black,0.67,0.67,-0.0,points
-16027,share_nh_asian,0.81,0.81,0.0,points
-16027,share_nh_aian,0.27,0.27,0.0,points
-16027,share_nh_nhpi,0.21,0.21,-0.0,points
-16027,share_nh_other,0.9,0.9,-0.0,points
-16027,share_nh_two,4.05,4.05,0.0,points
-16027,share_foreign_born,8.73,8.73,0.0,points
-16027,median_hh_income,76987,76488,0.65,% of published
-16027,poverty_rate,10.51,10.51,-0.0,points
-16027,share_bachelors,23.24,23.24,-0.0,points
-16027,lf_participation,64.78,64.78,-0.0,points
-16027,unemployment_rate,3.66,3.66,-0.0,points
-16027,share_uninsured,12.27,12.27,0.0,points
-16027,share_owner_occupied,75.54,75.54,0.0,points
-16027,median_home_value,389980,390000,-0.01,% of published
-16027,share_rent_burdened,48.62,48.62,0.0,points
-16027,share_no_vehicle,3.43,3.43,0.0,points
-16027,share_work_home,12.96,12.96,-0.0,points
-16027,mean_commute_min,25.3,25.28,0.02,minutes
-16027,child_poverty_rate,13.13,13.13,0.0,points
-16027,prime_age_employment,80.74,80.74,0.0,points
-16027,acs_income_per_resident,32169,32168.71,0.29,$ (2024)
-16027,gini_income,0.391,0.3947,-0.0037,index
-16027,share_hh_inc_under25k,10.98,10.98,0.0,points
-16027,share_hh_inc_200k,6.13,6.13,0.0,points
 16029,share_under18,26.4,26.4,-0.0,points
 16029,share_65plus,18.12,18.12,-0.0,points
 16029,share_hispanic,5.67,5.67,0.0,points
@@ -19891,35 +19920,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 18087,gini_income,0.413,0.4143,-0.0013,index
 18087,share_hh_inc_under25k,10.23,10.23,0.0,points
 18087,share_hh_inc_200k,8.16,8.16,-0.0,points
-18089,share_under18,23.15,23.15,-0.0,points
-18089,share_65plus,17.87,17.87,-0.0,points
-18089,share_hispanic,20.9,20.9,-0.0,points
-18089,share_nh_white,51.37,51.37,0.0,points
-18089,share_nh_black,22.74,22.74,-0.0,points
-18089,share_nh_asian,1.58,1.58,0.0,points
-18089,share_nh_aian,0.07,0.07,-0.0,points
-18089,share_nh_nhpi,0.01,0.01,-0.0,points
-18089,share_nh_other,0.42,0.42,0.0,points
-18089,share_nh_two,2.91,2.91,0.0,points
-18089,share_foreign_born,7.29,7.29,-0.0,points
-18089,median_hh_income,71526,71493,0.05,% of published
-18089,poverty_rate,14.29,14.29,0.0,points
-18089,share_bachelors,25.8,25.8,-0.0,points
-18089,lf_participation,61.11,61.11,0.0,points
-18089,unemployment_rate,6.08,6.08,-0.0,points
-18089,share_uninsured,6.6,6.6,0.0,points
-18089,share_owner_occupied,71.67,71.67,-0.0,points
-18089,median_home_value,230556,230600,-0.02,% of published
-18089,share_rent_burdened,52.25,52.25,-0.0,points
-18089,share_no_vehicle,7.19,7.19,-0.0,points
-18089,share_work_home,8.24,8.24,-0.0,points
-18089,mean_commute_min,28.5,28.47,0.03,minutes
-18089,child_poverty_rate,21.6,21.6,0.0,points
-18089,prime_age_employment,76.28,76.28,-0.0,points
-18089,acs_income_per_resident,36515,36514.52,0.48,$ (2024)
-18089,gini_income,0.45,0.4556,-0.0056,index
-18089,share_hh_inc_under25k,17.18,17.18,0.0,points
-18089,share_hh_inc_200k,8.28,8.28,-0.0,points
 18091,share_under18,21.23,21.23,0.0,points
 18091,share_65plus,19.44,19.44,-0.0,points
 18091,share_hispanic,7.59,7.59,-0.0,points
@@ -21950,35 +21950,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 19047,gini_income,0.424,0.4282,-0.0042,index
 19047,share_hh_inc_under25k,15.37,15.37,0.0,points
 19047,share_hh_inc_200k,5.92,5.92,-0.0,points
-19049,share_under18,26.56,26.56,0.0,points
-19049,share_65plus,12.87,12.87,0.0,points
-19049,share_hispanic,6.9,6.9,-0.0,points
-19049,share_nh_white,80.88,80.88,-0.0,points
-19049,share_nh_black,2.95,2.95,-0.0,points
-19049,share_nh_asian,4.87,4.87,-0.0,points
-19049,share_nh_aian,0.02,0.02,-0.0,points
-19049,share_nh_nhpi,0.03,0.03,0.0,points
-19049,share_nh_other,0.45,0.45,-0.0,points
-19049,share_nh_two,3.88,3.88,-0.0,points
-19049,share_foreign_born,10.39,10.39,0.0,points
-19049,median_hh_income,102109,102379,-0.26,% of published
-19049,poverty_rate,6.26,6.26,0.0,points
-19049,share_bachelors,51.49,51.49,-0.0,points
-19049,lf_participation,74.52,74.52,0.0,points
-19049,unemployment_rate,2.29,2.29,-0.0,points
-19049,share_uninsured,3.94,3.94,0.0,points
-19049,share_owner_occupied,69.05,69.05,0.0,points
-19049,median_home_value,355570,355600,-0.01,% of published
-19049,share_rent_burdened,36.67,36.67,-0.0,points
-19049,share_no_vehicle,2.85,2.85,-0.0,points
-19049,share_work_home,20.24,20.24,0.0,points
-19049,mean_commute_min,21.2,21.23,-0.03,minutes
-19049,child_poverty_rate,6.65,6.65,0.0,points
-19049,prime_age_employment,88.66,88.66,0.0,points
-19049,acs_income_per_resident,54019,54018.64,0.36,$ (2024)
-19049,gini_income,0.437,0.44,-0.003,index
-19049,share_hh_inc_under25k,7.66,7.66,-0.0,points
-19049,share_hh_inc_200k,19.59,19.59,0.0,points
 19051,share_under18,29.89,29.89,0.0,points
 19051,share_65plus,18.14,18.14,0.0,points
 19051,share_hispanic,2.44,2.44,0.0,points
@@ -30969,6 +30940,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 22031,gini_income,0.482,0.489,-0.007,index
 22031,share_hh_inc_under25k,26.83,26.83,0.0,points
 22031,share_hh_inc_200k,4.65,4.65,0.0,points
+22033,share_under18,22.67,22.67,-0.0,points
+22033,share_65plus,15.26,15.26,0.0,points
+22033,share_hispanic,6.86,6.86,-0.0,points
+22033,share_nh_white,41.61,41.61,0.0,points
+22033,share_nh_black,43.55,43.55,-0.0,points
+22033,share_nh_asian,3.3,3.3,0.0,points
+22033,share_nh_aian,0.09,0.09,-0.0,points
+22033,share_nh_nhpi,0.01,0.01,0.0,points
+22033,share_nh_other,0.55,0.55,0.0,points
+22033,share_nh_two,4.03,4.03,-0.0,points
+22033,share_foreign_born,7.07,7.07,0.0,points
+22033,median_hh_income,63539,63071,0.74,% of published
+22033,poverty_rate,19.6,19.6,0.0,points
+22033,share_bachelors,38.53,38.53,-0.0,points
+22033,lf_participation,62.99,62.99,-0.0,points
+22033,unemployment_rate,7.68,7.68,0.0,points
+22033,share_uninsured,8.23,8.23,0.0,points
+22033,share_owner_occupied,59.28,59.28,-0.0,points
+22033,median_home_value,248844,248800,0.02,% of published
+22033,share_rent_burdened,56.82,56.82,0.0,points
+22033,share_no_vehicle,8.13,8.13,-0.0,points
+22033,share_work_home,8.58,8.58,0.0,points
+22033,mean_commute_min,23.6,23.58,0.02,minutes
+22033,child_poverty_rate,24.78,24.78,0.0,points
+22033,prime_age_employment,77.24,77.24,0.0,points
+22033,acs_income_per_resident,37446,37445.56,0.44,$ (2024)
+22033,gini_income,0.512,0.5179,-0.0059,index
+22033,share_hh_inc_under25k,21.29,21.29,-0.0,points
+22033,share_hh_inc_200k,10.32,10.32,0.0,points
 22035,share_under18,18.83,18.83,-0.0,points
 22035,share_65plus,15.65,15.65,-0.0,points
 22035,share_hispanic,2.3,2.3,-0.0,points
@@ -31462,6 +31462,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 22069,gini_income,0.501,0.5098,-0.0088,index
 22069,share_hh_inc_under25k,31.47,31.47,0.0,points
 22069,share_hh_inc_200k,4.82,4.82,0.0,points
+22071,share_under18,19.69,19.69,0.0,points
+22071,share_65plus,17.19,17.19,0.0,points
+22071,share_hispanic,8.18,8.18,-0.0,points
+22071,share_nh_white,30.06,30.06,0.0,points
+22071,share_nh_black,53.88,53.88,-0.0,points
+22071,share_nh_asian,2.78,2.78,-0.0,points
+22071,share_nh_aian,0.13,0.13,-0.0,points
+22071,share_nh_nhpi,0.01,0.01,-0.0,points
+22071,share_nh_other,0.96,0.96,0.0,points
+22071,share_nh_two,3.99,3.99,-0.0,points
+22071,share_foreign_born,6.63,6.63,0.0,points
+22071,median_hh_income,56731,56631,0.18,% of published
+22071,poverty_rate,22.6,22.6,-0.0,points
+22071,share_bachelors,42.38,42.38,0.0,points
+22071,lf_participation,60.66,60.66,0.0,points
+22071,unemployment_rate,7.53,7.53,-0.0,points
+22071,share_uninsured,8.11,8.11,0.0,points
+22071,share_owner_occupied,51.18,51.18,0.0,points
+22071,median_home_value,315650,315700,-0.02,% of published
+22071,share_rent_burdened,59.8,59.8,0.0,points
+22071,share_no_vehicle,17.44,17.44,0.0,points
+22071,share_work_home,14.88,14.88,-0.0,points
+22071,mean_commute_min,22.6,22.56,0.04,minutes
+22071,child_poverty_rate,32.47,32.47,-0.0,points
+22071,prime_age_employment,75.33,75.33,-0.0,points
+22071,acs_income_per_resident,38422,38421.71,0.29,$ (2024)
+22071,gini_income,0.548,0.5527,-0.0047,index
+22071,share_hh_inc_under25k,27.14,27.14,-0.0,points
+22071,share_hh_inc_200k,10.29,10.29,-0.0,points
 22073,share_under18,24.57,24.57,0.0,points
 22073,share_65plus,15.85,15.85,0.0,points
 22073,share_hispanic,3.71,3.71,0.0,points
@@ -33434,35 +33463,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 25007,gini_income,0.56,0.5535,0.0065,index
 25007,share_hh_inc_under25k,7.44,7.44,0.0,points
 25007,share_hh_inc_200k,24.29,24.29,0.0,points
-25009,share_under18,20.85,20.85,0.0,points
-25009,share_65plus,18.46,18.46,-0.0,points
-25009,share_hispanic,24.06,24.06,0.0,points
-25009,share_nh_white,64.53,64.53,0.0,points
-25009,share_nh_black,3.48,3.48,-0.0,points
-25009,share_nh_asian,3.53,3.53,-0.0,points
-25009,share_nh_aian,0.04,0.04,0.0,points
-25009,share_nh_nhpi,0.02,0.02,-0.0,points
-25009,share_nh_other,0.8,0.8,-0.0,points
-25009,share_nh_two,3.54,3.54,0.0,points
-25009,share_foreign_born,19.12,19.12,0.0,points
-25009,median_hh_income,102150,101883,0.26,% of published
-25009,poverty_rate,9.37,9.37,-0.0,points
-25009,share_bachelors,43.03,43.03,-0.0,points
-25009,lf_participation,67.49,67.49,0.0,points
-25009,unemployment_rate,5.11,5.11,0.0,points
-25009,share_uninsured,2.78,2.78,-0.0,points
-25009,share_owner_occupied,63.5,63.5,0.0,points
-25009,median_home_value,619081,619100,-0.0,% of published
-25009,share_rent_burdened,56.85,56.85,0.0,points
-25009,share_no_vehicle,9.32,9.32,0.0,points
-25009,share_work_home,16.42,16.42,-0.0,points
-25009,mean_commute_min,28.5,28.49,0.01,minutes
-25009,child_poverty_rate,11.93,11.93,0.0,points
-25009,prime_age_employment,82.82,82.82,0.0,points
-25009,acs_income_per_resident,53959,53958.78,0.22,$ (2024)
-25009,gini_income,0.482,0.4819,0.0001,index
-25009,share_hh_inc_under25k,13.34,13.34,0.0,points
-25009,share_hh_inc_200k,21.03,21.03,0.0,points
 25011,share_under18,16.64,16.64,0.0,points
 25011,share_65plus,24.61,24.61,-0.0,points
 25011,share_hispanic,5.41,5.41,-0.0,points
@@ -33608,6 +33608,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 25023,gini_income,0.461,0.4625,-0.0015,index
 25023,share_hh_inc_under25k,10.09,10.09,-0.0,points
 25023,share_hh_inc_200k,23.33,23.33,-0.0,points
+25025,share_under18,16.02,16.02,-0.0,points
+25025,share_65plus,13.27,13.27,0.0,points
+25025,share_hispanic,23.22,23.22,0.0,points
+25025,share_nh_white,43.61,43.61,0.0,points
+25025,share_nh_black,17.14,17.14,0.0,points
+25025,share_nh_asian,9.17,9.17,0.0,points
+25025,share_nh_aian,0.12,0.12,-0.0,points
+25025,share_nh_nhpi,0.04,0.04,-0.0,points
+25025,share_nh_other,1.07,1.07,0.0,points
+25025,share_nh_two,5.64,5.64,0.0,points
+25025,share_foreign_born,29.81,29.81,0.0,points
+25025,median_hh_income,95761,95631,0.14,% of published
+25025,poverty_rate,16.18,16.18,-0.0,points
+25025,share_bachelors,50.61,50.61,-0.0,points
+25025,lf_participation,69.75,69.75,-0.0,points
+25025,unemployment_rate,6.3,6.3,0.0,points
+25025,share_uninsured,3.1,3.1,0.0,points
+25025,share_owner_occupied,36.48,36.48,0.0,points
+25025,median_home_value,705812,705800,0.0,% of published
+25025,share_rent_burdened,52.04,52.04,0.0,points
+25025,share_no_vehicle,31.6,31.6,0.0,points
+25025,share_work_home,19.87,19.87,-0.0,points
+25025,mean_commute_min,30.9,30.87,0.03,minutes
+25025,child_poverty_rate,20.32,20.32,-0.0,points
+25025,prime_age_employment,83.14,83.14,0.0,points
+25025,acs_income_per_resident,57987,58006.33,-19.33,$ (2024)
+25025,gini_income,0.524,0.5251,-0.0011,index
+25025,share_hh_inc_under25k,18.66,18.66,-0.0,points
+25025,share_hh_inc_200k,21.02,21.02,-0.0,points
 26001,share_under18,12.55,12.55,-0.0,points
 26001,share_65plus,36.96,36.96,-0.0,points
 26001,share_hispanic,1.69,1.69,-0.0,points
@@ -37639,35 +37668,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 27121,gini_income,0.425,0.4317,-0.0067,index
 27121,share_hh_inc_under25k,15.71,15.71,-0.0,points
 27121,share_hh_inc_200k,7.36,7.36,-0.0,points
-27123,share_under18,23.05,23.05,-0.0,points
-27123,share_65plus,15.77,15.77,0.0,points
-27123,share_hispanic,8.4,8.4,0.0,points
-27123,share_nh_white,57.91,57.91,-0.0,points
-27123,share_nh_black,12.14,12.14,0.0,points
-27123,share_nh_asian,14.98,14.98,-0.0,points
-27123,share_nh_aian,0.34,0.34,-0.0,points
-27123,share_nh_nhpi,0.03,0.03,0.0,points
-27123,share_nh_other,0.5,0.5,-0.0,points
-27123,share_nh_two,5.7,5.7,-0.0,points
-27123,share_foreign_born,15.58,15.58,0.0,points
-27123,median_hh_income,82395,81568,1.01,% of published
-27123,poverty_rate,12.34,12.34,0.0,points
-27123,share_bachelors,45.65,45.65,0.0,points
-27123,lf_participation,68.44,68.44,0.0,points
-27123,unemployment_rate,4.87,4.87,0.0,points
-27123,share_uninsured,5.53,5.53,-0.0,points
-27123,share_owner_occupied,60.61,60.61,0.0,points
-27123,median_home_value,326634,326600,0.01,% of published
-27123,share_rent_burdened,51.04,51.04,-0.0,points
-27123,share_no_vehicle,10.24,10.24,0.0,points
-27123,share_work_home,20.46,20.46,-0.0,points
-27123,mean_commute_min,21.4,21.37,0.03,minutes
-27123,child_poverty_rate,16.79,16.79,0.0,points
-27123,prime_age_employment,83.86,83.86,0.0,points
-27123,acs_income_per_resident,45897,45897.34,-0.34,$ (2024)
-27123,gini_income,0.462,0.4654,-0.0034,index
-27123,share_hh_inc_under25k,13.0,13.0,0.0,points
-27123,share_hh_inc_200k,12.75,12.75,-0.0,points
 27125,share_under18,24.19,24.19,0.0,points
 27125,share_65plus,22.78,22.78,-0.0,points
 27125,share_hispanic,3.6,3.6,-0.0,points
@@ -38335,35 +38335,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 27169,gini_income,0.448,0.4507,-0.0027,index
 27169,share_hh_inc_under25k,15.44,15.44,-0.0,points
 27169,share_hh_inc_200k,7.09,7.09,0.0,points
-27171,share_under18,27.18,27.18,-0.0,points
-27171,share_65plus,13.75,13.75,-0.0,points
-27171,share_hispanic,3.63,3.63,-0.0,points
-27171,share_nh_white,88.05,88.05,0.0,points
-27171,share_nh_black,2.32,2.32,0.0,points
-27171,share_nh_asian,1.81,1.81,0.0,points
-27171,share_nh_aian,0.18,0.18,-0.0,points
-27171,share_nh_nhpi,0.0,0.0,0.0,points
-27171,share_nh_other,0.33,0.33,0.0,points
-27171,share_nh_two,3.68,3.68,-0.0,points
-27171,share_foreign_born,4.49,4.49,0.0,points
-27171,median_hh_income,106872,107209,-0.31,% of published
-27171,poverty_rate,5.18,5.18,0.0,points
-27171,share_bachelors,34.37,34.37,-0.0,points
-27171,lf_participation,72.85,72.85,0.0,points
-27171,unemployment_rate,2.73,2.73,-0.0,points
-27171,share_uninsured,4.38,4.38,0.0,points
-27171,share_owner_occupied,84.1,84.1,0.0,points
-27171,median_home_value,358872,358900,-0.01,% of published
-27171,share_rent_burdened,41.22,41.22,-0.0,points
-27171,share_no_vehicle,3.0,3.0,0.0,points
-27171,share_work_home,15.03,15.03,-0.0,points
-27171,mean_commute_min,29.4,29.42,-0.02,minutes
-27171,child_poverty_rate,5.55,5.55,-0.0,points
-27171,prime_age_employment,89.1,89.1,-0.0,points
-27171,acs_income_per_resident,46160,46159.55,0.45,$ (2024)
-27171,gini_income,0.387,0.3901,-0.0031,index
-27171,share_hh_inc_under25k,7.41,7.41,-0.0,points
-27171,share_hh_inc_200k,14.77,14.77,-0.0,points
 27173,share_under18,22.78,22.78,-0.0,points
 27173,share_65plus,21.53,21.53,-0.0,points
 27173,share_hispanic,5.47,5.47,-0.0,points
@@ -39640,6 +39611,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 28087,gini_income,0.472,0.4763,-0.0043,index
 28087,share_hh_inc_under25k,25.36,25.36,0.0,points
 28087,share_hh_inc_200k,4.9,4.9,0.0,points
+28089,share_under18,24.28,24.28,-0.0,points
+28089,share_65plus,15.26,15.26,-0.0,points
+28089,share_hispanic,3.87,3.87,0.0,points
+28089,share_nh_white,53.93,53.93,0.0,points
+28089,share_nh_black,37.1,37.1,-0.0,points
+28089,share_nh_asian,3.0,3.0,0.0,points
+28089,share_nh_aian,0.05,0.05,-0.0,points
+28089,share_nh_nhpi,0.04,0.04,-0.0,points
+28089,share_nh_other,0.37,0.37,-0.0,points
+28089,share_nh_two,1.64,1.64,-0.0,points
+28089,share_foreign_born,4.42,4.42,0.0,points
+28089,median_hh_income,83145,83441,-0.35,% of published
+28089,poverty_rate,11.17,11.17,0.0,points
+28089,share_bachelors,49.61,49.61,-0.0,points
+28089,lf_participation,64.69,64.69,0.0,points
+28089,unemployment_rate,3.73,3.73,-0.0,points
+28089,share_uninsured,8.3,8.3,-0.0,points
+28089,share_owner_occupied,71.32,71.32,0.0,points
+28089,median_home_value,311100,311100,0.0,% of published
+28089,share_rent_burdened,53.76,53.76,-0.0,points
+28089,share_no_vehicle,5.29,5.29,-0.0,points
+28089,share_work_home,9.62,9.62,-0.0,points
+28089,mean_commute_min,24.1,24.08,0.02,minutes
+28089,child_poverty_rate,15.44,15.44,0.0,points
+28089,prime_age_employment,81.03,81.03,0.0,points
+28089,acs_income_per_resident,47960,47960.32,-0.32,$ (2024)
+28089,gini_income,0.494,0.4963,-0.0023,index
+28089,share_hh_inc_under25k,12.62,12.62,0.0,points
+28089,share_hh_inc_200k,14.86,14.86,0.0,points
 28091,share_under18,23.42,23.42,0.0,points
 28091,share_65plus,18.84,18.84,0.0,points
 28091,share_hispanic,1.86,1.86,0.0,points
@@ -40104,35 +40104,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 28121,gini_income,0.417,0.4205,-0.0035,index
 28121,share_hh_inc_under25k,13.06,13.06,-0.0,points
 28121,share_hh_inc_200k,8.73,8.73,-0.0,points
-28123,share_under18,28.15,28.15,-0.0,points
-28123,share_65plus,15.86,15.86,0.0,points
-28123,share_hispanic,15.49,15.49,0.0,points
-28123,share_nh_white,45.84,45.84,-0.0,points
-28123,share_nh_black,33.82,33.82,-0.0,points
-28123,share_nh_asian,0.14,0.14,-0.0,points
-28123,share_nh_aian,0.0,0.0,0.0,points
-28123,share_nh_nhpi,0.26,0.26,0.0,points
-28123,share_nh_other,0.79,0.79,-0.0,points
-28123,share_nh_two,3.66,3.66,-0.0,points
-28123,share_foreign_born,5.78,5.78,0.0,points
-28123,median_hh_income,48731,48786,-0.11,% of published
-28123,poverty_rate,22.16,22.16,0.0,points
-28123,share_bachelors,13.53,13.53,-0.0,points
-28123,lf_participation,54.71,54.71,-0.0,points
-28123,unemployment_rate,5.49,5.49,0.0,points
-28123,share_uninsured,13.12,13.12,-0.0,points
-28123,share_owner_occupied,71.33,71.33,0.0,points
-28123,median_home_value,106710,106700,0.01,% of published
-28123,share_rent_burdened,39.37,39.37,-0.0,points
-28123,share_no_vehicle,6.37,6.37,-0.0,points
-28123,share_work_home,3.9,3.9,0.0,points
-28123,mean_commute_min,25.3,25.33,-0.03,minutes
-28123,child_poverty_rate,32.86,32.86,-0.0,points
-28123,prime_age_employment,70.84,70.84,-0.0,points
-28123,acs_income_per_resident,22300,22299.63,0.37,$ (2024)
-28123,gini_income,0.459,0.4641,-0.0051,index
-28123,share_hh_inc_under25k,25.69,25.69,0.0,points
-28123,share_hh_inc_200k,2.33,2.33,-0.0,points
 28125,share_under18,23.3,23.3,0.0,points
 28125,share_65plus,18.29,18.29,0.0,points
 28125,share_hispanic,0.39,0.39,0.0,points
@@ -41322,35 +41293,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 29041,gini_income,0.409,0.4145,-0.0055,index
 29041,share_hh_inc_under25k,13.69,13.69,0.0,points
 29041,share_hh_inc_200k,6.27,6.27,0.0,points
-29043,share_under18,25.1,25.1,0.0,points
-29043,share_65plus,16.74,16.74,-0.0,points
-29043,share_hispanic,3.77,3.77,-0.0,points
-29043,share_nh_white,90.4,90.4,-0.0,points
-29043,share_nh_black,0.7,0.7,-0.0,points
-29043,share_nh_asian,0.81,0.81,0.0,points
-29043,share_nh_aian,0.17,0.17,-0.0,points
-29043,share_nh_nhpi,0.1,0.1,0.0,points
-29043,share_nh_other,0.41,0.41,-0.0,points
-29043,share_nh_two,3.64,3.64,0.0,points
-29043,share_foreign_born,2.64,2.64,-0.0,points
-29043,median_hh_income,83299,83437,-0.17,% of published
-29043,poverty_rate,8.17,8.17,-0.0,points
-29043,share_bachelors,32.73,32.73,-0.0,points
-29043,lf_participation,64.66,64.66,-0.0,points
-29043,unemployment_rate,3.36,3.36,-0.0,points
-29043,share_uninsured,7.56,7.56,-0.0,points
-29043,share_owner_occupied,75.91,75.91,0.0,points
-29043,median_home_value,274895,274900,-0.0,% of published
-29043,share_rent_burdened,40.59,40.59,0.0,points
-29043,share_no_vehicle,2.96,2.96,-0.0,points
-29043,share_work_home,10.23,10.23,0.0,points
-29043,mean_commute_min,25.5,25.46,0.04,minutes
-29043,child_poverty_rate,9.52,9.52,-0.0,points
-29043,prime_age_employment,83.14,83.14,0.0,points
-29043,acs_income_per_resident,39647,39646.95,0.05,$ (2024)
-29043,gini_income,0.427,0.4292,-0.0022,index
-29043,share_hh_inc_under25k,11.14,11.14,-0.0,points
-29043,share_hh_inc_200k,8.77,8.77,-0.0,points
 29045,share_under18,23.9,23.9,0.0,points
 29045,share_65plus,21.74,21.74,0.0,points
 29045,share_hispanic,0.97,0.97,-0.0,points
@@ -41786,35 +41728,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 29075,gini_income,0.418,0.4289,-0.0109,index
 29075,share_hh_inc_under25k,19.29,19.29,-0.0,points
 29075,share_hh_inc_200k,2.43,2.43,-0.0,points
-29077,share_under18,20.81,20.81,0.0,points
-29077,share_65plus,17.15,17.15,-0.0,points
-29077,share_hispanic,5.14,5.14,-0.0,points
-29077,share_nh_white,84.03,84.03,-0.0,points
-29077,share_nh_black,2.97,2.97,-0.0,points
-29077,share_nh_asian,1.94,1.94,-0.0,points
-29077,share_nh_aian,0.24,0.24,0.0,points
-29077,share_nh_nhpi,0.12,0.12,-0.0,points
-29077,share_nh_other,0.54,0.54,0.0,points
-29077,share_nh_two,5.01,5.01,-0.0,points
-29077,share_foreign_born,3.78,3.78,-0.0,points
-29077,median_hh_income,61982,61479,0.82,% of published
-29077,poverty_rate,13.65,13.65,0.0,points
-29077,share_bachelors,33.59,33.59,-0.0,points
-29077,lf_participation,63.94,63.94,-0.0,points
-29077,unemployment_rate,3.4,3.4,-0.0,points
-29077,share_uninsured,10.4,10.4,-0.0,points
-29077,share_owner_occupied,57.48,57.48,-0.0,points
-29077,median_home_value,221292,221300,-0.0,% of published
-29077,share_rent_burdened,46.2,46.2,-0.0,points
-29077,share_no_vehicle,6.37,6.37,0.0,points
-29077,share_work_home,11.41,11.41,0.0,points
-29077,mean_commute_min,19.6,19.56,0.04,minutes
-29077,child_poverty_rate,14.61,14.61,-0.0,points
-29077,prime_age_employment,80.87,80.87,0.0,points
-29077,acs_income_per_resident,36461,36460.69,0.31,$ (2024)
-29077,gini_income,0.461,0.4654,-0.0044,index
-29077,share_hh_inc_under25k,17.31,17.31,0.0,points
-29077,share_hh_inc_200k,5.99,5.99,-0.0,points
 29079,share_under18,25.88,25.88,-0.0,points
 29079,share_65plus,22.46,22.46,0.0,points
 29079,share_hispanic,2.79,2.79,0.0,points
@@ -49007,6 +48920,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 34005,gini_income,0.428,0.4292,-0.0012,index
 34005,share_hh_inc_under25k,8.3,8.3,0.0,points
 34005,share_hh_inc_200k,20.43,20.43,-0.0,points
+34007,share_under18,22.7,22.7,-0.0,points
+34007,share_65plus,16.54,16.54,0.0,points
+34007,share_hispanic,19.23,19.23,-0.0,points
+34007,share_nh_white,52.53,52.53,-0.0,points
+34007,share_nh_black,17.85,17.85,0.0,points
+34007,share_nh_asian,5.88,5.88,-0.0,points
+34007,share_nh_aian,0.04,0.04,0.0,points
+34007,share_nh_nhpi,0.02,0.02,0.0,points
+34007,share_nh_other,0.63,0.63,-0.0,points
+34007,share_nh_two,3.81,3.81,-0.0,points
+34007,share_foreign_born,12.31,12.31,0.0,points
+34007,median_hh_income,89353,88755,0.67,% of published
+34007,poverty_rate,12.4,12.4,-0.0,points
+34007,share_bachelors,36.34,36.34,0.0,points
+34007,lf_participation,66.67,66.67,-0.0,points
+34007,unemployment_rate,6.89,6.89,-0.0,points
+34007,share_uninsured,6.35,6.35,-0.0,points
+34007,share_owner_occupied,64.69,64.69,-0.0,points
+34007,median_home_value,287141,287100,0.01,% of published
+34007,share_rent_burdened,54.55,54.55,0.0,points
+34007,share_no_vehicle,10.55,10.55,-0.0,points
+34007,share_work_home,15.52,15.52,0.0,points
+34007,mean_commute_min,27.4,27.43,-0.03,minutes
+34007,child_poverty_rate,17.44,17.44,-0.0,points
+34007,prime_age_employment,80.65,80.65,0.0,points
+34007,acs_income_per_resident,44884,44884.21,-0.21,$ (2024)
+34007,gini_income,0.463,0.4661,-0.0031,index
+34007,share_hh_inc_under25k,14.4,14.4,-0.0,points
+34007,share_hh_inc_200k,14.16,14.16,0.0,points
 34009,share_under18,17.14,17.14,-0.0,points
 34009,share_65plus,29.5,29.5,-0.0,points
 34009,share_hispanic,8.27,8.27,-0.0,points
@@ -49065,35 +49007,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 34011,gini_income,0.468,0.4734,-0.0054,index
 34011,share_hh_inc_under25k,17.61,17.61,-0.0,points
 34011,share_hh_inc_200k,7.49,7.49,-0.0,points
-34013,share_under18,23.6,23.6,0.0,points
-34013,share_65plus,14.21,14.21,-0.0,points
-34013,share_hispanic,25.16,25.16,-0.0,points
-34013,share_nh_white,27.28,27.28,0.0,points
-34013,share_nh_black,35.43,35.43,-0.0,points
-34013,share_nh_asian,5.96,5.96,0.0,points
-34013,share_nh_aian,0.12,0.12,-0.0,points
-34013,share_nh_nhpi,0.02,0.02,0.0,points
-34013,share_nh_other,1.42,1.42,-0.0,points
-34013,share_nh_two,4.6,4.6,-0.0,points
-34013,share_foreign_born,30.14,30.14,0.0,points
-34013,median_hh_income,81220,80789,0.53,% of published
-34013,poverty_rate,14.64,14.64,-0.0,points
-34013,share_bachelors,39.15,39.15,0.0,points
-34013,lf_participation,66.44,66.44,0.0,points
-34013,unemployment_rate,8.72,8.72,0.0,points
-34013,share_uninsured,11.92,11.92,0.0,points
-34013,share_owner_occupied,44.9,44.9,0.0,points
-34013,median_home_value,524130,524100,0.01,% of published
-34013,share_rent_burdened,55.14,55.14,-0.0,points
-34013,share_no_vehicle,20.99,20.99,-0.0,points
-34013,share_work_home,16.07,16.07,-0.0,points
-34013,mean_commute_min,33.6,33.55,0.05,minutes
-34013,child_poverty_rate,18.98,18.98,-0.0,points
-34013,prime_age_employment,77.2,77.2,0.0,points
-34013,acs_income_per_resident,48732,48732.43,-0.43,$ (2024)
-34013,gini_income,0.544,0.5438,0.0002,index
-34013,share_hh_inc_under25k,17.91,17.91,-0.0,points
-34013,share_hh_inc_200k,18.66,18.66,-0.0,points
 34015,share_under18,21.25,21.25,-0.0,points
 34015,share_65plus,16.9,16.9,0.0,points
 34015,share_hispanic,8.3,8.3,0.0,points
@@ -49123,35 +49036,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 34015,gini_income,0.417,0.4192,-0.0022,index
 34015,share_hh_inc_under25k,9.99,9.99,0.0,points
 34015,share_hh_inc_200k,18.36,18.36,-0.0,points
-34017,share_under18,19.77,19.77,0.0,points
-34017,share_65plus,12.64,12.64,0.0,points
-34017,share_hispanic,40.73,40.73,-0.0,points
-34017,share_nh_white,27.29,27.29,-0.0,points
-34017,share_nh_black,10.74,10.74,0.0,points
-34017,share_nh_asian,16.76,16.76,0.0,points
-34017,share_nh_aian,0.13,0.13,0.0,points
-34017,share_nh_nhpi,0.03,0.03,0.0,points
-34017,share_nh_other,1.03,1.03,0.0,points
-34017,share_nh_two,3.3,3.3,0.0,points
-34017,share_foreign_born,42.84,42.84,-0.0,points
-34017,median_hh_income,93118,91795,1.44,% of published
-34017,poverty_rate,14.93,14.93,0.0,points
-34017,share_bachelors,48.91,48.91,0.0,points
-34017,lf_participation,70.3,70.3,0.0,points
-34017,unemployment_rate,6.01,6.01,0.0,points
-34017,share_uninsured,11.34,11.34,0.0,points
-34017,share_owner_occupied,30.72,30.72,-0.0,points
-34017,median_home_value,539718,539700,0.0,% of published
-34017,share_rent_burdened,46.4,46.4,0.0,points
-34017,share_no_vehicle,33.41,33.41,0.0,points
-34017,share_work_home,20.56,20.56,0.0,points
-34017,mean_commute_min,35.4,35.43,-0.03,minutes
-34017,child_poverty_rate,20.84,20.84,0.0,points
-34017,prime_age_employment,81.97,81.97,0.0,points
-34017,acs_income_per_resident,56663,56663.2,-0.2,$ (2024)
-34017,gini_income,0.505,0.5046,0.0004,index
-34017,share_hh_inc_under25k,15.43,15.43,-0.0,points
-34017,share_hh_inc_200k,20.76,20.76,0.0,points
 34019,share_under18,19.12,19.12,0.0,points
 34019,share_65plus,20.82,20.82,0.0,points
 34019,share_hispanic,9.31,9.31,0.0,points
@@ -49210,6 +49094,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 34021,gini_income,0.492,0.4926,-0.0006,index
 34021,share_hh_inc_under25k,12.5,12.5,0.0,points
 34021,share_hh_inc_200k,21.26,21.26,0.0,points
+34023,share_under18,21.47,21.47,-0.0,points
+34023,share_65plus,16.13,16.13,-0.0,points
+34023,share_hispanic,23.62,23.62,0.0,points
+34023,share_nh_white,37.51,37.51,0.0,points
+34023,share_nh_black,9.71,9.71,0.0,points
+34023,share_nh_asian,25.4,25.4,-0.0,points
+34023,share_nh_aian,0.07,0.07,-0.0,points
+34023,share_nh_nhpi,0.02,0.02,-0.0,points
+34023,share_nh_other,0.76,0.76,-0.0,points
+34023,share_nh_two,2.91,2.91,0.0,points
+34023,share_foreign_born,35.39,35.39,-0.0,points
+34023,median_hh_income,112059,111549,0.46,% of published
+34023,poverty_rate,8.59,8.59,-0.0,points
+34023,share_bachelors,45.6,45.6,0.0,points
+34023,lf_participation,67.21,67.21,-0.0,points
+34023,unemployment_rate,6.69,6.69,0.0,points
+34023,share_uninsured,7.23,7.23,-0.0,points
+34023,share_owner_occupied,63.65,63.65,0.0,points
+34023,median_home_value,462855,462900,-0.01,% of published
+34023,share_rent_burdened,48.1,48.1,0.0,points
+34023,share_no_vehicle,8.03,8.03,-0.0,points
+34023,share_work_home,18.07,18.07,-0.0,points
+34023,mean_commute_min,31.2,31.23,-0.03,minutes
+34023,child_poverty_rate,10.62,10.62,0.0,points
+34023,prime_age_employment,81.93,81.93,0.0,points
+34023,acs_income_per_resident,50162,50162.43,-0.43,$ (2024)
+34023,gini_income,0.437,0.4371,-0.0001,index
+34023,share_hh_inc_under25k,10.13,10.13,0.0,points
+34023,share_hh_inc_200k,22.34,22.34,0.0,points
 34025,share_under18,20.88,20.88,0.0,points
 34025,share_65plus,19.12,19.12,0.0,points
 34025,share_hispanic,12.91,12.91,-0.0,points
@@ -49297,35 +49210,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 34029,gini_income,0.446,0.4499,-0.0039,index
 34029,share_hh_inc_under25k,11.41,11.41,0.0,points
 34029,share_hh_inc_200k,14.24,14.24,0.0,points
-34031,share_under18,23.63,23.63,-0.0,points
-34031,share_65plus,15.86,15.86,0.0,points
-34031,share_hispanic,44.34,44.34,0.0,points
-34031,share_nh_white,37.93,37.93,-0.0,points
-34031,share_nh_black,9.68,9.68,0.0,points
-34031,share_nh_asian,5.43,5.43,-0.0,points
-34031,share_nh_aian,0.06,0.06,0.0,points
-34031,share_nh_nhpi,0.02,0.02,-0.0,points
-34031,share_nh_other,0.56,0.56,-0.0,points
-34031,share_nh_two,1.98,1.98,0.0,points
-34031,share_foreign_born,33.11,33.11,-0.0,points
-34031,median_hh_income,88146,87522,0.71,% of published
-34031,poverty_rate,12.99,12.99,-0.0,points
-34031,share_bachelors,30.87,30.87,0.0,points
-34031,lf_participation,66.25,66.25,0.0,points
-34031,unemployment_rate,8.0,8.0,-0.0,points
-34031,share_uninsured,11.99,11.99,0.0,points
-34031,share_owner_occupied,53.07,53.07,-0.0,points
-34031,median_home_value,459501,459500,0.0,% of published
-34031,share_rent_burdened,57.05,57.05,0.0,points
-34031,share_no_vehicle,13.86,13.86,-0.0,points
-34031,share_work_home,11.49,11.49,-0.0,points
-34031,mean_commute_min,26.5,26.54,-0.04,minutes
-34031,child_poverty_rate,19.31,19.31,0.0,points
-34031,prime_age_employment,78.4,78.4,-0.0,points
-34031,acs_income_per_resident,40343,40343.37,-0.37,$ (2024)
-34031,gini_income,0.464,0.4656,-0.0016,index
-34031,share_hh_inc_under25k,14.55,14.55,-0.0,points
-34031,share_hh_inc_200k,16.11,16.11,0.0,points
 34033,share_under18,21.93,21.93,0.0,points
 34033,share_65plus,19.09,19.09,0.0,points
 34033,share_hispanic,11.28,11.28,0.0,points
@@ -49413,35 +49297,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 34037,gini_income,0.415,0.4156,-0.0006,index
 34037,share_hh_inc_under25k,7.44,7.44,0.0,points
 34037,share_hh_inc_200k,20.83,20.83,-0.0,points
-34039,share_under18,23.52,23.52,-0.0,points
-34039,share_65plus,15.07,15.07,0.0,points
-34039,share_hispanic,35.2,35.2,0.0,points
-34039,share_nh_white,35.41,35.41,-0.0,points
-34039,share_nh_black,19.14,19.14,-0.0,points
-34039,share_nh_asian,5.57,5.57,-0.0,points
-34039,share_nh_aian,0.06,0.06,0.0,points
-34039,share_nh_nhpi,0.0,0.0,-0.0,points
-34039,share_nh_other,1.2,1.2,0.0,points
-34039,share_nh_two,3.41,3.41,-0.0,points
-34039,share_foreign_born,33.6,33.6,0.0,points
-34039,median_hh_income,103975,103202,0.75,% of published
-34039,poverty_rate,9.18,9.18,0.0,points
-34039,share_bachelors,38.86,38.86,-0.0,points
-34039,lf_participation,69.33,69.33,0.0,points
-34039,unemployment_rate,6.51,6.51,-0.0,points
-34039,share_uninsured,12.96,12.96,0.0,points
-34039,share_owner_occupied,57.36,57.36,-0.0,points
-34039,median_home_value,529247,529200,0.01,% of published
-34039,share_rent_burdened,51.38,51.38,0.0,points
-34039,share_no_vehicle,10.16,10.16,0.0,points
-34039,share_work_home,14.25,14.25,0.0,points
-34039,mean_commute_min,30.2,30.24,-0.04,minutes
-34039,child_poverty_rate,11.82,11.82,0.0,points
-34039,prime_age_employment,82.33,82.33,0.0,points
-34039,acs_income_per_resident,52494,52493.89,0.11,$ (2024)
-34039,gini_income,0.484,0.4834,0.0006,index
-34039,share_hh_inc_under25k,9.9,9.9,0.0,points
-34039,share_hh_inc_200k,22.71,22.71,0.0,points
 34041,share_under18,19.3,19.3,0.0,points
 34041,share_65plus,19.55,19.55,-0.0,points
 34041,share_hispanic,12.97,12.97,-0.0,points
@@ -50108,6 +49963,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 35041,gini_income,0.444,0.4537,-0.0097,index
 35041,share_hh_inc_under25k,26.68,26.68,0.0,points
 35041,share_hh_inc_200k,1.81,1.81,-0.0,points
+35043,share_under18,21.74,21.74,0.0,points
+35043,share_65plus,20.05,20.05,-0.0,points
+35043,share_hispanic,40.0,40.0,-0.0,points
+35043,share_nh_white,40.9,40.9,0.0,points
+35043,share_nh_black,2.12,2.12,0.0,points
+35043,share_nh_asian,1.29,1.29,0.0,points
+35043,share_nh_aian,10.95,10.95,-0.0,points
+35043,share_nh_nhpi,0.09,0.09,-0.0,points
+35043,share_nh_other,0.64,0.64,0.0,points
+35043,share_nh_two,4.02,4.02,0.0,points
+35043,share_foreign_born,5.63,5.63,0.0,points
+35043,median_hh_income,85811,86636,-0.95,% of published
+35043,poverty_rate,9.96,9.96,0.0,points
+35043,share_bachelors,33.75,33.75,-0.0,points
+35043,lf_participation,59.04,59.04,-0.0,points
+35043,unemployment_rate,5.18,5.18,0.0,points
+35043,share_uninsured,6.52,6.52,-0.0,points
+35043,share_owner_occupied,83.54,83.54,0.0,points
+35043,median_home_value,313825,313800,0.01,% of published
+35043,share_rent_burdened,50.04,50.04,0.0,points
+35043,share_no_vehicle,3.17,3.17,-0.0,points
+35043,share_work_home,16.76,16.76,-0.0,points
+35043,mean_commute_min,30.3,30.26,0.04,minutes
+35043,child_poverty_rate,11.26,11.26,0.0,points
+35043,prime_age_employment,76.64,76.64,-0.0,points
+35043,acs_income_per_resident,40041,40041.01,-0.01,$ (2024)
+35043,gini_income,0.419,0.4224,-0.0034,index
+35043,share_hh_inc_under25k,11.13,11.13,0.0,points
+35043,share_hh_inc_200k,10.48,10.48,0.0,points
 35045,share_under18,24.94,24.94,-0.0,points
 35045,share_65plus,16.92,16.92,0.0,points
 35045,share_hispanic,19.82,19.82,-0.0,points
@@ -51152,35 +51036,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 36069,gini_income,0.439,0.4417,-0.0027,index
 36069,share_hh_inc_under25k,11.36,11.36,0.0,points
 36069,share_hh_inc_200k,10.67,10.67,-0.0,points
-36071,share_under18,25.62,25.62,-0.0,points
-36071,share_65plus,14.64,14.64,-0.0,points
-36071,share_hispanic,23.91,23.91,0.0,points
-36071,share_nh_white,57.89,57.89,0.0,points
-36071,share_nh_black,10.48,10.48,0.0,points
-36071,share_nh_asian,2.84,2.84,0.0,points
-36071,share_nh_aian,0.09,0.09,0.0,points
-36071,share_nh_nhpi,0.01,0.01,0.0,points
-36071,share_nh_other,0.76,0.76,-0.0,points
-36071,share_nh_two,4.03,4.03,-0.0,points
-36071,share_foreign_born,13.68,13.68,-0.0,points
-36071,median_hh_income,97541,97178,0.37,% of published
-36071,poverty_rate,12.64,12.64,-0.0,points
-36071,share_bachelors,32.55,32.55,0.0,points
-36071,lf_participation,63.09,63.09,0.0,points
-36071,unemployment_rate,5.47,5.47,-0.0,points
-36071,share_uninsured,4.68,4.68,-0.0,points
-36071,share_owner_occupied,67.82,67.82,0.0,points
-36071,median_home_value,387896,387900,-0.0,% of published
-36071,share_rent_burdened,57.19,57.19,0.0,points
-36071,share_no_vehicle,9.39,9.39,0.0,points
-36071,share_work_home,12.76,12.76,-0.0,points
-36071,mean_commute_min,34.1,34.08,0.02,minutes
-36071,child_poverty_rate,18.05,18.05,0.0,points
-36071,prime_age_employment,77.44,77.44,-0.0,points
-36071,acs_income_per_resident,42287,42287.5,-0.5,$ (2024)
-36071,gini_income,0.446,0.4489,-0.0029,index
-36071,share_hh_inc_under25k,12.71,12.71,-0.0,points
-36071,share_hh_inc_200k,16.42,16.42,-0.0,points
 36073,share_under18,18.77,18.77,0.0,points
 36073,share_65plus,19.86,19.86,-0.0,points
 36073,share_hispanic,5.47,5.47,0.0,points
@@ -52776,6 +52631,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 37065,gini_income,0.448,0.4567,-0.0087,index
 37065,share_hh_inc_under25k,24.18,24.18,0.0,points
 37065,share_hh_inc_200k,3.31,3.31,0.0,points
+37067,share_under18,22.65,22.65,-0.0,points
+37067,share_65plus,16.96,16.96,0.0,points
+37067,share_hispanic,15.1,15.1,-0.0,points
+37067,share_nh_white,53.54,53.54,0.0,points
+37067,share_nh_black,24.58,24.58,-0.0,points
+37067,share_nh_asian,2.33,2.33,-0.0,points
+37067,share_nh_aian,0.12,0.12,-0.0,points
+37067,share_nh_nhpi,0.07,0.07,-0.0,points
+37067,share_nh_other,0.5,0.5,-0.0,points
+37067,share_nh_two,3.75,3.75,-0.0,points
+37067,share_foreign_born,9.7,9.7,0.0,points
+37067,median_hh_income,67530,67165,0.54,% of published
+37067,poverty_rate,14.52,14.52,0.0,points
+37067,share_bachelors,38.48,38.48,-0.0,points
+37067,lf_participation,62.19,62.19,-0.0,points
+37067,unemployment_rate,5.05,5.05,0.0,points
+37067,share_uninsured,9.79,9.79,0.0,points
+37067,share_owner_occupied,63.56,63.56,0.0,points
+37067,median_home_value,250400,250400,0.0,% of published
+37067,share_rent_burdened,49.07,49.07,0.0,points
+37067,share_no_vehicle,6.23,6.23,0.0,points
+37067,share_work_home,14.49,14.49,0.0,points
+37067,mean_commute_min,22.7,22.66,0.04,minutes
+37067,child_poverty_rate,21.23,21.23,-0.0,points
+37067,prime_age_employment,80.4,80.4,-0.0,points
+37067,acs_income_per_resident,38560,38560.32,-0.32,$ (2024)
+37067,gini_income,0.474,0.4781,-0.0041,index
+37067,share_hh_inc_under25k,17.03,17.03,-0.0,points
+37067,share_hh_inc_200k,8.55,8.55,0.0,points
 37069,share_under18,21.77,21.77,-0.0,points
 37069,share_65plus,17.46,17.46,-0.0,points
 37069,share_hispanic,11.18,11.18,-0.0,points
@@ -59997,6 +59881,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 40111,gini_income,0.46,0.4646,-0.0046,index
 40111,share_hh_inc_under25k,22.22,22.22,0.0,points
 40111,share_hh_inc_200k,3.92,3.92,-0.0,points
+40113,share_under18,20.91,20.91,0.0,points
+40113,share_65plus,21.38,21.38,0.0,points
+40113,share_hispanic,4.69,4.69,0.0,points
+40113,share_nh_white,62.05,62.05,-0.0,points
+40113,share_nh_black,10.07,10.07,-0.0,points
+40113,share_nh_asian,0.25,0.25,-0.0,points
+40113,share_nh_aian,10.66,10.66,-0.0,points
+40113,share_nh_nhpi,0.02,0.02,0.0,points
+40113,share_nh_other,0.22,0.22,0.0,points
+40113,share_nh_two,12.04,12.04,0.0,points
+40113,share_foreign_born,1.43,1.43,-0.0,points
+40113,median_hh_income,64348,62847,2.39,% of published
+40113,poverty_rate,13.09,13.09,-0.0,points
+40113,share_bachelors,22.73,22.73,-0.0,points
+40113,lf_participation,54.54,54.54,0.0,points
+40113,unemployment_rate,5.34,5.34,0.0,points
+40113,share_uninsured,10.51,10.51,-0.0,points
+40113,share_owner_occupied,78.3,78.3,0.0,points
+40113,median_home_value,182096,182100,-0.0,% of published
+40113,share_rent_burdened,45.56,45.56,-0.0,points
+40113,share_no_vehicle,5.66,5.66,-0.0,points
+40113,share_work_home,7.28,7.28,-0.0,points
+40113,mean_commute_min,24.6,24.64,-0.04,minutes
+40113,child_poverty_rate,16.24,16.24,0.0,points
+40113,prime_age_employment,70.92,70.92,0.0,points
+40113,acs_income_per_resident,31983,31982.96,0.04,$ (2024)
+40113,gini_income,0.445,0.4497,-0.0047,index
+40113,share_hh_inc_under25k,17.5,17.5,0.0,points
+40113,share_hh_inc_200k,6.88,6.88,-0.0,points
 40115,share_under18,25.25,25.25,0.0,points
 40115,share_65plus,18.13,18.13,0.0,points
 40115,share_hispanic,6.13,6.13,0.0,points
@@ -61476,6 +61389,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 41065,gini_income,0.486,0.4878,-0.0018,index
 41065,share_hh_inc_under25k,16.23,16.23,0.0,points
 41065,share_hh_inc_200k,5.98,5.98,-0.0,points
+41067,share_under18,21.56,21.56,-0.0,points
+41067,share_65plus,14.77,14.77,-0.0,points
+41067,share_hispanic,18.57,18.57,-0.0,points
+41067,share_nh_white,60.02,60.02,-0.0,points
+41067,share_nh_black,2.18,2.18,0.0,points
+41067,share_nh_asian,11.38,11.38,-0.0,points
+41067,share_nh_aian,0.26,0.26,0.0,points
+41067,share_nh_nhpi,0.47,0.47,-0.0,points
+41067,share_nh_other,0.58,0.58,0.0,points
+41067,share_nh_two,6.53,6.53,-0.0,points
+41067,share_foreign_born,18.26,18.26,-0.0,points
+41067,median_hh_income,108282,107772,0.47,% of published
+41067,poverty_rate,8.05,8.05,-0.0,points
+41067,share_bachelors,47.5,47.5,-0.0,points
+41067,lf_participation,68.6,68.6,-0.0,points
+41067,unemployment_rate,4.5,4.5,-0.0,points
+41067,share_uninsured,5.18,5.18,-0.0,points
+41067,share_owner_occupied,60.84,60.84,-0.0,points
+41067,median_home_value,588037,588000,0.01,% of published
+41067,share_rent_burdened,49.27,49.27,0.0,points
+41067,share_no_vehicle,5.61,5.61,-0.0,points
+41067,share_work_home,24.43,24.43,0.0,points
+41067,mean_commute_min,24.0,24.01,-0.01,minutes
+41067,child_poverty_rate,8.64,8.64,-0.0,points
+41067,prime_age_employment,83.46,83.46,-0.0,points
+41067,acs_income_per_resident,53743,53742.66,0.34,$ (2024)
+41067,gini_income,0.428,0.4284,-0.0004,index
+41067,share_hh_inc_under25k,8.84,8.84,0.0,points
+41067,share_hh_inc_200k,19.59,19.59,-0.0,points
 41069,share_under18,11.78,11.78,-0.0,points
 41069,share_65plus,38.92,38.92,-0.0,points
 41069,share_hispanic,4.85,4.85,0.0,points
@@ -62781,6 +62723,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 42093,gini_income,0.489,0.4894,-0.0004,index
 42093,share_hh_inc_under25k,15.89,15.89,0.0,points
 42093,share_hh_inc_200k,11.87,11.87,0.0,points
+42095,share_under18,19.15,19.15,-0.0,points
+42095,share_65plus,20.32,20.32,-0.0,points
+42095,share_hispanic,15.46,15.46,-0.0,points
+42095,share_nh_white,71.98,71.98,-0.0,points
+42095,share_nh_black,5.68,5.68,0.0,points
+42095,share_nh_asian,3.04,3.04,-0.0,points
+42095,share_nh_aian,0.01,0.01,-0.0,points
+42095,share_nh_nhpi,0.01,0.01,0.0,points
+42095,share_nh_other,0.59,0.59,-0.0,points
+42095,share_nh_two,3.23,3.23,-0.0,points
+42095,share_foreign_born,8.62,8.62,-0.0,points
+42095,median_hh_income,90027,89184,0.95,% of published
+42095,poverty_rate,8.75,8.75,-0.0,points
+42095,share_bachelors,34.71,34.71,-0.0,points
+42095,lf_participation,63.16,63.16,-0.0,points
+42095,unemployment_rate,4.57,4.57,-0.0,points
+42095,share_uninsured,4.36,4.36,-0.0,points
+42095,share_owner_occupied,71.11,71.11,-0.0,points
+42095,median_home_value,308575,308600,-0.01,% of published
+42095,share_rent_burdened,50.03,50.03,-0.0,points
+42095,share_no_vehicle,6.49,6.49,-0.0,points
+42095,share_work_home,14.41,14.41,-0.0,points
+42095,mean_commute_min,27.0,27.04,-0.04,minutes
+42095,child_poverty_rate,11.93,11.93,-0.0,points
+42095,prime_age_employment,82.98,82.98,0.0,points
+42095,acs_income_per_resident,44593,44592.56,0.44,$ (2024)
+42095,gini_income,0.438,0.4411,-0.0031,index
+42095,share_hh_inc_under25k,10.92,10.92,-0.0,points
+42095,share_hh_inc_200k,12.75,12.75,-0.0,points
 42097,share_under18,19.68,19.68,0.0,points
 42097,share_65plus,22.31,22.31,-0.0,points
 42097,share_hispanic,5.19,5.19,-0.0,points
@@ -63361,6 +63332,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 44003,gini_income,0.441,0.4438,-0.0028,index
 44003,share_hh_inc_under25k,12.61,12.61,0.0,points
 44003,share_hh_inc_200k,15.17,15.17,0.0,points
+44005,share_under18,16.01,16.01,0.0,points
+44005,share_65plus,25.52,25.52,-0.0,points
+44005,share_hispanic,6.73,6.73,-0.0,points
+44005,share_nh_white,82.36,82.36,-0.0,points
+44005,share_nh_black,3.22,3.22,0.0,points
+44005,share_nh_asian,1.66,1.66,0.0,points
+44005,share_nh_aian,0.16,0.16,-0.0,points
+44005,share_nh_nhpi,0.11,0.11,0.0,points
+44005,share_nh_other,0.91,0.91,0.0,points
+44005,share_nh_two,4.85,4.85,-0.0,points
+44005,share_foreign_born,7.03,7.03,-0.0,points
+44005,median_hh_income,103981,103514,0.45,% of published
+44005,poverty_rate,8.49,8.49,0.0,points
+44005,share_bachelors,54.09,54.09,-0.0,points
+44005,lf_participation,64.0,64.0,0.0,points
+44005,unemployment_rate,5.8,5.8,0.0,points
+44005,share_uninsured,3.92,3.92,-0.0,points
+44005,share_owner_occupied,67.87,67.87,0.0,points
+44005,median_home_value,609688,609700,-0.0,% of published
+44005,share_rent_burdened,49.74,49.74,0.0,points
+44005,share_no_vehicle,7.28,7.28,-0.0,points
+44005,share_work_home,15.67,15.67,-0.0,points
+44005,mean_commute_min,22.8,22.75,0.05,minutes
+44005,child_poverty_rate,11.87,11.87,0.0,points
+44005,prime_age_employment,83.99,83.99,0.0,points
+44005,acs_income_per_resident,60378,60378.05,-0.05,$ (2024)
+44005,gini_income,0.464,0.4646,-0.0006,index
+44005,share_hh_inc_under25k,11.75,11.75,-0.0,points
+44005,share_hh_inc_200k,18.67,18.67,-0.0,points
 44009,share_under18,15.38,15.38,0.0,points
 44009,share_65plus,23.34,23.34,0.0,points
 44009,share_hispanic,3.81,3.81,-0.0,points
@@ -63825,35 +63825,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 45033,gini_income,0.446,0.4526,-0.0066,index
 45033,share_hh_inc_under25k,27.1,27.1,-0.0,points
 45033,share_hh_inc_200k,2.69,2.69,0.0,points
-45035,share_under18,24.07,24.07,-0.0,points
-45035,share_65plus,15.2,15.2,0.0,points
-45035,share_hispanic,7.21,7.21,-0.0,points
-45035,share_nh_white,60.58,60.58,0.0,points
-45035,share_nh_black,24.86,24.86,0.0,points
-45035,share_nh_asian,2.09,2.09,0.0,points
-45035,share_nh_aian,0.21,0.21,0.0,points
-45035,share_nh_nhpi,0.01,0.01,-0.0,points
-45035,share_nh_other,0.65,0.65,-0.0,points
-45035,share_nh_two,4.39,4.39,-0.0,points
-45035,share_foreign_born,5.48,5.48,0.0,points
-45035,median_hh_income,78652,78198,0.58,% of published
-45035,poverty_rate,11.38,11.38,-0.0,points
-45035,share_bachelors,29.81,29.81,0.0,points
-45035,lf_participation,65.0,65.0,0.0,points
-45035,unemployment_rate,4.94,4.94,-0.0,points
-45035,share_uninsured,10.2,10.2,0.0,points
-45035,share_owner_occupied,75.53,75.53,-0.0,points
-45035,median_home_value,329349,329300,0.01,% of published
-45035,share_rent_burdened,56.42,56.42,0.0,points
-45035,share_no_vehicle,3.5,3.5,-0.0,points
-45035,share_work_home,11.24,11.24,-0.0,points
-45035,mean_commute_min,31.3,31.29,0.01,minutes
-45035,child_poverty_rate,16.84,16.84,-0.0,points
-45035,prime_age_employment,78.38,78.38,-0.0,points
-45035,acs_income_per_resident,37869,37869.23,-0.23,$ (2024)
-45035,gini_income,0.415,0.42,-0.005,index
-45035,share_hh_inc_under25k,11.66,11.66,-0.0,points
-45035,share_hh_inc_200k,9.23,9.23,0.0,points
 45037,share_under18,16.59,16.59,0.0,points
 45037,share_65plus,19.73,19.73,0.0,points
 45037,share_hispanic,7.19,7.19,-0.0,points
@@ -64202,6 +64173,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 45061,gini_income,0.444,0.4503,-0.0063,index
 45061,share_hh_inc_under25k,30.4,30.4,-0.0,points
 45061,share_hh_inc_200k,0.83,0.83,-0.0,points
+45063,share_under18,22.97,22.97,-0.0,points
+45063,share_65plus,17.08,17.08,-0.0,points
+45063,share_hispanic,7.91,7.91,-0.0,points
+45063,share_nh_white,70.31,70.31,-0.0,points
+45063,share_nh_black,15.11,15.11,-0.0,points
+45063,share_nh_asian,2.18,2.18,0.0,points
+45063,share_nh_aian,0.1,0.1,0.0,points
+45063,share_nh_nhpi,0.01,0.01,0.0,points
+45063,share_nh_other,0.55,0.55,0.0,points
+45063,share_nh_two,3.84,3.84,0.0,points
+45063,share_foreign_born,6.51,6.51,0.0,points
+45063,median_hh_income,77088,77408,-0.41,% of published
+45063,poverty_rate,11.11,11.11,0.0,points
+45063,share_bachelors,34.06,34.06,0.0,points
+45063,lf_participation,64.59,64.59,0.0,points
+45063,unemployment_rate,4.46,4.46,-0.0,points
+45063,share_uninsured,8.66,8.66,-0.0,points
+45063,share_owner_occupied,77.4,77.4,-0.0,points
+45063,median_home_value,234522,234500,0.01,% of published
+45063,share_rent_burdened,48.21,48.21,0.0,points
+45063,share_no_vehicle,4.52,4.52,-0.0,points
+45063,share_work_home,11.89,11.89,-0.0,points
+45063,mean_commute_min,26.0,25.97,0.03,minutes
+45063,child_poverty_rate,14.4,14.4,0.0,points
+45063,prime_age_employment,80.73,80.73,0.0,points
+45063,acs_income_per_resident,39124,39124.05,-0.05,$ (2024)
+45063,gini_income,0.426,0.4289,-0.0029,index
+45063,share_hh_inc_under25k,12.66,12.66,-0.0,points
+45063,share_hh_inc_200k,8.45,8.45,-0.0,points
 45065,share_under18,10.16,10.16,-0.0,points
 45065,share_65plus,39.47,39.47,0.0,points
 45065,share_hispanic,0.82,0.82,0.0,points
@@ -67392,6 +67392,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 47063,gini_income,0.46,0.4658,-0.0058,index
 47063,share_hh_inc_under25k,22.03,22.03,-0.0,points
 47063,share_hh_inc_200k,4.99,4.99,0.0,points
+47065,share_under18,21.08,21.08,-0.0,points
+47065,share_65plus,18.36,18.36,-0.0,points
+47065,share_hispanic,8.05,8.05,0.0,points
+47065,share_nh_white,68.34,68.34,0.0,points
+47065,share_nh_black,16.9,16.9,0.0,points
+47065,share_nh_asian,2.07,2.07,0.0,points
+47065,share_nh_aian,0.06,0.06,0.0,points
+47065,share_nh_nhpi,0.01,0.01,-0.0,points
+47065,share_nh_other,0.5,0.5,0.0,points
+47065,share_nh_two,4.08,4.08,-0.0,points
+47065,share_foreign_born,6.61,6.61,-0.0,points
+47065,median_hh_income,76246,76183,0.08,% of published
+47065,poverty_rate,13.08,13.08,0.0,points
+47065,share_bachelors,37.47,37.47,-0.0,points
+47065,lf_participation,64.12,64.12,0.0,points
+47065,unemployment_rate,4.37,4.37,0.0,points
+47065,share_uninsured,9.74,9.74,-0.0,points
+47065,share_owner_occupied,63.91,63.91,0.0,points
+47065,median_home_value,312834,312800,0.01,% of published
+47065,share_rent_burdened,45.23,45.23,-0.0,points
+47065,share_no_vehicle,5.8,5.8,0.0,points
+47065,share_work_home,14.32,14.32,-0.0,points
+47065,mean_commute_min,22.1,22.06,0.04,minutes
+47065,child_poverty_rate,20.23,20.23,-0.0,points
+47065,prime_age_employment,81.52,81.52,-0.0,points
+47065,acs_income_per_resident,44287,44286.84,0.16,$ (2024)
+47065,gini_income,0.481,0.485,-0.004,index
+47065,share_hh_inc_under25k,14.9,14.9,0.0,points
+47065,share_hh_inc_200k,11.45,11.45,-0.0,points
 47067,share_under18,21.16,21.16,-0.0,points
 47067,share_65plus,22.49,22.49,0.0,points
 47067,share_hispanic,1.49,1.49,0.0,points
@@ -70350,6 +70379,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 48089,gini_income,0.447,0.4518,-0.0048,index
 48089,share_hh_inc_under25k,15.91,15.91,-0.0,points
 48089,share_hh_inc_200k,8.57,8.57,0.0,points
+48091,share_under18,22.11,22.11,0.0,points
+48091,share_65plus,18.71,18.71,0.0,points
+48091,share_hispanic,28.41,28.41,-0.0,points
+48091,share_nh_white,64.02,64.02,0.0,points
+48091,share_nh_black,2.37,2.37,-0.0,points
+48091,share_nh_asian,1.36,1.36,-0.0,points
+48091,share_nh_aian,0.11,0.11,0.0,points
+48091,share_nh_nhpi,0.01,0.01,0.0,points
+48091,share_nh_other,0.49,0.49,0.0,points
+48091,share_nh_two,3.24,3.24,0.0,points
+48091,share_foreign_born,6.24,6.24,0.0,points
+48091,median_hh_income,102070,101889,0.18,% of published
+48091,poverty_rate,6.48,6.48,0.0,points
+48091,share_bachelors,43.35,43.35,0.0,points
+48091,lf_participation,62.54,62.54,0.0,points
+48091,unemployment_rate,3.94,3.94,0.0,points
+48091,share_uninsured,10.5,10.5,0.0,points
+48091,share_owner_occupied,76.61,76.61,-0.0,points
+48091,median_home_value,427169,427200,-0.01,% of published
+48091,share_rent_burdened,52.69,52.69,-0.0,points
+48091,share_no_vehicle,2.24,2.24,0.0,points
+48091,share_work_home,18.72,18.72,0.0,points
+48091,mean_commute_min,30.9,30.86,0.04,minutes
+48091,child_poverty_rate,6.0,6.0,-0.0,points
+48091,prime_age_employment,81.08,81.08,0.0,points
+48091,acs_income_per_resident,51995,51995.16,-0.16,$ (2024)
+48091,gini_income,0.448,0.4499,-0.0019,index
+48091,share_hh_inc_under25k,9.74,9.74,0.0,points
+48091,share_hh_inc_200k,18.66,18.66,0.0,points
 48093,share_under18,22.84,22.84,0.0,points
 48093,share_65plus,23.93,23.93,0.0,points
 48093,share_hispanic,29.46,29.46,-0.0,points
@@ -71566,35 +71624,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 48185,gini_income,0.473,0.4779,-0.0049,index
 48185,share_hh_inc_under25k,16.21,16.21,0.0,points
 48185,share_hh_inc_200k,6.43,6.43,0.0,points
-48187,share_under18,24.09,24.09,0.0,points
-48187,share_65plus,14.81,14.81,-0.0,points
-48187,share_hispanic,39.04,39.04,-0.0,points
-48187,share_nh_white,47.0,47.0,-0.0,points
-48187,share_nh_black,7.13,7.13,-0.0,points
-48187,share_nh_asian,1.48,1.48,0.0,points
-48187,share_nh_aian,0.08,0.08,0.0,points
-48187,share_nh_nhpi,0.03,0.03,0.0,points
-48187,share_nh_other,0.81,0.81,-0.0,points
-48187,share_nh_two,4.43,4.43,0.0,points
-48187,share_foreign_born,7.51,7.51,-0.0,points
-48187,median_hh_income,93227,92375,0.92,% of published
-48187,poverty_rate,9.31,9.31,-0.0,points
-48187,share_bachelors,31.43,31.43,0.0,points
-48187,lf_participation,64.28,64.28,0.0,points
-48187,unemployment_rate,4.76,4.76,-0.0,points
-48187,share_uninsured,11.02,11.02,0.0,points
-48187,share_owner_occupied,77.82,77.82,-0.0,points
-48187,median_home_value,304422,304400,0.01,% of published
-48187,share_rent_burdened,46.61,46.61,0.0,points
-48187,share_no_vehicle,3.18,3.18,-0.0,points
-48187,share_work_home,14.26,14.26,-0.0,points
-48187,mean_commute_min,28.8,28.83,-0.03,minutes
-48187,child_poverty_rate,11.41,11.41,-0.0,points
-48187,prime_age_employment,79.72,79.72,-0.0,points
-48187,acs_income_per_resident,39574,39574.29,-0.29,$ (2024)
-48187,gini_income,0.396,0.4019,-0.0059,index
-48187,share_hh_inc_under25k,10.08,10.08,0.0,points
-48187,share_hh_inc_200k,11.13,11.13,0.0,points
 48189,share_under18,26.29,26.29,0.0,points
 48189,share_65plus,14.24,14.24,0.0,points
 48189,share_hispanic,61.27,61.27,-0.0,points
@@ -76230,35 +76259,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 49009,gini_income,0.411,0.4099,0.0011,index
 49009,share_hh_inc_under25k,9.38,9.38,0.01,points
 49009,share_hh_inc_200k,4.17,4.17,0.0,points
-49011,share_under18,30.14,30.14,0.0,points
-49011,share_65plus,11.03,11.03,0.0,points
-49011,share_hispanic,11.69,11.69,-0.0,points
-49011,share_nh_white,79.85,79.85,-0.0,points
-49011,share_nh_black,1.14,1.14,0.0,points
-49011,share_nh_asian,1.89,1.89,0.0,points
-49011,share_nh_aian,0.26,0.26,-0.0,points
-49011,share_nh_nhpi,0.88,0.88,-0.0,points
-49011,share_nh_other,0.59,0.59,0.0,points
-49011,share_nh_two,3.7,3.7,0.0,points
-49011,share_foreign_born,5.79,5.79,-0.0,points
-49011,median_hh_income,111050,110884,0.15,% of published
-49011,poverty_rate,6.43,6.43,0.0,points
-49011,share_bachelors,39.25,39.25,-0.0,points
-49011,lf_participation,70.55,70.55,-0.0,points
-49011,unemployment_rate,2.73,2.73,0.0,points
-49011,share_uninsured,5.74,5.74,0.0,points
-49011,share_owner_occupied,77.34,77.34,-0.0,points
-49011,median_home_value,505457,505500,-0.01,% of published
-49011,share_rent_burdened,47.09,47.09,-0.0,points
-49011,share_no_vehicle,2.6,2.6,0.0,points
-49011,share_work_home,18.1,18.1,0.0,points
-49011,mean_commute_min,22.9,22.91,-0.01,minutes
-49011,child_poverty_rate,7.94,7.94,-0.0,points
-49011,prime_age_employment,81.83,81.83,0.0,points
-49011,acs_income_per_resident,41397,41396.68,0.32,$ (2024)
-49011,gini_income,0.389,0.3913,-0.0023,index
-49011,share_hh_inc_under25k,7.35,7.35,-0.0,points
-49011,share_hh_inc_200k,16.72,16.72,-0.0,points
 49013,share_under18,32.21,32.21,0.0,points
 49013,share_65plus,13.04,13.04,-0.0,points
 49013,share_hispanic,7.48,7.48,0.0,points
@@ -77854,6 +77854,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 51037,gini_income,0.475,0.4761,-0.0011,index
 51037,share_hh_inc_under25k,25.17,25.17,-0.0,points
 51037,share_hh_inc_200k,3.83,3.83,0.0,points
+51041,share_under18,23.7,23.7,0.0,points
+51041,share_65plus,16.1,16.1,0.0,points
+51041,share_hispanic,11.85,11.85,-0.0,points
+51041,share_nh_white,56.44,56.44,0.0,points
+51041,share_nh_black,22.84,22.84,0.0,points
+51041,share_nh_asian,3.6,3.6,-0.0,points
+51041,share_nh_aian,0.03,0.03,-0.0,points
+51041,share_nh_nhpi,0.04,0.04,-0.0,points
+51041,share_nh_other,0.81,0.81,0.0,points
+51041,share_nh_two,4.39,4.39,-0.0,points
+51041,share_foreign_born,9.86,9.86,-0.0,points
+51041,median_hh_income,102247,101931,0.31,% of published
+51041,poverty_rate,7.06,7.06,0.0,points
+51041,share_bachelors,43.79,43.79,0.0,points
+51041,lf_participation,67.69,67.69,-0.0,points
+51041,unemployment_rate,4.64,4.64,0.0,points
+51041,share_uninsured,6.49,6.49,0.0,points
+51041,share_owner_occupied,76.73,76.73,0.0,points
+51041,median_home_value,366007,366000,0.0,% of published
+51041,share_rent_burdened,52.24,52.24,-0.0,points
+51041,share_no_vehicle,3.44,3.44,0.0,points
+51041,share_work_home,19.46,19.46,-0.0,points
+51041,mean_commute_min,26.4,26.4,-0.0,minutes
+51041,child_poverty_rate,8.92,8.92,0.0,points
+51041,prime_age_employment,84.85,84.85,-0.0,points
+51041,acs_income_per_resident,47710,47710.24,-0.24,$ (2024)
+51041,gini_income,0.419,0.4224,-0.0034,index
+51041,share_hh_inc_under25k,8.36,8.36,-0.0,points
+51041,share_hh_inc_200k,16.95,16.95,-0.0,points
 51043,share_under18,19.6,19.6,0.0,points
 51043,share_65plus,23.02,23.02,-0.0,points
 51043,share_hispanic,7.78,7.78,-0.0,points
@@ -78405,64 +78434,6 @@ unit_id,indicator,atlas,published,diff,diff_unit
 51083,gini_income,0.451,0.4584,-0.0074,index
 51083,share_hh_inc_under25k,26.62,26.62,-0.0,points
 51083,share_hh_inc_200k,3.49,3.49,0.0,points
-51085,share_under18,21.58,21.58,-0.0,points
-51085,share_65plus,19.2,19.2,0.0,points
-51085,share_hispanic,3.96,3.96,-0.0,points
-51085,share_nh_white,80.68,80.68,0.0,points
-51085,share_nh_black,8.29,8.29,0.0,points
-51085,share_nh_asian,2.14,2.14,0.0,points
-51085,share_nh_aian,0.09,0.09,0.0,points
-51085,share_nh_nhpi,0.08,0.08,-0.0,points
-51085,share_nh_other,0.58,0.58,-0.0,points
-51085,share_nh_two,4.18,4.18,0.0,points
-51085,share_foreign_born,4.25,4.25,-0.0,points
-51085,median_hh_income,113172,112805,0.33,% of published
-51085,poverty_rate,5.69,5.69,-0.0,points
-51085,share_bachelors,42.7,42.7,-0.0,points
-51085,lf_participation,65.67,65.67,0.0,points
-51085,unemployment_rate,2.72,2.72,-0.0,points
-51085,share_uninsured,4.42,4.42,0.0,points
-51085,share_owner_occupied,82.12,82.12,0.0,points
-51085,median_home_value,400445,400400,0.01,% of published
-51085,share_rent_burdened,44.49,44.49,-0.0,points
-51085,share_no_vehicle,2.95,2.95,-0.0,points
-51085,share_work_home,19.07,19.07,-0.0,points
-51085,mean_commute_min,26.9,26.95,-0.05,minutes
-51085,child_poverty_rate,7.53,7.53,0.0,points
-51085,prime_age_employment,85.44,85.44,0.0,points
-51085,acs_income_per_resident,52871,52870.69,0.31,$ (2024)
-51085,gini_income,0.421,0.4246,-0.0036,index
-51085,share_hh_inc_under25k,8.3,8.3,0.0,points
-51085,share_hh_inc_200k,19.26,19.26,-0.0,points
-51087,share_under18,21.91,21.91,0.0,points
-51087,share_65plus,16.95,16.95,-0.0,points
-51087,share_hispanic,6.91,6.91,0.0,points
-51087,share_nh_white,49.48,49.48,0.0,points
-51087,share_nh_black,29.11,29.11,0.0,points
-51087,share_nh_asian,9.41,9.41,-0.0,points
-51087,share_nh_aian,0.09,0.09,0.0,points
-51087,share_nh_nhpi,0.05,0.05,-0.0,points
-51087,share_nh_other,0.56,0.56,-0.0,points
-51087,share_nh_two,4.4,4.4,0.0,points
-51087,share_foreign_born,13.92,13.92,-0.0,points
-51087,median_hh_income,89136,88783,0.4,% of published
-51087,poverty_rate,8.79,8.79,-0.0,points
-51087,share_bachelors,46.51,46.51,0.0,points
-51087,lf_participation,68.39,68.39,-0.0,points
-51087,unemployment_rate,3.88,3.88,-0.0,points
-51087,share_uninsured,6.28,6.28,-0.0,points
-51087,share_owner_occupied,64.48,64.48,0.0,points
-51087,median_home_value,359193,359200,-0.0,% of published
-51087,share_rent_burdened,51.62,51.62,0.0,points
-51087,share_no_vehicle,5.82,5.82,0.0,points
-51087,share_work_home,22.33,22.33,-0.0,points
-51087,mean_commute_min,22.6,22.56,0.04,minutes
-51087,child_poverty_rate,11.41,11.41,0.0,points
-51087,prime_age_employment,85.08,85.08,-0.0,points
-51087,acs_income_per_resident,51264,51263.62,0.38,$ (2024)
-51087,gini_income,0.47,0.4713,-0.0013,index
-51087,share_hh_inc_under25k,10.74,10.74,-0.0,points
-51087,share_hh_inc_200k,15.66,15.66,0.0,points
 51089,share_under18,19.25,19.25,-0.0,points
 51089,share_65plus,24.88,24.88,0.0,points
 51089,share_hispanic,6.95,6.95,-0.0,points
@@ -79304,6 +79275,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 51149,gini_income,0.373,0.3786,-0.0056,index
 51149,share_hh_inc_under25k,8.87,8.87,-0.0,points
 51149,share_hh_inc_200k,8.23,8.23,0.0,points
+51153,share_under18,26.42,26.42,0.0,points
+51153,share_65plus,11.31,11.31,0.0,points
+51153,share_hispanic,26.07,26.07,-0.0,points
+51153,share_nh_white,37.87,37.87,-0.0,points
+51153,share_nh_black,19.57,19.57,-0.0,points
+51153,share_nh_asian,9.94,9.94,0.0,points
+51153,share_nh_aian,0.06,0.06,-0.0,points
+51153,share_nh_nhpi,0.08,0.08,0.0,points
+51153,share_nh_other,0.72,0.72,-0.0,points
+51153,share_nh_two,5.67,5.67,-0.0,points
+51153,share_foreign_born,26.29,26.29,-0.0,points
+51153,median_hh_income,131925,131402,0.4,% of published
+51153,poverty_rate,6.19,6.19,0.0,points
+51153,share_bachelors,44.92,44.92,-0.0,points
+51153,lf_participation,71.74,71.74,-0.0,points
+51153,unemployment_rate,4.8,4.8,0.0,points
+51153,share_uninsured,9.96,9.96,-0.0,points
+51153,share_owner_occupied,74.26,74.26,0.0,points
+51153,median_home_value,530094,530100,-0.0,% of published
+51153,share_rent_burdened,50.88,50.88,0.0,points
+51153,share_no_vehicle,2.56,2.56,0.0,points
+51153,share_work_home,19.08,19.08,-0.0,points
+51153,mean_commute_min,36.4,36.42,-0.02,minutes
+51153,child_poverty_rate,7.81,7.81,-0.0,points
+51153,prime_age_employment,84.35,84.35,0.0,points
+51153,acs_income_per_resident,50558,50558.22,-0.22,$ (2024)
+51153,gini_income,0.387,0.3857,0.0013,index
+51153,share_hh_inc_under25k,5.49,5.49,-0.0,points
+51153,share_hh_inc_200k,27.7,27.7,0.0,points
 51155,share_under18,17.82,17.82,0.0,points
 51155,share_65plus,22.88,22.88,-0.0,points
 51155,share_hispanic,2.22,2.22,-0.0,points
@@ -80928,6 +80928,35 @@ unit_id,indicator,atlas,published,diff,diff_unit
 51800,gini_income,0.433,0.4339,-0.0009,index
 51800,share_hh_inc_under25k,11.08,11.08,0.0,points
 51800,share_hh_inc_200k,12.85,12.85,-0.0,points
+51810,share_under18,21.88,21.88,-0.0,points
+51810,share_65plus,15.89,15.89,-0.0,points
+51810,share_hispanic,9.1,9.1,0.0,points
+51810,share_nh_white,58.85,58.85,0.0,points
+51810,share_nh_black,18.18,18.18,-0.0,points
+51810,share_nh_asian,7.05,7.05,-0.0,points
+51810,share_nh_aian,0.11,0.11,-0.0,points
+51810,share_nh_nhpi,0.1,0.1,0.0,points
+51810,share_nh_other,0.64,0.64,0.0,points
+51810,share_nh_two,5.97,5.97,-0.0,points
+51810,share_foreign_born,9.16,9.16,-0.0,points
+51810,median_hh_income,93153,92968,0.2,% of published
+51810,poverty_rate,8.59,8.59,-0.0,points
+51810,share_bachelors,40.94,40.94,0.0,points
+51810,lf_participation,68.45,68.45,-0.0,points
+51810,unemployment_rate,3.96,3.96,-0.0,points
+51810,share_uninsured,6.32,6.32,-0.0,points
+51810,share_owner_occupied,65.15,65.15,0.0,points
+51810,median_home_value,382543,382500,0.01,% of published
+51810,share_rent_burdened,54.55,54.55,-0.0,points
+51810,share_no_vehicle,4.61,4.61,-0.0,points
+51810,share_work_home,14.34,14.34,-0.0,points
+51810,mean_commute_min,23.4,23.43,-0.03,minutes
+51810,child_poverty_rate,11.45,11.45,0.0,points
+51810,prime_age_employment,82.74,82.74,-0.0,points
+51810,acs_income_per_resident,47595,47594.93,0.07,$ (2024)
+51810,gini_income,0.433,0.4361,-0.0031,index
+51810,share_hh_inc_under25k,9.69,9.69,0.0,points
+51810,share_hh_inc_200k,14.13,14.13,-0.0,points
 51820,share_under18,22.36,22.36,0.0,points
 51820,share_65plus,17.87,17.87,0.0,points
 51820,share_hispanic,9.71,9.71,-0.0,points
