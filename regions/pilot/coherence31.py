@@ -28,10 +28,13 @@ sys.path.insert(0, HERE)
 import pilot_redraw as pr  # noqa: E402
 
 OUT = os.path.join(HERE, "out31")
-SD_BANDS = {"large": (150e3, 60e3, 300e3), "small": (100e3, 40e3, 210e3)}   # target, floor, ceiling (activity)
+SD_BANDS = {"large": (150e3, float(os.environ.get("SD_FLOOR_L", 60e3)), 300e3),
+            "small": (100e3, float(os.environ.get("SD_FLOOR_S", 40e3)), 210e3)}   # target, floor, ceiling (activity)
+# district floor: max(D_FLOOR_ABS, D_FLOOR_REL x target)
+D_FLOOR_ABS, D_FLOOR_REL = float(os.environ.get("D_FLOOR_ABS", 150e3)), float(os.environ.get("D_FLOOR_REL", 0.5))
 W_TOWN, W_CTY, W_PUMA, W_MIX, W_SIZE = 1.0, 1.0, 0.5, 1.0, 0.6
 W_CMP = {"sd": 3.0, "d": 6.0}
-COHERENT = 1.25   # above the floor, a pair merges only if its cost is under this
+COHERENT = float(os.environ.get("COHERENT", 1.25))   # above the floor, a pair merges only if its cost is under this
 # shape on full land (every tract its whole land area): rings round a core city and areas strung across mountains or
 # desert score low; a merge whose land shape falls under LAND_MIN and is clearly worse than both parts is refused
 LAND_MIN = {"sd": 0.20, "d": 0.15}
@@ -150,7 +153,7 @@ def main():
         g = pr.G(mr, pairs, gaps, titles[m]); T = g.T
         big = g.P >= 2.5e6
         SDT, SDLO, SDHI = SD_BANDS["large" if big else "small"]
-        Tg = pr.district_target(g.P); DLO = max(150e3, 0.5 * Tg); DHI = min(950e3, 1.6 * Tg)
+        Tg = pr.district_target(g.P); DLO = max(D_FLOOR_ABS, D_FLOOR_REL * Tg); DHI = min(950e3, 1.6 * Tg)
         lat0 = sum(r["y"] for r in T.values()) / len(T); kx = 111.32 * math.cos(math.radians(lat0))
         mom = {}; lmom = {}
         for t, r in T.items():
