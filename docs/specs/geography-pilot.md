@@ -1,4 +1,4 @@
-# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v3 and national run)
+# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v3, national run, release 3.0)
 
 A pilot redraw in five metro areas (New York, Atlanta, Phoenix, Las Vegas, Oklahoma City) under the rules the owner chose after the geography review (published review page, "Geography redraw review"). Nothing here replaces released geography: the pilot lives in `regions/pilot/` and its outputs in `regions/pilot/out/`. A national redraw would follow the owner's review of these five.
 
@@ -89,3 +89,23 @@ Las Vegas settles into 7 districts instead of 8, so the scattered outlying distr
 ## Outputs
 
 `regions/pilot/out/pilot_tracts.csv` (tract → community, sub-district, district, sub-metro), `pilot_areas.csv` (every area: residents, jobs, activity, urban and dense-suburb shares), `pilot_names.csv` (provisional names). IDs are pilot IDs (`<cbsa>-P<district>-<sub-district>-<community>`), not release IDs.
+
+## Geography release 3.0 (2026-12-11): the redraw installed
+
+The owner accepted the national run's trade-off (slightly less compact districts in exchange for whole towns) and asked for the naming review, the downstream rebuild and a release.
+
+**Two fixes before install.**
+- *Principal cities and sub-metros.* Keeping every principal city whole put all of Los Angeles city in one 4.8M sub-metro (Chicago and Houston likewise). A principal city with at least one district target of activity now follows the curated sub-metro lines (`subregion_plan.csv`, release 2.1) instead of being unified across them; a sub-metro left with one district of at least twice the floor is split in two. Result: 93 of 95 sub-metros keep their 2.1 IDs; district compactness 0.649 (2.2: 0.653).
+- *Water-only community areas.* Three zero-resident areas with no land shape were merged into the nearest area of their sub-district.
+
+**Finalising** (`regions/pilot/geo30.py`): community areas that cross a county line are split at it; empty slivers move to a touching area (islands to the nearest inhabited tract of their county). Release IDs replace pilot IDs: a district, sub-metro, unit piece or community area that keeps 90% of a 2.2 area's residents both ways keeps its ID, otherwise it takes the next unused number (`metro_registry.csv`, from the 2.2 snapshot in `regions/pilot/base22/`). Sub-districts are new: `<cbsa>-SD<nnn>`. Outputs `out/geo30_tracts.csv`, `out/geo30_matches.csv`.
+
+**Names** (`regions/pilot/names30.py`): kept areas keep their 2.2 names. New districts (466) and all 1,844 sub-districts were named by a local review, metro by metro, from briefs (`out/briefs30/`: towns, neighbourhoods, landmarks, neighbouring names), with a second pass over the nine metros changed by the sub-metro fix; overrides in `out/names30_review.csv` (2,304 rows). Community areas take their 2.2 name when kept, "Name (Compass)" when part of one, the town name when they are a whole town, or "A & B" from the areas they are drawn on (44 characters at most); repeats in a metro get a compass point, then a number (2 left).
+
+**Install** (`regions/pieces/release30.py`, then `--names` and `--pops`): atlas units become county × district (a county in one district is one unit, a cut county is pieces `<county>-<nn>`); pieces crosswalk, registry and summary; the sub-district layer is written into the subarea files (`crosswalk_tract_subarea.csv`, `subareas_summary.csv` with `district_id` and `units`; a sub-district can span units, so keys are per sub-district × unit part); community crosswalk, summary and shapes; the metros files (districts with `subdistricts` and `outlying_towns`, sub-metros, registry, names, `district_blocks.csv`, `subregion_plan.csv`, shapes) and the new `crosswalk_subdistrict_metro.csv`. `check_pieces.py` and `check_metros.py` gained a 3.0 mode (sub-district nesting and sizes; districts under 1.0M and at least 150k unless a size exception; island notes). Frozen as pieces release 3.0 (`regions/pieces/releases/3.0/`): 38,438 tracts changed piece since 2.2.
+
+**Result.** 3,553 atlas units (3,055 whole counties, 498 pieces; 167 counties cut); 1,844 sub-districts (median 114k residents; 172 span two units); 551 districts (546 outside Puerto Rico; median 400k; 13 size exceptions); 95 sub-metros; 13,736 community areas (median 15.7k residents; 405 special land-use areas). Checks: all pass; notes for Galveston & Brazoria (one district in its sub-metro) and three island districts (Sanibel, Vashon, a Puget Sound island).
+
+**Downstream.** Units, the 2010 tract mapping, keys (unit, sub-district part, community), QCEW and BEA, indicators and community files are rebuilt on 3.0. Pillar and context files are moved, not rebuilt (`regions/pillars/move30.py`): values of re-cut units and of sub-districts are shared from the 2.2 areas (subareas where a file has them, else units) to tracts by LODES jobs (pillars) or residents (context views), and summed; unchanged units keep their rows exactly; totals are checked within 0.2%. These values are modelled and say so in the pillar notes. Economic Base is rebuilt from the data files. (Migration flows are county to county, so nothing below counties moves.)
+
+**Viewer.** The Metro Viewer's subarea level is now **Sub-districts**: every metro has them, each nests in a district, and the level's colours and grouping follow districts.
