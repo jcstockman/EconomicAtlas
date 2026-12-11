@@ -22,7 +22,7 @@ for m, rs in bym.items():
             cx = sum(float(T[r["tract_geoid"]]["x"]) * r["act"] for r in xs) / A * kx; cy = sum(float(T[r["tract_geoid"]]["y"]) * r["act"] for r in xs) / A * 111.32
             if tl_[int(tree.nearest(Point(cx, cy)))] in ts:
                 continue
-            if any(tl_[int(i)] in ts for i in tree.query(Point(cx, cy).buffer(2.0))):
+            if any(tl_[int(i)] in ts for i in tree.query(Point(cx, cy).buffer(float(os.environ.get("RK", 2.0))))):
                 continue
             res[lvl] += 1; ex[lvl].append(a)
 print(d, dict(res)); print({k: v[:12] for k, v in ex.items() if "3.1" in k})

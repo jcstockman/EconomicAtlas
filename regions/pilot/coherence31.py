@@ -35,7 +35,8 @@ COHERENT = 1.25   # above the floor, a pair merges only if its cost is under thi
 # shape on full land (every tract its whole land area): rings round a core city and areas strung across mountains or
 # desert score low; a merge whose land shape falls under LAND_MIN and is clearly worse than both parts is refused
 LAND_MIN = {"sd": 0.20, "d": 0.15}
-HOLE_KM = 2.0
+HOLE_KM = float(os.environ.get("HOLE_KM", 0.5))
+SECTOR = {"sd": 75.0, "d": 100.0}; SECTOR_KM = 40.0
 
 
 def km(a, b):
@@ -172,6 +173,30 @@ def main():
                 if tl_[int(i)] in x.ts or tl_[int(i)] in y.ts:
                     return False
             return True
+        # sectors round principal cities (100k+): two pieces lying in directions from a city's centre more than SECTOR
+        # degrees apart, both within SECTOR_KM of it, do not merge (crescents and horseshoes round the city)
+        centres = []
+        for j in g.principal:
+            ts_ = [t for t in T if T[t]["jur"] == j]
+            Pj = sum(T[t]["pop"] for t in ts_)
+            if Pj >= 100e3:
+                w_ = sum(T[t]["act"] for t in ts_)
+                centres.append((j, sum(T[t]["x"] * T[t]["act"] for t in ts_) / w_, sum(T[t]["y"] * T[t]["act"] for t in ts_) / w_))
+        def sector_bad(x, y, maxdeg):
+            for j, cx0, cy0 in centres:
+                if x.town == j or y.town == j:
+                    continue
+                angs = []
+                for q in (x, y):
+                    dx = (q.xy[0] - cx0) * kx; dy = (q.xy[1] - cy0) * 111.32
+                    if math.hypot(dx, dy) > SECTOR_KM:
+                        break
+                    angs.append(math.degrees(math.atan2(dy, dx)))
+                else:
+                    dd = abs(angs[0] - angs[1]) % 360
+                    if min(dd, 360 - dd) > maxdeg:
+                        return True
+            return False
         frame = {t: (g30[t]["subregion_id"] or "M") for t in T}
         comm = {t: g30[t]["community_id"] for t in T}
         sd30 = {t: g30[t]["subdistrict_id"] for t in T}
@@ -230,9 +255,9 @@ def main():
         sd_whole = lambda x, y: shared(x, y, 0.9 * SDHI)
         ccell = {c: sdcell[sd30[by[c][0]]] for c in by}
         G1, N1 = agglomerate(seeds, cnb, SDT, SDLO, SDHI, W_CMP["sd"], lambda x, y: ccell[next(iter(x.m))] == ccell[next(iter(y.m))],
-                             whole=sd_whole, land_min=LAND_MIN["sd"], hole=hole)
+                             whole=sd_whole, land_min=LAND_MIN["sd"], hole=lambda x, y: hole(x, y) or sector_bad(x, y, SECTOR["sd"]))
         G1, N1 = agglomerate(G1, N1, SDT, SDLO, SDHI * 1.15, W_CMP["sd"],
-                             lambda x, y: x.frame == y.frame and x.state == y.state and min(x.A, y.A) < SDLO, land_min=LAND_MIN["sd"], hole=hole)
+                             lambda x, y: x.frame == y.frame and x.state == y.state and min(x.A, y.A) < SDLO, land_min=LAND_MIN["sd"], hole=lambda x, y: hole(x, y) or sector_bad(x, y, SECTOR["sd"]))
         for k in sorted(G1, key=lambda k: G1[k].A):   # orphans under a quarter of the floor: nearest in the frame
             if k in G1 and G1[k].A < 0.25 * SDLO:
                 oth = [j for j in G1 if j != k and G1[j].frame == G1[k].frame and G1[j].A >= 0.25 * SDLO]
@@ -276,8 +301,8 @@ def main():
             jact[(s_.frame, s_.town)] += s_.A
         d_whole = lambda x, y: shared(x, y, 0.9 * DHI) and allowed_d(x, y)
         nb_in = {k: sdnb[k] & set(inner) for k in inner}
-        G2, N2 = agglomerate(inner, nb_in, Tg, DLO, DHI, W_CMP["d"], allowed_d, core_pen, whole=d_whole, land_min=LAND_MIN["d"], hole=hole)
-        G2, N2 = agglomerate(G2, N2, Tg, DLO, DHI * 1.1, W_CMP["d"], lambda x, y: x.frame == y.frame and min(x.A, y.A) < DLO, core_pen, land_min=LAND_MIN["d"], hole=hole)
+        G2, N2 = agglomerate(inner, nb_in, Tg, DLO, DHI, W_CMP["d"], allowed_d, core_pen, whole=d_whole, land_min=LAND_MIN["d"], hole=lambda x, y: hole(x, y) or sector_bad(x, y, SECTOR["d"]))
+        G2, N2 = agglomerate(G2, N2, Tg, DLO, DHI * 1.1, W_CMP["d"], lambda x, y: x.frame == y.frame and min(x.A, y.A) < DLO, core_pen, land_min=LAND_MIN["d"], hole=lambda x, y: hole(x, y) or sector_bad(x, y, SECTOR["d"]))
         # still under the floor (hemmed in by big neighbours): join the touching district in the frame with most residents
         # in common PUMAs and the shortest shared line, at any size; a pair over the ceiling is re-cut in two below.
         # Areas joined to the rest only across water (islands) stay as size exceptions.

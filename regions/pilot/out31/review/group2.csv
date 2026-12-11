@@ -1,0 +1,656 @@
+cbsa,level,id,action,name,move_to,note
+41940,district,41940-DN01,name,"Palo Alto, Mountain View & Los Altos",,
+41940,district,41940-DN02,name,"West Valley, Milpitas & South County",,
+41940,district,41940-DN03,name,Sunnyvale & Santa Clara,,
+41940,district,41940-DN04,name,San Jose: Downtown & East Side,,
+41940,district,41940-DN05,name,South San Jose & Willow Glen,,
+41940,sd,41940-SDN01,name,Gilroy & San Martin,,
+41940,sd,41940-SDN02,name,Cupertino & Saratoga,,
+41940,sd,41940-SDN03,name,Campbell & Los Gatos,,
+41940,sd,41940-SDN15,name,Morgan Hill,,
+41940,sd,41940-SDN04,name,San Jose: North San Jose,,
+41940,sd,41940-SDN05,name,"San Jose: Downtown, Japantown & Rose Garden",,
+41940,sd,41940-SDN08,name,San Jose: Berryessa,,
+41940,sd,41940-SDN10,name,San Jose: Tully & Yerba Buena,,
+41940,sd,41940-SDN11,name,San Jose: Mayfair & Cassell,,
+41940,sd,41940-SDN12,name,San Jose: East Hills & Alum Rock,,
+41940,sd,41940-SDN06,name,San Jose: Willow Glen & Cambrian,,
+41940,sd,41940-SDN07,name,San Jose: Lone Hill & Thousand Oaks,,
+41940,sd,41940-SDN09,name,San Jose: Almaden,,
+41940,sd,41940-SDN13,name,San Jose: Blossom Valley & Oak Grove,,
+41940,sd,41940-SDN14,name,San Jose: Silver Creek & Evergreen Valley,,
+41940,community,41940-SD013-01,move,,41940-SDN02,"Los Altos Hills/Lexington Hills foothill band sits in the Gilroy SD; it touches Cupertino/Saratoga, far from Gilroy"
+41940,district,41940-DN02,flag,,,"Milpitas (NE) and Hollister/Gilroy (south) share a district with Cupertino/Saratoga; Milpitas touches none of them. Put SD017 Milpitas with Berryessa/North SJ (DN04)"
+41940,district,41940-DN04,flag,,,"SD001 Stevens Creek & San Tomas is West San Jose, oddly in the Downtown/East Side district; better in DN05 West/South SJ, also balancing 616k vs 365k"
+41940,community,41940-SD002-01,rename,Lone Hill & Sartorette and Rose (Southwest),,Misspelling: Sartorette
+41940,community,41940-SD002-04,rename,Lone Hill & Sartorette and Rose (Northeast),,Misspelling: Sartorette
+41940,community,41940-SD003-01,rename,Lone Hill & Sartorette and Rose (Northwest),,Misspelling: Sartorette
+44700,sd,44700-SDN03,name,Stockton: Northwest & Lincoln Village,,
+44700,sd,44700-SDN05,name,Stockton: North Side,,
+44700,sd,44700-SDN06,name,Stockton: Downtown & South Stockton,,
+44700,district,44700-DN01,name,"Lodi, Escalon & Woodbridge",,
+44700,sd,44700-SDN01,name,"Escalon, Woodbridge & Country Club",,
+44700,district,44700-DN02,name,"Tracy, Manteca & Lathrop",,
+44700,sd,44700-SDN02,name,Tracy,,
+44700,sd,44700-SDN04,name,Lathrop & French Camp,,
+44700,sd,44700-SDN07,name,Manteca,,
+44700,community,06077-07707-01,move,,44700-SDN02,"Mountain House adjoins Tracy and is in its orbit; in SDN01 it is lumped with Escalon/Woodbridge across the county"
+44700,community,06077-07708-09,move,,44700-SDN07,Ripon adjoins Manteca (old Manteca & Ripon SD); it has no link to Woodbridge or Country Club
+44700,community,44700-SD001-04,rename,Lincoln Village,,Area is 100% Lincoln Village CDP
+44700,community,44700-SD008-02,rename,August,,"100% August CDP, east of Stockton; 'Central Stockton' is misleading"
+44700,community,44700-SD006-01,rename,French Camp & Taft Mosswood,,"French Camp/Taft Mosswood CDPs, not Stockton city"
+44700,community,44700-SD008-01,rename,Woodbridge,,100% Woodbridge CDP; Victor is a minor place
+17820,district,17820-DN01,name,"Fountain, Tri-Lakes & Teller County",,
+17820,sd,17820-SDN01,name,Teller County & Fort Carson,,
+17820,sd,17820-SDN02,name,Tri-Lakes & Air Force Academy,,
+17820,sd,17820-SDN03,name,Colorado Springs: Westside & Broadmoor,,
+17820,sd,17820-SDN06,name,Black Forest & Falcon,,
+17820,sd,17820-SDN08,name,Fountain & Security-Widefield,,
+17820,district,17820-DN02,name,"Colorado Springs: Downtown, North & East",,
+17820,sd,17820-SDN04,name,Colorado Springs: Northwest & Pikeview,,
+17820,sd,17820-SDN05,name,Colorado Springs: Downtown & Central,,
+17820,sd,17820-SDN07,name,Colorado Springs: Briargate & Far North,,
+17820,sd,17820-SDN09,name,Colorado Springs: Northeast,,
+17820,community,08041-02001-04,move,,17820-SDN08,Fort Carson has no link to Teller County mountain towns; it adjoins Fountain/Security-Widefield
+17820,district,17820-DN01,flag,,,District mixes core Westside/Broadmoor (SDN03) with an exurban ring from Teller to Ellicott; move SDN03 to the city district DN02
+17820,community,17820-SD001-02,flag,,,Joins Manitou Springs with Woodmoor ~20 miles apart via national forest; Manitou part belongs with Westside (SDN03)
+17820,community,17820-SD001-03,rename,Air Force Academy & Gleneagle,,Area is Air Force Academy CDP and Gleneagle; Monument and Woodmoor are elsewhere
+17820,community,17820-SD001-01,rename,Ute Pass & Cascade,,"'Colorado Springs' is misleading for a small Ute Pass area with Cascade-Chipita Park"
+19740,district,19740-DN01,name,"Lakewood, Arvada & Golden",,
+19740,sd,19740-SDN01,name,"Golden, Evergreen & Park County",,
+19740,sd,19740-SDN02,name,Arvada & West Westminster,,
+19740,sd,19740-SDN04,name,Lakewood & Wheat Ridge,,
+19740,district,19740-DN02,name,Adams County & Broomfield,,
+19740,sd,19740-SDN05,name,Broomfield,,
+19740,sd,19740-SDN08,name,"Thornton, Westminster & Northglenn",,
+19740,sd,19740-SDN09,name,Commerce City & Brighton,,
+19740,district,19740-DN03,name,"Denver: Downtown, Central & Southwest",,
+19740,sd,19740-SDN06,name,"Denver: Harvey Park, Ruby Hill & Westwood",,
+19740,sd,19740-SDN07,name,"Denver: Downtown, Five Points & Highland",,
+19740,sd,19740-SDN11,name,Denver: Capitol Hill & Washington Park,,
+19740,district,19740-DN05,name,East Denver,,
+19740,sd,19740-SDN12,name,Denver: Park Hill & Central Park,,
+19740,sd,19740-SDN13,name,"Denver: Montclair, Lowry & Virginia Village",,
+19740,sd,19740-SDN14,name,Denver: Hampden & University Hills,,
+19740,sd,19740-SDN17,name,Denver: Green Valley Ranch & Montbello,,
+19740,sd,19740-SDN03,name,Castle Rock & Castle Pines,,
+19740,sd,19740-SDN10,name,Highlands Ranch & Lone Tree,,
+19740,sd,19740-SDN18,name,"Parker, Stonegate & Dove Valley",,
+19740,district,19740-DN04,name,"Aurora, Centennial & Littleton",,
+19740,sd,19740-SDN15,name,Aurora: Heather Ridge & Mission Viejo,,
+19740,sd,19740-SDN16,name,Aurora: City Center & Fitzsimons,,
+19740,community,19740-SD002-12,move,,19740-SDN18,The Pinery adjoins Parker to the south and is part of the Parker area; it does not belong with Castle Rock
+19740,community,08093-01,rename,Park County,,Bordenville is obscure; the area is Park County (about 18k)
+19740,community,08019-01,rename,Clear Creek County,,Black Eagle Mill is obscure; the area is Clear Creek County incl. Idaho Springs
+19740,community,19740-SD004-01,rename,Evergreen (East),,Spring Ranch is obscure; area is 100% Evergreen CDP
+19740,community,19740-SD003-01,rename,Evergreen (West),,Doubleheader Ranch is obscure; area is 100% Evergreen CDP
+19740,community,19740-SD003-03,rename,Genesee,,Doubleheader Ranch is obscure; area is 100% Genesee CDP
+19740,community,19740-SD011-01,rename,Glendale,,Area is 100% Glendale city; Four Square Mile is elsewhere
+19740,community,19740-SD011-02,rename,Holly Hills,,Area is 100% Holly Hills CDP; not Four Square Mile or Glendale
+19740,community,19740-SD014-01,rename,Four Square Mile,,Area is 100% Four Square Mile CDP; Glendale is elsewhere
+19740,community,19740-SD011-05,rename,Southwest Aurora (Hampden),,Area is 100% Aurora city; Greenwood Village is not in it
+19740,community,19740-SD018-01,rename,Cherry Hills Village,,Area is 100% Cherry Hills Village; Greenwood Village and Centennial are elsewhere
+19740,community,19740-SD001-01,rename,Roxborough Park,,Area is 100% Roxborough Park CDP; not Highlands Ranch
+19740,community,19740-SD002-01,rename,Sterling Ranch & Perry Park,,Area is Sterling Ranch and Perry Park CDPs; not part of Castle Rock
+19740,community,19740-SD002-05,rename,Stonegate & Meridian,,Sierra Ridge is an obscure subdivision; area is Stonegate and Meridian CDPs
+14860,district,14860-DN01,name,Greenwich & Stamford,,
+14860,district,14860-DN02,name,"Norwalk, Fairfield & Westport",,
+14860,sd,14860-SDN01,name,"Westport, Ridgefield & New Canaan",,
+14860,district,14860-DN03,name,Greater Danbury,,
+14860,sd,14860-SDN02,name,"Newtown, New Milford & Bethel",,
+14860,district,14860-DN04,name,Greater Bridgeport,,
+14860,sd,14860-SDN03,name,"Trumbull, Monroe & Easton",,
+14860,sd,14860-SDN04,name,Stratford,,
+14860,community,14860-SD004-02,rename,Greenwich & Byram,,Area is Greenwich CDP and Byram; Pemberwick is in the neighbouring area
+14860,community,14860-SD004-01,rename,North Greenwich & Pemberwick,,Name repeats 'Greenwich' and duplicates the neighbouring area's name
+14860,community,14860-SD004-03,rename,Cos Cob & North Stamford,,Area is Cos Cob and part of Stamford; Riverside is not in it
+14860,community,14860-SD004-04,rename,Riverside & Old Greenwich,,Area is Riverside and Old Greenwich; Cos Cob is not in it
+14860,community,14860-SD007-01,rename,New Canaan,,Area is 100% New Canaan; Darien is not in it
+14860,community,14860-SD010-01,rename,Ridgefield (Outer),,Area is 100% Ridgefield town; Redding is not in it
+14860,community,14860-SD010-03,rename,Redding,,Area is 100% Redding; Ridgefield is not in it
+14860,community,14860-SD003-03,rename,"Monroe, East Village & Daniels Farm",,Stepney is in the neighbouring area; Daniels Farm is in this one
+14860,community,14860-SD003-02,rename,"Long Hill, Stepney & Tashua",,Daniels Farm is in the neighbouring area; Stepney and Tashua are here
+14860,community,14860-SD003-04,rename,Trumbull Center & Oronoque,,Area is Trumbull Center and Oronoque; Easton is not in it
+14860,community,14860-SD003-01,rename,Easton & West Trumbull,,Area is mostly Easton town plus part of Trumbull
+25540,district,25540-DN01,name,"West Hartford, New Britain & Middletown",,
+25540,sd,25540-SDN01,name,"Simsbury, Granby & Canton",,
+25540,sd,25540-SDN02,name,"Southington, Berlin & Plainville",,
+25540,sd,25540-SDN03,name,Farmington & Avon,,
+25540,sd,25540-SDN04,name,New Britain,,
+25540,sd,25540-SDN06,name,"Middletown, Cromwell & Portland",,
+25540,sd,25540-SDN07,name,"Enfield, Suffield & Windsor Locks",,
+25540,sd,25540-SDN08,name,Lower Connecticut River & Shoreline,,
+25540,district,25540-DN02,name,Hartford & East of the River,,
+25540,sd,25540-SDN05,name,Newington & Wethersfield,,
+25540,sd,25540-SDN09,name,Glastonbury & Rocky Hill,,
+25540,sd,25540-SDN10,name,East Hartford,,
+25540,sd,25540-SDN11,name,"South Windsor, Vernon & Tolland",,
+25540,sd,25540-SDN12,name,Manchester,,
+25540,sd,25540-SDN13,name,"Storrs, Coventry & Hebron",,
+25540,community,09110-01-20205-05,move,,25540-SDN05,Rocky Hill is across the Connecticut River from Glastonbury (seasonal ferry only); it adjoins Wethersfield
+25540,district,25540-DN01,flag,,,"Wraps around Hartford from Enfield/Suffield on the Mass. line to Old Saybrook on the Sound (60+ miles); Middlesex SDs (SDN06, SDN08) should form their own district"
+25540,community,25540-SD010-04,rename,Granby & West Simsbury,,Area is Granby with Simsbury Center/West Simsbury; East Granby is not in it
+25540,community,25540-SD010-05,rename,East Granby & Salmon Brook,,Clearer: East Granby plus Salmon Brook (Granby); avoid triple '&' near-duplicate name
+25540,community,25540-SD010-01,rename,Canton & Collinsville,,Area is Canton and Collinsville; no part of Simsbury
+25540,community,25540-SD004-03,rename,Cromwell,,Area is 100% Cromwell; Portland is a separate area
+25540,community,25540-SD004-05,rename,Portland,,Area is 100% Portland; East Haddam/Old Lyme/Cromwell are not in it
+25540,community,25540-SD006-01,rename,Thompsonville & Southwood Acres,,Hazardville is in the neighbouring area
+25540,community,25540-SD006-03,rename,Hazardville & Sherwood Manor,,Area is Hazardville and Sherwood Manor; Thompsonville is in the neighbouring area
+25540,community,25540-SD005-06,rename,Old Lyme & Essex,,Area is Old Lyme and Essex; East Haddam is a separate area
+25540,community,25540-SD005-02,rename,Killingworth & Westbrook,,Area is Killingworth and Westbrook; Old Saybrook is a separate area
+25540,community,25540-SD005-05,rename,Old Saybrook,,Area is 100% Old Saybrook
+25540,community,25540-SD004-06,rename,East Hampton,,Area is East Hampton incl. Lake Pocotopaug; not East Haddam or Old Lyme
+25540,community,25540-SD004-02,rename,Durham & Middlefield,,Area is Durham and Middlefield; Haddam is a separate area
+25540,community,25540-SD005-04,rename,East Haddam,,Area is 100% East Haddam; Old Lyme is not in it
+25540,community,25540-SD005-01,rename,Haddam,,Area is 100% Haddam; Durham and Middlefield are a separate area
+25540,community,25540-SD005-03,rename,Deep River & Chester,,Area is Deep River and Chester; Killingworth is a separate area
+25540,community,25540-SD008-01,rename,Tolland & Rockville,,Area is Tolland and Rockville; avoid near-duplicate of 'Vernon & Rockville'
+25540,community,25540-SD009-01,rename,Vernon,,Area is 100% Vernon town; Rockville is in the neighbouring area
+35300,district,35300-DN01,name,"New Haven, West Haven & Milford",,
+35300,sd,35300-SDN01,name,Milford,,
+35300,sd,35300-SDN03,name,West Haven,,
+35300,district,35300-DN02,name,"Hamden, Meriden & Shoreline",,
+35300,sd,35300-SDN02,name,"Hamden, Woodbridge & Orange",,
+35300,sd,35300-SDN04,name,"East Haven, Branford & Guilford",,
+35300,sd,35300-SDN05,name,Wallingford,,
+35300,sd,35300-SDN06,name,Meriden,,
+35300,community,09170-20604-01,move,,35300-SDN02,North Haven is an inland I-91 suburb tied to Hamden (old Hamden & North Haven SD); not a shoreline town
+47900,sd,47900-SDN25,name,Washington: Upper Northwest & Georgetown,,
+47900,sd,47900-SDN27,name,Washington: Brightwood & Takoma,,
+47900,sd,47900-SDN29,name,"Washington: Downtown, Shaw & West End",,
+47900,sd,47900-SDN30,name,Washington: Columbia Heights & Dupont Circle,,
+47900,sd,47900-SDN31,name,Washington: East of the River,,
+47900,sd,47900-SDN33,name,Washington: Capitol Hill & Brookland,,
+47900,community,11001-00101-05,move,,47900-SDN25,Hawthorne lies west of Rock Creek Park beside Chevy Chase DC; it belongs with Upper Northwest rather than Brightwood/NE
+47900,community,11001-00106-05,move,,47900-SDN33,"South Washington (Navy Yard side) is west of the Anacostia, adjoining Capitol Hill; it is not East of the River"
+47900,district,47900-DN06,name,Southern Prince George's & Charles,,
+47900,sd,47900-SDN22,name,"La Plata, Bryans Road & Indian Head",,
+47900,sd,47900-SDN36,name,Waldorf,,
+47900,sd,47900-SDN39,name,"Bowie, Mitchellville & Westphalia",,
+47900,community,47900-SD043-03,rename,Bensville,,Area is 100% Bensville; Bryans Road is in the neighbouring area
+47900,community,47900-SD043-02,rename,Bryans Road & Indian Head,,Area is Bryans Road and Indian Head; garbled triple name
+47900,community,47900-SD027-08,rename,North Bowie,,Garbled name; area is 100% Bowie city and Glenn Dale is a separate area
+47900,community,47900-SD027-06,rename,Fairwood,,Area is 100% Fairwood CDP; not Mitchellville/Bowie/Glenn Dale
+47900,community,47900-SD045-02,rename,Accokeek,,Area is 100% Accokeek CDP; not Fort Washington
+47900,community,47900-SD045-06,rename,Croom & Aquasco,,Area is Croom and Aquasco; Marlton and Brandywine are separate areas
+47900,district,47900-DN08,name,Northern & Central Prince George's,,
+47900,sd,47900-SDN34,name,"College Park, Langley Park & Chillum",,
+47900,sd,47900-SDN35,name,"Hyattsville, Riverdale & New Carrollton",,
+47900,sd,47900-SDN37,name,"Laurel, Greenbelt & Beltsville",,
+47900,sd,47900-SDN38,name,"Landover, Forestville & Largo",,
+47900,community,47900-SD026-05,rename,Glenn Dale,,Area is 100% Glenn Dale CDP; not Bowie
+47900,community,47900-SD025-02,rename,Riverdale Park & Berwyn Heights,,Area is Riverdale Park/Berwyn Heights/University Park; not Hyattsville or Greenbelt
+47900,community,47900-SD025-01,rename,Mount Rainier & Brentwood,,Area is Mount Rainier/Brentwood/Colmar Manor; Chillum is not in it
+47900,community,47900-SD025-04,rename,Cheverly,,Area is 100% Cheverly
+47900,community,47900-SD025-03,rename,Bladensburg,,Area is 100% Bladensburg
+47900,community,47900-SD025-10,rename,Lanham & Mitchellville,,Area is Lanham and Mitchellville; garbled triple name
+47900,community,47900-SD026-02,rename,Calverton & West Laurel,,Area is Calverton and West Laurel CDPs; not Beltsville
+47900,community,47900-SD027-04,rename,Walker Mill & District Heights,,Area is Walker Mill and District Heights; Forestville is the neighbouring area
+47900,community,47900-SD027-03,rename,Peppermill Village & Cedar Heights,,Area is Peppermill Village and Cedar Heights; Walker Mill is the neighbouring area
+47900,community,47900-SD025-08,rename,"Springdale, Landover Hills & Glenarden",,Area is Springdale/Landover Hills/Glenarden; not New Carrollton or Lanham
+47900,sd,47900-SDN03,name,"Thurmont, Walkersville & Middletown",,
+47900,sd,47900-SDN07,name,Frederick & Ballenger Creek,,
+47900,sd,47900-SDN10,name,"Olney, Clarksburg & Damascus",,
+47900,sd,47900-SDN14,name,Germantown & Montgomery Village,,
+47900,sd,47900-SDN18,name,Potomac,,
+47900,sd,47900-SDN20,name,Gaithersburg & North Potomac,,
+47900,community,47900-SD014-01,move,,47900-SDN14,Poolesville is in far western Montgomery; it adjoins Germantown/Boyds and has no link to Olney or Burtonsville
+47900,community,47900-SD014-03,move,,47900-SDN14,Darnestown adjoins Germantown and North Potomac; it is far from Olney/Sandy Spring
+47900,community,47900-SD013-02,rename,Middletown & Braddock Heights,,Area is Middletown and Braddock Heights; Brunswick is a separate area
+47900,community,47900-SD013-04,rename,Thurmont (Town),,Area is 100% Thurmont town; Brunswick is not in it
+47900,community,47900-SD013-05,rename,Walkersville (Town),,Area is 100% Walkersville town; not Central Frederick
+47900,community,47900-SD017-01,rename,Clarksburg,,Area is 100% Clarksburg CDP; Damascus is a separate area
+47900,community,47900-SD033-05,rename,Cloverly & Ashton-Sandy Spring,,Area is Cloverly and Ashton-Sandy Spring; Aspen Hill is not in it
+47900,community,47900-SD033-06,rename,Burtonsville,,Area is 100% Burtonsville CDP; Fairland is a separate area
+47900,community,47900-SD014-01,rename,Poolesville,,Area is 100% Poolesville town
+47900,community,47900-SD014-03,rename,Darnestown,,Area is 100% Darnestown CDP
+47900,community,47900-SD016-01,rename,Travilah,,Area is 100% Travilah CDP; not Poolesville/Darnestown/North Potomac
+47900,district,47900-DN07,name,"Bethesda, Silver Spring & Wheaton",,
+47900,sd,47900-SDN26,name,Aspen Hill & Leisure World,,
+47900,sd,47900-SDN28,name,Silver Spring & Takoma Park,,
+47900,sd,47900-SDN32,name,"Fairland, Colesville & White Oak",,
+47900,community,47900-SD032-04,rename,North Kensington & Kensington,,Area is North Kensington and Kensington town; not South Kensington
+47900,community,47900-SD033-03,rename,Leisure World & Layhill,,Area is Aspen Hill/Leisure World/Layhill; Cloverly is not in it
+47900,community,47900-SD035-01,rename,Four Corners,,Area is Four Corners and part of Kemp Mill; Forest Glen is the neighbouring area
+47900,community,47900-SD035-02,rename,Kemp Mill,,Area is 100% Kemp Mill CDP; not Four Corners or White Oak
+47900,community,47900-SD035-04,rename,Fairland,,Area is 100% Fairland CDP; Burtonsville is elsewhere
+47900,community,47900-SD006-01,rename,Charles Town & Ranson,,Area is Charles Town and Ranson; Mount Pleasant is a minor label
+47900,sd,47900-SDN01,name,"Leesburg, South Riding & Stone Ridge",,
+47900,sd,47900-SDN04,name,"Ashburn, Sterling & Brambleton",,
+47900,sd,47900-SDN01,flag,,,"Pairs Leesburg/western Loudoun with Dulles South (South Riding, Stone Ridge, Arcola), linked only via rural land around Ashburn; better split in two"
+47900,community,47900-SD007-06,rename,Arcola,,Evergreen Mills is obscure; area is 100% Arcola CDP
+47900,community,47900-SD007-12,rename,Lansdowne & University Center,,Area is Lansdowne and University Center; Belmont is a separate area
+47900,community,47900-SD007-11,rename,Belmont,,Area is 100% Belmont CDP; not Ashburn or Lansdowne
+47900,district,47900-DN03,name,"Fairfax City, Centreville & Burke",,
+47900,sd,47900-SDN06,name,Centreville,,
+47900,sd,47900-SDN09,name,"Fair Oaks, Chantilly & Franklin Farm",,
+47900,sd,47900-SDN13,name,Fairfax City & Burke,,
+47900,community,47900-SD040-03,rename,Fair Lakes & Braddock,,Area is Fair Lakes and Braddock CDPs
+47900,community,47900-SD039-03,rename,Floris & Sully Square,,Area is Floris/Sully Square/Chantilly; Franklin Farm and Navy are not in it
+47900,community,47900-SD019-02,rename,Fairfax Station,,Area is 100% Fairfax Station CDP; not Burke Centre or Braddock
+47900,community,47900-SD019-01,rename,Clifton,,"Area lies outside Centreville CDP, in the Burke SD, and duplicates the Centreville SD name; Clifton area (verify)"
+47900,community,47900-SD020-01,rename,Mantua & Long Branch,,Area is Mantua and Long Branch; Wakefield is the neighbouring area
+47900,community,47900-SD020-04,rename,Woodburn,,Area is 100% Woodburn CDP
+47900,community,47900-SD020-03,rename,Wakefield,,Area is 100% Wakefield CDP; Long Branch is the neighbouring area
+47900,district,47900-DN04,name,"Reston, Tysons & McLean",,
+47900,sd,47900-SDN08,name,Herndon & McNair,,
+47900,sd,47900-SDN12,name,Reston & Great Falls,,
+47900,sd,47900-SDN15,name,"Vienna, Oakton & Merrifield",,
+47900,sd,47900-SDN19,name,"McLean, Tysons & Falls Church",,
+47900,community,47900-SD041-02,rename,Herndon,,Area is 100% Herndon town; Hutchison is in the neighbouring area
+47900,community,47900-SD020-02,rename,Vienna,,Area is 100% Vienna town; Dunn Loring is elsewhere
+47900,community,47900-SD042-01,rename,Tysons & Dunn Loring,,Area is Tysons and Dunn Loring; Vienna is not in it
+47900,community,47900-SD042-02,rename,Tysons & Pimmit Hills,,Area is Tysons and Pimmit Hills; McLean is not in it
+47900,district,47900-DN05,name,"Arlington, Alexandria & Springfield",,
+47900,sd,47900-SDN17,name,"Springfield, Lorton & Kingstowne",,
+47900,sd,47900-SDN21,name,North Arlington,,
+47900,sd,47900-SDN23,name,South Arlington,,
+47900,sd,47900-SDN24,name,"Mount Vernon, Huntington & Fort Hunt",,
+47900,community,47900-SD023-02,rename,Fort Belvoir & Mason Neck,,Area is Fort Belvoir/Newington/Mason Neck; Lorton and Kingstowne are elsewhere
+47900,community,47900-SD023-01,rename,Lorton,,Area is 100% Lorton CDP
+47900,community,47900-SD023-03,rename,Kingstowne,,Area is 100% Kingstowne CDP; Rose Hill is elsewhere
+47900,community,47900-SD021-02,rename,West Springfield,,Area is 100% West Springfield CDP; Kings Park is elsewhere
+47900,community,47900-SD021-03,rename,North Springfield & Kings Park,,Area is North Springfield and Kings Park; not West Springfield
+47900,community,47900-SD019-05,rename,Newington Forest,,Area is 100% Newington Forest CDP
+47900,community,47900-SD019-04,rename,South Run & Crosspointe,,Area is South Run and Crosspointe; Newington Forest is elsewhere
+47900,community,47900-SD019-06,rename,Newington,,Area is 100% Newington CDP; not West Springfield or Kings Park
+47900,district,47900-DN01,name,"Prince William, Fauquier & Culpeper",,
+47900,sd,47900-SDN02,name,Gainesville & Linton Hall,,
+47900,sd,47900-SDN05,name,Manassas & Manassas Park,,
+47900,sd,47900-SDN11,name,"Dale City, Lake Ridge & Montclair",,
+47900,sd,47900-SDN16,name,Woodbridge & Cherry Hill,,
+47900,community,51153-15303-06,move,,47900-SDN16,"Dumfries/Triangle/Quantico sit on I-95 next to Cherry Hill/Woodbridge, not with Gainesville and Linton Hall"
+47900,community,47900-SD038-02,rename,Montclair,,Area is 100% Montclair CDP; Independent Hill is the neighbouring area
+47900,community,47900-SD038-01,rename,Independent Hill,,Area is 100% Independent Hill CDP
+47900,community,51061-01,rename,Marshall,,Old Tavern is obscure; area is Marshall CDP
+47900,community,51157-01,rename,Rappahannock County,,Massies Corner is obscure; area is all of Rappahannock County
+47900,district,47900-DN02,name,"Fredericksburg, Spotsylvania & Stafford",,
+47900,community,47900-SD036-02,rename,Lake Wilderness,,Area is 100% Lake Wilderness CDP; Hazel Grove is obscure
+15980,district,15980-DN01,name,"Cape Coral, Fort Myers & North Fort Myers",,
+15980,sd,15980-SDN01,name,North Fort Myers & Pine Island,,
+15980,sd,15980-SDN02,name,Cape Coral: South Cape,,
+15980,sd,15980-SDN03,name,Cape Coral: North & West,,
+15980,district,15980-DN02,name,"South Fort Myers, Bonita & Lehigh Acres",,
+15980,sd,15980-SDN04,name,"Iona, Fort Myers Beach & Cypress Lake",,
+15980,sd,15980-SDN05,name,Bonita Springs & Estero,,
+15980,sd,15980-SDN06,name,Lehigh Acres,,
+15980,community,15980-SD007-03,move,,15980-SDN06,Buckingham is south of the Caloosahatchee next to Lehigh Acres; SDN01 joins it across the river to North Fort Myers
+15980,community,15980-SD007-06,move,,15980-SDN06,Alva/Olga/Verandah are east-county river communities beside Lehigh Acres; no link to Pine Island or North Fort Myers
+15980,community,15980-SD007-01,move,,15980-SDN06,Tice/Fort Myers Shores lie south of the Caloosahatchee east of Fort Myers; belong with Lehigh side not North Fort Myers
+15980,community,12071-07101-06,move,,15980-SDN04,"Sanibel connects by causeway to Iona/Punta Rassa, not to Cape Coral across San Carlos Bay"
+15980,community,15980-SD006-03,rename,North Fort Myers & Lochmoor,,Area is North Fort Myers/Lochmoor Waterway Estates; Cape Coral is not in it
+15980,community,15980-SD007-01,rename,Tice & Fort Myers Shores,,Area is Tice and Fort Myers Shores; not Fort Myers city
+15980,community,15980-SD007-03,rename,Buckingham,,Area is 100% Buckingham CDP; not East Fort Myers or Fort Myers Shores
+15980,community,15980-SD007-06,rename,"Alva, Olga & Verandah",,Area is Alva/Olga/Verandah; duplicates the Fort Myers Shores name
+15980,community,15980-SD002-04,rename,Renaissance & FGCU,,Area is the FGCU CDP; San Carlos Park is a separate area in another SD
+15980,community,15980-SD002-01,rename,Fort Myers Beach,,Area is 100% Fort Myers Beach; Iona and Harlem Heights are the neighbouring area
+15980,community,15980-SD001-01,rename,Iona & Harlem Heights,,Area is Iona and Harlem Heights; Fort Myers Beach is a separate area
+15980,community,15980-SD002-03,rename,Villas,,Area is 100% Villas CDP; not Fort Myers city
+15980,community,15980-SD001-03,rename,"McGregor, Pine Manor & Whiskey Creek",,Area is McGregor/Pine Manor/Whiskey Creek; Cypress Lake and Villas are elsewhere
+15980,community,15980-SD001-02,rename,Cypress Lake,,Area is 100% Cypress Lake CDP
+15980,community,15980-SD007-02,rename,Gateway,,Area is 100% Gateway CDP; a distinct community from Lehigh Acres
+19660,district,19660-DN01,name,"Daytona Beach, Ormond Beach & Palm Coast",,
+19660,district,19660-DN02,name,"Deltona, Port Orange & New Smyrna Beach",,
+19660,sd,19660-SDN01,name,DeLand,,
+19660,sd,19660-SDN02,name,DeBary & Orange City,,
+19660,sd,19660-SDN03,name,New Smyrna Beach & Edgewater,,
+19660,sd,19660-SD004,flag,,,"Joins West DeLand, Glenwood and De Leon Springs (C SD004-01/02/03, DeLand area) with Ormond-by-the-Sea 25 miles east; move those to SDN01 DeLand and merge the rest into SD006"
+19660,community,19660-SD004-02,rename,West DeLand,,Fatio is obscure; area is 100% West DeLand CDP
+19660,community,19660-SD004-03,rename,De Leon Springs,,Area is 100% De Leon Springs; Deltona is far away
+19660,community,19660-SD004-05,rename,Ormond-by-the-Sea,,Area is 100% Ormond-by-the-Sea (barrier island); not Northwest Ormond Beach
+19660,community,19660-SD007-03,rename,Daytona Beach (South),,Area is Daytona Beach city; South Daytona is a separate city in another SD
+27260,district,27260-DN01,name,"Jacksonville: Downtown, Westside & Northside",,
+27260,sd,27260-SDN01,name,Jacksonville: Crystal Springs & Normandy,,
+27260,sd,27260-SDN02,name,Jacksonville: Argyle & Chimney Lakes,,
+27260,sd,27260-SDN03,name,Jacksonville: Riverside & Cedar Hills,,
+27260,sd,27260-SDN04,name,Jacksonville: Downtown & Springfield,,
+27260,sd,27260-SDN05,name,Jacksonville: Highlands & Oceanway,,
+27260,district,27260-DN01,flag,,,District runs from Downtown/Riverside out to Baker County (Macclenny) and all of Nassau County; exurban counties would sit better in their own district
+27260,community,27260-SD014-03,rename,Hilliard,,Dyal is obscure; area is 100% Hilliard town
+27260,community,27260-SD014-04,rename,Callahan & Nassau Village-Ratliff,,Dyal is obscure; area is Callahan and Nassau Village-Ratliff
+27260,district,27260-DN02,name,Clay County,,
+27260,community,27260-SD012-05,rename,Green Cove Springs,,Area is 100% Green Cove Springs; Asbury Lake is a separate area
+27260,community,27260-SD012-04,rename,Asbury Lake,,Area is 100% Asbury Lake CDP
+27260,community,27260-SD013-02,rename,Orange Park & Lakeside,,Area includes Orange Park town (well known) as well as Lakeside
+27260,district,27260-DN03,name,"Southside, Arlington & the Beaches",,
+27260,sd,27260-SDN06,name,Jacksonville: San Jose & Mandarin,,
+27260,sd,27260-SDN08,name,Jacksonville: Englewood,,
+27260,sd,27260-SDN09,name,Jacksonville: Arlington & Regency,,
+27260,sd,27260-SDN10,name,Jacksonville: Baymeadows & Deerwood,,
+27260,sd,27260-SDN11,name,Jacksonville: East Arlington & Sandalwood,,
+27260,sd,27260-SDN14,name,Jacksonville Beach & Atlantic Beach,,
+27260,community,27260-SD010-01,rename,Mayport,,"Area is Jacksonville city, not Atlantic Beach; Mayport/north beaches area (verify)"
+27260,community,27260-SD016-01,rename,Atlantic Beach & Neptune Beach,,Area is Atlantic Beach and Neptune Beach; North Beach label is unclear
+27260,district,27260-DN04,name,St. Johns County,,
+27260,sd,27260-SDN07,name,Fruit Cove & Julington Creek,,
+27260,sd,27260-SDN12,name,Ponte Vedra & Nocatee,,
+27260,sd,27260-SDN13,name,St. Augustine & World Golf Village,,
+27260,community,27260-SD017-05,rename,Vilano Beach,,Area is 100% Vilano Beach CDP
+27260,community,27260-SD018-03,rename,St. Augustine Beach & Butler Beach,,Area is St. Augustine Beach and Butler Beach; not St. Augustine city
+29460,district,29460-DN01,name,Lakeland & North Polk,,
+29460,sd,29460-SDN01,name,North Lakeland & Kathleen,,
+29460,community,12105-10505-02,move,,29460-SDN06,Four Corners is in far NE Polk at the Osceola/Lake line; it adjoins Loughman/Davenport not Lakeland
+29460,community,29460-SD003-05,rename,Kathleen,,Area is 100% Kathleen CDP
+29460,district,29460-DN02,name,"Bartow, Auburndale & Lakeland Highlands",,
+29460,sd,29460-SDN02,name,Lakeland Highlands & Fuller Heights,,
+29460,sd,29460-SDN04,name,"Auburndale, Bartow & Highland City",,
+29460,sd,29460-SDN05,name,"Eagle Lake, Cypress Gardens & Wahneta",,
+29460,community,29460-SD001-05,rename,Fussels Corner,,Area is 100% Fussels Corner CDP; Auburndale is a separate area
+29460,community,29460-SD005-02,rename,Lake Alfred,,Area is 100% Lake Alfred city
+29460,community,29460-SD002-02,rename,Wahneta,,Area is 100% Wahneta CDP
+29460,community,29460-SD002-05,rename,Cypress Gardens,,Area is 100% Cypress Gardens CDP (south of Winter Haven)
+29460,district,29460-DN03,name,"Winter Haven, Haines City & Poinciana",,
+29460,sd,29460-SDN03,name,Winter Haven & Lake Wales,,
+29460,sd,29460-SDN06,name,Loughman & Lucerne Park,,
+29460,sd,29460-SDN07,name,Haines City & Davenport,,
+29460,sd,29460-SDN03,flag,,,"Spans Poinciana (NE corner) to Fort Meade (SW), 45+ miles; move Poinciana C 12105-10504-01/02 to SDN06 and Fort Meade to SDN04"
+29460,community,29460-SD001-06,move,,29460-SDN04,Fort Meade adjoins Bartow (old Bartow & Fort Meade SD); far from Winter Haven
+29460,community,12105-10504-02,move,,29460-SDN06,Poinciana is the NE corner of Polk beside Loughman; it has no tie to Winter Haven or Fort Meade
+29460,community,12105-10504-01,move,,29460-SDN06,Keeps both halves of Poinciana together with Loughman
+29460,community,29460-SD001-01,move,,29460-SDN02,Medulla is split: its other half is in SDN02; this part sits with Winter Haven in another district
+29460,community,29460-SD002-06,rename,Winter Haven (South) & Alturas,,Fort Meade is not in this area; it is Winter Haven with Crooked Lake Park and Alturas
+29460,community,29460-SD002-08,rename,Frostproof,,Area is 100% Frostproof city
+29460,community,29460-SD005-05,rename,Dundee & Lake Hamilton,,Area is Dundee and Lake Hamilton; not Winter Haven
+33100,district,33100-DN01,name,"West Palm Beach, Jupiter & Wellington",,
+33100,sd,33100-SDN01,name,The Acreage & the Glades,,
+33100,sd,33100-SDN18,name,Wellington & Royal Palm Beach,,
+33100,sd,33100-SDN30,name,Palm Beach Gardens,,
+33100,sd,33100-SDN39,name,"Riviera Beach, North Palm Beach & Palm Beach",,
+33100,community,33100-SD029-04,move,,33100-SD030,Palm Beach island is linked by three bridges to West Palm Beach; it has no road link to Riviera Beach across the inlet
+33100,community,33100-SD026-02,rename,Belle Glade,,Area is 100% Belle Glade
+33100,community,33100-SD026-03,rename,Pahokee,,Area is 100% Pahokee; not Belle Glade or South Bay
+33100,community,33100-SD026-01,rename,South Bay,,Area is 100% South Bay
+33100,community,33100-SD026-05,rename,Loxahatchee Groves & Westlake,,Area is Loxahatchee Groves and Westlake; not The Acreage
+33100,community,33100-SD026-08,rename,Royal Palm Beach (South),,Area is 100% Royal Palm Beach; Wellington is not in it
+33100,community,33100-SD029-04,rename,Palm Beach & Palm Beach Shores,,"'Central Palm Beach' reads as central Palm Beach County; area is Palm Beach town"
+33100,district,33100-DN07,name,"Boca Raton, Delray Beach & Boynton Beach",,
+33100,sd,33100-SDN12,name,West Delray,,
+33100,sd,33100-SDN22,name,West Boca,,
+33100,sd,33100-SDN40,name,Delray Beach,,
+33100,sd,33100-SDN41,name,Boynton Beach,,
+33100,district,33100-DN10,name,"Lake Worth Beach, Greenacres & Westgate",,
+33100,sd,33100-SDN31,name,West Greenacres & Seminole Manor,,
+33100,sd,33100-SDN33,name,"Westgate, Haverhill & Century Village",,
+33100,sd,33100-SDN35,name,Sun Valley & Country Club Trail,,
+33100,sd,33100-SDN38,name,"Greenacres, Lake Worth Beach & Palm Springs",,
+33100,community,33100-SD028-08,rename,Lake Clarke Shores,,Area is 100% Lake Clarke Shores; not Palm Springs
+33100,sd,33100-SDN14,name,Miami: Flagami & Coconut Grove,,
+33100,sd,33100-SDN21,name,"Miami: Downtown, Little Havana & Allapattah",,
+33100,sd,33100-SDN25,name,"Miami: Little Haiti, Edgewater & Model City",,
+33100,sd,33100-SDN28,name,Miami: Brickell & The Roads,,
+33100,district,33100-DN03,name,South Dade,,
+33100,sd,33100-SDN03,name,"Homestead, Florida City & Leisure City",,
+33100,sd,33100-SDN05,name,"South Miami Heights, Princeton & Goulds",,
+33100,sd,33100-SDN08,name,Cutler Bay & Palmetto Bay,,
+33100,community,12086-03-08608-06,move,,33100-SDN09,Lake Belt/Pennsuco is in NW Dade beside Doral and Medley; it is detached from the Homestead SD
+33100,community,33100-SD033-01,rename,Central Leisure City,,Area is 100% Leisure City CDP; Naranja is a separate area
+33100,community,33100-SD033-03,rename,Naranja (East),,Allapattah is a central Miami neighbourhood; this area is in South Dade near Naranja
+33100,community,33100-SD007-02,rename,Palmetto Estates,,Area is 100% Palmetto Estates CDP; Palmetto Bay is a separate area
+33100,district,33100-DN04,name,"Kendall, Westchester & Coral Gables",,
+33100,sd,33100-SDN04,name,"Tamiami, Kendale Lakes & Kendall West",,
+33100,sd,33100-SDN07,name,Kendall & The Crossings,,
+33100,sd,33100-SDN10,name,"Westchester, Fountainebleau & Sweetwater",,
+33100,sd,33100-SDN13,name,"Coral Gables, South Miami & Pinecrest",,
+33100,community,33100-SD005-04,rename,The Hammocks (Northeast),,Area is 100% The Hammocks CDP; The Crossings is a separate area
+33100,district,33100-DN06,name,"Hialeah, Doral & Miami Lakes",,
+33100,sd,33100-SDN09,name,Doral,,
+33100,sd,33100-SDN11,name,"Miami Lakes, Hialeah Gardens & Country Club",,
+33100,sd,33100-SDN19,name,"West Little River, Opa-locka & Brownsville",,
+33100,community,33100-SD022-04,rename,Pinewood,,Area is 100% Pinewood CDP; Westview is the neighbouring area
+33100,community,33100-SD022-03,rename,Westview,,Area is 100% Westview CDP
+33100,district,33100-DN09,name,North Dade & Miami Beach,,
+33100,sd,33100-SDN17,name,Miami Gardens,,
+33100,sd,33100-SDN26,name,North Miami Beach & Golden Glades,,
+33100,sd,33100-SDN27,name,North Miami & Miami Shores,,
+33100,sd,33100-SDN34,name,Aventura & Sunny Isles Beach,,
+33100,sd,33100-SDN36,name,Miami Beach & Surfside,,
+33100,community,12086-04-08614-07,move,,33100-SDN28,Key Biscayne connects via Rickenbacker Causeway to Brickell; no bridge to Miami Beach across Government Cut
+33100,community,12086-04-08614-08,move,,33100-SDN28,Virginia Key (Miami city) is the causeway link between Brickell and Key Biscayne; move with Key Biscayne
+33100,community,33100-SD024-02,rename,North Miami Beach (East),,Area is 100% North Miami Beach; Ojus and Sunny Isles Beach are elsewhere
+33100,community,33100-SD023-03,rename,North Miami (East),,Garbled repeated name; area is 100% North Miami
+33100,community,33100-SD023-02,rename,North Miami (Central),,Area is 100% North Miami; Golden Glades is not in it
+33100,community,33100-SD023-04,rename,"Bay Harbor Islands, Surfside & Bal Harbour",,North Beach is a Miami Beach neighbourhood in another area; this is the three small towns
+33100,community,33100-SD025-01,rename,North Bay Village,,Area is 100% North Bay Village; not Normandy Isles
+33100,district,33100-DN02,name,"Hollywood, Davie & Sunrise",,
+33100,sd,33100-SDN02,name,"Davie, Weston & Sunrise",,
+33100,sd,33100-SDN15,name,Tamarac & North Lauderdale,,
+33100,sd,33100-SDN20,name,Lauderhill & Lauderdale Lakes,,
+33100,sd,33100-SDN24,name,Hollywood & Dania Beach,,
+33100,sd,33100-SDN29,name,Hallandale Beach & West Park,,
+33100,district,33100-DN02,flag,,,"877k district wraps from Tamarac to Weston and round to Hallandale; move Hollywood (SDN24) and Hallandale (SDN29) to DN05 South Broward (~600k each)"
+33100,community,33100-SD002-08,rename,North Lauderdale (South),,Area is 100% North Lauderdale; Tamarac is not in it
+33100,district,33100-DN05,name,"Pembroke Pines, Miramar & Cooper City",,
+33100,sd,33100-SDN06,name,Pembroke Pines & Cooper City,,
+33100,district,33100-DN08,name,Fort Lauderdale & North Broward,,
+33100,sd,33100-SDN16,name,Coral Springs & Parkland,,
+33100,sd,33100-SDN23,name,Coconut Creek & Margate,,
+33100,sd,33100-SDN32,name,Oakland Park & Wilton Manors,,
+33100,sd,33100-SDN37,name,Deerfield Beach & Lighthouse Point,,
+33100,sd,33100-SD004,rename,Pompano Beach,,Lighthouse Point (C SD004-04) is now in SDN37; kept name names a place no longer in it
+33100,community,33100-SD004-04,rename,Lighthouse Point & Hillsboro Beach,,Area is Lighthouse Point and Hillsboro Beach; not Deerfield Beach
+33100,community,33100-SD004-01,rename,West Pompano Beach,,Area is 100% Pompano Beach; Oakland Park is not in it
+33100,community,12011-02-01116-05,rename,Wilton Manors,,Area is 100% Wilton Manors; Coral Ridge is a Fort Lauderdale neighbourhood
+35840,district,35840-DN01,name,"Palmetto, Parrish & Lakewood Ranch",,
+35840,sd,35840-SDN01,name,"Palmetto, Palma Sola & Anna Maria Island",,
+35840,sd,35840-SDN03,name,"Parrish, Ellenton & Memphis",,
+35840,sd,35840-SDN07,name,Fort Hamer & Foxleigh,,
+35840,sd,35840-SDN08,name,Lakewood Ranch,,
+35840,community,35840-SD008-01,rename,Anna Maria Island & Cortez,,Area is Holmes Beach/Cortez/Longboat Key; Palma Sola Park duplicates the neighbouring area's name
+35840,community,35840-SD008-03,rename,Longboat Key,,Area is 100% Longboat Key; 'Northwest Sarasota' is misleading in Manatee
+35840,community,35840-SD005-03,rename,Fort Hamer,,Garbled name; Memphis and Ellenton are a separate area in another SD
+35840,district,35840-DN02,name,Greater Bradenton,,
+35840,sd,35840-SDN02,name,South Bradenton & Bayshore Gardens,,
+35840,sd,35840-SDN04,name,East Bradenton & Southeast Manatee,,
+35840,community,35840-SD004-02,rename,East Bradenton,,Garbled triple name; area is 100% Bradenton city
+35840,district,35840-DN03,name,"Sarasota, Bee Ridge & Fruitville",,
+35840,sd,35840-SDN05,name,Fruitville & The Meadows,,
+35840,community,35840-SD002-01,rename,Siesta Key & South Sarasota,,Area is South Sarasota and Siesta Key; Siesta Key is the well-known name
+35840,community,35840-SD003-03,rename,The Meadows & Kensington Park,,Area is The Meadows/Kensington Park/Desoto Lakes; Fruitville is a separate area
+35840,community,35840-SD003-05,rename,Fruitville,,Area is 100% Fruitville CDP
+35840,district,35840-DN04,name,"Venice, North Port & Englewood",,
+35840,sd,35840-SDN06,name,"Venice, Palmer Ranch & Englewood",,
+35840,community,35840-SD006-01,rename,South Venice,,Area is 100% South Venice CDP
+35840,community,35840-SD006-02,rename,Venice Gardens,,Area is 100% Venice Gardens CDP; South Venice is the neighbouring area
+35840,community,35840-SD006-04,rename,Plantation & Warm Mineral Springs,,Area is Plantation/Warm Mineral Springs with part of North Port; not South Venice
+35840,community,35840-SD003-02,rename,Osprey & Vamo,,Area is Osprey and Vamo; Palmer Ranch is the neighbouring area
+35840,community,35840-SD003-04,rename,Palmer Ranch,,Area is 100% Palmer Ranch CDP
+36740,sd,36740-SDN03,name,"Poinciana, Buenaventura Lakes & Four Corners",,
+36740,sd,36740-SDN14,name,St. Cloud,,
+36740,sd,36740-SDN03,flag,,,"Rings Kissimmee and St. Cloud from Poinciana/Celebration through Buenaventura Lakes to east Osceola; split west (Poinciana, Four Corners, Celebration) from northeast (BVL)"
+36740,community,36740-SD006-04,move,,36740-SDN14,Northwest St. Cloud is split; its other half is in SDN14 St. Cloud
+36740,community,12097-09703-07,move,,36740-SDN14,Far east Osceola (Holopaw/Harmony side) is reached via St. Cloud; it has no tie to Poinciana or Celebration
+36740,community,12097-09703-03,move,,36740-SDN14,Far northeast Osceola (Narcoossee side) adjoins St. Cloud; it has no tie to Poinciana or Celebration
+36740,community,36740-SD004-04,rename,Campbell,,Area is 100% Campbell CDP
+36740,district,36740-DN01,name,"West Orange, Apopka & Winter Park",,
+36740,sd,36740-SDN04,name,"Horizon West, Winter Garden & Hunters Creek",,
+36740,sd,36740-SDN05,name,"Pine Hills, Apopka & Ocoee",,
+36740,sd,36740-SDN08,name,Winter Park & Maitland,,
+36740,community,36740-SD020-03,move,,36740-SDN04,Bay Hill is in the southwest tourist corridor beside Windermere/Lake Butler; SDN05 otherwise runs north to Apopka
+36740,community,12095-02-09503-05,move,,36740-SDN04,Dr. Phillips belongs with the southwest tourist corridor (Williamsburg/Lake Buena Vista); it is 20 miles from Apopka
+36740,community,36740-SD020-01,rename,"Ocoee, Bay Hill & Windermere",,Lake Butler is not in this area; it is Ocoee with Bay Hill and Windermere
+36740,community,36740-SD014-05,rename,South Apopka,,Area is 100% South Apopka CDP; not Ocoee
+36740,community,36740-SD020-05,rename,Hunters Creek,,Area is 100% Hunters Creek CDP
+36740,community,36740-SD020-04,rename,Williamsburg,,Area is 100% Williamsburg CDP; not Hunters Creek
+36740,district,36740-DN02,name,"Orlando, Meadow Woods & Lake Nona",,
+36740,sd,36740-SDN06,name,"Orlando: MetroWest, Kirkman & Rosemont",,
+36740,sd,36740-SDN09,name,"Pine Castle, Oak Ridge & Belle Isle",,
+36740,sd,36740-SDN10,name,"Orlando: Downtown, Audubon Park & Conway",,
+36740,sd,36740-SDN12,name,Meadow Woods & Lake Nona,,
+36740,community,36740-SD010-05,rename,Holden Heights,,Area is 100% Holden Heights CDP; Belle Isle is a separate area
+36740,community,36740-SD010-07,rename,Belle Isle,,Area is 100% Belle Isle city; not Meadow Woods
+36740,community,36740-SD010-09,rename,Conway,,Area is 100% Conway CDP; Belle Isle is a separate area
+36740,district,36740-DN03,name,East Orange & Alafaya,,
+36740,sd,36740-SDN15,name,"Alafaya, Bithlo & Wedgefield",,
+36740,sd,36740-SDN16,name,University,,
+36740,community,36740-SD011-03,rename,Rio Pinar,,Area is 100% Rio Pinar CDP
+36740,community,36740-SD011-05,rename,Goldenrod,,Area is 100% Goldenrod CDP; Aloma is the neighbouring area
+36740,sd,36740-SDN07,name,Altamonte Springs & Wekiwa Springs,,
+36740,sd,36740-SDN11,name,"Lake Mary, Heathrow & Longwood",,
+36740,sd,36740-SDN13,name,"Sanford, Oviedo & Winter Springs",,
+36740,sd,36740-SDN13,flag,,,"270k SD joins Sanford (C 36740-SD002-03, 12117-11702-01, 36740-SD003-02, 36740-SD002-02) with Oviedo/Casselberry; move Sanford to SDN11 Lake Mary which it adjoins"
+36740,sd,36740-SDN01,name,"Leesburg, Tavares & Eustis",,
+36740,sd,36740-SDN02,name,"Clermont, Groveland & Minneola",,
+36740,community,12069-06903-01,rename,Mascotte,,Slones Ridge is obscure; area is 100% Mascotte city
+37340,district,37340-DN01,name,"Titusville, Cocoa & Viera",,
+37340,sd,37340-SDN01,name,Port St. John & Mims,,
+37340,sd,37340-SDN02,name,Titusville,,
+37340,sd,37340-SDN03,name,"Rockledge, Viera & Cocoa",,
+37340,community,37340-SD005-04,rename,Suntree & Palm Shores,,Far North Brevard is wrong for this central Brevard area by Viera; likely Suntree (verify)
+37340,district,37340-DN02,name,"Palm Bay, Melbourne & Merritt Island",,
+37340,sd,37340-SDN04,name,West Melbourne & Grant-Valkaria,,
+37340,sd,37340-SDN05,name,Merritt Island & Cocoa Beach,,
+37340,community,37340-SD003-05,move,,37340-SDN05,Melbourne Beach/Indialantic are on the barrier island with Satellite/Indian Harbour Beach; SDN04 is mainland across the lagoon
+37340,community,37340-SD003-01,rename,June Park & Grant-Valkaria,,Area is June Park and Grant-Valkaria; not Melbourne or West Melbourne
+37340,community,37340-SD003-05,rename,Melbourne Beach & Indialantic,,Area is Melbourne Beach and Indialantic; Indian Harbour Beach is a separate area
+37340,community,37340-SD003-07,rename,Micco,,Area is 100% Micco CDP; not Palm Bay
+37340,community,37340-SD002-02,rename,Melbourne (South),,Area is 100% Melbourne city; 'Palm Bay' is misleading
+37860,sd,37860-SDN01,name,Warrington & Pensacola Station,,
+37860,sd,37860-SDN02,name,"Bellview, West Pensacola & Myrtle Grove",,
+37860,sd,37860-SDN03,name,Ensley & Ferry Pass,,
+37860,community,37860-SD003-02,move,,37860-SDN03,Brent lies between Ensley and Pensacola (old Ensley/Ferry Pass/Brent SD); no tie to Bellview or Myrtle Grove on the west side
+37860,community,37860-SD002-02,rename,Bellview,,Garbled name; area is 100% Bellview CDP
+37860,community,37860-SD002-05,rename,West Pensacola,,Area is 100% West Pensacola CDP; Myrtle Grove is a separate area
+37860,community,37860-SD006-01,rename,Pensacola Beach,,Small island area by Gulf Breeze; Pensacola Station is the naval base CDP across the bay (verify)
+38940,district,38940-DN01,name,Port St. Lucie & Fort Pierce,,
+38940,sd,38940-SDN01,name,Port St. Lucie: South & West,,
+38940,sd,38940-SDN02,name,Port St. Lucie: Northwest,,
+38940,sd,38940-SDN03,name,Port St. Lucie: Northeast,,
+38940,sd,38940-SDN04,name,Port St. Lucie: East,,
+38940,community,12111-11103-03,move,,38940-SDN01,West Port St. Lucie sits in the Lakewood Park SD north of Fort Pierce; it belongs with the other West PSL areas
+38940,community,38940-SD001-03,rename,Indian River Estates,,Area is 100% Indian River Estates; not Fort Pierce
+38940,community,38940-SD001-04,rename,Hutchinson Island & River Park,,Area is Hutchinson Island South and River Park; Indian River Estates is the neighbouring area
+38940,district,38940-DN02,name,Martin County,,
+38940,sd,38940-SDN05,name,"Palm City, Port Salerno & Hobe Sound",,
+38940,sd,38940-SDN06,name,Stuart & Jensen Beach,,
+38940,community,38940-SD004-03,rename,Sewall's Point,,Area is 100% Sewall's Point; not Stuart
+45300,sd,45300-SDN08,name,"Town 'n' Country, Westchase & Citrus Park",,
+45300,sd,45300-SDN09,name,"Keystone, Lutz & Cheval",,
+45300,sd,45300-SDN13,name,"Carrollwood, Lake Magdalene & University",,
+45300,community,45300-SD010-04,rename,Southwest University (Central),,Area is 100% University CDP; Lutz is in another SD
+45300,sd,45300-SDN12,name,Tampa: South Tampa & West Tampa,,
+45300,sd,45300-SDN14,name,Tampa: Downtown & Seminole Heights,,
+45300,sd,45300-SDN16,name,Tampa: New Tampa & USF,,
+45300,district,45300-DN01,name,West Pasco & Land O' Lakes,,
+45300,sd,45300-SDN04,name,"Holiday, New Port Richey & Bayonet Point",,
+45300,sd,45300-SDN06,name,"Hudson, Seven Springs & Trinity",,
+45300,community,45300-SD007-02,move,,45300-SDN15,Land O' Lakes is split: its Connerton side is in SDN15; this part sits with Hudson/Trinity on the far side of Pasco
+45300,community,45300-SD005-01,rename,Hudson & Port Richey,,Area is Hudson and Port Richey; Bayonet Point is a separate area
+45300,community,45300-SD006-05,rename,Shady Hills & Heritage Pines,,Area is Shady Hills/Heritage Pines/Meadow Oaks; Hudson is elsewhere
+45300,community,45300-SD005-04,rename,River Ridge & Moon Lake,,Area is River Ridge and Moon Lake CDPs
+45300,community,45300-SD004-04,rename,Elfers,,Area is 100% Elfers CDP; Beacon Square is the neighbouring area
+45300,community,45300-SD004-01,rename,Beacon Square & Key Vista,,Area is Beacon Square and Key Vista; Elfers is the neighbouring area
+45300,district,45300-DN02,name,"Brandon, Riverview & Sun City Center",,
+45300,sd,45300-SDN07,name,"Sun City Center, Ruskin & Apollo Beach",,
+45300,sd,45300-SDN18,name,"Riverview, Fish Hawk & Bloomingdale",,
+45300,community,45300-SD017-02,rename,Central Wimauma,,Area is 100% Wimauma CDP; Ruskin is not in it
+45300,district,45300-DN03,name,Hernando County & East Pasco,,
+45300,sd,45300-SDN10,name,Brooksville & Weeki Wachee,,
+45300,sd,45300-SDN11,name,Spring Hill,,
+45300,sd,45300-SDN15,name,"Zephyrhills, Dade City & Connerton",,
+45300,sd,45300-SDN19,name,Wesley Chapel & Pebble Creek,,
+45300,community,45300-SD024-05,rename,Brookridge & High Point,,Area is Brookridge and High Point CDPs; not Weeki Wachee or Hill 'n Dale
+45300,community,45300-SD024-01,rename,Weeki Wachee & Hernando Beach,,Area is North Weeki Wachee/Hernando Beach/Weeki Wachee Gardens; not Spring Hill
+45300,community,45300-SD024-06,rename,Ridge Manor,,Area is 100% Ridge Manor CDP
+45300,community,45300-SD007-01,rename,Connerton,,Area is 100% Connerton CDP
+45300,community,45300-SD006-13,rename,Zephyrhills,,Area is 100% Zephyrhills city
+45300,community,45300-SD006-12,rename,Zephyrhills South & West,,Area is Zephyrhills South and Zephyrhills West CDPs
+45300,district,45300-DN04,name,East Hillsborough,,
+45300,sd,45300-SDN17,name,"Temple Terrace, Plant City & Valrico",,
+45300,community,45300-SD014-02,rename,East Lake-Orient Park,,Area is 100% East Lake-Orient Park; Brandon is not in it
+45300,community,45300-SD014-04,rename,Mango & Seffner,,Area is Mango and Seffner; Valrico is not in it
+45300,sd,45300-SDN03,name,"Palm Harbor, Dunedin & Tarpon Springs",,
+45300,sd,45300-SDN01,name,Largo & Belleair,,
+45300,sd,45300-SDN02,name,"Seminole, Bardmoor & Gulf Beaches",,
+45300,sd,45300-SDN05,name,Pinellas Park & Lealman,,
+45300,community,12103-01-10308-03,move,,45300-SD023,"Gulfport/South Pasadena are enclosed by St. Petersburg; in SDN02 they are linked to Walsingham only via the beaches"
+45300,community,45300-SD020-01,rename,Indian Rocks Beach & West Largo,,'Largo (East)' is wrong: area includes Indian Rocks Beach and other beach towns west of Largo
+45300,community,45300-SD020-04,rename,Southeast Largo,,Area is 100% Largo; Clearwater is not in it
+45300,community,45300-SD020-02,rename,Belleair & Belleair Bluffs,,Area is Belleair/Belleair Bluffs/Harbor Bluffs; not Clearwater or Largo
+45300,community,45300-SD019-04,rename,Bardmoor,,Area is 100% Bardmoor CDP
+45300,community,45300-SD021-01,rename,Seminole,,Area is 100% Seminole city; Pinellas Park is not in it
+12260,sd,12260-SDN01,name,South Augusta & Waynesboro,,
+12260,sd,12260-SDN02,name,Augusta: Downtown & West Augusta,,
+12260,district,12260-DN01,name,Columbia County & Thomson,,
+12260,community,12260-SD001-01,rename,Harlem,,Maddox is obscure; area is 100% Harlem city
+12260,district,12260-DN02,name,Aiken & North Augusta,,
+12260,sd,12260-SDN03,name,North Augusta & Belvedere,,
+12260,sd,12260-SDN04,name,Wood Valley & New Ellenton,,
+12260,sd,12260-SDN05,name,Aiken,,
+12260,community,12260-SD003-05,rename,New Ellenton,,Area is 100% New Ellenton; Belvedere and Clearwater are elsewhere
+12060,district,12060-DN05,name,"Forsyth, Jasper & Dahlonega",,
+12060,sd,12060-SDN27,name,North Forsyth,,
+12060,sd,12060-SDN29,name,Cumming & South Forsyth,,
+12060,community,13117-00702-01,rename,Cumming,,Pirkle Woods is obscure; area is 100% Cumming city
+12060,community,12060-SD029-02,rename,Dawsonville,,Dougherty is obscure; area is 100% Dawsonville city
+12060,district,12060-DN07,name,"Duluth, Norcross & Lawrenceville",,
+12060,sd,12060-SDN25,name,"Duluth, Peachtree Corners & Norcross",,
+12060,sd,12060-SDN28,name,Lilburn & Central Gwinnett,,
+12060,sd,12060-SDN32,name,Lawrenceville,,
+12060,sd,12060-SDN33,name,Sweet Water & Heritage Station,,
+12060,district,12060-DN08,name,"Snellville, Dacula & Buford",,
+12060,sd,12060-SDN31,name,Snellville & Loganville,,
+12060,sd,12060-SDN34,name,"Sugar Hill, Buford & Suwanee",,
+12060,sd,12060-SDN35,name,"Dacula, Grayson & Hog Mountain",,
+12060,community,12060-SD027-02,rename,Loganville,,Rose Garden is obscure; area is 100% Loganville city
+12060,community,13135-01-01603-03,rename,Dacula,,Woodland Springs is obscure; area is 100% Dacula city
+12060,sd,12060-SDN17,name,"Brookhaven, Dunwoody & Chamblee",,
+12060,sd,12060-SDN18,name,Decatur & Druid Hills,,
+12060,sd,12060-SDN19,name,Gresham Park & South DeKalb,,
+12060,sd,12060-SDN21,name,"Stone Mountain, Clarkston & Belvedere Park",,
+12060,sd,12060-SDN22,name,Tucker & Doraville,,
+12060,sd,12060-SDN30,name,"Stonecrest, Redan & Lithonia",,
+12060,community,12060-SD001-03,move,,12060-SDN18,"SDN21 wraps round Decatur; North Decatur adjoins Decatur/Druid Hills, not Candler-McAfee or Stone Mountain"
+12060,community,12060-SD001-04,move,,12060-SDN18,Scottdale adjoins North Decatur and Decatur; far from Panthersville and Stone Mountain
+12060,community,12060-SD003-04,move,,12060-SDN19,Candler-McAfee lies south of Decatur by Gresham Park; SDN21 otherwise reaches north of Decatur
+12060,community,12060-SD003-03,move,,12060-SDN19,Panthersville is south DeKalb beside Candler-McAfee and Gresham Park
+12060,community,12060-SD001-01,rename,Druid Hills,,'Northeast Atlanta' is misleading; area is mainly Druid Hills CDP
+12060,community,12060-SD003-11,rename,Lithonia,,Rock Chapel is a road name; area is 100% Lithonia city
+12060,sd,12060-SDN20,name,Alpharetta & Milton,,
+12060,sd,12060-SDN26,name,Johns Creek,,
+12060,district,12060-DN03,name,Atlanta & South Fulton,,
+12060,sd,12060-SDN02,name,"South Fulton, Union City & Fairburn",,
+12060,sd,12060-SDN09,name,Atlanta: Westside & Cascade,,
+12060,sd,12060-SDN11,name,"East Point, College Park & Hapeville",,
+12060,sd,12060-SDN13,name,Atlanta: Buckhead & Morningside,,
+12060,sd,12060-SDN14,name,Atlanta: Grant Park & East Atlanta,,
+12060,sd,12060-SDN15,name,Atlanta: Downtown & Midtown,,
+12060,community,13121-01-01406-01,move,,12060-SDN15,Georgia Tech adjoins Midtown and Home Park; it has little in common with Cascade and Collier Heights
+12060,community,12060-SD040-03,rename,Fairburn,,Area is 100% Fairburn city; Palmetto is the neighbouring area
+12060,community,12060-SD040-01,rename,Palmetto & Chattahoochee Hills,,Area is Palmetto and Chattahoochee Hills; not Fairburn
+12060,community,12060-SD035-01,rename,Euharlee,,Five Forks is obscure; area is 100% Euharlee
+12060,community,12060-SD035-04,rename,Adairsville,,Five Forks is obscure; area is 100% Adairsville
+12060,sd,12060-SDN04,name,Hickory Flat & Macedonia,,
+12060,sd,12060-SDN08,name,"Woodstock, Canton & Holly Springs",,
+12060,sd,12060-SDN04,flag,,,"Doughnut of unincorporated Cherokee around the cities in SDN08 (e.g. Towne Lake split from Woodstock); better split south (Woodstock side) vs north (Canton side)"
+12060,district,12060-DN01,name,West Metro,,
+12060,community,12060-SD005-06,rename,Villa Rica (West),,Driskolls is obscure; area is Villa Rica city (Carroll side)
+12060,community,12060-SD005-05,rename,Fairfield Plantation,,Driskolls is obscure; area is 100% Fairfield Plantation CDP
+12060,community,12060-SD005-03,rename,Temple,,Driskolls is obscure; area is 100% Temple city
+12060,community,13149-01,rename,Heard County,,Whispering Pines is obscure; area is all of Heard County
+12060,district,12060-DN02,name,Cobb County,,
+12060,sd,12060-SDN01,name,West Cobb & Powder Springs,,
+12060,sd,12060-SDN03,name,Kennesaw & Acworth,,
+12060,sd,12060-SDN05,name,North Cobb,,
+12060,sd,12060-SDN06,name,Marietta,,
+12060,sd,12060-SDN07,name,"South Cobb, Vinings & Fair Oaks",,
+12060,sd,12060-SDN10,name,East Cobb,,
+12060,district,12060-DN04,name,"Clayton, Fayette & Spalding",,
+12060,sd,12060-SDN12,name,Riverdale & North Clayton,,
+12060,sd,12060-SDN16,name,"Forest Park, Jonesboro & Lovejoy",,
+12060,community,13063-02302-02,rename,Jonesboro,,Charlotte Woods is obscure; area is 100% Jonesboro city
+12060,community,12060-SD012-02,rename,Irondale & Bonanza,,Area is Irondale and Bonanza CDPs; Lovejoy is the neighbouring area
+12060,community,12060-SD012-03,rename,Lovejoy,,Area is 100% Lovejoy city
+12060,community,12060-SD010-02,rename,Tyrone,,Area is 100% Tyrone town; not Peachtree City
+12060,community,12060-SD011-01,rename,Experiment,,Pleasant Grove is obscure; area is 100% Experiment CDP
+12060,community,13199-01,rename,Meriwether County,,Area is Meriwether County; its main town is Manchester (Greenville is the seat)
+12060,district,12060-DN06,name,"Henry, Newton & Walton",,
+12060,sd,12060-SDN23,name,"McDonough, Locust Grove & Hampton",,
+12060,sd,12060-SDN24,name,Stockbridge,,
+12060,district,12060-DN06,flag,,,"726k arc from Winder (Barrow) to Locust Grove (Henry), 60+ miles; move SD025 Winder, Auburn & Bethlehem to DN08 East Gwinnett, which it adjoins at Dacula"
+12060,community,12060-SD013-01,rename,Hampton & Heron Bay,,Area is Heron Bay and Hampton; Locust Grove is elsewhere
+12060,community,13159-01,rename,Monticello,,Bethel is obscure; area is Monticello/Jasper County
+12060,community,12060-SD024-04,rename,Social Circle,,Area is 100% Social Circle city
+12060,community,12060-SD025-02,rename,Auburn,,Area is 100% Auburn city; Bethlehem is a separate area
+12060,community,12060-SD025-05,rename,Statham (East),,Mulberry duplicates a Gwinnett area name and is not in Barrow
+12060,community,12060-SD025-03,rename,Statham (Central),,Mulberry duplicates a Gwinnett area name and is not in Barrow
+12060,community,12060-SD025-01,rename,Statham (West),,Mulberry duplicates a Gwinnett area name and is not in Barrow

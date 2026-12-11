@@ -9,7 +9,7 @@ usage: python3 carry31.py
 import collections, csv, glob, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-A, B = os.path.join(HERE, "out31"), os.path.join(HERE, "out31b")
+A, B = os.path.join(HERE, "out31"), os.path.join(HERE, os.environ.get("OUT31", "out31b"))
 
 
 def main():
@@ -59,7 +59,7 @@ def main():
             q["note"] = (q.get("note", "") + f" [first run {r.get('id')}]")[:300]; out.append(q); nflag += 1
     os.makedirs(os.path.join(B, "review"), exist_ok=True)
     cols = ["cbsa", "level", "id", "action", "name", "move_to", "note"]
-    w = csv.DictWriter(open(os.path.join(B, "review", "carried.csv"), "w"), fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(out)
+    w = csv.DictWriter(open(os.path.join(B, "review", "group_carried.csv"), "w"), fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(out)
     w = csv.DictWriter(open(os.path.join(B, "review", "unnamed.csv"), "w"), fieldnames=list(unnamed[0]) if unnamed else ["id"]); w.writeheader(); w.writerows(unnamed)
     print(f"names carried {sum(1 for o in out if o['action'] in ('name', 'rename') and o['level'] != 'community')}, community renames "
           f"{sum(1 for o in out if o['level'] == 'community' and o['action'] == 'rename')}, moves {nmov} of {sum(1 for r in rev if r.get('action') == 'move')}, "
