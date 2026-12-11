@@ -40,10 +40,10 @@ def county_pay(counties):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
     a = ap.parse_args(); bk.bx.CACHE = a.cache; bk.bx.fix_hash_seed()
-    com_of, parent = {}, {}
+    com_of, parent, county = {}, {}, {}
     for r in csv.DictReader(open(os.path.join(P, "crosswalk_tract_community.csv"))):
         com_of[r["tract_geoid"]] = r["community_id"]; parent[r["community_id"]] = r["parent_id"]
-    county = {k: k[:5] for k in parent}
+        county[r["community_id"]] = r["unit_id"][:5]   # 3.0 IDs start with the sub-district; areas never cross a county
     counties = set(county.values())
     keys = collections.defaultdict(collections.Counter)
     lk, bands = bk.lodes_keys(com_of)

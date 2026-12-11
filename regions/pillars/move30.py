@@ -58,14 +58,17 @@ def main():
         d = json.load(open(f)); rows = d.get("rows")
         if name in SKIP or not isinstance(rows, dict):
             continue
-        if not (old_units - new_units) & set(rows) and all(u in rows for u in new_units if any(o in rows for o in old_units)) and \
+        if d.get("geography_release") == "3.0" or any("-SD" in k for k in (d.get("subareas") or {})) or \
+                not (old_units - new_units) & set(rows) and all(u in rows for u in new_units if any(o in rows for o in old_units)) and \
                 not any(k in d.get("subareas", {}) for k in list(osa.values())[:50]):
             print(f"{os.path.relpath(f, HERE)}: already on 3.0"); continue
         fields = d["fields"]; add = set(d["additive"]) if d.get("additive") else set(fields)
         ia = [i for i, x in enumerate(fields) if x in add]
         S = d.get("subareas") or {}
         w = (lambda t: p25.get(t, 0.0) + 0.01) if name in CONTEXT else (lambda t: jobs.get(t, 0.0) + 0.01)
-        fine = lambda t: osa[t] if osa.get(t) in S else ou[t]
+        # a 2.2 unit with subarea rows is shared from them only: a subarea missing from the file holds nothing (zero)
+        with_s = {ou[t] for t in ou if osa.get(t) in S}
+        fine = lambda t: osa[t] if osa.get(t) and ou[t] in with_s else ou[t]
         val = lambda k: S[k] if k in S else rows.get(k)
         W = collections.Counter()   # every tract of a fine area counts in its weight
         for t in ou:
@@ -94,6 +97,7 @@ def main():
                     for inst, x in C[k].items():
                         cc[key][inst] += x * sh
         tot0 = [sum(rows[o][i] for o in rows if num(rows[o][i])) for i in ia]
+        abs0 = [sum(abs(rows[o][i]) for o in rows if num(rows[o][i])) for i in ia]   # scale for fields that net out (migration)
         for o in old_units:
             rows.pop(o, None)
         for u in has_u:
@@ -106,7 +110,7 @@ def main():
                 if i not in ia:
                     rows[u][i] = rows0.get(lu, [None] * len(fields))[i]
         tot1 = [sum(rows[o][i] for o in rows if num(rows[o][i])) for i in ia]
-        gap = max((abs(x - y) / abs(x) for x, y in zip(tot0, tot1) if x), default=0.0)
+        gap = max((abs(x - y) / z for x, y, z in zip(tot0, tot1, abs0) if z), default=0.0)
         assert gap < 0.002, (name, gap)
         d["rows"] = dict(sorted(rows.items()))
         if S:
@@ -121,6 +125,7 @@ def main():
         if isinstance(d.get("levels"), dict) and isinstance(d["levels"].get("unit"), dict):
             for o in old_units - new_units:
                 d["levels"]["unit"].pop(o, None)
+        d["geography_release"] = "3.0"
         json.dump(d, open(f, "w"), separators=(",", ":"))
         print(f"{os.path.relpath(f, HERE)}: {len(has_u)} re-cut units, {len(has_s) if S else 0} sub-districts "
               f"({'residents' if name in CONTEXT else 'jobs'}, modelled); totals within {gap:.1e}")

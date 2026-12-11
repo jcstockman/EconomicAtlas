@@ -34,23 +34,24 @@ def main():
     xc = list(csv.DictReader(open(xcp))) if os.path.exists(xcp) else []
     split_u = {r["unit_id"] for r in xw if r.get("split") == "True"} | {r["unit_id"] for r in xs}
     split_s = {r["subarea_id"] for r in xs if r.get("split") == "True"}
-    vals = {**units, **{r["subarea_id"]: r for r in rd("indicators_subareas.csv")}, **{r["community_id"]: r for r in rd("indicators_communities.csv")}}
+    # (kept 2.2 community IDs such as 35043-02 can equal a 3.0 unit piece ID, so members are looked up by level)
+    vals = {"u": units, "s": {r["subarea_id"]: r for r in rd("indicators_subareas.csv")}, "c": {r["community_id"]: r for r in rd("indicators_communities.csv")}}
     for lvl, key in (("districts", "district_id"), ("subregions", "subregion_id"), ("metros", "cbsa")):
         mem = collections.defaultdict(list)
         for r in xw:   # units split between districts add by their subareas, or by community areas where those are split too
             if r[key] and (key == "cbsa" or r["unit_id"] not in split_u):
-                mem[r[key]].append(r["unit_id"])
+                mem[r[key]].append(("u", r["unit_id"]))
         for r in (xs if key != "cbsa" else []):
             if r[key] and r["subarea_id"] not in split_s:
-                mem[r[key]].append(r["subarea_id"])
+                mem[r[key]].append(("s", r["subarea_id"]))
         for r in (xc if key != "cbsa" else []):
             if r[key] and (r["parent_id"] in split_s or (r["parent_id"] == r["unit_id"] and r["unit_id"] in split_u)):
-                mem[r[key]].append(r["community_id"])
+                mem[r[key]].append(("c", r["community_id"]))
         for r in rd(f"indicators_{lvl}.csv"):
             for i in ("pop2025", "households", "qcew_jobs"):
-                if r[i] == "" or any(vals[m][i] == "" for m in mem[r[key]]):
+                if r[i] == "" or any(vals[lv][m][i] == "" for lv, m in mem[r[key]]):
                     continue
-                s = sum(float(vals[m][i]) for m in mem[r[key]])
+                s = sum(float(vals[lv][m][i]) for lv, m in mem[r[key]])
                 if abs(s - float(r[i])) > len(mem[r[key]]):  # rounding per unit
                     fails["additivity"].append(f"{lvl} {r[key]} {i}: {r[i]} vs {s:,.0f}")
 
