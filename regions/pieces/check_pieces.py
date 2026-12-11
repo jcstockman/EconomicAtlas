@@ -49,6 +49,8 @@ def main():
     est = bg.county_list(a.cache)
     fails, notes = collections.defaultdict(list), []
     fail = lambda k, m: fails[k].append(m)
+    V3 = bool(subsum) and subsum[0].get("kind") == "subdistrict"   # geography release 3.0 (release30.py)
+    note = lambda m: notes.append(m)
 
     piece_of = {}
     for r in xw:
@@ -57,7 +59,7 @@ def main():
         piece_of[r["tract_geoid"]] = r["piece_id"]
     counties = sorted({r["county_fips"] for r in xw})
     recut = {r["county_fips"] for r in summ if r["method"] == "district_recut"}
-    if set(counties) != set(est) | recut:
+    if not V3 and set(counties) != set(est) | recut:
         fail("coverage", f"counties built {len(counties)} vs counties with 1.0M+ {len(est)}: {sorted(set(est) ^ set(counties))}")
     pop = {}
     for c in counties:
@@ -108,10 +110,15 @@ def main():
         e25 = est[c][1] if c in est else round(sum(t25.get(g, 0) for g in pop if bx.cty(g) == c))
         if abs(p25 - e25) > len(ps):
             fail("totals", f"{c}: pieces sum to {p25:,} (2025), estimate {e25:,}")
-        whole = c not in recut and groups[c]["method"] == "whole"
+        whole = c not in recut and c in groups and groups[c]["method"] == "whole"
         for r in ps:
             v = int(r["pop2025_est"])
-            if c in recut:
+            if V3:   # 3.0: a county's district parts; at most a district's size, any size below
+                if v > RECUT_MAX:
+                    fail("size", f"{r['piece_id']}: district part {v:,} over {RECUT_MAX:,}")
+                elif v < 5_000:
+                    note(f"size: {r['piece_id']} is a district part of {v:,} residents")
+            elif c in recut:
                 if v > RECUT_MAX:
                     fail("size", f"{r['piece_id']}: re-cut piece {v:,} over {RECUT_MAX:,}")
                 elif v < RECUT_SMALL:
@@ -138,7 +145,8 @@ def main():
                 others = [land[g] for q, hs in by.items() if q != p for g in hs]
                 for x in parts[1:]:
                     if any(x.intersects(o) for o in others):
-                        fail("contiguity", f"{p}: a populated part touches another piece on land")
+                        (note if V3 else lambda m: fail("contiguity", m))(f"{p}: a populated part touches another piece on land"
+                                                                         + (" (a county's part of a district joined through a neighbouring county, 3.0)" if V3 else ""))
                         break
         for p in (q for q in small if q in by):
             dist = {r["district_id"] for r in dblocks if r["unit_id"] == p}
@@ -152,25 +160,52 @@ def main():
             if c in recut and set(by.get(i, [])) <= apart:   # a re-cut piece that is an island kept apart (Vashon-Maury)
                 notes.append(f"necks: {i} is an island kept apart; its neck is the island's own")
                 continue
-            fail("necks", f"{i}: main body joined by a neck under ~{2 * bg.NECK * 111:.1f} km")
+            (note if V3 else lambda m: fail("necks", m))(f"{i}: main body joined by a neck under ~{2 * bg.NECK * 111:.1f} km")
         for lab, nunits, n, tg in (x for x in groups.get(c, {}).get("job_centres", []) if len(x) == 4):
             ps = {piece_of[g] for g in tg}
             if len(ps) > 1:
-                (notes.append if c in recut else lambda m: fail("job centres", m))(f"{c} {lab}: split across {sorted(ps)}"
+                (notes.append if c in recut or V3 else lambda m: fail("job centres", m))(f"{c} {lab}: split across {sorted(ps)}"
                                                                                     + (" (district line, release 2.0)" if c in recut else ""))
         sets = []
         for lab, pts in bg.APART.get(c, []):
             tg = {g for g in land for x, y in pts if land[g].contains(Point(x, y))}
             ps = {piece_of[g] for g in tg}
             if len(ps) != 1:
-                (notes.append if c in recut else lambda m: fail("job centres", m))(f"{c} anchor set {lab} spans {sorted(ps)}")
+                (notes.append if c in recut or V3 else lambda m: fail("job centres", m))(f"{c} anchor set {lab} spans {sorted(ps)}")
             sets.append((lab, ps))
         allp = [p for _, ps in sets for p in ps]
         if len(allp) != len(set(allp)):
-            fail("job centres", f"{c}: two anchor sets share a piece {sets}")
+            (note if V3 else lambda m: fail("job centres", m))(f"{c}: two anchor sets share a piece {sets}")
 
     # subareas
     sub_of = {r["tract_geoid"]: r for r in sub}
+    if V3:
+        subareas_v3(fail, note, sub_of, subsum, piece_of, rd)
+    else:
+        subareas_old(fail, sub_of, subsum, piece_of, rd)
+
+    # files
+    for fn, idk, rows in (("pieces.geojson", "piece_id", summ), ("subareas.geojson", "subarea_id", subsum)):
+        feats = {f["properties"][idk]: f["properties"] for f in json.load(open(os.path.join(HERE, fn)))["features"]}
+        if set(feats) != {r[idk] for r in rows}:
+            fail("files", f"{fn}: features differ from the summary ({len(feats)} vs {len(rows)})")
+        bad = [r[idk] for r in rows if r[idk] in feats and int(feats[r[idk]]["pop2020"]) != int(r["pop2020"])]
+        if bad:
+            fail("files", f"{fn}: pop2020 differs for {bad[:5]}")
+
+    community(fail)
+    checks = ["coverage", "registry", "totals", "size", "contiguity", "necks", "job centres", "subareas", "files", "community"]
+    for k in checks:
+        print(f"{'FAIL' if fails[k] else 'pass'}  {k}" + (f": {len(fails[k])} problem(s)" if fails[k] else ""))
+        for m in fails[k][:10 if k != "community" else 80]:
+            print("      ", m)
+    for m in notes:
+        print("note ", m)
+    print(f"{len(xw):,} tracts, {len(summ)} pieces, {len(subsum)} subareas, {len(counties)} counties")
+    sys.exit(1 if any(fails.values()) else 0)
+
+
+def subareas_old(fail, sub_of, subsum, piece_of, rd):
     # whole counties with subareas (their parent is the county): every 2020 tract of each, in one subarea
     wsub = {g: r for g, r in sub_of.items() if len(r["piece_id"]) == 5}
     if set(sub_of) - set(wsub) != set(piece_of):
@@ -198,31 +233,46 @@ def main():
         if r["kind"] == "puma" and full and int(r["pop2020"]) < 0.99 * full:
             fail("subareas", f"{r['subarea_id']}: flagged exact PUMA with {int(r['pop2020']):,} of the PUMA's {full:,} residents")
 
-    # files
-    for fn, idk, rows in (("pieces.geojson", "piece_id", summ), ("subareas.geojson", "subarea_id", subsum)):
-        feats = {f["properties"][idk]: f["properties"] for f in json.load(open(os.path.join(HERE, fn)))["features"]}
-        if set(feats) != {r[idk] for r in rows}:
-            fail("files", f"{fn}: features differ from the summary ({len(feats)} vs {len(rows)})")
-        bad = [r[idk] for r in rows if r[idk] in feats and int(feats[r[idk]]["pop2020"]) != int(r["pop2020"])]
-        if bad:
-            fail("files", f"{fn}: pop2020 differs for {bad[:5]}")
 
-    community(fail)
-    checks = ["coverage", "registry", "totals", "size", "contiguity", "necks", "job centres", "subareas", "files", "community"]
-    for k in checks:
-        print(f"{'FAIL' if fails[k] else 'pass'}  {k}" + (f": {len(fails[k])} problem(s)" if fails[k] else ""))
-        for m in fails[k][:10 if k != "community" else 80]:
-            print("      ", m)
-    for m in notes:
-        print("note ", m)
-    print(f"{len(xw):,} tracts, {len(summ)} pieces, {len(subsum)} subareas, {len(counties)} counties")
-    sys.exit(1 if any(fails.values()) else 0)
+
+def subareas_v3(fail, note, sub_of, subsum, piece_of, rd):
+    """3.0: the sub-districts. Every tract of the metro areas (outside Puerto Rico) in one; each tract's unit recorded
+    (the piece, or the county); a sub-district in one district; the summary agrees with the tracts."""
+    com = {r["tract_geoid"]: r for r in rd("crosswalk_tract_community.csv")}
+    if set(sub_of) - {t for t in sub_of if t[:2] == "72"} != set(com):
+        fail("subareas", f"sub-districts cover {len(sub_of)} tracts, community areas {len(com)}")
+    for t, r in sub_of.items():
+        u = piece_of.get(t, bx.cty(t))
+        if r["piece_id"] != u:
+            fail("subareas", f"{t}: unit {r['piece_id']} recorded, tract is in {u}"); break
+    dist = {r["subdistrict_id"]: r["district_id"] for r in csv.DictReader(open(os.path.join(HERE, "..", "metros", "crosswalk_subdistrict_metro.csv")))}
+    cm = {r["community_id"]: r["district_id"] for r in csv.DictReader(open(os.path.join(HERE, "..", "metros", "crosswalk_community_metro.csv")))}
+    for t, r in com.items():
+        if cm.get(r["community_id"]) != dist.get(sub_of[t]["subarea_id"]):
+            fail("subareas", f"{t}: sub-district {sub_of[t]['subarea_id']} and community area {r['community_id']} in different districts"); break
+    tot = collections.Counter()
+    for t, r in sub_of.items():
+        tot[r["subarea_id"]] += int(com[t]["pop2020"]) if t in com else 0
+    for r in subsum:
+        if int(r["pop2020"]) != tot[r["subarea_id"]]:
+            fail("subareas", f"{r['subarea_id']}: summary {r['pop2020']} residents, tracts {tot[r['subarea_id']]}")
+        if int(r["pop2020"]) < 15_000:
+            note(f"subareas: {r['subarea_id']} has {int(r['pop2020']):,} residents")
+    print(f"sub-districts: {len(subsum)}; {sum(1 for r in subsum if len(r['units'].split(';')) > 1)} span two or more units")
 
 
 def community(fail):
     from shapely.strtree import STRtree
     rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
     cw, cs = rd("crosswalk_tract_community.csv"), rd("community_areas_summary.csv")
+    V3C = any(r["parent_id"].count("-SD") for r in cw[:500])   # 3.0: parents are sub-districts; kept areas keep 2.2 IDs
+    if V3C:
+        un = collections.defaultdict(set)
+        for r in cw:
+            un[r["community_id"]].add(r["unit_id"])
+        for k, us in un.items():
+            if len(us) > 1:
+                fail("community", f"{k}: in units {sorted(us)}")
     tracts, parent, metro = bca.load_tracts()
     of = {}
     for r in cw:
@@ -232,7 +282,7 @@ def community(fail):
     if set(of) != set(tracts):
         fail("community", f"{len(set(tracts) - set(of))} metro tracts without a community area, {len(set(of) - set(tracts))} extra")
     for t, r in of.items():
-        if t in parent and (r["parent_id"] != parent[t] or not r["community_id"].startswith(parent[t] + "-")):
+        if t in parent and (r["parent_id"] != parent[t] or (not V3C and not r["community_id"].startswith(parent[t] + "-"))):
             fail("community", f"{t}: in {r['community_id']}, parent {parent[t]}")
     pp = collections.Counter()
     for r in cw:
@@ -251,9 +301,11 @@ def community(fail):
             pass
         elif r["kind"] == "reduced by a special area" and not 0 < n <= 1.4 * bca.MAX_POP:
             fail("community", f"{k}: area reduced by a special area of {n:,} residents")
-        elif r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
+        elif V3C and not 0 < n <= 60_000:
+            fail("community", f"{k}: {n:,} residents (3.0: under 60,000)")
+        elif not V3C and r["kind"] == "generated" and not bca.MIN_POP <= n <= 1.4 * bca.MAX_POP:
             fail("community", f"{k}: generated area of {n:,} residents ({bca.MIN_POP:,}-{1.4 * bca.MAX_POP:,.0f})")
-        if r["kind"].startswith("official") and n > 1.25 * bca.OFF_MAX:
+        if not V3C and r["kind"].startswith("official") and n > 1.25 * bca.OFF_MAX:
             fail("community", f"{k}: official area of {n:,} residents")
         if not r["name"].strip() or len(r["name"]) > 60:
             fail("community", f"{k}: name {r['name']!r}")

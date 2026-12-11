@@ -175,7 +175,8 @@ def build(g, sm_frame):
         mom[t] = (a, a * X, a * Y, a * (X * X + Y * Y) + a * a / (2 * math.pi))
     tc = lambda ts: cidx(msum(mom[t] for t in ts))
     big_principal = {j for j in g.principal if sum(r["pop"] for r in T.values() if r["jur"] == j) <= SM_MAX}
-    # ---- frame: sub-metros, with towns kept whole (principal cities across counties, suburbs within each county)
+    # ---- frame: sub-metros, with towns kept whole (principal cities across counties, suburbs within each county; a
+    # principal city of a district's size or more keeps the curated sub-metro lines)
     frame = {t: (sm_frame.get(t) or "M") for t in T}
     if any(v != "M" for v in frame.values()):
         groups = collections.defaultdict(list)
@@ -185,6 +186,10 @@ def build(g, sm_frame):
                 groups[key].append(t)
         for key, ts in groups.items():
             if sum(T[t]["pop"] for t in ts) > SM_MAX:
+                continue
+            # a principal city big enough for districts of its own follows the curated sub-metro lines (Los Angeles's
+            # valleys, Chicago's sides, Houston): kept whole it would swallow the sub-metros drawn inside it
+            if key[0] in big_principal and len(key) == 1 and sum(T[t]["pop"] for t in ts) >= district_target(g.P):
                 continue
             c = collections.Counter()
             for t in ts:
@@ -693,6 +698,17 @@ def build(g, sm_frame):
     for b in {id(b): b for _, b in attached}.values():
         binfo(b)
     recut()   # a district the outlying towns pushed past the ceiling is re-cut with them
+    # every sub-metro shows two or more districts (release 2.1): one left with a single district of twice the floor or
+    # more is cut in two
+    for f_ in {b["frame"] for b in blocks if b["frame"] != "M"}:
+        fb = [b for b in blocks if b["frame"] == f_]
+        if len(fb) == 1 and fb[0]["A"] >= 2 * lo and len(fb[0]["sd"]) > 1:
+            b0 = fb[0]; u = b0["sd"]
+            parts = split_balanced(u, 2, sd_act.get, sd_xy.get, lambda i: sd_nb[i] & u)
+            if len(parts) == 2:
+                blocks.remove(b0)
+                for p_ in parts:
+                    blocks.append(binfo({"sd": set(p_), "core": b0["core"]}))
     g.sd_nb = sd_nb
     g.outlying = [(i, sd_jur[i], round(sd_act[i]), round(min(km(sd_xy[i], sd_xy[j]) for j in urb_sd))) for i, _ in attached]
     return frame, comm, special_ids, by, sd_groups, sd_of, blocks, (Tg, lo, hi)
