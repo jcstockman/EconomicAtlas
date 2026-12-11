@@ -32,6 +32,10 @@ SD_BANDS = {"large": (150e3, 60e3, 300e3), "small": (100e3, 40e3, 210e3)}   # ta
 W_TOWN, W_CTY, W_PUMA, W_MIX, W_SIZE = 1.0, 1.0, 0.5, 1.0, 0.6
 W_CMP = {"sd": 3.0, "d": 6.0}
 COHERENT = 1.25   # above the floor, a pair merges only if its cost is under this
+# shape on full land (every tract its whole land area): rings round a core city and areas strung across mountains or
+# desert score low; a merge whose land shape falls under LAND_MIN and is clearly worse than both parts is refused
+LAND_MIN = {"sd": 0.20, "d": 0.15}
+HOLE_KM = 2.0
 
 
 def km(a, b):
@@ -39,10 +43,11 @@ def km(a, b):
 
 
 class Grp:
-    __slots__ = ("m", "A", "mom", "puma", "town", "cty", "urb", "xy", "alive", "frame", "state", "core", "tw")
+    __slots__ = ("m", "A", "mom", "puma", "town", "cty", "urb", "xy", "alive", "frame", "state", "core", "tw", "lm", "ts")
 
 
-def agglomerate(seeds, nb, T_, LO, HI, wcmp, allowed, extra=lambda a, b: 0.0, whole=lambda a, b: False):
+def agglomerate(seeds, nb, T_, LO, HI, wcmp, allowed, extra=lambda a, b: 0.0, whole=lambda a, b: False, land_min=0.0,
+                hole=lambda a, b: False):
     """seeds: {id: Grp}; nb: {id: set(ids)}; merges in place, returns {id: Grp} of survivors"""
     def clone(s):
         c = Grp()
@@ -62,6 +67,11 @@ def agglomerate(seeds, nb, T_, LO, HI, wcmp, allowed, extra=lambda a, b: 0.0, wh
                 + W_MIX * abs(a.urb - b.urb) + wcmp * loss + extra(a, b))
     def ok(a, b):
         if a.A + b.A > HI or not allowed(a, b):
+            return None
+        cl = pr.cidx(pr.msum([a.lm, b.lm]))
+        if cl < land_min and cl < min(pr.cidx(a.lm), pr.cidx(b.lm)) - 0.05:
+            return None
+        if hole(a, b):   # a ring or crescent round another area: its centre of activity lies outside it
             return None
         c = mix(a, b)
         if whole(a, b):   # two parts of a town that fits under the ceiling: the town is made whole first
@@ -88,7 +98,7 @@ def agglomerate(seeds, nb, T_, LO, HI, wcmp, allowed, extra=lambda a, b: 0.0, wh
         a, b = G[i], G[j]
         if ok(a, b) is None:
             continue
-        a.m |= b.m; a.A += b.A; a.mom = pr.msum([a.mom, b.mom])
+        a.m |= b.m; a.ts |= b.ts; a.A += b.A; a.mom = pr.msum([a.mom, b.mom]); a.lm = pr.msum([a.lm, b.lm])
         for p, v in b.puma.items():
             a.puma[p] = a.puma.get(p, 0) + v
         for p, v in b.tw.items():
@@ -114,7 +124,7 @@ def main():
     if os.environ.get("PYTHONHASHSEED") != "0":
         os.environ["PYTHONHASHSEED"] = "0"
         os.execv(sys.executable, [sys.executable] + sys.argv)
-    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--metros", default="all")
+    ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--metros", default="all"); ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     sys.path.insert(0, os.path.join(R, "metros")); sys.path.insert(0, os.path.join(R, "pieces"))
     import build_crosswalk as bx
@@ -131,7 +141,7 @@ def main():
         for r in csv.DictReader(fh):
             puma[r["STATEFP"] + r["COUNTYFP"] + r["TRACTCE"]] = r["STATEFP"] + r["PUMA5CE"]
     titles = {r["cbsa"]: r["cbsa_title"] for r in csv.DictReader(open(os.path.join(R, "metros", "districts.csv")))}
-    os.makedirs(OUT, exist_ok=True)
+    OUTD = a.out; os.makedirs(OUTD, exist_ok=True)
     metros = sorted({r["metro"] for r in rows}) if a.metros == "all" else a.metros.split(",")
     out_rows, metrics = [], []
     for m in metros:
@@ -141,10 +151,27 @@ def main():
         SDT, SDLO, SDHI = SD_BANDS["large" if big else "small"]
         Tg = pr.district_target(g.P); DLO = max(150e3, 0.5 * Tg); DHI = min(950e3, 1.6 * Tg)
         lat0 = sum(r["y"] for r in T.values()) / len(T); kx = 111.32 * math.cos(math.radians(lat0))
-        mom = {}
+        mom = {}; lmom = {}
         for t, r in T.items():
             ar = min(r["land"], r["pop"] / 100.0) * 2.59; X = r["x"] * kx; Y = r["y"] * 111.32
             mom[t] = (ar, ar * X, ar * Y, ar * (X * X + Y * Y) + ar * ar / (2 * math.pi))
+            al = max(r["land"], 0.01) * 2.59
+            lmom[t] = (al, al * X, al * Y, al * (X * X + Y * Y) + al * al / (2 * math.pi))
+        # ring test: the merged group's activity centre falls on a tract outside it, with none of its own tracts within
+        # HOLE_KM: a ring or crescent round a city (or a group strung round a bay or mountain)
+        from shapely import STRtree
+        from shapely.geometry import Point
+        tl_ = sorted(T); pts = [Point(T[t]["x"] * kx, T[t]["y"] * 111.32) for t in tl_]; tree = STRtree(pts)
+        def hole(x, y):
+            A = x.A + y.A
+            cx = (x.xy[0] * x.A + y.xy[0] * y.A) / A * kx; cy = (x.xy[1] * x.A + y.xy[1] * y.A) / A * 111.32
+            near = tl_[int(tree.nearest(Point(cx, cy)))]
+            if near in x.ts or near in y.ts:
+                return False
+            for i in tree.query(Point(cx, cy).buffer(HOLE_KM)):
+                if tl_[int(i)] in x.ts or tl_[int(i)] in y.ts:
+                    return False
+            return True
         frame = {t: (g30[t]["subregion_id"] or "M") for t in T}
         comm = {t: g30[t]["community_id"] for t in T}
         sd30 = {t: g30[t]["subdistrict_id"] for t in T}
@@ -175,8 +202,8 @@ def main():
                 if n in main_t and comm[n] != comm[t]:
                     cnb[comm[t]].add(comm[n])
         def mk(ts, key):
-            G_ = Grp(); G_.m = {key}; G_.A = sum(T[t]["act"] for t in ts) or 1.0
-            G_.mom = pr.msum(mom[t] for t in ts); G_.puma = collections.Counter()
+            G_ = Grp(); G_.m = {key}; G_.ts = set(ts); G_.A = sum(T[t]["act"] for t in ts) or 1.0
+            G_.mom = pr.msum(mom[t] for t in ts); G_.lm = pr.msum(lmom[t] for t in ts); G_.puma = collections.Counter()
             tc = collections.Counter(); cc = collections.Counter()
             for t in ts:
                 G_.puma[puma.get(t, "?")] += T[t]["act"]
@@ -203,15 +230,15 @@ def main():
         sd_whole = lambda x, y: shared(x, y, 0.9 * SDHI)
         ccell = {c: sdcell[sd30[by[c][0]]] for c in by}
         G1, N1 = agglomerate(seeds, cnb, SDT, SDLO, SDHI, W_CMP["sd"], lambda x, y: ccell[next(iter(x.m))] == ccell[next(iter(y.m))],
-                             whole=sd_whole)
+                             whole=sd_whole, land_min=LAND_MIN["sd"], hole=hole)
         G1, N1 = agglomerate(G1, N1, SDT, SDLO, SDHI * 1.15, W_CMP["sd"],
-                             lambda x, y: x.frame == y.frame and x.state == y.state and min(x.A, y.A) < SDLO)
+                             lambda x, y: x.frame == y.frame and x.state == y.state and min(x.A, y.A) < SDLO, land_min=LAND_MIN["sd"], hole=hole)
         for k in sorted(G1, key=lambda k: G1[k].A):   # orphans under a quarter of the floor: nearest in the frame
             if k in G1 and G1[k].A < 0.25 * SDLO:
                 oth = [j for j in G1 if j != k and G1[j].frame == G1[k].frame and G1[j].A >= 0.25 * SDLO]
                 if oth:
                     j = min(oth, key=lambda j: km(G1[j].xy, G1[k].xy)); G1[j].m |= G1[k].m; G1[j].A += G1[k].A
-                    G1[j].mom = pr.msum([G1[j].mom, G1[k].mom]); del G1[k]
+                    G1[j].mom = pr.msum([G1[j].mom, G1[k].mom]); G1[j].lm = pr.msum([G1[j].lm, G1[k].lm]); del G1[k]
         sd_of = {}
         for k, s in G1.items():
             for c in s.m:
@@ -249,8 +276,8 @@ def main():
             jact[(s_.frame, s_.town)] += s_.A
         d_whole = lambda x, y: shared(x, y, 0.9 * DHI) and allowed_d(x, y)
         nb_in = {k: sdnb[k] & set(inner) for k in inner}
-        G2, N2 = agglomerate(inner, nb_in, Tg, DLO, DHI, W_CMP["d"], allowed_d, core_pen, whole=d_whole)
-        G2, N2 = agglomerate(G2, N2, Tg, DLO, DHI * 1.1, W_CMP["d"], lambda x, y: x.frame == y.frame and min(x.A, y.A) < DLO, core_pen)
+        G2, N2 = agglomerate(inner, nb_in, Tg, DLO, DHI, W_CMP["d"], allowed_d, core_pen, whole=d_whole, land_min=LAND_MIN["d"], hole=hole)
+        G2, N2 = agglomerate(G2, N2, Tg, DLO, DHI * 1.1, W_CMP["d"], lambda x, y: x.frame == y.frame and min(x.A, y.A) < DLO, core_pen, land_min=LAND_MIN["d"], hole=hole)
         # still under the floor (hemmed in by big neighbours): join the touching district in the frame with most residents
         # in common PUMAs and the shortest shared line, at any size; a pair over the ceiling is re-cut in two below.
         # Areas joined to the rest only across water (islands) stay as size exceptions.
@@ -300,6 +327,22 @@ def main():
                     del G2[k]
                     for n, p_ in enumerate(parts):
                         G2[f"{k}.{n}"] = mk([t for i in p_ for t in sdts[i]], f"{k}.{n}"); G2[f"{k}.{n}"].m = set(p_)
+        # rings left by the forced steps (under-floor joins, outlying towns, cuts): a district whose activity centre lies
+        # outside it is cut in two balanced parts, repeatedly while a part is still a ring and both halves keep 60% of the floor
+        for _ in range(3):
+            for k in list(G2):
+                d = G2[k]
+                if len(d.m) < 2:
+                    continue
+                x = mk([t for i in d.m for t in sdts[i]], k); x.m = set(d.m)
+                half = Grp(); half.A = 0.0; half.ts = set(); half.xy = x.xy
+                if not hole(x, half):
+                    continue
+                parts = pr.split_balanced(d.m, 2, lambda i: seeds2[i].A, lambda i: seeds2[i].xy, lambda i: sdnb[i] & d.m)
+                if len(parts) == 2 and min(sum(seeds2[i].A for i in p_) for p_ in parts) >= 0.6 * DLO:
+                    del G2[k]
+                    for n, p_ in enumerate(parts):
+                        G2[f"{k}.r{n}"] = mk([t for i in p_ for t in sdts[i]], f"{k}.r{n}"); G2[f"{k}.r{n}"].m = set(p_)
         # repair: detached fragments of a district move to the smallest touching district in the frame
         for _ in range(3):
             d_of = {i: k for k, d in G2.items() for i in d.m}; moved = False
@@ -327,8 +370,8 @@ def main():
         print(f"{m} {titles[m][:34]:34s} sub-districts {len(set(sd30.values()))}->{len(G1)} ({sa[0]/1e3:.0f}-{sa[-1]/1e3:.0f}k)  "
               f"districts {len(set(d30.values()))}->{len(G2)} ({da[0]/1e3:.0f}-{da[-1]/1e3:.0f}k; band {DLO/1e3:.0f}-{DHI/1e3:.0f}k)", flush=True)
     import pickle
-    pickle.dump(out_rows, open(os.path.join(OUT, "raw31.pkl"), "wb"))
-    w = csv.DictWriter(open(os.path.join(OUT, "metrics31.csv"), "w"), fieldnames=list(metrics[0])); w.writeheader(); w.writerows(metrics)
+    pickle.dump(out_rows, open(os.path.join(OUTD, "raw31.pkl"), "wb"))
+    w = csv.DictWriter(open(os.path.join(OUTD, "metrics31.csv"), "w"), fieldnames=list(metrics[0])); w.writeheader(); w.writerows(metrics)
 
 
 if __name__ == "__main__":

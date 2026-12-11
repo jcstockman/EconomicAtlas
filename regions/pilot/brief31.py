@@ -8,7 +8,7 @@ usage: python3 brief31.py --groups 6
 import argparse, collections, csv, os, pickle
 
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..")
-O = os.path.join(HERE, "out31")
+O = os.path.join(HERE, os.environ.get("OUT31", "out31"))
 
 
 def main():
@@ -30,7 +30,7 @@ def main():
     areas = []; briefs = {}
     for m, rs in sorted(bym.items()):
         ids = {}
-        for lvl, new, old, pre in (("sd", "sd", "sd30", "SDN"), ("d", "district", "d30", "DN")):
+        for lvl, new, old, pre in (("sd", "sd", "sd30", os.environ.get("PRE_SD", "SDN")), ("d", "district", "d30", os.environ.get("PRE_D", "DN"))):
             ax = collections.Counter(); ao = collections.Counter(); ov = collections.Counter(); x = collections.defaultdict(list)
             for r in rs:
                 ax[r[new]] += r["act"]; ao[r[old]] += r["act"]; ov[(r[new], r[old])] += r["act"]; x[r[new]].append(r)

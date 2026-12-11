@@ -21,7 +21,7 @@ def main():
     bx.CACHE = a.cache
     import tract_land as tl
     pairs, gaps = tl.pairs(), tl.gaps()
-    raw = pickle.load(open(os.path.join(HERE, "out31", "raw31.pkl"), "rb"))
+    raw = pickle.load(open(os.path.join(HERE, os.environ.get("OUT31", "out31"), "raw31.pkl"), "rb"))
     T = {r["t"]: r for r in csv.DictReader(open(os.path.join(a.cache, "pilot_tracts.csv")))}
     for r in T.values():
         for k in ("pop", "jobs", "land", "x", "y"):
@@ -81,7 +81,7 @@ def main():
                 nat[lab][f"puma_{ver}"].append((pk, sum(r["act"] for r in rs)))
                 nat[lab][f"cv_{ver}"].append((cv, len(grp)))
             out.append(row)
-    w = csv.DictWriter(open(os.path.join(HERE, "out31", "eval31.csv"), "w"), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    w = csv.DictWriter(open(os.path.join(HERE, os.environ.get("OUT31", "out31"), "eval31.csv"), "w"), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     for lab, d in nat.items():
         wm = lambda xs: sum(v * w for v, w in xs) / sum(w for v, w in xs)
         print(f"{lab:14s} count {sum(d['n_3.0'])} -> {sum(d['n_3.1'])}; compactness {wm(d['compact_3.0']):.3f} -> {wm(d['compact_3.1']):.3f}; "

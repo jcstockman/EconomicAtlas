@@ -1,0 +1,449 @@
+cbsa,level,id,action,name,move_to,note
+13820,district,13820-DN01,name,"Hoover, Bessemer & Walker County",,
+13820,sd,13820-SDN01,name,Hueytown & Pleasant Grove,,
+13820,sd,13820-SDN02,name,Bessemer & McCalla,,
+13820,sd,13820-SDN03,name,"Gardendale, Forestdale & Adamsville",,
+13820,sd,13820-SDN04,name,Hoover,,
+13820,district,13820-DN02,name,"Shelby, St. Clair & Chilton",,
+13820,sd,13820-SDN05,name,Alabaster & Montevallo,,
+13820,sd,13820-SDN06,name,"South Hoover, Pelham & Helena",,
+13820,sd,13820-SDN08,name,"Calera, Columbiana & Chelsea",,
+13820,sd,13820-SDN10,name,"Pell City, Moody & Springville",,
+13820,district,13820-DN03,name,"Birmingham, Vestavia Hills & Trussville",,
+13820,sd,13820-SDN07,name,Blount County,,
+13820,sd,13820-SDN09,name,"Trussville, Center Point & Irondale",,
+13820,community,01127-01,rename,Carbon Hill,,Area is Carbon Hill; Edgil is an obscure label
+13820,community,13820-SD002-03,rename,Forestdale & Fultondale,,Contains Forestdale (66%) and Fultondale; no Gardendale
+13820,community,13820-SD002-04,rename,Gardendale,,Area is Gardendale city only; Fultondale is in the neighbouring area
+13820,community,13820-SD002-02,rename,Adamsville,,Area is Adamsville city
+13820,community,13820-SD002-06,rename,Tarrant,,Area is Tarrant city; Kimberly and Morris are 20 miles north
+13820,community,13820-SD003-02,rename,Grayson Valley,,Area is Grayson Valley CDP; Center Point is the neighbouring area
+13820,community,01007-01,rename,Brent,,Area is Brent city; Moffat is an obscure label
+13820,community,13820-SD011-06,rename,Columbiana,,Area is Columbiana city
+13820,community,13820-SD011-07,rename,Harpersville,,Area is Harpersville; Highland Lakes is elsewhere
+13820,community,13820-SD004-05,rename,Springville,,Area is Springville city
+13820,community,13820-SD005-04,move,,13820-SDN01,"Fairfield (low-income, Fairfield-Midfield-Brighton) is lumped with affluent Hoover; it adjoins Pleasant Grove and Hueytown in SDN01"
+13820,district,13820-DN03,flag,,,"Reaches from downtown Birmingham and Over the Mountain out to rural Blount County (SDN07, Oneonta); Blount fits better with St. Clair (DN02) or north Jefferson/Walker (DN01)"
+26620,district,26620-DN01,name,"Madison, Athens & Harvest",,
+26620,sd,26620-SDN01,name,"Hazel Green, Harvest & Monrovia",,
+26620,district,26620-DN02,name,Huntsville,,
+26620,sd,26620-SDN02,name,Huntsville: Northwest & West,,
+26620,sd,26620-SDN03,name,Huntsville: South & Downtown,,
+26620,sd,26620-SDN04,name,"Moores Mill, Big Cove & New Hope",,
+26620,community,26620-SD003-06,rename,Moores Mill,,Area is Moores Mill CDP; Meridianville is in another sub-district
+26620,community,26620-SD002-01,rename,Triana,,Area is Triana town
+26620,community,26620-SD003-08,move,,26620-SDN01,Hazel Green is split; east part sits in a SD reaching south to New Hope. Join Hazel Green (West) in SDN01
+22220,sd,22220-SDN01,name,Bella Vista,,
+22220,sd,22220-SDN02,name,Bentonville,,
+22220,community,22220-SD001-07,move,,22220-SDN01,Pea Ridge is in a ring-shaped SD with distant Siloam Springs; it adjoins Bella Vista and the other Pea Ridge part in SDN01
+22220,community,22220-SD001-08,move,,22220-SD003,Area is entirely Rogers city; belongs with the Rogers sub-district it adjoins
+22220,community,05143-00202-04,move,,22220-SD004,East Fayetteville (Fayetteville city) sits in a rural SD; join the Fayetteville sub-district
+22220,community,22220-SD006-04,rename,Tontitown,,Area is Tontitown city
+30780,district,30780-DN01,name,"Conway, Benton & Cabot",,
+30780,district,30780-DN02,name,Little Rock & North Little Rock,,
+30780,sd,30780-SDN01,name,Little Rock: West,,
+30780,sd,30780-SDN02,name,Little Rock: Southwest & Midtown,,
+30780,sd,30780-SDN03,name,Little Rock: Downtown & Central,,
+30780,community,30780-SD005-02,rename,"Lonoke, Carlisle & England",,"Contains Lonoke, Carlisle and England; Ward is a separate area"
+30780,district,30780-DN01,flag,,,"Rings Little Rock: Saline County (Benton, Bryant) south of the city joined to Faulkner and Cabot north of it. Move SD001 to DN02 or a Saline-focused district"
+38060,district,38060-DN03,name,North Phoenix,,
+38060,sd,38060-SDN08,name,Phoenix: Deer Valley,,
+38060,sd,38060-SDN09,name,Phoenix: Palmaritas & North Alhambra,,
+38060,sd,38060-SDN11,name,Phoenix: Paradise Valley & Sunnyslope,,
+38060,sd,38060-SDN13,name,Phoenix: Alhambra,,
+38060,sd,38060-SDN14,name,Phoenix: Moon Valley & Deer Valley East,,
+38060,sd,38060-SDN18,name,Phoenix: Desert Ridge & Paradise Valley,,
+38060,district,38060-DN04,name,"Central Phoenix, Tempe & Ahwatukee",,
+38060,sd,38060-SDN10,name,Phoenix: South Mountain & Laveen,,
+38060,sd,38060-SDN12,name,Phoenix: Encanto,,
+38060,sd,38060-SDN15,name,Phoenix: Ahwatukee Foothills,,
+38060,sd,38060-SDN16,name,Phoenix: Downtown & Central City,,
+38060,sd,38060-SDN17,name,Phoenix: Camelback East,,
+38060,sd,38060-SDN20,name,Tempe,,
+38060,district,38060-DN06,name,"Scottsdale, Fountain Hills & Cave Creek",,
+38060,sd,38060-SDN21,name,"Fountain Hills, Cave Creek & Rio Verde",,
+38060,district,38060-DN05,name,Chandler & Pinal County,,
+38060,sd,38060-SDN19,name,Chandler: North & Downtown,,
+38060,sd,38060-SDN22,name,"Apache Junction, Florence & Eloy",,
+38060,sd,38060-SDN23,name,Chandler: South & Sun Lakes,,
+38060,sd,38060-SDN29,name,Casa Grande,,
+38060,sd,38060-SDN31,name,San Tan Valley,,
+38060,district,38060-DN07,name,"Mesa, Gilbert & Queen Creek",,
+38060,sd,38060-SDN24,name,Mesa: Downtown & West,,
+38060,sd,38060-SDN25,name,Mesa: Central & Northeast,,
+38060,sd,38060-SDN26,name,Gilbert: North,,
+38060,sd,38060-SDN27,name,Mesa: East,,
+38060,sd,38060-SDN28,name,Gilbert: South,,
+38060,sd,38060-SDN30,name,Mesa: Far East,,
+38060,sd,38060-SDN05,name,Phoenix: Maryvale,,
+38060,sd,38060-SDN06,name,Phoenix: Laveen & Estrella,,
+38060,sd,38060-SDN07,name,Phoenix: Maryvale & West Alhambra,,
+38060,district,38060-DN01,name,Peoria & Buckeye,,
+38060,sd,38060-SDN01,name,Buckeye & Wickenburg,,
+38060,district,38060-DN02,name,"Glendale, Surprise & Goodyear",,
+38060,sd,38060-SDN02,name,Surprise & Sun City West,,
+38060,sd,38060-SDN03,name,Glendale & Citrus Park,,
+38060,sd,38060-SDN04,name,"Sun City, El Mirage & Youngtown",,
+38060,community,38060-SD025-06,rename,Far North Scottsdale,,Area is Scottsdale city; New River is a separate community west of I-17
+38060,community,38060-SD024-05,rename,Rio Verde,,Area is Rio Verde CDP; Scottsdale Ranch is in south Scottsdale
+38060,community,38060-SD023-07,rename,Carefree & Cave Creek,,Area is Carefree and Cave Creek towns; New River is further west
+38060,community,38060-SD018-01,rename,Wickenburg,,Area is Wickenburg town
+38060,community,38060-SD020-04,rename,El Mirage & Youngtown,,Contains El Mirage and Youngtown; Sun City is in neighbouring areas
+38060,community,38060-SD030-02,rename,Maryvale (West 3),,Garbled label duplicating 'Maryvale (West 2)'
+38060,community,38060-SD004-01,rename,Red Rock,,Area is Red Rock CDP (north of Marana); Arizona City is a separate community
+38060,community,04013-12-00119-02,move,,38060-SDN06,Laveen is split between districts; this Laveen area belongs with the rest of Laveen in SDN06
+38060,community,38060-SD021-02,move,,38060-SD016,Named Northwest Peoria but sits in the Buckeye/Wickenburg SD; join the adjoining Peoria SD
+38060,community,38060-SD020-01,move,,38060-SD022,Litchfield Park/Citrus Park edge adjoins NW Avondale; eases the 300k Glendale SD
+38060,sd,38060-SDN22,flag,,,"Joins Apache Junction & Gold Canyon (Mesa edge) with Eloy, Arizona City and Oracle/Saddlebrooke 60-90 mi away. Move the AJ and Gold Canyon areas to East Mesa (SDN30)"
+38060,district,38060-DN01,flag,,,"Peoria joined to Buckeye/Wickenburg only across empty desert. Swap SD016 Peoria (to DN02) with SD019 Goodyear (to DN01) so Buckeye pairs with Goodyear"
+46060,sd,46060-SDN01,name,"Vail, Picture Rocks & Tanque Verde",,
+46060,sd,46060-SDN02,name,Drexel Heights & Valencia West,,
+46060,sd,46060-SDN03,name,Casas Adobes & Flowing Wells,,
+46060,sd,46060-SDN05,name,Sahuarita & Green Valley,,
+46060,sd,46060-SDN07,name,Oro Valley & Catalina,,
+46060,sd,46060-SDN08,name,Catalina Foothills,,
+46060,district,46060-DN01,name,Tucson,,
+46060,sd,46060-SDN04,name,Tucson: North & Central,,
+46060,sd,46060-SDN06,name,Tucson: Downtown & South Side,,
+46060,sd,46060-SDN09,name,Tucson: Northeast,,
+46060,sd,46060-SDN10,name,Tucson: Civano & Far Southeast,,
+46060,sd,46060-SDN11,name,Tucson: Craycroft & Vandenberg Village,,
+46060,sd,46060-SDN12,name,Tucson: Eastside & Kingston Knolls,,
+46060,community,46060-SD005-01,rename,Three Points,,Area is Three Points CDP west of Tucson; Green Valley is 25 miles away
+46060,community,46060-SD001-01,rename,Sells & Ajo,,Area is Sells and Ajo; Green Valley is far east of it
+46060,community,46060-SD001-02,rename,Picture Rocks & Avra Valley,,Area is Picture Rocks and Avra Valley; Tucson Estates is a separate area
+46060,community,46060-SD005-04,rename,Summit,,Area is Summit CDP; Corona de Tucson and Vail are in neighbouring areas
+46060,community,46060-SD004-02,rename,Casas Adobes (North),,Area is Casas Adobes CDP; Tortolita lies north beyond Oro Valley/Marana
+46060,sd,46060-SDN01,flag,,,"A ring round Tucson: Ajo/Sells, Picture Rocks, Three Points (west) with Vail, Corona, Tanque Verde (east) 50-130 mi apart. Split west and east"
+12540,district,12540-DN01,name,"Delano, Oildale & Ridgecrest",,
+12540,sd,12540-SDN01,name,"Ridgecrest, Shafter & Rosedale",,
+12540,sd,12540-SDN04,name,Oildale,,
+12540,sd,12540-SDN07,name,Bakersfield: Mayfair & La Cresta,,
+12540,sd,12540-SDN08,name,"Rosamond, Arvin & Tehachapi",,
+12540,district,12540-DN02,name,Bakersfield,,
+12540,sd,12540-SDN02,name,Bakersfield: Old River & South,,
+12540,sd,12540-SDN03,name,Bakersfield: Downtown & Stockdale,,
+12540,sd,12540-SDN05,name,Bakersfield: East & Northeast,,
+12540,sd,12540-SDN06,name,Bakersfield: Wible Orchard & El Adobe,,
+12540,community,12540-SD009-01,rename,"Mojave, Boron & Edwards AFB",,"Contains Mojave, Edwards AFB and Boron; Ridgecrest is a separate area 50 mi north"
+12540,community,12540-SD013-02,rename,"Taft, Ford City & Frazier Park",,"Contains Taft, Ford City and Frazier Park; Millux is minor"
+12540,community,12540-SD013-03,rename,Greenfield & Weedpatch,,"Area is unincorporated Greenfield, Weedpatch and Fairfax, not Bakersfield city El Adobe"
+12540,community,12540-SD006-02,rename,East Bakersfield,,Area is East Bakersfield CDP
+12540,community,12540-SD013-04,move,,12540-SDN08,Lamont adjoins Arvin; it sits in a SD with Ridgecrest and Taft
+12540,sd,12540-SDN01,flag,,,"Joins west valley (Rosedale, Shafter, Taft) with Ridgecrest, Mojave, California City beyond the Tehachapis. Split into valley and East Kern desert SDs"
+12540,sd,12540-SDN08,flag,,,Rosamond (Antelope Valley) joined to Arvin on the valley floor across the Tehachapi Mountains; Rosamond belongs with Mojave/California City in an East Kern SD
+12540,district,12540-DN01,flag,,,"Reaches from Oildale and SW Bakersfield to Ridgecrest, Rosamond and Delano; better as a north/west valley district and a separate East Kern grouping"
+23420,district,23420-DN01,name,"Clovis, Madera & Reedley",,
+23420,sd,23420-SDN01,name,"Sanger, Kerman & Coalinga",,
+23420,sd,23420-SDN02,name,"Oakhurst, Coarsegold & Chowchilla",,
+23420,sd,23420-SDN03,name,Madera,,
+23420,sd,23420-SDN11,name,"Reedley, Selma & Parlier",,
+23420,district,23420-DN02,name,Fresno: North & West,,
+23420,sd,23420-SDN04,name,Fresno: Bullard & Highway City,,
+23420,sd,23420-SDN05,name,Fresno: Pratton & Roeding,,
+23420,sd,23420-SDN07,name,Fresno: Woodward Park & Hoover,,
+23420,district,23420-DN03,name,Fresno: Central & East,,
+23420,sd,23420-SDN06,name,Fresno: Southwest & Fresno High,,
+23420,sd,23420-SDN08,name,Fresno: Hoover & McLane,,
+23420,sd,23420-SDN09,name,Fresno: Downtown & West Roosevelt,,
+23420,sd,23420-SDN10,name,Fresno: Roosevelt,,
+23420,community,06019-02-01907-01,rename,Yokuts Valley & Auberry,,Area is Yokuts Valley (formerly Squaw Valley) and Auberry; Trimmer is an obscure label
+23420,community,23420-SD005-01,rename,Southeast Fresno & Fowler,,Area is Fresno city and Fowler; Clovis is not in it
+23420,community,23420-SD001-03,rename,Coalinga,,Area is Coalinga city; Huron is the neighbouring area
+23420,community,23420-SD001-05,rename,Huron,,Area is Huron city
+23420,community,23420-SD003-04,rename,Coarsegold & Yosemite Lakes,,Area is Yosemite Lakes and Coarsegold; Fine Gold is an obscure label
+23420,community,23420-SD003-05,rename,Oakhurst & North Fork,,Area is Oakhurst and North Fork; Fine Gold is an obscure label
+23420,community,23420-SD011-01,rename,Old Fig Garden,,Area is Old Fig Garden CDP
+23420,community,23420-SD013-02,rename,Sunnyside,,Area is Sunnyside CDP
+23420,community,06019-02-01907-03,move,,23420-SDN11,Sanger (east of Fresno) is grouped with Coalinga and Firebaugh far west; it adjoins Reedley and Parlier
+23420,community,06039-02,move,,23420-SDN03,Chowchilla is a valley town tied to Madera; it is grouped with mountain Oakhurst/Coarsegold
+23420,sd,23420-SDN01,flag,,,"A ring round Fresno: Sanger and Yokuts Valley (east) with Kerman, Mendota, Firebaugh, Coalinga (west side). Split into a West Side SD and an east SD"
+31080,district,31080-DN09,name,"Garden Grove, Westminster & Buena Park",,
+31080,sd,31080-SDN44,name,"Cypress, Seal Beach & Los Alamitos",,
+31080,sd,31080-SDN51,name,Garden Grove & Stanton,,
+31080,district,31080-DN11,name,Santa Ana & Huntington Beach,,
+31080,sd,31080-SDN49,name,Huntington Beach,,
+31080,sd,31080-SDN56,name,Fountain Valley,,
+31080,sd,31080-SDN59,name,Santa Ana: West,,
+31080,sd,31080-SDN62,name,Santa Ana: South & Downtown,,
+31080,district,31080-DN12,name,"Anaheim, Fullerton & Orange",,
+31080,sd,31080-SDN52,name,Anaheim: West & Downtown,,
+31080,sd,31080-SDN55,name,"Fullerton, La Habra & Placentia",,
+31080,sd,31080-SDN57,name,Anaheim: Central & Anaheim Hills,,
+31080,sd,31080-SDN61,name,Yorba Linda & Brea,,
+31080,district,31080-DN02,name,"Santa Clarita, Lancaster & Palmdale",,
+31080,sd,31080-SDN02,name,"Castaic, Sun Village & Lake Los Angeles",,
+31080,sd,31080-SDN35,name,Palmdale,,
+31080,district,31080-DN03,name,Northeast San Fernando Valley,,
+31080,sd,31080-SDN06,name,Los Angeles: Granada Hills & Sylmar,,
+31080,sd,31080-SDN07,name,Los Angeles: Panorama City & North Hills,,
+31080,sd,31080-SDN11,name,"San Fernando, Pacoima & Arleta",,
+31080,district,31080-DN13,name,"Irvine, Costa Mesa & Newport Beach",,
+31080,sd,31080-SDN64,name,Irvine: Southwest,,
+31080,sd,31080-SDN65,name,Irvine: South & Far East,,
+31080,sd,31080-SDN66,name,Irvine: Central & East,,
+31080,district,31080-DN14,name,"San Clemente, Laguna Niguel & Aliso Viejo",,
+31080,sd,31080-SDN67,name,San Clemente & San Juan Capistrano,,
+31080,sd,31080-SDN68,name,Rancho Santa Margarita & Ladera Ranch,,
+31080,community,31080-SD025-02,rename,Agua Dulce & Leona Valley,,"Area is Agua Dulce, Leona Valley and Elizabeth Lake; not Acton, Pearblossom or Valencia"
+31080,community,31080-SD049-06,rename,Far East Irvine: Portola Springs,,Area is Irvine city; Foothill Ranch is in Lake Forest
+31080,community,31080-SD049-05,rename,Far East Irvine: Orchard Hills,,Area is Irvine city; Foothill Ranch is in Lake Forest
+31080,community,31080-SD066-04,rename,Rancho Mission Viejo & Las Flores,,Area is Rancho Mission Viejo and Las Flores; Ladera Ranch is the neighbouring area
+31080,community,31080-SD025-01,move,,31080-SD015,Castaic adjoins Val Verde/Valencia in Santa Clarita SD; it is 40+ mi from Lake Los Angeles. SDN02 would then drop Castaic from its name
+31080,district,31080-DN13,flag,,,Reaches from Costa Mesa/Newport into South County; Mission Viejo (SD065) fits better in DN14 with Laguna Niguel and Rancho Santa Margarita
+31080,sd,31080-SDN15,name,Beach Cities & El Segundo,,
+31080,sd,31080-SDN17,name,Palos Verdes Peninsula & Lomita,,
+31080,sd,31080-SDN19,name,Torrance,,
+31080,community,31080-SD003-01,rename,Avalon,,Area is Avalon city on Catalina; Rancho Palos Verdes is not in it
+31080,community,06037-01-03768-05,rename,Rancho Palos Verdes (Northwest),,Area is Rancho Palos Verdes city; Avalon is not in it
+31080,community,31080-SD002-05,rename,Rancho Palos Verdes,,Area is Rancho Palos Verdes and Rolling Hills Estates; Avalon is not in it
+31080,sd,31080-SDN09,name,"Westchester, Venice & Playa Vista",,
+31080,sd,31080-SDN10,name,Los Angeles: Palms & Mar Vista,,
+31080,sd,31080-SDN14,name,Culver City & Ladera Heights,,
+31080,sd,31080-SDN16,name,Los Angeles: Mid-Wilshire & Mid-City,,
+31080,sd,31080-SDN31,name,Huntington Park & Florence-Firestone,,
+31080,sd,31080-SDN36,name,"Bell, Bell Gardens & Maywood",,
+31080,sd,31080-SDN39,name,Downey,,
+31080,sd,31080-SDN21,name,Los Angeles: Crenshaw & Baldwin Hills,,
+31080,sd,31080-SDN24,name,Los Angeles: Vermont Square & Harvard Park,,
+31080,sd,31080-SDN25,name,Los Angeles: Watts & Green Meadows,,
+31080,community,06037-11-03751a-03,rename,Florence,,Area is Los Angeles city's Florence; Florence-Firestone is the unincorporated CDP next door
+31080,sd,31080-SDN18,name,Hawthorne & Lennox,,
+31080,sd,31080-SDN20,name,Inglewood,,
+31080,sd,31080-SDN22,name,"Gardena, Lawndale & Westmont",,
+31080,community,31080-SD084-05,rename,Alondra Park,,Area is Alondra Park CDP; not Gardena or El Camino Village
+31080,district,31080-DN05,name,"Hollywood, Koreatown & Echo Park",,
+31080,sd,31080-SDN23,name,Los Angeles: Hollywood & Los Feliz,,
+31080,sd,31080-SDN27,name,Los Angeles: Koreatown & Wilshire Center,,
+31080,sd,31080-SDN28,name,Los Angeles: Westlake & Silver Lake,,
+31080,district,31080-DN06,name,"Downtown LA, Boyle Heights & West Adams",,
+31080,sd,31080-SDN26,name,Los Angeles: University Park & West Adams,,
+31080,sd,31080-SDN29,name,Los Angeles: Vernon Central & South Park,,
+31080,sd,31080-SDN30,name,Los Angeles: Downtown & Boyle Heights,,
+31080,district,31080-DN07,name,Glendale & Northeast Los Angeles,,
+31080,sd,31080-SDN32,name,Los Angeles: Highland Park & Eagle Rock,,
+31080,district,31080-DN08,name,"Pasadena, East Los Angeles & Alhambra",,
+31080,sd,31080-SDN38,name,Alhambra & South Pasadena,,
+31080,sd,31080-SDN40,name,Monterey Park & Rosemead,,
+31080,sd,31080-SDN43,name,"Temple City, San Gabriel & San Marino",,
+31080,sd,31080-SDN47,name,El Monte & South El Monte,,
+31080,sd,31080-SDN50,name,"Azusa, Duarte & Sierra Madre",,
+31080,community,31080-SD030-02,rename,Citrus,,Area is Citrus CDP; not Azusa or Irwindale
+31080,community,31080-SD027-05,rename,East San Gabriel,,Area is East San Gabriel CDP
+31080,community,31080-SD027-03,rename,San Marino & East Pasadena,,"Area is San Marino, East Pasadena and San Pasqual; not San Gabriel"
+31080,community,31080-SD058-01,rename,South Monrovia Island & North El Monte,,"Area is South Monrovia Island, North El Monte and part of Irwindale; not Duarte or Bradbury"
+31080,community,31080-SD058-06,rename,Vincent,,Area is Vincent CDP; Covina is the neighbouring city
+31080,community,31080-SD058-03,rename,West Puente Valley,,Area is West Puente Valley CDP; Bassett and North Whittier are elsewhere
+31080,community,31080-SD059-01,rename,Avocado Heights,,Area is Avocado Heights CDP
+31080,community,31080-SD029-01,move,,31080-SDN48,Sierra Madre adjoins Arcadia; it does not touch Duarte or Azusa
+31080,district,31080-DN08,flag,,,"SDN50 (Azusa, Duarte) lies beyond Arcadia/Monrovia in DN10, linked to DN08 only by mountains or Irwindale; better in DN10 (would need a balancing swap)"
+31080,district,31080-DN10,name,"Pomona, West Covina & Arcadia",,
+31080,sd,31080-SDN48,name,Arcadia & Monrovia,,
+31080,sd,31080-SDN53,name,"La Puente, Valinda & West Puente Valley",,
+31080,sd,31080-SDN54,name,Baldwin Park,,
+31080,sd,31080-SDN58,name,West Covina,,
+31080,sd,31080-SDN60,name,Covina & Vincent,,
+31080,sd,31080-SDN63,name,"Glendora, Claremont & La Verne",,
+31080,district,31080-DN01,name,"West Valley, Calabasas & Van Nuys",,
+31080,sd,31080-SDN01,name,Los Angeles: Woodland Hills & Canoga Park,,
+31080,sd,31080-SDN03,name,Los Angeles: Northridge & Chatsworth,,
+31080,sd,31080-SDN04,name,"Los Angeles: Reseda, Encino & Tarzana",,
+31080,sd,31080-SDN05,name,Los Angeles: Sherman Oaks & Studio City,,
+31080,sd,31080-SDN08,name,Los Angeles: Van Nuys & Valley Glen,,
+31080,community,31080-SD013-03,move,,31080-SD010,Pacific Palisades is cut off from Sherman Oaks by the Santa Monica Mountains; join the other Palisades areas in SD010
+31080,sd,31080-SDN05,flag,,,Joins Brentwood (Westside) to Sherman Oaks/Studio City across the Santa Monica Mountains; Brentwood would fit better with the Palisades in SD010
+31080,district,31080-DN04,name,"Burbank, North Hollywood & Sun Valley",,
+31080,sd,31080-SDN12,name,Los Angeles: North Hollywood,,
+31080,sd,31080-SDN13,name,"Los Angeles: Sun Valley, Sunland & Tujunga",,
+31080,sd,31080-SDN42,name,Bellflower,,
+31080,sd,31080-SDN45,name,Norwalk,,
+31080,sd,31080-SDN46,name,Cerritos & Artesia,,
+31080,sd,31080-SDN33,name,Long Beach: West Side & Wrigley,,
+31080,sd,31080-SDN34,name,Long Beach: North Long Beach & Bixby Knolls,,
+31080,sd,31080-SDN37,name,"Cambodia Town, Bluff Park & Signal Hill",,
+31080,sd,31080-SDN41,name,Long Beach: Los Altos & Belmont Shore,,
+33700,sd,33700-SDN01,name,"Riverbank, Oakdale & Patterson",,
+33700,community,33700-SD001-04,rename,Denair,,Area is Denair CDP; not Hughson or Turlock
+33700,community,33700-SD003-01,rename,Salida,,Area is Salida CDP
+33700,sd,33700-SDN01,flag,,,"Joins Patterson and Newman (West Side, across the San Joaquin River) with Oakdale, Riverbank and Salida 30+ mi away; split off a Patterson & Newman SD"
+37100,sd,37100-SDN02,name,"Santa Paula, Ojai & Fillmore",,
+37100,community,37100-SD002-02,rename,El Rio & Santa Rosa Valley,,Area is El Rio and Santa Rosa Valley; Moorpark is not in it
+37100,sd,37100-SDN01,name,Port Hueneme & South Oxnard,,
+37100,sd,37100-SDN03,name,Oxnard: Downtown & North,,
+37100,district,37100-DN01,name,"Thousand Oaks, Simi Valley & Moorpark",,
+37100,sd,37100-SDN04,name,"Simi Valley, Moorpark & Oak Park",,
+37100,community,37100-SD005-03,move,,37100-SD004,Oak Park adjoins Thousand Oaks and Westlake; it is cut off from Simi Valley by the Simi Hills
+40140,district,40140-DN01,name,"Ontario, Rancho Cucamonga & Chino",,
+40140,district,40140-DN02,name,"Redlands, Highland & Big Bear",,
+40140,sd,40140-SDN02,name,"Barstow, Big Bear & Lake Arrowhead",,
+40140,sd,40140-SDN09,name,Highland,,
+40140,sd,40140-SDN10,name,Redlands & Loma Linda,,
+40140,sd,40140-SDN14,name,Yucaipa & Mentone,,
+40140,community,40140-SD005-01,rename,Silver Lakes & Morongo Valley,,Area is Silver Lakes and Morongo Valley; Harvard is an obscure label
+40140,community,40140-SD005-02,rename,Fort Irwin & Searles Valley,,Area is Fort Irwin and Searles Valley
+40140,community,40140-SD005-03,rename,Needles,,Area is Needles city
+40140,community,40140-SD002-06,rename,Lucerne Valley,,Area is Lucerne Valley CDP; not Big Bear City
+40140,community,40140-SD022-03,rename,Crestline & Oak Hills,,"Area is Crestline, Oak Hills and part of San Bernardino; not Hesperia"
+40140,community,06071-01-07108-03,move,,40140-SD001,Muscoy is an urban area surrounded by San Bernardino city; it sits in a mountain/desert SD
+40140,sd,40140-SDN02,flag,,,"Joins mountain resorts (Big Bear, Arrowhead, Crestline) with Barstow, Needles, Fort Irwin and Phelan/Wrightwood. Split mountains from desert; Phelan/Wrightwood to Victor Valley"
+40140,district,40140-DN03,name,"San Bernardino, Fontana & Rialto",,
+40140,district,40140-DN05,name,Victor Valley,,
+40140,sd,40140-SDN06,name,Victorville & Adelanto,,
+40140,sd,40140-SDN08,name,Hesperia,,
+40140,sd,40140-SDN11,name,Apple Valley,,
+40140,community,40140-SD022-06,rename,East Hesperia & Spring Valley Lake,,Area is Hesperia and Spring Valley Lake; not Victorville
+40140,sd,40140-SDN01,name,Eastvale & Norco,,
+40140,sd,40140-SDN03,name,Corona,,
+40140,sd,40140-SDN04,name,"Riverside: La Sierra, Arlanza & Downtown",,
+40140,sd,40140-SDN07,name,Riverside: South & East,,
+40140,district,40140-DN04,name,"Lake Elsinore, Menifee & Perris",,
+40140,sd,40140-SDN05,name,"Temescal Valley, Mead Valley & Woodcrest",,
+40140,community,40140-SD018-01,move,,40140-SDN03,Temescal Valley lies along I-15 just south of Corona; it is separated from Mead Valley by the Gavilan Hills
+40140,community,40140-SD018-04,rename,Good Hope,,Area is Good Hope CDP; Canyon Lake is elsewhere
+40140,community,40140-SD011-03,rename,East Lake Elsinore & Canyon Lake,,Area is Lake Elsinore and Canyon Lake; Good Hope is not in it
+40140,district,40140-DN06,name,"Moreno Valley, Hemet & Beaumont",,
+40140,sd,40140-SDN15,name,"Beaumont, Banning & San Jacinto",,
+40140,sd,40140-SDN17,name,Hemet & East Hemet,,
+40140,community,40140-SD028-01,move,,40140-SDN17,San Jacinto belongs with Hemet in the San Jacinto Valley; SDN15 links it to the Pass across hills. SDN15 then: Beaumont & Banning
+40140,community,40140-SD028-02,move,,40140-SDN17,Keeps San Jacinto whole with Hemet (see 40140-SD028-01)
+40140,community,40140-SD028-03,move,,40140-SDN17,Keeps San Jacinto whole with Hemet (see 40140-SD028-01)
+40140,community,40140-SD027-02,rename,Calimesa,,Area is Calimesa city; not Beaumont
+40140,district,40140-DN07,name,Temecula & Murrieta,,
+40140,sd,40140-SDN12,name,Murrieta & French Valley,,
+40140,sd,40140-SDN13,name,Temecula,,
+40140,district,40140-DN08,name,Coachella Valley & Blythe,,
+40140,sd,40140-SDN16,name,"Desert Hot Springs, Blythe & Mecca",,
+40140,sd,40140-SDN18,name,"Cathedral City, Palm Springs & Rancho Mirage",,
+40140,sd,40140-SDN19,name,"Palm Desert, La Quinta & Indian Wells",,
+40140,sd,40140-SDN20,name,Indio & Coachella,,
+40140,community,40140-SD028-05,rename,Valle Vista,,Area is Valle Vista CDP
+40140,community,40140-SD028-05,move,,40140-SDN17,Valle Vista adjoins East Hemet; it sits in a Coachella Valley/Blythe SD
+40140,community,40140-SD025-01,rename,Garnet,,Area is Garnet CDP
+40140,community,40140-SD024-08,rename,Thermal & Vista Santa Rosa,,Area is Vista Santa Rosa and Thermal; not Mecca or Oasis
+40140,community,40140-SD027-06,rename,Cabazon,,Area is Cabazon CDP; not Banning
+40140,sd,40140-SDN16,flag,,,"Joins Hemet-area areas (Valle Vista, Green Acres) and Idyllwild/Anza with Desert Hot Springs, Mecca and Blythe 150 mi apart. Return Hemet-area Cs to DN06"
+40900,district,40900-DN01,name,Yolo County,,
+40900,sd,40900-SDN01,name,West Sacramento,,
+40900,sd,40900-SDN02,name,Woodland,,
+40900,community,40900-SD012-02,rename,Winters & Monument Hills,,Area is Winters and Monument Hills; UC Davis is not in it
+40900,community,40900-SD012-01,rename,Esparto,,Area is Esparto; UC Davis is not in it
+40900,community,40900-SD012-02,move,,40900-SDN02,Rural western Yolo (Winters to Monument Hills) has no link to West Sacramento; adjoins Woodland
+40900,community,40900-SD012-01,move,,40900-SDN02,Esparto is west of Woodland and far from West Sacramento
+40900,district,40900-DN02,name,"Sacramento: Central, Natomas & South",,
+40900,sd,40900-SDN03,name,Sacramento: Natomas,,
+40900,sd,40900-SDN04,name,Sacramento: Pocket & Greenhaven,,
+40900,sd,40900-SDN06,name,Sacramento: Land Park,,
+40900,sd,40900-SDN07,name,Sacramento: Downtown & Midtown,,
+40900,sd,40900-SDN08,name,Sacramento: South,,
+40900,sd,40900-SDN09,name,Sacramento: Oak Park & East Sacramento,,
+40900,sd,40900-SDN10,name,North Sacramento,,
+40900,district,40900-DN03,name,"Folsom, El Dorado Hills & Placerville",,
+40900,sd,40900-SDN05,name,"Galt, Wilton & Rancho Murieta",,
+40900,sd,40900-SDN15,name,"Auburn, Granite Bay & Loomis",,
+40900,community,40900-SD015-05,rename,Rancho Murieta & Mather,,Area is Rancho Murieta and Mather; Wilton is the neighbouring area
+40900,district,40900-DN03,flag,,,"SDN05 (Galt, Wilton, south county along I-5/99) is tied to Elk Grove, not Folsom/El Dorado; move SDN05 to DN04"
+40900,district,40900-DN04,name,"Elk Grove, Florin & Vineyard",,
+40900,sd,40900-SDN13,name,"Rosemont, Vineyard & La Riviera",,
+40900,community,06067-01-06713-04,move,,40900-SDN14,Rosemont adjoins Rancho Cordova (old Rancho Cordova & Rosemont SD); Vineyard lies far south. SDN13 then: Vineyard
+40900,community,06067-01-06713-03,move,,40900-SDN14,La Riviera adjoins Rosemont and Rancho Cordova along the American River
+40900,community,40900-SD015-02,rename,Vineyard (Northwest),,Area is Vineyard CDP; Fruitridge/Broadway is a Sacramento city area
+40900,community,40900-SD023-03,rename,Parkway,,Area is Parkway CDP
+40900,community,40900-SD023-02,rename,Lemon Hill,,Area is Lemon Hill CDP; Fruitridge/Broadway is a Sacramento city area
+40900,community,40900-SD023-06,rename,Florin (Southwest),,Area is Florin CDP; Fruitridge/Broadway is a Sacramento city area
+40900,community,40900-SD023-04,rename,Florin (Northwest),,Area is Florin CDP; Fruitridge/Broadway is a Sacramento city area
+40900,community,40900-SD023-05,rename,Florin (Central),,Area is Florin CDP; Fruitridge/Broadway is a Sacramento city area
+40900,community,40900-SD023-07,rename,Florin (East),,Area is Florin CDP; Fruitridge/Broadway is a Sacramento city area
+40900,district,40900-DN05,name,"Arden-Arcade, Rancho Cordova & Carmichael",,
+40900,sd,40900-SDN11,name,"Antelope, Rio Linda & Elverta",,
+40900,sd,40900-SDN12,name,North Highlands & Foothill Farms,,
+40900,sd,40900-SDN14,name,Rancho Cordova & Gold River,,
+41740,district,41740-DN03,name,"Carmel Valley, University City & Mira Mesa",,
+41740,sd,41740-SDN02,name,San Diego: Carmel Valley & Penasquitos,,
+41740,sd,41740-SDN04,name,San Diego: University City & La Jolla,,
+41740,sd,41740-SDN09,name,San Diego: Mira Mesa,,
+41740,community,41740-SD008-01,rename,Del Mar,,Area is Del Mar city; La Jolla is not in it
+41740,district,41740-DN04,name,"San Diego: Downtown, Mid-City & Clairemont",,
+41740,sd,41740-SDN03,name,San Diego: Point Loma & Pacific Beach,,
+41740,sd,41740-SDN05,name,San Diego: Clairemont & Linda Vista,,
+41740,sd,41740-SDN07,name,"San Diego: Uptown, North Park & Downtown",,
+41740,sd,41740-SDN10,name,San Diego: Logan Heights & Mountain View,,
+41740,sd,41740-SDN11,name,San Diego: City Heights & College Area,,
+41740,community,41740-SD004-02,move,,41740-SDN07,Downtown is split; this downtown/Balboa Park area belongs with the other downtown areas in SDN07 rather than Point Loma
+41740,district,41740-DN05,name,East County & Southeastern San Diego,,
+41740,sd,41740-SDN08,name,National City & Coronado,,
+41740,sd,41740-SDN12,name,San Diego: Navajo & Tierrasanta,,
+41740,sd,41740-SDN14,name,"San Diego: Encanto, Paradise Hills & Skyline",,
+41740,sd,41740-SDN15,name,Santee & Ramona,,
+41740,sd,41740-SDN16,name,"Spring Valley, La Mesa & Lemon Grove",,
+41740,sd,41740-SDN18,name,"El Cajon, Lakeside & Winter Gardens",,
+41740,community,41740-SD002-01,move,,41740-SD001,Coronado has no link to National City across the bay; it joins Imperial Beach via the Silver Strand
+41740,community,41740-SD022-01,move,,41740-SDN12,San Diego city area in a Santee/Ramona SD; it adjoins Tierrasanta/Navajo in SDN12
+41740,district,41740-DN05,flag,,,Reaches from National City and Encanto through La Mesa and El Cajon to Ramona; National City (SDN08) belongs with Chula Vista in DN06
+41740,community,41740-SD022-06,rename,"Crest, Harbison Canyon & Granite Hills",,"Area is Crest, Harbison Canyon and Granite Hills; not Lakeside or Winter Gardens"
+41740,community,41740-SD002-09,rename,Bonita & La Presa,,Area is Bonita and La Presa CDPs; not Chula Vista city
+41740,community,41740-SD002-11,rename,Casa de Oro-Mount Helix,,Area is Casa de Oro-Mount Helix CDP
+41740,district,41740-DN06,name,"Chula Vista, Otay Mesa & Imperial Beach",,
+41740,sd,41740-SDN13,name,Chula Vista: Downtown & South,,
+41740,sd,41740-SDN17,name,Chula Vista: East & Eastlake,,
+41740,district,41740-DN01,name,"Oceanside, Vista & Fallbrook",,
+41740,sd,41740-SDN01,name,Fallbrook & Camp Pendleton,,
+41740,sd,41740-SDN06,name,"Valley Center, Jamul & Alpine",,
+41740,community,41740-SD014-01,rename,Jamul,,Area is Jamul CDP; Campo is the neighbouring area
+41740,sd,41740-SDN06,flag,,,"Joins Valley Center, Bonsall and Lilac (north inland) with Jamul, Alpine and Campo near the border, 50+ mi apart; split north and southeast backcountry"
+41740,district,41740-DN02,name,"Escondido, Carlsbad & San Marcos",,
+41860,sd,41860-SDN01,name,Novato & West Marin,,
+41860,sd,41860-SDN02,name,"San Rafael, San Anselmo & Fairfax",,
+41860,community,41860-SD001-01,rename,West Marin,,"Area spans West Marin (Bolinas, Black Point); Nicasio is a small hamlet"
+41860,community,41860-SD002-02,rename,Larkspur & Kentfield,,Area is Larkspur and Kentfield; Corte Madera is its own area
+41860,community,41860-SD001-03,rename,San Anselmo,,Area is San Anselmo town; Fairfax is the neighbouring area
+41860,community,41860-SD001-02,rename,Fairfax & Lucas Valley-Marinwood,,Area is Fairfax and Lucas Valley-Marinwood; not San Anselmo or San Rafael city
+41860,district,41860-DN01,name,"San Francisco: Sunset, Richmond & Bayview",,
+41860,sd,41860-SDN03,name,San Francisco: Sunset & Ingleside,,
+41860,sd,41860-SDN04,name,San Francisco: Richmond & Presidio,,
+41860,sd,41860-SDN08,name,"San Francisco: Mission, Noe Valley & Castro",,
+41860,sd,41860-SDN09,name,San Francisco: Excelsior & Bayview,,
+41860,community,06075-07510-03,move,,41860-SDN08,The Mission District is split; this Mission area belongs with the other Mission District areas in SDN08
+41860,district,41860-DN02,name,"San Mateo, Daly City & Redwood City",,
+41860,sd,41860-SDN05,name,Daly City,,
+41860,sd,41860-SDN06,name,Pacifica & Half Moon Bay,,
+41860,sd,41860-SDN07,name,South San Francisco & San Bruno,,
+41860,sd,41860-SDN13,name,"Burlingame, Millbrae & Hillsborough",,
+41860,sd,41860-SDN16,name,San Mateo & Foster City,,
+41860,sd,41860-SDN18,name,"Redwood City, San Carlos & Belmont",,
+41860,community,41860-SD015-02,move,,41860-SD018,Woodside/Portola Valley are cut off from the coast by the Santa Cruz Mountains; they adjoin Atherton and West Menlo Park
+41860,district,41860-DN03,name,"San Francisco: Downtown, Marina & SoMa",,
+41860,sd,41860-SDN10,name,San Francisco: Marina & Pacific Heights,,
+41860,sd,41860-SDN11,name,San Francisco: Nob Hill & Chinatown,,
+41860,sd,41860-SDN12,name,San Francisco: SoMa & Mission Bay,,
+41860,community,41860-SD008-01,rename,Treasure Island,,San Francisco city area in an Alameda SD is Treasure Island/Yerba Buena; North Beach is on the SF peninsula
+41860,sd,41860-SDN14,name,Alameda,,
+41860,sd,41860-SDN17,name,Oakland: Downtown & West Oakland,,
+41860,sd,41860-SDN19,name,"Oakland Hills, Rockridge & Piedmont",,
+41860,sd,41860-SDN20,name,Oakland: Fruitvale & Eastlake,,
+41860,sd,41860-SDN21,name,East Oakland,,
+41860,district,41860-DN05,name,"Hayward, San Leandro & Castro Valley",,
+41860,sd,41860-SDN23,name,San Leandro & San Lorenzo,,
+41860,sd,41860-SDN24,name,"Castro Valley, Ashland & Cherryland",,
+41860,sd,41860-SDN26,name,Hayward & Newark,,
+41860,sd,41860-SDN28,name,Union City,,
+41860,sd,41860-SDN26,flag,,,Newark does not touch Hayward (Union City and Fremont lie between; linked only by a west Fremont sliver). Join Newark with Union City (SDN28) or Fremont
+41860,district,41860-DN08,name,Fremont & Tri-Valley,,
+41860,sd,41860-SDN31,name,Dublin,,
+41860,sd,41860-SDN32,name,Pleasanton,,
+41860,district,41860-DN04,name,"Richmond, El Cerrito & Lamorinda",,
+41860,sd,41860-SDN15,name,"Richmond, San Pablo & El Cerrito",,
+41860,sd,41860-SDN22,name,"Lafayette, Orinda & Moraga",,
+41860,community,41860-SD020-03,rename,El Sobrante & Kensington,,"Area is El Sobrante, Kensington and East Richmond Heights; El Cerrito is the neighbouring area"
+41860,community,41860-SD020-02,rename,El Cerrito,,Area is El Cerrito city
+41860,district,41860-DN04,flag,,,"With Martinez gone, West County (Richmond) joins Lamorinda only across the Berkeley Hills; Lamorinda (SDN22) fits better with Walnut Creek in DN07"
+41860,district,41860-DN06,name,"Concord, Pittsburg & Martinez",,
+41860,sd,41860-SDN25,name,"Pittsburg, Martinez & Bay Point",,
+41860,sd,41860-SDN29,name,Concord & Pleasant Hill,,
+41860,community,41860-SD021-01,rename,Contra Costa Centre,,Area is Contra Costa Centre CDP
+41860,district,41860-DN07,name,"Walnut Creek, San Ramon & Antioch",,
+41860,sd,41860-SDN27,name,"Walnut Creek, Clayton & Alamo",,
+41860,sd,41860-SDN30,name,"San Ramon, Danville & Blackhawk",,
+41860,sd,41860-SDN33,name,"Brentwood, Oakley & Discovery Bay",,
+41860,community,41860-SD022-06,rename,Clayton & Alamo,,Area is Clayton and Alamo; Danville is not in it
+41860,community,41860-SD022-04,rename,San Miguel & Alamo,,Area is San Miguel and Alamo CDPs; not Walnut Creek city
+41860,district,41860-DN07,flag,,,"Rings Mount Diablo: East County (Antioch, Brentwood, Oakley) joined to Walnut Creek/San Ramon. Move Antioch and Brentwood SDs to DN06 with Pittsburg"

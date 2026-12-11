@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
 import pilot_redraw as pr  # noqa: E402
 
-O = os.path.join(HERE, "out31"); F = os.path.join(O, "final")
+O = os.path.join(HERE, os.environ.get("OUT31", "out31")); F = os.path.join(O, "final")
 
 
 def main():
