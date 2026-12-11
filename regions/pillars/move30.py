@@ -36,8 +36,10 @@ def rd(p):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True)
     a = ap.parse_args()
-    ou = {r["tract_geoid"]: r["unit_id"] for r in rd(os.path.join(R, "pilot", "base22", "crosswalk_tract_unit.csv"))}
-    osa = {r["tract_geoid"]: r["subarea_id"] for r in rd(os.path.join(R, "pieces", "releases", "2.2", "crosswalk_tract_subarea.csv")) if r["subarea_id"]}
+    # the geography moved from (2.2 -> 3.0 by default; 3.1: OLD=3.0, base30 units and the frozen 3.0 sub-districts)
+    old = os.environ.get("OLD_RELEASE", "2.2"); new = os.environ.get("NEW_RELEASE", "3.0")
+    ou = {r["tract_geoid"]: r["unit_id"] for r in rd(os.path.join(R, "pilot", "base" + old.replace(".", ""), "crosswalk_tract_unit.csv"))}
+    osa = {r["tract_geoid"]: r["subarea_id"] for r in rd(os.path.join(R, "pieces", "releases", old, "crosswalk_tract_subarea.csv")) if r["subarea_id"]}
     nu = {r["tract_geoid"]: r["unit_id"] for r in rd(os.path.join(R, "units", "crosswalk_tract_unit.csv"))}
     nsd = {r["tract_geoid"]: r["subarea_id"] for r in rd(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv")) if r["subarea_id"] and r["tract_geoid"][:2] != "72"}
     p25 = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd(os.path.join(R, "pieces", "tract_pop2025_metro.csv"))}
@@ -58,7 +60,7 @@ def main():
         d = json.load(open(f)); rows = d.get("rows")
         if name in SKIP or not isinstance(rows, dict):
             continue
-        if d.get("geography_release") == "3.0" or any("-SD" in k for k in (d.get("subareas") or {})) or \
+        if d.get("geography_release") == new or (new == "3.0" and any("-SD" in k for k in (d.get("subareas") or {}))) or \
                 not (old_units - new_units) & set(rows) and all(u in rows for u in new_units if any(o in rows for o in old_units)) and \
                 not any(k in d.get("subareas", {}) for k in list(osa.values())[:50]):
             print(f"{os.path.relpath(f, HERE)}: already on 3.0"); continue
@@ -125,7 +127,7 @@ def main():
         if isinstance(d.get("levels"), dict) and isinstance(d["levels"].get("unit"), dict):
             for o in old_units - new_units:
                 d["levels"]["unit"].pop(o, None)
-        d["geography_release"] = "3.0"
+        d["geography_release"] = new
         json.dump(d, open(f, "w"), separators=(",", ":"))
         print(f"{os.path.relpath(f, HERE)}: {len(has_u)} re-cut units, {len(has_s) if S else 0} sub-districts "
               f"({'residents' if name in CONTEXT else 'jobs'}, modelled); totals within {gap:.1e}")
