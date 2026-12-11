@@ -24,6 +24,7 @@ Rules (decided 2026-12-11, from the geography review):
                towns that fit stay whole. Counties at or over the floor are walls; smaller counties join neighbours.
                Agglomerative: the smallest district below its target joins the touching neighbour of least cost
                (size, settlement-mix difference, distance), never across a state or frame line.
+Compactness (v2) is weighed against whole towns throughout: see COMPACT_MIN, W_TOWN, W_COMPACT.
 Writes regions/pilot/out/: pilot_tracts.csv (tract -> new community, sub-district, district, sub-metro), pilot_areas.csv
 (every new area with residents, jobs, activity, settlement shares, members), pilot_metrics.csv (old against new).
 usage: python3 pilot_redraw.py --cache DIR [--metros 35620,12060,38060,29820,36420]
@@ -38,6 +39,27 @@ TYPE_T = {"urban": (15e3, 8e3, 25e3), "dense_suburb": (20e3, 10e3, 35e3), "subur
 SD_T, SD_LO, SD_HI, SD_WHOLE = 175e3, 80e3, 250e3, 1.25 * 250e3
 SM_MAX = 4.5e6
 URBANISH = ("urban", "dense_suburb")
+# compactness (2026-12-11, "slightly loosen keep-towns-whole in favour of compactness"): C = A^2 / (2 pi I), the settled
+# land squared over its moment of inertia about its centre (1 for a disc, near 0 for long or scattered shapes), from
+# tract internal points, each tract a disc of its land but at most its residents / 100 per square mile, so empty
+# desert, forest and farmland do not decide a shape. A town stays whole only when its shape scores
+# COMPACT_MIN or more; merges weigh a town line (W_TOWN) against the compactness lost (W_COMPACT).
+COMPACT_MIN, W_TOWN, W_COMPACT = 0.30, 0.6, 2.0
+
+
+def msum(ms):
+    a = x = y = q = 0.0
+    for m in ms:
+        a += m[0]; x += m[1]; y += m[2]; q += m[3]
+    return (a, x, y, q)
+
+
+def cidx(m):
+    a, x, y, q = m
+    if a <= 0:
+        return 1.0
+    i = q - (x * x + y * y) / a
+    return min(1.0, a * a / (2 * math.pi * i)) if i > 0 else 1.0
 
 
 def district_target(p):
@@ -128,6 +150,12 @@ def dominant(ts, T):
 
 def build(g, sm_frame):
     T = g.T
+    lat0 = sum(r["y"] for r in T.values()) / len(T); kx = 111.32 * math.cos(math.radians(lat0))
+    mom = {}
+    for t, r in T.items():
+        a = min(r["land"], r["pop"] / 100.0) * 2.59; X = r["x"] * kx; Y = r["y"] * 111.32   # settled land: at most pop / 100 sq mi
+        mom[t] = (a, a * X, a * Y, a * (X * X + Y * Y) + a * a / (2 * math.pi))
+    tc = lambda ts: cidx(msum(mom[t] for t in ts))
     big_principal = {j for j in g.principal if sum(r["pop"] for r in T.values() if r["jur"] == j) <= SM_MAX}
     # ---- frame: sub-metros, with towns kept whole (principal cities across counties, suburbs within each county)
     frame = {t: (sm_frame.get(t) or "M") for t in T}
@@ -149,7 +177,10 @@ def build(g, sm_frame):
     # ---- cells
     def cellkey(t):
         r = T[t]
-        return (frame[t], r["jur"] if r["jur"] in big_principal else (r["t"][:2], r["county"]))
+        # the core is the built-up principal city: its exurban and rural fringe (annexed farmland, desert, forest) is
+        # drawn with the county around it, so it can join the suburbs it touches (compactness over whole towns)
+        core_like = r["jur"] in big_principal and r["st"] not in ("exurb", "rural")
+        return (frame[t], r["jur"] if core_like else (r["t"][:2], r["county"]))
     cell = {t: cellkey(t) for t in T}
     # soft unit for communities: town, else CDP, else the county remainder
     def ukey(t):
@@ -180,7 +211,7 @@ def build(g, sm_frame):
     for (ce, u), ts in pieces.items():
         for comp in comps(ts, lambda x: g.nbrs(x) & set(ts)):
             P = pop(comp); tg, lo, hi = TYPE_T[dominant(comp, T)]
-            if P <= hi or (not u.startswith(("C", "U")) and P <= 35e3):   # a town under the general 35k ceiling stays whole
+            if P <= hi or (not u.startswith(("C", "U")) and P <= 35e3 and tc(comp) >= COMPACT_MIN):   # a compact town under 35k stays whole
                 new_area(comp); continue
             parts = collections.defaultdict(set)
             for t in comp:
@@ -261,15 +292,29 @@ def build(g, sm_frame):
     def skey(c):
         ts = by[c]; j = collections.Counter()
         for t in ts:
-            r = T[t]; j[r["jur"] or "U" + r["county"]] += r["pop"] + 1e-6
+            r = T[t]; j[r["jur"] or ("C" + r["place"] if r["place"] else "U" + r["county"])] += r["pop"] + 1e-6   # CDPs group like towns
         return j.most_common(1)[0][0]
     cm_xy = {c: (sum(T[t]["x"] * (T[t]["pop"] + 1) for t in ts) / sum(T[t]["pop"] + 1 for t in ts),
                  sum(T[t]["y"] * (T[t]["pop"] + 1) for t in ts) / sum(T[t]["pop"] + 1 for t in ts)) for c, ts in by.items()}
     cm_act = {c: act(ts) for c, ts in by.items()}
+    cm_mom = {c: msum(mom[t] for t in ts) for c, ts in by.items()}
+    gc = lambda cs: cidx(msum(cm_mom[c] for c in cs))
     sd_groups = []
+    Tg = district_target(g.P); lo = max(200e3, 0.6 * Tg); hi = min(900e3, 1.4 * Tg)
+    # the core is cut into its districts first, by community areas, so the core districts come out even and compact;
+    # its sub-districts are then drawn inside each part
+    cm_part = {}
+    core_cells = {cell[ts[0]] for c, ts in by.items() if cell[ts[0]][1] == g.core}
+    for ce in core_cells:
+        cs = {c for c, ts in by.items() if cell[ts[0]] == ce}
+        A = sum(cm_act[c] for c in cs)
+        parts = [cs] if A <= hi else split_balanced(cs, max(1, round(A / Tg)), cm_act.get, cm_xy.get, lambda c: cm_nb[c] & cs)
+        for n, p_ in enumerate(parts):
+            for c in p_:
+                cm_part[c] = (ce, n)
     cells_c = collections.defaultdict(list)
     for c, ts in by.items():
-        cells_c[cell[ts[0]]].append(c)
+        cells_c[cm_part.get(c, cell[ts[0]])].append(c)
     for ce, cs in cells_c.items():
         keys = collections.defaultdict(set)
         for c in cs:
@@ -278,8 +323,9 @@ def build(g, sm_frame):
         for k, ks in keys.items():
             for comp in comps(ks, lambda c: cm_nb[c] & ks):
                 A = sum(cm_act[c] for c in comp)
-                whole = SD_WHOLE if not k.startswith("U") else SD_HI   # towns to 1.25 x 250k; county remainders to 250k
-                Gs += split_balanced(comp, math.ceil(A / SD_T), cm_act.get, cm_xy.get, lambda c: cm_nb[c] & comp) if A > whole else [comp]
+                whole = SD_WHOLE if not k.startswith(("U", "C")) else SD_HI   # towns to 1.25 x 250k; CDPs and county remainders to 250k
+                cut = A > whole or (A > SD_T and gc(comp) < COMPACT_MIN)   # an elongated town is cut rather than kept whole
+                Gs += split_balanced(comp, max(2, math.ceil(A / SD_T)), cm_act.get, cm_xy.get, lambda c: cm_nb[c] & comp) if cut else [comp]
         changed = True
         while changed:
             changed = False
@@ -294,10 +340,12 @@ def build(g, sm_frame):
                     continue
                 k0 = collections.Counter(skey(c) for c in s).most_common(1)[0][0]
                 cty = T[by[next(iter(s))][0]]["county"]
-                best = min(cand, key=lambda h: (k0 not in {skey(c) for c in h}, T[by[next(iter(h))][0]]["county"] != cty,
-                                                sum(cm_act[c] for c in h) + A > SD_WHOLE, sum(cm_act[c] for c in h)))
+                best = min(cand, key=lambda h: W_TOWN * (k0 not in {skey(c) for c in h}) + 1.0 * (T[by[next(iter(h))][0]]["county"] != cty)
+                           + 5.0 * (sum(cm_act[c] for c in h) + A > SD_WHOLE) + W_COMPACT * (1 - gc(h | s)) + sum(cm_act[c] for c in h) / SD_WHOLE)
                 if sum(cm_act[c] for c in best) + A > SD_WHOLE and A >= 0.75 * SD_LO:
                     continue   # a town of 60k+ stands alone rather than overfill its neighbour
+                if gc(best | s) < 0.2 and A >= 20e3:
+                    continue   # a remote piece of 20k+ stands alone rather than scatter its neighbour (size exception)
                 best |= s; Gs.remove(s); changed = True; break
         sd_groups += Gs
     # second pass: sub-districts still under the floor (small counties, towns hemmed in by a principal city) join a
@@ -315,11 +363,16 @@ def build(g, sm_frame):
                 continue
             f0, st0, cty0, _ = sd_meta(s)
             nbr = set().union(*(cm_nb[c] for c in s)) - s
-            cand = [h for h in sd_groups if h is not s and h & nbr and sd_meta(h)[:2] == (f0, st0)]
+            p0 = cm_part.get(next(iter(s)))
+            cand = [h for h in sd_groups if h is not s and h & nbr and sd_meta(h)[:2] == (f0, st0)
+                    and (p0 is None or cm_part.get(next(iter(h))) in (None, p0)) and (cm_part.get(next(iter(h))) is None or p0 is None or cm_part.get(next(iter(h))) == p0)]
             if not cand:
                 continue
-            best = min(cand, key=lambda h: (sd_meta(h)[3], sd_meta(h)[2] != cty0, sum(cm_act[c] for c in h) + A > SD_WHOLE, sum(cm_act[c] for c in h)))
+            best = min(cand, key=lambda h: 3.0 * sd_meta(h)[3] + 1.0 * (sd_meta(h)[2] != cty0) + 5.0 * (sum(cm_act[c] for c in h) + A > SD_WHOLE)
+                       + W_COMPACT * (1 - gc(h | s)) + sum(cm_act[c] for c in h) / SD_WHOLE)
             if sum(cm_act[c] for c in best) + A > SD_WHOLE and A >= 0.75 * SD_LO:
+                continue
+            if gc(best | s) < 0.2 and A >= 20e3:
                 continue
             best |= s; sd_groups.remove(s); changed = True; break
     def sd_xy_of(s):
@@ -339,7 +392,6 @@ def build(g, sm_frame):
         for c in s:
             sd_of[c] = i
     # ---- districts from sub-districts
-    Tg = district_target(g.P); lo = max(200e3, 0.6 * Tg); hi = min(900e3, 1.4 * Tg)
     sd_ts = {i: [t for c in s for t in by[c]] for i, s in enumerate(sd_groups)}
     sd_act = {i: act(ts) for i, ts in sd_ts.items()}
     sd_nb = collections.defaultdict(set)
@@ -353,6 +405,7 @@ def build(g, sm_frame):
             c[f(T[t])] += T[t]["pop"] + 1e-6
         return c.most_common(1)[0][0]
     sd_frame = {i: frame[sd_ts[i][0]] for i in sd_ts}
+    sd_mom = {i: msum(mom[t] for t in sd_ts[i]) for i in sd_ts}
     sd_state = {i: sd_ts[i][0][:2] for i in sd_ts}
     sd_cty = {i: maj(i, lambda r: r["county"]) for i in sd_ts}
     sd_jur = {i: maj(i, lambda r: r["jur"] or "U" + r["county"]) for i in sd_ts}
@@ -362,14 +415,16 @@ def build(g, sm_frame):
     cty_act = collections.Counter()
     for i in sd_ts:
         cty_act[(sd_frame[i], sd_cty[i])] += sd_act[i]
-    is_core = {i: g.core in big_principal and sd_jur[i] == g.core for i in sd_ts}
+    sd_part = {i: collections.Counter(cm_part.get(c) for c in sd_groups[i]).most_common(1)[0][0] for i in sd_ts}
+    is_core = {i: sd_part[i] is not None for i in sd_ts}
     # blocks: core groups first, then towns of several sub-districts that fit, else single sub-districts
     blocks = []
     core_sd = [i for i in sd_ts if is_core[i]]
     if core_sd:
-        A = sum(sd_act[i] for i in core_sd)
-        parts = [set(core_sd)] if A <= hi else split_balanced(set(core_sd), max(1, round(A / Tg)), sd_act.get, sd_xy.get, lambda i: sd_nb[i] & set(core_sd))
-        for p in parts:
+        parts = collections.defaultdict(set)
+        for i in core_sd:
+            parts[sd_part[i]].add(i)
+        for p in parts.values():
             blocks.append({"sd": set(p), "core": True})
     town = collections.defaultdict(set)
     for i in sd_ts:
@@ -377,7 +432,7 @@ def build(g, sm_frame):
             town[(sd_frame[i], sd_jur[i])].add(i)
     used = set().union(*(b["sd"] for b in blocks)) if blocks else set()
     for k, s in town.items():
-        if len(s) > 1 and sum(sd_act[i] for i in s) <= hi:
+        if len(s) > 1 and sum(sd_act[i] for i in s) <= hi and cidx(msum(sd_mom[i] for i in s)) >= COMPACT_MIN:
             for comp in comps(s, lambda i: sd_nb[i] & s):
                 blocks.append({"sd": comp, "core": False}); used |= comp
     for i in sd_ts:
@@ -390,6 +445,7 @@ def build(g, sm_frame):
         b["cty"] = collections.Counter({sd_cty[i]: sd_act[i] for i in s}).most_common(1)[0][0]
         b["urb"] = sum(sd_urb[i] * sd_act[i] for i in s) / max(A, 1)
         b["xy"] = (sum(sd_xy[i][0] * sd_act[i] for i in s) / max(A, 1), sum(sd_xy[i][1] * sd_act[i] for i in s) / max(A, 1))
+        b["mom"] = msum(sd_mom[i] for i in s)
         return b
     for b in blocks:
         binfo(b)
@@ -407,7 +463,8 @@ def build(g, sm_frame):
         return True
     def cost(b, c):
         d = math.hypot((b["xy"][0] - c["xy"][0]) * math.cos(math.radians(b["xy"][1])), b["xy"][1] - c["xy"][1]) * 111
-        return (b["A"] + c["A"]) / Tg + 1.0 * abs(b["urb"] - c["urb"]) + 0.02 * d + (0.5 if b["cty"] != c["cty"] else 0)
+        return ((b["A"] + c["A"]) / Tg + 1.0 * abs(b["urb"] - c["urb"]) + 0.005 * d + (0.5 if b["cty"] != c["cty"] else 0)
+                + W_COMPACT * (1 - cidx(msum([b["mom"], c["mom"]]))))
     while True:
         open_ = sorted([b for b in blocks if not b["core"] and b["A"] < 0.85 * Tg], key=lambda b: b["A"])
         merged = False
@@ -422,6 +479,14 @@ def build(g, sm_frame):
             c["sd"] |= b["sd"]; binfo(c); blocks.remove(b); merged = True; break
         if not merged:
             break
+    def recut():
+        for b in [b for b in blocks if not b["core"] and b["A"] > hi and len(b["sd"]) > 1]:   # still over the ceiling: re-cut
+            parts = split_balanced(b["sd"], max(2, round(b["A"] / Tg)), sd_act.get, sd_xy.get, lambda i: sd_nb[i] & b["sd"])
+            if len(parts) > 1:
+                blocks.remove(b)
+                for p_ in parts:
+                    blocks.append(binfo({"sd": set(p_), "core": False}))
+    recut()   # districts over the ceiling are re-cut before the leftovers look for a home
     # leftovers under the floor with no other way out (enclaves and suburbs hemmed in by the principal city) join the
     # touching core district; any still under the floor join their touching neighbour in the frame, whatever the walls
     for strict in (True, False):
@@ -430,19 +495,15 @@ def build(g, sm_frame):
                 continue
             if strict and any(c is not b and not c["core"] and allowed(b, c) and touching(b, c) for c in blocks):
                 continue   # the core takes only blocks with no other way out
-            if b["A"] >= 200e3:
+            hemmed = not any(c is not b and not c["core"] and c["frame"] == b["frame"] and touching(b, c) for c in blocks)
+            if hemmed and b["A"] >= 200e3:
                 continue   # a hemmed-in area of 200k+ stands as its own district (size exception) rather than join the core
             cand = [c for c in blocks if c is not b and c["frame"] == b["frame"] and touching(b, c) and (c["core"] or not strict)
-                    and (strict or c["A"] + b["A"] <= 1.15 * hi)]
+                    and (strict or c["A"] + b["A"] <= 2 * hi)]   # past the ceiling, the pair is re-cut in balanced parts below
             if cand:
                 c = min(cand, key=lambda c: (c["core"], c["A"]))   # the core is the last resort
                 c["sd"] |= b["sd"]; binfo(c); blocks.remove(b)
-    for b in [b for b in blocks if not b["core"] and b["A"] > hi and len(b["sd"]) > 1]:   # still over the ceiling: re-cut
-        parts = split_balanced(b["sd"], max(2, round(b["A"] / Tg)), sd_act.get, sd_xy.get, lambda i: sd_nb[i] & b["sd"])
-        if len(parts) > 1:
-            blocks.remove(b)
-            for p_ in parts:
-                blocks.append(binfo({"sd": set(p_), "core": False}))
+    recut()
     for b in sorted([b for b in blocks if b["A"] < 0.25 * lo], key=lambda b: b["A"]):   # isolated: the nearest district
         others = [c for c in blocks if c is not b and c["frame"] == b["frame"] and c["A"] >= 0.25 * lo]
         if others:

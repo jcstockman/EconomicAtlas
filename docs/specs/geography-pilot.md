@@ -1,4 +1,4 @@
-# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11)
+# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v2)
 
 A pilot redraw in five metro areas (New York, Atlanta, Phoenix, Las Vegas, Oklahoma City) under the rules the owner chose after the geography review (published review page, "Geography redraw review"). Nothing here replaces released geography: the pilot lives in `regions/pilot/` and its outputs in `regions/pilot/out/`. A national redraw would follow the owner's review of these five.
 
@@ -35,6 +35,25 @@ Bottom-up, so the ladder nests exactly: community area ⊂ sub-district ⊂ dist
 - **Whole towns.** No town that fits is split by a district in four of the five metros (New York keeps one tract-level edge case, Fair Lawn). Las Vegas and Oklahoma City are split only because they are larger than the district ceiling.
 - **Contiguity.** Every area holds together except four slivers of 1–11k residents across water or a park.
 - **Known weaknesses.** Phoenix's three core districts are uneven (810k, 444k, 438k residents) because the balanced cut works on whole sub-districts; Southwest Fulton (231k) stands as a size exception, hemmed in by the city of Atlanta within its sub-metro; some community-area names repeat parent names; names are provisional.
+
+## v2 (2026-12-11): "keep towns whole" slightly loosened for compactness
+
+Owner request: slightly loosen keeping towns whole in favour of compactness. Compactness is C = A² / (2π I), the settled land's area squared over its moment of inertia about its centre (1 for a disc, near 0 for long or scattered shapes); each tract is a disc of its land but at most its residents ÷ 100 per square mile, so desert, forest and farmland do not decide a shape.
+- A town stays whole only when it scores 0.30+ (a community area under 35k; a sub-district town over 175k at 3:1; a district super-block); elongated towns are cut like big cities.
+- Small pieces join the neighbour of least cost: 0.6 across a town line, 1.0 across a county line, 2.0 × the compactness lost (v1 always chose the same town first). A remote piece of 20k+ stands alone rather than leave its neighbour scoring under 0.2.
+- The core is the built-up principal city: its exurban and rural tracts are drawn with the county around them (Oklahoma City: 75k residents of annexed farmland now with the suburbs). The core is cut into its districts first, by community areas, then sub-districts are drawn inside each part (Phoenix's three cores: 547k, 546k, 548k residents, from 810k, 444k, 438k).
+- Unincorporated areas group by CDP for sub-districts (Paradise, Spring Valley, Enterprise), not one county remainder cut into slabs.
+- District cost: 2.0 × compactness lost, 0.005 per km (was 0.02); districts over the ceiling are re-cut before leftovers look for a home, and a leftover may join a neighbour past the ceiling, the pair then re-cut evenly. The 200k hemmed-in exception applies only when a block has no non-core neighbour at all.
+
+| Metro, districts | Compact today | v1 | v2 | Towns split today / v1 / v2 |
+|---|---|---|---|---|
+| New York | 0.68 | 0.64 | 0.70 | 0 / 1 / 0 |
+| Atlanta | 0.69 | 0.71 | 0.75 | 0 / 0 / 0 |
+| Phoenix | 0.66 | 0.57 | 0.57 | 3 / 0 / 0 |
+| Las Vegas | 0.50 | 0.56 | 0.61 | 2 / 1 / 1 (the city, over the ceiling) |
+| Oklahoma City | 0.60 | 0.49 | 0.58 | 1 / 1 / 1 (the city, over the ceiling) |
+
+Sub-districts split no town that fits in any of the five (18 split by PUMA subareas today). Districts: New York 34, Atlanta 12, Phoenix 9, Las Vegas 8, Oklahoma City 4. Phoenix and Oklahoma City stay a little below today's compactness: Pinal County's scattered towns and the long West Valley cities, and Oklahoma City's built-up area, are hard to draw compactly while kept whole. The loosening's one cost in towns: Warr Acres (three tracts) is split between Oklahoma City's north core district and the Canadian County district; Yukon, Bethany and Mustang now join that suburban district instead of the core.
 
 ## Outputs
 
