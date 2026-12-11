@@ -221,8 +221,9 @@ def main():
                     # a special land-use area cut off from the rest of its district (release 2.2: the unpopulated Northwestern
                     # Hawaiian Islands) rides with it, as cut-off groups of under 6,000 residents do in the community check
                     cs = [x for x in cs if not (len(x) == 1 and cs_kind.get(next(iter(x))) == "special" and float(cof[next(iter(x))]["pop2025"] or 0) < 6000)] if len(cs) > 1 else cs
-                    if V3 and len(cs) > 1 and all(len(x) == 1 and float(cof[next(iter(x))]["pop2025"] or 0) < 15000 for x in sorted(cs, key=lambda x: -sum(float(cof[k]["pop2025"] or 0) for k in x))[1:]):
-                        notes.append(f"contiguity: {name} {g} holds an island community area across water ({', '.join(next(iter(x)) for x in cs[1:] if len(x) == 1)})")
+                    # (3.1: an island group of several community areas counts too, e.g. Santa Catalina's Avalon and the rest of the island)
+                    if V3 and len(cs) > 1 and all(sum(float(cof[k]["pop2025"] or 0) for k in x) < 15000 for x in sorted(cs, key=lambda x: -sum(float(cof[k]["pop2025"] or 0) for k in x))[1:]):
+                        notes.append(f"contiguity: {name} {g} holds an island group across water ({', '.join(k for x in sorted(cs, key=lambda x: -sum(float(cof[k]['pop2025'] or 0) for k in x))[1:] for k in sorted(x))})")
                         continue   # 3.0: an island of under 15,000 residents rides with the district it ferries or bridges to (Vashon, Sanibel)
                     if len(cs) > 1:
                         fails["contiguity"].append(f"{name} {g}")

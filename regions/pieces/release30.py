@@ -160,6 +160,8 @@ def main():
             regd[u]["piece_name"] = unit_name[u]
             if u in changed_unit:
                 regd[u]["note"] = (regd[u]["note"] + "; " if regd[u]["note"] else "") + f"{VERSION}: re-cut at the {VERSION} district lines (kept ID: 90% match)"
+            if regd[u]["anchor_tract"] not in um[u]:   # a kept piece whose anchor went to a neighbour: its most populous tract
+                regd[u]["anchor_tract"] = max(um[u], key=p25)
     for r in reg:
         if r["status"] == "active" and r["piece_id"] not in ids_now:
             r["status"] = "retired"; r["note"] = (r["note"] + "; " if r["note"] else "") + f"{VERSION}: retired in the geography {VERSION} re-cut"
