@@ -1,4 +1,4 @@
-// Metro Viewer: one metro area at a time, drilled down from the metro to its subregions, districts, atlas units, subareas
+// Metro Viewer: one metro area at a time, drilled down from the metro to its subregions, districts, sub-districts
 // (2020 PUMA parts inside county pieces, and in whole counties of covered metros with two or more PUMA parts of 30,000+ residents)
 // and community areas (official neighbourhoods or like tracts grouped, mostly 12,000-50,000 residents, inside subareas and
 // whole counties; loaded per metro from
@@ -12,8 +12,8 @@
   const css = () => getComputedStyle(document.documentElement), tok = n => css().getPropertyValue(n).trim();
   const getJSON = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
   let fmt, fmtM, pct, f2;
-  const LEVELS = [['subregion', 'Sub-Metros'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Subareas'], ['community', 'Community areas']];
-  const LNAME = { metro: 'Metro area', subregion: 'Sub-Metro', district: 'District', unit: 'Atlas unit', subarea: 'Subarea', community: 'Community area' };
+  const LEVELS = [['subregion', 'Sub-Metros'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Sub-districts'], ['community', 'Community areas']];
+  const LNAME = { metro: 'Metro area', subregion: 'Sub-Metro', district: 'District', unit: 'Atlas unit', subarea: 'Sub-district', community: 'Community area' };
   const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas', community: 'communities' };
   const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'subareas (PUMA parts of county pieces, and of whole counties with two or more PUMA parts of 30,000+ residents)', communities: 'community areas (10,843 in the 111 metro areas outside Puerto Rico)' };
   const NO_COMM = new Set(['41980', '72999']);   // Puerto Rico: no community areas
@@ -23,7 +23,7 @@
 
   let IND = null, PIL = null, pilLoading = null, WP = {};
   const IDX = new Map(), RANKS = new Map();
-  const M = { byId: new Map(), order: [], subs: new Map(), dists: new Map(), units: new Map(), subareas: new Map(), subByPiece: new Map(), subprops: new Map() };
+  const M = { byId: new Map(), order: [], subs: new Map(), dists: new Map(), units: new Map(), subareas: new Map(), subByPiece: new Map(), subprops: new Map(), subByDist: new Map(), subByMetro: new Map() };
   // community areas, per metro: file, features, areas by id (with .cbsa and .file), children by parent, peers files
   const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
     all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
@@ -143,7 +143,7 @@
         PIL = { list: [], val: {}, pop: { unit: new Map(), district: new Map(), subregion: new Map(), metro: new Map(), subarea: new Map() }, pieces: { district: new Set(), subregion: new Set(), metro: new Set() } };
         // subareas: a piece's values shared by the same keys one level down (data/geo/subareas.json)
         const share = (key, p, j) => { const k = SA && (SA.skeys[key] || SA.skeys.u_pop); const s = k && k[p]; return s ? s[j] : 0; };
-        if (SA) for (const [p, ss] of Object.entries(SA.subareas)) { const u = units.get(p); if (u) ss.forEach((sa, j) => PIL.pop.subarea.set(sa, u.pop * share('u_pop', p, j))); }
+        if (SA) for (const [p, ss] of Object.entries(SA.subareas)) { const u = units.get(p); if (u) ss.forEach((sa, j) => PIL.pop.subarea.set(sa, (PIL.pop.subarea.get(sa) || 0) + u.pop * share('u_pop', p, j))); }   // a sub-district spanning units adds its parts
         for (const u of units.values()) {
           if (u.st === 'PR') continue;
           PIL.pop.unit.set(u.id, u.pop);
@@ -165,7 +165,7 @@
             ss.forEach((sa, j) => {
               const v = spec[field] && spec[field][0] === 'sum' ? pf.reduce((t, [f, i]) => t + (row[i] || 0) * share((spec[f] || [])[1] || 'u_pop', p, j), 0)
                 : (row[fi] || 0) * share((spec[field] || [])[1] || 'u_pop', p, j);
-              val.subarea.set(sa, v);
+              val.subarea.set(sa, (val.subarea.get(sa) || 0) + v);
             });
           }
           let tot = 0;
@@ -294,16 +294,16 @@
   // metro size classes for the "Similar size" scale
   const sizeClass = pop => pop >= 5e6 ? 'l' : pop >= 2.5e6 ? 'm' : pop >= 1e6 ? 's' : 'xs';
   const SIZE_LABEL = { xs: '0.5–1M residents', s: '1–2.5M residents', m: '2.5–5M residents', l: '5M+ residents' };
-  const KINDS = { subregion: 'sub-metros', district: 'districts', unit: 'atlas units', subarea: 'subareas and whole-county units', community: 'community areas' };
+  const KINDS = { subregion: 'sub-metros', district: 'districts', unit: 'atlas units', subarea: 'sub-districts', community: 'community areas' };
   function areasOf(m, lv) {   // the areas of any metro at a level (as areasAt does for the current one)
     if (lv === 'community') return COMM.feats.get(m.id) || [];
-    if (lv === 'subarea') return m.units.flatMap(f => M.subByPiece.get(fid('unit', f)) || [f]);
+    if (lv === 'subarea') return M.subByMetro.get(m.id) || m.units;
     return lv === 'subregion' ? m.subregions : lv === 'district' ? m.districts : m.units;
   }
   function areasAt(lv) {      // features drawn at a level; at the subarea level, whole-county units (no subareas) as themselves
     const m = metro();
     if (lv === 'community') return COMM.feats.get(m.id) || [];
-    if (lv === 'subarea') return m.units.flatMap(f => M.subByPiece.get(fid('unit', f)) || [f]);
+    if (lv === 'subarea') return M.subByMetro.get(m.id) || m.units;   // sub-districts (release 3.0); units where a metro has none
     return lv === 'subregion' ? m.subregions : lv === 'district' ? m.districts : m.units;
   }
   const fid = (lv, f) => lv === 'community' ? f.properties.id : lv === 'subregion' ? f.properties.subregion_id : lv === 'district' ? f.properties.district_id : lv === 'subarea' ? (f.properties.subarea_id || f.properties.unit_id) : f.properties.unit_id;
@@ -312,7 +312,7 @@
   const nameOf = (lv, id) => lv === 'community' ? (COMM.byId.has(id) ? COMM.byId.get(id).n : id) : lv === 'metro' ? M.byId.get(id).title : lv === 'subregion' ? M.subs.get(id).name : lv === 'district' ? M.dists.get(id).name : lv === 'subarea' && M.subprops.has(id) ? M.subprops.get(id).name : unitName(id);
   const parentOf = (lv, id) => {     // [level, id] one step up
     if (lv === 'community') return commParent(id);
-    if (lv === 'subarea' && M.subprops.has(id)) return ['unit', M.subprops.get(id).piece_id];
+    if (lv === 'subarea' && M.subprops.has(id)) return M.subprops.get(id).district_id ? ['district', M.subprops.get(id).district_id] : ['unit', M.subprops.get(id).piece_id];
     if (lv === 'unit') { const u = M.units.get(id); return u && u.district ? ['district', u.district] : ['metro', state.cbsa]; }
     if (lv === 'district') { const d = M.dists.get(id); return d && d.subregion_id ? ['subregion', d.subregion_id] : ['metro', d ? d.cbsa : state.cbsa]; }
     if (lv === 'subregion') return ['metro', M.subs.get(id).cbsa];
@@ -322,8 +322,8 @@
     const m = metro();
     if (lv === 'metro') return m.big ? ['subregion', m.subregions.map(f => fid('subregion', f))] : ['district', m.districts.map(f => fid('district', f))];
     if (lv === 'subregion') return ['district', m.districts.filter(f => f.properties.subregion_id === id).map(f => fid('district', f))];
+    if (lv === 'district' && M.subByDist.has(id)) return ['subarea', M.subByDist.get(id).map(f => f.properties.subarea_id)];   // sub-districts (release 3.0)
     if (lv === 'district') return ['unit', m.units.filter(f => M.units.get(fid('unit', f)).district === id).map(f => fid('unit', f))];
-    if (lv === 'unit' && M.subByPiece.has(id)) return ['subarea', M.subByPiece.get(id).map(f => f.properties.subarea_id)];
     if ((lv === 'subarea' || lv === 'unit') && COMM.byParent.has(id)) return ['community', COMM.byParent.get(id)];
     return null;
   }
@@ -578,7 +578,7 @@
     // nine distinct slots (New York has nine subregions); beyond that, evenly spaced hues so no two groups share a colour
     const extra = groups.length > slots.length ? d3.quantize(t => d3.hsl(360 * t + 20, 0.55, 0.5).formatHex(), groups.length - slots.length) : [];
     groups.forEach((g, i) => out.set(g, i < slots.length ? slots[i] : extra[i - slots.length]));
-    return id => { if (COMM.byId.has(id)) id = COMM.byId.get(id).p; if (M.subprops.has(id)) id = M.subprops.get(id).piece_id; if (out.has(id)) return out.get(id); const d = M.dists.get(id); if (d) return out.get(d.subregion_id) || out.get(id); const u = M.units.get(id); if (u) { const dd = M.dists.get(u.district); return out.get(dd && dd.subregion_id) || out.get(u.district); } return tok('--nodata'); };
+    return id => { if (COMM.byId.has(id)) id = COMM.byId.get(id).p; if (M.subprops.has(id)) id = M.subprops.get(id).district_id || M.subprops.get(id).piece_id; if (out.has(id)) return out.get(id); const d = M.dists.get(id); if (d) return out.get(d.subregion_id) || out.get(id); const u = M.units.get(id); if (u) { const dd = M.dists.get(u.district); return out.get(dd && dd.subregion_id) || out.get(u.district); } return tok('--nodata'); };
   }
   function redraw() {
     if (!ready || !state.cbsa) return;
@@ -610,9 +610,9 @@
       if (detail.centres) dg.selectAll('path.pl-ctr').data(L.centres.features).join('path').attr('class', f => 'pl-ctr pl-ctr-' + f.properties.k).attr('d', path);
     }
     const ge = root.append('g');
-    if (lv === 'subarea' || lv === 'community') ge.selectAll('path.pl-unit-edge').data(m.units).join('path').attr('class', 'pl-dist-edge').attr('d', path);
-    if (lv === 'community') {   // subarea lines for context
-      const subs = (m.counties || []).flatMap(c => M.subareas.get(c) || []).concat(m.units.flatMap(f => (M.subByPiece.get(fid('unit', f)) || []).filter(x => x.properties.piece_id === fid('unit', f) && !fid('unit', f).includes('-'))));
+    if (lv === 'subarea' || lv === 'community') ge.selectAll('path.pl-unit-edge').data(m.districts).join('path').attr('class', 'pl-dist-edge').attr('d', path);
+    if (lv === 'community') {   // sub-district lines for context
+      const subs = M.subByMetro.get(m.id) || [];
       ge.selectAll('path.pl-sub3').data(subs).join('path').attr('class', 'pl-sub').attr('d', path);
     }
     if (lv === 'unit') ge.selectAll('path.pl-sub-halo').data(m.districts).join('path').attr('class', 'pl-dist-edge').attr('d', path);
@@ -621,7 +621,7 @@
       ge.selectAll('path.pl-sr-edge').data(m.subregions).join('path').attr('class', 'pl-sr-edge').attr('d', path);
     }
     if (lv === 'unit' && state.lines) {
-      const subs = (m.counties || []).flatMap(c => M.subareas.get(c) || []);
+      const subs = M.subByMetro.get(m.id) || [];
       ge.selectAll('path.pl-sub-halo2').data(subs).join('path').attr('class', 'pl-sub-halo').attr('d', path);
       ge.selectAll('path.pl-sub2').data(subs).join('path').attr('class', 'pl-sub').attr('d', path);
     }
@@ -771,14 +771,14 @@
     const vlab = sh ? sh.col : lv === 'community' ? 'Areas' : 'Units';
     const th = (k, label, cls, title) => { const on = srt && srt.k === k, off = k === 'val' && valSortOff;
       return `<th class="${cls}"${on ? ` aria-sort="${srt.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pl-sortb${on ? ' on' : ''}" data-sort="${k}"${off ? ' disabled' : ''} title="${esc(off ? 'Not sorted: Compare by race and ethnicity is off (in the profile)' : title)}">${esc(label)}${on ? (srt.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
-    els.head.html(`<tr><th>#</th>${th('name', srt ? LNAME[lv] : lv === 'community' ? 'Subarea or county / community area' : lv === 'subarea' ? 'Atlas unit / subarea' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Sub-Metro / district' : LNAME[lv], '', 'Sort by name')}${th('pop', '2025', 'n', 'Sort by residents, 2025')}${th('val', vlab.length > 18 ? vlab.slice(0, 16) + '…' : vlab, 'n', 'Sort by ' + (sh ? sh.label : 'number of ' + vlab.toLowerCase()) + ' (pick the measure in Shade by)')}</tr>`);
+    els.head.html(`<tr><th>#</th>${th('name', srt ? LNAME[lv] : lv === 'community' ? 'Subarea or county / community area' : lv === 'subarea' ? 'District / sub-district' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Sub-Metro / district' : LNAME[lv], '', 'Sort by name')}${th('pop', '2025', 'n', 'Sort by residents, 2025')}${th('val', vlab.length > 18 ? vlab.slice(0, 16) + '…' : vlab, 'n', 'Sort by ' + (sh ? sh.label : 'number of ' + vlab.toLowerCase()) + ' (pick the measure in Shade by)')}</tr>`);
     els.head.selectAll('button[data-sort]').on('click', function () {
       const k = this.dataset.sort, cur = state.sort && state.sort.k === k ? state.sort : null, first = k === 'name' ? 1 : -1;
       state.sort = !cur ? { k, dir: first } : cur.dir === first ? { k, dir: -first } : null;
       renderTable(); highlight();
     });
     const rows = [];
-    const grpOf = id => lv === 'community' ? (COMM.byId.get(id) || {}).p : lv === 'subarea' ? (M.subprops.has(id) ? M.subprops.get(id).piece_id : null) : lv === 'unit' ? M.units.get(id).district : lv === 'district' && m.big ? M.dists.get(id).subregion_id : null;
+    const grpOf = id => lv === 'community' ? (COMM.byId.get(id) || {}).p : lv === 'subarea' ? (M.subprops.has(id) ? M.subprops.get(id).district_id || M.subprops.get(id).piece_id : null) : lv === 'unit' ? M.units.get(id).district : lv === 'district' && m.big ? M.dists.get(id).subregion_id : null;
     const groups = d3.groups(ids, grpOf);
     if (srt) {   // one flat list of the areas drawn; areas without a value last
       const key = srt.k === 'name' ? id => nameOf(lvOf(lv, id), id) : srt.k === 'pop' ? id => pop(id) : sh ? id => sh.val(lvOf(lv, id), id) : id => nUnits(lvOf(lv, id), id);
@@ -788,7 +788,7 @@
       sorted.forEach(id => rows.push({ kind: 'd', id, lv: lvOf(lv, id) }));
     }
     else for (const [g, gs] of groups) {
-      if (g) rows.push({ kind: 'sr', id: g, lv: lv === 'community' ? (g.length === 5 ? 'unit' : 'subarea') : lv === 'subarea' ? 'unit' : lv === 'unit' ? 'district' : 'subregion' });
+      if (g) rows.push({ kind: 'sr', id: g, lv: lv === 'community' ? (g.length === 5 ? 'unit' : 'subarea') : lv === 'subarea' ? (M.dists.has(g) ? 'district' : 'unit') : lv === 'unit' ? 'district' : 'subregion' });
       gs.forEach(id => rows.push({ kind: g ? 'dd' : 'd', id, lv: lvOf(lv, id) }));
     }
     els.rows.selectAll('tr').remove();
@@ -799,7 +799,7 @@
         const c = r.kind !== 'sr' ? fill(r.id) : groupColors()(r.id), badge = r.lv === 'subregion' ? 'SM' + num(r.id) : r.lv === 'district' ? num(r.id) : '';
         const v = sh ? `<td class="n">${esc(sh.f(sh.val(r.lv, r.id)))}</td>` : `<td class="n">${nUnits(r.lv, r.id) || ''}</td>`;
         return `<td>${badge || r.kind !== 'sr' ? `<span class="pl-badge" style="background:${c};color:${ink(c)}">${badge || '•'}</span>` : ''}</td>
-          <td>${esc(nameOf(r.lv, r.id))}<span class="pl-id">${esc(r.id)}${r.lv === 'unit' && window.AtlasGeo.isKeyed(r.id) ? ' · county piece' : ''}${r.lv === 'unit' && lv === 'subarea' && r.kind !== 'sr' ? ' · no subareas (whole county)' : ''}${r.lv === 'subarea' && M.subprops.has(r.id) ? ' · PUMA ' + esc(M.subprops.get(r.id).puma_geoid) : ''}${r.lv === 'community' && COMM.byId.has(r.id) && COMM.byId.get(r.id).k.startsWith('official') ? ' · ' + esc(COMM.byId.get(r.id).o ? COMM.byId.get(r.id).o[0] + ' official' : 'official') : ''}</span></td><td class="n">${pop(r.id) != null || r.lv !== lv ? popTxt(r.lv, IND ? indVal(IND_LEVEL[r.lv], r.id, 'pop2025') : 0) : '—'}</td>${v}`;
+          <td>${esc(nameOf(r.lv, r.id))}<span class="pl-id">${esc(r.id)}${r.lv === 'unit' && window.AtlasGeo.isKeyed(r.id) ? ' · county piece' : ''}${r.lv === 'community' && COMM.byId.has(r.id) && COMM.byId.get(r.id).k.startsWith('official') ? ' · ' + esc(COMM.byId.get(r.id).o ? COMM.byId.get(r.id).o[0] + ' official' : 'official') : ''}</span></td><td class="n">${pop(r.id) != null || r.lv !== lv ? popTxt(r.lv, IND ? indVal(IND_LEVEL[r.lv], r.id, 'pop2025') : 0) : '—'}</td>${v}`;
       });
     els.foot.html(`<tr class="tot"><td></td><td>${state.cbsa === '72999' ? 'Region' : 'Metro'} total</td><td class="n">${fmtM(m.pop)}</td>${sh ? `<td class="n">${esc(sh.f(sh.val('metro', state.cbsa)))}</td>` : `<td class="n">${lv === 'community' ? (COMM.feats.get(state.cbsa) || []).length : m.units.length}</td>`}</tr>`);
     els.foot.select('tr').on('click', () => pickArea('metro', state.cbsa));
@@ -889,11 +889,11 @@
     for (let i = crumbs.length - 2; i >= 0; i--) if (nameOf(crumbs[i][0], crumbs[i][1]) === nameOf(crumbs[i + 1][0], crumbs[i + 1][1])) crumbs.splice(i, 1);   // a district of one unit
     const crumb = crumbs.map(([l, k], i) => i === crumbs.length - 1 ? `<span>${esc(l === 'metro' ? shortTitle(nameOf(l, k)) : nameOf(l, k))}</span>` : `<button type="button" class="lnk" data-lv="${l}" data-id="${esc(k)}">${esc(l === 'metro' ? shortTitle(nameOf(l, k)) : nameOf(l, k))}</button>`).join(' <span class="pl-of">›</span> ');
     const kids = childrenOf(lv, id);
-    const kidHtml = kids && kids[1].length ? `<div class="pl-kids"><span class="pl-of">${kids[0] === 'community' ? 'Community areas' : kids[0] === 'subarea' ? 'Subareas' : kids[0] === 'unit' ? 'Atlas units' : kids[0] === 'district' ? 'Districts' : 'Sub-Metros'}:</span> ${kids[1].map(k => `<button type="button" class="pvbtn" data-lv="${kids[0]}" data-id="${esc(k)}">${esc(nameOf(kids[0], k))}</button>`).join(' ')}</div>`
+    const kidHtml = kids && kids[1].length ? `<div class="pl-kids"><span class="pl-of">${kids[0] === 'community' ? 'Community areas' : kids[0] === 'subarea' ? 'Sub-districts' : kids[0] === 'unit' ? 'Atlas units' : kids[0] === 'district' ? 'Districts' : 'Sub-Metros'}:</span> ${kids[1].map(k => `<button type="button" class="pvbtn" data-lv="${kids[0]}" data-id="${esc(k)}">${esc(nameOf(kids[0], k))}</button>`).join(' ')}</div>`
       : lv === 'unit' && id.includes('-') ? (() => {
         if (!subLoading) loadSubareas().then(() => { if (state.sel && state.sel.id === id) renderProfile(); });
-        const n = (M.subareas.get(id.slice(0, 5)) || []).filter(f => f.properties.piece_id === id).length;
-        return `<div class="pl-kids"><span class="pl-of">Subareas:</span> <span class="note">${n ? `${n} parts along 2020 PUMA lines` : 'loading…'}. Switch the level to Subareas for their statistics, or toggle Subareas on the map to see them.</span></div>`; })() : '';
+        const n = [...M.subprops.values()].filter(p => p.piece_id === id).length;
+        return `<div class="pl-kids"><span class="pl-of">Sub-districts:</span> <span class="note">${subLoading && M.subprops.size ? `${n || 'no'} sub-district${n === 1 ? '' : 's'} mostly in this piece` : 'loading…'}. Switch the level to Sub-districts for their statistics, or toggle Sub-districts on the map to see them.</span></div>`; })() : '';
     const sub = lv === 'metro' ? (id === '72999' ? 'Region: Puerto Rico’s municipios outside San Juan-Bayamón-Caguas' : `Metro area, CBSA ${id}`)
       : lv === 'unit' ? (id.includes('-') ? `County piece ${id}` : `County ${id} (a whole-county atlas unit)`)
       : lv === 'community' ? (a => `Community area ${id}${a.k === 'official' ? ' · official neighbourhood' : a.k === 'official merged' ? ' · official neighbourhoods joined' : a.k === 'official part' ? ' · part of an official neighbourhood over 60,000 residents' : a.k === 'whole parent' ? ' · its whole parent' : a.k === 'cut off by water' ? ' · cut off by water from the rest of its parent' : a.k === 'special' ? ` · special land-use area: ${LU_LABEL[a.u] || 'parks or institutional land'}` : ''}${a.o ? ` (${a.o[0]}: ${a.o[1]})` : ''}`)(COMM.byId.get(id)) : `${LNAME[lv]} ${id}`;
@@ -964,9 +964,10 @@
     if (subLoading) return subLoading;
     subLoading = getJSON(D + 'subareas.geojson').then(sj => {
       for (const f of sj.features) {
-        rewind(f.geometry); const c = f.properties.county_fips, pc = f.properties.piece_id;
+        rewind(f.geometry); const c = f.properties.county_fips, pc = f.properties.piece_id, dd = f.properties.district_id, mm = f.properties.subarea_id.slice(0, 5);
         if (!M.subareas.has(c)) M.subareas.set(c, []); M.subareas.get(c).push(f);
         if (!M.subByPiece.has(pc)) M.subByPiece.set(pc, []); M.subByPiece.get(pc).push(f); M.subprops.set(f.properties.subarea_id, f.properties);
+        if (dd) { if (!M.subByDist.has(dd)) M.subByDist.set(dd, []); M.subByDist.get(dd).push(f); if (!M.subByMetro.has(mm)) M.subByMetro.set(mm, []); M.subByMetro.get(mm).push(f); }
       }
       if (visible()) redraw();
     }).catch(() => { });

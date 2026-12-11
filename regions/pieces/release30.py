@@ -333,7 +333,7 @@ def metros(a, G, NM, nm, unit_of, um, SD, CM, tu, p25, dissolve, feature, units2
     ndist = collections.Counter(dcb.values())
     sdist = collections.Counter(s for s in dsub.values() if s)
     # district view: every sub-metro shows its districts (release 2.1); a metro without sub-metros shows them when it has two or more
-    dview = {d: True if dsub[d] else ndist[dcb[d]] >= 2 for d in D}
+    dview = {d: (sdist[dsub[d]] >= 2) if dsub[d] else ndist[dcb[d]] >= 2 for d in D}
     titles = {r["cbsa"]: r["cbsa_title"] for r in rd(os.path.join(M, "districts.csv"))}
     # commuting: LODES OD between community areas of one metro (residents -> jobs), for work inside
     import hashlib
@@ -492,5 +492,76 @@ def metros(a, G, NM, nm, unit_of, um, SD, CM, tu, p25, dissolve, feature, units2
           f"{len(CM)} community areas in {len(covered)} metro areas")
 
 
+def pops():
+    """After ../units/build_units.py: 2025 residents of every 3.0 area from the units' estimates (atlas_units.csv), each
+    unit's tract estimates rounded by largest remainder to its total and summed upwards, so community areas add up to
+    their unit, sub-district, district and sub-metro exactly (as release 1.9 did)."""
+    units = {r["unit_id"]: float(r["pop2025_est"]) for r in rd(os.path.join(R, "units", "atlas_units.csv"))}
+    tu = {r["tract_geoid"]: r["unit_id"] for r in rd(os.path.join(R, "units", "crosswalk_tract_unit.csv"))}
+    t25 = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd(os.path.join(HERE, "tract_pop2025_metro.csv"))}
+    cx = rd(os.path.join(HERE, "crosswalk_tract_community.csv"))
+    cu = collections.defaultdict(lambda: collections.Counter())   # unit -> community -> raw 2025
+    for r in cx:
+        cu[tu[r["tract_geoid"]]][r["community_id"]] += t25.get(r["tract_geoid"], 0.0)
+    cp = {}
+    for u, cs in cu.items():
+        tot = round(units[u]); raw = sum(cs.values()) or 1
+        x = {k: v * tot / raw for k, v in cs.items()}; al = {k: int(v) for k, v in x.items()}
+        for k in sorted(x, key=lambda k: -(x[k] - al[k]))[:tot - sum(al.values())]:
+            al[k] += 1
+        for k, v in al.items():
+            cp[k] = cp.get(k, 0) + v
+    # district view (release 2.1): a sub-metro shows its districts when it has two or more; a metro without sub-metros
+    # when it has two or more
+    D = rd(os.path.join(M, "districts.csv"))
+    nsd = collections.Counter(r["subregion_id"] for r in D if r["subregion_id"]); ncb = collections.Counter(r["cbsa"] for r in D)
+    view = {r["district_id"]: str(nsd[r["subregion_id"]] >= 2 if r["subregion_id"] else ncb[r["cbsa"]] >= 2) for r in D}
+    for fn in ("districts.csv", "crosswalk_unit_metro.csv", "crosswalk_community_metro.csv", "crosswalk_subdistrict_metro.csv"):
+        rows = rd(os.path.join(M, fn))
+        for r in rows:
+            if r.get("district_id") in view:
+                r["district_view"] = view[r["district_id"]]
+        wr(os.path.join(M, fn), rows)
+    g = json.load(open(os.path.join(M, "districts.geojson")))
+    for f in g["features"]:
+        if f["properties"]["district_id"] in view:
+            f["properties"]["district_view"] = view[f["properties"]["district_id"]] == "True"
+    json.dump(g, open(os.path.join(M, "districts.geojson"), "w"), separators=(",", ":"))
+    cm = rd(os.path.join(M, "crosswalk_community_metro.csv"))
+    agg = collections.defaultdict(collections.Counter)
+    for r in cm:
+        r["pop2025"] = cp[r["community_id"]]
+        for f in ("parent_id", "district_id", "subregion_id"):
+            if r[f]:
+                agg[f][r[f]] += cp[r["community_id"]]
+    wr(os.path.join(M, "crosswalk_community_metro.csv"), cm)
+    for fn, key, src in (("crosswalk_subdistrict_metro.csv", "subdistrict_id", "parent_id"), ("districts.csv", "district_id", "district_id"),
+                         ("subregions.csv", "subregion_id", "subregion_id")):
+        rows = rd(os.path.join(M, fn))
+        for r in rows:
+            if r[key] in agg[src]:
+                r["pop2025"] = agg[src][r[key]]
+        wr(os.path.join(M, fn), rows)
+        if fn != "crosswalk_subdistrict_metro.csv":
+            g = json.load(open(os.path.join(M, fn.replace(".csv", ".geojson"))))
+            for f in g["features"]:
+                if f["properties"][key] in agg[src]:
+                    f["properties"]["pop2025"] = agg[src][f["properties"][key]]
+            json.dump(g, open(os.path.join(M, fn.replace(".csv", ".geojson")), "w"), separators=(",", ":"))
+    xw = rd(os.path.join(M, "crosswalk_unit_metro.csv"))
+    for r in xw:
+        if r["unit_id"] in units and r["pieces_release"] == VERSION:
+            r["pop2025"] = round(units[r["unit_id"]])
+    wr(os.path.join(M, "crosswalk_unit_metro.csv"), xw)
+    sx = rd(os.path.join(HERE, "subareas_summary.csv"))
+    for r in sx:
+        r["pop2025_est"] = agg["parent_id"].get(r["subarea_id"], r["pop2025_est"])
+    wr(os.path.join(HERE, "subareas_summary.csv"), sx)
+    print(f"2025 residents set from the units for {len(cp)} community areas")
+
+
 if __name__ == "__main__":
-    main()
+    if "--pops" in sys.argv:
+        pops()
+    else:
+        main()
