@@ -29,6 +29,8 @@ Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per s
 | Owner cost burden (30%+ of income) | Prosperity | ACS 2020–24 B25091 | tracts | allowed |
 | Eviction filing rate | Prosperity | Eviction Lab (Princeton): tracking-system and county estimates | county where covered; missing elsewhere, said in the panel | `evictionlab.org` |
 
+**Stage A release (2026-12-12): atlas v275** with the three measures that could be built: teens 16–19 not in school or work and economic connectedness (Opportunity), cost-burdened homeowners (Prosperity). check-app 32/32; page tests 44/44 at 1440 and 390 px. Childcare prices, SEDA and eviction filings wait on the source checks below.
+
 ### Stage A source checks (2026-12-12)
 
 | Source | Result |
