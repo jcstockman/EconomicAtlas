@@ -15,6 +15,8 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   p16, lf, clf, unemp residents 16+, in the labour force, in the civilian labour force, unemployed (B23025)
   ins_u, unins        civilian non-institutionalized residents, and those without health insurance (B27010)
   rent_u, burd        renter households with rent computed, and those paying 30%+ of income (B25070)
+  y_pop, y_idle       residents 16-19, and those neither enrolled in school nor employed (B14005; added 2026-12-12)
+  own_u, oburd        owner households with costs computed, and those paying 30%+ of income on housing (B25091; 2026-12-12)
   le_w, le_s          residents with a life expectancy estimate, and life expectancy x residents (County Health
                       Rankings, March 2026 supplement, NCHS 2021-2023; tract pattern from CDC USALEEP 2010-2015)
   mob_w, mob_s        children counted in the Opportunity Atlas (1978-1983 cohorts), and upward mobility x children
@@ -95,6 +97,10 @@ FIELDS = {  # field: (component, label)
     "unins": ("acs_uninsured", "Without health insurance (B27010)"),
     "rent_u": ("acs_renters_computed", "Renter households with gross rent as a share of income computed (B25070)"),
     "burd": ("acs_rent_burdened", "Renter households paying 30%+ of income on rent (B25070)"),
+    "y_pop": ("acs_teen_pop", "Residents aged 16-19 (ACS 2020-2024 B14005)"),
+    "y_idle": ("acs_teen_idle", "Residents 16-19 neither enrolled in school nor employed (B14005)"),
+    "own_u": ("acs_owner_cost_base", "Owner households with housing costs as a share of income computed (B25091)"),
+    "oburd": ("acs_owner_burdened", "Owner households paying 30%+ of income on housing costs (B25091)"),
     "le_w": ("le_weight", "Residents with a life expectancy estimate (ACS 2020-2024)"),
     "le_s": ("le_sum", "Life expectancy at birth x residents (CHR March 2026, NCHS 2021-2023; USALEEP tract pattern)"),
     "mob_w": ("mob_weight", "Children counted in the Opportunity Atlas, 1978-1983 cohorts"),
@@ -202,7 +208,7 @@ def main():
     tot = {f: round(sum(v[i] for v in counties.values()), 1) for i, f in enumerate(FIELDS)}
     meta = {"pillar": "indices", "kind": "outcomes", "fields": list(FIELDS), "field_labels": {f: l for f, (_, l) in FIELDS.items()},
             "method": {f: n for f, (n, _) in FIELDS.items()}, "totals": tot,
-            "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070)",
+            "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070, B14005, B25091)",
                         "life_expectancy": "County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021-2023); CDC NCHS USALEEP 2010-2015",
                         "mobility": "Opportunity Atlas tract_outcomes_simple and county_outcomes_simple (Census Bureau CES)",
                         "bea": f"BEA CAINC4 {year}",

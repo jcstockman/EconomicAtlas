@@ -23,7 +23,7 @@ Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per s
 | Measure | View | Source (to verify) | Geography | Hosts |
 |---|---|---|---|---|
 | Economic connectedness (friendships across income) | Opportunity | Social Capital Atlas (Chetty et al. 2022), county and ZIP files | ZIP to tracts by residents; county where ZIP is missing | `data.humdata.org` |
-| Young adults not in school or work (16–24) | Opportunity | ACS 2020–24 B14005 | tracts | `www2.census.gov` (allowed) |
+| Teens not in school or work (16–19) | Opportunity | ACS 2020–24 B14005 (verified 2026-12-12: the table covers ages 16–19 only, not 16–24) | tracts | `www2.census.gov` (allowed) |
 | Childcare price as a share of median family income | Opportunity | DOL Women's Bureau National Database of Childcare Prices | county | `www.dol.gov` |
 | Test-score achievement and growth | Opportunity | Stanford Education Data Archive (SEDA) county pooled estimates | county (school districts later) | `edopportunity.org`, `stacks.stanford.edu` |
 | Owner cost burden (30%+ of income) | Prosperity | ACS 2020–24 B25091 | tracts | allowed |

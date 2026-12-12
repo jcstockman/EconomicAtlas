@@ -87,6 +87,14 @@ ACS_COMP.update({
     "acs_pa_emp": ("B23001", [f"{i + d:03d}" for i in _PA for d in (2, 4)]),   # in armed forces, civilian employed
     "acs_kid_pov_base": ("B17001", [f"{i:03d}" for i in _KB + _KA]), "acs_kid_poverty": ("B17001", [f"{i:03d}" for i in _KB]),
 })
+# Stage A additions (docs/specs/outcomes-pillars-additions.md, 2026-12-12): teens 16-19 neither enrolled in school nor
+# employed (B14005: not enrolled, unemployed or not in the labour force, with or without a diploma, both sexes); owner
+# households paying 30%+ of income on housing costs, with and without a mortgage, of those with the share computed (B25091)
+ACS_COMP.update({
+    "acs_teen_pop": ("B14005", ["001"]), "acs_teen_idle": ("B14005", ["010", "011", "014", "015", "024", "025", "028", "029"]),
+    "acs_owner_cost_base": ("B25091", [f"{i:03d}" for i in list(range(3, 12)) + list(range(14, 23))]),
+    "acs_owner_burdened": ("B25091", ["008", "009", "010", "011", "019", "020", "021", "022"]),
+})
 # life expectancy and upward mobility on 2020 tracts (outcome_sources.py): weights and weighted sums, so every level is a
 # weighted mean of tracts; a unit without any tract estimate gets 0 and 0 (no value of its own, no weight in larger areas)
 OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-2024 B01001)",

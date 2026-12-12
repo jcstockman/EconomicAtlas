@@ -480,6 +480,7 @@ window.PillarView = (() => {
       { k: 'lt25', t: 'Households under $25,000', d: 'Households with income under $25,000 a year ÷ all households (ACS 2020–24 B19001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'ge200', t: 'Households at $200,000+', d: 'Households with income of $200,000 or more a year ÷ all households (ACS 2020–24 B19001).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'rburd', t: 'Rent-burdened renters', d: 'Renter households paying 30% or more of income on rent (ACS 2020–24 B25070).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'oburd', t: 'Cost-burdened homeowners', d: 'Owner households paying 30% or more of income on housing costs (mortgage, taxes, insurance, utilities, fees), with or without a mortgage, ÷ owner households with the share computed (ACS 2020–24 B25091).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
       { k: 'rpay', t: 'Real average pay', d: 'Average annual pay per covered job (QCEW 2025) ÷ local price level (BEA regional price parity 2024): what a typical job pays at national prices.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'payrent', t: 'Pay ÷ annual rent', d: 'Average annual pay per job ÷ 12 × median gross rent (ACS 2020–24). Higher = wages go further against housing.', kind: 'lin', q: true, f: v => f1(v) + '×', ratio: true },
       { k: 'rentsh', t: 'Rent as a share of household income', d: '12 × median gross rent ÷ median household income (ACS 2020–24).', kind: 'lin', q: true, f: v => pc(v), ratio: true },
@@ -490,6 +491,7 @@ window.PillarView = (() => {
       { k: 'pemp', t: 'Prime-age employment rate', d: 'Employed residents aged 25–54, armed forces included, ÷ residents aged 25–54 (ACS 2020–24 B23001). Less sensitive to retirement and schooling than the unemployment rate.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'lfp', t: 'Labour force participation (16+)', d: 'Residents 16+ in the labour force ÷ residents 16+ (ACS 2020–24 B23025).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'unemp', t: 'Unemployment rate', d: 'Unemployed ÷ civilian labour force (ACS 2020–24 B23025; five-year average, not the current rate).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'idle', t: 'Teens not in school or work (16–19)', d: 'Residents aged 16–19 neither enrolled in school nor employed (unemployed or out of the labour force, with or without a diploma) ÷ residents 16–19 (ACS 2020–24 B14005). The ACS publishes this only for ages 16–19 at tract level.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'bach', t: 'Bachelor’s degree or higher (25+)', d: 'Adults 25+ with a bachelor’s degree or higher ÷ adults 25+ (ACS 2020–24 B15003).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'mob', t: 'Upward mobility', d: 'Children whose parents were at the 25th income percentile: their mean household income rank (0–100) at age 31–37, by where they grew up (Opportunity Atlas, 1978–83 birth cohorts; tracts shifted to the county estimate). 50 = the national middle.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'talent', t: 'Talent attraction score', d: 'Mean percentile (0–100) among areas at this level of: net domestic migration per resident (IRS 2022–23), share aged 25–44 (ACS) and bachelor’s share of adults 25+ (ACS). Who is gaining and holding skilled young adults.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
@@ -1264,7 +1266,7 @@ window.PillarView = (() => {
         const n = a.oc, r = (x, y) => y > 0 ? x / y : null;
         m.pov = r(n.pov, n.pov_u); m.kpov = r(n.kpov, n.kpov_u); m.trsh = r(n.trans, n.pi); m.pemp = r(n.pa_emp, n.pa_pop);
         m.lfp = r(n.lf, n.p16); m.unemp = r(n.unemp, n.clf); m.bach = r(n.ba, n.p25); m.le = r(n.le_s, n.le_w); m.mob = r(n.mob_s, n.mob_w);
-        m.unins = r(n.unins, n.ins_u); m.rburd = r(n.burd, n.rent_u);
+        m.unins = r(n.unins, n.ins_u); m.rburd = r(n.burd, n.rent_u); m.oburd = r(n.oburd, n.own_u); m.idle = r(n.y_idle, n.y_pop);
         m.gini = giniOf(n); m.lt25 = r(n.lt25, n.hh_u); m.ge200 = r(n.ge200, n.hh_u);
         m.obes = r(n.pl_obes, n.pl_ad); m.diab = r(n.pl_diab, n.pl_ad); m.smok = r(n.pl_smok, n.pl_ad); m.mhlth = r(n.pl_mhlth, n.pl_ad); m.dep = r(n.pl_dep, n.pl_ad); m.ghlth = r(n.pl_ghlth, n.pl_ad);
         const sts = ST_K.map(k => n['st_' + k] || 0), stt = d3.sum(sts); m.settle = stt > 0 ? sts.indexOf(d3.max(sts)) : null; m._st = stt > 0 ? sts.map(x => x / stt) : null;
@@ -3164,7 +3166,7 @@ window.PillarView = (() => {
     const srcN = `<p class="note">ACS 2020–24 rates summed from tracts; adult health: CDC PLACES 2025 model-based tract estimates (Pennsylvania and Kentucky: 2024 release), weighted by adults; life expectancy: deaths 2021–23 (NCHS via County Health Rankings), the tract pattern from CDC USALEEP 2010–15; upward mobility: Opportunity Atlas, children born 1978–83 whose parents were at the 25th percentile, their income rank at 31–37.</p>`;
     if (S.pid === 'opportunity') return `${head0}
       <h3>Work and education</h3><div class="grid">${cell('Prime-age employment (25–54)', fv(m.pemp, pc1), usv(us('pa_emp', 'pa_pop'), pc1))}${cell('Labour force participation', fv(m.lfp, pc1), usv(us('lf', 'p16'), pc1))}
-        ${cell('Unemployment rate', fv(m.unemp, pc1), usv(us('unemp', 'clf'), pc1))}${cell('Bachelor’s or higher (25+)', fv(m.bach, pc1), usv(us('ba', 'p25'), pc1))}</div>
+        ${cell('Unemployment rate', fv(m.unemp, pc1), usv(us('unemp', 'clf'), pc1))}${cell('Teens not in school or work (16–19)', fv(m.idle, pc1), usv(us('y_idle', 'y_pop'), pc1))}${cell('Bachelor’s or higher (25+)', fv(m.bach, pc1), usv(us('ba', 'p25'), pc1))}</div>
       <h3>Upward mobility</h3><div class="grid">${cell('Upward mobility', fv(m.mob, f1), usv(us('mob_s', 'mob_w'), f1) + (m.mob != null ? ' · rank of 100' : ''))}</div>
       ${xnote}
       <h3>Talent attraction · ${m.talent == null ? '—' : f0(m.talent)}</h3>${ATL(S.lv) ? '<p class="note">Not scored at atlas levels: its migration input (IRS county-to-county flows) has no figures for county pieces, districts or sub-metros, and a score from the other two inputs alone would not mean the same thing.</p>' : ''}${comp([['Net domestic migration per resident (IRS 2022–23)', fv(r.nm, pcs), P.nm], ['Share aged 25–44', fv(r.a2544, pc1), P.a2544], ["Bachelor's or higher, adults 25+", fv(r.ba, pc), P.ba]])}
@@ -3179,7 +3181,7 @@ window.PillarView = (() => {
       ${srcN}${others}${strip}${ctys}`;
     return `${head0}
       <h3>Income and poverty</h3><div class="grid">${cell('Real median household income', fv(m.rinc, x => '$' + f0(x)), m.inc ? '$' + f0(m.inc) + ' nominal' : '')}${cell('Real income per resident', fv(m.rpc, x => '$' + f0(x)))}
-        ${cell('Poverty rate', fv(m.pov, pc1), usv(us('pov', 'pov_u'), pc1))}${cell('Child poverty rate', fv(m.kpov, pc1), usv(us('kpov', 'kpov_u'), pc1))}${cell('Transfer share of income', fv(m.trsh, pc1), usv(us('trans', 'pi'), pc1))}${cell('Rent-burdened renters', fv(m.rburd, pc), usv(us('burd', 'rent_u'), pc))}
+        ${cell('Poverty rate', fv(m.pov, pc1), usv(us('pov', 'pov_u'), pc1))}${cell('Child poverty rate', fv(m.kpov, pc1), usv(us('kpov', 'kpov_u'), pc1))}${cell('Transfer share of income', fv(m.trsh, pc1), usv(us('trans', 'pi'), pc1))}${cell('Rent-burdened renters', fv(m.rburd, pc), usv(us('burd', 'rent_u'), pc))}${cell('Cost-burdened homeowners', fv(m.oburd, pc), usv(us('oburd', 'own_u'), pc))}
         ${cell('Income inequality (Gini)', fv(m.gini, x => x.toFixed(3)))}${cell('Households under $25k', fv(m.lt25, pc1), usv(us('lt25', 'hh_u'), pc1))}${cell('Households at $200k+', fv(m.ge200, pc1), usv(us('ge200', 'hh_u'), pc1))}</div>
       <h3>Affordability-adjusted pay</h3><div class="grid">${cell('Real average pay', fv(m.rpay, x => '$' + f0(x)), r.pay ? '$' + f0(r.pay) + ' nominal · prices ' + fv(r.rpp, f1) : '')}${cell('Pay ÷ annual rent', fv(m.payrent, x => f1(x) + '×'))}${cell('Rent share of income', fv(m.rentsh, pc))}</div>
       ${srcN}${others}${strip}${ctys}`;
@@ -3698,8 +3700,8 @@ window.PillarView = (() => {
   // and so is any measure with no value for any area at this level (e.g. CPI-based scores below CBSAs, patent-flow ratios at atlas levels)
   const LAZY = new Set(['creg', 'freg', 'mega', 'rgx']);   // computed once their data is loaded on demand
   // measure groups in the Color-by list (2026-12-01): headline, components, context, types; Outcomes by theme
-  const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Pay and housing cost': ['rpay', 'rburd', 'payrent', 'rentsh'],
-    'Work': ['pemp', 'lfp', 'unemp'], 'Skills and mobility': ['bach', 'mob'], 'Attraction': ['talent', 'nm'],
+  const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Pay and housing cost': ['rpay', 'rburd', 'oburd', 'payrent', 'rentsh'],
+    'Work': ['pemp', 'lfp', 'unemp', 'idle'], 'Skills and mobility': ['bach', 'mob'], 'Attraction': ['talent', 'nm'],
     'Health': ['le', 'unins'], 'Adult health (CDC PLACES)': ['obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Resilience and risk': ['resil', 'conc', 'gq'] };
   const DEFM = { composite: 'pts', base: 'pic' };   // the Composite opens on its points, which follow the weights (review 2026-12-05; was the metro profile)   // opening measures where the first is a plain total
   const TYPEK = new Set(['cat', 'creg', 'freg', 'mega', 'rgx', 'group', 'comm']);

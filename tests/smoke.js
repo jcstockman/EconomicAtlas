@@ -37,6 +37,8 @@ const ROUTES = [
   ['religion', 'pillar', /^religion/, /Traditions/i],
   ['indices-cbsa-35620', 'pillar', /^indices-cbsa-35620/, /Real median household income/],
   ['opportunity-cbsa-35620', 'pillar', /^opportunity-cbsa-35620/, /Prime-age/],
+  ['opportunity-county!m=idle', 'pillar', /^opportunity-county!m=idle/, /Teens not in school or work/],
+  ['indices-county!m=oburd', 'pillar', /^indices-county!m=oburd/, /Cost-burdened homeowners/],
   ['wellbeing-unit-48201-27', 'pillar', /^wellbeing-unit-48201-27/, /Life expectancy/],
   ['composite', 'pillar', /^composite/, /Composite/],
   ['regions', 'pillar', /^regions/, /Regions/],
