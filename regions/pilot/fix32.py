@@ -22,7 +22,8 @@ Edits CSV columns: flag, op, a, b, name, note. Ops (applied in file order):
                                                 b may name its sub-district
   rename   a=community|subdistrict|district  b=id  name
   resolve  (no change; note says why: already fixed, or declined with a reason)
-New areas get IDs NEWSD1, NEWD1, NEWC1 ... in file order; later rows may refer to them.
+New areas get IDs NEWSD1, NEWD1, NEWC1 ... in file order; later rows may refer to them (with several files they become
+NEWSD<file><nn>, e.g. NEWSD101).
 Checks: every community area, sub-district and district in one piece (land, or water gaps under 2 km; island groups
 of community areas under 15k each are notes); each sub-district in one district, each district in one sub-metro;
 sizes by activity (residents + a third of jobs, scaled to residents): sub-districts 50-300k (metros 2.5M+) or
@@ -198,7 +199,7 @@ def apply_edits(G, S, edits, log):
             elif op == "new_sd":
                 cs = [x.strip() for x in a.split(";") if x.strip()]
                 assert cs and all(c in S["c_sd"] for c in cs), "unknown community"
-                n["sd"] += 1; new = f"NEWSD{n['sd']}"
+                n[("sd", e.get("_file", 1))] += 1; new = f"NEWSD{e.get('_file', 1)}{n[('sd', e.get('_file', 1))]:02d}"
                 S["sd_d"][new] = b if b else S["sd_d"][S["c_sd"][cs[0]]]
                 assert S["sd_d"][new] in S["d_sm"], "unknown district"
                 for c in cs:
@@ -210,7 +211,7 @@ def apply_edits(G, S, edits, log):
                 assert ss and all(s in S["sd_d"] for s in ss), "unknown sub-district"
                 sms = {sub_of(S["sd_d"][s]) for s in ss}
                 assert len(sms) == 1, "sub-districts in more than one sub-metro"
-                n["d"] += 1; new = f"NEWD{n['d']}"
+                n[("d", e.get("_file", 1))] += 1; new = f"NEWD{e.get('_file', 1)}{n[('d', e.get('_file', 1))]:02d}"
                 S["d_sm"][new] = sms.pop()
                 for s in ss:
                     S["sd_d"][s] = new
@@ -234,7 +235,7 @@ def apply_edits(G, S, edits, log):
             elif op == "new_c":
                 ts = [x.strip() for x in a.split(";") if x.strip()]
                 assert ts and all(t in S["t_c"] for t in ts), "unknown tract"
-                n["c"] += 1; new = f"NEWC{n['c']}"
+                n[("c", e.get("_file", 1))] += 1; new = f"NEWC{e.get('_file', 1)}{n[('c', e.get('_file', 1))]:02d}"
                 S["c_sd"][new] = b if b else S["c_sd"][S["t_c"][ts[0]]]
                 S["c_m"][new] = S["c_m"][S["t_c"][ts[0]]]
                 for t in ts:
@@ -312,8 +313,14 @@ def main():
             print(show(G, S0, m)); print()
     elif a.cmd in ("check", "apply"):
         edits = []
-        for p in a.args:
-            edits += [dict(r) for r in rd(p)]
+        import re
+        for fi, p in enumerate(a.args, 1):
+            # placeholder IDs (NEWSD1, NEWD1, NEWC1) are numbered per file: make them unique across files
+            for r in rd(p):
+                r = {k: re.sub(r"\bNEW(SD|D|C)(\d+)\b", lambda mm: f"NEW{mm.group(1)}{fi}{int(mm.group(2)):02d}", v or "")
+                     if k in ("a", "b") else v for k, v in r.items()}
+                r["_file"] = fi
+                edits.append(r)
         log = []
         S = apply_edits(G, S0, edits, log)
         metros = {S["c_m"].get(e["a"].split(";")[0].strip()) or e["a"].split("-")[0] for e in edits if e.get("a")} | \

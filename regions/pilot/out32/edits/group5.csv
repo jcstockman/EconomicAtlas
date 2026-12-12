@@ -1,0 +1,95 @@
+flag,op,a,b,name,note
+F007,move_c,40900-SD012-02,40900-SD041,,Winters & Monument Hills joins Woodland SD (adjoins Woodland; no link to West Sacramento)
+F008,move_c,40900-SD012-01,40900-SD041,,Esparto (west of Woodland) follows Winters into Woodland SD
+F007,rename,subdistrict,40900-SD041,"Woodland, Winters & Esparto",
+F007,rename,subdistrict,40900-SD040,Davis,Winters leaves the SD
+F009,move_c,06067-01-06713-04,40900-SD029,,Rosemont joins Rancho Cordova
+F009,rename,subdistrict,40900-SD038,Vineyard,Rosemont and La Riviera no longer in it
+F009,rename,subdistrict,40900-SD029,"Rancho Cordova, Rosemont & Gold River",
+F109,resolve,,,,already fixed in 3.1: Galt & Wilton (40900-SD035) are in 40900-D24 with Elk Grove
+F022,move_t,12099000513,12099-02-09902-05,,Palm Beach Shores (Singer Island) goes with Riviera Beach across Blue Heron bridge
+F022,move_c,33100-SD029-04,33100-SD030,,Palm Beach island joins West Palm Beach (three bridges)
+F022,rename,community,33100-SD029-04,Palm Beach,Palm Beach Shores moved out
+F022,rename,subdistrict,33100-SD030,West Palm Beach & Palm Beach,
+F022,rename,subdistrict,33100-SD067,Lake Worth Beach & Lantana,Palm Beach moved out
+F124,move_sd,33100-SD055,33100-D42,,Hollywood & Dania Beach to South Broward district
+F124,move_sd,33100-SD056,33100-D42,,Hallandale Beach & West Park to South Broward district
+F124,rename,district,33100-D42,"Hollywood, Pembroke Pines & Miramar",
+F124,rename,district,33100-D33,"Plantation, Sunrise, Davie & Weston",Hollywood moved out
+F031,move_c,46520-SD008-04,46520-SD013,,Nanakuli joins Kapolei (Farrington Hwy)
+F032,move_c,46520-SD008-03,46520-SD013,,Maili follows Nanakuli
+F033,move_c,46520-SD008-02,46520-SD013,,Waianae follows Maili (no road round Kaena Point)
+F034,move_c,46520-SD008-01,46520-SD013,,Makaha follows Waianae
+F034,rename,subdistrict,46520-SD013,"Kapolei, Makakilo & Waianae Coast",
+F033,rename,subdistrict,46520-SD011,North Shore & Koolauloa,Waianae moved out
+F031,rename,subdistrict,46520-SD012,"Wahiawa, Schofield & Wheeler",Nanakuli-Maili moved out
+F031,rename,community,46520-SD008-04,Nanakuli,
+F032,rename,community,46520-SD008-03,Maili,
+F033,rename,community,46520-SD008-02,Waianae,
+F034,rename,community,46520-SD008-01,Makaha,
+F041,move_c,35380-SD011-03,35380-SD014,,Village de L'Est (New Orleans East) joins New Orleans East SD
+F041,move_c,22071-02401-10,35380-SD014,,Bayou Sauvage refuge (New Orleans East) follows Village de L'Est
+F042,move_c,35380-SD004-01,35380-SD018,,Belle Chasse joins the west bank (road link to Terrytown/Gretna)
+F043,move_c,35380-SD004-02,35380-SD018,,Lower Plaquemines follows Belle Chasse
+F042,rename,community,35380-SD004-01,Belle Chasse,
+F043,rename,community,35380-SD004-02,Lower Plaquemines,
+F043,rename,subdistrict,35380-SD015,"Chalmette, Arabi & Meraux",now St. Bernard Parish only
+F042,rename,subdistrict,35380-SD018,"Harvey, Estelle & Plaquemines",
+F042,rename,district,35380-D06,New Orleans & St. Bernard,Plaquemines moved to the West Bank district
+F073,move_t,39041011411;39041011412,18140-SD007-03,,Delaware County part of Dublin joins the rest of Dublin
+F073,rename,community,18140-SD019-01,"Concord, Scioto & Radnor",Dublin part moved out
+F073,move_c,39041-03301-04,18140-SD034,,Hyatts (Liberty Township by Powell) joins Powell SD; SD032 no longer reaches the Columbus suburbs
+F073,rename,subdistrict,18140-SD032,Mount Gilead & Rural Delaware County,Dublin and Hyatts moved out
+F165,resolve,,,,already fixed in 3.1: the ring is split; Canal Winchester and Pickaway are in 18140-D13 and Dublin in 18140-D17
+F166,resolve,,,,already fixed in 3.1: 18140-SD022 is in 18140-D13 with Pickerington
+F167,new_d,18140-SD002;18140-SD026,,Licking County & Reynoldsburg,split Licking (Reynoldsburg to Newark) from Fairfield/Perry/Hocking
+F167,rename,district,18140-D13,"Fairfield, Pickaway, Perry & Hocking",
+F076,move_c,42101-01-03223-06,37980-SD082,,Torresdale joins Holmesburg in Mayfair SD
+F076,move_c,42101-01-03223-05,37980-SD082,,State Road prison complex follows (reached only through Holmesburg/Torresdale)
+F076,rename,community,42101-01-03223-06,Torresdale,
+F076,rename,community,42101-01-03223-03,Holmesburg,
+F174,resolve,,,,already fixed in 3.1: Montgomery County is split into 37980-D25 (east) and 37980-D27 (west)
+F079,resolve,,,,already fixed in 3.1: Farragut is in 28940-SD014 Farragut & West Knox County
+F119,resolve,,,,already fixed in 3.1: Middlesex SDs form their own district 25540-D13 Lower Connecticut River Valley
+F130,move_c,14260-SD005-02,14260-SD014,,East Boise foothills and Lucky Peak area join NE Boise
+F130,move_c,16015-01,14260-SD014,,Robie Creek (Hwy 21) goes with the Boise foothills
+F139,move_sd,24340-SD019,24340-D08,,Forest Hills & East Grand Rapids (inner ring) join the core district
+F144,new_sd,16740-SD020-09;16740-SD020-10;16740-SD020-11;16740-SD020-13;45091-00601-06,,Fort Mill & Tega Cay,split Charlotte suburbs from York/Clover/Chester
+F144,rename,subdistrict,16740-SD024,"York, Clover, Lake Wylie & Chester",
+F145,move_sd,16740-SD030,16740-D24,,Matthews & Mint Hill join South & East Charlotte
+F168,resolve,,,,already fixed in 3.1: Centerville & Miamisburg form 19430-D06; joining 19430-D05 (478k) would exceed the 480k cap
+F180,resolve,,,,"partly fixed in 3.1 (Cranston and East Providence are in 39300-D16); splitting 39300-D14 (342k) leaves the west part under 160k"
+F181,rename,community,16700-SD003-01,St. George & Reevesville,
+F181,rename,community,16700-SD003-02,Harleyville,
+F181,rename,community,16700-SD003-03,Ridgeville & Givhans,
+F181,rename,community,16700-SD003-04,South Dorchester & Ashley River,
+F181,rename,community,16700-SD003-05,West Summerville,
+F181,rename,community,16700-SD003-07,Southwest Summerville & Bacons Bridge,
+F181,rename,community,45035-02,Knightsville & North Summerville,
+F181,rename,community,45035-07,Archdale & Dorchester Road,
+F182,move_c,45015-02202-07,16700-SD001,,Weapons Station (west of the Cooper) joins Goose Creek & Hanahan
+F182,rename,community,45015-02201-01,Cross & Pringletown,
+F182,rename,community,16700-SD002-06,St. Stephen & Pineville,
+F182,rename,community,16700-SD002-08,"Bonneau, Cordesville & Huger",
+F182,rename,community,16700-SD002-01,Jedburg,
+F182,rename,community,16700-SD002-02,Nexton & Carnes Crossroads,
+F182,rename,community,16700-SD002-03,Cane Bay,
+F191,resolve,,,,already fixed in 3.1: Roanoke/Trophy Club/Northlake (19100-SD057) are split from Sanger/Oak Point (19100-SD058)
+F192,resolve,,,,already fixed in 3.1: the ring is split among 19100-D56 (Mansfield/Grand Prairie) 19100-D57 (Benbrook) and 19100-D60 (Azle/Saginaw)
+F193,rename,community,48113-02-02314-01,Fair Park & Jubilee Park,
+F193,rename,community,48113-02-02314-02,Parkdale,
+F193,rename,community,48113-02-02305-02,Urbandale & Buckner Terrace,
+F193,rename,community,48113-02-02305-03,Pleasant Grove: Scyene,
+F193,rename,community,48113-02-02314-04,Pleasant Grove (West),
+F193,rename,community,19100-SD012-03,Pleasant Grove (Central),
+F193,rename,community,19100-SD012-05,Pleasant Grove (East),
+F193,rename,community,19100-SD012-04,Southeast Dallas: Rylie (East),
+F195,resolve,,,,already fixed in 3.1: La Joya/Alton (32580-SD013) are in 32580-D08 with McAllen & Mission
+F205,move_c,31540-SD004-03,31540-SD013,,Windsor joins Sun Prairie (north part of the eastern crescent)
+F205,move_c,55025-02105-01,31540-SD013,,DeForest joins Sun Prairie
+F205,move_c,31540-SD005-01,31540-SD013,,Bristol/northeast area joins Sun Prairie
+F205,rename,subdistrict,31540-SD013,"Sun Prairie, DeForest & Windsor",
+F205,rename,subdistrict,31540-SD012,"Stoughton, McFarland & Cottage Grove",
+F205,move_t,55025010100,55025-02101-05,,Shorewood Hills joins its neighbour on the west side
+F205,move_t,55025010200,55025-02102-01,,Maple Bluff joins North Madison
+F205,rename,community,31540-SD002-04,Westport,Shorewood Hills and Maple Bluff moved out
