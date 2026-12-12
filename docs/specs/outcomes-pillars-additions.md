@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -126,6 +126,17 @@ Published as atlas v279 (2026-12-12). Built by `regions/pillars/apply_stage_e.py
 |---|---|---|---|
 | Small-business loans by banks (count, $, under $100k share) | FFIEC CRA aggregate disclosure, county | county; shared by establishments | `www.ffiec.gov`, `ffiec.cfpb.gov` |
 | SBA 7(a) and 504 loans | SBA FOIA loan files (borrower address) | borrower ZIP to tracts | `data.sba.gov` |
+
+### Stage F source checks and build (2026-12-12)
+
+| Measure | Checked source | Result |
+|---|---|---|
+| Bank small-business loans | FFIEC CRA aggregate and disclosure flat files (`www.ffiec.gov`) | **Not built:** the FFIEC site refuses automated requests (HTTP 403 on every page and file, as in step 4f); not circumvented. A manual download of the aggregate file (table A1-1, loans to small businesses by county) can be added later. |
+| SBA 7(a) and 504 loans | SBA "7(a) & 504 FOIA" dataset on data.sba.gov (`FOIA_7a_FY2020_Present_asof_260930.csv`, `FOIA_504_FY2010_Present_asof_260930.csv`; quarterly, as of 2026-09-30; U.S. Government Works) | **Built.** Fiscal years 2024-2026 together: 202,575 7(a) loans, $100.5B (49% at $150,000 or less) and 18,644 504 loans, $21.5B (the CDC debenture), in the 50 states and DC; 2,061 loans to borrowers in Puerto Rico and the territories are left out. Only ZIP code, state, project county, gross approval and fiscal year are read (no borrower names, streets or lenders; the files have no race columns). |
+
+**Decision (default, not scored):** SBA lending is context inside Finance & Capital: it measures use of a federal guarantee program, not the size of a financial centre. Points and weights are unchanged; the version moves 1.2 -> 1.3 because the files gain fields.
+
+Built by `regions/pillars/apply_stage_f.py` (in place, after `build_finance_units.py`; `make finance`), adding `s7_n`, `s7_amt`, `s7_sm`, `s5_n` and `s5_amt` to the Finance county, unit and subarea rows. Each loan goes to the borrower's ZIP code read as a 2020 ZCTA, shared to its tracts by ACS 2020-24 residents in the overlap (residents x shared land share), then to atlas units and subareas by their tracts; 440 loans whose ZIP is not a ZCTA go to the project county the file names, shared by residents. Counties are the sums of their units. The view adds three measures (SBA lending per resident, loans per 10,000 residents, share of 7(a) loans of $150,000 or less) and a "Small-business lending (SBA)" section in the area panel. Nationally 6.5 loans per 10,000 residents and $357 per resident over the three years; Los Angeles County 8.7 and $564.
 
 ## Stage G: momentum (2019 vs 2025)
 

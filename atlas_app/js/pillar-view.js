@@ -556,6 +556,9 @@ window.PillarView = (() => {
       { k: 'fsh', t: 'Finance share of jobs', d: 'Finance and insurance jobs ÷ covered jobs (QCEW 2025). Context.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'hqj', t: 'Bank assets headquartered per job', d: 'Bank assets by holding-company headquarters (FDIC, June 2026) ÷ covered jobs. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
       { k: 'dpc', t: 'Bank deposits per resident (as booked)', d: 'FDIC deposits as booked at branches ÷ population. National booking offices (card and online banks) push some places far above their local market. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'sbapc', t: 'SBA lending per resident', d: 'SBA 7(a) and 504 gross approvals in fiscal years 2024–2026 (SBA FOIA loan files, as of September 2026) ÷ residents. Loans are placed by the borrower’s ZIP code. Context, not scored.', kind: 'lin', q: true, f: v => '$' + f0(v), ratio: true },
+      { k: 'sbak', t: 'SBA loans per 10,000 residents', d: 'SBA 7(a) and 504 loans approved in fiscal years 2024–2026 per 10,000 residents, by the borrower’s ZIP code. Context.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'sbsm', t: 'Small SBA 7(a) loans', d: 'Share of 7(a) loans approved in fiscal years 2024–2026 that were $150,000 or less. Context.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
       { k: 'creg', t: 'Banking regions (top outside headquarters)', d: 'Each unit joins the larger banking centre whose banks hold the most of its deposits, when that share reaches the threshold; chains resolve to the final hub. Shade = share of deposits held by banks from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     public: [
@@ -1227,6 +1230,7 @@ window.PillarView = (() => {
         m.ix = 100 * Math.log1p(m.pts) / Math.log1p(mx || 1);
       }
       if (a.fi) { const _r = (x, y) => y > 0 ? x / y : null; m.hqj = _r(a.fi.hq_assets * 1e6, a.fi.jobs);
+        if (a.fi.s7_n != null) { m.sbapc = _r(a.fi.s7_amt + a.fi.s5_amt, a.fi.pop); m.sbak = a.fi.pop > 0 ? 1e4 * (a.fi.s7_n + a.fi.s5_n) / a.fi.pop : null; m.sbsm = a.fi.s7_n >= 5 ? a.fi.s7_sm / a.fi.s7_n : null; }
         const n = a.fi, USJ3 = D.fin.totals.jobs; m.pts = n.pts; FIN_COMP.forEach(([k]) => { m[k] = n[k]; });
         m.int = n.jobs > 0 ? (n.pts / 1000) / (n.jobs / USJ3) : null;
         const cs = Object.values(a.c || {}), s = d3.sum(cs); m.es = s > 0 ? s * s / d3.sum(cs, x => x * x) : null;
@@ -2964,6 +2968,16 @@ window.PillarView = (() => {
       <h3>Reliability</h3><p class="note">${esc(relTxt)}</p>`;
   }
 
+  function sbaPanel(n) {   // Stage F (2026-12-12): SBA small-business lending, context
+    if (n.s7_n == null) return '';
+    const T = D.fin.totals, f = v => v >= 1e9 ? '$' + f1(v / 1e9) + 'B' : v >= 1e6 ? '$' + f1(v / 1e6) + 'M' : '$' + f0(v), N = n.s7_n + n.s5_n;
+    return `<h3>Small-business lending (SBA)</h3><div class="grid">
+        <div><div class="k">SBA loans, FY2024–26</div><div class="v">${f0(N)} <span class="small">${n.pop > 0 ? f1(1e4 * N / n.pop) + ' per 10,000 residents · US ' + f1(1e4 * (T.s7_n + T.s5_n) / T.pop) : ''}</span></div></div>
+        <div><div class="k">Amount approved</div><div class="v">${f(n.s7_amt + n.s5_amt)} <span class="small">${n.pop > 0 ? '$' + f0((n.s7_amt + n.s5_amt) / n.pop) + ' per resident · US $' + f0((T.s7_amt + T.s5_amt) / T.pop) : ''}</span></div></div>
+        <div><div class="k">7(a) loans</div><div class="v">${f0(n.s7_n)} <span class="small">${f(n.s7_amt)}${n.s7_n >= 5 ? ' · ' + pc(n.s7_sm / n.s7_n) + ' at $150k or less' : ''}</span></div></div>
+        <div><div class="k">504 loans</div><div class="v">${f0(n.s5_n)} <span class="small">${f(n.s5_amt)}</span></div></div></div>
+      <p class="note">SBA 7(a) and 504 loans approved in fiscal years 2024–2026 (SBA FOIA loan files, as of September 30 2026), placed by the borrower’s ZIP code and shared to census tracts by residents; 504 amounts are the development company’s debenture. Context, not scored. Bank small-business lending (CRA) is not included: the FFIEC site refuses automated downloads.</p>`;
+  }
   function finArea(a, A, strip, ctys) {
     const m = a.m, n = a.fi, k = a.k, lv = S.lv;
     if (!n) return '<p class="note">No finance data for this area.</p>';
@@ -2990,7 +3004,7 @@ window.PillarView = (() => {
         <div><div class="k">Bank assets headquartered</div><div class="v">${money(n.hq_assets * 1e6)} <span class="small">context, not scored</span></div></div></div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
-      ${gSection('finance', a)}${rgNote('finance', S.lv, a.k)}${strip}${mtab}${htab}${atab}${ctys}
+      ${sbaPanel(n)}${gSection('finance', a)}${rgNote('finance', S.lv, a.k)}${strip}${mtab}${htab}${atab}${ctys}
       <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from values reported for the area’s counties${n.fill > 0 ? `; ${pc(n.fill / n.pts)} from filled QCEW cells` : ''}. Deposits are capped at $2B per branch because national booking offices (card, online and industrial banks) book deposits gathered nationwide at one office; deposits as booked are shown for context. Bank headquarters are not scored: a holding company books its banks’ assets at its head office wherever the banks operate, and deposits already place the branches.</p>`;
   }
   // Housing: IRS county-to-county migration between areas at the current level (in = arriving at the selection, out = leaving it)
