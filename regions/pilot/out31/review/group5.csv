@@ -1,0 +1,899 @@
+cbsa,level,id,action,name,move_to,note
+10580,district,10580-DN01,name,"Albany, Colonie & Bethlehem",,
+10580,sd,10580-SDN03,name,"Colonie, Latham & Cohoes",,
+10580,district,10580-DN02,name,Schenectady County,,
+10580,district,10580-DN03,name,Saratoga County,,
+10580,sd,10580-SDN01,name,"Saratoga Springs, Wilton & Moreau",,
+10580,sd,10580-SDN02,name,"Clifton Park, Halfmoon & Malta",,
+10580,district,10580-DN04,name,Rensselaer County,,
+10580,sd,10580-SDN04,name,"East Greenbush, Rensselaer & Brunswick",,
+10580,sd,10580-SDN05,name,Troy,,
+10580,district,10580-DN01,flag,,,"District runs from Albany city out to Schoharie County (Cobleskill, Middleburgh) across the Helderbergs; Schoharie County fits poorly with Albany core"
+10580,sd,10580-SD005,flag,,,Joins Bethlehem/Guilderland suburbs with rural Schoharie County villages beyond the Helderbergs; Schoharie County would be better as its own SD
+10580,community,10580-SD005-04,rename,"Berne, Knox & Westerlo",,"Contains Westerlo, Berne and Knox, not New Scotland"
+10580,community,10580-SD005-03,rename,Schoharie & Middleburgh,,"Contains Schoharie and Middleburgh towns, not Cobleskill"
+10580,community,10580-SD005-01,rename,Richmondville,,"Contains Richmondville town only, not Cobleskill"
+10580,community,10580-SD005-06,rename,Coeymans & Ravena,,"Contains Coeymans and Ravena, not New Scotland"
+10580,community,10580-SD008-01,rename,Roessleville & Colonie Village,,North Albany is in Albany city; this area is Roessleville and Colonie village
+10580,community,10580-SD006-04,rename,Rotterdam,,Area is Rotterdam CDP only; Duanesburg is a separate area
+10580,community,10580-SD006-02,rename,"Scotia, Rotterdam & Princetown",,"Main places are Scotia, Rotterdam town and Princetown; old name lists four places"
+10580,community,10580-SD006-03,rename,Glenville,,Glenville town only; Scotia is in another area
+10580,community,10580-SD006-01,rename,Duanesburg,,Duanesburg town only
+10580,community,10580-SD001-05,rename,Greenfield & Corinth,,Milton is not in this area
+10580,community,10580-SD001-02,rename,Milton & Charlton,,Contains Milton and Charlton; Greenfield and Clifton Park are not in it
+10580,community,10580-SD001-04,rename,Ballston Spa & Milton,,Contains Milton CDP and Ballston Spa only
+10580,community,10580-SD001-01,rename,"Galway, Providence & Hadley",,"Contains Galway, Providence and Hadley; Clifton Park and Corinth are elsewhere"
+10580,community,10580-SD002-02,rename,Halfmoon & Waterford,,Includes Waterford as well as Halfmoon
+10580,community,10580-SD003-01,rename,Malta & Country Knolls,,Ballston Spa is not in this area
+10580,community,10580-SD004-01,rename,Rensselaer & East Greenbush,,"Main places are Rensselaer city, Hampton Manor and East Greenbush CDP, not North Greenbush"
+10580,community,10580-SD004-02,rename,North Greenbush & Poestenkill,,"Contains North Greenbush, Poestenkill and Wynantskill, not Rensselaer"
+10580,community,10580-SD004-04,rename,Sand Lake & East Greenbush,,"Contains Sand Lake and East Greenbush town, not Poestenkill"
+10580,community,10580-SD004-05,rename,Brunswick,,Brunswick town only
+10580,community,10580-SD004-08,rename,Hoosick & Hoosick Falls,,"Contains Hoosick, Hoosick Falls and Grafton, not Schaghticoke or Pittstown"
+10580,community,10580-SD004-07,rename,Nassau & Stephentown,,"Contains Nassau and Stephentown, not Sand Lake or Poestenkill"
+10580,community,10580-SD004-03,rename,Schaghticoke,,Schaghticoke town only
+10580,community,10580-SD004-06,rename,Pittstown,,Pittstown only
+15380,sd,15380-SDN01,name,Niagara Falls,,
+15380,sd,15380-SDN03,name,"Lockport, Lewiston & Newfane",,
+15380,sd,15380-SDN05,name,North Tonawanda & Wheatfield,,
+15380,sd,15380-SDN04,name,"Buffalo: West Side, Elmwood & North Park",,
+15380,sd,15380-SDN07,name,Buffalo: South Buffalo & Broadway Fillmore,,
+15380,sd,15380-SDN08,name,Buffalo: Masten & Kensington-Bailey,,
+15380,district,15380-DN01,name,Cheektowaga & Southtowns,,
+15380,sd,15380-SDN02,name,"East Aurora, Elma & Evans",,
+15380,sd,15380-SDN06,name,Hamburg & Orchard Park,,
+15380,district,15380-DN02,name,"Amherst, Lancaster & Clarence",,
+15380,community,15380-SD001-01,rename,Niagara Falls (North) & Town of Niagara,,"Area is part of Niagara Falls city plus the Town of Niagara, not both halves of the city"
+15380,community,15380-SD001-04,rename,"Cambria, Wilson & Porter",,"Main places are Cambria, Wilson and Porter; Lewiston and Newfane are elsewhere"
+15380,community,15380-SD003-01,rename,Pendleton & South Lockport,,Contains Pendleton and South Lockport only
+15380,community,15380-SD003-02,rename,Town of Lockport,,Lockport town only
+15380,community,15380-SD003-04,rename,Royalton,,Royalton town only
+15380,community,15380-SD005-02,rename,Depew & Lancaster Village,,"Contains Depew and Lancaster village, not Cheektowaga"
+15380,community,15380-SD010-03,rename,"Springville, Concord & Lake Erie Beach",,"Main places are Springville, Concord and Lake Erie Beach, not Boston"
+15380,community,15380-SD012-02,rename,Elma,,Elma town only
+15380,community,15380-SD012-04,rename,"Marilla, Holland & Wales",,"Contains Marilla, Holland and Wales, not Elma or Boston"
+15380,community,15380-SD010-02,rename,Eden & North Collins,,"Contains Eden and North Collins, not Boston or Collins"
+15380,community,15380-SD006-02,rename,Newstead & Harris Hill,,"Contains Newstead, Harris Hill and Clarence CDP, not Alden"
+15380,community,15380-SD006-03,rename,Alden,,Alden town and village only
+28880,sd,28880-SDN01,name,"Port Jervis, Wawayanda & Crawford",,
+28880,sd,28880-SDN02,name,"Middletown, Scotchtown & Mechanicstown",,
+28880,sd,28880-SDN03,name,"Warwick, Goshen & Chester",,
+28880,sd,28880-SDN04,name,"Newburgh, New Windsor & Montgomery",,
+28880,sd,28880-SDN05,name,Kiryas Joel & Monroe,,
+28880,sd,28880-SDN06,name,"Poughkeepsie, Wappingers Falls & Beacon",,
+28880,sd,28880-SDN07,name,"Hyde Park, LaGrange & Rhinebeck",,
+28880,sd,28880-SDN08,name,"East Fishkill, Beekman & Pawling",,
+28880,community,28880-SD001-02,rename,Wallkill & Wawayanda,,"Contains Wallkill and Wawayanda, not Crawford"
+28880,community,28880-SD001-01,rename,Greenville & Minisink,,Wawayanda is not in this area
+28880,community,28880-SD003-01,rename,Crawford & Pine Bush,,"Contains Crawford and Pine Bush, not Wallkill"
+28880,community,28880-SD001-04,rename,Scotchtown,,Scotchtown CDP only
+28880,community,28880-SD001-03,rename,Mechanicstown,,Mechanicstown CDP only
+28880,community,28880-SD004-01,rename,Goshen & Blooming Grove,,"Contains Goshen village and Blooming Grove, not Woodbury"
+28880,community,28880-SD004-04,rename,Woodbury & Highland Falls,,Also contains Highland Falls and Fort Montgomery
+28880,community,28880-SD004-02,rename,Washingtonville & Hamptonburgh,,"Contains Washingtonville and Hamptonburgh, not Woodbury, Wallkill or Crawford"
+28880,community,28880-SD004-05,rename,West Point & Cornwall,,"Contains West Point and Cornwall, not Woodbury or New Windsor"
+28880,community,28880-SD002-04,rename,Tuxedo & Greenwood Lake,,"Contains Tuxedo and Greenwood Lake, not Warwick"
+28880,community,28880-SD002-03,rename,Chester,,Chester town and village only; Florida is in another area
+28880,community,28880-SD004-03,rename,New Windsor Town,,New Windsor town only; Cornwall is in another area
+28880,community,28880-SD003-02,rename,Montgomery Village & Maybrook,,"Contains Montgomery village and Maybrook, not Walden"
+28880,community,28880-SD002-07,rename,Monroe Town,,Monroe town only; Walton Park is in the other area
+28880,community,28880-SD006-04,rename,Myers Corner & Brinckerhoff,,"Contains Myers Corner, Brinckerhoff and Merritt Park, not Wappingers Falls"
+28880,community,28880-SD006-02,rename,South Poughkeepsie & Wappinger,,"Contains Poughkeepsie and Wappinger towns, not Fishkill"
+28880,community,28880-SD006-03,rename,Wappingers Falls,,Wappingers Falls and Wappinger only; Myers Corner is in another area
+28880,community,28880-SD005-01,rename,"Fairview, Haviland & Hyde Park",,"Main places are Fairview and Haviland CDPs, not Poughkeepsie"
+28880,community,28880-SD007-03,rename,"Hyde Park, Clinton & Milan",,Rhinebeck is not in this area
+28880,community,28880-SD007-05,rename,"Union Vale, Washington & Amenia",,"Contains Union Vale, Amenia and Washington, not Beekman or Dover"
+28880,community,28880-SD005-03,rename,Pleasant Valley,,Pleasant Valley town only
+28880,community,28880-SD007-01,rename,Rhinebeck & Tivoli,,"Contains Rhinebeck and Tivoli, not Clinton"
+28880,community,28880-SD007-08,rename,Dover,,Dover town only
+28880,community,28880-SD007-06,rename,Stanford & North East,,Amenia is not in this area
+28880,community,28880-SD006-05,rename,East Fishkill,,East Fishkill town only
+28880,community,28880-SD007-04,rename,Beekman,,Beekman town only
+28880,community,28880-SD007-07,rename,Pawling,,Pawling town and village only
+40380,district,40380-DN01,name,"Greece, Henrietta & Chili",,
+40380,sd,40380-SDN01,name,"Brockport, Albion & Medina",,
+40380,sd,40380-SDN02,name,Greece,,
+40380,sd,40380-SDN03,name,"Brighton, Henrietta & Pittsford",,
+40380,district,40380-DN02,name,City of Rochester,,
+40380,sd,40380-SDN04,name,"Rochester: Downtown, Maplewood & 19th Ward",,
+40380,sd,40380-SDN05,name,Rochester: East Side & South Wedge,,
+40380,district,40380-DN03,name,"East Monroe, Ontario & Wayne",,
+40380,sd,40380-SDN06,name,Irondequoit,,
+40380,sd,40380-SDN07,name,Webster & Penfield,,
+40380,sd,40380-SDN08,name,"Perinton, Fairport & East Rochester",,
+40380,district,40380-DN01,flag,,,"Horseshoe around the city from inner Greece/Brighton out to Orleans and Livingston counties; split west (Greece, Chili, Orleans) from south (Brighton, Henrietta, Livingston)"
+40380,district,40380-DN03,flag,,,"Reaches from Irondequoit, on the city line, to Geneva, Naples and rural Wayne County; inner east suburbs and Ontario/Wayne exurbs are better separate"
+40380,community,40380-SD005-02,rename,"Dansville, Mount Morris & Nunda",,"Kysorville is an obscure hamlet; main places are Dansville, Nunda and Mount Morris"
+40380,community,40380-SD005-05,rename,"Livonia, Conesus & Springwater",,Kysorville is an obscure hamlet not among the main places
+40380,community,40380-SD005-04,rename,Lima & Avon,,"Contains Lima, Avon and Geneseo town, not Livonia"
+40380,community,40380-SD005-03,rename,Caledonia & Avon,,"Contains Caledonia and Avon villages, not Livonia"
+40380,community,40380-SD001-06,rename,Parma & Hilton,,Hamlin is in another area
+40380,community,40380-SD001-02,rename,Albion,,Albion village and town only
+40380,community,40380-SD001-04,rename,Murray & Kendall,,"Contains Murray and Kendall, not Albion"
+40380,community,40380-SD001-05,rename,Hamlin,,Hamlin only
+40380,community,40380-SD001-03,rename,"Clarendon, Shelby & Barre",,"Contains Clarendon, Shelby and Barre, not Medina, Yates, Albion or Murray"
+40380,community,36055-00903-03,rename,19th Ward,,Capitalization error in 19TH
+40380,community,40380-SD010-05,rename,Palmyra & Marion,,"Contains Marion and Palmyra, not Williamson or Ontario"
+40380,community,40380-SD010-09,rename,"Wolcott, Rose & Huron",,"Contains Rose, Wolcott and Huron, not Sodus, Galen or Clyde"
+40380,community,40380-SD010-03,rename,Macedon,,Macedon town only
+40380,community,40380-SD010-02,rename,Walworth & Gananda,,Macedon is in another area
+40380,community,40380-SD010-04,rename,Williamson,,Mostly Williamson; Marion is in another area
+40380,community,40380-SD010-01,rename,Ontario,,Ontario town only
+40380,community,40380-SD010-07,rename,Sodus,,Sodus town only
+40380,community,40380-SD010-08,rename,Galen & Clyde,,Rose is in another area
+40380,community,40380-SD009-01,rename,East Bloomfield & Richmond,,"Contains East Bloomfield, Richmond and West Bloomfield, not Canandaigua"
+40380,community,40380-SD009-03,rename,Canandaigua Town,,Canandaigua town only; East Bloomfield is elsewhere
+40380,community,40380-SD009-02,rename,Naples & Bristol,,Richmond is in another area
+45060,district,45060-DN01,name,"Oswego County, Camillus & Salina",,
+45060,sd,45060-SDN01,name,"Baldwinsville, Onondaga & Skaneateles",,
+45060,sd,45060-SDN02,name,"Camillus, Salina & Solvay",,
+45060,district,45060-DN02,name,"Clay, Manlius & Madison County",,
+45060,sd,45060-SDN03,name,"Clay, Cicero & North Syracuse",,
+45060,sd,45060-SDN04,name,"Manlius, DeWitt & Fayetteville",,
+45060,district,45060-DN03,name,City of Syracuse,,
+45060,sd,45060-SDN01,flag,,,Wraps from Baldwinsville/Radisson in the north through Skaneateles to Pompey and Tully in the southeast; north and south parts share little
+45060,community,45060-SD006-06,rename,"Phoenix, Schroeppel & Volney",,Mount Pleasant is not among its places
+45060,community,45060-SD006-05,rename,"Scriba, Palermo & New Haven",,Mount Pleasant is not among its places
+45060,community,45060-SD006-03,rename,Granby & Hannibal,,Pember Corners is an obscure label; contains Granby and Hannibal
+45060,community,45060-SD006-09,rename,"Mexico, Parish & Williamstown",,New Haven is in another area
+45060,community,45060-SD006-07,rename,Hastings & Central Square,,Constantia is in another area
+45060,community,45060-SD006-11,rename,Constantia & West Monroe,,Hastings is in another area
+45060,community,45060-SD006-01,rename,Town of Oswego,,Oswego town only; Pember Corners is obscure
+45060,community,45060-SD006-10,rename,"Sandy Creek, Albion & Lacona",,Richland is in another area
+45060,community,45060-SD006-08,rename,Pulaski & Richland,,Pulaski is a main place
+45060,community,45060-SD005-03,rename,Baldwinsville & Radisson,,Mostly Baldwinsville village
+45060,community,45060-SD001-04,rename,"Pompey, Tully & Otisco",,"Contains Pompey, Tully and Otisco, not Elbridge or LaFayette"
+45060,community,45060-SD005-02,rename,Skaneateles & Marcellus,,"Contains Skaneateles and Marcellus, not Camillus or Elbridge"
+45060,community,45060-SD007-01,rename,Lysander & Village Green,,Radisson is in another area
+45060,community,45060-SD005-01,rename,Elbridge & Lysander,,Radisson is not in this area
+45060,community,45060-SD001-03,rename,LaFayette & Nedrow,,"Contains LaFayette, Onondaga town and Nedrow, not Pompey"
+45060,community,45060-SD007-05,rename,"Mattydale, Galeville & Lyncourt",,Simplify; Salina is a separate area
+45060,community,45060-SD001-01,rename,Fairmount & Westvale,,Solvay is in another area
+45060,community,45060-SD005-05,rename,"Solvay, Lakeland & Van Buren",,"Contains Solvay, Van Buren and Lakeland, not Fairmount"
+45060,community,45060-SD004-01,rename,Chittenango & Sullivan,,Includes Chittenango
+45060,community,45060-SD004-03,rename,Hamilton & Cazenovia,,"Contains Hamilton and Cazenovia, not Morrisville or Sullivan"
+45060,community,45060-SD004-02,rename,Canastota & Lenox,,"Contains Canastota, Lincoln and Lenox, not Sullivan"
+45060,community,45060-SD004-04,rename,"Morrisville, Eaton & Stockbridge",,"Morrisville Station is an obscure label; contains Eaton, Stockbridge and Nelson"
+45060,community,45060-SD004-05,rename,Madison & Brookfield,,Contains Madison and Brookfield towns
+45060,community,45060-SD003-03,rename,Fayetteville & Manlius Village,,Contains Fayetteville and Manlius villages plus De Witt; old name repeats Manlius
+45060,community,45060-SD003-02,rename,De Witt,,De Witt CDP only
+17140,sd,17140-SDN03,name,"Oxford, Trenton & New Miami",,
+17140,sd,17140-SDN08,name,Hamilton,,
+17140,sd,17140-SDN09,name,Fairfield,,
+17140,sd,17140-SDN16,name,"West Chester, Liberty Township & Mason",,
+17140,sd,17140-SDN18,name,Middletown,,
+17140,sd,17140-SDN01,name,"Williamstown, Warsaw & Brooksville",,
+17140,sd,17140-SDN05,name,"Covington, Erlanger & Elsmere",,
+17140,sd,17140-SDN10,name,Independence & Ryland Heights,,
+17140,sd,17140-SDN12,name,"Newport, Fort Thomas & Bellevue",,
+17140,sd,17140-SDN17,name,Highland Heights & Alexandria,,
+17140,sd,17140-SDN22,name,"Amelia, Withamsville & Bethel",,
+17140,sd,17140-SDN23,name,"Mount Orab, Georgetown & Ripley",,
+17140,sd,17140-SDN06,name,"Cincinnati: Westwood, Price Hill & Mt. Airy",,
+17140,sd,17140-SDN11,name,"Cincinnati: Downtown, Clifton & Avondale",,
+17140,sd,17140-SDN15,name,"Hyde Park, Norwood & Madisonville",,
+17140,district,17140-DN01,name,"Green Township, Colerain & Dearborn",,
+17140,sd,17140-SDN02,name,"Delhi, Harrison & Mack",,
+17140,sd,17140-SDN04,name,"Bridgetown, Cheviot & White Oak",,
+17140,sd,17140-SDN07,name,"Forest Park, Groesbeck & North College Hill",,
+17140,district,17140-DN02,name,"Blue Ash, Anderson & Indian Hill",,
+17140,sd,17140-SDN13,name,Sharonville & Springdale,,
+17140,sd,17140-SDN14,name,"Reading, Wyoming & Deer Park",,
+17140,sd,17140-SDN19,name,"Anderson, Indian Hill & Madeira",,
+17140,sd,17140-SDN20,name,"Blue Ash, Montgomery & Loveland",,
+17140,district,17140-DN03,name,Warren County,,
+17140,sd,17140-SDN21,name,"Lebanon, Springboro & Franklin",,
+17140,community,17140-SD011-01,move,,17140-SDN21,Mason is in Warren County but sits in the Butler County district; it touches Landen/Deerfield in SDN21
+17140,community,39165-03901-05,move,,17140-SDN21,North Mason (Warren County) belongs with the rest of Mason/Deerfield in the Warren County district
+17140,sd,17140-SDN21,flag,,,"One SD equals the whole Warren County district (216k); split Mason/Deerfield/Landen from Lebanon, Springboro and Franklin"
+17140,district,17140-DN01,flag,,,"Runs from inner West Side suburbs (Cheviot, North College Hill) out to Brookville and Rising Sun, Indiana; Indiana counties fit poorly with Colerain/Forest Park"
+17140,sd,17140-SD009,rename,Milford & Mount Repose,,"Summerside is now in SDN22, not in this sub-district"
+17140,community,17140-SD009-04,rename,Mount Repose,,Epworth Heights is obscure; area is Mount Repose CDP
+17140,community,17140-SD009-02,rename,Milford,,Area is Milford city; Glen Ridge Acres is an obscure label
+17140,community,17140-SD009-01,rename,Summerside & Mount Carmel,,Area is Summerside and Mount Carmel CDPs
+17140,community,17140-SD010-01,rename,Withamsville,,Area is Withamsville CDP; Locust Corner is obscure
+17140,community,17140-SD010-05,rename,Georgetown & Ripley,,Area is Georgetown and Ripley; New Hope is an obscure label
+17140,community,17140-SD010-04,rename,Mount Orab,,Area is Mount Orab village
+17140,community,17140-SD005-01,rename,Hebron,,Hebron CDP only
+17140,community,17140-SD005-02,rename,Francisville,,Francisville CDP only; Hebron is the neighbouring area
+17140,community,17140-SD007-03,rename,"Erlanger, Lakeside Park & Crestview Hills",,"Contains Erlanger, Lakeside Park and Crestview Hills, not Elsmere or Fort Mitchell"
+17140,community,17140-SD007-06,rename,Taylor Mill & Fort Mitchell,,Lakeside Park is not in this area
+17140,community,17140-SD007-08,rename,Ryland Heights,,Area is Ryland Heights; Taylor Mill is in another area
+17140,community,17140-SD012-01,rename,Landen & South Lebanon,,"Contains Landen and South Lebanon, not Mason"
+17140,community,17140-SD013-01,rename,Franklin & Carlisle,,Springboro is not in this area
+17140,community,17140-SD016-01,rename,"Avondale, St. Bernard & Elmwood Place",,Includes St. Bernard and Elmwood Place; Evanston and North Avondale are the next area
+17140,community,17140-SD015-01,rename,"CUF, Clifton & West End (Southwest)",,CUF is an acronym (Clifton Heights-University Heights-Fairview)
+17140,community,17140-SD015-03,rename,"CUF, Clifton & West End (North)",,CUF is an acronym
+17140,community,17140-SD015-02,rename,"CUF, Clifton & West End (Southeast)",,CUF is an acronym
+17140,community,17140-SD021-07,rename,Greendale & Hidden Valley,,"Contains Greendale and Hidden Valley, not Lawrenceburg or Aurora"
+17140,community,17140-SD021-06,rename,Bright,,Bright CDP only
+17140,community,17140-SD021-05,rename,Lawrenceburg & Aurora,,Greendale is in another area
+17140,community,17140-SD021-02,rename,Brookville,,Area is Brookville; Oak Forest is obscure
+17140,community,17140-SD022-02,rename,"Mack, Covedale & Cleves",,"Main places are Mack, Covedale and Cleves; Miami Heights is not listed"
+17140,community,17140-SD022-05,rename,Delhi Hills & Delshire,,Contains Delhi Hills and Delshire
+17140,community,17140-SD022-01,rename,Dry Ridge & Taylor Creek,,"Contains Dry Ridge and Taylor Creek, not Cleves or Miami Heights"
+17140,community,17140-SD022-03,rename,Dent,,Dent CDP only
+17140,community,17140-SD022-04,rename,Bridgetown & Cheviot,,Covedale is in another area
+17140,community,17140-SD022-06,rename,Groesbeck & Northbrook,,Northgate is in another area
+17140,community,17140-SD022-07,rename,Pleasant Run Farm & Northgate,,"Contains Pleasant Run Farm, Northgate and Pleasant Run, not Dry Ridge"
+17140,community,17140-SD018-01,rename,New Burlington & Greenhills,,Contains New Burlington and Greenhills
+17140,community,17140-SD019-02,rename,"Sharonville, Woodlawn & Evendale",,"Contains Sharonville, Woodlawn and Evendale, not Springdale or Blue Ash"
+17140,community,17140-SD019-01,rename,Springdale,,Springdale only
+17140,community,17140-SD018-04,rename,"Wyoming, Lockland & Lincoln Heights",,"Contains Wyoming, Lockland and Lincoln Heights, not Forest Park"
+17140,community,17140-SD019-03,rename,"Silverton, Amberley & Golf Manor",,"Contains Silverton, Amberley and Golf Manor, not Reading"
+17140,community,17140-SD020-03,rename,Kenwood & Indian Hill,,"Contains Kenwood and Indian Hill, not Reading"
+10420,district,10420-DN01,name,"Cuyahoga Falls, Barberton & Hudson",,
+10420,sd,10420-SDN01,name,"Green, Barberton & Tallmadge",,
+10420,sd,10420-SDN02,name,"Hudson, Fairlawn & Richfield",,"Becomes Fairlawn, Montrose-Ghent & Richfield if Hudson moves to SDN04"
+10420,sd,10420-SDN03,name,Cuyahoga Falls & Stow,,
+10420,sd,10420-SDN04,name,Twinsburg & Macedonia,,"Becomes Hudson, Twinsburg & Macedonia if Hudson moves here"
+10420,district,10420-DN02,name,City of Akron,,
+10420,district,10420-DN03,name,Portage County,,
+10420,community,39153-01201-04,move,,10420-SDN04,Hudson is tied to Twinsburg/Macedonia; SDN02 joins it to Fairlawn across the Cuyahoga Valley
+10420,district,10420-DN01,flag,,,Ring around Akron from Norton/Barberton/Green in the south to Hudson/Twinsburg in the north; split into a south and a north district
+10420,community,10420-SD001-02,rename,Barberton,,Barberton city only; Portage Lakes is in another area
+10420,community,10420-SD004-02,rename,Tallmadge & Mogadore,,"Contains Tallmadge and Mogadore, not Munroe Falls"
+10420,community,10420-SD004-01,rename,Lakemore,,Area is Lakemore; The Willows is obscure
+10420,community,10420-SD005-03,rename,Fairlawn,,Fairlawn city only
+10420,community,10420-SD005-02,rename,"Richfield, Montrose-Ghent & Boston Heights",,"Contains Richfield, Montrose-Ghent and Boston Heights, not Fairlawn"
+10420,community,10420-SD005-06,rename,Twinsburg,,Twinsburg city only
+10420,community,10420-SD005-07,rename,Reminderville,,Reminderville only
+10420,community,10420-SD007-04,rename,Brimfield,,"Area is Brimfield CDP, not Rootstown"
+17410,sd,17410-SDN07,name,Cleveland: West Park,,
+17410,sd,17410-SDN09,name,Cleveland: Detroit Shoreway & Edgewater,,
+17410,sd,17410-SDN11,name,"Cleveland: Downtown, Tremont & Old Brooklyn",,
+17410,sd,17410-SDN12,name,Cleveland: Union-Miles & Buckeye,,
+17410,community,39035-01-00707-06,move,,17410-SDN12,"Slavic Village is on the east side, cut off from Tremont/Old Brooklyn by the industrial valley; it adjoins Union-Miles"
+17410,sd,17410-SDN04,name,"Westlake, North Olmsted & Bay Village",,
+17410,sd,17410-SDN05,name,"Berea, Brook Park & Middleburg Heights",,
+17410,sd,17410-SDN06,name,"Lakewood, Rocky River & Fairview Park",,
+17410,district,17410-DN01,name,Lorain & Medina Counties,,
+17410,district,17410-DN01,flag,,,"Joins Lorain County with Medina County, which looks to Strongsville and Akron; Medina fits better with the Parma/Strongsville district"
+17410,sd,17410-SDN01,name,"North Ridgeville, Amherst & Oberlin",,"Becomes Amherst, Oberlin & Wellington if North Ridgeville moves to SDN03"
+17410,community,39093-00602-04,move,,17410-SDN03,"SDN01 wraps around Elyria; North Ridgeville adjoins Avon and Sheffield, not Oberlin or Vermilion"
+17410,community,39093-00602-05,move,,17410-SDN03,Keep North Ridgeville whole with Avon/Avon Lake
+17410,sd,17410-SDN02,name,Elyria,,
+17410,sd,17410-SDN03,name,"Avon, Avon Lake & Sheffield Lake",,Add North Ridgeville if it moves here
+17410,community,17410-SD002-03,rename,Oberlin,,Oberlin city only
+17410,community,17410-SD002-01,rename,Amherst & Vermilion,,"Contains Amherst and Vermilion, not Lorain"
+17410,community,17410-SD002-02,rename,Wellington,,"Area is Wellington village, not Oberlin"
+17410,community,17410-SD002-06,rename,Grafton & LaGrange,,"Contains Grafton and LaGrange villages, not Oberlin"
+17410,community,17410-SD003-03,rename,Avon Lake,,Avon Lake only; Sheffield Lake is in another area
+17410,community,17410-SD003-01,rename,Sheffield Lake & Sheffield,,"Contains Sheffield Lake and Sheffield, not Avon Lake or Avon"
+17410,district,17410-DN02,name,"Parma, Strongsville & North Royalton",,
+17410,sd,17410-SDN08,name,Strongsville,,
+17410,sd,17410-SDN10,name,"North Royalton, Brecksville & Seven Hills",,
+17410,community,17410-SD011-01,rename,Seven Hills & Independence,,Brecksville is in another area
+17410,community,17410-SD011-02,rename,Brecksville,,Brecksville city only
+17410,district,17410-DN03,name,"Euclid, the Heights & Solon",,
+17410,sd,17410-SDN13,name,Garfield Heights & Maple Heights,,
+17410,sd,17410-SDN14,name,Cleveland Heights & Shaker Heights,,
+17410,sd,17410-SDN15,name,"Solon, Bedford & Warrensville Heights",,Becomes Bedford & Warrensville Heights if Solon moves to SDN17
+17410,community,39035-01-00710-08,move,,17410-SDN17,"Affluent Solon fits with Pepper Pike, Orange and Chagrin Falls (touching) rather than Bedford/Warrensville Heights"
+17410,sd,17410-SDN16,name,Euclid,,
+17410,sd,17410-SDN17,name,"Mayfield Heights, Beachwood & Pepper Pike",,
+17410,community,17410-SD013-02,rename,Bedford,,Bedford city only
+17410,community,17410-SD011-03,rename,"Oakwood, Walton Hills & Newburgh Heights",,"Contains Oakwood, Newburgh Heights and Walton Hills, not Bedford or Garfield Heights"
+17410,community,17410-SD004-02,rename,"Chagrin Falls, Moreland Hills & Mayfield",,"Contains Chagrin Falls, Moreland Hills and Mayfield, not Pepper Pike"
+17410,community,17410-SD004-01,rename,Pepper Pike & Orange,,"Contains Pepper Pike and Orange, not Chagrin Falls"
+17410,district,17410-DN04,name,"Lake, Geauga & Ashtabula",,
+17410,sd,17410-SDN18,name,Mentor & Mentor-on-the-Lake,,
+17410,sd,17410-SDN19,name,"Painesville, Concord & Madison",,
+17410,community,17410-SD009-03,rename,Ashtabula,,Ashtabula city only; Edgewood is in another area
+17410,community,17410-SD009-04,rename,Jefferson Village,,Area is Jefferson village; plain Jefferson is a Cleveland neighbourhood
+17410,community,17410-SD009-05,rename,Edgewood & North Kingsville,,"Contains Edgewood and North Kingsville, not Ashtabula or Jefferson"
+17410,community,17410-SD008-03,rename,Perry,,Area is Perry village; Lane is obscure
+17410,community,17410-SD008-02,rename,Fairport Harbor,,Area is Fairport Harbor; Golfway Pines is obscure
+18140,sd,18140-SDN13,name,Columbus: Downtown & South Side,,
+18140,sd,18140-SDN16,name,"Whitehall, Bexley & Eastmoor",,
+18140,sd,18140-SDN19,name,Columbus: Southeast & Eastland,,
+18140,community,18140-SD016-03,rename,Bexley,,"Area is Bexley city, not part of Eastmoor/Walnut Ridge"
+18140,community,18140-SD017-04,rename,Blacklick Estates,,Area is Blacklick Estates CDP
+18140,district,18140-DN01,name,"Dublin, Hilliard & Grove City",,
+18140,district,18140-DN01,flag,,,"Ring from Canal Winchester/Groveport round the south and west to Dublin, plus Pickaway and Madison counties; split southeast/south from west/northwest"
+18140,sd,18140-SDN18,name,"Canal Winchester, Groveport & Obetz",,
+18140,sd,18140-SDN18,flag,,,"Canal Winchester/Groveport/Obetz link to Southeast Columbus and Pickerington, not Grove City or Dublin; better in DN05 or with SDN19"
+18140,community,18140-SD006-07,rename,Canal Winchester & Groveport,,"Rickenbacker and Bixford Green are not the main places; area is Canal Winchester, Groveport and Obetz"
+18140,sd,18140-SDN01,name,"London, West Jefferson & Plain City",,
+18140,community,18140-SD006-02,rename,West Jefferson & Mount Sterling,,Lafayette is obscure; contains West Jefferson and Mount Sterling
+18140,community,18140-SD006-03,rename,Plain City & Choctaw Lake,,Lafayette is obscure; contains Plain City and Choctaw Lake
+18140,community,18140-SD006-01,rename,London,,Area is London city
+18140,sd,18140-SDN02,name,"Grove City, Westland & Lake Darby",,
+18140,community,18140-SD006-06,rename,Grove City,,Area is Grove City; Rickenbacker is far to the southeast
+18140,community,18140-SD006-04,rename,Far West & Lake Darby,,Hayden Run is in the north near Dublin; area is Columbus Far West and Lake Darby
+18140,sd,18140-SDN03,name,"Upper Arlington, Hilliard & Grandview",,Becomes Upper Arlington & Grandview Heights if Hilliard moves to SDN04
+18140,community,18140-SD007-01,move,,18140-SDN04,Hilliard is west of the Scioto and adjoins Dublin; Upper Arlington and Grandview are east of the river
+18140,community,18140-SD007-01,rename,Hilliard,,Area is Hilliard city; Far West is a Columbus planning area
+18140,community,18140-SD007-05,rename,Upper Arlington (South),,Area is Upper Arlington city; West Olentangy/Eastcleft is misleading
+18140,community,18140-SD007-04,rename,Upper Arlington (North),,Area is Upper Arlington city
+18140,community,18140-SD007-06,rename,Grandview Heights & Marble Cliff,,Area is Grandview Heights
+18140,sd,18140-SDN04,name,Dublin,,Becomes Dublin & Hilliard if Hilliard moves here
+18140,community,18140-SD007-03,rename,Dublin (North),,Area is Dublin city; Hayden Run is a Columbus planning area
+18140,community,18140-SD007-02,rename,Dublin (South),,Area is Dublin city
+18140,district,18140-DN02,name,"Delaware, Union & Morrow Counties",,
+18140,sd,18140-SDN07,name,"Hyatts, Dublin & Mount Gilead",,
+18140,community,18140-SD019-01,move,,18140-SDN04,Delaware County part of Dublin sits in a sub-district reaching to Mount Gilead; it adjoins the rest of Dublin in SDN04
+18140,community,18140-SD019-01,rename,Dublin (Delaware County),,Area is Dublin city; Paget is obscure
+18140,sd,18140-SDN09,name,Delaware,,
+18140,sd,18140-SDN11,name,"Powell, Sunbury & North Westerville",,
+18140,district,18140-DN03,name,"Columbus: Hilltop, Campus & Linden",,
+18140,sd,18140-SDN05,name,Columbus: Westland & Lincoln Village,,
+18140,community,18140-SD010-03,rename,Lincoln Village,,Area is Lincoln Village CDP
+18140,sd,18140-SDN06,name,Columbus: Hilltop & Franklinton,,
+18140,sd,18140-SDN12,name,Columbus: University District,,
+18140,sd,18140-SDN15,name,Columbus: Linden & Near East,,
+18140,district,18140-DN04,name,"Clintonville, Northland & Gahanna",,
+18140,community,18140-SD001-01,rename,Gahanna,,Area is Gahanna city; Far East is a Columbus planning area
+18140,community,39049-02-03401-03,rename,North Gahanna,,"Area is Gahanna city, not Columbus"
+18140,community,18140-SD001-03,rename,New Albany,,Area is New Albany city
+18140,sd,18140-SDN08,name,"Clintonville, Northwest & Worthington",,
+18140,community,18140-SD011-05,rename,Worthington,,"Area is Worthington city, not Far North"
+18140,sd,18140-SDN10,name,Columbus: Far Northwest,,
+18140,sd,18140-SDN14,name,Northland & Westerville,,
+18140,community,18140-SD015-02,rename,Westerville & Huber Ridge,,Area is mostly Westerville city with Huber Ridge
+18140,sd,18140-SDN17,name,Columbus: Rocky Fork-Blacklick,,
+18140,district,18140-DN05,name,"Newark, Lancaster & Reynoldsburg",,
+18140,district,18140-DN05,flag,,,"Reaches from Reynoldsburg on the Columbus line to Perry and Hocking counties (New Lexington, Logan), distant rural exurbs"
+18140,community,18140-SD002-01,rename,Reynoldsburg (North),,Area is Reynoldsburg city; Far East is a Columbus planning area
+18140,community,18140-SD002-02,rename,Reynoldsburg (South),,Area is Reynoldsburg city
+18140,community,18140-SD002-03,rename,Johnstown,,Johnstown village only
+18140,community,18140-SD002-05,rename,Granville,,Granville village only
+18140,community,39089-09,rename,Buckeye Lake,,Area is Buckeye Lake; Atherton is obscure
+18140,sd,18140-SDN20,name,Pickerington & Baltimore,,
+18140,sd,18140-SDN21,name,Lancaster,,
+18140,sd,18140-SDN22,name,New Lexington & Logan,,
+18140,sd,18140-SDN23,name,Newark,,
+19430,district,19430-DN01,name,"Trotwood, Miamisburg & Troy",,
+19430,district,19430-DN01,flag,,,"Suburban ring from Centerville round the west to Troy/Piqua and Huber Heights; Centerville/Miamisburg (SDN01, SDN04) fit better with Dayton & Kettering"
+19430,community,19430-SD006-03,rename,Clayton & Union,,Englewood is in another area
+19430,community,19430-SD006-02,rename,Englewood,,Englewood city only
+19430,community,19430-SD006-01,rename,Brookville,,Brookville city only
+19430,sd,19430-SDN01,name,"Miamisburg, West Carrollton & Germantown",,
+19430,community,19430-SD001-03,rename,Moraine,,Area is Moraine city
+19430,community,19430-SD001-02,rename,West Carrollton,,West Carrollton only; Moraine is another area
+19430,sd,19430-SDN02,name,"Tipp City, West Milton & Covington",,
+19430,community,39109-06,move,,19430-SD004,Splits Huber Heights; its Miami County part belongs with the rest of Huber Heights in SD004
+19430,community,39109-04,rename,West Milton & Covington,,Ludlow Falls is a tiny village; main places are West Milton and Covington
+19430,sd,19430-SDN03,name,Troy & Piqua,,
+19430,community,19430-SD007-01,rename,Piqua,,Piqua city only
+19430,sd,19430-SDN04,name,Centerville & Washington Township,,
+19430,district,19430-DN02,name,"Dayton, Kettering & Oakwood",,
+19430,community,19430-SD003-01,rename,Oakwood,,"Area is Oakwood city, not Kettering"
+19430,district,19430-DN03,name,Greene County,,
+19430,community,19430-SD005-06,rename,Yellow Springs,,Area is Yellow Springs; Monroe is obscure
+19430,community,19430-SD005-07,rename,Cedarville & Jamestown,,"Contains Cedarville, Jamestown and Shawnee Hills, not Yellow Springs"
+45780,district,45780-DN01,name,"Toledo, Sylvania & Maumee",,
+45780,district,45780-DN01,flag,,,"Reaches from downtown Toledo to rural Fulton County (Wauseon, Archbold); Fulton County fits poorly with the central city"
+45780,sd,45780-SDN01,name,Fulton County,,
+45780,community,45780-SD001-01,rename,Wauseon & Archbold,,Timber Creek is obscure; contains Wauseon and Archbold
+45780,community,45780-SD001-02,rename,Swanton & Delta,,Timber Creek is obscure; contains Swanton and Delta
+45780,sd,45780-SDN02,name,"Sylvania, Maumee & Monclova",,
+45780,community,45780-SD001-07,rename,Ottawa Hills,,Area is Ottawa Hills village
+45780,sd,45780-SDN03,name,Toledo: Reynolds Corners & Southwest,,
+45780,sd,45780-SDN04,name,Toledo: Northwest,,
+45780,sd,45780-SDN05,name,"Toledo: Downtown, North & Central",,
+45780,district,45780-DN02,name,Wood County & Oregon,,
+36420,district,36420-D14,rename,North & Northwest Oklahoma City,,"Yukon is now in DN01, not in this district"
+36420,sd,36420-SDN03,name,Oklahoma City: Northwest,,
+36420,sd,36420-SDN05,name,Bethany & Warr Acres,,
+36420,sd,36420-SDN06,name,Downtown Oklahoma City & The Village,,
+36420,community,40109-01-21404-02,rename,The Village & Nichols Hills,,Area is The Village and Nichols Hills
+36420,community,36420-SD012-03,rename,Tuttle,,Area is Tuttle; Bridge Creek is elsewhere in Grady County
+36420,community,36420-SD012-01,rename,Minco,,Area is Minco
+36420,sd,36420-SDN04,name,"Newcastle, Blanchard & Purcell",,
+36420,community,36420-SD014-01,rename,Newcastle,,Newcastle only; Blanchard is another area
+36420,community,36420-SD014-02,rename,Blanchard,,"Area is Blanchard, not Purcell or Newcastle"
+36420,sd,36420-SDN09,name,Norman & Noble,,
+36420,district,36420-DN01,name,"Yukon, El Reno & West Oklahoma City",,
+36420,community,36420-SD001-01,rename,Piedmont,,Area is Piedmont city
+36420,sd,36420-SDN01,name,Yukon & West Oklahoma City,,
+36420,sd,36420-SDN07,name,Oklahoma City: South & Far Southeast,,
+36420,sd,36420-SDN07,flag,,,"South OKC near Moore appears cut off from the rest of DN01 (Yukon, El Reno) by DN02; it belongs in DN02 with SDN08/SDN10"
+36420,district,36420-DN02,name,South Oklahoma City & Mustang,,
+36420,sd,36420-SDN02,name,Mustang & Southwest Oklahoma City,,
+36420,sd,36420-SDN08,name,Oklahoma City: South Side,,
+36420,sd,36420-SDN10,name,Oklahoma City: Southeast & Tinker,,
+36420,district,36420-DN03,name,"Edmond, Midwest City & Logan",,
+36420,sd,36420-SDN11,name,Midwest City & Del City,,
+36420,sd,36420-SDN12,name,"Choctaw, Harrah & Jones",,
+36420,community,36420-SD003-09,rename,Harrah,,Area is Harrah city
+36420,community,36420-SD003-08,rename,Choctaw,,Area is Choctaw city
+36420,community,36420-SD003-02,rename,Spencer & Nicoma Park,,"Contains Spencer, Nicoma Park and OKC fringe, not Midwest City"
+46140,district,46140-DN01,name,City of Tulsa & Osage County,,
+46140,district,46140-DN01,flag,,,"Joins central Tulsa with rural Osage/Pawnee (Pawhuska, Hominy, Cleveland); SDN01 fits better with Owasso/Skiatook suburbs"
+46140,sd,46140-SDN01,name,"Skiatook, Pawhuska & Cleveland",,
+46140,community,46140-SD005-01,rename,Pawhuska,,"Area is Pawhuska, not Hominy"
+46140,sd,46140-SDN03,name,"Tulsa: Downtown, Midtown & Brookside",,
+46140,community,46140-SD002-01,rename,South Tulsa,,Tulsa city only; Jenks is not in this area
+46140,sd,46140-SDN04,name,North Tulsa,,
+46140,community,46140-SD001-01,rename,Far North Tulsa,,"Area is Tulsa city, not Skiatook"
+46140,community,46140-SD007-03,move,,46140-SDN04,Splits Chamberlain & Mohawk Park-Dawson; the east half (Tulsa city) belongs with the west half in North Tulsa
+46140,sd,46140-SDN05,name,Tulsa: Southeast & Woodland Hills,,
+46140,community,46140-SD004-01,rename,Woodland Hills,,Tulsa city only; Broken Arrow is not in this area
+46140,sd,46140-SDN06,name,East Tulsa,,
+46140,district,46140-DN02,name,"Broken Arrow, Owasso & Bixby",,
+46140,district,46140-DN02,flag,,,598k suburban ring from Sand Springs/Sapulpa round Bixby and Broken Arrow to Owasso/Claremore and Okmulgee; split west/south from east/north
+46140,community,40131-03,move,,46140-SD007,Splits Owasso; its Rogers County part belongs with Central Owasso in SD007
+46140,community,46140-SD010-01,rename,Catoosa (Wagoner County),,"Area is Catoosa city, not Coweta"
+46140,sd,46140-SDN02,name,"Sand Springs, Sapulpa & Bristow",,
+46140,community,46140-SD005-04,rename,Drumright & Oilton,,"Contains Drumright and Oilton, not Bristow"
+46140,community,46140-SD005-10,rename,Far West Tulsa,,"Area is Tulsa city, not Sand Springs"
+46140,community,46140-SD005-03,rename,Bristow,,Bristow city only
+46140,community,46140-SD005-05,rename,Mannford,,Mannford town only
+38900,sd,38900-SDN08,name,"Camas, Battle Ground & Ridgefield",,
+38900,sd,38900-SDN09,name,"Hazel Dell, Orchards & Salmon Creek",,
+38900,community,38900-SD001-03,rename,Barberton,,Barberton CDP only
+38900,community,38900-SD001-02,rename,Mount Vista,,Mount Vista CDP only
+38900,district,38900-DN03,name,"Portland: Central, North & Northeast",,
+38900,sd,38900-SDN04,name,Portland: North & Inner Northeast,,
+38900,sd,38900-SDN07,name,"Portland: Downtown, Northwest & Southwest",,
+38900,community,38900-SD018-01,move,,38900-SDN06,"This is part of Lake Oswego (Clackamas County); it belongs with Lake Oswego in SDN06, not a Portland SD"
+38900,sd,38900-SDN10,name,"Portland: Irvington, Laurelhurst & Mt. Tabor",,
+38900,district,38900-DN04,name,"Southeast Portland, Gresham & Troutdale",,
+38900,sd,38900-SDN11,name,"Portland: Sellwood, Woodstock & Lents",,
+38900,sd,38900-SDN15,name,"Portland: Hazelwood, Parkrose & Centennial",,
+38900,sd,38900-SDN16,name,"Gresham, Troutdale & Fairview",,
+38900,sd,38900-SDN06,name,"Lake Oswego, West Linn & Oregon City",,
+38900,sd,38900-SDN12,name,"Milwaukie, Oak Grove & Gladstone",,
+38900,community,38900-SD005-02,rename,Jennings Lodge,,Jennings Lodge only; Gladstone is the other area
+38900,community,38900-SD005-05,rename,Gladstone,,Gladstone city only
+38900,sd,38900-SDN13,name,"Sandy, Molalla & Estacada",,
+38900,community,38900-SD007-01,rename,Beavercreek,,"Area is Beavercreek CDP, not Estacada or Oregon City"
+38900,community,38900-SD007-03,rename,Mount Hood Villages,,Area is Mount Hood Villages CDP; Firwood is obscure
+38900,sd,38900-SDN14,name,Happy Valley & Clackamas,,
+38900,district,38900-DN01,name,"Newberg, McMinnville & Forest Grove",,
+38900,sd,38900-SD015,flag,,,"Joins Bethany, a Portland-edge suburb, with Forest Grove and rural Columbia County (St. Helens); Bethany fits better with Cedar Mill in SDN03"
+38900,community,38900-SD015-05,rename,Scappoose,,Scappoose only; Vernonia is another area
+38900,community,38900-SD015-03,rename,Vernonia,,Area is Vernonia; Canaan is obscure
+38900,community,38900-SD015-04,rename,Rockcreek & North Plains,,Oak Hills is in another area
+38900,district,38900-DN02,name,"Beaverton, Hillsboro & Tigard",,
+38900,sd,38900-SDN01,name,Aloha,,
+38900,sd,38900-SDN02,name,"Tualatin, Sherwood & Bull Mountain",,
+38900,sd,38900-SDN03,name,"Beaverton, Cedar Mill & West Slope",,
+38900,community,38900-SD012-14,rename,West Slope,,Area is West Slope; Garden Home-Whitford is the neighbouring area
+38900,community,38900-SD012-09,rename,Cedar Mill,,Area is Cedar Mill CDP
+38900,community,38900-SD012-06,rename,Oak Hills,,Oak Hills CDP only
+38900,sd,38900-SDN05,name,Tigard & King City,,
+37980,sd,37980-SDN45,name,"Mount Laurel, Moorestown & Maple Shade",,
+37980,community,34005-02002-05,move,,37980-SDN48,Marlton is the main community of Evesham Township; it belongs with Evesham in SDN48 (touching)
+37980,community,37980-SD019-02,rename,Cinnaminson Township,,Cinnaminson only; Palmyra is the next area
+37980,community,37980-SD019-01,rename,Palmyra & Riverton,,"Contains Palmyra and Riverton, not Cinnaminson"
+37980,sd,37980-SDN47,name,"Willingboro, Delran & Riverside",,
+37980,community,37980-SD019-04,rename,"Edgewater Park, Riverside & Delanco",,Edgewater Park is only 37%; Riverside and Delanco are major parts
+37980,community,37980-SD019-03,rename,Delran Township,,Delran only; Riverside is in another area
+37980,sd,37980-SDN48,name,Evesham & Medford,,
+37980,sd,37980-SDN50,name,"Burlington, Bordentown & Florence",,
+37980,community,37980-SD021-02,rename,Burlington Township,,Burlington township only
+37980,community,37980-SD021-01,rename,Burlington City,,Burlington city only
+37980,sd,37980-SDN51,name,"Mount Holly, Browns Mills & Fort Dix",,
+37980,community,37980-SD021-07,rename,Eastampton & Fort Dix,,"Main places are Eastampton, Fort Dix and McGuire; Browns Mills is the next area"
+37980,community,37980-SD021-03,rename,Westampton & Hainesport,,"Contains Westampton and Hainesport, not Lumberton"
+37980,community,37980-SD021-08,rename,"Chesterfield, North Hanover & Springfield",,Fort Dix is not among its main places
+37980,community,37980-SD020-02,rename,Southampton & Leisuretowne,,"Contains Southampton and Leisuretowne, not Tabernacle or Shamong"
+37980,community,37980-SD021-04,rename,Lumberton Township,,Lumberton only
+37980,community,37980-SD021-05,rename,Mount Holly,,"Area is Mount Holly township, not Lumberton"
+37980,community,37980-SD021-06,rename,Mansfield Township,,"Area is Mansfield township, not Chesterfield"
+37980,sd,37980-SDN12,name,Salem County,,
+37980,community,37980-SD032-02,rename,Carneys Point & Penns Grove,,"Contains Carneys Point and Penns Grove, not Pennsville"
+37980,community,37980-SD032-01,rename,Pennsville,,Pennsville only
+37980,community,37980-SD032-03,rename,"Salem, Quinton & Lower Alloways Creek",,Alloway Township is in another area
+37980,community,37980-SD032-04,rename,"Pilesgrove, Woodstown & Oldmans",,"Contains Pilesgrove, Woodstown and Oldmans, not Pittsgrove"
+37980,community,37980-SD032-07,rename,"Upper Pittsgrove, Alloway & Elmer",,Pittsgrove Township is another area
+37980,sd,37980-SDN20,name,"Deptford, Woodbury & West Deptford",,
+37980,community,37980-SD032-12,rename,West Deptford & Mantua,,Mantua is nearly half of the area
+37980,community,37980-SD032-06,rename,Woolwich & Swedesboro,,Beckett is in another area
+37980,community,37980-SD032-10,rename,"Paulsboro, Thorofare & National Park",,"Contains Paulsboro, Thorofare and National Park"
+37980,community,37980-SD032-14,rename,Westville & West Deptford,,"Contains West Deptford and Westville, not Woodbury"
+37980,community,37980-SD032-05,rename,Beckett & Gibbstown,,"Contains Beckett and Gibbstown, not Woolwich"
+37980,community,37980-SD032-13,rename,Woodbury,,Woodbury city only
+37980,community,37980-SD032-11,rename,Elk & South Harrison,,"Contains Elk and South Harrison, not Clayton"
+37980,sd,37980-SDN34,name,"Washington Township, Glassboro & Pitman",,
+37980,community,37980-SD033-01,rename,Pitman & Sewell,,Mantua Township is not in this area
+37980,sd,37980-SDN39,name,"Monroe, Franklin & Clayton",,
+37980,community,37980-SD033-02,rename,Clayton,,Clayton only; Elk is in another area
+37980,sd,37980-SDN42,name,"Gloucester Township, Sicklerville & Berlin",,
+37980,community,37980-SD034-01,rename,Berlin & Clementon,,"Contains Berlin borough and Clementon, not Atco"
+37980,sd,37980-SDN35,name,Camden & Pennsauken,,
+37980,sd,37980-SDN36,name,"Collingswood, Bellmawr & Gloucester City",,
+37980,community,37980-SD038-04,rename,"Audubon, Mount Ephraim & Oaklyn",,Haddon Heights is in another area
+37980,community,37980-SD038-05,rename,Haddon Heights & Barrington,,Audubon is in another area
+37980,community,37980-SD038-02,rename,Bellmawr,,Bellmawr only; Mount Ephraim is in another area
+37980,sd,37980-SDN43,name,Cherry Hill & Haddonfield,,
+37980,community,37980-SD040-05,rename,Greentree,,Greentree only; Barclay is another area
+37980,community,37980-SD039-08,rename,Barclay & Golden Triangle,,"Contains Barclay, Golden Triangle and Cherry Hill, not Greentree, Echelon or Ashland"
+37980,community,37980-SD039-10,rename,Kingston Estates & Ellisburg,,"Contains Kingston Estates and Ellisburg, not Cherry Hill Mall"
+37980,sd,37980-SDN44,name,"Voorhees, Lindenwold & Stratford",,
+37980,community,37980-SD040-04,rename,Lindenwold & Gibbsboro,,"Contains Lindenwold and Gibbsboro, not Clementon"
+37980,community,37980-SD040-01,rename,"Somerdale, Magnolia & Lawnside",,"Contains Somerdale, Magnolia and Lawnside, not Stratford or Barrington"
+37980,community,37980-SD040-02,rename,Stratford & Laurel Springs,,Barrington is not in this area
+37980,sd,37980-SDN16,name,"Quakertown, Perkasie & Hilltown",,
+37980,community,37980-SD005-04,rename,Hilltown & Perkasie,,"Contains Hilltown and Perkasie, not Bedminster"
+37980,community,37980-SD005-01,rename,Milford Township & Quakertown,,Includes Quakertown borough
+37980,community,37980-SD005-03,rename,Rockhill Townships & Sellersville,,"Contains East and West Rockhill and Sellersville, not Milford"
+37980,community,37980-SD005-05,rename,"Bedminster, Springfield & Haycock",,Hilltown is not in this area
+37980,community,37980-SD005-02,rename,Richland Township,,Richland only; Quakertown is in another area
+37980,community,37980-SD005-06,rename,"Tinicum, Nockamixon & Durham",,Springfield is in another area
+37980,sd,37980-SDN27,name,"Doylestown, Warrington & Buckingham",,
+37980,sd,37980-SDN38,name,"Lower Makefield, Northampton & Warminster",,
+37980,community,37980-SD007-05,rename,Newtown Township & Woodbourne,,Contains Newtown township and Woodbourne
+37980,sd,37980-SDN46,name,"Bensalem, Middletown & Lower Southampton",,
+37980,community,37980-SD007-04,rename,Middletown Township (Bucks),,Middletown only; Woodbourne is in another area
+37980,sd,37980-SDN49,name,"Levittown, Bristol & Falls",,
+37980,community,37980-SD008-01,rename,Croydon & Bristol,,Contains Croydon and Bristol borough
+37980,community,37980-SD009-02,rename,Fairless Hills,,"Area is mainly Fairless Hills, not Levittown"
+37980,district,37980-DN01,name,Montgomery County,,
+37980,district,37980-DN01,flag,,,"914k district covers all of Montgomery County from Pottstown to Cheltenham, near the size cap; keep the eastern and western Montgomery split"
+37980,sd,37980-SDN08,name,"Pottstown, Limerick & Upper Providence",,
+37980,community,37980-SD041-07,rename,Frederick & Marlborough Townships,,"Contains Lower/Upper Frederick and Marlborough, not Lower Salford"
+37980,community,37980-SD041-01,rename,Halfway House & Stowe,,"Contains Halfway House, Stowe and Douglass, not Sanatoga or Pottstown"
+37980,community,37980-SD041-04,rename,New Hanover Township,,New Hanover only
+37980,community,37980-SD041-03,rename,Sanatoga & Pottsgrove,,Halfway House is in another area
+37980,community,37980-SD041-06,rename,"Pennsburg, East Greenville & Red Hill",,"Contains Pennsburg, East Greenville and Red Hill, not Upper Hanover"
+37980,sd,37980-SDN13,name,"Collegeville, Skippack & Harleysville",,
+37980,community,37980-SD042-01,rename,"Collegeville, Trappe & Lower Providence",,"Contains Lower Providence, Collegeville and Trappe, not Perkiomen or Audubon"
+37980,community,37980-SD035-02,rename,Franconia Township,,Franconia only; Souderton is the next area
+37980,community,37980-SD035-05,rename,Souderton & Telford,,"Contains Souderton and Telford, not Franconia"
+37980,sd,37980-SDN15,name,Norristown & King of Prussia,,
+37980,community,37980-SD043-01,rename,King of Prussia,,King of Prussia only; Bridgeport is in another area
+37980,community,37980-SD043-02,rename,West Norriton Township,,West Norriton only
+37980,sd,37980-SDN18,name,"Lansdale, Hatfield & Montgomery Township",,
+37980,community,37980-SD035-03,rename,Kulpsville,,Kulpsville only
+37980,sd,37980-SDN21,name,"Whitemarsh, Conshohocken & Plymouth",,
+37980,community,37980-SD043-04,rename,Plymouth Township,,Plymouth township only; Conshohocken is in another area
+37980,sd,37980-SDN22,name,"Upper Dublin, Horsham & Blue Bell",,
+37980,community,37980-SD036-06,rename,Upper Dublin & Roslyn,,Contains Upper Dublin and Roslyn; Ambler is in another area
+37980,community,37980-SD036-04,rename,"Maple Glen, Ambler & Spring House",,"Contains Maple Glen, Ambler and Spring House, not Horsham"
+37980,community,37980-SD035-06,rename,Whitpain Township,,Whitpain only; Blue Bell is the next area
+37980,community,37980-SD035-07,rename,Blue Bell & Fort Washington,,Contains Blue Bell and Fort Washington
+37980,sd,37980-SDN23,name,Lower Merion & Narberth,,
+37980,sd,37980-SDN29,name,"Abington, Cheltenham & Upper Moreland",,
+37980,community,37980-SD011-03,rename,"Brookhaven, Upland & Chester Township",,"Contains Brookhaven, Chester township and Upland, not Village Green-Green Ridge"
+37980,sd,37980-SDN11,name,"Concord, Middletown & Aston",,
+37980,community,37980-SD010-02,rename,"Thornbury, Aston & Chadds Ford",,Concord is in another area
+37980,community,37980-SD010-01,rename,Concord Township,,Concord only
+37980,community,37980-SD010-04,rename,Middletown Township (Delaware),,Middletown only; Aston is in another area
+37980,community,37980-SD010-03,rename,Bethel & Boothwyn,,"Contains Bethel and Boothwyn, not Upper Chichester"
+37980,sd,37980-SDN14,name,"Radnor, Marple & Media",,
+37980,community,37980-SD012-01,rename,Newtown Township & Wayne,,Radnor Township is in another area
+37980,community,37980-SD012-02,rename,Radnor Township & Villanova,,Wayne is in the neighbouring area
+37980,sd,37980-SDN17,name,"Ridley, Swarthmore & Darby Township",,
+37980,community,37980-SD013-02,rename,Woodlyn & Ridley Park,,Eddystone and Folsom are not in this area
+37980,community,37980-SD013-05,rename,"Norwood, Ridley & Tinicum",,Prospect Park is in another area
+37980,community,37980-SD013-03,rename,"Folsom, Swarthmore & Morton",,"Contains Folsom, Swarthmore and Morton; Ridley Park is elsewhere"
+37980,community,37980-SD013-08,rename,Glenolden & Folcroft,,"Contains Glenolden and Folcroft, not Ridley Township"
+37980,community,37980-SD013-04,rename,Prospect Park & Eddystone,,Norwood is in another area
+37980,community,37980-SD013-07,rename,Darby Township & Aldan,,"Mainly Darby township and Aldan, not Upper Darby"
+37980,community,37980-SD013-10,rename,Sharon Hill & Colwyn,,Collingdale is in another area
+37980,community,37980-SD013-09,rename,Collingdale,,Collingdale only
+37980,sd,37980-SDN19,name,"Upper Darby, Haverford & Springfield",,
+37980,district,37980-DN02,name,"Philadelphia: Center City, West & South",,
+37980,sd,37980-SDN24,name,Philadelphia: Wynnefield & Cobbs Creek,,
+37980,sd,37980-SDN25,name,Philadelphia: University City & Southwest,,
+37980,sd,37980-SDN30,name,Philadelphia: South Philadelphia,,
+37980,sd,37980-SDN31,name,Philadelphia: Center City & Fairmount,,
+37980,district,37980-DN03,name,Philadelphia: North & Northwest,,
+37980,sd,37980-SDN26,name,Philadelphia: Northwest,,
+37980,sd,37980-SDN28,name,Philadelphia: Lower North,,
+37980,community,37980-SD022-04,move,,37980-SDN28,Splits Fishtown; join Fishtown - Lower Kensington (Northeast) with its southwest half in SDN28
+37980,sd,37980-SDN32,name,Philadelphia: Hunting Park & Kensington,,
+37980,sd,37980-SDN33,name,"Philadelphia: Olney, Logan & Oak Lane",,
+37980,district,37980-DN04,name,Philadelphia: Northeast,,
+37980,sd,37980-SDN37,name,Philadelphia: Lawndale & Oxford Circle,,
+37980,sd,37980-SDN40,name,"Philadelphia: Tacony, Mayfair & Holmesburg",,
+37980,community,42101-01-03223-06,move,,37980-SDN40,Splits Holmesburg & Torresdale; join it with the other Holmesburg area in SDN40
+37980,sd,37980-SDN41,name,Philadelphia: Far Northeast,,
+37980,district,37980-D04,rename,New Castle & Cecil,,"Salem County is in D18, not in this district"
+37980,community,24015-01,rename,Perryville,,Country Acres is obscure; main place listed is Perryville
+37980,sd,37980-SDN03,name,"Newark, Bear & Pike Creek Valley",,
+37980,community,37980-SD002-05,rename,Bear,,Area is Bear CDP
+37980,sd,37980-SDN04,name,"Middletown, Glasgow & Delaware City",,
+37980,community,10003-00105-02,rename,Delaware City,,Area is Delaware City; Williamsburg is obscure
+37980,sd,37980-SDN05,name,"Elsmere, Hockessin & Pike Creek",,
+37980,sd,37980-SDN07,name,New Castle & Wilmington Manor,,
+37980,sd,37980-SDN10,name,Brandywine Hundred & Claymont,,
+37980,community,37980-SD003-06,rename,Claymont & Edgemoor,,Contains Claymont and Edgemoor; Delaire is obscure
+37980,community,10003-00102-06,move,,37980-SD004,"Port of Wilmington lies south of Wilmington city on the Christina, not next to Claymont/Brandywine Hundred"
+37980,sd,37980-SDN01,name,"Kennett Square, Oxford & West Grove",,
+37980,community,37980-SD017-02,rename,"Pocopson, Birmingham & Pennsbury",,"Contains Pocopson, Birmingham and Pennsbury, not Kennett or East Bradford"
+37980,community,37980-SD015-10,rename,Kennett Township & Kennett Square,,Contains Kennett township and Kennett Square
+37980,community,37980-SD015-09,rename,"East Marlborough, Newlin & West Sadsbury",,"Contains East Marlborough, West Sadsbury and Newlin, not Kennett or Parkesburg"
+37980,community,37980-SD015-01,rename,Oxford & Lower Oxford,,"Contains Oxford and Lower Oxford, not East Nottingham"
+37980,community,37980-SD015-06,rename,"Franklin, London Britain & Elk",,"Contains Franklin, London Britain and Elk, not New London or Penn"
+37980,sd,37980-SDN02,name,"Coatesville, Downingtown & Honey Brook",,
+37980,community,37980-SD016-10,move,,37980-SDN09,East Vincent and Spring City sit on the Schuylkill by Phoenixville; SDN02 otherwise runs west to Coatesville
+37980,community,37980-SD015-04,rename,West Caln & Valley,,"Contains West Caln and Valley townships, not East Brandywine"
+37980,community,37980-SD015-05,rename,"East Fallowfield, Sadsbury & Parkesburg",,"Contains East Fallowfield, Sadsbury and Parkesburg, not Valley"
+37980,community,37980-SD016-08,rename,East & North Coventry,,Contains East and North Coventry
+37980,community,37980-SD016-04,rename,Downingtown & Thorndale,,Contains Downingtown and Thorndale; Exton is in another area
+37980,community,37980-SD016-02,rename,"West Brandywine, Wallace & West Nantmeal",,"Contains West Brandywine, Wallace and West Nantmeal, not East Brandywine"
+37980,community,37980-SD016-06,rename,"West Vincent, South Coventry & Warwick",,"Contains West Vincent, South Coventry and Warwick, not Lionville or Honey Brook"
+37980,community,37980-SD016-05,rename,Upper Uwchlan Township,,Upper Uwchlan only
+37980,community,37980-SD016-10,rename,East Vincent & Spring City,,"Contains East Vincent and Spring City, not East Pikeland"
+37980,sd,37980-SDN06,name,"West Chester, West Goshen & Exton",,
+37980,community,37980-SD016-09,rename,Lionville & Exton,,Downingtown is not in this area
+37980,community,37980-SD016-07,rename,Uwchlan & East Caln,,"Contains Uwchlan and East Caln, not Upper Uwchlan"
+37980,community,37980-SD017-03,rename,Westtown Township,,Westtown only
+37980,sd,37980-SDN09,name,"Tredyffrin, Phoenixville & Paoli",,
+37980,community,37980-SD018-01,rename,"Charlestown, East Whiteland & West Pikeland",,Lionville is not in this area
+37980,community,37980-SD018-02,rename,Schuylkill & East Pikeland,,Contains Schuylkill and East Pikeland townships
+37980,community,37980-SD018-06,rename,Easttown & Berwyn,,Willistown is in another area
+37980,community,37980-SD018-05,rename,Willistown Township,,Willistown only
+10900,district,10900-DN01,name,"Allentown, Whitehall & Carbon County",,
+10900,district,10900-DN01,flag,,,"Joins Allentown and its suburbs with Carbon County (Jim Thorpe, Lehighton) beyond Blue Mountain; Carbon fits poorly with the city core"
+10900,community,10900-SD007-03,rename,Lehighton & Jim Thorpe,,New Columbus is an obscure hamlet; main places are Lehighton and Jim Thorpe
+10900,community,10900-SD007-01,rename,"Lansford, Nesquehoning & Summit Hill",,"New Columbus is obscure; contains Lansford, Nesquehoning and Summit Hill"
+10900,community,10900-SD007-02,rename,Weatherly,,Area is Weatherly
+10900,community,10900-SD007-04,rename,Franklin & Towamensing,,Palmerton is in another area
+10900,sd,10900-SDN01,name,"Upper Macungie, North Whitehall & Slatington",,
+10900,community,10900-SD008-02,rename,Washington Township & Slatington,,"Contains Washington township and Slatington, not North Whitehall"
+10900,sd,10900-SDN03,name,"South Whitehall, Fullerton & Catasauqua",,
+10900,community,10900-SD008-06,rename,Catasauqua & Hokendauqua,,"Area is Catasauqua and Hokendauqua, not Bethlehem"
+10900,district,10900-DN02,name,"Bethlehem, Easton & Warren County",,
+10900,community,10900-SD004-01,rename,Lopatcong & Alpha,,Greenwich is in another area
+10900,community,10900-SD004-05,rename,Independence Township,,"Area is Independence township, not Blairstown"
+10900,community,10900-SD004-02,rename,"Greenwich, Franklin & Harmony",,Lopatcong is in another area
+10900,community,10900-SD004-08,rename,Hackettstown,,Hackettstown only
+10900,community,10900-SD004-07,rename,Beattystown,,Beattystown only
+10900,community,10900-SD004-03,rename,"Belvidere, White & Oxford",,"Contains White, Belvidere and Oxford, not Washington"
+10900,sd,10900-SDN02,name,"Nazareth, Northampton & Lehigh Township",,
+10900,community,10900-SD003-03,rename,"Allen, East Allen & North Catasauqua",,Lehigh Township is in another area
+10900,community,10900-SD006-02,rename,Nazareth & Upper Nazareth,,"Contains Nazareth and Upper Nazareth, not Moore or Bushkill"
+10900,community,10900-SD003-01,rename,Lehigh Township & Walnutport,,Allen Township is not in this area
+10900,community,10900-SD006-04,rename,Lower Nazareth & Palmer Heights,,"Contains Lower Nazareth and Palmer Heights, not Moore or Bushkill"
+10900,community,10900-SD003-02,rename,Northampton,,Northampton borough only
+10900,community,10900-SD003-04,rename,Moore Township,,Moore only
+10900,community,10900-SD003-05,rename,Bushkill Township,,Bushkill only
+10900,sd,10900-SDN04,name,Bethlehem Township & Lower Saucon,,
+10900,community,10900-SD006-03,rename,Bethlehem Township,,Bethlehem township only
+10900,community,10900-SD006-01,rename,Middletown & Freemansburg,,"Contains Middletown CDP and Freemansburg, not Bethlehem Township"
+10900,sd,10900-SDN05,name,Slate Belt,,
+10900,community,10900-SD003-06,rename,"Plainfield, Pen Argyl & Wind Gap",,"Contains Plainfield, Pen Argyl and Wind Gap, not Chestnut Hill"
+10900,sd,10900-SDN06,name,"Easton, Palmer & Forks",,
+10900,community,10900-SD006-07,rename,Palmer Township & Wilson,,"Contains Palmer and Wilson, not Forks or Easton"
+25420,district,25420-DN01,name,Cumberland County,,
+25420,sd,25420-SDN01,name,"Carlisle, Shippensburg & South Middleton",,
+25420,community,25420-SD001-07,move,,25420-SDN04,"Mechanicsburg adjoins Upper Allen and belongs with the east-shore suburbs, not Carlisle/Shippensburg"
+25420,community,25420-SD001-03,rename,"Dickinson, West Pennsboro & Penn",,"Contains Dickinson, West Pennsboro and Penn, not South Middleton or Oakville"
+25420,community,25420-SD001-04,rename,"Middlesex, Schlusser & North Middleton",,Silver Spring is in another area
+25420,community,25420-SD001-07,rename,Mechanicsburg & Monroe,,"Contains Mechanicsburg and Monroe, not Lower Allen"
+25420,community,25420-SD001-01,rename,Shippensburg & Southampton,,Oakville is obscure; contains Shippensburg and Southampton
+25420,sd,25420-SDN03,name,"Hampden, Camp Hill & Silver Spring",,
+25420,community,25420-SD002-08,rename,"Camp Hill, Lemoyne & Enola",,"Contains Camp Hill, Enola and Lemoyne, not New Cumberland or Lower Allen"
+25420,sd,25420-SDN04,name,Upper Allen & Lower Allen,,Becomes Mechanicsburg & the Allens if Mechanicsburg moves here
+25420,community,25420-SD003-01,rename,Upper Allen Township,,Upper Allen only; Monroe is elsewhere
+25420,district,25420-DN02,name,Dauphin & Perry Counties,,
+25420,sd,25420-SDN02,name,Perry County,,
+25420,community,25420-SD002-03,rename,Carroll Township & Marysville,,"Contains Carroll and Marysville, not Saville"
+25420,community,25420-SD002-04,rename,Penn & Wheatfield Townships,,"Contains Penn and Wheatfield, not Marysville"
+25420,community,25420-SD002-01,rename,Saville Township,,Saville only
+25420,sd,25420-SDN05,name,Upper Dauphin & South Hanover,,
+25420,community,25420-SD005-01,move,,25420-SDN06,"Rutherford and Lawnton are inner suburbs by Swatara/Lower Paxton, not upper Dauphin"
+25420,community,25420-SD006-02,rename,"Upper Paxton, Jackson & Washington",,"Dietrich is obscure; contains Upper Paxton, Jackson and Washington"
+25420,community,25420-SD006-03,rename,West Hanover & Skyline View,,"Contains West Hanover and Skyline View, not South Hanover"
+25420,community,25420-SD006-01,rename,Middle Paxton & Halifax,,Contains Middle Paxton and Halifax
+25420,community,25420-SD005-01,rename,Rutherford & Lawnton,,"Contains Rutherford and Lawnton, not Lower Paxton"
+25420,community,25420-SD006-04,rename,Lykens & Williamstown,,Dietrich is obscure; contains Lykens and Williamstown
+25420,sd,25420-SDN06,name,"Lower Paxton, Susquehanna & Swatara",,
+25420,community,25420-SD007-01,rename,Swatara Township,,Swatara only; Steelton is in another area
+25420,sd,25420-SDN07,name,"Hershey, Middletown & Steelton",,
+25420,community,25420-SD007-05,rename,Hershey,,Hershey and Derry only; Hummelstown is in another area
+25420,community,25420-SD007-04,rename,"Middletown, Londonderry & Conewago",,Derry is not in this area
+25420,community,25420-SD007-02,rename,"Steelton, Highspire & Lower Swatara",,"Contains Lower Swatara, Steelton and Highspire, not Middletown"
+25420,community,25420-SD007-03,rename,Derry Township & Hummelstown,,"Contains Derry and Hummelstown, not Londonderry"
+29540,district,29540-DN01,name,"Lancaster, Lititz & Elizabethtown",,
+29540,sd,29540-SDN01,name,"Lititz, Elizabethtown & Mount Joy",,
+29540,community,29540-SD001-06,rename,Rapho Township & East Petersburg,,"Contains Rapho and East Petersburg, not East Hempfield"
+29540,community,29540-SD001-05,rename,"Mount Joy, East Donegal & Marietta",,"Contains Mount Joy borough, East Donegal and Marietta"
+29540,community,29540-SD001-01,rename,West Donegal Township,,"Area is West Donegal, not Elizabethtown"
+29540,community,29540-SD001-02,rename,Maytown & Conoy Township,,"Contains Maytown and Conoy, not East Donegal"
+29540,community,29540-SD001-04,rename,Mount Joy Township,,Mount Joy township only
+29540,sd,29540-SDN02,name,"Hempfield, Manor & Columbia",,
+29540,community,29540-SD001-07,rename,Manor Township,,Manor only; Millersville is in another area
+29540,sd,29540-SDN05,name,Manheim Township,,
+29540,district,29540-DN02,name,"Ephrata, East Lampeter & Southern End",,
+29540,sd,29540-SDN03,name,"Millersville, Quarryville & Strasburg",,
+29540,community,29540-SD005-01,rename,"Millersville, Martic & Conestoga",,"Contains Millersville, Martic and Conestoga, not Manor Township"
+29540,community,29540-SD005-03,rename,"Fulton, Little Britain & East Drumore",,Providence is in another area
+29540,community,29540-SD004-05,rename,Strasburg & Pequea Townships,,Contains Strasburg and Pequea; Quarryville is another area
+29540,community,29540-SD005-02,rename,Providence Township & Quarryville,,"Contains Providence and Quarryville, not Fulton"
+29540,sd,29540-SDN04,name,Lampeter & Lancaster Township,,
+29540,community,29540-SD004-04,rename,West Lampeter & Willow Street,,"Contains West Lampeter, Willow Street and Lancaster township, not East Lampeter"
+29540,sd,29540-SDN06,name,"Ephrata, New Holland & Cocalico",,
+29540,community,29540-SD002-03,rename,"Akron, Brownstown & Rothsville",,"Contains Brownstown, Rothsville and Akron, not Ephrata or Clay townships"
+29540,community,29540-SD004-07,rename,Leola & Leacock,,"Contains Leola and Leacock, not Earl"
+29540,community,29540-SD002-06,rename,Cocalico Townships & Reinholds,,"Contains East/West Cocalico and Reinholds, not Brecknock"
+29540,community,29540-SD002-05,rename,Ephrata,,Ephrata borough only; Akron is in another area
+29540,community,29540-SD002-08,rename,Earl Township & New Holland,,"Contains Earl and New Holland, not Leola"
+29540,community,29540-SD002-10,rename,Brecknock & Caernarvon,,Contains Brecknock and Caernarvon townships
+29540,community,29540-SD002-11,rename,Salisbury Township,,Salisbury only
+29540,community,29540-SD002-02,rename,Clay & Elizabeth Townships,,"Contains Clay and Elizabeth, not Ephrata Township"
+29540,community,29540-SD002-04,rename,Ephrata Township,,Ephrata township only
+29540,community,29540-SD002-07,rename,Reamstown & Denver,,"Contains Reamstown and Denver, not Brecknock"
+29540,community,29540-SD002-09,rename,East Earl Township,,East Earl only
+38300,community,38300-SD001-03,rename,Dunbar & Luzerne Townships,,Connellsville is in another area
+38300,community,38300-SD001-04,rename,"Redstone, Menallen & East Uniontown",,"Hogsett is obscure; contains Redstone, Menallen and East Uniontown"
+38300,community,38300-SD001-07,rename,Connellsville,,Main place is Connellsville city and township; Dunbar is elsewhere
+38300,community,38300-SD001-01,rename,Masontown & German Township,,"Contains German township and Masontown, not Georges"
+38300,community,38300-SD001-06,rename,"North Union, Wharton & Henry Clay",,"Hogsett is obscure; contains North Union, Wharton and Henry Clay"
+38300,community,38300-SD001-02,rename,Washington & Perry Townships,,"Contains Washington and Perry, not Dunbar or Connellsville"
+38300,community,38300-SD004-03,rename,Kiskiminetas & Plumcreek Townships,,Cooks Summit is obscure
+38300,community,38300-SD004-02,rename,"East Franklin, Manor & Ford City",,Cooks Summit is obscure
+38300,community,38300-SD004-01,rename,"Leechburg, Freeport & Gilpin",,"Contains Gilpin, Leechburg and Freeport, not East Franklin"
+38300,community,38300-SD004-05,rename,Kittanning & Cowanshannock,,Main place is Kittanning borough
+38300,sd,38300-SDN18,name,"Latrobe, Unity & Mount Pleasant",,
+38300,sd,38300-SDN18,flag,,,Reaches from Rostraver/Monessen on the Monongahela to Ligonier in the Laurel Highlands; Rostraver and Monessen belong with the Mon Valley
+38300,community,38300-SD005-02,rename,Unity Township,,Unity only; Ligonier is in another area
+38300,community,38300-SD005-04,rename,Ligonier & Donegal,,"Contains Ligonier and Donegal, not Unity or Derry"
+38300,community,38300-SD002-08,rename,"East Huntingdon, Scottdale & Mount Pleasant",,Includes Scottdale and Mount Pleasant boroughs
+38300,community,38300-SD002-03,rename,South Huntingdon & West Newton,,"Contains South Huntingdon and West Newton, not East Huntingdon"
+38300,sd,38300-SDN19,name,"Murrysville, New Kensington & Jeannette",,
+38300,community,38300-SD002-06,rename,Penn Township & Jeannette,,Contains Penn township and Jeannette; Level Green is the next area
+38300,community,38300-SD003-03,rename,Vandergrift & Bell Township,,"Contains Vandergrift, Bell and Loyalhanna, not Washington"
+38300,community,38300-SD003-01,rename,Allegheny Township,,Allegheny township only
+38300,community,38300-SD003-02,rename,Washington & Upper Burrell,,Bell is in another area
+38300,sd,38300-SDN20,name,"Greensburg, Hempfield & North Huntingdon",,
+38300,community,38300-SD002-05,rename,Sewickley Township & New Stanton,,"Contains Sewickley township and New Stanton, not Hempfield"
+38300,community,38300-SD012-01,rename,North Beaver & Mahoning,,"Contains North Beaver, Oakwood and Mahoning, not Shenango"
+38300,community,38300-SD012-05,rename,Ellwood City & Wayne Township,,"Contains Ellwood City, Wayne and Ellport, not Shenango"
+38300,community,38300-SD012-06,rename,Scott & Slippery Rock Townships,,"Contains Scott and Slippery Rock townships, not Neshannock or New Castle"
+38300,community,38300-SD015-04,rename,Adams Township & Seven Fields,,Middlesex is in another area
+38300,community,38300-SD015-07,rename,"Middlesex, Jefferson & Clinton",,Buffalo is in another area
+38300,community,38300-SD015-05,rename,"Clay, Oakland & Center Townships",,West Sunbury and Connoquenessing are not its main places
+38300,community,38300-SD015-01,rename,Jackson Township & Zelienople,,Includes Zelienople
+38300,community,38300-SD015-03,rename,Connoquenessing & Forward,,Jackson Township is in another area
+38300,community,38300-SD015-06,rename,Penn Township & Meridian,,"Contains Penn township and Meridian, not Buffalo or Jefferson"
+38300,community,38300-SD015-02,rename,Slippery Rock,,"Contains Slippery Rock township and borough, not West Sunbury"
+38300,community,38300-SD015-10,rename,Buffalo Township,,Buffalo only
+38300,sd,38300-SDN01,name,"Aliquippa, Ambridge & Beaver",,
+38300,community,38300-SD013-07,rename,"Economy, Monaca & Conway",,Ambridge is in another area
+38300,community,38300-SD014-04,rename,"Ambridge, Baden & Harmony",,Economy is in another area
+38300,community,38300-SD014-03,rename,Center Township,,Center only; Monaca is in another area
+38300,community,38300-SD013-02,rename,"Beaver, Ohioville & Industry",,"Contains Beaver, Ohioville and Industry, not New Brighton or Chippewa"
+38300,community,38300-SD013-03,rename,Brighton Township,,Brighton only
+38300,community,38300-SD014-01,rename,Midland & Greene Township,,"Contains Greene and Midland, not Hanover or Raccoon"
+38300,sd,38300-SDN03,name,"Beaver Falls, Chippewa & New Sewickley",,
+38300,community,38300-SD013-01,rename,"Chippewa, South Beaver & Darlington",,Brighton is in another area
+38300,sd,38300-SDN09,name,"Pittsburgh: South Side, Carrick & Brookline",,
+38300,community,42003-03-01702-06,move,,38300-SDN15,Greenfield and Hazelwood are across the Monongahela from the South Side and adjoin Squirrel Hill
+38300,sd,38300-SDN12,name,Pittsburgh: North Side & Downtown,,
+38300,sd,38300-SDN15,name,Pittsburgh: Oakland & Squirrel Hill,,
+38300,district,38300-DN01,name,Washington County,,
+38300,community,38300-SD018-05,rename,"Charleroi, Fallowfield & Bentleyville",,Lockview is obscure
+38300,community,38300-SD018-04,rename,"Nottingham, Monongahela & Gastonville",,"Contains Nottingham, Monongahela and Gastonville, not North Strabane"
+38300,community,38300-SD018-03,rename,Somerset & Bethlehem Townships,,California is in another area
+38300,community,38300-SD018-07,rename,Donora & Carroll Township,,Lockview is obscure; contains Carroll and Donora
+38300,community,38300-SD018-06,rename,California & Centerville,,Somerset is in another area
+38300,sd,38300-SDN02,name,"Washington, Canonsburg & Cecil",,
+38300,community,38300-SD016-03,rename,"Canonsburg, McGovern & Houston",,North Strabane is in another area
+38300,community,38300-SD016-02,rename,"Wolfdale, Chartiers & Mount Pleasant",,Canton is in another area
+38300,district,38300-DN02,name,"North Hills, Moon & Monroeville",,
+38300,district,38300-DN02,flag,,,"549k suburban ring from Upper St. Clair round the west and north to Monroeville; SDN07 (Upper St. Clair, South Fayette) belongs with the South Hills in DN03"
+38300,community,38300-SD025-05,rename,"Indiana Township, Springdale & Harmar",,West Deer is in another area
+38300,community,38300-SD025-04,rename,"Oakmont, O'Hara & Verona",,Plum is in another area
+38300,community,38300-SD025-02,rename,"Fox Chapel, O'Hara & Aspinwall",,"Contains Fox Chapel, O'Hara and Aspinwall, not Glenshaw or Allison Park"
+38300,community,38300-SD026-02,rename,Plum,,Plum only; Oakmont is in another area
+38300,sd,38300-SDN04,name,"Moon, Robinson & North Fayette",,
+38300,community,38300-SD006-03,rename,Carnot-Moon & Moon Township,,Coraopolis and Robinson are in other areas
+38300,community,38300-SD006-02,rename,North Fayette & Oakdale,,Contains North Fayette and Oakdale
+38300,community,38300-SD006-01,rename,Moon & Findlay Townships,,Includes Findlay township
+38300,sd,38300-SDN05,name,"McKees Rocks, Bellevue & Coraopolis",,
+38300,sd,38300-SDN05,flag,,,"Strings McKees Rocks, Bellevue and a Coraopolis-Sewickley area along both banks of the Ohio; split C SD007-01, Coraopolis to SDN04 and Sewickley to SDN06"
+38300,community,38300-SD007-01,rename,Coraopolis & Sewickley,,"Contains Coraopolis and Sewickley, not Carnot-Moon or Ohio Township"
+38300,sd,38300-SDN06,name,"Pine, Marshall & Franklin Park",,
+38300,community,38300-SD007-02,rename,"Ohio Township, Edgeworth & Crescent",,Sewickley borough is in another area
+38300,sd,38300-SDN07,name,"Upper St. Clair, South Fayette & Bridgeville",,
+38300,community,38300-SD008-02,rename,"Collier, Bridgeville & Heidelberg",,"Contains Collier, Bridgeville and Heidelberg, not North Fayette"
+38300,sd,38300-SDN11,name,McCandless & Allison Park,,
+38300,sd,38300-SDN13,name,"Ross, Shaler & West View",,
+38300,community,38300-SD011-03,rename,"Glenshaw, Etna & Sharpsburg",,Allison Park is in another area
+38300,district,38300-DN03,name,South Hills & Mon Valley,,
+38300,sd,38300-SDN08,name,"Mount Lebanon, Scott & Carnegie",,
+38300,community,38300-SD008-04,rename,Scott Township & Green Tree,,Carnegie is in another area
+38300,community,38300-SD008-03,rename,"Carnegie, Crafton & Ingram",,"Contains Carnegie, Crafton and Ingram, not Robinson Township"
+38300,sd,38300-SDN10,name,"Bethel Park, Baldwin & Whitehall",,
+38300,sd,38300-SDN14,name,"Jefferson Hills, Clairton & Elizabeth",,
+38300,community,38300-SD019-04,rename,"Clairton, Glassport & Port Vue",,Clairton is the largest place; Liberty is not listed
+38300,sd,38300-SDN16,name,"McKeesport, West Mifflin & Munhall",,
+38300,community,38300-SD019-03,rename,West Mifflin,,West Mifflin only; Duquesne is in another area
+38300,sd,38300-SDN17,name,"Wilkinsburg, Swissvale & Forest Hills",,
+38300,community,38300-SD024-01,rename,"Swissvale, Rankin & Braddock",,Edgewood is in another area
+42540,community,42540-SD001-01,rename,"West Hazleton, Sugarloaf & Conyngham",,"Contains West Hazleton, Sugarloaf and Conyngham, not Butler"
+42540,community,42540-SD001-02,rename,Hazle Township,,Hazle township only; West Hazleton is in another area
+42540,sd,42540-SDN01,name,"Nanticoke, Plymouth & Dallas",,
+42540,community,42540-SD002-06,rename,"Plymouth, Larksville & Hunlock",,Jackson Township is in another area
+42540,community,42540-SD002-03,rename,Newport & Black Creek Townships,,Nanticoke is in another area
+42540,community,42540-SD002-05,rename,"Jackson, Lehman & Dallas",,Plymouth is in another area
+42540,community,42540-SD002-04,rename,Nanticoke,,Nanticoke city only
+42540,community,42540-SD002-02,rename,"Harveys Lake, Ross & Lake",,"Contains Harveys Lake, Ross and Lake townships"
+42540,sd,42540-SDN02,name,"Pittston, Plains & Tunkhannock",,
+42540,sd,42540-SDN02,flag,,,Joins rural Wyoming County (Tunkhannock) with the Pittston-area boroughs; Wyoming County would be better as its own SD or with the Back Mountain
+42540,community,42131-01,rename,Tunkhannock,,Area is Tunkhannock; Eatonville is obscure
+42540,community,42540-SD003-04,rename,Kingston Township & Duryea,,Dallas and Pittston are not in this area
+42540,community,42540-SD003-06,rename,"Jenkins, Wyoming & West Wyoming",,"Contains Jenkins, Wyoming and West Wyoming, not Pittston or Plains"
+42540,community,42540-SD003-05,rename,Exeter & West Pittston,,Swoyersville is in another area
+42540,community,42540-SD003-01,rename,Dallas Township,,Dallas township only
+42540,sd,42540-SDN03,name,"Hanover Township, Mountain Top & Freeland",,
+42540,community,42540-SD002-10,move,,42540-SD001,"Freeland and Foster Township adjoin Hazle Township and look to Hazleton, not Wilkes-Barre"
+42540,community,42540-SD002-07,rename,"Butler, Dorrance & Rice",,Sugarloaf is in another area
+42540,community,42540-SD002-09,rename,Mountain Top,,Mountain Top only
+42540,community,42540-SD002-10,rename,Freeland & Foster Township,,Plains Township is far north; area is Freeland and Foster
+42540,community,42540-SD002-12,rename,Bear Creek & Georgetown,,"Contains Bear Creek and Georgetown, not Plains or Wilkes-Barre"
+42540,sd,42540-SDN04,name,Wilkes-Barre & Kingston,,
+42540,community,42540-SD003-03,rename,Kingston,,Kingston borough only
+42540,sd,42540-SDN05,name,"Dunmore, Old Forge & Olyphant",,"Becomes Dunmore, Old Forge & Taylor if Olyphant moves to SDN06"
+42540,community,42540-SD005-08,move,,42540-SDN06,SDN05 wraps round Scranton; Olyphant and Throop adjoin Dickson City and Blakely in SDN06
+42540,community,42540-SD005-08,rename,Olyphant & Throop,,"Contains Olyphant and Throop, not Spring Brook"
+42540,sd,42540-SDN06,name,"Carbondale, Clarks Summit & Dickson City",,
+42540,community,42540-SD005-09,rename,"Archbald, Jessup & Jefferson",,"Contains Archbald, Jessup and Jefferson, not Carbondale"
+42540,community,42540-SD005-05,rename,Blakely & Dickson City,,Olyphant is in another area
+42540,community,42540-SD005-02,rename,Clarks Summit & Waverly,,"Contains Clarks Summit and Waverly, not South Abington or Carbondale"
+42540,community,42540-SD005-07,rename,"Scott, Mayfield & Jermyn",,"Contains Scott, Mayfield and Jermyn, not Carbondale"
+42540,community,42540-SD005-06,rename,Greenfield & Fell Townships,,"Contains Greenfield and Fell, not Carbondale"
+39300,community,39300-SD003-01,rename,Newport,,Newport city only; Jamestown is a separate area
+39300,community,39300-SD015-04,rename,Jamestown,,Jamestown town only
+39300,sd,39300-SDN10,name,Fall River & Somerset,,
+39300,sd,39300-SDN11,name,"Dartmouth, Westport & Acushnet",,
+39300,community,39300-SD004-07,rename,Smith Mills & Bliss Corner,,North Westport is in another area
+39300,community,39300-SD005-03,rename,Acushnet,,Acushnet only; Freetown is the next area
+39300,community,39300-SD010-02,rename,Freetown,,Freetown only
+39300,community,39300-SD004-05,rename,Westport,,"Area is Westport, not Dartmouth"
+39300,sd,39300-SDN01,name,South County,,
+39300,community,39300-SD015-02,rename,Narragansett & Wakefield,,Contains Narragansett and Wakefield-Peace Dale
+39300,community,39300-SD013-03,rename,Charlestown & Westerly,,Hopkinton is in another area
+39300,community,39300-SD013-05,rename,Kingston & Exeter,,"Contains Kingston and Exeter, not Richmond"
+39300,community,39300-SD013-02,rename,Hopkinton,,Hopkinton only
+39300,community,39300-SD013-04,rename,Richmond,,Richmond only
+39300,district,39300-DN01,name,"Cranston, Pawtucket & Woonsocket",,
+39300,district,39300-DN01,flag,,,Ring around Providence from Cranston through rural northwest Rhode Island and Woonsocket to Pawtucket and East Providence; split west from north/east
+39300,sd,39300-SDN02,name,"Burrillville, Smithfield & Scituate",,
+39300,community,39300-SD006-02,rename,Burrillville & Pascoag,,Glocester is in another area
+39300,community,39300-SD006-01,rename,Glocester & Foster,,"Contains Glocester and Foster, not Burrillville or Scituate"
+39300,community,39300-SD006-03,rename,Scituate,,Scituate only; Foster is in another area
+39300,sd,39300-SDN03,name,Woonsocket,,
+39300,community,39300-SD007-03,rename,Woonsocket & Cumberland Hill,,Cumberland town is in another area
+39300,sd,39300-SDN04,name,Johnston & North Providence,,
+39300,sd,39300-SDN05,name,Lincoln & Cumberland,,
+39300,community,39300-SD007-04,rename,Cumberland,,Cumberland Hill is in another area
+39300,sd,39300-SDN06,name,Pawtucket & Central Falls,,
+39300,sd,39300-SDN07,name,East Providence,,
+39300,district,39300-DN02,name,City of Providence,,
+39300,district,39300-DN03,name,"Attleboro, Taunton & East Bay",,
+39300,sd,39300-SDN08,name,"Bristol, Barrington & Warren",,
+39300,sd,39300-SDN09,name,"Swansea, Seekonk & Rehoboth",,
+39300,community,39300-SD010-01,rename,Dighton & Berkley,,"Contains Dighton and Berkley, not Taunton"
+16700,district,16700-DN01,name,"Summerville, Goose Creek & Hanahan",,
+16700,community,16700-SD001-03,rename,Ladson,,Ladson CDP only
+16700,community,16700-SD001-02,rename,Sangaree,,Sangaree CDP only
+16700,sd,16700-SDN01,name,Upper Dorchester County,,
+16700,sd,16700-SDN01,flag,,,"All community names (Slandsville, Pregnall, Lotts Crossroads, University Park) are obscure labels with no places listed; rename after real places (St. George, Ridgeville, Summerville outskirts)"
+16700,sd,16700-SDN02,name,Summerville,,
+16700,district,16700-DN02,name,Mount Pleasant & Berkeley County,,
+16700,sd,16700-SDN03,name,Lower Berkeley & Cainhoy,,
+16700,sd,16700-SDN03,flag,,,"Community names (Moorefield, Providence, Washington Town) are obscure; the Weapons Station (west of the Cooper) is grouped with Cainhoy (east); check the Cooper River split"
+16700,sd,16700-SDN05,name,Moncks Corner,,
+16700,district,16700-DN03,name,Charleston & North Charleston,,
+16700,sd,16700-SDN04,name,Sea Islands & Hollywood,,
+16700,community,16700-SD003-11,rename,"Johns Island, Kiawah & Seabrook",,"Area is on the sea islands (Kiawah, Seabrook), not South Charleston"
+16700,sd,16700-SDN06,name,Charleston: West Ashley,,
+16700,community,16700-SD005-03,move,,16700-SDN06,Splits West Ashley; join West Charleston (East) with the rest of West Ashley in SDN06
+16700,sd,16700-SDN07,name,Charleston: Downtown & James Island,,
+16700,community,16700-SD005-05,rename,James Island,,"Area is James Island (Charleston city and James Island town), not South Charleston"
+17900,district,17900-DN01,name,Lexington & Saluda Counties,,
+17900,sd,17900-SDN01,name,"Lexington, Batesburg-Leesville & Saluda",,
+17900,community,45081-01,rename,Saluda,,Area is Saluda; Emory is obscure
+17900,community,17900-SD004-01,rename,Batesburg-Leesville,,Area is Batesburg-Leesville; Pine Point is obscure
+17900,sd,17900-SDN02,name,"Red Bank, Oak Grove & Cayce",,
+17900,community,17900-SD006-10,rename,Cayce,,Cayce only; Springdale is in another area
+17900,sd,17900-SDN04,name,"Irmo, Seven Oaks & West Columbia",,
+17900,community,45063-01301-02,rename,Irmo,,Area is Irmo; Coatesworth is obscure
+17900,district,17900-DN02,name,"Columbia, St. Andrews & Killian",,
+17900,sd,17900-SDN03,name,"St. Andrews, Killian & Forest Acres",,
+17900,sd,17900-SDN03,flag,,,178k crescent from Irmo and Lake Murray across Killian/Blythewood to Forest Acres and Dentsville; split the St. Andrews/Irmo side from the Killian/Dentsville side
+17900,community,17900-SD001-05,rename,Blythewood,,Main place is Blythewood; Rockgate is obscure
+17900,community,17900-SD001-06,rename,Forest Acres,,"Area is Forest Acres city, not Trenholm"
+17900,district,17900-DN03,name,"Camden, Winnsboro & Northeast Richland",,
+17900,community,45039-01,rename,Winnsboro,,Area is Winnsboro town; Winnsboro Mills is a small CDP
+17900,sd,17900-SDN05,name,North Springs & Northeast Richland,,
+17900,sd,17900-SDN06,name,Lower Richland & St. Matthews,,
+17900,community,17900-SD002-01,rename,"Capitol View, Arthurtown & Hopkins",,"Bruner and Quail Hills are obscure; contains Capitol View, Arthurtown and Hopkins"
+17900,community,17900-SD001-09,rename,Woodfield,,"Area is Woodfield CDP, not Dentsville or Trenholm"

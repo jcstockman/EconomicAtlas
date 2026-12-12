@@ -60,6 +60,8 @@ def main():
     cpop = {c: sum(upop[k] for k in ks) for c, ks in cunits.items()}
     covered = {c for c in cunits if cpop[c] >= bm.COVER}; big = {c for c in covered if cpop[c] >= bm.BIG}
     fails = collections.defaultdict(list)
+    V3 = bool(D) and "subdistricts" in D[0]   # geography release 3.0 (regions/pieces/release30.py)
+    notes = []
 
     ids = [r["unit_id"] for r in xw]
     want = set().union(*(cunits[c] for c in covered))
@@ -138,7 +140,9 @@ def main():
     for r in S:
         s_, p_ = r["subregion_id"], spop[r["subregion_id"]]
         if r["cbsa"] in plan:   # natural sub-metros (release 2.1)
-            if nsd[s_] < 2 or not PLAN_LO <= p_ <= PLAN_HI:
+            if V3 and nsd[s_] < 2 and PLAN_LO <= p_ <= PLAN_HI:   # 3.0: too small for two districts of the metro's floor
+                notes.append(f"sizes: sub-metro {s_} ({r['name']}, {p_:,}) has one district")
+            elif nsd[s_] < 2 or not PLAN_LO <= p_ <= PLAN_HI:
                 fails["sizes"].append(f"{s_} {p_:,}, {nsd[s_]} districts")
             sview[s_] = nsd[s_] >= 2
         else:
@@ -150,7 +154,13 @@ def main():
     for r in D:
         view = r["district_view"] == "True"
         lo = rdd.REG_MIN if r.get("size_exception") == "True" else rdd.PART_MIN if r["cbsa"] in ccb else bm.D_LO   # 1.9: a part of 200k+ alone; 1.9.1: 250k floor
-        if (view and not lo <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
+        if V3:   # 3.0: sizes by metro size at 3:1 (residents + jobs/3); residents under 1.0M, a floor only where not an exception
+            p_ = int(r["pop2025"])
+            # (3.1, floors 20% lower: residents from 100k; the activity floor is checked as size_exception by the installer)
+            if p_ >= 1_000_000 or (p_ < (100_000 if open(os.path.join(bm.HERE, "..", "pieces", "VERSION")).read().strip() >= "3.1" else 150_000)
+                                   and r.get("size_exception") != "True"):
+                fails["sizes"].append(f"{r['district_id']} {p_:,}")
+        elif (view and not lo <= int(r["pop2025"]) <= bm.D_HI) or int(r["pop2025"]) >= rdd.SPLIT_AT:
             fails["sizes"].append(f"{r['district_id']} {int(r['pop2025']):,}")
         expect = sview[r["subregion_id"]] if r["subregion_id"] else ndist[r["cbsa"]] >= 2
         if view != expect:
@@ -211,6 +221,10 @@ def main():
                     # a special land-use area cut off from the rest of its district (release 2.2: the unpopulated Northwestern
                     # Hawaiian Islands) rides with it, as cut-off groups of under 6,000 residents do in the community check
                     cs = [x for x in cs if not (len(x) == 1 and cs_kind.get(next(iter(x))) == "special" and float(cof[next(iter(x))]["pop2025"] or 0) < 6000)] if len(cs) > 1 else cs
+                    # (3.1: an island group of several community areas counts too, e.g. Santa Catalina's Avalon and the rest of the island)
+                    if V3 and len(cs) > 1 and all(sum(float(cof[k]["pop2025"] or 0) for k in x) < 15000 for x in sorted(cs, key=lambda x: -sum(float(cof[k]["pop2025"] or 0) for k in x))[1:]):
+                        notes.append(f"contiguity: {name} {g} holds an island group across water ({', '.join(k for x in sorted(cs, key=lambda x: -sum(float(cof[k]['pop2025'] or 0) for k in x))[1:] for k in sorted(x))})")
+                        continue   # 3.0: an island of under 15,000 residents rides with the district it ferries or bridges to (Vashon, Sanibel)
                     if len(cs) > 1:
                         fails["contiguity"].append(f"{name} {g}")
     for name, mem in (("district", dmem), ("subregion", smem)):
@@ -255,9 +269,24 @@ def main():
         if len(xs) > 1 and not (len(xs) == 2 and {x[0] for x in xs} == {"s", "d"} and xs[0][2] == xs[1][2]):
             fails["names"].append(f"'{n}' used by {[x[1] for x in xs]}")
 
+    if V3:   # sub-districts: each in one district, populations adding up from community areas
+        sx = rd("crosswalk_subdistrict_metro.csv"); sp = collections.Counter(); sd_d = collections.defaultdict(set)
+        for r in xc:
+            sp[r["parent_id"]] += int(r["pop2025"]); sd_d[r["parent_id"]].add(r["district_id"])
+        for r in sx:
+            if sd_d[r["subdistrict_id"]] != {r["district_id"]} or sp[r["subdistrict_id"]] != int(r["pop2025"]):
+                fails["nesting"].append(f"sub-district {r['subdistrict_id']}")
+        if {r["subdistrict_id"] for r in sx} != set(sp):
+            fails["nesting"].append("sub-districts and community-area parents differ")
+        seen2 = collections.Counter((r["cbsa"], r["name"]) for r in sx)
+        for (c, n), k in seen2.items():
+            if k > 1:
+                fails["names"].append(f"sub-district name '{n}' used {k} times in {c}")
     names = ["coverage", "nesting", "sizes", "view", "contiguity", "totals", "split", "registry", "files", "names"]
     for n in names:
         print(f"{'FAIL' if fails[n] else 'ok  '} {n}" + (f": {len(fails[n])} - {fails[n][:3]}" if fails[n] else ""))
+    for m in notes:
+        print("note", m)
     print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+; {len(ccb)} drawn from {len(xc):,} community areas), units {len(ids)} "
           f"({sum(r.get('split') == 'True' for r in xw)} split; {nsub_rows} subarea rows), districts {len(D)} "
           f"({sum(r['district_view'] == 'True' for r in D)} in the view), subregions {len(S)}")

@@ -1,0 +1,586 @@
+cbsa,level,id,action,name,move_to,note
+41180,sd,41180-SDN01,name,Wentzville,,
+41180,sd,41180-SDN02,name,Weldon Spring & Harvester,,
+41180,sd,41180-SDN03,name,O'Fallon & Lake St. Louis,,
+41180,sd,41180-SDN07,name,St. Charles & St. Peters,,
+41180,sd,41180-SDN06,name,"Festus, Crystal City & De Soto",,
+41180,sd,41180-SDN09,name,"Arnold, Imperial & Murphy",,
+41180,sd,41180-SDN17,name,St. Louis: South City,,
+41180,sd,41180-SDN18,name,St. Louis: North Side & Central West End,,
+41180,district,41180-DN01,name,"North County, Mid-County & West County",,
+41180,sd,41180-SDN04,name,"Chesterfield, Wildwood & Eureka",,
+41180,sd,41180-SDN08,name,"Ballwin, Manchester & Town and Country",,
+41180,sd,41180-SDN10,name,"Creve Coeur, Ladue & Olivette",,
+41180,sd,41180-SDN11,name,Maryland Heights & Bridgeton,,
+41180,sd,41180-SDN14,name,"Ferguson, Jennings & Overland",,
+41180,sd,41180-SDN15,name,"Florissant, Hazelwood & Old Jamestown",,
+41180,sd,41180-SDN16,name,"University City, Clayton & Richmond Heights",,
+41180,district,41180-DN02,name,South County,,
+41180,sd,41180-SDN12,name,"Kirkwood, Webster Groves & Affton",,
+41180,sd,41180-SDN13,name,"Oakville, Mehlville & Lemay",,
+41180,sd,41180-SDN05,name,"Macoupin, Jersey & Calhoun Counties",,
+41180,sd,41180-SDN20,name,"Alton, Granite City & Wood River",,
+41180,sd,41180-SDN22,name,"Edwardsville, Collinsville & Clinton County",,
+41180,sd,41180-SDN19,name,"O'Fallon, East St. Louis & Monroe County",,
+41180,sd,41180-SDN21,name,"Belleville, Swansea & Fairview Heights",,
+41180,community,41180-SD002-03,rename,Winfield & Elsberry,,Brussels (sic) is a tiny village across the Mississippi in Calhoun County IL; this area is in Lincoln County MO
+41180,community,41180-SD002-04,rename,Troy (North),,Misspelled Brussels is not in this area; only place is Troy
+41180,community,41180-SD014-02,rename,St. Clair,,Only place in the area is St. Clair; Sullivan and Union are separate areas
+41180,community,41180-SD014-03,rename,Union,,Only place in the area is Union; St. Clair has its own area
+41180,community,41180-SD015-08,rename,"Pevely, Herculaneum & Crystal City",,"Places are Pevely, Herculaneum and Crystal City; Barnhart is in another area (SD015-07)"
+41180,community,41180-SD015-07,rename,Barnhart & Seckman,,Only place is Barnhart CDP; Pevely and Herculaneum are in SD015-08
+41180,community,41180-SD006-03,rename,Ellisville & Valley Park,,Places are Ellisville and Valley Park; Ranken is an obscure label
+41180,community,41180-SD009-02,rename,Bridgeton & Berkeley,,Places are Bridgeton (61%) and Berkeley; not in Hazelwood
+41180,community,29189-03-01902-04,rename,Far Northwest St. Louis County,,"In St. Louis County, not the City; current name reads as the City of St. Louis"
+41180,community,41180-SD011-05,rename,Far Northeast St. Louis County,,"In St. Louis County, not the City; current name reads as the City of St. Louis"
+41180,community,29189-02-01908-02,rename,Far South St. Louis County,,"In St. Louis County, not the City; current name reads as the City of St. Louis"
+41180,community,41180-SD011-03,rename,Normandy,,Only place is Normandy; Northwoods city lies mostly in SD011-04
+41180,community,41180-SD010-08,rename,"Vinita Park, Bel-Ridge & Hanley Hills",,"Places are Vinita Park, Bel-Ridge and Hanley Hills, not Berkeley"
+41180,community,41180-SD010-06,rename,St. John & Woodson Terrace,,"Places are St. John and Woodson Terrace, not Berkeley"
+41180,community,41180-SD013-03,rename,"Carlinville, Staunton & Gillespie",,Restyle of clumsy double '&'; Carlinville is the largest place
+41180,community,41180-SD012-03,rename,Wood River & Roxana,,Places are Wood River and Roxana; East Alton and Pontoon Beach are in other areas
+41180,community,41180-SD012-02,rename,"Pontoon Beach, Madison & Venice",,"Places are Pontoon Beach, Madison and Venice; Granite City is a separate area"
+41180,community,41180-SD013-04,rename,Troy & Marine,,Only place is Troy IL; Maryville is a separate area
+41180,community,41180-SD012-04,rename,Maryville,,Only place is Maryville; Troy is a separate area
+41180,community,41180-SD016-13,rename,Freeburg,,"Only place is Freeburg; Mascoutah, O'Fallon and Shiloh have their own areas"
+41180,community,41180-SD016-12,rename,East O'Fallon & Lebanon,,Places are O'Fallon and Lebanon; Shiloh has its own area
+41180,community,41180-SD016-06,rename,Caseyville & Fairmont City,,"Places are Caseyville, Fairmont City and Washington Park; Fairview Heights is in SDN21"
+41180,community,41180-SD016-04,rename,East St. Louis,,Only place is East St. Louis; Centreville is in SD016-05
+41180,district,41180-DN01,flag,,,"Joins West County (Chesterfield, Wildwood, Ballwin, Fenton) with North County (Florissant, Ferguson); move SDN04 and SDN08 to DN02 (South County)"
+41180,sd,41180-SDN19,flag,,,"Rings Belleville: joins East St. Louis/Cahokia with affluent O'Fallon-Shiloh and Monroe County; split into East St. Louis-Cahokia, O'Fallon-Shiloh-Mascoutah, Monroe"
+28140,sd,28140-SDN17,name,"Grain Valley, Oak Grove & Lafayette County",,
+28140,sd,28140-SDN18,name,Blue Springs,,
+28140,district,28140-DN01,name,"Wyandotte, Leavenworth & Platte",,
+28140,district,28140-DN02,name,"Cass, Miami & South Johnson County",,
+28140,sd,28140-SDN01,name,"Gardner, Spring Hill & Miami County",,
+28140,district,28140-DN03,name,"Overland Park, Olathe & Lenexa",,
+28140,sd,28140-SDN02,name,Olathe,,
+28140,sd,28140-SDN03,name,Overland Park: Downtown & West,,
+28140,sd,28140-SDN04,name,Leawood & South Overland Park,,
+28140,sd,28140-SDN05,name,North Overland Park & Prairie Village,,
+28140,district,28140-DN04,name,"Kansas City North, Clay & Ray Counties",,
+28140,sd,28140-SDN06,name,Kansas City: The Coves,,
+28140,sd,28140-SDN11,name,Gladstone & Kansas City North,,
+28140,sd,28140-SDN12,name,Kansas City: Shoal Creek & Gashland,,
+28140,sd,28140-SDN13,name,"Kearney, Smithville & Excelsior Springs",,
+28140,sd,28140-SDN15,name,"Ray County, Cameron & Hamilton",,
+28140,sd,28140-SDN16,name,Liberty,,
+28140,district,28140-DN05,name,Kansas City: Downtown & South,,
+28140,sd,28140-SDN07,name,Kansas City: Waldo & Brookside,,
+28140,sd,28140-SDN08,name,Kansas City: Plaza & Country Club,,
+28140,sd,28140-SDN09,name,Kansas City: Downtown & Northeast,,
+28140,sd,28140-SDN10,name,Kansas City: Hickman Mills & Calico Farms,,
+28140,sd,28140-SDN14,name,Kansas City: Eastwood Hills & Swope Park,,
+28140,community,28140-SD017-04,rename,Odessa & Concordia,,Places are Odessa and Concordia; Lexington is in SD017-05
+28140,community,28140-SD017-05,rename,Lexington & Higginsville,,"Places are Lexington, Higginsville and Waverly; Concordia is in SD017-04"
+28140,community,28140-SD016-03,rename,Greenwood & Lake Lotawana,,Places are Greenwood (65%) and Lake Lotawana; not part of Lee's Summit
+28140,community,20209-06,rename,North KCK,,"North Kansas City is a separate city in Missouri (named in SD013); this area is in Kansas City, Kansas"
+28140,community,20209-03,rename,Fairfax & Quindaro,,"Avoids confusion with North Kansas City, MO; area is northeast Kansas City, Kansas"
+28140,community,29165-05,rename,Riverside & Weatherby Lake,,Places are Riverside and Weatherby Lake; Parkville city is not listed in it
+28140,community,29165-02,rename,Platte City,,Only place is Platte City; Farley is a tiny village
+28140,community,28140-SD013-02,rename,North Kansas City,,Only place is North Kansas City; Davidson/Sherwood Estates label also used in SDN11
+28140,community,28140-SD006-01,rename,De Soto & Edgerton,,"Places are De Soto and Edgerton, not Lenexa or Olathe"
+28140,community,28140-SD006-04,rename,Spring Hill,,"Only place is Spring Hill, not Gardner"
+28140,community,28140-SD006-05,rename,East Olathe,,Area is 100% Olathe; Morse/Overland Park is in SDN04
+28140,community,28140-SD010-01,rename,Mission & Merriam,,Places are Mission and Merriam; Roeland Park is in SD010-02
+28140,community,28140-SD010-02,rename,Roeland Park & Mission Hills,,Places are Roeland Park and Mission Hills
+28140,community,28140-SD014-02,rename,Plattsburg,,Only place is Plattsburg; Cameron is in SD014-03
+28140,community,29095-01101-10,rename,Eastwood Hills,,"Riss Lake is in Parkville, Platte County, far from this east Kansas City area"
+44180,district,44180-DN01,name,"Republic, Nixa & Ozark",,
+44180,sd,44180-SDN01,name,Nixa & Clever,,
+44180,sd,44180-SDN02,name,Ozark,,
+44180,district,44180-DN02,name,Springfield City,,
+44180,community,44180-SD001-05,rename,Strafford,,Strafford is the main place; Willard is on the opposite (northwest) side of Springfield
+27140,district,27140-DN01,name,"Jackson, Clinton & Byram",,
+27140,district,27140-DN02,name,"Madison County, Yazoo & Holmes",,
+27140,sd,27140-SDN01,name,"Canton, Yazoo City & Holmes County",,
+27140,district,27140-DN03,name,Rankin & Simpson Counties,,
+27140,community,27140-SD003-03,move,,27140-SD002,"Scott County adjoins east Rankin (Pelahatchie), not Madison/Yazoo/Holmes"
+27140,community,27140-SD003-02,move,,27140-SD002,"Scott County adjoins east Rankin (Pelahatchie), not Madison/Yazoo/Holmes"
+27140,community,27140-SD003-01,move,,27140-SD002,"Scott County adjoins east Rankin (Pelahatchie), not Madison/Yazoo/Holmes"
+27140,community,27140-SD003-03,rename,Forest,,Only place is Forest; Raworth is an obscure label
+27140,community,27140-SD003-02,rename,Morton,,Only place is Morton; Raworth is an obscure label
+27140,community,28127-01,rename,Magee & Mendenhall,,Places are Magee and Mendenhall (Simpson County); Weathersby is an obscure label
+16740,community,16740-SD005-08,rename,Spencer & East Spencer,,Places are Spencer and East Spencer; Craven and Westcliff are obscure labels
+16740,community,16740-SD008-04,rename,"Dallas, Ranlo & Lowell",,"Places are Dallas, Ranlo and Lowell; North Gastonia is a separate area in SD006"
+16740,community,16740-SD008-07,rename,Cramerton,,Only place is Cramerton; Lowell and Belmont are in other areas
+16740,sd,16740-SDN01,name,"Fort Mill, York & Chester County",,
+16740,sd,16740-SDN02,name,Rock Hill,,
+16740,community,16740-SD020-12,rename,Great Falls,,"Only place is Great Falls, not Chester city"
+16740,sd,16740-SDN01,flag,,,"Rings Rock Hill: joins Fort Mill/Tega Cay (Charlotte suburbs) with York, Clover and rural Chester County; split into Fort Mill-Tega Cay and York-Clover-Lake Wylie-Chester"
+16740,district,16740-DN01,name,"Uptown, South & East Charlotte",,
+16740,sd,16740-SDN03,name,Charlotte: Steele Creek,,
+16740,sd,16740-SDN05,name,Charlotte: Inner South & Southwest,,
+16740,sd,16740-SDN07,name,"South Charlotte, Sardis & Pineville",,
+16740,sd,16740-SDN08,name,"Charlotte: Uptown, NoDa & Plaza Midwood",,
+16740,sd,16740-SDN10,name,Charlotte: East Side,,
+16740,district,16740-DN02,name,North Mecklenburg & West Charlotte,,
+16740,sd,16740-SDN04,name,Charlotte: West Side,,
+16740,sd,16740-SDN06,name,Charlotte: North Side & Enderly Park,,
+16740,sd,16740-SDN09,name,Charlotte: University City,,
+16740,sd,16740-SDN11,name,Mint Hill & Matthews,,
+16740,district,16740-DN02,flag,,,"Matthews & Mint Hill (SDN11) are southeast Mecklenburg, tied to East/South Charlotte, not North/West; move SDN11 to DN01 (817k vs 484k)"
+20500,district,20500-DN01,name,"Chapel Hill, Orange & Chatham",,
+20500,community,20500-SD001-03,rename,Briar Chapel & West Cary,,"Mostly Briar Chapel CDP (64%); only a slice of Cary (Chatham part), and 'Cary' duplicates the Raleigh-area town"
+20500,community,20500-SD001-01,rename,Pittsboro,,Only place is Pittsboro; Bonlee is a tiny crossroads
+20500,community,20500-SD002-03,rename,Hillsborough,,Only place is Hillsborough; Mountain View is an obscure label
+20500,community,20500-SD003-02,rename,East Chapel Hill,,Area is 100% Chapel Hill; 'South Durham: Woodberry' names a place outside it
+20500,community,20500-SD004-03,rename,Rural North Durham County,,Has no part of Durham city; plain 'Durham' duplicates the city name
+20500,district,20500-DN02,name,Durham & Person County,,
+20500,sd,20500-SDN01,name,Durham: Downtown & Central,,
+20500,sd,20500-SDN02,name,Durham: North & East,,
+20500,sd,20500-SDN03,name,Durham: South Durham & RTP,,
+24660,sd,24660-SDN02,name,Greensboro: Northwest & Guilford College,,
+24660,sd,24660-SDN03,name,"Greensboro: Downtown, South & Southwest",,
+24660,sd,24660-SDN05,name,Greensboro: Northeast,,
+24660,community,24660-SD005-03,rename,Randleman,,Only place is Randleman; Mundo Vista is an obscure label
+24660,community,37157-02,rename,Mayodan & Madison,,Places are Mayodan and Madison; Stoneville is a smaller town
+24660,sd,24660-SDN01,name,"Summerfield, Oak Ridge & Stokesdale",,
+24660,community,24660-SD006-02,rename,Stokesdale & Oak Ridge,,Places are Stokesdale and Oak Ridge; High Point is not in it
+24660,community,24660-SD006-03,rename,Summerfield,,Summerfield is 83%; Stokesdale is in SD006-02
+24660,sd,24660-SDN01,flag,,,"Largest piece is High Point city (SD006-01) lumped with rural NW Guilford; better with High Point (SD004), but SDN01 would then be too small - merge remainder with Rockingham or Greensboro NW"
+24660,sd,24660-SDN04,name,"McLeansville, Sedgefield & Pleasant Garden",,
+24660,community,24660-SD006-06,rename,Gibsonville & Browns Summit,,"Only place is Gibsonville, outside Greensboro city"
+24660,community,24660-SD006-05,rename,Pleasant Garden & Forest Oaks,,Only place is Forest Oaks CDP; not part of Greensboro city
+24660,sd,24660-SDN04,flag,,,"Ring around Greensboro: Sedgefield (SW), Pleasant Garden (S), McLeansville-Gibsonville (E), Browns Summit (N); split east (McLeansville-Gibsonville) from southwest (Sedgefield)"
+39580,sd,39580-SDN08,name,Bayleaf & New Light,,
+39580,sd,39580-SDN13,name,Wake Forest,,
+39580,district,39580-DN01,name,"Apex, Holly Springs & Fuquay-Varina",,
+39580,sd,39580-SDN01,name,Apex & Holly Springs,,
+39580,sd,39580-SDN02,name,Fuquay-Varina,,
+39580,sd,39580-SDN05,name,Southern Wake County,,
+39580,sd,39580-SDN09,name,Garner,,
+39580,district,39580-DN02,name,Cary & Morrisville,,
+39580,sd,39580-SDN03,name,Morrisville,,
+39580,district,39580-DN03,name,Raleigh,,
+39580,sd,39580-SDN04,name,Raleigh: Far Northwest & Umstead,,
+39580,sd,39580-SDN06,name,Raleigh: West Raleigh & Mordecai,,
+39580,sd,39580-SDN07,name,Raleigh: Midtown & Glen Forest,,
+39580,sd,39580-SDN11,name,Raleigh: North Raleigh & Atlantic,,
+39580,sd,39580-SDN12,name,Raleigh: Forestville & Northeast,,
+39580,district,39580-DN04,name,Johnston County,,
+39580,sd,39580-SDN10,name,"Clayton, Benson & Willow Spring",,
+39580,sd,39580-SDN14,name,Smithfield & Selma,,
+39580,community,39580-SD002-07,rename,Benson,,Only place is Benson; Allens Crossroads is an obscure label
+39580,community,39580-SD002-05,rename,Four Oaks,,Only place is Four Oaks; McGee Crossroads is a separate area
+39580,community,39580-SD002-02,rename,Willow Spring (West),,Misspelling: the NC community is Willow Spring
+39580,community,39580-SD002-04,rename,Willow Spring (Northeast),,Misspelling: the NC community is Willow Spring
+39580,community,39580-SD002-06,rename,Willow Spring (Southeast),,Misspelling: the NC community is Willow Spring
+39580,community,39580-SD003-04,move,,39580-SDN14,Smithfield is split: town core sits in SDN14 (SD003-07 Selma & Smithfield); keep Smithfield with Selma
+39580,community,39580-SD003-03,move,,39580-SDN14,Smithfield is split: town core sits in SDN14 (SD003-07 Selma & Smithfield); keep Smithfield with Selma
+49180,district,49180-DN01,name,Forsyth & Stokes Counties,,
+49180,sd,49180-SDN01,name,Clemmons & Lewisville,,
+49180,sd,49180-SDN02,name,"Winston-Salem: West, Reynolda & Old Town",,
+49180,community,49180-SD003-04,rename,Rural Hall,,Only place is Rural Hall; plain 'Winston-Salem' is misleading
+49180,sd,49180-SDN03,name,King & Stokes County,,
+49180,sd,49180-SDN04,name,"Winston-Salem: Downtown, Ardmore & South",,
+49180,sd,49180-SDN05,name,Winston-Salem: North & Central,,
+49180,sd,49180-SDN06,name,Winston-Salem: East & Southeast,,
+49180,sd,49180-SDN07,name,Kernersville & East Forsyth,,
+36540,community,36540-SD002-02,rename,South Bellevue & Offutt,,Only place is Offutt AFB; Gretna is on the far west side of Sarpy County
+36540,sd,36540-SDN04,name,"Papillion, La Vista & Ralston",,
+36540,community,36540-SD003-01,rename,Ralston,,"Only place is Ralston, a separate city, not Omaha"
+36540,sd,36540-SDN07,name,Bellevue,,
+36540,sd,36540-SDN08,name,Council Bluffs,,
+36540,sd,36540-SDN09,name,"Glenwood, Missouri Valley & Avoca",,
+36540,community,36540-SD004-02,rename,Avoca & Oakland,,Places are Avoca and Oakland; Bentley is a tiny village
+36540,sd,36540-SDN01,name,Omaha: Far West,,
+36540,sd,36540-SDN02,name,Omaha: West Omaha,,
+36540,sd,36540-SDN03,name,Omaha: Millard & Southwest,,
+36540,sd,36540-SDN05,name,Omaha: North & Northwest,,
+36540,sd,36540-SDN06,name,Omaha: Downtown & South Omaha,,
+10740,district,10740-DN01,name,"Sandoval, Valencia & Torrance",,
+10740,community,35057-01,rename,Moriarty,,Only place is Moriarty; McIntosh is a small village
+10740,community,10740-SD009-02,rename,"Los Chaves, El Cerro & Las Maravillas",,"Places are Los Chaves, El Cerro and Las Maravillas; Belen has its own area"
+10740,community,10740-SD009-04,rename,Meadow Lake & El Cerro Mission,,Places are Meadow Lake and El Cerro Mission; Mission Park is an obscure label
+10740,community,10740-SD009-03,rename,"Bosque Farms, Peralta & Valencia",,"Places are Bosque Farms, Peralta and Valencia; Mission Park is an obscure label"
+10740,sd,10740-SDN01,name,"Rio Rancho, Corrales & Bernalillo",,
+10740,community,10740-SD008-02,rename,"Corrales, Bernalillo & Placitas",,"Places are Corrales, Bernalillo and Placitas; Rio Rancho is in other areas"
+10740,community,10740-SD008-01,rename,Jemez Pueblo,,Only place is Jemez Pueblo; San Felipe Pueblo is in SD008-03
+10740,sd,10740-SDN02,name,North Valley & East Mountains,,
+10740,sd,10740-SDN02,flag,,,"Scatter of leftover unincorporated pieces around the city (East Mountains, North Valley, Sandia Heights, South Valley, Kirtland AFB); dissolve via the moves listed"
+10740,community,35001-01-00702-02,move,,10740-SDN05,North Valley belongs with the Near North Valley in SDN05
+10740,community,10740-SD010-04,move,,10740-SD005,Sandia Heights/North Albuquerque adjoins the Far Northeast Heights
+10740,community,10740-SD010-01,move,,10740-SDN06,South Valley piece belongs with the rest of the South Valley
+10740,community,35001-01-00705-07,move,,10740-SDN09,"Kirtland AFB adjoins Four Hills/East Gateway, not the North Valley"
+10740,community,10740-SD010-05,move,,10740-SDN09,East Mountains connect to the city via Tijeras Canyon/I-40 at East Gateway
+10740,district,10740-DN01,flag,,,"Joins Valencia/Torrance (south) with Rio Rancho/Sandoval (north) only via fringe pieces around Albuquerque; better: Rio Rancho with Westside (DN02), Valencia with South Valley"
+10740,district,10740-DN02,name,Westside & South Valley,,
+10740,sd,10740-SDN03,name,Albuquerque: Southwest Mesa,,
+10740,sd,10740-SDN04,name,Albuquerque: Northwest Mesa,,
+10740,sd,10740-SDN06,name,South Valley,,
+10740,district,10740-DN03,name,Northeast Heights & Downtown,,
+10740,sd,10740-SDN05,name,Albuquerque: Downtown & Old Town,,
+10740,sd,10740-SDN07,name,Albuquerque: Mid Heights & Near Heights,,
+10740,sd,10740-SDN08,name,Albuquerque: Foothills,,
+10740,sd,10740-SDN09,name,Albuquerque: East Gateway,,
+29820,district,29820-DN01,name,Spring Valley & Summerlin South,,
+29820,sd,29820-SDN01,name,"Mesquite, Boulder City & Laughlin",,
+29820,sd,29820-SDN01,flag,,,"Scatter of outlying pieces 50-90 miles apart (Mesquite, Moapa, Laughlin, Boulder City, far NW Las Vegas) that touch neither each other nor Spring Valley; regroup by direction"
+29820,community,29820-SD007-01,move,,29820-SDN17,"Lake Las Vegas & South Henderson is Henderson city; it belongs with South Henderson in SDN17, not Mesquite/Laughlin"
+29820,community,32003-02-00415-08,move,,29820-SDN17,Boulder City adjoins south Henderson; it has no link with Mesquite or Spring Valley
+29820,community,29820-SD007-02,rename,Moapa Valley & Sandy Valley,,Places are Moapa Valley and Sandy Valley; Laughlin has its own area
+29820,sd,29820-SDN03,name,West Spring Valley & Summerlin South,,
+29820,sd,29820-SDN06,name,West & Central Enterprise,,
+29820,sd,29820-SDN07,name,East Spring Valley,,
+29820,district,29820-DN02,name,"Las Vegas: Downtown, Charleston & Summerlin",,
+29820,sd,29820-SDN02,name,Las Vegas: Summerlin North & Angel Park,,
+29820,sd,29820-SDN09,name,Las Vegas: Charleston & Twin Lakes,,
+29820,community,32003-05-00406-01,rename,Twin Lakes (Southwest),,Duplicates 'Twin Lakes (West)' (32003-05-00405-04); no numbers in names
+29820,sd,29820-SDN14,name,Las Vegas: Downtown & West Las Vegas,,
+29820,sd,29820-SDN19,name,Las Vegas: East Las Vegas,,
+29820,district,29820-DN03,name,Centennial Hills & Northwest Las Vegas,,
+29820,sd,29820-SDN04,name,Las Vegas: Lone Mountain,,
+29820,sd,29820-SDN05,name,Las Vegas: Centennial Hills & Tule Springs,,
+29820,sd,29820-SDN08,name,Las Vegas: Rancho,,
+29820,district,29820-DN04,name,"Paradise, Enterprise & Winchester",,
+29820,sd,29820-SDN10,name,East Enterprise & Mountain's Edge,,
+29820,sd,29820-SDN15,name,East Paradise,,
+29820,sd,29820-SDN16,name,Winchester,,
+29820,district,29820-DN05,name,North Las Vegas,,
+29820,sd,29820-SDN11,name,North Las Vegas: Northwest,,
+29820,sd,29820-SDN12,name,North Las Vegas: Central & Northeast,,
+29820,sd,29820-SDN13,name,North Las Vegas: South,,
+29820,district,29820-DN06,name,Henderson,,
+29820,sd,29820-SDN17,name,Henderson: Downtown & Central,,
+29820,sd,29820-SDN18,name,Henderson: Northeast,,
+29820,sd,29820-SDN24,name,Henderson: East,,
+29820,sd,29820-SDN25,name,Henderson: Lake Las Vegas & Carver Park,,
+29820,district,29820-DN07,name,Sunrise Manor & Whitney,,
+29820,sd,29820-SDN20,name,Sunrise Manor: South,,
+29820,sd,29820-SDN21,name,Sunrise Manor: Central & Nellis,,
+29820,sd,29820-SDN22,name,Sunrise Manor: Southwest & Southeast,,
+29820,sd,29820-SDN23,name,Whitney,,
+39900,district,39900-DN01,name,"Outer Washoe, Lyon & Storey",,
+39900,sd,39900-SDN01,name,Incline Village & North Valleys,,
+39900,sd,39900-SDN01,flag,,,"Joins Incline Village/Lake Tahoe with the North Valleys (Lemmon Valley, Cold Springs) only across Mount Rose wilderness; Incline belongs in its own Tahoe/South Washoe group"
+39900,community,32031-00101-02,move,,39900-SDN04,"Spanish Springs is a Sparks suburb reached via Pyramid Way; it adjoins north Sparks, not Incline Village"
+39900,sd,39900-SDN06,name,Lyon & Storey Counties,,
+39900,community,39900-SD003-02,rename,Stagecoach,,Only place is Stagecoach; Silver Springs is SD004-01
+39900,community,39900-SD003-01,rename,Yerington & Smith Valley,,"Places are Yerington and Smith Valley, well south of Silver Springs"
+39900,district,39900-DN02,name,Reno & Sparks,,
+39900,sd,39900-SDN02,name,Reno: West & Northwest,,
+39900,sd,39900-SDN03,name,"Reno: Downtown, Midtown & Airport",,
+39900,sd,39900-SDN04,name,Sparks & Sun Valley,,
+39900,sd,39900-SDN05,name,Reno: South Reno & Southeast,,
+35620,district,35620-DN24,name,"Huntington, Smithtown & Islip",,
+35620,sd,35620-SDN124,name,Huntington & Huntington Station,,
+35620,sd,35620-SDN126,name,"Dix Hills, Commack & Melville",,
+35620,sd,35620-SDN128,name,"Smithtown, Stony Brook & Port Jefferson",,
+35620,sd,35620-SDN130,name,Brentwood & North Bay Shore,,
+35620,sd,35620-SDN131,name,"Islip, East Islip & Bohemia",,
+35620,sd,35620-SDN132,name,Central Islip & Hauppauge,,
+35620,sd,35620-SDN133,name,"Patchogue, Holbrook & Ronkonkoma",,
+35620,sd,35620-SDN134,name,"Centereach, Selden & Coram",,
+35620,district,35620-DN25,name,"Babylon, Brookhaven & East End",,
+35620,sd,35620-SDN125,name,"Deer Park, Copiague & Amityville",,
+35620,sd,35620-SDN127,name,"Lindenhurst, West Babylon & Babylon",,
+35620,sd,35620-SDN129,name,West Islip & Bay Shore,,
+35620,sd,35620-SDN135,name,"Medford, Miller Place & Rocky Point",,
+35620,sd,35620-SDN136,name,"Shirley, Mastic & Bellport",,
+35620,sd,35620-SDN137,name,"Riverhead, Hampton Bays & Moriches",,
+35620,sd,35620-SDN138,name,"East Hampton, Southampton & Southold",,
+35620,district,35620-DN25,flag,,,Not contiguous: Babylon/Bay Shore (SDN125/127/129) are cut off from eastern Brookhaven by Islip-Patchogue in DN24; swap SDN125/127/129 into DN24 and SDN133/134 into DN25 (~864k/654k)
+35620,sd,35620-SDN137,flag,,,"Community SD095-01 joins Bayport (beside Sayville, Islip) with East Moriches and Remsenburg-Speonk 20+ miles east; split it and put Bayport with Sayville in SDN133"
+35620,community,35620-SD095-13,move,,35620-SDN137,"North Fork (Greenport, Shelter Island) has no road link to the South Fork across Peconic Bay; it adjoins Mattituck/Aquebogue in SDN137"
+35620,community,35620-SD095-11,move,,35620-SDN137,"North Fork (Southold, Cutchogue) has no road link to the South Fork across Peconic Bay; it adjoins Mattituck in SDN137"
+35620,community,35620-SD086-08,rename,East Northport,,Only place is East Northport; name repeats it twice
+35620,community,35620-SD086-09,rename,Fort Salonga & Eatons Neck,,"Places are Fort Salonga and Eatons Neck, not Northport or Kings Park"
+35620,community,35620-SD086-05,rename,Greenlawn,,Only place is Greenlawn
+35620,community,35620-SD091-02,rename,Port Jefferson & Setauket,,Port Jefferson (60%) leads; East Setauket is the separate SD091-01
+35620,community,35620-SD091-01,rename,East Setauket,,Only place is East Setauket; Port Jefferson is SD091-02
+35620,community,35620-SD089-04,rename,Hauppauge,,Only place is Hauppauge; Smithtown is a separate area
+35620,community,35620-SD094-01,rename,North Patchogue & Blue Point,,"Places are North Patchogue and Blue Point, not Holtsville"
+35620,community,35620-SD090-04,rename,Sayville,,Only place is Sayville; Bayport is elsewhere
+35620,community,35620-SD094-02,rename,Patchogue,,Only place is Patchogue village
+35620,community,35620-SD092-04,rename,Farmingville,,Only place is Farmingville; Medford is SD094-03
+35620,community,35620-SD087-03,rename,Copiague,,Only place is Copiague
+35620,community,35620-SD087-01,rename,Amityville,,Only place is Amityville village
+35620,community,35620-SD085-01,rename,East Farmingdale & Wheatley Heights,,"Places are East Farmingdale and Wheatley Heights, not North Amityville"
+35620,community,35620-SD093-07,rename,Ridge & East Shoreham,,Places are Ridge and East Shoreham; Rocky Point is SD093-06
+35620,community,35620-SD093-06,rename,Rocky Point,,Only place is Rocky Point
+35620,community,35620-SD093-05,rename,Yaphank & Gordon Heights,,Places are Yaphank and Gordon Heights
+35620,community,35620-SD093-04,rename,Middle Island,,Only place is Middle Island
+35620,community,35620-SD095-02,rename,Mastic,,Only place is Mastic
+35620,community,35620-SD095-01,rename,"Bayport, East Moriches & Speonk",,"Places are Bayport, East Moriches and Remsenburg-Speonk, not Sayville (see SDN137 flag)"
+35620,community,35620-SD095-10,rename,Hampton Bays,,Only place is Hampton Bays
+35620,community,35620-SD095-07,rename,Flanders & Riverside,,"Places are Flanders and Riverside, not Hampton Bays"
+35620,community,35620-SD095-09,rename,"Aquebogue, Mattituck & Laurel",,Aquebogue is the largest place; Cutchogue is in SD095-11
+35620,community,35620-SD095-06,rename,Riverhead,,Only place is Riverhead
+35620,community,35620-SD095-03,rename,Wading River & Calverton,,"Places are Wading River, Calverton and Baiting Hollow"
+35620,community,35620-SD095-08,rename,"East Quogue, Westhampton Beach & Quogue",,"Places are East Quogue, Westhampton Beach and Quogue; Remsenburg-Speonk is in SD095-01"
+35620,community,35620-SD095-16,rename,"Springs, Montauk & Amagansett",,"Places are Springs, Montauk and Amagansett; Sag Harbor is SD095-14"
+35620,community,35620-SD095-13,rename,Greenport & Shelter Island,,Places are Shelter Island and Greenport; Southold hamlet is SD095-11
+35620,community,35620-SD095-11,rename,Southold & Cutchogue,,Places are Southold and Cutchogue
+35620,sd,35620-SDN16,name,"Livingston, West Orange & Millburn",,
+35620,sd,35620-SDN19,name,"Montclair, Verona & the Caldwells",,
+35620,community,35620-SD002-02,rename,"Caldwell, Roseland & Essex Fells",,"Places are Caldwell, Roseland and Essex Fells, not West Caldwell"
+35620,community,35620-SD002-03,rename,Fairfield & North Caldwell,,"Places are Fairfield and North Caldwell, not Cedar Grove"
+35620,sd,35620-SDN23,name,"Irvington, Maplewood & South Orange",,
+35620,sd,35620-SDN23,flag,,,"Lumps Irvington (63k, a distinct lower-income township) with affluent Maplewood-South Orange; Irvington can stand alone (63k) or join Newark West Ward, Maplewood-South Orange (46k) apart"
+35620,sd,35620-SDN26,name,East Orange & Orange,,
+35620,sd,35620-SDN30,name,Newark: North Ward,,
+35620,community,34013-01406-04,rename,Forest Hill,,Misspelling of Newark's Forest Hill
+35620,sd,35620-SDN31,name,"Bloomfield, Belleville & Nutley",,
+35620,sd,35620-SDN33,name,Newark: Downtown & Ironbound,,
+35620,sd,35620-SDN09,name,"Plainfield, Westfield & Rahway",,
+35620,sd,35620-SDN11,name,"Summit, Cranford & Springfield",,
+35620,community,34039-01902-01,rename,Berkeley Heights & Mountainside,,Mountainside is 35% of the area
+35620,sd,35620-SDN20,name,"Union, Hillside & Roselle Park",,
+35620,community,35620-SD122-02,rename,Roselle Park,,Only place is Roselle Park; Kenilworth is SD123-01
+35620,community,35620-SD123-01,rename,Kenilworth,,Only place is Kenilworth
+35620,sd,35620-SDN21,name,"Elizabeth, Linden & Roselle",,
+35620,community,35620-SD125-03,rename,Kingwood & Franklin Townships,,"Places are Kingwood, Franklin and Clinton town, not Alexandria or Holland (SD125-01)"
+35620,sd,35620-SDN01,name,"Franklin, Hillsborough & Montgomery",,
+35620,community,35620-SD126-01,rename,Neshanic Station & Hillsborough,,Places are Hillsborough and Neshanic Station; Branchburg is in SDN02
+35620,community,35620-SD126-08,rename,Bound Brook,,Only place is Bound Brook; South Bound Brook is SD126-06
+35620,community,35620-SD126-06,rename,Finderne & South Bound Brook,,"Places are Finderne and South Bound Brook, not Somerville or Raritan"
+35620,sd,35620-SDN02,name,"Bridgewater, Bernards & North Plainfield",,
+35620,community,35620-SD127-01,rename,"Branchburg, Bedminster & Peapack-Gladstone",,"Places are Branchburg, Peapack-Gladstone and Bedminster; Bernards is SD127-04"
+35620,community,34035-01003-04,move,,35620-SDN09,North Plainfield is a dense borough continuous with Plainfield; it fits Plainfield (SDN09) better than Bernards/Bedminster
+35620,sd,35620-SDN03,name,"Somerville, Raritan & Hillsborough",,
+35620,community,35620-SD127-02,rename,Somerville & Raritan,,Places are Somerville and Raritan; Finderne is SD126-06
+35620,district,35620-DN03,name,Middlesex County,,
+35620,sd,35620-SDN06,name,East Brunswick & North Brunswick,,
+35620,sd,35620-SDN08,name,New Brunswick & Highland Park,,
+35620,sd,35620-SDN12,name,Edison & Metuchen,,
+35620,sd,35620-SDN13,name,Old Bridge & Spotswood,,
+35620,sd,35620-SDN15,name,"Perth Amboy, Sayreville & South Amboy",,
+35620,community,35620-SD064-02,rename,South Amboy,,"Only place is South Amboy, not Sayreville"
+35620,sd,35620-SDN17,name,Woodbridge & Carteret,,
+35620,community,35620-SD066-02,rename,Fords & Menlo Park Terrace,,Places are Fords and Menlo Park Terrace; Iselin is SD067-01
+35620,community,35620-SD067-04,rename,Sewaren & Port Reading,,"Places are Woodbridge township, Sewaren and Port Reading; Fords is SD066-02"
+35620,district,35620-DN17,name,South Bronx & Soundview,,
+35620,sd,35620-SDN83,name,The Bronx: Concourse & Highbridge,,
+35620,sd,35620-SDN84,name,"The Bronx: Mott Haven, Melrose & Hunts Point",,
+35620,sd,35620-SDN86,name,The Bronx: Morris Heights & Mount Hope,,
+35620,sd,35620-SDN89,name,"The Bronx: Morrisania, Tremont & West Farms",,
+35620,sd,35620-SDN96,name,The Bronx: Soundview & Parkchester,,
+35620,district,35620-DN18,name,North & East Bronx,,
+35620,sd,35620-SDN105,name,The Bronx: Throgs Neck & Pelham Bay,,
+35620,community,35620-SD055-04,move,,35620-SDN97,Co-op City is cut off from Throgs Neck by Pelham Bay Park; it adjoins Baychester/Eastchester in SDN97
+35620,community,35620-SD055-03,move,,35620-SDN97,Co-op City is cut off from Throgs Neck by Pelham Bay Park; it adjoins Baychester/Eastchester in SDN97
+35620,community,35620-SD055-05,move,,35620-SDN97,Co-op City is cut off from Throgs Neck by Pelham Bay Park; it adjoins Baychester/Eastchester in SDN97
+35620,sd,35620-SDN87,name,The Bronx: Riverdale & Kingsbridge,,
+35620,sd,35620-SDN93,name,"The Bronx: Bedford Park, Norwood & Belmont",,
+35620,sd,35620-SDN97,name,The Bronx: Williamsbridge & Wakefield,,
+35620,sd,35620-SDN98,name,The Bronx: Morris Park & Pelham Parkway,,
+35620,sd,35620-SDN35,name,Kearny & Harrison,,
+35620,community,35620-SD098-01,rename,Harrison & East Newark,,Places are Harrison and East Newark
+35620,sd,35620-SDN45,name,Jersey City: Bergen-Lafayette & Greenville,,
+35620,sd,35620-SDN47,name,Jersey City: Downtown & Journal Square,,
+35620,community,34017-00601-08,rename,Paulus Hook & Liberty Harbor,,Misspelling: Paulus Hook
+35620,community,34017-00601-03,rename,"Waverly, Palisade & Reservoir",,Misspelling: Reservoir
+35620,sd,35620-SDN48,name,"North Bergen, West New York & Secaucus",,
+35620,district,35620-DN04,name,Northern Bergen County,,
+35620,sd,35620-SDN27,name,"Mahwah, Ramsey & Wyckoff",,
+35620,community,35620-SD045-05,rename,"Allendale, Woodcliff Lake & Ho-Ho-Kus",,"Places are Allendale, Woodcliff Lake and Ho-Ho-Kus, not Upper Saddle River or Ramsey"
+35620,community,35620-SD045-06,rename,Montvale & Upper Saddle River,,Places are Montvale and Upper Saddle River; Park Ridge is SD047-03
+35620,community,35620-SD045-01,rename,Oakland,,Oakland is 75%; there is no Oakland (West)
+35620,community,35620-SD045-03,rename,Ramsey,,Only place is Ramsey; Allendale is SD045-05
+35620,sd,35620-SDN42,name,Pascack Valley & Northern Valley,,
+35620,community,35620-SD045-04,move,,35620-SDN27,"Ridgewood belongs with Wyckoff/Waldwick/Midland Park, not the Pascack and Northern Valleys"
+35620,community,34003-02-00308-05,move,,35620-SDN27,Glen Rock goes with Ridgewood; it has little tie to the Northern Valley towns
+35620,community,35620-SD047-01,rename,Hillsdale & Washington Township,,Places are Hillsdale and Washington Township; Oradell is SD047-02
+35620,community,35620-SD047-03,rename,River Vale & Park Ridge,,"Places are River Vale and Park Ridge, not Montvale"
+35620,community,35620-SD047-07,rename,"Closter, Demarest & Haworth",,"Places are Closter, Demarest and Haworth; Cresskill is SD047-04"
+35620,community,35620-SD047-02,rename,Oradell & Emerson,,"Places are Oradell and Emerson, not Washington Township"
+35620,community,35620-SD047-05,rename,Old Tappan & Northvale,,"Places are Old Tappan and Northvale, not River Vale"
+35620,community,35620-SD047-06,rename,Norwood & Harrington Park,,"Places are Norwood and Harrington Park, not River Vale"
+35620,sd,35620-SDN46,name,"Paramus, New Milford & River Edge",,
+35620,community,35620-SD046-04,rename,Maywood,,Only place is Maywood; Rochelle Park is SD046-03
+35620,sd,35620-SDN62,name,"Englewood, Bergenfield & Tenafly",,
+35620,community,35620-SD047-04,rename,Dumont & Cresskill,,Places are Dumont and Cresskill; Closter is SD047-07
+35620,district,35620-DN06,name,Southern Bergen County,,
+35620,sd,35620-SDN37,name,"Fair Lawn, Garfield & Lodi",,
+35620,community,35620-SD046-03,rename,Fair Lawn & Rochelle Park,,"Places are Fair Lawn and Rochelle Park, not Maywood"
+35620,sd,35620-SDN38,name,"Lyndhurst, Rutherford & North Arlington",,
+35620,sd,35620-SDN44,name,"Hasbrouck Heights, Wood-Ridge & Carlstadt",,
+35620,community,35620-SD071-03,rename,"Carlstadt, Moonachie & South Hackensack",,"Places are Carlstadt, Moonachie and South Hackensack, not Wood-Ridge"
+35620,community,35620-SD071-02,rename,Hasbrouck Heights,,Only place is Hasbrouck Heights; Moonachie is SD071-03
+35620,community,35620-SD071-01,rename,Wood-Ridge,,Only place is Wood-Ridge
+35620,sd,35620-SDN51,name,"Hackensack, Teaneck & Ridgefield Park",,
+35620,community,35620-SD071-05,rename,Ridgefield Park,,Only place is Ridgefield Park
+35620,community,35620-SD072-01,rename,Bogota,,Only place is Bogota
+35620,sd,35620-SDN58,name,"Cliffside Park, Edgewater & Fairview",,
+35620,sd,35620-SDN63,name,"Fort Lee, Palisades Park & Leonia",,
+35620,community,35620-SD072-05,rename,Palisades Park,,Only place is Palisades Park
+35620,community,35620-SD072-06,rename,Leonia,,Only place is Leonia
+35620,community,35620-SD105-01,rename,Rye & Rye Brook,,Places are Rye and Rye Brook; Mamaroneck is in SDN106
+35620,sd,35620-SDN106,name,"New Rochelle, Mamaroneck & Eastchester",,
+35620,community,35620-SD100-09,rename,Tuckahoe & Bronxville,,Places are Tuckahoe and Bronxville; Eastchester is SD100-10
+35620,sd,35620-SDN110,name,White Plains,,
+35620,sd,35620-SDN91,name,Yonkers,,
+35620,community,35620-SD100-06,rename,North Yonkers & Hastings-on-Hudson,,Hastings-on-Hudson is 47%; duplicates 'Northeast Yonkers' labels used by SD100-07/08
+35620,sd,35620-SDN99,name,"Greenburgh, Scarsdale & Tarrytown",,
+35620,community,35620-SD101-01,rename,Dobbs Ferry,,Only place is Dobbs Ferry; Hastings-on-Hudson is in Yonkers SD
+35620,community,35620-SD101-02,rename,Irvington & Ardsley,,Places are Irvington and Ardsley
+35620,community,35620-SD101-03,rename,Greenville & Hartsdale,,Places are Greenville and Hartsdale; Ardsley is SD101-02
+35620,district,35620-DN05,name,Rockland County,,
+35620,sd,35620-SDN36,name,"Spring Valley, Monsey & Stony Point",,
+35620,community,36087-03001-03,move,,35620-SDN36,Haverstraw village is twinned with West Haverstraw/Stony Point (North Rockland) in SDN36
+35620,community,35620-SD027-06,rename,West Haverstraw & Stony Point,,Places are West Haverstraw and Stony Point; Mount Ivy is elsewhere
+35620,community,35620-SD027-02,rename,"Wesley Hills, Montebello & Sloatsburg",,"Places are Wesley Hills, Montebello and Sloatsburg; Hillcrest is SD028-06"
+35620,community,35620-SD028-05,rename,Mount Ivy & New Hempstead,,"Places are Mount Ivy and New Hempstead, not Wesley Hills or Hillcrest"
+35620,community,35620-SD027-01,rename,Suffern,,Only place is Suffern
+35620,community,35620-SD027-05,rename,Stony Point & Thiells,,Places are Stony Point and Thiells
+35620,community,35620-SD028-06,rename,Hillcrest,,Only place is Hillcrest
+35620,sd,35620-SDN55,name,"New City, Nanuet & Pearl River",,
+35620,community,35620-SD028-08,rename,Congers & Nyack,,"Places are Congers, Nyack and South Nyack; Valley Cottage is SD029-03"
+35620,community,35620-SD029-01,rename,Nanuet,,Only place is Nanuet
+35620,community,35620-SD029-04,rename,"Tappan, Piermont & Orangeburg",,"Places are Tappan, Piermont and unincorporated Orangetown; Blauvelt is SD029-02"
+35620,community,35620-SD029-02,rename,West Nyack & Blauvelt,,Places are West Nyack and Blauvelt
+35620,community,35620-SD029-03,rename,Valley Cottage,,Only place is Valley Cottage
+35620,district,35620-DN16,name,Northern Westchester & Putnam,,
+35620,sd,35620-SDN101,name,"Ossining, Yorktown & Mount Kisco",,
+35620,community,35620-SD030-02,rename,Briarcliff Manor & Mount Pleasant,,Places are Briarcliff Manor and Mount Pleasant; Sleepy Hollow is SD030-01
+35620,community,35620-SD030-03,rename,"Thornwood, Hawthorne & Valhalla",,"Places are Thornwood, Hawthorne and Valhalla, not Pleasantville"
+35620,community,35620-SD031-05,rename,Heritage Hills & North Salem,,"Places are Heritage Hills, North Salem and Golden's Bridge; Lewisboro is SD031-07"
+35620,community,35620-SD031-04,rename,Bedford,,Only place is Bedford
+35620,community,35620-SD031-01,rename,Lake Mohegan & Crompond,,Places are Lake Mohegan and Crompond
+35620,community,35620-SD030-01,rename,Sleepy Hollow,,Only place is Sleepy Hollow
+35620,community,35620-SD031-06,rename,Pound Ridge & North Castle,,"Places are Pound Ridge and North Castle, not Bedford"
+35620,community,35620-SD031-03,rename,Yorktown,,Only place is Yorktown; Crompond is SD031-01
+35620,community,35620-SD031-07,rename,Lewisboro,,Only place is Lewisboro
+35620,sd,35620-SDN81,name,"Peekskill, Cortlandt & Croton-on-Hudson",,
+35620,sd,35620-SDN05,name,Jackson & Manchester,,
+35620,community,35620-SD107-01,rename,Plumsted Township,,"Only place is Plumsted, not Jackson"
+35620,sd,35620-SDN14,name,"Manahawkin, Tuckerton & Long Beach Island",,
+35620,sd,35620-SDN22,name,"Toms River, Beachwood & Holiday City",,
+35620,community,35620-SD106-12,rename,Beachwood & Pine Beach,,Places are Beachwood and Pine Beach; South Toms River is SD106-08
+35620,sd,35620-SDN24,name,Lakewood,,
+35620,sd,35620-SDN25,name,"Berkeley, Lacey & Barnegat",,
+35620,community,35620-SD106-07,rename,Barnegat Township,,Only place is Barnegat; Ocean Township is SD106-11
+35620,community,35620-SD106-11,rename,Ocean Township & Forked River,,Places are Ocean Township and Forked River
+35620,sd,35620-SDN40,name,Brick & Point Pleasant,,
+35620,community,35620-SD116-01,rename,Upper Freehold & Allentown,,"Places are Upper Freehold and Allentown, not Millstone"
+35620,sd,35620-SDN18,name,"Marlboro, Holmdel & Tinton Falls",,
+35620,community,35620-SD117-06,rename,Colts Neck & Lincroft,,"Places are Colts Neck and Lincroft, not Marlboro"
+35620,community,35620-SD117-02,rename,Matawan & Morganville,,Places are Matawan and Morganville; Aberdeen is SD117-03
+35620,sd,35620-SDN28,name,"Hazlet, Keyport & Keansburg",,
+35620,community,35620-SD117-05,rename,Hazlet,,Only place is Hazlet; Keyport is SD117-04
+35620,community,35620-SD117-03,rename,Strathmore & Cliffwood Beach,,"Places are Strathmore, Aberdeen township and Cliffwood Beach, not Matawan"
+35620,community,35620-SD117-04,rename,Keyport & Union Beach,,"Places are Keyport and Union Beach, not Hazlet"
+35620,sd,35620-SDN29,name,Howell & Wall,,
+35620,sd,35620-SDN43,name,"Middletown, Red Bank & Rumson",,
+35620,community,35620-SD117-10,rename,Red Bank & Fairview,,Places are Red Bank and Fairview; Shrewsbury is SD120-02
+35620,community,35620-SD120-02,rename,Little Silver & Shrewsbury,,"Places are Little Silver and Shrewsbury, not Rumson or Red Bank"
+35620,sd,35620-SDN49,name,"Long Branch, Asbury Park & Ocean Township",,
+35620,sd,35620-SDN50,name,"Neptune, Belmar & Manasquan",,
+35620,community,35620-SD119-02,rename,Neptune City & Bradley Beach,,"Places are Neptune City, Bradley Beach and Shark River Hills, outside Neptune Township proper"
+35620,sd,35620-SDN34,name,Staten Island: Port Richmond & Willowbrook,,
+35620,sd,35620-SDN41,name,Staten Island: St. George & East Shore,,
+35620,district,35620-DN07,name,"Bay Ridge, Sunset Park & Borough Park",,
+35620,sd,35620-SDN52,name,Brooklyn: Bay Ridge & Dyker Heights,,
+35620,sd,35620-SDN53,name,Brooklyn: Sunset Park,,
+35620,community,36047-05-04307-04,move,,35620-SDN53,Splits Sunset Park: this piece sits in Park Slope & Carroll Gardens (SD058) while the rest of Sunset Park is SDN53
+35620,sd,35620-SDN59,name,Brooklyn: Borough Park & Kensington,,
+35620,district,35620-DN08,name,"Bensonhurst, Coney Island & Sheepshead Bay",,
+35620,sd,35620-SDN56,name,Brooklyn: Bensonhurst & Gravesend,,
+35620,sd,35620-SDN60,name,Brooklyn: Coney Island & Brighton Beach,,
+35620,sd,35620-SDN71,name,Brooklyn: Sheepshead Bay & Homecrest,,
+35620,district,35620-DN09,name,"Downtown Brooklyn, Park Slope & Williamsburg",,
+35620,sd,35620-SDN65,name,Brooklyn: Downtown & Fort Greene,,
+35620,sd,35620-SDN73,name,Brooklyn: Williamsburg & Greenpoint,,
+35620,district,35620-DN12,name,"Flatbush, Canarsie & East New York",,
+35620,sd,35620-SDN69,name,Brooklyn: Midwood & Ditmas Park,,
+35620,sd,35620-SDN74,name,Brooklyn: Flatbush & East Flatbush,,
+35620,sd,35620-SDN80,name,"Brooklyn: Canarsie, Flatlands & Marine Park",,
+35620,sd,35620-SDN85,name,Brooklyn: Brownsville & Ocean Hill,,
+35620,sd,35620-SDN92,name,Brooklyn: East New York & Cypress Hills,,
+35620,district,35620-DN13,name,"Bed-Stuy, Crown Heights & Bushwick",,
+35620,sd,35620-SDN70,name,Brooklyn: Crown Heights & Prospect Heights,,
+35620,sd,35620-SDN76,name,Brooklyn: Bedford-Stuyvesant,,
+35620,sd,35620-SDN82,name,Brooklyn: Bushwick,,
+35620,district,35620-DN15,name,"Astoria, Long Island City & Sunnyside",,
+35620,sd,35620-SDN77,name,"Queens: Sunnyside, Woodside & Hunters Point",,
+35620,sd,35620-SDN79,name,Queens: Astoria & Ditmars-Steinway,,
+35620,district,35620-DN19,name,"Ridgewood, Ozone Park & the Rockaways",,
+35620,sd,35620-SDN102,name,Queens: Richmond Hill & Woodhaven,,
+35620,sd,35620-SDN103,name,Queens: South Ozone Park & Howard Beach,,
+35620,sd,35620-SDN88,name,"Queens: Ridgewood, Maspeth & Middle Village",,
+35620,sd,35620-SDN90,name,Queens: The Rockaways,,
+35620,district,35620-DN20,name,"Jackson Heights, Elmhurst & Forest Hills",,
+35620,sd,35620-SDN100,name,Queens: Forest Hills & Rego Park,,
+35620,sd,35620-SDN94,name,Queens: Jackson Heights & East Elmhurst,,
+35620,sd,35620-SDN95,name,Queens: Corona & Elmhurst,,
+35620,district,35620-DN21,name,"Flushing, Bayside & Jamaica",,
+35620,sd,35620-SDN104,name,"Queens: Flushing, Whitestone & College Point",,
+35620,sd,35620-SDN107,name,Queens: Fresh Meadows & Kew Gardens Hills,,
+35620,sd,35620-SDN108,name,"Queens: Jamaica, Hollis & St. Albans",,
+35620,sd,35620-SDN109,name,"Queens: Bayside, Auburndale & Douglaston",,
+35620,sd,35620-SDN111,name,Queens: Springfield Gardens & Laurelton,,
+35620,sd,35620-SDN113,name,Queens: Queens Village & Bellerose,,
+35620,sd,35620-SDN54,name,Manhattan: Financial District,,
+35620,sd,35620-SDN57,name,"Manhattan: Tribeca, SoHo & West Village",,
+35620,sd,35620-SDN64,name,Manhattan: East Village & Lower East Side,,
+35620,district,35620-DN10,name,"Midtown, Chelsea & Murray Hill",,
+35620,sd,35620-SDN61,name,Manhattan: Chelsea & Hell's Kitchen,,
+35620,sd,35620-SDN66,name,"Manhattan: Murray Hill, Gramercy & Flatiron",,
+35620,sd,35620-SDN68,name,Manhattan: Midtown & Turtle Bay,,
+35620,district,35620-DN11,name,Upper West Side & Upper East Side,,
+35620,sd,35620-SDN67,name,Manhattan: Upper West Side & Lincoln Square,,
+35620,sd,35620-SDN75,name,Manhattan: Upper East Side,,
+35620,district,35620-DN14,name,"Harlem, Washington Heights & Inwood",,
+35620,community,36061-01-04112-01,rename,Marble Hill,,Manhattan county piece at the northern tip (Marble Hill); 'Far North New York' reads as upstate
+35620,sd,35620-SDN72,name,Manhattan: Harlem & Morningside Heights,,
+35620,sd,35620-SDN78,name,Manhattan: East Harlem,,
+35620,district,35620-DN22,name,"Hempstead, Levittown & Massapequa",,
+35620,sd,35620-SDN112,name,Long Beach & the Five Towns,,
+35620,community,35620-SD050-01,rename,East Rockaway & Hewlett,,Places are East Rockaway and Hewlett; Woodmere is SD048-03
+35620,community,35620-SD048-03,rename,Woodmere,,Only place is Woodmere
+35620,community,35620-SD048-01,rename,Inwood,,Only place is Inwood; Cedarhurst and Lawrence are SD048-02
+35620,sd,35620-SDN115,name,"Elmont, Franklin Square & Floral Park",,
+35620,sd,35620-SDN116,name,"Valley Stream, Lynbrook & West Hempstead",,
+35620,community,35620-SD050-02,rename,Malverne,,Only place is Malverne; Lakeview is SD050-03
+35620,community,35620-SD050-03,rename,Lakeview & South Hempstead,,"Places are Lakeview and South Hempstead, not Malverne or Rockville Centre"
+35620,sd,35620-SDN118,name,"Freeport, Baldwin & Rockville Centre",,
+35620,sd,35620-SDN120,name,"Levittown, East Meadow & Westbury",,
+35620,community,35620-SD020-02,rename,Westbury,,Only place is Westbury village; Carle Place is in SD018-03
+35620,sd,35620-SDN121,name,"Merrick, Bellmore & Wantagh",,
+35620,sd,35620-SDN123,name,Massapequa & South Farmingdale,,
+35620,community,35620-SD021-06,rename,South Farmingdale,,Only place is South Farmingdale
+35620,community,35620-SD021-05,rename,Plainedge,,Only place is Plainedge
+35620,district,35620-DN23,name,North Hempstead & Oyster Bay,,
+35620,sd,35620-SDN114,name,"Great Neck, Port Washington & Manhasset",,
+35620,community,35620-SD017-05,rename,Port Washington,,Only place is Port Washington; Manorhaven is SD017-04
+35620,community,35620-SD017-04,rename,Manorhaven & Port Washington North,,Places are Manorhaven and Port Washington North
+35620,community,35620-SD017-08,rename,"Manhasset, Flower Hill & Munsey Park",,"Places are Manhasset, Flower Hill and Munsey Park"
+35620,community,35620-SD017-03,rename,Manhasset Hills & Lake Success,,"Places are Manhasset Hills, Lake Success and unincorporated North Hempstead"
+35620,sd,35620-SDN117,name,"Garden City, Mineola & New Hyde Park",,
+35620,community,35620-SD017-12,rename,Garden City,,Only place is Garden City village; Garden City South is in SD049-04
+35620,sd,35620-SDN119,name,"Glen Cove, Oyster Bay & Jericho",,
+35620,community,35620-SD019-02,rename,Woodbury & Oyster Bay Cove,,"Places are Woodbury, Oyster Bay and Oyster Bay Cove; Syosset is SD019-01"
+35620,sd,35620-SDN122,name,"Hicksville, Plainview & Syosset",,
+35620,community,35620-SD019-01,rename,Syosset,,Only place is Syosset
+35620,community,35620-SD020-08,rename,Farmingdale & Old Bethpage,,Places are Farmingdale and Old Bethpage; South Farmingdale is SD021-06
+35620,district,35620-DN01,name,Passaic & Sussex Counties,,
+35620,district,35620-DN01,flag,,,"Joins rural Sussex County (SD111) with Paterson/Passaic; Sussex is tied to Morris via Routes 15/80 - move SD111 to DN02 (Morris), ~510k/681k"
+35620,community,35620-SD079-01,rename,Wanaque & Bloomingdale,,Places are Wanaque and Bloomingdale; Pompton Lakes is SD079-02
+35620,community,35620-SD079-02,rename,Pompton Lakes,,Pompton Lakes is 78%; Bloomingdale is SD079-01
+35620,community,35620-SD079-08,rename,Hawthorne,,Only place is Hawthorne
+35620,community,35620-SD079-07,rename,North Haledon & Prospect Park,,"Places are North Haledon and Prospect Park, not Hawthorne"
+35620,community,35620-SD079-06,rename,Haledon,,Only place is Haledon; Prospect Park is SD079-07
+35620,community,35620-SD111-05,rename,"Lake Mohawk, Byram & Stanhope",,"Places are Lake Mohawk, Stanhope and Byram; Hopatcong is SD111-06"
+35620,community,35620-SD111-02,rename,"Andover, Green & Fredon",,"Places are Andover, Green and Fredon; Newton is SD111-03"
+35620,community,35620-SD111-04,rename,"Frankford, Hampton & Lafayette",,"Places are Frankford, Hampton and Lafayette; Hardyston is SD111-09"
+35620,community,35620-SD111-01,rename,"Stillwater, Montague & Sandyston",,"Places are Stillwater, Montague and Sandyston, not Newton or Andover"
+35620,community,35620-SD111-03,rename,Newton,,Only place is Newton
+35620,community,35620-SD111-07,rename,Wantage & Sussex,,Places are Wantage and Sussex borough; Montague is SD111-01
+35620,community,35620-SD111-08,rename,Sparta,,Only place is Sparta; Lake Mohawk is SD111-05
+35620,sd,35620-SDN32,name,Clifton,,
+35620,sd,35620-SDN39,name,Passaic,,
+35620,district,35620-DN02,name,Morris County,,
+35620,community,35620-SD113-01,rename,Mendham & Harding,,"Places are Mendham Township, Mendham borough and Harding, not Chester"
+35620,community,35620-SD114-01,rename,Morris Plains & Cedar Knolls,,Places are Morris Plains and Cedar Knolls; Whippany is SD114-02
+35620,sd,35620-SDN04,name,"Rockaway, Dover & Lake Hopatcong",,
+35620,community,35620-SD112-02,rename,Dover,,Only place is Dover; Wharton is SD112-03
+35620,community,35620-SD112-03,rename,Wharton & Mount Hope,,"Places are Wharton, Rockaway Township and Mount Hope"
+35620,sd,35620-SDN07,name,"Denville, Kinnelon & Lincoln Park",,
+35620,community,35620-SD115-01,rename,"Kinnelon, Mountain Lakes & Boonton Township",,"Places are Kinnelon, Mountain Lakes and Boonton Township; Butler is SD115-04"
+35620,community,35620-SD115-04,rename,Butler & Riverdale,,Places are Butler and Riverdale; Kinnelon is SD115-01
+35620,community,34027-01503-05,move,,35620-SDN10,Splits Parsippany: this Parsippany-Troy Hills piece belongs with Parsippany and Lake Hiawatha in SDN10
+35620,sd,35620-SDN10,name,"Parsippany, Montville & East Hanover",,
+35620,community,35620-SD114-02,rename,Whippany & Troy Hills,,Places are Whippany and Troy Hills; Morris Plains is SD114-01
+35620,community,35620-SD115-02,rename,Boonton & Towaco,,Places are Boonton and Towaco; Mountain Lakes is SD115-01
+35620,community,35620-SD115-03,rename,Montville,,Only place is Montville Township

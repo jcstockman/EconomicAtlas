@@ -1,0 +1,141 @@
+# Geography pilot: activity weights, cores, whole towns, sizes by metro (2026-12-11, v3, national run, releases 3.0 and 3.1)
+
+A pilot redraw in five metro areas (New York, Atlanta, Phoenix, Las Vegas, Oklahoma City) under the rules the owner chose after the geography review (published review page, "Geography redraw review"). Nothing here replaces released geography: the pilot lives in `regions/pilot/` and its outputs in `regions/pilot/out/`. A national redraw would follow the owner's review of these five.
+
+## Rules decided (2026-12-11)
+
+1. **Jobs count at 3:1** (residents plus a third of LODES 2024 workplace jobs, scaled so each metro's total equals its residents) for sub-districts, districts and sub-metros. Community areas stay on residents: even at 3:1 Midtown–Times Square would count as 210k.
+2. **Cores first.** The first-named principal city of the CBSA title (when it is 4.5M or less) is drawn first, as its own district, or as round(activity ÷ target) districts when it is over the district ceiling, built from its own sub-districts only.
+3. **Lines.** State, then principal city, then county, then other towns. Principal cities stay whole across county lines (Oklahoma City); a suburb that straddles a county line follows the county. Every town that fits under a level's ceiling stays whole at that level.
+4. **Sub-districts replace PUMA subareas** on the ladder: whole towns of about 150k (80–250k at 3:1). PUMAs stay as a data layer (the PUMA migration flows would be shared down by residents).
+5. **Sizes.** Districts by metro size (activity targets): under 1M 300k, 1–2.5M 400k, 2.5–5M 500k, 5M+ 650k; floor max(200k, 0.6 × target), ceiling min(900k, 1.4 × target). Community areas by the settlement type of their residents: urban 15k (8–25k), dense suburb and suburb 20k (10–35k), exurb 15k (8–25k), rural 10k (5–20k); a town under 35k stays one area whatever its density.
+
+## Method (`regions/pilot/pilot_redraw.py`)
+
+Bottom-up, so the ladder nests exactly: community area ⊂ sub-district ⊂ district ⊂ sub-metro.
+- **Inputs** (`pilot_inputs.py`, cached `pilot_tracts.csv`): every tract's 2025 residents, LODES jobs, settlement type, jurisdiction (the incorporated place, or the governing town or township, holding half its 2020 residents; CDPs are soft units), and today's ladder. Adjacency: tracts joined on land (0.15 km+ of shared land boundary) or across water under 0.5 km; touching across water to 2 km (`regions/metros/tract_land.py`).
+- **Frame.** Sub-metros (2.5M+ metros) start from the release 2.1 natural plan; a principal city of 4.5M or less moves whole into the sub-metro holding most of it, other towns move whole within each county.
+- **Cells.** Sub-districts never cross a frame, state or county line, except that a principal city of 4.5M or less is one cell across its counties.
+- **Community areas.** Inside each cell, by town (or CDP, or the county remainder): a piece that fits its density's ceiling is one area; bigger ones keep today's community areas clipped to the town, cut to the ceiling (balanced bisection) or merged to the floor. Areas under the floor join a touching area of the cell, same county first; empty water and island areas join the nearest. Today's special land-use areas are kept.
+- **Sub-districts.** Community areas grouped by town (or county remainder): a town to 1.25 × 250k stays whole, county remainders to 250k, larger ones cut into about 175k parts; parts under 80k join a touching sub-district (same town, county, then smallest), a town of 60k+ stands alone rather than overfill a neighbour; a second pass lets small counties and hemmed-in towns join across a county line.
+- **Districts.** Blocks: the core's districts, then towns of several sub-districts that fit, then single sub-districts. The smallest block under its target joins the touching block of least cost (size ÷ target + settlement-mix difference + 0.02 per km + 0.5 across a county line), never across a frame line, a state line between two blocks of the floor or more, or between two counties at or over the floor. Blocks left under the floor with no other way out join the core (enclaves) unless they are 200k+, which stand as their own district (size exception); any district still over the ceiling is re-cut in balanced parts.
+- **Names** (`pilot_names.py`): provisional, rule-based (today's name on a 70% two-way match; else towns, county remainders by their largest community area, cores by compass). A release would name areas by local review.
+
+## Results (pilot, before review)
+
+| Metro | Community areas | Sub-districts (subareas) | Districts | Towns split by sub-districts, today → pilot |
+|---|---|---|---|---|
+| New York | 929 → 1,266 (median 15.4k) | 145 → 130 (median 158k) | 32 → 31 | 7 → 1 |
+| Atlanta | 284 → 328 | 35 → 42 | 12 → 12 | 3 → 0 |
+| Phoenix | 210 → 279 | 42 → 29 | 8 → 9 | 7 → 0 |
+| Las Vegas | 103 → 139 | 18 → 14 | 4 → 7 | 1 → 0 |
+| Oklahoma City | 63 → 80 | 8 → 10 | 4 → 4 | 0 → 0 |
+
+- **Cores.** Atlanta's core district is now the city alone: 525k residents, 46% urban and 85% urban or dense suburb (today 818k, 31% and 69%). Las Vegas's city is two core districts (82% and 52% urban), Phoenix's three, Oklahoma City's two (with the enclaves it surrounds: The Village, Nichols Hills, Warr Acres, Bethany, Yukon, Mustang).
+- **Whole towns.** No town that fits is split by a district in four of the five metros (New York keeps one tract-level edge case, Fair Lawn). Las Vegas and Oklahoma City are split only because they are larger than the district ceiling.
+- **Contiguity.** Every area holds together except four slivers of 1–11k residents across water or a park.
+- **Known weaknesses.** Phoenix's three core districts are uneven (810k, 444k, 438k residents) because the balanced cut works on whole sub-districts; Southwest Fulton (231k) stands as a size exception, hemmed in by the city of Atlanta within its sub-metro; some community-area names repeat parent names; names are provisional.
+
+## v2 (2026-12-11): "keep towns whole" slightly loosened for compactness
+
+Owner request: slightly loosen keeping towns whole in favour of compactness. Compactness is C = A² / (2π I), the settled land's area squared over its moment of inertia about its centre (1 for a disc, near 0 for long or scattered shapes); each tract is a disc of its land but at most its residents ÷ 100 per square mile, so desert, forest and farmland do not decide a shape.
+- A town stays whole only when it scores 0.30+ (a community area under 35k; a sub-district town over 175k at 3:1; a district super-block); elongated towns are cut like big cities.
+- Small pieces join the neighbour of least cost: 0.6 across a town line, 1.0 across a county line, 2.0 × the compactness lost (v1 always chose the same town first). A remote piece of 20k+ stands alone rather than leave its neighbour scoring under 0.2.
+- The core is the built-up principal city: its exurban and rural tracts are drawn with the county around them (Oklahoma City: 75k residents of annexed farmland now with the suburbs). The core is cut into its districts first, by community areas, then sub-districts are drawn inside each part (Phoenix's three cores: 547k, 546k, 548k residents, from 810k, 444k, 438k).
+- Unincorporated areas group by CDP for sub-districts (Paradise, Spring Valley, Enterprise), not one county remainder cut into slabs.
+- District cost: 2.0 × compactness lost, 0.005 per km (was 0.02); districts over the ceiling are re-cut before leftovers look for a home, and a leftover may join a neighbour past the ceiling, the pair then re-cut evenly. The 200k hemmed-in exception applies only when a block has no non-core neighbour at all.
+
+| Metro, districts | Compact today | v1 | v2 | Towns split today / v1 / v2 |
+|---|---|---|---|---|
+| New York | 0.68 | 0.64 | 0.70 | 0 / 1 / 0 |
+| Atlanta | 0.69 | 0.71 | 0.75 | 0 / 0 / 0 |
+| Phoenix | 0.66 | 0.57 | 0.57 | 3 / 0 / 0 |
+| Las Vegas | 0.50 | 0.56 | 0.61 | 2 / 1 / 1 (the city, over the ceiling) |
+| Oklahoma City | 0.60 | 0.49 | 0.58 | 1 / 1 / 1 (the city, over the ceiling) |
+
+Sub-districts split no town that fits in any of the five (18 split by PUMA subareas today). Districts: New York 34, Atlanta 12, Phoenix 9, Las Vegas 8, Oklahoma City 4. Phoenix and Oklahoma City stay a little below today's compactness: Pinal County's scattered towns and the long West Valley cities, and Oklahoma City's built-up area, are hard to draw compactly while kept whole. The loosening's one cost in towns: Warr Acres (three tracts) is split between Oklahoma City's north core district and the Canadian County district; Yukon, Bethany and Mustang now join that suburban district instead of the core.
+
+## v3 (2026-12-11): enclaves join the core; sub-district size by metro size
+
+- **Enclaves.** Before cells are drawn, an incorporated town whose outside neighbours are all core-city tracts (or tracts of other such towns, found to a fixed point) is an enclave. It takes the core's frame and joins the core cell, whole. In the pilot only Oklahoma City has them: Bethany, Yukon, Warr Acres, The Village and Nichols Hills join the north core district and Mustang the south one. Warr Acres, split in v2, is whole.
+- **Sub-district tiers** (`SD_TIERS`). Metros of 2.5M+ residents keep 150k-class sub-districts (175k cut, 80–250k at 3:1, whole up to 1.25 × 250k). Smaller metros get 100k-class ones (115k cut, 55–170k, whole up to 1.25 × 170k), giving 3–4 sub-districts per district instead of 2. New York, Atlanta and Phoenix are unchanged. Las Vegas goes from 15 to 23 sub-districts (median 105k), Oklahoma City from 8 to 14 (median 92k).
+
+| District compactness | Today | v2 | v3 |
+|---|---|---|---|
+| Las Vegas | 0.50 | 0.61 | 0.53 |
+| Oklahoma City | 0.60 | 0.58 | 0.59 |
+
+Las Vegas settles into 7 districts instead of 8, so the scattered outlying district (Mesquite, Laughlin, Moapa, Boulder City; 0.06 in v2 too) carries 401k with part of Sunrise Manor. Proposed before going national: attach each outlying town to the nearest district it touches by road and record it as a shape exception (Pinal County in Phoenix has the same cause).
+
+## National run (2026-12-11): all 111 metros, outlying towns
+
+`python3 regions/pilot/pilot_redraw.py --cache <cache> --metros all`. The build re-executes itself with `PYTHONHASHSEED=0`, so runs are reproducible (set order decides ties).
+
+**Outlying towns.** A sub-district under `OUTLYING_MAX` (60k at 3:1), under 25% urban or dense suburb, whose centre is over `OUTLYING_KM` (25 km) from every urban-majority sub-district or whose own compactness is under 0.1, sits out the district build (as do small sub-districts reached only through outlying ones; at most 20% of a frame's activity). Afterwards each joins the touching district whose nearest sub-district is closest, a district with room first, closest towns first so chains attach in order. They are listed in `out/pilot_shape_exceptions.csv` (37 in 26 metros) and left out of compactness in every version compared.
+
+**Fixes the first national run needed** (it left 45 districts under the floor, 9 over the ceiling and 76 areas in pieces):
+
+- A principal city under the district floor is not a core (Lancaster, 55k).
+- A core district that takes in hemmed-in leftovers and passes the ceiling is re-cut evenly with its sister core parts (El Paso, Fresno).
+- `split_balanced` tries the cut points around the target on both axes and keeps the longer axis unless it misses by more than 15%.
+- Only the largest connected built-up piece of a principal city is its core cell; detached parts (Houston's Kingwood, Clear Lake) go with their county and take the sub-metro around them.
+- Every sub-metro is made contiguous: a cut-off part joins the sub-metro around it (Culver City once Los Angeles is kept whole).
+- Community-area adjacency comes from each area's main connected piece, so stray water tracts placed by nearness do not link areas that do not touch. Fragments of sub-districts and districts move to a touching area in the frame; isolated leftovers join a touching district first.
+- Sub-districts overfilled past the whole-town limit are re-cut; districts are re-cut after outlying towns join.
+- Compactness weighs 8 (`W_COMPACT_D`) instead of 2 in the district merge: national district compactness 0.636 → 0.646 for 3 more towns split by districts.
+
+**Results** (today → redrawn): community areas 10,843 → 13,778; subareas 1,623 → sub-districts 1,846; districts 409 → 544. Towns of 30k+ split by sub-districts 230 → 63, by districts 67 → 41. District compactness (population-weighted metro mean, settled land) 0.653 → 0.646; where the district count changes by at most one (23 metros with 3+ today) 0.686 → 0.670, as good or better in 11. Districts over the ceiling: 0. Under the floor: 9, all hemmed in (Southwest Fulton, two in Cook, Southeast Harris, Glendale, Southwest Los Angeles, West Memphis, Marin, Hernando). Areas joined only across water wider than 2 km: 39, of which five have 5k+ residents off the main piece (Gig Harbor peninsula, Queen Anne's County, a Puget Sound island, Jamestown RI, Sanibel FL). Names are provisional: 3,954 community areas, 24 sub-districts and 45 districts carry a number to tell repeats apart.
+
+## Outputs
+
+`regions/pilot/out/pilot_tracts.csv` (tract → community, sub-district, district, sub-metro), `pilot_areas.csv` (every area: residents, jobs, activity, urban and dense-suburb shares), `pilot_names.csv` (provisional names). IDs are pilot IDs (`<cbsa>-P<district>-<sub-district>-<community>`), not release IDs.
+
+## Geography release 3.0 (2026-12-11): the redraw installed
+
+The owner accepted the national run's trade-off (slightly less compact districts in exchange for whole towns) and asked for the naming review, the downstream rebuild and a release.
+
+**Two fixes before install.**
+- *Principal cities and sub-metros.* Keeping every principal city whole put all of Los Angeles city in one 4.8M sub-metro (Chicago and Houston likewise). A principal city with at least one district target of activity now follows the curated sub-metro lines (`subregion_plan.csv`, release 2.1) instead of being unified across them; a sub-metro left with one district of at least twice the floor is split in two. Result: 93 of 95 sub-metros keep their 2.1 IDs; district compactness 0.649 (2.2: 0.653).
+- *Water-only community areas.* Three zero-resident areas with no land shape were merged into the nearest area of their sub-district.
+
+**Finalising** (`regions/pilot/geo30.py`): community areas that cross a county line are split at it; empty slivers move to a touching area (islands to the nearest inhabited tract of their county). Release IDs replace pilot IDs: a district, sub-metro, unit piece or community area that keeps 90% of a 2.2 area's residents both ways keeps its ID, otherwise it takes the next unused number (`metro_registry.csv`, from the 2.2 snapshot in `regions/pilot/base22/`). Sub-districts are new: `<cbsa>-SD<nnn>`. Outputs `out/geo30_tracts.csv`, `out/geo30_matches.csv`.
+
+**Names** (`regions/pilot/names30.py`): kept areas keep their 2.2 names. New districts (466) and all 1,844 sub-districts were named by a local review, metro by metro, from briefs (`out/briefs30/`: towns, neighbourhoods, landmarks, neighbouring names), with a second pass over the nine metros changed by the sub-metro fix; overrides in `out/names30_review.csv` (2,304 rows). Community areas take their 2.2 name when kept, "Name (Compass)" when part of one, the town name when they are a whole town, or "A & B" from the areas they are drawn on (44 characters at most); repeats in a metro get a compass point, then a number (2 left).
+
+**Install** (`regions/pieces/release30.py`, then `--names` and `--pops`): atlas units become county × district (a county in one district is one unit, a cut county is pieces `<county>-<nn>`); pieces crosswalk, registry and summary; the sub-district layer is written into the subarea files (`crosswalk_tract_subarea.csv`, `subareas_summary.csv` with `district_id` and `units`; a sub-district can span units, so keys are per sub-district × unit part); community crosswalk, summary and shapes; the metros files (districts with `subdistricts` and `outlying_towns`, sub-metros, registry, names, `district_blocks.csv`, `subregion_plan.csv`, shapes) and the new `crosswalk_subdistrict_metro.csv`. `check_pieces.py` and `check_metros.py` gained a 3.0 mode (sub-district nesting and sizes; districts under 1.0M and at least 150k unless a size exception; island notes). Frozen as pieces release 3.0 (`regions/pieces/releases/3.0/`): 38,438 tracts changed piece since 2.2.
+
+**Result.** 3,553 atlas units (3,055 whole counties, 498 pieces; 167 counties cut); 1,844 sub-districts (median 114k residents; 172 span two units); 551 districts (546 outside Puerto Rico; median 400k; 13 size exceptions); 95 sub-metros; 13,736 community areas (median 15.7k residents; 405 special land-use areas). Checks: all pass; notes for Galveston & Brazoria (one district in its sub-metro) and three island districts (Sanibel, Vashon, a Puget Sound island).
+
+**Downstream.** Units, the 2010 tract mapping, keys (unit, sub-district part, community), QCEW and BEA, indicators and community files are rebuilt on 3.0. Pillar and context files are moved, not rebuilt (`regions/pillars/move30.py`): values of re-cut units and of sub-districts are shared from the 2.2 areas (subareas where a file has them, else units) to tracts by LODES jobs (pillars) or residents (context views), and summed; unchanged units keep their rows exactly; totals are checked within 0.2%. These values are modelled and say so in the pillar notes. Economic Base is rebuilt from the data files. (Migration flows are county to county, so nothing below counties moves.)
+
+**Viewer.** The Metro Viewer's subarea level is now **Sub-districts**: every metro has them, each nests in a district, and the level's colours and grouping follow districts.
+
+**Published** as atlas v268–v269 (2026-12-11; two publishes, since the changed files were 108 MB). Checks: `check_pieces.py`, `check_metros.py`, `check_indicators.py` and the app's 32 checks pass; 38 of 38 page tests at 1440 and 390 px. Links to unit IDs that 3.0 retired (for example `#professional-unit-06037-06`, the old Downtown LA piece) open the level without a selection; `regions/pieces/release30_map.csv` maps every 2.2 unit, subarea and community area to its 3.0 areas with residents.
+
+## Coherence run (2026-12-11): candidate 3.1, bottom-up, for review
+
+Owner's brief: "a local coherence run, including a naming check. PUMAs may provide a weak signal for local groupings. Allow loosened parity between units in favor of geographic coherence, build bottom-up."
+
+**Method** (`regions/pilot/coherence31.py`). The 3.0 community areas, cells (frame, state, county or principal city with its enclaves) and 2.1 sub-metros stay. Sub-districts are merged from community areas and districts from sub-districts: the touching pair of least cost first, while one side is under the level's target; above the floor only pairs of cost under 1.25 merge. Cost: size (0.6 × A / T), town line 1.0, county line 1.0, PUMAs not shared 0.5 × (1 − overlap of activity in common 2020 PUMAs), settlement mix 1.0 × difference in urban share, compactness lost (3 sub-districts, 6 districts). Two groups each holding 2,000+ residents of a town that fits the level merge first. Sizes: sub-districts 60–300k (metros of 2.5M+) or 40–210k; districts max(150k, 0.5 T) to min(950k, 1.6 T). No core is cut top-down.
+
+**Rules added after the local review** (rings round core cities were its main finding): a merge is refused when the result's activity centre falls on a tract outside it with none of its own tracts within 0.5 km (`HOLE_KM`), or when its shape on full land falls under 0.20 / 0.15 and is clearly worse than both parts; round each principal city of 100k+, two pieces more than 75° (sub-districts) or 100° (districts) apart in direction and both within 40 km do not merge; a district left a ring by the forced steps is cut in two balanced sectors. Outlying towns as in 3.0.
+
+**Local review.** Six reviewers read every metro (briefs `out31/briefs/`, instructions `out31/review/INSTRUCTIONS.md`): names for new areas, a check of every name, and incoherent groupings with concrete moves. Results (`out31/review/group1-6.csv`) were carried to the final run by `carry31.py` (90% two-way matching; community renames as they are; moves mapped through their target) and applied by `apply31.py` (a move needs the areas to touch, both sides to stay in one piece, the same sub-metro and sizes in band); a second naming pass named the 474 areas the carry left unnamed (`out31c/review/group_names2*.csv`).
+
+**Result** (`out31c/final/`: `tracts31.csv`, `names31.csv`, `flags31.csv`, `log31.csv`, `eval31.csv`): 2,150 sub-districts and 546 districts (1,844 and 546 in 3.0). Against 3.0: rings and crescents (activity centre outside the area) 98 → 6 sub-districts, 39 → 3 districts; towns of 30k+ split 85 → 78 by sub-districts, 55 → 48 by districts; compactness 0.668 → 0.699 and 0.639 → 0.651; share of each PUMA in one area 0.71 → 0.76 and 0.91 → 0.94; size spread (CV) 0.31 → 0.36 and 0.20 → 0.27; districts under the floor 20 (10 in 3.0). 1,441 community areas renamed; 107 moves applied, 98 not (kept as flags, 210 flags in all). 486 sub-districts and 156 districts keep their 3.0 ID. Review page: "Coherence run review" artifact. Not released.
+
+**Floors 20% lower (owner's call, 2026-12-11).** Compared on fresh runs (`floors31.py`): floors −20% (districts max(120k, 0.4 T), sub-districts 50k / 35k) gave 611 districts; −35% gave 740 (median 280k), too fine. Adopted: floors −20% with the coherent-merge threshold raised from 1.25 to 1.75, which keeps sub-districts at 2,153. Rerun `out31d`; names carried from the reviewed run (`carry31.py` with `NAMES_FROM=out31c/final`), moves carried from the review, 756 changed areas named in a third pass (`out31d/review/group_names3*.csv`) and two district names corrected (`group_zfixes.csv`). Final (`out31d/final/`): 2,153 sub-districts, 605 districts (82 under 200k); against 3.0: rings 98 → 5 and 39 → 1, towns split 85 → 76 and 55 → 44, compactness 0.668 → 0.706 and 0.639 → 0.652, PUMA kept 0.71 → 0.76 and 0.91 → 0.93, size spread 0.31 → 0.43 and 0.20 → 0.31; 12 districts under their floor (3.0: 10), none over the ceiling, every sub-metro with two or more districts; 480 sub-districts and 144 districts keep their 3.0 ID. Review page updated. Not released.
+
+## Geography release 3.1 (2026-12-11): the coherence run installed
+
+The owner asked for the floors −20% candidate (`out31d/final/`) to be released as 3.1, through the same install and rebuild as 3.0.
+
+**Inputs** (`regions/pilot/prep31.py`, run by `install31.sh`): the candidate's tracts and names become the installer's inputs in `out31r/` (same format as `out/geo30_*`). IDs: a sub-district or district that keeps 90% of a 3.0 area's residents both ways keeps its ID, otherwise the next unused (`SD` numbers after the 3.0 maximum, districts after the registry maximum); sub-metros and community areas keep theirs. County codes come from the 3.0 tract file (Connecticut's planning regions, not the old county codes). Repairs: an empty water tract in Alexandria that would have been its own piece moves into a touching area of its county; sub-districts lying in a sub-metro other than their district's (from outlying-town attachment in the coherence run: Columbia County OR, Wilson County TX, one in the Philadelphia metro) move to a touching district of their own sub-metro, as do detached parts; community-level fragments under 15k cut off from their area move to the touching area.
+
+**Install** (`install31.sh`): prep31 → `release30.py` with `GEO_VERSION=3.1 PILOT_OUT=out31r` (limits: districts 120k / 0.4 T to 950k / 1.6 T) → `--names` → demographics, shapes → `release.py --version 3.1` (frozen in `regions/pieces/releases/3.1/`, 34,047 tracts changed piece since 3.0; `release31_map.csv` maps every 3.0 unit, sub-district and community area to its 3.1 areas) → `build_units.py` → `--pops` → `check_metros.py`. A kept piece whose anchor tract left it takes its most populous tract as anchor. `check_metros.py`: districts at least 100k from 3.1; island groups of several community areas, each under 15k, are a note, not a failure (Santa Catalina in the San Pedro district).
+
+**Result.** 3,558 atlas units (3,056 whole counties, 502 pieces of 166 counties); 2,153 sub-districts (median 101k residents; 141 span two or more units); 610 districts (605 outside Puerto Rico); 95 sub-metros; 13,736 community areas. Checks: `check_pieces.py` and `check_metros.py` pass, with island notes for three districts.
+
+**Downstream** as in 3.0: units, 2010 tract mapping, keys (144 key files; 2,153 sub-districts in 2,332 unit parts; 13,736 community areas), QCEW and BEA (sum checks 0 failed), indicators (`check_indicators.py` ok), community files. Pillar and context files are moved from 3.0 (`move30.py` with `OLD_RELEASE=3.0 NEW_RELEASE=3.1`, old units from `regions/pilot/base30/`). Change in the move: a file's sub-district rows need not add up exactly to its unit rows (environment and finance were 1–2% apart), so the shares of each old unit are now rescaled field by field to that unit's own totals, and points are reset to the sum of their components; totals match within 2e-7. Re-cut units' housing medians are dropped before the level medians are recomputed. Economic Base, the list places, atlas geography and place shapes are rebuilt.
+
+**Published** as atlas v270–v271 (2026-12-11; two publishes, 110 MB changed). The app's 32 checks pass; 38 of 38 page tests at 1440 and 390 px (three routes moved to 3.1 units: `06037-48` Downtown LA & Boyle Heights, `06037-03`, `48201-27` Houston: Downtown); the Metro Viewer's sub-district level checked in a browser with no console errors.

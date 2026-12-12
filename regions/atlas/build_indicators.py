@@ -259,9 +259,12 @@ def main():
     tracts = set(unit_of)
     comp = {k: collections.defaultdict(lambda: None) for k in units}
     # subareas: PUMA parts of county pieces, each a set of whole tracts (regions/pieces/crosswalk_tract_subarea.csv)
-    sub_of, sub_piece = {}, {}
+    # (release 3.0: the subareas are sub-districts, which can span units; a part is a subarea's tracts in one unit)
+    sub_of, sub_piece, part_of = {}, {}, {}
     for r in csv.DictReader(open(os.path.join(R, "pieces", "crosswalk_tract_subarea.csv"))):
-        sub_of[r["tract_geoid"]] = r["subarea_id"]; sub_piece[r["subarea_id"]] = r["piece_id"]
+        sub_of[r["tract_geoid"]] = r["subarea_id"]; sub_piece.setdefault(r["subarea_id"], r["piece_id"])
+        part_of[r["tract_geoid"]] = (r["subarea_id"], r["piece_id"])
+    parts = sorted(set(part_of.values()))
     scomp = {k: collections.defaultdict(lambda: None) for k in sub_piece}
     # community areas (docs/specs/community-areas.md, phase 2): groups of whole tracts inside subareas or metro counties;
     # every component summed from tracts as for subareas, QCEW and BEA left out (they would only be the parent's, keyed)
@@ -288,21 +291,29 @@ def main():
     # subareas: 2020 count, estimates base and 2025 estimate from their tracts; 2025 rounded by largest remainder within
     # each piece, so a piece's subareas add up to its 2025 estimate
     s20, sbase, s25 = collections.Counter(), collections.Counter(), collections.Counter()
-    for g, sa in sub_of.items():
-        if g in tre:
-            s20[sa] += tre[g][1]; sbase[sa] += tre[g][2]; s25[sa] += tre[g][3]
-    for p in set(sub_piece.values()):
-        ss = sorted(sa for sa in sub_piece if sub_piece[sa] == p)
-        tot = round(comp[p]["pop2025"]); raw = sum(s25[sa] for sa in ss) or 1
-        x = {sa: s25[sa] * tot / raw for sa in ss}; al = {sa: int(x[sa]) for sa in ss}
-        for sa in sorted(ss, key=lambda sa: -(x[sa] - al[sa]))[:tot - sum(al.values())]:
-            al[sa] += 1
-        for sa in ss:
-            scomp[sa]["pop2020"] = float(s20[sa]); scomp[sa]["pop_base2020"] = sbase[sa]; scomp[sa]["pop2025"] = float(al[sa])
-    # community areas: the same from the tract estimates of every metro county (tract_pop2025_metro.csv), the 2025 estimate
-    # rounded within each parent (subarea, or county without subareas) so a parent's areas add up to it
+    # (3.0: sub-districts cover whole metro counties too, so tract estimates come from every metro county's file)
     trm = {r["tract_geoid"]: (int(r["pop2020"]), float(r["est_base2020"]), float(r["pop2025_est"]))
            for r in csv.DictReader(open(os.path.join(R, "pieces", "tract_pop2025_metro.csv")))}
+    for g, pt in part_of.items():
+        if g in trm:
+            s20[pt] += trm[g][0]; sbase[pt] += trm[g][1]; s25[pt] += trm[g][2]
+        elif g in tre:
+            s20[pt] += tre[g][1]; sbase[pt] += tre[g][2]; s25[pt] += tre[g][3]
+    ppop = {}
+    for p in {pt[1] for pt in parts}:
+        ss = [pt for pt in parts if pt[1] == p]
+        tot = round(comp[p]["pop2025"]); raw = sum(s25[pt] for pt in ss) or 1
+        x = {pt: s25[pt] * tot / raw for pt in ss}; al = {pt: int(x[pt]) for pt in ss}
+        for pt in sorted(ss, key=lambda pt: -(x[pt] - al[pt]))[:tot - sum(al.values())]:
+            al[pt] += 1
+        ppop.update(al)
+    for sa in sub_piece:
+        scomp[sa]["pop2020"] = scomp[sa]["pop_base2020"] = scomp[sa]["pop2025"] = 0.0
+    for pt in parts:
+        sa = pt[0]
+        scomp[sa]["pop2020"] += float(s20[pt]); scomp[sa]["pop_base2020"] += sbase[pt]; scomp[sa]["pop2025"] += float(ppop[pt])
+    # community areas: the same from the tract estimates of every metro county (tract_pop2025_metro.csv), the 2025 estimate
+    # rounded within each parent (subarea, or county without subareas) so a parent's areas add up to it
     c20, cbase, c25, cpar = collections.Counter(), collections.Counter(), collections.Counter(), collections.defaultdict(list)
     for g, k in comm_of.items():
         c20[k] += trm[g][0]; cbase[k] += trm[g][1]; c25[k] += trm[g][2]
@@ -534,9 +545,9 @@ def main():
     # falls back to population
     skey = collections.defaultdict(dict)
     for r in csv.DictReader(open(os.path.join(R, "keys", "keys_subareas.csv"))):
-        skey[r["key_id"]][r["subarea_id"]] = float(r["value"])
+        skey[r["key_id"]][(r["subarea_id"], r["piece_id"])] = float(r["value"])
     def keyed(key_ids):
-        return {sa: sum(skey[k].get(sa, 0.0) for k in key_ids) for sa in sub_piece}
+        return {pt: sum(skey[k].get(pt, 0.0) for k in key_ids) for pt in parts}
     SS_NAICS = {"1011": ["11", "21"], "1012": ["23"], "1013": ["31-33"], "1021": ["22", "42", "44-45", "48-49"], "1022": ["51"],
                 "1023": ["52", "53"], "1024": ["54", "55", "56"], "1025": ["61", "62"], "1026": ["71", "72"], "1027": ["81"]}
     SKEY = {"qcew_estabs": ["est_total"], "qcew_jobs": ["jobs_total"], "qcew_wages": ["wages_total"],
@@ -544,18 +555,22 @@ def main():
             "bea_earnings_pow": ["wages_total"], "bea_transfers": ["res_social_security_income", "res_ssi_pa_income"],
             "bea_personal_income": ["res_wage_selfemp_income", "res_dir_income", "res_social_security_income", "res_ssi_pa_income"]}
     SKEY.update({f"qcew_jobs_{s}": [f"jobs_private_{n}" for n in SS_NAICS[s]] if s in SS_NAICS else ["jobs_private_total"] for s in SUPERSECTORS})
-    spop = {sa: scomp[sa]["pop2025"] for sa in sub_piece}
+    spop = {pt: float(ppop[pt]) for pt in parts}
     by_piece = collections.defaultdict(list)
-    for sa, p in sub_piece.items():
-        by_piece[p].append(sa)
+    for pt in parts:
+        by_piece[pt[1]].append(pt)
     for n in [x for x in names if x.startswith("qcew_") or x in BEA_COMP]:
         if n == "qcew_job_weeks":
             continue
         kv = spop if n == "bea_population" else keyed(SKEY[n])
+        acc = {}
         for p, ss in by_piece.items():
-            v = comp[p][n]; t = sum(kv[sa] for sa in ss); w = kv if t > 0 else spop; t = t if t > 0 else sum(spop[sa] for sa in ss)
-            for sa in ss:
-                scomp[sa][n] = None if v is None else v * w[sa] / t if t else None
+            v = comp[p][n]; t = sum(kv[pt] for pt in ss); w = kv if t > 0 else spop; t = t if t > 0 else sum(spop[pt] for pt in ss)
+            for pt in ss:
+                x = None if v is None else v * w[pt] / t if t else None
+                acc[pt[0]] = x if pt[0] not in acc else (None if acc[pt[0]] is None or x is None else acc[pt[0]] + x)
+        for sa in sub_piece:
+            scomp[sa][n] = acc.get(sa)
     for sa in sub_piece:
         j = scomp[sa]["qcew_jobs"]; scomp[sa]["qcew_job_weeks"] = None if j is None else j * 52
     with open(os.path.join(HERE, "components_subareas.csv"), "w", newline="") as fh:
@@ -753,10 +768,20 @@ def main():
             bad.append(f"{lvl} pop2025 {tot(lvl, 'pop2025'):,.0f} vs covered units {cov:,.0f}")
     for n in ("pop2025", "pop2020", "acs_pop", "qcew_jobs", "qcew_wages", "bea_gdp", "bea_personal_income", "land_sqmi"):
         worst = 0.0
-        for p, ss in by_piece.items():
-            pv = comp[p][n]
-            if pv:
-                sv = sum(scomp[sa][n] or 0 for sa in ss); worst = max(worst, abs(sv - pv) / pv)
+        # (3.0: sub-districts can span units, so they are checked against all the units they cover together)
+        # (a sub-district that touches a unit without a value, such as a Virginia BEA combined area, is left blank, so
+        # it and every unit and sub-district linked to it are left out of the comparison)
+        su = collections.defaultdict(set)
+        for pt in parts:
+            su[pt[0]].add(pt[1])
+        bs = {sa for sa in sub_piece if scomp[sa][n] is None}; bu = set()
+        while True:
+            nbu = bu | {u for sa in bs for u in su[sa]}; nbs = bs | {sa for sa in sub_piece if su[sa] & nbu}
+            if nbu == bu and nbs == bs:
+                break
+            bu, bs = nbu, nbs
+        pv = sum(comp[p][n] or 0 for p in by_piece if p not in bu); sv = sum(scomp[sa][n] or 0 for sa in sub_piece if sa not in bs)
+        worst = abs(sv - pv) / pv if pv else 0.0
         if worst > 1e-6:
             bad.append(f"subareas {n} off their piece by up to {worst:.2e}")
     for n in ("pop2025", "pop2020", "acs_pop", "land_sqmi"):   # community areas add up to their parents

@@ -22,7 +22,7 @@ KEEP = {
     "metros/subregions.geojson": ["subregion_id", "cbsa", "cbsa_title", "name", "pop2025", "units", "districts", "district_view",
                                   "work_inside"],
     "metros/metro_units.geojson": ["unit_id", "cbsa"],
-    "pieces/subareas.geojson": ["subarea_id", "piece_id", "county_fips", "name", "puma_geoid", "kind", "pop2020"],
+    "pieces/subareas.geojson": ["subarea_id", "piece_id", "county_fips", "name", "puma_geoid", "kind", "pop2020", "district_id"],
 }
 COPY = ["atlas/indicators.json"]
 

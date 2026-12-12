@@ -1,5 +1,9 @@
 # Subregions and districts
 
+**Geography release 3.1 (2026-12-11):** sub-districts and districts rebuilt bottom-up from the 3.0 community areas for local coherence (PUMAs as a weak signal, looser size parity, no rings round core cities; `geography-pilot.md`, "Coherence run" and "Geography release 3.1"): 610 districts (605 outside Puerto Rico; floor max(120k, 0.4 × target)), 2,153 sub-districts (median 101k), the same 95 sub-metros.
+
+**Geography release 3.0 (2026-12-11):** districts and sub-metros were redrawn in all 111 metro areas by the rules in `geography-pilot.md` (residents plus a third of jobs; cores first; towns whole; targets by metro size): 551 districts (546 outside Puerto Rico), 95 sub-metros (93 keep their 2.1 IDs), and a new level of 1,844 **sub-districts** between districts and community areas, replacing the PUMA subareas. Atlas units are county × district again, so no unit is split. The sections below describe earlier releases.
+
 Status: built, 2026-11-27 (`regions/metros/`, from atlas units on pieces release 1.3; first built on 1.0.1). The four decisions at the end were taken as proposed; results are under **Built**.
 
 **Display name (2026-12-04):** the viewer calls subregions **Sub-Metros** since atlas v238 ("Metro Divisions" in v237): labels and headings; "sub-metros" in running text; map and table badges SM1, SM2…. IDs, data files, URLs (`#metro-35620-subregion`) and these specs keep "subregion". OMB's metropolitan divisions are a different geography, shown at the pillar views' **Divisions** level.

@@ -183,6 +183,32 @@ def main():
         sk.setdefault(r["key_id"], {})[r["subarea_id"]] = float(r["value"])
     for k, byS in sk.items():
         sraw[k] = {p: [byS.get(sa, 0.0) for sa in ss] for p, ss in subs.items()}
+    # release 3.0: the subareas are sub-districts, which can span units. A unit's shares go to each sub-district's part in
+    # it (its community areas there: components_communities.csv, keys_communities.csv), so subs lists, per unit, every
+    # sub-district touching it, and a sub-district spanning units appears under each
+    if any(r.get("kind") == "subdistrict" for r in csv.DictReader(open(os.path.join(R, "pieces", "subareas_summary.csv")))):
+        ccomp3 = {r["community_id"]: r for r in csv.DictReader(open(os.path.join(HERE, "components_communities.csv")))}
+        ckey3 = {r["community_id"]: r for r in csv.DictReader(open(os.path.join(R, "keys", "keys_communities.csv")))}
+        cu3 = {r["community_id"]: (r["parent_id"], r["unit_id"]) for r in csv.DictReader(open(os.path.join(R, "metros", "crosswalk_community_metro.csv")))}
+        subs = {}
+        for c, (sa, u) in sorted(cu3.items()):
+            if sa not in subs.setdefault(u, []):
+                subs[u].append(sa)
+        for u in subs:
+            subs[u].sort()
+        def cv3(c, k):
+            r = ccomp3.get(c, {})
+            if k == "u_onh":
+                f = lambda x: float(r.get(x) or 0)
+                return max(0.0, f("acs_hisp_base") - sum(f(x) for x in ("acs_hispanic", "acs_nh_white", "acs_nh_black", "acs_nh_asian")))
+            v = r.get(COMP[k][0], "") if k in COMP else ckey3.get(c, {}).get(k, "")
+            return float(v) if v not in ("", None) else 0.0
+        allk = set(COMP) | set(sk)
+        acc = {k: collections.defaultdict(float) for k in allk}
+        for c, (sa, u) in cu3.items():
+            for k in allk:
+                acc[k][(u, sa)] += cv3(c, k)
+        sraw = {k: {u: [acc[k][(u, sa)] for sa in ss] for u, ss in subs.items()} for k in allk}
     info = {k: [v[1], v[2]] for k, v in COMP.items()}
     for r in csv.DictReader(open(os.path.join(R, "keys", "keys_catalog.csv"))):
         info[r["key_id"]] = [r["description"], r["basis"]]

@@ -1,0 +1,582 @@
+cbsa,level,id,action,name,move_to,note
+24860,district,24860-DN01,name,"Greenville, Greer & Taylors",,
+24860,district,24860-DN02,name,"Mauldin, Simpsonville & Laurens",,
+24860,sd,24860-SDN01,name,"Belton, Honea Path & Homeland Park",,
+24860,sd,24860-SDN02,name,"Anderson, Williamston & Powdersville",,
+24860,sd,24860-SDN03,name,Northern Greenville County,,
+24860,sd,24860-SDN04,name,"Berea, Parker & Welcome",,
+24860,sd,24860-SDN06,name,Greer & Taylors,,
+24860,sd,24860-SDN07,name,Wade Hampton & Sugar Creek,,
+24860,sd,24860-SDN05,name,Mauldin & Gantt,,
+24860,sd,24860-SDN08,name,"Simpsonville, Five Forks & Fountain Inn",,
+24860,community,24860-SD004-08,move,,24860-SDN06,Greer city is split: this C sits in the northern-county SD while South Greer is in SDN06; reunite Greer with South Greer and Taylors
+24860,community,24860-SD001-02,rename,Central & Six Mile,,Main place is Central town (100%); Clemson is a separate community
+24860,community,45077-02,rename,Pickens,,Main place is Pickens city (100%); Cedar Rock is obscure
+24860,community,24860-SD002-04,rename,Northlake,,"Main place is Northlake CDP (100%), not Piercetown or Anderson city"
+24860,community,45007-00901-02,rename,Pendleton,,Main place is Pendleton town (100%)
+16860,district,16860-DN01,name,"Chattanooga, Walker & Sequatchie",,
+16860,district,16860-DN02,name,"Hixson, Ooltewah & Catoosa",,
+16860,sd,16860-SDN01,name,Sequatchie Valley,,
+16860,sd,16860-SDN03,name,Downtown Chattanooga & East Ridge,,
+16860,sd,16860-SDN04,name,North Chattanooga & Red Bank,,
+16860,sd,16860-SDN02,name,"Soddy-Daisy, Hixson & Signal Mountain",,
+16860,sd,16860-SDN05,name,Chattanooga: Brainerd & Airport,,
+16860,sd,16860-SDN06,name,Collegedale & Ooltewah,,
+16860,community,16860-SD002-05,move,,16860-SDN03,West Chattanooga/Lookout Mountain sits with Soddy-Daisy and Signal Mountain across the river; it adjoins downtown and South Chattanooga
+16860,community,16860-SD002-10,move,,16860-SDN06,"Harrison is on the east side of Chickamauga Lake, cut off from Soddy-Daisy/Middle Valley; it adjoins Ooltewah and Collegedale"
+16860,community,16860-SD002-13,move,,16860-SDN06,"Savannah Bay is east of Chickamauga Lake next to Harrison/Ooltewah, not Soddy-Daisy; move with Harrison"
+16860,district,16860-DN01,flag,,,District runs from downtown Chattanooga over Walden Ridge to Dunlap and the Sequatchie Valley; Sequatchie SD would sit better in the outer district DN02
+16860,community,16860-SD001-02,rename,Rossville,,Main place is Rossville city (100%); Chattanooga Valley is a separate neighbouring C
+16860,community,16860-SD002-02,rename,South Pittsburg & Jasper,,Main places are South Pittsburg (61%) and Jasper (39%)
+16860,community,16860-SD002-07,rename,Sale Creek & Falling Water,,"Places are Sale Creek, Falling Water and Mowbray; Signal Mountain is a separate C"
+16860,community,16860-SD002-14,rename,Collegedale,,Main place is Collegedale city (100%); Savannah Bay is a different area
+32820,district,32820-DN01,name,"DeSoto, Tate & West Memphis",,
+32820,district,32820-DN02,name,"Memphis: Central, North & South",,
+32820,district,32820-DN03,name,"East Shelby, Tipton & Fayette",,
+32820,sd,32820-SDN01,name,"Hernando, Senatobia & Tunica",,
+32820,sd,32820-SDN02,name,West Memphis & Marion,,
+32820,sd,32820-SDN04,name,Southaven & Horn Lake,,
+32820,sd,32820-SDN11,name,Olive Branch,,
+32820,sd,32820-SDN03,name,Memphis: Whitehaven & Westwood,,
+32820,sd,32820-SDN05,name,"Memphis: Downtown, North & South Memphis",,
+32820,sd,32820-SDN06,name,Memphis: Frayser & Raleigh,,
+32820,sd,32820-SDN07,name,"Memphis: University, Jackson & Lamar",,
+32820,sd,32820-SDN08,name,Memphis: Southeast & Parkway Village,,
+32820,sd,32820-SDN10,name,Memphis: East Memphis,,
+32820,sd,32820-SDN09,name,Covington & Atoka,,
+32820,sd,32820-SDN12,name,Memphis: Cordova,,
+32820,sd,32820-SDN13,name,Memphis: Hickory Hill & Southwind,,
+32820,sd,32820-SDN14,name,Germantown,,
+32820,sd,32820-SDN15,name,Collierville,,
+32820,sd,32820-SDN16,name,Marshall & Benton Counties,,
+32820,sd,32820-SDN17,name,"Oakland, Somerville & Piperton",,
+32820,sd,32820-SDN02,flag,,,West Memphis/Marion (Arkansas) is grouped in a district with DeSoto County MS across the Mississippi with no bridge; put this SD in the Memphis core district DN02
+32820,community,32820-SD006-01,move,,32820-SDN12,Cordova is split: this Cordova C sits with Frayser/Raleigh while the rest of Cordova is in SDN12
+32820,community,32820-SD007-01,rename,Earle,,"Main place is Earle city (100%), not Marion"
+32820,community,32820-SD003-07,rename,Holly Springs,,Main place is Holly Springs city (100%)
+32820,community,32820-SD010-07,rename,Piperton,,Main place is Piperton city (100%)
+32820,community,32820-SD010-05,rename,Somerville,,Main place is Somerville town (100%)
+32820,community,32820-SD009-04,rename,Northeast Memphis,,A bare 'Memphis' for a 19k slice of the city is misleading and duplicates the city name
+28940,sd,28940-SDN04,name,Knoxville: West & Southwest,,
+28940,sd,28940-SDN05,name,Knoxville: North & East,,
+28940,sd,28940-SDN06,name,Knoxville: Downtown & Lonsdale,,
+28940,district,28940-DN01,name,"Anderson, Roane & Loudon",,
+28940,district,28940-DN02,name,Blount & South Knox,,
+28940,sd,28940-SDN01,name,South Knox & Farragut,,
+28940,district,28940-DN03,name,"Suburban Knox, Union & Grainger",,
+28940,sd,28940-SDN02,name,West Knox,,
+28940,sd,28940-SDN03,name,"Powell, Halls & East Knox",,
+28940,sd,28940-SDN07,name,Union & Grainger Counties,,
+28940,community,47093-01502-03,move,,28940-SDN02,Farragut is cut off from South Knox by Fort Loudoun Lake; it adjoins West Knox. Then rename SDN01 to South Knox
+28940,community,28940-SD001-04,rename,Jellico,,Main place is Jellico city (100%); La Follette is the neighbouring C
+28940,community,28940-SD003-03,rename,West Oak Ridge,,Main place is Oak Ridge city (100%) in Roane; Harriman and Kingston are in the neighbouring C
+28940,community,28940-SD004-02,rename,Loudon,,Main place is Loudon city (100%); Ford is obscure
+28940,community,28940-SD002-06,rename,Bean Station,,Main place is Bean Station city (100%)
+34980,sd,34980-SDN15,name,La Vergne,,
+34980,sd,34980-SDN16,name,Smyrna,,
+34980,sd,34980-SDN18,name,Murfreesboro: West & North,,
+34980,sd,34980-SDN19,name,Murfreesboro: East & Southeast,,
+34980,sd,34980-SDN01,name,"Spring Hill, Nolensville & Fairview",,
+34980,sd,34980-SDN02,name,Columbia,,
+34980,sd,34980-SDN03,name,South Spring Hill & Rural Maury,,
+34980,sd,34980-SDN07,name,Brentwood,,
+34980,district,34980-DN01,name,"Nashville: Bellevue, Madison & Donelson",,
+34980,sd,34980-SDN04,name,"Madison, Bordeaux & Cheatham County",,
+34980,sd,34980-SDN05,name,Nashville: Bellevue & Belle Meade,,
+34980,sd,34980-SDN06,name,Nashville: Green Hills & West Nashville,,
+34980,sd,34980-SDN11,name,"Nashville: Donelson, Hermitage & Glencliff",,
+34980,district,34980-DN02,name,"Sumner, Wilson & Robertson",,
+34980,sd,34980-SDN12,name,"Portland, White House & Millersville",,
+34980,sd,34980-SDN14,name,Hendersonville,,
+34980,sd,34980-SDN17,name,Mount Juliet,,
+34980,sd,34980-SDN20,name,Lebanon,,
+34980,district,34980-DN03,name,Central & East Nashville,,
+34980,sd,34980-SDN08,name,"Nashville: Downtown, Midtown & North",,
+34980,sd,34980-SDN09,name,East Nashville,,
+34980,district,34980-DN04,name,Southeast Nashville & Antioch,,
+34980,sd,34980-SDN10,name,Nashville: Southeast & Radnor,,
+34980,sd,34980-SDN13,name,Nashville: Antioch & Priest Lake,,
+34980,community,34980-SD006-02,move,,34980-SD004,"Fairview is in far western Williamson, not near Spring Hill or Nolensville; it adjoins Dickson County"
+34980,community,34980-SD006-01,move,,34980-SD004,Move with Fairview (East): keeps Fairview whole and next to Dickson County
+34980,community,34980-SD006-10,move,,34980-SDN07,"Nolensville is east of Franklin, far from Spring Hill; it borders Brentwood"
+34980,community,34980-SD006-09,move,,34980-SDN07,Move with Nolensville (North) to keep Nolensville whole beside Brentwood
+34980,district,34980-DN01,flag,,,District wraps around the core from Cheatham/Madison via Bellevue and Green Hills to Donelson/Hermitage; Donelson SD would fit the east/southeast district DN04
+34980,sd,34980-SDN14,flag,,,"Goodlettsville is split across three SDs in two districts (C 34980-SD017-06, 34980-SD008-01, 34980-SD008-03); regroup its Cs in one SD"
+34980,community,34980-SD017-02,rename,Pleasant View,,Main place is Pleasant View city (100%); Sycamore is obscure
+34980,community,34980-SD017-01,rename,Ashland City,,Main place is Ashland City town (100%)
+34980,community,34980-SD017-06,rename,Goodlettsville (West),,"Main place is Goodlettsville city (100%), not Madison"
+34980,community,34980-SD018-02,rename,Belle Meade & Forest Hills,,"Places are Forest Hills (56%) and Belle Meade (44%), separate cities"
+34980,community,47015-01,rename,Woodbury,,Main place is Woodbury town (100%); Sunny Slope is obscure
+34980,community,34980-SD004-01,rename,Centerville,,Main place is Centerville town (100%)
+34980,community,34980-SD012-02,rename,Lafayette,,Main place is Lafayette city (100%)
+34980,community,34980-SD008-01,rename,Goodlettsville & Millersville,,"Places are Goodlettsville, Millersville and Shackle Island; White House and Gallatin are not in it"
+34980,community,34980-SD008-02,rename,White House (Sumner),,Main place is White House city (100%); Gallatin is not in it
+12420,district,12420-DN02,name,"Round Rock, Georgetown & Cedar Park",,
+12420,sd,12420-SDN02,name,Leander,,
+12420,sd,12420-SDN04,name,Cedar Park,,
+12420,sd,12420-SDN06,name,Austin: Far North Austin & Pond Springs,,
+12420,sd,12420-SDN14,name,Hutto & Taylor,,
+12420,district,12420-DN04,name,"Northeast Austin, Bastrop & Caldwell",,
+12420,sd,12420-SDN10,name,Austin: North Lamar & North Burnet,,
+12420,sd,12420-SDN11,name,"Austin: East Austin, Mueller & Springdale",,
+12420,sd,12420-SDN12,name,Pflugerville & Wells Branch,,
+12420,sd,12420-SDN13,name,Manor & Northeast Travis,,
+12420,district,12420-DN01,name,Hays County & Lake Travis,,
+12420,district,12420-DN03,name,Central & South Austin,,
+12420,sd,12420-SDN01,name,"Oak Hill, Manchaca & West Lake Hills",,
+12420,sd,12420-SDN03,name,Southwest Austin,,
+12420,sd,12420-SDN05,name,West Austin,,
+12420,sd,12420-SDN07,name,"Austin: Bouldin, Zilker & Garrison Park",,
+12420,sd,12420-SDN08,name,"Austin: Riverside, Montopolis & Onion Creek",,
+12420,sd,12420-SDN09,name,"Austin: Downtown, Hyde Park & Crestview",,
+12420,district,12420-DN04,flag,,,District runs from North Burnet/North Lamar in central Austin out to Luling and Smithville; the Bastrop-Lockhart-Luling SD (12420-SD005) fits the outer Hays district better
+12420,sd,12420-SD013,flag,,,266k SD spans Dripping Springs and Wimberley in west Hays to Elroy and Hornsby Bend in east Travis; split west Hays from Kyle/Buda/Elroy
+12420,community,48453-02-05309-01,move,,12420-SDN08,"Hornsby Bend (east Travis, Del Valle area) has no link to Kyle/Wimberley; it adjoins the airport and southeast Austin"
+12420,community,48453-02-05304-08,move,,12420-SDN08,"Austin-Bergstrom Airport lies beside Montopolis and southeast Austin, not Kyle/Wimberley"
+12420,community,12420-SD013-05,move,,12420-SD012,This C is San Marcos city (100%) yet sits outside the San Marcos SD; reunite it with San Marcos
+12420,community,12420-SD013-05,rename,West San Marcos,,"Main place is San Marcos city (100%), not Wimberley"
+12420,sd,12420-SDN05,flag,,,"Both Cs carry placeholder names ('Austin (North, Northwest)', 'Austin (North, Southwest)') that say nothing; rename for their actual neighbourhoods"
+12420,community,12420-SD002-04,rename,Santa Rita Ranch,,Main place is Santa Rita Ranch CDP (100%); Jinks Branch is obscure
+12420,community,12420-SD006-08,rename,Barton Creek,,"Main place is Barton Creek CDP (100%), outside Austin's Lost Creek/River Hills label"
+12420,community,12420-SD006-01,rename,Lago Vista & Briarcliff,,Places are Lago Vista (66%) and Briarcliff (34%); Leander is not in it
+12420,community,12420-SD006-04,rename,Bee Cave & The Hills,,Places are Bee Cave (59%) and The Hills (41%); clumsy duplicate-style label
+12420,community,12420-SD008-01,rename,West Lake Hills,,Main place is West Lake Hills city (100%); current label duplicates a neighbouring C with '2'
+12420,community,12420-SD009-01,rename,Shady Hollow,,Main place is Shady Hollow CDP (100%)
+12420,community,48453-02-05306-04,rename,UT & Hancock,,Misspelt acronym: University of Texas is UT
+12420,community,48453-02-05307-03,rename,St. Edward's & Bouldin Creek,,Misspelling: St. Edward's (University/neighbourhood)
+19100,district,19100-DN08,name,"Plano, Frisco & Allen",,
+19100,sd,19100-SDN31,name,Richardson & Far North Dallas,,
+19100,sd,19100-SDN34,name,Central Plano,,
+19100,sd,19100-SDN36,name,East Plano,,
+19100,sd,19100-SDN38,name,Allen,,
+19100,district,19100-DN09,name,"McKinney, Wylie & Celina",,
+19100,sd,19100-SDN10,name,"Northlake, Trophy Club & Oak Point",,
+19100,sd,19100-SDN14,name,Denton & Corinth,,
+19100,sd,19100-SDN15,name,Flower Mound & Highland Village,,
+19100,sd,19100-SDN22,name,Little Elm & Paloma Creek,,
+19100,sd,19100-SDN23,name,Carrollton & Far North Dallas,,
+19100,sd,19100-SDN24,name,The Colony & West Frisco,,
+19100,sd,19100-SDN18,name,Coppell & North Irving,,
+19100,sd,19100-SDN19,name,"Irving: Downtown, South & West",,
+19100,sd,19100-SDN25,name,South Carrollton & Addison,,
+19100,sd,19100-SDN28,name,Farmers Branch,,
+19100,district,19100-DN05,name,Best Southwest & Grand Prairie,,
+19100,sd,19100-SDN20,name,Cedar Hill & Duncanville,,
+19100,sd,19100-SDN27,name,"Lancaster, DeSoto & Seagoville",,
+19100,district,19100-DN06,name,Southern & West Dallas,,
+19100,sd,19100-SDN21,name,Dallas: Ledbetter Hills & Far Southwest,,
+19100,sd,19100-SDN26,name,Dallas: West Dallas & Oak Cliff,,
+19100,sd,19100-SDN33,name,Dallas: South Oak Cliff & Fruitdale,,
+19100,sd,19100-SDN39,name,Dallas: Pleasant Grove,,
+19100,district,19100-DN07,name,"Dallas: Downtown, North & East Dallas",,
+19100,sd,19100-SDN29,name,Dallas: North & Northwest Dallas,,
+19100,sd,19100-SDN30,name,Park Cities & Love Field,,
+19100,sd,19100-SDN32,name,Dallas: North Dallas,,
+19100,sd,19100-SDN35,name,Dallas: Downtown & Central,,
+19100,sd,19100-SDN37,name,Dallas: East Dallas,,
+19100,district,19100-DN10,name,"Garland, Mesquite & Richardson",,
+19100,district,19100-DN01,name,"North Fort Worth, Mansfield & Benbrook",,
+19100,sd,19100-SDN03,name,Northwest Fort Worth & Azle,,
+19100,sd,19100-SDN04,name,"Benbrook, Crowley & Burleson",,
+19100,sd,19100-SDN09,name,Far North Fort Worth & Saginaw,,
+19100,sd,19100-SDN12,name,"Mansfield, Kennedale & Forest Hill",,
+19100,district,19100-DN02,name,Central Fort Worth,,
+19100,sd,19100-SDN05,name,"Ridgmar, Ridglea & White Settlement",,
+19100,sd,19100-SDN06,name,Fort Worth: North Side & Diamond Hill,,
+19100,sd,19100-SDN07,name,Fort Worth: Hallmark-Camelot & Wedgwood,,
+19100,sd,19100-SDN08,name,Fort Worth: Fairmount & Rosemont,,
+19100,sd,19100-SDN11,name,East Fort Worth,,
+19100,district,19100-DN03,name,Northeast Tarrant,,
+19100,district,19100-DN04,name,Arlington,,
+19100,sd,19100-SDN13,name,Arlington: Downtown & Southwest,,
+19100,sd,19100-SDN16,name,Arlington: South Arlington,,
+19100,sd,19100-SDN17,name,Arlington: North & East Arlington,,
+19100,sd,19100-SDN01,name,Weatherford & Willow Park,,
+19100,sd,19100-SDN02,name,Wise County,,
+19100,community,19100-SD042-01,move,,19100-SDN38,Fairview and Lucas border Allen (their published SD) and sit far from Princeton/Anna/Melissa
+19100,community,19100-SD019-03,move,,19100-SDN15,"This C is Double Oak town, enclosed by Flower Mound, Highland Village and Lantana; it belongs with them, not the Northlake/Oak Point SD"
+19100,sd,19100-SDN10,flag,,,"228k SD is a crescent around Denton, from Roanoke/Trophy Club via Northlake to Aubrey, Pilot Point, Oak Point and Prosper; split southwest (Roanoke, Trophy Club) from northeast"
+19100,district,19100-DN01,flag,,,"District is a ring around Fort Worth: west Grand Prairie, Mansfield, Crowley, Benbrook, Azle and Saginaw have little to do with each other; split into north and south outer districts"
+19100,sd,19100-SDN39,flag,,,"Its Cs are labelled 'East Dallas' (as are Cs in SDN33) but lie in Pleasant Grove/southeast Dallas, clashing with the real East Dallas in SDN37; rename those Cs"
+19100,community,19100-SD036-05,rename,Far North McKinney,,Main place is McKinney city (100%); Celina is not in it
+19100,community,19100-SD019-03,rename,Double Oak,,"Main place is Double Oak town (100%), not Denton"
+19100,community,19100-SD019-06,rename,Paloma Creek & Providence Village,,Places are Paloma Creek (59%) and Providence Village (41%); 'Spring Hill' is not a local name here
+19100,community,19100-SD019-04,rename,Pilot Point & Aubrey,,Places are Pilot Point (67%) and Aubrey (33%)
+19100,community,19100-SD017-01,rename,Far North Fort Worth (East),,"Main place is Fort Worth city (100%), not Roanoke"
+19100,community,19100-SD019-09,rename,Savannah,,"Main place is Savannah CDP (100%), not Prosper"
+19100,community,19100-SD013-05,rename,Highland Park,,"Main place is Highland Park town (100%), not North Dallas"
+19100,community,19100-SD008-05,rename,Kennedale,,"Main place is Kennedale city (100%), not Arlington"
+19100,community,19100-SD008-04,rename,Rendon,,Main place is Rendon CDP (100%)
+19100,community,19100-SD006-06,rename,Everman,,Main place is Everman city (100%); Forest Hill is a separate C
+19100,community,19100-SD006-02,rename,Edgecliff Village,,Main place is Edgecliff Village town (100%)
+19100,community,19100-SD020-05,rename,Far East Fort Worth,,Main place is Fort Worth city (100%); it is in neither Euless nor Grand Prairie
+19100,community,19100-SD004-03,rename,Wolfe City,,"Main place is Wolfe City (100%), not Commerce"
+19100,community,19100-SD001-09,rename,Ferris,,Main place is Ferris city (100%)
+19100,community,19100-SD033-12,rename,The Homesteads,,Main place is The Homesteads CDP (100%); Wooded Hills is obscure
+19100,community,19100-SD033-13,rename,Alvarado & Venus,,Places are Alvarado (57%) and Venus (43%); The Homesteads is a separate C
+21340,district,21340-DN01,name,Westside & Northeast El Paso,,
+21340,sd,21340-SDN01,name,"Upper Valley, Canutillo & Vinton",,
+21340,sd,21340-SDN02,name,El Paso: Westside,,
+21340,sd,21340-SDN03,name,El Paso: Central,,
+21340,sd,21340-SDN04,name,El Paso: Northeast,,
+21340,district,21340-DN02,name,Eastside & Mission Valley,,
+21340,sd,21340-SDN05,name,El Paso: Cielo Vista,,
+21340,sd,21340-SDN06,name,El Paso: Mission Valley,,
+21340,sd,21340-SDN07,name,El Paso: Eastwood,,
+21340,sd,21340-SDN08,name,El Paso: Far East & Aero Vista,,
+21340,district,21340-DN03,name,Lower Valley & Horizon City,,
+21340,community,21340-SD008-01,move,,21340-SDN04,Northeast El Paso sits with the Westside across the Franklin Mountains; it belongs with the rest of Northeast El Paso
+21340,community,48141-03305-06,move,,21340-SDN03,Central El Paso C east of the mountains is grouped with the Westside; reunite it with Central El Paso
+21340,community,21340-SD005-02,rename,North Socorro & Sparks,,Places are Socorro (64%) and Sparks (36%); Horizon City is a separate C
+21340,community,21340-SD006-01,rename,Fort Bliss,,"Main place is Fort Bliss CDP (72%), not Aero Vista or Central El Paso"
+26420,district,26420-DN09,name,"Baytown, Channelview & Liberty",,
+26420,sd,26420-SDN42,name,Houston: Golfcrest & Meadowbrook,,
+26420,sd,26420-SDN45,name,"Northshore, Cloverleaf & Galena Park",,
+26420,sd,26420-SDN49,name,Channelview,,
+26420,district,26420-DN10,name,"Pasadena, Clear Lake & La Porte",,
+26420,sd,26420-SDN43,name,Houston: Hobby & South Belt,,
+26420,sd,26420-SDN44,name,Friendswood & Baybrook,,
+26420,sd,26420-SDN48,name,Houston: Clear Lake & Sagemont,,
+26420,sd,26420-SDN50,name,"Deer Park, La Porte & Seabrook",,
+26420,district,26420-DN05,name,"Alief, Sharpstown & Uptown",,
+26420,sd,26420-SDN15,name,Houston: Alief,,
+26420,sd,26420-SDN16,name,Houston: Westchase & Briar Forest,,
+26420,sd,26420-SDN18,name,Houston: Memorial & Walnut Bend,,
+26420,sd,26420-SDN22,name,Houston: Westwood & Braeburn,,
+26420,sd,26420-SDN24,name,"Houston: Gulfton, Sharpstown & Mid West",,
+26420,sd,26420-SDN26,name,"Bellaire, Meyerland & Brays Oaks",,
+26420,sd,26420-SDN27,name,"Uptown, Briargrove & Memorial Villages",,
+26420,district,26420-DN06,name,"Heights, Spring Branch & Jersey Village",,
+26420,sd,26420-SDN17,name,Jersey Village & Jamestown Colony,,
+26420,sd,26420-SDN19,name,Winchester Country & Greenwood Forest,,
+26420,sd,26420-SDN23,name,Houston: Spring Branch,,
+26420,sd,26420-SDN25,name,"Houston: Inwood, Fairbanks & Brookhollow",,
+26420,sd,26420-SDN28,name,Willowood & Garden City Park,,
+26420,sd,26420-SDN31,name,Houston: Northline & Garden Oaks,,
+26420,sd,26420-SDN36,name,Houston: The Heights,,
+26420,district,26420-DN07,name,"Houston: Downtown, Third Ward & Sunnyside",,
+26420,sd,26420-SDN30,name,Houston: Sunnyside & South Park,,
+26420,sd,26420-SDN32,name,"Montrose, River Oaks & West University",,
+26420,sd,26420-SDN33,name,Houston: Third Ward & Museum Park,,
+26420,sd,26420-SDN39,name,"Houston: Downtown, East End & Fifth Ward",,
+26420,sd,26420-SDN42,flag,,,"Golfcrest/Meadowbrook (inner southeast Houston by Hobby) is in a district with Baytown and Liberty County; it belongs in DN10 with Hobby, South Belt and Pasadena"
+26420,community,26420-SD012-05,move,,26420-SDN48,"Webster, Nassau Bay and Taylor Lake Village are Clear Lake communities; they adjoin the Clear Lake SD, not Deer Park"
+26420,community,26420-SD015-02,rename,Cleveland,,Main place is Cleveland city (100%); Dayton is a separate C
+26420,community,26420-SD015-09,rename,Bolivar Peninsula,,Main place is Bolivar Peninsula CDP (100%)
+26420,community,26420-SD012-05,rename,Webster & Nassau Bay,,"Places are Webster, Nassau Bay and Taylor Lake Village; Camino South is in Houston, in another C"
+26420,community,26420-SD030-01,rename,Missouri City (Harris County),,Main place is Missouri City (100%); neither Brays Oaks nor Alief
+26420,community,26420-SD046-01,rename,Jersey Village,,Main place is Jersey Village city (54%); Winchester Country is another C
+26420,community,48201-04-04603-05,rename,MacGregor,,Misspelling of MacGregor
+26420,community,48201-04-04603-06,rename,Greater OST / South Union,,OST (Old Spanish Trail) is an acronym
+26420,community,26420-SD031-03,rename,Magnolia Park,,'& Houston' adds nothing; the C is Magnolia Park
+26420,sd,26420-SDN07,name,"Magnolia, Montgomery & Pinehurst",,
+26420,sd,26420-SDN14,name,"Willis, Panorama Village & Grangerland",,
+26420,sd,26420-SDN35,name,Porter & Roman Forest,,
+26420,district,26420-DN04,name,"Klein, Tomball & Champions",,
+26420,sd,26420-SDN12,name,Champions & Willowbrook,,
+26420,sd,26420-SDN13,name,Tomball & Northwest Harris,,
+26420,sd,26420-SDN21,name,Klein & Louetta,,
+26420,sd,26420-SDN29,name,Greenspoint & Bammel,,
+26420,district,26420-DN08,name,"Kingwood, Humble & Spring",,
+26420,sd,26420-SDN37,name,Spring,,
+26420,sd,26420-SDN38,name,Aldine & Oakwilde,,
+26420,sd,26420-SDN40,name,Humble & Northeast Harris,,
+26420,sd,26420-SDN46,name,Atascocita,,
+26420,sd,26420-SDN03,name,"Cypress, Hockley & Katy",,
+26420,sd,26420-SDN06,name,Cinco Ranch & Barker,,
+26420,sd,26420-SDN08,name,North Katy,,
+26420,sd,26420-SDN09,name,South Cy-Fair,,
+26420,district,26420-DN01,name,"Fulshear, Rosenberg & Mission Bend",,
+26420,sd,26420-SDN01,name,Fulshear,,
+26420,sd,26420-SDN02,name,Northwest Fort Bend,,
+26420,sd,26420-SDN04,name,"Sienna, Greatwood & Needville",,
+26420,sd,26420-SDN05,name,"Rosenberg, Richmond & Pecan Grove",,
+26420,district,26420-DN03,name,Sugar Land & Missouri City,,
+26420,sd,26420-SDN11,name,Sugar Land & Stafford,,
+26420,sd,26420-SDN20,name,Missouri City & Fresno,,
+26420,district,26420-DN02,name,Brazoria County,,
+26420,sd,26420-SDN10,name,"Lake Jackson, Angleton & Alvin",,
+26420,sd,26420-SDN34,name,West Pearland & Manvel,,
+26420,sd,26420-SDN41,name,Central & East Pearland,,
+26420,district,26420-DN11,name,Galveston County,,
+26420,sd,26420-SDN47,name,"Friendswood, Dickinson & Santa Fe",,
+26420,sd,26420-SDN51,name,Texas City & La Marque,,
+26420,sd,26420-SDN52,name,Galveston,,
+26420,community,26420-SD004-02,move,,26420-SD002,"Shenandoah and Oak Ridge North adjoin The Woodlands on I-45, not Willis or Grangerland north and east of Conroe"
+26420,community,48167-04702-03,move,,26420-SD022,"Friendswood is cut off from Dickinson and Santa Fe by League City, which it borders; then rename SDN47 Dickinson, Santa Fe & Hitchcock"
+26420,community,26420-SD001-01,rename,Pinehurst,,Main place is Pinehurst CDP (100%)
+26420,community,26420-SD004-02,rename,Shenandoah & Oak Ridge North,,Places are Shenandoah (58%) and Oak Ridge North (42%); not Chateau Woods or Conroe
+26420,community,26420-SD006-05,rename,Hempstead,,"Main place is Hempstead city (100%), not Waller"
+26420,community,26420-SD021-06,rename,Brookside Village,,Main place is Brookside Village city (100%)
+26420,community,26420-SD023-06,rename,Hitchcock,,Main place is Hitchcock city (100%); Santa Fe and La Marque are other Cs
+26420,community,26420-SD023-04,rename,Santa Fe,,Main place is Santa Fe city (100%)
+26420,community,26420-SD024-03,rename,Bacliff & San Leon,,Places are Bacliff (66%) and San Leon (34%); Dickinson is another C
+28660,sd,28660-SDN01,name,"Copperas Cove, Gatesville & Lampasas",,
+28660,sd,28660-SDN02,name,Harker Heights & Fort Hood,,
+28660,sd,28660-SDN03,name,Belton & Nolanville,,
+28660,community,28660-SD005-03,move,,28660-SD006,"This C is Temple city (100%) east of Belton, cut off from Harker Heights and Fort Hood; reunite it with Temple"
+28660,community,28660-SD004-04,move,,28660-SD006,"Oscar lies east of Temple, far from Harker Heights and Fort Hood; it adjoins Temple"
+28660,community,28660-SD004-03,move,,28660-SD006,Move with Oscar (North) so Oscar stays whole next to Temple
+28660,community,28660-SD005-02,rename,Nolanville & Morgan's Point Resort,,"Places are Nolanville (55%) and Morgan's Point Resort (45%), not Fort Hood"
+28660,community,28660-SD004-01,rename,Fort Hood (Main Post),,Main place is Fort Hood CDP (100%); Central Killeen is a separate SD
+32580,district,32580-DN01,name,"Weslaco, Mid-Valley & La Joya",,
+32580,sd,32580-SDN01,name,"Alton, Palmview & La Joya",,
+32580,sd,32580-SDN03,name,"Elsa, Alamo & Donna",,
+32580,sd,32580-SDN04,name,El Monte & Edinburg Acres,,
+32580,sd,32580-SDN05,name,"Weslaco, Mercedes & Progreso",,
+32580,district,32580-DN02,name,McAllen & Mission,,
+32580,district,32580-DN03,name,"Edinburg, Pharr & San Juan",,
+32580,sd,32580-SDN02,name,"Pharr, San Juan & Hidalgo",,
+32580,district,32580-DN01,flag,,,"District wraps around McAllen and Edinburg, joining La Joya/Alton in the west with Weslaco/Mercedes in the east; SDN01 belongs with McAllen & Mission (DN02)"
+32580,community,32580-SD001-03,move,,32580-SD002,This C is Mission city (100%) but sits outside the Mission SD; reunite it with Mission
+32580,community,32580-SD001-02,rename,"Doffing, Penitas & Perezville",,"Places are Doffing (49%), Penitas (29%) and Perezville (21%); La Joya and Sullivan City are another C"
+32580,community,32580-SD007-03,rename,Far Northwest McAllen,,"Main place is McAllen city (100%), not Doffing"
+32580,community,32580-SD001-05,rename,La Homa & North Mission,,Places are La Homa (58%) and Mission (42%); Alton and Palmview are other Cs
+32580,community,32580-SD001-03,rename,Southwest Mission,,Main place is Mission city (100%); La Joya and Sullivan City are not in it
+32580,community,32580-SD008-04,rename,South Alamo & Scissors,,"Places are Midway North, South Alamo and Scissors; Alamo, Donna and Progreso are other Cs"
+41700,district,41700-DN01,name,"Comal, Guadalupe & Medina",,
+41700,sd,41700-SDN14,name,Schertz & Cibolo,,
+41700,sd,41700-SDN15,name,Seguin & McQueeney,,
+41700,district,41700-DN03,name,"Stone Oak, Airport & Northeast Bexar",,
+41700,sd,41700-SDN07,name,San Antonio: Stone Oak,,
+41700,sd,41700-SDN08,name,San Antonio: Far North Side,,
+41700,sd,41700-SDN13,name,San Antonio: Northeast Side,,
+41700,sd,41700-SDN01,name,"Macdona, Sandy Oaks & Sayers",,
+41700,sd,41700-SDN02,name,Far West Bexar,,
+41700,district,41700-DN02,name,San Antonio: Northwest & Far West Side,,
+41700,sd,41700-SDN03,name,San Antonio: Far West Side & Leon Valley,,
+41700,sd,41700-SDN04,name,San Antonio: Medical Center & UTSA,,
+41700,district,41700-DN04,name,San Antonio: West & Southwest Side,,
+41700,sd,41700-SDN05,name,San Antonio: Southwest Side & Lackland,,
+41700,sd,41700-SDN06,name,San Antonio: Westside & Near Northwest,,
+41700,district,41700-DN05,name,"Downtown, Alamo Heights & Southside",,
+41700,sd,41700-SDN09,name,San Antonio: North Central,,
+41700,sd,41700-SDN10,name,San Antonio: Downtown & Westside,,
+41700,sd,41700-SDN11,name,San Antonio: Southeast Side & Brooks,,
+41700,sd,41700-SDN12,name,Alamo Heights & Fort Sam Houston,,
+41700,sd,41700-SDN01,flag,,,"225k SD rings west and south Bexar from Scenic Oaks/Helotes via Macdona and Sandy Oaks to St. Hedwig in the far east; St. Hedwig fits Eastern Bexar (SD009), across the sub-metro line"
+41700,community,48029-01-05914-02,move,,41700-SDN02,"Helotes is in northwest Bexar next to Far West Bexar, not with Macdona, Sandy Oaks or St. Hedwig"
+41700,community,48029-01-05914-01,move,,41700-SDN02,Scenic Oaks adjoins Helotes and Far West Bexar in the northwest; move with Helotes
+41700,district,41700-DN01,flag,,,"Joins Medina, Atascosa and Wilson (SD013, itself a ring around south Bexar) with New Braunfels, Seguin and Boerne; they meet only at the Wilson-Guadalupe line"
+41700,community,41700-SD013-03,rename,Devine,,Main place is Devine city (100%); Castroville and Hondo are other Cs
+41700,community,41700-SD013-01,rename,Hondo,,Main place is Hondo city (100%); Devine is another C
+41700,community,41700-SD013-06,rename,Lytle,,Main place is Lytle city (100%); Ditto is obscure
+41700,community,41700-SD013-05,rename,Charlotte,,Main place is Charlotte city (100%)
+41700,community,41700-SD015-02,rename,Bulverde,,Main place is Bulverde city (100%); Garden Ridge is another C
+41700,community,41700-SD012-04,rename,McQueeney,,Main place is McQueeney CDP (100%)
+41700,community,48187-01,rename,South New Braunfels & Redwood,,"Places are New Braunfels (54%, Guadalupe County part) and Redwood (46%); bare name duplicates the city SD"
+41700,community,41700-SD010-03,rename,Schertz & Randolph AFB,,"Places are Schertz (87%) and Randolph AFB (13%), not Universal City"
+41700,community,41700-SD020-02,rename,St. Hedwig,,Main place is St. Hedwig town (100%)
+41700,community,41700-SD016-01,rename,UTSA (East),,Misspelt acronym: UTSA
+41700,community,48029-01-05910-03,rename,UTSA (West),,Misspelt acronym: UTSA
+36260,sd,36260-SDN03,name,Layton & Kaysville,,
+36260,sd,36260-SDN04,name,North Salt Lake & Woods Cross,,
+36260,sd,36260-SDN05,name,Farmington & Centerville,,
+36260,sd,36260-SDN06,name,Bountiful,,
+36260,sd,36260-SDN01,name,"West Haven, North Ogden & Plain City",,
+36260,sd,36260-SDN02,name,"Roy, South Ogden & Riverdale",,
+36260,sd,36260-SDN01,flag,,,"Morgan County (C 49029-01) sits across the Wasatch with Plain City and Hooper; its only link is Weber Canyon to Uintah/South Weber, so it fits the Riverdale/South Ogden side"
+36260,community,36260-SD001-02,rename,West Point,,Main place is West Point city (100%); Clinton and Clearfield are other Cs
+36260,community,36260-SD001-03,rename,Clinton & Sunset,,Places are Clinton (82%) and Sunset (18%); West Point is another C
+36260,community,36260-SD006-01,rename,Riverdale & Washington Terrace,,Places are Riverdale (51%) and Washington Terrace (49%); South Ogden is another C
+36260,community,36260-SD008-02,rename,South Ogden,,Main place is South Ogden city (100%); Riverdale is another C
+36260,community,36260-SD008-01,rename,Pleasant View,,Main place is Pleasant View city (100%); Farr West is another C
+36260,community,36260-SD005-02,rename,Farr West,,Main place is Farr West city (100%); Plain City and Pleasant View are other Cs
+39340,district,39340-DN01,name,"Lehi, Eagle Mountain & Payson",,
+39340,sd,39340-SDN01,name,"Payson, Santaquin & Nephi",,
+39340,sd,39340-SDN02,name,Saratoga Springs,,
+39340,sd,39340-SDN03,name,Eagle Mountain,,
+39340,sd,39340-SDN04,name,"Highland, Cedar Hills & Alpine",,
+39340,sd,39340-SDN05,name,"American Fork, Pleasant Grove & Lindon",,
+39340,district,39340-DN02,name,"Provo, Orem & Spanish Fork",,
+39340,sd,39340-SDN06,name,Spanish Fork,,
+39340,sd,39340-SDN07,name,Springville & Mapleton,,
+39340,district,39340-DN01,flag,,,"Payson, Santaquin and Nephi (SDN01) are south of Provo-Orem and Spanish Fork, far from Lehi and American Fork; SDN01 belongs in DN02 with Spanish Fork and Springville"
+39340,community,49049-49003-09,move,,39340-SD007,"Provo Airport is at Provo on Utah Lake, nowhere near Saratoga Springs; it adjoins West Provo"
+39340,community,39340-SD005-01,rename,Lindon,,Main place is Lindon city (100%); Lehi is not in it
+39340,community,39340-SD002-04,rename,Mapleton,,Main place is Mapleton city (100%); Spanish Fork is another SD
+41620,sd,41620-SDN03,name,West Jordan & Magna,,
+41620,sd,41620-SDN04,name,West Valley City & Kearns,,
+41620,sd,41620-SDN05,name,Taylorsville,,
+41620,sd,41620-SDN06,name,Salt Lake City: Rose Park & Fairpark,,
+41620,sd,41620-SDN07,name,Salt Lake City: Poplar Grove & Downtown,,
+41620,sd,41620-SDN08,name,"Murray, Holladay & South Salt Lake",,
+41620,sd,41620-SDN11,name,Salt Lake City: Sugar House & Avenues,,
+41620,district,41620-DN01,name,"South Jordan, Herriman & Tooele",,
+41620,sd,41620-SDN01,name,Tooele County,,
+41620,sd,41620-SDN02,name,"Herriman, Riverton & Bluffdale",,
+41620,district,41620-DN02,name,"Sandy, Draper & Midvale",,
+41620,sd,41620-SDN09,name,"Sandy, Midvale & Cottonwood Heights",,
+41620,sd,41620-SDN10,name,Draper,,
+41620,community,49035-01-35011-08,move,,41620-SDN06,"Salt Lake City Airport adjoins Westpointe and Rose Park, not West Jordan"
+41620,community,49035-01-35015-01,move,,41620-SDN07,South Salt Lake borders Central City and Liberty Wells; Millcreek separates it from Holladay and most of Murray
+41620,district,41620-DN01,flag,,,Tooele County is joined to South Jordan and Herriman across the Oquirrh Mountains with no direct road; its link is I-80 to Magna and West Valley (D06)
+41620,community,41620-SD001-01,rename,Wendover,,"Main place is Wendover city (100%), not Grantsville"
+41620,community,41620-SD007-03,rename,West Jordan: Oquirrh,,Main place is West Jordan city (100%); South Jordan is not in it
+41620,community,41620-SD004-05,rename,South Jordan (South),,Main place is South Jordan city (100%); Draper is not in it
+41620,community,41620-SD011-04,rename,East Bench & Yalecrest,,Stray 'KEEP' token in the name
+41620,community,41620-SD013-02,rename,"East Millcreek, East Bench & Yalecrest",,Stray 'KEEP' token in the name
+47260,sd,47260-SDN03,name,York County,,
+47260,sd,47260-SDN04,name,Gloucester & Mathews,,
+47260,sd,47260-SDN10,name,Virginia Beach: Kempsville & Windsor Woods,,
+47260,sd,47260-SDN11,name,Virginia Beach: Bayside,,
+47260,sd,47260-SDN12,name,Virginia Beach: Kings Grant & Great Neck,,
+47260,sd,47260-SDN13,name,Virginia Beach: Landstown & Pungo,,
+47260,district,47260-DN01,name,"Portsmouth, Suffolk & Isle of Wight",,
+47260,sd,47260-SDN01,name,Isle of Wight & Surry,,
+47260,sd,47260-SDN02,name,Suffolk,,
+47260,district,47260-DN02,name,Chesapeake & Currituck,,
+47260,sd,47260-SDN05,name,Chesapeake: Great Bridge & Central,,
+47260,sd,47260-SDN08,name,Grassfield & North Landing,,
+47260,sd,47260-SDN09,name,Chesapeake: South Norfolk & Indian River,,
+47260,district,47260-DN03,name,Norfolk,,
+47260,sd,47260-SDN06,name,"Norfolk: Downtown, Ghent & Norview",,
+47260,sd,47260-SDN07,name,Norfolk: Naval Base & Ocean View,,
+47260,community,47260-SD009-08,move,,47260-SDN13,"This C is rural southern Virginia Beach (North Landing/Pungo), split from its other half in Landstown & Pungo; reunite them"
+47260,community,47260-SD003-01,rename,Gloucester Courthouse,,Main place is Gloucester Courthouse CDP (100%); Ark is obscure
+47260,community,47260-SD009-01,rename,Windsor,,"Main place is Windsor town (100%), not Smithfield or Carrollton"
+47260,community,51710-71002-04,rename,Lafayette & Ballentine Park,,Misspelling of Lafayette
+47260,community,51710-71002-09,rename,Poplar Halls,,Kempsville is a Virginia Beach area (and a C there); this Norfolk C should not reuse it
+40060,sd,40060-SDN06,name,Richmond: The Fan & Northside,,
+40060,sd,40060-SDN08,name,Richmond: East End & South Side,,
+40060,community,51760-76001-02,move,,40060-SDN08,"Huguenot is south of the James, with the rest of Richmond's South Side in SDN08, not with the Fan and Northside"
+40060,community,51760-76001-06,rename,"VCU, Randolph & Byrd Park",,Misspelt acronym: VCU
+40060,district,40060-DN01,name,"Petersburg, Hanover & Powhatan",,
+40060,sd,40060-SDN02,name,Ashland & Atlee,,
+40060,sd,40060-SDN12,name,Mechanicsville,,
+40060,sd,40060-SDN13,name,West Point & New Kent,,
+40060,district,40060-DN01,flag,,,"Horseshoe around Richmond: Sussex, Petersburg and Dinwiddie via Amelia, Powhatan and Goochland to Hanover and King William; these outer areas share no local link"
+40060,community,40060-SD011-02,rename,Ashland,,Main place is Ashland town (100%); Lanes Corner is obscure
+40060,community,51101-01,rename,West Point,,Main place is West Point town (100%); Whitebank is obscure
+40060,district,40060-DN02,name,Chesterfield & Hopewell,,
+40060,sd,40060-SDN01,name,"Swift Creek, Brandermill & Ettrick",,
+40060,sd,40060-SDN03,name,Bon Air & Midlothian,,
+40060,sd,40060-SDN07,name,Meadowbrook & Bellwood,,
+40060,sd,40060-SDN10,name,"Chester, Hopewell & Enon",,
+40060,community,40060-SD003-03,rename,Enon,,Main place is Enon CDP (100%); Bellwood and Bensley are another C
+40060,district,40060-DN03,name,Henrico County,,
+40060,sd,40060-SDN04,name,Tuckahoe & Gayton,,
+40060,sd,40060-SDN05,name,"Lakeside, Laurel & Dumbarton",,
+40060,sd,40060-SDN09,name,Glen Allen & Chamberlayne,,
+40060,sd,40060-SDN11,name,Highland Springs & Sandston,,
+40060,community,40060-SD008-03,rename,Montrose & Sandston,,Places are Montrose (53%) and Sandston (47%); Highland Springs is a separate C
+42660,sd,42660-SDN08,name,"Lynnwood, Edmonds & Mountlake Terrace",,
+42660,sd,42660-SDN14,name,"Mukilteo, North Lynnwood & Picnic Point",,
+42660,sd,42660-SDN18,name,Everett & Eastmont,,
+42660,sd,42660-SDN19,name,"Mill Creek, Silver Firs & North Bothell",,
+42660,district,42660-DN07,name,Outer Snohomish County,,
+42660,sd,42660-SDN15,name,"Marysville, Lake Stevens & Snohomish",,
+42660,sd,42660-SDN15,flag,,,"296k SD at the size ceiling, from Stanwood and Arlington to Monroe and Sultan; split Marysville/Arlington/Stanwood from Snohomish/Monroe/Sultan"
+42660,district,42660-DN08,name,"Bellevue, Redmond & Kirkland",,
+42660,sd,42660-SDN16,name,"Bothell, Kenmore & Lake Forest Park",,
+42660,sd,42660-SDN20,name,"Woodinville, Duvall & Snoqualmie",,
+42660,sd,42660-SDN22,name,Sammamish & Issaquah,,
+42660,district,42660-DN01,name,Gig Harbor & Key Peninsula,,
+42660,district,42660-DN01,flag,,,"District has only 69k (one SD), far below the district range; join it to Tacoma (DN03) via the Narrows Bridge"
+42660,district,42660-DN02,name,"Lakewood, Spanaway & South Hill",,
+42660,sd,42660-SDN01,name,"Graham, Orting & Fort Lewis",,
+42660,sd,42660-SDN02,name,University Place & Lakewood,,
+42660,sd,42660-SDN03,name,"Spanaway, Parkland & Frederickson",,
+42660,sd,42660-SDN11,name,Puyallup & South Hill,,
+42660,community,42660-SD002-02,move,,42660-SDN02,"Steilacoom adjoins Lakewood and University Place on the Sound, not Graham or Orting across JBLM"
+42660,community,42660-SD002-01,move,,42660-SDN02,"DuPont and North Fort Lewis lie along I-5 next to Lakewood; then rename SDN01 Graham, Orting & Buckley"
+42660,community,42660-SD002-03,move,,42660-SDN02,Fort Lewis/McChord base housing adjoins Lakewood; Graham and Orting are across the training lands
+42660,district,42660-DN03,name,"Tacoma, Fife & Bonney Lake",,
+42660,sd,42660-SDN05,name,"Bonney Lake, Sumner & Edgewood",,
+42660,district,42660-DN04,name,"Kent, Federal Way & Auburn",,
+42660,sd,42660-SDN17,name,Auburn & Lakeland,,
+42660,sd,42660-SDN21,name,"Maple Valley, Covington & Enumclaw",,
+42660,sd,42660-SD021,flag,,,"Vashon Island has no ferry to Federal Way; it is reached from West Seattle (Fauntleroy) or Tacoma, so it sits oddly in this SD"
+42660,district,42660-DN05,name,North Seattle & Shoreline,,
+42660,sd,42660-SDN04,name,"Seattle: Ballard, Greenwood & Magnolia",,
+42660,sd,42660-SDN07,name,Shoreline & Northgate,,
+42660,sd,42660-SDN10,name,Seattle: University District & Green Lake,,
+42660,district,42660-DN06,name,"Central, South & West Seattle",,
+42660,sd,42660-SDN06,name,West Seattle,,
+42660,sd,42660-SDN09,name,"Seattle: Downtown, Queen Anne & Eastlake",,
+42660,sd,42660-SDN12,name,Seattle: Capitol Hill & Central Area,,
+42660,sd,42660-SDN13,name,Seattle: Rainier Valley & Beacon Hill,,
+42660,community,42660-SD024-05,move,,42660-SDN13,South Beacon Hill/NewHolly is across the Duwamish from West Seattle; its other half is in SDN13
+42660,community,42660-SD011-02,rename,Lynnwood (South),,'North Lynnwood' is a separate CDP and C; this C is Lynnwood city
+42660,community,42660-SD011-03,rename,Alderwood Manor & Brier,,Places are Alderwood Manor (52%) and Brier (48%); not Lynnwood or Mountlake Terrace
+42660,community,42660-SD011-01,rename,Mountlake Terrace,,Main place is Mountlake Terrace city (100%); Brier is another C
+42660,community,42660-SD012-01,rename,Picnic Point & Meadowdale,,Places are Picnic Point (74%) and Meadowdale (26%); Lake Stickney is another C
+42660,community,42660-SD012-05,rename,Mill Creek,,Main place is Mill Creek city; 'East Mill Creek' is confusable with the Mill Creek East CDP C
+42660,community,42660-SD008-06,rename,Sultan & Woods Creek,,Places are Sultan (50%) and Woods Creek (50%); Snohomish city is another C
+42660,community,42660-SD010-01,rename,Snoqualmie,,Main place is Snoqualmie city (100%); North Bend is another C
+42660,community,42660-SD010-03,rename,North Bend,,Places are North Bend (71%) and Riverbend (29%)
+42660,community,42660-SD010-02,rename,Fall City,,Main place is Fall City CDP (100%); Tokul is obscure
+42660,community,42660-SD002-02,rename,Steilacoom,,Main place is Steilacoom town (100%)
+42660,community,42660-SD002-01,rename,DuPont & North Fort Lewis,,Places are DuPont (60%) and North Fort Lewis (40%)
+42660,community,42660-SD005-03,rename,Fife & Milton,,Places are Fife (56%) and Milton (44%); Edgewood is another C
+42660,community,42660-SD005-06,rename,Edgewood,,Main place is Edgewood city (100%)
+42660,community,42660-SD005-04,rename,Summit,,Main place is Summit CDP (100%); South Hill and Puyallup are other Cs
+42660,community,42660-SD005-02,rename,Waller,,Main place is Waller CDP (100%); Sumner is another C
+42660,community,42660-SD005-09,rename,Sumner,,Main place is Sumner city (100%)
+42660,community,42660-SD020-03,rename,"Southwest Auburn, Pacific & Algona",,"Places are Auburn (62%), Pacific (23%), Algona (15%); Lakeland South is another C"
+42660,community,42660-SD020-05,rename,Black Diamond & Lake Holm,,"Places are Lake Holm (63%) and Black Diamond (37%), not Lake Morton-Berrydale"
+44060,district,44060-DN01,name,North Spokane & Stevens County,,
+44060,sd,44060-SDN02,name,"Mead, Deer Park & Otis Orchards",,
+44060,district,44060-DN02,name,"Spokane Valley, South Hill & West Plains",,
+44060,sd,44060-SDN01,name,West Plains & Glenrose,,
+44060,community,53063-26302-06,move,,44060-SD003,"Liberty Lake adjoins east Spokane Valley, not Mead or Deer Park north of Spokane"
+44060,community,44060-SD002-14,move,,44060-SD003,"This C is Millwood, a town surrounded by Spokane Valley; it belongs in the Spokane Valley SD"
+44060,community,44060-SD002-15,move,,44060-SD003,"South Spokane Valley (South) adjoins the rest of Spokane Valley, not Cheney or Airway Heights on the West Plains"
+44060,community,44060-SD002-14,rename,Millwood,,Main place is Millwood city (100%); Otis Orchards is another C
+44060,community,44060-SD002-17,rename,Otis Orchards-East Farms,,Main place is Otis Orchards-East Farms CDP (100%); Mead is not in it
+44060,community,44060-SD002-07,rename,Deer Park,,Main place is Deer Park city (100%); Mead is another C
+44060,community,44060-SD002-08,rename,Town and Country & Country Homes,,Places are Town and Country (51%) and Country Homes (49%); Fairwood is another C
+44060,community,44060-SD002-09,rename,Fairwood,,Main place is Fairwood CDP (100%); Country Homes is another C
+44060,community,44060-SD001-03,rename,Chewelah,,Main place is Chewelah city (100%)
+44060,community,44060-SD001-05,rename,Suncrest,,Main place is Suncrest CDP (100%)
+44060,community,44060-SD002-04,rename,Airway Heights,,Main place is Airway Heights city (100%); Medical Lake is another C
+44060,community,44060-SD002-02,rename,Medical Lake & Fairchild AFB,,Places are Medical Lake (68%) and Fairchild AFB (32%); Airway Heights is another C
+31540,sd,31540-SDN01,name,"Middleton, DeForest & Stoughton",,
+31540,sd,31540-SDN02,name,Columbia County,,
+31540,sd,31540-SDN03,name,Fitchburg & Verona,,
+31540,sd,31540-SDN07,name,Sun Prairie & Cottage Grove,,
+31540,sd,31540-SDN04,name,Madison: West Side,,
+31540,sd,31540-SDN05,name,Madison: Downtown & South Madison,,
+31540,sd,31540-SDN06,name,Madison: East & North Side,,
+31540,sd,31540-SDN01,flag,,,"173k ring around Madison (Mount Horeb, DeForest, Marshall, Stoughton, Oregon) plus Shorewood Hills and Maple Bluff, enclaves on opposite sides of the city; split west/north from south/east"
+31540,community,55025-02105-06,move,,31540-SDN03,"Oregon borders Fitchburg and Verona south of Madison, far from Middleton, Waunakee and DeForest"
+31540,community,31540-SD005-04,move,,31540-SDN07,"Marshall lies east of Sun Prairie, not near Middleton or Mount Horeb"
+31540,community,31540-SD002-04,rename,Shorewood Hills & Maple Bluff,,Places are Shorewood Hills (62%) and Maple Bluff (38%); Kingsley Corners is obscure
+31540,community,31540-SD002-03,rename,Town of Middleton,,"Main place is Middleton town (100%), not Madison"
+31540,community,31540-SD005-04,rename,Marshall,,Main place is Marshall village (100%)
+31540,community,31540-SD004-03,rename,Windsor,,Main place is Windsor village (100%); Cottage Grove is another C
+31540,community,31540-SD005-02,rename,Cottage Grove,,Main place is Cottage Grove village (100%); Windsor is another C
+31540,community,31540-SD004-01,rename,Wisconsin Dells,,Main place is Wisconsin Dells city (100%)
+31540,community,31540-SD001-04,rename,Brodhead,,Main place is Brodhead city (100%); Monroe is another C
+31540,community,31540-SD001-03,rename,Monroe,,Main place is Monroe city (100%); Brodhead is another C
+31540,community,31540-SD008-01,rename,Monona,,"Main place is Monona city (100%), not Madison"
+33340,sd,33340-SDN09,name,Milwaukee: Northwest Side,,
+33340,sd,33340-SDN11,name,Milwaukee: Sherman Park & Lincoln Creek,,
+33340,sd,33340-SDN14,name,"Milwaukee: East Side, Riverwest & Midtown",,
+33340,sd,33340-SDN15,name,Milwaukee: Near South Side,,
+33340,sd,33340-SDN01,name,"Oconomowoc, Delafield & Hartland",,
+33340,sd,33340-SDN02,name,"Mukwonago, North Prairie & Dousman",,
+33340,sd,33340-SDN04,name,"Pewaukee, Sussex & Lisbon",,
+33340,sd,33340-SDN05,name,Brookfield & Elm Grove,,
+33340,sd,33340-SDN06,name,New Berlin & Muskego,,
+33340,sd,33340-SDN07,name,Menomonee Falls,,
+33340,sd,33340-SDN03,name,Washington County,,
+33340,sd,33340-SDN12,name,Mequon & Cedarburg,,
+33340,sd,33340-SDN13,name,Port Washington & Grafton,,
+33340,sd,33340-SDN08,name,"West Allis, Greenfield & Greendale",,
+33340,sd,33340-SDN10,name,Oak Creek & Franklin,,
+33340,sd,33340-SDN16,name,"Cudahy, St. Francis & South Milwaukee",,
+33340,community,33340-SD008-02,move,,33340-SD007,This C is mostly Waukesha city (73%) but sits with Mukwonago and Dousman; reunite it with the Waukesha SD
+33340,community,33340-SD005-01,rename,Washington Heights,,Milwaukee city (100%) on the Wauwatosa border; 'East Wauwatosa' wrongly suggests the separate city of Wauwatosa
+33340,community,33340-SD006-04,rename,North Prairie & Genesee,,"Places are North Prairie (59%) and Genesee (41%); not Delafield, Summit, Vernon or Mukwonago"
+33340,community,33340-SD006-01,rename,Dousman & Ottawa,,"Places are Ottawa (52%) and Dousman (48%), not Vernon or Mukwonago"
+33340,community,33340-SD006-02,rename,Eagle & Town of Mukwonago,,Places are Mukwonago town (52%) and Eagle (48%); Vernon is not in it
+33340,community,33340-SD009-02,rename,Town of Brookfield,,"Main place is Brookfield town (100%), not Brookfield city or Pewaukee"
+33340,community,33340-SD010-01,rename,Sussex,,Main place is Sussex village (100%); Lisbon is another C
+33340,community,33340-SD006-06,rename,Lisbon & Merton,,Places are Lisbon (51%) and Merton (49%); Sussex is another C
+33340,community,33340-SD012-03,rename,Town of West Bend,,"Main place is West Bend town (100%); not Addison, Kewaskum or Jackson"
+33340,community,33340-SD011-01,rename,Slinger,,"Places are Slinger, Hartford town and Erin; Jackson is another C"
+33340,community,33340-SD012-01,rename,Addison & Polk,,Places are Addison (65%) and Polk (35%); Kewaskum and Jackson are other Cs
+33340,community,33340-SD013-01,rename,Saukville & Town of Cedarburg,,"Places are Cedarburg town, Saukville and Grafton town; Port Washington is another C"
+33340,community,33340-SD013-02,rename,Grafton,,Main place is Grafton village (100%); Cedarburg is another SD
+33340,community,33340-SD013-03,rename,Fredonia & Belgium,,"Places are Fredonia (53%) and Belgium (47%), not Port Washington"

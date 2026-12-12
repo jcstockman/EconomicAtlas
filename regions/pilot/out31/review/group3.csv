@@ -1,0 +1,594 @@
+cbsa,level,id,action,name,move_to,note
+46520,district,46520-DN01,name,"Leeward, Central & North Oahu",,
+46520,sd,46520-SDN01,name,"North Shore, Koolauloa & Waianae",,
+46520,sd,46520-SDN02,name,"Mililani, Wahiawa & Schofield",,
+46520,sd,46520-SDN03,name,Kapolei & Makakilo,,
+46520,district,46520-DN02,name,"Waipahu, Pearl City & West Honolulu",,
+46520,sd,46520-SDN04,name,"Waipahu, Waikele & Mililani Mauka",,
+46520,sd,46520-SDN05,name,Pearl City & Aiea,,
+46520,sd,46520-SDN06,name,"Moanalua, Aliamanu & Hickam",,
+46520,sd,46520-SDN07,name,"Honolulu: Downtown, Kalihi & Kakaako",,
+46520,sd,46520-SDN08,name,"Honolulu: Liliha, Kalihi Valley & Nuuanu",,
+46520,district,46520-DN03,name,"Waikiki, East Honolulu & Windward Oahu",,
+46520,sd,46520-SDN09,name,"Honolulu: Manoa, Makiki & Waikiki",,
+46520,sd,46520-SDN10,name,Kailua & Kaneohe,,
+46520,sd,46520-SDN11,name,Honolulu: Kaimuki & Diamond Head,,
+46520,sd,46520-SDN12,name,East Honolulu & Waimanalo,,
+46520,community,46520-SD008-04,move,,46520-SDN03,"Waianae coast is split: Nanakuli/Maili sit with Mililani/Wahiawa, Waianae/Makaha with North Shore (no road round Kaena Pt). Rejoin the coast with Kapolei, its only road link"
+46520,community,46520-SD008-03,move,,46520-SDN03,"Maili: part of Waianae coast; links only via Farrington Hwy through Kapolei/Nanakuli, not to Mililani/Wahiawa. Apply after Nanakuli move"
+46520,community,46520-SD008-02,move,,46520-SDN03,Waianae: no road link to North Shore (Kaena Point); belongs with Maili/Nanakuli and Kapolei. Then SDN01 = North Shore & Koolauloa
+46520,community,46520-SD008-01,move,,46520-SDN03,"Makaha: goes with Waianae (apply after Waianae move); SDN03 would become Kapolei, Makakilo & Waianae Coast"
+46520,community,15003-02-00307-03,move,,46520-SDN02,Mililani Mauka split from Mililani Town into another district; locals see Mililani as one town. SDN04 would become Waipahu & Waikele
+46520,community,46520-SD001-02,rename,Wahiawa,,Non-ASCII duplicate label 'Wahiawa: Wahiawa'; area is Wahiawa CDP
+46520,community,46520-SD009-01,rename,Schofield Barracks,,Area is 100% Schofield Barracks CDP; Wheeler Field is a different base
+46520,community,46520-SD009-03,rename,Royal Kunia,,Area is 100% Royal Kunia CDP; not Waipahu
+46520,community,46520-SD009-07,rename,Waipio & Waikele,,Area is Waipio 62% and Waikele 38%; Waipahu proper is in neighbouring areas
+46520,community,46520-SD002-07,rename,Halawa,,Area is 100% Halawa CDP; Aiea and Hickam are elsewhere
+46520,community,46520-SD002-02,rename,Pearl City (Central),,Area is 100% Pearl City CDP; Aiea not in it
+46520,community,46520-SD002-05,rename,Waimalu,,Area is 100% Waimalu CDP
+19780,district,19780-DN01,name,"Des Moines, Waukee & Indianola",,
+19780,sd,19780-SDN02,name,Des Moines: Downtown & Northwest,,
+19780,sd,19780-SDN03,name,Des Moines: East & South Sides,,
+19780,sd,19780-SDN05,name,"Altoona, Newton & Pleasant Hill",,
+19780,district,19780-DN02,name,"West Des Moines, Urbandale & Ankeny",,
+19780,sd,19780-SDN01,name,"Johnston, Grimes & Polk City",,
+19780,sd,19780-SDN04,name,Ankeny & Bondurant,,
+19780,district,19780-DN01,flag,,,"Core Des Moines wrapped by exurbs on three sides (Perry/Adel, Winterset/Indianola, Newton) while inner West Des Moines is in DN02; swap SD001 Waukee into DN02 or split"
+19780,community,19077-01,rename,Guthrie County,,Obscure label; the area is the whole of Guthrie County
+19780,community,19780-SD004-03,rename,Carlisle,,Area is 100% Carlisle city; Summerset is a tiny obscure place
+19780,community,19780-SD006-06,rename,Fort Des Moines,,Area is 100% Des Moines city; Altoona is not in it
+19780,community,19780-SD005-02,rename,North Ankeny,,Garbled label; area is 100% Ankeny city
+19780,community,19780-SD005-01,rename,Polk City,,Area is 100% Polk City; Ankeny not in it
+14260,sd,14260-SDN01,name,Middleton & Rural Canyon County,,
+14260,sd,14260-SDN03,name,Caldwell,,
+14260,district,14260-DN01,name,"Boise, Kuna & Emmett",,
+14260,sd,14260-SDN02,name,"Kuna, Emmett & Homedale",,
+14260,sd,14260-SDN05,name,Boise: West Boise,,
+14260,sd,14260-SDN06,name,"Boise: Downtown, North End & Southeast",,
+14260,district,14260-DN02,name,"Meridian, Eagle & Star",,
+14260,sd,14260-SDN04,name,Meridian,,
+14260,community,16045-01,move,,14260-SD004,"SDN02 scatters Emmett (Gem Co), Kuna, Homedale (Owyhee) and Robie Creek across 4 counties; Emmett's link is Hwy 16 to Star/Eagle"
+14260,community,16073-01,move,,14260-SDN01,Homedale (Owyhee Co) is tied to Marsing and rural Canyon County across the Snake; no link to Kuna/Boise
+14260,sd,14260-SDN02,flag,,,"Even after moving Emmett and Homedale, Robie Creek (Boise Co mountains) sits with Kuna; better with NE Boise/foothills. Rename to Kuna & South Boise if moves applied"
+14260,community,14260-SD005-02,rename,South Boise City,,Contradictory label 'North Boise City & Far South Boise City' for a south Ada part of Boise city
+16980,district,16980-DN09,name,"Cicero, Berwyn & Southwest Side",,
+16980,sd,16980-SDN26,name,"La Grange, Western Springs & Lyons",,
+16980,sd,16980-SDN33,name,"Burbank, Bridgeview & Summit",,
+16980,sd,16980-SDN34,name,Cicero & Berwyn,,
+16980,sd,16980-SDN35,name,Chicago: Garfield Ridge & Clearing,,
+16980,sd,16980-SDN43,name,"Chicago: Chicago Lawn, Ashburn & West Lawn",,
+16980,district,16980-DN12,name,"Little Village, Bridgeport & Hyde Park",,
+16980,sd,16980-SDN41,name,Chicago: Little Village & Brighton Park,,
+16980,sd,16980-SDN49,name,"Chicago: Pilsen, Bridgeport & New City",,
+16980,sd,16980-SDN51,name,Chicago: Englewood & Greater Grand Crossing,,
+16980,sd,16980-SDN54,name,"Chicago: Bronzeville, Hyde Park & Woodlawn",,
+16980,district,16980-DN13,name,Far South Side,,
+16980,sd,16980-SDN44,name,"Auburn Gresham, Beverly & Evergreen Park",,
+16980,sd,16980-SDN55,name,Chicago: Chatham & Roseland,,
+16980,sd,16980-SDN56,name,Chicago: South Shore & Southeast Side,,
+16980,sd,16980-SDN24,name,"Melrose Park, Maywood & Bellwood",,
+16980,sd,16980-SDN25,name,"Elmwood Park, Franklin Park & River Grove",,
+16980,sd,16980-SDN27,name,"Brookfield, Forest Park & Riverside",,
+16980,sd,16980-SDN32,name,Oak Park & River Forest,,
+16980,district,16980-DN11,name,Chicago: Northwest & West Sides,,
+16980,sd,16980-SDN30,name,"Norwood Park, Jefferson Park & Norridge",,
+16980,sd,16980-SDN31,name,Chicago: Portage Park & Dunning,,
+16980,sd,16980-SDN36,name,"Chicago: Austin, Humboldt Park & Hermosa",,
+16980,sd,16980-SDN39,name,Chicago: Logan Square & Irving Park,,
+16980,sd,16980-SDN40,name,Chicago: Albany Park & North Park,,
+16980,sd,16980-SDN42,name,Chicago: Garfield Park & North Lawndale,,
+16980,sd,16980-SDN47,name,"Chicago: Uptown, Edgewater & Lincoln Square",,
+16980,district,16980-DN14,name,"Chicago: Downtown, Lincoln Park & Lake View",,
+16980,sd,16980-SDN46,name,Chicago: West Town & Near West Side,,
+16980,sd,16980-SDN50,name,Chicago: Lake View & Lincoln Park,,
+16980,sd,16980-SDN52,name,Chicago: Near North Side,,
+16980,sd,16980-SDN53,name,Chicago: Loop & Near South Side,,
+16980,district,16980-DN03,name,"Elgin, Aurora & Fox Valley",,
+16980,sd,16980-SDN02,name,"Carpentersville, Geneva & Batavia",,
+16980,sd,16980-SDN04,name,Aurora & Montgomery,,
+16980,sd,16980-SDN05,name,St. Charles & South Elgin,,
+16980,district,16980-DN04,name,"Naperville, Wheaton & Carol Stream",,
+16980,sd,16980-SDN07,name,East Aurora & Warrenville,,
+16980,sd,16980-SDN09,name,"Wheaton, Carol Stream & Glendale Heights",,
+16980,district,16980-DN08,name,"Downers Grove, Lombard & Elmhurst",,
+16980,sd,16980-SDN15,name,"Downers Grove, Woodridge & Darien",,
+16980,sd,16980-SDN16,name,"Addison, Bensenville & Wood Dale",,
+16980,sd,16980-SDN19,name,Lombard & Villa Park,,
+16980,sd,16980-SDN23,name,Elmhurst,,
+16980,district,16980-DN02,name,"McHenry County, Mundelein & Highland Park",,
+16980,sd,16980-SDN01,name,"McHenry, Woodstock & Harvard",,
+16980,sd,16980-SDN03,name,"Crystal Lake, Lake in the Hills & Algonquin",,
+16980,sd,16980-SDN13,name,"Mundelein, Vernon Hills & Lake Zurich",,
+16980,sd,16980-SDN22,name,"Highland Park, Buffalo Grove & Deerfield",,
+16980,district,16980-DN07,name,"Waukegan, Gurnee & Round Lake",,
+16980,sd,16980-SDN12,name,"Round Lake Beach, Grayslake & Fox Lake",,
+16980,sd,16980-SDN17,name,"Waukegan, Gurnee & North Chicago",,
+16980,sd,16980-SDN57,name,"Hammond, East Chicago & Munster",,
+16980,sd,16980-SDN58,name,"Crown Point, Schererville & St. John",,
+16980,sd,16980-SDN59,name,"Gary, Griffith & Lake Station",,
+16980,sd,16980-SDN60,name,Merrillville & Hobart,,
+16980,sd,16980-SDN21,name,"Orland Park, Tinley Park & Oak Forest",,
+16980,sd,16980-SDN38,name,"Chicago Heights, Park Forest & Homewood",,
+16980,sd,16980-SDN48,name,"Calumet City, Lansing & Harvey",,
+16980,district,16980-DN06,name,"Schaumburg, Arlington Heights & Des Plaines",,
+16980,sd,16980-SDN11,name,"Schaumburg, Hoffman Estates & Palatine",,
+16980,sd,16980-SDN18,name,Des Plaines & Elk Grove Village,,
+16980,sd,16980-SDN20,name,"Arlington Heights, Mount Prospect & Wheeling",,
+16980,district,16980-DN10,name,"Evanston, Skokie & North Shore",,
+16980,sd,16980-SDN28,name,"Park Ridge, Niles & Morton Grove",,
+16980,sd,16980-SDN29,name,"Wilmette, Glenview & Northbrook",,
+16980,sd,16980-SDN37,name,Skokie & Lincolnwood,,
+16980,sd,16980-SDN45,name,Evanston,,
+16980,district,16980-DN01,name,"DeKalb, Oswego & Bolingbrook",,
+16980,sd,16980-SDN06,name,"Romeoville, Plainfield & Crest Hill",,
+16980,sd,16980-SDN14,name,Bolingbrook,,
+16980,district,16980-DN05,name,"Joliet, New Lenox & Frankfort",,
+16980,sd,16980-SDN08,name,Joliet & Shorewood,,
+16980,sd,16980-SDN10,name,"New Lenox, Frankfort & Lockport",,
+16980,community,17031-04-03167-03,move,,16980-SDN55,Roseland is split between SDN44 and SDN55; rejoin Roseland & Pullman (South) with the other Roseland areas
+16980,community,16980-SD037-02,move,,16980-SDN53,The Loop is split; Loop (Northwest) sits with Near North Side across the river; rejoin with the rest of the Loop
+16980,district,16980-DN11,flag,,,Reaches from North Lawndale on the West Side to lakefront Uptown/Edgewater; SDN47 Uptown & Edgewater fits better with Lake View in DN14 (room under 950k)
+16980,community,16980-SD025-01,move,,16980-SDN05,"SDN02 wraps around Elgin and St. Charles, joining Dundee/Carpentersville with Geneva/Batavia. Put Geneva with St. Charles (Tri-Cities)"
+16980,community,16980-SD025-04,move,,16980-SDN05,Batavia belongs with Geneva and St. Charles (Tri-Cities); apply after Geneva move. SDN05 would become St. Charles & Geneva & Batavia
+16980,community,16980-SD022-05,move,,16980-SDN05,Geneva (East) goes with Geneva and the Tri-Cities rather than Carpentersville
+16980,community,16980-SD025-02,move,,16980-SDN04,North Aurora is Aurora's northern neighbour; after these moves SDN02 becomes Carpentersville & West Kane
+16980,community,16980-SD057-03,move,,16980-SDN22,"Lake Forest/Highwood are North Shore lakefront towns adjoining Highland Park, not tied to Wauconda/Lake Zurich across the county"
+16980,community,16980-SD055-04,move,,16980-SDN22,Lake Bluff/Green Oaks go with Lake Forest (apply after Lake Forest move); SDN22 could become Highland Park & Lake Forest
+16980,district,16980-DN02,flag,,,"Spans from Marengo/Harvard in far western McHenry to the Lake Michigan shore at Highland Park, while Waukegan sits in DN07; a McHenry vs Lake split would read better"
+16980,community,16980-SD041-04,move,,16980-SDN12,Antioch is in the Chain O'Lakes/Lake Villa area next to Fox Lake; no close tie to Waukegan/Zion
+16980,community,17097-09701-06,move,,16980-SDN12,Lindenhurst adjoins Lake Villa and goes with Round Lake area rather than Waukegan
+16980,community,16980-SD008-03,move,,16980-SDN38,Hazel Crest (lower-income south suburb) lumped with affluent Orland/Palos/Lemont; it adjoins Homewood/Flossmoor in SDN38
+16980,community,16980-SD008-02,move,,16980-SDN38,Country Club Hills adjoins Matteson/Flossmoor/Hazel Crest; has little to do with Orland Park and Lemont
+16980,community,16980-SD009-01,move,,16980-SDN48,Markham adjoins Harvey and Posen in SDN48; separate low-income city absorbed into Orland/Tinley sub-district
+16980,community,16980-SD053-02,move,,16980-SDN20,SDN11 is 323k (over size); Rolling Meadows adjoins Arlington Heights and fits SDN20
+16980,community,16980-SD050-01,move,,16980-SD049,Channahon/Minooka are split; this area sits with Frankfort/New Lenox east of Joliet while the rest of Channahon/Minooka is in SD049
+16980,community,16980-SD060-05,rename,Bellwood,,Area is 100% Bellwood; Broadview and Berkeley are in other areas
+16980,community,16980-SD060-09,rename,Forest Park & Broadview,,Area is Forest Park 59% and Broadview 41%; Bellwood/Berkeley not in it
+16980,community,16980-SD060-01,rename,Hillside & Berkeley,,Area is Hillside 51% and Berkeley 49%; Westchester not in it
+16980,community,16980-SD060-04,rename,Westchester,,Area is 100% Westchester; Hillside not in it
+16980,community,16980-SD024-02,rename,Montgomery,,Area is 100% Montgomery village; not West Aurora or Sugar Grove
+16980,community,16980-SD025-02,rename,North Aurora,,Area is 100% North Aurora; Batavia not in it
+16980,community,16980-SD023-02,rename,Gilberts,,Area is 100% Gilberts; Pingree Grove and West Dundee not in it
+16980,community,16980-SD023-01,rename,Hampshire & Huntley,,Area is Hampshire 65% and Huntley 35%; not Elgin or Pingree Grove
+16980,community,16980-SD019-02,rename,Woodridge (North),,Area is 100% Woodridge; named Downers Grove
+16980,community,16980-SD020-04,rename,Burr Ridge,,Area is 100% Burr Ridge
+16980,community,16980-SD057-03,rename,Lake Forest & Highwood,,Area is Lake Forest 77% and Highwood 23%; Waukegan is not in it
+16980,community,16980-SD055-04,rename,Lake Bluff & Green Oaks,,Area is Lake Bluff 67% and Green Oaks 33%; Waukegan and Lake Forest are not in it
+16980,community,16980-SD057-01,rename,Lincolnshire,,Area is 100% Lincolnshire; Vernon Hills and Deerfield not in it
+16980,community,16980-SD056-02,rename,West Waukegan & Grandwood Park,,Area is Waukegan 52% and Grandwood Park 48%; obscure label
+16980,community,16980-SD002-01,rename,Dyer,,Area is 100% Dyer town; not Schererville
+16980,community,18111-01,rename,Newton County,,Enos is obscure; area is Newton County (Kentland)
+16980,community,16980-SD006-07,rename,Midlothian,,Area is 100% Midlothian
+16980,community,16980-SD009-01,rename,Markham,,Area is 100% Markham
+16980,community,16980-SD009-02,rename,"Posen, Robbins & Dixmoor",,Area is Posen/Dixmoor/Robbins; Midlothian and Markham not in it
+16980,community,16980-SD006-05,rename,Crestwood,,Area is 100% Crestwood
+16980,community,16980-SD006-01,rename,Hickory Hills & Palos Park,,Area is Hickory Hills 72% and Palos Park 28%
+16980,community,16980-SD006-03,rename,Palos Heights,,Garbled repeated label; area is 100% Palos Heights
+16980,community,16980-SD008-04,rename,Flossmoor & Olympia Fields,,Area is Flossmoor 65% and Olympia Fields 35%; Homewood is a separate area
+16980,community,16980-SD009-04,rename,Riverdale & Calumet Park,,Area is Riverdale/Chicago/Calumet Park; Dolton and Blue Island not in it
+16980,community,16980-SD010-04,rename,Glenwood & Thornton,,Area is Glenwood 72% and Thornton 28%
+16980,community,16980-SD010-06,rename,Sauk Village & Lynwood,,Area is Sauk Village 53% and Lynwood 47%; Ford Heights is elsewhere
+16980,community,16980-SD010-03,rename,South Chicago Heights & Ford Heights,,Area is South Chicago Heights/Ford Heights/Steger; not Chicago Heights proper
+16980,community,17031-02-03101-03,rename,South Barrington,,Area is 100% South Barrington
+16980,community,16980-SD054-04,rename,Prospect Heights,,Area is 100% Prospect Heights city; not Mount Prospect
+16980,community,16980-SD030-05,rename,Glencoe & Northfield,,Area is Glencoe 51% and Northfield 49%; Winnetka not in it
+16980,community,16980-SD030-06,rename,Winnetka & Kenilworth,,Area is Winnetka 84% and Kenilworth 16%; Glencoe not in it
+16980,community,16980-SD049-03,rename,Montgomery (South),,Area is 100% Montgomery village; not Yorkville
+16980,community,16980-SD049-08,rename,Minooka,,Area is 100% Minooka
+16980,community,16980-SD049-05,rename,Channahon,,Area is 100% Channahon; not Minooka
+16980,community,16980-SD049-09,rename,Boulder Hill,,Area is Boulder Hill 55% and Aurora 45%
+16980,community,16980-SD059-05,rename,Crete & Steger,,Area is Crete 68% and Steger 32%; University Park not in it
+16980,community,16980-SD059-03,rename,University Park & Monee,,Area is University Park 45% and Monee 35%; Beecher not in it
+16980,community,16980-SD059-04,rename,Beecher & Peotone,,Area is Beecher 60% and Peotone 40%; Monee not in it
+16980,community,16980-SD059-02,rename,Mokena,,Area is 100% Mokena
+26900,district,26900-DN01,name,"Hendricks, Johnson & Morgan Counties",,
+26900,sd,26900-SDN01,name,"Brownsburg, Avon & Danville",,
+26900,sd,26900-SDN02,name,Plainfield,,
+26900,sd,26900-SDN07,name,Franklin & Bargersville,,
+26900,sd,26900-SDN15,name,Shelby County,,
+26900,district,26900-DN01,flag,,,"Wraps the west and south of Marion County from Brownsburg to Shelbyville with no shared identity; Hendricks SDs (SDN01, SDN02) fit better with Boone in DN02"
+26900,district,26900-DN02,name,"Hamilton, Madison & Boone Counties",,
+26900,sd,26900-SDN16,name,"Elwood, Alexandria & Pendleton",,
+26900,sd,26900-SDN17,name,Anderson,,
+26900,district,26900-DN03,name,"Indianapolis: Downtown, West & South Sides",,
+26900,sd,26900-SDN03,name,Indianapolis: West Side & Speedway,,
+26900,sd,26900-SDN06,name,Indianapolis: Southside & Beech Grove,,
+26900,sd,26900-SDN09,name,Indianapolis: Downtown & Near Eastside,,
+26900,sd,26900-SDN12,name,Indianapolis: Franklin Township,,
+26900,district,26900-DN04,name,Indianapolis: North Side,,
+26900,sd,26900-SDN04,name,Indianapolis: Pike Township & Eagle Creek,,
+26900,sd,26900-SDN05,name,Indianapolis: Guion Creek,,
+26900,sd,26900-SDN08,name,Indianapolis: Midtown,,
+26900,sd,26900-SDN10,name,Indianapolis: Nora & Allisonville,,
+26900,district,26900-DN05,name,"East Side, Lawrence & Hancock County",,
+26900,sd,26900-SDN11,name,Indianapolis: Far Eastside & Irvington,,
+26900,sd,26900-SDN13,name,Lawrence,,
+26900,sd,26900-SDN14,name,Geist & Fall Creek,,
+26900,community,18013-01,rename,Brown County,,Obscure label; the area is the whole of Brown County (Nashville)
+26900,community,26900-SD010-03,rename,"Elwood, Alexandria & Chesterfield",,Garbled label 'Florida & Elwood & Alexandria'; area is Elwood/Alexandria/Chesterfield
+26900,community,26900-SD010-02,rename,"Lapel, Edgewood & Pendleton",,Idlewold is obscure; area is Lapel/Edgewood/Pendleton
+48620,sd,48620-SDN02,name,Wichita: West Side,,
+48620,sd,48620-SDN03,name,"Wichita: Downtown, Central & South",,
+48620,sd,48620-SDN04,name,Wichita: Southeast & Greenwich Heights,,
+48620,sd,48620-SDN05,name,Wichita: East Side & Northeast,,
+48620,sd,48620-SDN01,name,"Derby, Bel Aire & Newton",,
+48620,community,48620-SD002-01,move,,48620-SDN03,Far Southwest Wichita is on the opposite side of town from Greenwich Heights; adjoins South Wichita in SDN03
+48620,sd,48620-SDN01,flag,,,"Ring around Wichita: Newton/Bel Aire/Valley Center (north), Maize/Goddard/Cheney (west), Derby/Haysville/Wellington (south); split into north and south sub-districts"
+48620,community,48620-SD006-06,rename,Mulvane & Clearwater,,Area is Mulvane 67% and Clearwater 33%; Haysville and Derby not in it
+48620,community,48620-SD005-04,rename,Maize,,Area is 100% Maize city; not Wichita
+48620,community,48620-SD005-05,rename,Park City,,Garbled label; area is Park City 57% and Wichita 43%; Bel Aire not in it
+31140,sd,31140-SDN04,name,Charlestown & North Clark County,,
+31140,sd,31140-SDN05,name,Jeffersonville & Clarksville,,
+31140,community,21215-01,rename,Spencer County,,Obscure label; the area is the whole of Spencer County (Taylorsville)
+31140,district,31140-DN01,name,"South End, Jeffersontown & East End",,
+31140,sd,31140-SDN01,name,Louisville: Riverport & Jefferson Forest,,
+31140,sd,31140-SDN02,name,Louisville: Dixie Highway & Iroquois Park,,
+31140,sd,31140-SDN07,name,Louisville: Preston Highway & McNeely Lake,,
+31140,sd,31140-SDN08,name,"St. Matthews, Lyndon & Hurstbourne",,
+31140,sd,31140-SDN09,name,Jeffersontown & Bardstown Road,,
+31140,sd,31140-SDN10,name,Louisville: East End & Prospect,,
+31140,sd,31140-SDN11,name,Floyds Fork & Middletown,,
+31140,district,31140-DN01,flag,,,C-shaped arc around the core from Riverport/Dixie Highway in the southwest to Prospect in the northeast; split South End from East End
+31140,district,31140-DN02,name,Central Louisville,,
+31140,sd,31140-SDN03,name,Louisville: Downtown & West End,,
+31140,sd,31140-SDN06,name,Louisville: Highlands & Southeast,,
+31140,community,31140-SD009-01,rename,Shively,,Area is 100% Shively city
+31140,community,31140-SD011-06,rename,Lyndon,,Area is 100% Lyndon city
+31140,community,31140-SD011-03,rename,St. Matthews,,Area is 100% St. Matthews city
+31140,community,31140-SD012-04,rename,Middletown & Douglass Hills,,Area is Middletown 72% and Douglass Hills 28%
+30460,district,30460-DN01,name,"Georgetown, Nicholasville & Winchester",,
+30460,district,30460-DN02,name,Lexington,,
+30460,sd,30460-SDN01,name,Lexington: North & East Side,,
+30460,sd,30460-SDN02,name,Lexington: South Side,,
+30460,sd,30460-SDN03,name,"Lexington: Downtown, Gardenside & Zandale",,
+12940,sd,12940-SDN04,name,Baton Rouge: University Acres & Bocage,,
+12940,sd,12940-SDN06,name,Baton Rouge: Eastgate & Sherwood Forest,,
+12940,district,12940-DN01,name,"Central, Zachary & Shenandoah",,
+12940,sd,12940-SDN01,name,"Port Allen, New Roads & the Felicianas",,
+12940,sd,12940-SDN03,name,Zachary & Baker,,
+12940,sd,12940-SDN05,name,"Central, Monticello & Merrydale",,
+12940,district,12940-DN02,name,"Livingston, Ascension & Iberville",,
+12940,sd,12940-SDN02,name,"Plaquemine, St. Gabriel & Pierre Part",,
+12940,sd,12940-SDN07,name,"Prairieville, Gonzales & St. Amant",,
+12940,sd,12940-SDN01,flag,,,Joins West Baton Rouge/Pointe Coupee (west bank) with East Feliciana and St. Helena far to the east; keep the west-bank parishes together and send the east-bank parishes north of Zachary
+12940,community,22037-01,move,,12940-SDN03,East Feliciana adjoins Zachary in north East Baton Rouge; no link to Port Allen across the river
+12940,community,22125-01,move,,12940-SDN03,West Feliciana (east bank) adjoins Zachary; tied to the Hwy 61 corridor not West Baton Rouge
+12940,community,22125-02,move,,12940-SDN03,Angola is in West Feliciana; move with Flower Hill (apply after that move)
+12940,community,22091-01,move,,12940-SD004,"St. Helena Parish adjoins Livingston Parish; after the Feliciana moves it would be cut off from SDN01, which becomes Port Allen & New Roads"
+12940,community,12940-SD001-04,move,,12940-SDN04,A 2.4k sliver of University Acres (Baton Rouge city) sits in a rural west-bank sub-district; rejoin University Acres
+12940,community,12940-SD001-02,rename,Port Allen,,Area is 100% Port Allen; Addis is a separate area
+12940,community,22077-01,rename,Pointe Coupee Parish,,Obscure label; area is Pointe Coupee Parish (New Roads)
+12940,community,22037-01,rename,East Feliciana Parish,,Obscure label; area is East Feliciana Parish
+12940,community,22125-01,rename,West Feliciana Parish,,Obscure label; area is West Feliciana Parish outside Angola
+35380,sd,35380-SDN05,name,New Orleans: Uptown & Garden District,,
+35380,sd,35380-SDN06,name,"New Orleans: Mid-City, Central City & Treme",,
+35380,sd,35380-SDN07,name,New Orleans: Gentilly & Lakeview,,
+35380,sd,35380-SDN09,name,New Orleans: Algiers & Downtown,,
+35380,sd,35380-SDN11,name,New Orleans East,,
+35380,district,35380-DN01,name,"West Bank, River Parishes & St. Bernard",,
+35380,sd,35380-SDN01,name,St. Charles Parish,,
+35380,sd,35380-SDN03,name,"Marrero, Westwego & Avondale",,
+35380,sd,35380-SDN08,name,"Harvey, Terrytown & Gretna",,
+35380,sd,35380-SDN10,name,"Chalmette, Meraux & Belle Chasse",,
+35380,district,35380-DN02,name,Metairie & Kenner,,
+35380,sd,35380-SDN02,name,Kenner,,
+35380,sd,35380-SDN04,name,"Metairie, River Ridge & Harahan",,
+35380,community,35380-SD011-03,move,,35380-SDN11,Village de L'Est is a New Orleans East neighbourhood (city of New Orleans) cut off from St. Bernard by canals; adjoins Little Woods
+35380,community,35380-SD004-01,move,,35380-SDN08,Belle Chasse is on the west bank (road link to Terrytown/Gretna); Chalmette across the Mississippi has only a ferry
+35380,community,35380-SD004-02,move,,35380-SDN08,Lower Plaquemines west bank goes with Belle Chasse (apply after it); SDN10 then = St. Bernard Parish
+35380,community,35380-SD011-03,rename,Village de L'Est,,Misspelling of Village de L'Est
+35380,community,22071-02403-04,rename,Behrman & McDonogh,,Capitalisation error in McDonogh
+35380,community,35380-SD002-05,rename,Marrero,,Contradictory label; area is 100% Marrero
+35380,community,35380-SD002-02,rename,Westwego & Bridge City,,Area is Westwego/Bridge City/Elmwood; not Marrero
+35380,community,35380-SD003-01,rename,Woodmere,,Area is 100% Woodmere; Estelle is a separate area
+35380,community,35380-SD002-04,rename,Lafitte & Grand Isle,,Lower Jefferson Parish (Grand Isle/Lafitte area) is not part of Marrero
+14460,sd,14460-SDN18,name,Woburn & Winchester,,
+14460,sd,14460-SDN22,name,"Malden, Medford & Everett",,
+14460,sd,14460-SDN23,name,"Melrose, Wakefield & Reading",,
+14460,district,14460-DN02,name,"Boston, Brookline & Chelsea",,
+14460,sd,14460-SDN17,name,"Boston: West Roxbury, Roslindale & Hyde Park",,
+14460,sd,14460-SDN20,name,Boston: Allston-Brighton,,
+14460,sd,14460-SDN21,name,Brookline,,
+14460,sd,14460-SDN24,name,Boston: Roxbury & Mission Hill,,
+14460,sd,14460-SDN25,name,"Boston: Back Bay, Fenway & South End",,
+14460,sd,14460-SDN26,name,Boston: Dorchester & Mattapan,,
+14460,sd,14460-SDN28,name,"Boston: Downtown, Charlestown & East Boston",,
+14460,sd,14460-SDN29,name,Boston: South Boston & North Dorchester,,
+14460,sd,14460-SDN07,name,"Derry, Londonderry & Windham",,
+14460,sd,14460-SDN09,name,"Salem, Hampstead & Plaistow",,
+14460,sd,14460-SDN37,name,"Portsmouth, Hampton & Seabrook",,
+14460,community,14460-SD018-01,move,,14460-SDN37,"Exeter is a Seacoast town (adjoins Stratham/Hampton), long grouped with Portsmouth; it sits oddly with Salem and the inland towns"
+14460,community,33015-00801-13,move,,14460-SDN07,"Salem NH is on the I-93 corridor with Windham/Derry/Londonderry (adjoins Windham); SDN09 would become Raymond, Hampstead & Plaistow"
+14460,district,14460-DN01,name,Merrimack Valley & Cape Ann,,
+14460,sd,14460-SDN14,name,Haverhill & Methuen,,
+14460,sd,14460-SDN16,name,Lawrence,,
+14460,sd,14460-SDN19,name,Andover & North Andover,,
+14460,sd,14460-SDN32,name,"Gloucester, Ipswich & Hamilton",,
+14460,sd,14460-SDN34,name,Newburyport & Amesbury,,
+14460,district,14460-DN03,name,"Lynn, Salem & Peabody",,
+14460,sd,14460-SDN33,name,Lynn & Saugus,,
+14460,sd,14460-SDN35,name,Peabody & Danvers,,
+14460,sd,14460-SDN38,name,"Salem, Beverly & Marblehead",,
+14460,community,25009-00704-03,move,,14460-SDN35,Lynnfield adjoins Peabody/Saugus and has no tie to Gloucester/Cape Ann at the other end of SDN32
+14460,community,14460-SD004-01,move,,14460-SDN35,Middleton adjoins Danvers/Peabody; with Lynnfield moved it fits the Peabody & Danvers sub-district
+14460,sd,14460-SDN05,name,"Franklin, Walpole & Foxborough",,
+14460,sd,14460-SDN10,name,"Needham, Wellesley & Dedham",,
+14460,sd,14460-SDN15,name,"Norwood, Stoughton & Canton",,
+14460,sd,14460-SDN27,name,Quincy & Milton,,
+14460,sd,14460-SDN31,name,"Weymouth, Braintree & Randolph",,
+14460,sd,14460-SDN30,name,Brockton,,
+14460,sd,14460-SDN36,name,"Bridgewater, Abington & Whitman",,
+14460,sd,14460-SDN39,name,"Hingham, Marshfield & Scituate",,
+14460,sd,14460-SDN02,name,Marlborough & Hudson,,
+14460,sd,14460-SDN03,name,"Natick, Ashland & Hopkinton",,
+14460,sd,14460-SDN04,name,"Acton, Concord & Sudbury",,
+14460,sd,14460-SDN06,name,Framingham,,
+14460,sd,14460-SDN13,name,Waltham,,
+14460,sd,14460-SDN01,name,"Chelmsford, Dracut & Westford",,
+14460,sd,14460-SDN08,name,Lowell,,
+14460,sd,14460-SDN11,name,"Billerica, Tewksbury & Wilmington",,
+14460,sd,14460-SDN12,name,"Burlington, Lexington & Bedford",,
+14460,community,14460-SD016-09,rename,"Plaistow, Newton & Kensington",,Garbled label; Seabrook and Kingston are not in it
+14460,community,14460-SD016-04,rename,Hampstead & Sandown,,Area is Hampstead 58% and Sandown 42%
+14460,community,14460-SD016-02,rename,"Deerfield, Northwood & Candia",,Area is Deerfield/Northwood/Candia; Auburn and Chester are a separate area
+14460,community,14460-SD016-05,rename,Epping & Raymond,,Area is Epping 53% and Raymond 47%
+14460,community,14460-SD016-03,rename,Atkinson & East Derry,,Area is Atkinson 54% and Derry 46%; not Hampstead
+14460,community,14460-SD016-08,rename,Kingston & Brentwood,,Area is Kingston 58% and Brentwood 42%; Seabrook is on the coast
+14460,community,14460-SD016-06,rename,Nottingham & Raymond,,Area is Nottingham and Raymond CDP; Epping and Northwood not in it
+14460,community,14460-SD016-07,rename,Fremont & Danville,,Area is Fremont 52% and Danville 48%
+14460,community,14460-SD018-02,rename,Seabrook & Hampton Falls,,Area is Seabrook/Hampton Beach/Hampton Falls; Kingston is inland
+14460,community,14460-SD017-03,rename,Barrington,,Area is 100% Barrington
+14460,community,14460-SD004-01,rename,Middleton,,Area is 100% Middleton town; not Peabody
+14460,community,14460-SD005-02,rename,"Hamilton, Manchester & Essex",,Area is Hamilton/Manchester-by-the-Sea/Essex; Topsfield and Wenham are elsewhere
+14460,community,14460-SD004-03,rename,Topsfield & Wenham,,Area is Topsfield 57% and Wenham 43%
+14460,community,14460-SD002-04,rename,Amesbury,,Area is 100% Amesbury
+14460,community,14460-SD002-05,rename,Salisbury,,Area is 100% Salisbury; not Amesbury/Merrimac
+14460,community,14460-SD002-02,rename,Boxford & Rowley,,Area is Boxford 57% and Rowley 43%
+14460,community,14460-SD002-01,rename,Georgetown & Groveland,,Area is Georgetown 56% and Groveland 44%
+14460,community,14460-SD007-01,rename,Medfield & Dover,,Area is Medfield 68% and Dover 32%; Westwood not in it
+14460,community,14460-SD007-02,rename,Westwood,,Area is 100% Westwood; Dover is elsewhere
+14460,community,14460-SD014-02,rename,Plymouth Center & The Pinehills,,Garbled repeated label; area is Plymouth CDP and The Pinehills
+14460,community,14460-SD012-03,rename,Kingston & North Plymouth,,Garbled label; area is Kingston CDP and North Plymouth CDP
+14460,community,14460-SD026-03,rename,East Natick,,Area is 100% Natick; not the far north
+14460,community,14460-SD026-02,rename,Wayland & Cochituate,,Area is Wayland/Cochituate; not Natick
+14460,community,14460-SD026-01,rename,Sudbury,,Area is 100% Sudbury; Stow is elsewhere
+14460,community,14460-SD024-01,rename,Maynard & Stow,,Area is Maynard 60% and Stow 40%; Sudbury not in it
+14460,community,14460-SD032-02,rename,Tyngsborough,,Area is 100% Tyngsborough; not Chelmsford
+14460,community,14460-SD034-02,rename,Bedford & Pinehurst,,Area is Bedford 62% and Pinehurst 38%
+49340,sd,49340-SDN04,name,Worcester: Downtown & West Side,,
+49340,sd,49340-SDN06,name,Worcester: East Side & Southeast,,
+49340,sd,49340-SDN07,name,Worcester: Greendale & Burncoat,,
+49340,district,49340-DN01,name,"Fitchburg, Leominster & Gardner",,
+49340,sd,49340-SDN01,name,"Gardner, Athol & Winchendon",,
+49340,sd,49340-SDN05,name,Fitchburg,,
+49340,sd,49340-SDN09,name,"Leominster, Lancaster & Lunenburg",,
+49340,community,49340-SD007-01,move,,49340-SDN09,Clinton is split: half sits with Gardner/Athol; rejoin the Lancaster & Clinton area in SDN09
+49340,district,49340-DN02,name,"Shrewsbury, Milford & Southbridge",,
+49340,sd,49340-SDN02,name,"Holden, Auburn & Spencer",,
+49340,sd,49340-SDN03,name,"Southbridge, Webster & Oxford",,
+49340,sd,49340-SDN08,name,"Milford, Northbridge & Uxbridge",,
+49340,sd,49340-SDN10,name,"Shrewsbury, Westborough & Grafton",,
+49340,community,25027-00506-05,move,,49340-SDN03,SDN02 arcs round the west of Worcester from Holden to Auburn/Millbury; Auburn adjoins Oxford/Charlton on the I-395/Rte 20 corridor
+49340,community,25027-00506-06,move,,49340-SDN08,Millbury adjoins Sutton/Grafton (Blackstone Valley); SDN02 would then be Holden & Spencer & Rutland
+49340,community,49340-SD007-01,rename,Clinton & Sterling,,Area is Clinton 52% and Sterling 48%; Westminster not in it
+49340,community,49340-SD005-05,rename,Westminster & Ashburnham,,Area is Westminster 57% and Ashburnham 43%; Sterling not in it
+49340,community,49340-SD006-04,rename,"Barre, Hubbardston & Princeton",,Garbled label; Templeton and Athol are not in it
+49340,community,49340-SD005-01,rename,Athol,,Garbled label; area is 100% Athol CDP
+49340,community,49340-SD005-03,rename,Templeton,,Area is 100% Templeton
+49340,community,49340-SD005-02,rename,"Athol, Phillipston & Royalston",,Garbled label; area is Athol/Phillipston/Royalston
+49340,community,49340-SD005-04,rename,Winchendon,,Area is 100% Winchendon
+49340,community,49340-SD007-03,rename,"Bolton, Harvard & Devens",,Area is Bolton/Harvard/Devens; Lancaster is a separate area
+49340,community,49340-SD007-02,rename,Lancaster & Clinton,,Area is Lancaster 55% and Clinton 45%; Bolton not in it
+49340,community,49340-SD006-07,rename,Holden,,Area is 100% Holden
+49340,community,49340-SD006-08,rename,West Boylston,,Area is 100% West Boylston
+49340,community,49340-SD006-03,rename,"Rutland, Hardwick & Oakham",,Area is Rutland/Hardwick/Oakham; Holden and West Boylston not in it
+49340,community,49340-SD006-02,rename,North & West Brookfield,,Area is North and West Brookfield; Leicester and Spencer not in it
+49340,community,49340-SD001-04,rename,Leicester,,Area is 100% Leicester
+49340,community,49340-SD006-05,rename,Spencer,,Area is 100% Spencer
+49340,community,49340-SD001-02,rename,Charlton,,Area is 100% Charlton
+49340,community,49340-SD001-01,rename,Sturbridge & Fiskdale,,Area is Fiskdale/Sturbridge; Charlton not in it
+49340,community,49340-SD001-03,rename,Dudley,,Area is 100% Dudley
+49340,community,49340-SD002-01,rename,Douglas & East Webster,,Garbled label; area is Douglas 57% and Webster 43%
+49340,community,49340-SD002-02,rename,Sutton & Whitinsville,,Garbled label; area is Sutton 60% and Whitinsville 40%
+49340,community,49340-SD004-03,rename,"Blackstone, Mendon & Millville",,Area is Blackstone/Mendon/Millville; Uxbridge not in it
+49340,community,49340-SD004-01,rename,Uxbridge,,Area is 100% Uxbridge
+49340,community,49340-SD004-02,rename,Upton & Hopedale,,Area is Upton 57% and Hopedale 43%; Grafton not in it
+49340,community,49340-SD002-03,rename,Grafton,,Area is 100% Grafton; Upton not in it
+49340,community,49340-SD002-04,rename,Northbridge,,Area is 100% Northbridge
+49340,community,49340-SD003-01,rename,Boylston & Berlin,,Area is Boylston 61% and Berlin 39%; Northborough not in it
+49340,community,49340-SD003-02,rename,Northborough,,Area is 100% Northborough
+12580,sd,12580-SDN07,name,"Baltimore: Downtown, Southwest & Cherry Hill",,
+12580,sd,12580-SDN08,name,Baltimore: Park Heights & Northwest,,
+12580,sd,12580-SDN11,name,"Baltimore: Midtown, Hampden & Guilford",,
+12580,sd,12580-SDN14,name,Baltimore: Fells Point & Highlandtown,,
+12580,sd,12580-SDN15,name,Baltimore: Belair-Edison & Northeast,,
+12580,district,12580-DN01,name,"Catonsville, Pikesville & Owings Mills",,
+12580,sd,12580-SDN04,name,"Reisterstown, Owings Mills & North County",,
+12580,sd,12580-SDN06,name,"Pikesville, Randallstown & Milford Mill",,
+12580,community,12580-SD017-04,move,,12580-SDN16,SDN04 joins Reisterstown/Owings Mills (NW county) with Honeygo and Bowleys Quarters 25+ miles east; Honeygo adjoins Perry Hall/White Marsh
+12580,community,12580-SD018-06,move,,12580-SDN18,Bowleys Quarters is on the Middle River peninsula next to Middle River/Essex; no tie to Owings Mills
+12580,sd,12580-SDN04,flag,,,"Check Kingsville (12580-SD013-08) and Hamlet Farms: if they lie in the east county they also belong with Perry Hall (SDN16), not Reisterstown"
+12580,district,12580-DN02,name,"Towson, Perry Hall & Dundalk",,
+12580,sd,12580-SDN09,name,Cockeysville & Timonium,,
+12580,sd,12580-SDN10,name,Towson,,
+12580,sd,12580-SDN16,name,"Perry Hall, Parkville & Carney",,
+12580,sd,12580-SDN18,name,"Dundalk, Essex & Middle River",,
+12580,district,12580-DN03,name,Harford County,,
+12580,sd,12580-SDN19,name,"Aberdeen, Edgewood & Havre de Grace",,
+12580,sd,12580-SDN20,name,Bel Air,,
+12580,community,24025-00601-05,move,,12580-SDN20,SDN19 rings Bel Air: Fallston and rural north Harford sit with the Route 40 towns; Fallston adjoins Bel Air
+12580,community,24025-00601-02,move,,12580-SDN20,Rural north Harford adjoins Bel Air North; SDN19 would then be the Route 40 towns (Edgewood to Havre de Grace)
+12580,community,24025-00601-01,move,,12580-SDN20,Rural north Harford goes with Bel Air (apply with the North Harford Heights move); SDN20 becomes Bel Air & North Harford
+12580,sd,12580-SDN05,name,"Odenton, Severn & Crofton",,
+12580,sd,12580-SDN12,name,"Annapolis, Parole & Edgewater",,
+12580,sd,12580-SDN13,name,"Glen Burnie, Ferndale & Brooklyn Park",,
+12580,sd,12580-SDN17,name,"Severna Park, Pasadena & Arnold",,
+12580,sd,12580-SDN01,name,"Elkridge, Ilchester & North Laurel",,
+12580,sd,12580-SDN02,name,Columbia,,
+12580,sd,12580-SDN03,name,Ellicott City,,
+12580,community,12580-SD013-03,rename,Garrison,,Area is 100% Garrison CDP
+12580,community,12580-SD013-04,rename,Randallstown,,Garbled label; area is 100% Randallstown
+12580,community,12580-SD017-01,rename,Overlea,,Area is 100% Overlea; Rosedale and Carney not in it
+12580,community,12580-SD017-03,rename,Perry Hall,,Garbled label; area is 100% Perry Hall
+12580,community,12580-SD018-05,rename,Edgemere,,Area is 100% Edgemere; not Dundalk
+12580,community,12580-SD016-06,rename,Timonium & Lutherville,,Area is Timonium/Lutherville/Hampton; Mays Chapel is a separate area
+12580,community,12580-SD016-01,rename,Mays Chapel,,Area is 100% Mays Chapel; Timonium not in it
+12580,community,12580-SD020-04,rename,Perryman & Aberdeen Proving Ground,,Area is Perryman/APG; Riverside and Abingdon not in it
+12580,community,12580-SD001-01,rename,Fort Meade & Jessup,,Area is Fort Meade 59% and Jessup 41%; Linthicum is elsewhere
+12580,community,12580-SD002-01,rename,Linthicum,,Garbled label; area is 100% Linthicum
+38860,sd,38860-SDN02,name,"Brunswick, Bath & Yarmouth",,
+38860,sd,38860-SDN04,name,"South Portland, Westbrook & Gorham",,
+38860,community,38860-SD003-02,move,,38860-SDN04,"SDN02 runs from Bath to the Sebago Lakes region; Standish adjoins Gorham/Windham, not Brunswick/Bath"
+38860,community,38860-SD003-03,move,,38860-SDN04,Raymond/Naples/Casco adjoin Windham; Lakes Region has no tie to Bath/Brunswick
+38860,community,38860-SD003-01,move,,38860-SDN04,Bridgton/Sebago go with Raymond and Standish (apply after those moves)
+38860,community,38860-SD003-07,move,,38860-SDN02,Falmouth is a north-side suburb adjoining Cumberland/Yarmouth; sits oddly with South Portland and Scarborough
+38860,community,38860-SD006-02,move,,38860-SDN03,Kennebunk/Kennebunkport are coastal towns tied to Biddeford/Saco (Kennebunkport adjoins Biddeford); not Sanford's hill towns
+38860,sd,38860-SDN01,name,"Sanford, Kennebunk & Waterboro",,
+38860,sd,38860-SDN03,name,"Biddeford, Saco & Old Orchard Beach",,
+38860,community,38860-SD003-09,rename,Cumberland & Yarmouth,,Garbled label; area is Cumberland/Yarmouth; Freeport and Falmouth not in it
+38860,community,38860-SD003-10,rename,Freeport,,Area is Freeport 77% and Brunswick 23%; Yarmouth not in it
+38860,community,38860-SD003-01,rename,"Bridgton, Sebago & Harrison",,Area is Sebago/Bridgton/Harrison; Raymond and Standish not in it
+38860,community,38860-SD003-02,rename,Standish,,Area is 100% Standish
+38860,community,38860-SD003-03,rename,"Raymond, Naples & Casco",,Area is Raymond/Naples/Casco in near-equal parts
+38860,community,38860-SD003-12,rename,Bowdoin & Richmond,,Area is Bowdoin 64% and Richmond 36%; Topsham not in it
+38860,community,38860-SD003-11,rename,Topsham,,Area is 100% Topsham
+38860,community,38860-SD003-08,rename,New Gloucester & North Yarmouth,,Area is New Gloucester 64% and North Yarmouth 36%; Gray not in it
+38860,community,38860-SD003-06,rename,Gray,,Area is 100% Gray
+38860,community,38860-SD003-07,rename,Falmouth,,Area is 100% Falmouth; Cumberland not in it
+38860,community,38860-SD001-05,rename,Cape Elizabeth,,Area is 100% Cape Elizabeth; not Scarborough
+38860,community,38860-SD001-02,rename,Oak Hill & West Scarborough,,Area is Oak Hill/Scarborough; not Gorham
+38860,community,38860-SD005-05,rename,Wells,,Area is 100% Wells; Kennebunk not in it
+38860,community,38860-SD005-02,rename,North & South Berwick,,Area is North Berwick/South Berwick; Lebanon not in it
+38860,community,38860-SD006-02,rename,Kennebunk & Kennebunkport,,Area is Kennebunk/Kennebunkport; Wells and Hollis not in it
+38860,community,38860-SD006-01,rename,"Lyman, Arundel & Dayton",,Garbled label; area is Lyman/Arundel/Dayton
+38860,community,38860-SD004-01,rename,Lebanon & Acton,,Area is Lebanon 64% and Acton 36%; Berwick not in it
+38860,community,38860-SD004-05,rename,Hollis & Limington,,Area is Hollis 55% and Limington 45%
+38860,community,38860-SD004-04,rename,Waterboro,,Area is Waterboro/Lake Arrowhead; not Hollis
+38860,community,38860-SD004-03,rename,Shapleigh & Alfred,,Area is Shapleigh 53% and Alfred 47%
+38860,community,38860-SD004-02,rename,Parsonsfield & Limerick,,Area is Parsonsfield 51% and Limerick 49%
+19820,district,19820-DN01,name,"Livingston, Novi & North Oakland",,
+19820,sd,19820-SDN01,name,"Novi, Commerce & Lyon",,
+19820,district,19820-DN02,name,"Troy, Pontiac & Rochester Hills",,
+19820,sd,19820-SDN05,name,Waterford Township,,
+19820,sd,19820-SDN06,name,West Bloomfield Township,,
+19820,sd,19820-SDN09,name,Pontiac & Auburn Hills,,
+19820,sd,19820-SDN18,name,Rochester Hills & Rochester,,
+19820,sd,19820-SDN19,name,Troy,,
+19820,district,19820-DN03,name,South Oakland,,
+19820,sd,19820-SDN07,name,Farmington Hills & Farmington,,
+19820,sd,19820-SDN12,name,Birmingham & Bloomfield,,
+19820,sd,19820-SDN13,name,Southfield,,
+19820,sd,19820-SDN17,name,"Royal Oak, Oak Park & Madison Heights",,
+19820,district,19820-DN04,name,"North Macomb, St. Clair & Lapeer",,
+19820,district,19820-DN06,name,"Warren, Sterling Heights & Clinton Township",,
+19820,sd,19820-SDN24,name,"Clinton, Harrison & Mount Clemens",,
+19820,sd,19820-SDN25,name,"St. Clair Shores, Roseville & Eastpointe",,
+19820,sd,19820-SDN02,name,Canton Township,,
+19820,sd,19820-SDN04,name,Plymouth & Northville,,
+19820,sd,19820-SDN08,name,"Westland, Garden City & Inkster",,
+19820,sd,19820-SDN11,name,Dearborn Heights,,
+19820,sd,19820-SDN03,name,"Van Buren, Romulus & Huron",,
+19820,sd,19820-SDN10,name,Taylor,,
+19820,sd,19820-SDN14,name,"Brownstown, Trenton & Woodhaven",,
+19820,district,19820-DN05,name,Detroit & the Grosse Pointes,,
+19820,sd,19820-SDN15,name,"Detroit: Rosedale, Brightmoor & Cody Rouge",,
+19820,sd,19820-SDN16,name,Detroit: Grandmont & Palmer Park,,
+19820,sd,19820-SDN20,name,Detroit: Southwest & Springwells,,
+19820,sd,19820-SDN21,name,"Hamtramck, Highland Park & Northeast Detroit",,
+19820,sd,19820-SDN22,name,Detroit: Downtown & Midtown,,
+19820,sd,19820-SDN23,name,"East Side, Grosse Pointes & Harper Woods",,
+19820,sd,19820-SDN23,flag,,,"Joins the affluent Grosse Pointes with Detroit's Finney, Denby and East Riverside; consider Grosse Pointes & Harper Woods alone (76k), Detroit parts to SDN21/SDN22"
+19820,community,26163-03-03208-01,rename,Old Redford,,'Redford' duplicates Redford Township (SD007); this area is Detroit's Old Redford
+19820,community,19820-SD026-02,rename,Grosse Pointe Park & Grosse Pointe,,Area is Grosse Pointe Park and Grosse Pointe city; Grosse Pointe Farms is the next area
+19820,community,19820-SD014-01,rename,West Bloomfield Township (North),,Area is 100% West Bloomfield Twp; Orchard Lake and Keego Harbor are in South Pontiac area
+19820,community,19820-SD005-01,rename,Auburn Hills (South),,Area is 100% Auburn Hills; not Pontiac
+19820,community,19820-SD001-02,rename,Holly & Groveland Townships,,Area is Holly Twp/Groveland Twp/Ortonville; Holly village is elsewhere
+19820,community,19820-SD019-06,rename,Genoa Township,,Area is 100% Genoa Township; Brighton is a separate area
+19820,community,19820-SD019-01,rename,Handy Township & Fowlerville,,Area is Handy Twp and Fowlerville; Howell not in it
+19820,community,19820-SD019-08,rename,Tyrone Township,,Area is 100% Tyrone Township
+19820,community,19820-SD019-04,rename,Marion Township,,Area is 100% Marion Township; Iosco is elsewhere
+19820,community,19820-SD017-01,rename,Sumpter Township,,Area is 100% Sumpter Township
+19820,community,19820-SD017-04,rename,Flat Rock,,Area is 100% Flat Rock; Rockwood is in the Brownstown area
+24340,sd,24340-SDN01,name,"Grand Haven, Spring Lake & Coopersville",,
+24340,sd,24340-SDN02,name,"Jenison, Allendale & Hudsonville",,
+24340,district,24340-DN01,name,"Suburban Kent, Ionia & Montcalm",,
+24340,sd,24340-SDN03,name,Walker & Grandville,,
+24340,sd,24340-SDN04,name,"Gaines, Cutlerville & Caledonia",,
+24340,sd,24340-SDN06,name,"Plainfield, Rockford & Sparta",,
+24340,sd,24340-SDN08,name,Forest Hills & East Grand Rapids,,
+24340,district,24340-DN01,flag,,,"Rings Grand Rapids from inner East Grand Rapids/Walker out to rural Barry, Ionia and Montcalm; move inner-ring SDN03 and SDN08 to DN02 (464k) to separate core suburbs from exurbs"
+24340,district,24340-DN02,name,"Grand Rapids, Wyoming & Kentwood",,
+24340,sd,24340-SDN05,name,"Grand Rapids: West Side, Creston & Midtown",,
+24340,sd,24340-SDN07,name,Grand Rapids: Garfield Park & Southeast,,
+24340,community,24340-SD003-04,rename,Hudsonville,,Area is Hudsonville 52% and Georgetown Twp 48%; Jenison is a separate area
+24340,community,24340-SD002-03,rename,Grand Haven Township,,Area is 100% Grand Haven Township; Robinson not in it
+24340,community,24340-SD002-04,rename,Robinson & Crockery Townships,,Area is Robinson/Crockery/Polkton; Grand Haven not in it
+24340,community,24340-SD002-05,rename,Tallmadge Township,,Area is 100% Tallmadge Township
+24340,community,24340-SD004-01,rename,Sparta & Tyrone Township,,Area is Tyrone Twp/Sparta; Comstock Park and Alpine are a separate area
+24340,community,24340-SD004-04,rename,Northview,,Area is 100% Northview CDP; Grand Rapids Township is elsewhere
+24340,community,24340-SD004-06,rename,Rockford & Courtland Township,,Area is Courtland Twp 63% and Rockford 37%; Algoma is a separate area
+24340,community,24340-SD004-08,rename,"Vergennes, Oakfield & Grattan",,Area is Vergennes/Oakfield/Grattan; Nelson not in it
+24340,community,24340-SD004-05,rename,Cedar Springs & Solon Township,,Area is Solon Twp and Cedar Springs; Tyrone not in it
+24340,community,24340-SD006-02,rename,Middleville & Thornapple Township,,Area is Thornapple Twp/Middleville; Irving Twp not in it
+24340,community,24340-SD008-03,rename,Ionia,,Area is 100% Ionia city; Orleans is a small township
+24340,community,24340-SD008-02,rename,Belding & Orleans,,Area is Belding/Orleans/Ronald; obscure label
+24340,community,24340-SD012-01,rename,Northeast Kentwood,,Area is 100% Kentwood; East Grand Rapids is a separate city
+24340,community,26081-01002-06,rename,Seeds of Promise & Grandville Avenue,,'Grandville' reads as the city of Grandville; this is Grand Rapids' Grandville Ave area
+24340,community,26081-01002-10,rename,Garfield Park & Ken-O-Sha Park,,Capitalisation error
+33460,sd,33460-SDN12,name,"Minneapolis: Southwest, Nokomis & Longfellow",,
+33460,sd,33460-SDN13,name,Minneapolis: North Side & Northeast,,
+33460,sd,33460-SDN15,name,"Minneapolis: Uptown, Whittier & Powderhorn",,
+33460,sd,33460-SDN17,name,Minneapolis: Downtown & University,,
+33460,community,27053-02-01609-04,move,,33460-SDN17,Prospect Park is east of the Mississippi by the U of M next to Marcy-Holmes; cut off from Linden Hills/Nokomis
+33460,district,33460-DN01,name,"Anoka, Sherburne & Wright",,
+33460,sd,33460-SDN01,name,Sherburne County,,
+33460,sd,33460-SDN03,name,"Cambridge, Princeton & Isanti",,
+33460,sd,33460-SDN07,name,"Andover, Ramsey & Lino Lakes",,
+33460,sd,33460-SDN10,name,"Coon Rapids, Fridley & Columbia Heights",,
+33460,sd,33460-SDN18,name,Blaine,,
+33460,district,33460-DN01,flag,,,"730k reaching from Columbia Heights on the Minneapolis line to Milaca, Rush City and Annandale; split inner Anoka (SDN10, SDN18) from the exurban counties"
+33460,district,33460-DN02,name,"Bloomington, Scott & Carver",,
+33460,district,33460-DN03,name,Suburban Hennepin,,
+33460,sd,33460-SDN02,name,"Lake Minnetonka, Rogers & Champlin",,
+33460,sd,33460-SDN04,name,Maple Grove,,
+33460,sd,33460-SDN05,name,Eden Prairie,,
+33460,sd,33460-SDN06,name,Minnetonka,,
+33460,sd,33460-SDN08,name,"Edina, St. Louis Park & Richfield",,
+33460,sd,33460-SDN09,name,"Brooklyn Center, Crystal & Golden Valley",,
+33460,sd,33460-SDN11,name,Brooklyn Park,,
+33460,community,27053-01-01601-02,move,,33460-SDN04,SDN02 joins Lake Minnetonka towns with Champlin/Rogers/Dayton 20+ miles north; Champlin adjoins Maple Grove
+33460,community,33460-SD014-01,move,,33460-SDN04,Dayton adjoins Maple Grove/Champlin on the north side; no link to Lake Minnetonka
+33460,community,33460-SD012-05,move,,33460-SDN04,Rogers adjoins Maple Grove on I-94; SDN02 would become Lake Minnetonka and SDN04 Maple Grove & Champlin & Rogers
+33460,sd,33460-SDN19,name,"Shoreview, White Bear Lake & New Brighton",,
+33460,sd,33460-SDN20,name,St. Paul: Highland Park & Mac-Groveland,,
+33460,sd,33460-SDN21,name,"St. Paul: Downtown, Midway & North End",,
+33460,sd,33460-SDN22,name,"Roseville, Maplewood & North St. Paul",,
+33460,sd,33460-SDN25,name,St. Paul: East Side & West Side,,
+33460,sd,33460-SDN14,name,Burnsville & Apple Valley,,
+33460,sd,33460-SDN16,name,Lakeville,,
+33460,sd,33460-SDN23,name,Farmington & Hastings,,
+33460,sd,33460-SDN24,name,Rosemount & Inver Grove Heights,,
+33460,sd,33460-SDN23,flag,,,Farmington (tied to Lakeville) and Hastings (tied to Cottage Grove/Inver Grove) sit at opposite ends of rural Dakota County; Farmington fits with Lakeville (SDN16)
+33460,sd,33460-SDN26,name,Woodbury & Cottage Grove,,
+33460,sd,33460-SDN27,name,"Stillwater, Oakdale & Forest Lake",,
+33460,community,33460-SD026-03,rename,St. Anthony,,Area is 100% St. Anthony city; not Minneapolis' Waite Park/Holland/Sheridan
+33460,community,33460-SD021-02,rename,Becker,,Area is 100% Becker; not St. Cloud
+33460,community,33460-SD021-03,rename,Zimmerman,,Area is Zimmerman/Blue Hill Twp; not Baldwin Township
+33460,community,33460-SD021-04,rename,Big Lake & Orrock Townships,,Area is Big Lake Twp/Orrock Twp; Baldwin and St. Cloud not in it
+33460,community,33460-SD023-09,rename,Lindstrom & Chisago City,,Area is Lent/Lindstrom/Chisago City; Wyoming is a separate area
+33460,community,33460-SD023-11,rename,Chisago Lake Township,,Area is 100% Chisago Lake Township; not Wyoming
+33460,community,33460-SD023-02,rename,St. Francis & Nowthen,,Area is St. Francis 66% and Nowthen 34%
+33460,community,33460-SD023-06,rename,Linwood & Columbus,,Area is Linwood Twp and Columbus
+33460,community,33460-SD023-04,rename,Oak Grove,,Area is 100% Oak Grove
+33460,community,33460-SD023-05,rename,East Bethel,,Area is 100% East Bethel
+33460,community,33460-SD012-05,rename,Rogers,,Area is 100% Rogers
+33460,community,33460-SD014-01,rename,Dayton,,Area is 100% Dayton
+33460,community,33460-SD012-06,rename,Corcoran,,Area is 100% Corcoran
+33460,community,33460-SD012-03,rename,Medina,,Area is 100% Medina
+33460,community,33460-SD012-01,rename,Independence & Greenfield,,Area is Independence/Greenfield; Orono and Wayzata are elsewhere
+33460,community,33460-SD009-06,rename,Ellsworth,,Area is 100% Ellsworth; Prescott is a separate area
+33460,community,33460-SD009-07,rename,Baldwin & Hammond,,Area is mainly Baldwin; Star Prairie is in the New Richmond area
+33460,community,33460-SD008-09,rename,Afton & West Lakeland,,Area is Afton/West Lakeland; not Cottage Grove or Lake Elmo
+33460,community,33460-SD008-01,rename,St. Paul Park & Newport,,Area is St. Paul Park/Newport; not Cottage Grove
+33460,community,33460-SD008-05,rename,"Mahtomedi, Grant & Scandia",,Area is Mahtomedi/Scandia/Grant; Forest Lake is a separate area
+33460,community,33460-SD008-08,rename,Bayport & Oak Park Heights,,Area is Bayport/Oak Park Heights/Baytown; not Stillwater

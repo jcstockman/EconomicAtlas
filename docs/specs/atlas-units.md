@@ -1,5 +1,9 @@
 # Atlas units
 
+**Geography release 3.1 (2026-12-11):** 3,558 units (3,056 whole counties, 502 pieces of 166 counties), county × district (`geography-pilot.md`).
+
+**Geography release 3.0 (2026-12-11):** 3,553 units (3,055 whole counties, 498 pieces of 167 counties), county × district in the 111 metro areas (`geography-pilot.md`).
+
 Status: draft, 2026-11-27. Built from county pieces release 1.3 (`docs/specs/county-pieces.md`). Scripts and outputs in `regions/units/`.
 
 Every 2020 census tract in the 50 states, DC and Puerto Rico belongs to exactly one **atlas unit**: a county piece in the 64 counties with 0.92M+ residents, a whole county everywhere else. Atlas units are the geography the atlas reports on and the base for subregions and districts.
