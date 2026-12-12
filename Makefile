@@ -143,6 +143,7 @@ tech:                            ## Technology & Information and the dissolution
 	$(PY) $(R)/pillars/apply_review_b.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
 	$(PY) $(R)/pillars/apply_stage_c.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
 	$(PY) $(R)/pillars/build_extraction.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
+	$(PY) $(R)/pillars/apply_stage_e.py --cache $(CACHE)
 	for p in tech; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/$${p}_counties.json; done
 
 fiscal:                          ## Public Finance context view (stage 6): Census of Governments 2022 finance, placed on counties, atlas units and subareas

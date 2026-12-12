@@ -19,6 +19,8 @@ const ROUTES = [
   ['professional-unit-06037-48', 'pillar', /^professional-unit-06037-48/, /Downtown/],
   ['health-district', 'pillar', /^health-district/, /Health Care/],
   ['energy-csa', 'pillar', /^energy-csa/, /Energy/],
+  ['energy-county-48065!m=plmw', 'pillar', /^energy-county-48065/, /Power pipeline/i],
+  ['energy-unit-51810!m=plcl', 'pillar', /^energy-unit-51810/, /Wind\s+2\.6 GW/],
   ['cpi', 'pillar', /^cpi/, /Corporate Power/],
   ['cpi-metros-35620', 'pillar', /^cpi-metros-35620/, /New York/],
   ['cpi-metro-35620', 'map', /^cpi-metro-35620/, /ledger|Corporate Power/i],   // the company ledger's old link

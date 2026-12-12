@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -108,6 +108,17 @@ Published as atlas v278 (2026-12-12). Built by `regions/pillars/build_global.py`
 | Interconnection queue capacity (solar, wind, storage, gas) | Berkeley Lab "Queued Up" | county | `emp.lbl.gov` |
 
 Data centres themselves have no public source (plan doc); the pipeline is shown as power, not as facilities.
+
+### Stage E source checks and build (2026-12-12)
+
+| Measure | Checked source | Result |
+|---|---|---|
+| Planned generating capacity by fuel | EIA-860M monthly generator inventory, `october_generator2026.xlsx` (released 2026-11-24; the December file was not yet out), sheets "Planned" (with plant coordinates) and "Operating" (planned retirement dates); public domain | **Built.** 288.5 GW at 1,810 plants in the 50 states and DC (Puerto Rico sheets left out): solar 122.4, gas 69.8, storage 65.2, wind 22.5, nuclear 5.0, other 3.6. Statuses P 100.3, L 62.9, T 26.7, U 53.6, V 27.4, TS 17.4, OT 0.2 GW; 98.4 GW under construction or built (U, V, TS); 202.2 GW due by the end of 2028; 79.8 GW of operating capacity has a planned retirement date. |
+| Interconnection queues | Berkeley Lab "Queued Up" (`emp.lbl.gov`) | **Not built:** the host is not reachable from the build environment. |
+
+**Decision (default, not scored):** the pipeline is context inside Energy & Resources, not a component. Planned projects often do not get built, and the clean-energy build-out component already scores capacity in service since 2021 or under construction (EIA-860 2025), so scoring the pipeline would count the construction part twice. Points and weights are unchanged; the version moves 4.2 -> 4.3 because the files gain fields.
+
+Built by `regions/pillars/apply_stage_e.py` (in place, after `build_extraction.py`; `make tech`), adding `pl_mw`, `pl_sun`, `pl_wnd`, `pl_bat`, `pl_gas`, `pl_nuc`, `pl_oth`, `pl_bld`, `pl_e28` and `rt_mw` (MW, additive) to the Energy county, unit and subarea rows. Generators are placed at their plants' coordinates into atlas units and subareas (the nearest unit of the plant's state when a point lies just outside); the three offshore wind farms go to their landfall, placed by hand: Coastal Virginia Offshore Wind (2.6 GW) at Camp Pendleton, Virginia Beach; Empire Wind 1 (0.8 GW) at the South Brooklyn Marine Terminal; Sunrise Wind (0.9 GW) at Smith Point, Brookhaven. Counties are the sums of their units. The view adds five measures (planned capacity, solar-wind-storage share, planned gas, share under construction, planned retirements) and a "Power pipeline" section in the area panel. The largest county pipeline is Carson County, Texas (16.1 GW, gas and nuclear).
 
 ## Stage F: Small-business lending (Finance & Capital)
 

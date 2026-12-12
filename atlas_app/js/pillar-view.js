@@ -313,6 +313,11 @@ window.PillarView = (() => {
       { k: 'xsh', t: 'Mining, oil and gas jobs share', d: 'Mining, quarrying and oil and gas extraction jobs (NAICS 21) ÷ covered jobs (QCEW 2025). Context, not scored.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'cmw', t: 'Clean-energy build-out per 1,000 jobs', d: 'Wind, solar, battery and geothermal MW in service since 2021 or under construction (EIA-860 2025) per 1,000 covered jobs. Context.', kind: 'lin', q: true, f: v => f1(v) + ' MW', ratio: true },
       { k: 'cbs', t: 'Build-out under construction', d: 'Share of the area’s clean-energy build-out that is still under construction (EIA-860 2025). Context.', kind: 'lin', q: true, f: v => pc(v), ratio: true },
+      { k: 'plmw', t: 'Planned generating capacity', d: 'Nameplate MW of planned generators in the area (EIA-860M, October 2026: every planned status, from planned without approvals to built and not yet operating), at their plants’ coordinates. The power pipeline, including what data centres will draw on; context, not scored.', kind: 'log', f: v => f0(v) + ' MW' },
+      { k: 'plcl', t: 'Solar, wind and storage share of planned capacity', d: 'Planned solar, wind and battery MW ÷ all planned MW (EIA-860M, October 2026). Context.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'plgas', t: 'Planned natural gas capacity', d: 'Nameplate MW of planned gas-fired generators (EIA-860M, October 2026). Context.', kind: 'log', f: v => f0(v) + ' MW' },
+      { k: 'plbs', t: 'Planned capacity under construction', d: 'Share of planned MW under construction or built and not yet operating (EIA-860M statuses U, V, TS). Context.', kind: 'lin', dom: [0, 1], f: v => pc(v), ratio: true },
+      { k: 'rtmw', t: 'Planned retirements', d: 'Nameplate MW of operating generators with a planned retirement date (EIA-860M, October 2026). Context.', kind: 'log', f: v => f0(v) + ' MW' },
       { k: 'creg', t: 'Power control regions (top operator base)', d: 'Each unit joins the larger operator centre whose operators run the most of its generating capacity, when that share reaches the threshold; chains resolve to the final hub. Shade = share of capacity run from the top centre.', kind: 'creg', f: v => pc(v), ratio: true, rg: true },
     ],
     professional: [
@@ -1348,6 +1353,7 @@ window.PillarView = (() => {
       if (a.en) { const _r = (x, y) => y > 0 ? x / y : null, n = a.en; m.cmw = n.bo_mw != null ? _r(1000 * n.bo_mw, n.jobs) : null; m.cbs = n.bo_mw ? _r(n.build_mw, n.bo_mw) : null;
         m.pts = n.pts; EN_COMP.forEach(([k]) => { m[k] = n[k]; }); m.int = n.jobs > 0 ? (n.pts / 1000) / (n.jobs / D.en.totals.jobs) : null;
         m.xsh = n.jobs > 0 && n.minjobs != null ? n.minjobs / n.jobs : null; m.ogv = n.pop > 0 && n.og_val != null ? n.og_val * 1e6 / n.pop : null;
+        if (n.pl_mw != null) { m.plmw = n.pl_mw; m.plgas = n.pl_gas; m.rtmw = n.rt_mw; m.plcl = _r(n.pl_sun + n.pl_wnd + n.pl_bat, n.pl_mw); m.plbs = _r(n.pl_bld, n.pl_mw); }
         m.ix = 100 * Math.log1p(n.pts) / Math.log1p(mx);
       }
       if (a.y) {
@@ -3499,6 +3505,19 @@ window.PillarView = (() => {
       ${strip}${mtab}${ctys}
       <h3>Reliability</h3><p class="note">${pc(m.rel)} of points from professional jobs in published QCEW cells. Federal contractors in engineering and consulting count here by their jobs; their contract dollars (NAICS 54) no longer count in Government & Defense. Staff of the privately run federal labs${n.labjobs > 0 ? ` (an estimated ${f0(n.labjobs)} here)` : ''} are left out: the labs count in Government & Defense.</p>`;
   }
+  function enPipe(n) {   // Stage E (2026-12-12): the power pipeline, context
+    if (n.pl_mw == null) return '';
+    const T = D.en.totals, mw = v => v >= 1000 ? f1(v / 1000) + ' GW' : f0(v) + ' MW';
+    if (!(n.pl_mw > 0) && !(n.rt_mw > 0)) return '<h3>Power pipeline</h3><p class="note">No planned generators or planned retirements here (EIA-860M, October 2026).</p>';
+    const by = [['Solar', n.pl_sun], ['Battery storage', n.pl_bat], ['Natural gas', n.pl_gas], ['Wind', n.pl_wnd], ['Nuclear', n.pl_nuc], ['Other', n.pl_oth]].filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]);
+    return `<h3>Power pipeline</h3><div class="grid">
+        <div><div class="k">Planned capacity</div><div class="v">${n.pl_mw > 0 ? mw(n.pl_mw) : '—'}${n.pl_mw > 0 ? ` <span class="small">${pc(n.pl_mw / T.pl_mw)} of the US pipeline</span>` : ''}</div></div>
+        <div><div class="k">Under construction or built</div><div class="v">${n.pl_mw > 0 ? mw(n.pl_bld) + ` <span class="small">${pc(n.pl_bld / n.pl_mw)} · US ${pc(T.pl_bld / T.pl_mw)}</span>` : '—'}</div></div>
+        <div><div class="k">Due by the end of 2028</div><div class="v">${n.pl_mw > 0 ? mw(n.pl_e28) : '—'}</div></div>
+        <div><div class="k">Planned retirements</div><div class="v">${n.rt_mw > 0 ? mw(n.rt_mw) : '—'} <span class="small">operating, with a retirement date</span></div></div></div>
+      ${by.length ? `<table class="l"><tbody>${by.map(([t, v]) => `<tr><td>${t}</td><td class="n">${mw(v)}</td><td class="n s">${pc(v / n.pl_mw)}</td></tr>`).join('')}</tbody></table>` : ''}
+      <p class="note">EIA-860M, October 2026: planned generators at every status, from planned without approvals to built and not yet operating, at their plants’ coordinates (offshore wind at its landfall). The pipeline data centres and new loads will draw on; data centres themselves have no public source. Context, not scored: the build-out component scores what is in service or under construction.</p>`;
+  }
   function enArea(a, A, strip, ctys) {
     const m = a.m, n = a.en, k = a.k, lv = S.lv;
     if (!n) return '<p class="note">No energy and resources data for this area.</p>';
@@ -3524,7 +3543,7 @@ window.PillarView = (() => {
         ${n.bo_mw != null ? `<div><div class="k">Clean-energy build-out</div><div class="v">${n.bo_mw > 0 ? f0(n.bo_mw) + ' MW' : '—'}${n.build_mw > 0 ? ` <span class="small">${f0(n.build_mw)} MW building</span>` : ''}</div></div>` : ''}</div>
       <h3>Components</h3><table class="l"><tbody>${comps}</tbody></table>
       <p class="note">Points and share of this area’s points. Bars: share relative to the component weight (half-width = national mix).</p>
-      ${gSection('energy', a)}${rgNote('energy', S.lv, a.k)}${strip}${rtab}${ptab}${cptab}${ctys}
+      ${enPipe(n)}${gSection('energy', a)}${rgNote('energy', S.lv, a.k)}${strip}${rtab}${ptab}${cptab}${ctys}
       <h3>Reliability</h3><p class="note">Extraction GDP and farm receipts are filled for counties where BEA suppresses them; power plants, refineries and the build-out are plant records. Extraction GDP is BEA’s state total placed where production is (since 2026-12-07): oil and gas by each county’s output, from the state agencies (Texas, North Dakota, Colorado, Pennsylvania, Wyoming, Utah, California) or EPA’s 2023 greenhouse gas reports (New Mexico, Oklahoma, Louisiana, West Virginia, Ohio and the rest); other mining by mining jobs. BEA’s county figures booked much of it at company offices (Harris County held as much as Midland). Atlas units within a county keep the county’s keyed split.</p>`;
   }
   function compArea(a, A, strip) {
