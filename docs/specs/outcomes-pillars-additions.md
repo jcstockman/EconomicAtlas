@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Stage G built as pillar job momentum (owner decision), not 2019 points.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and six of seven measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Stage G built as pillar job momentum (owner decision), not 2019 points.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -64,6 +64,15 @@ SVI includes a racial and ethnic minority theme: leave that theme out (race rule
 | HRSA primary-care shortage areas (`data.hrsa.gov`) | Not built yet: host not allowed in this environment. |
 | CDC/ATSDR SVI 2022 (`svi.cdc.gov`) | Not built yet: host not allowed in this environment. |
 
+
+### Stage B, second part: shortage areas and social vulnerability (2026-12-12, hosts allowed)
+
+| Measure | Checked source | Result |
+|---|---|---|
+| Primary-care shortage areas | HRSA Data Warehouse, `HPSA_CMPPC_SHP.zip` (primary care HPSA components, current, with shapes) and `BCD_HPSA_FCT_DET_PC.csv` | **Built.** Geographic HPSAs only (types "HPSA Geographic" and "HPSA Geographic High Needs", status Designated or Proposed For Withdrawal, which stay designated until withdrawn): 6,017 component shapes (counties, county subdivisions, tracts) of 1,381 HPSAs. A tract counts when its 2020 internal point (Gazetteer) lies inside; 9,566 tracts, 10.2% of residents nationally. Population HPSAs (low-income, Medicaid, migrant, homeless groups) and facility HPSAs are left out: they cover only part of an area's residents. |
+| Social Vulnerability Index | CDC/ATSDR SVI 2022, US tract file (`SVI_2022_US.csv`, national percentile ranks) | **Built, three of four themes.** Theme 1 (socioeconomic status), theme 2 (household characteristics) and theme 4 (housing type and transportation), as national tract percentiles averaged by residents (E_TOTPOP); 83,342 tracts (778 without ranks). **Theme 3 (racial and ethnic minority status) and the overall rank, which includes it, are not read**, under the atlas rule that nothing is mapped or ranked by race (as for FEMA's SOVI score, 2026-12-01). Connecticut's 2022 tract codes are moved to 2020 codes. |
+
+Built in `regions/atlas/outcome_sources.py` (`hpsa_primary_care`, `svi_themes`) and `build_indicators.py` (`hp_pop`, `hp_in`, `svi_w`, `svi1_s`, `svi2_s`, `svi4_s`), then `build_outcomes.py`; the Health & Resilience view adds four measures (residents in a primary-care shortage area; SVI socioeconomic, household and housing-transportation themes, 0-100) and panel cells. Webb County, Texas: 58% of residents in a shortage area, socioeconomic theme 80 (US 49).
 
 ## Stage C: deepen thin pillars (new pillar versions)
 
