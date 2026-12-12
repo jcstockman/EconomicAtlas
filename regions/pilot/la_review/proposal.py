@@ -33,18 +33,19 @@ NEWC={'P-C1':('Malibu & Topanga',['06037800406','06037800411','06037800412','060
 gone={'31080-SD010-01','31080-SD010-03','06037-03-03774b-01','31080-SD010-02'}
 for k,(n,ts,cs) in NEWC.items():
     CG[k]=unary_union([TG[t] for t in ts if t in TG]+[CG[c] for c in cs]); CX[k]={'pop2025':str(int(round(sum(tpop.get(t,0) for t in ts)+sum(float(CX[c]['pop2025']) for c in cs))))}
-cal=['P-C2','P-C3']; pal=['P-C1','06037-03-03774a-04']+[c for c in CX if CX[c].get('parent_id')=='31080-SD010' and c not in gone and c!='06037-03-03774a-04']
+cal=['P-C1','P-C2','P-C3']; pal=['06037-03-03774a-04']   # Malibu stays with the Las Virgenes-Malibu cities (owner: 'your call')
+pal=pal+[c for c in CX if CX[c].get('parent_id')=='31080-SD010' and c not in gone and c!='06037-03-03774a-04']
 wch=['06037-02-03748-11','06037-02-03748-08','06037-02-03748-09','31080-SD007-08','31080-SD007-11','06037-02-03748-06']
 ven=[c for c in CX if CX[c].get('parent_id')=='31080-SD086' and c not in wch]
-NEWSD={'P-SD1':('Malibu, Pacific Palisades & Brentwood',pal),'P-SD2':('Calabasas, Agoura Hills & Westlake Village',cal),
+NEWSD={'P-SD1':('Pacific Palisades & Brentwood',pal),'P-SD2':('Malibu, Calabasas & Agoura Hills',cal),
        'P-SD3':('Venice, Mar Vista & Palms',ven),'P-SD4':('Westchester, Playa Vista & LAX',wch)}
 for k,(n,cs) in NEWSD.items():
     SG[k]=unary_union([CG[c] for c in cs]); SDX[k]={'name':n,'pop2025':str(sum(int(float(CX[c]['pop2025'])) for c in cs)),'district_id':None}
 for old in ('31080-SD010','31080-SD086'): del SDX[old]
 for d in sd_of: sd_of[d]=[s for s in sd_of[d] if s in SDX]
-NEW={ 'P-D1':('Westside, Malibu & Beverly Hills',['31080-SD005','31080-SD006','P-SD3','31080-SD087','31080-SD054','P-SD1']),
+NEW={ 'P-D1':('Westside & Beverly Hills',['31080-SD005','31080-SD006','P-SD3','31080-SD087','31080-SD054','P-SD1']),
  'P-D10':('South Bay & Westchester',['31080-SD140','31080-SD141','31080-SD142','P-SD4']),
- 'P-D11':('West Valley, Calabasas & Agoura Hills',['31080-SD089','31080-SD090','31080-SD091','P-SD2']),
+ 'P-D11':('West Valley, Malibu & Calabasas',['31080-SD089','31080-SD090','31080-SD091','P-SD2']),
  'P-D2':('Hollywood & Mid-City',['31080-SD119','31080-SD088']),
  'P-D3':('Glendale & Northeast LA',['31080-SD085','31080-SD120']),
  'P-D4':('Downtown, Boyle Heights & East LA',['31080-SD147','31080-SD080','31080-SD082']),

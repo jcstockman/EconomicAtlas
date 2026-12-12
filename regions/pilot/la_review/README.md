@@ -22,3 +22,8 @@ Culver City off from the Westside). Three community areas are rebuilt from tract
 "Calabasas & Westlake Village (West)" is half Malibu: Malibu & Topanga (22k), Agoura Hills & Westlake Village (29k),
 Calabasas & Hidden Hills (28k). Compactness (Polsby-Popper on sub-district shapes): Westside 0.09 with Malibu, 0.14 with
 only Palisades and Brentwood, 0.19 in the first draft.
+
+Round 3 (owner: "your call on Malibu"): Malibu and Topanga stay with Calabasas, Agoura Hills and Westlake Village (the
+Las Virgenes-Malibu Council of Governments cities) as the sub-district Malibu, Calabasas & Agoura Hills (79k) in
+West Valley, Malibu & Calabasas (610k, compactness 0.19); only Pacific Palisades & Brentwood (58k) join the Westside:
+Westside & Beverly Hills (592k, 0.14). Westchester, Playa Vista & LAX still go to the South Bay.
