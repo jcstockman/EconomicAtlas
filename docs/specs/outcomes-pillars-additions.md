@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and six of seven measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Stage G built as pillar job momentum (owner decision), not 2019 points.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stage A partly built (2026-12-12: three of six measures) and Stage B built (2026-12-12; shortage areas and three SVI themes added later the same day; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Stage G built as pillar job momentum (owner decision), not 2019 points.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
