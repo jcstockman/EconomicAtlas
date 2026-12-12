@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -72,6 +72,13 @@ SVI includes a racial and ethnic minority theme: leave that theme out (race rule
 | Universities & Research | NIH awards by performing institution; NSF awards | NIH RePORTER (ExPORTER files), NSF award files | `reporter.nih.gov` (allowed), `api.reporter.nih.gov`, `www.nsf.gov` (allowed) |
 | Health Care | Hospital beds and inpatient capacity | CMS Provider of Services file (hospitals) | `data.cms.gov` (allowed) |
 | Professional Services | Third component (proposal: professional business formation or exports of services) | to choose at the stage start | — |
+
+### Stage C decisions and build (2026-12-12)
+
+- **Universities & Research: no change.** NSF HERD university R&D already includes federal (NIH, NSF) funding, and the nonprofit component already takes NIH and NSF grants to non-university institutes; NIH/NSF awards by institution would count the same dollars twice.
+- **Health Care 3.3 -> 3.4 (owner decision):** hospital beds (CMS Provider of Services: acute-care, children's, critical-access) return as a component at 10%, reversing the regroup's "beds are context"; the other weights scale by 0.9: regional health jobs 24.3, non-resident Medicare stays 24.3, physicians 12.15, life sciences 20.25, invention 9.
+- **Professional Services 1.1 -> 1.2 (owner decision: both options):** regional jobs 35, regional pay 35, federal professional-service contracts 15 (USAspending FY2025 obligations, types A-D, by place of performance, NAICS 54 less 5415 and 541714, less the FFRDC operators' contracts: $118.1B of $143.2B; Government & Defense has left NAICS 54 contracts out since review B, so no dollar counts twice), larger firms 15 (establishments with 20+ employees, NAICS 54 less 5415 and 541714, County Business Patterns 2023: 63,841). Connecticut's old-county contract figures go to the planning regions by 2020 tracts; atlas units and subareas take their county's contracts and firms by professional jobs.
+- Built by `regions/pillars/apply_stage_c.py` (in place, after `apply_review_b.py`); the Composite profiles are rebuilt (k = 8 still stable, 0.73; silhouette 0.159; 17 of 925 CBSAs changed profile). Largest moves in Professional points: Washington DC +31.7 (77.6 to 109.3), Huntsville +7.1, Pittsburgh +3.8; New York -23.7, Los Angeles -7.3, San Francisco -6.9, Chicago -7.4. Health Care moves are under 4 points (Boston -3.4, New York -2.7; Miami, Houston and Chicago up about 1).
 
 ## Stage D: Global connections (new context view, ID `global`)
 

@@ -41,6 +41,8 @@ const ROUTES = [
   ['opportunity-county!m=ec', 'pillar', /^opportunity-county!m=ec/, /Economic connectedness/],
   ['wellbeing-county!m=ypll', 'pillar', /^wellbeing-county!m=ypll/, /Premature death/],
   ['wellbeing-county!m=lfa', 'pillar', /^wellbeing-county!m=lfa/, /Low food access/],
+  ['professional-county!m=p_firm', 'pillar', /^professional-county!m=p_firm/, /Larger professional firms/],
+  ['health-county!m=p_beds', 'pillar', /^health-county!m=p_beds/, /Hospital beds/],
   ['indices-county!m=oburd', 'pillar', /^indices-county!m=oburd/, /Cost-burdened homeowners/],
   ['wellbeing-unit-48201-27', 'pillar', /^wellbeing-unit-48201-27/, /Life expectancy/],
   ['composite', 'pillar', /^composite/, /Composite/],
