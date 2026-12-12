@@ -294,3 +294,60 @@ def food_access():
             elif t in pop:
                 blank += 1
     return out, {"SRAM tracts": len(out), "tracts without a low-access count": blank}
+
+
+# ---- Stage B, second part (2026-12-12): primary-care shortage areas and social vulnerability ----
+HPSA_SHP = "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_CMPPC_SHP.zip"
+SVI = "https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv"
+
+
+def hpsa_primary_care(pts):
+    """{2020 tract: 1} for tracts whose internal point (2020 Gazetteer) lies in a geographic primary-care HPSA: HRSA's
+    current component shapes (counties, county subdivisions and census tracts of HPSAs of type 'HPSA Geographic' or 'HPSA
+    Geographic High Needs', status Designated or Proposed For Withdrawal, which stay designated until withdrawn).
+    Population HPSAs (low-income, Medicaid, migrant, homeless groups) and facility HPSAs are left out: they do not cover
+    every resident of an area. pts: {tract: (lon, lat)}. Returns (flags, notes)."""
+    import tempfile, zipfile
+    import shapefile
+    from shapely.geometry import Point, shape
+    from shapely.strtree import STRtree
+    z = zipfile.ZipFile(_get(HPSA_SHP, "hrsa_hpsa_cmppc_shp.zip"))
+    base = [n[:-4] for n in z.namelist() if n.lower().endswith(".shp")][0]
+    with tempfile.TemporaryDirectory() as td:
+        for ext in (".shp", ".shx", ".dbf"):
+            z.extract(base + ext, td)
+        r = shapefile.Reader(os.path.join(td, base))
+        F = [f[0] for f in r.fields[1:]]
+        polys, n_comp, ids = [], 0, set()
+        for sr in r.iterShapeRecords():
+            d = dict(zip(F, sr.record))
+            if d["HpsStatDes"] not in ("Designated", "Proposed For Withdrawal") or d["HpsTypDes"] not in ("HPSA Geographic", "HPSA Geographic High Needs"):
+                continue
+            if str(d.get("StFips", "")) in ("72", "78", "60", "66", "69", "64", "68", "70") or not sr.shape.points:
+                continue
+            try:
+                g = shape(sr.shape.__geo_interface__).buffer(0)
+            except Exception:
+                continue
+            polys.append(g); n_comp += 1; ids.add(d["HpsSrcID"])
+    tree = STRtree(polys)
+    out = {}
+    for t, (x, y) in pts.items():
+        p = Point(x, y)
+        if any(polys[i].covers(p) for i in tree.query(p)):
+            out[t] = 1
+    return out, {"geographic primary-care HPSA components": n_comp, "HPSAs": len(ids), "tracts inside": len(out)}
+
+
+def svi_themes():
+    """{2020 tract: (residents, theme 1, theme 2, theme 4 percentile ranks)} from CDC/ATSDR SVI 2022 (US file, tracts
+    ranked against the nation). Theme 3 (racial and ethnic minority status) and the overall rank, which includes it, are
+    not read (the atlas does not map or rank by race). Connecticut's 2022 tract codes are moved to 2020 codes."""
+    out, miss = {}, 0
+    with open(_get(SVI, "svi_2022_us.csv"), encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            v = [_num(r[k]) for k in ("RPL_THEME1", "RPL_THEME2", "RPL_THEME4")]; p = _num(r["E_TOTPOP"])
+            if p is None or any(x is None or x < 0 for x in v):
+                miss += 1; continue
+            out[bx.tract_2020(r["FIPS"].zfill(11))] = (p, *v)
+    return out, {"SVI tracts": len(out), "tracts without ranks": miss}

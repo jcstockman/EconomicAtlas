@@ -112,7 +112,13 @@ OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-20
             "chr_su_w": "residents of counties with a suicide rate (CHR v161)",
             "chr_su_s": "suicides per 100,000 (age-adjusted, NCHS 2019-2023) x residents",
             "fa_pop": "residents 2020 of tracts in the ERS SNAP-authorized Retailer Access Map",
-            "fa_la": "residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store (ERS SRAM 2025)"}
+            "fa_la": "residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store (ERS SRAM 2025)",
+            "hp_pop": "residents (ACS 2020-2024 B01001) of tracts with a 2020 internal point",
+            "hp_in": "residents of tracts in a geographic primary-care HPSA (HRSA, December 2026)",
+            "svi_w": "residents (SVI 2022 E_TOTPOP) of tracts with SVI theme ranks",
+            "svi1_s": "SVI 2022 theme 1 (socioeconomic status) percentile rank x residents",
+            "svi2_s": "SVI 2022 theme 2 (household characteristics) percentile rank x residents",
+            "svi4_s": "SVI 2022 theme 4 (housing type and transportation) percentile rank x residents"}
 
 # CDC PLACES health estimates and the settlement type of each tract (tract_sources.py, 2026-12-01): adults 18+ and adults x
 # prevalence; residents (ACS B01001) of the tracts of each settlement type
@@ -443,6 +449,8 @@ def main():
     mob, mob_notes = osrc.mobility(tracts, tpop, rel)
     ec, ec_notes = osrc.connectedness(set(tracts), tpop)
     chr_r = osrc.chr_rates(); fa, fa_notes = osrc.food_access()
+    hp, hp_notes = osrc.hpsa_primary_care(tpts); sv, sv_notes = osrc.svi_themes()
+    print("primary-care HPSAs:", hp_notes, "; SVI:", sv_notes, flush=True)
     print("food access:", fa_notes, "; CHR counties with rates:", len(chr_r), flush=True)
     print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), "\neconomic connectedness:", dict(ec_notes), flush=True)
     oc, soc, coc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
@@ -461,6 +469,10 @@ def main():
                 add[f"chr_{q}_w"] = tpop[g]; add[f"chr_{q}_s"] = cr[q] * tpop[g]
         if g in fa:
             add["fa_pop"], add["fa_la"] = fa[g][0], fa[g][1]
+        if g in tpts and tpop.get(g, 0) > 0:
+            add["hp_pop"] = tpop[g]; add["hp_in"] = tpop[g] if g in hp else 0.0
+        if g in sv and sv[g][0] > 0:
+            add["svi_w"] = sv[g][0]; add["svi1_s"], add["svi2_s"], add["svi4_s"] = (sv[g][0] * x for x in sv[g][1:])
         for n, v in add.items():
             oc[k][n] += v
             if sa:

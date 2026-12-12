@@ -20,6 +20,8 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   pd_*, od_*, su_*    County Health Rankings county rates (premature death, drug overdose deaths, suicides) as residents
                       and rate x residents: county figures shared by residents (added 2026-12-12, Stage B)
   fa_pop, fa_la       residents 2020, and those beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store
+  hp_pop, hp_in       residents, and those in tracts inside a geographic primary-care HPSA (HRSA component shapes)
+  svi_w, svi1_s, svi2_s, svi4_s   SVI 2022 residents and theme 1, 2, 4 percentile ranks x residents (theme 3, race, not read)
                       (ERS SRAM 2025, 2020 tracts; Stage B; the file's low-income counts add to 71% of residents and are
                       not used)
   y_pop, y_idle       residents 16-19, and those neither enrolled in school nor employed (B14005; added 2026-12-12)
@@ -122,6 +124,12 @@ FIELDS = {  # field: (component, label)
     "su_s": ("chr_su_s", "Suicides per 100,000 (age-adjusted, NCHS 2019-2023) x residents"),
     "fa_pop": ("fa_pop", "Residents 2020 of tracts in the ERS SNAP-authorized Retailer Access Map (2025)"),
     "fa_la": ("fa_la", "Residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store"),
+    "hp_pop": ("hp_pop", "Residents (ACS 2020-24) of tracts placed for the HPSA overlay"),
+    "hp_in": ("hp_in", "Residents of tracts in a geographic primary-care Health Professional Shortage Area (HRSA)"),
+    "svi_w": ("svi_w", "Residents (SVI 2022) of tracts with social vulnerability theme ranks"),
+    "svi1_s": ("svi1_s", "SVI 2022 socioeconomic theme percentile x residents"),
+    "svi2_s": ("svi2_s", "SVI 2022 household characteristics theme percentile x residents"),
+    "svi4_s": ("svi4_s", "SVI 2022 housing type and transportation theme percentile x residents"),
     "hh_u": ("acs_hh_inc_base", "Households with an income bracket (ACS 2020-2024 B19001)"),
     "lt25": ("acs_hh_inc_lt25k", "Households with income under $25,000 (B19001)"),
     "ge200": ("acs_hh_inc_200k", "Households with income of $200,000 or more (B19001)"),
