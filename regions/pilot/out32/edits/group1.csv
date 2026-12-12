@@ -1,0 +1,78 @@
+flag,op,a,b,name,note
+F001,move_c,13820-SD005-04,13820-SD017,,Fairfield-Midfield-Brighton joins Bessemer (adjacent; does not touch Hueytown SD016)
+F001,rename,subdistrict,13820-SD017,"Bessemer, Fairfield & McCalla",
+F094,resolve,,,,already fixed: Blount County (SD013) is in D05 with St. Clair and Walker; D06 is Birmingham/Hoover/Bessemer only
+F099,new_sd,06029-01-02905-05;12540-SD013-01;12540-SD013-02;12540-SD013-03;12540-SD013-04,,"Arvin, Lamont, Shafter & Taft",valley-floor side of the old Ridgecrest/Tehachapi/Rosamond SD
+F099,merge_sd,12540-SD012,NEWSD1,,Shafter (23k) joins the west valley SD
+F100,resolve,,,,fixed by F099: Arvin/Lamont left SD020; Rosamond stays with Mojave/California City in East Kern SD020
+F101,new_d,12540-SD020,,East Kern,"Ridgecrest, Mojave, California City, Rosamond, Tehachapi and Kern River Valley"
+F101,rename,district,12540-D08,"Oildale, East Niles, Arvin & Shafter",
+F010,move_c,41740-SD004-02,41740-SD038,,downtown/Balboa Park area joins Downtown SD
+F110,move_sd,41740-SD031,41740-D27,,National City joins Chula Vista district
+F110,rename,subdistrict,41740-SD031,National City,Coronado is in SD001
+F110,rename,district,41740-D25,East County,
+F110,rename,district,41740-D27,"Chula Vista, National City & Imperial Beach",
+F111,move_c,06073-06-07302-06,41740-SD037,,Alpine to Ramona/backcountry SD
+F111,move_c,41740-SD014-02,41740-SD037,,Campo to Ramona/backcountry SD
+F111,move_c,41740-SD014-03,41740-SD037,,Borrego Springs & Julian to Ramona/backcountry SD
+F111,move_c,41740-SD014-01,41740-SD033,,Jamul joins Spring Valley (SR-94)
+F111,rename,subdistrict,41740-SD037,"Ramona, Julian, Alpine & Campo",
+F111,rename,subdistrict,41740-SD028,"Fallbrook, Camp Pendleton & Valley Center",
+F016,move_c,09170-20604-01,35300-SD006,,North Haven joins Hamden
+F016,rename,subdistrict,35300-SD006,Hamden & North Haven,
+F052,new_sd,28121-02;27140-SD003-02;27140-SD003-01;27140-SD003-03,,"Pelahatchie, Morton & Forest",east Rankin with Scott County (SD002 would exceed 210k)
+F053,resolve,,,,fixed with F052 (Raworth joins the new east Rankin/Scott SD)
+F052,rename,subdistrict,27140-SD002,"Pearl, Brandon & Richland",
+F052,rename,district,27140-D05,"Rankin, Simpson & Scott Counties",
+F061,move_c,35620-SD095-11,35620-SD219,,North Fork to Riverhead/Mattituck SD
+F061,move_c,35620-SD095-13,35620-SD219,,Greenport/Shelter Island to Riverhead/Mattituck SD
+F062,resolve,,,,fixed with F061 (Southold & Cutchogue moved together with Greenport)
+F061,rename,subdistrict,35620-SD219,"Riverhead, Moriches & North Fork",
+F061,rename,subdistrict,35620-SD220,"East Hampton, Southampton & Sag Harbor",
+F063,move_c,34035-01003-04,35620-SD244,,North Plainfield joins Plainfield (flag asks for this sub-metro move)
+F063,rename,subdistrict,35620-SD244,Plainfield & North Plainfield,
+F063,rename,subdistrict,35620-SD272,"Bridgewater, Bernards & Warren",
+F064,move_c,35620-SD055-04,35620-SD165,,Co-op City to Baychester/Eastchester side
+F065,move_c,35620-SD055-03,35620-SD165,,
+F066,move_c,35620-SD055-05,35620-SD165,,
+F064,move_c,36005-01-04210-09,35620-SD165,,Pelham Bay Park (North) follows Co-op City (else an island part)
+F064,rename,subdistrict,35620-SD165,The Bronx: Wakefield & Co-op City,
+F064,rename,subdistrict,35620-SD166,The Bronx: Throgs Neck & Pelham Bay,
+F067,move_c,35620-SD045-04,35620-SD133,,Ridgewood joins Wyckoff/Waldwick/Midland Park
+F068,move_c,34003-02-00308-05,35620-SD133,,Glen Rock goes with Ridgewood
+F067,rename,subdistrict,35620-SD133,"Ridgewood, Mahwah, Ramsey & Wyckoff",
+F067,rename,subdistrict,35620-SD135,"Westwood, Hillsdale & Pascack Valley",
+F152,resolve,,,,already fixed: Babylon/Bay Shore are in D133 with Huntington; D129 and D137 are each in one piece
+F153,move_t,36103147901;36103147902,35620-SD090-04,,Bayport tracts join Sayville
+F153,rename,community,35620-SD090-04,Sayville & Bayport,
+F153,rename,community,35620-SD095-01,"East Moriches, Speonk & Westhampton",
+F154,move_c,34013-01402-01,35620-SD183,,Maplewood out of Irvington SD (43k with South Orange is under 50k alone)
+F154,move_c,34013-01402-02,35620-SD183,,South Orange likewise
+F154,rename,subdistrict,35620-SD185,Irvington,
+F154,rename,subdistrict,35620-SD183,"West Orange, Livingston & Maplewood",
+F155,resolve,,,,already fixed: Sussex County SD111 is in D70 Morris & Sussex
+F082,move_c,48141-03305-06,21340-SD010,,Central El Paso east of the mountains rejoins Central
+F082,move_c,48141-03305-07,21340-SD011,,Fort Bliss (West) to Fort Bliss SD (else cut off from SD009)
+F117,resolve,,,,already fixed: Westside and Broadmoor are in city district D05; Teller is in D08 and Ellicott in D07
+F118,move_t,08041006701;08041006702,17820-SD006-01,,Manitou Springs tracts join West Colorado Springs
+F118,rename,community,17820-SD001-02,Woodmoor & Rampart Range,
+F118,rename,subdistrict,17820-SD015,"Monument, Woodland Park & Divide",
+F118,move_t,08041003401;08041003402,08119-01,,"Cascade/Ute Pass tracts join Woodland Park (US-24 corridor), keeping D08 over 120k"
+F118,move_t,08041003306,08041-02003-04,,last tract of Ute Pass & Cascade (southwest Colorado Springs) joins Broadmoor; that community ends
+F118,rename,community,08119-01,Woodland Park & Ute Pass,
+F121,move_c,19660-SD004-01,19660-SD009,,
+F121,move_c,19660-SD004-02,19660-SD009,,
+F121,move_c,19660-SD004-03,19660-SD009,,
+F121,merge_sd,19660-SD004,19660-SD006,,NW Ormond Beach and Ormond-by-the-Sea join Ormond Beach
+F121,rename,subdistrict,19660-SD009,"DeLand, Glenwood & De Leon Springs",
+F133,resolve,,,,already fixed: Hendricks SDs (SD025 SD026) are in D13 Hendricks & Boone
+F151,move_c,39900-SD001-02,39900-SD009,,Verdi/West Reno part leaves the Incline SD (linked only across Mount Rose Wilderness)
+F169,resolve,,,,already fixed: Fulton County (SD008) is in D04 with Sylvania and Maumee; central Toledo is D03
+F157,new_sd,10580-SD005-01;10580-SD005-02;10580-SD005-03;10580-SD005-04,,Schoharie County & the Hilltowns,Schoharie County with the Helderberg hilltowns (alone it is 28k < 35k)
+F157,rename,subdistrict,10580-SD005,"Bethlehem, Guilderland & New Scotland",
+F156,resolve,,,,"Albany city is its own district (D12); Schoharie is now its own SD (F157) but at 37k cannot be a district (min 120k)"
+F183,new_sd,17900-SD001-01;17900-SD001-02;17900-SD001-03;17900-SD001-04,,"St. Andrews, Irmo & Lake Murray",west side of the crescent
+F183,rename,subdistrict,17900-SD007,"Killian, Dentsville & Forest Acres",
+F198,move_c,49029-01,36260-SD002,,Morgan County joins South Weber side via Weber Canyon
+F198,rename,subdistrict,36260-SD002,"Layton, South Weber & Morgan",
+F198,rename,subdistrict,36260-SD016,Farmington & Centerville,

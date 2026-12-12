@@ -1,0 +1,75 @@
+flag,op,a,b,name,note
+F081,resolve,,,,"already fixed: Hornsby Bend is in 12420-SD022 with Elroy and Del Valle next to the airport and southeast Austin, not with Kyle/Wimberley"
+F188,resolve,,,,largely fixed: North Lamar/North Burnet are now in 12420-D20; SD005 sits in the outer eastern district with Manor and Pflugerville (Bastrop/Elgin look to east Travis via SH 71/US 290); moving it to Hays would cross sub-metros
+F189,new_sd,12420-SD013-01;12420-SD013-02;12420-SD013-03;12420-SD013-04;12420-SD013-06;12420-SD013-07,,Dripping Springs & Wimberley,west Hays split from Kyle/Buda; Elroy/Hornsby Bend already in SD022
+F189,rename,subdistrict,12420-SD028,Kyle & Buda,
+F190,rename,community,12420-SD007-02,Jollyville & Spicewood Springs,
+F190,rename,community,48453-03-05305-03,Northwest Hills & Great Hills,
+F037,move_c,22037-01,12940-SD008,,
+F038,move_c,22125-01,12940-SD008,,
+F039,move_c,22125-02,12940-SD008,,
+F136,move_sd,12940-SD008,12940-D10,,Zachary/Baker + Felicianas join the west-bank district; keeps East Baton Rouge district under 480k
+F136,rename,subdistrict,12940-SD008,"Zachary, Baker & the Felicianas",
+F136,rename,subdistrict,12940-SD013,"Port Allen, New Roads & Addis",
+F136,rename,district,12940-D10,"Port Allen, Zachary & St. Francisville",
+F136,rename,district,12940-D07,Baton Rouge & Central,
+F044,move_c,25009-00704-03,14460-SD077,,
+F045,move_c,14460-SD004-01,14460-SD077,,
+F184,move_sd,16860-SD007,16860-D05,,
+F184,rename,district,16860-D05,Northwest Georgia & Sequatchie Valley,
+F184,rename,district,16860-D04,Hamilton County,
+F146,move_c,24660-SD006-01,24660-SD012,,High Point (East) joins High Point
+F147,move_t,37081015201,24660-SD006-07,,Gibsonville tract joins McLeansville
+F146,move_c,24660-SD006-06,24660-SD014,,Browns Summit keeps the north Guilford SD above 35k
+F146,rename,community,24660-SD006-06,Browns Summit,
+F147,rename,community,24660-SD006-07,McLeansville & Gibsonville,
+F146,rename,subdistrict,24660-SD014,"Summerfield, Oak Ridge & Browns Summit",
+F147,rename,subdistrict,24660-SD015,"McLeansville, Gibsonville & Pleasant Garden",
+F122,new_d,27260-SD014;27260-SD011,,"Nassau, Baker & West Jacksonville",
+F095,resolve,,,,already fixed: Faulkner County and Cabot are in 30780-D09; Saline County now sits with West Little Rock and Maumelle in 30780-D07
+F080,move_c,34980-SD006-02,34980-SD004,,
+F080,move_c,47187-02102-01,34980-SD007,,Bethlehem would be cut off from SD025; joins Franklin
+F080,rename,subdistrict,34980-SD025,Spring Hill & Thompson's Station,
+F080,rename,subdistrict,34980-SD004,"Dickson, Hickman & Fairview",
+F186,move_sd,34980-SD031,34980-D18,,
+F186,rename,district,34980-D18,"Nashville: South, Antioch & Donelson",
+F187,move_c,34980-SD017-06,34980-SD033,,
+F187,move_c,34980-SD008-01,34980-SD033,,
+F187,rename,subdistrict,34980-SD033,Hendersonville & Goodlettsville,
+F187,rename,subdistrict,34980-SD032,Portland & White House,
+F170,resolve,,,,"already fixed: South OKC (36420-SD021) is in 36420-D17 with Moore and Norman, not with Yukon/El Reno"
+F199,resolve,,,,"already fixed: Payson, Santaquin & Nephi (39340-SD011) is in 39340-D06 with Spanish Fork and Springville"
+F196,move_c,41700-SD020-02,41700-SD009,,St. Hedwig joins Eastern Bexar (crosses sub-metro as the flag asks)
+F196,move_c,41700-SD020-01,41700-SD026,,
+F196,move_c,48029-04-05907-06,41700-SD026,,"rest of SD030 (Valley Hi SE, Sandy Oaks; 43k, too small alone) joins the Southeast Side"
+F196,rename,subdistrict,41700-SD026,"San Antonio: Southeast, Brooks & Sandy Oaks",
+F196,rename,district,41700-D21,Southwest San Antonio & Lackland,
+F197,resolve,,,,"largely fixed: New Braunfels, Seguin and Boerne are now in other districts; Medina/Atascosa/Wilson district (41700-D26, under band as in 3.1) has no better home inside its sub-metro"
+F011,move_c,06075-07510-03,41860-SD048,,
+F012,move_c,41860-SD015-02,41860-SD018,,
+F112,move_c,06001-01-00117-03,41860-SD004,,
+F112,move_c,06001-01-00117-04,41860-SD004,,
+F112,move_c,06001-01-00117-05,41860-SD004,,
+F112,rename,subdistrict,41860-SD004,Fremont & Newark,
+F112,rename,subdistrict,41860-SD035,Hayward,
+F113,move_sd,41860-SD047,41860-D31,,
+F113,rename,district,41860-D33,Richmond & El Cerrito,
+F114,move_sd,41860-SD027,41860-D35,,
+F114,move_sd,41860-SD042,41860-D35,,
+F114,rename,district,41860-D31,"Walnut Creek, San Ramon & Lamorinda",
+F114,rename,district,41860-D35,"Concord, Pittsburg, Antioch & Brentwood",
+F115,move_sd,41940-SD017,41940-D16,,
+F115,rename,district,41940-D19,"Gilroy, Morgan Hill & Hollister",
+F115,rename,district,41940-D16,"San Jose: Downtown, East Side & Milpitas",
+F116,move_sd,41940-SD001,41940-D21,,
+F116,rename,district,41940-D21,"West San Jose, Cupertino & Los Gatos",
+F202,move_t,53061053605;53061053606,42660-SD008-05,,Granite Falls-area tracts stay with Granite Falls
+F202,move_c,42660-SD008-07,42660-SD052,,Gold Bar/Index join Sultan and Monroe
+F202,rename,community,42660-SD008-07,Gold Bar & Index,
+F203,resolve,,,,declined: Gig Harbor (42660-D33) has no land/short-gap link to Tacoma (Narrows); merging makes 42660-D30 two pieces with a 69k detached part
+F204,move_c,53033-06-23308b-01,42660-SD003,,Vashon via the Point Defiance ferry; stays in its sub-metro (West Seattle is in another)
+F204,rename,subdistrict,42660-SD021,Federal Way,
+F204,rename,subdistrict,42660-SD003,Tacoma & Vashon,
+F160,resolve,,,,already fixed: Baldwinsville/Radisson (45060-SD008) and Skaneateles/Pompey/Tully (45060-SD009) are now separate sub-districts
+F134,new_sd,48620-SD005-01;48620-SD005-04;48620-SD006-01;48620-SD006-02,,"Maize, Goddard & Cheney",south part already in SD012; split west from north
+F134,rename,subdistrict,48620-SD013,"Newton, Bel Aire & Park City",

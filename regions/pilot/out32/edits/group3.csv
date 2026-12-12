@@ -1,0 +1,68 @@
+flag,op,a,b,name,note
+F002,move_c,04013-12-00119-02,38060-SD050,,Laveen joins the rest of Laveen (Laveen & Estrella)
+F096,move_c,04021-00803-03,38060-SD036,,Gold Canyon leaves the Florence/Eloy/Oracle SD and joins Apache Junction
+F096,rename,subdistrict,38060-SD036,Apache Junction & Gold Canyon,
+F097,move_sd,38060-SD037,38060-D35,,Buckeye/Wickenburg SD leaves the Peoria/Glendale district and joins Goodyear & Avondale
+F097,move_c,38060-SD015-01,38060-SD038,,Far North Surprise stays with Surprise
+F097,rename,district,38060-D35,"Buckeye, Goodyear, Avondale & West Phoenix",
+F004,move_c,06039-02,23420-SD022,,Chowchilla joins Madera (via Madera Acres)
+F004,move_c,06039-03,23420-SD022,,Madera Acres (Madera suburb) links Chowchilla to Madera
+F004,rename,subdistrict,23420-SD022,Madera & Chowchilla,
+F004,rename,subdistrict,23420-SD021,"Oakhurst, Coarsegold & Parksdale",
+F102,move_c,23420-SD001-09,23420-SD020,,Fowler leaves the West Side SD for Selma/Kingsburg
+F102,move_c,23420-SD005-01,23420-SD020,,Southeast Fresno & Fowler leaves the West Side SD
+F102,rename,subdistrict,23420-SD020,"Selma, Kingsburg, Parlier & Fowler",
+F030,move_c,12060-SD003-04,12060-SD043,,Candler-McAfee joins Gresham Park & South DeKalb
+F127,new_sd,12060-SD036-03;12060-SD036-04;12060-SD036-05;12060-SD036-07;12060-SD036-10;13057-00801-02;13057-00802-02;13057-00802-04,,"Canton, Holly Springs & Ball Ground",north (Canton) side of Cherokee
+F127,rename,subdistrict,12060-SD036,"Woodstock, Towne Lake & Hickory Flat",south (Woodstock) side keeps the ID
+F128,move_sd,12060-SD025,12060-D50,,Winder/Barrow joins East Gwinnett at Dacula (flag asks for this sub-metro move)
+F128,rename,district,12060-D50,"Lawrenceville, Buford, Dacula & Winder",
+F047,resolve,,,,"already fixed in 3.1: Bowleys Quarters is in SD038 with Middle River, not with Owings Mills"
+F048,move_c,24025-00601-02,12580-SD041,,North Harford Heights joins Bel Air
+F049,move_c,24025-00601-01,12580-SD041,,"McCanns Corner joins Bel Air; SD040 North Harford (40k, under band) ends"
+F049,rename,subdistrict,12580-SD041,Bel Air & North Harford,
+F137,move_c,12580-SD013-08,12580-SD038,,"Kingsville is in the east county (touches Honeygo/Perry Hall); Hamlet Farms is north-central (I-83/Hereford), not east, so it stays"
+F050,move_c,38860-SD003-03,38860-SD007,,"Raymond/Naples/Casco join Windham, Standish & Bridgton (Lakes Region)"
+F056,move_c,10740-SD010-04,10740-SD013,,Sandia Heights/North Albuquerque joins Far Northeast Heights
+F058,move_c,35001-01-00705-07,10740-SD012,,Kirtland AFB joins East Gateway/Near Heights
+F059,move_c,10740-SD010-05,10740-SD012,,East Mountains join East Gateway via Tijeras Canyon
+F148,move_c,10740-SD010-03,10740-SD014,,SD015 scatter dissolved by F056/F058/F059; South Valley (North) joins the rest of South Valley (keeps SD012 under 210k and fixes its 2 pieces and SD014 under band)
+F148,rename,subdistrict,10740-SD012,Albuquerque: Near Heights & East Mountains,
+F148,rename,district,10740-D08,"Valencia, Torrance & South Valley",
+F149,resolve,,,,already fixed in 3.1: Sandoval/Rio Rancho is its own district (D10) and Valencia is with South Valley (D08)
+F060,move_c,32003-02-00415-08,29820-SD031,,"Boulder City joins south Henderson; SD033 (14k, under band) ends"
+F060,rename,subdistrict,29820-SD031,Central Henderson & Boulder City,
+F150,move_c,32003-06-00402-06,29820-SD037,,Nellis AFB joins Sunrise Manor: Central & Nellis; Boulder City moved by F060; rest of SD030 is one piece of rural Clark County (outlying towns too small for SDs of their own)
+F103,resolve,,,,"already fixed in 3.1: Costa Mesa/Newport are their own district (D96) apart from South County; Mission Viejo sits in D95 Saddleback Valley, and moving it to D93 would leave D95 at 207k (< 260k)"
+F104,resolve,,,,already fixed in 3.1: Azusa/Duarte (SD125) is in D84 with Arcadia & Monrovia
+F105,merge_sd,31080-SD092,31080-SD010,,"Brentwood leaves the Valley district and joins the Palisades; SD092 (32k, under band) ends"
+F105,rename,subdistrict,31080-SD010,"Malibu, Calabasas, Palisades & Brentwood",
+F105,rename,district,31080-D54,"West Valley, Malibu, Palisades & Brentwood",was 45 characters
+F123,resolve,,,,already fixed in 3.1: Poinciana is its own SD (SD013) in East Polk; Fort Meade is with Bartow (SD008)
+F135,new_d,31140-SD021;31140-SD022;31140-SD023,,"East End, St. Matthews & Middletown",East End split from South End
+F135,rename,district,31140-D11,"South End, Okolona & Jeffersontown",
+F140,move_sd,33460-SD045,33460-D28,,Chisago County joins the exurban district; D24 is inner Anoka
+F140,rename,district,33460-D24,Anoka County,
+F140,rename,district,33460-D28,"Sherburne, Wright, Isanti & Chisago",
+F141,move_c,27037-01704-04,33460-SD028,,Farmington joins Lakeville
+F141,merge_sd,33460-SD029,33460-SD030,,Hastings & Ravenna (37k alone) join Rosemount/Inver Grove Heights
+F141,rename,subdistrict,33460-SD028,Lakeville & Farmington,
+F141,rename,subdistrict,33460-SD030,"Rosemount, Inver Grove Heights & Hastings",
+F158,resolve,,,,"already fixed in 3.1: west (Greece, Chili, Orleans) is D12; Brighton, Henrietta & Livingston are in D11"
+F159,resolve,,,,already fixed in 3.1: Irondequoit is in D11; Ontario & Wayne exurbs form D14
+F163,resolve,,,,"already fixed in 3.1: south (Akron, Barberton, Green: D04) and north (Cuyahoga Falls, Stow, Hudson, Twinsburg: D05) are separate districts"
+F175,new_d,10900-SD007;10900-SD009,,"Carbon County, Nazareth & Northampton","Carbon (62k, too small alone; D11 would exceed 480k) leaves the Allentown district with the north-tier Northampton SD it adjoins at Lehigh Gap"
+F175,rename,district,10900-D12,"Allentown, Whitehall & Macungie",
+F185,move_sd,32820-SD030,32820-D14,,West Memphis/Marion joins the Memphis core district (I-40/I-55 bridges)
+F185,rename,district,32820-D14,Memphis Core & West Memphis,
+F185,rename,district,32820-D15,"DeSoto, Tate & Tunica",
+F200,move_sd,41620-SD020,41620-D06,,Tooele County joins Magna/West Valley via I-80
+F200,rename,district,41620-D06,"West Valley, West Jordan & Tooele",
+F200,rename,district,41620-D08,"South Jordan, Herriman & Riverton",
+F098,move_c,46060-SD005-06,46060-SD014,,Corona de Tucson & Vail (east) joins Rincon Valley & Vail
+F098,move_c,46060-SD005-07,46060-SD014,,the other Vail piece leaves Catalina Foothills for Rincon Valley & Vail
+F098,move_c,46060-SD005-04,46060-SD019,,Summit (south) joins Sahuarita
+F098,move_c,04019-01-01908-05,46060-SD013,,Tucson airport joins South Side
+F098,move_sd,46060-SD020,46060-D13,,Catalina Foothills & Tanque Verde (east arm of the ring district) joins Oro Valley/Casas Adobes; D12 keeps the west and south
+F098,rename,district,46060-D13,"Oro Valley, Marana & Catalina Foothills",
+F098,rename,district,46060-D12,"Sahuarita, Drexel Heights & Three Points",
