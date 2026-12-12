@@ -456,9 +456,9 @@ def main():
         if g in ec and ec[g][1] > 0:
             add["ec_weight"] = ec[g][1]; add["ec_sum"] = ec[g][0] * ec[g][1]
         cr = chr_r.get(g[:5], {})
-        for k in ("pd", "od", "su"):
-            if k in cr and tpop.get(g, 0) > 0:
-                add[f"chr_{k}_w"] = tpop[g]; add[f"chr_{k}_s"] = cr[k] * tpop[g]
+        for q in ("pd", "od", "su"):   # (not k: k is the tract's unit here)
+            if q in cr and tpop.get(g, 0) > 0:
+                add[f"chr_{q}_w"] = tpop[g]; add[f"chr_{q}_s"] = cr[q] * tpop[g]
         if g in fa:
             add["fa_pop"], add["fa_la"] = fa[g][0], fa[g][1]
         for n, v in add.items():
