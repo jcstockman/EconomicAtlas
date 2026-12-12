@@ -182,3 +182,172 @@ def mobility(tracts, pop, rel=None):
     notes["children per resident (suppressed counts)"] = round(R, 4)
     notes["OA counties"] = len(cty); notes["OA tracts"] = len(kfr)
     return {t: (v, n20.get(t, 0.0)) for t, v in out.items()}, notes
+
+
+# economic connectedness (Stage A, docs/specs/outcomes-pillars-additions.md; verified 2026-12-12 on HDX): Social Capital
+# Atlas (Chetty et al. 2022, Data for Good at Meta, release of 2022-07-31; Meta's dataset licence: use and redistribution
+# allowed if the licence goes with the data, no re-identification). ec = 2 x the share of high-SES friends among low-SES
+# people; num_below_p50 = low-SES people counted (the weight). No race fields in the files.
+SCA_ZIP = ("https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/"
+           "ab878625-279b-4bef-a2b3-c132168d536e/download/social_capital_zip.csv")
+SCA_COUNTY = ("https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/"
+              "ec896b64-c922-4737-b759-e4bd7f73b8cc/download/social_capital_county.csv")
+ZCTA_REL = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tract20_natl.txt"
+
+
+def connectedness(tracts, pop):
+    """{2020 tract: (economic connectedness, low-SES people)}, notes.
+    ZIP codes are read as 2020 ZCTAs. Each ZIP's low-SES count is shared to its tracts by the tract's residents in the
+    overlap (residents x shared land share); a tract's value is the mean of its ZIPs weighted by those shares. Then, as
+    for upward mobility, tracts are shifted so each county reproduces the county file's estimate (a county without one,
+    such as Connecticut's planning regions, takes its state's offset); a tract with no ZIP estimate (ZIPs with too few
+    users are withheld for privacy) takes the county figure and is weighted by residents at the national ratio."""
+    zv, zw = {}, {}
+    with open(_get(SCA_ZIP, "social_capital_zip.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            v, n = _num(r["ec_zip"]), _num(r["num_below_p50"])
+            if v is not None and n:
+                z = r["zip"].zfill(5); zv[z] = v; zw[z] = n
+    cty = {}
+    with open(_get(SCA_COUNTY, "social_capital_county.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            v = _num(r["ec_county"])
+            if v is not None:
+                for c2 in OA_COUNTY_MAP.get(r["county"].zfill(5), [r["county"].zfill(5)]):
+                    cty.setdefault(c2, v)
+    parts = collections.defaultdict(list)   # zcta -> [(tract, residents in the overlap)]
+    with open(bx.fetch(ZCTA_REL), encoding="utf-8-sig") as fh:
+        rd = csv.reader(fh, delimiter="|"); h = next(rd); ix = {k.lstrip("﻿"): i for i, k in enumerate(h)}
+        for row in rd:
+            z, t = row[ix["GEOID_ZCTA5_20"]], row[ix["GEOID_TRACT_20"]]
+            if z in zv and t in tracts:
+                lt = float(row[ix["AREALAND_TRACT_20"]] or 0); lp = float(row[ix["AREALAND_PART"]] or 0)
+                parts[z].append((t, pop.get(t, 0.0) * (lp / lt if lt > 0 else 0.0)))
+    num, den = collections.Counter(), collections.Counter()
+    used = 0
+    for z, ps in parts.items():
+        tot = sum(x for _, x in ps)
+        if tot <= 0:
+            continue
+        used += 1
+        for t, x in ps:
+            w = zw[z] * x / tot; num[t] += zv[z] * w; den[t] += w
+    raw = {t: num[t] / den[t] for t in den if den[t] > 0}
+    covered = sum(pop.get(t, 0.0) for t in den if den[t] > 0)
+    R = sum(den.values()) / covered if covered else 0.0
+    n = {t: den[t] if den.get(t, 0) >= 1 else R * pop.get(t, 0.0) for t in tracts}
+    out, notes = _shift(raw, cty, n, tracts)
+    notes["SCA ZIPs"] = len(zv); notes["ZIPs matched to ZCTAs"] = used; notes["SCA counties"] = len(cty)
+    notes["low-SES people per resident"] = round(R, 4)
+    return {t: (v, n.get(t, 0.0)) for t, v in out.items()}, notes
+
+
+# Stage B (docs/specs/outcomes-pillars-additions.md; sources checked 2026-12-12):
+# County Health Rankings & Roadmaps, supplemental release 2026-03-25 (the file life expectancy already uses; codebook
+# "Analytic Dataset Codebook Supplemental Release 20260325"): premature death (v001, years of potential life lost before
+# 75 per 100,000, age-adjusted; NCHS 2021-2023; suppressed under 20 deaths), drug overdose deaths (v138, per 100,000;
+# NCHS 2021-2023), suicides (v161, per 100,000, age-adjusted; NCHS 2019-2023). Only the *_rawvalue columns are read
+# (the file's race and ethnicity columns are not). County figures, shared to tracts by residents.
+CHR_RATES = {"pd": "v001_rawvalue", "od": "v138_rawvalue", "su": "v161_rawvalue"}
+
+
+def chr_rates():
+    """{county (5 digits, as in 2020 tract codes): {pd, od, su}} from the CHR supplement; Connecticut's eight old counties
+    are the codes its 2020 tracts carry."""
+    out = collections.defaultdict(dict)
+    with open(_get(CHR, CHR_NAME), encoding="latin-1") as fh:
+        for r in csv.DictReader(fh):
+            if r["countycode"] == "000":
+                continue
+            for k, col in CHR_RATES.items():
+                v = _num(r[col])
+                if v is not None:
+                    out[r["fipscode"]][k] = v
+    return out
+
+
+# USDA ERS Food Access Research Atlas, SNAP-authorized Retailer Access Map (SRAM), initial release July 2026, 2020 census
+# tracts: residents beyond 1 mile (urban tracts) or 10 miles (rural) of a SNAP-authorized food store by straight-line
+# distance (SD_SRAM_LAPOP1_10), the low-income residents among them (SD_SRAM_LALOWI1_10), and the tract's 2020 census
+# population (POP2020). The files' race and ethnicity columns are not read.
+SRAM = "https://www.ers.usda.gov/media/29395/2025-snap-authorized-retailer-access-map-sram-data.zip?v=58037"
+
+
+def food_access():
+    """{2020 tract: (residents 2020, low-access residents, low-income low-access residents)}, notes."""
+    import zipfile
+    z = zipfile.ZipFile(_get(SRAM, "ers_sram_2025.zip"))
+    pop = {}
+    with z.open("SRAM General Tract Characteristics Data.csv") as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
+            r = {k.lstrip("ï»¿"): v for k, v in r.items()}
+            p = _num(r["POP2020"])
+            if p is not None:
+                pop[r["CensusTract20"].zfill(11)] = p
+    out, blank = {}, 0
+    with z.open("SRAM Straight Line Distance Data.csv") as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
+            r = {k.lstrip("ï»¿"): v for k, v in r.items()}
+            t = r["CensusTract20"].zfill(11); la, li = _num(r["SD_SRAM_LAPOP1_10"]), _num(r["SD_SRAM_LALOWI1_10"])
+            if t in pop and la is not None:
+                out[t] = (pop[t], la, li or 0.0)
+            elif t in pop:
+                blank += 1
+    return out, {"SRAM tracts": len(out), "tracts without a low-access count": blank}
+
+
+# ---- Stage B, second part (2026-12-12): primary-care shortage areas and social vulnerability ----
+HPSA_SHP = "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_CMPPC_SHP.zip"
+SVI = "https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv"
+
+
+def hpsa_primary_care(pts):
+    """{2020 tract: 1} for tracts whose internal point (2020 Gazetteer) lies in a geographic primary-care HPSA: HRSA's
+    current component shapes (counties, county subdivisions and census tracts of HPSAs of type 'HPSA Geographic' or 'HPSA
+    Geographic High Needs', status Designated or Proposed For Withdrawal, which stay designated until withdrawn).
+    Population HPSAs (low-income, Medicaid, migrant, homeless groups) and facility HPSAs are left out: they do not cover
+    every resident of an area. pts: {tract: (lon, lat)}. Returns (flags, notes)."""
+    import tempfile, zipfile
+    import shapefile
+    from shapely.geometry import Point, shape
+    from shapely.strtree import STRtree
+    z = zipfile.ZipFile(_get(HPSA_SHP, "hrsa_hpsa_cmppc_shp.zip"))
+    base = [n[:-4] for n in z.namelist() if n.lower().endswith(".shp")][0]
+    with tempfile.TemporaryDirectory() as td:
+        for ext in (".shp", ".shx", ".dbf"):
+            z.extract(base + ext, td)
+        r = shapefile.Reader(os.path.join(td, base))
+        F = [f[0] for f in r.fields[1:]]
+        polys, n_comp, ids = [], 0, set()
+        for sr in r.iterShapeRecords():
+            d = dict(zip(F, sr.record))
+            if d["HpsStatDes"] not in ("Designated", "Proposed For Withdrawal") or d["HpsTypDes"] not in ("HPSA Geographic", "HPSA Geographic High Needs"):
+                continue
+            if str(d.get("StFips", "")) in ("72", "78", "60", "66", "69", "64", "68", "70") or not sr.shape.points:
+                continue
+            try:
+                g = shape(sr.shape.__geo_interface__).buffer(0)
+            except Exception:
+                continue
+            polys.append(g); n_comp += 1; ids.add(d["HpsSrcID"])
+    tree = STRtree(polys)
+    out = {}
+    for t, (x, y) in pts.items():
+        p = Point(x, y)
+        if any(polys[i].covers(p) for i in tree.query(p)):
+            out[t] = 1
+    return out, {"geographic primary-care HPSA components": n_comp, "HPSAs": len(ids), "tracts inside": len(out)}
+
+
+def svi_themes():
+    """{2020 tract: (residents, theme 1, theme 2, theme 4 percentile ranks)} from CDC/ATSDR SVI 2022 (US file, tracts
+    ranked against the nation). Theme 3 (racial and ethnic minority status) and the overall rank, which includes it, are
+    not read (the atlas does not map or rank by race). Connecticut's 2022 tract codes are moved to 2020 codes."""
+    out, miss = {}, 0
+    with open(_get(SVI, "svi_2022_us.csv"), encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            v = [_num(r[k]) for k in ("RPL_THEME1", "RPL_THEME2", "RPL_THEME4")]; p = _num(r["E_TOTPOP"])
+            if p is None or any(x is None or x < 0 for x in v):
+                miss += 1; continue
+            out[bx.tract_2020(r["FIPS"].zfill(11))] = (p, *v)
+    return out, {"SVI tracts": len(out), "tracts without ranks": miss}

@@ -15,6 +15,17 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   p16, lf, clf, unemp residents 16+, in the labour force, in the civilian labour force, unemployed (B23025)
   ins_u, unins        civilian non-institutionalized residents, and those without health insurance (B27010)
   rent_u, burd        renter households with rent computed, and those paying 30%+ of income (B25070)
+  ec_w, ec_s          low-SES people counted, and economic connectedness x that count (Social Capital Atlas, ZIP codes
+                      to tracts, shifted to the county file; added 2026-12-12)
+  pd_*, od_*, su_*    County Health Rankings county rates (premature death, drug overdose deaths, suicides) as residents
+                      and rate x residents: county figures shared by residents (added 2026-12-12, Stage B)
+  fa_pop, fa_la       residents 2020, and those beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store
+  hp_pop, hp_in       residents, and those in tracts inside a geographic primary-care HPSA (HRSA component shapes)
+  svi_w, svi1_s, svi2_s, svi4_s   SVI 2022 residents and theme 1, 2, 4 percentile ranks x residents (theme 3, race, not read)
+                      (ERS SRAM 2025, 2020 tracts; Stage B; the file's low-income counts add to 71% of residents and are
+                      not used)
+  y_pop, y_idle       residents 16-19, and those neither enrolled in school nor employed (B14005; added 2026-12-12)
+  own_u, oburd        owner households with costs computed, and those paying 30%+ of income on housing (B25091; 2026-12-12)
   le_w, le_s          residents with a life expectancy estimate, and life expectancy x residents (County Health
                       Rankings, March 2026 supplement, NCHS 2021-2023; tract pattern from CDC USALEEP 2010-2015)
   mob_w, mob_s        children counted in the Opportunity Atlas (1978-1983 cohorts), and upward mobility x children
@@ -95,10 +106,30 @@ FIELDS = {  # field: (component, label)
     "unins": ("acs_uninsured", "Without health insurance (B27010)"),
     "rent_u": ("acs_renters_computed", "Renter households with gross rent as a share of income computed (B25070)"),
     "burd": ("acs_rent_burdened", "Renter households paying 30%+ of income on rent (B25070)"),
+    "y_pop": ("acs_teen_pop", "Residents aged 16-19 (ACS 2020-2024 B14005)"),
+    "y_idle": ("acs_teen_idle", "Residents 16-19 neither enrolled in school nor employed (B14005)"),
+    "own_u": ("acs_owner_cost_base", "Owner households with housing costs as a share of income computed (B25091)"),
+    "oburd": ("acs_owner_burdened", "Owner households paying 30%+ of income on housing costs (B25091)"),
     "le_w": ("le_weight", "Residents with a life expectancy estimate (ACS 2020-2024)"),
     "le_s": ("le_sum", "Life expectancy at birth x residents (CHR March 2026, NCHS 2021-2023; USALEEP tract pattern)"),
     "mob_w": ("mob_weight", "Children counted in the Opportunity Atlas, 1978-1983 cohorts"),
     "mob_s": ("mob_sum", "Upward mobility rank (0-100) x children counted (Opportunity Atlas kfr_pooled_pooled_p25)"),
+    "ec_w": ("ec_weight", "Low-SES people counted in the Social Capital Atlas (2022), shared from ZIP codes to 2020 tracts"),
+    "ec_s": ("ec_sum", "Economic connectedness x low-SES people counted (Chetty et al. 2022; shifted to the county estimate)"),
+    "pd_w": ("chr_pd_w", "Residents of counties with a premature death figure (County Health Rankings v001)"),
+    "pd_s": ("chr_pd_s", "Years of potential life lost before 75 per 100,000 (age-adjusted, NCHS 2021-2023) x residents"),
+    "od_w": ("chr_od_w", "Residents of counties with a drug overdose death rate (CHR v138)"),
+    "od_s": ("chr_od_s", "Drug overdose deaths per 100,000 (NCHS 2021-2023) x residents"),
+    "su_w": ("chr_su_w", "Residents of counties with a suicide rate (CHR v161)"),
+    "su_s": ("chr_su_s", "Suicides per 100,000 (age-adjusted, NCHS 2019-2023) x residents"),
+    "fa_pop": ("fa_pop", "Residents 2020 of tracts in the ERS SNAP-authorized Retailer Access Map (2025)"),
+    "fa_la": ("fa_la", "Residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store"),
+    "hp_pop": ("hp_pop", "Residents (ACS 2020-24) of tracts placed for the HPSA overlay"),
+    "hp_in": ("hp_in", "Residents of tracts in a geographic primary-care Health Professional Shortage Area (HRSA)"),
+    "svi_w": ("svi_w", "Residents (SVI 2022) of tracts with social vulnerability theme ranks"),
+    "svi1_s": ("svi1_s", "SVI 2022 socioeconomic theme percentile x residents"),
+    "svi2_s": ("svi2_s", "SVI 2022 household characteristics theme percentile x residents"),
+    "svi4_s": ("svi4_s", "SVI 2022 housing type and transportation theme percentile x residents"),
     "hh_u": ("acs_hh_inc_base", "Households with an income bracket (ACS 2020-2024 B19001)"),
     "lt25": ("acs_hh_inc_lt25k", "Households with income under $25,000 (B19001)"),
     "ge200": ("acs_hh_inc_200k", "Households with income of $200,000 or more (B19001)"),
@@ -202,8 +233,11 @@ def main():
     tot = {f: round(sum(v[i] for v in counties.values()), 1) for i, f in enumerate(FIELDS)}
     meta = {"pillar": "indices", "kind": "outcomes", "fields": list(FIELDS), "field_labels": {f: l for f, (_, l) in FIELDS.items()},
             "method": {f: n for f, (n, _) in FIELDS.items()}, "totals": tot,
-            "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070)",
+            "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070, B14005, B25091)",
                         "life_expectancy": "County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021-2023); CDC NCHS USALEEP 2010-2015",
+                        "chr_mortality": "County Health Rankings & Roadmaps supplemental release 2026-03-25: v001 (NCHS 2021-2023), v138 (2021-2023), v161 (2019-2023)",
+                        "food_access": "USDA ERS Food Access Research Atlas, SNAP-authorized Retailer Access Map (SRAM), July 2026, 2020 tracts",
+                        "connectedness": "Social Capital Atlas (Chetty et al. 2022; Data for Good at Meta via HDX), ZIP and county files, release 2022-07-31",
                         "mobility": "Opportunity Atlas tract_outcomes_simple and county_outcomes_simple (Census Bureau CES)",
                         "bea": f"BEA CAINC4 {year}",
                         "ers": "USDA ERS County Typology Codes, 2025 edition (economic dependence 2019-2021, policy types); Rural-Urban Continuum Codes 2023"}}

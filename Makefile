@@ -13,6 +13,7 @@
 #   make housing PILLARS=.../data/pillars Housing rebuilt on atlas units (regions/pillars/housing_units.json)
 #   make climate PILLARS=.../data/pillars Climate rebuilt on atlas units (regions/pillars/climate_units.json)
 #   make environment PILLARS=.../data/pillars RAW=...  Environment & Nature on counties and atlas units (regions/pillars/environment_{counties,units}.json)
+#   make global                    Global connections on counties and atlas units (regions/pillars/global_{counties,units}.json)
 #   make politics PILLARS=.../data/pillars RAW=...  Politics & Religion on counties and atlas units (regions/pillars/politics_{counties,units}.json)
 #   make cpi PILLARS=.../data/pillars     Corporate Power rebuilt on atlas units (regions/pillars/cpi_units.json, cpi_counties.json)
 #   make finance PILLARS=.../data/pillars GEO=.../data/geo   Finance rebuilt on atlas units (regions/pillars/finance_units.json)
@@ -34,7 +35,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places lists geo base housing climate environment politics cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places lists geo base housing climate environment politics global momentum cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -93,11 +94,18 @@ environment:                     ## Environment & Nature on counties and atlas u
 politics:                        ## Politics & Religion on counties and atlas units: make politics PILLARS=<atlas data/pillars> RAW=<dir with vest16/, vest20/, cvap2024.zip, tm_2024.csv, nyt2024.*, rcms2020.xlsx>
 	$(PY) $(R)/pillars/build_politics.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) --raw $(abspath $(RAW))
 
+momentum:                        ## pillar job momentum 2019-25 (regions/pillars/momentum_{counties,units}.json): BLS QCEW county by industry
+	$(PY) $(R)/pillars/build_momentum.py --cache $(CACHE)
+
+global:                          ## Global connections on counties and atlas units (regions/pillars/global_{counties,units}.json): BTS T-100 airports, IPEDS students
+	$(PY) $(R)/pillars/build_global.py --cache $(CACHE)
+
 cpi:                             ## Corporate Power on atlas units: make cpi PILLARS=<atlas data/pillars> (ledger sites, Gazetteer places, LODES blocks)
 	$(PY) $(R)/pillars/build_cpi_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS))
 
 finance:                         ## Finance on atlas units: make finance PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (FDIC, NCUA, SEC IAPD, LODES)
 	$(PY) $(R)/pillars/build_finance_units.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
+	$(PY) $(R)/pillars/apply_stage_f.py --cache $(CACHE)
 
 tourism:                         ## Tourism on atlas units: make tourism PILLARS=<atlas data/pillars> GEO=<atlas data/geo> (NPS, IRS BMF, ACS, venues)
 	$(PY) $(R)/pillars/fix_tourism_counties.py --pillars $(abspath $(PILLARS))
@@ -137,7 +145,9 @@ tech:                            ## Technology & Information and the dissolution
 	$(PY) $(R)/pillars/build_tech.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 	$(PY) $(R)/pillars/dissolve_innovation.py --pillars $(abspath $(PILLARS))
 	$(PY) $(R)/pillars/apply_review_b.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
+	$(PY) $(R)/pillars/apply_stage_c.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
 	$(PY) $(R)/pillars/build_extraction.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
+	$(PY) $(R)/pillars/apply_stage_e.py --cache $(CACHE)
 	for p in tech; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/$${p}_counties.json; done
 
 fiscal:                          ## Public Finance context view (stage 6): Census of Governments 2022 finance, placed on counties, atlas units and subareas

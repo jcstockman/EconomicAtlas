@@ -87,12 +87,38 @@ ACS_COMP.update({
     "acs_pa_emp": ("B23001", [f"{i + d:03d}" for i in _PA for d in (2, 4)]),   # in armed forces, civilian employed
     "acs_kid_pov_base": ("B17001", [f"{i:03d}" for i in _KB + _KA]), "acs_kid_poverty": ("B17001", [f"{i:03d}" for i in _KB]),
 })
+# Stage A additions (docs/specs/outcomes-pillars-additions.md, 2026-12-12): teens 16-19 neither enrolled in school nor
+# employed (B14005: not enrolled, unemployed or not in the labour force, with or without a diploma, both sexes); owner
+# households paying 30%+ of income on housing costs, with and without a mortgage, of those with the share computed (B25091)
+ACS_COMP.update({
+    "acs_teen_pop": ("B14005", ["001"]), "acs_teen_idle": ("B14005", ["010", "011", "014", "015", "024", "025", "028", "029"]),
+    "acs_owner_cost_base": ("B25091", [f"{i:03d}" for i in list(range(3, 12)) + list(range(14, 23))]),
+    "acs_owner_burdened": ("B25091", ["008", "009", "010", "011", "019", "020", "021", "022"]),
+})
 # life expectancy and upward mobility on 2020 tracts (outcome_sources.py): weights and weighted sums, so every level is a
 # weighted mean of tracts; a unit without any tract estimate gets 0 and 0 (no value of its own, no weight in larger areas)
 OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-2024 B01001)",
             "le_sum": "life expectancy at birth x residents (CHR 2026 supplement, NCHS 2021-2023; USALEEP tract pattern)",
             "mob_weight": "children counted in the Opportunity Atlas (1978-1983 cohorts), shared to 2020 tracts",
-            "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted"}
+            "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted",
+            "ec_weight": "low-SES people counted in the Social Capital Atlas, shared from ZIP codes to 2020 tracts",
+            "ec_sum": "economic connectedness x low-SES people counted (Social Capital Atlas 2022, shifted to the county file)",
+            # Stage B (2026-12-12): County Health Rankings county rates shared to tracts by residents (ACS B01001), as weight
+            # and rate x weight; food access from the ERS SNAP-authorized Retailer Access Map, 2020 tract counts
+            "chr_pd_w": "residents of counties with a premature death figure (CHR v001)",
+            "chr_pd_s": "years of potential life lost before 75 per 100,000 (age-adjusted, NCHS 2021-2023) x residents",
+            "chr_od_w": "residents of counties with a drug overdose death rate (CHR v138)",
+            "chr_od_s": "drug overdose deaths per 100,000 (NCHS 2021-2023) x residents",
+            "chr_su_w": "residents of counties with a suicide rate (CHR v161)",
+            "chr_su_s": "suicides per 100,000 (age-adjusted, NCHS 2019-2023) x residents",
+            "fa_pop": "residents 2020 of tracts in the ERS SNAP-authorized Retailer Access Map",
+            "fa_la": "residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store (ERS SRAM 2025)",
+            "hp_pop": "residents (ACS 2020-2024 B01001) of tracts with a 2020 internal point",
+            "hp_in": "residents of tracts in a geographic primary-care HPSA (HRSA, December 2026)",
+            "svi_w": "residents (SVI 2022 E_TOTPOP) of tracts with SVI theme ranks",
+            "svi1_s": "SVI 2022 theme 1 (socioeconomic status) percentile rank x residents",
+            "svi2_s": "SVI 2022 theme 2 (household characteristics) percentile rank x residents",
+            "svi4_s": "SVI 2022 theme 4 (housing type and transportation) percentile rank x residents"}
 
 # CDC PLACES health estimates and the settlement type of each tract (tract_sources.py, 2026-12-01): adults 18+ and adults x
 # prevalence; residents (ACS B01001) of the tracts of each settlement type
@@ -421,7 +447,12 @@ def main():
     rel = osrc.overlaps()
     le, le_notes = osrc.life_expectancy(tracts, tpop, rel)
     mob, mob_notes = osrc.mobility(tracts, tpop, rel)
-    print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), flush=True)
+    ec, ec_notes = osrc.connectedness(set(tracts), tpop)
+    chr_r = osrc.chr_rates(); fa, fa_notes = osrc.food_access()
+    hp, hp_notes = osrc.hpsa_primary_care(tpts); sv, sv_notes = osrc.svi_themes()
+    print("primary-care HPSAs:", hp_notes, "; SVI:", sv_notes, flush=True)
+    print("food access:", fa_notes, "; CHR counties with rates:", len(chr_r), flush=True)
+    print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), "\neconomic connectedness:", dict(ec_notes), flush=True)
     oc, soc, coc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for g in tracts:
         k, sa, ca = unit_of[g], sub_of.get(g), comm_of.get(g)
@@ -430,6 +461,18 @@ def main():
             add["le_weight"] = tpop[g]; add["le_sum"] = le[g] * tpop[g]
         if g in mob and mob[g][1] > 0:
             add["mob_weight"] = mob[g][1]; add["mob_sum"] = mob[g][0] * mob[g][1]
+        if g in ec and ec[g][1] > 0:
+            add["ec_weight"] = ec[g][1]; add["ec_sum"] = ec[g][0] * ec[g][1]
+        cr = chr_r.get(g[:5], {})
+        for q in ("pd", "od", "su"):   # (not k: k is the tract's unit here)
+            if q in cr and tpop.get(g, 0) > 0:
+                add[f"chr_{q}_w"] = tpop[g]; add[f"chr_{q}_s"] = cr[q] * tpop[g]
+        if g in fa:
+            add["fa_pop"], add["fa_la"] = fa[g][0], fa[g][1]
+        if g in tpts and tpop.get(g, 0) > 0:
+            add["hp_pop"] = tpop[g]; add["hp_in"] = tpop[g] if g in hp else 0.0
+        if g in sv and sv[g][0] > 0:
+            add["svi_w"] = sv[g][0]; add["svi1_s"], add["svi2_s"], add["svi4_s"] = (sv[g][0] * x for x in sv[g][1:])
         for n, v in add.items():
             oc[k][n] += v
             if sa:
