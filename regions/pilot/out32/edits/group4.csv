@@ -25,7 +25,7 @@ F143,move_c,41180-SD016-13,41180-SD030,,Freeburg to the O'Fallon SD (link for Ma
 F143,move_c,41180-SD016-14,41180-SD030,,Mascoutah to the O'Fallon/Shiloh SD
 F143,rename,subdistrict,41180-SD028,"East St. Louis, Cahokia & Caseyville",Monroe County left
 F143,rename,subdistrict,41180-SD030,"O'Fallon, Shiloh & Mascoutah",
-F074,move_t,41051006404,41005-00504-02,,Lake Oswego's Multnomah County tract joins North Lake Oswego (its 3k community ends)
+F074,new_c,41051006404,38900-SD023,Lake Oswego (Multnomah County),Lake Oswego's Multnomah County tract joins the North Lake Oswego sub-district as its own community area (community areas keep to one county)
 F173,resolve,,,,Already fixed in 3.1: Bethany is with Cedar Mill (38900-SD028); Forest Grove (SD027) and Columbia County (SD019) are separate SDs
 F176,move_c,38300-SD002-01,38300-SD042,,Rostraver & Monessen to the Mid-Mon Valley SD (Charleroi/Donora across the river)
 F176,rename,subdistrict,38300-SD042,"Charleroi, Monessen & Donora",

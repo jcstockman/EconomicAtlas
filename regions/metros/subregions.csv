@@ -1,8 +1,8 @@
 subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,district_view,work_inside
-12060-S12,12060,"Atlanta-Sandy Springs-Roswell, GA",Gwinnett & Forsyth,curated,kept,1409614,6,3,True,0.4076
+12060-S12,12060,"Atlanta-Sandy Springs-Roswell, GA",Gwinnett & Forsyth,curated,kept,1509387,7,3,True,0.4159
 12060-S13,12060,"Atlanta-Sandy Springs-Roswell, GA",Fulton & DeKalb,curated,kept,1873185,4,3,True,0.6334
 12060-S14,12060,"Atlanta-Sandy Springs-Roswell, GA","Cobb, Cherokee & West Metro",curated,kept,1895198,9,3,True,0.4785
-12060-S15,12060,"Atlanta-Sandy Springs-Roswell, GA",Southern Crescent,curated,kept,1304185,13,2,True,0.3805
+12060-S15,12060,"Atlanta-Sandy Springs-Roswell, GA",Southern Crescent,curated,kept,1204412,12,2,True,0.3898
 12420-S05,12420,"Austin-Round Rock-San Marcos, TX",Williamson & North Austin,curated,kept,1419761,7,4,True,0.4337
 12420-S06,12420,"Austin-Round Rock-San Marcos, TX",Central Austin & Hays,curated,kept,1201184,3,3,True,0.5851
 12580-S03,12580,"Baltimore-Columbia-Towson, MD","Baltimore City, County & Harford",curated,kept,1684093,4,4,True,0.6948
@@ -51,8 +51,8 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 33460-S07,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Minneapolis & West Metro,curated,kept,2362272,14,6,True,0.7698
 33460-S08,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",St. Paul & East Metro,curated,kept,1428023,6,4,True,0.5502
 35620-S19,35620,"New York-Newark-Jersey City, NY-NJ",Suffolk County,curated,kept,1546090,3,3,True,0.5788
-35620-S23,35620,"New York-Newark-Jersey City, NY-NJ",Essex & Union,curated,kept,1498242,4,4,True,0.4038
-35620-S24,35620,"New York-Newark-Jersey City, NY-NJ","Middlesex, Somerset & Hunterdon",curated,kept,1371602,3,2,True,0.49
+35620-S23,35620,"New York-Newark-Jersey City, NY-NJ",Essex & Union,curated,kept,1521125,5,4,True,0.4027
+35620-S24,35620,"New York-Newark-Jersey City, NY-NJ","Middlesex, Somerset & Hunterdon",curated,kept,1348719,3,2,True,0.4892
 35620-S25,35620,"New York-Newark-Jersey City, NY-NJ",The Bronx,curated,kept,1406332,2,2,True,0.2228
 35620-S26,35620,"New York-Newark-Jersey City, NY-NJ",Bergen & Hudson,curated,kept,1712059,4,4,True,0.4124
 35620-S27,35620,"New York-Newark-Jersey City, NY-NJ",Lower Hudson Valley,curated,kept,1472168,5,4,True,0.452
@@ -68,25 +68,25 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Montgomery & Bucks,curated,kept,1525471,3,3,True,0.5607
 37980-S08,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Philadelphia & Delaware County,curated,kept,2155218,4,4,True,0.6189
 37980-S09,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Wilmington & Chester County,curated,kept,1252273,3,2,True,0.6333
-38060-S10,38060,"Phoenix-Mesa-Chandler, AZ","Phoenix, Tempe & Scottsdale",curated,kept,1806524,3,3,True,0.7101
+38060-S10,38060,"Phoenix-Mesa-Chandler, AZ","Phoenix, Tempe & Scottsdale",curated,kept,1794629,3,3,True,0.7102
 38060-S11,38060,"Phoenix-Mesa-Chandler, AZ",East Valley & Pinal County,curated,kept,1774732,3,3,True,0.4435
-38060-S12,38060,"Phoenix-Mesa-Chandler, AZ",West Valley,curated,kept,1647682,2,2,True,0.3793
-38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland & Vancouver,curated,kept,1334804,4,3,True,0.6735
-38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington & Clackamas Counties,curated,kept,1207478,5,2,True,0.5993
+38060-S12,38060,"Phoenix-Mesa-Chandler, AZ",West Valley,curated,kept,1659577,2,2,True,0.3785
+38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland & Vancouver,curated,kept,1331418,4,3,True,0.6724
+38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington & Clackamas Counties,curated,kept,1210864,6,2,True,0.6008
 40140-S07,40140,"Riverside-San Bernardino-Ontario, CA",San Bernardino County,curated,kept,2224091,5,5,True,0.4661
 40140-S08,40140,"Riverside-San Bernardino-Ontario, CA",Riverside County,curated,kept,2544916,7,7,True,0.4762
 41180-S04,41180,"St. Louis, MO-IL",St. Charles & Jefferson,curated,kept,873413,5,2,True,0.4025
 41180-S06,41180,"St. Louis, MO-IL",St. Louis City & County,curated,kept,1269055,4,4,True,0.8294
 41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,8,2,True,0.5654
-41700-S04,41700,"San Antonio-New Braunfels, TX",North San Antonio & New Braunfels,curated,kept,1360271,10,4,True,0.4397
-41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1452869,4,4,True,0.5534
-41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA","Central, South Bay & East County",curated,kept,2144901,4,4,True,0.7075
-41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,1137347,2,2,True,0.4723
+41700-S04,41700,"San Antonio-New Braunfels, TX",North San Antonio & New Braunfels,curated,kept,1390598,10,4,True,0.4456
+41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1422542,4,4,True,0.5466
+41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA","Central, South Bay & East County",curated,kept,2193741,4,4,True,0.7135
+41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,1088507,2,2,True,0.4799
 41860-S02,41860,"San Francisco-Oakland-Fremont, CA","San Francisco, Peninsula & Marin",curated,kept,1820745,6,6,True,0.6578
 41860-S05,41860,"San Francisco-Oakland-Fremont, CA",Alameda County,curated,kept,1639226,5,4,True,0.4445
 41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1170070,3,3,True,0.356
 42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Eastside & Snohomish County,curated,kept,1541767,4,4,True,0.5899
-42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County & South King,curated,kept,1479133,4,4,True,0.5243
+42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County & South King,curated,kept,1479133,5,4,True,0.5243
 42660-S06,42660,"Seattle-Tacoma-Bellevue, WA","Seattle, Renton & Burien",curated,kept,1140983,3,3,True,0.6286
 45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough, Pasco & Hernando",curated,kept,2470332,7,6,True,0.6384
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081

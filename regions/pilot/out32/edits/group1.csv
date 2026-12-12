@@ -57,9 +57,9 @@ F117,resolve,,,,already fixed: Westside and Broadmoor are in city district D05; 
 F118,move_t,08041006701;08041006702,17820-SD006-01,,Manitou Springs tracts join West Colorado Springs
 F118,rename,community,17820-SD001-02,Woodmoor & Rampart Range,
 F118,rename,subdistrict,17820-SD015,"Monument, Woodland Park & Divide",
-F118,move_t,08041003401;08041003402,08119-01,,"Cascade/Ute Pass tracts join Woodland Park (US-24 corridor), keeping D08 over 120k"
+F118,new_c,08041003401;08041003402,17820-SD015,Ute Pass & Cascade,"Cascade/Ute Pass tracts (El Paso County) join the Woodland Park sub-district (US-24 corridor) as their own community area, keeping D08 over 120k"
 F118,move_t,08041003306,08041-02003-04,,last tract of Ute Pass & Cascade (southwest Colorado Springs) joins Broadmoor; that community ends
-F118,rename,community,08119-01,Woodland Park & Ute Pass,
+F118,resolve,,,,"(was a rename of Woodland Park; Ute Pass stays its own community area, as community areas keep to one county)"
 F121,move_c,19660-SD004-01,19660-SD009,,
 F121,move_c,19660-SD004-02,19660-SD009,,
 F121,move_c,19660-SD004-03,19660-SD009,,

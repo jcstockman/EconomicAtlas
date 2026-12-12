@@ -24,7 +24,7 @@ Edits CSV columns: flag, op, a, b, name, note. Ops (applied in file order):
   resolve  (no change; note says why: already fixed, or declined with a reason)
 New areas get IDs NEWSD1, NEWD1, NEWC1 ... in file order; later rows may refer to them (with several files they become
 NEWSD<file><nn>, e.g. NEWSD101).
-Checks: every community area, sub-district and district in one piece (land, or water gaps under 2 km; island groups
+Checks: every community area in one county; every community area, sub-district and district in one piece (land, or water gaps under 2 km; island groups
 of community areas under 15k each are notes); each sub-district in one district, each district in one sub-metro;
 sizes by activity (residents + a third of jobs, scaled to residents): sub-districts 50-300k (metros 2.5M+) or
 35-210k, districts max(120k, 0.4 T) to min(950k, 1.6 T); names unique in a metro and at most 44 characters.
@@ -76,6 +76,7 @@ class Geo:
         for r in rd(os.path.join(HERE, "out31r", "names30.csv")):
             names[(r["level"], r["id"])] = r["name"]
         self.names = names
+        self.county = {r["tract_geoid"]: r["county_fips"] for r in self.rows}   # Connecticut: planning regions
         self.state0 = self.state()
 
     def state(self):
@@ -124,6 +125,12 @@ def problems(G, S, metros=None):
             comps = pieces(ts)
             if not all(sum(G.pop[t] for t in k) < 15e3 for k in comps if k is not max(comps, key=len)):
                 out.append((m, "community", c, f"in {len(comps)} pieces"))
+    for c, ts in ct.items():
+        m = S["c_m"][c]
+        if metros and m not in metros:
+            continue
+        if len({G.county[t] for t in ts}) > 1:
+            out.append((m, "community", c, "spans counties " + "/".join(sorted({G.county[t] for t in ts}))))
     for s, cs in sdc.items():
         m = s.split("-")[0] if not s.startswith("NEW") else S["c_m"][next(iter(cs))]
         if metros and m not in metros:
