@@ -137,6 +137,7 @@ tech:                            ## Technology & Information and the dissolution
 	$(PY) $(R)/pillars/build_tech.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) $(if $(GEO),--geo $(abspath $(GEO)))
 	$(PY) $(R)/pillars/dissolve_innovation.py --pillars $(abspath $(PILLARS))
 	$(PY) $(R)/pillars/apply_review_b.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
+	$(PY) $(R)/pillars/apply_stage_c.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
 	$(PY) $(R)/pillars/build_extraction.py --cache $(CACHE) --geo $(abspath $(if $(GEO),$(GEO),$(PILLARS)/../geo))
 	for p in tech; do $(PY) $(R)/pillars/validate_pillar.py --pillars $(abspath $(PILLARS)) --counties $(R)/pillars/$${p}_counties.json; done
 
