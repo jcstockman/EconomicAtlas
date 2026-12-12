@@ -32,7 +32,9 @@ const ROUTES = [
   ['environment-county-49035!m=hbv', 'pillar', /^environment-county-49035/, /health-based violation/],
   ['politics-cbsa-12420', 'pillar', /^politics-cbsa-12420/, /Presidential vote/i],
   ['politics-unit-48201-27!m=sw20', 'pillar', /^politics-unit-48201-27/, /Swing/],
-  ['politics-county-49049!m=lds', 'pillar', /^politics-county-49049/, /Latter-day Saints/],
+  ['religion-county-49049!m=lds', 'pillar', /^religion-county-49049/, /Latter-day Saints/],
+  ['religion-unit-06037-48', 'pillar', /^religion-unit-06037-48/, /Congregations/],
+  ['religion', 'pillar', /^religion/, /Traditions/i],
   ['indices-cbsa-35620', 'pillar', /^indices-cbsa-35620/, /Real median household income/],
   ['opportunity-cbsa-35620', 'pillar', /^opportunity-cbsa-35620/, /Prime-age/],
   ['wellbeing-unit-48201-27', 'pillar', /^wellbeing-unit-48201-27/, /Life expectancy/],
@@ -50,6 +52,7 @@ const ROUTES = [
   ['indices-cbsa!m=le', 'pillar', /^wellbeing/, /Health & Resilience/],
   ['industrial-cbsa!m=p_ag', 'pillar', /^energy/, /Energy/],
   ['climate-cbsa!m=pm25', 'pillar', /^environment/, /Environment & Nature/],
+  ['politics-county-49049!m=lds', 'pillar', /^religion-county-49049/, /Latter-day Saints/],   // split 2026-12-12
 ];
 
 (async () => {

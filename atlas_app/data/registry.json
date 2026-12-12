@@ -2660,12 +2660,12 @@
   },
   {
    "id": "politics",
-   "name": "Politics & Religion",
+   "name": "Politics",
    "status": "live",
    "kind": "context",
    "phase": 10,
    "version": "1.1 (atlas units)",
-   "question": "How each place voted for president in 2016, 2020 and 2024, how it has swung and how many turned out, and which religious traditions its residents belong to.",
+   "question": "How each place voted for president in 2016, 2020 and 2024, how it has swung and how many turned out.",
    "components": [
     {
      "label": "Presidential vote 2016 and 2020",
@@ -2687,7 +2687,28 @@
      "source": "Census Bureau CVAP special tabulation from the ACS",
      "vintage": "2020–2024",
      "weight": 0
-    },
+    }
+   ],
+   "structure": "None",
+   "flows": "None",
+   "intensity_base": "Not applicable",
+   "caveats": "Votes are placed in census tracts by the overlap of precinct and tract, weighted by citizens of voting age, so tract and piece figures are estimates where precincts cross tract lines; turnout in small areas can exceed 100%. Context only: never in points, typologies, the Composite or community grouping.",
+   "notes": "Stage 3 of the context expansion (docs/specs/context-expansion.md), 2026-12-07; built by regions/pillars/build_politics.py. Margins are Democratic minus Republican votes as a share of all presidential votes; swings are changes in margin. Blue marks a Democratic lead or swing and red a Republican one. Precincts: each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching no tract go to the nearest. VEST totals match the certified national results within a few thousand votes. 2024: county totals from the tonmcg file; counties the NYT covers for less than half of their two-party vote (Oklahoma and Tulsa, where absentee votes are reported countywide; ten in South Dakota; Issaquena, Mississippi) and Alaska (no usable 2024 precincts) take those totals by their tracts' 2020 votes. Puerto Rico has no presidential vote. Split from Politics & Religion on 2026-12-12: religion is its own view (ID religion), reading the same files.",
+   "files": {
+    "counties": "data/pillars/politics/counties.json",
+    "units": "data/pillars/politics/units.json"
+   },
+   "short": "Politics"
+  },
+  {
+   "id": "religion",
+   "name": "Religion",
+   "status": "live",
+   "kind": "context",
+   "phase": 10,
+   "version": "1.1 (atlas units)",
+   "question": "Which religious traditions residents belong to, and how many congregations serve them.",
+   "components": [
     {
      "label": "Religion",
      "measure": "Adherents by religious tradition (Evangelical, Mainline and Black Protestant, Catholic, Orthodox, Latter-day Saints, Jewish, Muslim, other) and congregations, by county",
@@ -2699,13 +2720,13 @@
    "structure": "None",
    "flows": "None",
    "intensity_base": "Not applicable",
-   "caveats": "Votes are placed in census tracts by the overlap of precinct and tract, weighted by citizens of voting age, so tract and piece figures are estimates where precincts cross tract lines; turnout in small areas can exceed 100%. Context only: never in points, typologies, the Composite or community grouping. Religion Census figures count the adherents that congregations report (or ASARB estimates for groups that did not report); groups that did not take part are missing, Jewish figures count congregations' households, and pieces and subareas take their county's rates.",
-   "notes": "Stage 3 of the context expansion (docs/specs/context-expansion.md), 2026-12-07; built by regions/pillars/build_politics.py. Margins are Democratic minus Republican votes as a share of all presidential votes; swings are changes in margin. Blue marks a Democratic lead or swing and red a Republican one. Precincts: each precinct's votes go to the 2020 tracts it overlaps in an equal-area projection (EPSG:5070), in proportion to the overlap's share of the tract's area times the tract's citizens of voting age; precincts touching no tract go to the nearest. VEST totals match the certified national results within a few thousand votes. 2024: county totals from the tonmcg file; counties the NYT covers for less than half of their two-party vote (Oklahoma and Tulsa, where absentee votes are reported countywide; ten in South Dakota; Issaquena, Mississippi) and Alaska (no usable 2024 precincts) take those totals by their tracts' 2020 votes. Puerto Rico has no presidential vote. Religion (version 1.1): U.S. Religion Census 2020 county file (ASARB; downloaded from ARDA, collected by the Association of Statisticians of American Religious Bodies), 161.0M adherents in 355,998 congregations; Jewish adherents sum the Conservative, Reform, Orthodox and other Jewish groups, and 'other groups' is ASARB's Other tradition less Latter-day Saints, Jewish and Muslim. County figures (2020 counties, old Connecticut counties included) are shared to tracts by population.",
+   "caveats": "Religion Census figures count the adherents that congregations report (or ASARB estimates for groups that did not report); groups that did not take part are missing, Jewish figures count congregations’ households, and pieces and subareas take their county’s rates. Context only: never in points, typologies, the Composite or community grouping.",
+   "notes": "Stage 3 of the context expansion (docs/specs/context-expansion.md): religion joined the Politics & Religion view on 2026-12-07 (version 1.1) and became its own view on 2026-12-12, reading the same files, built by regions/pillars/build_politics.py. Religion: U.S. Religion Census 2020 county file (ASARB; downloaded from ARDA, collected by the Association of Statisticians of American Religious Bodies), 161.0M adherents in 355,998 congregations; Jewish adherents sum the Conservative, Reform, Orthodox and other Jewish groups, and 'other groups' is ASARB's Other tradition less Latter-day Saints, Jewish and Muslim. County figures (2020 counties, old Connecticut counties included) are shared to tracts by population.",
    "files": {
     "counties": "data/pillars/politics/counties.json",
     "units": "data/pillars/politics/units.json"
    },
-   "short": "Politics & Religion"
+   "short": "Religion"
   },
   {
    "id": "indices",

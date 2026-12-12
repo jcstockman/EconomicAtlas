@@ -45,6 +45,16 @@ use sequential scales. The panel says plainly which figures are county-level for
 and its file store (`dvn-cloud.s3.amazonaws.com`), `github.com`, `raw.githubusercontent.com`,
 `media.githubusercontent.com`, `election.lab.ufl.edu`, `www.usreligioncensus.org` (or `www.thearda.com`).
 
+## Stage 4: Politics and Religion as two views (2026-12-12; no new data)
+
+- **Politics** (keeps the ID `politics`): presidential margins 2016, 2020 and 2024, swings, third-party share and turnout.
+- **Religion** (new ID `religion`): adherents, the traditions' shares and congregations per 10,000 residents.
+- Both read the same county and unit files (`data/pillars/politics/`), as Housing and People & Migration share theirs;
+  nothing is rebuilt. Each area panel links to the same area in the other view.
+- Old links to the moved measures (`#politics…!m=adh|evan|cath|mprt|bprt|lds|jew|mus|cngpc`) open Religion.
+- The Metro Viewer keeps one Politics & Religion indicator group and one "Politics and religion" similarity set: its
+  community-area peers are precomputed (`build_community_files.py`), and splitting the set needs that rebuild.
+
 ## Rules that do not change
 
 Context views are not ranked and take no part in pillar points, typologies, the Composite or the metro profiles. Every

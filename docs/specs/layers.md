@@ -709,6 +709,16 @@ Housing & Demographics is split into two context views over the **same data file
 - **Outcomes & Opportunity** no longer lists the settlement and USDA types; its panel points to People & Migration.
 - **Links.** `#housing…` opens Housing; one showing a People & Migration measure (`pch`, `dmig`, `medage`, `fbs`, `creg`, `typ` …) opens People & Migration; `#indices…!m=settle` (or `ers`, `rucc`, `e_*`) opens People & Migration. Each panel links to the same area in the other view.
 
+## Politics and Religion split (2026-12-12)
+
+The Politics & Religion context view is split into **Politics** (ID `politics`: margins, swings, third-party share,
+turnout) and **Religion** (ID `religion`: adherents, traditions and congregations), over the **same data files**
+(`data/pillars/politics/counties.json`, `units.json`): nothing is rebuilt. The registry has one entry for each; Religion's
+lists `data/pillars/politics/` as its files, and the viewer loads them once (`loadP` reads Religion under the Politics
+ID). Links showing a religion measure (`#politics…!m=adh|evan|cath|mprt|bprt|lds|jew|mus|cngpc`) open Religion. Each
+area panel links to the same area in the other view. The Metro Viewer is unchanged (one group, one similarity set).
+Fixed in passing: the panels' county lists for Environment & Nature and Politics showed residents as points.
+
 ## Votes and religion in the Metro Viewer (2026-12-07, atlas v254)
 
 The Metro Viewer's indicator tables gain 12 indicators (82 in all; `regions/atlas/measures.yaml`, group Politics &
