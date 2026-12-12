@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Stage E built without the interconnection queues (Energy & Resources 4.3, context fields). Stage F built without bank (CRA) lending (Finance & Capital 1.3, context fields). Stage G built as pillar job momentum (owner decision), not 2019 points.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -142,6 +142,26 @@ Built by `regions/pillars/apply_stage_f.py` (in place, after `build_finance_unit
 
 Already in the plan: each pillar's points in 2019 and 2025 on the same units, where sources reach back (QCEW, BEA, ACS
 2015–19). No new hosts.
+
+### Stage G decision and build (2026-12-12)
+
+**Owner decision: pillar job momentum, not 2019 points.** Rebuilding every pillar for 2019 would hold several components at 2025 (CMS stays, Form D, SEC adviser assets, PAD-US), so a points change would partly measure method. Instead each scored pillar shows the 2019-25 change in jobs and in pay per job in its own industries (BLS QCEW annual averages, county by industry, data.bls.gov CEW open data API; private unless noted):
+
+| Pillar | Industries | Jobs 2019 -> 2025 | Pay per job |
+|---|---|---|---|
+| Manufacturing | 31-33 less 3254, 3391 | 12.19M -> 11.95M (-1.9%) | +28.0% |
+| Energy & Resources | 11, 21, 2211, 324 | 2.44M -> 2.33M (-4.3%) | +24.6% |
+| Professional Services | 54 less 5415, 541714 | 7.34M -> 8.39M (+14.2%) | +31.5% |
+| Technology & Information | 51, 5415 | 5.01M -> 5.22M (+4.3%) | +52.4% |
+| Finance & Capital | 52 | 5.98M -> 6.31M (+5.6%) | +35.9% |
+| Health Care | 62, 3254, 3391, 541714 | 21.02M -> 23.93M (+13.9%) | +28.7% |
+| Universities & Research | 6113 (all ownerships), 5417 less 541714 | 3.55M -> 3.80M (+6.8%) | +30.4% |
+| Tourism | 71, 721 | 4.48M -> 4.58M (+2.2%) | +33.2% |
+| Infrastructure | 48-49, 42 | 11.37M -> 12.66M (+11.4%) | +27.8% |
+| Government & Defense | federal and state government (ownerships 1, 2) | 7.45M -> 7.69M (+3.2%) | +29.5% |
+| Corporate Power | 55 | 2.40M -> 2.61M (+8.4%) | +31.5% |
+
+Talent has no industry definition and gets no momentum. Built by `regions/pillars/build_momentum.py` (`make momentum`), writing `regions/pillars/momentum_{counties,units}.json` (published as `data/pillars/momentum/`; fields `<pillar>_j19`, `_j25`, `_w19`, `_w25`, `_f19`, `_f25`, all additive). Withheld cells: BLS withholds many county cells, more in 2025 than in 2019 (information: 2.22M of 2.85M jobs published by county in 2025, and 21 states' rows withheld). A withheld state row takes its published counties plus a share of the national remainder by its withheld counties' establishments; a withheld county cell takes its state's remainder by establishments, in each year; subtracted cells that are filled (for example 5415 inside 54) are capped at the national ratio of the subtracted industries to the added ones. The filled jobs are kept (`_f19`, `_f25`), and the viewer shows no change where filled cells are more than half an area's jobs in either year or where it has fewer than 200 jobs. Connecticut's planning regions (and two Alaska areas created since 2019) take their state's 2019-25 change. Pieces of split counties share their county's values by 2025 QCEW jobs, so they show the county's rate; subareas share their piece's by LODES jobs. The view adds two measures to each scored pillar (job growth and pay growth in its industries) and a "Momentum 2019-25" section in the area panel; points are unchanged.
 
 ## Hosts to allow (exact names; batches of 20 at most)
 

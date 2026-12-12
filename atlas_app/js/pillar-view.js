@@ -590,6 +590,9 @@ window.PillarView = (() => {
       { k: 'wg1', t: 'Average pay growth 2024–25', d: 'Change in average annual pay per covered job, 2024 to 2025 (QCEW, current dollars).', kind: 'chg', f: v => pcs(v), ratio: true },
     ],
   };
+  // Stage G (2026-12-12): job momentum of each scored pillar's own industries, QCEW 2019 vs 2025 (data/pillars/momentum)
+  const MOMP = { industrial: 'manufacturing (less pharma and devices)', energy: 'agriculture, mining, oil and gas, power and refining', professional: 'professional services (less computer systems design and biotech R&D)', tech: 'information and computer systems design', finance: 'finance and insurance', health: 'health care, pharma, medical devices and biotech R&D', research: 'colleges and universities and scientific R&D', tourism: 'arts, entertainment, recreation and accommodation', infrastructure: 'transportation, warehousing and wholesale', public: 'federal and state government', cpi: 'management of companies (headquarters)' };
+  const MOMF = { counties: 'data/pillars/momentum/counties.json', units: 'data/pillars/momentum/units.json' };
   MEAS.research = [
     { k: 'pts', t: 'Universities & Research points', d: 'Share of the 1,000 national points: weighted sum of the components (see the weights chip).', kind: 'log', f: v => f2(v), rank: true },
     { k: 'int', t: 'Intensity (per resident)', d: 'Universities & Research points share ÷ share of population. 1.0 = national average.', kind: 'ratio', f: v => f2(v) + '×', ratio: true },
@@ -609,6 +612,9 @@ window.PillarView = (() => {
     { k: 'co', t: 'Companies present', d: 'Companies with a headquarters, division or major site here. A company counts once per area, by its share of its sites here in a county or atlas unit (at most 1); CBSAs, divisions and CSAs count each company present once.', kind: 'log', f: v => f0(v) },
     { k: 'ss', t: 'Secondary sites', d: 'Divisional headquarters, regional offices and major sites placed here. Foreign companies’ US headquarters (379 sites) are not counted here: they count in directed points.', kind: 'log', f: v => f0(v) },
   ];
+  Object.entries(MOMP).forEach(([pid, ind]) => { if (MEAS[pid]) MEAS[pid].push(
+    { k: 'mjg', t: 'Job growth in the pillar’s industries, 2019–25', d: `Change in covered jobs in ${ind}, 2019 to 2025 annual averages (BLS QCEW; withheld county cells filled from their state’s remainder by establishments, and left out where filled cells are more than half the area’s jobs in either year; Connecticut’s planning regions take the state’s change). Momentum, not scored; atlas pieces take their county’s rate.`, kind: 'chg', f: v => pcs(v), ratio: true },
+    { k: 'mpg', t: 'Pay growth per job in the pillar’s industries, 2019–25', d: `Change in average annual pay per job in ${ind}, 2019 to 2025, current dollars (BLS QCEW; prices rose about 26% over the period). Momentum, not scored.`, kind: 'chg', f: v => pcs(v), ratio: true }); });
   const SAP = new Set(['cpi', 'research', 'labor', 'tech', 'infrastructure', 'tourism', 'industrial', 'energy', 'professional', 'public', 'finance', 'health']);
   ['cpi', 'research', 'tech', 'infrastructure', 'tourism', 'industrial', 'energy', 'professional', 'public', 'finance'].forEach(p => { const i = MEAS[p].findIndex(m => m.k === 'int'); MEAS[p].splice(i + 1, 0, { k: 'sa', t: 'Size-adjusted (× expected for population)', d: 'Points relative to what the area’s population predicts: (points + 0.1) ÷ (expected points + 0.1), with expected points from a fit of log(points) on log population within its size class: the CBSAs of 100,000 to 1 million residents, or the 56 of 1 million+ (an area of 1 million+ residents is compared with them). 1.0 = as expected for its size, so large and small metros compare fairly; the adopted headline for Talent and Health Care. Very small areas can reach high values; use the size filter to compare like with like.', kind: 'ratio', f: v => f2(v) + '×', ratio: true }); });
   ['base', 'research', 'tech', 'infrastructure', 'tourism', 'industrial', 'energy', 'professional', 'public', 'finance', 'health', 'people', 'climate'].forEach(p => MEAS[p].push(TYPMEAS(p)));
@@ -850,6 +856,8 @@ window.PillarView = (() => {
     const need = pid === 'composite' ? CPIL.map(([id]) => id) : [];
     await Promise.all([SPEC[pid] ? loadP(pid, true) : null, ...need.map(id => loadP(id, false)), ...(OCV.has(pid) ? ['housing', 'climate'].map(id => loadP(id, true)) : []), ...(pid === 'people' ? [loadP('indices', false)] : []), pid === 'composite' ? profiles() : null]);
     // (review 2026-12-01) the indices' ledger and migration inputs come from one 270 KB file, not the 2.3 MB ledger and 2.3 MB flows
+    if (MOMP[pid] && !D.mom && !(geoOn && D0.mom)) await once('momentum', async () => { const x = await getJSON(MOMF.counties); D.mom = x;
+      if (geoOn) { const GE = window.AtlasGeo; if (!GE.native.momentum) { try { GE.setNative('momentum', await getJSON(MOMF.units)); } catch (e) { } } D0.mom = x; D.mom = GE.unitRows('momentum', x); } }).catch(() => { });
     if (OCV.has(pid) && !D.ixin) { const f = (regP('indices').files || {}).inputs; try { D.ixin = await getJSON(f); } catch (e) { D.ixin = { core: { metros: [], divs: [], csas: [] }, mstats: {} }; } }
     cache.clear();   // drop any aggregate built before a pillar's data had arrived (deep links raced this)
     prefetch();
@@ -1100,6 +1108,14 @@ window.PillarView = (() => {
         nf.forEach((x, i) => { a.po[x] += v[i] || 0; });
       }
     }
+    if (MOMP[pid] && D.mom) {   // Stage G: the pillar's own industries in 2019 and 2025
+      const nf = D.mom.fields, ix = ['j19', 'j25', 'w19', 'w25', 'f19', 'f25'].map(x => nf.indexOf(pid + '_' + x));
+      for (const [f, v, k] of ents(D.mom, lv, 'momentum')) {
+        const a = out.get(k); if (!a) continue;
+        if (!a.mmt) a.mmt = [0, 0, 0, 0, 0, 0];
+        ix.forEach((i, j) => { a.mmt[j] += v[i] || 0; });
+      }
+    }
     if (pid === 'global' && D.glb) {   // Global connections (Stage D, 2026-12-12): airports and campuses placed at their points, all added
       const nf = D.glb.fields;
       for (const [f, v, k, cs] of ents(D.glb, lv, 'global')) {
@@ -1270,6 +1286,8 @@ window.PillarView = (() => {
         m.pad = n.area_km2 > 0 ? Math.min(1, n.pad_km2 / n.area_km2) : null; m.pad12 = n.area_km2 > 0 ? Math.min(1, n.pad12_km2 / n.area_km2) : null;
         m.tcc = r(n.tcc_km2, n.tcc_base); m.lfor = r(n.lc_for, n.lc_km2); m.lwet = r(n.lc_wet, n.lc_km2); m.lag = r(n.lc_ag, n.lc_km2); m.ldev = r(n.lc_dev, n.lc_km2); m.lopen = r(n.lc_open, n.lc_km2);
       }
+      if (a.mmt) { const [j19, j25, w19, w25, f19, f25] = a.mmt, ok = j19 >= 200 && j25 >= 200 && f19 <= 0.5 * j19 && f25 <= 0.5 * j25;   // growth resting mostly on filled cells is left out
+        m.mjg = ok ? j25 / j19 - 1 : null; m.mpg = ok && w19 > 0 ? (w25 / j25) / (w19 / j19) - 1 : null; }
       if (a.gl) {
         const n = a.gl, r = (x, y) => y > 0 ? x / y : null;
         m.ipax = n.ipax; m.ipaxpc = r(n.ipax, n.pop); m.istu = n.istu; m.istus = r(n.istu, n.stu); m.istupc = n.pop > 0 ? 1000 * n.istu / n.pop : null; m.pop = n.pop;
@@ -2895,7 +2913,12 @@ window.PillarView = (() => {
         : `<button type="button" class="pvbtn" data-act="pick">Compare with another ${esc(LVU[lv])}…</button> <span class="small">or shift-click one on the map</span>`}</div>`;
     // profile strip: ranks across pillars at this level
     const SRC = { labor: D.lab, tech: D.tech, infrastructure: D.infra, tourism: D.tour, industrial: D.ind, energy: D.en, professional: D.pro, public: D.pub, finance: D.fin, health: D.hl, research: D.rs };
-    const strip = `<h3>Profile across the atlas</h3><div class="grid g4">
+    const momHtml = (MOMP[S.pid] && a.mmt && a.mmt[0] > 0) ? (() => { const [j19, j25, w19, w25] = a.mmt, T = D.mom.totals, P = S.pid, us = (T[P + '_j25'] / T[P + '_j19']) - 1;
+      if (a.m.mjg == null) return `<h3>Momentum 2019–25</h3><p class="note">Not shown: ${j19 < 200 || j25 < 200 ? 'fewer than 200 jobs in ' + esc(MOMP[P]) : 'most jobs in ' + esc(MOMP[P]) + ' here are in county cells BLS withholds, so the change would rest on estimates'}.</p>`;
+      return `<h3>Momentum 2019–25</h3><div class="grid"><div><div class="k">Jobs in ${esc(MOMP[P])}</div><div class="v">${f0(j19)} → ${f0(j25)} <span class="small">${pcs(j25 / j19 - 1)} · US ${pcs(us)}</span></div></div>
+        <div><div class="k">Pay per job</div><div class="v">$${f0(w19 / j19)} → $${f0(w25 / Math.max(1, j25))} <span class="small">${pcs((w25 / j25) / (w19 / j19) - 1)} · US ${pcs((T[P + '_w25'] / T[P + '_j25']) / (T[P + '_w19'] / T[P + '_j19']) - 1)}</span></div></div></div>
+        <p class="note">BLS QCEW annual averages, 2019 and 2025, in the pillar’s own industries; withheld county cells are filled from their state’s remainder by establishments (an area where filled cells are more than half its jobs in either year shows no change), Connecticut’s planning regions take the state’s change, and county pieces their county’s rate. Momentum is context: points are 2025 values only.</p>`; })() : '';
+    const strip = momHtml + `<h3>Profile across the atlas</h3><div class="grid g4">
         ${CPIL.filter(([id]) => id !== 'cpi' && SRC[id]).map(([id, t]) => { const R = agg(id, lv).ranks.pts; return `<div><div class="k">${esc(t)} rank</div><div class="v">${R && R.get(k) ? R.get(k) + ' <span class="small">of ' + R.size + '</span>' : '—'}</div></div>`; }).join('')}
         <div><div class="k">Corporate Power rank</div><div class="v">${A.ranks.cp.get(k) ? A.ranks.cp.get(k) + ' <span class="small">(' + f2(a.cp) + ' pts)</span>' : '<span class="small">no points</span>'}</div></div>
         ${(() => { const r = profRow(lv, k); return r ? `<div><div class="k">Metro profile</div><div class="v"><i class="dot" style="background:${profCats()[r[0]].c}"></i>${esc(PROF[r[0]][0])}${profMeta(lv)[r[0]].subtypes && profMeta(lv)[r[0]].subtypes.length > 1 ? `<div class="small">${esc(profMeta(lv)[r[0]].subtypes[r[r.length - 1]].name)}</div>` : ''}${reclOn(lv) ? '<div class="small">re-clustered at this level</div>' : ''}</div></div>` : ''; })()}
@@ -3852,7 +3875,7 @@ window.PillarView = (() => {
   }
 
   // swap county rows and shapes for atlas-unit rows and shapes (and back); every pillar's rows are swapped together
-  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['env', 'environment'], ['pol', 'politics'], ['glb', 'global'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
+  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['env', 'environment'], ['pol', 'politics'], ['glb', 'global'], ['mom', 'momentum'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
   const DSWAP = [['tkdet', 'tech'], ['xdet', 'infrastructure'], ['tdet', 'tourism'], ['ddet', 'industrial'], ['prdet', 'professional'], ['pdet', 'public'], ['fdet', 'finance'], ['hdet', 'health']];
   let geoOn = false;
   const CLASSK = { professional: 'jobs_private_54', tech: 'jobs_private_51' };   // pillars added after the atlas geography file: their class key
@@ -3870,6 +3893,7 @@ window.PillarView = (() => {
       // pillars rebuilt on atlas units: their own unit files (registry files.units) replace the keyed rows
       const loadedP = new Set(SWAP.filter(([n]) => D0[n]).map(([, pid]) => pid));   // unit files only for the pillars loaded so far
       await Promise.all(window.Atlas.reg.pillars.filter(p => p.files && p.files.units && !GE.native[p.id] && loadedP.has(p.id)).map(p => getJSON(p.files.units).then(u => GE.setNative(p.id, u)).catch(() => { })));
+      if (D0.mom && !GE.native.momentum) { try { GE.setNative('momentum', await getJSON(MOMF.units)); } catch (e) { } }
       SWAP.forEach(([n, pid]) => { if (D0[n]) D[n] = GE.unitRows(pid, D0[n]); });
       if (D0.sec) D.sec = Object.assign({}, D0.sec, { rows: GE.native.base && GE.native.base.sectors ? GE.native.base.sectors.rows : GE.unitCols(D0.sec.rows, G.sector_keys) });
       DSWAP.forEach(([n, pid]) => { if (D0[n] && D0[n].classes) D[n] = Object.assign({}, D0[n], { classes: GE.unitMap(D0[n].classes, G.class_keys[pid] || CLASSK[pid]) }); });

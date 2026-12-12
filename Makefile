@@ -35,7 +35,7 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places lists geo base housing climate environment politics global cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
+.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places lists geo base housing climate environment politics global momentum cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
 
 all: estimates pieces units keys data metros atlas inputs
 
@@ -93,6 +93,9 @@ environment:                     ## Environment & Nature on counties and atlas u
 
 politics:                        ## Politics & Religion on counties and atlas units: make politics PILLARS=<atlas data/pillars> RAW=<dir with vest16/, vest20/, cvap2024.zip, tm_2024.csv, nyt2024.*, rcms2020.xlsx>
 	$(PY) $(R)/pillars/build_politics.py --cache $(CACHE) --pillars $(abspath $(PILLARS)) --raw $(abspath $(RAW))
+
+momentum:                        ## pillar job momentum 2019-25 (regions/pillars/momentum_{counties,units}.json): BLS QCEW county by industry
+	$(PY) $(R)/pillars/build_momentum.py --cache $(CACHE)
 
 global:                          ## Global connections on counties and atlas units (regions/pillars/global_{counties,units}.json): BTS T-100 airports, IPEDS students
 	$(PY) $(R)/pillars/build_global.py --cache $(CACHE)

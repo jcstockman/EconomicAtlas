@@ -19,6 +19,8 @@ const ROUTES = [
   ['professional-unit-06037-48', 'pillar', /^professional-unit-06037-48/, /Downtown/],
   ['health-district', 'pillar', /^health-district/, /Health Care/],
   ['energy-csa', 'pillar', /^energy-csa/, /Energy/],
+  ['tech-county-48453!m=mjg', 'pillar', /^tech-county-48453/, /Momentum 2019/i],
+  ['health-district!m=mpg', 'pillar', /^health-district/, /Pay growth per job/],
   ['finance-county-06037!m=sbapc', 'pillar', /^finance-county-06037/, /SBA loans, FY2024/],
   ['finance-district!m=sbak', 'pillar', /^finance-district/, /SBA loans per 10,000 residents/],
   ['energy-county-48065!m=plmw', 'pillar', /^energy-county-48065/, /Power pipeline/i],
