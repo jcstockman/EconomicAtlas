@@ -15,7 +15,10 @@ usage: python3 prep31.py
 import collections, csv, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..")
-F = os.path.join(HERE, "out31d", "final"); O = os.path.join(HERE, "out31r")
+# 3.2 (fix32.py, prep32.py) reuses this with IN_DIR=out32/final, OUT_DIR=out32r, BASE_GEO=out31r/geo30_tracts.csv
+F = os.path.join(HERE, os.environ.get("IN_DIR", "out31d/final")); O = os.path.join(HERE, os.environ.get("OUT_DIR", "out31r"))
+BASE_GEO = os.path.join(HERE, os.environ.get("BASE_GEO", "out/geo30_tracts.csv"))
+KEEP_SRC = os.environ.get("KEEP_SRC", "3.0"); NEW_LABEL = os.environ.get("NEW_LABEL", "3.1 review")
 
 
 def rd(p):
@@ -26,7 +29,7 @@ def rd(p):
 def main():
     rows = rd(os.path.join(F, "tracts31.csv"))
     nm = {(r["level"], r["id"]): r for r in rd(os.path.join(F, "names31.csv"))}
-    g30 = {r["tract_geoid"]: r for r in rd(os.path.join(HERE, "out", "geo30_tracts.csv"))}
+    g30 = {r["tract_geoid"]: r for r in rd(BASE_GEO)}
     tpop = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd(os.path.join(R, "pieces", "tract_pop2025_metro.csv"))}
     cn = {r["community_id"]: r for r in rd(os.path.join(R, "pieces", "community_areas_summary.csv"))}
     smn = {r["subregion_id"]: r["name"] for r in rd(os.path.join(R, "metros", "subregions.csv"))}
@@ -44,7 +47,7 @@ def main():
     for r in rows:
         p = tpop.get(r["tract_geoid"], 0.0)
         pop[("d", r["district_id"])] += p; pop[("sd", r["subdistrict_id"])] += p
-        lon[r["subdistrict_id"]].append(float(cn[r["community_id"]]["lon"] or 0))
+        lon[r["subdistrict_id"]].append(float(cn.get(r["community_id"], {}).get("lon") or 0))
     dmap = {}
     for m in sorted({r["cbsa"] for r in rows}):
         new = sorted({r["district_id"] for r in rows if r["cbsa"] == m and "-DM" in r["district_id"]}, key=lambda d: -pop[("d", d)])
@@ -194,15 +197,15 @@ def main():
         for r in rows:
             q = cur[r["tract_geoid"]]
             w.writerow([r["tract_geoid"], r["cbsa"], g30[r["tract_geoid"]]["county_fips"], r["community_id"], sid(q["subdistrict_id"]), did(q["district_id"]), r["subregion_id"]])
-    src = lambda k: "kept" if nm[k]["source"] in ("3.0",) else nm[k]["source"]
+    src = lambda k: "kept" if nm[k]["source"] in (KEEP_SRC,) else nm[k]["source"]
     out = []
     for (lv, i), r in sorted(nm.items()):
         if lv == "community":
             out.append({"level": "community", "id": i, "name": r["name"], "source": src((lv, i))})
         elif lv == "sd":
-            out.append({"level": "subdistrict", "id": sid(i), "name": r["name"], "source": "kept" if "-SDM" not in i and r["source"] == "3.0" else "3.1 review"})
+            out.append({"level": "subdistrict", "id": sid(i), "name": r["name"], "source": "kept" if "-SDM" not in i and r["source"] == KEEP_SRC else NEW_LABEL})
         else:
-            out.append({"level": "district", "id": did(i), "name": r["name"], "source": "kept" if "-DM" not in i and r["source"] == "3.0" else "3.1 review"})
+            out.append({"level": "district", "id": did(i), "name": r["name"], "source": "kept" if "-DM" not in i and r["source"] == KEEP_SRC else NEW_LABEL})
     for s in sorted({r["subregion_id"] for r in rows if r["subregion_id"]}):
         out.append({"level": "submetro", "id": s, "name": smn[s], "source": "kept"})
     with open(os.path.join(O, "names30.csv"), "w", newline="") as fh:
