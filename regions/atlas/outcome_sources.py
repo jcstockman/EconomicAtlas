@@ -240,3 +240,57 @@ def connectedness(tracts, pop):
     notes["SCA ZIPs"] = len(zv); notes["ZIPs matched to ZCTAs"] = used; notes["SCA counties"] = len(cty)
     notes["low-SES people per resident"] = round(R, 4)
     return {t: (v, n.get(t, 0.0)) for t, v in out.items()}, notes
+
+
+# Stage B (docs/specs/outcomes-pillars-additions.md; sources checked 2026-12-12):
+# County Health Rankings & Roadmaps, supplemental release 2026-03-25 (the file life expectancy already uses; codebook
+# "Analytic Dataset Codebook Supplemental Release 20260325"): premature death (v001, years of potential life lost before
+# 75 per 100,000, age-adjusted; NCHS 2021-2023; suppressed under 20 deaths), drug overdose deaths (v138, per 100,000;
+# NCHS 2021-2023), suicides (v161, per 100,000, age-adjusted; NCHS 2019-2023). Only the *_rawvalue columns are read
+# (the file's race and ethnicity columns are not). County figures, shared to tracts by residents.
+CHR_RATES = {"pd": "v001_rawvalue", "od": "v138_rawvalue", "su": "v161_rawvalue"}
+
+
+def chr_rates():
+    """{county (5 digits, as in 2020 tract codes): {pd, od, su}} from the CHR supplement; Connecticut's eight old counties
+    are the codes its 2020 tracts carry."""
+    out = collections.defaultdict(dict)
+    with open(_get(CHR, CHR_NAME), encoding="latin-1") as fh:
+        for r in csv.DictReader(fh):
+            if r["countycode"] == "000":
+                continue
+            for k, col in CHR_RATES.items():
+                v = _num(r[col])
+                if v is not None:
+                    out[r["fipscode"]][k] = v
+    return out
+
+
+# USDA ERS Food Access Research Atlas, SNAP-authorized Retailer Access Map (SRAM), initial release July 2026, 2020 census
+# tracts: residents beyond 1 mile (urban tracts) or 10 miles (rural) of a SNAP-authorized food store by straight-line
+# distance (SD_SRAM_LAPOP1_10), the low-income residents among them (SD_SRAM_LALOWI1_10), and the tract's 2020 census
+# population (POP2020). The files' race and ethnicity columns are not read.
+SRAM = "https://www.ers.usda.gov/media/29395/2025-snap-authorized-retailer-access-map-sram-data.zip?v=58037"
+
+
+def food_access():
+    """{2020 tract: (residents 2020, low-access residents, low-income low-access residents)}, notes."""
+    import zipfile
+    z = zipfile.ZipFile(_get(SRAM, "ers_sram_2025.zip"))
+    pop = {}
+    with z.open("SRAM General Tract Characteristics Data.csv") as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
+            r = {k.lstrip("ï»¿"): v for k, v in r.items()}
+            p = _num(r["POP2020"])
+            if p is not None:
+                pop[r["CensusTract20"].zfill(11)] = p
+    out, blank = {}, 0
+    with z.open("SRAM Straight Line Distance Data.csv") as fh:
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
+            r = {k.lstrip("ï»¿"): v for k, v in r.items()}
+            t = r["CensusTract20"].zfill(11); la, li = _num(r["SD_SRAM_LAPOP1_10"]), _num(r["SD_SRAM_LALOWI1_10"])
+            if t in pop and la is not None:
+                out[t] = (pop[t], la, li or 0.0)
+            elif t in pop:
+                blank += 1
+    return out, {"SRAM tracts": len(out), "tracts without a low-access count": blank}

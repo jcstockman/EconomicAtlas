@@ -53,6 +53,16 @@ Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per s
 
 SVI includes a racial and ethnic minority theme: leave that theme out (race rule) and say so in the panel.
 
+### Stage B source checks (2026-12-12)
+
+| Source | Result |
+|---|---|
+| Premature death, overdose and suicide deaths | Built from County Health Rankings & Roadmaps' supplemental release of 2026-03-25 (already fetched for life expectancy; codebook checked) instead of CDC WONDER, whose API serves national figures only: v001 years of potential life lost before 75 per 100,000, age-adjusted (NCHS 2021–2023; suppressed under 20 deaths), v138 drug overdose deaths per 100,000 (2021–2023), v161 suicides per 100,000, age-adjusted (2019–2023). Only the raw-value columns are read, not the race columns. County figures shared by residents and flagged as county figures in the panel. Overdoses and suicides are shown separately: the source has no alcohol-induced deaths and the year windows differ, so no combined "deaths of despair" figure. |
+| Low food access | Built from the ERS SNAP-authorized Retailer Access Map (Food Access Research Atlas, initial release July 2026), which replaces the 2019 atlas and is on 2020 tracts: residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized store ÷ 2020 census residents; tract sums. The file's low-income counts add to 71% of residents, far from ERS's usual low-income share, so the low-income variant is not used until that is explained. Race columns not read. |
+| HRSA primary-care shortage areas (`data.hrsa.gov`) | Not built yet: host not allowed in this environment. |
+| CDC/ATSDR SVI 2022 (`svi.cdc.gov`) | Not built yet: host not allowed in this environment. |
+
+
 ## Stage C: deepen thin pillars (new pillar versions)
 
 | Pillar | Component | Source (to verify) | Hosts |

@@ -39,6 +39,8 @@ const ROUTES = [
   ['opportunity-cbsa-35620', 'pillar', /^opportunity-cbsa-35620/, /Prime-age/],
   ['opportunity-county!m=idle', 'pillar', /^opportunity-county!m=idle/, /Teens not in school or work/],
   ['opportunity-county!m=ec', 'pillar', /^opportunity-county!m=ec/, /Economic connectedness/],
+  ['wellbeing-county!m=ypll', 'pillar', /^wellbeing-county!m=ypll/, /Premature death/],
+  ['wellbeing-county!m=lfa', 'pillar', /^wellbeing-county!m=lfa/, /Low food access/],
   ['indices-county!m=oburd', 'pillar', /^indices-county!m=oburd/, /Cost-burdened homeowners/],
   ['wellbeing-unit-48201-27', 'pillar', /^wellbeing-unit-48201-27/, /Life expectancy/],
   ['composite', 'pillar', /^composite/, /Composite/],

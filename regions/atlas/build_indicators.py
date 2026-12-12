@@ -102,7 +102,17 @@ OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-20
             "mob_weight": "children counted in the Opportunity Atlas (1978-1983 cohorts), shared to 2020 tracts",
             "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted",
             "ec_weight": "low-SES people counted in the Social Capital Atlas, shared from ZIP codes to 2020 tracts",
-            "ec_sum": "economic connectedness x low-SES people counted (Social Capital Atlas 2022, shifted to the county file)"}
+            "ec_sum": "economic connectedness x low-SES people counted (Social Capital Atlas 2022, shifted to the county file)",
+            # Stage B (2026-12-12): County Health Rankings county rates shared to tracts by residents (ACS B01001), as weight
+            # and rate x weight; food access from the ERS SNAP-authorized Retailer Access Map, 2020 tract counts
+            "chr_pd_w": "residents of counties with a premature death figure (CHR v001)",
+            "chr_pd_s": "years of potential life lost before 75 per 100,000 (age-adjusted, NCHS 2021-2023) x residents",
+            "chr_od_w": "residents of counties with a drug overdose death rate (CHR v138)",
+            "chr_od_s": "drug overdose deaths per 100,000 (NCHS 2021-2023) x residents",
+            "chr_su_w": "residents of counties with a suicide rate (CHR v161)",
+            "chr_su_s": "suicides per 100,000 (age-adjusted, NCHS 2019-2023) x residents",
+            "fa_pop": "residents 2020 of tracts in the ERS SNAP-authorized Retailer Access Map",
+            "fa_la": "residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store (ERS SRAM 2025)"}
 
 # CDC PLACES health estimates and the settlement type of each tract (tract_sources.py, 2026-12-01): adults 18+ and adults x
 # prevalence; residents (ACS B01001) of the tracts of each settlement type
@@ -432,6 +442,8 @@ def main():
     le, le_notes = osrc.life_expectancy(tracts, tpop, rel)
     mob, mob_notes = osrc.mobility(tracts, tpop, rel)
     ec, ec_notes = osrc.connectedness(set(tracts), tpop)
+    chr_r = osrc.chr_rates(); fa, fa_notes = osrc.food_access()
+    print("food access:", fa_notes, "; CHR counties with rates:", len(chr_r), flush=True)
     print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), "\neconomic connectedness:", dict(ec_notes), flush=True)
     oc, soc, coc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for g in tracts:
@@ -443,6 +455,12 @@ def main():
             add["mob_weight"] = mob[g][1]; add["mob_sum"] = mob[g][0] * mob[g][1]
         if g in ec and ec[g][1] > 0:
             add["ec_weight"] = ec[g][1]; add["ec_sum"] = ec[g][0] * ec[g][1]
+        cr = chr_r.get(g[:5], {})
+        for k in ("pd", "od", "su"):
+            if k in cr and tpop.get(g, 0) > 0:
+                add[f"chr_{k}_w"] = tpop[g]; add[f"chr_{k}_s"] = cr[k] * tpop[g]
+        if g in fa:
+            add["fa_pop"], add["fa_la"] = fa[g][0], fa[g][1]
         for n, v in add.items():
             oc[k][n] += v
             if sa:

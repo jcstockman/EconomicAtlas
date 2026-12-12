@@ -17,6 +17,11 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   rent_u, burd        renter households with rent computed, and those paying 30%+ of income (B25070)
   ec_w, ec_s          low-SES people counted, and economic connectedness x that count (Social Capital Atlas, ZIP codes
                       to tracts, shifted to the county file; added 2026-12-12)
+  pd_*, od_*, su_*    County Health Rankings county rates (premature death, drug overdose deaths, suicides) as residents
+                      and rate x residents: county figures shared by residents (added 2026-12-12, Stage B)
+  fa_pop, fa_la       residents 2020, and those beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store
+                      (ERS SRAM 2025, 2020 tracts; Stage B; the file's low-income counts add to 71% of residents and are
+                      not used)
   y_pop, y_idle       residents 16-19, and those neither enrolled in school nor employed (B14005; added 2026-12-12)
   own_u, oburd        owner households with costs computed, and those paying 30%+ of income on housing (B25091; 2026-12-12)
   le_w, le_s          residents with a life expectancy estimate, and life expectancy x residents (County Health
@@ -109,6 +114,14 @@ FIELDS = {  # field: (component, label)
     "mob_s": ("mob_sum", "Upward mobility rank (0-100) x children counted (Opportunity Atlas kfr_pooled_pooled_p25)"),
     "ec_w": ("ec_weight", "Low-SES people counted in the Social Capital Atlas (2022), shared from ZIP codes to 2020 tracts"),
     "ec_s": ("ec_sum", "Economic connectedness x low-SES people counted (Chetty et al. 2022; shifted to the county estimate)"),
+    "pd_w": ("chr_pd_w", "Residents of counties with a premature death figure (County Health Rankings v001)"),
+    "pd_s": ("chr_pd_s", "Years of potential life lost before 75 per 100,000 (age-adjusted, NCHS 2021-2023) x residents"),
+    "od_w": ("chr_od_w", "Residents of counties with a drug overdose death rate (CHR v138)"),
+    "od_s": ("chr_od_s", "Drug overdose deaths per 100,000 (NCHS 2021-2023) x residents"),
+    "su_w": ("chr_su_w", "Residents of counties with a suicide rate (CHR v161)"),
+    "su_s": ("chr_su_s", "Suicides per 100,000 (age-adjusted, NCHS 2019-2023) x residents"),
+    "fa_pop": ("fa_pop", "Residents 2020 of tracts in the ERS SNAP-authorized Retailer Access Map (2025)"),
+    "fa_la": ("fa_la", "Residents beyond 1 mile (urban) or 10 miles (rural) of a SNAP-authorized food store"),
     "hh_u": ("acs_hh_inc_base", "Households with an income bracket (ACS 2020-2024 B19001)"),
     "lt25": ("acs_hh_inc_lt25k", "Households with income under $25,000 (B19001)"),
     "ge200": ("acs_hh_inc_200k", "Households with income of $200,000 or more (B19001)"),
@@ -214,6 +227,8 @@ def main():
             "method": {f: n for f, (n, _) in FIELDS.items()}, "totals": tot,
             "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070, B14005, B25091)",
                         "life_expectancy": "County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021-2023); CDC NCHS USALEEP 2010-2015",
+                        "chr_mortality": "County Health Rankings & Roadmaps supplemental release 2026-03-25: v001 (NCHS 2021-2023), v138 (2021-2023), v161 (2019-2023)",
+                        "food_access": "USDA ERS Food Access Research Atlas, SNAP-authorized Retailer Access Map (SRAM), July 2026, 2020 tracts",
                         "connectedness": "Social Capital Atlas (Chetty et al. 2022; Data for Good at Meta via HDX), ZIP and county files, release 2022-07-31",
                         "mobility": "Opportunity Atlas tract_outcomes_simple and county_outcomes_simple (Census Bureau CES)",
                         "bea": f"BEA CAINC4 {year}",

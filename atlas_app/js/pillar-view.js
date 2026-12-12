@@ -501,6 +501,10 @@ window.PillarView = (() => {
     wellbeing: [
       { k: 'le', t: 'Life expectancy at birth', d: 'Years, deaths 2021–2023 (NCHS, as published by County Health Rankings & Roadmaps, March 2026). Inside counties, the pattern of CDC’s 2010–2015 tract estimates (USALEEP), shifted so each county keeps its own figure; larger areas weighted by residents.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
       { k: 'unins', t: 'Without health insurance', d: 'Civilian non-institutionalized residents without health insurance (ACS 2020–24 B27010).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'ypll', t: 'Premature death (years of life lost)', d: 'Years of potential life lost before age 75 per 100,000 residents, age-adjusted (NCHS deaths 2021–2023, as published by County Health Rankings & Roadmaps, March 2026). A county figure: pieces, subareas and community areas carry their county’s rate; larger areas are weighted by residents. Counties with fewer than 20 such deaths are suppressed.', kind: 'lin', q: true, f: v => f0(v), ratio: true },
+      { k: 'od', t: 'Drug overdose deaths per 100,000', d: 'Drug overdose deaths per 100,000 residents (NCHS 2021–2023, County Health Rankings & Roadmaps, March 2026). County figure, shared by residents; small counties suppressed.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'sui', t: 'Suicides per 100,000', d: 'Suicides per 100,000 residents, age-adjusted (NCHS 2019–2023, County Health Rankings & Roadmaps, March 2026). County figure, shared by residents; small counties suppressed. Alcohol-induced deaths, the third “death of despair”, are not in this source.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'lfa', t: 'Low food access', d: 'Residents more than 1 mile (urban tracts) or 10 miles (rural tracts) from the nearest SNAP-authorized food store, straight-line distance ÷ residents (USDA ERS Food Access Research Atlas, SNAP-authorized Retailer Access Map, July 2026; 2020 census tracts and population).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'obes', t: 'Adults with obesity', d: 'CDC PLACES 2025 (BRFSS 2023; Pennsylvania and Kentucky: 2024 release, BRFSS 2022): model-based crude prevalence among adults 18+, by census tract, weighted by adults. Model estimates, not counts; PLACES’ own county estimates are modelled separately and differ slightly.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'diab', t: 'Adults with diagnosed diabetes', d: 'CDC PLACES 2025 tract estimates, weighted by adults 18+ (see Adults with obesity).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'smok', t: 'Adults who currently smoke', d: 'CDC PLACES 2025 tract estimates, weighted by adults 18+.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
@@ -1268,6 +1272,7 @@ window.PillarView = (() => {
         m.pov = r(n.pov, n.pov_u); m.kpov = r(n.kpov, n.kpov_u); m.trsh = r(n.trans, n.pi); m.pemp = r(n.pa_emp, n.pa_pop);
         m.lfp = r(n.lf, n.p16); m.unemp = r(n.unemp, n.clf); m.bach = r(n.ba, n.p25); m.le = r(n.le_s, n.le_w); m.mob = r(n.mob_s, n.mob_w);
         m.unins = r(n.unins, n.ins_u); m.rburd = r(n.burd, n.rent_u); m.oburd = r(n.oburd, n.own_u); m.idle = r(n.y_idle, n.y_pop); m.ec = r(n.ec_s, n.ec_w);
+        m.ypll = r(n.pd_s, n.pd_w); m.od = r(n.od_s, n.od_w); m.sui = r(n.su_s, n.su_w); m.lfa = r(n.fa_la, n.fa_pop);
         m.gini = giniOf(n); m.lt25 = r(n.lt25, n.hh_u); m.ge200 = r(n.ge200, n.hh_u);
         m.obes = r(n.pl_obes, n.pl_ad); m.diab = r(n.pl_diab, n.pl_ad); m.smok = r(n.pl_smok, n.pl_ad); m.mhlth = r(n.pl_mhlth, n.pl_ad); m.dep = r(n.pl_dep, n.pl_ad); m.ghlth = r(n.pl_ghlth, n.pl_ad);
         const sts = ST_K.map(k => n['st_' + k] || 0), stt = d3.sum(sts); m.settle = stt > 0 ? sts.indexOf(d3.max(sts)) : null; m._st = stt > 0 ? sts.map(x => x / stt) : null;
@@ -3174,6 +3179,8 @@ window.PillarView = (() => {
       ${srcN}${others}${strip}${ctys}`;
     if (S.pid === 'wellbeing') return `${head0}
       <h3>Life expectancy and insurance</h3><div class="grid">${cell('Life expectancy at birth', fv(m.le, x => f1(x) + ' years'), usv(us('le_s', 'le_w'), f1))}${cell('Without health insurance', fv(m.unins, pc1), usv(us('unins', 'ins_u'), pc1))}</div>
+      <h3>Premature and preventable deaths <span class="small">county figures</span></h3><div class="grid">${cell('Years of life lost before 75 (per 100k)', fv(m.ypll, f0), usv(us('pd_s', 'pd_w'), f0))}${cell('Drug overdose deaths (per 100k)', fv(m.od, f1), usv(us('od_s', 'od_w'), f1))}${cell('Suicides (per 100k)', fv(m.sui, f1), usv(us('su_s', 'su_w'), f1))}</div>
+      <h3>Food access</h3><div class="grid">${cell('Low food access', fv(m.lfa, pc1), usv(us('fa_la', 'fa_pop'), pc1))}</div>
       <h3>Adult health (CDC PLACES)</h3><div class="grid">${cell('Obesity', fv(m.obes, pc1), usv(us('pl_obes', 'pl_ad'), pc1))}${cell('Diabetes', fv(m.diab, pc1), usv(us('pl_diab', 'pl_ad'), pc1))}${cell('Current smoking', fv(m.smok, pc1), usv(us('pl_smok', 'pl_ad'), pc1))}${cell('Frequent mental distress', fv(m.mhlth, pc1), usv(us('pl_mhlth', 'pl_ad'), pc1))}${cell('Depression', fv(m.dep, pc1), usv(us('pl_dep', 'pl_ad'), pc1))}${cell('Fair or poor health', fv(m.ghlth, pc1), usv(us('pl_ghlth', 'pl_ad'), pc1))}</div>
       ${xnote}
       <h3>Resilience · ${m.resil == null ? '—' : f0(m.resil)}</h3>${comp([['Economic diversity (effective sectors)', fv(r.es, f1), P.es], ['Hazard loss per resident (lower is better)', fv(r.ealpc, x => '$' + f0(x)), P.eal], ['Poverty rate (lower is better)', fv(r.pov, pc1), P.pov], ['Community resilience', fv(r.resl, f1), P.resl]])}
@@ -3703,7 +3710,7 @@ window.PillarView = (() => {
   // measure groups in the Color-by list (2026-12-01): headline, components, context, types; Outcomes by theme
   const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Pay and housing cost': ['rpay', 'rburd', 'oburd', 'payrent', 'rentsh'],
     'Work': ['pemp', 'lfp', 'unemp', 'idle'], 'Skills and mobility': ['bach', 'mob', 'ec'], 'Attraction': ['talent', 'nm'],
-    'Health': ['le', 'unins'], 'Adult health (CDC PLACES)': ['obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Resilience and risk': ['resil', 'conc', 'gq'] };
+    'Health': ['le', 'unins', 'ypll', 'od', 'sui'], 'Food access': ['lfa'], 'Adult health (CDC PLACES)': ['obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Resilience and risk': ['resil', 'conc', 'gq'] };
   const DEFM = { composite: 'pts', base: 'pic' };   // the Composite opens on its points, which follow the weights (review 2026-12-05; was the metro profile)   // opening measures where the first is a plain total
   const TYPEK = new Set(['cat', 'creg', 'freg', 'mega', 'rgx', 'group', 'comm']);
   function measGroup(pid, m) {
