@@ -1,0 +1,447 @@
+flag,op,ids,note
+F003,resolve,,already in 12540-SD020 (moved by another accepted change)
+F013,resolve,,already in 41940-SD029 (moved by another accepted change)
+F014,resolve,,already in 44700-SD004 (moved by another accepted change)
+F015,resolve,,already in 17820-SD014 (moved by another accepted change)
+F017,resolve,,already in 47900-SD046 (moved by another accepted change)
+F018,resolve,,already in 47900-SD049 (moved by another accepted change)
+F020,resolve,,already in 47900-SD060 (moved by another accepted change)
+F021,resolve,,already in 29460-SD007 (moved by another accepted change)
+F023,resolve,,already in 33100-SD045 (moved by another accepted change)
+F024,resolve,,already in 33100-SD045 (moved by another accepted change)
+F027,resolve,,already in 37340-SD008 (moved by another accepted change)
+F028,resolve,,already in 38940-SD008 (moved by another accepted change)
+F029,resolve,,already in 45300-SD023 (moved by another accepted change)
+F035,resolve,,already in 14260-SD010 (moved by another accepted change)
+F040,resolve,,already in 12940-SD009 (moved by another accepted change)
+F046,resolve,,already in 49340-SD017 (moved by another accepted change)
+F051,resolve,,already in 33460-SD035 (moved by another accepted change)
+F055,resolve,,already in 39580-SD027 (moved by another accepted change)
+F057,resolve,,already in 10740-SD014 (moved by another accepted change)
+F071,resolve,,already in 17410-SD003 (moved by another accepted change)
+F072,resolve,,already in 17410-SD003 (moved by another accepted change)
+F075,resolve,,already in 37980-SD067 (moved by another accepted change)
+F077,resolve,,already in 16860-SD009 (moved by another accepted change)
+F078,resolve,,already in 16860-SD009 (moved by another accepted change)
+F083,resolve,,already in 28660-SD009 (moved by another accepted change)
+F084,resolve,,already in 28660-SD009 (moved by another accepted change)
+F085,resolve,,already in 41700-SD037 (moved by another accepted change)
+F086,resolve,,already in 41700-SD037 (moved by another accepted change)
+F087,resolve,,already in 47260-SD020 (moved by another accepted change)
+F088,resolve,,already in 42660-SD002 (moved by another accepted change)
+F089,resolve,,already in 42660-SD002 (moved by another accepted change)
+F090,resolve,,already in 42660-SD002 (moved by another accepted change)
+F091,resolve,,already in 42660-SD056 (moved by another accepted change)
+F092,resolve,,already in 44060-SD008 (moved by another accepted change)
+F093,resolve,,already in 31540-SD014 (moved by another accepted change)
+F001,move_c,13820-SD005-04 13820-SD017,Fairfield-Midfield-Brighton joins Bessemer (adjacent; does not touch Hueytown SD016)
+F001,rename,subdistrict 13820-SD017,"Bessemer, Fairfield & McCalla"
+F094,resolve,,already fixed: Blount County (SD013) is in D05 with St. Clair and Walker; D06 is Birmingham/Hoover/Bessemer only
+F099,new_sd,NEWSD201,"Arvin, Lamont, Shafter & Taft"
+F099,merge_sd,12540-SD012 NEWSD201,Shafter (23k) joins the west valley SD
+F100,resolve,,fixed by F099: Arvin/Lamont left SD020; Rosamond stays with Mojave/California City in East Kern SD020
+F101,new_d,NEWD201,East Kern
+F101,rename,district 12540-D08,"Oildale, East Niles, Arvin & Shafter"
+F010,move_c,41740-SD004-02 41740-SD038,downtown/Balboa Park area joins Downtown SD
+F110,move_sd,41740-SD031 41740-D27,National City joins Chula Vista district
+F110,rename,subdistrict 41740-SD031,National City
+F110,rename,district 41740-D25,East County
+F110,rename,district 41740-D27,"Chula Vista, National City & Imperial Beach"
+F111,move_c,06073-06-07302-06 41740-SD037,Alpine to Ramona/backcountry SD
+F111,move_c,41740-SD014-02 41740-SD037,Campo to Ramona/backcountry SD
+F111,move_c,41740-SD014-03 41740-SD037,Borrego Springs & Julian to Ramona/backcountry SD
+F111,move_c,41740-SD014-01 41740-SD033,Jamul joins Spring Valley (SR-94)
+F111,rename,subdistrict 41740-SD037,"Ramona, Julian, Alpine & Campo"
+F111,rename,subdistrict 41740-SD028,"Fallbrook, Camp Pendleton & Valley Center"
+F016,move_c,09170-20604-01 35300-SD006,North Haven joins Hamden
+F016,rename,subdistrict 35300-SD006,Hamden & North Haven
+F052,new_sd,NEWSD202,"Pelahatchie, Morton & Forest"
+F053,resolve,,fixed with F052 (Raworth joins the new east Rankin/Scott SD)
+F052,rename,subdistrict 27140-SD002,"Pearl, Brandon & Richland"
+F052,rename,district 27140-D05,"Rankin, Simpson & Scott Counties"
+F061,move_c,35620-SD095-11 35620-SD219,North Fork to Riverhead/Mattituck SD
+F061,move_c,35620-SD095-13 35620-SD219,Greenport/Shelter Island to Riverhead/Mattituck SD
+F062,resolve,,fixed with F061 (Southold & Cutchogue moved together with Greenport)
+F061,rename,subdistrict 35620-SD219,"Riverhead, Moriches & North Fork"
+F061,rename,subdistrict 35620-SD220,"East Hampton, Southampton & Sag Harbor"
+F063,move_c,34035-01003-04 35620-SD244,North Plainfield joins Plainfield (flag asks for this sub-metro move)
+F063,rename,subdistrict 35620-SD244,Plainfield & North Plainfield
+F063,rename,subdistrict 35620-SD272,"Bridgewater, Bernards & Warren"
+F064,move_c,35620-SD055-04 35620-SD165,Co-op City to Baychester/Eastchester side
+F065,move_c,35620-SD055-03 35620-SD165,
+F066,move_c,35620-SD055-05 35620-SD165,
+F064,move_c,36005-01-04210-09 35620-SD165,Pelham Bay Park (North) follows Co-op City (else an island part)
+F064,rename,subdistrict 35620-SD165,The Bronx: Wakefield & Co-op City
+F064,rename,subdistrict 35620-SD166,The Bronx: Throgs Neck & Pelham Bay
+F067,move_c,35620-SD045-04 35620-SD133,Ridgewood joins Wyckoff/Waldwick/Midland Park
+F068,move_c,34003-02-00308-05 35620-SD133,Glen Rock goes with Ridgewood
+F067,rename,subdistrict 35620-SD133,"Ridgewood, Mahwah, Ramsey & Wyckoff"
+F067,rename,subdistrict 35620-SD135,"Westwood, Hillsdale & Pascack Valley"
+F152,resolve,,already fixed: Babylon/Bay Shore are in D133 with Huntington; D129 and D137 are each in one piece
+F153,move_t,36103147901;36103147902 35620-SD090-04,Bayport tracts join Sayville
+F153,rename,community 35620-SD090-04,Sayville & Bayport
+F153,rename,community 35620-SD095-01,"East Moriches, Speonk & Westhampton"
+F154,move_c,34013-01402-01 35620-SD183,Maplewood out of Irvington SD (43k with South Orange is under 50k alone)
+F154,move_c,34013-01402-02 35620-SD183,South Orange likewise
+F154,rename,subdistrict 35620-SD185,Irvington
+F154,rename,subdistrict 35620-SD183,"West Orange, Livingston & Maplewood"
+F155,resolve,,already fixed: Sussex County SD111 is in D70 Morris & Sussex
+F082,move_c,48141-03305-06 21340-SD010,Central El Paso east of the mountains rejoins Central
+F082,move_c,48141-03305-07 21340-SD011,Fort Bliss (West) to Fort Bliss SD (else cut off from SD009)
+F117,resolve,,already fixed: Westside and Broadmoor are in city district D05; Teller is in D08 and Ellicott in D07
+F118,move_t,08041006701;08041006702 17820-SD006-01,Manitou Springs tracts join West Colorado Springs
+F118,rename,community 17820-SD001-02,Woodmoor & Rampart Range
+F118,rename,subdistrict 17820-SD015,"Monument, Woodland Park & Divide"
+F118,move_t,08041003401;08041003402 08119-01,"Cascade/Ute Pass tracts join Woodland Park (US-24 corridor), keeping D08 over 120k"
+F118,move_t,08041003306 08041-02003-04,last tract of Ute Pass & Cascade (southwest Colorado Springs) joins Broadmoor; that community ends
+F118,rename,community 08119-01,Woodland Park & Ute Pass
+F121,move_c,19660-SD004-01 19660-SD009,
+F121,move_c,19660-SD004-02 19660-SD009,
+F121,move_c,19660-SD004-03 19660-SD009,
+F121,merge_sd,19660-SD004 19660-SD006,NW Ormond Beach and Ormond-by-the-Sea join Ormond Beach
+F121,rename,subdistrict 19660-SD009,"DeLand, Glenwood & De Leon Springs"
+F133,resolve,,already fixed: Hendricks SDs (SD025 SD026) are in D13 Hendricks & Boone
+F151,move_c,39900-SD001-02 39900-SD009,Verdi/West Reno part leaves the Incline SD (linked only across Mount Rose Wilderness)
+F169,resolve,,already fixed: Fulton County (SD008) is in D04 with Sylvania and Maumee; central Toledo is D03
+F157,new_sd,NEWSD203,Schoharie County & the Hilltowns
+F157,rename,subdistrict 10580-SD005,"Bethlehem, Guilderland & New Scotland"
+F156,resolve,,Albany city is its own district (D12); Schoharie is now its own SD (F157) but at 37k cannot be a district (min 120k)
+F183,new_sd,NEWSD204,"St. Andrews, Irmo & Lake Murray"
+F183,rename,subdistrict 17900-SD007,"Killian, Dentsville & Forest Acres"
+F198,move_c,49029-01 36260-SD002,Morgan County joins South Weber side via Weber Canyon
+F198,rename,subdistrict 36260-SD002,"Layton, South Weber & Morgan"
+F198,rename,subdistrict 36260-SD016,Farmington & Centerville
+F081,resolve,,"already fixed: Hornsby Bend is in 12420-SD022 with Elroy and Del Valle next to the airport and southeast Austin, not with Kyle/Wimberley"
+F188,resolve,,largely fixed: North Lamar/North Burnet are now in 12420-D20; SD005 sits in the outer eastern district with Manor and Pflugerville (Bastrop/Elgin look to east Travis via SH 71/US 290); moving it to Hays would cross sub-metros
+F189,new_sd,NEWSD301,Dripping Springs & Wimberley
+F189,rename,subdistrict 12420-SD028,Kyle & Buda
+F190,rename,community 12420-SD007-02,Jollyville & Spicewood Springs
+F190,rename,community 48453-03-05305-03,Northwest Hills & Great Hills
+F037,move_c,22037-01 12940-SD008,
+F038,move_c,22125-01 12940-SD008,
+F039,move_c,22125-02 12940-SD008,
+F136,move_sd,12940-SD008 12940-D10,Zachary/Baker + Felicianas join the west-bank district; keeps East Baton Rouge district under 480k
+F136,rename,subdistrict 12940-SD008,"Zachary, Baker & the Felicianas"
+F136,rename,subdistrict 12940-SD013,"Port Allen, New Roads & Addis"
+F136,rename,district 12940-D10,"Port Allen, Zachary & St. Francisville"
+F136,rename,district 12940-D07,Baton Rouge & Central
+F044,move_c,25009-00704-03 14460-SD077,
+F045,move_c,14460-SD004-01 14460-SD077,
+F184,move_sd,16860-SD007 16860-D05,
+F184,rename,district 16860-D05,Northwest Georgia & Sequatchie Valley
+F184,rename,district 16860-D04,Hamilton County
+F146,move_c,24660-SD006-01 24660-SD012,High Point (East) joins High Point
+F147,move_t,37081015201 24660-SD006-07,Gibsonville tract joins McLeansville
+F146,move_c,24660-SD006-06 24660-SD014,Browns Summit keeps the north Guilford SD above 35k
+F146,rename,community 24660-SD006-06,Browns Summit
+F147,rename,community 24660-SD006-07,McLeansville & Gibsonville
+F146,rename,subdistrict 24660-SD014,"Summerfield, Oak Ridge & Browns Summit"
+F147,rename,subdistrict 24660-SD015,"McLeansville, Gibsonville & Pleasant Garden"
+F122,new_d,NEWD301,"Nassau, Baker & West Jacksonville"
+F122,move_t,12031014423 12031-01-03106-04,stray Southside tract of a Westside community (detached as in 3.1) joins its neighbour so the downtown district stays in one piece
+F095,resolve,,already fixed: Faulkner County and Cabot are in 30780-D09; Saline County now sits with West Little Rock and Maumelle in 30780-D07
+F080,move_c,34980-SD006-02 34980-SD004,
+F080,move_c,47187-02102-01 34980-SD007,Bethlehem would be cut off from SD025; joins Franklin
+F080,rename,subdistrict 34980-SD025,Spring Hill & Thompson's Station
+F080,rename,subdistrict 34980-SD004,"Dickson, Hickman & Fairview"
+F186,move_sd,34980-SD031 34980-D18,
+F186,rename,district 34980-D18,"Nashville: South, Antioch & Donelson"
+F187,move_c,34980-SD017-06 34980-SD033,
+F187,move_c,34980-SD008-01 34980-SD033,
+F187,rename,subdistrict 34980-SD033,Hendersonville & Goodlettsville
+F187,rename,subdistrict 34980-SD032,Portland & White House
+F170,resolve,,"already fixed: South OKC (36420-SD021) is in 36420-D17 with Moore and Norman, not with Yukon/El Reno"
+F199,resolve,,"already fixed: Payson, Santaquin & Nephi (39340-SD011) is in 39340-D06 with Spanish Fork and Springville"
+F196,move_c,41700-SD020-02 41700-SD009,St. Hedwig joins Eastern Bexar (crosses sub-metro as the flag asks)
+F196,move_c,41700-SD020-01 41700-SD026,
+F196,move_c,48029-04-05907-06 41700-SD026,"rest of SD030 (Valley Hi SE, Sandy Oaks; 43k, too small alone) joins the Southeast Side"
+F196,rename,subdistrict 41700-SD026,"San Antonio: Southeast, Brooks & Sandy Oaks"
+F196,rename,district 41700-D21,Southwest San Antonio & Lackland
+F197,resolve,,"largely fixed: New Braunfels, Seguin and Boerne are now in other districts; Medina/Atascosa/Wilson district (41700-D26, under band as in 3.1) has no better home inside its sub-metro"
+F011,move_c,06075-07510-03 41860-SD048,
+F012,move_c,41860-SD015-02 41860-SD018,
+F112,move_c,06001-01-00117-03 41860-SD004,
+F112,move_c,06001-01-00117-04 41860-SD004,
+F112,move_c,06001-01-00117-05 41860-SD004,
+F112,rename,subdistrict 41860-SD004,Fremont & Newark
+F112,rename,subdistrict 41860-SD035,Hayward
+F113,move_sd,41860-SD047 41860-D31,
+F113,rename,district 41860-D33,Richmond & El Cerrito
+F114,move_sd,41860-SD027 41860-D35,
+F114,move_sd,41860-SD042 41860-D35,
+F114,rename,district 41860-D31,"Walnut Creek, San Ramon & Lamorinda"
+F114,rename,district 41860-D35,"Concord, Pittsburg, Antioch & Brentwood"
+F115,move_sd,41940-SD017 41940-D16,
+F115,rename,district 41940-D19,"Gilroy, Morgan Hill & Hollister"
+F115,rename,district 41940-D16,"San Jose: Downtown, East Side & Milpitas"
+F116,move_sd,41940-SD001 41940-D21,
+F116,rename,district 41940-D21,"West San Jose, Cupertino & Los Gatos"
+F202,move_t,53061053605;53061053606 42660-SD008-05,Granite Falls-area tracts stay with Granite Falls
+F202,move_c,42660-SD008-07 42660-SD052,Gold Bar/Index join Sultan and Monroe
+F202,rename,community 42660-SD008-07,Gold Bar & Index
+F203,resolve,,declined: Gig Harbor (42660-D33) has no land/short-gap link to Tacoma (Narrows); merging makes 42660-D30 two pieces with a 69k detached part
+F204,move_c,53033-06-23308b-01 42660-SD003,Vashon via the Point Defiance ferry; stays in its sub-metro (West Seattle is in another)
+F204,rename,subdistrict 42660-SD021,Federal Way
+F204,rename,subdistrict 42660-SD003,Tacoma & Vashon
+F160,resolve,,already fixed: Baldwinsville/Radisson (45060-SD008) and Skaneateles/Pompey/Tully (45060-SD009) are now separate sub-districts
+F134,new_sd,NEWSD302,"Maize, Goddard & Cheney"
+F134,rename,subdistrict 48620-SD013,"Newton, Bel Aire & Park City"
+F002,move_c,04013-12-00119-02 38060-SD050,Laveen joins the rest of Laveen (Laveen & Estrella)
+F096,move_c,04021-00803-03 38060-SD036,Gold Canyon leaves the Florence/Eloy/Oracle SD and joins Apache Junction
+F096,rename,subdistrict 38060-SD036,Apache Junction & Gold Canyon
+F097,move_sd,38060-SD037 38060-D35,Buckeye/Wickenburg SD leaves the Peoria/Glendale district and joins Goodyear & Avondale
+F097,move_c,38060-SD015-01 38060-SD038,Far North Surprise stays with Surprise
+F097,rename,district 38060-D35,"Buckeye, Goodyear, Avondale & West Phoenix"
+F004,move_c,06039-02 23420-SD022,Chowchilla joins Madera (via Madera Acres)
+F004,move_c,06039-03 23420-SD022,Madera Acres (Madera suburb) links Chowchilla to Madera
+F004,rename,subdistrict 23420-SD022,Madera & Chowchilla
+F004,rename,subdistrict 23420-SD021,"Oakhurst, Coarsegold & Parksdale"
+F102,move_c,23420-SD001-09 23420-SD020,Fowler leaves the West Side SD for Selma/Kingsburg
+F102,move_c,23420-SD005-01 23420-SD020,Southeast Fresno & Fowler leaves the West Side SD
+F102,rename,subdistrict 23420-SD020,"Selma, Kingsburg, Parlier & Fowler"
+F030,move_c,12060-SD003-04 12060-SD043,Candler-McAfee joins Gresham Park & South DeKalb
+F127,new_sd,NEWSD401,"Canton, Holly Springs & Ball Ground"
+F127,rename,subdistrict 12060-SD036,"Woodstock, Towne Lake & Hickory Flat"
+F128,move_sd,12060-SD025 12060-D50,Winder/Barrow joins East Gwinnett at Dacula (flag asks for this sub-metro move)
+F128,rename,district 12060-D50,"Lawrenceville, Buford, Dacula & Winder"
+F047,resolve,,"already fixed in 3.1: Bowleys Quarters is in SD038 with Middle River, not with Owings Mills"
+F048,move_c,24025-00601-02 12580-SD041,North Harford Heights joins Bel Air
+F049,move_c,24025-00601-01 12580-SD041,"McCanns Corner joins Bel Air; SD040 North Harford (40k, under band) ends"
+F049,rename,subdistrict 12580-SD041,Bel Air & North Harford
+F137,move_c,12580-SD013-08 12580-SD038,"Kingsville is in the east county (touches Honeygo/Perry Hall); Hamlet Farms is north-central (I-83/Hereford), not east, so it stays"
+F050,move_c,38860-SD003-03 38860-SD007,"Raymond/Naples/Casco join Windham, Standish & Bridgton (Lakes Region)"
+F056,move_c,10740-SD010-04 10740-SD013,Sandia Heights/North Albuquerque joins Far Northeast Heights
+F058,move_c,35001-01-00705-07 10740-SD012,Kirtland AFB joins East Gateway/Near Heights
+F059,move_c,10740-SD010-05 10740-SD012,East Mountains join East Gateway via Tijeras Canyon
+F148,move_c,10740-SD010-03 10740-SD014,SD015 scatter dissolved by F056/F058/F059; South Valley (North) joins the rest of South Valley (keeps SD012 under 210k and fixes its 2 pieces and SD014 under band)
+F148,rename,subdistrict 10740-SD012,Albuquerque: Near Heights & East Mountains
+F148,rename,district 10740-D08,"Valencia, Torrance & South Valley"
+F149,resolve,,already fixed in 3.1: Sandoval/Rio Rancho is its own district (D10) and Valencia is with South Valley (D08)
+F060,move_c,32003-02-00415-08 29820-SD031,"Boulder City joins south Henderson; SD033 (14k, under band) ends"
+F060,rename,subdistrict 29820-SD031,Central Henderson & Boulder City
+F150,move_c,32003-06-00402-06 29820-SD037,Nellis AFB joins Sunrise Manor: Central & Nellis; Boulder City moved by F060; rest of SD030 is one piece of rural Clark County (outlying towns too small for SDs of their own)
+F103,resolve,,"already fixed in 3.1: Costa Mesa/Newport are their own district (D96) apart from South County; Mission Viejo sits in D95 Saddleback Valley, and moving it to D93 would leave D95 at 207k (< 260k)"
+F104,resolve,,already fixed in 3.1: Azusa/Duarte (SD125) is in D84 with Arcadia & Monrovia
+F105,merge_sd,31080-SD092 31080-SD010,"Brentwood leaves the Valley district and joins the Palisades; SD092 (32k, under band) ends"
+F105,rename,subdistrict 31080-SD010,"Malibu, Calabasas, Palisades & Brentwood"
+F105,rename,district 31080-D54,"West Valley, Malibu, Palisades & Brentwood"
+F123,resolve,,already fixed in 3.1: Poinciana is its own SD (SD013) in East Polk; Fort Meade is with Bartow (SD008)
+F135,new_d,NEWD401,"East End, St. Matthews & Middletown"
+F135,rename,district 31140-D11,"South End, Okolona & Jeffersontown"
+F140,move_sd,33460-SD045 33460-D28,Chisago County joins the exurban district; D24 is inner Anoka
+F140,rename,district 33460-D24,Anoka County
+F140,rename,district 33460-D28,"Sherburne, Wright, Isanti & Chisago"
+F141,move_c,27037-01704-04 33460-SD028,Farmington joins Lakeville
+F141,merge_sd,33460-SD029 33460-SD030,Hastings & Ravenna (37k alone) join Rosemount/Inver Grove Heights
+F141,rename,subdistrict 33460-SD028,Lakeville & Farmington
+F141,rename,subdistrict 33460-SD030,"Rosemount, Inver Grove Heights & Hastings"
+F158,resolve,,"already fixed in 3.1: west (Greece, Chili, Orleans) is D12; Brighton, Henrietta & Livingston are in D11"
+F159,resolve,,already fixed in 3.1: Irondequoit is in D11; Ontario & Wayne exurbs form D14
+F163,resolve,,"already fixed in 3.1: south (Akron, Barberton, Green: D04) and north (Cuyahoga Falls, Stow, Hudson, Twinsburg: D05) are separate districts"
+F175,new_d,NEWD402,"Carbon County, Nazareth & Northampton"
+F175,rename,district 10900-D12,"Allentown, Whitehall & Macungie"
+F185,move_sd,32820-SD030 32820-D14,West Memphis/Marion joins the Memphis core district (I-40/I-55 bridges)
+F185,rename,district 32820-D14,Memphis Core & West Memphis
+F185,rename,district 32820-D15,"DeSoto, Tate & Tunica"
+F200,move_sd,41620-SD020 41620-D06,Tooele County joins Magna/West Valley via I-80
+F200,rename,district 41620-D06,"West Valley, West Jordan & Tooele"
+F200,rename,district 41620-D08,"South Jordan, Herriman & Riverton"
+F098,move_c,46060-SD005-06 46060-SD014,Corona de Tucson & Vail (east) joins Rincon Valley & Vail
+F098,move_c,46060-SD005-07 46060-SD014,the other Vail piece leaves Catalina Foothills for Rincon Valley & Vail
+F098,move_c,46060-SD005-04 46060-SD019,Summit (south) joins Sahuarita
+F098,move_c,04019-01-01908-05 46060-SD013,Tucson airport joins South Side
+F098,move_sd,46060-SD020 46060-D13,Catalina Foothills & Tanque Verde (east arm of the ring district) joins Oro Valley/Casas Adobes; D12 keeps the west and south
+F098,rename,district 46060-D13,"Oro Valley, Marana & Catalina Foothills"
+F098,rename,district 46060-D12,"Sahuarita, Drexel Heights & Three Points"
+F106,new_sd,NEWSD501,Patterson & Newman
+F106,rename,subdistrict 33700-SD007,Ceres & Keyes
+F129,move_sd,19780-SD012 19780-D06,Jasper County (Newton) out of the core district; joins the Ankeny/Bondurant side it adjoins
+F129,rename,district 19780-D05,"Des Moines, West Des Moines & Altoona"
+F129,rename,district 19780-D06,"Ankeny, Urbandale, Johnston & Jasper"
+F069,resolve,,Already fixed in 3.1: both Mason areas form SD037 Mason inside the Warren County district (17140-D11)
+F070,resolve,,Already fixed in 3.1: North Mason is with Southeast Mason in SD037 Mason inside the Warren County district (17140-D11)
+F161,move_c,39165-03901-07 17140-SD037,Socialville (Deerfield Twp) to the Mason SD
+F161,move_c,17140-SD012-01 17140-SD037,Landen & South Lebanon to the Mason SD
+F161,move_c,17140-SD012-02 17140-SD037,Hopkinsville & Loveland Park (Hamilton Twp) to the Mason SD
+F161,move_c,17140-SD012-03 17140-SD037,South Lebanon to the Mason SD
+F161,rename,subdistrict 17140-SD037,"Mason, Deerfield & Landen"
+F161,rename,subdistrict 17140-SD039,Lebanon & Waynesville
+F162,move_sd,17140-SD045 17140-D16,Forest Park/Groesbeck/North College Hill to the northern suburbs district; D15 is west Hamilton County + Dearborn/Franklin IN
+F162,rename,district 17140-D15,"Green Township, Harrison & Dearborn"
+F162,rename,district 17140-D16,"Blue Ash, Forest Park & Anderson"
+F164,resolve,,Already fixed in 3.1: Medina County is its own district (17410-D20) separate from Lorain County (17410-D11)
+F171,move_sd,46140-SD011 46140-D10,Skiatook/Osage/Pawnee SD out of the central Tulsa district (then into the new Owasso district by F172)
+F172,new_d,NEWD501,"Owasso, Claremore & Skiatook"
+F172,rename,district 46140-D10,"Broken Arrow, Bixby & Okmulgee"
+F142,resolve,,Already fixed in 3.1: West County (17410-D21) and North County (41180-D20) are separate districts
+F143,new_sd,NEWSD502,Monroe County & Millstadt
+F143,move_c,41180-SD016-13 41180-SD030,Freeburg to the O'Fallon SD (link for Mascoutah)
+F143,move_c,41180-SD016-14 41180-SD030,Mascoutah to the O'Fallon/Shiloh SD
+F143,rename,subdistrict 41180-SD028,"East St. Louis, Cahokia & Caseyville"
+F143,rename,subdistrict 41180-SD030,"O'Fallon, Shiloh & Mascoutah"
+F074,move_t,41051006404 41005-00504-02,Lake Oswego's Multnomah County tract joins North Lake Oswego (its 3k community ends)
+F173,resolve,,Already fixed in 3.1: Bethany is with Cedar Mill (38900-SD028); Forest Grove (SD027) and Columbia County (SD019) are separate SDs
+F176,move_c,38300-SD002-01 38300-SD042,Rostraver & Monessen to the Mid-Mon Valley SD (Charleroi/Donora across the river)
+F176,rename,subdistrict 38300-SD042,"Charleroi, Monessen & Donora"
+F176,rename,district 38300-D22,Washington County & Mid-Mon Valley
+F178,move_t,42003445500;42003563800 38300-SD007-02,Sewickley and Kilbuck/Glenfield (north bank) join Edgeworth/Ohio Twp
+F178,move_c,38300-SD007-01 38300-SD046,Coraopolis to the Moon SD
+F178,rename,community 38300-SD007-01,Coraopolis
+F178,rename,community 38300-SD007-02,"Sewickley, Edgeworth & Ohio Township"
+F178,rename,subdistrict 38300-SD047,"McKees Rocks, Bellevue & Avalon"
+F177,move_sd,38300-SD048 38300-D25,Upper St. Clair/South Fayette/Bridgeville to the South Hills
+F177,merge_d,38300-D24 38300-D26,Rest of D24 (Moon/Robinson/McKees Rocks) would be 121k < 160k; joins Beaver County along I-376 (also fixes D26 under 160k)
+F177,rename,district 38300-D26,"Beaver County, Moon & McKees Rocks"
+F179,new_sd,NEWSD503,Tunkhannock & Back Mountain
+F179,rename,subdistrict 42540-SD006,"Nanticoke, Plymouth & Newport"
+F179,rename,subdistrict 42540-SD007,"Pittston, Plains & Exeter"
+F054,move_c,39580-SD003-03 39580-SD026,NW Smithfield joins the rest of Smithfield and Selma
+F054,move_c,39580-SD003-08 39580-SD026,East Selma joins Selma & Smithfield
+F054,move_c,39580-SD003-01 39580-SD027,SW Clayton joins the rest of Clayton
+F054,move_c,39580-SD003-02 39580-SD027,Clayton joins the rest of Clayton
+F054,rename,subdistrict 39580-SD026,"Smithfield, Selma, Benson & Willow Spring"
+F054,rename,subdistrict 39580-SD027,Clayton
+F201,resolve,,Already fixed in 3.1: districts are now radial sectors (Chesterfield & Tri-Cities; Richmond & east; west Henrico/Hanover/Goochland) with no outer horseshoe
+F036,resolve,,"Declined: SD123 is no longer oversized (239k); Rolling Meadows is SD123's only land link between Palatine and Schaumburg, and moving Palatine with it would put SD082 at 299k and D57 at 941k"
+F131,move_sd,16980-SD081 16980-D62,Uptown/Edgewater/Lincoln Square to the lakefront district with Lake View
+F131,rename,district 16980-D62,Chicago: Downtown & North Lakefront
+F132,resolve,,Already fixed in 3.1: McHenry County is its own district (16980-D71); Lake County is split between D67 (Waukegan) and D69 (Highland Park)
+F138,new_sd,NEWSD504,Grosse Pointes & Harper Woods
+F138,rename,subdistrict 19820-SD026,Detroit: East Side & Hamtramck
+F194,resolve,,Already fixed in 3.1: Golfcrest/Meadowbrook are in SD055 with Hobby and South Belt in the Pasadena & Southeast Houston district (26420-D36)
+F025,move_c,12097-09703-03 36740-SD024,Far NE Osceola (Narcoossee) to St. Cloud
+F025,move_c,12097-09702-01 36740-SD024,Runnymede to St. Cloud
+F025,move_c,36740-SD006-06 36740-SD024,Pine Grove NW to St. Cloud
+F025,move_c,36740-SD006-07 36740-SD024,Pine Grove SE (rural east Osceola) to St. Cloud
+F025,merge_sd,36740-SD025 36740-SD005,Buenaventura Lakes (34k left) joins adjoining Kissimmee
+F025,rename,subdistrict 36740-SD005,Kissimmee & Buenaventura Lakes
+F025,rename,subdistrict 36740-SD024,"St. Cloud, Narcoossee & East Osceola"
+F125,resolve,,Already split in 3.1 (SD004 Poinciana/Four Corners/Celebration vs SD025 BVL); the remaining BVL-to-east-Osceola crescent is removed by the F025 edits
+F026,move_c,36740-SD020-03 36740-SD030,Bay Hill to the southwest tourist-corridor SD
+F026,move_c,36740-SD020-01 36740-SD030,Windermere/Bay Hill area (would be cut off from SD032 otherwise)
+F126,move_c,12117-11702-01 36740-SD022,NW Sanford to Lake Mary SD
+F126,move_c,36740-SD002-02 36740-SD022,South Sanford to Lake Mary SD
+F126,move_c,36740-SD002-03 36740-SD022,NE Sanford to Lake Mary SD
+F126,move_c,36740-SD003-02 36740-SD022,East Sanford to Lake Mary SD
+F126,rename,subdistrict 36740-SD022,"Sanford, Lake Mary & Longwood"
+F126,rename,subdistrict 36740-SD023,"Oviedo, Winter Springs & Casselberry"
+F005,move_c,40140-SD028-02 40140-SD048,San Jacinto joins Hemet (SD049 ends; it was under 50k)
+F006,move_c,40140-SD028-03 40140-SD048,San Jacinto joins Hemet (SD049 ends)
+F006,rename,subdistrict 40140-SD048,Hemet & San Jacinto
+F108,move_c,40140-SD029-01 40140-SD048,Green Acres back with Hemet
+F108,move_c,40140-SD029-03 40140-SD048,Sage/Aguanga side of Hemet back with Hemet
+F108,move_t,06065044521 40140-SD027-06,Whitewater (Pass) to Cabazon
+F108,move_c,40140-SD029-04 40140-SD048,Idyllwild & Anza to Hemet
+F108,move_c,40140-SD027-06 40140-SD027,Cabazon & Whitewater to the Banning/Beaumont SD
+F108,move_c,40140-SD029-02 40140-SD051,Temecula east/wine-country areas to Temecula
+F108,rename,community 40140-SD029-04,Idyllwild-Pine Cove & Anza
+F108,rename,community 40140-SD027-06,Cabazon & Whitewater
+F108,move_c,40140-SD025-02 40140-SD044,Blythe joins the east-desert SD it is linked through (keeps SD044 over 50k; ends the Blythe island of SD047)
+F108,rename,subdistrict 40140-SD044,"Mecca, Thermal & Blythe"
+F107,move_t,06071009119 40140-SD021-01,Desert tract east of Phelan joins Phelan
+F107,move_c,40140-SD021-01 40140-SD040,Phelan to Victor Valley
+F107,move_c,06071-03-07104-02 40140-SD040,Pinon Hills & Wrightwood to Victor Valley
+F107,rename,community 40140-SD022-01,Verdemont & Lytle Creek
+F107,rename,subdistrict 40140-SD039,"Big Bear, Lake Arrowhead & Crestline"
+F107,rename,subdistrict 40140-SD040,"Victorville, Adelanto & Phelan"
+F019,move_c,47900-SD014-01 47900-SD078,Poolesville to Germantown
+F019,rename,subdistrict 47900-SD078,"Germantown, Montgomery Village & Poolesville"
+F120,move_t,51107611810 47900-SD007-07,Stone Ridge west tract joins Stone Ridge
+F120,new_sd,NEWSD505,Purcellville & Western Loudoun
+F120,rename,subdistrict 47900-SD050,"South Riding, Stone Ridge & Arcola"
+F120,rename,community 47900-SD007-04,Aldie & Rural Loudoun
+F007,move_c,40900-SD012-02 40900-SD041,Winters & Monument Hills joins Woodland SD (adjoins Woodland; no link to West Sacramento)
+F008,move_c,40900-SD012-01 40900-SD041,Esparto (west of Woodland) follows Winters into Woodland SD
+F007,rename,subdistrict 40900-SD041,"Woodland, Winters & Esparto"
+F007,rename,subdistrict 40900-SD040,Davis
+F009,move_c,06067-01-06713-04 40900-SD029,Rosemont joins Rancho Cordova
+F009,rename,subdistrict 40900-SD038,Vineyard
+F009,rename,subdistrict 40900-SD029,"Rancho Cordova, Rosemont & Gold River"
+F109,resolve,,already fixed in 3.1: Galt & Wilton (40900-SD035) are in 40900-D24 with Elk Grove
+F022,move_t,12099000513 12099-02-09902-05,Palm Beach Shores (Singer Island) goes with Riviera Beach across Blue Heron bridge
+F022,move_c,33100-SD029-04 33100-SD030,Palm Beach island joins West Palm Beach (three bridges)
+F022,rename,community 33100-SD029-04,Palm Beach
+F022,rename,subdistrict 33100-SD030,West Palm Beach & Palm Beach
+F022,rename,subdistrict 33100-SD067,Lake Worth Beach & Lantana
+F124,move_sd,33100-SD055 33100-D42,Hollywood & Dania Beach to South Broward district
+F124,move_sd,33100-SD056 33100-D42,Hallandale Beach & West Park to South Broward district
+F124,rename,district 33100-D42,"Hollywood, Pembroke Pines & Miramar"
+F124,rename,district 33100-D33,"Plantation, Sunrise, Davie & Weston"
+F031,move_c,46520-SD008-04 46520-SD013,Nanakuli joins Kapolei (Farrington Hwy)
+F032,move_c,46520-SD008-03 46520-SD013,Maili follows Nanakuli
+F033,move_c,46520-SD008-02 46520-SD013,Waianae follows Maili (no road round Kaena Point)
+F034,move_c,46520-SD008-01 46520-SD013,Makaha follows Waianae
+F034,rename,subdistrict 46520-SD013,"Kapolei, Makakilo & Waianae Coast"
+F033,rename,subdistrict 46520-SD011,North Shore & Koolauloa
+F031,rename,subdistrict 46520-SD012,"Wahiawa, Schofield & Wheeler"
+F031,rename,community 46520-SD008-04,Nanakuli
+F032,rename,community 46520-SD008-03,Maili
+F033,rename,community 46520-SD008-02,Waianae
+F034,rename,community 46520-SD008-01,Makaha
+F041,move_c,35380-SD011-03 35380-SD014,Village de L'Est (New Orleans East) joins New Orleans East SD
+F041,move_t,22071000612 22071-02403-07,English Turn tract (lower Algiers; west bank) was part of Village de L'Est; joins Old Aurora in Algiers
+F041,move_c,22071-02401-10 35380-SD014,Bayou Sauvage refuge (New Orleans East) follows Village de L'Est
+F042,move_c,35380-SD004-01 35380-SD018,Belle Chasse joins the west bank (road link to Terrytown/Gretna)
+F043,move_c,35380-SD004-02 35380-SD018,Lower Plaquemines follows Belle Chasse
+F042,rename,community 35380-SD004-01,Belle Chasse
+F043,rename,community 35380-SD004-02,Lower Plaquemines
+F043,rename,subdistrict 35380-SD015,"Chalmette, Arabi & Meraux"
+F042,rename,subdistrict 35380-SD018,"Harvey, Estelle & Plaquemines"
+F042,rename,district 35380-D06,New Orleans & St. Bernard
+F073,move_t,39041011411;39041011412 18140-SD007-03,Delaware County part of Dublin joins the rest of Dublin
+F073,rename,community 18140-SD019-01,"Concord, Scioto & Radnor"
+F073,move_c,39041-03301-04 18140-SD034,Hyatts (Liberty Township by Powell) joins Powell SD; SD032 no longer reaches the Columbus suburbs
+F073,rename,subdistrict 18140-SD032,Mount Gilead & Rural Delaware County
+F165,resolve,,already fixed in 3.1: the ring is split; Canal Winchester and Pickaway are in 18140-D13 and Dublin in 18140-D17
+F166,resolve,,already fixed in 3.1: 18140-SD022 is in 18140-D13 with Pickerington
+F167,new_d,NEWD601,Licking County & Reynoldsburg
+F167,rename,district 18140-D13,"Fairfield, Pickaway, Perry & Hocking"
+F076,move_c,42101-01-03223-06 37980-SD082,Torresdale joins Holmesburg in Mayfair SD
+F076,move_c,42101-01-03223-05 37980-SD082,State Road prison complex follows (reached only through Holmesburg/Torresdale)
+F076,rename,community 42101-01-03223-06,Torresdale
+F076,rename,community 42101-01-03223-03,Holmesburg
+F174,resolve,,already fixed in 3.1: Montgomery County is split into 37980-D25 (east) and 37980-D27 (west)
+F079,resolve,,already fixed in 3.1: Farragut is in 28940-SD014 Farragut & West Knox County
+F119,resolve,,already fixed in 3.1: Middlesex SDs form their own district 25540-D13 Lower Connecticut River Valley
+F130,move_c,14260-SD005-02 14260-SD014,East Boise foothills and Lucky Peak area join NE Boise
+F130,move_c,16015-01 14260-SD014,Robie Creek (Hwy 21) goes with the Boise foothills
+F139,move_sd,24340-SD019 24340-D08,Forest Hills & East Grand Rapids (inner ring) join the core district
+F144,new_sd,NEWSD601,Fort Mill & Tega Cay
+F144,rename,subdistrict 16740-SD024,"York, Clover, Lake Wylie & Chester"
+F145,move_sd,16740-SD030 16740-D24,Matthews & Mint Hill join South & East Charlotte
+F168,resolve,,already fixed in 3.1: Centerville & Miamisburg form 19430-D06; joining 19430-D05 (478k) would exceed the 480k cap
+F180,resolve,,partly fixed in 3.1 (Cranston and East Providence are in 39300-D16); splitting 39300-D14 (342k) leaves the west part under 160k
+F181,rename,community 16700-SD003-01,St. George & Reevesville
+F181,rename,community 16700-SD003-02,Harleyville
+F181,rename,community 16700-SD003-03,Ridgeville & Givhans
+F181,rename,community 16700-SD003-04,South Dorchester & Ashley River
+F181,rename,community 16700-SD003-05,West Summerville
+F181,rename,community 16700-SD003-07,Southwest Summerville & Bacons Bridge
+F181,rename,community 45035-02,Knightsville & North Summerville
+F181,rename,community 45035-07,Archdale & Dorchester Road
+F182,move_c,45015-02202-07 16700-SD001,Weapons Station (west of the Cooper) joins Goose Creek & Hanahan
+F182,rename,community 45015-02201-01,Cross & Pringletown
+F182,rename,community 16700-SD002-06,St. Stephen & Pineville
+F182,rename,community 16700-SD002-08,"Bonneau, Cordesville & Huger"
+F182,rename,community 16700-SD002-01,Jedburg
+F182,rename,community 16700-SD002-02,Nexton & Carnes Crossroads
+F182,rename,community 16700-SD002-03,Cane Bay
+F191,resolve,,already fixed in 3.1: Roanoke/Trophy Club/Northlake (19100-SD057) are split from Sanger/Oak Point (19100-SD058)
+F192,resolve,,already fixed in 3.1: the ring is split among 19100-D56 (Mansfield/Grand Prairie) 19100-D57 (Benbrook) and 19100-D60 (Azle/Saginaw)
+F193,rename,community 48113-02-02314-01,Fair Park & Jubilee Park
+F193,rename,community 48113-02-02314-02,Parkdale
+F193,rename,community 48113-02-02305-02,Urbandale & Buckner Terrace
+F193,rename,community 48113-02-02305-03,Pleasant Grove: Scyene
+F193,rename,community 48113-02-02314-04,Pleasant Grove (West)
+F193,rename,community 19100-SD012-03,Pleasant Grove (Central)
+F193,rename,community 19100-SD012-05,Pleasant Grove (East)
+F193,rename,community 19100-SD012-04,Southeast Dallas: Rylie (East)
+F195,resolve,,already fixed in 3.1: La Joya/Alton (32580-SD013) are in 32580-D08 with McAllen & Mission
+F205,move_c,31540-SD004-03 31540-SD013,Windsor joins Sun Prairie (north part of the eastern crescent)
+F205,move_c,55025-02105-01 31540-SD013,DeForest joins Sun Prairie
+F205,move_c,31540-SD005-01 31540-SD013,Bristol/northeast area joins Sun Prairie
+F205,rename,subdistrict 31540-SD013,"Sun Prairie, DeForest & Windsor"
+F205,rename,subdistrict 31540-SD012,"Stoughton, McFarland & Cottage Grove"
+F205,move_t,55025010100 55025-02101-05,Shorewood Hills joins its neighbour on the west side
+F205,move_t,55025010200 55025-02102-01,Maple Bluff joins North Madison
+F205,rename,community 31540-SD002-04,Westport
