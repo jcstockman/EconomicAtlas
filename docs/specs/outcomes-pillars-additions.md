@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stage A partly built (2026-12-12: three of six measures; see the source checks under Stage A). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -52,6 +52,8 @@ Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per s
 | Social Vulnerability Index | CDC/ATSDR SVI 2022 | tracts; recomputed from components for larger areas | `svi.cdc.gov`, `data.cdc.gov` |
 
 SVI includes a racial and ethnic minority theme: leave that theme out (race rule) and say so in the panel.
+
+**Stage B release (2026-12-12): atlas v276** with four measures: premature death (years of life lost before 75), drug overdose deaths and suicides (County Health Rankings county rates) and low food access (ERS SRAM, 2020 tracts), in Health & Resilience. check-app 32/32; page tests 46/46 at 1440 and 390 px. Primary-care shortage areas and SVI wait on hosts.
 
 ### Stage B source checks (2026-12-12)
 
