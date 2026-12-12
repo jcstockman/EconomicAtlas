@@ -1,0 +1,35 @@
+flag,op,ids,note
+LA1,move_t,06037800406;06037800411;06037800412;06037990100 31080-SD010-03,Malibu tracts of Calabasas & Westlake Village (West) join the Topanga/Pepperdine/Malibu area
+LA1,rename,community 31080-SD010-03,Malibu & Topanga
+LA1,move_t,06037800325;06037800335 06037-03-03774b-01,Westlake Village tracts join Agoura Hills; 31080-SD010-01 ends
+LA1,rename,community 06037-03-03774b-01,Agoura Hills & Westlake Village
+LA1,rename,community 31080-SD010-02,Calabasas & Hidden Hills
+LA2,new_sd,NEWSD101,Los Angeles: Pacific Palisades & Brentwood
+LA2,rename,subdistrict 31080-SD010,"Malibu, Calabasas & Agoura Hills"
+LA2,rename,district 31080-D54,"West Valley, Malibu & Calabasas"
+LA3,new_sd,NEWSD102,"Los Angeles: Westchester, Playa Vista & LAX"
+LA3,rename,subdistrict 31080-SD086,"Los Angeles: Venice, Mar Vista & Palms"
+LA3,rename,district 31080-D90,South Bay & Westchester
+LA3,rename,community 06037-02-03748-08,Playa del Rey & Westchester (West)
+LA3,rename,community 06037-02-03748-09,Westchester (Central)
+LA3,rename,community 31080-SD007-08,Westchester (North)
+LA3,rename,community 31080-SD007-11,Westchester (East)
+LA4,move_sd,31080-SD054 31080-D34,West Hollywood & Beverly Hills to the Westside
+LA4,rename,district 31080-D34,Westside & Beverly Hills
+LA4,move_sd,31080-SD088 31080-D83,
+LA4,new_d,NEWD101,Hollywood & Mid-City
+LA4,rename,district 31080-D83,Glendale & Northeast LA
+LA5,move_sd,31080-SD080 31080-D97,East LA joins Downtown and Boyle Heights
+LA5,move_sd,31080-SD082 31080-D97,Montebello and Pico Rivera join the Eastside
+LA5,rename,district 31080-D97,"Downtown, Boyle Heights & East LA"
+LA6,move_sd,31080-SD123 31080-D86,owner: shape (El Monte district wrapped round Pasadena's)
+LA6,move_sd,31080-SD125 31080-D86,
+LA6,move_sd,31080-SD130 31080-D84,
+LA6,move_sd,31080-SD131 31080-D84,
+LA6,move_sd,31080-SD124 31080-D89,
+LA6,rename,district 31080-D86,Pasadena & the Foothill Cities
+LA6,rename,district 31080-D84,West San Gabriel Valley
+LA6,rename,district 31080-D89,"West Covina, Baldwin Park & Diamond Bar"
+LA7,new_d,NEWD102,Antelope Valley
+LA7,rename,district 31080-D82,Santa Clarita
+LA8,move_d,31080-D88 31080-S24,owner: Northeast San Fernando Valley into the San Fernando Valley sub-metro
