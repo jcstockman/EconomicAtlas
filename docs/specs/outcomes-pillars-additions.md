@@ -1,0 +1,88 @@
+# Outcomes and pillar additions (proposed 2026-12-12)
+
+Owner decision, 2026-12-12: build all of the additions below. Order follows the plan's theme list (Outcomes &
+opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
+deepening of existing views first inside each stage.
+
+**Status: not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
+Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
+
+## Rules that do not change
+
+- Every field is summed from 2020 census tracts where the source has tracts or points; county-only sources are shared
+  to tracts by the field's allocation key (`docs/specs/allocation-keys.md`) and flagged as county-level in the panel.
+- Outcomes views are rates and medians, not points; pillars keep 1,000 conserved points. A new pillar component
+  changes its pillar's weights, so each one is a versioned pillar release with its old and new weights recorded.
+- Context and outcomes measures never enter pillar points, typologies or the community grouping.
+- Race and ethnicity fields of any source are not read.
+- Each stage ends with `make check-app` and `make test` (desktop and phone) passing, then one atlas release.
+
+## Stage A: Opportunity and Prosperity (outcomes)
+
+| Measure | View | Source (to verify) | Geography | Hosts |
+|---|---|---|---|---|
+| Economic connectedness (friendships across income) | Opportunity | Social Capital Atlas (Chetty et al. 2022), county and ZIP files | ZIP to tracts by residents; county where ZIP is missing | `data.humdata.org` |
+| Young adults not in school or work (16–24) | Opportunity | ACS 2020–24 B14005 | tracts | `www2.census.gov` (allowed) |
+| Childcare price as a share of median family income | Opportunity | DOL Women's Bureau National Database of Childcare Prices | county | `www.dol.gov` |
+| Test-score achievement and growth | Opportunity | Stanford Education Data Archive (SEDA) county pooled estimates | county (school districts later) | `edopportunity.org`, `stacks.stanford.edu` |
+| Owner cost burden (30%+ of income) | Prosperity | ACS 2020–24 B25091 | tracts | allowed |
+| Eviction filing rate | Prosperity | Eviction Lab (Princeton): tracking-system and county estimates | county where covered; missing elsewhere, said in the panel | `evictionlab.org` |
+
+## Stage B: Health & Resilience (outcomes)
+
+| Measure | Source (to verify) | Geography | Hosts |
+|---|---|---|---|
+| Premature death (years of potential life lost before 75) | CDC WONDER underlying cause of death, 2018–2024 pooled | county; small-count suppression left blank | `wonder.cdc.gov` |
+| Deaths of despair (drug, alcohol, suicide) per 100,000 | CDC WONDER, same pooling | county | `wonder.cdc.gov` |
+| Primary-care shortage areas (share of residents) | HRSA Health Professional Shortage Areas | HPSA areas to tracts | `data.hrsa.gov` |
+| Low food access (share of residents) | USDA ERS Food Access Research Atlas | tracts | `www.ers.usda.gov` (allowed) |
+| Social Vulnerability Index | CDC/ATSDR SVI 2022 | tracts; recomputed from components for larger areas | `svi.cdc.gov`, `data.cdc.gov` |
+
+SVI includes a racial and ethnic minority theme: leave that theme out (race rule) and say so in the panel.
+
+## Stage C: deepen thin pillars (new pillar versions)
+
+| Pillar | Component | Source (to verify) | Hosts |
+|---|---|---|---|
+| Universities & Research | NIH awards by performing institution; NSF awards | NIH RePORTER (ExPORTER files), NSF award files | `reporter.nih.gov` (allowed), `api.reporter.nih.gov`, `www.nsf.gov` (allowed) |
+| Health Care | Hospital beds and inpatient capacity | CMS Provider of Services file (hospitals) | `data.cms.gov` (allowed) |
+| Professional Services | Third component (proposal: professional business formation or exports of services) | to choose at the stage start | — |
+
+## Stage D: Global connections (new context view, ID `global`)
+
+| Measure | Source (to verify) | Geography | Hosts |
+|---|---|---|---|
+| International air passengers | BTS T-100 international segments | airports to counties | `www.transtats.bts.gov` (allowed) |
+| H-1B approvals by employer location | USCIS H-1B Employer Data Hub | employer ZIP to tracts | `www.uscis.gov` |
+| International students | IIE Open Doors (institution or metro tables) | institutions to tracts | `opendoorsdata.org` |
+| Foreign-born and recent arrivals | already in People & Migration: linked, not duplicated | — | — |
+
+## Stage E: Energy and data-center pipeline (Energy & Resources)
+
+| Measure | Source (to verify) | Geography | Hosts |
+|---|---|---|---|
+| Planned generating capacity by fuel | EIA-860M (monthly), planned units | plant coordinates | `www.eia.gov` (allowed) |
+| Interconnection queue capacity (solar, wind, storage, gas) | Berkeley Lab "Queued Up" | county | `emp.lbl.gov` |
+
+Data centres themselves have no public source (plan doc); the pipeline is shown as power, not as facilities.
+
+## Stage F: Small-business lending (Finance & Capital)
+
+| Measure | Source (to verify) | Geography | Hosts |
+|---|---|---|---|
+| Small-business loans by banks (count, $, under $100k share) | FFIEC CRA aggregate disclosure, county | county; shared by establishments | `www.ffiec.gov`, `ffiec.cfpb.gov` |
+| SBA 7(a) and 504 loans | SBA FOIA loan files (borrower address) | borrower ZIP to tracts | `data.sba.gov` |
+
+## Stage G: momentum (2019 vs 2025)
+
+Already in the plan: each pillar's points in 2019 and 2025 on the same units, where sources reach back (QCEW, BEA, ACS
+2015–19). No new hosts.
+
+## Hosts to allow (exact names; batches of 20 at most)
+
+`data.humdata.org`, `www.dol.gov`, `edopportunity.org`, `stacks.stanford.edu`, `evictionlab.org`, `wonder.cdc.gov`,
+`data.hrsa.gov`, `svi.cdc.gov`, `data.cdc.gov`, `api.reporter.nih.gov`, `www.uscis.gov`, `opendoorsdata.org`,
+`emp.lbl.gov`, `www.ffiec.gov`, `ffiec.cfpb.gov`, `data.sba.gov`. Already allowed in the build environments:
+`www2.census.gov`, `www.ers.usda.gov`, `reporter.nih.gov`, `www.nsf.gov`, `data.cms.gov`, `www.transtats.bts.gov`,
+`www.eia.gov`.
