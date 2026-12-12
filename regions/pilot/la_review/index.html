@@ -96,9 +96,9 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 {
-const LV = [['s', 'Sub-metros'], ['d', 'Districts'], ['sd', 'Sub-districts'], ['c', 'Community areas'], ['ps', 'Proposed sub-metros'], ['pd', 'Proposed districts']];
-const LV1 = { s: 'Sub-metro', d: 'District', sd: 'Sub-district', c: 'Community area', ps: 'Proposed sub-metro', pd: 'Proposed district' };
-const PAR = { d: 's', sd: 'd', c: 'sd', pd: 'ps' }, KID = { s: 'd', d: 'sd', sd: 'c', ps: 'pd', pd: 'sd' };
+const LV = [['s', 'Sub-metros'], ['d', 'Districts'], ['sd', 'Sub-districts'], ['c', 'Community areas'], ['ps', 'Proposed sub-metros'], ['pd', 'Proposed districts'], ['psd', 'New sub-districts']];
+const LV1 = { s: 'Sub-metro', d: 'District', sd: 'Sub-district', c: 'Community area', ps: 'Proposed sub-metro', pd: 'Proposed district', psd: 'New sub-district' };
+const PAR = { d: 's', sd: 'd', c: 'sd', pd: 'ps', psd: 'pd' }, KID = { s: 'd', d: 'sd', sd: 'c', ps: 'pd', pd: 'sd' };
 const OLDPP = { '31080-D34': 0.13, '31080-D83': 0.16, '31080-D84': 0.16, '31080-D86': 0.12, '31080-D89': 0.25, '31080-D82': 0.46, '31080-D97': 0.47 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const big = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n.toLocaleString('en-US');
@@ -125,7 +125,7 @@ function setup() {
   const box = document.getElementById('fig'); W = box.clientWidth; H = box.clientHeight;
   const all = { type: 'FeatureCollection', features: F.s };
   proj = d3.geoMercator().fitExtent([[16, 16], [W - 16, H - 16]], all); path = d3.geoPath(proj);
-  zoom = d3.zoom().scaleExtent([1, 24]).on('zoom', e => { zk = e.transform.k; g.attr('transform', e.transform); gPar.attr('transform', e.transform); g.selectAll('text').attr('font-size', 12 / zk).style('stroke-width', 4 / zk + 'px').attr('opacity', (lv === 'd' || lv === 'pd') && zk < 2.2 ? 0 : 1); });
+  zoom = d3.zoom().scaleExtent([1, 24]).on('zoom', e => { zk = e.transform.k; g.attr('transform', e.transform); gPar.attr('transform', e.transform); g.selectAll('text').style('font-size', 12 / zk + 'px').style('stroke-width', 4 / zk + 'px').attr('opacity', (lv === 'd' || lv === 'pd') && zk < 2.2 ? 0 : 1); });
   svg.call(zoom); draw();
 }
 function draw() {
@@ -139,7 +139,7 @@ function draw() {
   const pl = PAR[lv];
   gPar.selectAll('path').data(pl ? F[pl] : [], d => d.id).join('path').attr('class', 'par').attr('d', path);
   const lab = lv !== 'sd' && lv !== 'c' ? fs : [];
-  g.selectAll('text').data(lab, d => d.id).join('text').attr('x', d => anchor(d)[0]).attr('y', d => anchor(d)[1]).attr('font-size', 12 / zk).style('stroke-width', 4 / zk + 'px').attr('opacity', (lv === 'd' || lv === 'pd') && zk < 2.2 ? 0 : 1).text(d => A[d.id].name.length > 26 && lv === 'd' ? A[d.id].name.split(/ & |, /)[0] + '…' : A[d.id].name);
+  g.selectAll('text').data(lab, d => d.id).join('text').attr('x', d => anchor(d)[0]).attr('y', d => anchor(d)[1]).style('font-size', 12 / zk + 'px').style('stroke-width', 4 / zk + 'px').attr('opacity', (lv === 'd' || lv === 'pd') && zk < 2.2 ? 0 : 1).text(d => A[d.id].name.length > 26 && lv === 'd' ? A[d.id].name.split(/ & |, /)[0] + '…' : A[d.id].name);
   g.selectAll('path.sel').raise();
 }
 function tabs() {
@@ -156,7 +156,7 @@ function panel() {
   if (!sel && (lv === 'pd' || lv === 'ps')) { const ch = F[lv].filter(f => !A[f.id].same);
     el.innerHTML = `<h2>Draft from your notes</h2><p class="muted">Whole sub-districts regrouped; nothing below the district level changes. Tinted areas are new or changed; plain ones are as today.</p>
       <ul style="display:grid;gap:8px">${ch.map(f => `<li><button type="button" data-id="${esc(f.id)}" style="all:unset;cursor:pointer;text-decoration:underline;font-weight:600">${esc(A[f.id].name)}</button> <span class="muted">${big(A[f.id].pop)}${A[f.id].lv === 'pd' ? ' · compactness ' + A[f.id].pp.toFixed(2) : ''}<br>from ${esc(A[f.id].from.join('; '))}</span></li>`).join('')}</ul>
-      <p class="muted">Compactness runs from 0 (sprawling) to 1 (round); today's four flagged districts score 0.12 to 0.16. Mark any draft area below; your notes go on the same review sheet.</p>`; return; }
+      <p class="muted">Compactness runs from 0 (sprawling) to 1 (round); today's four flagged districts score 0.12 to 0.16. Round 2 moves Malibu, Pacific Palisades and Brentwood to the Westside and Westchester, Playa Vista and LAX to the South Bay (see New sub-districts); Malibu's coastline lowers the Westside to 0.09. Mark any draft area; your notes go on the same review sheet.</p>`; return; }
   if (!sel) { el.innerHTML = `<h2>Pick an area</h2><p class="muted">Click the map or a row below. The ${F[lv].length} ${esc(LV.find(x => x[0] === lv)[1].toLowerCase())} are shaded by their parent; orange lines mark the level above.</p><h3>Flagged at this level</h3><ul class="flags">${F[lv].filter(f => flags(f.id).length).slice(0, 14).map(f => `<li><button type="button" class="lnk" data-id="${esc(f.id)}" style="all:unset;cursor:pointer;text-decoration:underline">${esc(A[f.id].name)}</button>: ${esc(flags(f.id)[0])}</li>`).join('') || '<li style="color:var(--ok)">none</li>'}</ul>`; return; }
   const a = A[sel], ks = (kids[sel] || []).slice().sort((x, y) => A[y].pop - A[x].pop), fl = flags(sel), n = notes[sel] || {};
   const facts = [['Residents 2025', big(a.pop)]];
@@ -171,6 +171,8 @@ function panel() {
     <div class="facts">${facts.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
     ${fl.length ? `<ul class="flags">${fl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${a.lv === 'c' && a.places ? `<div><b>Places</b><div class="muted">${esc(a.places)}</div></div>` : ''}
+    ${a.comms ? `<div><b>Community areas</b><div class="muted">${esc(a.comms.join('; '))}</div></div>` : ''}
+    ${a.split ? `<div><b>Split in the draft into</b><div class="chain">${a.split.map(k => `<button type="button" data-id="${esc(k)}">${esc(A[k].name)}</button>`).join(' · ')}</div></div>` : ''}
     ${a.from ? `<div><b>${a.same ? 'Unchanged' : 'New, from'}</b>${a.same ? '' : `<div class="muted">${esc(a.from.join('; '))}</div>`}</div>` : ''}
     ${a.lv === 'sd' && a.pparent && A[a.pparent] && !A[a.pparent].same ? `<div><b>In the draft</b><div class="chain"><button type="button" data-id="${esc(a.pparent)}">${esc(A[a.pparent].name)}</button></div></div>` : ''}
     ${a.members ? `<div><b>Counties and pieces</b><div class="muted">${esc(a.members)}</div></div>` : ''}
