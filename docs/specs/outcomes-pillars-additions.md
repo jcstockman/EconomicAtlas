@@ -98,7 +98,7 @@ SVI includes a racial and ethnic minority theme: leave that theme out (race rule
 | H-1B approvals | USCIS H-1B Employer Data Hub | **Not built:** `www.uscis.gov` is not reachable from the build environment. |
 | Foreign-born | People & Migration | Linked both ways (the People panel's foreign-born cell links to the same area in Global connections; the Global panels link back). |
 
-Built by `regions/pillars/build_global.py` (`make global CACHE=`), writing `regions/pillars/global_{counties,units}.json` (fields `ipax`, `ipax_out`, `ipax_in`, `n_iair`, `istu`, `stu`, `pop`; all additive; counties are the sums of their atlas units). The view (`global`, Context, version 1.0) maps international air passengers per resident and in total, international students as a share of students, per 1,000 residents and in total; context only, never scored.
+Published as atlas v278 (2026-12-12). Built by `regions/pillars/build_global.py` (`make global CACHE=`), writing `regions/pillars/global_{counties,units}.json` (fields `ipax`, `ipax_out`, `ipax_in`, `n_iair`, `istu`, `stu`, `pop`; all additive; counties are the sums of their atlas units). The view (`global`, Context, version 1.0) maps international air passengers per resident and in total, international students as a share of students, per 1,000 residents and in total; context only, never scored.
 
 ## Stage E: Energy and data-center pipeline (Energy & Resources)
 
