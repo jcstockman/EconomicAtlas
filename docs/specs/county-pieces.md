@@ -1,5 +1,7 @@
 # County pieces
 
+**Geography release 3.2 (2026-12-12):** 518 pieces of 170 counties (frozen in `regions/pieces/releases/3.2/`, 3,794 tracts changed piece since 3.1); 2,156 sub-districts (`geography-pilot.md`).
+
 **Geography release 3.1 (2026-12-11):** pieces follow the 3.1 districts (502 pieces of 166 counties; frozen in `regions/pieces/releases/3.1/`, 34,047 tracts changed piece since 3.0); the subarea files hold the 2,153 sub-districts (`geography-pilot.md`).
 
 **Geography release 3.0 (2026-12-11):** pieces are now the district parts of the 167 counties that districts cut (498 pieces; frozen in `regions/pieces/releases/3.0/`, 38,438 tracts changed piece since 2.2), and the subarea files hold the 1,844 sub-districts, which can span pieces (`regions/pieces/release30.py`; `geography-pilot.md`). Rules 1, 12–14 below describe the pieces of releases up to 1.9.1.

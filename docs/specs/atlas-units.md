@@ -1,5 +1,7 @@
 # Atlas units
 
+**Geography release 3.2 (2026-12-12):** 3,570 units (3,052 whole counties, 518 pieces of 170 counties), county × district (`geography-pilot.md`).
+
 **Geography release 3.1 (2026-12-11):** 3,558 units (3,056 whole counties, 502 pieces of 166 counties), county × district (`geography-pilot.md`).
 
 **Geography release 3.0 (2026-12-11):** 3,553 units (3,055 whole counties, 498 pieces of 167 counties), county × district in the 111 metro areas (`geography-pilot.md`).

@@ -1,5 +1,7 @@
 # Community areas: a Metro Viewer level below subareas
 
+**Geography release 3.2 (2026-12-12):** 13,737 community areas (three new where a tract move would have crossed a county line; tract moves and renames from the flag fixes). See `geography-pilot.md`.
+
 **Geography release 3.1 (2026-12-11):** the same 13,736 community areas, with 1,441 renamed by the local review and a few fragments moved to a touching area; they now nest in the 3.1 sub-districts. See `geography-pilot.md`.
 
 **Geography release 3.0 (2026-12-11):** 13,736 community areas (median 15.7k residents; 405 special land-use areas), sized by settlement type (urban 15k, suburban 20k, exurban 15k, rural 10k; towns under 35k whole) and nested in the new sub-districts; kept 2.2 areas keep their IDs and names, new ones are `<sub-district>-<nn>`. See `geography-pilot.md`.
