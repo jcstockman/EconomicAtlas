@@ -1,0 +1,97 @@
+flag,op,a,b,name,note
+F106,new_sd,06099-09901-05;33700-SD001-01;33700-SD001-02,,Patterson & Newman,West Side (across the San Joaquin) split from Ceres
+F106,rename,subdistrict,33700-SD007,Ceres & Keyes,Patterson and Newman left
+F129,move_sd,19780-SD012,19780-D06,,Jasper County (Newton) out of the core district; joins the Ankeny/Bondurant side it adjoins
+F129,rename,district,19780-D05,"Des Moines, West Des Moines & Altoona",Jasper left
+F129,rename,district,19780-D06,"Ankeny, Urbandale, Johnston & Jasper",Jasper joined
+F069,resolve,,,,Already fixed in 3.1: both Mason areas form SD037 Mason inside the Warren County district (17140-D11)
+F070,resolve,,,,Already fixed in 3.1: North Mason is with Southeast Mason in SD037 Mason inside the Warren County district (17140-D11)
+F161,move_c,39165-03901-07,17140-SD037,,Socialville (Deerfield Twp) to the Mason SD
+F161,move_c,17140-SD012-01,17140-SD037,,Landen & South Lebanon to the Mason SD
+F161,move_c,17140-SD012-02,17140-SD037,,Hopkinsville & Loveland Park (Hamilton Twp) to the Mason SD
+F161,move_c,17140-SD012-03,17140-SD037,,South Lebanon to the Mason SD
+F161,rename,subdistrict,17140-SD037,"Mason, Deerfield & Landen",
+F161,rename,subdistrict,17140-SD039,Lebanon & Waynesville,Landen and Deerfield left
+F162,move_sd,17140-SD045,17140-D16,,Forest Park/Groesbeck/North College Hill to the northern suburbs district; D15 is west Hamilton County + Dearborn/Franklin IN
+F162,rename,district,17140-D15,"Green Township, Harrison & Dearborn",Colerain-side areas left
+F162,rename,district,17140-D16,"Blue Ash, Forest Park & Anderson",
+F164,resolve,,,,Already fixed in 3.1: Medina County is its own district (17410-D20) separate from Lorain County (17410-D11)
+F171,move_sd,46140-SD011,46140-D10,,Skiatook/Osage/Pawnee SD out of the central Tulsa district (then into the new Owasso district by F172)
+F172,new_d,46140-SD007;46140-SD009;46140-SD011,,"Owasso, Claremore & Skiatook",North/east part of the suburban ring split off
+F172,rename,district,46140-D10,"Broken Arrow, Bixby & Okmulgee",Owasso left
+F142,resolve,,,,Already fixed in 3.1: West County (17410-D21) and North County (41180-D20) are separate districts
+F143,new_sd,17133-01;41180-SD016-01;41180-SD016-03;41180-SD016-10,,Monroe County & Millstadt,Monroe split from East St. Louis
+F143,move_c,41180-SD016-13,41180-SD030,,Freeburg to the O'Fallon SD (link for Mascoutah)
+F143,move_c,41180-SD016-14,41180-SD030,,Mascoutah to the O'Fallon/Shiloh SD
+F143,rename,subdistrict,41180-SD028,"East St. Louis, Cahokia & Caseyville",Monroe County left
+F143,rename,subdistrict,41180-SD030,"O'Fallon, Shiloh & Mascoutah",
+F074,move_t,41051006404,41005-00504-02,,Lake Oswego's Multnomah County tract joins North Lake Oswego (its 3k community ends)
+F173,resolve,,,,Already fixed in 3.1: Bethany is with Cedar Mill (38900-SD028); Forest Grove (SD027) and Columbia County (SD019) are separate SDs
+F176,move_c,38300-SD002-01,38300-SD042,,Rostraver & Monessen to the Mid-Mon Valley SD (Charleroi/Donora across the river)
+F176,rename,subdistrict,38300-SD042,"Charleroi, Monessen & Donora",
+F176,rename,district,38300-D22,Washington County & Mid-Mon Valley,Rostraver/Monessen joined
+F178,move_t,42003445500;42003563800,38300-SD007-02,,Sewickley and Kilbuck/Glenfield (north bank) join Edgeworth/Ohio Twp
+F178,move_c,38300-SD007-01,38300-SD046,,Coraopolis to the Moon SD
+F178,rename,community,38300-SD007-01,Coraopolis,Sewickley left
+F178,rename,community,38300-SD007-02,"Sewickley, Edgeworth & Ohio Township",
+F178,rename,subdistrict,38300-SD047,"McKees Rocks, Bellevue & Avalon",Coraopolis left
+F177,move_sd,38300-SD048,38300-D25,,Upper St. Clair/South Fayette/Bridgeville to the South Hills
+F177,merge_d,38300-D24,38300-D26,,Rest of D24 (Moon/Robinson/McKees Rocks) would be 121k < 160k; joins Beaver County along I-376 (also fixes D26 under 160k)
+F177,rename,district,38300-D26,"Beaver County, Moon & McKees Rocks",
+F179,new_sd,42131-01;42540-SD003-01;42540-SD002-05;42540-SD002-02,,Tunkhannock & Back Mountain,Wyoming County with Dallas/Lehman/Harveys Lake
+F179,rename,subdistrict,42540-SD006,"Nanticoke, Plymouth & Newport",Dallas left
+F179,rename,subdistrict,42540-SD007,"Pittston, Plains & Exeter",Tunkhannock left
+F054,move_c,39580-SD003-03,39580-SD026,,NW Smithfield joins the rest of Smithfield and Selma
+F054,move_c,39580-SD003-08,39580-SD026,,East Selma joins Selma & Smithfield
+F054,move_c,39580-SD003-01,39580-SD027,,SW Clayton joins the rest of Clayton
+F054,move_c,39580-SD003-02,39580-SD027,,Clayton joins the rest of Clayton
+F054,rename,subdistrict,39580-SD026,"Smithfield, Selma, Benson & Willow Spring",
+F054,rename,subdistrict,39580-SD027,Clayton,Selma and Smithfield left
+F201,resolve,,,,Already fixed in 3.1: districts are now radial sectors (Chesterfield & Tri-Cities; Richmond & east; west Henrico/Hanover/Goochland) with no outer horseshoe
+F036,resolve,,,,"Declined: SD123 is no longer oversized (239k); Rolling Meadows is SD123's only land link between Palatine and Schaumburg, and moving Palatine with it would put SD082 at 299k and D57 at 941k"
+F131,move_sd,16980-SD081,16980-D62,,Uptown/Edgewater/Lincoln Square to the lakefront district with Lake View
+F131,rename,district,16980-D62,Chicago: Downtown & North Lakefront,
+F132,resolve,,,,Already fixed in 3.1: McHenry County is its own district (16980-D71); Lake County is split between D67 (Waukegan) and D69 (Highland Park)
+F138,new_sd,19820-SD026-02;19820-SD026-03;19820-SD026-04;26163-02-03213-01,,Grosse Pointes & Harper Woods,Grosse Pointes split from Detroit's east side
+F138,rename,subdistrict,19820-SD026,Detroit: East Side & Hamtramck,Grosse Pointes left
+F194,resolve,,,,Already fixed in 3.1: Golfcrest/Meadowbrook are in SD055 with Hobby and South Belt in the Pasadena & Southeast Houston district (26420-D36)
+F025,move_c,12097-09703-03,36740-SD024,,Far NE Osceola (Narcoossee) to St. Cloud
+F025,move_c,12097-09702-01,36740-SD024,,Runnymede to St. Cloud
+F025,move_c,36740-SD006-06,36740-SD024,,Pine Grove NW to St. Cloud
+F025,move_c,36740-SD006-07,36740-SD024,,Pine Grove SE (rural east Osceola) to St. Cloud
+F025,merge_sd,36740-SD025,36740-SD005,,Buenaventura Lakes (34k left) joins adjoining Kissimmee
+F025,rename,subdistrict,36740-SD005,Kissimmee & Buenaventura Lakes,
+F025,rename,subdistrict,36740-SD024,"St. Cloud, Narcoossee & East Osceola",
+F125,resolve,,,,Already split in 3.1 (SD004 Poinciana/Four Corners/Celebration vs SD025 BVL); the remaining BVL-to-east-Osceola crescent is removed by the F025 edits
+F026,move_c,36740-SD020-03,36740-SD030,,Bay Hill to the southwest tourist-corridor SD
+F026,move_c,36740-SD020-01,36740-SD030,,Windermere/Bay Hill area (would be cut off from SD032 otherwise)
+F126,move_c,12117-11702-01,36740-SD022,,NW Sanford to Lake Mary SD
+F126,move_c,36740-SD002-02,36740-SD022,,South Sanford to Lake Mary SD
+F126,move_c,36740-SD002-03,36740-SD022,,NE Sanford to Lake Mary SD
+F126,move_c,36740-SD003-02,36740-SD022,,East Sanford to Lake Mary SD
+F126,rename,subdistrict,36740-SD022,"Sanford, Lake Mary & Longwood",
+F126,rename,subdistrict,36740-SD023,"Oviedo, Winter Springs & Casselberry",Sanford left
+F005,move_c,40140-SD028-02,40140-SD048,,San Jacinto joins Hemet (SD049 ends; it was under 50k)
+F006,move_c,40140-SD028-03,40140-SD048,,San Jacinto joins Hemet (SD049 ends)
+F006,rename,subdistrict,40140-SD048,Hemet & San Jacinto,
+F108,move_c,40140-SD029-01,40140-SD048,,Green Acres back with Hemet
+F108,move_c,40140-SD029-03,40140-SD048,,Sage/Aguanga side of Hemet back with Hemet
+F108,move_t,06065044521,40140-SD027-06,,Whitewater (Pass) to Cabazon
+F108,move_c,40140-SD029-04,40140-SD048,,Idyllwild & Anza to Hemet
+F108,move_c,40140-SD027-06,40140-SD027,,Cabazon & Whitewater to the Banning/Beaumont SD
+F108,move_c,40140-SD029-02,40140-SD051,,Temecula east/wine-country areas to Temecula
+F108,rename,community,40140-SD029-04,Idyllwild-Pine Cove & Anza,Whitewater left
+F108,rename,community,40140-SD027-06,Cabazon & Whitewater,
+F108,rename,subdistrict,40140-SD044,"Mecca, Thermal & Desert Center",San Jacinto Mountains left
+F107,move_t,06071009119,40140-SD021-01,,Desert tract east of Phelan joins Phelan
+F107,move_c,40140-SD021-01,40140-SD040,,Phelan to Victor Valley
+F107,move_c,06071-03-07104-02,40140-SD040,,Pinon Hills & Wrightwood to Victor Valley
+F107,rename,community,40140-SD022-01,Verdemont & Lytle Creek,Phelan part left
+F107,rename,subdistrict,40140-SD039,"Big Bear, Lake Arrowhead & Crestline",Phelan left
+F107,rename,subdistrict,40140-SD040,"Victorville, Adelanto & Phelan",
+F019,move_c,47900-SD014-01,47900-SD078,,Poolesville to Germantown
+F019,rename,subdistrict,47900-SD078,"Germantown, Montgomery Village & Poolesville",
+F120,move_t,51107611810,47900-SD007-07,,Stone Ridge west tract joins Stone Ridge
+F120,new_sd,47900-SD007-01;47900-SD007-02;47900-SD007-03;47900-SD007-04;47900-SD007-05,,Purcellville & Western Loudoun,Western Loudoun split from Dulles South
+F120,rename,subdistrict,47900-SD050,"South Riding, Stone Ridge & Arcola",Purcellville left
+F120,rename,community,47900-SD007-04,Aldie & Rural Loudoun,Stone Ridge part left
