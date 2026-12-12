@@ -2729,6 +2729,41 @@
    "short": "Religion"
   },
   {
+   "id": "global",
+   "name": "Global connections",
+   "status": "live",
+   "kind": "context",
+   "phase": 10,
+   "version": "1.0 (atlas units)",
+   "question": "How directly an area is tied to the rest of the world: international air passengers at its airports and international students at its colleges.",
+   "components": [
+    {
+     "label": "International air passengers",
+     "measure": "Outbound and inbound passengers on international flights (U.S. and foreign airlines) at each airport, placed at its FAA coordinates",
+     "source": "BTS T-100 segment summary by origin airport (data.bts.gov r495-tyji); FAA AIS airport points",
+     "vintage": "2025",
+     "weight": 0
+    },
+    {
+     "label": "International students",
+     "measure": "U.S. nonresident students, 12-month unduplicated headcount, all levels, at each college or university, placed at its IPEDS coordinates",
+     "source": "IPEDS 12-month enrollment (EFFY2024) and institutional characteristics (HD2024), NCES",
+     "vintage": "2023–24",
+     "weight": 0
+    }
+   ],
+   "structure": "None",
+   "flows": "None",
+   "intensity_base": "Not applicable",
+   "caveats": "Airports and campuses count where they are, not where their travellers and students live: a hub airport's passengers come from a wide region, and online students are counted at their college. H-1B approvals (USCIS Employer Data Hub) are not included yet: the source's host is not reachable from the build. Foreign-born residents are in People & Migration. Context only: never in points, typologies, the Composite or community grouping.",
+   "notes": "Stage D of the outcomes and pillar additions (docs/specs/outcomes-pillars-additions.md), 2026-12-12, built by regions/pillars/build_global.py. Air: BTS T-100 segment summary by origin airport, year 2025, outbound_international_1 plus inbound_international_1 (passengers on international segments, U.S. and foreign carriers), 337 airports in the 50 states and DC with any, 256.3M passengers; Puerto Rico, the territories and airports without an FAA point (3.6M) are left out. Airports are placed at FAA AIS points into atlas units and subareas by their shapes (the nearest unit of the same state when the point lies just outside). Students: IPEDS EFFY2024, all students (EFFYALEV 1), EFYNRALT and EFYTOTLT only (the file's race and ethnicity columns are not read); 1.23M U.S. nonresident students of 25.8M, placed at HD2024 coordinates. Counties are the sums of their atlas units. The spec named IIE Open Doors for students; IPEDS is used instead (public domain, every institution, campus coordinates).",
+   "files": {
+    "counties": "data/pillars/global/counties.json",
+    "units": "data/pillars/global/units.json"
+   },
+   "short": "Global"
+  },
+  {
    "id": "indices",
    "name": "Prosperity",
    "status": "live",

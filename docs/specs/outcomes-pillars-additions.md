@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stages A and B partly built (2026-12-12: three of six and four of five measures; see the source checks under each stage). Stage C built (pillar versions Health Care 3.4, Professional Services 1.2). Stage D built without H-1B (Global connections 1.0). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -88,6 +88,17 @@ SVI includes a racial and ethnic minority theme: leave that theme out (race rule
 | H-1B approvals by employer location | USCIS H-1B Employer Data Hub | employer ZIP to tracts | `www.uscis.gov` |
 | International students | IIE Open Doors (institution or metro tables) | institutions to tracts | `opendoorsdata.org` |
 | Foreign-born and recent arrivals | already in People & Migration: linked, not duplicated | — | — |
+
+### Stage D source checks and build (2026-12-12)
+
+| Measure | Checked source | Result |
+|---|---|---|
+| International air passengers | BTS "AFF - T100 Segment Summary By Origin Airport" (data.bts.gov dataset `r495-tyji`, public domain), fields `outbound_international_1` and `inbound_international_1` (passengers on international segments, U.S. and foreign carriers), year 2025 | **Built.** 374 airports in the file; the 337 in the 50 states and DC with an FAA AIS point carry 256.3M passengers (JFK 34.2M, LAX 23.6M, MIA 23.5M); Puerto Rico, the territories and codes without an FAA point (3.6M) are left out. Airports are placed at their FAA points into atlas units and subareas. `data.bts.gov` (Socrata) was reachable, so `www.transtats.bts.gov` was not needed. |
+| International students | IIE Open Doors (`opendoorsdata.org`) replaced by **IPEDS** 12-month enrollment 2023–24 (EFFY2024, all students, `EFYNRALT` U.S. nonresident and `EFYTOTLT` total; the race and ethnicity columns are not read) with HD2024 campus coordinates (NCES, public domain, every institution) | **Built.** 1.23M nonresident students of 25.8M (4.8%); Open Doors' institution tables are not an open download. Students count at the institution's main campus (online students included). |
+| H-1B approvals | USCIS H-1B Employer Data Hub | **Not built:** `www.uscis.gov` is not reachable from the build environment. |
+| Foreign-born | People & Migration | Linked both ways (the People panel's foreign-born cell links to the same area in Global connections; the Global panels link back). |
+
+Built by `regions/pillars/build_global.py` (`make global CACHE=`), writing `regions/pillars/global_{counties,units}.json` (fields `ipax`, `ipax_out`, `ipax_in`, `n_iair`, `istu`, `stu`, `pop`; all additive; counties are the sums of their atlas units). The view (`global`, Context, version 1.0) maps international air passengers per resident and in total, international students as a share of students, per 1,000 residents and in total; context only, never scored.
 
 ## Stage E: Energy and data-center pipeline (Energy & Resources)
 

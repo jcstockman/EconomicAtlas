@@ -44,7 +44,7 @@ window.PillarView = (() => {
     cs.forEach((c, i) => { const p2 = cp + c / tot, i2 = ci + c * mean[i] / inc; area += (p2 - cp) * (ci + i2) / 2; cp = p2; ci = i2; });
     return 1 - 2 * area + d3.sum(cs, (c, i) => (c / tot) * (c * mean[i] / inc) * gw[i]);
   }
-  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'fiscal', 'climate', 'environment', 'politics', 'religion', 'indices', 'opportunity', 'wellbeing']), isCtx = pid => CTX.has(pid);
+  const CTX = new Set(['base', 'housing', 'people', 'mobility', 'fiscal', 'climate', 'environment', 'politics', 'religion', 'global', 'indices', 'opportunity', 'wellbeing']), isCtx = pid => CTX.has(pid);
   const OCV = new Set(['indices', 'opportunity', 'wellbeing']);   // the three outcomes views (Prosperity keeps the ID indices), one data file (2026-12-05)
   const LV = { county: 'Counties', cbsa: 'CBSAs', div: 'Divisions', csa: 'CSAs', unit: 'Atlas units', district: 'Districts', subregion: 'Sub-Metros', metro: 'Metro areas' };
   const OMB = ['county', 'cbsa', 'div', 'csa'], ATLV = ['metro', 'subregion', 'district', 'unit'], ATL = lv => ATLV.includes(lv);
@@ -84,7 +84,7 @@ window.PillarView = (() => {
     ['p_np', 'Nonprofit research', 'Federal research grants FY2025 to non-university nonprofits: NIH, plus NSF, NASA, DOE, DoD, NOAA, NIST, USDA and AHRQ research programs (USAspending)'],
     ['p_he', 'Higher education', 'College and university jobs, NAICS 6112 + 6113, private, state and local (QCEW 2025)']];
   const COMP = { research: RS_COMP, labor: LAB_COMP, tech: TECH_COMP, infrastructure: INFRA_COMP, tourism: TOUR_COMP, industrial: IND_COMP, energy: EN_COMP, professional: PRO_COMP, public: PUB_COMP, finance: FIN_COMP, health: HLTH_COMP };
-  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', fiscal: 'Public Finance', climate: 'Climate & Hazards', environment: 'Environment & Nature', politics: 'Politics', religion: 'Religion', indices: 'Prosperity', opportunity: 'Opportunity', wellbeing: 'Health & Resilience', composite: 'Composite', regions: 'Regions' };
+  const PNAME = { base: 'Economic Base', cpi: 'Corporate Power', research: 'Universities & Research', labor: 'Talent', tech: 'Technology & Information', infrastructure: 'Infrastructure', tourism: 'Tourism', industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', public: 'Government & Defense', finance: 'Finance', health: 'Health Care', housing: 'Housing', people: 'People & Migration', mobility: 'Mobility & Land Use', fiscal: 'Public Finance', climate: 'Climate & Hazards', environment: 'Environment & Nature', politics: 'Politics', religion: 'Religion', global: 'Global connections', indices: 'Prosperity', opportunity: 'Opportunity', wellbeing: 'Health & Resilience', composite: 'Composite', regions: 'Regions' };
   const PDATA = { cpi: () => D.cpiC, research: () => D.rs, tech: () => D.tech, infrastructure: () => D.infra, tourism: () => D.tour, industrial: () => D.ind, energy: () => D.en, professional: () => D.pro, public: () => D.pub, finance: () => D.fin, health: () => D.hl };
   // Composite: user-weighted sum of pillar points (a view, not a ranking)
   const CPIL = [['cpi', 'Corporate Power', 'p_cpi'], ['labor', 'Talent', 'p_lab'], ['tech', 'Technology & Information', 'p_tech'], ['infrastructure', 'Infrastructure', 'p_inf'], ['tourism', 'Tourism', 'p_tour'], ['industrial', 'Manufacturing', 'p_ind'], ['energy', 'Energy & Resources', 'p_en'], ['professional', 'Professional Services', 'p_pro'], ['public', 'Government & Defense', 'p_pub'], ['finance', 'Finance', 'p_fin'], ['health', 'Health Care', 'p_hl'], ['research', 'Universities & Research', 'p_rs']];
@@ -457,6 +457,14 @@ window.PillarView = (() => {
       { k: 'to20', t: 'Turnout 2020', d: 'All presidential votes in 2020 ÷ citizens 18 and over (CVAP, ACS 2020–24).', kind: 'lin', f: v => pc(v), ratio: true },
       { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
     ],
+    global: [
+      { k: 'ipaxpc', t: 'International air passengers per resident', d: 'BTS T-100 2025: passengers on international flights departing or arriving at airports in the area (U.S. and foreign airlines, both directions) ÷ residents. Airports are placed at their FAA coordinates, so a hub counts where it is, not where its travellers live.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
+      { k: 'ipax', t: 'International air passengers', d: 'BTS T-100 2025: outbound plus inbound passengers on international flights at airports in the area.', kind: 'log', f: v => big(v) },
+      { k: 'istus', t: 'International students, share of students', d: 'IPEDS 12-month enrollment 2023–24 (all levels): U.S. nonresident students ÷ all students at colleges and universities in the area, placed at their campus coordinates. Counts students where they study.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
+      { k: 'istupc', t: 'International students per 1,000 residents', d: 'IPEDS 12-month enrollment 2023–24: U.S. nonresident students at colleges and universities in the area per 1,000 residents.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'istu', t: 'International students', d: 'IPEDS 12-month unduplicated headcount 2023–24, U.S. nonresident students, all levels.', kind: 'log', f: v => big(v) },
+      { k: 'pop', t: 'Population (2025)', d: 'Resident population, July 1 2025 (Census Vintage 2025).', kind: 'log', f: v => big(v) },
+    ],
     religion: [
       { k: 'adh', t: 'Religious adherents per resident', d: 'U.S. Religion Census 2020 (ASARB): adherents of all reporting congregations ÷ residents. Counts members, their children and regular attenders as each group reports them; groups that did not take part are missing. Pieces and subareas carry their county’s rate.', kind: 'lin', f: v => pc(v), ratio: true },
       { k: 'evan', t: 'Evangelical Protestant', d: 'U.S. Religion Census 2020: Evangelical Protestant adherents ÷ residents (county rate).', kind: 'lin', f: v => pc(v), ratio: true },
@@ -809,7 +817,7 @@ window.PillarView = (() => {
   const SPEC = { tech: ['tech', 'counties', 'tkdet', 'detail'], infrastructure: ['infra', 'counties', 'xdet', 'detail'], tourism: ['tour', 'counties', 'tdet', 'detail'],
     industrial: ['ind', 'counties', 'ddet', 'detail'], energy: ['en', 'counties', 'edet', 'detail'], professional: ['pro', 'counties', 'prdet', 'detail'], public: ['pub', 'counties', 'pdet', 'detail'], finance: ['fin', 'counties', 'fdet', 'detail'],
     health: ['hl', 'counties', 'hdet', 'detail'], research: ['rs', 'counties', 'rsdet', 'detail'], housing: ['ho', 'counties', 'hol', 'levels'], people: ['ho', 'counties', 'hol', 'levels'], mobility: ['mob', 'counties', null, null], fiscal: ['fis', 'counties', 'fsdet', 'detail'],
-    climate: ['cl', 'counties', 'cdec', 'declarations'], environment: ['env', 'counties', null, null], politics: ['pol', 'counties', null, null], religion: ['pol', 'counties', null, null], indices: ['oc', 'counties', null, null], opportunity: ['oc', 'counties', null, null], wellbeing: ['oc', 'counties', null, null] };
+    climate: ['cl', 'counties', 'cdec', 'declarations'], environment: ['env', 'counties', null, null], politics: ['pol', 'counties', null, null], religion: ['pol', 'counties', null, null], global: ['glb', 'counties', null, null], indices: ['oc', 'counties', null, null], opportunity: ['oc', 'counties', null, null], wellbeing: ['oc', 'counties', null, null] };
   const regP = id => window.Atlas.reg.pillars.find(p => p.id === id);
   const inflight = new Map();
   function once(key, fn) { if (!inflight.has(key)) inflight.set(key, fn().catch(e => { inflight.delete(key); throw e; })); return inflight.get(key); }
@@ -1084,6 +1092,14 @@ window.PillarView = (() => {
         nf.forEach((x, i) => { a.po[x] += v[i] || 0; });
       }
     }
+    if (pid === 'global' && D.glb) {   // Global connections (Stage D, 2026-12-12): airports and campuses placed at their points, all added
+      const nf = D.glb.fields;
+      for (const [f, v, k, cs] of ents(D.glb, lv, 'global')) {
+        const a = out.get(k);
+        if (!a.gl) a.gl = Object.fromEntries(nf.map(x => [x, 0]));
+        nf.forEach((x, i) => { a.gl[x] += v[i] || 0; });
+      }
+    }
     if (pid === 'climate' && D.cl) {
       const nf = D.cl.fields, iaq = nf.indexOf('aq_n');
       for (const [f, v, k, cs] of ents(D.cl, lv, 'climate')) {
@@ -1244,6 +1260,10 @@ window.PillarView = (() => {
         m.tri = r(n.tri_lb, n.pop); m.npl = n.npl_n; m.nplpc = n.pop > 0 ? 1e5 * n.npl_n / n.pop : null; m.hbv = r(n.hbv_pop, n.cws_pop);
         m.pad = n.area_km2 > 0 ? Math.min(1, n.pad_km2 / n.area_km2) : null; m.pad12 = n.area_km2 > 0 ? Math.min(1, n.pad12_km2 / n.area_km2) : null;
         m.tcc = r(n.tcc_km2, n.tcc_base); m.lfor = r(n.lc_for, n.lc_km2); m.lwet = r(n.lc_wet, n.lc_km2); m.lag = r(n.lc_ag, n.lc_km2); m.ldev = r(n.lc_dev, n.lc_km2); m.lopen = r(n.lc_open, n.lc_km2);
+      }
+      if (a.gl) {
+        const n = a.gl, r = (x, y) => y > 0 ? x / y : null;
+        m.ipax = n.ipax; m.ipaxpc = r(n.ipax, n.pop); m.istu = n.istu; m.istus = r(n.istu, n.stu); m.istupc = n.pop > 0 ? 1000 * n.istu / n.pop : null; m.pop = n.pop;
       }
       if (a.po) {
         const n = a.po, r = (x, y) => y > 0 ? x / y : null;
@@ -2578,6 +2598,7 @@ window.PillarView = (() => {
         climate: 'pieces take hazard losses and scores from FEMA\u2019s tract-level National Risk Index, climate normals and warming from NOAA\u2019s 5 km grid at the tracts\u2019 population centres, and emissions and generation from EPA and EIA facilities placed by their coordinates; PM2.5, flood claims (NFIP) and housing units summed from tracts, the floodplain share and flood policies shared by flood losses and homes (estimated), and the AQI and disaster declarations the county\u2019s',
         politics: 'pieces and subareas sum their census tracts, which take precinct votes by overlap and citizens of voting age',
         religion: 'religion figures are their county\u2019s, shared to census tracts by population',
+        global: 'pieces and subareas take airports at their FAA coordinates and colleges at their IPEDS campus coordinates',
         environment: 'pieces take PM2.5 from the CDC/EPA tract model weighted by residents, air quality from their county\u2019s monitors, emissions, generation, toxic releases and Superfund sites from facilities and sites placed by their coordinates, land cover, canopy and protected land from their tracts, and drinking-water violations from their county shared by population',
         finance: 'pieces take finance jobs allocated as for Base, deposits from FDIC branches at their coordinates and credit union offices by ZIP, investment adviser assets by main-office ZIP, and bank holding companies at their headquarters city, shared by the city\u2019s finance jobs',
         tourism: 'pieces take lodging, visitor-serving, outdoor and creative jobs allocated as for Base, second homes summed from ACS tracts, national parks by their boundaries, resorts, theme parks and major-league venues at their coordinates, and museums by ZIP',
@@ -2778,6 +2799,18 @@ window.PillarView = (() => {
         <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>`;
     }
+    if (S.pid === 'global') {   // Stage D (2026-12-12)
+      const T = D.glb.totals;
+      return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
+        <h2>${esc(p.name)}</h2><p class="full">${esc(p.question)}</p>
+        <div class="grid"><div><div class="k">International air passengers</div><div class="v">${f1(T.ipax / 1e6)}M <span class="small">2025, at ${f0(T.n_iair)} airports</span></div></div>
+          <div><div class="k">Outbound · inbound</div><div class="v">${f1(T.ipax_out / 1e6)}M · ${f1(T.ipax_in / 1e6)}M</div></div>
+          <div><div class="k">International students</div><div class="v">${f0(T.istu / 1e3)}k <span class="small">${pc1(T.istu / T.stu)} of ${f1(T.stu / 1e6)}M students, 2023–24</span></div></div></div>
+        <p class="note">Airports and campuses count where they are, not where their travellers and students live. Foreign-born residents and recent arrivals are in <a href="#people">People &amp; Migration</a>. Context only: described, never scored, and no part of points, typologies or the Composite.</p>
+        <h3>${S.asc && mz.kind !== 'cat' ? 'Lowest' : 'Top'} ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.charAt(0).toLowerCase() + mz.t.slice(1))}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        <h3>Sources</h3><table class="l"><tbody>${(p.components || []).map(c => `<tr><td>${esc(c.label)}</td><td class="s">${esc(c.source)}, ${esc(c.vintage)}</td></tr>`).join('')}</tbody></table>
+        <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>`;
+    }
     if (S.pid === 'religion') {   // split from Politics & Religion, 2026-12-12: the same file, its own view
       const T = D.pol.totals, rel = T.rel_adh > 0, tr = REL_TR.map(([nm, f]) => [nm, T[f] || 0]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]);
       return `<div class="chips"><span class="chip k">Context layer</span><span class="chip">Not ranked</span><span class="chip">v${esc(String(p.version).replace(/^v/, ''))}</span></div>
@@ -2868,9 +2901,9 @@ window.PillarView = (() => {
         <div><div class="k">Real GDP 2024–25 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
         <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
     const ctys = a.n > 1 ? (() => {
-      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || OCV.has(S.pid) ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
-      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || OCV.has(S.pid) ? b.pop : m.pts;
-      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || OCV.has(S.pid) ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
+      const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || S.pid === 'global' || OCV.has(S.pid) ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
+      const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || S.pid === 'global' || OCV.has(S.pid) ? b.pop : m.pts;
+      return `<h3>Counties</h3><table class="l"><tbody>${rows.map(([f, v]) => `<tr><td><button type="button" class="lnk" data-lv="county" data-k="${f}">${esc(nameOf('county', f))}</button></td><td class="n">${S.pid === 'base' ? money(v * 1e6) : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || S.pid === 'global' || OCV.has(S.pid) ? big(v) + ' residents' : f2(v) + ' pts'}</td><td class="n s">${pc(v / tot)}</td></tr>`).join('')}</tbody></table>${a.n > 8 ? `<p class="note">Top 8 of ${a.n} counties.</p>` : ''}`;
     })() : '';
     if (S.pid === 'base') {
       const T = D.base.rows, sum = i => Object.values(T).reduce((s, v) => s + v[i], 0);
@@ -2885,6 +2918,7 @@ window.PillarView = (() => {
     if (S.pid === 'environment') return head + envArea(a, A, strip, ctys);
     if (S.pid === 'politics') return head + polArea(a, A, strip, ctys);
     if (S.pid === 'religion') return head + relArea(a, A, strip, ctys);
+    if (S.pid === 'global') return head + glbArea(a, A, strip, ctys);
     if (OCV.has(S.pid)) return head + ixArea(a, A, strip, ctys);
     if (S.pid === 'tech') return head + techArea(a, A, strip, ctys);
     if (S.pid === 'infrastructure') return head + infraArea(a, A, strip, ctys);
@@ -3029,6 +3063,21 @@ window.PillarView = (() => {
         ${cell('Tree canopy', m.tcc == null ? null : pc(m.tcc), m.tcc == null ? 'lower 48 only' : '2025' + us(T.tcc_km2, T.tcc_base, pc))}
         ${l48 ? cell('Forest · wetland', pc(m.lfor) + ' · ' + pc1(m.lwet), 'of land area') + cell('Cropland and pasture · developed', pc(m.lag) + ' · ' + pc(m.ldev), 'of land area') + cell('Shrub, grassland and barren', pc(m.lopen), km(n.lc_km2) + ' of land measured') : cell('Land cover', null, 'lower 48 only')}</div>
       <p class="note">Sources: CDC/EPA downscaler PM2.5 by tract (2021–22); EPA AirData 2025, GHGRP 2023, TRI 2024, SEMS (NPL) and SDWIS (2025 violations); EIA-923 2025; USGS PAD-US 4.0; Annual NLCD 2025 land cover and USFS tree canopy 2025, read at 120 m. Averages for larger areas are population-weighted; emissions, releases, land and generation are summed. Hazards and climate are in <a href="#climate-${S.lv}-${esc(a.k)}">Climate & Hazards</a>.</p>
+      ${strip}${ctys}`;
+  }
+  function glbArea(a, A, strip, ctys) {
+    const m = a.m, n = a.gl, T = D.glb.totals;
+    if (!n) return '<p class="note">No global connections data for this area.</p>';
+    const cell = (k, v, sub) => `<div><div class="k">${k}</div><div class="v">${v == null ? '—' : v}${sub ? ` <span class="small">${sub}</span>` : ''}</div></div>`;
+    const us = (x, y, f) => y > 0 ? ' · US ' + f(x / y) : '';
+    return `<p class="note">Context layer: described, not scored.</p>
+      <h3>International air travel</h3><div class="grid">
+        ${cell('International air passengers', n.ipax > 0 ? (n.ipax >= 1e6 ? f1(n.ipax / 1e6) + 'M' : f0(n.ipax)) : '0', n.ipax > 0 ? '2025 · ' + f0(n.n_iair) + ' ' + (n.n_iair === 1 ? 'airport' : 'airports') + ' · ' + f2(m.ipaxpc) + ' per resident' + us(T.ipax, T.pop, f2) : 'no airport with international flights in 2025')}
+        ${n.ipax > 0 ? cell('Outbound · inbound', (n.ipax_out >= 1e6 ? f1(n.ipax_out / 1e6) + 'M' : f0(n.ipax_out)) + ' · ' + (n.ipax_in >= 1e6 ? f1(n.ipax_in / 1e6) + 'M' : f0(n.ipax_in)), 'passengers leaving · arriving') : ''}</div>
+      <h3>International students</h3><div class="grid">
+        ${cell('International students', f0(n.istu), n.stu > 0 ? pc1(m.istus) + ' of ' + f0(n.stu) + ' students' + us(T.istu, T.stu, pc1) : 'no college or university')}
+        ${cell('Per 1,000 residents', m.istupc == null ? null : f1(m.istupc), 'US ' + f1(1000 * T.istu / T.pop))}</div>
+      <p class="note">Sources: BTS T-100 segment summary by origin airport, 2025 (U.S. and foreign airlines, international flights); FAA airport coordinates; IPEDS 12-month enrollment 2023–24 (U.S. nonresident students, all levels) and campus coordinates. Airports and campuses count where they are, not where travellers and students live. Foreign-born residents are in <a href="#people-${S.lv}-${esc(a.k)}">People &amp; Migration</a>.</p>
       ${strip}${ctys}`;
   }
   const REL_TR = [['Evangelical Protestant', 'rel_evan'], ['Catholic', 'rel_cath'], ['Mainline Protestant', 'rel_mprt'], ['Black Protestant', 'rel_bprt'], ['Latter-day Saints', 'rel_lds'], ['Orthodox Christian', 'rel_orth'], ['Jewish', 'rel_jew'], ['Muslim', 'rel_mus'], ['Other groups', 'rel_oth']];
@@ -3313,7 +3362,7 @@ window.PillarView = (() => {
         ${cell('Natural change', P(m.nat), 'births minus deaths')}${cell('Change 2024–25', P(m.pch1))}</div>
       <h3>Age and origin</h3><div class="grid">
         ${cell('Median age', m.medage == null ? null : f1(m.medage), 'US ' + f1(U.med_age))}${cell('Under 18 · 65 and over', m.u18 == null ? null : pc(m.u18) + ' · ' + pc(m.a65))}
-        ${cell('Aged 25–44', m.a2544 == null ? null : pc1(m.a2544))}${cell('Foreign-born', m.fbs == null ? null : pc1(m.fbs), 'US ' + pc1(N.fb / N.fb_u))}${cell('Diversity index', m.divx == null ? null : pc(m.divx))}</div>
+        ${cell('Aged 25–44', m.a2544 == null ? null : pc1(m.a2544))}${cell('Foreign-born', m.fbs == null ? null : pc1(m.fbs), 'US ' + pc1(N.fb / N.fb_u) + ` · <a href="#global-${S.lv}-${esc(a.k)}">Global connections</a>`)}${cell('Diversity index', m.divx == null ? null : pc(m.divx))}</div>
       ${typ}
       <p class="note">Population change and migration: Census Vintage 2025 estimates; age and origin: ACS 2020–24.</p>
       ${migSection(a)}${rgNote('people', S.lv, a.k)}${strip}${ctys}`;
@@ -3770,7 +3819,7 @@ window.PillarView = (() => {
   }
 
   // swap county rows and shapes for atlas-unit rows and shapes (and back); every pillar's rows are swapped together
-  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['env', 'environment'], ['pol', 'politics'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
+  const SWAP = [['base', 'base'], ['cpiC', 'cpi'], ['lab', 'labor'], ['tech', 'tech'], ['fin', 'finance'], ['hl', 'health'], ['ho', 'housing'], ['cl', 'climate'], ['env', 'environment'], ['pol', 'politics'], ['glb', 'global'], ['pub', 'public'], ['ind', 'industrial'], ['en', 'energy'], ['pro', 'professional'], ['tour', 'tourism'], ['mob', 'mobility'], ['fis', 'fiscal'], ['infra', 'infrastructure'], ['rs', 'research'], ['oc', 'indices']];
   const DSWAP = [['tkdet', 'tech'], ['xdet', 'infrastructure'], ['tdet', 'tourism'], ['ddet', 'industrial'], ['prdet', 'professional'], ['pdet', 'public'], ['fdet', 'finance'], ['hdet', 'health']];
   let geoOn = false;
   const CLASSK = { professional: 'jobs_private_54', tech: 'jobs_private_51' };   // pillars added after the atlas geography file: their class key
