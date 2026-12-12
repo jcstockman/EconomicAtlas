@@ -182,3 +182,61 @@ def mobility(tracts, pop, rel=None):
     notes["children per resident (suppressed counts)"] = round(R, 4)
     notes["OA counties"] = len(cty); notes["OA tracts"] = len(kfr)
     return {t: (v, n20.get(t, 0.0)) for t, v in out.items()}, notes
+
+
+# economic connectedness (Stage A, docs/specs/outcomes-pillars-additions.md; verified 2026-12-12 on HDX): Social Capital
+# Atlas (Chetty et al. 2022, Data for Good at Meta, release of 2022-07-31; Meta's dataset licence: use and redistribution
+# allowed if the licence goes with the data, no re-identification). ec = 2 x the share of high-SES friends among low-SES
+# people; num_below_p50 = low-SES people counted (the weight). No race fields in the files.
+SCA_ZIP = ("https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/"
+           "ab878625-279b-4bef-a2b3-c132168d536e/download/social_capital_zip.csv")
+SCA_COUNTY = ("https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/"
+              "ec896b64-c922-4737-b759-e4bd7f73b8cc/download/social_capital_county.csv")
+ZCTA_REL = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tract20_natl.txt"
+
+
+def connectedness(tracts, pop):
+    """{2020 tract: (economic connectedness, low-SES people)}, notes.
+    ZIP codes are read as 2020 ZCTAs. Each ZIP's low-SES count is shared to its tracts by the tract's residents in the
+    overlap (residents x shared land share); a tract's value is the mean of its ZIPs weighted by those shares. Then, as
+    for upward mobility, tracts are shifted so each county reproduces the county file's estimate (a county without one,
+    such as Connecticut's planning regions, takes its state's offset); a tract with no ZIP estimate (ZIPs with too few
+    users are withheld for privacy) takes the county figure and is weighted by residents at the national ratio."""
+    zv, zw = {}, {}
+    with open(_get(SCA_ZIP, "social_capital_zip.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            v, n = _num(r["ec_zip"]), _num(r["num_below_p50"])
+            if v is not None and n:
+                z = r["zip"].zfill(5); zv[z] = v; zw[z] = n
+    cty = {}
+    with open(_get(SCA_COUNTY, "social_capital_county.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            v = _num(r["ec_county"])
+            if v is not None:
+                for c2 in OA_COUNTY_MAP.get(r["county"].zfill(5), [r["county"].zfill(5)]):
+                    cty.setdefault(c2, v)
+    parts = collections.defaultdict(list)   # zcta -> [(tract, residents in the overlap)]
+    with open(bx.fetch(ZCTA_REL), encoding="utf-8-sig") as fh:
+        rd = csv.reader(fh, delimiter="|"); h = next(rd); ix = {k.lstrip("﻿"): i for i, k in enumerate(h)}
+        for row in rd:
+            z, t = row[ix["GEOID_ZCTA5_20"]], row[ix["GEOID_TRACT_20"]]
+            if z in zv and t in tracts:
+                lt = float(row[ix["AREALAND_TRACT_20"]] or 0); lp = float(row[ix["AREALAND_PART"]] or 0)
+                parts[z].append((t, pop.get(t, 0.0) * (lp / lt if lt > 0 else 0.0)))
+    num, den = collections.Counter(), collections.Counter()
+    used = 0
+    for z, ps in parts.items():
+        tot = sum(x for _, x in ps)
+        if tot <= 0:
+            continue
+        used += 1
+        for t, x in ps:
+            w = zw[z] * x / tot; num[t] += zv[z] * w; den[t] += w
+    raw = {t: num[t] / den[t] for t in den if den[t] > 0}
+    covered = sum(pop.get(t, 0.0) for t in den if den[t] > 0)
+    R = sum(den.values()) / covered if covered else 0.0
+    n = {t: den[t] if den.get(t, 0) >= 1 else R * pop.get(t, 0.0) for t in tracts}
+    out, notes = _shift(raw, cty, n, tracts)
+    notes["SCA ZIPs"] = len(zv); notes["ZIPs matched to ZCTAs"] = used; notes["SCA counties"] = len(cty)
+    notes["low-SES people per resident"] = round(R, 4)
+    return {t: (v, n.get(t, 0.0)) for t, v in out.items()}, notes

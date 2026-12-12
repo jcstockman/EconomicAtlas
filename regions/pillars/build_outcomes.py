@@ -15,6 +15,8 @@ build_indicators.py and outcome_sources.py), which are 2020-tract sums:
   p16, lf, clf, unemp residents 16+, in the labour force, in the civilian labour force, unemployed (B23025)
   ins_u, unins        civilian non-institutionalized residents, and those without health insurance (B27010)
   rent_u, burd        renter households with rent computed, and those paying 30%+ of income (B25070)
+  ec_w, ec_s          low-SES people counted, and economic connectedness x that count (Social Capital Atlas, ZIP codes
+                      to tracts, shifted to the county file; added 2026-12-12)
   y_pop, y_idle       residents 16-19, and those neither enrolled in school nor employed (B14005; added 2026-12-12)
   own_u, oburd        owner households with costs computed, and those paying 30%+ of income on housing (B25091; 2026-12-12)
   le_w, le_s          residents with a life expectancy estimate, and life expectancy x residents (County Health
@@ -105,6 +107,8 @@ FIELDS = {  # field: (component, label)
     "le_s": ("le_sum", "Life expectancy at birth x residents (CHR March 2026, NCHS 2021-2023; USALEEP tract pattern)"),
     "mob_w": ("mob_weight", "Children counted in the Opportunity Atlas, 1978-1983 cohorts"),
     "mob_s": ("mob_sum", "Upward mobility rank (0-100) x children counted (Opportunity Atlas kfr_pooled_pooled_p25)"),
+    "ec_w": ("ec_weight", "Low-SES people counted in the Social Capital Atlas (2022), shared from ZIP codes to 2020 tracts"),
+    "ec_s": ("ec_sum", "Economic connectedness x low-SES people counted (Chetty et al. 2022; shifted to the county estimate)"),
     "hh_u": ("acs_hh_inc_base", "Households with an income bracket (ACS 2020-2024 B19001)"),
     "lt25": ("acs_hh_inc_lt25k", "Households with income under $25,000 (B19001)"),
     "ge200": ("acs_hh_inc_200k", "Households with income of $200,000 or more (B19001)"),
@@ -210,6 +214,7 @@ def main():
             "method": {f: n for f, (n, _) in FIELDS.items()}, "totals": tot,
             "sources": {"acs": "ACS 2020-2024 five-year, 2020 tracts (B23001, B17001, B15003, B23025, B27010, B25070, B14005, B25091)",
                         "life_expectancy": "County Health Rankings & Roadmaps analytic data, supplemental release 2026-03-25 (v147, NCHS 2021-2023); CDC NCHS USALEEP 2010-2015",
+                        "connectedness": "Social Capital Atlas (Chetty et al. 2022; Data for Good at Meta via HDX), ZIP and county files, release 2022-07-31",
                         "mobility": "Opportunity Atlas tract_outcomes_simple and county_outcomes_simple (Census Bureau CES)",
                         "bea": f"BEA CAINC4 {year}",
                         "ers": "USDA ERS County Typology Codes, 2025 edition (economic dependence 2019-2021, policy types); Rural-Urban Continuum Codes 2023"}}

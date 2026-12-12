@@ -4,7 +4,7 @@ Owner decision, 2026-12-12: build all of the additions below. Order follows the 
 opportunity, Global connections, Energy and data-center pipeline, then small-business lending), with the cheapest
 deepening of existing views first inside each stage.
 
-**Status: not built.** Every source below was named from memory and has not been opened; each stage starts by checking
+**Status: Stage A partly built (2026-12-12: three of six measures; see the source checks under Stage A). Other stages not built.** Every source below was named from memory and has not been opened; each stage starts by checking
 its sources against primary pages (publisher, file, vintage, geography, license), as the county-pieces checks did.
 Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per stage.
 
@@ -28,6 +28,16 @@ Building needs the raw-data cache (`make ... CACHE=`) and the hosts listed per s
 | Test-score achievement and growth | Opportunity | Stanford Education Data Archive (SEDA) county pooled estimates | county (school districts later) | `edopportunity.org`, `stacks.stanford.edu` |
 | Owner cost burden (30%+ of income) | Prosperity | ACS 2020–24 B25091 | tracts | allowed |
 | Eviction filing rate | Prosperity | Eviction Lab (Princeton): tracking-system and county estimates | county where covered; missing elsewhere, said in the panel | `evictionlab.org` |
+
+### Stage A source checks (2026-12-12)
+
+| Source | Result |
+|---|---|
+| ACS B14005, B25091 (`www2.census.gov`, 2020–24 table shells) | Verified and built. B14005 covers ages 16–19 only; the measure is teens 16–19 not enrolled and not employed. B25091: owner households paying 30%+ of income on housing costs, with and without a mortgage, of those with the share computed. |
+| Social Capital Atlas (`data.humdata.org`, dataset `social-capital-atlas`) | Verified and built. Data for Good at Meta, release 2022-07-31; county and ZIP files (`ec_county`, `ec_zip`, weight `num_below_p50`); Meta dataset licence: use and redistribution allowed if the licence goes with the data, no re-identification; no race fields. ZIP codes read as 2020 ZCTAs, shared to tracts by residents in the overlap, shifted to the county file as for upward mobility. |
+| DOL National Database of Childcare Prices (`www.dol.gov`) | Not built: the site's CDN answers automated requests with "Access Denied" (2026-12-12). Not worked around. Needs a manual download into the cache, or another official copy. |
+| SEDA (`edopportunity.org`) | Not built: version 6.0 (2009–2019) and 2025.2 (2022–2025) are behind a data use agreement that requires an email address and forbids publishing the data "in full or in part" without the project's explicit permission, and commercial use. Needs the owner to request permission. |
+| Eviction Lab (`evictionlab.org`) | Not built: the site's CloudFront answers automated requests with "Request blocked" (2026-12-12). Not worked around; terms not yet read. |
 
 ## Stage B: Health & Resilience (outcomes)
 

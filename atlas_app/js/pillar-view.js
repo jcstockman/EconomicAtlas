@@ -494,6 +494,7 @@ window.PillarView = (() => {
       { k: 'idle', t: 'Teens not in school or work (16–19)', d: 'Residents aged 16–19 neither enrolled in school nor employed (unemployed or out of the labour force, with or without a diploma) ÷ residents 16–19 (ACS 2020–24 B14005). The ACS publishes this only for ages 16–19 at tract level.', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'bach', t: 'Bachelor’s degree or higher (25+)', d: 'Adults 25+ with a bachelor’s degree or higher ÷ adults 25+ (ACS 2020–24 B15003).', kind: 'lin', q: true, f: v => pc1(v), ratio: true },
       { k: 'mob', t: 'Upward mobility', d: 'Children whose parents were at the 25th income percentile: their mean household income rank (0–100) at age 31–37, by where they grew up (Opportunity Atlas, 1978–83 birth cohorts; tracts shifted to the county estimate). 50 = the national middle.', kind: 'lin', q: true, f: v => f1(v), ratio: true },
+      { k: 'ec', t: 'Economic connectedness', d: 'Friendships across income: 2 × the share of above-median-income friends among people of below-median socioeconomic status, from Facebook friendships in 2022 (Social Capital Atlas, Chetty et al. 2022; data from Data for Good at Meta, used under Meta’s dataset licence). 1.0 = as many such friends as if friendships ignored income; higher predicts more upward mobility. ZIP-code estimates spread to tracts by residents and shifted to each county’s own estimate; ZIP codes with too few users are withheld and take the county figure.', kind: 'lin', q: true, f: v => f2(v), ratio: true },
       { k: 'talent', t: 'Talent attraction score', d: 'Mean percentile (0–100) among areas at this level of: net domestic migration per resident (IRS 2022–23), share aged 25–44 (ACS) and bachelor’s share of adults 25+ (ACS). Who is gaining and holding skilled young adults.', kind: 'lin', dom: [0, 100], f: v => f0(v), ratio: true },
       { k: 'nm', t: 'Net domestic migration per resident (IRS)', d: 'IRS county-to-county migration 2022–23: people moving in from elsewhere in the US minus people moving out, per resident.', kind: 'chg', f: v => pcs(v), ratio: true },
     ],
@@ -1266,7 +1267,7 @@ window.PillarView = (() => {
         const n = a.oc, r = (x, y) => y > 0 ? x / y : null;
         m.pov = r(n.pov, n.pov_u); m.kpov = r(n.kpov, n.kpov_u); m.trsh = r(n.trans, n.pi); m.pemp = r(n.pa_emp, n.pa_pop);
         m.lfp = r(n.lf, n.p16); m.unemp = r(n.unemp, n.clf); m.bach = r(n.ba, n.p25); m.le = r(n.le_s, n.le_w); m.mob = r(n.mob_s, n.mob_w);
-        m.unins = r(n.unins, n.ins_u); m.rburd = r(n.burd, n.rent_u); m.oburd = r(n.oburd, n.own_u); m.idle = r(n.y_idle, n.y_pop);
+        m.unins = r(n.unins, n.ins_u); m.rburd = r(n.burd, n.rent_u); m.oburd = r(n.oburd, n.own_u); m.idle = r(n.y_idle, n.y_pop); m.ec = r(n.ec_s, n.ec_w);
         m.gini = giniOf(n); m.lt25 = r(n.lt25, n.hh_u); m.ge200 = r(n.ge200, n.hh_u);
         m.obes = r(n.pl_obes, n.pl_ad); m.diab = r(n.pl_diab, n.pl_ad); m.smok = r(n.pl_smok, n.pl_ad); m.mhlth = r(n.pl_mhlth, n.pl_ad); m.dep = r(n.pl_dep, n.pl_ad); m.ghlth = r(n.pl_ghlth, n.pl_ad);
         const sts = ST_K.map(k => n['st_' + k] || 0), stt = d3.sum(sts); m.settle = stt > 0 ? sts.indexOf(d3.max(sts)) : null; m._st = stt > 0 ? sts.map(x => x / stt) : null;
@@ -3167,7 +3168,7 @@ window.PillarView = (() => {
     if (S.pid === 'opportunity') return `${head0}
       <h3>Work and education</h3><div class="grid">${cell('Prime-age employment (25–54)', fv(m.pemp, pc1), usv(us('pa_emp', 'pa_pop'), pc1))}${cell('Labour force participation', fv(m.lfp, pc1), usv(us('lf', 'p16'), pc1))}
         ${cell('Unemployment rate', fv(m.unemp, pc1), usv(us('unemp', 'clf'), pc1))}${cell('Teens not in school or work (16–19)', fv(m.idle, pc1), usv(us('y_idle', 'y_pop'), pc1))}${cell('Bachelor’s or higher (25+)', fv(m.bach, pc1), usv(us('ba', 'p25'), pc1))}</div>
-      <h3>Upward mobility</h3><div class="grid">${cell('Upward mobility', fv(m.mob, f1), usv(us('mob_s', 'mob_w'), f1) + (m.mob != null ? ' · rank of 100' : ''))}</div>
+      <h3>Upward mobility</h3><div class="grid">${cell('Upward mobility', fv(m.mob, f1), usv(us('mob_s', 'mob_w'), f1) + (m.mob != null ? ' · rank of 100' : ''))}${cell('Economic connectedness', fv(m.ec, f2), usv(us('ec_s', 'ec_w'), f2))}</div>
       ${xnote}
       <h3>Talent attraction · ${m.talent == null ? '—' : f0(m.talent)}</h3>${ATL(S.lv) ? '<p class="note">Not scored at atlas levels: its migration input (IRS county-to-county flows) has no figures for county pieces, districts or sub-metros, and a score from the other two inputs alone would not mean the same thing.</p>' : ''}${comp([['Net domestic migration per resident (IRS 2022–23)', fv(r.nm, pcs), P.nm], ['Share aged 25–44', fv(r.a2544, pc1), P.a2544], ["Bachelor's or higher, adults 25+", fv(r.ba, pc), P.ba]])}
       ${srcN}${others}${strip}${ctys}`;
@@ -3701,7 +3702,7 @@ window.PillarView = (() => {
   const LAZY = new Set(['creg', 'freg', 'mega', 'rgx']);   // computed once their data is loaded on demand
   // measure groups in the Color-by list (2026-12-01): headline, components, context, types; Outcomes by theme
   const OC_GRP = { 'Income and poverty': ['rinc', 'inc', 'rpc', 'pov', 'kpov', 'trsh', 'gini', 'lt25', 'ge200'], 'Pay and housing cost': ['rpay', 'rburd', 'oburd', 'payrent', 'rentsh'],
-    'Work': ['pemp', 'lfp', 'unemp', 'idle'], 'Skills and mobility': ['bach', 'mob'], 'Attraction': ['talent', 'nm'],
+    'Work': ['pemp', 'lfp', 'unemp', 'idle'], 'Skills and mobility': ['bach', 'mob', 'ec'], 'Attraction': ['talent', 'nm'],
     'Health': ['le', 'unins'], 'Adult health (CDC PLACES)': ['obes', 'diab', 'smok', 'mhlth', 'dep', 'ghlth'], 'Resilience and risk': ['resil', 'conc', 'gq'] };
   const DEFM = { composite: 'pts', base: 'pic' };   // the Composite opens on its points, which follow the weights (review 2026-12-05; was the metro profile)   // opening measures where the first is a plain total
   const TYPEK = new Set(['cat', 'creg', 'freg', 'mega', 'rgx', 'group', 'comm']);

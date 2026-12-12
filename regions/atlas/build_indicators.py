@@ -100,7 +100,9 @@ ACS_COMP.update({
 OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-2024 B01001)",
             "le_sum": "life expectancy at birth x residents (CHR 2026 supplement, NCHS 2021-2023; USALEEP tract pattern)",
             "mob_weight": "children counted in the Opportunity Atlas (1978-1983 cohorts), shared to 2020 tracts",
-            "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted"}
+            "mob_sum": "upward mobility rank (kfr_pooled_pooled_p25 x 100) x children counted",
+            "ec_weight": "low-SES people counted in the Social Capital Atlas, shared from ZIP codes to 2020 tracts",
+            "ec_sum": "economic connectedness x low-SES people counted (Social Capital Atlas 2022, shifted to the county file)"}
 
 # CDC PLACES health estimates and the settlement type of each tract (tract_sources.py, 2026-12-01): adults 18+ and adults x
 # prevalence; residents (ACS B01001) of the tracts of each settlement type
@@ -429,7 +431,8 @@ def main():
     rel = osrc.overlaps()
     le, le_notes = osrc.life_expectancy(tracts, tpop, rel)
     mob, mob_notes = osrc.mobility(tracts, tpop, rel)
-    print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), flush=True)
+    ec, ec_notes = osrc.connectedness(set(tracts), tpop)
+    print("life expectancy:", dict(le_notes), "\nupward mobility:", dict(mob_notes), "\neconomic connectedness:", dict(ec_notes), flush=True)
     oc, soc, coc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for g in tracts:
         k, sa, ca = unit_of[g], sub_of.get(g), comm_of.get(g)
@@ -438,6 +441,8 @@ def main():
             add["le_weight"] = tpop[g]; add["le_sum"] = le[g] * tpop[g]
         if g in mob and mob[g][1] > 0:
             add["mob_weight"] = mob[g][1]; add["mob_sum"] = mob[g][0] * mob[g][1]
+        if g in ec and ec[g][1] > 0:
+            add["ec_weight"] = ec[g][1]; add["ec_sum"] = ec[g][0] * ec[g][1]
         for n, v in add.items():
             oc[k][n] += v
             if sa:
