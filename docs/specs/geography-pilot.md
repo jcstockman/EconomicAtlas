@@ -167,4 +167,4 @@ The owner reviewed the Los Angeles metro (Los Angeles and Orange counties) on a 
 
 **Downstream** as in 3.2, with the pillar move from 3.2 (`move30.py`, `OLD_RELEASE=3.2 NEW_RELEASE=3.3`, old units from `regions/pilot/base32/`; totals within 2e-8), and the builders added since 3.2 rerun on the new units: Global connections (`build_global.py`), momentum (`build_momentum.py`) and the outcome measures (`build_outcomes.py`).
 
-**Checks.** QCEW and BEA sum checks 0 failed; indicator checks pass (additivity, ACS); the app's 33 checks pass; 59 of 59 page tests at 1440 and 390 px (the routes that opened piece 06037-48 now open 06037-52, Downtown). Not yet published: the rebuilt atlas differs from v281 in 165 files (114 MB).
+**Checks.** QCEW and BEA sum checks 0 failed; indicator checks pass (additivity, ACS); the app's 33 checks pass; 59 of 59 page tests at 1440 and 390 px (the routes that opened piece 06037-48 now open 06037-52, Downtown). **Published** as atlas v282–v283 (2026-12-13; 165 files, 114 MB in two publishes, after confirming the live files still matched v281).
