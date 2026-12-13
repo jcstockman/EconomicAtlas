@@ -27,3 +27,7 @@ Round 3 (owner: "your call on Malibu"): Malibu and Topanga stay with Calabasas, 
 Las Virgenes-Malibu Council of Governments cities) as the sub-district Malibu, Calabasas & Agoura Hills (79k) in
 West Valley, Malibu & Calabasas (610k, compactness 0.19); only Pacific Palisades & Brentwood (58k) join the Westside:
 Westside & Beverly Hills (592k, 0.14). Westchester, Playa Vista & LAX still go to the South Bay.
+
+## Outcome
+
+The third draft (Pacific Palisades and Brentwood to the Westside, Malibu kept with Calabasas, Agoura Hills and Westlake Village; Westchester to the South Bay) was applied as geography release 3.3 by `regions/pilot/fix33.py` with the edits in `regions/pilot/out33/edits/la.csv`; see `docs/specs/geography-pilot.md`, "Geography release 3.3".
