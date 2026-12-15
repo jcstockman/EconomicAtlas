@@ -90,7 +90,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06029-10,06029,06029006003,East Kern,active,3.2,3.2: a district part of its county (geography release 3.2)
 06037-01,06037,06037980005,"Torrance, Beach Cities & Harbor",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.1: retired in the geography 3.1 re-cut
 06037-02,06037,06037702501,Westside,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
-06037-03,06037,06037131801,"West Valley, Calabasas & Brentwood",active,1.0,renamed 1.3.1 (was West San Fernando Valley): local review; 2.0: re-cut at the 1.9.1 district lines; 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+06037-03,06037,06037131801,"West Valley, Malibu & Calabasas",active,1.0,renamed 1.3.1 (was West San Fernando Valley): local review; 2.0: re-cut at the 1.9.1 district lines; 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.3: re-cut at the 3.3 district lines (kept ID: 90% match)
 06037-04,06037,06037408005,East San Gabriel Valley & Pomona,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06037-05,06037,06037102105,East Valley & Burbank,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06037-06,06037,06037211420,"Downtown, Koreatown & Silver Lake",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -114,7 +114,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06037-24,06037,06037433103,El Monte & South El Monte,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06037-25,06037,06037482002,Monterey Park & Rosemead,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06037-26,06037,06037406103,San Gabriel Valley,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-06037-27,06037,06037265301,"Westside, Hollywood & Mid-City",active,3.0,3.0: a district part of its county (geography release 3.0)
+06037-27,06037,06037265301,"Westside, Hollywood & Mid-City",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.3: retired in the geography 3.3 re-cut
 06037-28,06037,06037550700,"Compton, Downey & Southeast Cities",active,3.0,3.0: a district part of its county (geography release 3.0)
 06037-29,06037,06037920121,Santa Clarita & Northeast Valley,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 06037-30,06037,06037310900,"Burbank, North Hollywood & Sherman Oaks",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
@@ -125,17 +125,27 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06037-35,06037,06037240700,"Crenshaw, South Los Angeles & Watts",active,3.0,3.0: a district part of its county (geography release 3.0)
 06037-36,06037,06037577000,Long Beach,active,3.0,3.0: a district part of its county (geography release 3.0)
 06037-37,06037,06037482002,"East Los Angeles, Alhambra & Montebello",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-06037-38,06037,06037920121,"Santa Clarita, Lancaster & Palmdale",active,3.1,3.1: a district part of its county (geography release 3.1)
-06037-39,06037,06037300800,"Glendale, Hollywood & Northeast LA",active,3.1,3.1: a district part of its county (geography release 3.1)
-06037-40,06037,06037431100,"El Monte, Montebello & Arcadia",active,3.1,3.1: a district part of its county (geography release 3.1)
+06037-38,06037,06037920121,"Santa Clarita, Lancaster & Palmdale",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
+06037-39,06037,06037300800,"Glendale, Hollywood & Northeast LA",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
+06037-40,06037,06037431100,"El Monte, Montebello & Arcadia",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
 06037-41,06037,06037228800,"Westlake, Koreatown & South Central",active,3.1,3.1: a district part of its county (geography release 3.1)
-06037-42,06037,06037482002,"Pasadena, West San Gabriel Valley & East LA",active,3.1,3.1: a district part of its county (geography release 3.1)
+06037-42,06037,06037482002,"Pasadena, West San Gabriel Valley & East LA",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
 06037-43,06037,06037320300,Northeast San Fernando Valley,active,3.1,3.1: a district part of its county (geography release 3.1)
-06037-44,06037,06037406103,"West Covina, La Puente & Diamond Bar",active,3.1,3.1: a district part of its county (geography release 3.1)
-06037-45,06037,06037621201,South Bay,active,3.1,3.1: a district part of its county (geography release 3.1)
+06037-44,06037,06037406103,"West Covina, La Puente & Diamond Bar",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
+06037-45,06037,06037621201,South Bay,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
 06037-46,06037,06037401707,Pomona Valley & Glendora,active,3.1,3.1: a district part of its county (geography release 3.1)
 06037-47,06037,06037543501,Harbor Area & Carson,active,3.1,3.1: a district part of its county (geography release 3.1)
-06037-48,06037,06037207902,Downtown LA & Boyle Heights,active,3.1,3.1: a district part of its county (geography release 3.1)
+06037-48,06037,06037207902,Downtown LA & Boyle Heights,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3: retired in the geography 3.3 re-cut
+06037-49,06037,06037265301,Westside & Beverly Hills,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-50,06037,06037406103,"West Covina, Baldwin Park & Diamond Bar",active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-51,06037,06037482002,West San Gabriel Valley,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-52,06037,06037207902,"Downtown, Boyle Heights & East LA",active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-53,06037,06037275604,South Bay & Westchester,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-54,06037,06037300800,Glendale & Northeast LA,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-55,06037,06037900501,Antelope Valley,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-56,06037,06037191000,Hollywood & Mid-City,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-57,06037,06037431100,Pasadena & the Foothill Cities,active,3.3,3.3: a district part of its county (geography release 3.3)
+06037-58,06037,06037920121,Santa Clarita,active,3.3,3.3: a district part of its county (geography release 3.3)
 06059-01,06059,06059062646,"Newport-Mesa, Lake Forest & Aliso Viejo",retired,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06059-02,06059,06059011601,"North County: Anaheim, Fullerton & Orange",retired,1.0,renamed in 1.2 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06059-03,06059,06059099241,West County: Huntington Beach & Garden Grove,retired,1.0,renamed in 1.2 (0.9M cap); 3.0: retired in the geography 3.0 re-cut
