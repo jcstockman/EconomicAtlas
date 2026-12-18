@@ -4,7 +4,7 @@ especially in smaller metros or urban/suburban, to add more satellite job centre
 Keeps the 490 centres of regions/metros/job_centres.csv and adds local centres from the tracts in none of them and in no
 employment district (out/employment_district_tracts.csv), with thresholds by metro size (residents 2025):
   under 1M: 2,000 jobs per km2 of land, 5,000 jobs;  1-2.5M: 2,500 and 6,000;  2.5M+: 2,500 and 7,500
-(the 490 used 4,000 and 10,000 everywhere); tracts of 200+ jobs, connected on land (50 m+ of shared boundary) in one metro.
+(the 490 used 4,000 and 10,000 everywhere); land is the 2020 Gazetteer's, inland water excluded; tracts of 200+ jobs, connected on land (50 m+ of shared boundary) in one metro.
 A local centre of over 60,000 jobs would be split at its peaks; none is.
 Writes out/centres_added.csv (as job_centres.csv: centre_id <CBSA>-L<nn>, kind 'local') and out/centres_added_tracts.csv.
 usage: python3 add_centres.py --cache DIR
@@ -14,12 +14,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', 
 sys.path.insert(0, os.path.join(R, 'pieces')); sys.path.insert(0, os.path.join(R, 'metros'))
 import build_crosswalk as bx  # noqa: E402
 import tract_land  # noqa: E402
-TIERS = [(1e6, 2000, 5000), (2.5e6, 2500, 6000), (9e9, 2500, 7500)]; MIN_TRACT = 200
+TIERS = [(1e6, 2000, 5000), (2.5e6, 2500, 6000), (9e9, 2500, 7500)]; MIN_TRACT = 200; RIVER = 0.6
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--cache', required=True); a = ap.parse_args(); bx.CACHE = a.cache
     tc = {r['tract_geoid']: r for r in csv.DictReader(open(os.path.join(R, 'pieces', 'crosswalk_tract_community.csv'))) if not r['tract_geoid'].startswith('72')}
     W = pickle.load(open(os.path.join(a.cache, 'typ_tract_wac.pkl'), 'rb'))
-    lu = {r['tract_geoid']: float(r['land_m2']) / 1e6 for r in csv.DictReader(open(os.path.join(R, 'pieces', 'tract_land_use.csv')))}
+    import typ_common; lu = typ_common.gaz_land_km2(a.cache)   # Gazetteer land: inland water excluded (round 3)
     used = {r['tract_geoid'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'job_centre_tracts.csv')))}
     used |= {r['tract_geoid'] for r in csv.DictReader(open(os.path.join(HERE, 'out', 'employment_district_tracts.csv')))}
     mpop = collections.Counter(); [mpop.update({r['cbsa']: int(float(r['pop2025']))}) for r in csv.DictReader(open(os.path.join(R, 'metros', 'districts.csv')))]
@@ -31,6 +31,8 @@ def main():
     adj = collections.defaultdict(set)
     for (x, y), (kl, _) in tract_land.pairs().items():
         if x in hot and y in hot and kl >= 0.05 and tc[x]['metro'] == tc[y]['metro']: adj[x].add(y); adj[y].add(x)
+    for (x, y), km in tract_land.gaps().items():   # across a river up to RIVER km wide (owner's note on waterways, round 3)
+        if x in hot and y in hot and km <= RIVER and tc[x]['metro'] == tc[y]['metro']: adj[x].add(y); adj[y].add(x)
     seen, rows, mem = set(), [], []
     comps = []
     for s in sorted(hot):

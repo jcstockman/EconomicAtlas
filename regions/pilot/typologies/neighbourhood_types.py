@@ -11,13 +11,15 @@ Types, first match:
   High-rise urban      homes in buildings of 20+ units 40%+, 10,000+ residents per square mile
   Suburban towers      the same at lower density (condominium and apartment towers)
   Apartment neighbourhood  homes in buildings of 5+ units 50%+
-  Pre-war neighbourhood    built before 1940 35%+, under 75% single-unit
-  Pre-war town or suburb   built before 1940 35%+
-  New-growth suburb    built 2000 or later 45%+
-  Postwar suburb       built 1940-1979 50%+
-  Late-century suburb  built 1980-1999 40%+
-  Mixed-era suburb     otherwise; with Rural and small-town for areas whose residents are mostly in exurban, town or
-                       rural tracts (settlement type) and under 500 residents per square mile
+  Rural and small-town  residents mostly in exurban, small-town or rural tracts (settlement type), under 1,500 per sq mi
+  then by the median year its occupied homes were built (round 3, owner's note: outer suburbs that grew over several
+  decades had read as mixed-era):
+  Pre-war neighbourhood    built before 1940 35%+ or median before 1940, under 75% single-unit; Pre-war town or
+                           suburb  the same, 75%+ single-unit
+  Postwar suburb       median 1940-1969
+  Late-century suburb  median 1970-1989
+  Turn-of-century suburb  median 1990-2004
+  New-growth suburb    median 2005 or later
 Writes out/neighbourhood_types.csv.
 usage: python3 neighbourhood_types.py --cache DIR
 """
@@ -59,7 +61,15 @@ def main():
              'u20': (c['un_20-49'] + c['un_50+']) / H, 'mobile': c['un_mobile'] / H, 'u18': c['u18'] / P, 'a1824': c['a1824'] / P, 'a65': c['a65'] / P,
              'alone': c['alone'] / (c['hh'] or 1), 'seasonal': c['seasonal'] / (c['all_homes'] or 1)}
         dens = f(x, 'density_2025'); jpr = f(x, 'jobs_per_employed_resident')
-        rur = f(x, 'share_settle_exurb') + f(x, 'share_settle_small_town') + f(x, 'share_settle_rural')
+        rur = (f(x, 'share_settle_exurb') + f(x, 'share_settle_small_town') + f(x, 'share_settle_rural')) / 100   # the file stores percentages
+        # median year built (occupied homes), interpolated within the ACS bins
+        bins = [('pre-1940', 1920, 1940), ('1940-59', 1940, 1960), ('1960-79', 1960, 1980), ('1980-99', 1980, 2000), ('2000-19', 2000, 2020), ('2020+', 2020, 2025)]
+        cnt = {'pre-1940': c['yb_pre-1940'], '1940-59': c['yb_1940-59'], '1960-79': c['yb_1960-79'], '1980-99': c['yb_1980-99'], '2000-19': c['yb_2000-19'], '2020+': c['yb_2020+']}
+        half, acc, my = sum(cnt.values()) / 2, 0, None
+        for k, lo, hi in bins:
+            if cnt[k] and acc + cnt[k] >= half: my = lo + (hi - lo) * (half - acc) / cnt[k]; break
+            acc += cnt[k]
+        s['median_year'] = my or 0
         if x['kind'] == 'special': t = 'Special land use'
         elif jpr >= 3: t = 'Workplace district'
         elif s['a1824'] >= .30: t = 'Student quarter'
@@ -67,12 +77,12 @@ def main():
         elif s['a65'] >= .35: t = 'Retirement'
         elif s['u20'] >= .40: t = 'High-rise urban' if dens >= 10000 else 'Suburban towers'
         elif s['u5'] >= .50: t = 'Apartment neighbourhood'
-        elif s['pre40'] >= .35: t = 'Pre-war neighbourhood' if s['single'] < .75 else 'Pre-war town or suburb'
-        elif rur >= .5 and dens < 500: t = 'Rural and small-town'
-        elif s['n2000'] >= .45: t = 'New-growth suburb'
-        elif s['w4079'] >= .50: t = 'Postwar suburb'
-        elif s['b8099'] >= .40: t = 'Late-century suburb'
-        else: t = 'Mixed-era suburb'
+        elif rur >= .5 and dens < 1500: t = 'Rural and small-town'
+        elif s['pre40'] >= .35 or s['median_year'] < 1940: t = 'Pre-war neighbourhood' if s['single'] < .75 else 'Pre-war town or suburb'
+        elif s['median_year'] < 1970: t = 'Postwar suburb'
+        elif s['median_year'] < 1990: t = 'Late-century suburb'
+        elif s['median_year'] < 2005: t = 'Turn-of-century suburb'
+        else: t = 'New-growth suburb'
         rows.append({'community_id': cid, 'name': x['name'], 'metro': x['metro'], 'kind': x['kind'], 'pop2025': x['pop2025'], 'density': round(dens),
                      'jobs_per_res': round(jpr, 2), 'type': t, **{k: round(val, 3) for k, val in s.items()}})
     w = csv.DictWriter(open(os.path.join(HERE, 'out', 'neighbourhood_types.csv'), 'w'), fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
