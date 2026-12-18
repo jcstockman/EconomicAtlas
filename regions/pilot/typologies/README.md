@@ -34,3 +34,17 @@ Reviewers' type corrections that name a valid class are applied on the review pa
 Open from the reviews: overlapping local and curated centres to merge; large job sites with no item (Kennedy Space Center,
 the Tahoe Reno Industrial Center, Port Hueneme); single-company campuses still typed Office or Manufacturing; the same
 river-land understatement in the live atlas's 490 dense centres.
+
+## Round 7: employment districts, more types and lower thresholds (2026-12-18)
+
+Owner's note (Madison): "Additional types and/or lower thresholds on employment districts".
+- Thresholds: tracts need 300+ jobs (was 500) and 40%+ industrial jobs (was 50%); districts need 2,500 / 4,000 / 6,000 jobs
+  by metro size (was 4,000 / 6,000 / 8,000).
+- Three families that never merge: airport tracts (own districts, so O'Hare no longer swallows Elk Grove Village),
+  industrial, and new workplace districts (1.5x more jobs than residents, below local-centre density).
+- New types: Utilities & energy; Business park, Medical campus, Institutional, Retail & services, Mixed employment.
+- Result: 1,507 districts (85 airport, 819 industrial, 603 workplace), 23.4M jobs, in all 111 metros (was 494, 10.8M).
+  Madison: 9 (was 2), incl. Epic's Verona campus as a business park. Local centres: 515 (was 536).
+- `carry_names.py` carries round-4 names to the renumbered items by job overlap (L 509/515, E 418/1,507); the rest
+  are automatic. Round-4 type corrections now apply only to industrial districts.
+- Thresholds can be overridden with ED_* environment variables for tests.

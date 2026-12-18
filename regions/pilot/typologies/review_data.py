@@ -13,7 +13,7 @@ C = [[x['centre_id'], x['cbsa'], nm(x['centre_id'], x['name']), x['kind'], x['fu
       {k: num(x, 'sh_' + k) for k in ('office', 'corporate', 'government', 'medical', 'university', 'visitor', 'retail', 'industrial')},
       num(x, 'hi_pay'), num(x, 'jobs_per_res', 1), rv(x['centre_id']), rvf(x['centre_id'])] for x in rd('centre_types.csv')]
 FNS = ['Office & government', 'Office', 'Diversified', 'Government', 'Medical', 'Eds & meds', 'University', 'Corporate campus', 'Visitor & entertainment', 'Retail', 'Industrial & logistics', 'Airport', 'Neighbourhood services']
-POSS = ['CBD', 'core', 'urban', 'suburban', 'satellite']; ETS = ['Airport', 'Port', 'Logistics', 'Manufacturing', 'Mixed industrial']
+POSS = ['CBD', 'core', 'urban', 'suburban', 'satellite']; ETS = ['Airport', 'Port', 'Utilities & energy', 'Logistics', 'Manufacturing', 'Mixed industrial', 'Business park', 'Medical campus', 'Institutional', 'Retail & services', 'Mixed employment']
 def override(row, i, kind):   # the review pass's suggested type, where it names a valid class (marked 2 in the flag slot)
     if i not in NM or NM[i]['type_ok'] != 'no': return
     st = NM[i]['suggested_type']; low = st.lower()
@@ -28,8 +28,10 @@ def override(row, i, kind):   # the review pass's suggested type, where it names
         if t: row[3] = t; row[9] = 2
 for c in C: override(c, c[0], 'C')
 E = [[x['district_id'], x['cbsa'], nm(x['district_id'], x['name']), x['type'], int(x['jobs']), num(x, 'km2', 1), x['port'].split(',')[0],
-      {k: num(x, k) for k in ('mfg', 'whsl', 'transp', 'constr', 'util', 'airport_land')}, rv(x['district_id']), rvf(x['district_id'])] for x in rd('employment_districts.csv')]
-for e in E: override(e, e[0], 'E')
+      {k: num(x, k) for k in ('mfg', 'whsl', 'transp', 'constr', 'util', 'airport_land', 'office', 'health', 'inst', 'retail_visitor')}, rv(x['district_id']), rvf(x['district_id'])] for x in rd('employment_districts.csv')]
+EFAM = {x['district_id']: x['family'] for x in rd('employment_districts.csv')}
+for e in E:
+    if EFAM[e[0]] == 'ind': override(e, e[0], 'E')   # round-4 type corrections were for industrial districts; workplace and airport types are rule-set
 JH = {lv: [[x['id'], x['cbsa'], x['name'], x['role'], int(x['jobs']), int(x['resident_workers']), num(x, 'jobs_per_worker', 2), num(x, 'self_containment')]
            for x in rd(f)] for lv, f in (('d', 'jobs_housing_districts.csv'), ('sd', 'jobs_housing_subdistricts.csv'))}
 M = [[x['cbsa'], x['title'], x['kind'][:5], x['grade'], int(x['jobs19']), num(x, 'change', 1), num(x, 'vs_nation', 1), x['top_gain'], x['top_loss'], x['driver']] for x in rd('momentum_types_cbsas.csv')]
@@ -64,7 +66,7 @@ os.makedirs(O, exist_ok=True)
 csize = lambda j: 'Regional hub' if j >= 100000 else 'Major' if j >= 50000 else 'Large' if j >= 25000 else 'Medium' if j >= 10000 else 'Small'
 esize = lambda j: 'Major hub' if j >= 40000 else 'Large' if j >= 15000 else 'Medium' if j >= 8000 else 'Small'
 for c in C: c.append(csize(c[6]))
-for e in E: e.append(esize(e[4]))
+for e in E: e.append(esize(e[4])); e.append(EFAM[e[0]])
 import statistics
 SCL = ['High self-containment', 'Moderate', 'Low', 'Very low']
 def sc_grade(vals):
