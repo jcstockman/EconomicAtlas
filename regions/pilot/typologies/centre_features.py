@@ -29,14 +29,22 @@ for st in states:
             if t in ct:
                 for c in ct[t]:
                     for k in F: agg[c][k] += int(r[k])
+# payroll addresses (payroll_adjust.py): the moved jobs leave and join centres by tract; pay, education and firm fields stay as reported
+sys.path.insert(0, HERE); import typ_common
+for t, d in typ_common.payroll_delta(C).items():
+    for c in ct.get(t, []):
+        agg[c]['C000'] += d[0]
+        for n in range(1, 21): agg[c]['CNS%02d' % n] += d[n]
 out = []
 # CBD anchors the review pass moved to the real downtown (a hospital cluster or the first-named city had been the CBD)
-CBD_FIX = {'12940': '12940-L01', '22220': '22220-L02', '37860': '37860-L01', '44180': '44180-L02', '19660': '19660-L01', '28880': '28880-L01'}
-for m, cid in CBD_FIX.items():
+CBD_FIX = {'12940': '22033005100', '22220': '05143011302', '37860': '12033000100', '44180': '29077000700', '19660': '12127081800', '28880': '36027220700'}   # by the centre's largest tract, so re-numbered local centres keep the fix
+for m, tr0 in CBD_FIX.items():
+    cid = next((c for c in ct.get(tr0, []) if c.split('-')[1].startswith('L')), None)
     if cid in cent:
         for c in cent.values():
             if c['cbsa'] == m and c['kind'] == 'cbd': c['kind'] = 'major' if int(c['jobs']) >= 50000 else 'centre'
         cent[cid]['kind'] = 'cbd'
+    else: print('CBD fix: no local centre on tract', tr0)
 cbd = {c['cbsa']: c for c in cent.values() if c['kind'] == 'cbd'}
 mpop = collections.Counter()
 for r in csv.DictReader(open(R + '/metros/districts.csv')): mpop[r['cbsa']] += int(float(r['pop2025']))

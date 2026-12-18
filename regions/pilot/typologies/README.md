@@ -61,3 +61,28 @@ Owner's note (Madison): "Additional types and/or lower thresholds on employment 
   Ford World HQ, Round Rock and Mansfield ISDs) and home-care agencies inflate institutional, health and office
   districts; some airport tracts are not in any district (San Antonio, Huntsville and Springfield airport land sits
   in industrial districts) because their districts fell under the size minimum.
+
+## Round 7b: type rules and payroll addresses (2026-12-18)
+
+Owner: "Update type rules as needed; where possible and/or high-impact attempt to distribute jobs from payroll addresses".
+- `payroll_adjust.py` (run first): school-district or college-system offices, home-care agencies and payroll or staffing
+  firms that report staff at one address; the jobs above the tract's own share move within the county (by residents for
+  schools and home care, by jobs for staffing). 425 addresses, 2.0M jobs (297 education offices 1.54M, e.g. Clark County,
+  Fairfax, Miami-Dade, Broward, Dallas and Houston ISDs; 100 home-care agencies 0.38M, mostly New York's; 28 staffing firms
+  0.10M). Universities are protected by IPEDS: no research or medical institution within 3 km, and the education jobs
+  must exceed 1.5 per student at institutions within 1.5 km. Headquarters and public administration stay as reported.
+  `typ_common.adjusted()` / `payroll_delta()` apply it in employment_districts.py, add_centres.py, centre_features.py
+  and jobs_housing.py (jobs only); local momentum still uses the reported addresses. TYP_NOPAYROLL=1 turns it off.
+- Type rules: airport tracts (30%+ or 10+ km2 of airport land) form districts at any job density and need only 1,000
+  jobs (JAX, MCO, San Antonio, Kansas City and Pittsburgh airports now their own districts); 20%+ airport land makes any
+  district an Airport; an industrial-family district under 30% industrial, or with more retail than industrial, takes a
+  workplace type (IBM Armonk → Business park, Westfield Montgomery → Retail & services, Georgesville Road → Mixed
+  employment); new Corporate campus type (management of companies 25%+: Walmart Home Office, Costco, Lowe's, General Mills).
+- Result: 1,517 districts (128 airport), 23.4M jobs; 483 local centres (was 515: some lost their payroll jobs).
+- CBD fixes in centre_features.py are now keyed by tract, so renumbered local centres keep them.
+- Names: carried by job overlap (`carry_names.py round7`, then `round7b`); 93 new items named by an agent
+  (`out/naming/r7b`), 12 airport districts by hand (`out/naming/r7c`).
+- Open: Utilities & energy has no district (utilities never reach 25% of a district); Albert Whitted Airport reads as
+  downtown St. Petersburg; Crown Heights & Bed-Stuy (35620-L01, 125k jobs) still holds home-care agencies below the
+  per-tract threshold; university-system payroll addresses away from campus (e.g. University of Arkansas, east
+  Fayetteville) are spread by residents, not moved to the campus.

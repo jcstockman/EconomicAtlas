@@ -39,6 +39,11 @@ def main():
                         if wk: S[lv][wk]['jobs'] += n
                         if hk: S[lv][hk]['res'] += n
                         if wk and hk and wk == hk and part == 'main': S[lv][wk]['inside'] += n
+    # jobs moved off payroll addresses (payroll_adjust.py) change the jobs counts; resident workers and live-and-work stay
+    sys.path.insert(0, HERE); import typ_common
+    for t, d in typ_common.payroll_delta(a.cache).items():
+        if t in t2c: S['c'][t2c[t]]['jobs'] += d[0]
+        if t in t2s: S['sd'][t2s[t]]['jobs'] += d[0]; S['d'][sd[t2s[t]]['district_id']]['jobs'] += d[0]
     tcm = {r['community_id']: r['metro'] for r in tc.values()}
     cn = {r['community_id']: r['name'] for r in csv.DictReader(open(os.path.join(R, 'pieces', 'community_areas_summary.csv')))}
     for lv, fn in (('sd', 'jobs_housing_subdistricts.csv'), ('d', 'jobs_housing_districts.csv'), ('c', 'jobs_housing_communities.csv')):

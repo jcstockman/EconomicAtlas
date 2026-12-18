@@ -25,3 +25,20 @@ def driver(ch, net):
     if not net: return ''
     k = max(ch, key=ch.get) if net > 0 else min(ch, key=ch.get)
     return (('led by ' if net > 0 else 'losses in ') + k) if abs(ch[k]) >= abs(net) / 2 else ('broad gains' if net > 0 else 'broad losses')
+
+def payroll_delta(cache):
+    """{tract: [C000, CNS01..CNS20] deltas} from payroll_adjust.py (jobs moved off payroll addresses within their
+    county); empty when TYP_NOPAYROLL is set or the file is missing."""
+    import pickle
+    p = os.path.join(cache, 'typ_payroll_delta.pkl')
+    return {} if os.environ.get('TYP_NOPAYROLL') or not os.path.exists(p) else pickle.load(open(p, 'rb'))
+
+def adjusted(W, cache):
+    """W ({tract: [C000, CNS01..20, ...]}) with the payroll deltas added to its first 21 columns (a new dict)."""
+    D = payroll_delta(cache); out = {}
+    for t in set(W) | set(D):
+        v = list(W.get(t, [0] * 21)); d = D.get(t)
+        if d:
+            for k in range(21): v[k] += d[k]
+        out[t] = v
+    return out

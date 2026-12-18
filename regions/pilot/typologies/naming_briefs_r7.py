@@ -1,9 +1,10 @@
 """Briefs for the round-7 naming pass: the employment districts that still carry an automatic name after carry_names.py,
 per metro, with their family, type, jobs, sector mix, centre point and the places and community areas they cover; plus
 the names already used in the metro (to keep names unique). Writes out/naming/r7/brief_<k>.txt for five groups."""
-import collections, csv, os
+import collections, csv, os, sys
+TAG = sys.argv[1] if len(sys.argv) > 1 else 'round 7'; SUB = {'round 7': 'r7', 'round 7b': 'r7b'}[TAG]
 from shapely.geometry import shape
-HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', '..'); O = os.path.join(HERE, 'out', 'naming', 'r7')
+HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', '..'); O = os.path.join(HERE, 'out', 'naming', SUB)
 rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, 'out', f))))
 tc = {r['tract_geoid']: r for r in csv.DictReader(open(os.path.join(R, 'pieces', 'crosswalk_tract_community.csv')))}
 cn = {r['community_id']: r['name'] for r in csv.DictReader(open(os.path.join(R, 'pieces', 'community_areas_summary.csv')))}
@@ -23,16 +24,30 @@ for m in json.load(open(os.path.join(HERE, 'review', 'geo.json'))).values():
         if not c.is_empty: pts[f['properties']['id']] = f"{c.y:.4f},{c.x:.4f}"
 per, used = collections.defaultdict(list), collections.defaultdict(set)
 for i, r in NM.items():
-    if r['note'] != 'automatic name (round 7)': used[r['cbsa']].add(r['name'])
+    if r['note'] != f'automatic name ({TAG})': used[r['cbsa']].add(r['name'])
 n = 0
 for e in rd('employment_districts.csv'):
     i = e['district_id']
-    if NM.get(i, {}).get('note') != 'automatic name (round 7)': continue
+    if NM.get(i, {}).get('note') != f'automatic name ({TAG})': continue
     c = cov[i]; f = lambda k: f"{float(e[k]):.0%}"; n += 1
     per[e['cbsa']].append(f"E {i} | auto name: {e['name']} | {int(e['jobs']):,} jobs, {e['km2']} km2 | family: {e['family']} | type: {e['type']}{' (' + e['port'] + ')' if e['port'] else ''} | "
                           f"mfg {f('mfg')}, wholesale {f('whsl')}, transport {f('transp')}, construction {f('constr')}, utilities {f('util')}, office {f('office')}, health {f('health')}, education+public admin {f('inst')}, retail+arts+food {f('retail_visitor')}, airport land {f('airport_land')}"
                           f"{' | at ' + pts[i] if i in pts else ''} | community areas: {'; '.join(k for k, _ in c[0].most_common(4))} | places: {'; '.join(k for k, _ in c[1].most_common(4))}")
-ms = sorted(per, key=lambda m: -len(per[m])); groups = [[] for _ in range(5)]; size = [0] * 5
+# local centres left unmatched (round 7b)
+lc = collections.defaultdict(lambda: (collections.Counter(), collections.Counter()))
+for r in rd('centres_added_tracts.csv'):
+    t = r['tract_geoid']; j = int(r['jobs'])
+    if t in tc:
+        lc[r['centre_id']][0][cn.get(tc[t]['community_id'], '')] += j
+        if tc[t]['place']: lc[r['centre_id']][1][tc[t]['place']] += j
+ty = {r['centre_id']: r for r in rd('centre_types.csv')}
+for x in rd('centres_added.csv'):
+    i = x['centre_id']
+    if NM.get(i, {}).get('note') != f'automatic name ({TAG})': continue
+    t = ty[i]; c = lc[i]; n += 1
+    per[x['cbsa']].append(f"L {i} | auto name: {x['name']} | {int(x['jobs']):,} jobs, {x['km2']} km2 | type: {t['function']}, {t['position']} | at {x['lat']},{x['lon']} | community areas: {'; '.join(k for k, _ in c[0].most_common(4))} | places: {'; '.join(k for k, _ in c[1].most_common(4))}")
+K = int(os.environ.get('NAMING_GROUPS', 5))
+ms = sorted(per, key=lambda m: -len(per[m])); groups = [[] for _ in range(K)]; size = [0] * K
 for m in ms:
     k = size.index(min(size)); groups[k].append(m); size[k] += len(per[m])
 os.makedirs(O, exist_ok=True)

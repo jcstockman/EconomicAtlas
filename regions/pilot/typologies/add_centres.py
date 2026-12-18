@@ -18,8 +18,8 @@ TIERS = [(1e6, 2000, 5000), (2.5e6, 2500, 6000), (9e9, 2500, 7500)]; MIN_TRACT =
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--cache', required=True); a = ap.parse_args(); bx.CACHE = a.cache
     tc = {r['tract_geoid']: r for r in csv.DictReader(open(os.path.join(R, 'pieces', 'crosswalk_tract_community.csv'))) if not r['tract_geoid'].startswith('72')}
-    W = pickle.load(open(os.path.join(a.cache, 'typ_tract_wac.pkl'), 'rb'))
-    import typ_common; lu = typ_common.gaz_land_km2(a.cache)   # Gazetteer land: inland water excluded (round 3)
+    import typ_common; W = typ_common.adjusted(pickle.load(open(os.path.join(a.cache, 'typ_tract_wac.pkl'), 'rb')), a.cache)   # payroll addresses moved
+    lu = typ_common.gaz_land_km2(a.cache)   # Gazetteer land: inland water excluded (round 3)
     used = {r['tract_geoid'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'job_centre_tracts.csv')))}
     used |= {r['tract_geoid'] for r in csv.DictReader(open(os.path.join(HERE, 'out', 'employment_district_tracts.csv')))}
     mpop = collections.Counter(); [mpop.update({r['cbsa']: int(float(r['pop2025']))}) for r in csv.DictReader(open(os.path.join(R, 'metros', 'districts.csv')))]

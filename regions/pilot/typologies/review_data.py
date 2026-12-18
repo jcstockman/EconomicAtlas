@@ -13,7 +13,7 @@ C = [[x['centre_id'], x['cbsa'], nm(x['centre_id'], x['name']), x['kind'], x['fu
       {k: num(x, 'sh_' + k) for k in ('office', 'corporate', 'government', 'medical', 'university', 'visitor', 'retail', 'industrial')},
       num(x, 'hi_pay'), num(x, 'jobs_per_res', 1), rv(x['centre_id']), rvf(x['centre_id'])] for x in rd('centre_types.csv')]
 FNS = ['Office & government', 'Office', 'Diversified', 'Government', 'Medical', 'Eds & meds', 'University', 'Corporate campus', 'Visitor & entertainment', 'Retail', 'Industrial & logistics', 'Airport', 'Neighbourhood services']
-POSS = ['CBD', 'core', 'urban', 'suburban', 'satellite']; ETS = ['Airport', 'Port', 'Utilities & energy', 'Logistics', 'Manufacturing', 'Mixed industrial', 'Business park', 'Medical campus', 'Institutional', 'Retail & services', 'Mixed employment']
+POSS = ['CBD', 'core', 'urban', 'suburban', 'satellite']; ETS = ['Airport', 'Port', 'Utilities & energy', 'Logistics', 'Manufacturing', 'Mixed industrial', 'Corporate campus', 'Business park', 'Medical campus', 'Institutional', 'Retail & services', 'Mixed employment']
 def override(row, i, kind):   # the review pass's suggested type, where it names a valid class (marked 2 in the flag slot)
     if i not in NM or NM[i]['type_ok'] != 'no': return
     st = NM[i]['suggested_type']; low = st.lower()
@@ -24,7 +24,7 @@ def override(row, i, kind):   # the review pass's suggested type, where it names
         if p: row[5] = p
         if f or p: row[13] = 2
     else:
-        ok = {'air': ETS[:1], 'ind': ETS[1:6], 'work': ETS[6:]}[EFAM[i]]   # only a type of the district's own family
+        ok = {'air': ETS[:1], 'ind': ETS[1:], 'work': ETS[6:]}[EFAM[i]]   # industrial-family districts may take workplace types (round 7 rules)
         t = next((k for k in ok if low.startswith(k.lower())), None)
         if t: row[3] = t; row[9] = 2
 for c in C: override(c, c[0], 'C')
@@ -78,6 +78,7 @@ for lv in ('d', 'sd'):
     for x in JH[lv]: x.append(g(x[7]))
 q, g = sc_grade([h[9] for h in H]); cuts['c'] = q
 for h in H: h.append(g(h[9]))
-json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns, 'lm_sd': LMS, 'sc_cuts': cuts}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
+PAY = [[x['metro'], x['community'], x['kind'], int(x['jobs_sector']), int(x['moved'])] for x in rd('payroll_sources.csv')]
+json.dump({'payroll': PAY, 'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns, 'lm_sd': LMS, 'sc_cuts': cuts}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
 json.dump(H, open(os.path.join(O, 'hoods.json'), 'w'), separators=(',', ':'))
 for f in ('data.json', 'hoods.json', 'geo.json'): print(f, round(os.path.getsize(os.path.join(O, f)) / 1e6, 2), 'MB')
