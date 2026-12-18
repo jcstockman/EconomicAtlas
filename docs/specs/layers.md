@@ -1058,7 +1058,7 @@ A new context view (ID `mobility`, registry `kind: context`; described, not scor
 
 ## Typologies release B: settlement, neighbourhood, jobs-housing and momentum types (2026-12-18)
 
-Plan and decisions: `docs/specs/typologies-integration.md`; build: `regions/typologies/` (README there), `make types`
+Published as atlas v286-v287. Plan and decisions: `docs/specs/typologies-integration.md`; build: `regions/typologies/` (README there), `make types`
 after `make atlas`.
 
 - **Settlement type (nine classes)** replaces the six-class type in the Metro Viewer: urban, compact single-family (urban

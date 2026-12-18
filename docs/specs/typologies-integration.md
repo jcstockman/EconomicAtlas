@@ -113,4 +113,4 @@ Stages 1-4 for the business centres and employment districts, and the payroll ad
   of the allocation keys than the committed `keys_communities.csv` and `keys_subareas.csv`. The rebuild for the nine
   settlement classes brings them in line: 7,087 community areas change (median 0.9%, 95th percentile 8.8%, largest
   27.6%, Downtown Brooklyn & DUMBO (North) 93,246 to 102,351 jobs); totals unchanged; indicator checks pass.
-- Frozen in `regions/typologies/releases/B/`. Not yet published.
+- Frozen in `regions/typologies/releases/B/`. Published as atlas v286-v287 (2026-12-18; 119 changed files, 46 MB, in two parts).
