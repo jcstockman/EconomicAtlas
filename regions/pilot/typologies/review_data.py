@@ -78,7 +78,7 @@ for lv in ('d', 'sd'):
     for x in JH[lv]: x.append(g(x[7]))
 q, g = sc_grade([h[9] for h in H]); cuts['c'] = q
 for h in H: h.append(g(h[9]))
-PAY = [[x['metro'], x['community'], x['kind'], int(x['jobs_sector']), int(x['moved'])] for x in rd('payroll_sources.csv')]
+PAY = [[x['metro'], x['community'], x['kind'], int(x['jobs_sector']), int(x['moved']), x['to']] for x in rd('payroll_sources.csv')]
 json.dump({'payroll': PAY, 'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns, 'lm_sd': LMS, 'sc_cuts': cuts}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
 json.dump(H, open(os.path.join(O, 'hoods.json'), 'w'), separators=(',', ':'))
 for f in ('data.json', 'hoods.json', 'geo.json'): print(f, round(os.path.getsize(os.path.join(O, f)) / 1e6, 2), 'MB')

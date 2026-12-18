@@ -2,7 +2,7 @@
 Checks: every briefed E id named once, names up to 40 characters, no compass suffix in brackets, unique within the
 metro, suggested types valid for the district's family. Prints the problems; rows with problems keep their old name."""
 import collections, csv, glob, os, re, sys
-TAG = sys.argv[1] if len(sys.argv) > 1 else 'round 7'; SUB = {'round 7': 'r7', 'round 7b': 'r7b', 'round 7c': 'r7c'}[TAG]
+TAG = sys.argv[1] if len(sys.argv) > 1 else 'round 7'; SUB = {'round 7': 'r7', 'round 7b': 'r7b', 'round 7c': 'r7c', 'round 7d': 'r7d'}[TAG]
 HERE = os.path.dirname(os.path.abspath(__file__)); N = os.path.join(HERE, 'out', 'naming')
 FAM = {'air': ['Airport'], 'ind': ['Port', 'Utilities & energy', 'Logistics', 'Manufacturing', 'Mixed industrial'],
        'work': ['Corporate campus', 'Business park', 'Medical campus', 'Institutional', 'Retail & services', 'Mixed employment']}

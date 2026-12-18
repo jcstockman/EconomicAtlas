@@ -86,3 +86,21 @@ Owner: "Update type rules as needed; where possible and/or high-impact attempt t
   downtown St. Petersburg; Crown Heights & Bed-Stuy (35620-L01, 125k jobs) still holds home-care agencies below the
   per-tract threshold; university-system payroll addresses away from campus (e.g. University of Arkansas, east
   Fayetteville) are spread by residents, not moved to the campus.
+
+## Round 7c: education jobs to where they are worked (2026-12-18)
+
+Owner: "Better ways to spread education jobs than residents alone?" → "proceed with 2 and 3" (college systems to
+campuses; actual school locations).
+- `fetch_ccd.py`: NCES Common Core of Data 2023 school and school-district directories (teachers per school, district
+  offices) from the Urban Institute Education Data Portal API, cached per state.
+- `payroll_adjust.py` now sends each education payroll address to: its school district's schools by teachers (district
+  office within 3 km, or a district teaching mostly in the county with staff 0.4-2.5x the jobs; capped at 1.25x staff;
+  a district's county comes from its schools, since some CCD office geocodes are wrong), a college system's campuses by
+  enrolment (IPEDS administrative unit within 1 km), a 10,000+ student campus within 15 km in the county, else the
+  county's public schools by teachers. 290 of 297 education addresses go to a named school district (1.45M jobs), 6 to
+  a university campus (e.g. University of Arkansas, Clemson), 1 to county schools. 37 of them send some jobs to schools
+  across a county line.
+- Rebuilt: 1,518 employment districts (23.3M jobs), 488 local centres; 37 renumbered or new items named
+  (`out/naming/r7d`, carry from `round7c`).
+- Fixed: Connecticut metros (Bridgeport, Hartford, New Haven) had empty outlines on the review map; `review_geo.py` now
+  maps planning-region tracts to their 2020 county files.

@@ -9,7 +9,7 @@ Writes out/naming/names_all.csv (read by review_data.py) and prints the counts.
 usage: python3 carry_names.py [round4|round7]
 """
 import collections, csv, os, sys
-SRC = sys.argv[1] if len(sys.argv) > 1 else 'round4'; TAG = {'round4': 'round 7', 'round7': 'round 7b', 'round7b': 'round 7c'}[SRC]
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'round4'; TAG = {'round4': 'round 7', 'round7': 'round 7b', 'round7b': 'round 7c', 'round7c': 'round 7d'}[SRC]
 HERE = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(HERE, 'out'); N = os.path.join(O, 'naming')
 def mem(f, k):
     m = collections.defaultdict(dict)

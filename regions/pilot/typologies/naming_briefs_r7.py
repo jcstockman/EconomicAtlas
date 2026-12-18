@@ -2,7 +2,7 @@
 per metro, with their family, type, jobs, sector mix, centre point and the places and community areas they cover; plus
 the names already used in the metro (to keep names unique). Writes out/naming/r7/brief_<k>.txt for five groups."""
 import collections, csv, os, sys
-TAG = sys.argv[1] if len(sys.argv) > 1 else 'round 7'; SUB = {'round 7': 'r7', 'round 7b': 'r7b'}[TAG]
+TAG = sys.argv[1] if len(sys.argv) > 1 else 'round 7'; SUB = {'round 7': 'r7', 'round 7b': 'r7b', 'round 7d': 'r7d'}[TAG]
 from shapely.geometry import shape
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', '..'); O = os.path.join(HERE, 'out', 'naming', SUB)
 rd = lambda f: list(csv.DictReader(open(os.path.join(HERE, 'out', f))))
