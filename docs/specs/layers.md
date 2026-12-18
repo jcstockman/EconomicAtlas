@@ -810,6 +810,33 @@ Viewer: the view loads its own files (data key `env`), counts monitored counties
 measures for each addition and panel sections Pollution and water and Land and nature. Context only: not ranked, no
 points, no typology.
 
+## Typologies release A: business centres, employment districts, payroll addresses (2026-12-18)
+
+Plan and decisions: `docs/specs/typologies-integration.md`; build: `regions/typologies/` (README there), `make typologies`
+before `make keys`.
+- **Payroll addresses** (`payroll_adjust.py`): 425 addresses where an employer reports staff who work elsewhere, 1.96M
+  jobs: 297 school-district or college-system offices (1.48M; 290 go to their own district's schools by teachers, NCES
+  Common Core of Data 2023; 6 to a university campus; 1 to the county's public schools), 100 home-care agencies (0.38M, by
+  residents) and 28 payroll or staffing firms (0.10M, by jobs). **Everywhere** (owner's decision): the allocation keys
+  (`regions/keys/build_keys.py` `lodes_keys`, so county pieces, sub-districts and community areas) take the moved jobs
+  and their earnings bands; national and county totals are unchanged (school districts can cross a county line). QCEW
+  and BEA by unit, the indicators (checks ok), community files, Economic Base, momentum and the atlas geography
+  (`build_atlas_geo.py --geography-only`) were rebuilt. Community-area QCEW jobs moved 5% or more in 2,940 of 13,736
+  areas (1% or more in 5,608). The cluster builds take only the removals: moved-in jobs are worked across homes and
+  schools, not in a cluster.
+- **Dense business centres** (`regions/metros/build_job_centres.py`): now on Census Gazetteer land (rivers and lakes left
+  out) and less the payroll removals: 483 centres (was 490) in 110 metros. 25 re-shaped centres kept their curated names
+  by job overlap (`carry_centre_names.py`) or were named by hand; with Orange County Public Schools' payroll removed, Walt
+  Disney World is Orlando's largest centre and Downtown Orlando stays its CBD (curated kind).
+- **Local centres** (466) and **employment districts** (1,511: 126 airport, 18 corporate campus, 196 business park,
+  57 medical campus, 28 institutional, 66 retail and services, 206 mixed employment; 21 port, 166 logistics,
+  210 manufacturing, 417 mixed industrial), named from the review (`names.csv`, carried by job overlap) and a naming pass
+  for 48 new items; `check_typologies.py` ok.
+- **Metro Viewer**: map detail, Economy: "Business centres" coloured by function (dense solid, local dashed; size by
+  jobs; the card gives kind, function and position, size grade, flag and payroll note) and "Employment districts"
+  (outlines and a square per district, coloured by type; the card gives type, family, jobs, size, land and the main
+  sectors). Cards open on hover and stay on a click or tap. Map detail layers are kept in links (`!d=`).
+
 ## Map detail in the Metro Viewer (2026-12-08, release 2.2; transport and classed institutions 2026-12-11)
 
 A "Map detail" menu (a button listing the layers that are on, opening a grouped multi-select with All, None and Done) adds layers over the shading, under the boundaries; points and their labels sit on top. Water and business centres are on by default; the choice is remembered per browser (an older "Parks & institutions" choice turns on both new layers).

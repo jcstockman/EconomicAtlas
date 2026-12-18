@@ -61,6 +61,8 @@ const ROUTES = [
   ['metro-35620', 'metro', /^metro-35620/, /New York/],
   ['metro-41620!s=i%3Apres_margin_2024&ps=politics', 'metro', /^metro-41620/, /Politics and religion/],
   ['metro-12420-community', 'metro', /^metro-12420-community/, /Austin/],
+  ['metro-31540-district', 'metro', /^metro-31540-district/, /Business centres\s+\d+[\s\S]*Eds & meds/],   // typologies release A: centres typed by function
+  ['metro-31540-district!d=water:centres:districts', 'metro', /^metro-31540-district!d=water:centres:districts/, /Employment districts\s+\d+[\s\S]*Business park/],   // employment districts, kept in the link
   // old links: retired and split views
   ['innovation-cbsa', 'pillar', /^tech/, /Technology/],
   ['labor-cbsa!m=jfr', 'pillar', /^mobility/, /Mobility/],

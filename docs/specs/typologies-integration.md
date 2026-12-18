@@ -83,3 +83,7 @@ request.
 4. **Two releases.** Release A: stages 1-4 for business centres (with the river-land fix) and employment districts, plus
    the payroll adjustment of community job counts. Release B: the settlement, neighbourhood, jobs-housing and local
    momentum shades, and Economic Base momentum.
+
+## Release A built (2026-12-18)
+Stages 1-4 for the business centres and employment districts, and the payroll adjustment everywhere: see layers.md,
+"Typologies release A". check-app 33/33; page tests 61/61 at 1440 and 390 px (two new). Not yet published.

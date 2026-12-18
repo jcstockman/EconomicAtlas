@@ -35,9 +35,9 @@ VERSION ?= $(shell cat $(R)/pieces/VERSION)
 MAPSHAPER ?= mapshaper
 FIPS ?=
 
-.PHONY: all groups estimates pieces release units keys data validate metros atlas shapes places lists geo base housing climate environment politics global momentum cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
+.PHONY: all groups estimates pieces release units keys data validate metros typologies atlas shapes places lists geo base housing climate environment politics global momentum cpi finance tourism industrial public health labor innovation infrastructure research regroup professional tech mobility fiscal outcomes inputs check app check-app test
 
-all: estimates pieces units keys data metros atlas inputs
+all: estimates pieces units typologies keys data metros atlas inputs
 
 estimates:                       ## tract 2025 estimates (sub-county method)
 	cd $(R)/pieces && $(PY) build_tract_estimates.py --cache $(CACHE)
@@ -66,6 +66,10 @@ validate:                        ## metro-as-county validation of the keys (inde
 
 metros:                          ## districts and subregions, and their checks
 	cd $(R)/metros && $(PY) build_metros.py --cache $(CACHE) && $(PY) check_metros.py --cache $(CACHE)
+
+typologies:                      ## payroll addresses, business centres, employment districts and their checks (regions/typologies; before keys)
+	$(PY) $(R)/typologies/build_typologies.py --cache $(CACHE) && $(PY) $(R)/typologies/check_typologies.py --cache $(CACHE) \
+	  && $(PY) $(R)/atlas/build_map_layers.py --cache $(CACHE) --typologies-only
 
 atlas: shapes                    ## indicator tables (measures.yaml) and their checks
 	cd $(R)/atlas && $(PY) build_indicators.py --cache $(CACHE) && $(PY) check_indicators.py --cache $(CACHE)
