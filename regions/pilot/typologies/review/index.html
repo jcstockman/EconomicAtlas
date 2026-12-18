@@ -88,7 +88,7 @@ const STL = { urban: 'Urban', compact_single_family: 'Compact single-family', de
 const SC = { urban: '#7b2d10', compact_single_family: '#d6127e', dense_suburb: '#c46a2a', mid_density_suburb: '#e0a040', suburb: '#f0dc8c', satellite_town: '#7b4fc9', exurb: '#a7c98a', small_town: '#5a8fd6', rural: '#3f7a4a' };
 const HC = { 'Pre-war neighbourhood': '#6b2c14', 'Pre-war town or suburb': '#a8551b', 'Postwar suburb': '#e08a00', 'Late-century suburb': '#7fb3c9', 'Turn-of-century suburb': '#2f7fb0', 'New-growth suburb': '#1f4f86', 'Rural and small-town': '#3f7a4a', 'High-rise urban': '#d6127e', 'Suburban towers': '#e0699f', 'Apartment neighbourhood': '#7b4fc9', 'Workplace district': '#5b6b73', 'Student quarter': '#c0392b', 'Retirement': '#e6c200', 'Seasonal & resort': '#0f9ab0', 'Special land use': '#b0b0b0' };
 const TABS = [['centres', 'Business centres'], ['emp', 'Employment districts'], ['jh', 'Jobs-housing'], ['hoods', 'Neighbourhoods'], ['mom', 'Momentum'], ['settle', 'Settlement']];
-let D = null, G = null, H = null, tab = 'centres', metro = '16980', sel = null, notes = {}, db = null, jlv = 'c', sortK = null, sortD = -1, q = '';
+let D = null, G = null, H = null, tab = 'centres', metro = '16980', sel = null, notes = {}, db = null, jlv = 'c', mlv = 'c', sortK = null, sortD = -1, q = '';
 const items = {}, COMM = {};
 const HT = {};
 
@@ -176,9 +176,9 @@ const hoodsIn = () => H.filter(x => x[2] === metro);
 // ---- tabs
 function render() {
   for (const k in items) delete items[k];
-  document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(t)}<span class="n">${{ centres: D.centres.length, emp: D.emp.length, jh: H ? H.length.toLocaleString() : '…', hoods: H ? H.length.toLocaleString() : '…', mom: D.mom.length, settle: H ? H.length.toLocaleString() : '…' }[k]}</span></button>`).join('');
+  document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(t)}<span class="n">${{ centres: D.centres.length, emp: D.emp.length, jh: H ? H.length.toLocaleString() : '…', hoods: H ? H.length.toLocaleString() : '…', mom: H ? H.length.toLocaleString() : '…', settle: H ? H.length.toLocaleString() : '…' }[k]}</span></button>`).join('');
   const v = document.getElementById('view'), mt = D.metros[metro] || metro;
-  const needH = ['jh', 'hoods', 'settle'].includes(tab) && !H;
+  const needH = (['jh', 'hoods', 'settle'].includes(tab) || (tab === 'mom' && mlv === 'c')) && !H;
   if (needH) { v.innerHTML = '<p class="card load">Loading community areas…</p>'; sheet(); return; }
   if (tab === 'centres' || tab === 'emp') {
     const c = D.centres.filter(x => x[1] === metro), e = D.emp.filter(x => x[1] === metro);
@@ -233,14 +233,29 @@ function render() {
       ${tableHTML([['name', 'Community area'], ['type', 'Type', 0, k => chip(k, cmap)], ['pop', 'Residents', 1, big]], L.map(x => ({ id: x[0], v: [x[1], x[3], x[4]] })), 'list')}</div>${tabNote()}`;
     drawComm(id => cmap[ty[id]], null, id => { const x = H.find(y => y[0] === id); return x ? `${x[1]} · ${x[3]}` : ''; });
   } else if (tab === 'mom') {
-    const order = ['Broad-based growth', 'Led by', 'In step', 'Lagging', 'Shrinking'], col = k => ({ 'Broad-based growth': '#1d7a4f', 'Led by': '#2fb35a', 'In step': '#a3a3a3', 'Lagging': '#e08a00', 'Shrinking': '#c0392b' })[order.find(o => k.startsWith(o))];
-    const groups = {}; D.mom.forEach(x => { const k = order.find(o => x[3].startsWith(o)); groups[k] = (groups[k] || 0) + 1; });
-    const L = D.mom.filter(x => !q || x[1].toLowerCase().includes(q) || x[3].toLowerCase().includes(q));
-    L.forEach(x => reg('m' + x[0], x[1], `${x[2] === 'Metro' ? 'Metropolitan' : 'Micropolitan'} area · ${x[3]}`, `<div class="facts"><div><b>${x[5] > 0 ? '+' : ''}${x[5]}%</b><span>pillar jobs 2019–25</span></div><div><b>${x[6] > 0 ? '+' : ''}${x[6]}</b><span>points against the nation (+7.5%)</span></div><div><b>${big(x[4])}</b><span>pillar jobs 2019</span></div></div><p>Largest gain: ${esc(x[7])}. Largest loss: ${esc(x[8])}.</p>`));
-    v.innerHTML = `<div class="grid"><div class="card"><h3>${D.mom.length} CBSAs typed</h3><p class="muted">Jobs in the ten scored pillars' own industries (QCEW 2019 and 2025; Corporate Power left out, since its headquarters industries overlap Finance and Professional Services), against the nation's +7.5%. Growth 3+ points above the nation is broad-based, or led by a pillar when one holds half the net gain; within 3 points is in step; below, lagging or (jobs down) shrinking, naming the pillar with half the loss. A pillar is named only where most of its jobs are reported, not filled for suppression. It would replace or join the present growth pattern (population, jobs and home prices).</p>${sumBars(order.map(k => [k, groups[k] || 0, (groups[k] || 0) + ' CBSAs']), col)}<p class="muted">Counties: ${Object.entries(D.mom_counties).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${esc(k)} ${n}`).join(' · ')}.</p></div>
-      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || ''}</div></div>
-      <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">Metro and micro areas</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter areas"></div>
-      ${tableHTML([['name', 'Area'], ['type', 'Type', 0, k => `<i class="dot" style="background:${col(k)}"></i>${esc(k)}`], ['ch', 'Change', 1, v => (v > 0 ? '+' : '') + v + '%'], ['vs', 'vs nation', 1, v => (v > 0 ? '+' : '') + v], ['j', 'Jobs 2019', 1, big]], L.map(x => ({ id: 'm' + x[0], v: [x[1], x[3], x[5], x[6], x[4]] })), 'list')}</div>${tabNote()}`;
+    const order = ['Broad-based growth', 'Led by', 'In step', 'Lagging', 'Shrinking', 'Too few jobs'], col = k => ({ 'Broad-based growth': '#1d7a4f', 'Led by': '#7fc98f', 'In step': '#b8b8b8', 'Lagging': '#e08a00', 'Shrinking': '#c0392b', 'Too few jobs': '#ece9dc' })[order.find(o => (k || '').startsWith(o))];
+    const MLV = { m: 'Metro areas', c: 'Community areas', sd: 'Sub-districts' }, levBtns = Object.keys(MLV).map(k => `<button type="button" class="btn" data-mlv="${k}" aria-pressed="${mlv === k}">${MLV[k]}</button>`).join('');
+    const sgn = v => v == null ? '' : (v > 0 ? '+' : '') + v;
+    if (mlv === 'm') {
+      const groups = {}; D.mom.forEach(x => { const k = order.find(o => x[3].startsWith(o)); groups[k] = (groups[k] || 0) + 1; });
+      const L = D.mom.filter(x => !q || x[1].toLowerCase().includes(q) || x[3].toLowerCase().includes(q));
+      L.forEach(x => reg('m' + x[0], x[1], `${x[2] === 'Metro' ? 'Metropolitan' : 'Micropolitan'} area · ${x[3]}`, `<div class="facts"><div><b>${sgn(x[5])}%</b><span>pillar jobs 2019–25</span></div><div><b>${sgn(x[6])}</b><span>points against the nation (+7.5%)</span></div><div><b>${big(x[4])}</b><span>pillar jobs 2019</span></div></div><p>Largest gain: ${esc(x[7])}. Largest loss: ${esc(x[8])}.</p>`));
+      v.innerHTML = `<div class="grid"><div class="card"><h3>${D.mom.length} CBSAs typed</h3><div class="mark">${levBtns}</div><p class="muted">Jobs in the ten scored pillars' own industries (QCEW 2019 and 2025; Corporate Power left out, since its headquarters industries overlap Finance and Professional Services), against the nation's +7.5%. Growth 3+ points above the nation is broad-based, or led by a pillar when one holds half the net gain; within 3 points is in step; below, lagging or (jobs down) shrinking, naming the pillar with half the loss. QCEW is county data, so smaller areas use LODES (the other two levels).</p>${sumBars(order.slice(0, 5).map(k => [k, groups[k] || 0, (groups[k] || 0) + ' CBSAs']), col)}</div>
+        <div style="display:grid;gap:16px;align-content:start">${panelHTML() || ''}</div></div>
+        <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">Metro and micro areas</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter areas"></div>
+        ${tableHTML([['name', 'Area'], ['type', 'Type', 0, k => `<i class="dot" style="background:${col(k)}"></i>${esc(k)}`], ['ch', 'Change', 1, v => sgn(v) + '%'], ['vs', 'vs nation', 1, sgn], ['j', 'Jobs 2019', 1, big]], L.map(x => ({ id: 'm' + x[0], v: [x[1], x[3], x[5], x[6], x[4]] })), 'list')}</div>${tabNote()}`;
+    } else {
+      const isC = mlv === 'c';
+      const L = isC ? hoodsIn().map(x => [x[0], x[2], x[1], x[10] || 'Too few jobs', x[14], x[11], x[12], x[13]]) : D.lm_sd.filter(x => x[1] === metro);
+      const all = isC ? H.map(x => x[10] || 'Too few jobs') : D.lm_sd.map(x => x[3]), groups = {}; all.forEach(t => { const k = order.find(o => t.startsWith(o)); groups[k] = (groups[k] || 0) + 1; });
+      L.forEach(x => reg(x[0], x[2], `${isC ? 'Community area' : 'Sub-district'} · ${x[3]}`, `<div class="facts"><div><b>${x[5] == null ? '—' : sgn(x[5]) + '%'}</b><span>jobs 2019–24 (LODES)</span></div><div><b>${x[6] == null ? '—' : sgn(x[6])}</b><span>points against the covered metros</span></div><div><b>${big(x[4] || 0)}</b><span>jobs 2019</span></div></div>${x[7] ? '<p><span class="tag">reporting move?</span> One tract holds most of the change: likely an employer reporting its jobs at a new address, not jobs moving.</p>' : ''}`));
+      const ty = Object.fromEntries(L.map(x => [x[0], x[3]]));
+      v.innerHTML = `<div class="grid"><div>${isC ? mapCard(order.map(k => `<span><i style="background:${col(k)}"></i>${k}</span>`).join('')) : '<div class="card"><p class="muted">Sub-districts have no shapes on this page; switch to community areas for a map.</p></div>'}</div>
+        <div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>Local momentum, LODES 2019–24</h3>${prev('tab-mom')}<div class="mark">${levBtns}</div><p class="muted">From your note: all jobs at their workplace (LODES 8, both years on 2020 blocks; Michigan to 2021) against the covered metros' change, with the same classes; groups approximate the pillars from LODES's 20 sectors (manufacturing, professional services, health care, logistics & wholesale…). Under 1,000 jobs in 2019 is not typed. A change carried mostly by one tract is flagged as a possible reporting move.</p>${sumBars(order.map(k => [k, groups[k] || 0, (groups[k] || 0).toLocaleString()]), col)}</div>`}</div></div>
+        <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">${esc(mt)}: ${L.length} ${MLV[mlv].toLowerCase()}</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter areas"></div>
+        ${tableHTML([['name', isC ? 'Community area' : 'Sub-district'], ['type', 'Type', 0, k => `<i class="dot" style="background:${col(k)}"></i>${esc(k)}`], ['ch', 'Change', 1, v => v == null ? '' : sgn(v) + '%'], ['vs', 'vs metros', 1, sgn], ['j', 'Jobs 2019', 1, big], ['f', 'Flag', 0, v => v ? `<span class="tag">${esc(v)}</span>` : '']], L.filter(x => !q || x[2].toLowerCase().includes(q) || x[3].toLowerCase().includes(q)).map(x => ({ id: x[0], v: [x[2], x[3], x[5], x[6], x[4] || 0, x[7]] })), 'list')}</div>${tabNote()}`;
+      if (isC) drawComm(id => col(ty[id]), id => { const x = L.find(y => y[0] === id); return x && x[7]; }, id => { const x = L.find(y => y[0] === id); return x ? `${x[2]} · ${x[3]}${x[5] != null ? ' · ' + sgn(x[5]) + '%' : ''}` : ''; });
+    }
   } else if (tab === 'settle') {
     const M = hoodsIn(), nw = Object.fromEntries(M.map(x => [x[0], x[6]])), ch = M.filter(x => x[5] && x[6] && x[5] !== x[6]);
     ch.forEach(x => reg(x[0], x[1], `Community area · ${STL[x[5]] || x[5]} → ${STL[x[6]] || x[6]}`, `<div class="facts"><div><b>${big(x[4])}</b><span>residents</span></div></div><p class="muted">Majority type of its residents' tracts, today and in the draft.</p>`));
@@ -275,6 +290,7 @@ document.addEventListener('click', e => {
   else if (t.matches('tr.row')) pick(t.dataset.id);
   else if (t.matches('th') && t.dataset.k) { sortD = sortK === t.dataset.k ? -sortD : -1; sortK = t.dataset.k; render(); }
   else if (t.dataset.jlv) { jlv = t.dataset.jlv; sel = null; render(); }
+  else if (t.dataset.mlv) { mlv = t.dataset.mlv; sel = null; q = ''; render(); }
   else if (t.id === 'zin' && zoom) svg.transition().call(zoom.scaleBy, 1.6);
   else if (t.id === 'zout' && zoom) svg.transition().call(zoom.scaleBy, 1 / 1.6);
   else if (t.dataset.st || t.dataset.save) {

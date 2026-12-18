@@ -12,6 +12,7 @@ Run in this order (`--cache` is the build cache):
 - `neighbourhood_types.py` -> `out/neighbourhood_types.csv` (no race, ethnicity, birthplace, vote or religion field is read)
 - `momentum_types.py` -> `out/momentum_types_counties.csv`, `out/momentum_types_cbsas.csv`
 - `settlement_review.py` -> `out/settlement_review.csv` (after `neighbourhood_types.py`)
+- `local_momentum.py` -> `out/local_momentum_communities.csv`, `out/local_momentum_subdistricts.csv` (LODES 8 jobs 2019 against 2024 by community area and sub-district; the owner's note asking for momentum at smaller units)
 - `settlement_v2.py` -> `out/settlement_v2_tracts.csv`, `out/settlement_v2_changes.csv` (round 2: satellite towns; dense single-family tracts to dense suburb)
 - `review_geo.py --out review`, `review_data.py review` and `review_comm.py APP_DIR review` -> the review page's `geo.json`, `data.json`, `hoods.json`, `comm/<cbsa>.json`
 

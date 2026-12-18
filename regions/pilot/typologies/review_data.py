@@ -42,9 +42,11 @@ for x in rd('settlement_v2_tracts.csv'):
     if c: sv[c][('o', x['old'])] += float(x['pop']) + 1e-6; sv[c][('n', x['new'])] += float(x['pop']) + 1e-6
 maj = lambda c, k: max((t for t in sv[c] if t[0] == k), key=lambda t: sv[c][t])[1] if sv.get(c) else ''
 jc = {x['id']: x for x in rd('jobs_housing_communities.csv')} if os.path.exists(os.path.join(HERE, 'out', 'jobs_housing_communities.csv')) else {}
+LMC = {x['id']: x for x in rd('local_momentum_communities.csv')} if os.path.exists(os.path.join(HERE, 'out', 'local_momentum_communities.csv')) else {}
+lmf = lambda i: [LMC[i]['type'], num(LMC[i], 'change', 1) if LMC[i].get('change') else None, num(LMC[i], 'vs_covered', 1) if LMC[i].get('vs_covered') else None, LMC[i].get('flag', ''), int(LMC[i]['jobs19'])] if i in LMC else ['', None, None, '', 0]
 H = [[x['community_id'], x['name'], x['metro'], x['type'], round(float(x['pop2025'] or 0)), maj(x['community_id'], 'o'), maj(x['community_id'], 'n'),
       jc.get(x['community_id'], {}).get('role', ''), num(jc[x['community_id']], 'jobs_per_worker', 2) if x['community_id'] in jc else None,
-      num(jc[x['community_id']], 'self_containment') if x['community_id'] in jc and jc[x['community_id']]['self_containment'] else None]
+      num(jc[x['community_id']], 'self_containment') if x['community_id'] in jc and jc[x['community_id']]['self_containment'] else None] + lmf(x['community_id'])
      for x in rd('neighbourhood_types.csv')]
 SV = collections.Counter(); SP = collections.Counter()
 for x in rd('settlement_v2_tracts.csv'):
@@ -53,7 +55,10 @@ ST2 = collections.defaultdict(lambda: [0.0, 0])
 for x in rd('settlement_v2_tracts.csv'):
     if x['town']: k = (x['metro'], x['town']); ST2[k][0] += float(x['pop']); ST2[k][1] += 1
 sat_towns = sorted([[m, t, round(v[0]), v[1]] for (m, t), v in ST2.items()], key=lambda r: -r[2])
+sdm = {r['subdistrict_id']: r['cbsa'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'crosswalk_subdistrict_metro.csv')))}
+LMS = [[x['id'], sdm.get(x['id'], ''), x['name'], x['type'], int(x['jobs19']), num(x, 'change', 1) if x.get('change') else None, num(x, 'vs_covered', 1) if x.get('vs_covered') else None, x.get('flag', '')]
+       for x in rd('local_momentum_subdistricts.csv')] if os.path.exists(os.path.join(HERE, 'out', 'local_momentum_subdistricts.csv')) else []
 os.makedirs(O, exist_ok=True)
-json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
+json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns, 'lm_sd': LMS}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
 json.dump(H, open(os.path.join(O, 'hoods.json'), 'w'), separators=(',', ':'))
 for f in ('data.json', 'hoods.json', 'geo.json'): print(f, round(os.path.getsize(os.path.join(O, f)) / 1e6, 2), 'MB')
