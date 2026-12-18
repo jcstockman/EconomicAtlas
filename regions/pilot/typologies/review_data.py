@@ -59,6 +59,23 @@ sdm = {r['subdistrict_id']: r['cbsa'] for r in csv.DictReader(open(os.path.join(
 LMS = [[x['id'], sdm.get(x['id'], ''), x['name'], x['grade'], int(x['jobs19']), num(x, 'change', 1) if x.get('change') else None, num(x, 'vs_covered', 1) if x.get('vs_covered') else None, x.get('flag', ''), x.get('driver', '')]
        for x in rd('local_momentum_subdistricts.csv')] if os.path.exists(os.path.join(HERE, 'out', 'local_momentum_subdistricts.csv')) else []
 os.makedirs(O, exist_ok=True)
-json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns, 'lm_sd': LMS}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
+# grades (review round 6, owner: expand grades): centre and district size by jobs; self-containment by quartiles within
+# each level (the share of resident workers who work in their own area falls as areas get smaller)
+csize = lambda j: 'Regional hub' if j >= 100000 else 'Major' if j >= 50000 else 'Large' if j >= 25000 else 'Medium' if j >= 10000 else 'Small'
+esize = lambda j: 'Major hub' if j >= 40000 else 'Large' if j >= 15000 else 'Medium' if j >= 8000 else 'Small'
+for c in C: c.append(csize(c[6]))
+for e in E: e.append(esize(e[4]))
+import statistics
+SCL = ['High self-containment', 'Moderate', 'Low', 'Very low']
+def sc_grade(vals):
+    q = statistics.quantiles([v for v in vals if v is not None], n=4)
+    return q, (lambda v: None if v is None else SCL[0] if v >= q[2] else SCL[1] if v >= q[1] else SCL[2] if v >= q[0] else SCL[3])
+cuts = {}
+for lv in ('d', 'sd'):
+    q, g = sc_grade([x[7] for x in JH[lv]]); cuts[lv] = q
+    for x in JH[lv]: x.append(g(x[7]))
+q, g = sc_grade([h[9] for h in H]); cuts['c'] = q
+for h in H: h.append(g(h[9]))
+json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns, 'lm_sd': LMS, 'sc_cuts': cuts}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
 json.dump(H, open(os.path.join(O, 'hoods.json'), 'w'), separators=(',', ':'))
 for f in ('data.json', 'hoods.json', 'geo.json'): print(f, round(os.path.getsize(os.path.join(O, f)) / 1e6, 2), 'MB')
