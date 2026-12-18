@@ -71,13 +71,15 @@ check-app, the page tests (new ones for both layers, each shade and the momentum
 as one atlas version, update layers.md, the community-areas spec and the summary doc, commit, then squash-merge on
 request.
 
-## Open decisions
-1. **Payroll adjustment scope.** Typologies only, or also the atlas's community-level job counts (and the QCEW jobs and
-   modelled pay and output shared by them)? Applying it everywhere makes the numbers agree with the types, but changes
-   published job counts in 7,075 community areas, by 5% or more in 2,839 of the 13,687.
-2. **Momentum in Economic Base.** Join the growth pattern (both shown) or replace it.
-3. **Settlement type v2.** Replace the 6-class type in the viewer, or show both. The geography build
-   (`build_community_areas.py`), Outcomes and Mobility settlement shares use v1; changing those would wait for the next
-   geography release either way.
-4. **Release shape.** One atlas version with everything, or two: map layers first (stages 1-4 for centres and
-   districts), then the shades, momentum and settlement v2.
+## Decisions (owner, 2026-12-18)
+1. **Payroll adjustment: everywhere.** The atlas's community-level LODES job counts, and the QCEW jobs and modelled pay
+   and output shared by them, use the moved jobs too, so numbers and types agree. This changes published job counts in
+   7,075 of 13,687 community areas (by 5% or more in 2,839). Added to stage 3: `build_community_files.py` (and the
+   sub-district and district sums that read the same LODES counts) take `typ_payroll_delta`; the indicator checks
+   compare county totals before and after (unchanged except where a school district's schools cross a county line).
+2. **Momentum: both.** Economic Base shows Momentum 2019-25 beside the growth pattern.
+3. **Settlement type: replace in the viewer.** The Metro Viewer's settlement shade, legend and panels use the 9 classes;
+   the 6-class type stays inside the geography build, Outcomes and Mobility until the next geography release.
+4. **Two releases.** Release A: stages 1-4 for business centres (with the river-land fix) and employment districts, plus
+   the payroll adjustment of community job counts. Release B: the settlement, neighbourhood, jobs-housing and local
+   momentum shades, and Economic Base momentum.
