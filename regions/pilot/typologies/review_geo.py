@@ -17,7 +17,11 @@ for f in json.load(open(os.path.join(R, 'metros', 'job_centres.geojson')))['feat
     G[f['properties']['cbsa']]['c'].append(feat(shape(f['geometry']), {'id': f['properties']['centre_id']}, .0005))
 mem = collections.defaultdict(list); cb = {}
 for r in csv.DictReader(open(os.path.join(HERE, 'out', 'employment_district_tracts.csv'))): mem[r['district_id']].append(r['tract_geoid'])
-land = bx.land_tracts(sorted({t[:5] for ts in mem.values() for t in ts}))
+lc = collections.defaultdict(list)
+for r in csv.DictReader(open(os.path.join(HERE, 'out', 'centres_added_tracts.csv'))): lc[r['centre_id']].append(r['tract_geoid'])
+land = bx.land_tracts(sorted({t[:5] for ts in list(mem.values()) + list(lc.values()) for t in ts}))
+for d, ts in lc.items():
+    G[d.split('-')[0]]['c'].append(feat(unary_union([land[t] for t in ts if t in land]).buffer(0.0003).buffer(-0.0003), {'id': d}, .0005))
 for d, ts in mem.items():
     G[d.split('-')[0]]['e'].append(feat(unary_union([land[t] for t in ts if t in land]).buffer(0.0003).buffer(-0.0003), {'id': d}, .0008))
 for f in json.load(open(os.path.join(R, '..', 'atlas_app', 'frozen', 'data', 'places', 'districts.geojson')))['features']:

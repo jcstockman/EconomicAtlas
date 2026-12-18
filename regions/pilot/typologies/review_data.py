@@ -15,8 +15,21 @@ JH = {lv: [[x['id'], x['cbsa'], x['name'], x['role'], int(x['jobs']), int(x['res
 M = [[x['cbsa'], x['title'], x['kind'][:5], x['type'], int(x['jobs19']), num(x, 'change', 1), num(x, 'vs_nation', 1), x['top_gain'], x['top_loss']] for x in rd('momentum_types_cbsas.csv')]
 MC = collections.Counter(x['type'] for x in rd('momentum_types_counties.csv'))
 SR = [[x['case'][0], x['id'], x['name'], x['metro'], int(x['residents']), x['detail']] for x in rd('settlement_review.csv')]
-H = [[x['community_id'], x['name'], x['metro'], x['type'], round(float(x['pop2025'] or 0))] for x in rd('neighbourhood_types.csv')]
+tcm = {r['tract_geoid']: r['community_id'] for r in csv.DictReader(open(os.path.join(R, 'pieces', 'crosswalk_tract_community.csv')))}
+sv = collections.defaultdict(collections.Counter)
+for x in rd('settlement_v2_tracts.csv'):
+    c = tcm.get(x['tract'])
+    if c: sv[c][('o', x['old'])] += float(x['pop']) + 1e-6; sv[c][('n', x['new'])] += float(x['pop']) + 1e-6
+maj = lambda c, k: max((t for t in sv[c] if t[0] == k), key=lambda t: sv[c][t])[1] if sv.get(c) else ''
+jc = {x['id']: x for x in rd('jobs_housing_communities.csv')} if os.path.exists(os.path.join(HERE, 'out', 'jobs_housing_communities.csv')) else {}
+H = [[x['community_id'], x['name'], x['metro'], x['type'], round(float(x['pop2025'] or 0)), maj(x['community_id'], 'o'), maj(x['community_id'], 'n'),
+      jc.get(x['community_id'], {}).get('role', ''), num(jc[x['community_id']], 'jobs_per_worker', 2) if x['community_id'] in jc else None,
+      num(jc[x['community_id']], 'self_containment') if x['community_id'] in jc and jc[x['community_id']]['self_containment'] else None]
+     for x in rd('neighbourhood_types.csv')]
+SV = collections.Counter(); SP = collections.Counter()
+for x in rd('settlement_v2_tracts.csv'):
+    if x['old'] != x['new']: SV[x['old'] + '>' + x['new']] += 1; SP[x['old'] + '>' + x['new']] += round(float(x['pop']))
 os.makedirs(O, exist_ok=True)
-json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
+json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
 json.dump(H, open(os.path.join(O, 'hoods.json'), 'w'), separators=(',', ':'))
 for f in ('data.json', 'hoods.json', 'geo.json'): print(f, round(os.path.getsize(os.path.join(O, f)) / 1e6, 2), 'MB')

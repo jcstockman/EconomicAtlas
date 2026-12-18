@@ -62,7 +62,7 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
 </style>
 <div class="band"><div class="wrap">
   <div class="top"><div><h1>Typology review</h1>
-    <p class="sub">Draft types for the atlas, built from LODES 2024 jobs and commutes, ACS 2020–24 homes and households, and QCEW 2019–25 pillar jobs. Pick a tab and a metro, click any item, and mark it right or needing change. Your notes are saved here for Claude to read back.</p></div>
+    <p class="sub">Draft types for the atlas, built from LODES 2024 jobs and commutes, ACS 2020–24 homes and households, and QCEW 2019–25 pillar jobs. Round 2 follows your first notes: local centres at lower thresholds, jobs-housing by community area, and a second settlement draft with satellite towns. Pick a tab and a metro, click any item, and mark it right or needing change.</p></div>
     <label class="muted" style="flex:1 1 16em;max-width:24em">Metro<br><select id="metro" style="width:100%"></select></label></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="view"><p class="load card" id="load">Loading the typologies…</p></div>
@@ -80,38 +80,38 @@ const FC = { 'Office': '#1f6fb2', 'Office & government': '#5a8fd6', 'Diversified
 const ET = ['Airport', 'Port', 'Logistics', 'Manufacturing', 'Mixed industrial'];
 const EC = { 'Airport': '#335c2c', 'Port': '#0f9ab0', 'Logistics': '#e08a00', 'Manufacturing': '#8a6d1d', 'Mixed industrial': '#b09a6a' };
 const POS = ['CBD', 'core', 'urban', 'suburban', 'satellite'];
+const KIND = { cbd: 'CBD', major: 'major centre', centre: 'centre', local: 'local centre (lower thresholds)' };
 const ROLE = ['Employment centre', 'Job-rich', 'Balanced', 'Residential', 'Bedroom'];
 const RC = { 'Employment centre': '#7b2d10', 'Job-rich': '#c46a2a', 'Balanced': '#e9d9a8', 'Residential': '#7fb3c9', 'Bedroom': '#1f5f86' };
-const CASE = { A: 'Detached towns typed suburb', B: 'Typed urban but single-family', C: 'Typed suburb but apartments or pre-war' };
-const TABS = [['centres', 'Business centres'], ['emp', 'Employment districts'], ['jh', 'Jobs-housing'], ['hoods', 'Neighbourhoods'], ['mom', 'Momentum'], ['settle', 'Settlement cases']];
-let D = null, G = null, H = null, tab = 'centres', metro = '16980', sel = null, notes = {}, db = null, jlv = 'd', sortK = null, sortD = -1, q = '';
-const items = {};
+const ST = ['urban', 'dense_suburb', 'suburb', 'satellite_town', 'exurb', 'small_town', 'rural'];
+const STL = { urban: 'Urban', dense_suburb: 'Dense suburb', suburb: 'Suburb', satellite_town: 'Satellite town', exurb: 'Exurb', small_town: 'Small town', rural: 'Rural' };
+const SC = { urban: '#7b2d10', dense_suburb: '#c46a2a', suburb: '#e9c46a', satellite_town: '#7b4fc9', exurb: '#a7c98a', small_town: '#5a8fd6', rural: '#3f7a4a' };
+const TABS = [['centres', 'Business centres'], ['emp', 'Employment districts'], ['jh', 'Jobs-housing'], ['hoods', 'Neighbourhoods'], ['mom', 'Momentum'], ['settle', 'Settlement']];
+let D = null, G = null, H = null, tab = 'centres', metro = '16980', sel = null, notes = {}, db = null, jlv = 'c', sortK = null, sortD = -1, q = '';
+const items = {}, COMM = {};
+const HT = {};
 
-function itemsFor() {
-  const c = D.centres.filter(x => x[1] === metro), e = D.emp.filter(x => x[1] === metro);
-  return { c, e };
-}
 function sumBars(rows, colour) {
   const max = Math.max(...rows.map(r => r[1]), 1);
-  return `<div class="sum">${rows.map(([k, v, lab]) => `<div><span>${colour ? `<i class="dot" style="background:${colour(k)}"></i>` : ''}${esc(k)}</span><s style="width:${(v / max * 100).toFixed(1)}%;background:${colour ? colour(k) : 'var(--line)'}"></s><em>${esc(lab ?? big(v))}</em></div>`).join('')}</div>`;
+  return `<div class="sum">${rows.map(([k, v, lab, name]) => `<div><span>${colour ? `<i class="dot" style="background:${colour(k)}"></i>` : ''}${esc(name ?? k)}</span><s style="width:${(v / max * 100).toFixed(1)}%;background:${colour ? colour(k) : 'var(--line)'}"></s><em>${esc(lab ?? big(v))}</em></div>`).join('')}</div>`;
 }
 function tableHTML(cols, rows, id) {
   const sk = sortK && cols.some(c => c[0] === sortK) ? sortK : null;
   const r = rows.slice();
   if (sk) { const i = cols.findIndex(c => c[0] === sk); r.sort((a, b) => (a.v[i] > b.v[i] ? 1 : a.v[i] < b.v[i] ? -1 : 0) * sortD); }
-  return `<div class="scroll"><table id="${id}"><thead><tr>${cols.map(c => `<th data-k="${c[0]}" class="${c[2] ? 'n' : ''}">${esc(c[1])}${sk === c[0] ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th>Mark</th></tr></thead><tbody>${r.map(x => `<tr class="row${x.id === sel ? ' sel' : ''}" data-id="${esc(x.id)}">${x.v.map((v, i) => `<td class="${cols[i][2] ? 'n' : ''}">${cols[i][3] ? cols[i][3](v, x) : esc(v)}</td>`).join('')}<td>${mk(x.id)}</td></tr>`).join('')}</tbody></table></div>`;
+  const shown = r.slice(0, 400);
+  return `<div class="scroll"><table id="${id}"><thead><tr>${cols.map(c => `<th data-k="${c[0]}" class="${c[2] ? 'n' : ''}">${esc(c[1])}${sk === c[0] ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th>Mark</th></tr></thead><tbody>${shown.map(x => `<tr class="row${x.id === sel ? ' sel' : ''}" data-id="${esc(x.id)}">${x.v.map((v, i) => `<td class="${cols[i][2] ? 'n' : ''}">${cols[i][3] ? cols[i][3](v, x) : esc(v)}</td>`).join('')}<td>${mk(x.id)}</td></tr>`).join('')}</tbody></table></div>${r.length > shown.length ? `<p class="muted">First 400 of ${r.length} rows; filter or sort to see others.</p>` : ''}`;
 }
 const mk = id => notes[id] && notes[id].status ? `<span class="tag ${notes[id].status === 'ok' ? 'ok' : ''}">${notes[id].status === 'ok' ? 'right' : 'change'}</span>` : (notes[id] && notes[id].text ? '<span class="tag ok">note</span>' : '');
-const chip = (k, cmap) => `<i class="dot" style="background:${cmap[k] || '#999'}"></i>${esc(k)}`;
-
+const chip = (k, cmap, lab) => `<i class="dot" style="background:${cmap[k] || '#999'}"></i>${esc(lab ?? k)}`;
 function noteBox(id) {
   const n = notes[id] || {};
   return `<div class="mark"><button type="button" class="btn" data-st="ok" aria-pressed="${n.status === 'ok'}">Looks right</button><button type="button" class="btn" data-st="change" aria-pressed="${n.status === 'change'}">Needs change</button></div>
-    <label class="muted" for="note">Note</label><textarea id="note" placeholder="What should change, or why it reads wrong">${esc(n.text || '')}</textarea>
-    <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><button type="button" class="btn" id="savebtn">Save note</button><span class="save" id="saved">${db ? '' : 'Saving needs the page opened on claude.ai; notes stay in this tab until then.'}</span></div>`;
+    <label class="muted" for="note-${esc(id)}">Note</label><textarea id="note-${esc(id)}" placeholder="What should change, or why it reads wrong">${esc(n.text || '')}</textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><button type="button" class="btn" data-save="1">Save note</button><span class="save">${db ? '' : 'Saving needs the page opened on claude.ai; notes stay in this tab until then.'}</span></div>`;
 }
+const prev = id => notes[id] && notes[id].text ? `<p class="muted">Your earlier note: “${esc(notes[id].text)}”</p>` : '';
 const tabNote = () => `<div class="card" style="margin-top:16px"><h3>Notes on this typology as a whole</h3><p class="muted">Thresholds, class names, anything to add or drop.</p>${noteBox('tab-' + tab)}</div>`;
-
 function panelHTML() {
   if (!sel) return '';
   const it = items[sel]; if (!it) return '';
@@ -119,94 +119,118 @@ function panelHTML() {
 }
 function reg(id, name, sub, body) { items[id] = { name, sub, body }; }
 
-// ---- map
-let svg, g, proj, path, zoom, zk = 1;
-function drawMap(shade) {
-  const fig = document.getElementById('fig'); if (!fig) return;
-  const W = fig.clientWidth, Ht = fig.clientHeight, geo = G[metro] || { c: [], e: [], d: [] };
+// ---- maps
+let svg, g, zoom;
+function frame(features) {
+  const fig = document.getElementById('fig'); if (!fig || !features.length) return null;
+  const W = fig.clientWidth, Ht = fig.clientHeight;
   svg = d3.select('#map'); svg.selectAll('*').remove(); g = svg.append('g');
-  const all = { type: 'FeatureCollection', features: geo.d.length ? geo.d : geo.c.concat(geo.e) };
-  if (!all.features.length) return;
-  proj = d3.geoMercator().fitExtent([[16, 16], [W - 16, Ht - 60]], all); path = d3.geoPath(proj);
-  zoom = d3.zoom().scaleExtent([1, 30]).on('zoom', e => { zk = e.transform.k; g.attr('transform', e.transform); g.selectAll('path').attr('stroke-width', function () { return (+this.dataset.w || 1) / zk; }); g.selectAll('text').style('font-size', 12 / zk + 'px').style('stroke-width', 4 / zk + 'px'); });
+  const proj = d3.geoMercator().fitExtent([[16, 16], [W - 16, Ht - 60]], { type: 'FeatureCollection', features });
+  zoom = d3.zoom().scaleExtent([1, 40]).on('zoom', e => { const k = e.transform.k; g.attr('transform', e.transform); g.selectAll('path').attr('stroke-width', function () { return (+this.dataset.w || 1) / k; }); g.selectAll('text').style('font-size', 12 / k + 'px').style('stroke-width', 4 / k + 'px'); });
   svg.call(zoom);
-  const tip = d3.select('#tip');
-  const hover = (sel, name) => sel.on('mousemove', (e, f) => { const r = fig.getBoundingClientRect(); tip.style('left', (e.clientX - r.left + 12) + 'px').style('top', (e.clientY - r.top + 12) + 'px').text(name(f)).attr('hidden', null); }).on('mouseleave', () => tip.attr('hidden', true));
-  const dsel = g.append('g').selectAll('path').data(geo.d).join('path').attr('d', path).attr('data-w', 1)
-    .attr('fill', f => shade ? shade(f.properties.id) || 'none' : 'none').attr('stroke', 'var(--mute)').attr('stroke-width', 1).attr('opacity', shade ? .9 : 1);
-  if (shade) { dsel.style('cursor', 'pointer').on('click', (e, f) => pick(f.properties.id)); hover(dsel, f => f.properties.name || ''); }
-  if (!shade) {
-    const es = g.append('g').selectAll('path').data(geo.e).join('path').attr('d', path).attr('data-w', 1.5)
-      .attr('fill', f => { const x = D.emp.find(y => y[0] === f.properties.id); return x ? EC[x[3]] : '#999'; }).attr('fill-opacity', .45)
-      .attr('stroke', f => { const x = D.emp.find(y => y[0] === f.properties.id); return x ? EC[x[3]] : '#999'; }).attr('stroke-width', 1.5).attr('stroke-dasharray', '4 2').style('cursor', 'pointer')
-      .on('click', (e, f) => pick(f.properties.id));
-    hover(es, f => { const x = D.emp.find(y => y[0] === f.properties.id); return x ? `${x[2]} · ${x[3]} · ${big(x[4])} jobs` : ''; });
-    const cs = g.append('g').selectAll('path').data(geo.c).join('path').attr('d', path).attr('data-w', 1.5)
-      .attr('fill', f => { const x = D.centres.find(y => y[0] === f.properties.id); return x ? FC[x[4]] : '#999'; }).attr('fill-opacity', .8)
-      .attr('stroke', 'var(--ink)').attr('stroke-width', 1.5).style('cursor', 'pointer').on('click', (e, f) => pick(f.properties.id));
-    hover(cs, f => { const x = D.centres.find(y => y[0] === f.properties.id); return x ? `${x[2]} · ${x[4]}, ${x[5]} · ${big(x[6])} jobs` : ''; });
-    g.append('g').selectAll('text').data(geo.c.filter(f => { const x = D.centres.find(y => y[0] === f.properties.id); return x && (x[3] !== 'centre'); }))
-      .join('text').attr('transform', f => `translate(${path.centroid(f)})`).attr('dy', -8).text(f => D.centres.find(y => y[0] === f.properties.id)[2]);
-  }
-  if (sel) g.selectAll('path').filter(f => f && f.properties && f.properties.id === sel).attr('stroke', 'var(--hot)').attr('data-w', 3.5).attr('stroke-width', 3.5).attr('stroke-dasharray', null).raise();
+  return d3.geoPath(proj);
 }
-function mapCard(keyHTML) {
-  return `<div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of the selected metro"></svg><div class="tip" id="tip" hidden></div>
-    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div><div class="key">${keyHTML}</div></div>`;
+function hover(selection, name) {
+  const fig = document.getElementById('fig'), tip = d3.select('#tip');
+  selection.on('mousemove', (e, f) => { const r = fig.getBoundingClientRect(); tip.style('left', Math.min(e.clientX - r.left + 12, r.width - 200) + 'px').style('top', (e.clientY - r.top + 12) + 'px').text(name(f)).attr('hidden', null); }).on('mouseleave', () => tip.attr('hidden', true));
 }
+function layer(path, feats, o) {
+  const s = g.append('g').selectAll('path').data(feats).join('path').attr('d', path).attr('data-w', o.w || 1).attr('stroke-width', o.w || 1)
+    .attr('fill', o.fill || 'none').attr('fill-opacity', o.op ?? 1).attr('stroke', o.stroke || 'var(--mute)').attr('stroke-dasharray', o.dash || null);
+  if (o.click) { s.style('cursor', 'pointer').on('click', (e, f) => pick(o.click(f))); }
+  if (o.tip) hover(s, o.tip);
+  return s;
+}
+function highlight() { if (sel && g) g.selectAll('path').filter(f => f && f.properties && (f.properties.id === sel || 'm' + f.properties.id === sel)).attr('stroke', 'var(--hot)').attr('data-w', 3.5).attr('stroke-width', 3.5).attr('stroke-dasharray', null).raise(); }
+function drawCentres() {
+  const geo = G[metro] || { c: [], e: [], d: [] }, path = frame(geo.d.length ? geo.d : geo.c.concat(geo.e)); if (!path) return;
+  const CI = Object.fromEntries(D.centres.map(x => [x[0], x])), EI = Object.fromEntries(D.emp.map(x => [x[0], x]));
+  layer(path, geo.d, {});
+  layer(path, geo.e, { fill: f => EC[(EI[f.properties.id] || [])[3]] || '#999', op: .45, stroke: f => EC[(EI[f.properties.id] || [])[3]] || '#999', w: 1.5, dash: '4 2', click: f => f.properties.id, tip: f => { const x = EI[f.properties.id]; return x ? `${x[2]} · ${x[3]} · ${big(x[4])} jobs` : ''; } });
+  layer(path, geo.c, { fill: f => FC[(CI[f.properties.id] || [])[4]] || '#999', op: f => (CI[f.properties.id] || [])[3] === 'local' ? .55 : .85, stroke: 'var(--ink)', w: f => 1, dash: f => (CI[f.properties.id] || [])[3] === 'local' ? '3 2' : null, click: f => f.properties.id, tip: f => { const x = CI[f.properties.id]; return x ? `${x[2]} · ${x[4]}, ${x[5]} · ${big(x[6])} jobs` : ''; } });
+  g.append('g').selectAll('text').data(geo.c.filter(f => CI[f.properties.id] && CI[f.properties.id][3] !== 'centre' && CI[f.properties.id][3] !== 'local'))
+    .join('text').attr('transform', f => `translate(${path.centroid(f)})`).attr('dy', -8).text(f => CI[f.properties.id][2]);
+  highlight();
+}
+function drawDistricts(shade) {
+  const geo = G[metro] || { d: [] }, path = frame(geo.d); if (!path) return;
+  layer(path, geo.d, { fill: f => shade(f.properties.id) || 'none', op: .9, click: f => f.properties.id, tip: f => f.properties.name || '' });
+  highlight();
+}
+async function drawComm(shade, outline, tipf) {
+  const m = metro;
+  if (!COMM[m]) { try { COMM[m] = await fetch('comm/' + m + '.json').then(r => r.json()); } catch (e) { COMM[m] = { features: [] }; } }
+  if (m !== metro || !document.getElementById('fig')) return;
+  const feats = COMM[m].features, path = frame(feats); if (!path) return;
+  layer(path, feats, { fill: f => shade(f.properties.id) || 'var(--land)', op: .92, stroke: 'var(--land)', w: .4, click: f => f.properties.id, tip: f => tipf(f.properties.id) });
+  if (outline) layer(path, feats.filter(f => outline(f.properties.id)), { stroke: 'var(--hot)', w: 2 });
+  const geo = G[m]; if (geo) layer(path, geo.d, { stroke: 'var(--ink)', w: 1.2 });
+  highlight();
+}
+const mapCard = keyHTML => `<div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of the selected metro"></svg><div class="tip" id="tip" hidden></div>
+  <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div><div class="key">${keyHTML}</div></div>`;
+const keyOf = (keys, cmap, lab) => keys.map(k => `<span><i style="background:${cmap[k]}"></i>${esc(lab ? lab[k] : k)}</span>`).join('');
+const hoodsIn = () => H.filter(x => x[2] === metro);
 
 // ---- tabs
 function render() {
   for (const k in items) delete items[k];
-  document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(t)}<span class="n">${{ centres: D.centres.length, emp: D.emp.length, jh: D.jh.d.length, hoods: H ? H.length.toLocaleString() : '…', mom: D.mom.length, settle: D.settle.length.toLocaleString() }[k]}</span></button>`).join('');
+  document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(t)}<span class="n">${{ centres: D.centres.length, emp: D.emp.length, jh: H ? H.length.toLocaleString() : '…', hoods: H ? H.length.toLocaleString() : '…', mom: D.mom.length, settle: H ? H.length.toLocaleString() : '…' }[k]}</span></button>`).join('');
   const v = document.getElementById('view'), mt = D.metros[metro] || metro;
+  const needH = ['jh', 'hoods', 'settle'].includes(tab) && !H;
+  if (needH) { v.innerHTML = '<p class="card load">Loading community areas…</p>'; sheet(); return; }
   if (tab === 'centres' || tab === 'emp') {
-    const { c, e } = itemsFor();
-    c.forEach(x => reg(x[0], x[2], `Business centre · ${x[4]}, ${x[5]} · ${x[3] === 'cbd' ? 'CBD' : x[3] === 'major' ? 'major centre' : 'centre'}`,
+    const c = D.centres.filter(x => x[1] === metro), e = D.emp.filter(x => x[1] === metro);
+    c.forEach(x => reg(x[0], x[2], `Business centre · ${x[4]}, ${x[5]} · ${KIND[x[3]] || x[3]}`,
       `<div class="facts"><div><b>${big(x[6])}</b><span>jobs (LODES 2024)</span></div><div><b>${x[5] === 'CBD' ? '—' : x[7] + ' km'}</b><span>from the CBD</span></div><div><b>${pc(x[10])}</b><span>jobs paying $3,333+ a month</span></div><div><b>${x[11]}</b><span>jobs per resident</span></div></div>
        <h3>Jobs by group</h3><div class="bars">${Object.entries(x[9]).sort((a, b) => b[1] - a[1]).map(([k, s]) => `<div><span>${esc(k[0].toUpperCase() + k.slice(1))}</span><s style="width:${(s * 100).toFixed(1)}%"></s><em>${pc(s)}</em></div>`).join('')}</div>
-       ${x[8] ? `<p><span class="tag">flag</span> ${esc(x[8])}: jobs LODES places at a reporting address, set aside before typing.</p>` : ''}`));
+       ${x[8] ? `<p><span class="tag">flag</span> ${esc(x[8])}: jobs LODES places at a reporting address, set aside before typing.</p>` : ''}${x[3] === 'local' ? '<p class="muted">Found at the lower thresholds; its name is the community area holding most of its jobs and would get a naming review.</p>' : ''}`));
     e.forEach(x => reg(x[0], x[2] || x[0], `Employment district · ${x[3]}${x[6] ? ' · ' + x[6] : ''}`,
       `<div class="facts"><div><b>${big(x[4])}</b><span>jobs</span></div><div><b>${x[5]} km²</b><span>land</span></div><div><b>${Math.round(x[4] / x[5]).toLocaleString()}</b><span>jobs per km²</span></div></div>
        <h3>Jobs by sector</h3><div class="bars">${[['Manufacturing', 'mfg'], ['Wholesale', 'whsl'], ['Transport & warehousing', 'transp'], ['Construction', 'constr'], ['Utilities', 'util'], ['Airport land (of land)', 'airport_land']].map(([l, k]) => `<div><span>${l}</span><s style="width:${(x[7][k] * 100).toFixed(1)}%"></s><em>${pc(x[7][k])}</em></div>`).join('')}</div><p class="muted">Names come from the community area holding most of the jobs; they would get a local naming review if adopted.</p>`));
     const isC = tab === 'centres';
-    const key = isC ? [...new Set(c.map(x => x[4]))].map(k => `<span><i style="background:${FC[k]}"></i>${esc(k)}</span>`).join('') + `<span><i style="background:transparent;border:1.5px dashed var(--line)"></i>employment district</span>`
-      : ET.filter(k => e.some(x => x[3] === k)).map(k => `<span><i style="background:${EC[k]}"></i>${esc(k)}</span>`).join('') + `<span><i style="background:transparent;border:1.5px solid var(--ink)"></i>business centre</span>`;
+    const key = isC ? keyOf(FN.filter(k => c.some(x => x[4] === k)), FC) + `<span><i style="background:transparent;border:1.5px dashed var(--ink)"></i>local centre</span><span><i style="background:transparent;border:1.5px dashed var(--line)"></i>employment district</span>`
+      : keyOf(ET.filter(k => e.some(x => x[3] === k)), EC) + `<span><i style="background:transparent;border:1.5px solid var(--ink)"></i>business centre</span>`;
     let side;
     if (isC) {
-      const t = {}; D.centres.forEach(x => { t[x[4]] = t[x[4]] || {}; t[x[4]][x[5]] = (t[x[4]][x[5]] || 0) + 1; });
-      side = `<div class="card"><h3>All 490 centres</h3><p class="muted">Function by position. Function from the job mix after setting aside jobs reported at an agency or payroll address; position by distance from the metro's CBD.</p>
+      const t = {}, nl = D.centres.filter(x => x[3] === 'local'), lj = nl.reduce((a, x) => a + x[6], 0);
+      D.centres.forEach(x => { t[x[4]] = t[x[4]] || {}; t[x[4]][x[5]] = (t[x[4]][x[5]] || 0) + 1; });
+      side = `<div class="card"><h3>All ${D.centres.length.toLocaleString()} centres</h3>${prev('tab-centres')}<p class="muted">The 490 dense centres (4,000+ jobs per km², 10,000+ jobs) plus ${nl.length} local centres (${big(lj)} jobs) found at lower thresholds by metro size: under 1M residents 2,000 per km² and 5,000 jobs; 1–2.5M 2,500 and 6,000; larger 2,500 and 7,500, outside the dense centres and the employment districts. Function by position:</p>
         <div class="scroll"><table class="mx"><thead><tr><th>Function</th>${POS.map(p => `<th>${p}</th>`).join('')}<th>All</th></tr></thead><tbody>${FN.filter(f => t[f]).map(f => `<tr><td>${chip(f, FC)}</td>${POS.map(p => `<td>${t[f][p] || ''}</td>`).join('')}<td><b>${Object.values(t[f]).reduce((a, b) => a + b, 0)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
     } else {
       const jt = {}; D.emp.forEach(x => jt[x[3]] = (jt[x[3]] || 0) + x[4]);
       side = `<div class="card"><h3>All ${D.emp.length} districts</h3><p class="muted">Tracts outside the business centres with 500+ jobs, 150+ jobs per km² and half or more of their jobs industrial (or 30%+ airport land), joined on land; 8,000+ jobs. Together ${big(D.emp.reduce((a, x) => a + x[4], 0))} jobs, 28% of the covered metros' industrial and logistics jobs; the dense centres hold 9%.</p>${sumBars(ET.map(k => [k, jt[k] || 0, big(jt[k] || 0) + ' jobs']), k => EC[k])}</div>`;
     }
-    const rows = isC ? c.map(x => ({ id: x[0], v: [x[2], x[4], x[5], x[6], x[8]] })) : e.map(x => ({ id: x[0], v: [x[2] || x[0], x[3], x[6], x[4], x[5]] }));
-    const cols = isC ? [['name', 'Centre'], ['fn', 'Function', 0, v => chip(v, FC)], ['pos', 'Position'], ['jobs', 'Jobs', 1, big], ['fl', 'Flag', 0, v => v ? `<span class="tag">${esc(v)}</span>` : '']]
+    const rows = isC ? c.map(x => ({ id: x[0], v: [x[2], KIND[x[3]] ? KIND[x[3]].split(' (')[0] : x[3], x[4], x[5], x[6], x[8]] })) : e.map(x => ({ id: x[0], v: [x[2] || x[0], x[3], x[6], x[4], x[5]] }));
+    const cols = isC ? [['name', 'Centre'], ['kind', 'Kind'], ['fn', 'Function', 0, v => chip(v, FC)], ['pos', 'Position'], ['jobs', 'Jobs', 1, big], ['fl', 'Flag', 0, v => v ? `<span class="tag">${esc(v)}</span>` : '']]
       : [['name', 'District'], ['type', 'Type', 0, v => chip(v, EC)], ['port', 'Port'], ['jobs', 'Jobs', 1, big], ['km2', 'km²', 1]];
     v.innerHTML = `<div class="grid"><div>${mapCard(key)}</div><div style="display:grid;gap:16px;align-content:start">${panelHTML() || side}</div></div>
       <div class="card" style="margin-top:16px"><h3>${esc(mt)}: ${isC ? c.length + ' business centres' : e.length + ' employment districts'}</h3>${(isC ? c : e).length ? tableHTML(cols, rows, 'list') : '<p class="muted">None in this metro.</p>'}</div>${tabNote()}`;
-    drawMap(null);
+    drawCentres();
   } else if (tab === 'jh') {
-    const L = D.jh[jlv].filter(x => x[1] === metro);
-    L.forEach(x => reg(x[0], x[2], `${jlv === 'd' ? 'District' : 'Sub-district'} · ${x[3]}`, `<div class="facts"><div><b>${big(x[4])}</b><span>jobs</span></div><div><b>${big(x[5])}</b><span>resident workers</span></div><div><b>${x[6]}</b><span>jobs per resident worker</span></div><div><b>${pc(x[7])}</b><span>of resident workers work inside</span></div></div>`));
-    const byR = {}; D.jh[jlv].forEach(x => byR[x[3]] = (byR[x[3]] || 0) + 1);
-    const role = Object.fromEntries(D.jh.d.filter(x => x[1] === metro).map(x => [x[0], x[3]]));
-    v.innerHTML = `<div class="grid"><div>${mapCard(ROLE.map(k => `<span><i style="background:${RC[k]}"></i>${k}</span>`).join(''))}</div><div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>Jobs per resident worker</h3><p class="muted">LODES 2024 commutes (all jobs, cross-state flows included). Employment centre 2.0+, job-rich 1.25–2, balanced 0.8–1.25, residential 0.5–0.8, bedroom under 0.5. The map shades districts.</p>${sumBars(ROLE.map(k => [k, byR[k] || 0, (byR[k] || 0) + ' ' + (jlv === 'd' ? 'districts' : 'sub-districts')]), k => RC[k])}</div>`}</div></div>
-      <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1">${esc(mt)}</h3><button type="button" class="btn" id="jlv">${jlv === 'd' ? 'Show sub-districts' : 'Show districts'}</button></div>
-      ${tableHTML([['name', jlv === 'd' ? 'District' : 'Sub-district'], ['role', 'Role', 0, k => chip(k, RC)], ['jobs', 'Jobs', 1, big], ['res', 'Resident workers', 1, big], ['r', 'Jobs per worker', 1], ['self', 'Work inside', 1, pc]], L.map(x => ({ id: x[0], v: [x[2], x[3], x[4], x[5], x[6], x[7]] })), 'list')}</div>${tabNote()}`;
-    drawMap(id => RC[role[id]]);
+    const LV = { c: 'Community areas', sd: 'Sub-districts', d: 'Districts' };
+    let L;
+    if (jlv === 'c') L = hoodsIn().filter(x => x[7]).map(x => [x[0], x[2], x[1], x[7], null, null, x[8], x[9]]);
+    else L = D.jh[jlv].filter(x => x[1] === metro);
+    L.forEach(x => reg(x[0], x[2], `${LV[jlv].replace(/s$/, '')} · ${x[3]}`, `<div class="facts">${x[4] != null ? `<div><b>${big(x[4])}</b><span>jobs</span></div><div><b>${big(x[5])}</b><span>resident workers</span></div>` : ''}<div><b>${x[6]}</b><span>jobs per resident worker</span></div><div><b>${x[7] == null ? '—' : pc(x[7])}</b><span>of resident workers work inside</span></div></div>`));
+    const all = jlv === 'c' ? H.filter(x => x[7]).map(x => x[7]) : D.jh[jlv].map(x => x[3]), byR = {}; all.forEach(r => byR[r] = (byR[r] || 0) + 1);
+    const role = Object.fromEntries(L.map(x => [x[0], x[3]]));
+    const levBtns = ['c', 'sd', 'd'].map(k => `<button type="button" class="btn" data-jlv="${k}" aria-pressed="${jlv === k}">${LV[k]}</button>`).join('');
+    v.innerHTML = `<div class="grid"><div>${jlv === 'sd' ? '<div class="card"><p class="muted">Sub-districts have no shapes on this page; see the table, or switch to community areas or districts for a map.</p></div>' : mapCard(keyOf(ROLE, RC))}</div><div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>Jobs per resident worker</h3>${prev('tab-jh')}<p class="muted">LODES 2024 commutes (all jobs, cross-state flows included), now also by community area, the more local level your note asked for. Employment centre 2.0+, job-rich 1.25–2, balanced 0.8–1.25, residential 0.5–0.8, bedroom under 0.5; "work inside" is the share of resident workers who work in the same area.</p><div class="mark">${levBtns}</div>${sumBars(ROLE.map(k => [k, byR[k] || 0, (byR[k] || 0).toLocaleString() + ' ' + LV[jlv].toLowerCase()]), k => RC[k])}</div>`}</div></div>
+      <div class="card" style="margin-top:16px"><h3>${esc(mt)}: ${L.length} ${LV[jlv].toLowerCase()}</h3>
+      ${tableHTML([['name', LV[jlv].replace(/s$/, '')], ['role', 'Role', 0, k => chip(k, RC)], ['r', 'Jobs per worker', 1], ['self', 'Work inside', 1, v => v == null ? '' : pc(v)]], L.map(x => ({ id: x[0], v: [x[2], x[3], x[6], x[7]] })), 'list')}</div>${tabNote()}`;
+    if (jlv === 'c') drawComm(id => RC[role[id]], null, id => { const x = H.find(y => y[0] === id); return x ? `${x[1]} · ${x[7] || 'no workers'}${x[8] != null ? ' · ' + x[8] + ' jobs per worker' : ''}` : ''; });
+    else if (jlv === 'd') drawDistricts(id => RC[role[id]]);
   } else if (tab === 'hoods') {
-    if (!H) { v.innerHTML = '<p class="card load">Loading community areas…</p>'; return; }
     const cnt = {}, pop = {}; H.forEach(x => { cnt[x[3]] = (cnt[x[3]] || 0) + 1; pop[x[3]] = (pop[x[3]] || 0) + x[4]; });
     const types = Object.keys(cnt).sort((a, b) => pop[b] - pop[a]), cmap = Object.fromEntries(types.map((k, i) => [k, PAL[i % PAL.length]]));
-    const L = H.filter(x => x[2] === metro && (!q || x[1].toLowerCase().includes(q) || x[3].toLowerCase().includes(q)));
+    const M = hoodsIn(), L = M.filter(x => !q || x[1].toLowerCase().includes(q) || x[3].toLowerCase().includes(q)), ty = Object.fromEntries(M.map(x => [x[0], x[3]]));
     L.forEach(x => reg(x[0], x[1], `Community area · ${x[3]}`, `<div class="facts"><div><b>${big(x[4])}</b><span>residents 2025</span></div></div>`));
-    const mc = {}; H.filter(x => x[2] === metro).forEach(x => mc[x[3]] = (mc[x[3]] || 0) + x[4]);
-    v.innerHTML = `<div class="grid"><div class="card"><h3>All ${H.length.toLocaleString()} community areas, by residents</h3><p class="muted">First match: workplace district (3+ jobs per employed resident), student quarter (18–24s 30%+), seasonal and resort (seasonal homes 25%+), retirement (65+ 35%+), high-rise urban or suburban towers (homes in 20+ unit buildings 40%+), apartment neighbourhood (5+ units 50%+), pre-war (built before 1940 35%+), rural and small-town, new-growth (2000+ 45%+), postwar (1940–79 50%+), late-century (1980–99 40%+), else mixed-era. No race, ethnicity, birthplace, vote or religion field is read.</p>${sumBars(types.map(k => [k, pop[k], big(pop[k]) + ' · ' + cnt[k]]), k => cmap[k])}</div>
-      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>${esc(mt)}</h3>${sumBars(types.filter(k => mc[k]).map(k => [k, mc[k], big(mc[k])]), k => cmap[k])}</div>`}</div></div>
+    v.innerHTML = `<div class="grid"><div>${mapCard(keyOf(types.filter(k => M.some(x => x[3] === k)), cmap))}</div>
+      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>All ${H.length.toLocaleString()} community areas, by residents</h3><p class="muted">First match: workplace district (3+ jobs per employed resident), student quarter (18–24s 30%+), seasonal and resort (seasonal homes 25%+), retirement (65+ 35%+), high-rise urban or suburban towers (homes in 20+ unit buildings 40%+), apartment neighbourhood (5+ units 50%+), pre-war (built before 1940 35%+), rural and small-town, new-growth (2000+ 45%+), postwar (1940–79 50%+), late-century (1980–99 40%+), else mixed-era. No race, ethnicity, birthplace, vote or religion field is read.</p>${sumBars(types.map(k => [k, pop[k], big(pop[k]) + ' · ' + cnt[k]]), k => cmap[k])}</div>`}</div></div>
       <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">${esc(mt)}: ${L.length} community areas</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter community areas"></div>
       ${tableHTML([['name', 'Community area'], ['type', 'Type', 0, k => chip(k, cmap)], ['pop', 'Residents', 1, big]], L.map(x => ({ id: x[0], v: [x[1], x[3], x[4]] })), 'list')}</div>${tabNote()}`;
+    drawComm(id => cmap[ty[id]], null, id => { const x = H.find(y => y[0] === id); return x ? `${x[1]} · ${x[3]}` : ''; });
   } else if (tab === 'mom') {
     const order = ['Broad-based growth', 'Led by', 'In step', 'Lagging', 'Shrinking'], col = k => ({ 'Broad-based growth': '#1d7a4f', 'Led by': '#2fb35a', 'In step': '#a3a3a3', 'Lagging': '#e08a00', 'Shrinking': '#c0392b' })[order.find(o => k.startsWith(o))];
     const groups = {}; D.mom.forEach(x => { const k = order.find(o => x[3].startsWith(o)); groups[k] = (groups[k] || 0) + 1; });
@@ -217,13 +241,17 @@ function render() {
       <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">Metro and micro areas</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter areas"></div>
       ${tableHTML([['name', 'Area'], ['type', 'Type', 0, k => `<i class="dot" style="background:${col(k)}"></i>${esc(k)}`], ['ch', 'Change', 1, v => (v > 0 ? '+' : '') + v + '%'], ['vs', 'vs nation', 1, v => (v > 0 ? '+' : '') + v], ['j', 'Jobs 2019', 1, big]], L.map(x => ({ id: 'm' + x[0], v: [x[1], x[3], x[5], x[6], x[4]] })), 'list')}</div>${tabNote()}`;
   } else if (tab === 'settle') {
-    const L = D.settle.filter(x => x[3] === metro);
-    L.forEach(x => reg('s' + x[0] + x[1], x[2] || x[1], CASE[x[0]], `<div class="facts"><div><b>${big(x[4])}</b><span>residents</span></div></div><p>${esc(x[5])}</p>`));
-    const n = {}, p = {}; D.settle.forEach(x => { n[x[0]] = (n[x[0]] || 0) + 1; p[x[0]] = (p[x[0]] || 0) + x[4]; });
-    v.innerHTML = `<div class="grid"><div class="card"><h3>Where the settlement type reads wrong</h3><p class="muted">Today each tract is typed by residents per square mile within 3 km, jobs per square mile and whether its county is metropolitan. Three kinds of case across the covered metros:</p>${sumBars(Object.keys(CASE).map(k => [CASE[k], p[k] || 0, big(p[k] || 0) + ' · ' + (n[k] || 0) + ' areas']), null)}
-      <p class="muted"><b>A</b>: suburb tracts 10+ km from any urban or dense-suburb tract of their metro, towns such as Salisbury NC, Anderson SC, Medina OH and Gallatin TN, which a metropolitan county cannot call a small town; a satellite-town class would fix them. <b>B</b>: urban by density but 75%+ single-family homes (La Puente, Eastpointe, Taylorsville): dense single-family suburbs; housing form could split urban into urban and dense single-family. <b>C</b>: barely occurs.</p></div>
-      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || ''}</div></div>
-      <div class="card" style="margin-top:16px"><h3>${esc(mt)}: ${L.length} cases</h3>${L.length ? tableHTML([['name', 'Community area'], ['case', 'Case', 0, k => esc(CASE[k])], ['pop', 'Residents', 1, big], ['d', 'Detail']], L.map(x => ({ id: 's' + x[0] + x[1], v: [x[2] || x[1], x[0], x[4], x[5]] })), 'list') : '<p class="muted">None in this metro.</p>'}</div>${tabNote()}`;
+    const M = hoodsIn(), nw = Object.fromEntries(M.map(x => [x[0], x[6]])), ch = M.filter(x => x[5] && x[6] && x[5] !== x[6]);
+    ch.forEach(x => reg(x[0], x[1], `Community area · ${STL[x[5]] || x[5]} → ${STL[x[6]] || x[6]}`, `<div class="facts"><div><b>${big(x[4])}</b><span>residents</span></div></div><p class="muted">Majority type of its residents' tracts, today and in the draft.</p>`));
+    const moves = Object.entries(D.sv_pop).sort((a, b) => b[1] - a[1]);
+    const nat = {}; H.forEach(x => { if (x[6]) nat[x[6]] = (nat[x[6]] || 0) + x[4]; });
+    v.innerHTML = `<div class="grid"><div>${mapCard(keyOf(ST.filter(k => M.some(x => x[6] === k)), SC, STL) + '<span><i style="background:transparent;border:2px solid var(--hot)"></i>type changes</span>')}</div>
+      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>Settlement type, draft 2</h3>${prev('tab-settle')}<p class="muted">From your notes. <b>Satellite town</b>: a detached part of the metro's built-up area (urban, dense-suburb and suburb tracts joined on land) under 250,000 residents and 8 km or more from the part holding the CBD, such as Salisbury NC, West Bend WI, Frederick MD or New Bedford MA. <b>Dense suburb</b> now also takes tracts that are urban by residential density but 75%+ single-family homes (La Puente, Eastpointe, West McKinney); downtowns typed urban by jobs stay urban. Tracts that change:</p>
+        ${sumBars(moves.map(([k, p]) => [k, p, big(p) + ' · ' + D.sv_tracts[k].toLocaleString() + ' tracts', k.split('>').map(s => STL[s] || s).join(' → ')]), null)}
+        <p class="muted">Covered metros' residents by draft type: ${ST.filter(k => nat[k]).map(k => `${STL[k]} ${big(nat[k])}`).join(' · ')}.</p></div>`}</div></div>
+      <div class="card" style="margin-top:16px"><h3>${esc(mt)}: ${ch.length} community areas change type</h3>${ch.length ? tableHTML([['name', 'Community area'], ['old', 'Today', 0, k => chip(k, SC, STL[k])], ['new', 'Draft', 0, k => chip(k, SC, STL[k])], ['pop', 'Residents', 1, big]], ch.map(x => ({ id: x[0], v: [x[1], x[5], x[6], x[4]] })), 'list') : '<p class="muted">None in this metro.</p>'}</div>${tabNote()}`;
+    const chg = new Set(ch.map(x => x[0]));
+    drawComm(id => SC[nw[id]], id => chg.has(id), id => { const x = H.find(y => y[0] === id); return x ? `${x[1]} · ${STL[x[6]] || x[6]}${x[5] !== x[6] ? ' (today ' + (STL[x[5]] || x[5]) + ')' : ''}` : ''; });
   }
   sheet();
 }
@@ -232,25 +260,25 @@ function sheet() {
   document.getElementById('sheet').innerHTML = ids.length ? `<thead><tr><th>Item</th><th>Tab</th><th>Mark</th><th>Note</th></tr></thead><tbody>${ids.map(id => `<tr><td>${esc(notes[id].name || id)}</td><td class="muted">${esc((TABS.find(t => t[0] === notes[id].tab) || ['', ''])[1])}</td><td>${mk(id)}</td><td>${esc(notes[id].text || '')}</td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="muted">Nothing marked yet.</td></tr></tbody>';
 }
 function pick(id) { sel = sel === id ? null : id; render(); const p = document.querySelector('.panel'); if (p && sel && window.innerWidth < 900) p.scrollIntoView({ block: 'nearest' }); }
-async function save(id, patch) {
+async function save(id, patch, box) {
   const nm = id.startsWith('tab-') ? 'Overall: ' + (TABS.find(t => 'tab-' + t[0] === id) || ['', id])[1] : (items[id] ? items[id].name : id);
   const cur = Object.assign({}, notes[id] || {}, patch, { item: id, tab, metro, name: nm, updated: new Date().toISOString() });
   notes[id] = cur; sheet();
-  const s = document.getElementById('saved');
-  if (!db) { if (s) s.textContent = 'Kept in this tab only: open the page on claude.ai to save.'; return; }
-  try { await db.doc('notes/' + id).set(cur); if (s) s.textContent = 'Saved'; } catch (e) { if (s) s.textContent = 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
+  const s = box.querySelector('.save');
+  if (!db) { s.textContent = 'Kept in this tab only: open the page on claude.ai to save.'; return; }
+  try { await db.doc('notes/' + id).set(cur); s.textContent = 'Saved'; } catch (e) { s.textContent = 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,tr.row,th'); if (!t) return;
   if (t.dataset.tab) { tab = t.dataset.tab; sel = null; sortK = null; q = ''; render(); }
   else if (t.matches('tr.row')) pick(t.dataset.id);
   else if (t.matches('th') && t.dataset.k) { sortD = sortK === t.dataset.k ? -sortD : -1; sortK = t.dataset.k; render(); }
-  else if (t.id === 'jlv') { jlv = jlv === 'd' ? 'sd' : 'd'; sel = null; render(); }
+  else if (t.dataset.jlv) { jlv = t.dataset.jlv; sel = null; render(); }
   else if (t.id === 'zin' && zoom) svg.transition().call(zoom.scaleBy, 1.6);
   else if (t.id === 'zout' && zoom) svg.transition().call(zoom.scaleBy, 1 / 1.6);
-  else if (t.dataset.st || t.id === 'savebtn') {
+  else if (t.dataset.st || t.dataset.save) {
     const box = t.closest('.card'), id = box.classList.contains('panel') ? sel : 'tab-' + tab, n = notes[id] || {}, text = box.querySelector('textarea').value;
-    save(id, t.dataset.st ? { status: n.status === t.dataset.st ? '' : t.dataset.st, text } : { text });
+    save(id, t.dataset.st ? { status: n.status === t.dataset.st ? '' : t.dataset.st, text } : { text }, box);
     if (t.dataset.st) box.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === notes[id].status)));
   }
 });
@@ -264,11 +292,11 @@ document.getElementById('metro').addEventListener('change', e => { metro = e.tar
     document.getElementById('metro').innerHTML = ms.map(([k, t]) => `<option value="${esc(k)}"${k === metro ? ' selected' : ''}>${esc(t)}</option>`).join('');
     render();
     fetch('hoods.json').then(r => r.json()).then(h => { H = h; render(); });
-  } catch (e) { document.getElementById('load').textContent = 'The data did not load. Reload the page to try again.'; }
+  } catch (e) { const l = document.getElementById('load'); if (l) l.textContent = 'The data did not load. Reload the page to try again.'; }
   try {
     db = window.claude ? await window.claude.use('db') : null;
     if (db) db.collection('notes').onSnapshot(snap => { const m = {}; snap.docs.forEach(x => { m[x.id] = Object.assign({}, x.data()); }); notes = m; if (D) { sheet(); document.querySelectorAll('tr.row').forEach(r => { const c = r.lastElementChild; if (c) c.innerHTML = mk(r.dataset.id); }); } }, () => { });
-    const s = document.getElementById('saved'); if (s && db) s.textContent = '';
+    document.querySelectorAll('.save').forEach(s => { if (db) s.textContent = ''; });
   } catch (e) { db = null; }
 })();
 }
