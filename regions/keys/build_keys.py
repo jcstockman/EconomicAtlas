@@ -39,6 +39,7 @@ import argparse, collections, csv, gzip, io, os, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "pieces"))
+sys.path.insert(0, os.path.join(HERE, "..", "typologies"))   # typ_common: payroll addresses (typologies release A)
 import build_crosswalk as bx  # noqa: E402
 
 LODES = "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/wac/{st}_wac_S000_{jt}_{yr}.csv.gz"
@@ -172,6 +173,22 @@ def lodes_keys(area_of):
                     if jt == "JT00":
                         for k in range(3):
                             bands[p][k] += int(row[ix[f"CE0{k + 1}"]])
+    # jobs reported at payroll addresses moved to where they are worked (regions/typologies/payroll_adjust.py; typologies
+    # release A, owner's decision 2026-12-18: everywhere): school-district and college offices (NAICS 61, public: state
+    # and local), home-care agencies (62) and payroll or staffing firms (56, both private), with their earnings bands
+    import typ_common
+    for t, d in typ_common.payroll_delta(bx.CACHE).items():
+        p = area_of.get(t)
+        if not p: continue
+        keys["jobs_total"][p] += d[0]
+        for i, s in enumerate(CNS, 1):
+            if d[i]:
+                keys[f"jobs_{s}"][p] += d[i]
+                if i in (14, 16): keys[f"jobs_private_{s}"][p] += d[i]; keys["jobs_private_total"][p] += d[i]
+    for t, d in typ_common.payroll_bands(bx.CACHE).items():
+        p = area_of.get(t)
+        if p:
+            for k in range(3): bands[p][k] += d[k]
     for p in list(keys["jobs_total"]):
         keys["jobs_federal"][p] = keys["jobs_federal_total"][p]  # LODES federal; build_keys replaces it with gov_keys
         keys["jobs_state_local"][p] = max(0, keys["jobs_total"][p] - keys["jobs_private_total"][p] - keys["jobs_federal"][p])

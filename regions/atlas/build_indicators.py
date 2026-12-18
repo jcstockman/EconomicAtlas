@@ -125,6 +125,11 @@ OUT_COMP = {"le_weight": "residents with a life expectancy estimate (ACS 2020-20
 import tract_sources as tsrc  # noqa: E402
 PLACES_COMP = ["places_adults"] + [f"places_{m}" for m in tsrc.PLACES_MEASURES]
 SETTLE_COMP = [f"settle_{t}" for t in tsrc.SETTLEMENT]
+# the nine-class settlement type (typologies release B, 2026-12-18; regions/typologies/settlement_v2.py): the six classes
+# refined in the covered metros, for the Metro Viewer; the six-class type stays the one the other builds use
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "typologies"))
+import settlement_v2 as sv2  # noqa: E402
+SETTLE2_COMP = [f"settle2_{t}" for t in sv2.SETTLEMENT2]
 # presidential votes and religion (regions/pillars/build_politics.py, politics_tracts.csv.gz; 2026-12-07): precinct votes
 # placed on tracts, citizens of voting age, Religion Census 2020 adherents shared to tracts by population; Democratic minus
 # Republican votes are kept as one signed component so that a margin is a ratio of two sums
@@ -490,7 +495,11 @@ def main():
             ccomp[ca][n] = coc[ca][n]
     # CDC PLACES (adults x prevalence) and settlement type (residents by type of their tract)
     pl, pl_notes = tsrc.places(tracts)
-    st, st_notes = tsrc.settlement(tracts, tpop, tland, tpts, county_of=lambda g: units[unit_of[g]]["county_fips"])   # CT: planning regions
+    st_ex = {}
+    st, st_notes = tsrc.settlement(tracts, tpop, tland, tpts, county_of=lambda g: units[unit_of[g]]["county_fips"], extra=st_ex)   # CT: planning regions
+    st_metro = {g: comm_head[comm_of[g]]["metro"] for g in tracts if comm_of.get(g) in comm_head and comm_head[comm_of[g]]["metro"]}
+    st2, st_town = sv2.refine(st, st_metro, tpop, tland, tpts, st_ex["dens"], st_ex["jobs"], sv2.cbd_tracts())
+    print("settlement (nine classes, covered metros):", dict(collections.Counter(st2[g] for g in st_metro)), "satellite towns:", len(set(st_town.values())), flush=True)
     print("PLACES:", dict(pl_notes), "\nsettlement:", dict(st_notes), flush=True)
     xc, sxc, cxc = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for g in tracts:
@@ -500,7 +509,7 @@ def main():
             ad = pl[g][0]; add["places_adults"] = ad
             for m_, v in pl[g][1].items():
                 add[f"places_{m_}"] = ad * v / 100
-        add[f"settle_{st[g]}"] = tpop.get(g, 0.0)
+        add[f"settle_{st[g]}"] = tpop.get(g, 0.0); add[f"settle2_{st2[g]}"] = tpop.get(g, 0.0)
         for n, v in add.items():
             xc[k][n] += v
             if sa:
@@ -508,13 +517,13 @@ def main():
             if ca:
                 cxc[ca][n] += v
     for k in units:
-        for n in PLACES_COMP + SETTLE_COMP:
+        for n in PLACES_COMP + SETTLE_COMP + SETTLE2_COMP:
             comp[k][n] = xc[k][n] if (n.startswith("settle") or xc[k]["places_adults"]) else None
     for sa in sub_piece:
-        for n in PLACES_COMP + SETTLE_COMP:
+        for n in PLACES_COMP + SETTLE_COMP + SETTLE2_COMP:
             scomp[sa][n] = sxc[sa][n] if (n.startswith("settle") or sxc[sa]["places_adults"]) else None
     for ca in comm_head:
-        for n in PLACES_COMP + SETTLE_COMP:
+        for n in PLACES_COMP + SETTLE_COMP + SETTLE2_COMP:
             ccomp[ca][n] = cxc[ca][n] if (n.startswith("settle") or cxc[ca]["places_adults"]) else None
 
     # presidential votes and religion (build_politics.py): tract sums
@@ -576,7 +585,7 @@ def main():
                     combo_val[cb][name] = data.get(cb, {}).get(l)
     combo_of = {m: cb for cb, ms in combos.items() for m in ms}
 
-    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi", "park_sqmi", "inst_sqmi", "resland_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + list(POL_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
+    names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi", "park_sqmi", "inst_sqmi", "resland_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + SETTLE2_COMP + list(POL_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
     with open(os.path.join(HERE, "components_units.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["unit_id"] + names)
@@ -754,6 +763,8 @@ def main():
             ind = indicators(c)
             sh = {t: c[f"settle_{t}"] or 0 for t in tsrc.SETTLEMENT}
             ind["settlement_type"] = max(tsrc.SETTLEMENT, key=lambda t: sh[t]) if sum(sh.values()) else ""
+            sh2 = {t: c[f"settle2_{t}"] or 0 for t in sv2.SETTLEMENT2}
+            ind["settlement2_type"] = max(sv2.SETTLEMENT2, key=lambda t: sh2[t]) if sum(sh2.values()) else ""
             out.append({**head, **ind})
             land_of.setdefault(lvl, {})[head[list(head)[0]]] = round(c["land_sqmi"], 3) if c["land_sqmi"] is not None else None
         with open(os.path.join(HERE, f"indicators_{lvl}.csv"), "w", newline="") as fh:
@@ -787,12 +798,13 @@ def main():
             for j, v in enumerate(r):
                 if v is not None:
                     r[j] = float(v) if "." in v else int(v)
-    # settlement type per area: the type of tract holding the most residents (categorical, not added up)
-    js["settlement"] = {"types": tsrc.SETTLEMENT, "labels": [tsrc.SETTLEMENT_LABEL[t] for t in tsrc.SETTLEMENT],
-                        "rule": "the settlement type of tract holding the most residents (ACS 2020-2024)", "levels": {}}
+    # settlement type per area: the type of tract holding the most residents (categorical, not added up); since
+    # typologies release B (2026-12-18) the Metro Viewer shows the nine-class type (regions/typologies/settlement_v2.py)
+    js["settlement"] = {"types": sv2.SETTLEMENT2, "labels": [sv2.LABEL2[t] for t in sv2.SETTLEMENT2],
+                        "rule": "the nine-class settlement type of tract holding the most residents (ACS 2020-2024)", "levels": {}}
     for lvl, kc in keycol.items():
-        js["settlement"]["levels"][lvl] = {r[kc]: tsrc.SETTLEMENT.index(r["settlement_type"]) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))
-                                           if r["settlement_type"]}
+        js["settlement"]["levels"][lvl] = {r[kc]: sv2.SETTLEMENT2.index(r["settlement2_type"]) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))
+                                           if r["settlement2_type"]}
     js["land_sqmi"] = {k: v for k, v in land_of.items() if k in keycol}   # land area per area and level (square miles); community
     # areas are left out of indicators.json: they go in per-metro files (build_community_files.py)
     json.dump(js, open(os.path.join(HERE, "indicators.json"), "w"), separators=(",", ":"))

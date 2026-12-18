@@ -285,17 +285,17 @@ table.l.cmp th.n { text-align: right; }
 :root { --pl-seq-0: #b7d3f6; --pl-seq-1: #86b6ef; --pl-seq-2: #5598e7; --pl-seq-3: #2a78d6; --pl-seq-4: #1c5cab; --pl-seq-5: #104281;
   --pl-g1: #2a78d6; --pl-g2: #eb6834; --pl-g3: #1baf7a; --pl-g4: #eda100; --pl-g5: #e87ba4;
   --pl-c1: #1c5cab; --pl-c2: #e69f00; --pl-c3: #009e73; --pl-c4: #cc79a7; --pl-c5: #56b4e9; --pl-c6: #d55e00; --pl-c7: #ddcc77; --pl-c8: #882255; --pl-c9: #7a6a4f;
-  --st-urban: #440154; --st-dense: #414487; --st-suburb: #2a788e; --st-exurb: #22a884; --st-town: #7ad151; --st-rural: #e3cf1b; }
+  --st-0: #440154; --st-1: #472d7b; --st-2: #3b528b; --st-3: #2c728e; --st-4: #21918c; --st-5: #28ae80; --st-6: #5ec962; --st-7: #addc30; --st-8: #e3cf1b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --pl-seq-0: #0d366b; --pl-seq-1: #184f95; --pl-seq-2: #1c5cab; --pl-seq-3: #2a78d6; --pl-seq-4: #6da7ec; --pl-seq-5: #b7d3f6;
   --pl-g1: #3987e5; --pl-g2: #d95926; --pl-g3: #199e70; --pl-g4: #c98500; --pl-g5: #d55181;
   --pl-c1: #4f8fe0; --pl-c2: #f0a04b; --pl-c3: #2fb38a; --pl-c4: #e8a5d0; --pl-c5: #a8e6ff; --pl-c6: #c75a1d; --pl-c7: #f3e7a6; --pl-c8: #b5446b; --pl-c9: #d9d4c7;
-  --st-urban: #b98ee6; --st-dense: #7f93e8; --st-suburb: #4fb6cc; --st-exurb: #4fd3a6; --st-town: #a6e070; --st-rural: #fde725; } }
+  --st-0: #b98ee6; --st-1: #9b8fe8; --st-2: #7f93e8; --st-3: #5aa6d6; --st-4: #4fb6cc; --st-5: #4fd3a6; --st-6: #7fdc7a; --st-7: #c2e85a; --st-8: #fde725; } }
 :root[data-theme="dark"] {
   --pl-seq-0: #0d366b; --pl-seq-1: #184f95; --pl-seq-2: #1c5cab; --pl-seq-3: #2a78d6; --pl-seq-4: #6da7ec; --pl-seq-5: #b7d3f6;
   --pl-g1: #3987e5; --pl-g2: #d95926; --pl-g3: #199e70; --pl-g4: #c98500; --pl-g5: #d55181;
   --pl-c1: #4f8fe0; --pl-c2: #f0a04b; --pl-c3: #2fb38a; --pl-c4: #e8a5d0; --pl-c5: #a8e6ff; --pl-c6: #c75a1d; --pl-c7: #f3e7a6; --pl-c8: #b5446b; --pl-c9: #d9d4c7;
-  --st-urban: #b98ee6; --st-dense: #7f93e8; --st-suburb: #4fb6cc; --st-exurb: #4fd3a6; --st-town: #a6e070; --st-rural: #fde725; }
+  --st-0: #b98ee6; --st-1: #9b8fe8; --st-2: #7f93e8; --st-3: #5aa6d6; --st-4: #4fb6cc; --st-5: #4fd3a6; --st-6: #7fdc7a; --st-7: #c2e85a; --st-8: #fde725; }
 .plv { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 body:not([data-view="metro"]) #plv { display: none; }
 body[data-view="metro"] > .toolbar, body[data-view="metro"] > .app, body[data-view="metro"] header .search { display: none; }
@@ -361,9 +361,12 @@ table.pl-t tr.cur td { background: color-mix(in srgb, var(--accent) 14%, transpa
 .pl-dk-row .sw { display: inline-flex; align-items: center; gap: 4px; }
 .pl-dk-row .pl-sw { width: 12px; height: 9px; }
 .pl-dk-g { font-family: var(--font-display); font-stretch: 80%; font-weight: 600; font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); min-width: 74px; }
-.pl-ctr { fill: var(--ctr); fill-opacity: 0.12; stroke: var(--ctr); stroke-width: 1.2; stroke-dasharray: 4 2; vector-effect: non-scaling-stroke; }
+.pl-ctr { fill: var(--ctr); fill-opacity: 0.12; stroke: var(--ctr); stroke-width: 1.4; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pl-ctr-local { stroke-width: 1.1; stroke-dasharray: 4 2; fill-opacity: 0.08; }
+.pl-emp { fill-opacity: 0.16; stroke-width: 1; stroke-dasharray: 1.5 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.pl-emp-pt { stroke: var(--surface); stroke-width: 1.2; cursor: pointer; }
 .pl-ctr-pt, .pl-dk-centres { fill: var(--ctr); stroke: var(--surface); stroke-width: 1.2; background: var(--ctr); border-radius: 50%; }
-.pl-ctr-pt { cursor: default; }
+.pl-ctr-pt { cursor: pointer; }
 .pl-ctr-pt-cbd { stroke-width: 2; }
 .pl-ctr-lab { font: 600 11px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; text-anchor: middle; pointer-events: none; }
 .pl-dk-special { background: repeating-linear-gradient(45deg, var(--nodata) 0 3px, var(--surface) 3px 5px); }
@@ -428,6 +431,9 @@ table.pl-prof td:nth-child(2) { font-weight: 600; }
 .pl-tier.derived { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
 .pl-tier.estimated { text-decoration: underline dashed var(--muted); text-underline-offset: 3px; }
 .pl-flag { color: var(--muted); font-weight: 600; margin-left: 2px; cursor: help; }
+ul.pl-types { margin: 4px 0 8px; padding-left: 18px; } ul.pl-types li { margin: 2px 0; }
+button.pl-swb { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 4px; padding: 1px 4px; margin: 0 2px 2px 0; cursor: pointer; }
+button.pl-swb:hover, button.pl-swb:focus-visible { border-color: var(--hair); } button.pl-swb.on { border-color: var(--ink-2); font-weight: 600; } button.pl-swb.off { opacity: .45; }
 .pl-sm { display: block; font-size: 11px; color: var(--muted); font-weight: 400; cursor: help; white-space: nowrap; }
 table.pl-prof td.pl-unrel, table.pl-prof td.pl-unrel .pl-tier { color: var(--muted); font-weight: 400; }
 .pl-loadnote { fill: var(--muted); font-size: 14px; }

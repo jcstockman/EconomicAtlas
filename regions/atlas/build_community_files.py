@@ -252,7 +252,7 @@ def main():
         geo[f["properties"]["community_id"]] = g; dropped += d
     print(f"shapes: {dropped} ring(s) collapsed by rounding dropped", flush=True)
     mname = {r["cbsa"]: r["name"] for r in csv.DictReader(open(os.path.join(HERE, "indicators_metros.csv")))}
-    settle = {t: j for j, t in enumerate(tsrc.SETTLEMENT)}
+    settle = {t: j for j, t in enumerate(bi.sv2.SETTLEMENT2)}   # the nine-class type (typologies release B, 2026-12-18)
     # official neighbourhood sets (release 1.7): the city each set belongs to, for "o": [city, member units] on official areas
     setcity = {"chicago": "Chicago", "nyc": "New York City"}
     setcity.update({r["set_id"]: r["city"] for r in csv.DictReader(open(os.path.join(P, "inputs", "official", "registry.csv")))})
@@ -278,7 +278,7 @@ def main():
         ks = sorted(by_m[m])
         doc = {"cbsa": m, "name": mname.get(m, m), "fields": fields, "n": ncount, "flagged": flagged, "modelled": modelled,
                "areas": {k: {"n": head[k]["name"], "p": head[k]["parent_id"], "k": head[k]["kind"], **({"u": head[k]["land_use"]} if head[k].get("land_use") else {}),
-                             "s": settle.get(ind[k]["settlement_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
+                             "s": settle.get(ind[k]["settlement2_type"]), "l": round(float(comp[k]["land_sqmi"] or 0), 3),
                              "v": val[k], "r": ranks[k], "f": flags[k], "sm": sm_of(k), **offo(head[k])} for k in ks},
                "q": qb,
                "geo": {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": k}, "geometry": geo[k]} for k in ks if k in geo]}}
@@ -305,7 +305,7 @@ def main():
             index[m].append(f"peers-{i:02d}.json")
     # every area's values in one compact file, for the viewer's All metros, Similar size and per-resident national scales
     json.dump({"fields": fields, "ids": ids, "m": [head[k]["metro"] for k in ids], "l": [round(float(comp[k]["land_sqmi"] or 0), 3) for k in ids],
-               "s": [settle.get(ind[k]["settlement_type"]) for k in ids], "v": [val[k] for k in ids]},
+               "s": [settle.get(ind[k]["settlement2_type"]) for k in ids], "v": [val[k] for k in ids]},
               open(os.path.join(OUT, "all.json"), "w"), separators=(",", ":"))
     json.dump({"metros": index, "fields": fields, "flagged": flagged, "modelled": modelled, "thresholds": {"care": CARE, "unreliable": UNRELIABLE},
                "notes": "Community areas (regions/pieces, release " + open(os.path.join(P, "VERSION")).read().strip() + "): indicators summed "

@@ -17,10 +17,14 @@ layers/<cbsa>.json, published as data/places/layers/<cbsa>.json and loaded when 
            AIR_MIN+ boardings or CARGO_MIN+ lb, at their FAA points
   ports    [name, tons, TEU, [[lon, lat], ...]]: USACE port areas of PORT_MIN+ short tons at their terminal points
            (infrastructure_ports.csv) or a point in the NTAD principal-port area
-  centres  business centres (regions/metros/build_job_centres.py): outlines {id, k: kind, n: name, j: jobs} and points
-           [lon, lat, id, kind, name, jobs] at their job-weighted centres
+  centres  business centres: the dense ones (regions/metros/build_job_centres.py) and the local ones
+           (regions/typologies/add_centres.py), typed by function and position (regions/typologies/layer_features.py):
+           outlines {id, k: kind (cbd, major, centre, local), n, j: jobs, f: function, p: position, g: size grade,
+           fl: flag, pr: payroll jobs removed} and points [lon, lat, id, kind, name, jobs, function, size grade]
+  districts employment districts (regions/typologies/employment_districts.py): outlines {id, n, t: type, fa: family,
+           j: jobs, g: size grade, km: land km2, po: port, s: {sector: share}, pr: payroll jobs removed, c: marker point}
 Coordinates are rounded to 4 decimals (about 10 m) after simplifying (SIMPLIFY degrees, topology kept per feature).
-usage: python3 build_map_layers.py --cache DIR [--out DIR] [--transport-only]   (default out: layers/ next to this script)
+usage: python3 build_map_layers.py --cache DIR [--out DIR] [--transport-only | --typologies-only]   (default out: layers/ next to this script)
 """
 import argparse, collections, csv, io, json, os, pickle, re, sys, urllib.parse, zipfile
 
@@ -218,8 +222,21 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", required=True); ap.add_argument("--out", default=os.path.join(HERE, "layers"))
     ap.add_argument("--transport-only", action="store_true",
                     help="keep urban, water, land and centres from the existing files; add the transport layers and split institutions from parks")
+    ap.add_argument("--typologies-only", action="store_true", help="keep everything else in the existing files; rewrite the centres and districts")
     a = ap.parse_args(); bx.CACHE = a.cache
     os.makedirs(a.out, exist_ok=True)
+    sys.path.insert(0, os.path.join(R, "typologies")); import layer_features
+    TY = layer_features.features(a.cache); bx.CACHE = a.cache
+    if a.typologies_only:
+        for f in sorted(os.listdir(a.out)):
+            if not f[:5].isdigit(): continue
+            p = os.path.join(a.out, f); out = json.load(open(p)); c = out["cbsa"]
+            t = TY.get(c, {"centres": {"type": "FeatureCollection", "features": []}, "points": [], "districts": {"type": "FeatureCollection", "features": []}})
+            out["centres"], out["points"], out["districts"] = t["centres"], t["points"], t["districts"]
+            json.dump(out, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
+        print(f"centres and districts rewritten in {sum(1 for f in os.listdir(a.out) if f[:5].isdigit())} files:", sum(len(t['centres']['features']) for t in TY.values()),
+              "centres,", sum(len(t['districts']['features']) for t in TY.values()), "districts")
+        return
     mu = json.load(open(os.path.join(R, "metros", "metro_units.geojson")))["features"]
     outline, counties = collections.defaultdict(list), collections.defaultdict(set)
     for f in mu:
@@ -246,8 +263,6 @@ def main():
     feats = pickle.load(open(os.path.join(bx.CACHE, "land_use_features.pkl"), "rb"))
     lgeo = [shapely.from_wkb(w) for _, _, w in feats]
     l_tree = STRtree(lgeo)
-    jc = list(csv.DictReader(open(os.path.join(R, "metros", "job_centres.csv"))))
-    jg = {f["properties"]["centre_id"]: f for f in json.load(open(os.path.join(R, "metros", "job_centres.geojson")))["features"]}
     wcache = {}
     sizes, land, lines_ = {}, {}, {}
     for c in sorted(outline):
@@ -288,11 +303,9 @@ def main():
                 Lf.append({"type": "Feature", "properties": {"c": cls, "n": n}, "geometry": rnd(g)})
         out["inst"], land[c] = split_land(Lf)   # parks are bundled apart: loaded only when the layer is on
         lines_[c], out["airports"], out["ports"] = tr.metro(outline[c], counties[c])   # highways and rail bundled apart too
-        # business centres
-        rows = [r for r in jc if r["cbsa"] == c]
-        out["centres"] = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"id": r["centre_id"], "k": r["kind"], "n": r["name"], "j": int(r["jobs"])},
-                                                                       "geometry": jg[r["centre_id"]]["geometry"]} for r in rows]}
-        out["points"] = [[float(r["lon"]), float(r["lat"]), r["centre_id"], r["kind"], r["name"], int(r["jobs"])] for r in rows]
+        # business centres and employment districts (regions/typologies/layer_features.py)
+        t = TY.get(c, {"centres": {"type": "FeatureCollection", "features": []}, "points": [], "districts": {"type": "FeatureCollection", "features": []}})
+        out["centres"], out["points"], out["districts"] = t["centres"], t["points"], t["districts"]; rows = t["points"]
         p = os.path.join(a.out, f"{c}.json")
         json.dump(out, open(p, "w"), separators=(",", ":"), ensure_ascii=False)
         sizes[c] = os.path.getsize(p) + len(json.dumps(land[c], separators=(",", ":"), ensure_ascii=False).encode())

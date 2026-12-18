@@ -174,11 +174,14 @@ def area_density(tracts, pop, land, pts, radius_km=None):
     return out
 
 
-def settlement(tracts, pop, land, pts, county_of=lambda g: g[:5]):
+def settlement(tracts, pop, land, pts, county_of=lambda g: g[:5], extra=None):
     """{2020 tract: settlement type}, notes. pop: {tract: residents}; land: {tract: square miles of land}; pts: {tract:
-    (lon, lat) internal point}."""
+    (lon, lat) internal point}. extra, a dict, receives the neighbourhood densities ("dens") and workplace jobs ("jobs")
+    for the nine-class refinement (regions/typologies/settlement_v2.py)."""
     metro, jobs = metro_counties(), tract_jobs(tracts)
     dens = area_density(tracts, pop, land, pts)
+    if extra is not None:
+        extra["dens"], extra["jobs"] = dens, jobs
     out, notes = {}, collections.Counter()
     for g in tracts:
         a = land.get(g, 0.0); j = jobs.get(g, 0)

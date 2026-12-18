@@ -1,0 +1,262 @@
+id,name,type_ok,suggested_type,note
+10740-E01,Edith Blvd & North Valley Industrial,yes,,Industrial strip along Edith/Comanche and I-25 in the Near North Valley
+10740-E02,Atrisco Business Park & West I-40,yes,,West Mesa business parks and distribution centres off I-40
+10740-E03,Intel Rio Rancho,yes,,Intel's Rio Rancho fab dominates manufacturing here
+10740-L01,Journal Center & North I-25,yes,,"Journal Center, Jefferson and Pan American corridor offices along North I-25"
+10740-L02,Uptown Albuquerque,yes,,Coronado/ABQ Uptown malls and Louisiana Blvd offices at I-40
+12420-J07,Dell Round Rock Campus,no,"Corporate campus, suburban",Dell HQ is coded as computer manufacturing (NAICS 334); jobs are headquarters office staff
+12420-E01,Wells Branch & Pflugerville Industrial,yes,,Tech Ridge/Wells Branch/Pflugerville flex and contractor yards along I-35 and SH-130
+12420-E02,Samsung Austin Semiconductor & Parmer,yes,,Samsung fab and Parmer Lane East industrial area in northeast Austin
+12420-L01,North MoPac & Burnet Road,yes,,North Burnet/Gateway and MoPac office corridor between Anderson Lane and Braker
+12420-L02,East Riverside & Oltorf,yes,,"Oracle Riverside campus, Penn Field and Oltorf/I-35 offices"
+12420-L03,Downtown Leander,no,"Neighbourhood services, suburban",University share is Leander ISD central office recording teachers who work at schools across the district
+12420-L04,Barton Skyway & MoPac South,yes,,Barton Skyway/Barton Oaks office parks at MoPac and Loop 360
+S:12420:Alum Creek (North),Alum Creek (North),no,,Probably Bastrop; rename to Bastrop if so
+12540-E01,Meadows Field & Oildale Oilfields,no,Mixed industrial,"Airport land is Meadows Field but jobs are mostly oilfield services, not aviation"
+12540-L01,California Avenue & Stockdale Corridor,yes,,Office and medical buildings along California Ave and Stockdale Hwy west of downtown
+S:12540:East Delano (Northwest),East Delano (Northwest),no,,Same town as East Delano (Northeast) and (South): merge all three as Delano
+S:12540:East Delano (South),East Delano (South),no,,Same town as East Delano (Northeast): merge as Delano
+"S:12540:Taft, Ford City & Frazier Park","Taft, Ford City & Frazier Park",no,,Frazier Park is a mountain town ~60 km from Taft; split it from Taft and Ford City
+S:12540:Wasco,Wasco,no,,Omission: Wasco (pop ~27k) is a separate town in Kern County
+12940-J01,Essen Lane Medical & Office District,no,"Diversified, urban",Not the CBD: anchor sits at Essen Lane; Downtown Baton Rouge (L01) should be the CBD
+12940-E01,Siegen Lane & Airline Highway South,no,Mixed industrial + flag: contractor HQs,Construction 45%: industrial plant contractors' HQs likely record refinery/plant site workers
+12940-L01,Downtown Baton Rouge,no,"Government, CBD","State Capitol and downtown; this is the real CBD, not Essen Lane"
+12940-L02,Sherwood Forest & Airline Highway,no,"Office, suburban",~13 km from downtown; position computed from the misplaced Essen Lane CBD
+12940-L03,LSU,no,"University, core","LSU main campus; ~4 km from downtown, so core once the CBD anchor is fixed"
+12940-L04,Florida Boulevard & Airline,no,"Neighbourhood services, urban",91% education in 2 km2: probably East Baton Rouge Parish schools central office recording teachers
+16860-E01,Enterprise South & Volkswagen,yes,,VW Chattanooga plant plus Amazon and logistics at Enterprise South Industrial Park
+16860-E02,South Broad & Alton Park,yes,,Southside/Alton Park/South Broad industrial belt
+16860-E03,Lovell Field & East Chattanooga,yes,,Chattanooga Airport and East Chattanooga industrial areas
+16860-E04,LaFayette Industrial Area,yes,,LaFayette GA mills and appliance plant
+16860-E05,Hixson Pike Industrial Area,yes,,North Chattanooga/Hixson plants near Chickamauga Dam (Invista/DuPont)
+16860-L01,Erlanger & Memorial Medical District,yes,,"Erlanger and CHI Memorial hospitals east of downtown, plus UTC"
+16860-L02,Cameron Hill (BlueCross BlueShield),yes,,BlueCross BlueShield of Tennessee HQ campus on Cameron Hill; effectively a corporate campus
+19740-E01,Denver International Airport & Gateway,yes,,"DEN plus Gateway, Tower Triangle and Montbello industrial parks"
+19740-E02,Commerce City & North Denver Industrial,yes,,"Commerce City, Welby, Suncor refinery and I-70/I-76/I-270 industrial belt"
+19740-E03,South Platte & Santa Fe Industrial,yes,,"Valley Highway/South Platte and Santa Fe Dr industrial strip (Overland, Barnum)"
+19740-E04,Englewood & Sheridan Industrial,yes,,South Santa Fe Drive industrial area in Englewood and Sheridan
+19740-E05,Northwest Arvada Industrial Area,yes,,Industrial parks along Hwy 72/Ward Road in northwest Arvada
+19740-L01,Park Meadows & Lone Tree,yes,,"Park Meadows mall, Lone Tree and Meridian/Inverness edge"
+19740-L02,Denver West & NREL,no,"Office, suburban",University 56% is Jeffco Public Schools HQ at Denver West recording district staff
+19740-L03,Glendale & Colorado Boulevard,yes,,Glendale offices and Colorado Blvd retail south of Cherry Creek
+19740-L04,Speer Boulevard & South Broadway,yes,,Office cluster along Speer and Broadway in Baker
+19740-L05,University of Denver & Porter Hospital,yes,,DU campus and Porter Adventist Hospital
+19740-L06,Interlocken,yes,,Interlocken business park in Broomfield
+19740-L07,Denver Federal Center & Union Blvd,yes,,"Federal Center and Union Blvd offices, not Belmar; government share low (federal jobs undercounted?)"
+19740-L08,Ballpark & RiNo,yes,,Coors Field/Ballpark and River North offices north of Union Station
+19740-L09,Rose Medical Center & East Colfax,yes,,Rose Medical Center and East Colfax
+19820-E01,Detroit Metro Airport & Romulus,no,Airport,DTW (Delta hub) is the core of this district; airport land 17% and transport 38%
+19820-E02,Mound Road & Warren Truck Plant,yes,,"Mound Road industrial corridor: Warren Truck, Warren Stamping, City Airport edge"
+19820-E03,Plymouth Road Industrial Corridor,yes,,"Plymouth Road/I-96 corridor through Livonia, Redford and Plymouth Township"
+19820-E04,Sterling Heights Industrial Corridor,yes,,Van Dyke/Mound corridor with Sterling Heights Assembly
+19820-E05,Wixom Industrial Parks,yes,,Wixom and Lyon Township industrial parks along I-96
+19820-E06,Shelby Township Van Dyke Industrial,yes,,Shelby and Macomb Township industrial parks along Van Dyke/23 Mile
+19820-E07,Ford Rouge Complex & Springwells,yes,,Ford Rouge plus Springwells and Melvindale industrial area
+19820-E08,Rochester Hills M-59 Industrial,yes,,Auto supplier plants along M-59 in southwest Rochester Hills
+19820-E09,North Auburn Hills Industrial Parks,yes,,Auto supplier parks in north Auburn Hills
+19820-E10,Chesterfield I-94 Industrial Area,yes,,Chesterfield and Harrison Township plants along I-94/23 Mile
+19820-E11,Jefferson North & Mack Assembly,yes,,Stellantis Detroit Assembly Complex (Jefferson and Mack)
+19820-L01,Stellantis Chrysler Technology Center,no,"Corporate campus, satellite","Stellantis North American HQ and tech centre in Auburn Hills, not Oakland University"
+19820-L02,Stephenson Highway & Maple Road,yes,,Troy's Stephenson Hwy/Maple office-industrial corridor
+19820-L03,Somerset Collection,yes,,Somerset Collection mall and surrounding Big Beaver offices; adjoins Troy Big Beaver Corridor
+19820-L04,Laurel Park & Victor Parkway,yes,,Laurel Park Place and Victor Corporate Park (Trinity Health HQ) at Six Mile/I-275
+19820-L05,Long Lake & Crooks Road Offices,yes,,Office corridor along Long Lake and Crooks Roads in north Troy
+19820-L06,Southfield Telegraph & 12 Mile,yes,,Telegraph/12 Mile/Northwestern Hwy offices in northwest Southfield
+S:19820:Port Huron Township,Port Huron Township,no,,Contiguous with Port Huron: merge into Port Huron
+S:19820:Fort Gratiot Townships,Fort Gratiot Townships,no,,Contiguous northern suburb of Port Huron: merge into Port Huron
+S:19820:Marysville & St. Clair Township (South),Marysville & St. Clair Township (South),no,,Same town as the (North) entry; merge as Marysville
+21340-E01,El Paso Airport & Butterfield Trail,yes,,El Paso International Airport and Butterfield Trail industrial park
+21340-E02,Ysleta & Lower Valley Industrial,yes,,Lower Valley/Mission Valley industrial area around Ysleta
+21340-E03,Zaragoza Port of Entry Logistics,yes,,Customs brokers and warehouses at the Zaragoza bridge
+21340-E04,Doniphan Road Industrial,yes,,Westside industrial strip along Doniphan and I-10 near Montoya
+21340-L01,Cielo Vista Mall & Viscount,yes,,Cielo Vista Mall and Viscount offices; university 31% may be EPCC/school district admin; overlaps J01?
+21340-L02,Providence Memorial & Sunset Heights,yes,,"Providence Memorial hospital area by UTEP, north of downtown"
+21340-L03,Zaragoza & I-10 East,yes,,"Retail, hotels and hospitals at Zaragoza Rd and I-10"
+21340-L04,UMC & Texas Tech Health Sciences,yes,,University Medical Center and Texas Tech HSC El Paso
+21340-L05,Lee Trevino & I-10,yes,,Retail-office cluster along I-10 at Lee Trevino
+22220-J01,Washington Regional & North Hills,no,"Medical, core",Not the CBD: downtown Fayetteville (L02) should be the CBD anchor
+22220-E01,Lowell & I-49 (J.B. Hunt HQ),no,Logistics + flag: trucking HQ,J.B. Hunt HQ in Lowell likely records drivers who work elsewhere
+22220-E02,East Springdale Industrial (Tyson),yes,,Poultry processing plants and Springdale airport in east Springdale
+22220-E03,Drake Field & South Fayetteville,yes,,Drake Field airport and south Fayetteville industrial park
+22220-L01,Downtown Springdale,no,"Neighbourhood services, suburban",University 51% is Springdale Public Schools central office recording teachers
+22220-L02,Downtown Fayetteville & Dickson Street,no,"Diversified, CBD","This is the real downtown (courthouse, Dickson St, edge of U of A); should be the CBD"
+28880-J01,Kiryas Joel,no,"Eds & meds, suburban",CBD only because it is the first-named city; medical share likely home-care agencies recording aides
+28880-E01,IBM Poughkeepsie,yes,,IBM Poughkeepsie mainframe plant
+28880-E02,Maybrook & Montgomery I-84 Logistics,yes,,Warehouses along I-84 and Route 208 in Maybrook/Montgomery
+28880-L01,Downtown Poughkeepsie & Vassar Brothers,yes,,Vassar Brothers and MidHudson Regional hospitals and downtown Poughkeepsie
+S:28880:Fishkill Correctional Facility,Fishkill Correctional Facility,no,,"A prison in Beacon, not a town; drop or merge into Beacon"
+S:28880:Poughkeepsie & Fairview,Poughkeepsie & Fairview,no,,Contiguous with Poughkeepsie: merge
+S:28880:Spackenkill & Crown Heights,Spackenkill & Crown Heights,no,,Contiguous southern suburb of Poughkeepsie (IBM): merge
+S:28880:Myers Corner & Brinckerhoff,Myers Corner & Brinckerhoff,no,,"Suburban part of the Wappinger-Fishkill strip, not a separate town"
+S:28880:Mechanicstown,Mechanicstown,no,,Contiguous suburb of Middletown: merge
+S:28880:Scotchtown,Scotchtown,no,,Contiguous suburb of Middletown: merge
+S:28880:Newburgh,Newburgh,no,,Omission: Newburgh city is a principal city and should be listed
+29460-E01,Lakeland Linder & County Line Logistics,yes,,Lakeland Linder airport (Amazon Air hub) and County Line Rd warehouses
+29460-E02,Inwood & Winter Haven Industrial,yes,,Plants in Inwood and north Winter Haven
+29460-E03,CSX Winter Haven Intermodal,yes,,Central Florida Intermodal Logistics Center and warehouses south of Winter Haven
+29460-L01,Downtown Bartow,no,"Government, suburban",University 96% is Polk County Public Schools HQ recording teachers; Bartow is the county seat
+29460-L02,Publix Headquarters,yes,,Publix corporate HQ campus in Lakeland
+29460-L03,Downtown Winter Haven,yes,,Downtown Winter Haven and Winter Haven Hospital
+S:29460:South Poinciana,South Poinciana,no,,Same place as North Poinciana: merge as Poinciana
+S:29460:Four Corners,Four Corners,no,,"Contiguous sprawl of the Orlando-Kissimmee area, not a separate town"
+S:29460:Lake Wales,Lake Wales,no,,Omission: Lake Wales is a separate town (Haines City also worth checking)
+30460-E01,Newtown Pike & Sandersville Industrial,yes,,Northwest Lexington industrial/logistics area near I-64/I-75
+30460-E02,Toyota Georgetown Plant,yes,,Toyota Motor Manufacturing Kentucky
+30460-E03,Winchester Road Industrial,yes,,Industrial area along Winchester Rd in northeast Lexington
+30460-E04,Winchester Industrial Area,yes,,"Plants in Winchester, Clark County"
+S:30460:Winchester,Winchester,no,,Omission: Winchester is a separate town in the metro
+S:30460:Versailles,Versailles,no,,Omission: Versailles is a separate town in Woodford County
+31080-J03,Burbank Airport District,no,"Office, suburban + flag: payroll firm",117k office jobs: Entertainment Partners and Cast & Crew payroll firms by the airport record film crews
+31080-J42,SpaceX (Hawthorne),no,"Industrial & logistics, suburban",Aerospace manufacturing; sits by Hawthorne airport but is not an airport
+31080-E01,Vernon & Commerce,yes,,"Vernon, Commerce and Pico Rivera industrial belt; overlaps Commerce Industrial District centre"
+31080-E02,City of Industry,yes,,City of Industry rail and warehouse corridor
+31080-E03,LAX & Chevron El Segundo Refinery,yes,,LAX plus Chevron refinery and LA Air Force Base
+31080-E04,Gardena & North Carson Industrial,yes,,"Industrial area around Gardena, north Carson and west Compton"
+31080-E05,La Mirada & Santa Fe Springs South,yes,,"South Santa Fe Springs, La Mirada and Buena Park warehouse districts"
+31080-E06,Ports of Los Angeles & Long Beach,yes,,San Pedro Bay ports and terminals
+31080-E07,Orangethorpe & North Anaheim Industrial,yes,,Industrial area along Orangethorpe/La Palma in north Anaheim and Placentia
+31080-E08,Valencia Industrial Center & Castaic,yes,,Valencia Industrial Center/Commerce Center in Santa Clarita
+31080-E09,Irwindale & North El Monte Industrial,yes,,"Irwindale, Azusa, Baldwin Park and El Monte industrial belt"
+31080-E10,Central Anaheim Industrial Area,yes,,Industrial area near downtown Anaheim and I-5
+31080-E11,Sun Valley & Hollywood Burbank Airport,yes,,Sun Valley/Pacoima industrial area and Hollywood Burbank Airport
+31080-E12,Long Beach Airport & Douglas Park,yes,,Long Beach Airport and Douglas Park (former Boeing C-17 site)
+31080-E13,Boeing Bolsa & Seal Beach Naval Station,yes,,Boeing Huntington Beach/Bolsa Ave plants and Seal Beach Naval Weapons Station
+31080-E14,Carson & Rancho Dominguez Industrial,yes,,Carson and Rancho Dominguez warehouses along I-405/710
+31080-E15,Chatsworth Industrial Corridor,yes,,Chatsworth/Canoga Park industrial area
+31080-E16,Santa Fe Springs Industrial Area,yes,,Central Santa Fe Springs industrial area; overlaps L03
+31080-E17,Van Nuys Airport,yes,,Van Nuys Airport and adjacent industry
+31080-E18,Stanton-Cypress Industrial Area,yes,,Industrial area in south Stanton and southeast Cypress
+31080-E19,South El Monte Industrial Area,yes,,South El Monte industrial area
+31080-E20,Lake Forest Industrial Area,yes,,Lake Forest/El Toro industrial parks
+31080-E21,La Habra & North Brea Industrial,yes,,Industrial area on the La Habra-Brea border
+31080-E22,Air Force Plant 42 (Palmdale),yes,,"Lockheed, Northrop and Boeing at Plant 42"
+31080-E23,Sylmar Industrial Area,yes,,San Fernando Rd/Sylmar industrial area
+31080-E24,South Gate & Cudahy Industrial,yes,,Industrial area in southeast South Gate and Cudahy
+31080-E25,South Brea Industrial Area,yes,,Industrial area south of Imperial Hwy in Brea
+31080-E26,Rancho Santa Margarita Business Park,yes,,Business parks in Rancho Santa Margarita (Applied Medical)
+31080-L01,Downtown Fullerton & St. Jude,yes,,"Downtown Fullerton, St. Jude Medical Center and Fullerton industrial area"
+31080-L02,"Westchester, Century Blvd & Inglewood",yes,,"LAX hotel strip on Century Blvd, Westchester and west Inglewood"
+31080-L03,Santa Fe Springs Telegraph Road,yes,,Office-industrial core of Santa Fe Springs; overlaps employment district E16
+31080-L04,Jamboree & Myford Business Parks,yes,,Irvine/Tustin business parks around Jamboree and Myford Roads
+31080-L05,"Fashion, Flower & Produce Districts",yes,,Wholesale districts south of downtown LA
+31080-L06,Cypress Business Park & Los Alamitos,yes,,Cypress Business Park offices and Los Alamitos race course
+31080-L07,Chatsworth-Northridge Business Parks,yes,,Business parks and retail along Nordhoff/De Soto
+31080-L08,Fountain Valley Business Center,yes,,"Fountain Valley business centre and hospitals (FV Regional, Orange Coast)"
+31080-L09,Los Cerritos Center & Cerritos College,yes,,"Los Cerritos Center mall, Cerritos Auto Square and Cerritos College"
+31080-L10,Glendale Adventist & Adams Square,yes,,Adventist Health Glendale and Adams Square
+31080-L11,Paramount Studios & Hancock Park,yes,,"Paramount Studios, Larchmont and Melrose"
+31080-L12,Downtown Alhambra,yes,,Main Street Alhambra and Alhambra Hospital
+31080-L13,Brea Mall & Downtown Brea,yes,,Brea Mall and Downtown Brea
+31080-L14,Santa Monica College & Water Garden,yes,,Santa Monica College and Olympic/Water Garden offices
+31080-L15,Old Towne Orange,yes,,Old Towne Orange and adjacent industrial area
+31080-L16,Bake Parkway Business Parks,yes,,Business parks along Bake Pkwy in Lake Forest
+31080-L17,CSULB & Long Beach VA,no,"Eds & meds, suburban","Medical is VA Long Beach, university is Cal State Long Beach"
+31080-L18,Cerritos Towne Center,yes,,Cerritos Towne Center offices and nearby industrial area
+31080-L19,Compton Gateway & Alameda,yes,,Gateway Towne Center and Alameda Corridor industrial area
+31080-L20,West Hollywood & Melrose Avenue,yes,,West Hollywood and Melrose
+31080-L21,Mission Hospital & Saddleback College,yes,,Mission Hospital and Saddleback College
+31080-L22,Huntington Hospital,yes,,Huntington Hospital in Pasadena
+31080-L23,Sherman Oaks Van Nuys Boulevard,yes,,Van Nuys Blvd/Ventura offices and Sherman Oaks Hospital; overlaps Ventura Boulevard?
+31080-L24,Downtown El Segundo,yes,,Downtown El Segundo and Imperial Hwy hotels
+31080-L25,Old Town Monrovia & Huntington Drive,yes,,Old Town Monrovia and Huntington Drive
+31080-L26,Plaza West Covina & Queen of the Valley,yes,,Plaza West Covina and Queen of the Valley Hospital
+31080-L27,Venice & Main Street (Silicon Beach),yes,,Silicon Beach tech offices in Venice
+31080-L28,Olive Avenue & Victory (Burbank),yes,,Burbank offices and retail along Olive and Victory
+31080-L29,Marina del Rey & Lincoln Boulevard,yes,,Marina del Rey and Lincoln Blvd
+31080-L30,SCE Headquarters & Flair Park,no,"Corporate campus, suburban",Southern California Edison HQ in Rosemead and Flair Park offices
+31080-L31,Stonewood Center & Downtown Downey,yes,,Stonewood Center and downtown Downey
+31080-L32,Pacific Boulevard (Huntington Park),yes,,Pacific Boulevard shopping street in Huntington Park
+31080-L33,LAC+USC Medical Center,yes,,LAC+USC Medical Center
+31080-L34,Sepulveda & Burbank Boulevard,yes,,Sepulveda/Burbank Blvd area near Van Nuys civic centre
+31080-L35,East Colorado Blvd (Lamanda Park),yes,,East Pasadena's Lamanda Park
+31080-L36,Signal Hill Business District,yes,,Signal Hill retail and industry
+31080-L37,Anaheim Lincoln & State College,yes,,Commercial area at Lincoln Ave and State College Blvd
+31080-L38,Long Beach Memorial Medical Center,yes,,Long Beach Memorial and Miller Children's
+31080-L39,Sony Pictures & Culver City Hall,yes,,Sony Pictures studio and Culver City civic centre; adjoins Downtown Culver City
+31080-L40,Westlake Medical District,yes,,Good Samaritan and St. Vincent hospitals in Westlake
+31080-L41,Glendora Lone Hill & Route 66,yes,,Glendora Marketplace and industrial area at Lone Hill/I-210
+31080-L42,Manhattan Village & Rosecrans,yes,,Manhattan Village mall and Rosecrans offices
+31080-L43,Claremont Colleges,yes,,The Claremont Colleges
+31140-J02,GE Appliance Park & Newburg,yes,,University 36% is probably JCPS central office on Newburg Rd recording teachers
+31140-E01,UPS Worldport & Louisville Airport,yes,,UPS Worldport and Louisville Muhammad Ali International Airport
+31140-E02,Bluegrass Commerce Park (Jeffersontown),yes,,Bluegrass Commerce Park and Jeffersontown industrial area
+31140-E03,River Ridge Commerce Center,yes,,River Ridge Commerce Center in Jeffersonville
+31140-E04,Rubbertown & West Louisville Industrial,yes,,Rubbertown chemical plants and West Louisville/Shively industry
+31140-E05,Ford Kentucky Truck Plant,yes,,Ford Kentucky Truck Plant on Chamberlain Lane
+31140-E06,Riverport Industrial Park,yes,,Louisville Riverport
+31140-E07,Shepherdsville I-65 Logistics,yes,,Bullitt County warehouses along I-65
+31140-E08,Preston Highway & Outer Loop,yes,,Industrial area along Preston Hwy and Outer Loop
+31140-E09,New Albany Industrial Area,yes,,Industrial area in north New Albany
+31140-L01,Hurstbourne & Blankenbaker Corridor,yes,,Hurstbourne Pkwy and Blankenbaker office parks
+31140-L02,Butchertown & NuLu,no,"Diversified, core",Industrial share is the JBS pork plant in Butchertown; offices and NuLu otherwise
+35380-E01,Elmwood & Harahan Industrial,yes,,"Places say Elmwood CDP (east bank): Elmwood business park, not Westwego; check the auto name"
+35380-E02,Louis Armstrong Airport & St. Rose,yes,,MSY airport and St. Rose tank farms and logistics
+35380-E03,Luling-Taft Industrial Corridor,no,Mixed industrial + flag: contractor HQs,Construction 87%: plant contractors record workers at chemical plants elsewhere
+35380-E04,Belle Chasse & Naval Air Station,yes,,Belle Chasse and NAS JRB New Orleans
+35380-L01,East Jefferson Hospital & Fat City,yes,,East Jefferson General Hospital and Fat City
+35380-L02,Touro & Ochsner Baptist Hospitals,yes,,Touro Infirmary and Ochsner Baptist Uptown
+35380-L03,Mid-City & Carrollton Avenue,yes,,Mid-City offices and Carrollton Avenue
+35380-L04,Tulane & Loyola Universities,yes,,Tulane and Loyola
+35380-L05,Marrero (Barataria Boulevard),no,"Neighbourhood services, urban","95% education in 2.6 km2: likely Jefferson Parish schools reporting, not a college"
+35380-L06,Warehouse District & Convention Center,yes,,Warehouse District and Convention Center
+37860-J01,Sacred Heart & Cordova Mall,no,"Diversified, urban",Not the CBD: downtown Pensacola (L01) should be the CBD anchor
+37860-E01,Ferry Pass Industrial Area,yes,,Industrial area in Ferry Pass
+37860-E02,Pensacola International Airport,yes,,Pensacola International Airport
+37860-L01,Downtown Pensacola,no,"Diversified, CBD",Downtown Pensacola; university share likely Escambia schools admin
+38940-E01,Salerno Road Industrial Area,yes,,Industrial area in Port Salerno
+38940-L01,Downtown Stuart & Martin Hospital,yes,,Cleveland Clinic Martin and downtown Stuart; university share may be Martin County schools HQ
+39300-E01,Electric Boat Quonset Point,yes,,"Electric Boat Quonset Point; same community as E03, check the split"
+39300-E02,Myles Standish Industrial Park,yes,,Myles Standish Industrial Park in Taunton
+39300-E03,Quonset Business Park & Airport,yes,,Quonset Business Park and Quonset State Airport
+39300-E04,Fall River Commerce & Industrial Parks,yes,,Fall River Commerce Park (Amazon) and industrial park
+39300-E05,Cabot Business Park (Mansfield),yes,,Cabot Business Park in Mansfield
+39300-L01,Miriam Hospital,yes,,Miriam Hospital and Summit area
+39300-L02,Roger Williams Medical & Providence VA,yes,,Roger Williams Medical Center and Providence VA
+39300-L03,Downtown New Bedford,yes,,Downtown New Bedford
+39300-L04,Downtown Fall River,yes,,Downtown Fall River and Charlton Memorial
+S:39300:Central Fall River (West),Central Fall River (West),no,,Part of Fall River: merge with Central Fall River (East) as one town
+S:39300:Northeast Fall River,Northeast Fall River,no,,Part of Fall River: merge with Central Fall River (East) as one town
+S:39300:Northeast Fall River & Central Fall River,Northeast Fall River & Central Fall River,no,,Part of Fall River: merge with Central Fall River (East) as one town
+S:39300:South Fall River,South Fall River,no,,Part of Fall River: merge with Central Fall River (East) as one town
+S:39300:Southwest Fall River,Southwest Fall River,no,,Part of Fall River: merge with Central Fall River (East) as one town
+S:39300:Downtown New Bedford (North),Downtown New Bedford (North),no,,Part of New Bedford: merge with Central New Bedford as one town
+S:39300:Downtown New Bedford (South),Downtown New Bedford (South),no,,Part of New Bedford: merge with Central New Bedford as one town
+S:39300:Far North New Bedford,Far North New Bedford,no,,Part of New Bedford: merge with Central New Bedford as one town
+S:39300:Southeast New Bedford,Southeast New Bedford,no,,Part of New Bedford: merge with Central New Bedford as one town
+S:39300:Fairhaven,Fairhaven,no,,Contiguous with New Bedford across the harbour: merge
+S:39300:Smith Mills & Bliss Corner,Smith Mills & Bliss Corner,no,,Dartmouth villages contiguous with New Bedford: merge
+S:39300:Somerset,Somerset,no,,Contiguous with Fall River: merge
+S:39300:UMass Dartmouth,UMass Dartmouth,no,,"A university campus, not a town"
+S:39300:Newport East,Newport East,no,,Contiguous with Newport (Middletown): merge
+40900-E01,Power Inn & Elder Creek Industrial,yes,,Power Inn Road/Elder Creek industrial corridor
+40900-E02,West Sacramento Port & Industrial,yes,,Port of West Sacramento and industrial area
+40900-E03,Aerojet & East Rancho Cordova,yes,,Aerojet Rocketdyne and east Rancho Cordova
+40900-E04,North Sacramento Industrial Area,yes,,Industrial area in North Sacramento
+40900-E05,Mather Airport & Business Park,yes,,"Mather Airport, Mather Commerce Center and VA Mather"
+40900-E06,Loomis Industrial Area,yes,,Construction 41% in a small town: check for a contractor HQ
+40900-L01,Point West & Arden Fair,yes,,Point West offices and Arden Fair mall
+40900-L02,Galleria & Roseville Medical Centers,yes,,"Westfield Galleria, Sutter and Kaiser Roseville hospitals"
+40900-L03,North Natomas Business Parks,yes,,North Natomas business parks
+40900-L04,Intel Folsom,yes,,Intel Folsom campus
+40900-L05,Kaiser South Sacramento,yes,,Kaiser South Sacramento Medical Center
+40900-L06,Sacramento State,yes,,Sacramento State
+40900-L07,South Roseville Medical (Riverside Ave),yes,,Medical offices in south Roseville
+40900-L08,Sutter Medical Center (Midtown),yes,,Sutter Medical Center Sacramento
+S:40900:Far East Davis,Far East Davis,no,,Part of Davis: merge with West Davis as one town
+S:40900:Northwest Davis,Northwest Davis,no,,Part of Davis: merge with West Davis as one town
+S:40900:Southeast Davis,Southeast Davis,no,,Part of Davis: merge with West Davis as one town
+S:40900:Northwest Woodland (Southeast),Northwest Woodland (Southeast),no,,Part of Woodland: merge with Northwest Woodland (North) as one town
+S:40900:Northwest Woodland (West),Northwest Woodland (West),no,,Part of Woodland: merge with Northwest Woodland (North) as one town
+S:40900:Southeast Woodland (West),Southeast Woodland (West),no,,Part of Woodland: merge with Northwest Woodland (North) as one town
+S:40900:North Auburn,North Auburn,no,,Contiguous with Auburn: merge
+42540-E01,CenterPoint & Pittston Logistics,yes,,CenterPoint Commerce and Trade Park and Pittston warehouses
+42540-E02,Humboldt Industrial Park (Hazleton),yes,,Humboldt and Valmont industrial parks
+42540-E03,Hanover Industrial Estates,yes,,Hanover Industrial Estates
+42540-E04,Mid-Valley & Valley View Parks,yes,,Mid-Valley and Valley View business parks
+42540-L01,Downtown Wilkes-Barre,yes,,Downtown Wilkes-Barre
+"S:42540:West Hazleton, Sugarloaf & Conyngham","West Hazleton, Sugarloaf & Conyngham",no,,West Hazleton is contiguous with Hazleton: merge it there
+44180-J01,CoxHealth South & National Avenue,no,"Medical, urban",Not the CBD: Downtown Springfield (L02) should be the CBD anchor
+44180-E01,East Springfield & Strafford Industrial,yes,,East Springfield industry and Strafford; Prime Inc trucking HQ may record drivers
+44180-E02,Airport & Partnership Industrial Center,no,Mixed industrial,Airport land 20% but jobs are manufacturing in Partnership Industrial Center
+44180-L01,Mercy Hospital & Battlefield Mall,no,"Medical, urban",~6 km from downtown; position computed from the misplaced CoxSouth CBD
+44180-L02,Downtown Springfield & Missouri State,no,"Diversified, CBD",This is the real downtown with Missouri State; should be the CBD

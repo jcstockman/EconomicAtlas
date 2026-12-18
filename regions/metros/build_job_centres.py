@@ -2,7 +2,9 @@
 
 From LODES 8 workplace jobs (WAC, all jobs, 2024; the latest year where a state has none for 2024, e.g. Michigan 2021), by 2020 tract, in
 every covered metro area outside Puerto Rico (LODES does not cover it):
-  1. density: a tract's jobs per km2 of land (2020 cartographic boundary polygon, clipped to the shoreline)
+  1. density: a tract's jobs per km2 of land (2020 Census Gazetteer land, which leaves out inland rivers and lakes; the
+     boundary polygon counted them as land, up to 78% too much along Pittsburgh's rivers: typology review round 3), less
+     the jobs reported at payroll addresses (regions/typologies/payroll_adjust.py; they are worked across homes and schools)
   2. clusters: tracts of DENSITY+ jobs per km2 and MIN_TRACT+ jobs, connected on land (regions/metros/tract_land.py: a
      shared boundary of 50 m or more on land); a cluster of MIN_JOBS+ jobs is a centre
   3. peaks: a centre of more than BIG jobs is split into the centres its tracts form at 1.5, 2.25 or 3.4 x the density
@@ -31,6 +33,8 @@ sys.path.insert(0, os.path.join(R, "pieces"))
 import build_crosswalk as bx  # noqa: E402
 import build_metros as bm  # noqa: E402
 import tract_land  # noqa: E402
+sys.path.insert(0, os.path.join(R, "typologies"))
+import typ_common  # noqa: E402
 
 DENSITY, MIN_TRACT, MIN_JOBS, BIG, MAJOR, ONE_TRACT_FLAG = 4_000, 300, 10_000, 150_000, 50_000, 25_000
 WAC = "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/wac/{st}_wac_S000_JT00_{yr}.csv.gz"
@@ -60,8 +64,11 @@ def main():
             r = csv.reader(fh); next(r)
             for row in r:
                 J[row[0][:11]] += int(row[1])
-    S = [t for t in tc if t in land]
-    km2 = {t: land[t].area * 111.32 ** 2 * math.cos(math.radians(land[t].centroid.y)) for t in S}
+    for t, d in typ_common.payroll_delta(a.cache, removed_only=True).items():   # jobs reported at payroll addresses removed (typologies release A)
+        if t in tc: J[t] += d[0]
+    gz = typ_common.gaz_land_km2(a.cache)
+    S = [t for t in tc if t in land and gz.get(t, 0) > 0]
+    km2 = {t: gz[t] for t in S}
     dens = {t: J[t] / max(0.02, km2[t]) for t in S}
     adj = collections.defaultdict(set); Sset = set(S)
     for (x, y), (kl, _) in tract_land.pairs().items():

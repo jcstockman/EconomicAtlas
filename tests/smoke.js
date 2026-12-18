@@ -61,6 +61,17 @@ const ROUTES = [
   ['metro-35620', 'metro', /^metro-35620/, /New York/],
   ['metro-41620!s=i%3Apres_margin_2024&ps=politics', 'metro', /^metro-41620/, /Politics and religion/],
   ['metro-12420-community', 'metro', /^metro-12420-community/, /Austin/],
+  ['metro-31540-district', 'metro', /^metro-31540-district/, /Business centres\s+\d+[\s\S]*Eds & meds/],   // typologies release A: centres typed by function
+  ['metro-31540-district!d=water:centres:districts', 'metro', /^metro-31540-district!d=water:centres:districts/, /Employment districts\s+\d+[\s\S]*Business park/],   // employment districts, kept in the link
+  ['metro-33340-community!s=g:hood', 'metro', /^metro-33340-community/, /Neighbourhood type[\s\S]*Postwar suburb/],   // typologies release B
+  ['metro-31540-subarea!s=g:jh', 'metro', /^metro-31540-subarea/, /Jobs-housing role[\s\S]*(Bedroom|Residential)/],
+  ['metro-31540-district!s=g:jhself', 'metro', /^metro-31540-district/, /Work inside the area[\s\S]*(High|Moderate|Low|Very low)\s+\d/],
+  ['metro-31540-community!s=g:mom', 'metro', /^metro-31540-community/, /Job momentum 2019–24[\s\S]*Steep decline/],
+  ['metro-12060-community!s=g:settle', 'metro', /^metro-12060-community/, /Settlement type[\s\S]*Satellite town[\s\S]*Compact single-family|Settlement type[\s\S]*Compact single-family[\s\S]*Satellite town/],
+  ['base-cbsa!m=mg', 'pillar', /^base/, /Job momentum 2019–25[\s\S]*Surging/],
+  ['metro-33340-community!s=g:hood&c=2', 'metro', /^metro-33340-community!s=g%3Ahood&c=2/, /showing Postwar suburb only/],   // click to filter a type (kept in the link)
+  ['metro-31540-district!d=water:centres:districts&et=Business%20park', 'metro', /&et=Business%20park/, /Employment districts[\s\S]*Business park/],
+  ['base-county-48113!m=mg', 'pillar', /^base-county-48113/, /Job momentum 2019–25\s*(Surging|Strong growth|Growth|In step|Lagging|Declining|Steep decline)/],
   // old links: retired and split views
   ['innovation-cbsa', 'pillar', /^tech/, /Technology/],
   ['labor-cbsa!m=jfr', 'pillar', /^mobility/, /Mobility/],
