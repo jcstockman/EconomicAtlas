@@ -10,6 +10,7 @@ is used (Michigan 2021).
   loss named, else Shrinking (broad)
   Not typed: under 1,000 jobs in 2019. Flag "reporting move?" where one tract holds 60%+ of the net change and 3,000+
   jobs of it, at least half its own 2019 jobs (an employer changing the address it reports jobs at, not jobs moving).
+Grades (review round 5): typ_common.grade, against the covered metros' change, and a driver (typ_common.driver).
 Writes out/local_momentum_communities.csv and out/local_momentum_subdistricts.csv.
 usage: python3 local_momentum.py --cache DIR
 """
@@ -18,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', 
 sys.path.insert(0, os.path.join(R, 'pieces')); sys.path.insert(0, os.path.join(R, 'metros'))
 import build_crosswalk as bx  # noqa: E402
 import build_metros as bm  # noqa: E402
+sys.path.insert(0, HERE)
 GROUPS = {'Manufacturing': [5], 'Energy & resources': [1, 2, 3], 'Professional services': [12], 'Information': [9], 'Finance & real estate': [10, 11],
           'Health care': [16], 'Education': [15], 'Visitor': [17, 18], 'Logistics & wholesale': [6, 8], 'Government': [20], 'Retail': [7],
           'Construction': [4], 'Business services': [13, 14], 'Other services': [19]}
@@ -67,17 +69,18 @@ def main():
         else: t = f'Shrinking ({low})' if -ch[low] >= -net / 2 else 'Shrinking (broad)'
         bt, bv = max(tch.items(), key=lambda kv: abs(kv[1])) if tch else ('', 0)
         flag = 'reporting move?' if net and abs(bv) >= 3000 and abs(bv) >= .6 * abs(net) and abs(bv) >= .5 * max(T19.get(bt, 0), 1) else ''
-        return {'jobs19': j0, 'jobs24': j1, 'change': round((j1 / j0 - 1) * 100, 1), 'vs_covered': round(G, 1), 'type': t, 'top_gain': top, 'top_loss': low, 'flag': flag,
+        import typ_common as tcm
+        return {'grade': tcm.grade((j1 / j0 - 1) * 100, NG * 100), 'driver': tcm.driver(ch, net), 'jobs19': j0, 'jobs24': j1, 'change': round((j1 / j0 - 1) * 100, 1), 'vs_covered': round(G, 1), 'type': t, 'top_gain': top, 'top_loss': low, 'flag': flag,
                 **{'c_' + g.split(' ')[0].lower(): ch[g] for g in GROUPS}}
     for lv, fn in (('c', 'local_momentum_communities.csv'), ('sd', 'local_momentum_subdistricts.csv')):
         rows = []
         for k, (v0, v1, tch) in sorted(A[lv].items()):
             t = typ(v0, v1, tch)
             nm = cn.get(k, '') if lv == 'c' else sd[k]['name']
-            rows.append({'id': k, 'name': nm, **(t or {'jobs19': v0[0], 'jobs24': v1[0], 'type': 'Too few jobs'})})
+            rows.append({'id': k, 'name': nm, **(t or {'jobs19': v0[0], 'jobs24': v1[0], 'type': 'Too few jobs', 'grade': 'Too few jobs'})})
         w = csv.DictWriter(open(os.path.join(HERE, 'out', fn), 'w'), fieldnames=list(max(rows, key=len)), restval='')
         w.writeheader(); w.writerows(rows)
-        c = collections.Counter(r['type'] for r in rows)
+        c = collections.Counter(r['grade'] for r in rows)
         print(lv, len(rows), 'flags', sum(1 for r in rows if r.get('flag')), dict(c.most_common(10)))
     print(f'covered metros 2019-24 {NG*100:+.1f}%; years {dict(collections.Counter(years.values()))}')
 if __name__ == '__main__':

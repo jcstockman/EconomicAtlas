@@ -18,6 +18,7 @@ import argparse, collections, csv, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(R, 'pieces'))
 import build_crosswalk as bx  # noqa: E402
+sys.path.insert(0, HERE)
 P = ['industrial', 'energy', 'professional', 'tech', 'finance', 'health', 'research', 'tourism', 'infrastructure', 'public']
 NAME = {'industrial': 'Manufacturing', 'energy': 'Energy & Resources', 'professional': 'Professional Services', 'tech': 'Technology & Information',
         'finance': 'Finance', 'health': 'Health Care', 'research': 'Universities & Research', 'tourism': 'Tourism', 'infrastructure': 'Infrastructure',
@@ -43,7 +44,8 @@ def main():
         elif G > -3: t = 'In step'
         elif net > 0: t = 'Lagging'
         else: t = f'Shrinking ({NAME[low]})' if -ch[low] >= -net / 2 else 'Shrinking (broad)'
-        return {'jobs19': j19, 'jobs25': j25, 'change': round(g * 100, 1), 'vs_nation': round(G, 1), 'type': t, 'top_gain': NAME[top], 'top_loss': NAME[low],
+        import typ_common as tcm
+        return {'grade': tcm.grade(g * 100, NG * 100), 'driver': tcm.driver({NAME[p]: ch[p] for p in ok}, net), 'jobs19': j19, 'jobs25': j25, 'change': round(g * 100, 1), 'vs_nation': round(G, 1), 'type': t, 'top_gain': NAME[top], 'top_loss': NAME[low],
                 **{f'c_{p}': round(ch[p] / j19 * 100, 2) for p in P}}
     out_c, agg = [], collections.defaultdict(collections.Counter)
     for c, r in m['rows'].items():
@@ -61,7 +63,7 @@ def main():
         w = csv.DictWriter(open(os.path.join(HERE, 'out', fn), 'w'), fieldnames=list(rs[0])); w.writeheader(); w.writerows(rs)
     print(f'nation {NG*100:+.1f}%; counties typed {len(out_c)}; CBSAs typed {len(out_m)}')
     for lab, rs in (('counties', out_c), ('CBSAs', out_m)):
-        c = collections.Counter(r['type'] for r in rs); print(lab, dict(c.most_common()))
+        c = collections.Counter(r['grade'] for r in rs); print(lab, dict(c.most_common()))
     big = sorted([r for r in out_m if r['kind'].startswith('Metro')], key=lambda r: -r['jobs19'])[:40]
     for r in big: print(f"{r['title'][:38]:38s} {r['change']:+6.1f}% ({r['vs_nation']:+5.1f})  {r['type']}")
 if __name__ == '__main__':
