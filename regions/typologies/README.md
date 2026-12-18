@@ -27,7 +27,20 @@ Run order (`make typologies CACHE=...`, before `make keys`):
 7. `regions/atlas/build_map_layers.py --typologies-only` writes the centres and districts into the Metro Viewer's
    per-metro layer files (`layer_features.py`).
 
+Release B (`make types CACHE=...`, after `make atlas`; the nine-class settlement type is built inside `make atlas`):
+
+8. `settlement_v2.py`: the nine-class settlement type, called by `regions/atlas/build_indicators.py` (`refine()`), which
+   writes `settlement2_type` at every level and the `settlement` block of `indicators.json`; run alone it writes
+   `out/settlement_v2_tracts.csv` for review. The six-class type stays the one the other builds use.
+9. `jobs_housing.py` (LODES 8 OD 2024, payroll-adjusted jobs), `neighbourhood_types.py` (ACS 2020-2024 housing age,
+   building type, ages, seasonal homes; the one typology built from context measures), `local_momentum.py` (LODES WAC
+   2019 and 2024) and `momentum_types.py` (pillar momentum by county and CBSA: the reference for the Economic Base
+   grade, which the viewer computes at every level from the summed pillar jobs).
+10. `build_types_json.py`: `out/types.json`, published as `data/places/types.json` (neighbourhood type, jobs-housing
+    role and self-containment grade, local momentum grade and driver).
+11. `check_typologies.py --types`: every community area typed, every sub-district graded, nine settlement classes.
+
 Releases are frozen in `releases/<v>/` (names and memberships), as the geography is: `releases/review/` is the state
-the review page showed (round 7c), `releases/A/` the first atlas release.
+the review page showed (round 7c), `releases/A/` the first atlas release, `releases/B/` the second.
 
 Set `TYP_NOPAYROLL=1` to build without the payroll move.

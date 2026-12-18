@@ -87,3 +87,30 @@ request.
 ## Release A built (2026-12-18)
 Stages 1-4 for the business centres and employment districts, and the payroll adjustment everywhere: see layers.md,
 "Typologies release A". check-app 33/33; page tests 61/61 at 1440 and 390 px (two new). Published as atlas v284-v285 (2026-12-18; 234 changed files, 78.5 MB, in two parts).
+
+## Release B built (2026-12-18)
+- Settlement type, nine classes: `regions/typologies/settlement_v2.py`, applied inside `build_indicators.py` (new
+  `settlement2_type` column at every level; `indicators.json`'s `settlement` block and the community files now carry the
+  nine classes; the six-class `settlement_type` and `share_settle_*` stay for the other builds). In the covered metros:
+  399 satellite towns; tracts urban 12,431, compact single-family 3,902, dense suburb 7,668, mid-density suburb 10,527,
+  suburb 10,183, satellite town 2,241, exurb 5,923, rural 2,428.
+- Neighbourhood type (13,736 community areas), jobs-housing role and self-containment grade (13,735 community areas,
+  2,158 sub-districts, 612 districts), local momentum (13,736 community areas, 2,158 sub-districts): `make types`,
+  `data/places/types.json` (2.0 MB, loaded when a Types shade or an area profile first needs it). The self-containment
+  grades use fixed cut-offs by level (districts 40/32/24%, sub-districts 22/15/10%, community areas 8/4/3%) rather than
+  the review page's quartiles, so a grade does not move when other areas change.
+- Metro Viewer: a "Types" group in Shade by (Neighbourhood type, Jobs-housing role, Work inside the area, Job momentum
+  2019-24), each enabled at the levels it is built for and falling back to settlement type elsewhere; categorical
+  legends with counts and rules; a types list in every area profile.
+- Economic Base: "Job momentum 2019-25" colour-by, computed in the viewer at every level from the pillar momentum file
+  (the ten scored pillars' jobs, QCEW 2019 and 2025), with a grade table in the side panel and the grade, change and
+  driver in the area profile; `momentum_types.py` is the reference (Dallas County: in step, +8.2%, in both).
+- Correction to the plan: the growth pattern is in Prosperity (Outcomes), not Economic Base. Momentum is in Economic
+  Base as decided, and its description points to the growth pattern.
+- Checks: `check_typologies.py --types` ok; indicator checks ok; check-app 33/33; page tests 68/68 at 1440 and 390 px
+  (seven new: each Types shade, the nine settlement classes, Economic Base momentum at CBSA and county level).
+- Fix carried in: release A's published community-area and sub-district QCEW figures had been built from an earlier run
+  of the allocation keys than the committed `keys_communities.csv` and `keys_subareas.csv`. The rebuild for the nine
+  settlement classes brings them in line: 7,087 community areas change (median 0.9%, 95th percentile 8.8%, largest
+  27.6%, Downtown Brooklyn & DUMBO (North) 93,246 to 102,351 jobs); totals unchanged; indicator checks pass.
+- Frozen in `regions/typologies/releases/B/`. Not yet published.

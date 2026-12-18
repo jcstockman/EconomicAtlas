@@ -18,6 +18,22 @@ window.PillarView = (() => {
   // colours checked pairwise under deuteranopia and protanopia (CIEDE2000 of 9 or more, with the no-value grey; review 2026-12-05)
   const GQ = [['Balanced growth', '#1c5cab', '#6da7ec'], ['Job-led growth', '#009e73', '#2fb38a'], ['Bedroom growth', '#ddcc77', '#e8d36a'], ['Overheating prices', '#d55e00', '#f07a45'], ['Steady or slow', '#8a979b', '#b9c1c4'], ['Declining', '#882255', '#c2558f']];
   const gqCats = () => GQ.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
+  // (typologies release B, 2026-12-18) Economic Base momentum: the ten scored pillars' own industries, QCEW 2019 vs 2025
+  // (data/pillars/momentum), graded against the nation as regions/typologies/momentum_types.py and typ_common.grade do
+  const MG = [['Surging', '#0b5d3b', '#3fbf7f'], ['Strong growth', '#2f9a5e', '#5cc48a'], ['Growth', '#9ed3a3', '#9ed3a3'], ['In step', '#d9d6c8', '#8a8676'], ['Lagging', '#f0c060', '#f0c060'], ['Declining', '#e0743a', '#f08a52'], ['Steep decline', '#a3201c', '#e0605a']];
+  const mgCats = () => MG.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
+  const MGP = ['industrial', 'energy', 'professional', 'tech', 'finance', 'health', 'research', 'tourism', 'infrastructure', 'public'];
+  const MGN = { industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', tech: 'Technology & Information', finance: 'Finance', health: 'Health Care', research: 'Universities & Research', tourism: 'Tourism', infrastructure: 'Infrastructure', public: 'Government & Defense' };
+  const mgGrade = (g, ref) => { const G = g - ref; return g < -10 ? 6 : g < 0 ? 5 : G >= 20 ? 0 : G >= 8 ? 1 : G >= 3 ? 2 : G > -3 ? 3 : 4; };
+  function mgOf(v, NG) {   // v: {pillar: [j19, j25, f19, f25]} summed over the area; null where too small or mostly filled
+    let j19 = 0, j25 = 0, f19 = 0, f25 = 0;
+    for (const p of MGP) { const x = v[p]; j19 += x[0]; j25 += x[1]; f19 += x[2]; f25 += x[3]; }
+    if (j19 < 2000 || f19 > j19 / 2 || f25 > j25 / 2) return null;
+    const g = j25 / j19 - 1, net = j25 - j19, ok = MGP.filter(p => v[p][2] <= v[p][0] / 2 && v[p][3] <= v[p][1] / 2), ps = ok.length ? ok : MGP;
+    const ch = p => v[p][1] - v[p][0], k = net > 0 ? ps.reduce((a, p) => ch(p) > ch(a) ? p : a) : ps.reduce((a, p) => ch(p) < ch(a) ? p : a);
+    const drv = !net ? '' : Math.abs(ch(k)) >= Math.abs(net) / 2 ? (net > 0 ? 'led by ' : 'losses in ') + MGN[k] : net > 0 ? 'broad gains' : 'broad losses';
+    return { i: mgGrade(100 * g, 100 * NG), g, G: g - NG, drv, j19, j25 };
+  }
   // settlement type (regions/atlas/tract_sources.py): the type of tract holding the most residents
   const STL = [['Urban', '#440154', '#b98ee6'], ['Dense suburb', '#414487', '#7f93e8'], ['Suburb', '#2a788e', '#4fb6cc'], ['Exurb', '#22a884', '#4fd3a6'], ['Small town', '#7ad151', '#a6e070'], ['Rural', '#e3cf1b', '#fde725']];   // an ordered ramp (viridis), readable with colour-vision deficiencies
   const ST_K = ['urban', 'dense_suburb', 'suburb', 'exurb', 'small_town', 'rural'];
@@ -591,6 +607,7 @@ window.PillarView = (() => {
       { k: 'gg1', t: 'Real GDP growth 2024–25', d: 'Change in real GDP, chained 2017 dollars (BEA county GDP).', kind: 'chg', f: v => pcs(v), ratio: true },
       { k: 'gg5', t: 'Real GDP growth 2019–25', d: 'Change in real GDP since 2019, chained 2017 dollars (BEA).', kind: 'chg', f: v => pcs(v), ratio: true },
       { k: 'ig5', t: 'Personal income growth 2019–25', d: 'Change in total personal income since 2019, current dollars (BEA; the GDP price index rose about 24% over the period).', kind: 'chg', f: v => pcs(v), ratio: true },
+      { k: 'mg', t: 'Job momentum 2019–25', d: 'Jobs in the ten scored pillars’ own industries (QCEW 2019 and 2025, as in each pillar’s momentum section), against the nation: surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining (jobs down, up to 10%), steep decline (down more than 10%). The profile names the pillar holding half or more of the change, else broad gains or losses. Not graded: under 2,000 pillar jobs in 2019, or more than half of either year filled for suppression. Shown beside the growth pattern (Prosperity), which compares population, all jobs and home prices.', kind: 'cat', cats: mgCats, f: v => MG[v] ? MG[v][0] : '—' },
       { k: 'wg1', t: 'Average pay growth 2024–25', d: 'Change in average annual pay per covered job, 2024 to 2025 (QCEW, current dollars).', kind: 'chg', f: v => pcs(v), ratio: true },
     ],
   };
@@ -860,7 +877,7 @@ window.PillarView = (() => {
     const need = pid === 'composite' ? CPIL.map(([id]) => id) : [];
     await Promise.all([SPEC[pid] ? loadP(pid, true) : null, ...need.map(id => loadP(id, false)), ...(OCV.has(pid) ? ['housing', 'climate'].map(id => loadP(id, true)) : []), ...(pid === 'people' ? [loadP('indices', false)] : []), pid === 'composite' ? profiles() : null]);
     // (review 2026-12-01) the indices' ledger and migration inputs come from one 270 KB file, not the 2.3 MB ledger and 2.3 MB flows
-    if (MOMP[pid] && !D.mom && !(geoOn && D0.mom)) await once('momentum', async () => { const x = await getJSON(MOMF.counties); D.mom = x;
+    if ((MOMP[pid] || pid === 'base') && !D.mom && !(geoOn && D0.mom)) await once('momentum', async () => { const x = await getJSON(MOMF.counties); D.mom = x;
       if (geoOn) { const GE = window.AtlasGeo; if (!GE.native.momentum) { try { GE.setNative('momentum', await getJSON(MOMF.units)); } catch (e) { } } D0.mom = x; D.mom = GE.unitRows('momentum', x); } }).catch(() => { });
     if (OCV.has(pid) && !D.ixin) { const f = (regP('indices').files || {}).inputs; try { D.ixin = await getJSON(f); } catch (e) { D.ixin = { core: { metros: [], divs: [], csas: [] }, mstats: {} }; } }
     cache.clear();   // drop any aggregate built before a pillar's data had arrived (deep links raced this)
@@ -1112,6 +1129,14 @@ window.PillarView = (() => {
         nf.forEach((x, i) => { a.po[x] += v[i] || 0; });
       }
     }
+    if (pid === 'base' && D.mom) {   // release B: the ten pillars' jobs, 2019 and 2025, and the jobs filled for suppression
+      const nf = D.mom.fields, ix = MGP.map(p => ['j19', 'j25', 'f19', 'f25'].map(x => nf.indexOf(p + '_' + x)));
+      for (const [f, v, k] of ents(D.mom, lv, 'momentum')) {
+        const a = out.get(k); if (!a) continue;
+        if (!a.mgv) a.mgv = Object.fromEntries(MGP.map(p => [p, [0, 0, 0, 0]]));
+        MGP.forEach((p, j) => ix[j].forEach((i, q) => { a.mgv[p][q] += v[i] || 0; }));
+      }
+    }
     if (MOMP[pid] && D.mom) {   // Stage G: the pillar's own industries in 2019 and 2025
       const nf = D.mom.fields, ix = ['j19', 'j25', 'w19', 'w25', 'f19', 'f25'].map(x => nf.indexOf(pid + '_' + x));
       for (const [f, v, k] of ents(D.mom, lv, 'momentum')) {
@@ -1229,6 +1254,10 @@ window.PillarView = (() => {
         m.jg1 = g(b.jobs25, b.jobs24); m.jg6 = g(b.jobs25, b.jobs19); m.gg1 = g(b.rgdp2025, b.rgdp2024); m.gg5 = g(b.rgdp2025, b.rgdp2019); m.ig5 = g(b.pi2025, b.pi2019);   // gg5, ig5: 2019-25 (keys kept for links)
         m.wg1 = b.jobs24 > 0 && b.jobs25 > 0 ? g(b.wages25 / b.jobs25, b.wages24 / b.jobs24) : null;
         m.rpc = b.pop2025 > 0 ? b.rpi2025 * 1e3 / b.pop2025 : null; m.rpp = b.rpi2025 > 0 ? 100 * b.pi2025 / b.rpi2025 : null; }
+      if (pid === 'base' && a.mgv && D.mom) {
+        const T = D.mom.totals; let n19 = 0, n25 = 0; for (const p of MGP) { n19 += T[p + '_j19']; n25 += T[p + '_j25']; }
+        a.mgx = mgOf(a.mgv, n25 / n19 - 1); m.mg = a.mgx ? a.mgx.i : null;
+      }
       if (a.l) {
         const l = a.l; m.pts = l.pts; LAB_COMP.forEach(([k]) => { m[k] = l[k]; });
         m.int = b.pop1664 > 0 ? (l.pts / 1000) / (b.pop1664 / US1664) : null;
@@ -2771,7 +2800,9 @@ window.PillarView = (() => {
         <h2>Economic Base</h2><p class="full">${esc(p.question)}</p>
         <div class="grid"><div><div class="k">GDP 2025</div><div class="v">${money(sum(0) * 1e6)}</div></div><div><div class="k">Personal income 2025</div><div class="v">${money(sum(1) * 1e6)}</div></div>
           <div><div class="k">Population 2025</div><div class="v">${big(sum(2))}</div></div><div><div class="k">Covered jobs 2025</div><div class="v">${big(sum(4))}</div></div></div>
-        <h3>Largest ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>
+        ${mz.kind === 'cat' ? (() => { const cnt = MG.map(() => 0); A.list.forEach(a => { if (a.k && a.m.mg != null) cnt[a.m.mg]++; }); const T = D.mom ? D.mom.totals : null; let n19 = 0, n25 = 0; if (T) for (const q of MGP) { n19 += T[q + '_j19']; n25 += T[q + '_j25']; }
+          return `<h3>Job momentum 2019–25</h3><table class="l"><tbody>${MG.map(([g], i) => `<tr><td><button type="button" class="lnk" data-cat="${i}" data-catk="mg"><i class="dot" style="background:${mgCats()[i].c}"></i>${esc(g)}</button></td><td class="n">${f0(cnt[i])} ${esc(LVL[S.lv])}</td></tr>`).join('')}</tbody></table><p class="note">The nation’s ten-pillar jobs ${n19 ? pcs(n25 / n19 - 1) : '—'} (2019–25). ${esc(mz.d)}</p>`; })()
+          : `<h3>Largest ${esc(LV[S.lv].replace('Divisions', 'areas').replace('CSAs', 'areas'))} by ${esc(mz.t.toLowerCase())}</h3>${t.html}<p class="note">${esc(t.note)} ${esc(mz.d)}</p>`}
         <h3>Notes</h3><p class="note">${esc(p.notes || '')}</p>${p.sheet ? `<h3>Data</h3><p class="note">Every CBSA and county: <a href="${esc(p.sheet)}" target="_blank" rel="noopener">Economic Base Sheet</a>.</p>` : ''}`;
     }
     if (OCV.has(S.pid)) {
@@ -2937,7 +2968,8 @@ window.PillarView = (() => {
         ${m.rpc != null ? `<div><div class="k">Real income per resident</div><div class="v">$${f0(m.rpc)} <span class="small">prices ${f1(m.rpp)} (US 100)</span></div></div>
         <div><div class="k">Jobs 2024–25 · since 2019</div><div class="v">${m.jg1 == null ? '—' : pcs(m.jg1)} <span class="small">${m.jg6 == null ? '' : pcs(m.jg6) + ' since 2019'}</span></div></div>
         <div><div class="k">Real GDP 2024–25 · since 2019</div><div class="v">${m.gg1 == null ? '—' : pcs(m.gg1)} <span class="small">${m.gg5 == null ? '' : pcs(m.gg5) + ' since 2019'}</span></div></div>
-        <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}</div>`;
+        <div><div class="k">Average pay 2024–25</div><div class="v">${m.wg1 == null ? '—' : pcs(m.wg1)}</div></div>` : ''}
+        ${S.pid === 'base' && a.mgx ? `<div><div class="k">Job momentum 2019–25</div><div class="v">${esc(MG[a.mgx.i][0])} <span class="small">${pcs(a.mgx.g)} in the ten pillars’ industries (${a.mgx.G >= 0 ? '+' : '−'}${Math.abs(100 * a.mgx.G).toFixed(1)} points against the nation)${a.mgx.drv ? '; ' + esc(a.mgx.drv) : ''}</span></div></div>` : ''}</div>`;
     const ctys = a.n > 1 ? (() => {
       const rows = a.cty.map(f => [f, S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || S.pid === 'global' || OCV.has(S.pid) ? D.base.rows[f][2] : S.pid === 'labor' ? D.lab.rows[f][0] : S.pid === 'tech' ? (D.tech.rows[f] || [0])[0] : S.pid === 'infrastructure' ? (D.infra.rows[f] || [0])[0] : S.pid === 'tourism' ? (D.tour.rows[f] || [0])[0] : S.pid === 'industrial' ? (D.ind.rows[f] || [0])[0] : S.pid === 'energy' ? (D.en.rows[f] || [0])[0] : S.pid === 'professional' ? (D.pro.rows[f] || [0])[0] : S.pid === 'public' ? (D.pub.rows[f] || [0])[0] : S.pid === 'finance' ? (D.fin.rows[f] || [0])[0] : S.pid === 'health' ? (D.hl.rows[f] || [0])[0] : S.pid === 'research' ? (D.rs.rows[f] || [0])[0] : S.pid === 'cpi' ? (D.cpiC.rows[f] || [0])[0] : D.base.rows[f][0]]).sort((x, y) => y[1] - x[1]).slice(0, 8);
       const tot = S.pid === 'base' ? b.gdp : S.pid === 'housing' || S.pid === 'people' || S.pid === 'mobility' || S.pid === 'fiscal' || S.pid === 'climate' || S.pid === 'environment' || S.pid === 'politics' || S.pid === 'religion' || S.pid === 'global' || OCV.has(S.pid) ? b.pop : m.pts;

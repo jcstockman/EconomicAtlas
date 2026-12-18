@@ -6,8 +6,11 @@
   - a centre or district with no type, or a type outside the class lists
   - a tract in two clusters (dense centre, local centre, employment district)
   - any typology script reading a race, ethnicity, birthplace, vote or religion field (by the field names it opens)
+With --types (release B, after make atlas): every community area has a neighbourhood type, a jobs-housing role and a
+momentum grade in out/types.json, sub-districts and districts their roles, and indicators.json the nine settlement classes
+with a type for every community area.
 Warns when the counts move more than 5% from the last frozen release (releases/<v>/).
-usage: python3 check_typologies.py --cache DIR [--prev releases/<v>]"""
+usage: python3 check_typologies.py --cache DIR [--prev releases/<v>] [--types]"""
 import argparse, collections, csv, glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..'); O = os.path.join(HERE, 'out')
 sys.path.insert(0, HERE)
@@ -16,7 +19,7 @@ import layer_features as lf  # noqa: E402
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--cache', required=True); ap.add_argument('--prev'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--cache', required=True); ap.add_argument('--prev'); ap.add_argument('--types', action='store_true'); a = ap.parse_args()
     bad, warn = [], []
     rd = lambda f: list(csv.DictReader(open(os.path.join(O, f))))
     D = typ_common.payroll_delta(a.cache)
@@ -49,12 +52,40 @@ def main():
         seen.update(r['tract_geoid'] for r in csv.DictReader(open(f)))
     two = [t for t, v in seen.items() if v > 1]
     if two: bad.append(f'{len(two)} tracts in two clusters: ' + ', '.join(two[:8]))
-    banned = re.compile(r"\b(B02001|B03002|B03003|B05002|B05006|race|hispanic|latino|ethnic|birthplace|foreign_born|votes?_|religio|adherent)", re.I)
+    # field names of the ACS race, ethnicity and birthplace tables, the atlas's race and birthplace shares, and the
+    # politics and religion files (votes, adherents); code lines only (docstrings, comments and notes describe the rule)
+    banned = re.compile(r"\b(B02001|B03002|B03003|B05002|B05006|share_hispanic|share_nh_\w*|share_foreign_born|foreign_born|\w*_votes|votes_\w*|dem_|rep_|rel_\w+|adherents?|politics_\w+)\b", re.I)
     for f in glob.glob(os.path.join(HERE, '*.py')):
         if os.path.basename(f) == 'check_typologies.py': continue
+        doc = False
         for i, line in enumerate(open(f), 1):
-            if banned.search(line) and not line.lstrip().startswith('#') and '"""' not in line:
+            q = line.count('"""')
+            if doc or q or line.lstrip().startswith('#'):
+                doc = doc != (q % 2 == 1); continue
+            code = re.sub(r"'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"", lambda m: m.group(0) if banned.search(m.group(0)[1:-1]) and len(m.group(0)) < 40 else "''", line)
+            if banned.search(code):
                 bad.append(f'{os.path.basename(f)}:{i} reads a banned field: {line.strip()[:80]}')
+    if a.types:
+        import json
+        T = json.load(open(os.path.join(O, 'types.json')))
+        comm = [r['community_id'] for r in csv.DictReader(open(os.path.join(R, 'atlas', 'indicators_communities.csv')))]
+        for blk, lvl, need in (('hood', 'communities', comm), ('mom', 'communities', comm)):
+            miss = [c for c in need if c not in T[blk]['levels'][lvl]]
+            if miss: bad.append(f'{blk}: {len(miss)} community areas without a type: ' + ', '.join(miss[:6]))
+        nores = [c for c in comm if c not in T['jh']['levels']['communities']]
+        if len(nores) > 5: bad.append(f'jobs-housing: {len(nores)} community areas without resident workers: ' + ', '.join(nores[:6]))
+        sds = {r['subdistrict_id'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'crosswalk_subdistrict_metro.csv')))}
+        if sds - set(T['jh']['levels']['subareas']): bad.append(f"jobs-housing: {len(sds - set(T['jh']['levels']['subareas']))} sub-districts without a role")
+        if sds - set(T['mom']['levels']['subareas']): bad.append(f"momentum: {len(sds - set(T['mom']['levels']['subareas']))} sub-districts without a grade")
+        IJ = json.load(open(os.path.join(R, 'atlas', 'indicators.json')))['settlement']
+        if len(IJ['labels']) != 9: bad.append(f"indicators.json settlement: {len(IJ['labels'])} classes, not 9")
+        sc = [(r['settlement_type'], r['settlement2_type']) for r in csv.DictReader(open(os.path.join(R, 'atlas', 'indicators_communities.csv')))]
+        n = sum(1 for v1, v2 in sc if v1 and not v2)   # areas without residents have neither type
+        if n: bad.append(f"{n} community areas with a six-class settlement type but no nine-class one")
+        mt = rd('momentum_types_counties.csv')
+        if len(mt) < 1500: bad.append(f'metro momentum: only {len(mt)} counties graded')   # 2,000+ pillar jobs, mostly reported
+        print(f"types: hood {len(T['hood']['levels']['communities'])}, jobs-housing {', '.join(f'{k} {len(v)}' for k, v in T['jh']['levels'].items())}, "
+              f"momentum {', '.join(f'{k} {len(v)}' for k, v in T['mom']['levels'].items())}, counties graded {len(mt)}")
     if a.prev:
         P = os.path.join(HERE, a.prev)
         for fn in ('centres_added.csv', 'employment_districts.csv'):

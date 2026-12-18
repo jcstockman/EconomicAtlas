@@ -1055,3 +1055,22 @@ A new context view (ID `mobility`, registry `kind: context`; described, not scor
   - **Drill-down:** the breadcrumb runs metro › subregion › district › unit › subarea.
   - **Pillar maps:** pillar views stop at atlas units.
 - **Coverage:** the Metro Viewer covers 113 metro areas (since 2026-11-30; 58 before). Kern, Honolulu and Hidalgo, whose pieces lay outside the 1.0M+ metros, are now in it (Bakersfield, Urban Honolulu, McAllen); every subarea lies in a covered metro. The *Similar size* scale has a fourth class, 0.5–1M.
+
+## Typologies release B: settlement, neighbourhood, jobs-housing and momentum types (2026-12-18)
+
+Plan and decisions: `docs/specs/typologies-integration.md`; build: `regions/typologies/` (README there), `make types`
+after `make atlas`.
+
+- **Settlement type (nine classes)** replaces the six-class type in the Metro Viewer: urban, compact single-family (urban
+  density, 75%+ single-unit homes, under 10,000 jobs per square mile), dense suburb (4,000-5,500 residents per square
+  mile within 3 km), mid-density suburb (2,500-4,000), suburb, satellite town (a built-up tract in a 2020 Census urban
+  area other than the metro's main one, under 250,000 residents and 20% of the metro), exurb, small town, rural. Built in
+  `build_indicators.py`; the six classes remain in the indicator tables, Outcomes and Mobility.
+- **Neighbourhood type** (community areas): 15 types from ACS 2020-2024 housing age, building type, ages and seasonal
+  homes, plus jobs per employed resident and the settlement shares. The one typology built from context measures (an
+  exception recorded in the plan); no race, ethnicity, birthplace, vote or religion field is read (checked by script).
+- **Jobs-housing role** (community areas, sub-districts, districts): jobs per resident worker from LODES 8 OD 2024 with
+  the payroll move; **work inside the area**: self-containment graded within each level.
+- **Job momentum 2019-24** (community areas, sub-districts): LODES WAC 2019 and 2024 against the covered metros'
+  +5.6%, seven grades, the sector group driving the change, and a flag where one tract holds most of the change.
+- **Economic Base: Job momentum 2019-25** at every level, from the pillar momentum file (QCEW), against the nation.

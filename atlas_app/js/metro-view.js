@@ -358,6 +358,7 @@
     const sel = d3.select('#mv-shade');
     if (sel.selectAll('optgroup').empty() || (IND && sel.selectAll('optgroup[data-k="ind"]').empty())) {
       const groups = [{ label: 'Geography', k: 'geo', opts: [['group', 'Sub-Metro or district colours'], ['g:work_inside', 'Work inside (commuting)'], ['g:settle', 'Settlement type (urban to rural)'], ['g:pop2025', 'Residents, 2025']] },
+        { label: 'Types', k: 'typ', opts: Object.entries(TYK).map(([k, t]) => ['g:' + k, t.menu]) },
         { label: 'Pillar intensity (points per resident, US = 1×)', k: 'pil', opts: PILLARS.map(p => ['p:' + p[0], p[1]]) }]
         .concat(IND ? groupsOf(IND.catalogue.filter(c => !NORANK.has(c.id))).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : [])
         .concat(IND ? [{ label: 'Race and ethnicity', k: 'race', opts: RACE.filter(r => IDX.has(r)).map(r => ['i:' + r, catOf(r).label]) }] : []);
@@ -367,14 +368,17 @@
     sel.property('value', state.shade);
     sel.select('optgroup[data-k="race"]').attr('label', state.race ? 'Race and ethnicity' : 'Race and ethnicity (fixed bands, not compared)');
     const isCount = shadeIsCount(), isPop = shadeIsPop();
-    $('mv-norm-f').style.display = state.shade === 'group' || state.shade === 'g:settle' ? 'none' : '';
-    $('mv-scale-f').style.display = state.shade === 'group' || state.shade === 'g:settle' || fixedShade() || voteShade() ? 'none' : '';   // race and ethnicity with comparisons off: fixed bands only
+    $('mv-norm-f').style.display = state.shade === 'group' || catShade() ? 'none' : '';
+    $('mv-scale-f').style.display = state.shade === 'group' || catShade() || fixedShade() || voteShade() ? 'none' : '';   // race and ethnicity with comparisons off: fixed bands only
     d3.select('#mv-norm option[value="pop"]').property('disabled', isPop).attr('title', isPop ? 'Population per resident is always 1' : null);
     d3.select('#mv-norm').property('value', isCount ? normNow() : 'none').property('disabled', !isCount)
       .attr('title', isCount ? null : 'Rates, ratios, medians and changes are already normalized');
     // work inside is measured for districts and subregions only (commuting by district)
     const wiOff = state.level === 'unit' || state.level === 'subarea' || state.level === 'community';
     d3.select('#mv-shade option[value="g:work_inside"]').property('disabled', wiOff).text(wiOff ? 'Work inside (districts and sub-metros only)' : 'Work inside (commuting)');
+    // typologies (release B): each at the levels it is built for
+    d3.selectAll('#mv-shade optgroup[data-k="typ"] option').each(function () { const t = TYK[this.value.slice(2)], off = !t.lv.includes(state.level);
+      d3.select(this).property('disabled', off).text(off ? `${t.menu} (${t.where})` : t.menu); });
     // community areas: no pillar points, no modelled QCEW or BEA figures; colour scales over all metros need every metro's file
     const cm = state.level === 'community';
     d3.selectAll('#mv-shade optgroup[data-k="pil"] option').property('disabled', cm);
@@ -385,6 +389,7 @@
   }
   // a shade that has no value at the community level (pillar points, modelled QCEW and BEA) falls back to settlement type there
   function shadeFit() {
+    const tk = TYK[state.shade.slice(2)]; if (state.shade.startsWith('g:') && tk && !tk.lv.includes(state.level)) state.shade = 'g:settle';
     if (state.level !== 'community') return;
     if (state.shade.startsWith('p:') || state.shade === 'g:work_inside' || (state.shade.startsWith('i:') && IND && KEYED_C(catOf(state.shade.slice(2))))) state.shade = 'g:settle';
   }
@@ -518,13 +523,56 @@
     return null;
   }
   // settlement type (regions/atlas/tract_sources.py): the type of tract holding the most residents, a category
-  const ST_COL = ['--st-urban', '--st-dense', '--st-suburb', '--st-exurb', '--st-town', '--st-rural'];
+  // (typologies release B, 2026-12-18) nine classes, regions/typologies/settlement_v2.py: an ordered ramp (viridis)
+  const ST_COL = ['--st-0', '--st-1', '--st-2', '--st-3', '--st-4', '--st-5', '--st-6', '--st-7', '--st-8'];
+  // typologies release B (2026-12-18): data/places/types.json (regions/typologies/build_types_json.py), loaded on first use
+  let TY = null, tyLoading = null;
+  function loadTypes() {
+    if (!tyLoading) tyLoading = getJSON(D + 'types.json').then(j => { TY = j; if (visible()) { redraw(); } return j; }).catch(() => null);
+    return tyLoading;
+  }
+  const HOOD_C = ['#6b2c14', '#a8551b', '#e08a00', '#7fb3c9', '#2f7fb0', '#1f4f86', '#3f7a4a', '#d6127e', '#e0699f', '#7b4fc9', '#c0392b', '#e6c200', '#0f9ab0', '#5b6b73', '#b0b0b0'];
+  const JH_C = ['#7b2d10', '#c46a2a', '#e9d9a8', '#7fb3c9', '#1f5f86'], SELF_C = ['#1d5f3a', '#6fae7c', '#d8c38a', '#b05a2a'];
+  const MOM_C = ['#0b5d3b', '#2f9a5e', '#9ed3a3', '#d9d6c8', '#f0c060', '#e0743a', '#a3201c', '#ece9df'];
+  const TYK = {
+    hood: { menu: 'Neighbourhood type', where: 'community areas only', lv: ['community'], blk: 'hood', i: null, labels: () => TY.hood.labels, col: i => HOOD_C[i],
+      title: 'Neighbourhood type', note: () => 'Residential character from ACS 2020–2024 tract counts summed to the community area: first special uses (workplace districts with 3+ jobs per employed resident, student quarters, seasonal and resort areas, retirement areas), then building form (high-rise, towers, apartments), rural and small-town areas, and otherwise the era its homes were built in (pre-war; postwar 1940–69; late-century 1970–89; turn-of-century 1990–2004; new growth 2005 on, by median year built). No race, ethnicity, birthplace, vote or religion field is read.' },
+    jh: { menu: 'Jobs-housing role', where: 'community areas, sub-districts and districts', lv: ['community', 'subarea', 'district'], blk: 'jh', i: 0, labels: () => TY.jh.roles, col: i => JH_C[i],
+      title: 'Jobs-housing role', note: () => 'Jobs per resident worker (LODES 8 origin–destination 2024, all jobs, with jobs moved off payroll addresses): employment centre 2+, job-rich 1.25–2, balanced 0.8–1.25, residential 0.5–0.8, bedroom under 0.5. Small areas lean to the ends: most residents of a community area work elsewhere.' },
+    jhself: { menu: 'Work inside the area', where: 'community areas, sub-districts and districts', lv: ['community', 'subarea', 'district'], blk: 'jh', i: 1, labels: () => TY.jh.grades, col: i => SELF_C[i],
+      title: 'Work inside the area (self-containment)', note: () => 'The share of resident workers who work in their own area (LODES 2024), graded within each level because the share falls as areas get smaller: high from 40% (districts), 22% (sub-districts) or 8% (community areas); moderate from 32%, 15% or 4%; low from 24%, 10% or 3%; very low below.' },
+    mom: { menu: 'Job momentum 2019–24', where: 'community areas and sub-districts', lv: ['community', 'subarea'], blk: 'mom', i: 0, labels: () => TY.mom.grades, col: i => MOM_C[i],
+      title: 'Job momentum 2019–24', note: () => `All jobs at the workplace, LODES 8 2019 and 2024 (Michigan 2021), against the covered metros’ ${TY.mom.ref > 0 ? '+' : ''}${TY.mom.ref.toFixed(1)}%: surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining (jobs down, up to 10%), steep decline (down more than 10%). Under 1,000 jobs in 2019: not graded. Jobs at their reported addresses; where one tract holds most of an area’s change the profile flags a likely reporting move.` },
+  };
+  const catShade = () => state.shade === 'g:settle' || (state.shade.startsWith('g:') && !!TYK[state.shade.slice(2)]);
+  const tyRow = (k, l, id) => { const t = TYK[k], L = TY && TY[t.blk].levels[IND_LEVEL[l]]; return L && L[id] != null ? L[id] : null; };
+  const tyOf = (k, l, id) => { const r = tyRow(k, l, id), t = TYK[k]; return r == null ? null : t.i == null ? r : r[t.i]; };
   const stOf = (l, id) => { const t = IND && IND.settlement && IND.settlement.levels[IND_LEVEL[l]]; return t && t[id] != null ? t[id] : null; };
   const stLabel = v => v == null || !IND || !IND.settlement ? '—' : IND.settlement.labels[v];
+  // the area's types (typologies release B): neighbourhood type, jobs-housing role and work inside, job momentum
+  function typesHtml(lv, id) {
+    if (!TY) { loadTypes(); return ''; }
+    const out = [], pc0 = v => v == null ? '—' : Math.round(100 * v) + '%', sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+    const h = tyRow('hood', lv, id);
+    if (h != null) out.push(`<li>Neighbourhood type: <b>${esc(TY.hood.labels[h])}</b> <span class="small">(${esc(TY.hood.defs[h])})</span></li>`);
+    const j = tyRow('jh', lv, id);
+    if (j) out.push(`<li>Jobs-housing role: <b>${esc(TY.jh.roles[j[0]])}</b> <span class="small">(${j[2] == null ? '—' : j[2].toFixed(2)} jobs per resident worker; ${pc0(j[3])} of resident workers work here${j[1] == null ? '' : ', ' + esc(TY.jh.grades[j[1]].toLowerCase()) + ' for its level'})</span></li>`);
+    const mo = tyRow('mom', lv, id);
+    if (mo) out.push(`<li>Job momentum 2019–24: <b>${esc(TY.mom.grades[mo[0]])}</b> <span class="small">(${fmt(mo[5])} to ${fmt(mo[6])} jobs${mo[1] == null ? '' : ', ' + sg(mo[1]) + '%, ' + sg(mo[2]) + ' points against the covered metros'}${mo[3] ? '; ' + esc(mo[3]) : ''})</span>${mo[4] ? ' <span class="pl-flag" title="One tract holds most of the change: more likely an employer reporting its jobs at a new address than jobs moving">reporting move?</span>' : ''}</li>`);
+    return out.length ? `<ul class="note pl-types">${out.join('')}</ul>` : '';
+  }
   function shading() {      // {val(lv, id), sc, label, f, col, ref, note}
     if (state.shade === 'g:settle' && IND && IND.settlement) {
       const sc = { cat: true, c: v => v == null ? tok('--nodata') : tok(ST_COL[v]) };
-      return { val: stOf, sc, label: 'Settlement type', f: stLabel, col: 'Settlement', note: '', cat: true };
+      return { val: stOf, sc, label: 'Settlement type', f: stLabel, col: 'Settlement', note: '',
+        cat: { title: 'Settlement type', labels: IND.settlement.labels, col: i => tok(ST_COL[i]), note: 'The type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it: urban 5,500+ (or a downtown of 10,000+ jobs per square mile), dense suburb 4,000+, mid-density suburb 2,500+, suburb 750+, exurb 100+ in metropolitan counties; small town 750+ outside them; rural below. Two classes refine these: compact single-family (urban density with 75%+ of homes single-unit, under 10,000 jobs per square mile) and satellite town (a built-up tract in a Census urban area other than the metro’s main one, under 250,000 residents and 20% of the metro). The profile gives each area’s shares of residents by the six base types.' } };
+    }
+    const tk = state.shade.startsWith('g:') && TYK[state.shade.slice(2)];
+    if (tk) {
+      const k = state.shade.slice(2);
+      if (!TY) { loadTypes(); return { val: () => null, sc: { cat: true, c: () => tok('--nodata') }, label: tk.title, f: () => '—', col: tk.menu, note: '', cat: { title: tk.title, labels: [], col: () => '', note: 'Loading…' } }; }
+      const sc = { cat: true, c: v => v == null ? tok('--nodata') : tk.col(v) };
+      return { val: (l, id) => tyOf(k, l, id), sc, label: tk.title, f: v => v == null ? '—' : tk.labels()[v], col: tk.menu, note: '', cat: { title: tk.title, labels: tk.labels(), col: tk.col, note: tk.note() } };
     }
     const B = measure(); if (!B) return null;
     const lv = state.level, norm = B.count ? normNow() : 'none';
@@ -703,10 +751,10 @@
   function legend(sh, dropped) {
     const m = metro(), lv = state.level;
     if (sh && sh.cat) {
-      const ids = areasAt(lv).map(f => fid(lv, f)), cnt = IND.settlement.labels.map(() => 0);
+      const C = sh.cat, ids = areasAt(lv).map(f => fid(lv, f)), cnt = C.labels.map(() => 0);
       ids.forEach(id => { const v = sh.val(lvOf(lv, id), id); if (v != null) cnt[v]++; });
-      els.legend.html(`<div class="lt">Settlement type</div><div class="row">${IND.settlement.labels.map((t, i) => `<span class="sw"><span class="pl-sw" style="background:${tok(ST_COL[i])}"></span>${esc(t)} <span class="pl-of">${cnt[i]}</span></span>`).join('')}</div>
-        <div class="small">The type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it: urban 5,500+ (or a downtown of 10,000+ jobs per square mile), dense suburb 2,500+, suburb 750+, exurb 100+ in metropolitan counties; small town 750+ outside them; rural below. Density, not position. The profile gives each area’s shares of residents by type.${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+      els.legend.html(`<div class="lt">${esc(C.title)}</div><div class="row">${C.labels.map((t, i) => cnt[i] ? `<span class="sw"><span class="pl-sw" style="background:${C.col(i)}"></span>${esc(t)} <span class="pl-of">${cnt[i]}</span></span>` : '').join('')}</div>
+        <div class="small">${esc(C.note)}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else if (sh) {
       const th = sh.sc.th;
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>
@@ -982,7 +1030,7 @@
     const plv = { metro: 'metro', subregion: 'subregion', district: 'district', unit: 'unit' }[lv];   // pillar views stop at atlas units
     const flagNote = lv === 'community' ? ' <span class="pl-flag">*</span> use with care, <span class="pl-flag">†</span> unreliable: the ACS 2020–2024 margin of error is large for an area this size (coefficient of variation over 0.15, over 0.30; medians, the Gini index, CDC PLACES, life expectancy and mobility are not flagged).' : '';
     const spHtml = lv === 'community' && isSpecial(id) ? `<p class="note pl-spnote">Mostly ${esc(LU_LABEL[COMM.byId.get(id).u] || 'parks or institutional land')}, carved out of the neighbourhoods around it (geography release 2.2) so its few residents and many jobs do not blur theirs. Its residents’ rates are shown but not ranked or coloured with the residential areas; counts (jobs, establishments) are.</p>` : '';
-    const stv = stOf(lv, id), stHtml = stv != null ? `<p class="note">Settlement type: <b>${esc(stLabel(stv))}</b> (the type of tract holding the most residents; shares under Settlement type below).</p>` : '';
+    const stv = stOf(lv, id), stHtml = (stv != null ? `<p class="note">Settlement type: <b>${esc(stLabel(stv))}</b> (the type of tract holding the most residents; shares under Settlement type below).</p>` : '') + typesHtml(lv, id);
     box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${spHtml}${stHtml}${kidHtml}${peersHtml(lv, id)}
       <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas.${flagNote} Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : lv === 'community' ? `Community areas: population, ACS, life expectancy, mobility, CDC PLACES and settlement figures are sums of their 2020 tracts (the 2025 estimate from the sub-county method, rounded within the parent). Jobs are the parent area’s QCEW jobs shared by the LODES jobs counted at the area’s workplaces; pay, GDP and income are <b>modelled</b> (the parent’s figures shared by allocation keys; experimental, greyed and not ranked). <b>Smoothed</b> values (experimental) beside flagged rates shrink them towards the parent area’s rate by empirical Bayes. Pillar points are not shown at this level: open its parent (above) for those.` : `Sub-districts: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are their atlas units\u2019 figures shared by the same allocation keys one level down (estimated); pillar points are moved from the pillars\u2019 own placement in 2.2 subareas and units by jobs or residents (modelled, geography release 3.0). Open its district (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
@@ -1005,6 +1053,7 @@
   function src() {
     $('pl-src').innerHTML = 'Indicators: 82 per area from additive atlas-unit counts (rates are summed numerators over summed denominators; medians and the Gini index from summed brackets), by layer: Context (Housing, Base, Politics & Religion) and Outcomes. Sources: Census 2020 and Vintage 2025 (sub-county estimates for pieces); ACS 2020–2024, summed from tracts; BLS QCEW 2025; BEA 2025 (no Puerto Rico); life expectancy from County Health Rankings 2026 (NCHS 2021–23) with CDC’s tract pattern; upward mobility from the Opportunity Atlas; adult health from CDC PLACES 2025 (model-based tract estimates; Pennsylvania and Kentucky from the 2024 release); settlement type from residents within 3 km of each tract, downtown jobs and metropolitan status; presidential votes from precinct results (VEST 2020, New York Times 2024) placed in tracts, turnout per citizen 18+ (CVAP 2020–24); religion from the U.S. Religion Census 2020 (ASARB, via ARDA), county rates shared by population. '
       + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Geography release 3.1 (the coherence run, redrawn in all 111 metro areas outside Puerto Rico; 3.2 settled the local review’s flags by hand edits; 3.3 regrouped the Los Angeles metro’s districts and sub-metros after a review there): sub-districts and districts are built up from community areas, merging the touching pair that fits best: town and county lines, shared PUMAs as a weak signal, settlement type and shape; areas are sized by residents plus a third of their jobs, towns are kept whole where they fit, no area rings or wraps round a city, and outlying towns join the nearest district they touch; a local review named the areas and moved community areas that did not belong. Districts run from max(120k, 0.4 × target) to 1.6 × target, the target 300k, 400k, 500k or 650k of residents plus a third of jobs by metro size (612 outside Puerto Rico; every atlas unit lies in one); sub-metros in the 26 metro areas of 2.5M+ are natural subdivisions, such as boroughs, counties and valleys (geography release 2.1, kept). Sub-districts (2,158; new in 3.0, replacing the PUMA subareas) are whole towns and parts of cities of 50–300k in metros of 2.5M+ and 35–210k in smaller ones. Community areas (13,736): groups of whole tracts by density (about 15,000 urban, 20,000 suburban, 10,000 rural), whole towns of up to 35,000, and official neighbourhoods in 61 cities; names from the 2.2 areas they come from, towns and a local review. Special land-use areas (geography release 2.2): community areas carved out where the Census Bureau’s special land-use tracts or large parks, airports, bases, campuses, prisons and cemeteries (TIGER landmarks, TIGER military installations, PAD-US) hold most of the land and few residents; their rates are shown but not ranked or classed with residential areas. Map detail (release 2.2): Census 2020 urban areas, inland water (TIGER), parks and institutional land, and business centres: dense LODES 2024 job clusters (4,000+ jobs per km2, 10,000+ jobs; the downtown marked as the CBD), named after a local review.'
+      + ' Types (shade menu; typologies release B, 2026-12-18): the settlement type has nine classes (six base types by neighbourhood density, refined into compact single-family, mid-density suburb and satellite town); neighbourhood type (community areas) from ACS housing age, building type, ages and seasonal homes, reading no race, ethnicity, birthplace, vote or religion field; jobs-housing role and work inside the area from LODES 2024 commuting; job momentum 2019\u201324 from LODES workplace jobs. Each legend gives its rules.'
       + ' Business centres and employment districts (map detail, Economy): LODES 8 workplace jobs 2024 by tract, on Census Gazetteer land (rivers and lakes left out). Dense centres have 4,000+ jobs per km² and 10,000+ jobs; local centres 2,000–2,500 per km² and 5,000–7,500 jobs by metro size. Each is typed by its jobs’ function (office, government, medical, university…) and its position (CBD, core, urban, suburban, satellite). Employment districts are lower-density job areas: airports, industrial areas (port, utilities and energy, logistics, manufacturing, mixed) and workplace areas with 1.5 times more jobs than residents (corporate campus, business park, medical campus, institutional, retail and services, mixed). Jobs that school districts, college systems, home-care agencies and staffing firms report at one office (NCES Common Core of Data 2023, IPEDS 2024) are counted where they are worked: at the district’s schools by teachers, the college’s campuses, or across the county; the job counts in the area panels use the same move.';
   }
 

@@ -1,0 +1,87 @@
+"""Local momentum (owner's note, 2026-12-18: "is it feasible to do momentum at smaller units?"), from LODES 8
+workplace jobs (WAC, all jobs) in 2019 and 2024, both on 2020 census blocks, by community area and sub-district in the
+covered metros. QCEW, which the pillar momentum uses, is published only by county, so the atlas's pieces and
+sub-districts share their county's change; LODES gives each area its own. Where a state has no 2024 file the latest year
+is used (Michigan 2021).
+  G = the area's job change 2019-24 less the covered metros' change (percentage points); sector groups approximate the
+  pillars from LODES's 20 sectors (below).
+  Broad-based growth  G +3 or more, no group holding half the net gain;  Led by <group>  one group holding half or more
+  In step  G within 3 points;  Lagging  below, jobs still up;  Shrinking (<group>)  jobs down, the group with half the
+  loss named, else Shrinking (broad)
+  Not typed: under 1,000 jobs in 2019. Flag "reporting move?" where one tract holds 60%+ of the net change and 3,000+
+  jobs of it, at least half its own 2019 jobs (an employer changing the address it reports jobs at, not jobs moving).
+Grades (review round 5): typ_common.grade, against the covered metros' change, and a driver (typ_common.driver).
+Writes out/local_momentum_communities.csv and out/local_momentum_subdistricts.csv.
+usage: python3 local_momentum.py --cache DIR
+"""
+import argparse, collections, csv, gzip, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..')
+sys.path.insert(0, os.path.join(R, 'pieces')); sys.path.insert(0, os.path.join(R, 'metros'))
+import build_crosswalk as bx  # noqa: E402
+import build_metros as bm  # noqa: E402
+sys.path.insert(0, HERE)
+GROUPS = {'Manufacturing': [5], 'Energy & resources': [1, 2, 3], 'Professional services': [12], 'Information': [9], 'Finance & real estate': [10, 11],
+          'Health care': [16], 'Education': [15], 'Visitor': [17, 18], 'Logistics & wholesale': [6, 8], 'Government': [20], 'Retail': [7],
+          'Construction': [4], 'Business services': [13, 14], 'Other services': [19]}
+URL = 'https://lehd.ces.census.gov/data/lodes/LODES8/{st}/wac/{st}_wac_S000_JT00_{yr}.csv.gz'
+def load(st, years):
+    for yr in years:
+        try: p = bx.fetch(URL.format(st=st, yr=yr))
+        except Exception: continue
+        T = collections.defaultdict(lambda: [0] * 21)
+        with gzip.open(p, 'rt') as f:
+            rd = csv.reader(f); h = next(rd); ix = [h.index('C000')] + [h.index('CNS%02d' % n) for n in range(1, 21)]
+            for row in rd:
+                v = T[row[0][:11]]
+                for k, i in enumerate(ix): v[k] += int(row[i])
+        return yr, T
+    return None, {}
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--cache', required=True); a = ap.parse_args(); bx.CACHE = a.cache
+    tc = {r['tract_geoid']: r for r in csv.DictReader(open(os.path.join(R, 'pieces', 'crosswalk_tract_community.csv'))) if not r['tract_geoid'].startswith('72')}
+    sd = {r['subdistrict_id']: r for r in csv.DictReader(open(os.path.join(R, 'metros', 'crosswalk_subdistrict_metro.csv')))}
+    cn = {r['community_id']: r['name'] for r in csv.DictReader(open(os.path.join(R, 'pieces', 'community_areas_summary.csv')))}
+    A = {'c': collections.defaultdict(lambda: [[0] * 21, [0] * 21, collections.Counter()]), 'sd': collections.defaultdict(lambda: [[0] * 21, [0] * 21, collections.Counter()])}
+    years = {}; global T19; T19 = {}
+    for st in sorted({t[:2] for t in tc}):
+        ab = bm.ABBR[st]
+        y0, T0 = load(ab, (2019,)); y1, T1 = load(ab, (2024, 2023, 2022, 2021))
+        years[ab] = (y0, y1)
+        for t in set(T0) | set(T1):
+            if t not in tc: continue
+            v0, v1 = T0.get(t, [0] * 21), T1.get(t, [0] * 21)
+            keys = [('c', tc[t]['community_id'])] + ([('sd', tc[t]['parent_id'])] if tc[t]['parent_id'] in sd else [])
+            for lv, k in keys:
+                x = A[lv][k]
+                for i in range(21): x[0][i] += v0[i]; x[1][i] += v1[i]
+                x[2][t] += v1[0] - v0[0]
+            T19[t] = v0[0]
+    tot0 = sum(x[0][0] for x in A['c'].values()); tot1 = sum(x[1][0] for x in A['c'].values()); NG = tot1 / tot0 - 1
+    def typ(v0, v1, tch):
+        j0, j1 = v0[0], v1[0]
+        if j0 < 1000: return None
+        G = (j1 / j0 - 1 - NG) * 100; net = j1 - j0
+        ch = {g: sum(v1[n] - v0[n] for n in ns) for g, ns in GROUPS.items()}
+        top = max(ch, key=ch.get); low = min(ch, key=ch.get)
+        if G >= 3: t = f'Led by {top}' if net > 0 and ch[top] >= net / 2 else 'Broad-based growth'
+        elif G > -3: t = 'In step'
+        elif net > 0: t = 'Lagging'
+        else: t = f'Shrinking ({low})' if -ch[low] >= -net / 2 else 'Shrinking (broad)'
+        bt, bv = max(tch.items(), key=lambda kv: abs(kv[1])) if tch else ('', 0)
+        flag = 'reporting move?' if net and abs(bv) >= 3000 and abs(bv) >= .6 * abs(net) and abs(bv) >= .5 * max(T19.get(bt, 0), 1) else ''
+        import typ_common as tcm
+        return {'grade': tcm.grade((j1 / j0 - 1) * 100, NG * 100), 'driver': tcm.driver(ch, net), 'jobs19': j0, 'jobs24': j1, 'change': round((j1 / j0 - 1) * 100, 1), 'vs_covered': round(G, 1), 'type': t, 'top_gain': top, 'top_loss': low, 'flag': flag,
+                **{'c_' + g.split(' ')[0].lower(): ch[g] for g in GROUPS}}
+    for lv, fn in (('c', 'local_momentum_communities.csv'), ('sd', 'local_momentum_subdistricts.csv')):
+        rows = []
+        for k, (v0, v1, tch) in sorted(A[lv].items()):
+            t = typ(v0, v1, tch)
+            nm = cn.get(k, '') if lv == 'c' else sd[k]['name']
+            rows.append({'id': k, 'name': nm, **(t or {'jobs19': v0[0], 'jobs24': v1[0], 'type': 'Too few jobs', 'grade': 'Too few jobs'})})
+        w = csv.DictWriter(open(os.path.join(HERE, 'out', fn), 'w'), fieldnames=list(max(rows, key=len)), restval='')
+        w.writeheader(); w.writerows(rows)
+        c = collections.Counter(r['grade'] for r in rows)
+        print(lv, len(rows), 'flags', sum(1 for r in rows if r.get('flag')), dict(c.most_common(10)))
+    print(f'covered metros 2019-24 {NG*100:+.1f}%; years {dict(collections.Counter(years.values()))}')
+if __name__ == '__main__':
+    main()
