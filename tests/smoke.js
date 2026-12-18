@@ -69,6 +69,8 @@ const ROUTES = [
   ['metro-31540-community!s=g:mom', 'metro', /^metro-31540-community/, /Job momentum 2019–24[\s\S]*Steep decline/],
   ['metro-12060-community!s=g:settle', 'metro', /^metro-12060-community/, /Settlement type[\s\S]*Satellite town[\s\S]*Compact single-family|Settlement type[\s\S]*Compact single-family[\s\S]*Satellite town/],
   ['base-cbsa!m=mg', 'pillar', /^base/, /Job momentum 2019–25[\s\S]*Surging/],
+  ['metro-33340-community!s=g:hood&c=2', 'metro', /^metro-33340-community!s=g%3Ahood&c=2/, /showing Postwar suburb only/],   // click to filter a type (kept in the link)
+  ['metro-31540-district!d=water:centres:districts&et=Business%20park', 'metro', /&et=Business%20park/, /Employment districts[\s\S]*Business park/],
   ['base-county-48113!m=mg', 'pillar', /^base-county-48113/, /Job momentum 2019–25\s*(Surging|Strong growth|Growth|In step|Lagging|Declining|Steep decline)/],
   // old links: retired and split views
   ['innovation-cbsa', 'pillar', /^tech/, /Technology/],

@@ -28,7 +28,7 @@
   const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
     all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
   let indLoading = null;
-  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
+  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', catSel: null, ctrSel: null, empSel: null, race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national' };
   // map detail (release 2.2; transport layers and classed institutions 2026-12-11): one main file per metro (data/places/layers/<cbsa>.json,
   // regions/atlas/build_map_layers.py) loaded when any layer is on; parks and the highway and rail lines come in bundles of
   // metros (land-<nn>.json, lines-<nn>.json) loaded when their layer is turned on
@@ -254,7 +254,7 @@
     d3.select('#pl-zreset').on('click', () => els.map.transition().duration(250).call(zoom.transform, d3.zoomIdentity));
     d3.selectAll('#mv-level button').on('click', function () { setLevel(this.dataset.v); });
     d3.select('#mv-metro').on('change', function () { go(this.value); });
-    d3.select('#mv-shade').on('change', function () { state.shade = this.value; if (state.shade.startsWith('p:')) loadPillars().then(redraw); controls(); redraw(); });
+    d3.select('#mv-shade').on('change', function () { state.shade = this.value; state.catSel = null; if (state.shade.startsWith('p:')) loadPillars().then(redraw); controls(); redraw(); });
     d3.select('#mv-norm').on('change', function () { state.norm[normKey()] = this.value; controls(); redraw(); });
     d3.selectAll('#mv-scale button').on('click', function () { state.scale = this.dataset.v; controls(); redraw(); });
     d3.select('#mv-lines').on('change', function () { state.lines = this.checked; if (state.lines) loadSubareas(); redraw(); });
@@ -389,6 +389,9 @@
   }
   // a shade that has no value at the community level (pillar points, modelled QCEW and BEA) falls back to settlement type there
   function shadeFit() {
+    const s0 = state.shade; try { shadeFit0(); } finally { if (state.shade !== s0) state.catSel = null; }
+  }
+  function shadeFit0() {
     const tk = TYK[state.shade.slice(2)]; if (state.shade.startsWith('g:') && tk && !tk.lv.includes(state.level)) state.shade = 'g:settle';
     if (state.level !== 'community') return;
     if (state.shade.startsWith('p:') || state.shade === 'g:work_inside' || (state.shade.startsWith('i:') && IND && KEYED_C(catOf(state.shade.slice(2))))) state.shade = 'g:settle';
@@ -434,6 +437,9 @@
     if (state.peerSet && state.peerSet !== 'overall') o.push('ps=' + state.peerSet);
     const dOn = DETAIL.filter(([k]) => detail[k]).map(([k]) => k);   // map detail layers in links (typologies release A), when not the default
     if (dOn.join(':') !== 'water:centres') o.push('d=' + (dOn.join(':') || 'none'));
+    if (state.catSel != null && catShade()) o.push('c=' + state.catSel);   // a category picked in a categorical legend
+    if (state.ctrSel && detail.centres) o.push('cf=' + encodeURIComponent(state.ctrSel));
+    if (state.empSel && detail.districts) o.push('et=' + encodeURIComponent(state.empSel));
     window.Atlas.setHash('metro-' + state.cbsa + '-' + state.level + s + (o.length ? '!' + o.join('&') : ''), { replace: canon });
   }
   function pickScroll() { const p = $('pl-profile'); if (p && els.panel.scrollTop + 40 < p.offsetTop - 200) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -654,7 +660,8 @@
     if (lastPlace !== state.cbsa) { lastPlace = state.cbsa; els.panel.scrollTop = 0; }
     hashNow(); src();
     const sh = shading(), gc = groupColors();
-    const fill = id => lv === 'community' && isSpecial(id) && (!sh || sh.val(lvOf(lv, id), id) == null) ? 'url(#pl-special)' : sh ? sh.sc.c(sh.val(lvOf(lv, id), id)) : gc(id);
+    const pick = sh && sh.cat && state.catSel != null ? state.catSel : null;   // a picked category: the other areas greyed
+    const fill = id => lv === 'community' && isSpecial(id) && (!sh || sh.val(lvOf(lv, id), id) == null) ? 'url(#pl-special)' : sh ? (pick != null && sh.val(lvOf(lv, id), id) !== pick ? tok('--nodata') : sh.sc.c(sh.val(lvOf(lv, id), id))) : gc(id);
     state.fill = fill; state.sh = sh;
     const fr = frame(m.districts), { path, root, dropped } = fr;
     root.append('g').selectAll('path').data(feats).join('path').attr('class', 'pl-shape').attr('d', path).attr('fill', f => fill(fid(lv, f)))
@@ -675,9 +682,9 @@
           dg.selectAll(`path.pl-${kind}`).data(fc.features).join('path').attr('class', f => `pl-${kind} pl-${kind}-${f.properties.k}`).attr('d', path);
         }
       }
-      if (detail.districts && L.districts) dg.selectAll('path.pl-emp').data(L.districts.features).join('path').attr('class', 'pl-emp').attr('d', path)
+      if (detail.districts && L.districts) dg.selectAll('path.pl-emp').data(L.districts.features.filter(f => !state.empSel || f.properties.t === state.empSel)).join('path').attr('class', 'pl-emp').attr('d', path)
         .style('fill', f => ECOL[f.properties.t] || 'var(--ctr)').style('stroke', f => ECOL[f.properties.t] || 'var(--ctr)');
-      if (detail.centres) dg.selectAll('path.pl-ctr').data(L.centres.features).join('path').attr('class', f => 'pl-ctr pl-ctr-' + f.properties.k).attr('d', path)
+      if (detail.centres) dg.selectAll('path.pl-ctr').data(L.centres.features.filter(f => !state.ctrSel || f.properties.f === state.ctrSel)).join('path').attr('class', f => 'pl-ctr pl-ctr-' + f.properties.k).attr('d', path)
         .style('stroke', f => FCOL[f.properties.f] || 'var(--ctr)').style('fill', f => FCOL[f.properties.f] || 'var(--ctr)');
     }
     const ge = root.append('g');
@@ -725,7 +732,7 @@
       (ev, f) => { ev.stopPropagation(); tipPinned = false; place(ev, html(f)); tipPinned = true; }];
     root.on('click.tip', () => { if (tipPinned) { tipPinned = false; els.tip.style.display = 'none'; } });
     if (L && detail.districts && L.districts) {   // employment districts: a square at a point inside each, sized by jobs, coloured by type
-      const pts = L.districts.features.map(d => ptf(d.properties.c, Object.assign({}, d.properties, { pr0: d.properties.pr, pr: 3e8 + d.properties.j })));
+      const pts = L.districts.features.filter(d => !state.empSel || d.properties.t === state.empSel).map(d => ptf(d.properties.c, Object.assign({}, d.properties, { pr0: d.properties.pr, pr: 3e8 + d.properties.j })));
       const [mv, lv2, ck] = tipOn(f => empTip(Object.assign({}, f.properties, { pr: f.properties.pr0 })));
       fr.place(fr.labels.selectAll('rect.pl-emp-pt').data(pts).join('rect').attr('class', 'pl-pt pl-emp-pt')
         .attr('width', f => 2 * Math.max(3, Math.min(8, Math.sqrt(f.properties.j / 1000) * 0.8))).attr('height', f => 2 * Math.max(3, Math.min(8, Math.sqrt(f.properties.j / 1000) * 0.8)))
@@ -734,7 +741,7 @@
         .on('pointerenter pointermove', mv).on('pointerleave', lv2).on('click', ck));
     }
     if (L && detail.centres) {   // centre points over everything, sized by jobs, coloured by function, labelled when CBD or major (unscaled by zoom)
-      const pts = L.points.map(p => ({ type: 'Feature', properties: { id: p[2], k: p[3], n: p[4], j: p[5], f: p[6], g: p[7], pr: (p[3] === 'cbd' ? 4e9 : 1e9) + p[5] }, geometry: { type: 'Point', coordinates: [p[0], p[1]] } }));
+      const pts = L.points.filter(p => !state.ctrSel || p[6] === state.ctrSel).map(p => ({ type: 'Feature', properties: { id: p[2], k: p[3], n: p[4], j: p[5], f: p[6], g: p[7], pr: (p[3] === 'cbd' ? 4e9 : 1e9) + p[5] }, geometry: { type: 'Point', coordinates: [p[0], p[1]] } }));
       const byId = new Map(L.centres.features.map(c => [c.properties.id, c.properties]));
       const big = pts.filter(p => p.properties.k === 'cbd' || p.properties.k === 'major');
       const [mv, lv2, ck] = tipOn(f => ctrTip(byId.get(f.properties.id) || f.properties));
@@ -753,7 +760,8 @@
     if (sh && sh.cat) {
       const C = sh.cat, ids = areasAt(lv).map(f => fid(lv, f)), cnt = C.labels.map(() => 0);
       ids.forEach(id => { const v = sh.val(lvOf(lv, id), id); if (v != null) cnt[v]++; });
-      els.legend.html(`<div class="lt">${esc(C.title)}</div><div class="row">${C.labels.map((t, i) => cnt[i] ? `<span class="sw"><span class="pl-sw" style="background:${C.col(i)}"></span>${esc(t)} <span class="pl-of">${cnt[i]}</span></span>` : '').join('')}</div>
+      const pk = state.catSel != null && cnt[state.catSel] ? state.catSel : null;
+      els.legend.html(`<div class="lt">${esc(C.title)} <span class="small">· ${pk == null ? 'click a type to show only it' : `showing ${esc(C.labels[pk])} only · <button type="button" class="lnk" data-catall="1">show all</button>`}</span></div><div class="row">${C.labels.map((t, i) => cnt[i] ? `<button type="button" class="sw pl-swb${pk === i ? ' on' : ''}${pk != null && pk !== i ? ' off' : ''}" data-ci="${i}" aria-pressed="${pk === i}"><span class="pl-sw" style="background:${C.col(i)}"></span>${esc(t)} <span class="pl-of">${cnt[i]}</span></button>` : '').join('')}</div>
         <div class="small">${esc(C.note)}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else if (sh) {
       const th = sh.sc.th;
@@ -779,12 +787,12 @@
         if (k === 'ports') return `<span class="sw"><svg class="pl-lsw" width="12" height="12" aria-hidden="true"><path class="pl-port" d="${d3.symbol(d3.symbolDiamond, 60)()}" transform="translate(6,6)"/></svg>Seaports <span class="pl-of">${(L.ports || []).length}</span></span>`;
         if (k === 'centres') {   // functions present, then the kinds by outline
           const fs = Object.keys(FCOL).filter(c => L.points.some(p => p[6] === c));
-          return `<span class="sw">${t} <span class="pl-of">${L.points.length}</span></span>` + fs.map(c => `<span class="sw"><span class="pl-sw" style="background:${FCOL[c]};border-radius:50%;width:9px"></span>${esc(c)}</span>`).join('')
+          return `<span class="sw">${t} <span class="pl-of">${L.points.length}</span></span>` + fs.map(c => `<button type="button" class="sw pl-swb${state.ctrSel === c ? ' on' : ''}${state.ctrSel && state.ctrSel !== c ? ' off' : ''}" data-cf="${esc(c)}" aria-pressed="${state.ctrSel === c}" title="${state.ctrSel === c ? 'Show every business centre' : 'Show only ' + esc(c.toLowerCase()) + ' centres'}"><span class="pl-sw" style="background:${FCOL[c]};border-radius:50%;width:9px"></span>${esc(c)} <span class="pl-of">${L.points.filter(p => p[6] === c).length}</span></button>`).join('')
             + `<span class="sw"><svg class="pl-lsw" width="18" height="10" aria-hidden="true"><rect x="1" y="1" width="16" height="8" class="pl-ctr pl-ctr-major"/></svg>dense</span><span class="sw"><svg class="pl-lsw" width="18" height="10" aria-hidden="true"><rect x="1" y="1" width="16" height="8" class="pl-ctr pl-ctr-local"/></svg>local</span>`;
         }
         if (k === 'districts') {
           const ts = Object.keys(ECOL).filter(c => (L.districts || { features: [] }).features.some(d => d.properties.t === c));
-          return `<span class="sw">${t} <span class="pl-of">${(L.districts || { features: [] }).features.length}</span></span>` + ts.map(c => `<span class="sw"><span class="pl-sw" style="background:${ECOL[c]}"></span>${esc(c)}</span>`).join('');
+          return `<span class="sw">${t} <span class="pl-of">${(L.districts || { features: [] }).features.length}</span></span>` + ts.map(c => `<button type="button" class="sw pl-swb${state.empSel === c ? ' on' : ''}${state.empSel && state.empSel !== c ? ' off' : ''}" data-et="${esc(c)}" aria-pressed="${state.empSel === c}" title="${state.empSel === c ? 'Show every employment district' : 'Show only ' + esc(c.toLowerCase()) + ' districts'}"><span class="pl-sw" style="background:${ECOL[c]}"></span>${esc(c)} <span class="pl-of">${L.districts.features.filter(d => d.properties.t === c).length}</span></button>`).join('');
         }
         return sw('pl-dk-' + k, t, null);
       };
@@ -798,6 +806,11 @@
     }
     if (lv === 'community' && COMM.files.has(state.cbsa) && [...COMM.byId.values()].some(a => a.cbsa === state.cbsa && a.k === 'special')) els.legend.append('div').attr('class', 'small').html('<span class="sw"><span class="pl-sw pl-dk-special"></span>Special land-use area (park, airport, base, campus…): not classed with residential areas</span>');
     if (lv === 'unit' && state.lines) els.legend.append('div').attr('class', 'small').html(`<span class="sw"><i class="ln" style="background:none;border-top:1.5px dashed var(--ink)"></i>Sub-districts</span>`);
+    // click to filter (typologies): a type in a categorical shade, a centre function, an employment-district type; again to clear
+    els.legend.selectAll('[data-ci]').on('click', function () { const i = +this.dataset.ci; state.catSel = state.catSel === i ? null : i; redraw(); });
+    els.legend.selectAll('[data-catall]').on('click', () => { state.catSel = null; redraw(); });
+    els.legend.selectAll('[data-cf]').on('click', function () { state.ctrSel = state.ctrSel === this.dataset.cf ? null : this.dataset.cf; redraw(); });
+    els.legend.selectAll('[data-et]').on('click', function () { state.empSel = state.empSel === this.dataset.et ? null : this.dataset.et; redraw(); });
   }
   function place(ev, html) {
     const box = $('pl-mapwrap').getBoundingClientRect();
@@ -855,7 +868,8 @@
   // ---------- table: the areas drawn, grouped by their parent ----------
   function renderTable() {
     const m = metro(), lv = state.level, sh = state.sh, fill = state.fill;
-    const ids = areasAt(lv).map(f => fid(lv, f));
+    const pick = sh && sh.cat && state.catSel != null ? state.catSel : null;   // a type picked in the legend: only its areas listed
+    const ids = areasAt(lv).map(f => fid(lv, f)).filter(id => pick == null || sh.val(lvOf(lv, id), id) === pick);
     const pop = id => IND ? indVal(IND_LEVEL[lvOf(lv, id)], id, 'pop2025') : null;
     const popTxt = (l, v) => l === 'community' ? (v / 1e3).toFixed(1) + 'k' : fmtM(v);   // community areas: thousands
     const nUnits = (l, id) => lv === 'community' ? (l === 'community' ? '' : (COMM.byParent.get(id) || []).length) : l === 'subarea' ? '' : l === 'unit' ? 1 : l === 'district' ? (M.dists.get(id) || {}).units : (M.subs.get(id) || {}).units;
@@ -1173,6 +1187,8 @@
     if (opt) {
       const o = Object.fromEntries(opt.split('&').map(x => x.split('=').map(decodeURIComponent))), ok = v => /^[a-z]:?[a-z0-9_:]*$/i.test(v || '');
       if (ok(o.s)) state.shade = o.s;
+      state.catSel = /^\d{1,2}$/.test(o.c || '') ? +o.c : null;
+      state.ctrSel = o.cf && FCOL[o.cf] ? o.cf : null; state.empSel = o.et && ECOL[o.et] ? o.et : null;
       if (['national', 'metros', 'size', 'metro'].includes(o.sc)) state.scale = o.sc;
       if (ok(o.ni)) state.norm.ind = o.ni;
       if (ok(o.np)) state.norm.pil = o.np;

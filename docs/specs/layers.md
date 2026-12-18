@@ -1074,3 +1074,10 @@ after `make atlas`.
 - **Job momentum 2019-24** (community areas, sub-districts): LODES WAC 2019 and 2024 against the covered metros'
   +5.6%, seven grades, the sector group driving the change, and a flag where one tract holds most of the change.
 - **Economic Base: Job momentum 2019-25** at every level, from the pillar momentum file (QCEW), against the nation.
+
+### Click to filter (2026-12-18)
+In the Metro Viewer, the legend of every categorical shade (settlement type and the Types group) lists its types as
+buttons: clicking one greys out the other areas on the map and lists only that type's areas in the table; clicking it
+again, or "show all", clears it. The business-centre functions and employment-district types in the map-detail legend
+work the same way, showing only that function's centres or that type's districts. The pick is kept in the link (`c=`
+for a shade's type, `cf=` for a centre function, `et=` for a district type) and cleared when the shade changes.
