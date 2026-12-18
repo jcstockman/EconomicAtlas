@@ -30,7 +30,16 @@ for st in states:
                 for c in ct[t]:
                     for k in F: agg[c][k] += int(r[k])
 out = []
+# CBD anchors the review pass moved to the real downtown (a hospital cluster or the first-named city had been the CBD)
+CBD_FIX = {'12940': '12940-L01', '22220': '22220-L02', '37860': '37860-L01', '44180': '44180-L02', '19660': '19660-L01', '28880': '28880-L01'}
+for m, cid in CBD_FIX.items():
+    if cid in cent:
+        for c in cent.values():
+            if c['cbsa'] == m and c['kind'] == 'cbd': c['kind'] = 'major' if int(c['jobs']) >= 50000 else 'centre'
+        cent[cid]['kind'] = 'cbd'
 cbd = {c['cbsa']: c for c in cent.values() if c['kind'] == 'cbd'}
+mpop = collections.Counter()
+for r in csv.DictReader(open(R + '/metros/districts.csv')): mpop[r['cbsa']] += int(float(r['pop2025']))
 def km(a, b):
     x = (float(a['lon']) - float(b['lon'])) * math.cos(math.radians(float(a['lat']))) * 111.32; y = (float(a['lat']) - float(b['lat'])) * 110.57
     return math.hypot(x, y)
@@ -44,7 +53,7 @@ for cid, c in cent.items():
     cbdc = cbd.get(c['cbsa'])
     d = {'centre_id': cid, 'cbsa': c['cbsa'], 'kind': c['kind'], 'name': c['name'], 'jobs': int(c['jobs']), 'wac_jobs': a['C000'], 'km2': float(c['km2']), 'density': float(c['density']),
          'residents': round(pop), 'jobs_per_res': round(a['C000'] / max(pop, 1), 2), 'km_cbd': round(km(c, cbdc), 1) if cbdc else '',
-         'settle': sett.most_common(1)[0][0] if sett else ''}
+         'settle': sett.most_common(1)[0][0] if sett else '', 'metro_pop': mpop[c['cbsa']]}
     grp = {'office': [9, 10, 11, 12, 13, 14], 'gov': [20], 'health': [16], 'edu': [15], 'retail': [7], 'visitor': [17, 18], 'industrial': [3, 4, 5, 6, 8], 'other_srv': [19], 'resource': [1, 2]}
     for g, ns in grp.items(): d['s_' + g] = round(sum(a['CNS%02d' % n] for n in ns) / J, 3)
     for n in range(1, 21): d['cns%02d' % n] = round(a['CNS%02d' % n] / J, 3)

@@ -3,10 +3,8 @@ case B"). Starts from today's tract types (regions/atlas/tract_sources.py, via p
   1. compact single-family: an urban tract by residential density (not by jobs) with 75%+ of its occupied homes
      single-unit (ACS B25127); round 4 splits the rest of dense suburb at 4,000 residents per square mile: dense suburb
      4,000-5,500, mid-density suburb 2,500-4,000
-  2. satellite town: the metro's built-up area is the tracts typed urban, dense suburb or suburb, connected on land (50 m+
-     of shared boundary); the part holding the CBD tract (regions/metros/job_centres.csv) and any part of 250,000+
-     residents stay as typed; the tracts of every other part 8+ km (tract internal points) from those main parts (a
-     detached town, not a suburb cut off by a river or one rural tract) become satellite town
+  2. satellite town: a built-up tract in a 2020 Census urban area other than the metro's largest and its CBD's, under
+     250,000 and under 20% of the metro's residents (round 4; it replaced the 8 km detached-part rule)
 Writes out/settlement_v2_tracts.csv (tract, metro, old, new) and out/settlement_v2_changes.csv (community areas whose
 majority type changes).
 usage: python3 settlement_v2.py --cache DIR
@@ -46,41 +44,29 @@ def main():
         dens = ts.area_density(list(tr), {t: float(r['pop']) for t, r in tr.items()}, land, pts); pickle.dump(dens, open(dp, 'wb'))
     for t, r in tr.items():
         if new[t] == 'dense_suburb' and dens.get(t, 0) < 4000: new[t] = 'mid_density_suburb'
-    BU = {t for t, r in tr.items() if r['st'] in ('urban', 'dense_suburb', 'suburb')}   # built-up by today's types
-    adj = collections.defaultdict(set)
-    for (x, y), (kl, _) in tract_land.pairs().items():
-        if x in BU and y in BU and kl >= 0.05 and tr[x]['metro'] == tr[y]['metro']: adj[x].add(y); adj[y].add(x)
-    cbd = {r['top_tract'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'job_centres.csv'))) if r['kind'] == 'cbd'}
-    seen = set(); parts = 0; sat = collections.Counter(); cand = []; main = collections.defaultdict(list)
-    for s in sorted(BU):
-        if s in seen: continue
-        c = {s}; st = [s]; seen.add(s)
-        while st:
-            x = st.pop()
-            for y in adj[x]:
-                if y not in seen: seen.add(y); c.add(y); st.append(y)
-        pop = sum(float(tr[t]['pop']) for t in c)
-        if c & cbd or pop >= BIG: main[tr[s]['metro']] += [(float(tr[t]['x']), float(tr[t]['y'])) for t in c]; continue
-        cand.append(c)
-    import math
-    def gap(c):   # km from the part's nearest tract to the nearest tract of its metro's main built-up parts
-        best = 1e9
-        for t in c:
-            x, y = float(tr[t]['x']), float(tr[t]['y']); k = math.cos(math.radians(y))
-            for u, v in main[tr[t]['metro']]:
-                d = math.hypot((x - u) * k * 111.32, (y - v) * 110.57)
-                if d < best: best = d
-        return best
-    for c in cand:
-        if gap(c) < GAP: continue
-        parts += 1; sat['pop'] += sum(float(tr[t]['pop']) for t in c)
-        for t in c: new[t] = 'satellite_town'
-    rows = [{'tract': t, 'metro': r['metro'], 'pop': r['pop'], 'old': r['st'], 'new': new[t]} for t, r in tr.items()]
+    # 2. satellite town (round 4, the review pass): a built-up tract (typed urban, dense suburb or suburb today) whose 2020
+    # Census urban area is neither the metro's largest nor the one holding its CBD tract, and holds under BIG and under
+    # 20% of the metro's residents. Census urban areas already join places that have grown together (Lowell into Boston), and
+    # each satellite town takes its urban area's name; special land-use tracts (codes 9800+) are left out.
+    import pickle
+    ua = pickle.load(open(os.path.join(a.cache, 'typ_tract_ua.pkl'), 'rb'))
+    cbd = {r['cbsa']: r['top_tract'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'job_centres.csv'))) if r['kind'] == 'cbd'}
+    upop = collections.defaultdict(collections.Counter)
+    for t, r in tr.items():
+        if t in ua: upop[r['metro']][ua[t]] += float(r['pop'])
+    main = {m: ua.get(cbd.get(m)) or (upop[m].most_common(1)[0][0] if upop[m] else None) for m in upop}
+    parts = set(); sat = collections.Counter(); town = {}
+    for t, r in tr.items():
+        u = ua.get(t); m = r['metro']
+        big = upop[m].most_common(1)[0][0] if upop[m] else None; mp = sum(upop[m].values()) or 1
+        if u and u not in (main.get(m), big) and upop[m][u] < BIG and upop[m][u] < .2 * mp and r['st'] in ('urban', 'dense_suburb', 'suburb') and int(t[5:9]) < 9800:
+            new[t] = 'satellite_town'; town[t] = u; parts.add((m, u)); sat['pop'] += float(r['pop'])
+    rows = [{'tract': t, 'metro': r['metro'], 'pop': r['pop'], 'old': r['st'], 'new': new[t], 'town': town.get(t, '')} for t, r in tr.items()]
     w = csv.DictWriter(open(os.path.join(HERE, 'out', 'settlement_v2_tracts.csv'), 'w'), fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     mv = collections.Counter(); mp = collections.Counter()
     for r in rows:
         if r['old'] != r['new']: mv[(r['old'], r['new'])] += 1; mp[(r['old'], r['new'])] += float(r['pop'])
-    print(f"{parts} satellite towns, {sat['pop']/1e6:.2f}M residents")
+    print(f"{len(parts)} satellite towns, {sat['pop']/1e6:.2f}M residents")
     for k, n in mv.most_common(): print(f"  {k[0]:>13s} -> {k[1]:15s} {n:6,d} tracts {mp[k]/1e6:5.2f}M residents")
     cp = collections.defaultdict(collections.Counter)
     for r in rows:

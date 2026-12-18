@@ -12,7 +12,7 @@ community_id,name,metro,pop2025,old,new
 01089-00402-04,West Huntsville: Summit Place,26620,20986,dense_suburb,mid_density_suburb
 04013-10-00131-02,North Surprise,38060,30588,dense_suburb,mid_density_suburb
 38060-SD018-05,Central Buckeye,38060,30255,dense_suburb,mid_density_suburb
-04013-01-00134-04,South Buckeye,38060,19310,dense_suburb,mid_density_suburb
+04013-01-00134-04,South Buckeye,38060,19310,dense_suburb,satellite_town
 38060-SD019-01,North Goodyear: McMicken,38060,30525,dense_suburb,mid_density_suburb
 04013-01-00132-02,North Goodyear,38060,17707,dense_suburb,mid_density_suburb
 04013-01-00132-03,Central Goodyear: Perryville,38060,34200,dense_suburb,mid_density_suburb
@@ -92,9 +92,8 @@ community_id,name,metro,pop2025,old,new
 46060-SD011-02,Northeast Tucson (East),46060,26148,dense_suburb,mid_density_suburb
 04019-01-01909-05,Far East Tucson (South),46060,23721,dense_suburb,suburb
 46060-SD008-02,East Tucson (Northeast),46060,23485,dense_suburb,mid_density_suburb
-46060-SD005-06,Corona de Tucson & Vail (East),46060,13512,suburb,satellite_town
 46060-SD005-03,"Southeast Tucson (Northwest, West)",46060,6792,dense_suburb,mid_density_suburb
-04019-01-01905-06,South Sahuarita,46060,11130,suburb,satellite_town
+04019-01-01905-06,South Sahuarita,46060,11130,suburb,rural
 46060-SD005-02,North Green Valley & Green Valley,46060,22761,suburb,satellite_town
 04019-01-01905-04,North Sahuarita,46060,28718,dense_suburb,satellite_town
 04019-01-01907-01,Flowing Wells,46060,17075,dense_suburb,mid_density_suburb
@@ -107,8 +106,7 @@ community_id,name,metro,pop2025,old,new
 04021-00803-01,North Apache Junction,38060,21022,dense_suburb,exurb
 04021-00803-02,South Apache Junction,38060,34018,dense_suburb,mid_density_suburb
 04021-00805-06,Saddlebrooke,38060,13694,suburb,satellite_town
-38060-SD004-09,Florence,38060,26522,suburb,satellite_town
-38060-SD004-05,Coolidge,38060,19445,suburb,satellite_town
+38060-SD004-09,Florence,38060,26522,suburb,exurb
 04021-00807-04,Northwest Casa Grande,38060,15014,dense_suburb,satellite_town
 04021-00807-05,Southwest Casa Grande,38060,24231,dense_suburb,satellite_town
 38060-SD002-01,North Casa Grande,38060,30143,suburb,satellite_town
@@ -116,10 +114,7 @@ community_id,name,metro,pop2025,old,new
 38060-SD001-02,West Maricopa (North),38060,18055,urban,satellite_town
 04021-00807-02,East Maricopa,38060,31886,dense_suburb,satellite_town
 38060-SD002-02,Arizona City (Southeast),38060,12139,suburb,satellite_town
-05007-00101-09,Siloam Springs,22220,20682,suburb,satellite_town
 22220-SD005-02,Far Northwest Springdale (Southeast),22220,3867,dense_suburb,mid_density_suburb
-05035-02,West Memphis,32820,24625,suburb,satellite_town
-32820-SD007-02,Marion (East),32820,13515,suburb,satellite_town
 05045-02,Northwest Conway,30780,29782,suburb,satellite_town
 30780-SD002-01,Central Conway,30780,26599,dense_suburb,satellite_town
 30780-SD007-03,Downtown Little Rock (East),30780,19225,dense_suburb,mid_density_suburb
@@ -160,8 +155,14 @@ community_id,name,metro,pop2025,old,new
 41860-SD004-08,East Fremont (Southeast),41860,14303,dense_suburb,mid_density_suburb
 06001-01-00117-03,Northwest Newark,41860,26048,urban,compact_single_family
 06001-01-00117-04,Southeast Newark,41860,21845,dense_suburb,mid_density_suburb
-06001-03-00119-02,Central Dublin,41860,15297,dense_suburb,mid_density_suburb
+06001-03-00119-02,Central Dublin,41860,15297,dense_suburb,satellite_town
+06001-03-00119-01,West Dublin,41860,28363,dense_suburb,satellite_town
+06001-03-00119-04,West Pleasanton,41860,31653,dense_suburb,satellite_town
+06001-03-00119-03,Northeast Pleasanton,41860,30044,dense_suburb,satellite_town
+06001-03-00120-01,East Dublin,41860,28668,dense_suburb,satellite_town
 06001-03-00120-03,East Livermore,41860,21945,dense_suburb,rural
+06001-03-00120-02,Northeast Livermore,41860,32648,dense_suburb,satellite_town
+06001-03-00120-04,Southwest Livermore,41860,30393,dense_suburb,satellite_town
 41860-SD027-01,Southeast Antioch: West Hartley,41860,30206,dense_suburb,suburb
 06013-02-01309-04,Northeast Brentwood,41860,30989,dense_suburb,suburb
 41860-SD024-02,South Brentwood,41860,19897,dense_suburb,mid_density_suburb
@@ -194,18 +195,16 @@ community_id,name,metro,pop2025,old,new
 06019-01-01903-03,McLane (East),23420,20189,dense_suburb,mid_density_suburb
 23420-SD007-06,Fresno High-Roeding (Southeast),23420,14485,urban,compact_single_family
 23420-SD006-01,West Fresno: Pratton (North),23420,11193,urban,compact_single_family
-06019-01-01901-02,Kerman,23420,18331,suburb,satellite_town
 23420-SD006-02,"Bullard (West, East)",23420,12094,dense_suburb,mid_density_suburb
 23420-SD008-01,"Bullard (East, West)",23420,14217,dense_suburb,mid_density_suburb
 06019-01-01902-04,Bullard (East),23420,16419,dense_suburb,mid_density_suburb
 06019-01-01902-01,Woodward Park (North),23420,23390,dense_suburb,compact_single_family
 23420-SD008-03,Woodward Park (East),23420,11878,urban,compact_single_family
 23420-SD004-01,Southeast Clovis,23420,31358,dense_suburb,mid_density_suburb
-06019-02-01907-03,Sanger,23420,28670,suburb,satellite_town
 06019-02-01907-05,Reedley,23420,29367,dense_suburb,satellite_town
-23420-SD005-02,Parlier,23420,16227,suburb,satellite_town
+23420-SD005-02,Parlier,23420,16227,suburb,exurb
 06019-01-01901-05,Selma,23420,26705,suburb,satellite_town
-23420-SD001-03,Coalinga,23420,18118,suburb,satellite_town
+23420-SD001-03,Coalinga,23420,18118,suburb,rural
 23420-SD001-01,Mendota & Firebaugh (North),23420,10233,rural,satellite_town
 12540-SD005-01,North Oildale,12540,24949,dense_suburb,mid_density_suburb
 12540-SD001-04,Northwest Bakersfield: Fruitvale (North),12540,16094,dense_suburb,suburb
@@ -221,18 +220,15 @@ community_id,name,metro,pop2025,old,new
 12540-SD003-05,Cottonwood (West),12540,3285,urban,compact_single_family
 12540-SD001-01,West Bakersfield,12540,21976,dense_suburb,mid_density_suburb
 12540-SD002-03,South Bakersfield (Northeast),12540,10446,urban,compact_single_family
-12540-SD013-02,"Taft, Ford City & Frazier Park",12540,19141,suburb,satellite_town
+12540-SD013-02,"Taft, Ford City & Frazier Park",12540,19141,suburb,rural
 12540-SD014-01,Central Rosedale & West Bakersfield,12540,24400,dense_suburb,mid_density_suburb
 12540-SD001-02,Northwest Bakersfield (Southwest),12540,13069,dense_suburb,mid_density_suburb
 06029-02-02906-05,Shafter,12540,22859,suburb,satellite_town
-06029-02-02906-03,McFarland,12540,14813,suburb,satellite_town
 12540-SD011-01,East Delano (Northwest),12540,9588,urban,satellite_town
 12540-SD011-02,East Delano (South),12540,13373,dense_suburb,satellite_town
 12540-SD011-03,East Delano (Northeast),12540,12250,urban,satellite_town
 12540-SD010-01,Ridgecrest,12540,28811,suburb,satellite_town
-06029-01-02905-10,Rosamond,12540,21879,suburb,satellite_town
 06029-01-02905-07,Golden Hills,12540,17785,suburb,satellite_town
-06029-01-02905-05,Arvin,12540,21134,suburb,satellite_town
 31080-SD022-09,Tujunga (Southeast),31080,14213,dense_suburb,mid_density_suburb
 06037-05-03708-05,Sun Valley (East),31080,17912,urban,compact_single_family
 06037-20-03707-03,Lakeview Terrace,31080,22212,urban,compact_single_family
@@ -408,8 +404,7 @@ community_id,name,metro,pop2025,old,new
 06037-01-03768-05,Rancho Palos Verdes (Northwest),31080,23331,dense_suburb,mid_density_suburb
 31080-SD002-05,Rancho Palos Verdes,31080,19910,dense_suburb,mid_density_suburb
 31080-SD071-02,View Park/Windsor Hills,31080,10601,urban,compact_single_family
-06037-03-03774b-01,Agoura Hills & Westlake Village,31080,29037,dense_suburb,mid_density_suburb
-31080-SD025-13,Lake Los Angeles & Littlerock,31080,12314,suburb,satellite_town
+06037-03-03774b-01,Agoura Hills & Westlake Village,31080,29037,dense_suburb,satellite_town
 06037-09-03703-02,Lancaster & Del Sur (North),31080,27032,urban,compact_single_family
 06037-09-03703-03,Lancaster & Del Sur (Central),31080,13962,urban,compact_single_family
 06037-09-03703-01,"Lancaster & Del Sur (West, East)",31080,32332,dense_suburb,mid_density_suburb
@@ -419,14 +414,18 @@ community_id,name,metro,pop2025,old,new
 31080-SD025-09,Pearland (East),31080,20781,urban,compact_single_family
 31080-SD025-10,South Palmdale (North),31080,15195,urban,compact_single_family
 31080-SD025-08,South Palmdale (South),31080,11523,urban,compact_single_family
-06037-17-03773-02,Santa Clarita & Valencia (Central),31080,33170,dense_suburb,mid_density_suburb
-06037-17-03773-03,Santa Clarita & Valencia (North),31080,27278,dense_suburb,suburb
-06037-17-03773-04,Santa Clarita & Valencia (East),31080,17533,urban,compact_single_family
-06037-17-03771-04,Santa Clarita (East),31080,27788,dense_suburb,mid_density_suburb
-06037-17-03771-05,Solemint,31080,11994,dense_suburb,mid_density_suburb
-31080-SD015-01,Valencia & Castaic & Val Verde,31080,18200,dense_suburb,mid_density_suburb
-06037-17-03773-05,Valencia (South),31080,18831,dense_suburb,mid_density_suburb
-06037-17-03771-02,Santa Clarita (West),31080,32974,dense_suburb,mid_density_suburb
+06037-17-03771-01,Santa Clarita (Northeast),31080,20973,suburb,satellite_town
+06037-17-03773-02,Santa Clarita & Valencia (Central),31080,33170,dense_suburb,satellite_town
+06037-17-03773-03,Santa Clarita & Valencia (North),31080,27278,dense_suburb,satellite_town
+06037-17-03773-04,Santa Clarita & Valencia (East),31080,17533,urban,satellite_town
+06037-17-03771-04,Santa Clarita (East),31080,27788,dense_suburb,satellite_town
+06037-17-03773-06,Saugus,31080,14212,dense_suburb,satellite_town
+06037-17-03771-05,Solemint,31080,11994,dense_suburb,satellite_town
+31080-SD025-01,Castaic & Val Verde,31080,19187,suburb,satellite_town
+31080-SD015-01,Valencia & Castaic & Val Verde,31080,18200,dense_suburb,satellite_town
+06037-17-03773-05,Valencia (South),31080,18831,dense_suburb,satellite_town
+06037-17-03771-02,Santa Clarita (West),31080,32974,dense_suburb,satellite_town
+06037-17-03771-03,Santa Clarita (Southwest),31080,13548,suburb,satellite_town
 06037-03-03724-08,Van Nuys Airport,31080,462,urban,compact_single_family
 06037-06-03732-10,Griffith Park,31080,52,dense_suburb,mid_density_suburb
 06037-07-03766-05,Port of Long Beach,31080,221,urban,compact_single_family
@@ -546,11 +545,11 @@ community_id,name,metro,pop2025,old,new
 40140-SD026-02,North Hemet,40140,15099,dense_suburb,satellite_town
 40140-SD028-02,East San Jacinto (North),40140,19237,dense_suburb,satellite_town
 40140-SD028-03,East San Jacinto (South),40140,19988,dense_suburb,satellite_town
-40140-SD028-01,West San Jacinto,40140,19777,exurb,satellite_town
 40140-SD027-02,Calimesa,40140,13316,dense_suburb,mid_density_suburb
 40140-SD027-04,Banning (Southwest),40140,16447,dense_suburb,mid_density_suburb
 40140-SD027-05,Banning (North),40140,19078,dense_suburb,mid_density_suburb
-40140-SD023-02,Desert Hot Springs (East),40140,14888,dense_suburb,mid_density_suburb
+40140-SD023-01,Desert Hot Springs (West),40140,20397,suburb,satellite_town
+40140-SD023-02,Desert Hot Springs (East),40140,14888,dense_suburb,satellite_town
 40140-SD029-06,Far Southeast Palm Springs,40140,15038,dense_suburb,mid_density_suburb
 40140-SD024-02,West La Quinta,40140,37623,dense_suburb,mid_density_suburb
 40140-SD024-01,South Palm Desert,40140,26056,dense_suburb,mid_density_suburb
@@ -560,7 +559,6 @@ community_id,name,metro,pop2025,old,new
 40140-SD025-02,Blythe,40140,10331,suburb,satellite_town
 06065-04-06519-01,South Moreno Valley (Southeast),40140,22983,urban,dense_suburb
 06065-01-06520-09,Sycamore Canyon Wilderness Park,40140,6,dense_suburb,mid_density_suburb
-06065-03-06501-09,Chuckawalla Valley & Ironwood State Prisons,40140,4927,suburb,satellite_town
 40900-SD021-05,East Sacramento & Arden Arcade,40900,17399,urban,compact_single_family
 40900-SD026-05,Oak Park (East),40900,21013,urban,compact_single_family
 40900-SD021-01,Land Park (North),40900,11054,urban,dense_suburb
@@ -643,10 +641,10 @@ community_id,name,metro,pop2025,old,new
 06071-01-07105-07,Southwest Yucaipa,40140,22704,dense_suburb,mid_density_suburb
 06071-01-07105-06,Northeast Yucaipa,40140,32734,dense_suburb,suburb
 06071-03-07102-02,North Victorville,40140,30171,dense_suburb,mid_density_suburb
-40140-SD004-01,Barstow,40140,26800,suburb,satellite_town
 06071-03-07102-06,Northeast Victorville,40140,28732,dense_suburb,mid_density_suburb
 40140-SD021-02,East Victorville,40140,31692,dense_suburb,mid_density_suburb
-40140-SD006-01,Yucca Valley,40140,21669,suburb,satellite_town
+40140-SD006-01,Yucca Valley,40140,21669,suburb,exurb
+40140-SD002-03,Lake Arrowhead & Running Springs (Southwest),40140,13114,suburb,satellite_town
 40140-SD002-07,Big Bear City,40140,18402,suburb,satellite_town
 06071-01-07107-07,San Bernardino International Airport,40140,4,dense_suburb,mid_density_suburb
 06073-02-07327-03,Encanto Neighborhoods (Northeast),41740,24952,urban,compact_single_family
@@ -694,7 +692,7 @@ community_id,name,metro,pop2025,old,new
 41740-SD016-01,North Carlsbad,41740,26257,dense_suburb,mid_density_suburb
 06073-06-07324-04,Central Carlsbad,41740,26784,dense_suburb,mid_density_suburb
 06073-06-07301-04,North Oceanside (North),41740,12569,urban,compact_single_family
-06073-06-07302-01,Fallbrook,41740,33605,dense_suburb,mid_density_suburb
+06073-06-07302-01,Fallbrook,41740,33605,dense_suburb,satellite_town
 41740-SD012-01,Buena & Oceanside,41740,21337,dense_suburb,mid_density_suburb
 41740-SD017-01,South Vista & North Carlsbad,41740,17474,dense_suburb,mid_density_suburb
 06073-01-07325-01,West San Marcos,41740,14730,dense_suburb,mid_density_suburb
@@ -733,15 +731,19 @@ community_id,name,metro,pop2025,old,new
 44700-SD002-04,North Stockton: Akers,44700,22611,urban,compact_single_family
 44700-SD008-04,Escalon,44700,32128,suburb,rural
 44700-SD003-01,South Stockton (West),44700,20840,urban,compact_single_family
-06077-07708-04,West Lodi,44700,15623,dense_suburb,urban
-44700-SD006-02,East Manteca (West),44700,17829,urban,compact_single_family
-06077-07709-03,Northwest Manteca,44700,32345,dense_suburb,urban
+06077-07708-04,West Lodi,44700,15623,dense_suburb,satellite_town
+44700-SD007-01,Northwest Lodi,44700,11288,dense_suburb,satellite_town
+06077-07708-05,Southeast Lodi,44700,27772,urban,satellite_town
+06077-07708-02,East Lodi,44700,12643,dense_suburb,satellite_town
+06077-07709-05,South Manteca,44700,31123,exurb,satellite_town
+44700-SD006-02,East Manteca (West),44700,17829,urban,satellite_town
+44700-SD006-03,East Manteca (East),44700,20072,dense_suburb,satellite_town
+06077-07709-03,Northwest Manteca,44700,32345,dense_suburb,satellite_town
 44700-SD004-05,Central Tracy (Southeast),44700,15246,urban,satellite_town
 44700-SD004-02,Northwest Tracy & Central Tracy,44700,18904,dense_suburb,satellite_town
 44700-SD004-01,Southeast Tracy (Northwest),44700,11811,suburb,satellite_town
 44700-SD004-06,"Southeast Tracy (Central, East)",44700,10234,urban,satellite_town
 44700-SD004-04,"Southeast Tracy (Central, West)",44700,8139,urban,satellite_town
-06077-07707-01,Mountain House,44700,25812,suburb,satellite_town
 06077-07707-04,Northeast Tracy,44700,24485,urban,satellite_town
 44700-SD004-03,Central Tracy (Northwest),44700,11418,urban,satellite_town
 06081-08102-01,Far East Daly City,41860,13380,urban,compact_single_family
@@ -755,7 +757,7 @@ community_id,name,metro,pop2025,old,new
 41860-SD016-01,Hillsborough & South San Mateo,41860,16833,dense_suburb,mid_density_suburb
 41860-SD016-02,South San Mateo,41860,16184,urban,compact_single_family
 06081-08105-01,Far North Redwood City,41860,12461,dense_suburb,mid_density_suburb
-06081-08106-04,Menlo Park,41860,32127,dense_suburb,urban
+06081-08106-04,Menlo Park,41860,32127,dense_suburb,satellite_town
 06081-08102-07,San Francisco International Airport,41860,0,dense_suburb,mid_density_suburb
 41940-SD007-02,Alameda & Rose Garden,41940,17151,urban,compact_single_family
 41940-SD002-05,Downtown Lincoln Ave (East),41940,13456,urban,compact_single_family
@@ -801,12 +803,10 @@ community_id,name,metro,pop2025,old,new
 06085-05-08512-03,Frost and Herman & Chesbro,41940,10759,urban,compact_single_family
 06085-05-08506-01,North Morgan Hill,41940,26652,suburb,satellite_town
 06085-05-08506-02,South Morgan Hill,41940,23168,dense_suburb,satellite_town
-41940-SD018-02,Southwest Gilroy & San Martin,41940,19800,exurb,satellite_town
 41940-SD018-03,Northeast Gilroy (Northwest),41940,11258,urban,satellite_town
-41940-SD018-04,Southwest Gilroy,41940,18328,suburb,satellite_town
 41940-SD018-06,Northeast Gilroy (Southeast),41940,9954,urban,satellite_town
 41940-SD018-05,Northeast Gilroy (Northeast),41940,9416,urban,satellite_town
-33700-SD003-03,Oakdale (Central),33700,23893,dense_suburb,mid_density_suburb
+33700-SD003-03,Oakdale (Central),33700,23893,dense_suburb,satellite_town
 06099-09904-01,North Modesto,33700,14095,dense_suburb,mid_density_suburb
 33700-SD003-01,Salida,33700,15794,dense_suburb,mid_density_suburb
 06099-09904-06,Northeast Modesto (Southeast),33700,15353,urban,compact_single_family
@@ -820,7 +820,6 @@ community_id,name,metro,pop2025,old,new
 06099-09903-07,North Turlock,33700,29840,dense_suburb,satellite_town
 33700-SD004-01,Northeast Turlock,33700,11515,urban,satellite_town
 06099-09903-06,South Turlock,33700,32953,dense_suburb,satellite_town
-06111-11107-02,Oak View,37100,21151,suburb,satellite_town
 06111-11104-02,East San Buenaventura (Ventura): West Saticoy,37100,16521,dense_suburb,mid_density_suburb
 06111-11104-05,Midtown Ventura,37100,23361,urban,dense_suburb
 06111-11104-04,Downtown Ventura,37100,18895,dense_suburb,mid_density_suburb
@@ -833,20 +832,24 @@ community_id,name,metro,pop2025,old,new
 37100-SD006-04,Southwest Oxnard (Southeast),37100,16089,urban,compact_single_family
 37100-SD006-05,South Oxnard (East),37100,11205,urban,compact_single_family
 37100-SD006-03,South Oxnard (West),37100,11967,urban,compact_single_family
-37100-SD003-01,South Camarillo,37100,39621,dense_suburb,mid_density_suburb
+37100-SD003-01,South Camarillo,37100,39621,dense_suburb,satellite_town
 37100-SD006-07,Southeast Oxnard & South Oxnard,37100,21519,dense_suburb,mid_density_suburb
-06111-11109-01,West Camarillo,37100,23442,dense_suburb,mid_density_suburb
+06111-11109-04,East Camarillo,37100,20497,dense_suburb,satellite_town
+06111-11109-01,West Camarillo,37100,23442,dense_suburb,satellite_town
 06111-11102-07,Far West Thousand Oaks,37100,21565,dense_suburb,mid_density_suburb
 06111-11102-04,East Thousand Oaks,37100,27127,dense_suburb,suburb
 06111-11102-02,North Thousand Oaks,37100,16830,dense_suburb,mid_density_suburb
 06111-11102-03,Southeast Thousand Oaks,37100,14280,dense_suburb,mid_density_suburb
-37100-SD005-01,Southwest Simi Valley: Strathearn (West),37100,19947,urban,compact_single_family
+37100-SD005-01,Southwest Simi Valley: Strathearn (West),37100,19947,urban,satellite_town
+06111-11108-04,Southwest Simi Valley,37100,22641,suburb,satellite_town
 37100-SD002-04,Southwest Moorpark,37100,33991,dense_suburb,mid_density_suburb
-37100-SD005-02,Central Simi Valley (West),37100,14299,urban,compact_single_family
-37100-SD005-04,Central Simi Valley (East),37100,13637,urban,compact_single_family
-37100-SD005-06,East Simi Valley (West),37100,13070,urban,compact_single_family
+37100-SD005-02,Central Simi Valley (West),37100,14299,urban,satellite_town
+06111-11108-02,Northeast Simi Valley,37100,18089,suburb,exurb
+37100-SD005-04,Central Simi Valley (East),37100,13637,urban,satellite_town
+37100-SD005-06,East Simi Valley (West),37100,13070,urban,satellite_town
+37100-SD005-07,East Simi Valley (East),37100,14663,suburb,satellite_town
 06113-11302-06,West Sacramento (South),40900,26064,dense_suburb,mid_density_suburb
-40900-SD013-01,Northwest Davis,40900,20204,urban,satellite_town
+40900-SD013-01,Northwest Davis,40900,20204,urban,mid_density_suburb
 06113-11302-02,West Davis,40900,14992,dense_suburb,satellite_town
 06113-11302-04,Southeast Davis,40900,19715,urban,satellite_town
 40900-SD013-03,Far East Davis,40900,12247,dense_suburb,satellite_town
@@ -857,6 +860,7 @@ community_id,name,metro,pop2025,old,new
 19740-SD013-03,North Aurora & Fitzsimons (East),19740,15425,urban,compact_single_family
 08001-01202-01,North Thornton,19740,24580,urban,compact_single_family
 08001-01201-04,Northeast Commerce City,19740,33530,dense_suburb,mid_density_suburb
+08001-01202-02,Far North Thornton,19740,22021,suburb,exurb
 08001-01201-02,East Brighton,19740,11561,dense_suburb,mid_density_suburb
 19740-SD008-04,Southwest Commerce City,19740,24877,dense_suburb,mid_density_suburb
 08001-01202-06,Welby,19740,17365,dense_suburb,mid_density_suburb
@@ -882,7 +886,7 @@ community_id,name,metro,pop2025,old,new
 19740-SD019-03,Far East Centennial,19740,21421,urban,compact_single_family
 08005-01603-07,Cherry Creek State Park,19740,131,dense_suburb,mid_density_suburb
 08014-01,Southwest Broomfield: Broomfield Heights,19740,25734,dense_suburb,mid_density_suburb
-08014-03,Northeast Broomfield,19740,24667,dense_suburb,suburb
+08014-03,Northeast Broomfield,19740,24667,dense_suburb,satellite_town
 19740-SD016-03,Sunnyside & West Highland (Northeast),19740,10308,urban,compact_single_family
 19740-SD016-01,Sunnyside & West Highland (Southwest),19740,12776,urban,compact_single_family
 19740-SD017-01,"Ruby Hill, Athmar Park & Barnum (Northwest)",19740,11515,urban,compact_single_family
@@ -900,15 +904,21 @@ community_id,name,metro,pop2025,old,new
 19740-SD002-11,Southwest Parker (East),19740,16267,dense_suburb,mid_density_suburb
 19740-SD002-05,Stonegate & Meridian,19740,14226,dense_suburb,mid_density_suburb
 19740-SD002-06,Sierra Ridge (South),19740,20432,dense_suburb,mid_density_suburb
+08035-00902-05,Northeast Castle Rock,19740,12500,suburb,satellite_town
+19740-SD002-03,Central Castle Rock (Northwest),19740,15237,suburb,satellite_town
 08035-00801-01,Westridge,19740,22466,dense_suburb,mid_density_suburb
+19740-SD001-05,Castle Pines,19740,17176,suburb,satellite_town
 08035-00901-01,Southeast Highlands Ranch,19740,28431,dense_suburb,mid_density_suburb
-08035-00901-03,West Castle Rock,19740,28052,dense_suburb,mid_density_suburb
+19740-SD001-01,Roxborough Park,19740,10642,suburb,satellite_town
+08035-00901-03,West Castle Rock,19740,28052,dense_suburb,satellite_town
+19740-SD002-04,Central Castle Rock (Southeast),19740,21119,suburb,satellite_town
 08041-02004-01,North Colorado Springs (South),17820,22916,dense_suburb,mid_density_suburb
 08041-02004-03,North Colorado Springs: Papeton,17820,28849,dense_suburb,mid_density_suburb
 08041-02004-02,Downtown Colorado Springs,17820,20916,dense_suburb,mid_density_suburb
 17820-SD006-01,West Colorado Springs,17820,31624,dense_suburb,mid_density_suburb
 17820-SD006-02,Ivywild & Stratton Meadows,17820,14705,dense_suburb,mid_density_suburb
 08041-02002-04,North Colorado Springs (North),17820,19416,dense_suburb,mid_density_suburb
+17820-SD002-04,Far Northeast El Paso (East),17820,16607,suburb,satellite_town
 17820-SD002-02,West Security-Widefield (Southeast),17820,25047,dense_suburb,mid_density_suburb
 08041-02006-05,East Security-Widefield,17820,14026,dense_suburb,mid_density_suburb
 17820-SD001-06,Fountain (Southwest),17820,28809,dense_suburb,mid_density_suburb
@@ -949,8 +959,8 @@ community_id,name,metro,pop2025,old,new
 09110-02-20204-04,Manchester: Manchester Green,25540,33503,dense_suburb,mid_density_suburb
 09130-03,East Middletown,25540,11177,dense_suburb,mid_density_suburb
 25540-SD005-05,Old Saybrook,25540,10679,suburb,satellite_town
-09170-20602-07,Southwest Milford,35300,20166,dense_suburb,mid_density_suburb
-09170-20602-04,Northeast Milford,35300,33499,dense_suburb,mid_density_suburb
+09170-20602-07,Southwest Milford,35300,20166,dense_suburb,satellite_town
+09170-20602-04,Northeast Milford,35300,33499,dense_suburb,satellite_town
 35300-SD001-01,West Haven (Northwest),35300,11647,dense_suburb,mid_density_suburb
 09170-20602-05,West Haven (Southwest),35300,11105,dense_suburb,mid_density_suburb
 09170-20603-09,Southwest Hamden,35300,15510,urban,mid_density_suburb
@@ -970,6 +980,7 @@ community_id,name,metro,pop2025,old,new
 37980-SD002-05,Bear,37980,24649,dense_suburb,mid_density_suburb
 10003-00103-05,Village of Cantebury,37980,22550,dense_suburb,suburb
 37980-SD003-03,New Castle & Wilmington Manor (Southwest),37980,14814,dense_suburb,mid_density_suburb
+10003-00105-04,Middletown,37980,21482,suburb,satellite_town
 10003-00102-06,Port of Wilmington,37980,0,dense_suburb,mid_density_suburb
 47900-SD002-05,Takoma & Colonial Village (Southeast),47900,11893,urban,compact_single_family
 11001-00102-05,Northeast Washington,47900,13220,urban,compact_single_family
@@ -1018,7 +1029,6 @@ community_id,name,metro,pop2025,old,new
 12019-01902-02,East Oakleaf Plantation,27260,20029,dense_suburb,mid_density_suburb
 27260-SD013-03,Bellair-Meadowbrook Terrace,27260,19858,dense_suburb,mid_density_suburb
 27260-SD013-02,Orange Park & Lakeside,27260,26190,dense_suburb,mid_density_suburb
-27260-SD012-05,Green Cove Springs,27260,10166,suburb,satellite_town
 12031-02-03102-02,Panama Park & Royal Terrace,27260,21293,dense_suburb,mid_density_suburb
 12031-02-03102-07,Brentwood & Springfield,27260,23687,dense_suburb,mid_density_suburb
 12031-01-03106-01,Tiger Hole & Englewood,27260,34150,dense_suburb,mid_density_suburb
@@ -1056,16 +1066,16 @@ community_id,name,metro,pop2025,old,new
 37860-SD003-03,Central Ferry Pass,37860,29111,dense_suburb,mid_density_suburb
 37860-SD002-05,West Pensacola,37860,22427,dense_suburb,mid_density_suburb
 37860-SD002-03,Myrtle Grove,37860,16106,dense_suburb,mid_density_suburb
-12035-01,North Palm Coast,19660,22278,suburb,satellite_town
-19660-SD005-03,Central Palm Coast (Northwest),19660,15932,dense_suburb,satellite_town
-19660-SD005-05,South Palm Coast (Southeast),19660,10540,suburb,satellite_town
-19660-SD005-01,Central Palm Coast (Southwest),19660,13649,dense_suburb,satellite_town
-19660-SD005-04,South Palm Coast (North),19660,15791,suburb,satellite_town
-19660-SD005-02,South Palm Coast (Northwest),19660,20458,dense_suburb,satellite_town
+19660-SD005-03,Central Palm Coast (Northwest),19660,15932,dense_suburb,mid_density_suburb
+19660-SD005-01,Central Palm Coast (Southwest),19660,13649,dense_suburb,mid_density_suburb
+19660-SD005-02,South Palm Coast (Northwest),19660,20458,dense_suburb,mid_density_suburb
+45300-SD024-05,Brookridge & High Point,45300,18907,suburb,satellite_town
 12053-02,Brooksville,45300,12266,suburb,satellite_town
-12053-08,South Spring Hill,45300,17876,dense_suburb,mid_density_suburb
-45300-SD024-03,Northwest Spring Hill,45300,34957,dense_suburb,mid_density_suburb
-45300-SD024-02,Southwest Spring Hill,45300,37940,dense_suburb,mid_density_suburb
+12053-08,South Spring Hill,45300,17876,dense_suburb,satellite_town
+12053-05,East Spring Hill (Southwest),45300,26387,suburb,satellite_town
+12053-06,East Spring Hill (Northeast),45300,20965,suburb,satellite_town
+45300-SD024-03,Northwest Spring Hill,45300,34957,dense_suburb,satellite_town
+45300-SD024-02,Southwest Spring Hill,45300,37940,dense_suburb,satellite_town
 45300-SD012-05,Old Seminole Heights (Southwest),45300,11172,urban,dense_suburb
 45300-SD011-05,Palma Ceia & Bayshore Beautiful (North),45300,11634,urban,compact_single_family
 45300-SD011-04,Palma Ceia & Bayshore Beautiful (South),45300,15356,urban,compact_single_family
@@ -1096,23 +1106,23 @@ community_id,name,metro,pop2025,old,new
 12057-02-05709-04,Fish Hawk,45300,29722,dense_suburb,mid_density_suburb
 12057-01-05703-08,Bower Tract Preserve,45300,5,dense_suburb,mid_density_suburb
 36740-SD009-03,Dalhousie Acres (West),36740,10719,suburb,satellite_town
-36740-SD009-05,Dalhousie Acres (Southeast),36740,11226,suburb,satellite_town
 12069-06901-03,Eustis,36740,21124,suburb,satellite_town
 36740-SD009-01,Orange Bend (South),36740,20092,suburb,satellite_town
 12069-06902-02,Fruitland Park,36740,13334,suburb,satellite_town
-12069-06902-01,Lady Lake,36740,21196,suburb,satellite_town
 36740-SD007-01,Leesburg (North),36740,17547,dense_suburb,satellite_town
 36740-SD007-02,Leesburg (South),36740,22744,suburb,satellite_town
 36740-SD007-03,Tavares,36740,23738,suburb,satellite_town
 12069-06901-05,Mount Dora,36740,15571,dense_suburb,satellite_town
 12069-06903-03,Minneola,36740,20020,dense_suburb,mid_density_suburb
 12069-06903-04,Northwest Clermont,36740,29594,dense_suburb,mid_density_suburb
+36740-SD008-03,Northwest Four Corners (East),36740,16190,suburb,satellite_town
 12069-06903-06,South Clermont,36740,21537,dense_suburb,mid_density_suburb
 15980-SD003-03,Fort Myers (North),15980,17689,dense_suburb,mid_density_suburb
 15980-SD007-01,Tice & Fort Myers Shores,15980,19142,dense_suburb,mid_density_suburb
 15980-SD003-02,West Fort Myers,15980,26975,dense_suburb,mid_density_suburb
 15980-SD002-03,Villas,15980,21349,dense_suburb,mid_density_suburb
 15980-SD001-03,"McGregor, Pine Manor & Whiskey Creek",15980,21578,dense_suburb,mid_density_suburb
+15980-SD002-02,Forest Island Park,15980,17884,suburb,mid_density_suburb
 15980-SD001-02,Cypress Lake,15980,14497,dense_suburb,mid_density_suburb
 15980-SD001-01,Iona & Harlem Heights,15980,24591,dense_suburb,mid_density_suburb
 15980-SD008-02,Northwest Cape Coral (South),15980,29521,dense_suburb,mid_density_suburb
@@ -1122,7 +1132,10 @@ community_id,name,metro,pop2025,old,new
 12071-07106-04,Southwest Cape Coral,15980,23056,dense_suburb,suburb
 12071-07102-05,South Cape Coral (Southeast),15980,13131,dense_suburb,mid_density_suburb
 15980-SD007-04,West Lehigh Acres (Northwest),15980,16923,dense_suburb,mid_density_suburb
-15980-SD004-01,San Carlos Park,15980,21800,dense_suburb,suburb
+15980-SD004-02,Northeast Estero,15980,35337,suburb,satellite_town
+15980-SD004-01,San Carlos Park,15980,21800,dense_suburb,satellite_town
+12071-07105-04,West Bonita Springs,15980,32253,suburb,satellite_town
+12071-07105-05,East Bonita Springs,15980,29074,suburb,satellite_town
 12081-08101-07,Northeast Bradenton,35840,11919,dense_suburb,mid_density_suburb
 12081-08103-03,Matoaka,35840,37869,dense_suburb,mid_density_suburb
 35840-SD005-01,Palmetto & West Bradenton,35840,25146,dense_suburb,mid_density_suburb
@@ -1212,8 +1225,11 @@ community_id,name,metro,pop2025,old,new
 36740-SD014-04,Northwest Apopka (South),36740,23753,dense_suburb,mid_density_suburb
 36740-SD014-08,Mount Plymouth Lakes,36740,23822,dense_suburb,mid_density_suburb
 36740-SD018-03,Orlando (South),36740,10071,dense_suburb,mid_density_suburb
+12097-09701-02,Southeast Four Corners,36740,23520,suburb,satellite_town
 36740-SD005-02,Southwest Kissimmee (Southeast),36740,22251,dense_suburb,mid_density_suburb
 36740-SD004-05,Southwest Kissimmee (Northwest),36740,11114,dense_suburb,mid_density_suburb
+36740-SD004-03,"Poinciana (Northwest, Southeast)",36740,13185,suburb,satellite_town
+36740-SD004-06,Poinciana (Southeast),36740,19609,dense_suburb,satellite_town
 36740-SD004-07,Far Southwest Osceola (East),36740,13893,dense_suburb,mid_density_suburb
 36740-SD005-01,Northwest Kissimmee (West),36740,14028,dense_suburb,mid_density_suburb
 36740-SD006-03,Buenaventura Lakes (East),36740,10433,urban,compact_single_family
@@ -1253,15 +1269,16 @@ community_id,name,metro,pop2025,old,new
 12101-10103-04,New Port Richey,45300,16824,dense_suburb,mid_density_suburb
 12101-10102-05,New Port Richey East,45300,14788,dense_suburb,mid_density_suburb
 45300-SD005-02,West Jasmine Estates,45300,28417,dense_suburb,mid_density_suburb
+45300-SD006-05,Shady Hills & Heritage Pines,45300,23759,suburb,satellite_town
 45300-SD006-01,Far West Pasco (South),45300,15731,dense_suburb,mid_density_suburb
 12101-10102-06,Seven Springs,45300,26376,dense_suburb,mid_density_suburb
 45300-SD006-02,Trinity (East),45300,14201,dense_suburb,mid_density_suburb
 45300-SD006-07,Odessa (Northeast),45300,12526,dense_suburb,mid_density_suburb
 45300-SD007-02,Southeast Land O' Lakes,45300,41664,dense_suburb,mid_density_suburb
-45300-SD006-11,Dade City,45300,17404,suburb,satellite_town
-12101-10101-03,Vitis,45300,19920,dense_suburb,mid_density_suburb
-45300-SD006-13,Zephyrhills,45300,22007,dense_suburb,mid_density_suburb
-45300-SD006-12,Zephyrhills South & West,45300,10852,dense_suburb,mid_density_suburb
+12101-10101-03,Vitis,45300,19920,dense_suburb,satellite_town
+45300-SD006-10,Far East Pasco & East Wesley Chapel,45300,18788,suburb,satellite_town
+45300-SD006-13,Zephyrhills,45300,22007,dense_suburb,satellite_town
+45300-SD006-12,Zephyrhills South & West,45300,10852,dense_suburb,satellite_town
 45300-SD023-02,North St. Petersburg (Northwest),45300,17807,dense_suburb,mid_density_suburb
 12103-01-10306-02,North Pinellas Park,45300,27524,dense_suburb,mid_density_suburb
 45300-SD019-04,Bardmoor,45300,25129,dense_suburb,mid_density_suburb
@@ -1288,18 +1305,27 @@ community_id,name,metro,pop2025,old,new
 29460-SD006-01,"Davenport (Southeast, South)",29460,13148,dense_suburb,mid_density_suburb
 12105-10502-05,Haines City,29460,32596,dense_suburb,mid_density_suburb
 29460-SD002-01,Inwood,29460,23325,dense_suburb,mid_density_suburb
+29460-SD001-04,Southeast Bartow,29460,23908,suburb,satellite_town
+27260-SD018-01,St. Augustine,27260,14354,suburb,satellite_town
+27260-SD017-05,Vilano Beach,27260,10917,suburb,satellite_town
+27260-SD017-02,Casa Cola,27260,38496,suburb,exurb
 27260-SD015-03,Fruit Cove (Northeast),27260,12668,dense_suburb,mid_density_suburb
 27260-SD015-02,Fruit Cove (South),27260,17327,dense_suburb,mid_density_suburb
 27260-SD015-04,Blacks Ford (North),27260,15915,dense_suburb,mid_density_suburb
-27260-SD015-07,World Golf Village,27260,26543,suburb,satellite_town
+27260-SD017-04,Saint Augustine South,27260,23079,suburb,satellite_town
+27260-SD018-02,St. Augustine Shores & Saint Augustine South,27260,16281,suburb,satellite_town
+27260-SD018-03,St. Augustine Beach & Butler Beach,27260,11963,suburb,satellite_town
 38940-SD002-03,Central Fort Pierce (East),38940,16834,dense_suburb,mid_density_suburb
 38940-SD002-01,Central Fort Pierce (Northwest),38940,22744,dense_suburb,mid_density_suburb
+38940-SD001-02,Lakewood Park (Northeast),38940,13621,suburb,satellite_town
 38940-SD007-03,Far East Port St. Lucie,38940,22458,dense_suburb,mid_density_suburb
 38940-SD005-01,"West Port St. Lucie (West, Northeast)",38940,16680,dense_suburb,mid_density_suburb
 38940-SD006-02,South Port St. Lucie (Southeast),38940,20463,dense_suburb,mid_density_suburb
 38940-SD005-02,Northwest Port St. Lucie,38940,17227,dense_suburb,mid_density_suburb
 12111-11103-01,North Port St. Lucie,38940,15295,dense_suburb,mid_density_suburb
-12113-07,Midway & Gulf Breeze,37860,31386,dense_suburb,mid_density_suburb
+12113-09,East Navarre,37860,29994,suburb,satellite_town
+12113-07,Midway & Gulf Breeze,37860,31386,dense_suburb,satellite_town
+12113-08,West Navarre,37860,26295,suburb,satellite_town
 35840-SD001-01,Northwest Sarasota (Northwest),35840,15969,dense_suburb,suburb
 35840-SD002-03,South Trail & Sarasota Springs,35840,11669,dense_suburb,mid_density_suburb
 35840-SD003-01,Beverley Terrace,35840,14010,dense_suburb,mid_density_suburb
@@ -1311,6 +1337,9 @@ community_id,name,metro,pop2025,old,new
 35840-SD002-02,South Trail & Gulf Gate,35840,12561,dense_suburb,mid_density_suburb
 35840-SD002-01,Siesta Key & South Sarasota,35840,12407,dense_suburb,mid_density_suburb
 12115-11503-04,North Port (Southwest),35840,16929,suburb,satellite_town
+35840-SD007-01,"North Port (Southwest, West)",35840,13850,suburb,satellite_town
+35840-SD007-02,North Port (Northwest),35840,11556,suburb,satellite_town
+35840-SD007-03,"North Port (East, Northwest)",35840,16865,suburb,satellite_town
 35840-SD007-04,"North Port (East, Southeast)",35840,11079,suburb,satellite_town
 12115-11503-05,North Port (Southeast),35840,14091,suburb,satellite_town
 36740-SD002-03,Northeast Sanford,36740,27599,dense_suburb,mid_density_suburb
@@ -1328,27 +1357,21 @@ community_id,name,metro,pop2025,old,new
 12117-11701-04,Forest City,36740,18784,dense_suburb,mid_density_suburb
 12117-11703-02,East Altamonte Springs,36740,22522,dense_suburb,mid_density_suburb
 12117-11703-03,Casselberry,36740,26018,dense_suburb,mid_density_suburb
-19660-SD006-01,Central Ormond Beach,19660,34248,suburb,satellite_town
-12127-12702-04,Far North Volusia,19660,13291,dense_suburb,satellite_town
-12127-12702-05,Holly Hill,19660,13169,dense_suburb,satellite_town
-12127-12702-06,Northeast Daytona Beach,19660,15918,dense_suburb,satellite_town
-19660-SD007-04,Central Daytona Beach (East),19660,19877,dense_suburb,satellite_town
-19660-SD007-02,Central Daytona Beach (West),19660,16678,dense_suburb,satellite_town
-19660-SD007-01,West Daytona Beach,19660,15350,suburb,satellite_town
-19660-SD008-02,South Daytona & Daytona Beach Shores,19660,23795,dense_suburb,satellite_town
-12127-12703-04,Central Port Orange,19660,25913,dense_suburb,satellite_town
-19660-SD007-03,Daytona Beach (South),19660,11783,dense_suburb,satellite_town
-12127-12703-02,Northeast Port Orange,19660,23686,dense_suburb,satellite_town
-19660-SD003-02,New Smyrna Beach,19660,36495,suburb,satellite_town
-19660-SD003-03,Edgewater (Northwest),19660,30362,dense_suburb,satellite_town
-19660-SD008-01,Far Southwest Port Orange,19660,23421,suburb,satellite_town
+12127-12702-04,Far North Volusia,19660,13291,dense_suburb,mid_density_suburb
+12127-12702-05,Holly Hill,19660,13169,dense_suburb,mid_density_suburb
+19660-SD008-02,South Daytona & Daytona Beach Shores,19660,23795,dense_suburb,mid_density_suburb
+12127-12703-04,Central Port Orange,19660,25913,dense_suburb,mid_density_suburb
+19660-SD007-03,Daytona Beach (South),19660,11783,dense_suburb,mid_density_suburb
+12127-12703-02,Northeast Port Orange,19660,23686,dense_suburb,mid_density_suburb
+19660-SD003-03,Edgewater (Northwest),19660,30362,dense_suburb,mid_density_suburb
 19660-SD001-01,DeLand (West),19660,13410,dense_suburb,mid_density_suburb
 12127-12704-04,West Deltona,19660,33652,dense_suburb,mid_density_suburb
 19660-SD002-01,Southwest Deltona,19660,15207,dense_suburb,mid_density_suburb
-12060-SD035-06,Oakland Heights (East),12060,14140,suburb,satellite_town
+12060-SD025-02,Auburn,12060,25519,suburb,satellite_town
+13013-02,Winder,12060,17783,suburb,satellite_town
+12060-SD025-03,Statham (Central),12060,13625,suburb,satellite_town
 12060-SD035-03,Oakland Heights (West),12060,15653,suburb,satellite_town
 13015-04,Cartersville,12060,16446,suburb,satellite_town
-13045-02,Southwest Carrollton,12060,17677,suburb,satellite_town
 12060-SD036-05,Canton (Southwest),12060,16303,dense_suburb,mid_density_suburb
 12060-SD036-06,Woodstock,12060,36373,dense_suburb,mid_density_suburb
 13057-00802-05,Woodwind Station,12060,27345,dense_suburb,mid_density_suburb
@@ -1376,10 +1399,6 @@ community_id,name,metro,pop2025,old,new
 13067-01305-05,Gilmore,12060,21309,dense_suburb,mid_density_suburb
 13067-01304-06,Cherokee Trail,12060,26557,dense_suburb,mid_density_suburb
 12260-SD002-03,Martinez (Southwest),12260,20764,dense_suburb,mid_density_suburb
-12060-SD008-04,Newnan (North),12060,19512,suburb,satellite_town
-12060-SD008-06,Oak Ridge (Northwest),12060,13024,suburb,satellite_town
-12060-SD008-08,McCollum (Southeast),12060,10299,suburb,satellite_town
-12060-SD008-03,Newnan (South),12060,18534,suburb,satellite_town
 13089-01501-03,North Brookhaven,12060,14941,dense_suburb,mid_density_suburb
 13089-01501-04,Chamblee,12060,32220,dense_suburb,mid_density_suburb
 13089-01501-01,North Dunwoody,12060,20713,dense_suburb,mid_density_suburb
@@ -1402,7 +1421,10 @@ community_id,name,metro,pop2025,old,new
 13089-01505-04,Pinehurst,12060,24793,dense_suburb,mid_density_suburb
 12060-SD003-04,Central Candler-McAfee,12060,23746,dense_suburb,mid_density_suburb
 12060-SD003-01,Gresham Park,12060,19968,dense_suburb,suburb
-13117-00702-02,Far West Forsyth,12060,29712,dense_suburb,mid_density_suburb
+13117-00701-02,Coal Mountain,12060,14613,suburb,satellite_town
+13117-00701-04,Ducktown,12060,12267,suburb,satellite_town
+13117-00702-02,Far West Forsyth,12060,29712,dense_suburb,satellite_town
+13117-00702-01,Cumming,12060,21075,suburb,satellite_town
 12060-SD018-04,Grove Park & Cascade Avenue/Road (North),12060,13919,dense_suburb,mid_density_suburb
 13121-01-01405-07,Mechanicsville & Chosewood Park,12060,20125,dense_suburb,mid_density_suburb
 12060-SD018-05,Grove Park & Cascade Avenue/Road (South),12060,12989,dense_suburb,mid_density_suburb
@@ -1441,8 +1463,8 @@ community_id,name,metro,pop2025,old,new
 13135-01-01605-05,Sweet Water,12060,22993,dense_suburb,mid_density_suburb
 13135-01-01604-03,Jackson Township,12060,13334,dense_suburb,mid_density_suburb
 13135-01-01604-06,Far East Gwinnett,12060,16255,dense_suburb,mid_density_suburb
+13135-01-01602-05,Far Northeast Gwinnett (East),12060,17132,suburb,satellite_town
 13135-02-01607-02,Twin Village,12060,22766,dense_suburb,mid_density_suburb
-12060-SD013-07,Locust Grove (East),12060,11234,suburb,satellite_town
 12060-SD023-01,Brown Bridge Square (West),12060,12090,dense_suburb,mid_density_suburb
 12060-SD023-02,Brown Bridge Square (North),12060,11576,dense_suburb,mid_density_suburb
 13255-03,Griffin,12060,25430,suburb,satellite_town
@@ -1464,10 +1486,12 @@ community_id,name,metro,pop2025,old,new
 46520-SD009-03,Royal Kunia,46520,14483,urban,compact_single_family
 46520-SD001-01,North Shore,46520,18710,dense_suburb,satellite_town
 46520-SD001-02,Wahiawa,46520,18134,dense_suburb,mid_density_suburb
-46520-SD008-02,Waianae,46520,13035,suburb,satellite_town
-46520-SD008-01,Makaha,46520,10001,exurb,satellite_town
-46520-SD001-05,Kahaluu,46520,14848,dense_suburb,mid_density_suburb
-46520-SD003-01,Kaneohe (Southwest),46520,18732,dense_suburb,mid_density_suburb
+46520-SD001-05,Kahaluu,46520,14848,dense_suburb,satellite_town
+46520-SD003-01,Kaneohe (Southwest),46520,18732,dense_suburb,satellite_town
+46520-SD003-02,Kaneohe (Northeast),46520,17661,dense_suburb,satellite_town
+15003-01-00302-03,Kailua & Mokapu (North),46520,11687,dense_suburb,satellite_town
+46520-SD003-04,Kailua & Mokapu (South),46520,26453,dense_suburb,satellite_town
+46520-SD003-05,Waimanalo,46520,14184,suburb,satellite_town
 15003-01-00303-07,Koko Head & Hanauma Bay,46520,0,dense_suburb,mid_density_suburb
 15003-01-00302-08,Bellows Air Force Station,46520,162,dense_suburb,mid_density_suburb
 15003-01-00302-09,Marine Corps Base Hawaii,46520,9217,dense_suburb,mid_density_suburb
@@ -1477,17 +1501,18 @@ community_id,name,metro,pop2025,old,new
 16001-00702-04,West Boise City (Southeast),14260,16307,dense_suburb,mid_density_suburb
 16001-00701-04,West Boise City (Southwest),14260,10598,dense_suburb,mid_density_suburb
 16001-00701-05,Far South Ada,14260,31559,dense_suburb,mid_density_suburb
-14260-SD004-01,Star & Hidden Springs (West),14260,17424,dense_suburb,mid_density_suburb
+14260-SD004-01,Star & Hidden Springs (West),14260,17424,dense_suburb,satellite_town
 14260-SD003-04,South Meridian (Northwest),14260,20644,dense_suburb,mid_density_suburb
 14260-SD003-06,South Meridian (Southeast),14260,18021,dense_suburb,mid_density_suburb
 16001-00600-02,West Meridian,14260,20762,dense_suburb,mid_density_suburb
+14260-SD003-01,Kuna (North),14260,20092,suburb,satellite_town
 14260-SD002-03,Central Nampa (North),14260,16249,dense_suburb,mid_density_suburb
 14260-SD002-01,West Nampa (North),14260,21238,dense_suburb,mid_density_suburb
 14260-SD002-02,West Nampa (South),14260,18458,dense_suburb,mid_density_suburb
 16027-00500-06,Southeast Nampa,14260,17900,dense_suburb,mid_density_suburb
 14260-SD001-03,South Caldwell (West),14260,19591,dense_suburb,mid_density_suburb
 16027-00500-02,Northwest Caldwell,14260,29940,dense_suburb,mid_density_suburb
-16045-01,Emmett,14260,21773,suburb,satellite_town
+14260-SD001-05,Middleton,14260,13006,suburb,satellite_town
 16980-SD032-02,"West Ridge (West, North)",16980,12322,urban,compact_single_family
 16980-SD011-06,Norwood Park (West),16980,14278,urban,compact_single_family
 16980-SD011-04,Norwood Park (Southwest),16980,11023,urban,compact_single_family
@@ -1564,7 +1589,6 @@ community_id,name,metro,pop2025,old,new
 16980-SD048-02,Southwest Sycamore,16980,18043,suburb,satellite_town
 17037-05,Northeast DeKalb,16980,21258,suburb,satellite_town
 17037-04,Southwest DeKalb,16980,21723,suburb,satellite_town
-16980-SD048-03,Sandwich,16980,17684,suburb,satellite_town
 17043-01-04302-03,Addison,16980,37090,dense_suburb,mid_density_suburb
 16980-SD021-01,Itasca,16980,13382,dense_suburb,mid_density_suburb
 17043-01-04301-03,Bloomingdale,16980,27361,dense_suburb,mid_density_suburb
@@ -1601,16 +1625,26 @@ community_id,name,metro,pop2025,old,new
 16980-SD049-09,Boulder Hill,16980,14509,dense_suburb,mid_density_suburb
 16980-SD049-04,Northwest Oswego,16980,25742,dense_suburb,mid_density_suburb
 16980-SD056-05,North Waukegan & Zion & Beach Park,16980,29150,dense_suburb,suburb
-16980-SD040-05,Round Lake Heights,16980,22007,dense_suburb,mid_density_suburb
-16980-SD041-03,Round Lake Beach,16980,26446,dense_suburb,compact_single_family
-17097-09701-09,Grayslake,16980,22297,dense_suburb,mid_density_suburb
+16980-SD041-01,Fox Lake,16980,13123,suburb,satellite_town
+16980-SD041-04,Antioch,16980,17020,suburb,satellite_town
+16980-SD040-05,Round Lake Heights,16980,22007,dense_suburb,satellite_town
+16980-SD040-02,Lakemoor,16980,11033,suburb,satellite_town
+17097-09701-06,Lindenhurst,16980,14964,suburb,satellite_town
+16980-SD041-03,Round Lake Beach,16980,26446,dense_suburb,satellite_town
+16980-SD041-05,Lake Villa,16980,11508,suburb,satellite_town
+17097-09701-09,Grayslake,16980,22297,dense_suburb,satellite_town
+16980-SD041-02,Round Lake & Round Lake Beach,16980,17256,suburb,satellite_town
 16980-SD056-03,South Waukegan: Park City,16980,18875,dense_suburb,mid_density_suburb
+16980-SD056-01,Gurnee,16980,33440,suburb,satellite_town
+17097-09703-02,Gages Lake,16980,11893,suburb,satellite_town
 16980-SD055-05,North Chicago (South),16980,32460,dense_suburb,mid_density_suburb
 16980-SD055-03,North Vernon Hills & Vernon Hills,16980,18270,dense_suburb,mid_density_suburb
 16980-SD055-02,East Mundelein,16980,17783,dense_suburb,mid_density_suburb
 17097-09705-04,North Buffalo Grove,16980,27033,dense_suburb,mid_density_suburb
 16980-SD057-04,Highland Park (East),16980,31688,dense_suburb,mid_density_suburb
 16980-SD039-01,Woodstock,16980,27519,suburb,satellite_town
+16980-SD038-03,McHenry (Southwest),16980,31622,suburb,satellite_town
+16980-SD038-05,Barreville & Island Lake,16980,33598,suburb,exurb
 16980-SD039-03,Central Crystal Lake & Woodstock,16980,25982,dense_suburb,mid_density_suburb
 16980-SD039-05,Central Crystal Lake,16980,18548,dense_suburb,mid_density_suburb
 16980-SD039-04,Far East Lake in the Hills,16980,14718,dense_suburb,mid_density_suburb
@@ -1634,7 +1668,6 @@ community_id,name,metro,pop2025,old,new
 16980-SD050-05,East Joliet: Michigan Beach (South),16980,12064,dense_suburb,mid_density_suburb
 17197-19703-01,West Joliet: Pheasant Landing,16980,10895,dense_suburb,mid_density_suburb
 17197-19705-07,Braidwood & Wilmington,16980,18071,suburb,satellite_town
-18011-02,Lebanon,26900,20027,suburb,satellite_town
 18019-06,Southwest Jeffersonville,31140,22680,dense_suburb,mid_density_suburb
 18019-07,Southeast Jeffersonville,31140,12376,dense_suburb,mid_density_suburb
 31140-SD003-04,North New Albany (Southwest),31140,23911,dense_suburb,mid_density_suburb
@@ -1644,7 +1677,6 @@ community_id,name,metro,pop2025,old,new
 26900-SD009-04,Northeast Fishers (Southeast),26900,19612,dense_suburb,mid_density_suburb
 26900-SD009-03,Northeast Fishers (Northwest),26900,15981,dense_suburb,mid_density_suburb
 18057-01901-03,Central Carmel,26900,16717,dense_suburb,mid_density_suburb
-18059-02,Greenfield,26900,26692,suburb,satellite_town
 26900-SD017-04,Plainfield (West),26900,19030,dense_suburb,mid_density_suburb
 26900-SD015-03,Northwest Greenwood (East),26900,20089,dense_suburb,mid_density_suburb
 26900-SD015-02,Northwest Greenwood (West),26900,19566,dense_suburb,mid_density_suburb
@@ -1684,12 +1716,12 @@ community_id,name,metro,pop2025,old,new
 18097-01-02406-09,South Franklin,26900,18548,dense_suburb,mid_density_suburb
 18097-01-02406-06,Galludet,26900,11787,dense_suburb,mid_density_suburb
 18109-04,Martinsville,26900,10929,dense_suburb,satellite_town
-18127-05,Valparaiso,16980,29042,dense_suburb,mid_density_suburb
+18127-05,Valparaiso,16980,29042,dense_suburb,satellite_town
 18145-02,Shelbyville,26900,22495,suburb,satellite_town
 19049-03,Waukee,19780,26229,dense_suburb,mid_density_suburb
 19780-SD002-01,West Des Moines (West),19780,23569,dense_suburb,mid_density_suburb
 19099-01,Newton,19780,16240,suburb,satellite_town
-19099-03,Newton Correctional Facility,19780,1360,dense_suburb,satellite_town
+19099-03,Newton Correctional Facility,19780,1360,dense_suburb,mid_density_suburb
 19153-01503-05,Northeast Des Moines: Easton Place,19780,33497,dense_suburb,mid_density_suburb
 19153-01501-05,Northwest Des Moines: Lovington,19780,10017,dense_suburb,mid_density_suburb
 19153-01503-04,Northeast Des Moines,19780,10323,dense_suburb,mid_density_suburb
@@ -1717,9 +1749,8 @@ community_id,name,metro,pop2025,old,new
 20091-00803-06,South Overland Park,28140,26660,dense_suburb,mid_density_suburb
 20091-00804-06,Southeast Olathe,28140,23651,dense_suburb,mid_density_suburb
 20091-00804-07,Southeast Olathe: Bonita,28140,18024,dense_suburb,mid_density_suburb
-28140-SD006-02,Gardner (West),28140,25680,dense_suburb,satellite_town
+28140-SD006-02,Gardner (West),28140,25680,dense_suburb,suburb
 28140-SD011-02,Southeast Leavenworth,28140,27425,dense_suburb,satellite_town
-20103-05,Fort Leavenworth,28140,8362,suburb,satellite_town
 20173-01301-03,North Wichita,48620,17745,dense_suburb,mid_density_suburb
 20173-01401-03,Central Wichita,48620,30422,dense_suburb,mid_density_suburb
 48620-SD003-01,Wichita Heights,48620,16077,dense_suburb,mid_density_suburb
@@ -1742,6 +1773,7 @@ community_id,name,metro,pop2025,old,new
 17140-SD005-01,Hebron,17140,19383,dense_suburb,mid_density_suburb
 21015-03,Burlington,17140,15594,dense_suburb,mid_density_suburb
 21017-01,Paris,30460,10162,suburb,satellite_town
+31140-SD005-05,Mount Washington (East),31140,25016,suburb,satellite_town
 31140-SD005-01,North Shepherdsville & Hillview,31140,15375,dense_suburb,mid_density_suburb
 21037-03,Fort Thomas,17140,18278,dense_suburb,mid_density_suburb
 21067-01901-03,North Lexington,30460,10462,dense_suburb,mid_density_suburb
@@ -1772,6 +1804,7 @@ community_id,name,metro,pop2025,old,new
 31140-SD014-01,Iroquois Park (West),31140,10248,dense_suburb,mid_density_suburb
 31140-SD013-01,Southwest Core & West Core,31140,15868,dense_suburb,mid_density_suburb
 31140-SD009-01,Shively,31140,12846,dense_suburb,mid_density_suburb
+21113-02,Nicholasville,30460,32753,suburb,satellite_town
 17140-SD007-07,Central Covington (North),17140,17874,dense_suburb,urban
 17140-SD007-01,Elsmere (East),17140,11623,dense_suburb,mid_density_suburb
 17140-SD007-04,"Fort Wright, Ludlow & Park Hills",17140,18926,dense_suburb,mid_density_suburb
@@ -1806,9 +1839,6 @@ community_id,name,metro,pop2025,old,new
 35380-SD011-01,Chalmette & Meraux,35380,22312,dense_suburb,mid_density_suburb
 22095-01,Laplace,35380,30086,dense_suburb,satellite_town
 38860-SD002-02,Northwest Portland (Northeast),38860,15446,dense_suburb,suburb
-23023-02,"Bath, Woolwich & Phippsburg",38860,17872,suburb,satellite_town
-23031-00900-02,Saco & Old Orchard Beach,38860,30678,suburb,satellite_town
-23031-00900-01,Biddeford,38860,22390,dense_suburb,satellite_town
 12580-SD003-05,Mayo & Edgewater & Riva,12580,12474,dense_suburb,mid_density_suburb
 12580-SD004-06,Arnold & Cape St. Claire (Southeast),12580,20036,dense_suburb,mid_density_suburb
 12580-SD002-03,Northeast Pasadena,12580,36651,dense_suburb,mid_density_suburb
@@ -1836,14 +1866,12 @@ community_id,name,metro,pop2025,old,new
 12580-SD018-03,Northwest Middle River,12580,30605,dense_suburb,mid_density_suburb
 12580-SD016-08,Parkville (Northwest),12580,9943,urban,compact_single_family
 24005-00507-08,Lansdowne & Halethorpe Industrial Area,12580,6,dense_suburb,mid_density_suburb
-12580-SD006-04,Marbeth Hill (Southeast),12580,23694,suburb,satellite_town
+24013-09,Eldersburg,12580,38341,suburb,satellite_town
 24013-03,Northwest Westminster,12580,14687,suburb,satellite_town
 24017-03,West Waldorf,47900,34205,dense_suburb,satellite_town
 24017-02,Northeast Waldorf,47900,29043,dense_suburb,satellite_town
 47900-SD043-03,Bensville,47900,16511,suburb,satellite_town
 24017-04,Southeast Waldorf,47900,11043,dense_suburb,satellite_town
-24017-06,South Waldorf,47900,13752,suburb,satellite_town
-47900-SD013-05,Walkersville (Town),47900,13411,exurb,satellite_town
 47900-SD012-02,Central Frederick,47900,31096,urban,satellite_town
 24021-00301-04,Southwest Frederick,47900,25077,dense_suburb,satellite_town
 47900-SD012-01,Northeast Frederick (West),47900,20912,dense_suburb,satellite_town
@@ -1852,13 +1880,15 @@ community_id,name,metro,pop2025,old,new
 47900-SD013-07,Linganore & Spring Ridge (Southwest),47900,11600,suburb,satellite_town
 47900-SD013-08,Linganore & Spring Ridge (Northeast),47900,12539,suburb,satellite_town
 24021-00302-05,Urbana,47900,15241,suburb,satellite_town
-12580-SD020-02,North Bel Air South (Northeast),12580,17867,dense_suburb,mid_density_suburb
-24025-00602-02,South Bel Air South,12580,24776,dense_suburb,mid_density_suburb
-12580-SD020-01,North Bel Air South (Southwest),12580,19651,dense_suburb,mid_density_suburb
-24025-00602-06,Joppatowne,12580,15739,dense_suburb,mid_density_suburb
+12580-SD020-02,North Bel Air South (Northeast),12580,17867,dense_suburb,satellite_town
+24025-00602-02,South Bel Air South,12580,24776,dense_suburb,satellite_town
+12580-SD020-01,North Bel Air South (Southwest),12580,19651,dense_suburb,satellite_town
+24025-00602-06,Joppatowne,12580,15739,dense_suburb,satellite_town
+24025-00602-04,Edgewood,12580,22452,suburb,satellite_town
+12580-SD020-03,Riverside & Abingdon (West),12580,15130,suburb,satellite_town
 24025-00602-03,Aberdeen,12580,18264,dense_suburb,satellite_town
-24025-00601-03,Bel Air North,12580,33049,dense_suburb,mid_density_suburb
-24025-00601-04,Bel Air,12580,10296,dense_suburb,mid_density_suburb
+24025-00601-03,Bel Air North,12580,33049,dense_suburb,satellite_town
+24025-00601-04,Bel Air,12580,10296,dense_suburb,satellite_town
 24025-00602-01,Havre de Grace,12580,17673,suburb,satellite_town
 12580-SD008-03,Ilchester,12580,27378,dense_suburb,suburb
 24027-00903-02,Elkridge,12580,26855,dense_suburb,mid_density_suburb
@@ -1914,14 +1944,11 @@ community_id,name,metro,pop2025,old,new
 24510-00803-03,Greater Lauraville,12580,11020,urban,compact_single_family
 24510-00803-05,Hamilton,12580,12059,urban,compact_single_family
 24510-00803-04,Hamilton Hills,12580,16009,urban,compact_single_family
-25005-01002-06,Central Taunton,39300,17494,dense_suburb,mid_density_suburb
-25005-01003-04,South Fall River,39300,15190,urban,satellite_town
-25005-01003-03,Southwest Fall River,39300,24096,urban,satellite_town
-39300-SD004-01,Central Fall River (West),39300,11524,urban,satellite_town
-39300-SD004-02,Northeast Fall River & Central Fall River,39300,18495,urban,satellite_town
-39300-SD004-03,Central Fall River (East),39300,11499,urban,satellite_town
-39300-SD004-04,Northeast Fall River,39300,14528,urban,satellite_town
-25005-01003-01,Somerset,39300,18855,dense_suburb,satellite_town
+25005-01002-01,Easton,39300,19908,suburb,satellite_town
+25005-01002-04,Raynham & Raynham Center,39300,15599,suburb,satellite_town
+39300-SD012-01,Southwest Taunton,39300,18108,suburb,satellite_town
+25005-01002-06,Central Taunton,39300,17494,dense_suburb,satellite_town
+25005-01003-01,Somerset,39300,18855,dense_suburb,mid_density_suburb
 25005-01004-01,Far North New Bedford,39300,23063,suburb,satellite_town
 39300-SD005-02,Downtown New Bedford (North),39300,20056,urban,satellite_town
 25005-01004-03,Central New Bedford,39300,23338,urban,satellite_town
@@ -1929,18 +1956,16 @@ community_id,name,metro,pop2025,old,new
 25005-01004-07,Southeast New Bedford,39300,24364,urban,satellite_town
 39300-SD004-07,Smith Mills & Bliss Corner,39300,12596,suburb,satellite_town
 39300-SD004-08,Southwest Dartmouth (East),39300,12188,suburb,satellite_town
-25005-01004-05,Fairhaven,39300,16405,suburb,satellite_town
-25005-01004-08,UMass Dartmouth,39300,4610,suburb,satellite_town
 25009-00706-08,Swampscott,14460,15458,urban,compact_single_family
 25009-00706-07,Marblehead,14460,20899,urban,dense_suburb
 25009-00705-01,North Lynn,14460,16281,urban,compact_single_family
 25009-00704-08,Saugus,14460,29261,dense_suburb,mid_density_suburb
 25009-00704-05,Southwest Peabody,14460,21885,dense_suburb,mid_density_suburb
 25009-00706-03,Northwest Beverly,14460,21278,dense_suburb,mid_density_suburb
-14460-SD005-03,Northeast Gloucester,14460,37782,suburb,satellite_town
 25009-00701-03,Northeast Methuen Town,14460,21528,dense_suburb,suburb
 14460-SD001-10,North Andover,14460,37206,dense_suburb,exurb
 25009-00701-04,South Haverhill,14460,14710,dense_suburb,mid_density_suburb
+25017-02-00606-04,Hopkinton,14460,19122,suburb,satellite_town
 25017-02-00604-05,Hudson,14460,20482,dense_suburb,mid_density_suburb
 14460-SD020-01,Woburn (Southwest),14460,13886,dense_suburb,mid_density_suburb
 14460-SD020-02,Woburn (North),14460,14722,dense_suburb,mid_density_suburb
@@ -1962,11 +1987,11 @@ community_id,name,metro,pop2025,old,new
 14460-SD010-01,South Quincy (West),14460,12522,dense_suburb,mid_density_suburb
 25021-01-00904-01,South Braintree Town,14460,15269,dense_suburb,mid_density_suburb
 25021-01-00904-03,South Weymouth Town,14460,26219,dense_suburb,mid_density_suburb
+14460-SD006-04,Wrentham & Plainville (South),14460,10150,suburb,satellite_town
 14460-SD013-02,Hull,14460,14097,dense_suburb,suburb
-14460-SD013-05,Scituate & North Scituate & Marshfield,14460,12270,suburb,satellite_town
-14460-SD013-04,Marshfield (East),14460,21870,suburb,satellite_town
 25023-01101-01,Northwest Brockton,14460,11546,dense_suburb,mid_density_suburb
 14460-SD014-01,Plymouth (North),14460,28694,suburb,satellite_town
+14460-SD014-02,Plymouth Center & The Pinehills,14460,16401,exurb,satellite_town
 25023-01104-06,South Plymouth,14460,14281,suburb,satellite_town
 25025-00805-07,West Roxbury Cemeteries & Millennium Park,14460,124,dense_suburb,mid_density_suburb
 25025-00805-09,Jamaica Pond & Riverway Parks,14460,23,urban,compact_single_family
@@ -1976,15 +2001,12 @@ community_id,name,metro,pop2025,old,new
 25027-00502-04,North Leominster,49340,24358,suburb,satellite_town
 25027-00502-01,Central Fitchburg: South Fitchburg,49340,21698,dense_suburb,satellite_town
 25027-00502-02,Central Fitchburg,49340,20448,dense_suburb,satellite_town
-49340-SD007-01,Clinton & Sterling,49340,17048,exurb,satellite_town
 49340-SD008-01,North Worcester: June Street (West),49340,16063,urban,mid_density_suburb
 49340-SD009-05,East Worcester (South),49340,20241,dense_suburb,mid_density_suburb
+25027-00503-03,Southborough,49340,10802,suburb,satellite_town
 25027-00503-07,Milford,49340,31400,suburb,satellite_town
-25027-00507-07,Webster,49340,11368,suburb,satellite_town
-49340-SD001-03,Dudley,49340,12322,suburb,satellite_town
 25027-00507-05,Southbridge Town,49340,18110,suburb,satellite_town
-24340-SD008-03,Ionia,24340,17595,suburb,satellite_town
-26067-05,Bellamy Creek & Ionia Prisons,24340,5055,suburb,satellite_town
+24340-SD008-03,Ionia,24340,17595,suburb,rural
 26081-01002-04,North End & North Park,24340,12606,dense_suburb,mid_density_suburb
 26081-01002-01,Shawmut Hills,24340,15642,dense_suburb,mid_density_suburb
 26081-01002-02,West Grand & John Ball Park,24340,25953,dense_suburb,mid_density_suburb
@@ -2001,6 +2023,7 @@ community_id,name,metro,pop2025,old,new
 19820-SD019-05,Howell & Howell & Handy Townships,19820,17960,suburb,satellite_town
 19820-SD019-07,Brighton Township,19820,27397,suburb,satellite_town
 19820-SD019-06,Genoa Township,19820,21080,suburb,satellite_town
+26093-11,Green Oak Township,19820,19906,suburb,satellite_town
 26099-03001-05,New Baltimore,19820,12116,dense_suburb,mid_density_suburb
 26099-03002-03,Northeast Macomb Township,19820,32172,dense_suburb,mid_density_suburb
 26099-03002-07,Central Macomb Township,19820,30010,dense_suburb,mid_density_suburb
@@ -2026,6 +2049,8 @@ community_id,name,metro,pop2025,old,new
 26125-03-02905-02,Wixom,19820,17289,dense_suburb,mid_density_suburb
 26125-03-02905-03,Walled Lake & Wolverine Lake,19820,11280,dense_suburb,mid_density_suburb
 26125-03-02905-06,Southeast Novi,19820,31699,dense_suburb,mid_density_suburb
+26125-03-02901-06,Lyon Township,19820,23642,suburb,exurb
+26125-03-02901-07,South Lyon,19820,12252,suburb,satellite_town
 26125-02-02904-06,North Pontiac (South),19820,17667,dense_suburb,mid_density_suburb
 19820-SD002-02,Southeast Pontiac (West),19820,16473,dense_suburb,mid_density_suburb
 19820-SD002-01,South Pontiac,19820,22186,dense_suburb,mid_density_suburb
@@ -2055,13 +2080,12 @@ community_id,name,metro,pop2025,old,new
 24340-SD001-04,Holland Township (East),24340,15365,suburb,satellite_town
 24340-SD001-02,Holland Township (West),24340,19875,suburb,satellite_town
 24340-SD001-03,Holland,24340,27368,dense_suburb,satellite_town
-26139-00802-03,Allendale,24340,30005,dense_suburb,mid_density_suburb
+26139-00802-03,Allendale,24340,30005,dense_suburb,satellite_town
 19820-SD024-08,Port Huron,19820,28295,suburb,satellite_town
 26147-02,Fort Gratiot Townships,19820,18788,suburb,satellite_town
 19820-SD024-07,Marysville & St. Clair Township (North),19820,19559,suburb,satellite_town
 26147-04,Port Huron Township,19820,10879,suburb,satellite_town
 19820-SD024-06,Marysville & St. Clair Township (South),19820,12976,suburb,satellite_town
-19820-SD024-04,Pearl Beach & Ira Township,19820,12625,exurb,satellite_town
 26163-02-03210-04,Burbank,19820,18517,urban,compact_single_family
 26163-02-03213-04,"Denby, Chandler Park & St. Jean",19820,19767,urban,compact_single_family
 26163-02-03211-02,Finney,19820,25384,urban,compact_single_family
@@ -2094,6 +2118,7 @@ community_id,name,metro,pop2025,old,new
 26163-01-03203-07,Southwest Dearborn,19820,25922,dense_suburb,mid_density_suburb
 26163-01-03207-03,South Lincoln Park,19820,24381,urban,compact_single_family
 26163-01-03207-01,Melvindale,19820,12321,dense_suburb,mid_density_suburb
+26163-01-03201-07,Van Buren Township,19820,32643,suburb,satellite_town
 26163-01-03206-05,Riverview,19820,11935,dense_suburb,mid_density_suburb
 26163-01-03206-10,Woodhaven Industrial Area (Ford Stamping),19820,17,dense_suburb,mid_density_suburb
 26163-04-03202-07,Madonna University,19820,248,dense_suburb,mid_density_suburb
@@ -2108,7 +2133,6 @@ community_id,name,metro,pop2025,old,new
 27003-01303-02,Northeast Blaine,33460,19968,dense_suburb,mid_density_suburb
 27003-01303-01,Northwest Blaine,33460,19269,dense_suburb,mid_density_suburb
 33460-SD022-01,Fridley & Spring Lake Park,33460,30869,dense_suburb,mid_density_suburb
-27019-02,Waconia,33460,14322,suburb,satellite_town
 27037-01702-01,South St. Paul,33460,20279,dense_suburb,suburb
 27037-01703-02,Southwest Burnsville,33460,24057,dense_suburb,mid_density_suburb
 27037-01703-03,Central Burnsville,33460,21963,dense_suburb,mid_density_suburb
@@ -2155,7 +2179,6 @@ community_id,name,metro,pop2025,old,new
 27123-01502-03,Little Canada,33460,10516,dense_suburb,mid_density_suburb
 27123-01502-05,North St. Paul,33460,12762,dense_suburb,mid_density_suburb
 33460-SD013-04,Belle Plaine & Jordan & Southeast Shakopee,33460,13736,suburb,satellite_town
-33460-SD021-01,St. Cloud (West),33460,14475,suburb,satellite_town
 33460-SD008-02,Forest Lake,33460,20949,suburb,satellite_town
 33460-SD008-07,Stillwater (Northwest),33460,21117,suburb,satellite_town
 33460-SD008-08,Bayport & Oak Park Heights,33460,10595,suburb,satellite_town
@@ -2175,6 +2198,7 @@ community_id,name,metro,pop2025,old,new
 44180-SD002-01,West Springfield,44180,22567,dense_suburb,mid_density_suburb
 44180-SD002-02,North Springfield,44180,34469,dense_suburb,mid_density_suburb
 29077-02703-04,South Springfield,44180,24886,dense_suburb,mid_density_suburb
+44180-SD001-02,Republic,44180,27461,suburb,satellite_town
 28140-SD001-01,Fairlane & Park Farms (Northwest),28140,18712,dense_suburb,suburb
 29095-01105-02,Waldo Homes & Santa Fe Hills,28140,12566,dense_suburb,mid_density_suburb
 29095-01105-03,Willow Creek & Bridlespur,28140,12429,dense_suburb,mid_density_suburb
@@ -2182,10 +2206,11 @@ community_id,name,metro,pop2025,old,new
 28140-SD015-02,North Independence,28140,19091,dense_suburb,mid_density_suburb
 29095-01102-03,Southwest Independence,28140,23803,dense_suburb,mid_density_suburb
 29095-01102-04,South Independence,28140,26299,dense_suburb,mid_density_suburb
-29095-01104-04,East Lee's Summit,28140,32651,dense_suburb,mid_density_suburb
+28140-SD016-01,South Lee's Summit,28140,26060,suburb,satellite_town
+29095-01104-02,Northwest Lee's Summit,28140,11890,suburb,satellite_town
+29095-01104-03,Central Lee's Summit,28140,16453,suburb,satellite_town
+29095-01104-04,East Lee's Summit,28140,32651,dense_suburb,satellite_town
 29095-01103-05,Central Blue Springs,28140,27651,dense_suburb,mid_density_suburb
-41180-SD015-08,"Pevely, Herculaneum & Crystal City",41180,16883,suburb,satellite_town
-29099-02102-04,Festus,41180,12663,suburb,satellite_town
 28140-SD004-01,Coves North & The Coves (Southeast),28140,14212,dense_suburb,mid_density_suburb
 28140-SD003-01,Coves North & The Coves (Northwest),28140,15333,dense_suburb,mid_density_suburb
 28140-SD003-02,Coves North & The Coves,28140,19714,dense_suburb,mid_density_suburb
@@ -2323,7 +2348,10 @@ community_id,name,metro,pop2025,old,new
 32031-00101-08,South Sparks,39900,27153,dense_suburb,mid_density_suburb
 32031-00101-04,North Sparks,39900,14460,dense_suburb,mid_density_suburb
 32031-00102-11,Reno-Tahoe International Airport,39900,179,dense_suburb,mid_density_suburb
-14460-SD018-01,Exeter,14460,16534,suburb,exurb
+14460-SD015-01,Derry,14460,29163,suburb,satellite_town
+33015-00701-04,Londonderry: West Derry,14460,11997,suburb,satellite_town
+14460-SD018-01,Exeter,14460,16534,suburb,satellite_town
+14460-SD018-03,Hampton & Hampton Beach,14460,11283,suburb,satellite_town
 33015-00801-04,Portsmouth,14460,24055,dense_suburb,satellite_town
 33017-05,Dover,14460,34608,suburb,satellite_town
 33017-04,Somersworth & Rollinsford,14460,14796,suburb,satellite_town
@@ -2352,7 +2380,7 @@ community_id,name,metro,pop2025,old,new
 37980-SD019-03,Delran Township,37980,18648,dense_suburb,mid_density_suburb
 37980-SD019-04,"Edgewater Park, Riverside & Delanco",37980,25261,dense_suburb,mid_density_suburb
 37980-SD021-01,Burlington City,37980,10251,dense_suburb,mid_density_suburb
-34005-02001-01,Bordentown Township & Bordentown,37980,16952,dense_suburb,mid_density_suburb
+34005-02001-01,Bordentown Township & Bordentown,37980,16952,dense_suburb,satellite_town
 34005-02001-04,Willingboro Township,37980,33256,dense_suburb,mid_density_suburb
 34005-02002-05,Marlton & Ramblewood,37980,19081,dense_suburb,mid_density_suburb
 34005-02002-06,North Evesham Township,37980,14865,dense_suburb,mid_density_suburb
@@ -2437,7 +2465,6 @@ community_id,name,metro,pop2025,old,new
 34029-01202-06,Southeast Toms River,35620,25631,dense_suburb,mid_density_suburb
 35620-SD106-08,Holiday City-Berkeley (Southeast),35620,11558,dense_suburb,mid_density_suburb
 35620-SD106-12,Beachwood & Pine Beach,35620,13579,dense_suburb,mid_density_suburb
-34029-01201-02,Ocean Acres,35620,18097,dense_suburb,satellite_town
 35620-SD106-02,Mystic Island,35620,25713,suburb,satellite_town
 34031-00502-07,West Clifton,35620,17941,urban,compact_single_family
 34031-00501-04,South Clifton: Allwood,35620,14723,urban,compact_single_family
@@ -2446,7 +2473,7 @@ community_id,name,metro,pop2025,old,new
 35620-SD079-02,Pompton Lakes,35620,14441,dense_suburb,mid_density_suburb
 35620-SD079-04,West Preakness & Southeast Preakness,35620,25104,dense_suburb,mid_density_suburb
 37980-SD032-02,Carneys Point & Penns Grove,37980,13764,dense_suburb,mid_density_suburb
-37980-SD032-03,"Salem, Quinton & Lower Alloways Creek",37980,12317,suburb,satellite_town
+37980-SD032-03,"Salem, Quinton & Lower Alloways Creek",37980,12317,suburb,rural
 35620-SD127-02,Somerville & Raritan,35620,23174,dense_suburb,mid_density_suburb
 34035-01003-01,Bradley Gardens,35620,16197,dense_suburb,suburb
 35620-SD126-08,Bound Brook,35620,13037,dense_suburb,mid_density_suburb
@@ -2455,6 +2482,7 @@ community_id,name,metro,pop2025,old,new
 35620-SD126-09,Somerset & Franklin Center,35620,22644,dense_suburb,mid_density_suburb
 35620-SD126-02,Southwest Hillsborough,35620,20216,dense_suburb,mid_density_suburb
 34037-04,"Franklin, Hamburg & Ogdensburg",35620,10764,suburb,satellite_town
+35620-SD111-05,"Lake Mohawk, Byram & Stanhope",35620,18629,suburb,exurb
 35620-SD111-06,Hopatcong,35620,14817,dense_suburb,mid_density_suburb
 35620-SD123-02,South Union Township (Northwest),35620,14184,urban,compact_single_family
 35620-SD123-01,Kenilworth,35620,8598,urban,compact_single_family
@@ -2488,16 +2516,7 @@ community_id,name,metro,pop2025,old,new
 35061-01,Los Lunas,10740,21501,suburb,satellite_town
 10580-SD008-01,Roessleville & Colonie Village,10580,16399,dense_suburb,mid_density_suburb
 35620-SD016-09,Pelham Bay & Country Club (East),35620,4245,dense_suburb,mid_density_suburb
-28880-SD006-01,Fishkill,28880,14206,suburb,satellite_town
-28880-SD006-04,Myers Corner & Brinckerhoff,28880,21699,suburb,satellite_town
-28880-SD005-01,"Fairview, Haviland & Hyde Park",28880,20638,suburb,satellite_town
-28880-SD005-02,Poughkeepsie & Fairview,28880,17291,suburb,satellite_town
-36027-02804-03,Spackenkill & Crown Heights,28880,11055,suburb,satellite_town
-28880-SD006-02,South Poughkeepsie & Wappinger,28880,15734,suburb,satellite_town
-28880-SD006-03,Wappingers Falls,28880,10631,suburb,satellite_town
-36027-02804-07,Beacon,28880,14340,suburb,satellite_town
-36027-02804-01,Poughkeepsie,28880,32687,dense_suburb,satellite_town
-36027-02804-08,Fishkill Correctional Facility,28880,549,dense_suburb,satellite_town
+36027-02804-08,Fishkill Correctional Facility,28880,549,dense_suburb,mid_density_suburb
 15380-SD009-01,Broadway Fillmore (Southwest),15380,11214,dense_suburb,urban
 36029-03-01201-06,South Tonawanda Town,15380,25705,urban,compact_single_family
 15380-SD004-03,Southeast Amherst (Northwest),15380,16445,dense_suburb,mid_density_suburb
@@ -2508,11 +2527,8 @@ community_id,name,metro,pop2025,old,new
 36029-01-01204-01,Northwest Cheektowaga: Cleveland Hill,15380,11107,urban,compact_single_family
 36029-01-01204-05,West Seneca (West),15380,31664,dense_suburb,mid_density_suburb
 15380-SD011-01,Lackawanna,15380,22049,dense_suburb,mid_density_suburb
-36029-02-01207-10,Collins Correctional Facility,15380,1609,suburb,satellite_town
-36029-01-01203-07,Wende Correctional Facility,15380,1173,suburb,satellite_town
 36029-02-01205-07,UB South Campus,15380,951,urban,compact_single_family
 45060-SD004-02,Canastota & Lenox,45060,11994,suburb,satellite_town
-45060-SD004-03,Hamilton & Cazenovia,45060,14098,suburb,satellite_town
 36055-00902-06,North Winton Village,40380,10823,urban,dense_suburb
 36055-00901-01,North Irondequoit,40380,21736,dense_suburb,mid_density_suburb
 40380-SD006-03,Brighton (West),40380,18578,dense_suburb,suburb
@@ -2586,7 +2602,6 @@ community_id,name,metro,pop2025,old,new
 36067-00701-01,Northwest Syracuse,45060,10198,dense_suburb,mid_density_suburb
 36067-00701-08,South Syracuse,45060,19602,dense_suburb,mid_density_suburb
 45060-SD007-03,Salina,45060,15326,dense_suburb,mid_density_suburb
-36069-02,Farmington,40380,14396,suburb,satellite_town
 36069-05,Canandaigua,40380,10510,suburb,satellite_town
 36069-07,Geneva,40380,12517,suburb,satellite_town
 36071-02902-02,Middletown,28880,30089,dense_suburb,satellite_town
@@ -2626,7 +2641,7 @@ community_id,name,metro,pop2025,old,new
 36091-01802-02,Moreau & South Glens Falls,10580,16641,suburb,satellite_town
 36091-01802-03,Wilton,10580,17755,suburb,satellite_town
 36091-01801-01,Saratoga Springs,10580,28481,suburb,satellite_town
-10580-SD001-04,Ballston Spa & Milton,10580,11849,suburb,satellite_town
+10580-SD003-01,Malta & Country Knolls,10580,22597,suburb,exurb
 10580-SD006-02,"Scotia, Rotterdam & Princetown",10580,16443,dense_suburb,mid_density_suburb
 35620-SD086-03,Huntington & Halesite (Southeast),35620,19228,dense_suburb,mid_density_suburb
 35620-SD086-05,Greenlawn,35620,13836,dense_suburb,mid_density_suburb
@@ -2670,12 +2685,12 @@ community_id,name,metro,pop2025,old,new
 36103-02-03306-04,Shirley,35620,28019,dense_suburb,mid_density_suburb
 35620-SD095-02,Mastic,35620,16194,dense_suburb,mid_density_suburb
 36103-02-03306-07,Mastic Beach,35620,13457,dense_suburb,mid_density_suburb
-35620-SD095-06,Riverhead,35620,16421,suburb,satellite_town
-35620-SD095-08,"East Quogue, Westhampton Beach & Quogue",35620,12008,suburb,exurb
-35620-SD095-10,Hampton Bays,35620,16682,suburb,satellite_town
+35620-SD095-06,Riverhead,35620,16421,suburb,exurb
 40380-SD010-06,Newark & Arcadia,40380,19217,suburb,satellite_town
 35620-SD100-10,Eastchester & Tuckahoe (Northeast),35620,20504,urban,compact_single_family
-36119-03-03110-04,Harrison: Fenmore Park,35620,29854,dense_suburb,mid_density_suburb
+35620-SD105-01,Rye & Rye Brook,35620,26459,dense_suburb,mid_density_suburb
+36119-03-03110-06,Port Chester,35620,32422,urban,satellite_town
+36119-03-03110-04,Harrison: Fenmore Park,35620,29854,dense_suburb,satellite_town
 35620-SD101-01,Dobbs Ferry,35620,11647,dense_suburb,mid_density_suburb
 35620-SD101-02,Irvington & Ardsley,35620,11543,dense_suburb,mid_density_suburb
 35620-SD101-03,Greenville & Hartsdale,35620,14259,dense_suburb,mid_density_suburb
@@ -2683,10 +2698,7 @@ community_id,name,metro,pop2025,old,new
 35620-SD030-02,Briarcliff Manor & Mount Pleasant,35620,19076,dense_suburb,mid_density_suburb
 36119-01-03102-04,Ossining,35620,27605,dense_suburb,mid_density_suburb
 36119-01-03102-01,Peekskill,35620,25885,dense_suburb,suburb
-37007-02,Brown Creek Correctional Institution,16740,1048,suburb,satellite_town
-37057-01,High Point & Wallburg,49180,19172,suburb,satellite_town
 37057-04,Thomasville,49180,27989,suburb,satellite_town
-37057-05,Lexington,49180,23025,suburb,satellite_town
 37063-01301-01,Central Durham,20500,26526,dense_suburb,mid_density_suburb
 37063-01302-05,East Durham: Joyland,20500,27125,dense_suburb,mid_density_suburb
 37063-01302-03,Northeast Durham: Mill Grove,20500,30346,dense_suburb,mid_density_suburb
@@ -2697,7 +2709,15 @@ community_id,name,metro,pop2025,old,new
 37067-01801-07,Central Winston-Salem,49180,12919,dense_suburb,mid_density_suburb
 37067-01802-03,East Winston-Salem: Shalimar,49180,14934,dense_suburb,mid_density_suburb
 37067-01802-01,Southwest Winston-Salem: Ardmore,49180,11873,dense_suburb,mid_density_suburb
-37071-03002-03,East Gastonia,16740,29809,dense_suburb,mid_density_suburb
+16740-SD008-09,North Mount Holly,16740,19007,suburb,satellite_town
+16740-SD008-06,Spencer Mountain (South),16740,14191,suburb,satellite_town
+16740-SD008-04,"Dallas, Ranlo & Lowell",16740,18842,suburb,satellite_town
+16740-SD008-07,Cramerton,16740,14165,suburb,satellite_town
+16740-SD006-02,North Gastonia,16740,18223,suburb,satellite_town
+16740-SD006-01,West Gastonia,16740,17813,suburb,satellite_town
+16740-SD008-08,Belmont (East),16740,13764,suburb,satellite_town
+37071-03002-03,East Gastonia,16740,29809,dense_suburb,satellite_town
+16740-SD006-03,Southeast Gastonia,16740,17071,suburb,satellite_town
 37081-01701-06,Northeast Greensboro: Revolution,24660,21052,dense_suburb,mid_density_suburb
 37081-01701-05,Green Valley & Starmount,24660,33647,dense_suburb,mid_density_suburb
 37081-01702-06,Southeast Greensboro,24660,16029,dense_suburb,mid_density_suburb
@@ -2709,6 +2729,7 @@ community_id,name,metro,pop2025,old,new
 37081-01702-01,Far Southwest Greensboro,24660,10406,dense_suburb,mid_density_suburb
 37097-02,Statesville,16740,31113,suburb,satellite_town
 39580-SD003-05,Clayton (North),39580,17728,suburb,satellite_town
+39580-SD002-04,Willow Spring (Northeast),39580,12977,suburb,exurb
 37109-05,Lincolnton,16740,15408,suburb,satellite_town
 37119-02-03103-02,NE Charlotte: College Downs,16740,31178,dense_suburb,mid_density_suburb
 16740-SD011-02,East Charlotte: Windsor Park (East),16740,18941,dense_suburb,mid_density_suburb
@@ -2740,7 +2761,6 @@ community_id,name,metro,pop2025,old,new
 37135-06,Southwest Chapel Hill,20500,21786,dense_suburb,mid_density_suburb
 37151-05,Asheboro,24660,26955,suburb,satellite_town
 37157-04,Reidsville,24660,14174,suburb,satellite_town
-37159-02,Salisbury,16740,34228,suburb,satellite_town
 37183-01-01201-02,Hillsborough-Wade & Mordecai,39580,33988,dense_suburb,urban
 37183-01-01201-05,East Raleigh,39580,19128,dense_suburb,mid_density_suburb
 37183-01-01201-06,South Raleigh & South Central,39580,31322,dense_suburb,mid_density_suburb
@@ -2774,14 +2794,17 @@ community_id,name,metro,pop2025,old,new
 37183-01-01203-05,Forestville,39580,34505,dense_suburb,mid_density_suburb
 37183-01-01203-06,Northeast Raleigh: Winter Park,39580,13933,dense_suburb,mid_density_suburb
 39580-SD009-02,North Wake Forest,39580,22455,dense_suburb,mid_density_suburb
+39580-SD010-04,Zebulon (East),39580,10562,suburb,satellite_town
 39007-01,Conneaut,17410,11235,suburb,satellite_town
 17410-SD009-03,Ashtabula,17410,17548,suburb,satellite_town
 39017-03802-02,Southeast Hamilton,17140,28228,dense_suburb,mid_density_suburb
 17140-SD002-01,Northwest Hamilton,17140,31897,dense_suburb,mid_density_suburb
 39017-03801-01,Oxford,17140,22296,urban,satellite_town
 17140-SD002-02,West Fairfield,17140,32781,dense_suburb,mid_density_suburb
-39017-03801-05,Central Middletown,17140,22432,dense_suburb,mid_density_suburb
-39017-03801-06,Northeast Middletown,17140,15696,dense_suburb,mid_density_suburb
+39017-03803-01,Monroe,17140,16404,suburb,satellite_town
+39017-03801-05,Central Middletown,17140,22432,dense_suburb,satellite_town
+39017-03801-06,Northeast Middletown,17140,15696,dense_suburb,satellite_town
+39017-03801-04,Southwest Middletown,17140,11060,suburb,satellite_town
 39035-01-00707-01,Tremont & Ohio City,17410,15118,dense_suburb,urban
 17410-SD016-02,Old Brooklyn & Brooklyn Centre (East),17410,18737,dense_suburb,mid_density_suburb
 17410-SD016-03,Downtown Cleveland & Central Cleveland,17410,26727,dense_suburb,urban
@@ -2802,7 +2825,6 @@ community_id,name,metro,pop2025,old,new
 39035-02-00701-02,Westlake,17410,33891,dense_suburb,mid_density_suburb
 39035-01-00707-07,Industrial Valley & Cleveland Works,17410,5,dense_suburb,mid_density_suburb
 39041-03302-04,Far North: Wynstone,18140,18294,dense_suburb,mid_density_suburb
-39045-06,Northwest Lancaster,18140,15047,suburb,satellite_town
 39045-07,Southeast Lancaster,18140,29655,suburb,satellite_town
 39045-01,Eastland/Brice,18140,13622,dense_suburb,mid_density_suburb
 39045-03,Chevington Woods North,18140,17921,dense_suburb,mid_density_suburb
@@ -2810,6 +2832,7 @@ community_id,name,metro,pop2025,old,new
 39049-02-03407-03,South Linden,18140,21357,dense_suburb,mid_density_suburb
 18140-SD014-03,Northeast Columbus: Parks Mills,18140,23233,dense_suburb,mid_density_suburb
 18140-SD011-01,West Scioto: Scioto Run & Hayden Run,18140,16022,dense_suburb,mid_density_suburb
+18140-SD006-04,Far West & Lake Darby,18140,20471,suburb,dense_suburb
 18140-SD007-04,Upper Arlington (North),18140,19232,dense_suburb,mid_density_suburb
 18140-SD007-05,Upper Arlington (South),18140,20366,dense_suburb,mid_density_suburb
 18140-SD011-03,Northwest Columbus: Olentangy (Northwest),18140,16591,dense_suburb,mid_density_suburb
@@ -2834,6 +2857,7 @@ community_id,name,metro,pop2025,old,new
 18140-SD017-04,Blacklick Estates,18140,8977,dense_suburb,mid_density_suburb
 39049-01-03411-03,Westland (Southeast),18140,19796,dense_suburb,mid_density_suburb
 19430-SD005-04,Fairborn (West),19430,19995,dense_suburb,mid_density_suburb
+39057-05,Xenia,19430,25479,suburb,satellite_town
 17140-SD017-01,Mt. Washington (East),17140,14479,dense_suburb,mid_density_suburb
 17140-SD016-04,Madisonville & Kennedy Heights,17140,14820,dense_suburb,mid_density_suburb
 39061-01-04706-01,Hartwell & Winton Hills,17140,22065,dense_suburb,mid_density_suburb
@@ -2860,11 +2884,15 @@ community_id,name,metro,pop2025,old,new
 17410-SD005-01,Eastlake,17410,18188,dense_suburb,mid_density_suburb
 39089-03,Southwest Newark,18140,27577,suburb,satellite_town
 39089-05,Northeast Newark,18140,27137,suburb,satellite_town
-17410-SD003-03,Avon Lake,17410,26527,dense_suburb,mid_density_suburb
-17410-SD001-02,Central Lorain,17410,34220,dense_suburb,mid_density_suburb
-17410-SD001-01,Southwest Lorain,17410,22072,dense_suburb,mid_density_suburb
-17410-SD002-05,East Elyria (North),17410,18938,dense_suburb,mid_density_suburb
-17410-SD002-04,East Elyria (South),17410,20913,dense_suburb,mid_density_suburb
+17410-SD003-03,Avon Lake,17410,26527,dense_suburb,satellite_town
+17410-SD003-01,Sheffield Lake & Sheffield,17410,18094,suburb,satellite_town
+17410-SD001-02,Central Lorain,17410,34220,dense_suburb,satellite_town
+17410-SD001-01,Southwest Lorain,17410,22072,dense_suburb,satellite_town
+39093-00601-04,East Lorain,17410,11222,suburb,satellite_town
+17410-SD002-01,Amherst & Vermilion,17410,21890,suburb,satellite_town
+17410-SD002-05,East Elyria (North),17410,18938,dense_suburb,satellite_town
+39093-00601-05,West Elyria,17410,16704,suburb,satellite_town
+17410-SD002-04,East Elyria (South),17410,20913,dense_suburb,satellite_town
 45780-SD005-01,North Toledo,45780,20128,dense_suburb,mid_density_suburb
 39095-00303-04,Central Toledo,45780,17609,dense_suburb,mid_density_suburb
 39095-00303-05,Downtown Toledo,45780,22432,dense_suburb,mid_density_suburb
@@ -2876,8 +2904,10 @@ community_id,name,metro,pop2025,old,new
 39095-00302-07,Southwest Toledo: Nasby,45780,13023,dense_suburb,mid_density_suburb
 39095-00302-06,Far Southwest Toledo,45780,15642,dense_suburb,mid_density_suburb
 45780-SD001-07,Ottawa Hills,45780,22807,dense_suburb,mid_density_suburb
+39103-04,Medina,17410,33736,suburb,satellite_town
 17410-SD019-01,Brunswick (North),17410,20139,dense_suburb,mid_density_suburb
 39103-07,Wadsworth,17410,28097,suburb,satellite_town
+39109-05,Tipp City,19430,11471,suburb,satellite_town
 39113-03703-01,Northwest Dayton,19430,37587,dense_suburb,mid_density_suburb
 39113-03703-04,Downtown Dayton,19430,22463,dense_suburb,urban
 39113-03704-01,Southwest Kettering,19430,31884,dense_suburb,mid_density_suburb
@@ -2888,6 +2918,8 @@ community_id,name,metro,pop2025,old,new
 19430-SD004-01,Riverside,19430,21254,dense_suburb,mid_density_suburb
 39113-03701-04,South Huber Heights,19430,19736,dense_suburb,mid_density_suburb
 39129-03,Circleville,18140,13825,suburb,satellite_town
+39133-01,Aurora,10420,18021,suburb,exurb
+39133-03,Streetsboro,10420,17955,suburb,satellite_town
 39153-01203-07,Southeast Akron: Arlington,10420,10927,dense_suburb,mid_density_suburb
 39153-01203-03,Downtown Akron,10420,11149,dense_suburb,mid_density_suburb
 39153-01203-05,Southwest Akron,10420,26166,dense_suburb,mid_density_suburb
@@ -2896,16 +2928,25 @@ community_id,name,metro,pop2025,old,new
 39153-01203-08,Southeast Akron: Thomastown,10420,18730,dense_suburb,mid_density_suburb
 10420-SD002-01,South Akron,10420,22157,dense_suburb,mid_density_suburb
 39153-01203-02,Northwest Akron: Maple Valley,10420,21874,dense_suburb,mid_density_suburb
+10420-SD005-06,Twinsburg,10420,16823,suburb,satellite_town
+10420-SD005-05,Macedonia (East),10420,16991,suburb,satellite_town
+10420-SD005-04,Richfield,10420,16465,suburb,satellite_town
+39153-01201-04,Hudson,10420,23113,suburb,satellite_town
 39159-02,Marysville,18140,28762,suburb,satellite_town
-17140-SD011-03,Southeast Lebanon,17140,19937,suburb,satellite_town
+17140-SD013-01,Franklin & Carlisle,17140,18328,suburb,satellite_town
+17140-SD013-03,East Springboro,17140,20246,suburb,satellite_town
+17140-SD013-05,Dodds & East Springboro,17140,23268,suburb,satellite_town
 17140-SD011-01,Southeast Mason,17140,24234,dense_suburb,mid_density_suburb
 39173-05,Bowling Green,45780,30507,dense_suburb,satellite_town
 40017-02,El Reno,36420,15460,dense_suburb,satellite_town
 40017-04,Yukon,36420,25233,dense_suburb,mid_density_suburb
 36420-SD005-03,"West Oklahoma City (Northeast, West)",36420,19818,dense_suburb,mid_density_suburb
 36420-SD005-01,"West Oklahoma City (Southwest, Northwest)",36420,17767,dense_suburb,mid_density_suburb
-40027-21302-02,Northeast Norman,36420,14475,dense_suburb,mid_density_suburb
-40027-21302-03,West Norman,36420,34743,dense_suburb,mid_density_suburb
+40027-21302-04,Downtown Norman,36420,25493,dense_suburb,satellite_town
+40027-21302-02,Northeast Norman,36420,14475,dense_suburb,satellite_town
+40027-21302-07,Griffin Memorial Hospital Grounds,36420,251,dense_suburb,satellite_town
+40027-21302-03,West Norman,36420,34743,dense_suburb,satellite_town
+40027-21302-05,East Norman,36420,28344,exurb,satellite_town
 40027-21301-03,Northwest Moore,36420,27054,dense_suburb,mid_density_suburb
 40027-21301-04,Northeast Moore,36420,15455,dense_suburb,mid_density_suburb
 40051-02,Chickasha,36420,16217,suburb,satellite_town
@@ -2934,8 +2975,7 @@ community_id,name,metro,pop2025,old,new
 40143-20803-05,"Park Plaza, Sungate & Whiteside",46140,25243,dense_suburb,mid_density_suburb
 40143-20802-05,Riverwood & South Brookside,46140,16483,dense_suburb,mid_density_suburb
 40143-20803-06,Southroads-Briarwood & Hoover,46140,18156,dense_suburb,mid_density_suburb
-46140-SD007-04,Central Owasso (South),46140,20136,dense_suburb,satellite_town
-46140-SD007-02,Central Owasso (North),46140,18793,suburb,satellite_town
+46140-SD007-04,Central Owasso (South),46140,20136,dense_suburb,mid_density_suburb
 46140-SD002-01,South Tulsa,46140,19579,dense_suburb,suburb
 40143-20803-02,Longview & Metcalfe-Magic Circle,46140,27170,dense_suburb,mid_density_suburb
 46140-SD008-03,Northwest Broken Arrow (South),46140,13642,dense_suburb,mid_density_suburb
@@ -2952,9 +2992,8 @@ community_id,name,metro,pop2025,old,new
 38900-SD006-02,Far Northeast Clackamas,38900,18273,dense_suburb,mid_density_suburb
 38900-SD006-03,Happy Valley,38900,23646,dense_suburb,mid_density_suburb
 38900-SD005-03,South Oregon City,38900,26111,dense_suburb,mid_density_suburb
-41005-00503-03,Canby,38900,19798,dense_suburb,exurb
+41005-00503-03,Canby,38900,19798,dense_suburb,satellite_town
 41005-00503-01,Sandy,38900,14060,suburb,satellite_town
-41005-00503-06,Molalla,38900,11545,suburb,satellite_town
 41009-02,St. Helens,38900,11998,dense_suburb,satellite_town
 41051-05103-02,Woodstock & Eastmoreland,38900,14446,urban,compact_single_family
 41051-05103-03,Mt. Scott-Arleta & Foster-Powell,38900,18283,urban,compact_single_family
@@ -3017,13 +3056,11 @@ community_id,name,metro,pop2025,old,new
 37980-SD009-04,Falls Township,37980,14126,dense_suburb,mid_density_suburb
 42019-05,Butler,38300,12881,suburb,satellite_town
 42019-03,Homeacre-Lyndora,38300,12457,suburb,satellite_town
-42019-10,Slippery Rock University,38300,2505,dense_suburb,satellite_town
+42019-10,Slippery Rock University,38300,2505,dense_suburb,mid_density_suburb
 37980-SD018-03,Phoenixville,37980,20352,dense_suburb,mid_density_suburb
-37980-SD015-08,London Grove Township,37980,13246,suburb,satellite_town
 25420-SD002-07,East Pennsboro Township (Northwest),25420,15348,dense_suburb,mid_density_suburb
 25420-SD003-03,New Cumberland & Lower Allen,25420,15590,dense_suburb,mid_density_suburb
 25420-SD002-05,Hampden Township (North),25420,17852,dense_suburb,mid_density_suburb
-42041-02301-02,Carlisle,25420,22692,dense_suburb,satellite_town
 25420-SD001-01,Shippensburg & Southampton,25420,13433,dense_suburb,satellite_town
 42043-02401-05,Colonial Park,25420,13387,dense_suburb,mid_density_suburb
 25420-SD005-02,Southeast Lower Paxton Township (North),25420,16982,dense_suburb,mid_density_suburb
@@ -3044,8 +3081,7 @@ community_id,name,metro,pop2025,old,new
 42051-03,Uniontown & South Union Township,38300,19846,suburb,satellite_town
 42069-00701-01,North Scranton,42540,17413,dense_suburb,mid_density_suburb
 29540-SD003-01,South Lancaster (West),29540,12458,urban,compact_single_family
-29540-SD001-03,Elizabethtown (Northeast),29540,12001,dense_suburb,satellite_town
-29540-SD001-05,"Mount Joy, East Donegal & Marietta",29540,14994,dense_suburb,mid_density_suburb
+29540-SD001-05,"Mount Joy, East Donegal & Marietta",29540,14994,dense_suburb,suburb
 29540-SD004-02,Central Manheim Township (South),29540,29444,dense_suburb,mid_density_suburb
 29540-SD005-01,"Millersville, Martic & Conestoga",29540,19055,dense_suburb,exurb
 38300-SD012-03,New Castle,38300,21172,dense_suburb,satellite_town
@@ -3074,10 +3110,9 @@ community_id,name,metro,pop2025,old,new
 42091-03116-03,Central Lower Merion Township,37980,30036,dense_suburb,mid_density_suburb
 37980-SD043-01,King of Prussia,37980,24862,dense_suburb,mid_density_suburb
 37980-SD035-05,Souderton & Telford,37980,10164,dense_suburb,mid_density_suburb
-37980-SD041-05,Upper Hanover Township (Southwest),37980,16009,suburb,satellite_town
 37980-SD041-02,Pottstown,37980,23317,dense_suburb,mid_density_suburb
 42095-02901-07,Bethlehem (South),10900,21128,dense_suburb,mid_density_suburb
-10900-SD003-06,"Plainfield, Pen Argyl & Wind Gap",10900,15852,dense_suburb,satellite_town
+10900-SD003-06,"Plainfield, Pen Argyl & Wind Gap",10900,15852,dense_suburb,mid_density_suburb
 10900-SD003-03,"Allen, East Allen & North Catasauqua",10900,16843,dense_suburb,mid_density_suburb
 10900-SD006-07,Palmer Township & Wilson,10900,19509,dense_suburb,mid_density_suburb
 10900-SD006-01,Middletown & Freemansburg,10900,11930,dense_suburb,suburb
@@ -3131,16 +3166,12 @@ community_id,name,metro,pop2025,old,new
 42101-01-03216-12,Wissahickon Valley Park,37980,51,urban,compact_single_family
 42101-02-03229-08,Philadelphia Airport & Fort Mifflin,37980,43,dense_suburb,mid_density_suburb
 42129-02011-03,New Kensington & Arnold,38300,16390,dense_suburb,mid_density_suburb
-38300-SD003-03,Vandergrift & Bell Township,38300,11261,dense_suburb,satellite_town
+38300-SD003-03,Vandergrift & Bell Township,38300,11261,dense_suburb,mid_density_suburb
 44001-01,Barrington,39300,16886,dense_suburb,mid_density_suburb
 44003-04,West Warwick,39300,31642,dense_suburb,mid_density_suburb
 44003-03,East Coventry,39300,22625,dense_suburb,mid_density_suburb
 44003-07,East Warwick,39300,30507,dense_suburb,mid_density_suburb
 44003-09,T. F. Green Airport,39300,0,dense_suburb,mid_density_suburb
-44005-01,Portsmouth,39300,17375,suburb,satellite_town
-44005-04,Newport East,39300,16601,suburb,satellite_town
-39300-SD003-01,Newport,39300,24250,dense_suburb,satellite_town
-44005-02,Tiverton,39300,19420,exurb,satellite_town
 44007-00103-02,Elmhurst,39300,14198,urban,compact_single_family
 44007-00106-06,East Providence (South),39300,18131,dense_suburb,mid_density_suburb
 39300-SD007-03,Woonsocket & Cumberland Hill,39300,22129,dense_suburb,mid_density_suburb
@@ -3150,12 +3181,8 @@ community_id,name,metro,pop2025,old,new
 39300-SD008-03,North Cranston (Southeast),39300,11196,urban,compact_single_family
 39300-SD008-01,North Cranston (West),39300,10224,dense_suburb,mid_density_suburb
 39300-SD002-05,Northeast Pawtucket (Southeast),39300,12370,urban,mid_density_suburb
-39300-SD013-05,Kingston & Exeter,39300,12951,dense_suburb,satellite_town
+39300-SD013-05,Kingston & Exeter,39300,12951,dense_suburb,mid_density_suburb
 39300-SD013-01,Westerly,39300,16111,suburb,satellite_town
-39300-SD015-02,Narragansett & Wakefield,39300,23643,suburb,satellite_town
-12260-SD003-06,Aiken (West),12260,13697,suburb,satellite_town
-12260-SD003-07,Aiken (South),12260,14239,suburb,satellite_town
-12260-SD003-09,Aiken (Northeast),12260,14273,suburb,satellite_town
 24860-SD002-03,Anderson,24860,32740,suburb,satellite_town
 24860-SD002-02,Centerville (East),24860,10451,suburb,satellite_town
 24860-SD002-05,Piercetown (South),24860,10315,suburb,satellite_town
@@ -3163,12 +3190,11 @@ community_id,name,metro,pop2025,old,new
 45015-02202-02,West Goose Creek,16700,22561,dense_suburb,mid_density_suburb
 45015-02202-03,Southeast Goose Creek,16700,26379,dense_suburb,mid_density_suburb
 16700-SD001-04,Harbour Lake,16700,17930,dense_suburb,mid_density_suburb
-16700-SD005-02,Southwest Charleston,16700,16224,suburb,satellite_town
 45019-02302-06,Northwest Charleston,16700,32026,dense_suburb,mid_density_suburb
 16700-SD005-03,West Charleston (East),16700,17600,dense_suburb,mid_density_suburb
 45019-02302-02,North Charleston (North),16700,12302,dense_suburb,mid_density_suburb
 16700-SD004-03,North Charleston (East),16700,12180,dense_suburb,mid_density_suburb
-16740-SD020-05,Chester (Central),16740,14585,suburb,satellite_town
+16740-SD020-05,Chester (Central),16740,14585,suburb,rural
 16700-SD003-07,Southwest Summerville & Bacons Bridge,16700,15072,dense_suburb,mid_density_suburb
 16700-SD003-08,Northwest Summerville (East),16700,19950,dense_suburb,mid_density_suburb
 45035-05,Southeast Summerville,16700,20407,dense_suburb,mid_density_suburb
@@ -3179,19 +3205,27 @@ community_id,name,metro,pop2025,old,new
 45045-00302-02,Parker,24860,14532,dense_suburb,mid_density_suburb
 45045-00304-03,Sugar Creek,24860,24620,dense_suburb,mid_density_suburb
 16740-SD012-06,Lancaster,16740,11241,suburb,satellite_town
-16740-SD012-01,Black Horse Run (Northwest),16740,12008,dense_suburb,mid_density_suburb
-45063-01301-01,Dutchman Shores,17900,19863,suburb,satellite_town
+16740-SD012-01,Black Horse Run (Northwest),16740,12008,dense_suburb,satellite_town
+16740-SD012-02,Black Horse Run (Central),16740,14079,suburb,satellite_town
+16740-SD012-04,Black Horse Run (Southeast),16740,11288,suburb,satellite_town
 24860-SD001-01,Clemson & Clemson University,24860,26311,suburb,satellite_town
 17900-SD005-02,North Columbia,17900,28444,dense_suburb,mid_density_suburb
 17900-SD005-03,East Columbia: Rosewood,17900,38187,dense_suburb,mid_density_suburb
 45079-01501-01,Langfords Crossroads,17900,30846,dense_suburb,mid_density_suburb
 45079-01501-02,Far Northeast Richland,17900,13091,dense_suburb,mid_density_suburb
 45079-01501-03,North Springs,17900,29755,dense_suburb,mid_density_suburb
-16740-SD021-02,Northwest Rock Hill (East),16740,16383,dense_suburb,mid_density_suburb
-45091-00602-05,South Rock Hill: Boyd Hill,16740,14222,dense_suburb,mid_density_suburb
-16740-SD020-09,Tega Cay (Northwest),16740,18408,dense_suburb,mid_density_suburb
+16740-SD021-02,Northwest Rock Hill (East),16740,16383,dense_suburb,satellite_town
+45091-00602-05,South Rock Hill: Boyd Hill,16740,14222,dense_suburb,satellite_town
+45091-00602-04,South Rock Hill: Quail Run,16740,10257,suburb,satellite_town
+16740-SD021-01,Northwest Rock Hill (West),16740,19138,suburb,satellite_town
+16740-SD021-03,East Rock Hill & Far North Rock Hill,16740,18478,suburb,satellite_town
+16740-SD020-07,Newport & Far North Rock Hill,16740,19788,suburb,exurb
+16740-SD020-10,Tega Cay (Southeast),16740,11600,suburb,satellite_town
+16740-SD020-11,Forest Lake (West),16740,17796,suburb,satellite_town
+16740-SD020-13,Forest Lake (East),16740,19746,suburb,satellite_town
+16740-SD020-09,Tega Cay (Northwest),16740,18408,dense_suburb,satellite_town
+45091-00601-06,Fort Mill,16740,31241,suburb,satellite_town
 16740-SD020-03,York (South),16740,11324,suburb,satellite_town
-47001-05,Central Oak Ridge,28940,29838,suburb,satellite_town
 34980-SD014-01,Madison (South),34980,38625,dense_suburb,mid_density_suburb
 47037-02401-01,East Nashville (West),34980,23846,dense_suburb,mid_density_suburb
 47037-02401-03,East Nashville (Northeast),34980,15426,dense_suburb,mid_density_suburb
@@ -3213,14 +3247,15 @@ community_id,name,metro,pop2025,old,new
 28940-SD009-01,North Knoxville,28940,33902,dense_suburb,mid_density_suburb
 47093-01503-06,West Knoxville: Amherst,28940,26027,dense_suburb,mid_density_suburb
 47093-01503-05,Crestwood Hills,28940,10853,dense_suburb,mid_density_suburb
-28940-SD004-03,Lenoir City,28940,10494,suburb,satellite_town
-47119-01,South Spring Hill,34980,18897,suburb,satellite_town
 47119-04,East Columbia,34980,18263,dense_suburb,satellite_town
-47147-02,Springfield,34980,18391,suburb,satellite_town
 34980-SD001-02,La Vergne (Northeast),34980,19210,dense_suburb,mid_density_suburb
 47149-02002-03,Southwest Smyrna,34980,24229,dense_suburb,mid_density_suburb
-34980-SD002-01,Northeast Murfreesboro,34980,34658,dense_suburb,suburb
-34980-SD002-03,East Murfreesboro (South),34980,20415,dense_suburb,mid_density_suburb
+47149-02001-03,West Murfreesboro,34980,27858,suburb,satellite_town
+47149-02001-02,Southwest Murfreesboro,34980,33823,dense_suburb,satellite_town
+34980-SD002-01,Northeast Murfreesboro,34980,34658,dense_suburb,satellite_town
+34980-SD002-02,East Murfreesboro (North),34980,17348,dense_suburb,satellite_town
+34980-SD002-03,East Murfreesboro (South),34980,20415,dense_suburb,satellite_town
+47149-02001-04,Southeast Murfreesboro,34980,20065,suburb,satellite_town
 47157-01-02501-02,North Memphis,32820,33738,dense_suburb,mid_density_suburb
 32820-SD013-01,Jackson (West),32820,17633,dense_suburb,mid_density_suburb
 47157-01-02501-03,Core City (East),32820,27279,dense_suburb,mid_density_suburb
@@ -3241,15 +3276,12 @@ community_id,name,metro,pop2025,old,new
 32820-SD012-01,Far Southeast Shelby,32820,41409,dense_suburb,mid_density_suburb
 47157-01-02506-04,East Collierville,32820,18433,dense_suburb,mid_density_suburb
 47157-01-02507-03,Southeast Memphis (North),32820,10112,dense_suburb,mid_density_suburb
-34980-SD008-02,White House (Sumner),34980,10591,suburb,satellite_town
-47165-00501-01,East Gallatin,34980,31397,suburb,satellite_town
 32820-SD010-02,Atoka,32820,11173,suburb,satellite_town
 34980-SD006-04,North Spring Hill (Northwest),34980,18030,dense_suburb,satellite_town
 34980-SD006-06,Franklin & Thompson's Station (Southeast),34980,11272,suburb,satellite_town
 34980-SD006-05,North Spring Hill (Southeast),34980,19424,dense_suburb,satellite_town
 47189-04,East Lebanon,34980,31646,suburb,satellite_town
 12420-SD005-02,Elgin (Northwest),12420,12358,suburb,satellite_town
-12420-SD005-06,Alum Creek (North),12420,11732,suburb,satellite_town
 28660-SD006-03,East Temple: Gober (North),28660,20195,dense_suburb,mid_density_suburb
 28660-SD006-02,East Temple: Gober (South),28660,17991,dense_suburb,mid_density_suburb
 28660-SD005-01,Central Harker Heights,28660,32726,dense_suburb,mid_density_suburb
@@ -3308,9 +3340,8 @@ community_id,name,metro,pop2025,old,new
 48039-04802-04,Alvin,26420,26680,dense_suburb,mid_density_suburb
 26420-SD020-04,Lake Jackson,26420,26072,suburb,satellite_town
 26420-SD020-06,Clute & Oyster Creek,26420,15811,dense_suburb,satellite_town
-48055-02,Lockhart,12420,18555,suburb,satellite_town
-48085-02-01907a-01,Anna,19100,25074,dense_suburb,satellite_town
-48085-02-01907a-03,Melissa,19100,37911,suburb,satellite_town
+48055-02,Lockhart,12420,18555,suburb,exurb
+48085-02-01907a-01,Anna,19100,25074,dense_suburb,mid_density_suburb
 48085-03-01909-02,Downtown Frisco,19100,28032,dense_suburb,mid_density_suburb
 48085-03-01909-03,East Frisco,19100,22526,dense_suburb,mid_density_suburb
 19100-SD036-07,Southwest McKinney (East),19100,19409,urban,compact_single_family
@@ -3332,8 +3363,8 @@ community_id,name,metro,pop2025,old,new
 19100-SD052-01,Southeast Plano: Cowley (East),19100,17311,dense_suburb,mid_density_suburb
 48085-01-01902-04,South Plano,19100,34965,dense_suburb,mid_density_suburb
 48085-01-01901-05,Downtown Richardson,19100,23628,dense_suburb,mid_density_suburb
-48091-05,Central New Braunfels,41700,32317,dense_suburb,mid_density_suburb
-41700-SD011-03,Northeast New Braunfels (Southwest),41700,28602,dense_suburb,mid_density_suburb
+48091-05,Central New Braunfels,41700,32317,dense_suburb,satellite_town
+41700-SD011-03,Northeast New Braunfels (Southwest),41700,28602,dense_suburb,satellite_town
 48113-03-02312-01,Northwest Dallas (Southeast),19100,15802,dense_suburb,mid_density_suburb
 48113-01-02316-04,Southwest Dallas (Northeast),19100,23631,urban,compact_single_family
 19100-SD010-03,"Southwest Dallas (Southeast, North)",19100,9284,urban,compact_single_family
@@ -3402,7 +3433,9 @@ community_id,name,metro,pop2025,old,new
 19100-SD041-08,West Frisco (Southeast),19100,14255,dense_suburb,mid_density_suburb
 19100-SD040-04,Northeast Carrollton,19100,26704,urban,compact_single_family
 48121-01-02002-03,Southwest Lewisville,19100,24995,urban,compact_single_family
+19100-SD001-02,Midlothian (Northeast),19100,19103,suburb,satellite_town
 48139-05,Southwest Waxahachie,19100,27561,dense_suburb,mid_density_suburb
+19100-SD001-03,Midlothian (Southeast),19100,14224,suburb,satellite_town
 48139-07,Ennis,19100,26238,suburb,satellite_town
 21340-SD008-05,Northeast El Paso (Northeast 2),21340,12803,dense_suburb,suburb
 48141-03305-06,Central El Paso,21340,12121,dense_suburb,mid_density_suburb
@@ -3442,18 +3475,25 @@ community_id,name,metro,pop2025,old,new
 26420-SD045-03,Rosenberg (East),26420,19000,dense_suburb,mid_density_suburb
 48167-04702-04,West League City,26420,22797,dense_suburb,mid_density_suburb
 48167-04702-05,West League City: Brittany Bay,26420,13909,dense_suburb,mid_density_suburb
-48167-04702-09,South League City,26420,24340,dense_suburb,mid_density_suburb
+48167-04702-09,South League City,26420,24340,dense_suburb,satellite_town
+26420-SD024-01,Central Dickinson,26420,27053,suburb,satellite_town
 48167-04702-06,Northeast League City: Briar Glen,26420,13364,dense_suburb,mid_density_suburb
 48167-04702-02,Northeast League City: South Shore Village,26420,14987,dense_suburb,mid_density_suburb
 48167-04702-07,East League City,26420,16472,dense_suburb,mid_density_suburb
 26420-SD022-01,Northeast League City: Glen Cove,26420,15188,dense_suburb,mid_density_suburb
-48167-04701-03,East Texas City,26420,18546,dense_suburb,mid_density_suburb
-26420-SD023-07,La Marque,26420,18747,dense_suburb,mid_density_suburb
+26420-SD024-02,West Texas City (West),26420,16646,suburb,satellite_town
+26420-SD024-04,West Texas City (East),26420,20711,dense_suburb,satellite_town
+48167-04701-03,East Texas City,26420,18546,dense_suburb,satellite_town
+26420-SD023-07,La Marque,26420,18747,dense_suburb,satellite_town
+26420-SD023-05,Dickinson & San Leon,26420,10728,suburb,satellite_town
+26420-SD023-06,Hitchcock,26420,12222,suburb,satellite_town
 26420-SD023-08,Southwest Galveston (West),26420,17169,exurb,satellite_town
 26420-SD023-09,Southwest Galveston (East),26420,10896,dense_suburb,satellite_town
 26420-SD023-10,Far Northeast Galveston (Central),26420,12475,urban,satellite_town
 48167-04701-07,Central Galveston,26420,14168,urban,satellite_town
 41700-SD012-05,Central Seguin,41700,34974,suburb,satellite_town
+41700-SD012-04,McQueeney,41700,11655,suburb,satellite_town
+41700-SD011-02,Southeast New Braunfels (Northwest),41700,16797,dense_suburb,satellite_town
 41700-SD012-03,Cibolo (East),41700,21283,dense_suburb,mid_density_suburb
 41700-SD012-02,Cibolo (Northwest),41700,19802,dense_suburb,mid_density_suburb
 48187-03,West Schertz,41700,29023,dense_suburb,mid_density_suburb
@@ -3544,6 +3584,8 @@ community_id,name,metro,pop2025,old,new
 48201-06-04630-08,Far Northwest Harris (Northeast),26420,14711,dense_suburb,mid_density_suburb
 48201-06-04630-02,West The Woodlands,26420,13824,dense_suburb,mid_density_suburb
 26420-SD008-01,Inwood Park (Northwest),26420,19786,dense_suburb,mid_density_suburb
+48209-05402-04,Central San Marcos,12420,20434,dense_suburb,satellite_town
+12420-SD012-02,Southwest San Marcos (North),12420,21589,suburb,satellite_town
 48215-01-06806-03,West Mission,32580,34537,dense_suburb,mid_density_suburb
 32580-SD002-02,Northeast Mission,32580,28514,dense_suburb,mid_density_suburb
 48215-01-06805-06,Downtown McAllen,32580,30148,dense_suburb,mid_density_suburb
@@ -3560,12 +3602,13 @@ community_id,name,metro,pop2025,old,new
 48215-01-06804-06,South Edinburg,32580,25455,dense_suburb,mid_density_suburb
 48215-01-06804-04,Downtown Edinburg,32580,14108,dense_suburb,mid_density_suburb
 48215-01-06805-08,McAllen International Airport,32580,0,dense_suburb,mid_density_suburb
-19100-SD004-04,Greenville (North),19100,17506,suburb,satellite_town
 19100-SD033-05,Cleburne (North),19100,16898,dense_suburb,satellite_town
 19100-SD033-04,Cleburne (Northeast),19100,12802,dense_suburb,satellite_town
 19100-SD003-02,Travis Ranch (West),19100,11092,urban,compact_single_family
-19100-SD003-09,Scurry & Kaufman,19100,21964,suburb,satellite_town
-48339-04502-07,Magnolia,26420,27677,suburb,satellite_town
+19100-SD003-04,Forney (Northeast),19100,17399,suburb,satellite_town
+19100-SD003-03,Heartland (Southwest),19100,12437,suburb,satellite_town
+19100-SD003-06,Forney (East),19100,15763,suburb,satellite_town
+19100-SD003-09,Scurry & Kaufman,19100,21964,suburb,exurb
 26420-SD002-01,Northwest The Woodlands (Northwest),26420,11597,dense_suburb,mid_density_suburb
 48339-04503-02,Northwest The Woodlands: Egypt,26420,22334,dense_suburb,mid_density_suburb
 26420-SD002-05,Far South Conroe & Woodloch,26420,13645,dense_suburb,mid_density_suburb
@@ -3576,12 +3619,13 @@ community_id,name,metro,pop2025,old,new
 26420-SD005-03,Chateau Woods (Northeast),26420,15558,dense_suburb,mid_density_suburb
 48339-04504-05,Far Southeast Montgomery,26420,25866,dense_suburb,mid_density_suburb
 26420-SD005-05,Houston: Pittsville (Southeast),26420,12232,dense_suburb,mid_density_suburb
-48339-04504-01,Roman Forest,26420,24443,suburb,satellite_town
 48339-04501-05,East Conroe,26420,26754,dense_suburb,mid_density_suburb
-48339-04501-02,Far Northwest Montgomery,26420,27376,dense_suburb,mid_density_suburb
+48339-04501-02,Far Northwest Montgomery,26420,27376,dense_suburb,satellite_town
+48339-04502-02,Montgomery,26420,13438,suburb,exurb
 19100-SD032-04,Weatherford (East),19100,20951,suburb,satellite_town
 19100-SD032-03,Weatherford (West),19100,18332,suburb,satellite_town
 48397-01,East Rowlett,19100,10445,dense_suburb,mid_density_suburb
+19100-SD002-03,Fate & Royse City (East),19100,12751,suburb,satellite_town
 48439-01-02512-03,Carter Riverside,19100,27206,dense_suburb,mid_density_suburb
 48439-01-02512-01,North Side,19100,28387,dense_suburb,mid_density_suburb
 19100-SD020-02,Woodhaven,19100,20453,dense_suburb,mid_density_suburb
@@ -3632,7 +3676,6 @@ community_id,name,metro,pop2025,old,new
 48453-02-05306-02,Rosedale & Triangle State,12420,13240,dense_suburb,urban
 48453-01-05303b-02,Pecan Springs-Springdale,12420,19657,dense_suburb,mid_density_suburb
 48453-02-05306-01,Central West Austin,12420,16731,urban,mid_density_suburb
-48453-01-05301-08,Manor,12420,29796,suburb,satellite_town
 48453-03-05305-03,Northwest Hills & Great Hills,12420,27694,dense_suburb,mid_density_suburb
 48453-03-05306-01,"Austin (North, South)",12420,17410,dense_suburb,mid_density_suburb
 48453-02-05308-06,Southwest Austin: Kincheonville,12420,10769,dense_suburb,mid_density_suburb
@@ -3691,12 +3734,14 @@ community_id,name,metro,pop2025,old,new
 39340-SD007-01,West Provo (North),39340,11756,urban,mid_density_suburb
 49049-49002-05,Vineyard,39340,13384,dense_suburb,mid_density_suburb
 49049-49004-04,Springville,39340,33157,dense_suburb,mid_density_suburb
+39340-SD002-02,Payson,39340,23125,suburb,satellite_town
 39340-SD003-02,Southwest Lehi (Southeast),39340,18901,dense_suburb,mid_density_suburb
 39340-SD001-05,Saratoga Springs (Central),39340,15505,dense_suburb,mid_density_suburb
 39340-SD001-03,Northeast Eagle Mountain (Northeast),39340,14673,dense_suburb,mid_density_suburb
 39340-SD001-04,Saratoga Springs (North),39340,18176,dense_suburb,mid_density_suburb
 39340-SD003-01,Southwest Lehi (Northwest),39340,19142,dense_suburb,mid_density_suburb
 49049-49004-02,Highland,39340,25472,dense_suburb,mid_density_suburb
+39340-SD002-01,Santaquin,39340,15103,suburb,satellite_town
 49057-57001-05,Ogden (North),36260,28214,dense_suburb,mid_density_suburb
 49057-57001-04,North Ogden,36260,13271,dense_suburb,mid_density_suburb
 49057-57001-09,Southwest Roy,36260,25097,dense_suburb,mid_density_suburb
@@ -3707,7 +3752,6 @@ community_id,name,metro,pop2025,old,new
 47900-SD011-06,Southeast Arlington (Southeast),47900,10428,urban,compact_single_family
 51041-04101-04,Jessup Farm Acres,40060,23888,dense_suburb,mid_density_suburb
 40060-SD003-01,Northeast Meadowbrook,40060,22793,dense_suburb,mid_density_suburb
-51047-02,Culpeper,47900,24662,suburb,satellite_town
 51059-01-05908-06,Fort Hunt,47900,21409,dense_suburb,mid_density_suburb
 47900-SD023-04,Rose Hill (East),47900,17033,urban,compact_single_family
 47900-SD023-01,Lorton,47900,17789,dense_suburb,mid_density_suburb
@@ -3730,7 +3774,6 @@ community_id,name,metro,pop2025,old,new
 47900-SD019-04,South Run & Crosspointe,47900,11006,dense_suburb,mid_density_suburb
 51059-01-05906-05,NGA Campus (Fort Belvoir North),47900,9,dense_suburb,mid_density_suburb
 51061-03,Warrenton,47900,12840,suburb,satellite_town
-47260-SD003-02,Gloucester Point,47260,10172,suburb,satellite_town
 40060-SD006-01,Northeast Tuckahoe,40060,15781,dense_suburb,mid_density_suburb
 51087-08702-07,Southeast Tuckahoe,40060,19434,dense_suburb,mid_density_suburb
 51087-08702-06,Gayton,40060,21571,dense_suburb,mid_density_suburb
@@ -3767,9 +3810,7 @@ community_id,name,metro,pop2025,old,new
 47900-SD037-04,Eastern View (East),47900,22273,dense_suburb,mid_density_suburb
 51179-01,Sunnyside,47900,21311,dense_suburb,mid_density_suburb
 51179-03,Georgetown East,47900,20086,dense_suburb,mid_density_suburb
-47900-SD037-02,Peach Lawn (Southeast),47900,19892,suburb,satellite_town
 51179-06,Burnside,47900,31230,suburb,satellite_town
-51183-02,Sussex I State Prison,40060,696,suburb,satellite_town
 47900-SD028-01,Front Royal,47900,15836,suburb,satellite_town
 51510-05,Central Alexandria,47900,22733,urban,compact_single_family
 51550-55001-05,Central Chesapeake: Westover,47260,25059,dense_suburb,mid_density_suburb
@@ -3847,12 +3888,10 @@ community_id,name,metro,pop2025,old,new
 53033-03-23307-02,Northwest Auburn,42660,19803,dense_suburb,mid_density_suburb
 42660-SD020-04,Southeast Auburn,42660,17131,dense_suburb,mid_density_suburb
 42660-SD020-03,"Southwest Auburn, Pacific & Algona",42660,26400,dense_suburb,mid_density_suburb
-53033-03-23306-06,Enumclaw,42660,11164,suburb,satellite_town
 42660-SD020-07,Maple Valley,42660,22795,dense_suburb,mid_density_suburb
 53033-01-23305-02,South Sammamish,42660,27014,dense_suburb,mid_density_suburb
 53033-01-23305-06,East Issaquah,42660,19863,dense_suburb,mid_density_suburb
 53033-01-23305-01,North Sammamish,42660,19025,dense_suburb,mid_density_suburb
-42660-SD010-01,Snoqualmie,42660,16193,suburb,satellite_town
 42660-SD010-03,North Bend,42660,15675,suburb,satellite_town
 42660-SD003-06,North End (Northeast),42660,14628,urban,compact_single_family
 42660-SD003-04,North End (Southwest),42660,13526,urban,compact_single_family
@@ -3878,19 +3917,23 @@ community_id,name,metro,pop2025,old,new
 53061-26105-01,Mukilteo,42660,21976,dense_suburb,mid_density_suburb
 53061-26103-06,Bothell East,42660,16150,dense_suburb,mid_density_suburb
 53061-26103-03,Silver Firs,42660,23866,dense_suburb,mid_density_suburb
+42660-SD007-02,Southeast Marysville,42660,26062,suburb,satellite_town
 53061-26102-05,Monroe,42660,22519,suburb,satellite_town
 42660-SD008-06,Sultan & Woods Creek,42660,14448,suburb,satellite_town
+42660-SD007-04,South Lake Stevens & Snohomish,42660,10108,suburb,satellite_town
+42660-SD007-03,South Lake Stevens,42660,33928,dense_suburb,satellite_town
 42660-SD008-05,Granite Falls & Lochsloy,42660,23017,suburb,exurb
+53061-26101-04,North Marysville,42660,24491,dense_suburb,satellite_town
+53061-26101-06,Southwest Marysville,42660,25936,dense_suburb,satellite_town
+42660-SD007-01,Arlington (East),42660,22330,suburb,satellite_town
 53063-26304-05,North Spokane (Southwest),44060,26386,urban,compact_single_family
 53063-26303-03,Downtown Spokane,44060,15021,dense_suburb,mid_density_suburb
 53063-26303-04,Southeast Spokane,44060,26772,dense_suburb,mid_density_suburb
 44060-SD005-02,South Spokane,44060,16750,dense_suburb,mid_density_suburb
-44060-SD002-04,Airway Heights,44060,10071,suburb,satellite_town
 44060-SD002-09,Fairwood,44060,10487,dense_suburb,mid_density_suburb
 53063-26304-03,North Spokane (Northeast),44060,18062,dense_suburb,mid_density_suburb
 53063-26302-02,West Spokane Valley,44060,34053,dense_suburb,suburb
 44060-SD003-01,South Spokane Valley (North),44060,28748,dense_suburb,mid_density_suburb
-53063-26301-05,Cheney,44060,11983,suburb,satellite_town
 47900-SD006-01,Charles Town & Ranson,47900,19693,suburb,satellite_town
 31540-SD006-03,West Madison: Mendota Beach (East),31540,17618,dense_suburb,mid_density_suburb
 31540-SD006-02,West Madison: Mendota Beach (West),31540,18380,dense_suburb,mid_density_suburb
@@ -3902,7 +3945,6 @@ community_id,name,metro,pop2025,old,new
 55025-02102-03,Northeast Madison,31540,17560,dense_suburb,mid_density_suburb
 31540-SD008-02,East Madison: Tonyawatha (Northeast),31540,23032,dense_suburb,mid_density_suburb
 31540-SD008-01,Monona,31540,7421,dense_suburb,mid_density_suburb
-55025-02105-01,DeForest,31540,12709,suburb,satellite_town
 55079-01-02801-01,Calumet Farms & Timmerman West,33340,14795,dense_suburb,mid_density_suburb
 55079-01-02801-02,Menomonee River Hills,33340,14351,dense_suburb,mid_density_suburb
 55079-01-02801-05,Northwest Milwaukee,33340,11182,urban,dense_suburb
@@ -3919,10 +3961,7 @@ community_id,name,metro,pop2025,old,new
 55089-02,Cedarburg,33340,15503,dense_suburb,satellite_town
 33460-SD009-02,South River Falls & Prescott,33460,22135,suburb,satellite_town
 55109-05,Hudson,33460,15521,suburb,satellite_town
-33460-SD009-01,North Hudson & St. Joseph,33460,11332,suburb,satellite_town
-33460-SD009-03,"Hudson, River Falls & Troy",33460,10049,suburb,satellite_town
 55131-02,West Bend,33340,33225,suburb,satellite_town
-55131-04,Hartford,33340,15887,suburb,satellite_town
 33340-SD008-01,Vernon & Mukwonago (East),33340,18951,suburb,satellite_town
 33340-SD007-01,West Waukesha,33340,15044,dense_suburb,mid_density_suburb
 33340-SD007-02,Central Waukesha,33340,31431,dense_suburb,mid_density_suburb

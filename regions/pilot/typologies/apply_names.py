@@ -17,7 +17,8 @@ for f in sorted(glob.glob(os.path.join(O, 'naming', 'names_*.csv'))):
         if k[0] in 'LE':
             if not nm: prob.append(f'{i}: no name')
             if len(nm) > 40: prob.append(f'{i}: name over 40 characters: {nm}')
-            if re.search(r'\((north|south|east|west|central|northeast|northwest|southeast|southwest)\b', nm, re.I): prob.append(f'{i}: compass suffix: {nm}')
+            cw = r'(?:north|south|east|west|central|northeast|northwest|southeast|southwest)'
+            if re.search(r'\(' + cw + r'(?:,\s*' + cw + r')*\)', nm, re.I): prob.append(f'{i}: compass suffix: {nm}')
         rows.append({'id': i, 'cbsa': k[1], 'kind': k[0], 'auto_name': k[2], 'name': nm or k[2], 'type_ok': (r.get('type_ok') or 'yes').strip().lower(),
                      'suggested_type': (r.get('suggested_type') or '').strip(), 'note': (r.get('note') or '').strip()})
 prob += [f'{i}: not named' for i in auto if not seen[i]] + [f'{i}: {n} rows' for i, n in seen.items() if n > 1]

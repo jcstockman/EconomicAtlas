@@ -14,7 +14,10 @@ Reads out/centre_features.csv (centre_features.py). Function from LODES 2024 job
      Office 45%. A home-care centre is Neighbourhood services.
   3. otherwise two pairs: Eds & meds (medical and university 15%+ each, 45%+ together) and Office & government
      (government 15%+, office 25%+, 50%+ together); otherwise Diversified.
-Position: CBD; core (under 5 km from the CBD's centre), urban (5-15 km), suburban (15-35 km), satellite (35 km+).
+Position: CBD; core (under 5 km from the CBD's centre), urban (5-15 km), suburban (15-35 km), satellite (35 km+), the
+  distances scaled by the square root of metro residents / 2.5M (0.6 to 2.5x). Review pass: school-district offices
+  (education 30%+ without campus or hospital land) are a reporting flag; University with hospital land is Eds & meds;
+  six metros' CBD anchors moved to their downtowns (centre_features.py).
 Writes out/centre_types.csv.
 """
 import csv, collections, os
@@ -33,6 +36,7 @@ def flags(x, s):
     fl = []
     if s[16] >= .40 and f(x, 'hi_pay') < .40 and f(x, 'jobs_per_res') < 2.5 and f(x, 'lu_hospital') < .02: fl.append(('home care', 16))
     if s[14] >= .30: fl.append(('payroll or staffing firm', 14))
+    if s[15] >= .30 and f(x, 'lu_campus') < .05 and f(x, 'lu_hospital') < .02 and s[16] < .40: fl.append(('school district office', 15))
     if s[8] >= .25 and s[8] < .5 and f(x, 'lu_airport') < .1: fl.append(('transit agency or airline office', 8))
     return fl
 J = lambda x: int(x['wac_jobs'])
@@ -54,7 +58,8 @@ for x in r:
         elif sh['Medical'] >= .15 and sh['University'] >= .15 and sh['Medical'] + sh['University'] >= .45: fn = 'Eds & meds'
         elif sh['Government'] >= .15 and sh['Office'] >= .25 and sh['Government'] + sh['Office'] >= .5: fn = 'Office & government'
         else: fn = 'Diversified'
-    k = f(x, 'km_cbd')
+        if fn == 'University' and f(x, 'lu_hospital') >= .05: fn = 'Eds & meds'   # an academic medical centre (review pass)
+    k = f(x, 'km_cbd') / min(2.5, max(.6, (f(x, 'metro_pop') / 2.5e6) ** .5))   # bands scale with metro size (review pass)
     pos = 'CBD' if x['kind'] == 'cbd' else 'core' if k < 5 else 'urban' if k < 15 else 'suburban' if k < 35 else 'satellite'
     x.update({'function': fn, 'position': pos, 'flags': '; '.join(a for a, _ in fl)}, **{'sh_' + g.lower(): round(v, 3) for g, v in sh.items()})
 w = csv.DictWriter(open(os.path.join(HERE, 'out', 'centre_types.csv'), 'w'), fieldnames=list(r[0])); w.writeheader(); w.writerows(r)

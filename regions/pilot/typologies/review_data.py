@@ -12,8 +12,24 @@ rvf = lambda i: 1 if i in NM and NM[i]['type_ok'] == 'no' else 0
 C = [[x['centre_id'], x['cbsa'], nm(x['centre_id'], x['name']), x['kind'], x['function'], x['position'], int(x['wac_jobs']), num(x, 'km_cbd', 1), x['flags'],
       {k: num(x, 'sh_' + k) for k in ('office', 'corporate', 'government', 'medical', 'university', 'visitor', 'retail', 'industrial')},
       num(x, 'hi_pay'), num(x, 'jobs_per_res', 1), rv(x['centre_id']), rvf(x['centre_id'])] for x in rd('centre_types.csv')]
+FNS = ['Office & government', 'Office', 'Diversified', 'Government', 'Medical', 'Eds & meds', 'University', 'Corporate campus', 'Visitor & entertainment', 'Retail', 'Industrial & logistics', 'Airport', 'Neighbourhood services']
+POSS = ['CBD', 'core', 'urban', 'suburban', 'satellite']; ETS = ['Airport', 'Port', 'Logistics', 'Manufacturing', 'Mixed industrial']
+def override(row, i, kind):   # the review pass's suggested type, where it names a valid class (marked 2 in the flag slot)
+    if i not in NM or NM[i]['type_ok'] != 'no': return
+    st = NM[i]['suggested_type']; low = st.lower()
+    if kind == 'C':
+        f = next((k for k in FNS if low.startswith(k.lower())), None)
+        p = next((k for k in POSS if ',' in st and k.lower() == st.split(',')[-1].strip().lower()), None)
+        if f: row[4] = f
+        if p: row[5] = p
+        if f or p: row[13] = 2
+    else:
+        t = next((k for k in ETS if low.startswith(k.lower())), None)
+        if t: row[3] = t; row[9] = 2
+for c in C: override(c, c[0], 'C')
 E = [[x['district_id'], x['cbsa'], nm(x['district_id'], x['name']), x['type'], int(x['jobs']), num(x, 'km2', 1), x['port'].split(',')[0],
       {k: num(x, k) for k in ('mfg', 'whsl', 'transp', 'constr', 'util', 'airport_land')}, rv(x['district_id']), rvf(x['district_id'])] for x in rd('employment_districts.csv')]
+for e in E: override(e, e[0], 'E')
 JH = {lv: [[x['id'], x['cbsa'], x['name'], x['role'], int(x['jobs']), int(x['resident_workers']), num(x, 'jobs_per_worker', 2), num(x, 'self_containment')]
            for x in rd(f)] for lv, f in (('d', 'jobs_housing_districts.csv'), ('sd', 'jobs_housing_subdistricts.csv'))}
 M = [[x['cbsa'], x['title'], x['kind'][:5], x['type'], int(x['jobs19']), num(x, 'change', 1), num(x, 'vs_nation', 1), x['top_gain'], x['top_loss']] for x in rd('momentum_types_cbsas.csv')]
@@ -33,7 +49,11 @@ H = [[x['community_id'], x['name'], x['metro'], x['type'], round(float(x['pop202
 SV = collections.Counter(); SP = collections.Counter()
 for x in rd('settlement_v2_tracts.csv'):
     if x['old'] != x['new']: SV[x['old'] + '>' + x['new']] += 1; SP[x['old'] + '>' + x['new']] += round(float(x['pop']))
+ST2 = collections.defaultdict(lambda: [0.0, 0])
+for x in rd('settlement_v2_tracts.csv'):
+    if x['town']: k = (x['metro'], x['town']); ST2[k][0] += float(x['pop']); ST2[k][1] += 1
+sat_towns = sorted([[m, t, round(v[0]), v[1]] for (m, t), v in ST2.items()], key=lambda r: -r[2])
 os.makedirs(O, exist_ok=True)
-json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_flags': [[r['cbsa'], r['id'].split(':', 2)[-1], r['note']] for r in NM.values() if r['kind'] == 'S']}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
+json.dump({'metros': title, 'centres': C, 'emp': E, 'jh': JH, 'mom': M, 'mom_counties': MC, 'settle': SR, 'sv_tracts': SV, 'sv_pop': SP, 'sat_towns': sat_towns}, open(os.path.join(O, 'data.json'), 'w'), separators=(',', ':'))
 json.dump(H, open(os.path.join(O, 'hoods.json'), 'w'), separators=(',', ':'))
 for f in ('data.json', 'hoods.json', 'geo.json'): print(f, round(os.path.getsize(os.path.join(O, f)) / 1e6, 2), 'MB')
