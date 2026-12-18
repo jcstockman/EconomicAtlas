@@ -48,3 +48,16 @@ Owner's note (Madison): "Additional types and/or lower thresholds on employment 
 - `carry_names.py` carries round-4 names to the renumbered items by job overlap (L 509/515, E 418/1,507); the rest
   are automatic. Round-4 type corrections now apply only to industrial districts.
 - Thresholds can be overridden with ED_* environment variables for tests.
+
+### Round 7 naming pass (2026-12-18)
+- `naming_briefs_r7.py` → `out/naming/r7/brief_1..5.txt` (the 1,089 districts left with automatic names), five agents
+  per `out/naming/r7/INSTRUCTIONS.md` → `names_1..5.csv`; `apply_names_r7.py` checks (one row per id, 40 characters,
+  no compass suffix, unique in the metro, type within the district's family) and merges into `out/naming/names_all.csv`.
+- `out/naming/r7/hand_fixes.csv`: 18 airport names moved (carried round-4 airport names had landed on the industrial
+  areas beside the new airport districts) and the six local centres the carry left unmatched.
+- 13 type flags; five suggest a type from another family (JAX and MCO airports, IBM Armonk, Westfield Montgomery,
+  Georgesville Road), shown as "type?" because a family change needs a rule change.
+- Reviewers' recurring findings: school-district, county and HQ payroll addresses (e.g. Walmart Home Office, Lowe's,
+  Ford World HQ, Round Rock and Mansfield ISDs) and home-care agencies inflate institutional, health and office
+  districts; some airport tracts are not in any district (San Antonio, Huntsville and Springfield airport land sits
+  in industrial districts) because their districts fell under the size minimum.

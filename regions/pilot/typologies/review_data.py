@@ -24,14 +24,14 @@ def override(row, i, kind):   # the review pass's suggested type, where it names
         if p: row[5] = p
         if f or p: row[13] = 2
     else:
-        t = next((k for k in ETS if low.startswith(k.lower())), None)
+        ok = {'air': ETS[:1], 'ind': ETS[1:6], 'work': ETS[6:]}[EFAM[i]]   # only a type of the district's own family
+        t = next((k for k in ok if low.startswith(k.lower())), None)
         if t: row[3] = t; row[9] = 2
 for c in C: override(c, c[0], 'C')
 E = [[x['district_id'], x['cbsa'], nm(x['district_id'], x['name']), x['type'], int(x['jobs']), num(x, 'km2', 1), x['port'].split(',')[0],
       {k: num(x, k) for k in ('mfg', 'whsl', 'transp', 'constr', 'util', 'airport_land', 'office', 'health', 'inst', 'retail_visitor')}, rv(x['district_id']), rvf(x['district_id'])] for x in rd('employment_districts.csv')]
 EFAM = {x['district_id']: x['family'] for x in rd('employment_districts.csv')}
-for e in E:
-    if EFAM[e[0]] == 'ind': override(e, e[0], 'E')   # round-4 type corrections were for industrial districts; workplace and airport types are rule-set
+for e in E: override(e, e[0], 'E')
 JH = {lv: [[x['id'], x['cbsa'], x['name'], x['role'], int(x['jobs']), int(x['resident_workers']), num(x, 'jobs_per_worker', 2), num(x, 'self_containment')]
            for x in rd(f)] for lv, f in (('d', 'jobs_housing_districts.csv'), ('sd', 'jobs_housing_subdistricts.csv'))}
 M = [[x['cbsa'], x['title'], x['kind'][:5], x['grade'], int(x['jobs19']), num(x, 'change', 1), num(x, 'vs_nation', 1), x['top_gain'], x['top_loss'], x['driver']] for x in rd('momentum_types_cbsas.csv')]
