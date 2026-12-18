@@ -1076,6 +1076,7 @@ after `make atlas`.
 - **Economic Base: Job momentum 2019-25** at every level, from the pillar momentum file (QCEW), against the nation.
 
 ### Click to filter (2026-12-18)
+Published as atlas v288.
 In the Metro Viewer, the legend of every categorical shade (settlement type and the Types group) lists its types as
 buttons: clicking one greys out the other areas on the map and lists only that type's areas in the table; clicking it
 again, or "show all", clears it. The business-centre functions and employment-district types in the map-detail legend
