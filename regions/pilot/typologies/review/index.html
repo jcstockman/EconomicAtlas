@@ -1,0 +1,275 @@
+<title>Typology review</title>
+<meta name="claude:search" content="A review board for draft typologies of a metro economic atlas: business centres typed by function and position, lower-density employment districts (industrial, logistics, ports, airports), jobs-housing roles of districts, neighbourhood types of community areas, momentum-based growth types of metro areas, and settlement-type cases. A metro map, sortable tables, and a place to mark each item right or needing change with a note, like a planning department's comment sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#16262e);--ink:light-dark(#13242e,#e6eef1);--mute:light-dark(#55656d,#9fb1b8);--line:light-dark(#a8551b,#e0965c);--hot:light-dark(#d6127e,#ff5cb0);--ok:light-dark(#1d7a4f,#5fd39a);--panel:light-dark(#ffffff,#10212a);--rule:light-dark(#d9d5c4,#2a3d46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{max-width:70ch;margin:6px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button,.btn,select{font:600 15px Overpass,sans-serif;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--panel)}
+.tabs .n{font-weight:400;opacity:.75;margin-left:4px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;background:var(--land);border:1.5px solid var(--ink);border-radius:8px;min-height:520px;overflow:hidden}
+svg#map{display:block;width:100%;height:100%;position:absolute;inset:0}
+svg text{font:600 12px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;pointer-events:none;text-anchor:middle}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--ink);border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;font:800 20px Overpass;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.key{position:absolute;left:10px;bottom:10px;right:64px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.key i,.dot{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.card{background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;padding:16px}
+.panel h2{font-size:24px;line-height:1.1;margin:0}
+h3{font-size:20px;margin:0 0 8px}
+.muted{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(8em,1fr));gap:8px;margin:12px 0}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mute)}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:6px;align-items:center;font-size:14px}
+.bars s{display:block;height:10px;background:var(--line);border-radius:2px;text-decoration:none}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.mark{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+.mark button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+textarea{width:100%;min-height:90px;font:16px/1.4 Overpass,sans-serif;padding:8px;border:1.5px solid var(--ink);border-radius:6px;background:var(--land);color:var(--ink)}
+.save{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:6px;cursor:pointer;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:6px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td,tr.sel td{background:color-mix(in srgb,var(--line) 12%,transparent)}
+.tag{display:inline-block;font-size:12px;border-radius:3px;padding:0 5px;margin:1px 3px 1px 0;border:1px solid var(--hot);color:var(--hot);white-space:nowrap}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+.sum{display:grid;gap:4px;margin:8px 0 14px}
+.sum div{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 7em;gap:8px;align-items:center;font-size:14px}
+.sum s{display:block;height:14px;border-radius:2px;text-decoration:none}
+.sum em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);border-radius:6px;background:var(--land);color:var(--ink);min-height:44px;flex:1 1 14em}
+.mx td,.mx th{text-align:right;font-variant-numeric:tabular-nums}.mx td:first-child,.mx th:first-child{text-align:left}
+.load{padding:40px;text-align:center}
+@media(max-width:600px){.fig{min-height:420px}table{font-size:13px}th,td{padding:6px 4px}.sum div{grid-template-columns:8em minmax(0,1fr) 5.5em}}
+</style>
+<div class="band"><div class="wrap">
+  <div class="top"><div><h1>Typology review</h1>
+    <p class="sub">Draft types for the atlas, built from LODES 2024 jobs and commutes, ACS 2020–24 homes and households, and QCEW 2019–25 pillar jobs. Pick a tab and a metro, click any item, and mark it right or needing change. Your notes are saved here for Claude to read back.</p></div>
+    <label class="muted" style="flex:1 1 16em;max-width:24em">Metro<br><select id="metro" style="width:100%"></select></label></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"><p class="load card" id="load">Loading the typologies…</p></div>
+  <div class="card" style="margin-top:16px"><h3>Review sheet</h3><p class="muted">Everything you have marked, newest first.</p><div class="scroll"><table id="sheet"></table></div></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const big = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(Math.round(n));
+const pc = x => Math.round(x * 100) + '%';
+const PAL = ['#1f6fb2', '#4a2e7a', '#d6127e', '#1d7a4f', '#e08a00', '#7b4fc9', '#c0392b', '#0f9ab0', '#8a6d1d', '#5b6b73', '#2fb35a', '#b8558f', '#335c2c', '#a3a3a3', '#e6c200'];
+const FN = ['Office', 'Office & government', 'Diversified', 'Government', 'Medical', 'Eds & meds', 'University', 'Corporate campus', 'Visitor & entertainment', 'Retail', 'Industrial & logistics', 'Airport', 'Neighbourhood services'];
+const FC = { 'Office': '#1f6fb2', 'Office & government': '#5a8fd6', 'Diversified': '#7d8a91', 'Government': '#7b4fc9', 'Medical': '#d6127e', 'Eds & meds': '#e0699f', 'University': '#c0392b', 'Corporate campus': '#0f9ab0', 'Visitor & entertainment': '#e08a00', 'Retail': '#e6c200', 'Industrial & logistics': '#8a6d1d', 'Airport': '#335c2c', 'Neighbourhood services': '#a3a3a3' };
+const ET = ['Airport', 'Port', 'Logistics', 'Manufacturing', 'Mixed industrial'];
+const EC = { 'Airport': '#335c2c', 'Port': '#0f9ab0', 'Logistics': '#e08a00', 'Manufacturing': '#8a6d1d', 'Mixed industrial': '#b09a6a' };
+const POS = ['CBD', 'core', 'urban', 'suburban', 'satellite'];
+const ROLE = ['Employment centre', 'Job-rich', 'Balanced', 'Residential', 'Bedroom'];
+const RC = { 'Employment centre': '#7b2d10', 'Job-rich': '#c46a2a', 'Balanced': '#e9d9a8', 'Residential': '#7fb3c9', 'Bedroom': '#1f5f86' };
+const CASE = { A: 'Detached towns typed suburb', B: 'Typed urban but single-family', C: 'Typed suburb but apartments or pre-war' };
+const TABS = [['centres', 'Business centres'], ['emp', 'Employment districts'], ['jh', 'Jobs-housing'], ['hoods', 'Neighbourhoods'], ['mom', 'Momentum'], ['settle', 'Settlement cases']];
+let D = null, G = null, H = null, tab = 'centres', metro = '16980', sel = null, notes = {}, db = null, jlv = 'd', sortK = null, sortD = -1, q = '';
+const items = {};
+
+function itemsFor() {
+  const c = D.centres.filter(x => x[1] === metro), e = D.emp.filter(x => x[1] === metro);
+  return { c, e };
+}
+function sumBars(rows, colour) {
+  const max = Math.max(...rows.map(r => r[1]), 1);
+  return `<div class="sum">${rows.map(([k, v, lab]) => `<div><span>${colour ? `<i class="dot" style="background:${colour(k)}"></i>` : ''}${esc(k)}</span><s style="width:${(v / max * 100).toFixed(1)}%;background:${colour ? colour(k) : 'var(--line)'}"></s><em>${esc(lab ?? big(v))}</em></div>`).join('')}</div>`;
+}
+function tableHTML(cols, rows, id) {
+  const sk = sortK && cols.some(c => c[0] === sortK) ? sortK : null;
+  const r = rows.slice();
+  if (sk) { const i = cols.findIndex(c => c[0] === sk); r.sort((a, b) => (a.v[i] > b.v[i] ? 1 : a.v[i] < b.v[i] ? -1 : 0) * sortD); }
+  return `<div class="scroll"><table id="${id}"><thead><tr>${cols.map(c => `<th data-k="${c[0]}" class="${c[2] ? 'n' : ''}">${esc(c[1])}${sk === c[0] ? (sortD > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th>Mark</th></tr></thead><tbody>${r.map(x => `<tr class="row${x.id === sel ? ' sel' : ''}" data-id="${esc(x.id)}">${x.v.map((v, i) => `<td class="${cols[i][2] ? 'n' : ''}">${cols[i][3] ? cols[i][3](v, x) : esc(v)}</td>`).join('')}<td>${mk(x.id)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const mk = id => notes[id] && notes[id].status ? `<span class="tag ${notes[id].status === 'ok' ? 'ok' : ''}">${notes[id].status === 'ok' ? 'right' : 'change'}</span>` : (notes[id] && notes[id].text ? '<span class="tag ok">note</span>' : '');
+const chip = (k, cmap) => `<i class="dot" style="background:${cmap[k] || '#999'}"></i>${esc(k)}`;
+
+function noteBox(id) {
+  const n = notes[id] || {};
+  return `<div class="mark"><button type="button" class="btn" data-st="ok" aria-pressed="${n.status === 'ok'}">Looks right</button><button type="button" class="btn" data-st="change" aria-pressed="${n.status === 'change'}">Needs change</button></div>
+    <label class="muted" for="note">Note</label><textarea id="note" placeholder="What should change, or why it reads wrong">${esc(n.text || '')}</textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><button type="button" class="btn" id="savebtn">Save note</button><span class="save" id="saved">${db ? '' : 'Saving needs the page opened on claude.ai; notes stay in this tab until then.'}</span></div>`;
+}
+const tabNote = () => `<div class="card" style="margin-top:16px"><h3>Notes on this typology as a whole</h3><p class="muted">Thresholds, class names, anything to add or drop.</p>${noteBox('tab-' + tab)}</div>`;
+
+function panelHTML() {
+  if (!sel) return '';
+  const it = items[sel]; if (!it) return '';
+  return `<div class="card panel"><h2>${esc(it.name)}</h2><p class="muted">${esc(it.sub)}</p>${it.body}${noteBox(sel)}</div>`;
+}
+function reg(id, name, sub, body) { items[id] = { name, sub, body }; }
+
+// ---- map
+let svg, g, proj, path, zoom, zk = 1;
+function drawMap(shade) {
+  const fig = document.getElementById('fig'); if (!fig) return;
+  const W = fig.clientWidth, Ht = fig.clientHeight, geo = G[metro] || { c: [], e: [], d: [] };
+  svg = d3.select('#map'); svg.selectAll('*').remove(); g = svg.append('g');
+  const all = { type: 'FeatureCollection', features: geo.d.length ? geo.d : geo.c.concat(geo.e) };
+  if (!all.features.length) return;
+  proj = d3.geoMercator().fitExtent([[16, 16], [W - 16, Ht - 60]], all); path = d3.geoPath(proj);
+  zoom = d3.zoom().scaleExtent([1, 30]).on('zoom', e => { zk = e.transform.k; g.attr('transform', e.transform); g.selectAll('path').attr('stroke-width', function () { return (+this.dataset.w || 1) / zk; }); g.selectAll('text').style('font-size', 12 / zk + 'px').style('stroke-width', 4 / zk + 'px'); });
+  svg.call(zoom);
+  const tip = d3.select('#tip');
+  const hover = (sel, name) => sel.on('mousemove', (e, f) => { const r = fig.getBoundingClientRect(); tip.style('left', (e.clientX - r.left + 12) + 'px').style('top', (e.clientY - r.top + 12) + 'px').text(name(f)).attr('hidden', null); }).on('mouseleave', () => tip.attr('hidden', true));
+  const dsel = g.append('g').selectAll('path').data(geo.d).join('path').attr('d', path).attr('data-w', 1)
+    .attr('fill', f => shade ? shade(f.properties.id) || 'none' : 'none').attr('stroke', 'var(--mute)').attr('stroke-width', 1).attr('opacity', shade ? .9 : 1);
+  if (shade) { dsel.style('cursor', 'pointer').on('click', (e, f) => pick(f.properties.id)); hover(dsel, f => f.properties.name || ''); }
+  if (!shade) {
+    const es = g.append('g').selectAll('path').data(geo.e).join('path').attr('d', path).attr('data-w', 1.5)
+      .attr('fill', f => { const x = D.emp.find(y => y[0] === f.properties.id); return x ? EC[x[3]] : '#999'; }).attr('fill-opacity', .45)
+      .attr('stroke', f => { const x = D.emp.find(y => y[0] === f.properties.id); return x ? EC[x[3]] : '#999'; }).attr('stroke-width', 1.5).attr('stroke-dasharray', '4 2').style('cursor', 'pointer')
+      .on('click', (e, f) => pick(f.properties.id));
+    hover(es, f => { const x = D.emp.find(y => y[0] === f.properties.id); return x ? `${x[2]} · ${x[3]} · ${big(x[4])} jobs` : ''; });
+    const cs = g.append('g').selectAll('path').data(geo.c).join('path').attr('d', path).attr('data-w', 1.5)
+      .attr('fill', f => { const x = D.centres.find(y => y[0] === f.properties.id); return x ? FC[x[4]] : '#999'; }).attr('fill-opacity', .8)
+      .attr('stroke', 'var(--ink)').attr('stroke-width', 1.5).style('cursor', 'pointer').on('click', (e, f) => pick(f.properties.id));
+    hover(cs, f => { const x = D.centres.find(y => y[0] === f.properties.id); return x ? `${x[2]} · ${x[4]}, ${x[5]} · ${big(x[6])} jobs` : ''; });
+    g.append('g').selectAll('text').data(geo.c.filter(f => { const x = D.centres.find(y => y[0] === f.properties.id); return x && (x[3] !== 'centre'); }))
+      .join('text').attr('transform', f => `translate(${path.centroid(f)})`).attr('dy', -8).text(f => D.centres.find(y => y[0] === f.properties.id)[2]);
+  }
+  if (sel) g.selectAll('path').filter(f => f && f.properties && f.properties.id === sel).attr('stroke', 'var(--hot)').attr('data-w', 3.5).attr('stroke-width', 3.5).attr('stroke-dasharray', null).raise();
+}
+function mapCard(keyHTML) {
+  return `<div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of the selected metro"></svg><div class="tip" id="tip" hidden></div>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div><div class="key">${keyHTML}</div></div>`;
+}
+
+// ---- tabs
+function render() {
+  for (const k in items) delete items[k];
+  document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(t)}<span class="n">${{ centres: D.centres.length, emp: D.emp.length, jh: D.jh.d.length, hoods: H ? H.length.toLocaleString() : '…', mom: D.mom.length, settle: D.settle.length.toLocaleString() }[k]}</span></button>`).join('');
+  const v = document.getElementById('view'), mt = D.metros[metro] || metro;
+  if (tab === 'centres' || tab === 'emp') {
+    const { c, e } = itemsFor();
+    c.forEach(x => reg(x[0], x[2], `Business centre · ${x[4]}, ${x[5]} · ${x[3] === 'cbd' ? 'CBD' : x[3] === 'major' ? 'major centre' : 'centre'}`,
+      `<div class="facts"><div><b>${big(x[6])}</b><span>jobs (LODES 2024)</span></div><div><b>${x[5] === 'CBD' ? '—' : x[7] + ' km'}</b><span>from the CBD</span></div><div><b>${pc(x[10])}</b><span>jobs paying $3,333+ a month</span></div><div><b>${x[11]}</b><span>jobs per resident</span></div></div>
+       <h3>Jobs by group</h3><div class="bars">${Object.entries(x[9]).sort((a, b) => b[1] - a[1]).map(([k, s]) => `<div><span>${esc(k[0].toUpperCase() + k.slice(1))}</span><s style="width:${(s * 100).toFixed(1)}%"></s><em>${pc(s)}</em></div>`).join('')}</div>
+       ${x[8] ? `<p><span class="tag">flag</span> ${esc(x[8])}: jobs LODES places at a reporting address, set aside before typing.</p>` : ''}`));
+    e.forEach(x => reg(x[0], x[2] || x[0], `Employment district · ${x[3]}${x[6] ? ' · ' + x[6] : ''}`,
+      `<div class="facts"><div><b>${big(x[4])}</b><span>jobs</span></div><div><b>${x[5]} km²</b><span>land</span></div><div><b>${Math.round(x[4] / x[5]).toLocaleString()}</b><span>jobs per km²</span></div></div>
+       <h3>Jobs by sector</h3><div class="bars">${[['Manufacturing', 'mfg'], ['Wholesale', 'whsl'], ['Transport & warehousing', 'transp'], ['Construction', 'constr'], ['Utilities', 'util'], ['Airport land (of land)', 'airport_land']].map(([l, k]) => `<div><span>${l}</span><s style="width:${(x[7][k] * 100).toFixed(1)}%"></s><em>${pc(x[7][k])}</em></div>`).join('')}</div><p class="muted">Names come from the community area holding most of the jobs; they would get a local naming review if adopted.</p>`));
+    const isC = tab === 'centres';
+    const key = isC ? [...new Set(c.map(x => x[4]))].map(k => `<span><i style="background:${FC[k]}"></i>${esc(k)}</span>`).join('') + `<span><i style="background:transparent;border:1.5px dashed var(--line)"></i>employment district</span>`
+      : ET.filter(k => e.some(x => x[3] === k)).map(k => `<span><i style="background:${EC[k]}"></i>${esc(k)}</span>`).join('') + `<span><i style="background:transparent;border:1.5px solid var(--ink)"></i>business centre</span>`;
+    let side;
+    if (isC) {
+      const t = {}; D.centres.forEach(x => { t[x[4]] = t[x[4]] || {}; t[x[4]][x[5]] = (t[x[4]][x[5]] || 0) + 1; });
+      side = `<div class="card"><h3>All 490 centres</h3><p class="muted">Function by position. Function from the job mix after setting aside jobs reported at an agency or payroll address; position by distance from the metro's CBD.</p>
+        <div class="scroll"><table class="mx"><thead><tr><th>Function</th>${POS.map(p => `<th>${p}</th>`).join('')}<th>All</th></tr></thead><tbody>${FN.filter(f => t[f]).map(f => `<tr><td>${chip(f, FC)}</td>${POS.map(p => `<td>${t[f][p] || ''}</td>`).join('')}<td><b>${Object.values(t[f]).reduce((a, b) => a + b, 0)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
+    } else {
+      const jt = {}; D.emp.forEach(x => jt[x[3]] = (jt[x[3]] || 0) + x[4]);
+      side = `<div class="card"><h3>All ${D.emp.length} districts</h3><p class="muted">Tracts outside the business centres with 500+ jobs, 150+ jobs per km² and half or more of their jobs industrial (or 30%+ airport land), joined on land; 8,000+ jobs. Together ${big(D.emp.reduce((a, x) => a + x[4], 0))} jobs, 28% of the covered metros' industrial and logistics jobs; the dense centres hold 9%.</p>${sumBars(ET.map(k => [k, jt[k] || 0, big(jt[k] || 0) + ' jobs']), k => EC[k])}</div>`;
+    }
+    const rows = isC ? c.map(x => ({ id: x[0], v: [x[2], x[4], x[5], x[6], x[8]] })) : e.map(x => ({ id: x[0], v: [x[2] || x[0], x[3], x[6], x[4], x[5]] }));
+    const cols = isC ? [['name', 'Centre'], ['fn', 'Function', 0, v => chip(v, FC)], ['pos', 'Position'], ['jobs', 'Jobs', 1, big], ['fl', 'Flag', 0, v => v ? `<span class="tag">${esc(v)}</span>` : '']]
+      : [['name', 'District'], ['type', 'Type', 0, v => chip(v, EC)], ['port', 'Port'], ['jobs', 'Jobs', 1, big], ['km2', 'km²', 1]];
+    v.innerHTML = `<div class="grid"><div>${mapCard(key)}</div><div style="display:grid;gap:16px;align-content:start">${panelHTML() || side}</div></div>
+      <div class="card" style="margin-top:16px"><h3>${esc(mt)}: ${isC ? c.length + ' business centres' : e.length + ' employment districts'}</h3>${(isC ? c : e).length ? tableHTML(cols, rows, 'list') : '<p class="muted">None in this metro.</p>'}</div>${tabNote()}`;
+    drawMap(null);
+  } else if (tab === 'jh') {
+    const L = D.jh[jlv].filter(x => x[1] === metro);
+    L.forEach(x => reg(x[0], x[2], `${jlv === 'd' ? 'District' : 'Sub-district'} · ${x[3]}`, `<div class="facts"><div><b>${big(x[4])}</b><span>jobs</span></div><div><b>${big(x[5])}</b><span>resident workers</span></div><div><b>${x[6]}</b><span>jobs per resident worker</span></div><div><b>${pc(x[7])}</b><span>of resident workers work inside</span></div></div>`));
+    const byR = {}; D.jh[jlv].forEach(x => byR[x[3]] = (byR[x[3]] || 0) + 1);
+    const role = Object.fromEntries(D.jh.d.filter(x => x[1] === metro).map(x => [x[0], x[3]]));
+    v.innerHTML = `<div class="grid"><div>${mapCard(ROLE.map(k => `<span><i style="background:${RC[k]}"></i>${k}</span>`).join(''))}</div><div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>Jobs per resident worker</h3><p class="muted">LODES 2024 commutes (all jobs, cross-state flows included). Employment centre 2.0+, job-rich 1.25–2, balanced 0.8–1.25, residential 0.5–0.8, bedroom under 0.5. The map shades districts.</p>${sumBars(ROLE.map(k => [k, byR[k] || 0, (byR[k] || 0) + ' ' + (jlv === 'd' ? 'districts' : 'sub-districts')]), k => RC[k])}</div>`}</div></div>
+      <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1">${esc(mt)}</h3><button type="button" class="btn" id="jlv">${jlv === 'd' ? 'Show sub-districts' : 'Show districts'}</button></div>
+      ${tableHTML([['name', jlv === 'd' ? 'District' : 'Sub-district'], ['role', 'Role', 0, k => chip(k, RC)], ['jobs', 'Jobs', 1, big], ['res', 'Resident workers', 1, big], ['r', 'Jobs per worker', 1], ['self', 'Work inside', 1, pc]], L.map(x => ({ id: x[0], v: [x[2], x[3], x[4], x[5], x[6], x[7]] })), 'list')}</div>${tabNote()}`;
+    drawMap(id => RC[role[id]]);
+  } else if (tab === 'hoods') {
+    if (!H) { v.innerHTML = '<p class="card load">Loading community areas…</p>'; return; }
+    const cnt = {}, pop = {}; H.forEach(x => { cnt[x[3]] = (cnt[x[3]] || 0) + 1; pop[x[3]] = (pop[x[3]] || 0) + x[4]; });
+    const types = Object.keys(cnt).sort((a, b) => pop[b] - pop[a]), cmap = Object.fromEntries(types.map((k, i) => [k, PAL[i % PAL.length]]));
+    const L = H.filter(x => x[2] === metro && (!q || x[1].toLowerCase().includes(q) || x[3].toLowerCase().includes(q)));
+    L.forEach(x => reg(x[0], x[1], `Community area · ${x[3]}`, `<div class="facts"><div><b>${big(x[4])}</b><span>residents 2025</span></div></div>`));
+    const mc = {}; H.filter(x => x[2] === metro).forEach(x => mc[x[3]] = (mc[x[3]] || 0) + x[4]);
+    v.innerHTML = `<div class="grid"><div class="card"><h3>All ${H.length.toLocaleString()} community areas, by residents</h3><p class="muted">First match: workplace district (3+ jobs per employed resident), student quarter (18–24s 30%+), seasonal and resort (seasonal homes 25%+), retirement (65+ 35%+), high-rise urban or suburban towers (homes in 20+ unit buildings 40%+), apartment neighbourhood (5+ units 50%+), pre-war (built before 1940 35%+), rural and small-town, new-growth (2000+ 45%+), postwar (1940–79 50%+), late-century (1980–99 40%+), else mixed-era. No race, ethnicity, birthplace, vote or religion field is read.</p>${sumBars(types.map(k => [k, pop[k], big(pop[k]) + ' · ' + cnt[k]]), k => cmap[k])}</div>
+      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || `<div class="card"><h3>${esc(mt)}</h3>${sumBars(types.filter(k => mc[k]).map(k => [k, mc[k], big(mc[k])]), k => cmap[k])}</div>`}</div></div>
+      <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">${esc(mt)}: ${L.length} community areas</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter community areas"></div>
+      ${tableHTML([['name', 'Community area'], ['type', 'Type', 0, k => chip(k, cmap)], ['pop', 'Residents', 1, big]], L.map(x => ({ id: x[0], v: [x[1], x[3], x[4]] })), 'list')}</div>${tabNote()}`;
+  } else if (tab === 'mom') {
+    const order = ['Broad-based growth', 'Led by', 'In step', 'Lagging', 'Shrinking'], col = k => ({ 'Broad-based growth': '#1d7a4f', 'Led by': '#2fb35a', 'In step': '#a3a3a3', 'Lagging': '#e08a00', 'Shrinking': '#c0392b' })[order.find(o => k.startsWith(o))];
+    const groups = {}; D.mom.forEach(x => { const k = order.find(o => x[3].startsWith(o)); groups[k] = (groups[k] || 0) + 1; });
+    const L = D.mom.filter(x => !q || x[1].toLowerCase().includes(q) || x[3].toLowerCase().includes(q));
+    L.forEach(x => reg('m' + x[0], x[1], `${x[2] === 'Metro' ? 'Metropolitan' : 'Micropolitan'} area · ${x[3]}`, `<div class="facts"><div><b>${x[5] > 0 ? '+' : ''}${x[5]}%</b><span>pillar jobs 2019–25</span></div><div><b>${x[6] > 0 ? '+' : ''}${x[6]}</b><span>points against the nation (+7.5%)</span></div><div><b>${big(x[4])}</b><span>pillar jobs 2019</span></div></div><p>Largest gain: ${esc(x[7])}. Largest loss: ${esc(x[8])}.</p>`));
+    v.innerHTML = `<div class="grid"><div class="card"><h3>${D.mom.length} CBSAs typed</h3><p class="muted">Jobs in the ten scored pillars' own industries (QCEW 2019 and 2025; Corporate Power left out, since its headquarters industries overlap Finance and Professional Services), against the nation's +7.5%. Growth 3+ points above the nation is broad-based, or led by a pillar when one holds half the net gain; within 3 points is in step; below, lagging or (jobs down) shrinking, naming the pillar with half the loss. A pillar is named only where most of its jobs are reported, not filled for suppression. It would replace or join the present growth pattern (population, jobs and home prices).</p>${sumBars(order.map(k => [k, groups[k] || 0, (groups[k] || 0) + ' CBSAs']), col)}<p class="muted">Counties: ${Object.entries(D.mom_counties).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${esc(k)} ${n}`).join(' · ')}.</p></div>
+      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || ''}</div></div>
+      <div class="card" style="margin-top:16px"><div class="ctl"><h3 style="margin:0;flex:1 1 100%">Metro and micro areas</h3><input type="search" id="q" placeholder="Filter by name or type" value="${esc(q)}" aria-label="Filter areas"></div>
+      ${tableHTML([['name', 'Area'], ['type', 'Type', 0, k => `<i class="dot" style="background:${col(k)}"></i>${esc(k)}`], ['ch', 'Change', 1, v => (v > 0 ? '+' : '') + v + '%'], ['vs', 'vs nation', 1, v => (v > 0 ? '+' : '') + v], ['j', 'Jobs 2019', 1, big]], L.map(x => ({ id: 'm' + x[0], v: [x[1], x[3], x[5], x[6], x[4]] })), 'list')}</div>${tabNote()}`;
+  } else if (tab === 'settle') {
+    const L = D.settle.filter(x => x[3] === metro);
+    L.forEach(x => reg('s' + x[0] + x[1], x[2] || x[1], CASE[x[0]], `<div class="facts"><div><b>${big(x[4])}</b><span>residents</span></div></div><p>${esc(x[5])}</p>`));
+    const n = {}, p = {}; D.settle.forEach(x => { n[x[0]] = (n[x[0]] || 0) + 1; p[x[0]] = (p[x[0]] || 0) + x[4]; });
+    v.innerHTML = `<div class="grid"><div class="card"><h3>Where the settlement type reads wrong</h3><p class="muted">Today each tract is typed by residents per square mile within 3 km, jobs per square mile and whether its county is metropolitan. Three kinds of case across the covered metros:</p>${sumBars(Object.keys(CASE).map(k => [CASE[k], p[k] || 0, big(p[k] || 0) + ' · ' + (n[k] || 0) + ' areas']), null)}
+      <p class="muted"><b>A</b>: suburb tracts 10+ km from any urban or dense-suburb tract of their metro, towns such as Salisbury NC, Anderson SC, Medina OH and Gallatin TN, which a metropolitan county cannot call a small town; a satellite-town class would fix them. <b>B</b>: urban by density but 75%+ single-family homes (La Puente, Eastpointe, Taylorsville): dense single-family suburbs; housing form could split urban into urban and dense single-family. <b>C</b>: barely occurs.</p></div>
+      <div style="display:grid;gap:16px;align-content:start">${panelHTML() || ''}</div></div>
+      <div class="card" style="margin-top:16px"><h3>${esc(mt)}: ${L.length} cases</h3>${L.length ? tableHTML([['name', 'Community area'], ['case', 'Case', 0, k => esc(CASE[k])], ['pop', 'Residents', 1, big], ['d', 'Detail']], L.map(x => ({ id: 's' + x[0] + x[1], v: [x[2] || x[1], x[0], x[4], x[5]] })), 'list') : '<p class="muted">None in this metro.</p>'}</div>${tabNote()}`;
+  }
+  sheet();
+}
+function sheet() {
+  const ids = Object.keys(notes).filter(id => notes[id].status || notes[id].text).sort((x, y) => (notes[y].updated || '').localeCompare(notes[x].updated || ''));
+  document.getElementById('sheet').innerHTML = ids.length ? `<thead><tr><th>Item</th><th>Tab</th><th>Mark</th><th>Note</th></tr></thead><tbody>${ids.map(id => `<tr><td>${esc(notes[id].name || id)}</td><td class="muted">${esc((TABS.find(t => t[0] === notes[id].tab) || ['', ''])[1])}</td><td>${mk(id)}</td><td>${esc(notes[id].text || '')}</td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="muted">Nothing marked yet.</td></tr></tbody>';
+}
+function pick(id) { sel = sel === id ? null : id; render(); const p = document.querySelector('.panel'); if (p && sel && window.innerWidth < 900) p.scrollIntoView({ block: 'nearest' }); }
+async function save(id, patch) {
+  const nm = id.startsWith('tab-') ? 'Overall: ' + (TABS.find(t => 'tab-' + t[0] === id) || ['', id])[1] : (items[id] ? items[id].name : id);
+  const cur = Object.assign({}, notes[id] || {}, patch, { item: id, tab, metro, name: nm, updated: new Date().toISOString() });
+  notes[id] = cur; sheet();
+  const s = document.getElementById('saved');
+  if (!db) { if (s) s.textContent = 'Kept in this tab only: open the page on claude.ai to save.'; return; }
+  try { await db.doc('notes/' + id).set(cur); if (s) s.textContent = 'Saved'; } catch (e) { if (s) s.textContent = 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,tr.row,th'); if (!t) return;
+  if (t.dataset.tab) { tab = t.dataset.tab; sel = null; sortK = null; q = ''; render(); }
+  else if (t.matches('tr.row')) pick(t.dataset.id);
+  else if (t.matches('th') && t.dataset.k) { sortD = sortK === t.dataset.k ? -sortD : -1; sortK = t.dataset.k; render(); }
+  else if (t.id === 'jlv') { jlv = jlv === 'd' ? 'sd' : 'd'; sel = null; render(); }
+  else if (t.id === 'zin' && zoom) svg.transition().call(zoom.scaleBy, 1.6);
+  else if (t.id === 'zout' && zoom) svg.transition().call(zoom.scaleBy, 1 / 1.6);
+  else if (t.dataset.st || t.id === 'savebtn') {
+    const box = t.closest('.card'), id = box.classList.contains('panel') ? sel : 'tab-' + tab, n = notes[id] || {}, text = box.querySelector('textarea').value;
+    save(id, t.dataset.st ? { status: n.status === t.dataset.st ? '' : t.dataset.st, text } : { text });
+    if (t.dataset.st) box.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === notes[id].status)));
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value.toLowerCase(); const pos = e.target.selectionStart; render(); const el = document.getElementById('q'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
+document.getElementById('metro').addEventListener('change', e => { metro = e.target.value; sel = null; render(); });
+(async () => {
+  try {
+    const [d, gg] = await Promise.all([fetch('data.json').then(r => r.json()), fetch('geo.json').then(r => r.json())]);
+    D = d; G = gg;
+    const ms = Object.entries(D.metros).sort((a, b) => a[1].localeCompare(b[1]));
+    document.getElementById('metro').innerHTML = ms.map(([k, t]) => `<option value="${esc(k)}"${k === metro ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    render();
+    fetch('hoods.json').then(r => r.json()).then(h => { H = h; render(); });
+  } catch (e) { document.getElementById('load').textContent = 'The data did not load. Reload the page to try again.'; }
+  try {
+    db = window.claude ? await window.claude.use('db') : null;
+    if (db) db.collection('notes').onSnapshot(snap => { const m = {}; snap.docs.forEach(x => { m[x.id] = Object.assign({}, x.data()); }); notes = m; if (D) { sheet(); document.querySelectorAll('tr.row').forEach(r => { const c = r.lastElementChild; if (c) c.innerHTML = mk(r.dataset.id); }); } }, () => { });
+    const s = document.getElementById('saved'); if (s && db) s.textContent = '';
+  } catch (e) { db = null; }
+})();
+}
+</script>
