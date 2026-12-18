@@ -812,7 +812,7 @@ points, no typology.
 
 ## Typologies release A: business centres, employment districts, payroll addresses (2026-12-18)
 
-Plan and decisions: `docs/specs/typologies-integration.md`; build: `regions/typologies/` (README there), `make typologies`
+Published as atlas v284-v285. Plan and decisions: `docs/specs/typologies-integration.md`; build: `regions/typologies/` (README there), `make typologies`
 before `make keys`.
 - **Payroll addresses** (`payroll_adjust.py`): 425 addresses where an employer reports staff who work elsewhere, 1.96M
   jobs: 297 school-district or college-system offices (1.48M; 290 go to their own district's schools by teachers, NCES

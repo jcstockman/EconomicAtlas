@@ -86,4 +86,4 @@ request.
 
 ## Release A built (2026-12-18)
 Stages 1-4 for the business centres and employment districts, and the payroll adjustment everywhere: see layers.md,
-"Typologies release A". check-app 33/33; page tests 61/61 at 1440 and 390 px (two new). Not yet published.
+"Typologies release A". check-app 33/33; page tests 61/61 at 1440 and 390 px (two new). Published as atlas v284-v285 (2026-12-18; 234 changed files, 78.5 MB, in two parts).
