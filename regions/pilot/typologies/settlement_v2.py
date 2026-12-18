@@ -1,7 +1,8 @@
 """Prototype settlement type v2 (owner's notes, 2026-12-18: "add satellite town; consider 'dense suburb' or similar for
 case B"). Starts from today's tract types (regions/atlas/tract_sources.py, via pilot_tracts.csv) in the covered metros:
-  1. dense single-family: an urban tract by residential density (not by jobs) with 75%+ of its occupied homes single-unit
-     (ACS B25127) becomes dense suburb
+  1. compact single-family: an urban tract by residential density (not by jobs) with 75%+ of its occupied homes
+     single-unit (ACS B25127); round 4 splits the rest of dense suburb at 4,000 residents per square mile: dense suburb
+     4,000-5,500, mid-density suburb 2,500-4,000
   2. satellite town: the metro's built-up area is the tracts typed urban, dense suburb or suburb, connected on land (50 m+
      of shared boundary); the part holding the CBD tract (regions/metros/job_centres.csv) and any part of 250,000+
      residents stay as typed; the tracts of every other part 8+ km (tract internal points) from those main parts (a
@@ -30,8 +31,22 @@ def main():
     new = {t: r['st'] for t, r in tr.items()}
     for t, r in tr.items():   # 1. dense single-family (urban by residents, not by jobs: under 10,000 jobs per sq mi)
         jd = (W[t][0] if t in W else 0) / max(lu.get(t, 0), 1e-3)
-        if r['st'] == 'urban' and single.get(t, 0) >= .75 and jd < 10000: new[t] = 'dense_suburb'
-    BU = {t for t, r in tr.items() if r['st'] in ('urban', 'dense_suburb', 'suburb')}
+        if r['st'] == 'urban' and single.get(t, 0) >= .75 and jd < 10000: new[t] = 'compact_single_family'
+    # round 4 (owner: dense suburb overrepresented, consider splits): the 2,500-5,500 band splits at 4,000 residents per
+    # square mile (the 3 km neighbourhood density of regions/atlas/tract_sources.py, on 2020 Gazetteer land)
+    import pickle
+    dp = os.path.join(a.cache, 'typ_area_density.pkl')
+    if os.path.exists(dp): dens = pickle.load(open(dp, 'rb'))
+    else:
+        sys.path.insert(0, os.path.join(R, 'atlas')); import tract_sources as ts; import zipfile, io
+        z = zipfile.ZipFile(os.path.join(a.cache, '2020_Gaz_tracts_national.zip')); rr = csv.reader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding='latin-1'), delimiter='\t')
+        h = [x.strip() for x in next(rr)]; gi, ls, la, lo = h.index('GEOID'), h.index('ALAND_SQMI'), h.index('INTPTLAT'), h.index('INTPTLONG')
+        land, pts = {}, {}
+        for q in rr: land[q[gi]] = float(q[ls]); pts[q[gi]] = (float(q[lo]), float(q[la]))
+        dens = ts.area_density(list(tr), {t: float(r['pop']) for t, r in tr.items()}, land, pts); pickle.dump(dens, open(dp, 'wb'))
+    for t, r in tr.items():
+        if new[t] == 'dense_suburb' and dens.get(t, 0) < 4000: new[t] = 'mid_density_suburb'
+    BU = {t for t, r in tr.items() if r['st'] in ('urban', 'dense_suburb', 'suburb')}   # built-up by today's types
     adj = collections.defaultdict(set)
     for (x, y), (kl, _) in tract_land.pairs().items():
         if x in BU and y in BU and kl >= 0.05 and tr[x]['metro'] == tr[y]['metro']: adj[x].add(y); adj[y].add(x)
