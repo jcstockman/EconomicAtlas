@@ -5,7 +5,8 @@
   - dense centres: not exactly one CBD per metro across dense and local centres (classify_centres.py positions)
   - a centre or district with no type, or a type outside the class lists
   - a tract in two clusters (dense centre, local centre, employment district)
-  - any typology script reading a race, ethnicity, birthplace, vote or religion field (by the field names it opens)
+  - any typology script reading a birthplace, vote or religion field (by the field names it opens); race and ethnicity
+    may be used in typologies since 2026-12-19 (owner's rule)
 With --types (release B, after make atlas): every community area has a neighbourhood type, a jobs-housing role and a
 momentum grade in out/types.json, sub-districts and districts their roles, and indicators.json the nine settlement classes
 with a type for every community area.
@@ -52,9 +53,9 @@ def main():
         seen.update(r['tract_geoid'] for r in csv.DictReader(open(f)))
     two = [t for t, v in seen.items() if v > 1]
     if two: bad.append(f'{len(two)} tracts in two clusters: ' + ', '.join(two[:8]))
-    # field names of the ACS race, ethnicity and birthplace tables, the atlas's race and birthplace shares, and the
-    # politics and religion files (votes, adherents); code lines only (docstrings, comments and notes describe the rule)
-    banned = re.compile(r"\b(B02001|B03002|B03003|B05002|B05006|share_hispanic|share_nh_\w*|share_foreign_born|foreign_born|\w*_votes|votes_\w*|dem_|rep_|rel_\w+|adherents?|politics_\w+)\b", re.I)
+    # field names of the ACS birthplace tables and shares, and the politics and religion files (votes, adherents); code lines
+    # only (docstrings, comments and notes describe the rule). Race and ethnicity may be used in typologies (2026-12-19).
+    banned = re.compile(r"\b(B05002|B05006|share_foreign_born|foreign_born|\w*_votes|votes_\w*|dem_|rep_|rel_\w+|adherents?|politics_\w+)\b", re.I)
     for f in glob.glob(os.path.join(HERE, '*.py')):
         if os.path.basename(f) == 'check_typologies.py': continue
         doc = False

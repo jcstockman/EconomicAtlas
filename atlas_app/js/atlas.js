@@ -144,7 +144,7 @@
         <dt>Geography</dt><dd>OMB areas (counties, metro and micro areas, divisions, combined areas) and the atlas geography: metro areas of 500k+, sub-metros, districts, atlas units (large counties cut into pieces), subareas inside them, and community areas (official neighbourhoods or like tracts grouped, mostly 12,000–50,000 residents) inside those.</dd>
         <dt>Estimated values</dt><dd>Some county-only sources (BEA, QCEW) are shared to pieces, sub-districts and community areas by allocation keys; they are marked estimated or keyed, and keyed values are not ranked.</dd>
       </dl>
-      <p class="note">Race and ethnicity never enter pillar points, scores, typologies or groupings. The Metro Viewer shows them and, unless you switch it off, compares them like its other indicators. <button type="button" class="lnk" data-p="about">About the atlas, sources and method changes</button></p>
+      <p class="note">Race and ethnicity never enter pillar points, scores or groupings; typologies may use them. The Metro Viewer shows them and, unless you switch it off, compares them like its other indicators. <button type="button" class="lnk" data-p="about">About the atlas, sources and method changes</button></p>
     </div>`;
   }
 
@@ -165,7 +165,7 @@
       <h3>Rules</h3><ul>
         <li>Each data series counts once, in one pillar.</li>
         <li>Context layers and outcomes are described, never turned into points.</li>
-        <li>Race and ethnicity never enter pillar points, scores, indices, typologies or groupings. The Metro Viewer shows the census groups’ shares and, while “Compare by race and ethnicity” is on (the default), ranks, maps and matches similar areas on them like its other indicators; switched off, they are shown on fixed bands with no rank and left out of similar areas.</li>
+        <li>Race and ethnicity never enter pillar points, scores, indices or groupings. Typologies may use them (the owner’s rule, 2026-12-19; none does yet). The Metro Viewer shows the census groups’ shares and, while “Compare by race and ethnicity” is on (the default), ranks, maps and matches similar areas on them like its other indicators; switched off, they are shown on fixed bands with no rank and left out of similar areas.</li>
         <li>The Composite and Regions are views you control, not official rankings.</li></ul>
       <h3>Sources by pillar</h3><table class="spec"><tbody>${srcs}</tbody></table>
       <details class="more"><summary>Method decisions and changes (${at.decisions.length})</summary><p class="note">In the order adopted; a later decision can supersede an earlier one, as marked.</p><ul>${dec}</ul></details>

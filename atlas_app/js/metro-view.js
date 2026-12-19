@@ -99,7 +99,7 @@
   // race and ethnicity shares (ACS B03002: Hispanic of any race, then seven groups not Hispanic; together every resident once):
   // compared like every other indicator (ranks, the four colour scales, Overall and People and housing peers) while
   // "Compare by race and ethnicity" is on (the default, remembered per browser); off, they are shown with no rank, mapped on
-  // fixed bands the same for every area, and left out of the peer sets. Never used in typologies, indices or pillar scores.
+  // fixed bands the same for every area, and left out of the peer sets. Never used in indices or pillar scores; typologies may use them (2026-12-19).
   const RACE = ['share_hispanic', 'share_nh_white', 'share_nh_black', 'share_nh_asian', 'share_nh_aian', 'share_nh_nhpi', 'share_nh_other', 'share_nh_two'];
   const NORANK = new Set(RACE);
   const RACE_SHORT = { share_hispanic: 'Hispanic or Latino', share_nh_white: 'White', share_nh_black: 'Black', share_nh_asian: 'Asian', share_nh_aian: 'American Indian and Alaska Native', share_nh_nhpi: 'Native Hawaiian and Pacific Islander', share_nh_other: 'Some other race', share_nh_two: 'Two or more races' };

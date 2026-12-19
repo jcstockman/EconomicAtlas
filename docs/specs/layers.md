@@ -1116,3 +1116,6 @@ Decision: keep the viewer as it is and fix the wording. The rule now reads: race
 scores, indices, typologies or groupings; the Metro Viewer shows the census groups' shares and, while "Compare by race and
 ethnicity" is on (the default), compares them like its other indicators; switched off, they are shown on fixed bands with
 no rank and left out of similar areas. Changed: `atlas_app/js/atlas.js` (home, About) and two registry notes.
+Amended the same day by the owner: **typologies may use race and ethnicity**; pillar points, scores, indices and
+groupings still may not. No typology uses them yet. The home page, About, a registry note and the typology check
+(`regions/typologies/check_typologies.py`, which still bars birthplace, vote and religion fields) follow the new rule.
