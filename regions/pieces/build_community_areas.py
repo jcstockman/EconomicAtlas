@@ -154,7 +154,7 @@ def inputs(tracts, parent, c20, kids, km):
                     place_of_block[bl] = ss + pl
     mcd_name = {}   # county subdivisions that are active governments (towns, townships): FUNCSTAT A
     with zipfile.ZipFile(bx.fetch(GAZ_COUSUB)) as z, z.open(z.namelist()[0]) as fh:
-        r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [x.strip() for x in next(r)]
+        r = csv.reader(io.TextIOWrapper(fh, encoding="utf-8"), delimiter="\t"); h = [x.strip() for x in next(r)]
         for row in r:
             d = dict(zip(h, [x.strip() for x in row]))
             if d["FUNCSTAT"] == "A":
@@ -193,7 +193,7 @@ def inputs(tracts, parent, c20, kids, km):
             plc[t] = top[0][0] if top and top[0][0] and pop[t] > 0 and top[0][1] >= 0.5 * pop[t] else None
     gaz = {}
     with zipfile.ZipFile(bx.fetch(GAZ)) as z, z.open(z.namelist()[0]) as fh:
-        r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [x.strip() for x in next(r)]
+        r = csv.reader(io.TextIOWrapper(fh, encoding="utf-8"), delimiter="\t"); h = [x.strip() for x in next(r)]
         for row in r:
             d = dict(zip(h, [x.strip() for x in row])); gaz[d["GEOID"]] = d["NAME"]
     gaz.update(mcd_name)
@@ -434,7 +434,7 @@ def inputs17(tracts, parent, c20, pop, geo, adj0):
     adjl, landlen = land_adjacency(tracts, parent, geo, c20)
     land, pts = {}, {}
     with zipfile.ZipFile(bx.fetch(GAZ_TRACT)) as z, z.open(z.namelist()[0]) as fh:
-        r = csv.reader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter="\t"); h = [x.strip() for x in next(r)]
+        r = csv.reader(io.TextIOWrapper(fh, encoding="utf-8"), delimiter="\t"); h = [x.strip() for x in next(r)]
         for row in r:
             d = dict(zip(h, [x.strip() for x in row]))
             if d["GEOID"] in tracts:

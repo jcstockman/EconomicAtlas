@@ -61,7 +61,7 @@ id,level,name,confidence,note
 13820-D05,district,"North Jefferson, St. Clair & Walker",high,3.1: 3.1 review
 13820-D06,district,"Birmingham, Hoover & Bessemer",high,3.1: 3.1 review
 13820-D07,district,"Shelby, Chilton & Bibb",high,3.1: 3.1 review
-14260-D04,district,"Ada, Gem & Owyhee",high,3.1: 3.1 review
+14260-D04,district,"Meridian, Eagle & Kuna",high,3.1: 3.1 review
 14260-D05,district,Boise,high,3.1: 3.1 review
 14260-D06,district,Caldwell & Middleton,high,3.1: 3.1 review
 14260-D07,district,City of Nampa,high,3.1: 3.1 review
@@ -101,8 +101,8 @@ id,level,name,confidence,note
 16740-D26,district,Cabarrus County,high,3.1: 3.1 review
 16740-S07,subregion,"Cabarrus, Iredell & Gaston",high,3.0: kept
 16740-S08,subregion,"York, Lancaster & Union",high,3.0: kept
-16740-S09,subregion,Mecklenburg,high,3.0: kept
-16860-D04,district,Hamilton County,high,3.2: 3.2 fix
+16740-S09,subregion,Charlotte & Mecklenburg,high,3.0: kept
+16860-D04,district,Chattanooga & Hamilton County,high,3.2: 3.2 fix
 16860-D05,district,Northwest Georgia & Sequatchie Valley,high,3.2: 3.2 fix
 16980-D32,district,South & Southwest Cook,high,3.1: 3.1 review
 16980-D54,district,Oak Park & Near West Suburbs,high,3.1: 3.1 review
@@ -150,7 +150,7 @@ id,level,name,confidence,note
 17820-D08,district,"Tri-Lakes, Black Forest & Teller County",high,3.1: 3.1 review
 17900-D07,district,"Columbia, Kershaw & Fairfield",high,3.1: 3.1 review
 17900-D08,district,Lexington County & Lower Richland,high,3.1: 3.1 review
-18140-D13,district,"Fairfield, Pickaway, Perry & Hocking",high,3.2: 3.2 fix
+18140-D13,district,"Lancaster, Circleville & Hocking",high,3.2: 3.2 fix
 18140-D14,district,"Columbus: Downtown, East & South Sides",high,3.1: 3.1 review
 18140-D15,district,"Delaware, Union & Madison",high,3.1: 3.1 review
 18140-D16,district,"West Columbus, Grove City & Upper Arlington",high,3.1: 3.1 review
@@ -170,7 +170,7 @@ id,level,name,confidence,note
 19100-D60,district,North & Northwest Fort Worth,high,3.1: 3.1 review
 19100-D61,district,Northeast Tarrant,high,3.1: 3.1 review
 19100-D62,district,"South Dallas, Pleasant Grove & Seagoville",high,3.1: 3.1 review
-19100-D63,district,Grand Prairie & Best Southwest,high,3.1: 3.1 review
+19100-D63,district,Best Southwest Cities,high,3.1: 3.1 review
 19100-D64,district,Dallas: West & Southwest,high,3.1: 3.1 review
 19100-D65,district,Parker & Wise,high,3.1: 3.1 review
 19100-D66,district,Johnson County,high,3.1: 3.1 review
@@ -214,7 +214,7 @@ id,level,name,confidence,note
 21340-D06,district,Eastside & Mission Valley,high,3.1: 3.1 review
 21340-D07,district,Lower Valley & Horizon City,high,3.1: 3.1 review
 22220-D02,district,Benton County,high,3.1: 3.1 review
-22220-D03,district,Washington & Madison,high,3.1: 3.1 review
+22220-D03,district,"Fayetteville, Springdale & Madison County",high,3.1: 3.1 review
 23420-D09,district,"Southeast Fresno, Clovis & Sanger",high,3.1: 3.1 review
 23420-D10,district,Central & North Fresno,high,3.1: 3.1 review
 23420-D11,district,"Kerman, Coalinga & Selma",high,3.1: 3.1 review
@@ -556,7 +556,7 @@ id,level,name,confidence,note
 40140-D36,district,Temecula & Murrieta,high,3.1: 3.1 review
 40140-D37,district,"Redlands, Highland & Yucaipa",high,3.1: 3.1 review
 40140-D38,district,City of San Bernardino,high,3.1: 3.1 review
-40140-D39,district,Lake Elsinore & Temescal Valley,high,3.1: 3.1 review
+40140-D39,district,"Lake Elsinore, Wildomar & Mead Valley",high,3.1: 3.1 review
 40140-D40,district,Perris & Menifee,high,3.1: 3.1 review
 40140-S07,subregion,San Bernardino County,high,3.0: kept
 40140-S08,subregion,Riverside County,high,3.0: kept
@@ -704,7 +704,7 @@ id,level,name,confidence,note
 48620-D04,district,"Derby, Andover & El Dorado",high,3.1: 3.1 review
 48620-D05,district,Newton & North Sedgwick County,high,3.1: 3.1 review
 49180-D03,district,"Davidson, Davie & Yadkin",high,3.1: 3.1 review
-49180-D06,district,Forsyth & Stokes Counties,high,3.1: 3.1 review
+49180-D06,district,"Winston-Salem, Forsyth & Stokes",high,3.1: 3.1 review
 49340-D03,district,"Fitchburg, Leominster & Gardner",high,3.1: 3.1 review
 49340-D04,district,Worcester,high,3.1: 3.1 review
 49340-D05,district,Blackstone Valley & South County,high,3.1: 3.1 review

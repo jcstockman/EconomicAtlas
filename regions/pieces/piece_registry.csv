@@ -4,7 +4,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 01089-01,01089,01089010905,"Meridianville, Harvest & Hazel Green",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 01089-02,01089,01089010612,Huntsville,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 01089-03,01089,01089010905,Huntsville,active,3.1,3.1: a district part of its county (geography release 3.1)
-01089-04,01089,01089010504,"Hazel Green, Harvest & Monrovia",active,3.1,3.1: a district part of its county (geography release 3.1)
+01089-04,01089,01089010504,"Madison, Hazel Green & Harvest",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 04013-01,04013,04013061013,"Buckeye, Goodyear & Avondale",retired,1.0,1.4: Maricopa re-split on sub-county 2025 estimates (was Central & West Phoenix); renamed after local review (was Outer West Valley: Surprise & Goodyear); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 04013-02,04013,04013522903,"Gilbert, Chandler & Queen Creek",retired,1.0,"1.4: Maricopa re-split on sub-county 2025 estimates (was Tempe, Chandler & South Mountain); 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match); 3.1: retired in the geography 3.1 re-cut"
 04013-03,04013,04013104215,Glendale & South Peoria,retired,1.0,"1.4: Maricopa re-split on sub-county 2025 estimates (was West Valley); renamed after local review (was North Phoenix, Glendale & Peoria); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut"
@@ -183,7 +183,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06065-14,06065,06065043823,"Moreno Valley, Hemet & Beaumont",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 06065-15,06065,06065040609,"Corona, Jurupa Valley & Eastvale",active,3.1,3.1: a district part of its county (geography release 3.1)
 06065-16,06065,06065043235,Temecula & Murrieta,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
-06065-17,06065,06065042733,Lake Elsinore & Temescal Valley,active,3.1,3.1: a district part of its county (geography release 3.1)
+06065-17,06065,06065042733,"Lake Elsinore, Wildomar & Mead Valley",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 06065-18,06065,06065042726,Perris & Menifee,active,3.1,3.1: a district part of its county (geography release 3.1)
 06065-19,06065,06065044507,Coachella Valley & Blythe,active,3.2,3.2: a district part of its county (geography release 3.2)
 06067-01,06067,06067005101,"Sacramento, Elk Grove & Rancho Cordova",retired,1.0,3.0: retired in the geography 3.0 re-cut
@@ -237,7 +237,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06073-24,06073,06073013317,"Chula Vista, National City & Imperial Beach",active,3.2,3.2: a district part of its county (geography release 3.2)
 06075-01,06075,06075035300,West & Central San Francisco,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 06075-02,06075,06075060701,Downtown & Southeast San Francisco,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-06075-03,06075,06075017903,East Oakland & Alameda,active,3.0,3.0: a district part of its county (geography release 3.0)
+06075-03,06075,06075017903,Treasure Island,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 06075-04,06075,06075035300,San Francisco: North & West,active,3.1,3.1: a district part of its county (geography release 3.1)
 06075-05,06075,06075060701,"San Francisco: Mission, SoMa & Southeast",active,3.1,3.1: a district part of its county (geography release 3.1)
 06077-01,06077,06077003219,Stockton,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -284,7 +284,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 08005-01,08005,08005083100,Aurora: Four Square Mile & Heather Ridge,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08005-02,08005,08005085900,"Littleton, Englewood & Cherry Creek",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08005-03,08005,08005085100,"Castle Rock, Parker & Lone Tree",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-08005-04,08005,08005006854,Denver: University Park & Hampden,active,3.0,3.0: a district part of its county (geography release 3.0)
+08005-04,08005,08005006854,Glendale & Holly Hills,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 08005-05,08005,08005085900,Aurora: Heather Ridge & Mission Viejo,active,3.1,3.1: a district part of its county (geography release 3.1)
 08005-06,08005,08005085100,"Littleton, Englewood & Cherry Hills Village",active,3.1,3.1: a district part of its county (geography release 3.1)
 08031-01,08031,08031008388,East Denver,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -346,7 +346,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12031-09,12031,12031013723,"Jacksonville: Downtown, Westside & Northside",active,3.2,3.2: a district part of its county (geography release 3.2)
 12031-10,12031,12031010301,West Jacksonville & Baker County,active,3.2,3.2: a district part of its county (geography release 3.2)
 12033-01,12033,12033003603,Escambia County,active,3.0,3.0: a district part of its county (geography release 3.0)
-12033-02,12033,12033002500,"Navarre, Midway & Gulf Breeze",active,3.0,3.0: a district part of its county (geography release 3.0)
+12033-02,12033,12033002500,Pensacola Beach,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 12057-01,12057,12057000601,Tampa & Northwest Hillsborough,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 12057-02,12057,12057013407,"Brandon, Plant City & South County",retired,1.0,renamed 1.3.1 (was Brandon & South County): local review; 3.0: retired in the geography 3.0 re-cut
 12057-03,12057,12057011019,"New Tampa, USF & Temple Terrace",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -354,7 +354,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12057-05,12057,12057011019,Tampa,active,3.0,3.0: a district part of its county (geography release 3.0)
 12057-06,12057,12057013913,"Brandon, Plant City & Temple Terrace",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12057-07,12057,12057013916,Riverview & South County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-12057-08,12057,12057010216,Wesley Chapel & Land O' Lakes,active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-08,12057,12057010216,Pebble Creek,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 12057-09,12057,12057013916,"Brandon, Riverview & South Shore",active,3.1,3.1: a district part of its county (geography release 3.1)
 12057-10,12057,12057012103,East Hillsborough,active,3.1,3.1: a district part of its county (geography release 3.1)
 12071-01,12071,12071050311,"Fort Myers, Estero & Bonita Springs",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
@@ -390,7 +390,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12095-09,12095,12095016802,"Orlando, Meadow Woods & Lake Nona",active,3.1,3.1: a district part of its county (geography release 3.1)
 12095-10,12095,12095016736,East Orange & Alafaya,active,3.1,3.1: a district part of its county (geography release 3.1)
 12097-01,12097,12097042800,Osceola County,active,3.0,3.0: a district part of its county (geography release 3.0)
-12097-02,12097,12097042201,"Meadow Woods, Lake Nona & Oak Ridge",active,3.0,3.0: a district part of its county (geography release 3.0)
+12097-02,12097,12097042201,Northwest Kissimmee,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 12099-01,12099,12099005952,South County: Boca Raton & Boynton Beach,retired,1.0,3.0: retired in the geography 3.0 re-cut
 12099-02,12099,12099980100,"West Palm Beach, North County & Glades",retired,1.0,3.0: retired in the geography 3.0 re-cut
 12099-03,12099,12099007774,"Boca Raton, Delray Beach & Boynton Beach",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -415,7 +415,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12111-03,12111,12111380700,Fort Pierce & Lakewood Park,active,3.1,3.1: a district part of its county (geography release 3.1)
 12115-01,12115,12115001403,"Sarasota, Fruitville & Palmer Ranch",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12115-02,12115,12115002716,"Venice, North Port & Englewood",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-12115-03,12115,12115000802,"South Bradenton, Bayshore Gardens & Palma",active,3.0,3.0: a district part of its county (geography release 3.0)
+12115-03,12115,12115000802,Longboat Key (Sarasota County),active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 12115-04,12115,12115002716,"Venice, North Port & Englewood",active,3.1,3.1: a district part of its county (geography release 3.1)
 12115-05,12115,12115001702,"Sarasota, Bee Ridge & Fruitville",active,3.1,3.1: a district part of its county (geography release 3.1)
 12127-01,12127,12127090306,West & Southeast Volusia,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -502,7 +502,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 17197-02,17197,17197881108,Joliet & Shorewood,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 17197-03,17197,17197880323,Naperville,active,3.0,3.0: a district part of its county (geography release 3.0)
 17197-04,17197,17197883505,"Joliet, New Lenox & Frankfort",active,3.1,3.1: a district part of its county (geography release 3.1)
-17197-05,17197,17197880314,"Romeoville, Plainfield & Crest Hill",active,3.1,3.1: a district part of its county (geography release 3.1)
+17197-05,17197,17197880314,"Bolingbrook, Romeoville & Plainfield",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 18089-01,18089,18089042000,"Hammond, Gary & Merrillville",active,3.1,3.1: a district part of its county (geography release 3.1)
 18089-02,18089,18089042901,"Crown Point, Schererville & St. John",active,3.1,3.1: a district part of its county (geography release 3.1)
 18097-01,18097,18097390409,North & East Indianapolis,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: retired in the geography 3.0 re-cut
@@ -521,15 +521,15 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 19153-03,19153,19153011027,"Urbandale, Clive & Windsor Heights",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 19153-04,19153,19153010602,Des Moines: East & South Sides,active,3.1,3.1: a district part of its county (geography release 3.1)
 19153-05,19153,19153010216,"Ankeny, Urbandale & Johnston",active,3.1,3.1: a district part of its county (geography release 3.1)
-19153-06,19153,19153011028,"Indianola, Norwalk & Winterset",active,3.1,3.1: a district part of its county (geography release 3.1)
+19153-06,19153,19153011028,Airport & Southeast West Des Moines,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 20091-01,20091,20091053801,Johnson County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 20091-02,20091,20091053302,South Overland Park & Leawood,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 20091-03,20091,20091052805,"Overland Park, Olathe & Lenexa",active,3.1,3.1: a district part of its county (geography release 3.1)
 20091-04,20091,20091053801,"Gardner, Spring Hill & Miami County",active,3.1,3.1: a district part of its county (geography release 3.1)
 20173-01,20173,20173010301,Wichita,active,3.0,3.0: a district part of its county (geography release 3.0)
 20173-02,20173,20173010302,"Derby, Haysville & Mulvane",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-20173-03,20173,20173010302,"Newton, Bel Aire & Valley Center",active,3.1,3.1: a district part of its county (geography release 3.1)
-20173-04,20173,20173010007,"Derby, Mulvane & Wellington",active,3.1,3.1: a district part of its county (geography release 3.1)
+20173-03,20173,20173010302,"Bel Aire, Valley Center & Maize",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
+20173-04,20173,20173010007,"Derby, Haysville & Mulvane",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 21067-01,21067,21067003913,Lexington: East & Southeast,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 21067-02,21067,21067004208,Lexington: Southwest & Gardenside,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 21067-03,21067,21067003913,Lexington: Downtown & Southwest,active,3.1,3.1: a district part of its county (geography release 3.1)
@@ -568,8 +568,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 24033-04,24033,24033980000,Northern & Central Prince George's,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 24033-05,24033,24033801311,"Suitland, Oxon Hill & Camp Springs",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 24033-06,24033,24033980000,Northern & Central Prince George's,active,3.1,3.1: a district part of its county (geography release 3.1)
-24033-07,24033,24033800701,"Bowie, Mitchellville & Westphalia",active,3.1,3.1: a district part of its county (geography release 3.1)
-25005-01,25005,25005632200,"Attleboro, Taunton & Somerset",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
+24033-07,24033,24033800701,Central & Southern Prince George's,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
+25005-01,25005,25005632200,"Taunton, Attleboro & North Attleborough",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.3.1: renamed (naming review 2026-12-19)
 25005-02,25005,25005646101,"Fall River, Dartmouth & Westport",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 25009-01,25009,25009250800,Merrimack Valley & Cape Ann,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 25009-02,25009,25009203100,"Lynn, Salem & Peabody",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
@@ -592,7 +592,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 26081-01,26081,26081004400,"Grand Rapids, Wyoming & Kentwood",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.2: retired in the geography 3.2 re-cut
 26081-02,26081,26081010602,"Walker, Plainfield & Grandville",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26081-03,26081,26081010602,"Plainfield, Rockford & Cannon",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-26081-04,26081,26081011701,"Walker, Grand Haven & Spring Lake",active,3.1,3.1: a district part of its county (geography release 3.1)
+26081-04,26081,26081011701,Walker,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 26081-05,26081,26081011801,"Grand Rapids, Wyoming & Kentwood",active,3.2,3.2: a district part of its county (geography release 3.2)
 26081-06,26081,26081010602,"Plainfield, Rockford & Cannon",active,3.2,3.2: a district part of its county (geography release 3.2)
 26099-01,26099,26099224001,"Sterling Heights, Clinton & Macomb Township",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -634,8 +634,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 27123-02,27123,27123042402,Suburban Ramsey County,active,3.1,3.1: a district part of its county (geography release 3.1)
 27171-01,27171,27171101101,"Buffalo, Monticello & Delano",active,3.1,3.1: a district part of its county (geography release 3.1)
 27171-02,27171,27171100102,"St. Michael, Albertville & Otsego",active,3.1,3.1: a district part of its county (geography release 3.1)
-28049-01,28049,28049010304,"Jackson & Clinton, Byram & Crystal Springs",active,3.0,3.0: a district part of its county (geography release 3.0)
-28049-02,28049,28049001400,"Pearl, Brandon & Fannin",active,3.0,3.0: a district part of its county (geography release 3.0)
+28049-01,28049,28049010304,"Jackson, Clinton, Byram & Raymond",active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
+28049-02,28049,28049001400,East Jackson,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 28089-01,28089,28089030402,"Livingston, Yazoo City & Durant",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 28089-02,28089,28089030301,Madison & Ridgeland,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 28123-01,28123,28123020200,"Canton, Yazoo City & Holmes County",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
@@ -645,10 +645,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 29047-01,29047,29047021313,Kansas City North & Gladstone,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 29047-02,29047,29047021900,"Liberty, Kearney & Smithville",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 29047-03,29047,29047021313,Kansas City: Shoal Creek,active,3.1,3.1: a district part of its county (geography release 3.1)
-29047-04,29047,29047022100,Riverside & Weatherby Lake,active,3.1,3.1: a district part of its county (geography release 3.1)
+29047-04,29047,29047022100,North Kansas City,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 29077-01,29077,29077002502,Springfield City,active,3.1,3.1: a district part of its county (geography release 3.1)
 29077-02,29077,29077004802,Republic & Battlefield,active,3.1,3.1: a district part of its county (geography release 3.1)
-29077-03,29077,29077004700,"Strafford, Rogersville & Marshfield",active,3.1,3.1: a district part of its county (geography release 3.1)
+29077-03,29077,29077004700,Strafford & East Springfield,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 29095-01,29095,29095013904,Eastern Jackson County,active,3.0,3.0: a district part of its county (geography release 3.0)
 29095-02,29095,29095014300,Kansas City: Blue Hills & Hickman Mills,active,3.0,3.0: a district part of its county (geography release 3.0)
 29165-01,29165,29165030401,Parkville & Platte City,active,3.0,3.0: a district part of its county (geography release 3.0)
@@ -660,8 +660,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 29189-05,29189,29189221503,West County,active,3.1,3.1: a district part of its county (geography release 3.1)
 29189-06,29189,29189220601,South County,active,3.1,3.1: a district part of its county (geography release 3.1)
 31055-01,31055,31055003000,Omaha,active,3.0,3.0: a district part of its county (geography release 3.0)
-31055-02,31055,31055007318,"Elkhorn, Blair & Wahoo",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
-31055-03,31055,31055007459,"Papillion, La Vista & Ralston",active,3.1,3.1: a district part of its county (geography release 3.1)
+31055-02,31055,31055007318,Elkhorn & Northwest Douglas County,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.3.1: renamed (naming review 2026-12-19)
+31055-03,31055,31055007459,Ralston,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 32003-01,32003,32003003646,Centennial Hills & Northwest Las Vegas,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 32003-02,32003,32003005114,Henderson & East Valley,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 32003-03,32003,32003002962,Strip & Southwest Valley,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -717,7 +717,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 35043-01,35043,35043010731,Rio Rancho,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 35043-02,35043,35043010601,"Corrales, Bernalillo & Placitas",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36001-01,36001,36001013604,Albany County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-36001-02,36001,36001014616,"Bethlehem, Guilderland & Cobleskill",active,3.0,3.0: a district part of its county (geography release 3.0)
+36001-02,36001,36001014616,"Bethlehem, Guilderland & the Hilltowns",active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 36001-03,36001,36001013604,Colonie & Cohoes,active,3.1,3.1: a district part of its county (geography release 3.1)
 36001-04,36001,36001002000,City of Albany,active,3.1,3.1: a district part of its county (geography release 3.1)
 36005-01,36005,36005023600,South & East Bronx,retired,1.0,3.0: retired in the geography 3.0 re-cut
@@ -805,7 +805,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 37063-01,37063,37063001808,Durham,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 37063-02,37063,37063002100,Person County & Oak Grove,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 37063-03,37063,37063001808,Durham: Downtown & South,active,3.1,3.1: a district part of its county (geography release 3.1)
-37063-04,37063,37063002019,Carrboro & Hillsborough & Chapel Hill,active,3.1,3.1: a district part of its county (geography release 3.1)
+37063-04,37063,37063002019,South Durham & East Chapel Hill,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 37067-01,37067,37067004007,Winston-Salem & West Forsyth,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 37067-02,37067,37067003703,Winston-Salem: Ardmore & South Side,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 37081-01,37081,37081012803,Greensboro,active,3.0,3.0: a district part of its county (geography release 3.0)
@@ -848,7 +848,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 39041-01,39041,39041011604,Sunbury & Hyatts & Powell & North Westerville,active,3.0,3.0: a district part of its county (geography release 3.0); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 39041-02,39041,39041012400,Columbus: North Linden & Far North,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.2: retired in the geography 3.2 re-cut
 39041-03,39041,39041012400,Columbus: Clintonville & Far North & Dublin,active,3.2,3.2: a district part of its county (geography release 3.2)
-39045-01,39045,39045030601,"Lancaster, Pickerington & New Lexington",active,3.0,3.0: a district part of its county (geography release 3.0)
+39045-01,39045,39045030601,Lancaster & Pickerington,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 39045-02,39045,39045032701,Columbus: Southeast & Far East,active,3.0,3.0: a district part of its county (geography release 3.0)
 39049-01,39049,39049006410,Central & West Columbus,retired,1.0,3.0: retired in the geography 3.0 re-cut
 39049-02,39049,39049980000,East Columbus: Westerville & Gahanna,retired,1.0,3.0: retired in the geography 3.0 re-cut
@@ -862,7 +862,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 39049-10,39049,39049006241,"Dublin, Worthington & Northwest Columbus",active,3.1,3.1: a district part of its county (geography release 3.1)
 39049-11,39049,39049007209,"Westerville, Gahanna & New Albany",active,3.1,3.1: a district part of its county (geography release 3.1)
 39049-12,39049,39049009390,"Reynoldsburg, Pataskala & Johnstown",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-39049-13,39049,39049009390,"Reynoldsburg, Pataskala & Johnstown",active,3.2,3.2: a district part of its county (geography release 3.2)
+39049-13,39049,39049009390,Reynoldsburg (Franklin County),active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
 39049-14,39049,39049009520,"Canal Winchester, Groveport & Obetz",active,3.2,3.2: a district part of its county (geography release 3.2)
 39061-01,39061,39061024322,"Cincinnati, Blue Ash & Loveland",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 39061-02,39061,39061026002,"Cincinnati West Side, Colerain & Forest Park",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -892,7 +892,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 40017-05,40017,40017301407,Mustang & Southwest Oklahoma City,active,3.1,3.1: a district part of its county (geography release 3.1)
 40027-01,40027,40027200800,Norman & McClain & Moore,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 40027-02,40027,40027202205,Oklahoma City: Southeast & Tinker,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-40027-03,40027,40027201700,"Far West Oklahoma City, El Reno & Piedmont",active,3.0,3.0: a district part of its county (geography release 3.0)
+40027-03,40027,40027201700,Oklahoma City (Cleveland County West),active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 40027-04,40027,40027202205,Norman & Noble,active,3.1,3.1: a district part of its county (geography release 3.1)
 40109-01,40109,40109108535,"Oklahoma City, Midwest City & Del City",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 40109-02,40109,40109108106,Edmond & North Oklahoma City,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -902,7 +902,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 40109-06,40109,40109108535,Oklahoma City,active,3.1,3.1: a district part of its county (geography release 3.1)
 40113-01,40113,40113940001,"Sand Springs, Sapulpa & Bristow",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 40113-02,40113,40113940006,Tulsa: Downtown & North Tulsa,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-40113-03,40113,40113940001,"Skiatook, Pawhuska & Cleveland",active,3.2,3.2: a district part of its county (geography release 3.2)
+40113-03,40113,40113940001,"Pawhuska, Skiatook & Hominy",active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
 40113-04,40113,40113940006,North Tulsa,active,3.2,3.2: a district part of its county (geography release 3.2)
 40143-01,40143,40143009006,City of Tulsa,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 40143-02,40143,40143006708,"Bixby, Jenks & Glenpool",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -913,10 +913,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 40143-07,40143,40143005809,Owasso & Collinsville,active,3.2,3.2: a district part of its county (geography release 3.2)
 41051-01,41051,41051008100,East Portland & Gresham,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 41051-02,41051,41051004003,"North, Northwest & Southwest Portland",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-41051-03,41051,41051007001,"Beaverton, Aloha & Cedar Mill",active,3.0,3.0: a district part of its county (geography release 3.0)
+41051-03,41051,41051007001,Southwest Hills (Multnomah County),active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 41051-04,41051,41051008100,"Gresham, East & North Portland",active,3.1,3.1: a district part of its county (geography release 3.1)
 41051-05,41051,41051000302,Portland: Westside & Southeast,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
-41051-06,41051,41051006404,"Lake Oswego, West Linn & Oregon City",active,3.2,3.2: a district part of its county (geography release 3.2)
+41051-06,41051,41051006404,Lake Oswego (Multnomah County),active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
 41067-01,41067,41067030801,"Beaverton, Tigard & Tualatin",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 41067-02,41067,41067031509,Hillsboro,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 42003-01,42003,42003101800,"Pittsburgh, North Hills & East",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -958,7 +958,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 42101-07,42101,42101009000,"Philadelphia: Center City, West & South",active,3.1,3.1: a district part of its county (geography release 3.1)
 42101-08,42101,42101035500,Philadelphia: Northeast,active,3.1,3.1: a district part of its county (geography release 3.1)
 42129-01,42129,42129802304,"Greensburg, Hempfield & North Huntingdon",active,3.2,3.2: a district part of its county (geography release 3.2)
-42129-02,42129,42129805903,"Charleroi, Monessen & Donora",active,3.2,3.2: a district part of its county (geography release 3.2)
+42129-02,42129,42129805903,Rostraver & Monessen,active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
 44005-01,44005,44005040400,"Newport, Portsmouth & Middletown",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 44005-02,44005,44005041300,Kent & South County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 44007-01,44007,44007002400,Providence,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -967,14 +967,14 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 44007-04,44007,44007002400,"Providence, Cranston & East Providence",active,3.1,3.1: a district part of its county (geography release 3.1)
 45015-01,45015,45015020711,Berkeley County,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 45015-02,45015,45015020407,Charleston,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-45015-03,45015,45015020407,Charleston: Downtown & James Island,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+45015-03,45015,45015020407,Charleston: Daniel Island & Cainhoy,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.3.1: renamed (naming review 2026-12-19)
 45019-01,45019,45019002107,Charleston & Mount Pleasant,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 45019-02,45019,45019005800,North Charleston & Summerville & Hollywood,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-45019-03,45019,45019003106,"Goose Creek, Hanahan & Ladson",active,3.0,3.0: a district part of its county (geography release 3.0)
+45019-03,45019,45019003106,North Charleston: Woodstock,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 45019-04,45019,45019002107,Charleston & Mount Pleasant,active,3.1,3.1: a district part of its county (geography release 3.1)
-45019-05,45019,45019003107,North Charleston,active,3.1,3.1: a district part of its county (geography release 3.1)
+45019-05,45019,45019003107,North Charleston (Charleston County),active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 45035-01,45035,45035010818,Summerville & Dorchester County,active,3.1,3.1: a district part of its county (geography release 3.1)
-45035-02,45035,45035010823,North Charleston,active,3.1,3.1: a district part of its county (geography release 3.1)
+45035-02,45035,45035010823,North Charleston (Dorchester County),active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 45045-01,45045,45045002503,"Greenville, Greer & Taylors",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 45045-02,45045,45045002811,"Simpsonville, Mauldin & Gantt",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 45045-03,45045,45045002811,"Simpsonville, Five Forks & Fountain Inn",active,3.1,3.1: a district part of its county (geography release 3.1)
@@ -983,15 +983,15 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 45063-02,45063,45063021040,"Seven Oaks, Dutchman Shores & Saluda",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 45079-01,45079,45079010107,"Killian, St. Andrews & Dentsville",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 45079-02,45079,45079002800,Columbia,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-45079-03,45079,45079010107,"St. Andrews, Killian & Forest Acres",active,3.1,3.1: a district part of its county (geography release 3.1)
-45079-04,45079,45079011901,Lower Richland & St. Matthews,active,3.1,3.1: a district part of its county (geography release 3.1)
+45079-03,45079,45079010107,"Northeast Columbia, St. Andrews & Killian",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
+45079-04,45079,45079011901,Lower Richland & Fort Jackson,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 47037-01,47037,47037015634,East & Southeast Nashville,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 47037-02,47037,47037013600,Northwest Nashville & Robertson,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 47037-03,47037,47037011001,"Central Nashville, Bellevue & Madison",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
 47037-04,47037,47037015634,South Nashville & Antioch,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
 47037-05,47037,47037011001,"Central Nashville, Bellevue & Madison",active,3.2,3.2: a district part of its county (geography release 3.2)
 47037-06,47037,47037015634,"Nashville: South, Antioch & Donelson",active,3.2,3.2: a district part of its county (geography release 3.2)
-47037-07,47037,47037010303,Hendersonville & Goodlettsville,active,3.2,3.2: a district part of its county (geography release 3.2)
+47037-07,47037,47037010303,Goodlettsville (Davidson County),active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
 47065-01,47065,47065011321,Chattanooga,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 47065-02,47065,47065011311,"Harrison, Soddy-Daisy & Dunlap",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 47093-01,47093,47093004900,Knoxville,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -1053,7 +1053,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48113-13,48113,48113019042,"Garland, Mesquite & Richardson",active,3.1,3.1: a district part of its county (geography release 3.1)
 48113-14,48113,48113016521,Dallas: West & Southwest,active,3.1,3.1: a district part of its county (geography release 3.1)
 48113-15,48113,48113012000,"South Dallas, Pleasant Grove & Seagoville",active,3.1,3.1: a district part of its county (geography release 3.1)
-48113-16,48113,48113016623,Grand Prairie & Best Southwest,active,3.1,3.1: a district part of its county (geography release 3.1)
+48113-16,48113,48113016623,Best Southwest Cities,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 48121-01,48121,48121021512,"Denton, Lewisville & Flower Mound",retired,1.0,renamed 1.3.1 (was Denton & Lewisville): local review; 3.0: retired in the geography 3.0 re-cut
 48121-02,48121,48121021535,"West Frisco, Carrollton & The Colony",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48121-03,48121,48121020128,East Denton County: Oak Point & West Prosper,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -1071,8 +1071,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48157-04,48157,48157673202,"Fulshear, Rosenberg & Sienna",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48157-05,48157,48157673202,"Fulshear, Rosenberg & Mission Bend",active,3.1,3.1: a district part of its county (geography release 3.1)
 48157-06,48157,48157674507,Sugar Land & Missouri City,active,3.1,3.1: a district part of its county (geography release 3.1)
-48167-01,48167,48167723300,"Pearland, Galveston & Friendswood",active,3.0,3.0: a district part of its county (geography release 3.0)
-48167-02,48167,48167723900,"Dayton, Cleveland & Liberty",active,3.0,3.0: a district part of its county (geography release 3.0)
+48167-01,48167,48167723300,"League City, Galveston & Texas City",active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
+48167-02,48167,48167723900,Bolivar Peninsula,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 48187-01,48187,48187210713,Seguin & McQueeney & Schertz & Cibolo,active,3.1,3.1: a district part of its county (geography release 3.1)
 48187-02,48187,48187210611,New Braunfels,active,3.1,3.1: a district part of its county (geography release 3.1)
 48201-01,48201,48201322701,"Pasadena, Southeast Houston & Bay Area",active,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
@@ -1129,7 +1129,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48453-04,48453,48453036600,West Austin & Lake Travis,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48453-05,48453,48453002407,Downtown & South Austin,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48453-06,48453,48453043900,"Austin: East Austin, Mueller & Springdale",active,3.0,3.0: a district part of its county (geography release 3.0)
-48453-07,48453,48453045900,"Pflugerville, Hutto & Manor",active,3.0,3.0: a district part of its county (geography release 3.0)
+48453-07,48453,48453045900,"Pflugerville, Manor & Wells Branch",active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 48453-08,48453,48453002216,"Kyle, Wimberley & Belterra",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48453-09,48453,48453002216,"South Austin, West Austin & Lake Travis",active,3.1,3.1: a district part of its county (geography release 3.1)
 48453-10,48453,48453000601,Central Austin,active,3.1,3.1: a district part of its county (geography release 3.1)
@@ -1138,7 +1138,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48491-03,48491,48491020311,Austin: Far North Austin & Pond Springs,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48491-04,48491,48491020329,"Georgetown, Cedar Park & Leander",active,3.1,3.1: a district part of its county (geography release 3.1)
 48491-05,48491,48491020311,Round Rock & Far North Austin,active,3.1,3.1: a district part of its county (geography release 3.1)
-48491-06,48491,48491020513,Pflugerville & Wells Branch,active,3.1,3.1: a district part of its county (geography release 3.1)
+48491-06,48491,48491020513,Southwest Round Rock,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
 49011-01,49011,49011125407,"Layton, Clearfield & Kaysville",active,3.1,3.1: a district part of its county (geography release 3.1)
 49011-02,49011,49011126404,"Bountiful, Farmington & Syracuse",active,3.1,3.1: a district part of its county (geography release 3.1)
 49035-01,49035,49035113311,"Salt Lake City, West Valley & Millcreek",retired,1.0,renamed 1.3.1 (was Salt Lake City & West Valley): local review; 3.0: retired in the geography 3.0 re-cut
@@ -1188,7 +1188,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 53033-15,53033,53033032313,"Bellevue, Kirkland & Redmond",active,3.1,3.1: a district part of its county (geography release 3.1)
 53033-16,53033,53033032704,"Woodinville, Sammamish & Issaquah",active,3.1,3.1: a district part of its county (geography release 3.1)
 53033-17,53033,53033009500,South Seattle & West Seattle,active,3.1,3.1: a district part of its county (geography release 3.1)
-53033-18,53033,53033027701,Tacoma & Vashon,active,3.2,3.2: a district part of its county (geography release 3.2)
+53033-18,53033,53033027701,Vashon & Maury Island,active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
 53053-01,53053,53053072908,"Lakewood, University Place & South Tacoma",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 53053-02,53053,53053071412,"North Tacoma, Puyallup & Spanaway",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 53053-03,53053,53053072908,"Tacoma, Lakewood & Puyallup",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut

@@ -25,7 +25,7 @@ Five independent read-only reviews of the live atlas (v288) and the repository. 
   v233); the home page, About and registry say race is never used to rank. Pillars, typologies and indices pass the rule.
 - Settlement profile shares use the six base classes under labels the nine-class map also uses.
 
-### 3. Names
+### 3. Names: fixed 2026-12-19 as geography release 3.3.1 (343 renames; geography-pilot.md), not yet published
 - 38 county-piece names cite places outside the piece (Treasure Island as "East Oakland & Alameda", Longboat Key as
   "South Bradenton…"); they top national rankings under those names.
 - Mojibake: "PiÃ±on Hills & Wrightwood", "La CaÃ±ada Flintridge".

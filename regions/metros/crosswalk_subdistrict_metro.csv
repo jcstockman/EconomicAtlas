@@ -90,7 +90,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 12260-SD007,Augusta: Downtown & West Augusta,12260,,12260-D05,True,101365,13245,6
 12260-SD008,North Augusta & Belvedere,12260,,12260-D06,True,72978,45003;45037,5
 12260-SD009,"Aiken, New Ellenton & Graniteville",12260,,12260-D06,True,138345,45003,10
-12420-SD002,Georgetown & Brushy Creek,12420,12420-S05,12420-D17,True,263266,48491-04,13
+12420-SD002,"Georgetown, Santa Rita Ranch & Jarrell",12420,12420-S05,12420-D17,True,263266,48491-04,13
 12420-SD003,Round Rock,12420,12420-S05,12420-D21,True,178615,48491-05,9
 12420-SD005,"Bastrop, Lockhart & Luling",12420,12420-S05,12420-D18,True,174058,48021;48055,11
 12420-SD012,San Marcos,12420,12420-S06,12420-D19,True,80725,48209,5
@@ -192,7 +192,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 14460-SD044,"Bridgewater, Abington & Whitman",14460,14460-S05,14460-D06,True,141546,25023,10
 14460-SD045,"Hingham, Marshfield & Scituate",14460,14460-S05,14460-D06,True,156749,25021-03;25023,10
 14460-SD046,"Derry, Londonderry & Windham",14460,14460-S04,14460-D07,True,103062,33015,6
-14460-SD047,"Salem, Hampstead & Plaistow",14460,14460-S04,14460-D07,True,117742,33015,9
+14460-SD047,"Raymond, Hampstead & Plaistow",14460,14460-S04,14460-D07,True,117742,33015,9
 14460-SD048,"Rochester, Farmington & Barrington",14460,14460-S04,14460-D07,True,63406,33017,4
 14460-SD049,"Portsmouth, Hampton & Seabrook",14460,14460-S04,14460-D07,True,103273,33015,7
 14460-SD050,"Dover, Somersworth & Durham",14460,14460-S04,14460-D07,True,71637,33017,4
@@ -258,7 +258,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 15980-SD015,North Cape Coral & Pine Island,15980,,15980-D04,True,138167,12071-03,7
 15980-SD016,Cape Coral: South Cape,15980,,15980-D04,True,116499,12071-03,5
 16700-SD001,"Goose Creek, Hanahan & Ladson",16700,,16700-D03,True,126722,45015-01;45019-03,8
-16700-SD002,Moncks Corner & Sangaree,16700,,16700-D03,True,135626,45015-01,9
+16700-SD002,"Moncks Corner, Cane Bay & Nexton",16700,,16700-D03,True,135626,45015-01,9
 16700-SD004,North Charleston,16700,,16700-D08,True,131404,45019-05;45035-02,7
 16700-SD006,Mount Pleasant,16700,,16700-D06,True,111642,45019-04,5
 16700-SD007,Sea Islands & Hollywood,16700,,16700-D06,True,58125,45019-04,3
@@ -380,7 +380,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 17140-SD027,Middletown,17140,,17140-D06,True,49188,39017,3
 17140-SD028,"Williamstown, Warsaw & Brooksville",17140,,17140-D07,True,58332,21023;21077;21081;21191,4
 17140-SD029,Hebron & Francisville,17140,,17140-D07,True,33683,21015,3
-17140-SD030,Union & Walton,17140,,17140-D07,True,39615,21015,2
+17140-SD030,Walton & Union,17140,,17140-D07,True,39615,21015,2
 17140-SD031,"Covington, Erlanger & Elsmere",17140,,17140-D07,True,131087,21117,8
 17140-SD032,Independence & Ryland Heights,17140,,17140-D07,True,44692,21117,2
 17140-SD033,"Newport, Fort Thomas & Bellevue",17140,,17140-D07,True,41944,21037,3
@@ -700,7 +700,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 25540-SD015,New Britain,25540,,25540-D10,True,76382,09110-07,5
 25540-SD016,Newington & Wethersfield,25540,,25540-D10,True,80202,09110-07,3
 25540-SD017,East Hartford,25540,,25540-D10,True,52033,09110-07,3
-25540-SD018,Glastonbury & Rocky Hill,25540,,25540-D10,True,35839,09110-07,2
+25540-SD018,Glastonbury,25540,,25540-D10,True,35839,09110-07,2
 25540-SD019,Manchester,25540,,25540-D10,True,60869,09110-07,2
 25540-SD020,"Simsbury, Granby & Canton",25540,,25540-D11,True,51740,09110-08,4
 25540-SD021,Farmington & Avon,25540,,25540-D11,True,46527,09110-08,2
@@ -930,7 +930,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 31080-SD015,Santa Clarita,31080,31080-S18,31080-D82,True,276633,06037-58,13
 31080-SD023,Burbank,31080,31080-S24,31080-D57,True,103029,06037-30,7
 31080-SD024,Lancaster,31080,31080-S18,31080-D98,True,185039,06037-55,8
-31080-SD025,"Palmdale, Castaic & Sun Village",31080,31080-S18,31080-D98,True,222593,06037-55,17
+31080-SD025,"Palmdale, Acton & Sun Village",31080,31080-S18,31080-D98,True,222593,06037-55,17
 31080-SD026,Pasadena & Altadena,31080,31080-S23,31080-D86,True,180225,06037-57,9
 31080-SD031,Santa Ana,31080,31080-S16,31080-D94,True,295267,06059-17,20
 31080-SD034,Orange,31080,31080-S16,31080-D80,True,161626,06059-13,9
@@ -992,7 +992,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 31080-SD122,El Monte & South El Monte,31080,31080-S23,31080-D84,True,125331,06037-51,10
 31080-SD123,Arcadia & Monrovia,31080,31080-S23,31080-D86,True,115638,06037-57,8
 31080-SD124,Baldwin Park,31080,31080-S23,31080-D89,True,79172,06037-50,5
-31080-SD125,"Azusa, Duarte & Sierra Madre",31080,31080-S23,31080-D86,True,77227,06037-57,5
+31080-SD125,"Azusa, Duarte & Citrus",31080,31080-S23,31080-D86,True,77227,06037-57,5
 31080-SD126,Los Angeles: University Park & Pico-Union,31080,31080-S22,31080-D85,True,139263,06037-41,8
 31080-SD127,Los Angeles: Koreatown & Wilshire Center,31080,31080-S22,31080-D85,True,102634,06037-41,8
 31080-SD128,Los Angeles: Westlake & Silver Lake,31080,31080-S22,31080-D85,True,170042,06037-41,13
@@ -1159,7 +1159,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 33460-SD033,Woodbury,33460,33460-S08,33460-D18,True,81553,27163,3
 33460-SD034,Minneapolis: South & Southwest,33460,33460-S07,33460-D22,True,210988,27053-05,14
 33460-SD035,"Minneapolis: North, Northeast & University",33460,33460-S07,33460-D22,True,225161,27053-05,14
-33460-SD036,"Lake Minnetonka, Rogers & Champlin",33460,33460-S07,33460-D23,True,80186,27053-07,6
+33460-SD036,"Lake Minnetonka, Medina & Corcoran",33460,33460-S07,33460-D23,True,80186,27053-07,6
 33460-SD037,"St. Michael, Albertville & Otsego",33460,33460-S07,33460-D23,True,54636,27171-02,3
 33460-SD038,Maple Grove,33460,33460-S07,33460-D23,True,125077,27053-07,7
 33460-SD039,"Brooklyn Center, Crystal & Golden Valley",33460,33460-S07,33460-D23,True,110212,27053-07,5
@@ -1199,7 +1199,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 34980-SD023,Smyrna & North Murfreesboro,34980,,34980-D09,True,122387,47149,7
 34980-SD024,Cannon County,34980,,34980-D09,True,15296,47015,1
 34980-SD025,Spring Hill & Thompson's Station,34980,,34980-D12,True,81596,47187,6
-34980-SD026,Brentwood,34980,,34980-D12,True,76823,47187,4
+34980-SD026,Brentwood & Nolensville,34980,,34980-D12,True,76823,47187,4
 34980-SD027,Cheatham County,34980,,34980-D16,True,42778,47021,2
 34980-SD028,Nashville: Bellevue & Green Hills,34980,,34980-D16,True,142099,47037-05,7
 34980-SD029,"Nashville: Madison, Bordeaux & Whites Creek",34980,,34980-D16,True,95462,47037-05,4
@@ -1462,7 +1462,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 37100-SD007,"Santa Paula, Ojai & Fillmore",37100,,37100-D02,True,112792,06111-01,5
 37100-SD008,South Oxnard & Port Hueneme,37100,,37100-D04,True,155566,06111-03,11
 37100-SD009,Oxnard: North & West,37100,,37100-D04,True,65032,06111-03,4
-37100-SD010,"Simi Valley, Moorpark & Oak Park",37100,,37100-D05,True,164257,06111-04,9
+37100-SD010,Simi Valley & Moorpark,37100,,37100-D05,True,164257,06111-04,9
 37340-SD002,Melbourne,37340,,37340-D05,True,85315,12009-04,4
 37340-SD006,"Titusville, Port St. John & Mims",37340,,37340-D04,True,104284,12009-03,6
 37340-SD007,"Viera, Suntree & Rockledge",37340,,37340-D04,True,134975,12009-03,6
@@ -1539,7 +1539,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 38060-SD034,Casa Grande,38060,38060-S11,38060-D06,True,69388,04021,3
 38060-SD035,San Tan Valley,38060,38060-S11,38060-D06,True,142555,04021,8
 38060-SD036,Apache Junction & Gold Canyon,38060,38060-S11,38060-D06,True,74116,04021,3
-38060-SD037,"Buckeye, Citrus Park & Wickenburg",38060,38060-S12,38060-D35,True,209662,04013-27,12
+38060-SD037,"Buckeye, Wickenburg & Gila Bend",38060,38060-S12,38060-D35,True,209662,04013-27,12
 38060-SD038,Surprise & Sun City West,38060,38060-S12,38060-D32,True,202321,04013-28,9
 38060-SD039,"Sun City, El Mirage & Youngtown",38060,38060-S12,38060-D32,True,91737,04013-28,4
 38060-SD040,Mesa: Downtown & West,38060,38060-S11,38060-D33,True,117012,04013-21,5
@@ -1599,7 +1599,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 38860-SD008,"Yarmouth, Cumberland & Gray",38860,,38860-D02,True,41015,23005,3
 38860-SD009,"Brunswick, Freeport & Harpswell",38860,,38860-D02,True,37601,23005,2
 38860-SD010,Sagadahoc County,38860,,38860-D02,True,37979,23023,3
-38860-SD011,"Sanford, Kennebunk & Waterboro",38860,,38860-D03,True,85496,23031,8
+38860-SD011,"Sanford, Waterboro & Buxton",38860,,38860-D03,True,85496,23031,8
 38860-SD012,"Biddeford, Saco & Old Orchard Beach",38860,,38860-D03,True,69176,23031,3
 38900-SD002,Vancouver,38900,38900-S01,38900-D03,True,191380,53011,11
 38900-SD014,McMinnville & Newberg,38900,38900-S02,38900-D09,True,110024,41071,7
@@ -1735,7 +1735,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 40140-SD052,Highland,40140,40140-S07,40140-D37,True,67586,06071-12,4
 40140-SD053,Redlands & Loma Linda,40140,40140-S07,40140-D37,True,102718,06071-12,4
 40140-SD054,Yucaipa & Mentone,40140,40140-S07,40140-D37,True,65460,06071-12,3
-40140-SD055,"Temescal Valley, Mead Valley & Woodcrest",40140,40140-S08,40140-D39,True,64137,06065-17,4
+40140-SD055,"Mead Valley, Woodcrest & Good Hope",40140,40140-S08,40140-D39,True,64137,06065-17,4
 40380-SD004,"Chili, Gates & Ogden",40380,,40380-D12,True,88024,36055-05,6
 40380-SD005,"Geneseo, Livonia & Avon",40380,,40380-D11,True,61438,36051,6
 40380-SD009,"Canandaigua, Victor & Geneva",40380,,40380-D14,True,113130,36069,9
@@ -1811,7 +1811,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 41620-SD015,West Valley City & Kearns,41620,,41620-D06,True,177542,49035-04,12
 41620-SD016,Taylorsville,41620,,41620-D06,True,56582,49035-04,2
 41620-SD017,Salt Lake City: Downtown & West Side,41620,,41620-D07,True,138118,49035-06,10
-41620-SD018,"Murray, Holladay & South Salt Lake",41620,,41620-D07,True,82370,49035-06,4
+41620-SD018,Murray & Holladay,41620,,41620-D07,True,82370,49035-06,4
 41620-SD019,Salt Lake City: Sugar House & Avenues,41620,,41620-D07,True,100105,49035-06,6
 41620-SD020,Tooele County,41620,,41620-D06,True,87461,49045,6
 41620-SD021,"Herriman, Riverton & Bluffdale",41620,,41620-D08,True,130986,49035-08,9
@@ -1925,7 +1925,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 42540-SD004,Scranton,42540,,42540-D03,True,72564,42069,3
 42540-SD006,"Nanticoke, Plymouth & Newport",42540,,42540-D02,True,47097,42079,4
 42540-SD007,"Pittston, Plains & Exeter",42540,,42540-D02,True,66692,42079,5
-42540-SD008,"Hanover Township, Mountain Top & Freeland",42540,,42540-D02,True,51571,42079,4
+42540-SD008,"Hanover Township, Mountain Top & Butler",42540,,42540-D02,True,51571,42079,4
 42540-SD009,Wilkes-Barre & Kingston,42540,,42540-D02,True,76730,42079,5
 42540-SD010,"Olyphant, Old Forge & Archbald",42540,,42540-D03,True,116550,42069,9
 42540-SD011,Dunmore & Moosic,42540,,42540-D03,True,27388,42069,2
@@ -2056,7 +2056,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 46520-SD017,"Honolulu: Waikiki, Manoa & Kaimuki",46520,,46520-D10,True,169222,15003-08,10
 46520-SD018,Kailua & Kaneohe,46520,,46520-D11,True,98792,15003-09,9
 46520-SD019,East Honolulu & Waimanalo,46520,,46520-D11,True,62885,15003-09,4
-46520-SD020,"Waipahu, Waikele & Mililani Mauka",46520,,46520-D12,True,60599,15003-10,5
+46520-SD020,"Waipahu, Waipio & Waikele",46520,,46520-D12,True,60599,15003-10,5
 46520-SD021,Pearl City & Aiea,46520,,46520-D12,True,67599,15003-10,5
 47260-SD001,Williamsburg & James City,47260,,47260-D14,True,99187,51095;51830,4
 47260-SD002,Newport News,47260,,47260-D12,True,183230,51700,10
@@ -2109,7 +2109,7 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 47900-SD068,South Arlington,47900,47900-S06,47900-D37,True,118698,51013,10
 47900-SD069,"La Plata, Bryans Road & Indian Head",47900,47900-S02,47900-D38,True,88550,24017,6
 47900-SD070,Waldorf,47900,47900-S02,47900-D38,True,88043,24017,4
-47900-SD071,"Bowie, Mitchellville & Westphalia",47900,47900-S02,47900-D38,True,139439,24033-07,8
+47900-SD071,"Bowie, Kettering & Westphalia",47900,47900-S02,47900-D38,True,139439,24033-07,8
 47900-SD072,"College Park, Langley Park & Chillum",47900,47900-S02,47900-D39,True,112326,24033-06,7
 47900-SD073,"Hyattsville, Riverdale & New Carrollton",47900,47900-S02,47900-D39,True,119038,24033-06,8
 47900-SD074,"Laurel, Greenbelt & Beltsville",47900,47900-S02,47900-D39,True,125506,24033-06,5

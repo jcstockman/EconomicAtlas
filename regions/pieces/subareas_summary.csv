@@ -90,7 +90,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 12260-SD007,13245,13245,Augusta: Downtown & West Augusta,,subdistrict,,101403,101365,69635,0,12260-D05,13245
 12260-SD008,45003,45003,North Augusta & Belvedere,,subdistrict,,65152,72978,15165,0,12260-D06,45003;45037
 12260-SD009,45003,45003,"Aiken, New Ellenton & Graniteville",,subdistrict,,129313,138345,59589,0,12260-D06,45003
-12420-SD002,48491-04,48491,Georgetown & Brushy Creek,,subdistrict,,200872,263266,65613,0,12420-D17,48491-04
+12420-SD002,48491-04,48491,"Georgetown, Santa Rita Ranch & Jarrell",,subdistrict,,200872,263266,65613,0,12420-D17,48491-04
 12420-SD003,48491-05,48491,Round Rock,,subdistrict,,156268,178615,92943,0,12420-D21,48491-05
 12420-SD005,48021,48021,"Bastrop, Lockhart & Luling",,subdistrict,,143099,174058,31211,0,12420-D18,48021;48055
 12420-SD012,48209,48209,San Marcos,,subdistrict,,69813,80725,44264,0,12420-D19,48209
@@ -192,7 +192,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 14460-SD044,25023,25023,"Bridgewater, Abington & Whitman",,subdistrict,,136805,141546,45257,0,14460-D06,25023
 14460-SD045,25023,25023,"Hingham, Marshfield & Scituate",,subdistrict,,151230,156749,61839,0,14460-D06,25023;25021-03
 14460-SD046,33015,33015,"Derry, Londonderry & Windham",,subdistrict,,100039,103062,59548,0,14460-D07,33015
-14460-SD047,33015,33015,"Salem, Hampstead & Plaistow",,subdistrict,,114287,117742,31152,0,14460-D07,33015
+14460-SD047,33015,33015,"Raymond, Hampstead & Plaistow",,subdistrict,,114287,117742,31152,0,14460-D07,33015
 14460-SD048,33017,33017,"Rochester, Farmington & Barrington",,subdistrict,,61768,63406,17112,0,14460-D07,33017
 14460-SD049,33015,33015,"Portsmouth, Hampton & Seabrook",,subdistrict,,99850,103273,81876,0,14460-D07,33015
 14460-SD050,33017,33017,"Dover, Somersworth & Durham",,subdistrict,,69121,71637,31640,0,14460-D07,33017
@@ -258,7 +258,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 15980-SD015,12071-03,12071,North Cape Coral & Pine Island,,subdistrict,,114377,138167,19122,0,15980-D04,12071-03
 15980-SD016,12071-03,12071,Cape Coral: South Cape,,subdistrict,,95821,116499,30624,0,15980-D04,12071-03
 16700-SD001,45015-01,45015,"Goose Creek, Hanahan & Ladson",,subdistrict,,110128,126722,24207,0,16700-D03,45015-01;45019-03
-16700-SD002,45015-01,45015,Moncks Corner & Sangaree,,subdistrict,,109269,135626,39726,0,16700-D03,45015-01
+16700-SD002,45015-01,45015,"Moncks Corner, Cane Bay & Nexton",,subdistrict,,109269,135626,39726,0,16700-D03,45015-01
 16700-SD004,45019-05,45019,North Charleston,,subdistrict,,117864,131404,115109,0,16700-D08,45019-05;45035-02
 16700-SD006,45019-04,45019,Mount Pleasant,,subdistrict,,106383,111642,50884,0,16700-D06,45019-04
 16700-SD007,45019-04,45019,Sea Islands & Hollywood,,subdistrict,,54908,58125,15494,0,16700-D06,45019-04
@@ -380,7 +380,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 17140-SD027,39017,39017,Middletown,,subdistrict,,48189,49188,12455,0,17140-D06,39017
 17140-SD028,21081,21081,"Williamstown, Warsaw & Brooksville",,subdistrict,,56675,58332,11443,0,17140-D07,21081;21191;21077;21023
 17140-SD029,21015,21015,Hebron & Francisville,,subdistrict,,31472,33683,59118,0,17140-D07,21015
-17140-SD030,21015,21015,Union & Walton,,subdistrict,,37026,39615,21136,0,17140-D07,21015
+17140-SD030,21015,21015,Walton & Union,,subdistrict,,37026,39615,21136,0,17140-D07,21015
 17140-SD031,21117,21117,"Covington, Erlanger & Elsmere",,subdistrict,,127354,131087,63860,0,17140-D07,21117
 17140-SD032,21117,21117,Independence & Ryland Heights,,subdistrict,,41710,44692,6801,0,17140-D07,21117
 17140-SD033,21037,21037,"Newport, Fort Thomas & Bellevue",,subdistrict,,41662,41944,16122,0,17140-D07,21037
@@ -700,7 +700,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 25540-SD015,09110-07,09110,New Britain,,subdistrict,,74135,76382,26938,0,25540-D10,09110-07
 25540-SD016,09110-07,09110,Newington & Wethersfield,,subdistrict,,78679,80202,44190,0,25540-D10,09110-07
 25540-SD017,09110-07,09110,East Hartford,,subdistrict,,51045,52033,30531,0,25540-D10,09110-07
-25540-SD018,09110-07,09110,Glastonbury & Rocky Hill,,subdistrict,,35159,35839,19308,0,25540-D10,09110-07
+25540-SD018,09110-07,09110,Glastonbury,,subdistrict,,35159,35839,19308,0,25540-D10,09110-07
 25540-SD019,09110-07,09110,Manchester,,subdistrict,,59713,60869,28684,0,25540-D10,09110-07
 25540-SD020,09110-08,09110,"Simsbury, Granby & Canton",,subdistrict,,50758,51740,17459,0,25540-D11,09110-08
 25540-SD021,09110-08,09110,Farmington & Avon,,subdistrict,,45644,46527,37615,0,25540-D11,09110-08
@@ -930,7 +930,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 31080-SD015,06037-58,06037,Santa Clarita,,subdistrict,,284882,276633,97662,0,31080-D82,06037-58
 31080-SD023,06037-30,06037,Burbank,,subdistrict,,107337,103029,268029,0,31080-D57,06037-30
 31080-SD024,06037-55,06037,Lancaster,,subdistrict,,189583,185039,49426,0,31080-D98,06037-55
-31080-SD025,06037-55,06037,"Palmdale, Castaic & Sun Village",,subdistrict,,234821,222593,53401,0,31080-D98,06037-55
+31080-SD025,06037-55,06037,"Palmdale, Acton & Sun Village",,subdistrict,,234821,222593,53401,0,31080-D98,06037-55
 31080-SD026,06037-57,06037,Pasadena & Altadena,,subdistrict,,187066,180225,118724,0,31080-D86,06037-57
 31080-SD031,06059-17,06059,Santa Ana,,subdistrict,,290557,295267,147861,0,31080-D94,06059-17
 31080-SD034,06059-13,06059,Orange,,subdistrict,,163548,161626,137492,0,31080-D80,06059-13
@@ -992,7 +992,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 31080-SD122,06037-51,06037,El Monte & South El Monte,,subdistrict,,130417,125331,48724,0,31080-D84,06037-51
 31080-SD123,06037-57,06037,Arcadia & Monrovia,,subdistrict,,119312,115638,51196,0,31080-D86,06037-57
 31080-SD124,06037-50,06037,Baldwin Park,,subdistrict,,83164,79172,38536,0,31080-D89,06037-50
-31080-SD125,06037-57,06037,"Azusa, Duarte & Sierra Madre",,subdistrict,,79565,77227,26587,0,31080-D86,06037-57
+31080-SD125,06037-57,06037,"Azusa, Duarte & Citrus",,subdistrict,,79565,77227,26587,0,31080-D86,06037-57
 31080-SD126,06037-41,06037,Los Angeles: University Park & Pico-Union,,subdistrict,,140301,139263,56879,0,31080-D85,06037-41
 31080-SD127,06037-41,06037,Los Angeles: Koreatown & Wilshire Center,,subdistrict,,103399,102634,51474,0,31080-D85,06037-41
 31080-SD128,06037-41,06037,Los Angeles: Westlake & Silver Lake,,subdistrict,,171309,170042,76946,0,31080-D85,06037-41
@@ -1159,7 +1159,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 33460-SD033,27163,27163,Woodbury,,subdistrict,,75102,81553,25341,0,33460-D18,27163
 33460-SD034,27053-05,27053,Minneapolis: South & Southwest,,subdistrict,,210905,210988,71476,0,33460-D22,27053-05
 33460-SD035,27053-05,27053,"Minneapolis: North, Northeast & University",,subdistrict,,224661,225161,286243,0,33460-D22,27053-05
-33460-SD036,27053-07,27053,"Lake Minnetonka, Rogers & Champlin",,subdistrict,,75846,80186,30198,0,33460-D23,27053-07
+33460-SD036,27053-07,27053,"Lake Minnetonka, Medina & Corcoran",,subdistrict,,75846,80186,30198,0,33460-D23,27053-07
 33460-SD037,27171-02,27171,"St. Michael, Albertville & Otsego",,subdistrict,,49011,54636,12494,0,33460-D23,27171-02
 33460-SD038,27053-07,27053,Maple Grove,,subdistrict,,115345,125077,60756,0,33460-D23,27053-07
 33460-SD039,27053-07,27053,"Brooklyn Center, Crystal & Golden Valley",,subdistrict,,116296,110212,73423,0,33460-D23,27053-07
@@ -1199,7 +1199,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 34980-SD023,47149,47149,Smyrna & North Murfreesboro,,subdistrict,,105422,122387,40073,0,34980-D09,47149
 34980-SD024,47015,47015,Cannon County,,subdistrict,,14506,15296,2294,0,34980-D09,47015
 34980-SD025,47187,47187,Spring Hill & Thompson's Station,,subdistrict,,70801,81596,16281,0,34980-D12,47187
-34980-SD026,47187,47187,Brentwood,,subdistrict,,72889,76823,52519,0,34980-D12,47187
+34980-SD026,47187,47187,Brentwood & Nolensville,,subdistrict,,72889,76823,52519,0,34980-D12,47187
 34980-SD027,47021,47021,Cheatham County,,subdistrict,,41072,42778,9563,0,34980-D16,47021
 34980-SD028,47037-05,47037,Nashville: Bellevue & Green Hills,,subdistrict,,137538,142099,74571,0,34980-D16,47037-05
 34980-SD029,47037-05,47037,"Nashville: Madison, Bordeaux & Whites Creek",,subdistrict,,91275,95462,31552,0,34980-D16,47037-05
@@ -1462,7 +1462,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 37100-SD007,06111-01,06111,"Santa Paula, Ojai & Fillmore",,subdistrict,,112064,112792,32568,0,37100-D02,06111-01
 37100-SD008,06111-03,06111,South Oxnard & Port Hueneme,,subdistrict,,158072,155566,58246,0,37100-D04,06111-03
 37100-SD009,06111-03,06111,Oxnard: North & West,,subdistrict,,65775,65032,12614,0,37100-D04,06111-03
-37100-SD010,06111-04,06111,"Simi Valley, Moorpark & Oak Park",,subdistrict,,166944,164257,51308,0,37100-D05,06111-04
+37100-SD010,06111-04,06111,Simi Valley & Moorpark,,subdistrict,,166944,164257,51308,0,37100-D05,06111-04
 37340-SD002,12009-04,12009,Melbourne,,subdistrict,,82681,85315,59839,0,37340-D05,12009-04
 37340-SD006,12009-03,12009,"Titusville, Port St. John & Mims",,subdistrict,,100060,104284,31841,0,37340-D04,12009-03
 37340-SD007,12009-03,12009,"Viera, Suntree & Rockledge",,subdistrict,,125726,134975,55020,0,37340-D04,12009-03
@@ -1539,7 +1539,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 38060-SD034,04021,04021,Casa Grande,,subdistrict,,53402,69388,18772,0,38060-D06,04021
 38060-SD035,04021,04021,San Tan Valley,,subdistrict,,109572,142555,8431,0,38060-D06,04021
 38060-SD036,04021,04021,Apache Junction & Gold Canyon,,subdistrict,,60829,74116,12988,0,38060-D06,04021
-38060-SD037,04013-27,04013,"Buckeye, Citrus Park & Wickenburg",,subdistrict,,172034,209662,41012,0,38060-D35,04013-27
+38060-SD037,04013-27,04013,"Buckeye, Wickenburg & Gila Bend",,subdistrict,,172034,209662,41012,0,38060-D35,04013-27
 38060-SD038,04013-28,04013,Surprise & Sun City West,,subdistrict,,169625,202321,35303,0,38060-D32,04013-28
 38060-SD039,04013-28,04013,"Sun City, El Mirage & Youngtown",,subdistrict,,88932,91737,15620,0,38060-D32,04013-28
 38060-SD040,04013-21,04013,Mesa: Downtown & West,,subdistrict,,114776,117012,63766,0,38060-D33,04013-21
@@ -1599,7 +1599,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 38860-SD008,23005,23005,"Yarmouth, Cumberland & Gray",,subdistrict,,38788,41015,13846,0,38860-D02,23005
 38860-SD009,23005,23005,"Brunswick, Freeport & Harpswell",,subdistrict,,35524,37601,19375,0,38860-D02,23005
 38860-SD010,23023,23023,Sagadahoc County,,subdistrict,,36699,37979,16370,0,38860-D02,23023
-38860-SD011,23031,23031,"Sanford, Kennebunk & Waterboro",,subdistrict,,81118,85496,18487,0,38860-D03,23031
+38860-SD011,23031,23031,"Sanford, Waterboro & Buxton",,subdistrict,,81118,85496,18487,0,38860-D03,23031
 38860-SD012,23031,23031,"Biddeford, Saco & Old Orchard Beach",,subdistrict,,67058,69176,29484,0,38860-D03,23031
 38900-SD002,53011,53011,Vancouver,,subdistrict,,182924,191380,100807,0,38900-D03,53011
 38900-SD014,41071,41071,McMinnville & Newberg,,subdistrict,,107722,110024,39254,0,38900-D09,41071
@@ -1735,7 +1735,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 40140-SD052,06071-12,06071,Highland,,subdistrict,,66977,67586,8735,0,40140-D37,06071-12
 40140-SD053,06071-12,06071,Redlands & Loma Linda,,subdistrict,,101371,102718,76799,0,40140-D37,06071-12
 40140-SD054,06071-12,06071,Yucaipa & Mentone,,subdistrict,,65077,65460,11363,0,40140-D37,06071-12
-40140-SD055,06065-17,06065,"Temescal Valley, Mead Valley & Woodcrest",,subdistrict,,58352,64137,11093,0,40140-D39,06065-17
+40140-SD055,06065-17,06065,"Mead Valley, Woodcrest & Good Hope",,subdistrict,,58352,64137,11093,0,40140-D39,06065-17
 40380-SD004,36055-05,36055,"Chili, Gates & Ogden",,subdistrict,,89043,88024,42557,0,40380-D12,36055-05
 40380-SD005,36051,36051,"Geneseo, Livonia & Avon",,subdistrict,,61834,61438,19634,0,40380-D11,36051
 40380-SD009,36069,36069,"Canandaigua, Victor & Geneva",,subdistrict,,112458,113130,53951,0,40380-D14,36069
@@ -1811,7 +1811,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 41620-SD015,49035-04,49035,West Valley City & Kearns,,subdistrict,,181463,177542,120847,0,41620-D06,49035-04
 41620-SD016,49035-04,49035,Taylorsville,,subdistrict,,59133,56582,15936,0,41620-D06,49035-04
 41620-SD017,49035-06,49035,Salt Lake City: Downtown & West Side,,subdistrict,,128388,138118,190119,0,41620-D07,49035-06
-41620-SD018,49035-06,49035,"Murray, Holladay & South Salt Lake",,subdistrict,,80749,82370,56135,0,41620-D07,49035-06
+41620-SD018,49035-06,49035,Murray & Holladay,,subdistrict,,80749,82370,56135,0,41620-D07,49035-06
 41620-SD019,49035-06,49035,Salt Lake City: Sugar House & Avenues,,subdistrict,,91562,100105,83556,0,41620-D07,49035-06
 41620-SD020,49045,49045,Tooele County,,subdistrict,,72698,87461,18868,0,41620-D06,49045
 41620-SD021,49035-08,49035,"Herriman, Riverton & Bluffdale",,subdistrict,,118428,130986,29406,0,41620-D08,49035-08
@@ -1925,7 +1925,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 42540-SD004,42069,42069,Scranton,,subdistrict,,73343,72564,34865,0,42540-D03,42069
 42540-SD006,42079,42079,"Nanticoke, Plymouth & Newport",,subdistrict,,46112,47097,8009,0,42540-D02,42079
 42540-SD007,42079,42079,"Pittston, Plains & Exeter",,subdistrict,,65149,66692,41046,0,42540-D02,42079
-42540-SD008,42079,42079,"Hanover Township, Mountain Top & Freeland",,subdistrict,,50072,51571,26976,0,42540-D02,42079
+42540-SD008,42079,42079,"Hanover Township, Mountain Top & Butler",,subdistrict,,50072,51571,26976,0,42540-D02,42079
 42540-SD009,42079,42079,Wilkes-Barre & Kingston,,subdistrict,,76189,76730,33176,0,42540-D02,42079
 42540-SD010,42069,42069,"Olyphant, Old Forge & Archbald",,subdistrict,,115471,116550,45067,0,42540-D03,42069
 42540-SD011,42069,42069,Dunmore & Moosic,,subdistrict,,27082,27388,18522,0,42540-D03,42069
@@ -2056,7 +2056,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 46520-SD017,15003-08,15003,"Honolulu: Waikiki, Manoa & Kaimuki",,subdistrict,,173741,169222,106564,0,46520-D10,15003-08
 46520-SD018,15003-09,15003,Kailua & Kaneohe,,subdistrict,,101645,98792,18852,0,46520-D11,15003-09
 46520-SD019,15003-09,15003,East Honolulu & Waimanalo,,subdistrict,,64701,62885,10412,0,46520-D11,15003-09
-46520-SD020,15003-10,15003,"Waipahu, Waikele & Mililani Mauka",,subdistrict,,62349,60599,14611,0,46520-D12,15003-10
+46520-SD020,15003-10,15003,"Waipahu, Waipio & Waikele",,subdistrict,,62349,60599,14611,0,46520-D12,15003-10
 46520-SD021,15003-10,15003,Pearl City & Aiea,,subdistrict,,69551,67599,19025,0,46520-D12,15003-10
 47260-SD001,51095,51095,Williamsburg & James City,,subdistrict,,93679,99187,41060,0,47260-D14,51095;51830
 47260-SD002,51700,51700,Newport News,,subdistrict,,186247,183230,99190,0,47260-D12,51700
@@ -2109,7 +2109,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 47900-SD068,51013,51013,South Arlington,,subdistrict,,116125,118698,60210,0,47900-D37,51013
 47900-SD069,24017,24017,"La Plata, Bryans Road & Indian Head",,subdistrict,,82814,88550,15294,0,47900-D38,24017
 47900-SD070,24017,24017,Waldorf,,subdistrict,,83803,88043,20811,0,47900-D38,24017
-47900-SD071,24033-07,24033,"Bowie, Mitchellville & Westphalia",,subdistrict,,139090,139439,39296,0,47900-D38,24033-07
+47900-SD071,24033-07,24033,"Bowie, Kettering & Westphalia",,subdistrict,,139090,139439,39296,0,47900-D38,24033-07
 47900-SD072,24033-06,24033,"College Park, Langley Park & Chillum",,subdistrict,,111518,112326,39153,0,47900-D39,24033-06
 47900-SD073,24033-06,24033,"Hyattsville, Riverdale & New Carrollton",,subdistrict,,118945,119038,35210,0,47900-D39,24033-06
 47900-SD074,24033-06,24033,"Laurel, Greenbelt & Beltsville",,subdistrict,,125016,125506,67665,0,47900-D39,24033-06
