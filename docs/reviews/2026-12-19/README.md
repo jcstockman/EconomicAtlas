@@ -20,7 +20,7 @@ Five independent read-only reviews of the live atlas (v288) and the repository. 
 - Michigan local momentum is 2019-21 graded against others' 2019-24.
 - Rates over 100% (religion, turnout, transfers) in some small areas.
 
-### 2. Rule and wording conflicts (needs an owner decision)
+### 2. Rule and wording conflicts: race decided 2026-12-19 (keep the viewer, fix the wording; layers.md)
 - The Metro Viewer's "most similar areas" compares race and ethnicity by default and ranks and maps race shares (since
   v233); the home page, About and registry say race is never used to rank. Pillars, typologies and indices pass the rule.
 - Settlement profile shares use the six base classes under labels the nine-class map also uses.

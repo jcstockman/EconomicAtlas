@@ -1108,3 +1108,11 @@ Findings: `docs/reviews/2026-12-19/` (data and task-based reviews). All in `regi
   county's base-versus-count gap), industry shares adding to 100% within 1.5, no share over 100%.
 - Not changed: Suffolk's 14 missing ACS tracts still share their county's remainder (flagging them is in the interface
   batch); Fulshear's one tract (70.5k) follows the city's estimated growth.
+
+## Race rule wording (2026-12-19, owner's decision)
+The five-reviewer pass found the home page and About saying race and ethnicity are "never used to rank or type places",
+while the Metro Viewer has compared them (ranks, map shading, similar areas) since 2026-12-04 at the owner's decision.
+Decision: keep the viewer as it is and fix the wording. The rule now reads: race and ethnicity never enter pillar points,
+scores, indices, typologies or groupings; the Metro Viewer shows the census groups' shares and, while "Compare by race and
+ethnicity" is on (the default), compares them like its other indicators; switched off, they are shown on fixed bands with
+no rank and left out of similar areas. Changed: `atlas_app/js/atlas.js` (home, About) and two registry notes.
