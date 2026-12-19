@@ -1119,3 +1119,4 @@ no rank and left out of similar areas. Changed: `atlas_app/js/atlas.js` (home, A
 Amended the same day by the owner: **typologies may use race and ethnicity**; pillar points, scores, indices and
 groupings still may not. No typology uses them yet. The home page, About, a registry note and the typology check
 (`regions/typologies/check_typologies.py`, which still bars birthplace, vote and religion fields) follow the new rule.
+Published as atlas v292.
