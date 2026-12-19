@@ -1084,6 +1084,7 @@ work the same way, showing only that function's centres or that type's districts
 for a shade's type, `cf=` for a centre function, `et=` for a district type) and cleared when the shade changes.
 
 ## Wrong-number fixes from the 2026-12-19 review
+Published as atlas v289-v291 (133 files, 73 MB, in three parts).
 
 Findings: `docs/reviews/2026-12-19/` (data and task-based reviews). All in `regions/atlas/build_indicators.py` unless noted.
 - **Population change 2020-25**: a piece of a county without sub-county tract estimates took the whole county's April 2020
