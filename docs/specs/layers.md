@@ -1082,3 +1082,28 @@ buttons: clicking one greys out the other areas on the map and lists only that t
 again, or "show all", clears it. The business-centre functions and employment-district types in the map-detail legend
 work the same way, showing only that function's centres or that type's districts. The pick is kept in the link (`c=`
 for a shade's type, `cf=` for a centre function, `et=` for a district type) and cleared when the shade changes.
+
+## Wrong-number fixes from the 2026-12-19 review
+
+Findings: `docs/reviews/2026-12-19/` (data and task-based reviews). All in `regions/atlas/build_indicators.py` unless noted.
+- **Population change 2020-25**: a piece of a county without sub-county tract estimates took the whole county's April 2020
+  base; it now takes its share by 2020 census population. Columbus +4.82% (was -2.43%), Springfield MO +5.31% (-11.27%),
+  Charleston +11.21% (-7.46%), San Antonio +9.96% (+3.00%), Des Moines, Oklahoma City, Kansas City, Minneapolis, Tulsa, and
+  their districts, counties and pieces.
+- **Industry job shares**: withheld QCEW cells estimated from published totals (7,097 supersector cells, 24 private
+  totals), so the big metros' shares are no longer blank; county pieces, sub-districts and community areas raked so
+  shares add to 100% (54 community areas had been over 100%, one at 228%).
+- **Personal income**: an area with residents but no income key (group quarters; the Suffolk tracts the ACS file leaves
+  out) is blank instead of $0.
+- **BEA combined areas** (Virginia county-city areas, Maui + Kalawao): shared among members as the pillars share them;
+  Prince William, Maui and the other 48 units now have GDP and income.
+- **Turnout**: blank, not 0%, where no votes are recorded (Puerto Rico); Connecticut's citizens of voting age mapped from
+  2022 to 2020 tract codes (`regions/pillars/build_politics.py`), so its three metros have turnout.
+- **Shares over 100%** (votes or congregations counted where residents are not: 34 religion, 80 turnout, 11 transfer
+  shares) are left blank.
+- **Local job momentum, Michigan** (`regions/typologies/local_momentum.py`): its 2019-21 change is carried to 2024 by the
+  covered metros' 2021-24 change before grading; steep decline 9% of Michigan areas (was 22%) against 12% elsewhere.
+- New checks in `check_indicators.py` (consistency): population change within 3 points of the two counts (plus a
+  county's base-versus-count gap), industry shares adding to 100% within 1.5, no share over 100%.
+- Not changed: Suffolk's 14 missing ACS tracts still share their county's remainder (flagging them is in the interface
+  batch); Fulshear's one tract (70.5k) follows the city's estimated growth.

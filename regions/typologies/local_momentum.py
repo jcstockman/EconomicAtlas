@@ -10,7 +10,8 @@ is used (Michigan 2021).
   loss named, else Shrinking (broad)
   Not typed: under 1,000 jobs in 2019. Flag "reporting move?" where one tract holds 60%+ of the net change and 3,000+
   jobs of it, at least half its own 2019 jobs (an employer changing the address it reports jobs at, not jobs moving).
-Grades (review round 5): typ_common.grade, against the covered metros' change, and a driver (typ_common.driver).
+Grades (review round 5): typ_common.grade, against the covered metros' 2019-24 change; Michigan's 2019-21 change is carried
+to 2024 by the covered metros' 2021-24 change before grading (2026-12-19 review); and a driver (typ_common.driver).
 Writes out/local_momentum_communities.csv and out/local_momentum_subdistricts.csv.
 usage: python3 local_momentum.py --cache DIR
 """
@@ -42,7 +43,7 @@ def main():
     sd = {r['subdistrict_id']: r for r in csv.DictReader(open(os.path.join(R, 'metros', 'crosswalk_subdistrict_metro.csv')))}
     cn = {r['community_id']: r['name'] for r in csv.DictReader(open(os.path.join(R, 'pieces', 'community_areas_summary.csv')))}
     A = {'c': collections.defaultdict(lambda: [[0] * 21, [0] * 21, collections.Counter()]), 'sd': collections.defaultdict(lambda: [[0] * 21, [0] * 21, collections.Counter()])}
-    years = {}; global T19; T19 = {}
+    years = {}; global T19; T19 = {}; AST = {}
     for st in sorted({t[:2] for t in tc}):
         ab = bm.ABBR[st]
         y0, T0 = load(ab, (2019,)); y1, T1 = load(ab, (2024, 2023, 2022, 2021))
@@ -56,11 +57,28 @@ def main():
                 for i in range(21): x[0][i] += v0[i]; x[1][i] += v1[i]
                 x[2][t] += v1[0] - v0[0]
             T19[t] = v0[0]
+            AST[tc[t]['community_id']] = ab; AST[tc[t]['parent_id']] = ab
     tot0 = sum(x[0][0] for x in A['c'].values()); tot1 = sum(x[1][0] for x in A['c'].values()); NG = tot1 / tot0 - 1
-    def typ(v0, v1, tch):
+    # (2026-12-19 review) a state whose latest file is older (Michigan: 2021) is graded against the covered metros' change
+    # over the same years, not their 2019-24 change
+    NGY = {2024: NG}
+    for y in sorted({y1 for _, y1 in years.values() if y1 and y1 != 2024}):
+        a0 = a1 = 0
+        for st in sorted({t[:2] for t in tc}):
+            ab2 = bm.ABBR[st]; yy, Ty = load(ab2, (y,))
+            if not yy: continue
+            _, T0 = load(ab2, (2019,))
+            for t in tc:
+                if t[:2] == st: a0 += T0.get(t, [0])[0]; a1 += Ty.get(t, [0])[0]
+        NGY[y] = a1 / a0 - 1 if a0 else NG
+    print('reference change by end year:', {y: round(100 * v, 1) for y, v in NGY.items()})
+    def typ(v0, v1, tch, ref):
         j0, j1 = v0[0], v1[0]
         if j0 < 1000: return None
-        G = (j1 / j0 - 1 - NG) * 100; net = j1 - j0
+        # a state whose latest file is older (Michigan: 2021, the pandemic low) is carried to 2024 by the covered metros'
+        # change since then, so its grade is comparable; the change shown stays its own
+        gr = j1 / j0 * (1 + NG) / (1 + ref) - 1
+        G = (gr - NG) * 100; net = j1 - j0
         ch = {g: sum(v1[n] - v0[n] for n in ns) for g, ns in GROUPS.items()}
         top = max(ch, key=ch.get); low = min(ch, key=ch.get)
         if G >= 3: t = f'Led by {top}' if net > 0 and ch[top] >= net / 2 else 'Broad-based growth'
@@ -70,12 +88,14 @@ def main():
         bt, bv = max(tch.items(), key=lambda kv: abs(kv[1])) if tch else ('', 0)
         flag = 'reporting move?' if net and abs(bv) >= 3000 and abs(bv) >= .6 * abs(net) and abs(bv) >= .5 * max(T19.get(bt, 0), 1) else ''
         import typ_common as tcm
-        return {'grade': tcm.grade((j1 / j0 - 1) * 100, NG * 100), 'driver': tcm.driver(ch, net), 'jobs19': j0, 'jobs24': j1, 'change': round((j1 / j0 - 1) * 100, 1), 'vs_covered': round(G, 1), 'type': t, 'top_gain': top, 'top_loss': low, 'flag': flag,
+        return {'grade': tcm.grade(gr * 100, NG * 100), 'driver': tcm.driver(ch, net), 'jobs19': j0, 'jobs24': j1, 'change': round((j1 / j0 - 1) * 100, 1), 'vs_covered': round(G, 1), 'type': t, 'top_gain': top, 'top_loss': low, 'flag': flag,
                 **{'c_' + g.split(' ')[0].lower(): ch[g] for g in GROUPS}}
     for lv, fn in (('c', 'local_momentum_communities.csv'), ('sd', 'local_momentum_subdistricts.csv')):
         rows = []
         for k, (v0, v1, tch) in sorted(A[lv].items()):
-            t = typ(v0, v1, tch)
+            y1 = years.get(AST.get(k), (None, 2024))[1] or 2024
+            t = typ(v0, v1, tch, NGY.get(y1, NG))
+            if t: t['end_year'] = y1
             nm = cn.get(k, '') if lv == 'c' else sd[k]['name']
             rows.append({'id': k, 'name': nm, **(t or {'jobs19': v0[0], 'jobs24': v1[0], 'type': 'Too few jobs', 'grade': 'Too few jobs'})})
         w = csv.DictWriter(open(os.path.join(HERE, 'out', fn), 'w'), fieldnames=list(max(rows, key=len)), restval='')

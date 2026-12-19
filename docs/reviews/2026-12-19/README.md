@@ -6,7 +6,7 @@ Five independent read-only reviews of the live atlas (v288) and the repository. 
 
 ## Consolidated findings, by fix batch
 
-### 1. Wrong numbers on screen (high)
+### 1. Wrong numbers on screen (high): fixed 2026-12-19 (see layers.md, "Wrong-number fixes")
 - Population change 2020-25 wrong for 9 metros, 18 districts, 9 counties and 16 pieces: pieces of newly split counties
   take the whole county's April 2020 base (`regions/atlas/build_indicators.py`, `pop_base2020`). Columbus shows -2.4%
   (true +4.8%), Springfield MO -11.3% (+5.3%), Charleston -7.5% (+11.2%). Feeds the peer finder too. Confirmed.

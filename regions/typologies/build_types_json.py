@@ -45,7 +45,7 @@ def main():
         if lvl == 'communities':
             j0 = sum(int(r['jobs19']) for r in rows); j1 = sum(int(r['jobs24']) for r in rows); ref = round(100 * (j1 / j0 - 1), 2)
         mom[lvl] = {r['id']: [MOM.index(r['grade']), num(r.get('change'), 1), num(r.get('vs_covered'), 1), r.get('driver') or '', 1 if r.get('flag') else 0,
-                              int(r['jobs19']), int(r['jobs24'])] for r in rows}
+                              int(r['jobs19']), int(r['jobs24'])] + ([int(r['end_year'])] if r.get('end_year') not in ('', None, '2024') else []) for r in rows}
     # community areas with no jobs in either year (parks, water) have no LODES row: too few jobs to grade
     for r in csv.DictReader(open(os.path.join(HERE, '..', 'pieces', 'community_areas_summary.csv'))):
         if r['community_id'] not in mom['communities'] and r.get('metro'): mom['communities'][r['community_id']] = [MOM.index('Too few jobs'), None, None, '', 0, 0, 0]
@@ -54,7 +54,7 @@ def main():
            'jh': {'roles': ROLES, 'defs': [ROLE_DEF[r] for r in ROLES], 'grades': SELF, 'levels': jh,
                   'note': 'LODES 8 origin-destination 2024 (all jobs), with jobs moved off payroll addresses. Self-containment: the share of resident workers who work in their own area; grade cut-offs by level (high, moderate, low): districts 40/32/24%, sub-districts 22/15/10%, community areas 8/4/3%.'},
            'mom': {'grades': MOM, 'ref': ref, 'levels': mom,
-                   'note': f'LODES 8 workplace jobs 2019 and 2024 (Michigan 2021), against the covered metros\u2019 {ref:+.1f}%: surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining jobs down up to 10%, steep decline jobs down more than 10%. Under 1,000 jobs in 2019: not graded. Jobs at reported addresses (not moved off payroll addresses); a flagged area has one tract holding most of its change, more likely an employer reporting jobs at a new address.'}}
+                   'note': f'LODES 8 workplace jobs 2019 and 2024, against the covered metros\u2019 {ref:+.1f}% (Michigan, whose latest file is 2021: its 2019-21 change carried to 2024 by the covered metros\u2019 2021-24 change before grading): surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining jobs down up to 10%, steep decline jobs down more than 10%. Under 1,000 jobs in 2019: not graded. Jobs at reported addresses (not moved off payroll addresses); a flagged area has one tract holding most of its change, more likely an employer reporting jobs at a new address.'}}
     json.dump(doc, open(os.path.join(HERE, 'out', 'types.json'), 'w'), separators=(',', ':'))
     print('types.json', round(os.path.getsize(os.path.join(HERE, 'out', 'types.json')) / 1e6, 2), 'MB;', {k: {l: len(v) for l, v in doc[k]['levels'].items()} for k in doc})
 

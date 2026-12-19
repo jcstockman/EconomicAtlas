@@ -5,6 +5,7 @@
               (same tables, county summary level); reports the median and 95th-percentile difference
   medians     estimated median household income and home value against the published county medians (B19013, B25077)
   Gini        the Gini index estimated from income brackets against the published county Gini (B19083)
+  consistency population change against the two counts, industry shares adding to 100%, no share over 100% (2026-12-19)
 Writes check_indicators.csv (every county x indicator comparison).
 usage: python3 check_indicators.py --cache DIR
 """
@@ -106,7 +107,31 @@ def main():
             fails["acs"].append(f"{iid} p95 {p95:.2f} > {lim}")
     if gini_bias:
         print(f"Gini from brackets minus published: median {statistics.median(gini_bias):+.4f} ")
-    for n in ("additivity", "acs"):
+    # (2026-12-19 review) consistency: growth against the two population counts; industry shares adding to 100%; no
+    # share over 100%. pop_change uses the Census estimates base (April 2020), which differs from the census count by a few
+    # points at most; a gap over 3 points means a wrong base.
+    sect = ["share_jobs_government"] + [f"share_jobs_{s}" for s in bi.SUPERSECTORS]
+    pct = [c[0] for c in bi.CATALOGUE if c[2] == "%" and c[3] == "rate"]
+    est = bi.county_estimates()   # a whole county's base can differ from its 2020 count (prison and group-quarters revisions)
+    c20 = {r["unit_id"]: float(r["pop2020"]) for r in rd("indicators_units.csv") if r["pop2020"]}
+    c20.update({r["county_fips"]: float(r["pop2020"]) for r in rd("indicators_counties.csv") if r["pop2020"]})
+    slack = lambda k: abs(est[k][0] / c20[k] - 1) * 100 if k in est and c20.get(k) else 0.0
+    for lvl in ("metros", "subregions", "districts", "counties", "units", "subareas", "communities"):
+        for r in rd(f"indicators_{lvl}.csv"):
+            k = r[list(r)[0]]
+            if r.get("pop_change_2020_25") not in ("", None) and r.get("pop2020") and r.get("pop2025") and float(r["pop2020"]) > 5000:
+                g = 100 * (float(r["pop2025"]) / float(r["pop2020"]) - 1)
+                if abs(float(r["pop_change_2020_25"]) - g) > 3 + slack(k):
+                    fails["consistency"].append(f"{lvl} {k} pop change {r['pop_change_2020_25']} vs counts {g:.1f}")
+            vs = [r.get(x) for x in sect if x in r]
+            if vs and all(v not in ("", None) for v in vs) and r.get("qcew_jobs") and float(r["qcew_jobs"]) >= 100:
+                t = sum(float(v) for v in vs)
+                if abs(t - 100) > 1.5:
+                    fails["consistency"].append(f"{lvl} {k} industry shares sum {t:.1f}")
+            for x in pct:
+                if r.get(x) not in ("", None) and float(r[x]) > 100.5:
+                    fails["consistency"].append(f"{lvl} {k} {x} {r[x]}")
+    for n in ("additivity", "acs", "consistency"):
         print(f"{'FAIL' if fails[n] else 'ok  '} {n}" + (f": {fails[n][:4]}" if fails[n] else ""))
     sys.exit(1 if any(fails.values()) else 0)
 
