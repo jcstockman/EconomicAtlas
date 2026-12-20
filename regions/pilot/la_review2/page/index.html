@@ -111,7 +111,7 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
   <div class="bottom cmp">
-    <div class="card"><h3>Today and the draft</h3><div class="scroll" id="cmpbk"></div></div>
+    <div class="card"><h3>Today and the draft</h3><div id="cmpbk" style="overflow-x:auto"></div></div>
     <div class="card"><h3>What the draft changes</h3><div id="cmpsi"></div></div>
   </div>
   <div class="bottom">
@@ -250,7 +250,7 @@ function cmp() {
   document.getElementById('cmpsi').innerHTML = `<ul class="muted" style="display:grid;gap:6px;padding-left:18px">
     <li><b>Orange County in three sub-metros:</b> North (Anaheim &amp; Orange; Fullerton, Brea &amp; Yorba Linda), Central &amp; the Coast (Santa Ana; Garden Grove, Westminster &amp; Buena Park; Huntington Beach, Costa Mesa &amp; Newport Beach) and South (Irvine &amp; Tustin, Saddleback Valley, San Clemente). Anaheim stays whole, Anaheim Hills included.</li>
     <li><b>Glendale split from Northeast LA:</b> Glendale &amp; Burbank (the Verdugo cities) join Pasadena &amp; the Foothill Cities as a new sub-metro, Glendale, Burbank &amp; Pasadena. Highland Park and Eagle Rock join Silver Lake, Echo Park, Los Feliz and Atwater Village as an Eastside district; Westlake stays with Koreatown.</li>
-    <li><b>Small fixes:</b> West Hollywood joins Hollywood and Beverly Hills joins Bel Air &amp; Westwood (the 65k sub-district they shared had the metro's widest vote spread); Culver City joins Venice, Mar Vista &amp; Palms (it was under the 50k floor); Irvine's Westpark (22k, mostly offices) joins Irvine South.</li>
+    <li><b>Small fixes:</b> West Hollywood joins Hollywood and Beverly Hills joins Bel Air &amp; Westwood (the 65k sub-district they shared had the metro's widest vote spread); Culver City joins Venice, Mar Vista &amp; Palms (it was under the 50k floor); Irvine's Business Complex (22k residents, mostly offices) joins Irvine South.</li>
     <li><b>West LA:</b> the Westside has been its own sub-metro since release 3.5, as one district (557k in the draft). Any two-way split of it leaves a part under the 260k district floor, so the draft keeps one district. The West LA option adds Hollywood &amp; Mid-City (388k) for a 945k sub-metro of two districts and leaves Central LA &amp; Eastside at 1.18M.</li></ul>
     <div class="scroll"><table><thead><tr><th>Draft sub-metro</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:westside')}</tbody></table></div>`;
 }
