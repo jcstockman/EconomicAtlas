@@ -33,6 +33,12 @@ def main():
     tpop = {r["tract_geoid"]: float(r["pop2025_est"]) for r in rd(os.path.join(R, "pieces", "tract_pop2025_metro.csv"))}
     cn = {r["community_id"]: r for r in rd(os.path.join(R, "pieces", "community_areas_summary.csv"))}
     smn = {r["subregion_id"]: r["name"] for r in rd(os.path.join(R, "metros", "subregions.csv"))}
+    smsrc = {}
+    p_sm = os.path.join(R, "pilot", os.environ.get("IN_DIR", ""), "submetro_names.csv")   # 3.5: new or renamed sub-metros
+    if os.environ.get("IN_DIR") and os.path.exists(p_sm):
+        for r in rd(p_sm):
+            if smn.get(r["id"]) != r["name"]:
+                smn[r["id"]] = r["name"]; smsrc[r["id"]] = os.environ.get("NEW_LABEL", "new")
     reg = rd(os.path.join(R, "metros", "metro_registry.csv"))
     sdmax = collections.Counter()
     for r in g30.values():
@@ -207,7 +213,7 @@ def main():
         else:
             out.append({"level": "district", "id": did(i), "name": r["name"], "source": "kept" if "-DM" not in i and r["source"] == KEEP_SRC else NEW_LABEL})
     for s in sorted({r["subregion_id"] for r in rows if r["subregion_id"]}):
-        out.append({"level": "submetro", "id": s, "name": smn[s], "source": "kept"})
+        out.append({"level": "submetro", "id": s, "name": smn[s], "source": smsrc.get(s, "kept")})
     with open(os.path.join(O, "names30.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, ["level", "id", "name", "source"], lineterminator="\n"); w.writeheader(); w.writerows(out)
     with open(os.path.join(O, "geo30_matches.csv"), "w", newline="") as fh:

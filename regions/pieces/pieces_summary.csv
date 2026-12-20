@@ -289,10 +289,12 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 32031-04,32031,"Washoe, Nevada","Sparks, Sun Valley & North Valleys","Sparks & Sun Valley / Lemmon Valley, Stead & Cold Springs",district_part,179844,183614
 34003-04,34003,"Bergen, New Jersey",Northern & Central Bergen,"Mahwah, Ramsey & Wyckoff / Fair Lawn, Garfield & Lodi / Ridgewood, Glen Rock & Pascack Valley",district_part,534837,547771
 34003-06,34003,"Bergen, New Jersey","Fort Lee, Hackensack & Teaneck","Fort Lee, Cliffside Park & Palisades Park / Hackensack, Teaneck & Ridgefield Park / Lyndhurst, Rutherford & North Arlington",district_part,420895,429255
-34013-01,34013,"Essex, New Jersey","The Oranges, Bloomfield & Montclair","Bloomfield, Belleville & Nutley / Irvington, Maplewood & South Orange / East Orange & Orange",district_part,552179,572862
-34013-02,34013,"Essex, New Jersey",City of Newark,"Newark: Downtown, Ironbound & North Ward / Newark: South & West Wards",district_part,311549,323517
+34013-03,34013,"Essex, New Jersey","The Oranges, Montclair & Livingston","West Orange, Livingston & Maplewood / Bloomfield, Belleville & Nutley / East Orange & Orange",district_part,491003,509351
+34013-04,34013,"Essex, New Jersey",Newark & Irvington,"Newark: Downtown, Ironbound & North Ward / Newark: South & West Wards / Irvington",district_part,372725,387028
 34017-01,34017,"Hudson, New Jersey","Jersey City, Bayonne & Kearny",Jersey City: Downtown & Journal Square / Jersey City: Bergen-Lafayette & Greenville / Bayonne,district_part,428178,442004
 34017-02,34017,"Hudson, New Jersey",North Hudson & Hoboken,North Bergen & Secaucus / Union City & Weehawken / West New York & Guttenberg,district_part,296676,293029
+34023-03,34023,"Middlesex, New Jersey",New Brunswick & the Brunswicks,East Brunswick & North Brunswick / New Brunswick & Highland Park / Old Bridge & Spotswood,district_part,458665,469834
+34023-04,34023,"Middlesex, New Jersey","Edison, Woodbridge & Piscataway",Woodbridge & Carteret / Edison & Metuchen / Piscataway & South Plainfield,district_part,404497,413501
 34031-01,34031,"Passaic, New Jersey","Paterson, Clifton & Wayne","Clifton & Passaic / Paterson / Wayne, Hawthorne & Pompton Lakes",district_part,468427,475264
 34031-02,34031,"Passaic, New Jersey","West Milford, Wanaque & Ringwood","West Milford, Wanaque & Ringwood",district_part,55691,56360
 34035-01,34035,"Somerset, New Jersey","Franklin, Hillsborough & Montgomery","Franklin, Hillsborough & Montgomery / Bridgewater, Bernards & Warren / Somerville, Raritan & Hillsborough",district_part,322553,333603
@@ -305,20 +307,24 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 36001-02,36001,"Albany, New York","Bethlehem, Guilderland & the Hilltowns","Bethlehem, Guilderland & Cobleskill",district_part,98578,101064
 36001-03,36001,"Albany, New York",Colonie & Cohoes,"Colonie, Latham & Cohoes",district_part,117046,118487
 36001-04,36001,"Albany, New York",City of Albany,Albany,district_part,99224,101673
-36005-05,36005,"Bronx, New York",North & East Bronx,The Bronx: Throgs Neck & Co-op City / The Bronx: Soundview & Parkchester / The Bronx: Williamsbridge & Wakefield,district_part,844766,806721
-36005-06,36005,"Bronx, New York",South Bronx,"The Bronx: Concourse, Morrisania & Tremont / The Bronx: Morris Heights & Mount Hope / The Bronx: Mott Haven, Melrose & Hunts Point",district_part,627888,599611
+36005-07,36005,"Bronx, New York",East Bronx,The Bronx: Throgs Neck & Pelham Bay / The Bronx: Wakefield & Co-op City / The Bronx: Soundview & Parkchester,district_part,601583,574490
+36005-08,36005,"Bronx, New York",South Bronx,"The Bronx: Concourse, Morrisania & Tremont / The Bronx: Mott Haven, Melrose & Hunts Point",district_part,455733,435209
+36005-09,36005,"Bronx, New York","West Bronx: Fordham, Kingsbridge & Riverdale","The Bronx: Morris Heights & Mount Hope / The Bronx: Bedford Park, Norwood & Belmont / The Bronx: Riverdale & Kingsbridge",district_part,415338,396633
 36029-07,36029,"Erie, New York","Amherst, Cheektowaga & Southtowns",Amherst & Eggertsville / Cheektowaga & Depew / Hamburg & Orchard Park,district_part,566733,564816
 36029-08,36029,"Erie, New York","Buffalo, Kenmore & Tonawanda","Buffalo: East Side & South Buffalo / Buffalo: West Side, Elmwood & North Park / Tonawanda, Kenmore & Grand Island",district_part,387503,381925
-36047-10,36047,"Kings, New York","Crown Heights, East New York & Canarsie","Brooklyn: Crown Heights & East Flatbush / Brooklyn: East New York & Brownsville / Brooklyn: Canarsie, Flatlands & Marine Park",district_part,824691,799942
-36047-11,36047,"Kings, New York","Bay Ridge, Borough Park & Flatbush","Brooklyn: Bay Ridge & Sunset Park / Brooklyn: Flatbush, Midwood & Ditmas Park / Brooklyn: Borough Park & Kensington",district_part,617240,598716
-36047-12,36047,"Kings, New York","Bed-Stuy, Williamsburg & Bushwick",Brooklyn: Bedford-Stuyvesant / Brooklyn: Williamsburg & Greenpoint / Brooklyn: Bushwick,district_part,550956,534422
-36047-13,36047,"Kings, New York","Bensonhurst, Coney Island & Sheepshead Bay",Brooklyn: Sheepshead Bay & Coney Island / Brooklyn: Bensonhurst & Gravesend,district_part,475324,461059
-36047-14,36047,"Kings, New York",Brownstone Brooklyn,Brooklyn: Park Slope & Carroll Gardens / Brooklyn: Downtown & Fort Greene,district_part,267863,259824
+36047-15,36047,"Kings, New York","Sunset Park, Bay Ridge & Bensonhurst",Brooklyn: Bensonhurst & Bath Beach / Brooklyn: Bay Ridge & Dyker Heights / Brooklyn: Borough Park,district_part,572462,555282
+36047-16,36047,"Kings, New York","Flatbush, East Flatbush & Canarsie",Brooklyn: East Flatbush / Brooklyn: Canarsie & Flatlands / Brooklyn: Flatbush & Ditmas Park,district_part,426786,413978
+36047-17,36047,"Kings, New York","Midwood, Sheepshead Bay & Coney Island","Brooklyn: Midwood, Homecrest & Madison / Brooklyn: Sheepshead Bay & Marine Park / Brooklyn: Coney Island & Brighton Beach",district_part,415806,403327
+36047-18,36047,"Kings, New York",Bedford-Stuyvesant & Crown Heights,Brooklyn: Crown Heights & Lefferts Gardens / Brooklyn: Bedford-Stuyvesant,district_part,359235,348454
+36047-19,36047,"Kings, New York",Brownstone Brooklyn,Brooklyn: Park Slope & Prospect Heights / Brooklyn: Downtown & Fort Greene / Brooklyn: Kensington & Windsor Terrace,district_part,333136,323138
+36047-20,36047,"Kings, New York","Williamsburg, Greenpoint & Bushwick",Brooklyn: Bushwick & East Williamsburg / Brooklyn: Greenpoint & North Williamsburg / Brooklyn: South Williamsburg,district_part,324872,315122
+36047-21,36047,"Kings, New York",East New York & Brownsville,Brooklyn: East New York & Cypress Hills / Brooklyn: Brownsville & Ocean Hill,district_part,303777,294660
 36055-04,36055,"Monroe, New York","Pittsford, Henrietta & Mendon","Pittsford, Henrietta & Mendon / Webster & Penfield / Perinton, Fairport & East Rochester",district_part,317271,314815
 36055-05,36055,"Monroe, New York","Greece & Chili, Gates & Ogden","Greece / Chili, Gates & Ogden / Brockport, Hilton & Hamlin",district_part,231059,229785
 36055-06,36055,"Monroe, New York",City of Rochester,"Rochester: East Side & South Wedge / Rochester: Downtown, Maplewood & 19th Ward",district_part,211113,205906
-36059-06,36059,"Nassau, New York","Oyster Bay, Levittown & Hempstead","Levittown, East Meadow & Westbury / Hicksville, Plainview & Syosset / Glen Cove, Oyster Bay & Jericho",district_part,865378,867592
-36059-07,36059,"Nassau, New York","Valley Stream, Garden City & Long Beach","Valley Stream, Lynbrook & West Hempstead / Rockville Centre, Baldwin & Oceanside / Garden City, Mineola & New Hyde Park",district_part,530396,531347
+36059-08,36059,"Nassau, New York",South Shore Nassau,"Valley Stream, Lynbrook & West Hempstead / Rockville Centre, Baldwin & Oceanside / Merrick, Bellmore & Wantagh",district_part,604045,604483
+36059-09,36059,"Nassau, New York","Hempstead, Garden City & Levittown","Levittown, East Meadow & Westbury / Garden City, Mineola & New Hyde Park / Hempstead & Uniondale",district_part,434744,436400
+36059-10,36059,"Nassau, New York",North Shore,"Hicksville, Plainview & Syosset / Glen Cove, Oyster Bay & Jericho / Great Neck, Port Washington & Manhasset",district_part,356985,358056
 36061-07,36061,"New York, New York",Lower Manhattan,"Manhattan: East Village & Lower East Side / Manhattan: FiDi, Tribeca & SoHo / Manhattan: Greenwich Village & West Village",district_part,333976,328183
 36061-09,36061,"New York, New York","Harlem, Washington Heights & Inwood",Manhattan: Harlem & Morningside Heights / Manhattan: Washington Heights & Inwood / Manhattan: East Harlem,district_part,564205,554418
 36061-10,36061,"New York, New York",Upper West Side & Upper East Side,Manhattan: Upper East Side / Manhattan: Upper West Side & Lincoln Square,district_part,447591,439827
@@ -327,9 +333,12 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 36067-04,36067,"Onondaga, New York","Syracuse & Manlius, DeWitt & Fayetteville","Syracuse / Manlius, DeWitt & Fayetteville",district_part,208412,203311
 36071-01,36071,"Orange, New York","Middletown, Kiryas Joel & Warwick","Kiryas Joel, Monroe & Woodbury / Warwick, Goshen & Chester / Port Jervis, Wawayanda & Crawford",district_part,281500,297836
 36071-02,36071,"Orange, New York",Eastern Orange County,"Newburgh, New Windsor & Montgomery",district_part,119810,119833
-36081-09,36081,"Queens, New York",Western Queens,"Queens: Elmhurst, Corona & Forest Hills / Queens: Astoria & Ditmars-Steinway / Queens: Ridgewood, Maspeth & Middle Village",district_part,990334,970868
-36081-10,36081,"Queens, New York","Jamaica, Ozone Park & the Rockaways","Queens: Ozone Park & Richmond Hill / Queens: Jamaica, Hollis & St. Albans / Queens: The Rockaways",district_part,759573,744643
-36081-11,36081,"Queens, New York","Flushing, Bayside & Fresh Meadows","Queens: Flushing, Whitestone & College Point / Queens: Bayside & Queens Village / Queens: Fresh Meadows & Kew Gardens Hills",district_part,655557,642671
+36081-11,36081,"Queens, New York","Flushing, Bayside & Fresh Meadows","Queens: Flushing, Whitestone & College Point / Queens: Bayside, Bellerose & Little Neck / Queens: Fresh Meadows & Kew Gardens Hills",district_part,601212,589395
+36081-12,36081,"Queens, New York",Jamaica & Southeast Queens,"Queens: Jamaica, Hollis & St. Albans / Queens: Queens Village & Laurelton",district_part,407477,399468
+36081-13,36081,"Queens, New York",South Queens & the Rockaways,Queens: Ozone Park & Richmond Hill / Queens: The Rockaways,district_part,406441,398452
+36081-14,36081,"Queens, New York","Jackson Heights, Elmhurst & Corona",Queens: Elmhurst & Corona / Queens: Jackson Heights & East Elmhurst,district_part,360585,353497
+36081-15,36081,"Queens, New York",Astoria & Long Island City,"Queens: Astoria & Ditmars-Steinway / Queens: Sunnyside, Woodside & Hunters Point",district_part,330749,324248
+36081-16,36081,"Queens, New York","Forest Hills, Ridgewood & Middle Village","Queens: Ridgewood, Maspeth & Middle Village / Queens: Forest Hills & Rego Park",district_part,299000,293123
 36103-05,36103,"Suffolk, New York","Islip, Smithtown & Patchogue","Patchogue, Holbrook & Ronkonkoma / Centereach, Selden & Coram / Brentwood & North Bay Shore",district_part,575087,580678
 36103-06,36103,"Suffolk, New York",Babylon & Huntington,"West Babylon, Deer Park & Lindenhurst / Huntington, Huntington Station & Northport / Commack, East Northport & Greenlawn",district_part,513687,517238
 36103-07,36103,"Suffolk, New York",Brookhaven & the East End,"Riverhead, Moriches & North Fork / Medford, Miller Place & Rocky Point / Shirley, Mastic & Bellport",district_part,437146,448175

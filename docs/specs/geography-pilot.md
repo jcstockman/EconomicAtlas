@@ -201,3 +201,83 @@ Source: the local-geography review of 2026-12-19 (`docs/reviews/2026-12-19/geogr
 **Downstream** as in 3.3: keys, QCEW and BEA (sum checks 0 failed), pillar move from 3.3.1 (`move30.py`, `OLD_RELEASE=3.3.1 NEW_RELEASE=3.4`, old units in `regions/pilot/base331/`; 55 re-cut units; totals within 4e-8), Global connections, momentum, typology types (`make types`), indicators (checks pass: additivity, ACS, consistency), community files, Economic Base, outcomes, mobility, list places, the atlas geography (whole `units.json`, so its keys are current again) and the Metro Viewer outlines, and `us_units.geojson`.
 
 **Checks.** The app's 33 checks pass; 70 of 70 page tests at 1440 and 390 px; Denver and Indianapolis districts checked by eye in the Metro Viewer. **Published** as atlas v296–v300 (2026-12-20; 166 files, 116 MB in five publishes; the publish service confirmed no live file had changed since v295).
+
+## Geography release 3.5 (2026-12-20): New York review, separation rule, sub-metro floor splits
+
+Source: the New York review (`regions/pilot/ny_review/`, review page with the owner's verdict: Brooklyn **redraw**,
+names **all**), the separation rule and the 11 floor splits (both sections above). Edits in `regions/pilot/out36/edits/`
+(`a_separation.csv` 20, `b_newyork.csv` 660, `c_floor.csv` 23), checked and applied by `fix36.py` (703 edits, 0 errors,
+0 new problems in 16 metros).
+
+**What changed**
+- **New York:** Brooklyn's sub-districts redrawn into 20 culturally and politically coherent ones in 7 districts
+  (vote spread inside sub-districts 26.4 to 15.4 points, income spread 0.289 to 0.244); oversized districts split
+  (Queens 6, Bronx 3, Nassau 3, Middlesex 2); small fixes; 595 community areas renamed from compass-suffix names to
+  local neighbourhood names (355 flagged in the review for a local check, all taken on the owner's verdict).
+- **Separation rule:** seven new single-district sub-metros (Staten Island, Clark County & Vancouver, Northwest Indiana,
+  Wilmington/New Castle & Cecil, District of Columbia, Southeast New Hampshire, York & Lancaster).
+- **Floor splits:** 11 sub-metros split with parts of 450k+ (Baltimore City, St. Louis City & North County, Oakland/
+  Berkeley & Alameda, Seattle, Cobb County, South Macomb, Loudoun & Jefferson, Seminole County, Westside, Central
+  Phoenix & Tempe, Ocean County).
+
+**Install** (`install36.sh`: `prep36.py`, `release30.py` with `GEO_VERSION=3.5 PILOT_OUT=out36r`, release, units, pops,
+`check_metros.py`, all ok; `check_metros.py`'s natural sub-metro range now starts at 450k). Frozen as pieces release
+3.5. Result: 110 sub-metros, 627 districts (624 outside Puerto Rico), 2,166 sub-districts, 13,681 community areas,
+3,576 atlas units (519 county pieces).
+
+**Downstream** as in 3.4: keys, QCEW and BEA (sum checks 0 failed), pillar move from 3.4 (`move30.py`,
+`OLD_RELEASE=3.4 NEW_RELEASE=3.5`, old units in `regions/pilot/base34/`; 23 re-cut units; totals within 3e-8),
+indicators (checks pass), Global connections, momentum, typologies, community files, housing levels, outcomes,
+mobility, list places, atlas geography and places, search index.
+
+**Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Brooklyn, Staten Island, Seattle and Washington checked by eye in the Metro Viewer. **Published** as atlas v304–v308 (2026-12-20; 167 files, 117 MB in five publishes, code last).
+
+## Separation rule (owner, 2026-12-20; for geography release 3.5)
+
+A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
+stands as its own sub-metro when it has 450,000+ residents. Such a sub-metro may hold a single district (it then shares
+the district's name) and may sit below the usual 600k floor; check_metros.py's natural sub-metro range starts at 450k.
+What remains joins a neighbouring sub-metro when it would fall to a single district. Areas already their own sub-metro
+(Manhattan, Long Island's counties, Metro East) are unaffected; state-line parts under 450k stay (St. Paul & East Metro's
+Wisconsin counties, 141k; Fairfax, Loudoun & Arlington's West Virginia county, 63k).
+
+The seven cases (edits in `regions/pilot/out36/edits/a_separation.csv`, checked by `fix36.py`: 20 edits, 0 errors):
+
+| Metro | New sub-metro | Remainder |
+|---|---|---|
+| New York | Staten Island (501k; 35620-S38) | Brooklyn (2.65M) |
+| Portland | Clark County & Vancouver (544k; 38900-S03) | Portland (786k) |
+| Chicago | Northwest Indiana (728k; 16980-S21 renamed) | South & Southwest Cook joins Will & Kendall: Southland, Will & Kendall (1.71M) |
+| Philadelphia | Wilmington, New Castle & Cecil (695k; 37980-S09 renamed) | Chester County joins Montgomery & Bucks: Montgomery, Bucks & Chester (2.09M) |
+| Washington | District of Columbia (693k; 47900-S08) | Prince George's & Charles (1.15M) |
+| Boston | Southeast New Hampshire (459k; 14460-S07) | Essex County (826k) |
+| Charlotte | York & Lancaster (453k; Lancaster County moves into York, Lancaster & Chester) | Union & Anson join the outer counties: Cabarrus, Iredell, Gaston & Union (1.25M) |
+
+Tooling: `fix36.py` (fix34 on the 3.4 base; move_d may name a new sub-metro, rename takes "submetro"), `prep36.py`
+(also writes submetro_names.csv, which prep31.py now reads for new or renamed sub-metros), `install36.sh`.
+
+## Sub-metro floor splits (owner, 2026-12-20; for geography release 3.5)
+
+With the separation rule's 450k floor, `regions/pilot/floor_review/scan.py` tried every two-way split of the 99
+sub-metros into contiguous unions of whole districts of 450k+ (249 options) and scored the population-weighted spread of
+the 2024 margin and of log median income inside units, and compactness (`candidates.csv`). Splitting almost always
+lowers spreads, so the shortlist kept splits that set a recognisable city or county apart from a ring that differs
+clearly, without making shapes worse. Rejected: Detroit from the rest of Wayne, Central Houston, and Plano from the rest of
+Collin (each leaves a ring round the core), Brooklyn and Manhattan (boroughs stay whole); Minneapolis & West Metro
+would split well but both halves are over 1M (not a floor question). The owner took all 11 (edits
+`regions/pilot/out36/edits/c_floor.csv`; several new sub-metros are single districts):
+
+| Metro | New sub-metro | Remainder | Vote spread (pts) |
+|---|---|---|---|
+| Baltimore | Baltimore City (569k) | Baltimore County & Harford (1.11M) | 40.6 -> 29.4 |
+| St. Louis | St. Louis City & North County (724k) | West & South County (544k) | 32.6 -> 19.5 |
+| San Francisco | Oakland, Berkeley & Alameda (685k) | Hayward, Fremont & Tri-Valley (953k) | 20.2 -> 8.4 |
+| Seattle | Seattle (628k) | South Seattle, Renton & Burien (512k) | 17.4 -> 12.0 |
+| Atlanta | Cobb County (793k) | Cherokee, Bartow & West Metro (1.10M) | 36.5 -> 28.1 |
+| Detroit | South Macomb (575k) | North Macomb, St. Clair & Lapeer (560k) | 21.8 -> 15.1 |
+| Washington | Loudoun & Jefferson (512k) | Fairfax, Arlington & Alexandria (1.61M) | 17.6 -> 12.8 |
+| Orlando | Seminole County (491k) | Lake County (456k) | 16.8 -> 12.8 |
+| Los Angeles | Westside (591k) | South Bay & Harbor (725k) | 20.0 -> 15.7 |
+| Phoenix | Central Phoenix & Tempe (644k) | Scottsdale & North Phoenix (1.15M) | 24.8 -> 17.5 |
+| New York | Ocean County (673k) | Monmouth County (651k) | 26.2 -> 21.1 |
+

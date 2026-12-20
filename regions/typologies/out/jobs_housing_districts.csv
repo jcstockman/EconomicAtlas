@@ -82,8 +82,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 16700-D07,16700,Summerville & Dorchester County,37280,66025,13674,0.56,0.207,0.367,Residential,Very low
 16700-D08,16700,Greater North Charleston,116939,53466,17318,2.19,0.324,0.148,Employment centre,Moderate
 16740-D16,16740,Gaston & Lincoln,113464,167240,54614,0.68,0.327,0.481,Residential,Moderate
-16740-D19,16740,"Union, Lancaster & Anson",117467,176966,49242,0.66,0.278,0.419,Residential,Low
-16740-D22,16740,York & Chester,123495,155670,68683,0.79,0.441,0.556,Residential,High
+16740-D19,16740,Union & Anson,86390,129905,37939,0.67,0.292,0.439,Residential,Low
+16740-D22,16740,"York, Lancaster & Chester",154572,202731,93935,0.76,0.463,0.608,Residential,High
 16740-D23,16740,"Huntersville, University City & Steele Creek",396049,296729,109064,1.33,0.368,0.275,Job-rich,Moderate
 16740-D24,16740,"Charlotte: Uptown, South & East",435714,275261,126964,1.58,0.461,0.291,Job-rich,High
 16740-D25,16740,Rowan & Iredell,147117,160815,66651,0.91,0.414,0.453,Balanced,High
@@ -356,24 +356,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35380-D08,35380,Metairie & Kenner,122788,99793,36953,1.23,0.37,0.301,Balanced,Moderate
 35620-D108,35620,Northern & Central Bergen,244461,280247,80276,0.87,0.286,0.328,Balanced,Low
 35620-D117,35620,Lower Manhattan,613408,162137,36580,3.78,0.226,0.06,Employment centre,Very low
-35620-D119,35620,Western Queens,370820,484503,73575,0.77,0.152,0.198,Residential,Very low
-35620-D120,35620,Middlesex County,457902,428323,166942,1.07,0.39,0.365,Balanced,Moderate
-35620-D121,35620,"Oyster Bay, Levittown & Hempstead",442643,451714,154101,0.98,0.341,0.348,Balanced,Moderate
-35620-D122,35620,North & East Bronx,199779,354410,55109,0.56,0.155,0.276,Residential,Very low
-35620-D123,35620,"Crown Heights, East New York & Canarsie",196041,388633,39111,0.5,0.101,0.2,Residential,Very low
-35620-D124,35620,"Jamaica, Ozone Park & the Rockaways",197626,290233,42829,0.68,0.148,0.217,Residential,Very low
-35620-D125,35620,"Flushing, Bayside & Fresh Meadows",214257,263819,51963,0.81,0.197,0.243,Balanced,Very low
-35620-D126,35620,South Bronx,157043,262406,29237,0.6,0.111,0.186,Residential,Very low
-35620-D127,35620,"Bay Ridge, Borough Park & Flatbush",224049,268327,51711,0.83,0.193,0.231,Balanced,Very low
-35620-D128,35620,"The Oranges, Bloomfield & Montclair",207586,272182,57614,0.76,0.212,0.278,Residential,Very low
+35620-D128,35620,"The Oranges, Montclair & Livingston",198907,244369,51932,0.81,0.213,0.261,Balanced,Very low
 35620-D129,35620,"Islip, Smithtown & Patchogue",261194,310795,115928,0.84,0.373,0.444,Balanced,Moderate
 35620-D130,35620,"Harlem, Washington Heights & Inwood",194213,260400,32637,0.75,0.125,0.168,Residential,Very low
-35620-D131,35620,"Bed-Stuy, Williamsburg & Bushwick",205010,269965,33844,0.76,0.125,0.165,Residential,Very low
-35620-D132,35620,"Valley Stream, Garden City & Long Beach",218997,273113,62163,0.8,0.228,0.284,Balanced,Very low
 35620-D133,35620,Babylon & Huntington,253995,277001,86820,0.92,0.313,0.342,Balanced,Low
 35620-D134,35620,"Paterson, Clifton & Wayne",173683,217631,60285,0.8,0.277,0.347,Residential,Low
 35620-D135,35620,"Yonkers, New Rochelle & Mount Vernon",140598,203419,46705,0.69,0.23,0.332,Residential,Very low
-35620-D136,35620,"Bensonhurst, Coney Island & Sheepshead Bay",133217,203714,47697,0.65,0.234,0.358,Residential,Very low
 35620-D137,35620,Brookhaven & the East End,146355,211262,81239,0.69,0.385,0.555,Residential,Moderate
 35620-D138,35620,"Jersey City, Bayonne & Kearny",174771,216963,44112,0.81,0.203,0.252,Balanced,Very low
 35620-D139,35620,Upper West Side & Upper East Side,245134,202778,23076,1.21,0.114,0.094,Balanced,Very low
@@ -381,12 +369,32 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-D141,35620,Northern Westchester & Putnam,147129,183306,57803,0.8,0.315,0.393,Balanced,Low
 35620-D142,35620,Rockland County,138104,152835,65337,0.9,0.428,0.473,Balanced,High
 35620-D143,35620,"Midtown, Chelsea & Murray Hill",1494933,183855,95330,8.13,0.519,0.064,Employment centre,High
-35620-D144,35620,City of Newark,158093,113892,27807,1.39,0.244,0.176,Job-rich,Low
+35620-D144,35620,Newark & Irvington,166772,141705,34446,1.18,0.243,0.207,Balanced,Low
 35620-D145,35620,"Elizabeth, Union & Linden",124290,146826,31527,0.85,0.215,0.254,Balanced,Very low
 35620-D146,35620,North Hudson & Hoboken,117166,139905,26402,0.84,0.189,0.225,Balanced,Very low
 35620-D147,35620,"Westfield, Summit & Plainfield",129181,143326,26275,0.9,0.183,0.203,Balanced,Very low
-35620-D148,35620,Brownstone Brooklyn,250869,147762,13834,1.7,0.094,0.055,Job-rich,Very low
 35620-D149,35620,"White Plains, Greenburgh & Scarsdale",145640,111533,26948,1.31,0.242,0.185,Job-rich,Low
+35620-D150,35620,South Shore Nassau,178885,317746,66334,0.56,0.209,0.371,Residential,Very low
+35620-D151,35620,"Flushing, Bayside & Fresh Meadows",205024,238938,48178,0.86,0.202,0.235,Balanced,Very low
+35620-D152,35620,East Bronx,129214,252541,29939,0.51,0.119,0.232,Residential,Very low
+35620-D153,35620,"Sunset Park, Bay Ridge & Bensonhurst",203289,236926,48418,0.86,0.204,0.238,Balanced,Very low
+35620-D154,35620,New Brunswick & the Brunswicks,215301,224767,58414,0.96,0.26,0.271,Balanced,Low
+35620-D155,35620,"Hempstead, Garden City & Levittown",222908,231039,51442,0.96,0.223,0.231,Balanced,Very low
+35620-D156,35620,South Bronx,130842,190765,18684,0.69,0.098,0.143,Residential,Very low
+35620-D157,35620,"Flatbush, East Flatbush & Canarsie",89673,208817,13096,0.43,0.063,0.146,Bedroom,Very low
+35620-D158,35620,"Edison, Woodbridge & Piscataway",242601,203556,59667,1.19,0.293,0.246,Balanced,Low
+35620-D159,35620,"Midwood, Sheepshead Bay & Coney Island",130994,185622,42062,0.71,0.227,0.321,Residential,Very low
+35620-D160,35620,Jamaica & Southeast Queens,80957,149909,10663,0.54,0.071,0.132,Residential,Very low
+35620-D161,35620,South Queens & the Rockaways,125902,165205,20156,0.76,0.122,0.16,Residential,Very low
+35620-D162,35620,"West Bronx: Fordham, Kingsbridge & Riverdale",96766,173510,14272,0.56,0.082,0.147,Residential,Very low
+35620-D163,35620,North Shore,259847,176042,45104,1.48,0.256,0.174,Job-rich,Low
+35620-D164,35620,"Jackson Heights, Elmhurst & Corona",85495,145464,9688,0.59,0.067,0.113,Residential,Very low
+35620-D165,35620,Bedford-Stuyvesant & Crown Heights,86290,172869,9689,0.5,0.056,0.112,Bedroom,Very low
+35620-D166,35620,Astoria & Long Island City,187544,186082,15355,1.01,0.083,0.082,Balanced,Very low
+35620-D167,35620,Brownstone Brooklyn,269778,179856,18148,1.5,0.101,0.067,Job-rich,Very low
+35620-D168,35620,"Williamsburg, Greenpoint & Bushwick",153132,164246,19317,0.93,0.118,0.126,Balanced,Very low
+35620-D169,35620,East New York & Brownsville,76030,130065,6972,0.58,0.054,0.092,Residential,Very low
+35620-D170,35620,"Forest Hills, Ridgewood & Middle Village",97781,152957,12810,0.64,0.084,0.131,Residential,Very low
 35620-D25,35620,Staten Island,139048,233931,56821,0.59,0.243,0.409,Residential,Low
 35620-D69,35620,Ocean County,187098,270470,121002,0.69,0.447,0.647,Residential,High
 35620-D70,35620,Morris & Sussex,370168,375731,159432,0.99,0.424,0.431,Balanced,High

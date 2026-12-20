@@ -28,8 +28,9 @@ id,level,name,confidence,note
 12060-D53,district,"Forsyth, Jasper & Dahlonega",high,3.1: 3.1 review
 12060-S12,subregion,Gwinnett & Forsyth,high,3.0: kept
 12060-S13,subregion,Fulton & DeKalb,high,3.0: kept
-12060-S14,subregion,"Cobb, Cherokee & West Metro",high,3.0: kept
+12060-S14,subregion,"Cherokee, Bartow & West Metro",high,3.5: 3.5 geography review
 12060-S15,subregion,Southern Crescent,high,3.0: kept
+12060-S16,subregion,Cobb County,high,3.5: 3.5 geography review
 12260-D05,district,Augusta & Burke,high,3.1: 3.1 review
 12260-D06,district,Aiken & North Augusta,high,3.1: 3.1 review
 12260-D07,district,Columbia County & Thomson,high,3.1: 3.1 review
@@ -53,8 +54,9 @@ id,level,name,confidence,note
 12580-D13,district,Baltimore County,high,3.1: 3.1 review
 12580-D15,district,Eastern Baltimore County,high,3.1: 3.1 review
 12580-D16,district,Harford County,high,3.1: 3.1 review
-12580-S03,subregion,"Baltimore City, County & Harford",high,3.0: kept
+12580-S03,subregion,Baltimore County & Harford,high,3.5: 3.5 geography review
 12580-S04,subregion,"Anne Arundel, Howard & Carroll",high,3.0: kept
+12580-S05,subregion,Baltimore City,high,3.5: 3.5 geography review
 12940-D07,district,Baton Rouge & Central,high,3.2: 3.2 fix
 12940-D08,district,Ascension & Iberville,high,3.1: 3.1 review
 12940-D09,district,Denham Springs & Walker,high,3.1: 3.1 review
@@ -76,9 +78,10 @@ id,level,name,confidence,note
 14460-D18,district,Merrimack Valley & Cape Ann,high,3.1: 3.1 review
 14460-D19,district,"Lynn, Salem & Peabody",high,3.1: 3.1 review
 14460-S03,subregion,Boston & Cambridge,high,3.0: kept
-14460-S04,subregion,Essex & Southeast NH,high,3.0: kept
+14460-S04,subregion,Essex County,high,3.5: 3.5 geography review
 14460-S05,subregion,Norfolk & Plymouth,high,3.0: kept
 14460-S06,subregion,Lowell & MetroWest,high,3.0: kept
+14460-S07,subregion,Southeast New Hampshire,high,3.5: 3.5 geography review
 14860-D08,district,"Norwalk, Westport & Fairfield",high,3.1: 3.1 review
 14860-D09,district,Greenwich & Stamford,high,3.1: 3.1 review
 14860-D10,district,Greater Danbury,high,3.1: 3.1 review
@@ -94,14 +97,14 @@ id,level,name,confidence,note
 16700-D07,district,Summerville & Dorchester County,high,3.1: 3.1 review
 16700-D08,district,Greater North Charleston,high,3.1: 3.1 review
 16740-D16,district,Gaston & Lincoln,high,3.1: 3.1 review
-16740-D19,district,"Union, Lancaster & Anson",high,3.1: 3.1 review
-16740-D22,district,York & Chester,high,3.1: 3.1 review
+16740-D19,district,Union & Anson,high,3.5: 3.5 geography review
+16740-D22,district,"York, Lancaster & Chester",high,3.5: 3.5 geography review
 16740-D23,district,"Huntersville, University City & Steele Creek",high,3.1: 3.1 review
 16740-D24,district,"Charlotte: Uptown, South & East",high,3.1: 3.1 review
 16740-D25,district,Rowan & Iredell,high,3.1: 3.1 review
 16740-D26,district,Cabarrus County,high,3.1: 3.1 review
-16740-S07,subregion,"Cabarrus, Iredell & Gaston",high,3.0: kept
-16740-S08,subregion,"York, Lancaster & Union",high,3.0: kept
+16740-S07,subregion,"Cabarrus, Iredell, Gaston & Union",high,3.5: 3.5 geography review
+16740-S08,subregion,York & Lancaster,high,3.5: 3.5 geography review
 16740-S09,subregion,Charlotte & Mecklenburg,high,3.0: kept
 16860-D04,district,Chattanooga & Hamilton County,high,3.2: 3.2 fix
 16860-D05,district,Northwest Georgia & Sequatchie Valley,high,3.2: 3.2 fix
@@ -128,9 +131,9 @@ id,level,name,confidence,note
 16980-S17,subregion,Chicago North & West Sides,high,3.0: kept
 16980-S18,subregion,DuPage & Kane,high,3.0: kept
 16980-S20,subregion,Lake & McHenry,high,3.0: kept
-16980-S21,subregion,Southland & Northwest Indiana,high,3.0: kept
+16980-S21,subregion,Northwest Indiana,high,3.5: 3.5 geography review
 16980-S22,subregion,North & Northwest Cook,high,3.0: kept
-16980-S23,subregion,Will & Kendall,high,3.0: kept
+16980-S23,subregion,"Southland, Will & Kendall",high,3.5: 3.5 geography review
 17140-D06,district,Butler County,high,3.1: 3.1 review
 17140-D07,district,Northern Kentucky,high,3.1: 3.1 review
 17140-D10,district,Clermont & Brown,high,3.1: 3.1 review
@@ -207,8 +210,9 @@ id,level,name,confidence,note
 19820-D43,district,"Livonia, Canton & Plymouth",high,3.1: 3.1 review
 19820-D44,district,"Farmington Hills, Novi & West Bloomfield",high,3.1: 3.1 review
 19820-S07,subregion,Oakland & Livingston,high,3.0: kept
-19820-S08,subregion,Macomb & St. Clair,high,3.0: kept
+19820-S08,subregion,"North Macomb, St. Clair & Lapeer",high,3.5: 3.5 geography review
 19820-S09,subregion,Wayne County,high,3.0: kept
+19820-S10,subregion,South Macomb,high,3.5: 3.5 geography review
 20500-D06,district,Durham & Person County,high,3.1: 3.1 review
 20500-D07,district,"Chapel Hill, Orange & Chatham",high,3.1: 3.1 review
 21340-D05,district,Westside & Northeast El Paso,high,3.1: 3.1 review
@@ -340,12 +344,13 @@ id,level,name,confidence,note
 31080-S16,subregion,North Orange County,high,3.0: kept
 31080-S18,subregion,Santa Clarita & Antelope Valley,high,3.0: kept
 31080-S19,subregion,Irvine & South Orange County,high,3.0: kept
-31080-S20,subregion,Westside & South Bay,high,3.0: kept
+31080-S20,subregion,South Bay & Harbor,high,3.5: 3.5 geography review
 31080-S21,subregion,South LA,high,3.0: kept
 31080-S22,subregion,Central LA & Eastside,high,3.0: kept
 31080-S23,subregion,San Gabriel Valley,high,3.0: kept
 31080-S24,subregion,San Fernando Valley,high,3.0: kept
 31080-S25,subregion,Long Beach & Gateway Cities,high,3.0: kept
+31080-S26,subregion,Westside,high,3.5: 3.5 geography review
 31140-D06,district,Southern Indiana,high,3.1: 3.1 review
 31140-D11,district,"South End, Okolona & Jeffersontown",high,3.2: 3.2 fix
 31140-D12,district,Central Louisville,high,3.1: 3.1 review
@@ -407,24 +412,12 @@ id,level,name,confidence,note
 35380-D08,district,Metairie & Kenner,high,3.1: 3.1 review
 35620-D108,district,Northern & Central Bergen,high,3.0: review
 35620-D117,district,Lower Manhattan,high,3.1: 3.1 review
-35620-D119,district,Western Queens,high,3.1: 3.1 review
-35620-D120,district,Middlesex County,high,3.1: 3.1 review
-35620-D121,district,"Oyster Bay, Levittown & Hempstead",high,3.1: 3.1 review
-35620-D122,district,North & East Bronx,high,3.1: 3.1 review
-35620-D123,district,"Crown Heights, East New York & Canarsie",high,3.1: 3.1 review
-35620-D124,district,"Jamaica, Ozone Park & the Rockaways",high,3.1: 3.1 review
-35620-D125,district,"Flushing, Bayside & Fresh Meadows",high,3.1: 3.1 review
-35620-D126,district,South Bronx,high,3.1: 3.1 review
-35620-D127,district,"Bay Ridge, Borough Park & Flatbush",high,3.1: 3.1 review
-35620-D128,district,"The Oranges, Bloomfield & Montclair",high,3.1: 3.1 review
+35620-D128,district,"The Oranges, Montclair & Livingston",high,3.5: 3.5 geography review
 35620-D129,district,"Islip, Smithtown & Patchogue",high,3.1: 3.1 review
 35620-D130,district,"Harlem, Washington Heights & Inwood",high,3.1: 3.1 review
-35620-D131,district,"Bed-Stuy, Williamsburg & Bushwick",high,3.1: 3.1 review
-35620-D132,district,"Valley Stream, Garden City & Long Beach",high,3.1: 3.1 review
 35620-D133,district,Babylon & Huntington,high,3.1: 3.1 review
 35620-D134,district,"Paterson, Clifton & Wayne",high,3.1: 3.1 review
 35620-D135,district,"Yonkers, New Rochelle & Mount Vernon",high,3.1: 3.1 review
-35620-D136,district,"Bensonhurst, Coney Island & Sheepshead Bay",high,3.1: 3.1 review
 35620-D137,district,Brookhaven & the East End,high,3.1: 3.1 review
 35620-D138,district,"Jersey City, Bayonne & Kearny",high,3.1: 3.1 review
 35620-D139,district,Upper West Side & Upper East Side,high,3.1: 3.1 review
@@ -432,12 +425,32 @@ id,level,name,confidence,note
 35620-D141,district,Northern Westchester & Putnam,high,3.1: 3.1 review
 35620-D142,district,Rockland County,high,3.1: 3.1 review
 35620-D143,district,"Midtown, Chelsea & Murray Hill",high,3.1: 3.1 review
-35620-D144,district,City of Newark,high,3.1: 3.1 review
+35620-D144,district,Newark & Irvington,high,3.5: 3.5 geography review
 35620-D145,district,"Elizabeth, Union & Linden",high,3.1: 3.1 review
 35620-D146,district,North Hudson & Hoboken,high,3.1: 3.1 review
 35620-D147,district,"Westfield, Summit & Plainfield",high,3.1: 3.1 review
-35620-D148,district,Brownstone Brooklyn,high,3.1: 3.1 review
 35620-D149,district,"White Plains, Greenburgh & Scarsdale",high,3.1: 3.1 review
+35620-D150,district,South Shore Nassau,high,3.5: 3.5 geography review
+35620-D151,district,"Flushing, Bayside & Fresh Meadows",high,3.5: 3.5 geography review
+35620-D152,district,East Bronx,high,3.5: 3.5 geography review
+35620-D153,district,"Sunset Park, Bay Ridge & Bensonhurst",high,3.5: 3.5 geography review
+35620-D154,district,New Brunswick & the Brunswicks,high,3.5: 3.5 geography review
+35620-D155,district,"Hempstead, Garden City & Levittown",high,3.5: 3.5 geography review
+35620-D156,district,South Bronx,high,3.5: 3.5 geography review
+35620-D157,district,"Flatbush, East Flatbush & Canarsie",high,3.5: 3.5 geography review
+35620-D158,district,"Edison, Woodbridge & Piscataway",high,3.5: 3.5 geography review
+35620-D159,district,"Midwood, Sheepshead Bay & Coney Island",high,3.5: 3.5 geography review
+35620-D160,district,Jamaica & Southeast Queens,high,3.5: 3.5 geography review
+35620-D161,district,South Queens & the Rockaways,high,3.5: 3.5 geography review
+35620-D162,district,"West Bronx: Fordham, Kingsbridge & Riverdale",high,3.5: 3.5 geography review
+35620-D163,district,North Shore,high,3.5: 3.5 geography review
+35620-D164,district,"Jackson Heights, Elmhurst & Corona",high,3.5: 3.5 geography review
+35620-D165,district,Bedford-Stuyvesant & Crown Heights,high,3.5: 3.5 geography review
+35620-D166,district,Astoria & Long Island City,high,3.5: 3.5 geography review
+35620-D167,district,Brownstone Brooklyn,high,3.5: 3.5 geography review
+35620-D168,district,"Williamsburg, Greenpoint & Bushwick",high,3.5: 3.5 geography review
+35620-D169,district,East New York & Brownsville,high,3.5: 3.5 geography review
+35620-D170,district,"Forest Hills, Ridgewood & Middle Village",high,3.5: 3.5 geography review
 35620-D25,district,Staten Island,high,3.1: 3.1 review
 35620-D69,district,Ocean County,high,3.1: 3.1 review
 35620-D70,district,Morris & Sussex,high,3.1: 3.1 review
@@ -449,12 +462,14 @@ id,level,name,confidence,note
 35620-S25,subregion,The Bronx,high,3.0: kept
 35620-S26,subregion,Bergen & Hudson,high,3.0: kept
 35620-S27,subregion,Lower Hudson Valley,high,3.0: kept
-35620-S29,subregion,Monmouth & Ocean,high,3.0: kept
-35620-S31,subregion,Brooklyn & Staten Island,high,3.0: kept
+35620-S29,subregion,Monmouth County,high,3.5: 3.5 geography review
+35620-S31,subregion,Brooklyn,high,3.5: 3.5 geography review
 35620-S32,subregion,Queens,high,3.0: kept
 35620-S35,subregion,Manhattan,high,3.0: kept
 35620-S36,subregion,Nassau County,high,3.0: kept
 35620-S37,subregion,"Passaic, Morris & Sussex",high,3.0: kept
+35620-S38,subregion,Staten Island,high,3.5: 3.5 geography review
+35620-S39,subregion,Ocean County,high,3.5: 3.5 geography review
 35840-D07,district,"Venice, North Port & Englewood",high,3.1: 3.1 review
 35840-D08,district,Bradenton & West Manatee,high,3.1: 3.1 review
 35840-D09,district,"Parrish, Palmetto & Lakewood Ranch",high,3.1: 3.1 review
@@ -476,7 +491,8 @@ id,level,name,confidence,note
 36740-D17,district,"Orlando, Meadow Woods & Lake Nona",high,3.1: 3.1 review
 36740-D18,district,East Orange & Alafaya,high,3.1: 3.1 review
 36740-S05,subregion,Orange County,high,3.0: 2.1 overlap
-36740-S06,subregion,"Seminole, Lake & Osceola",high,3.0: 2.1 overlap
+36740-S06,subregion,Lake County,high,3.5: 3.5 geography review
+36740-S07,subregion,Seminole County,high,3.5: 3.5 geography review
 37100-D02,district,"Ventura, Camarillo & Santa Paula",high,3.1: 3.1 review
 37100-D04,district,Oxnard & Port Hueneme,high,3.1: 3.1 review
 37100-D05,district,Simi Valley & Moorpark,high,3.1: 3.1 review
@@ -498,9 +514,9 @@ id,level,name,confidence,note
 37980-D27,district,"Norristown, Pottstown & King of Prussia",high,3.1: 3.1 review
 37980-D28,district,Gloucester & Salem Counties,high,3.1: 3.1 review
 37980-S03,subregion,South Jersey,high,3.0: kept
-37980-S07,subregion,Montgomery & Bucks,high,3.0: kept
+37980-S07,subregion,"Montgomery, Bucks & Chester",high,3.5: 3.5 geography review
 37980-S08,subregion,Philadelphia & Delaware County,high,3.0: kept
-37980-S09,subregion,Wilmington & Chester County,high,3.0: kept
+37980-S09,subregion,"Wilmington, New Castle & Cecil",high,3.5: 3.5 geography review
 38060-D06,district,Pinal County,high,Single-county rule
 38060-D32,district,"Glendale, Peoria & Surprise",high,3.1: 3.1 review
 38060-D33,district,"Mesa, Gilbert & Queen Creek",high,3.1: 3.1 review
@@ -509,9 +525,10 @@ id,level,name,confidence,note
 38060-D36,district,"Central Phoenix, Tempe & Ahwatukee",high,3.1: 3.1 review
 38060-D37,district,"Scottsdale, Fountain Hills & Anthem",high,3.1: 3.1 review
 38060-D38,district,Chandler,high,3.1: 3.1 review
-38060-S10,subregion,"Phoenix, Tempe & Scottsdale",high,3.0: kept
+38060-S10,subregion,Scottsdale & North Phoenix,high,3.5: 3.5 geography review
 38060-S11,subregion,East Valley & Pinal County,high,3.0: kept
 38060-S12,subregion,West Valley,high,3.0: kept
+38060-S13,subregion,Central Phoenix & Tempe,high,3.5: 3.5 geography review
 38300-D17,district,Pittsburgh,high,3.1: 3.1 review
 38300-D19,district,Westmoreland & Fayette,high,3.1: 3.1 review
 38300-D20,district,"North Hills, Allegheny Valley & Penn Hills",high,3.1: 3.1 review
@@ -527,8 +544,9 @@ id,level,name,confidence,note
 38900-D09,district,Washington & Yamhill Counties,high,3.1: 3.1 review
 38900-D10,district,"Gresham, East & North Portland",high,3.1: 3.1 review
 38900-D11,district,Portland: Westside & Southeast,high,3.1: 3.1 review
-38900-S01,subregion,Portland & Vancouver,high,3.0: kept
+38900-S01,subregion,Portland,high,3.5: 3.5 geography review
 38900-S02,subregion,Washington & Clackamas Counties,high,3.0: kept
+38900-S03,subregion,Clark County & Vancouver,high,3.5: 3.5 geography review
 38940-D03,district,Port St. Lucie,high,3.0: review
 38940-D04,district,Martin County,high,3.1: 3.1 review
 38940-D05,district,Fort Pierce & Lakewood Park,high,3.1: 3.1 review
@@ -583,8 +601,9 @@ id,level,name,confidence,note
 41180-D21,district,West County,high,3.1: 3.1 review
 41180-D22,district,South County,high,3.1: 3.1 review
 41180-S04,subregion,St. Charles & Jefferson,high,3.0: kept
-41180-S06,subregion,St. Louis City & County,high,3.0: kept
+41180-S06,subregion,West & South County,high,3.5: 3.5 geography review
 41180-S07,subregion,Metro East,high,3.0: kept
+41180-S08,subregion,St. Louis City & North County,high,3.5: 3.5 geography review
 41620-D06,district,"West Valley, West Jordan & Tooele",high,3.2: 3.2 fix
 41620-D07,district,"Salt Lake City, Millcreek & Murray",high,3.1: 3.1 review
 41620-D08,district,"South Jordan, Herriman & Riverton",high,3.2: 3.2 fix
@@ -620,8 +639,9 @@ id,level,name,confidence,note
 41860-D39,district,"Daly City, South San Francisco & San Bruno",high,3.1: 3.1 review
 41860-D40,district,"San Leandro, San Lorenzo & Castro Valley",high,3.1: 3.1 review
 41860-S02,subregion,"San Francisco, Peninsula & Marin",high,3.0: kept
-41860-S05,subregion,Alameda County,high,3.0: kept
+41860-S05,subregion,"Hayward, Fremont & Tri-Valley",high,3.5: 3.5 geography review
 41860-S06,subregion,Contra Costa County,high,3.0: kept
+41860-S07,subregion,"Oakland, Berkeley & Alameda",high,3.5: 3.5 geography review
 41940-D16,district,"San Jose: Downtown, East Side & Milpitas",high,3.2: 3.2 fix
 41940-D17,district,South San Jose & Willow Glen,high,3.1: 3.1 review
 41940-D18,district,Sunnyvale & Santa Clara,high,3.1: 3.1 review
@@ -645,7 +665,8 @@ id,level,name,confidence,note
 42660-D32,district,South Seattle & West Seattle,high,3.1: 3.1 review
 42660-S04,subregion,Eastside & Snohomish County,high,3.0: kept
 42660-S05,subregion,Pierce County & South King,high,3.0: kept
-42660-S06,subregion,"Seattle, Renton & Burien",high,3.0: kept
+42660-S06,subregion,"South Seattle, Renton & Burien",high,3.5: 3.5 geography review
+42660-S07,subregion,Seattle,high,3.5: 3.5 geography review
 44060-D04,district,Spokane & West Plains,high,3.1: 3.1 review
 44060-D05,district,"Spokane Valley, Deer Park & Stevens County",high,3.1: 3.1 review
 44180-D04,district,"Nixa, Ozark & Republic",high,3.4: 3.4 geography review
@@ -698,10 +719,12 @@ id,level,name,confidence,note
 47900-D42,district,"Fairfax City, Centreville & Burke",high,3.1: 3.1 review
 47900-D43,district,"Fredericksburg, Spotsylvania & Stafford",high,3.1: 3.1 review
 47900-D44,district,Frederick County,high,3.1: 3.1 review
-47900-S02,subregion,DC & Prince George's,high,3.0: kept
+47900-S02,subregion,Prince George's & Charles,high,3.5: 3.5 geography review
 47900-S03,subregion,Montgomery & Frederick,high,3.0: kept
-47900-S06,subregion,"Fairfax, Loudoun & Arlington",high,3.0: kept
+47900-S06,subregion,"Fairfax, Arlington & Alexandria",high,3.5: 3.5 geography review
 47900-S07,subregion,Prince William & Fredericksburg,high,3.0: kept
+47900-S08,subregion,District of Columbia,high,3.5: 3.5 geography review
+47900-S09,subregion,Loudoun & Jefferson,high,3.5: 3.5 geography review
 48620-D02,district,Wichita,high,3.0: review
 48620-D04,district,"Derby, Andover & El Dorado",high,3.1: 3.1 review
 48620-D05,district,Newton & North Sedgwick County,high,3.1: 3.1 review
