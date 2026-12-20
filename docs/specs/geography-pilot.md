@@ -226,3 +226,28 @@ The seven cases (edits in `regions/pilot/out36/edits/a_separation.csv`, checked 
 Tooling: `fix36.py` (fix34 on the 3.4 base; move_d may name a new sub-metro, rename takes "submetro"), `prep36.py`
 (also writes submetro_names.csv, which prep31.py now reads for new or renamed sub-metros), `install36.sh`.
 
+## Sub-metro floor splits (owner, 2026-12-20; for geography release 3.5)
+
+With the separation rule's 450k floor, `regions/pilot/floor_review/scan.py` tried every two-way split of the 99
+sub-metros into contiguous unions of whole districts of 450k+ (249 options) and scored the population-weighted spread of
+the 2024 margin and of log median income inside units, and compactness (`candidates.csv`). Splitting almost always
+lowers spreads, so the shortlist kept splits that set a recognisable city or county apart from a ring that differs
+clearly, without making shapes worse. Rejected: Detroit from the rest of Wayne, Central Houston, and Plano from the rest of
+Collin (each leaves a ring round the core), Brooklyn and Manhattan (boroughs stay whole); Minneapolis & West Metro
+would split well but both halves are over 1M (not a floor question). The owner took all 11 (edits
+`regions/pilot/out36/edits/c_floor.csv`; several new sub-metros are single districts):
+
+| Metro | New sub-metro | Remainder | Vote spread (pts) |
+|---|---|---|---|
+| Baltimore | Baltimore City (569k) | Baltimore County & Harford (1.11M) | 40.6 -> 29.4 |
+| St. Louis | St. Louis City & North County (724k) | West & South County (544k) | 32.6 -> 19.5 |
+| San Francisco | Oakland, Berkeley & Alameda (685k) | Hayward, Fremont & Tri-Valley (953k) | 20.2 -> 8.4 |
+| Seattle | Seattle (628k) | South Seattle, Renton & Burien (512k) | 17.4 -> 12.0 |
+| Atlanta | Cobb County (793k) | Cherokee, Bartow & West Metro (1.10M) | 36.5 -> 28.1 |
+| Detroit | South Macomb (575k) | North Macomb, St. Clair & Lapeer (560k) | 21.8 -> 15.1 |
+| Washington | Loudoun & Jefferson (512k) | Fairfax, Arlington & Alexandria (1.61M) | 17.6 -> 12.8 |
+| Orlando | Seminole County (491k) | Lake County (456k) | 16.8 -> 12.8 |
+| Los Angeles | Westside (591k) | South Bay & Harbor (725k) | 20.0 -> 15.7 |
+| Phoenix | Central Phoenix & Tempe (644k) | Scottsdale & North Phoenix (1.15M) | 24.8 -> 17.5 |
+| New York | Ocean County (673k) | Monmouth County (651k) | 26.2 -> 21.1 |
+

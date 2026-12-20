@@ -275,7 +275,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 16740-SD006,37071,37071,Gastonia,,subdistrict,,76616,82916,46027,0,16740-D16,37071
 16740-SD007,37109,37109,Lincoln County,,subdistrict,,86810,98654,28646,0,16740-D16,37109
 16740-SD008,37071,37071,"Mount Holly, Belmont & Cherryville",,subdistrict,,151327,163642,38791,0,16740-D16,37071
-16740-SD012,45057,45057,Lancaster County,,subdistrict,,96016,114296,31077,0,16740-D19,45057
+16740-SD012,45057,45057,Lancaster County,,subdistrict,,96016,114296,31077,0,16740-D22,45057
 16740-SD015,37119-09,37119,"Huntersville, Cornelius & Davidson",,subdistrict,,110918,123583,58553,0,16740-D23,37119-09
 16740-SD022,37179,37179,"Monroe, Waxhaw & Marvin",,subdistrict,,123857,141057,41719,0,16740-D19,37179
 16740-SD023,37179,37179,"Indian Trail, Stallings & Wadesboro",,subdistrict,,136465,148375,44671,0,16740-D19,37179;37007
@@ -1230,13 +1230,12 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35380-SD019,22051-04,22051,Gretna & Terrytown,,subdistrict,,42792,41807,13311,0,35380-D07,22051-04
 35380-SD020,22051-03,22051,Kenner,,subdistrict,,66448,65124,26408,0,35380-D08,22051-03
 35380-SD021,22051-03,22051,"Metairie, River Ridge & Harahan",,subdistrict,,177740,173914,93533,0,35380-D08,22051-03
-35620-SD004,34013-02,34013,Newark: South & West Wards,,subdistrict,,155145,161105,30728,0,35620-D144,34013-02
-35620-SD006,34013-02,34013,"Newark: Downtown, Ironbound & North Ward",,subdistrict,,156404,162412,127365,0,35620-D144,34013-02
-35620-SD018,36059-06,36059,Hempstead & Uniondale,,subdistrict,,96647,97398,66136,0,35620-D121,36059-06
+35620-SD004,34013-04,34013,Newark: South & West Wards,,subdistrict,,155145,161106,30728,0,35620-D144,34013-04
+35620-SD006,34013-04,34013,"Newark: Downtown, Ironbound & North Ward",,subdistrict,,156404,162412,127365,0,35620-D144,34013-04
+35620-SD018,36059-09,36059,Hempstead & Uniondale,,subdistrict,,96647,97398,66136,0,35620-D155,36059-09
 35620-SD032,36079,36079,Putnam County,,subdistrict,,97668,99028,26052,0,35620-D141,36079
 35620-SD044,36061-09,36061,Manhattan: Washington Heights & Inwood,,subdistrict,,188800,185524,51305,0,35620-D130,36061-09
-35620-SD058,36047-14,36047,Brooklyn: Park Slope & Carroll Gardens,,subdistrict,,140213,136006,46975,0,35620-D148,36047-14
-35620-SD065,34023,34023,Piscataway & South Plainfield,,subdistrict,,97459,99908,58955,0,35620-D120,34023
+35620-SD065,34023-04,34023,Piscataway & South Plainfield,,subdistrict,,97459,99908,58955,0,35620-D158,34023-04
 35620-SD080,34031-01,34031,Paterson,,subdistrict,,159732,162057,42149,0,35620-D134,34031-01
 35620-SD081,34031-01,34031,Clifton & Passaic,,subdistrict,,160833,163178,60582,0,35620-D134,34031-01
 35620-SD082,36085,36085,Staten Island: South Shore,,subdistrict,,164493,166331,25159,0,35620-D25,36085
@@ -1253,54 +1252,48 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35620-SD138,36061-07,36061,"Manhattan: FiDi, Tribeca & SoHo",,subdistrict,,101677,99914,457960,0,35620-D117,36061-07
 35620-SD139,36061-07,36061,Manhattan: Greenwich Village & West Village,,subdistrict,,69158,67958,91063,0,35620-D117,36061-07
 35620-SD140,36061-07,36061,Manhattan: East Village & Lower East Side,,subdistrict,,163141,160311,67227,0,35620-D117,36061-07
-35620-SD141,36081-09,36081,"Queens: Sunnyside, Woodside & Hunters Point",,subdistrict,,137718,135010,101593,0,35620-D119,36081-09
-35620-SD142,36081-09,36081,Queens: Astoria & Ditmars-Steinway,,subdistrict,,193031,189237,85619,0,35620-D119,36081-09
-35620-SD143,36081-09,36081,"Queens: Ridgewood, Maspeth & Middle Village",,subdistrict,,179294,175771,44396,0,35620-D119,36081-09
-35620-SD144,36081-09,36081,Queens: Jackson Heights & East Elmhurst,,subdistrict,,178855,175339,34499,0,35620-D119,36081-09
-35620-SD145,36081-09,36081,"Queens: Elmhurst, Corona & Forest Hills",,subdistrict,,301436,295511,99514,0,35620-D119,36081-09
-35620-SD146,34023,34023,South Brunswick & Plainsboro,,subdistrict,,71127,72645,52549,0,35620-D120,34023
-35620-SD147,34023,34023,East Brunswick & North Brunswick,,subdistrict,,116775,118960,51713,0,35620-D120,34023
-35620-SD148,34023,34023,Monroe Township & Jamesburg,,subdistrict,,58219,59409,28220,0,35620-D120,34023
-35620-SD149,34023,34023,New Brunswick & Highland Park,,subdistrict,,80294,82566,51798,0,35620-D120,34023
-35620-SD150,34023,34023,Edison & Metuchen,,subdistrict,,122721,125314,97083,0,35620-D120,34023
-35620-SD151,34023,34023,Old Bridge & Spotswood,,subdistrict,,77494,79037,16838,0,35620-D120,34023
-35620-SD152,34023,34023,Sayreville & South Amboy,,subdistrict,,54756,57217,14183,0,35620-D120,34023
-35620-SD153,34023,34023,Woodbridge & Carteret,,subdistrict,,128881,131543,69466,0,35620-D120,34023
-35620-SD154,34023,34023,Perth Amboy,,subdistrict,,55436,56736,17097,0,35620-D120,34023
-35620-SD155,36059-06,36059,"Great Neck, Port Washington & Manhasset",,subdistrict,,116577,117503,106241,0,35620-D121,36059-06
-35620-SD156,36059-06,36059,"Glen Cove, Oyster Bay & Jericho",,subdistrict,,118653,119208,67719,0,35620-D121,36059-06
-35620-SD157,36059-06,36059,Freeport & Roosevelt,,subdistrict,,62538,62322,16728,0,35620-D121,36059-06
-35620-SD158,36059-06,36059,"Levittown, East Meadow & Westbury",,subdistrict,,144166,144769,50488,0,35620-D121,36059-06
-35620-SD159,36059-06,36059,"Merrick, Bellmore & Wantagh",,subdistrict,,105022,105519,26977,0,35620-D121,36059-06
-35620-SD160,36059-06,36059,"Hicksville, Plainview & Syosset",,subdistrict,,121755,121344,87467,0,35620-D121,36059-06
-35620-SD161,36059-06,36059,Massapequa & South Farmingdale,,subdistrict,,100020,99529,20939,0,35620-D121,36059-06
-35620-SD162,36005-05,36005,The Bronx: Riverdale & Kingsbridge,,subdistrict,,101619,97044,26291,0,35620-D122,36005-05
-35620-SD163,36005-05,36005,"The Bronx: Bedford Park, Norwood & Belmont",,subdistrict,,141564,135189,45311,0,35620-D122,36005-05
-35620-SD164,36005-05,36005,The Bronx: Soundview & Parkchester,,subdistrict,,186667,178260,36763,0,35620-D122,36005-05
-35620-SD165,36005-05,36005,The Bronx: Wakefield & Co-op City,,subdistrict,,198115,189193,30223,0,35620-D122,36005-05
-35620-SD166,36005-05,36005,The Bronx: Throgs Neck & Pelham Bay,,subdistrict,,216801,207035,65237,0,35620-D122,36005-05
-35620-SD167,36047-10,36047,Brooklyn: Crown Heights & East Flatbush,,subdistrict,,316909,307399,55408,0,35620-D123,36047-10
-35620-SD168,36047-10,36047,"Brooklyn: Canarsie, Flatlands & Marine Park",,subdistrict,,204005,197882,42914,0,35620-D123,36047-10
-35620-SD169,36047-10,36047,Brooklyn: East New York & Brownsville,,subdistrict,,303777,294661,59820,0,35620-D123,36047-10
-35620-SD170,36081-10,36081,Queens: The Rockaways,,subdistrict,,124187,121744,61267,0,35620-D124,36081-10
-35620-SD171,36081-10,36081,Queens: Ozone Park & Richmond Hill,,subdistrict,,282254,276706,57677,0,35620-D124,36081-10
-35620-SD172,36081-10,36081,"Queens: Jamaica, Hollis & St. Albans",,subdistrict,,257759,252694,43593,0,35620-D124,36081-10
-35620-SD173,36081-10,36081,Queens: Springfield Gardens & Laurelton,,subdistrict,,95373,93499,19498,0,35620-D124,36081-10
-35620-SD174,36081-11,36081,"Queens: Flushing, Whitestone & College Point",,subdistrict,,270930,265603,119257,0,35620-D125,36081-11
-35620-SD175,36081-11,36081,Queens: Fresh Meadows & Kew Gardens Hills,,subdistrict,,157986,154881,50897,0,35620-D125,36081-11
-35620-SD176,36081-11,36081,Queens: Bayside & Queens Village,,subdistrict,,226641,222187,64893,0,35620-D125,36081-11
-35620-SD177,36005-06,36005,"The Bronx: Concourse, Morrisania & Tremont",,subdistrict,,296172,282836,53337,0,35620-D126,36005-06
-35620-SD178,36005-06,36005,"The Bronx: Mott Haven, Melrose & Hunts Point",,subdistrict,,159561,152374,74575,0,35620-D126,36005-06
-35620-SD179,36005-06,36005,The Bronx: Morris Heights & Mount Hope,,subdistrict,,172155,164401,25085,0,35620-D126,36005-06
-35620-SD180,36047-11,36047,Brooklyn: Bay Ridge & Sunset Park,,subdistrict,,244398,237064,96764,0,35620-D127,36047-11
-35620-SD181,36047-11,36047,Brooklyn: Borough Park & Kensington,,subdistrict,,171295,166153,87187,0,35620-D127,36047-11
-35620-SD182,36047-11,36047,"Brooklyn: Flatbush, Midwood & Ditmas Park",,subdistrict,,201547,195499,57151,0,35620-D127,36047-11
-35620-SD183,34013-01,34013,"West Orange, Livingston & Maplewood",,subdistrict,,146051,151626,71113,0,35620-D128,34013-01
-35620-SD184,34013-01,34013,"The Caldwells, Fairfield & Roseland",,subdistrict,,43148,44476,43874,0,35620-D128,34013-01
-35620-SD185,34013-01,34013,Irvington,,subdistrict,,61176,63510,8679,0,35620-D128,34013-01
-35620-SD186,34013-01,34013,"Montclair, Verona & Cedar Grove",,subdistrict,,83911,87289,33027,0,35620-D128,34013-01
-35620-SD187,34013-01,34013,East Orange & Orange,,subdistrict,,104059,107781,21549,0,35620-D128,34013-01
-35620-SD188,34013-01,34013,"Bloomfield, Belleville & Nutley",,subdistrict,,113834,118180,29344,0,35620-D128,34013-01
+35620-SD141,36081-15,36081,"Queens: Sunnyside, Woodside & Hunters Point",,subdistrict,,137718,135011,101593,0,35620-D166,36081-15
+35620-SD142,36081-15,36081,Queens: Astoria & Ditmars-Steinway,,subdistrict,,193031,189237,85619,0,35620-D166,36081-15
+35620-SD143,36081-16,36081,"Queens: Ridgewood, Maspeth & Middle Village",,subdistrict,,179294,175770,44396,0,35620-D170,36081-16
+35620-SD144,36081-14,36081,Queens: Jackson Heights & East Elmhurst,,subdistrict,,178855,175339,34499,0,35620-D164,36081-14
+35620-SD145,36081-14,36081,Queens: Elmhurst & Corona,,subdistrict,,181730,178158,38227,0,35620-D164,36081-14
+35620-SD146,34023-03,34023,South Brunswick & Plainsboro,,subdistrict,,71127,72645,52549,0,35620-D154,34023-03
+35620-SD147,34023-03,34023,East Brunswick & North Brunswick,,subdistrict,,116775,118960,51713,0,35620-D154,34023-03
+35620-SD148,34023-03,34023,Monroe Township & Jamesburg,,subdistrict,,58219,59409,28220,0,35620-D154,34023-03
+35620-SD149,34023-03,34023,New Brunswick & Highland Park,,subdistrict,,80294,82566,51798,0,35620-D154,34023-03
+35620-SD150,34023-04,34023,Edison & Metuchen,,subdistrict,,122721,125314,97083,0,35620-D158,34023-04
+35620-SD151,34023-03,34023,Old Bridge & Spotswood,,subdistrict,,77494,79037,16838,0,35620-D154,34023-03
+35620-SD152,34023-03,34023,Sayreville & South Amboy,,subdistrict,,54756,57217,14183,0,35620-D154,34023-03
+35620-SD153,34023-04,34023,Woodbridge & Carteret,,subdistrict,,128881,131543,69466,0,35620-D158,34023-04
+35620-SD154,34023-04,34023,Perth Amboy,,subdistrict,,55436,56736,17097,0,35620-D158,34023-04
+35620-SD155,36059-10,36059,"Great Neck, Port Washington & Manhasset",,subdistrict,,116577,117504,106241,0,35620-D163,36059-10
+35620-SD156,36059-10,36059,"Glen Cove, Oyster Bay & Jericho",,subdistrict,,118653,119208,67719,0,35620-D163,36059-10
+35620-SD157,36059-08,36059,Freeport & Roosevelt,,subdistrict,,62538,62322,16728,0,35620-D150,36059-08
+35620-SD158,36059-09,36059,"Levittown, East Meadow & Westbury",,subdistrict,,144166,144768,50488,0,35620-D155,36059-09
+35620-SD159,36059-08,36059,"Merrick, Bellmore & Wantagh",,subdistrict,,105022,105519,26977,0,35620-D150,36059-08
+35620-SD160,36059-10,36059,"Hicksville, Plainview & Syosset",,subdistrict,,121755,121344,87467,0,35620-D163,36059-10
+35620-SD161,36059-08,36059,Massapequa & South Farmingdale,,subdistrict,,100020,99529,20939,0,35620-D150,36059-08
+35620-SD162,36005-09,36005,The Bronx: Riverdale & Kingsbridge,,subdistrict,,101619,97043,26291,0,35620-D162,36005-09
+35620-SD163,36005-09,36005,"The Bronx: Bedford Park, Norwood & Belmont",,subdistrict,,141564,135188,45311,0,35620-D162,36005-09
+35620-SD164,36005-07,36005,The Bronx: Soundview & Parkchester,,subdistrict,,186667,178260,36763,0,35620-D152,36005-07
+35620-SD165,36005-07,36005,The Bronx: Wakefield & Co-op City,,subdistrict,,198115,189193,30223,0,35620-D152,36005-07
+35620-SD166,36005-07,36005,The Bronx: Throgs Neck & Pelham Bay,,subdistrict,,216801,207037,65237,0,35620-D152,36005-07
+35620-SD170,36081-13,36081,Queens: The Rockaways,,subdistrict,,124187,121745,61267,0,35620-D161,36081-13
+35620-SD171,36081-13,36081,Queens: Ozone Park & Richmond Hill,,subdistrict,,282254,276707,57677,0,35620-D161,36081-13
+35620-SD172,36081-12,36081,"Queens: Jamaica, Hollis & St. Albans",,subdistrict,,257759,252692,43593,0,35620-D160,36081-12
+35620-SD173,36081-12,36081,Queens: Queens Village & Laurelton,,subdistrict,,149718,146776,27412,0,35620-D160,36081-12
+35620-SD174,36081-11,36081,"Queens: Flushing, Whitestone & College Point",,subdistrict,,270930,265603,119257,0,35620-D151,36081-11
+35620-SD175,36081-11,36081,Queens: Fresh Meadows & Kew Gardens Hills,,subdistrict,,157986,154881,50897,0,35620-D151,36081-11
+35620-SD176,36081-11,36081,"Queens: Bayside, Bellerose & Little Neck",,subdistrict,,172296,168910,56979,0,35620-D151,36081-11
+35620-SD177,36005-08,36005,"The Bronx: Concourse, Morrisania & Tremont",,subdistrict,,296172,282835,53337,0,35620-D156,36005-08
+35620-SD178,36005-08,36005,"The Bronx: Mott Haven, Melrose & Hunts Point",,subdistrict,,159561,152374,74575,0,35620-D156,36005-08
+35620-SD179,36005-09,36005,The Bronx: Morris Heights & Mount Hope,,subdistrict,,172155,164402,25085,0,35620-D162,36005-09
+35620-SD183,34013-03,34013,"West Orange, Livingston & Maplewood",,subdistrict,,146051,151626,71113,0,35620-D128,34013-03
+35620-SD184,34013-03,34013,"The Caldwells, Fairfield & Roseland",,subdistrict,,43148,44476,43874,0,35620-D128,34013-03
+35620-SD185,34013-04,34013,Irvington,,subdistrict,,61176,63510,8679,0,35620-D144,34013-04
+35620-SD186,34013-03,34013,"Montclair, Verona & Cedar Grove",,subdistrict,,83911,87288,33027,0,35620-D128,34013-03
+35620-SD187,34013-03,34013,East Orange & Orange,,subdistrict,,104059,107781,21549,0,35620-D128,34013-03
+35620-SD188,34013-03,34013,"Bloomfield, Belleville & Nutley",,subdistrict,,113834,118180,29344,0,35620-D128,34013-03
 35620-SD189,36103-05,36103,Brentwood & North Bay Shore,,subdistrict,,89732,89925,27721,0,35620-D129,36103-05
 35620-SD190,36103-05,36103,"Smithtown, Kings Park & St. James",,subdistrict,,74955,75285,37227,0,35620-D129,36103-05
 35620-SD191,36103-05,36103,"Islip, East Islip & Bohemia",,subdistrict,,66223,66365,35601,0,35620-D129,36103-05
@@ -1309,14 +1302,11 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35620-SD194,36103-05,36103,"Centereach, Selden & Coram",,subdistrict,,131909,134696,35115,0,35620-D129,36103-05
 35620-SD195,36061-09,36061,Manhattan: Harlem & Morningside Heights,,subdistrict,,249634,245305,86041,0,35620-D130,36061-09
 35620-SD196,36061-09,36061,Manhattan: East Harlem,,subdistrict,,125771,123589,58246,0,35620-D130,36061-09
-35620-SD197,36047-12,36047,Brooklyn: Williamsburg & Greenpoint,,subdistrict,,204125,198000,119382,0,35620-D131,36047-12
-35620-SD198,36047-12,36047,Brooklyn: Bedford-Stuyvesant,,subdistrict,,226084,219299,40878,0,35620-D131,36047-12
-35620-SD199,36047-12,36047,Brooklyn: Bushwick,,subdistrict,,120747,117123,44506,0,35620-D131,36047-12
-35620-SD200,36059-07,36059,Long Beach & the Five Towns,,subdistrict,,83038,83078,22742,0,35620-D132,36059-07
-35620-SD201,36059-07,36059,"Elmont, Franklin Square & Floral Park",,subdistrict,,91702,92009,22456,0,35620-D132,36059-07
-35620-SD202,36059-07,36059,"Valley Stream, Lynbrook & West Hempstead",,subdistrict,,144356,144653,51403,0,35620-D132,36059-07
-35620-SD203,36059-07,36059,"Garden City, Mineola & New Hyde Park",,subdistrict,,102229,102225,82248,0,35620-D132,36059-07
-35620-SD204,36059-07,36059,"Rockville Centre, Baldwin & Oceanside",,subdistrict,,109071,109382,40096,0,35620-D132,36059-07
+35620-SD200,36059-08,36059,Long Beach & the Five Towns,,subdistrict,,83038,83078,22742,0,35620-D150,36059-08
+35620-SD201,36059-09,36059,"Elmont, Franklin Square & Floral Park",,subdistrict,,91702,92009,22456,0,35620-D155,36059-09
+35620-SD202,36059-08,36059,"Valley Stream, Lynbrook & West Hempstead",,subdistrict,,144356,144653,51403,0,35620-D150,36059-08
+35620-SD203,36059-09,36059,"Garden City, Mineola & New Hyde Park",,subdistrict,,102229,102225,82248,0,35620-D155,36059-09
+35620-SD204,36059-08,36059,"Rockville Centre, Baldwin & Oceanside",,subdistrict,,109071,109382,40096,0,35620-D150,36059-08
 35620-SD205,36103-06,36103,"Huntington, Huntington Station & Northport",,subdistrict,,105656,106492,41815,0,35620-D133,36103-06
 35620-SD206,36103-06,36103,Copiague & Amityville,,subdistrict,,75426,76107,54762,0,35620-D133,36103-06
 35620-SD207,36103-06,36103,Dix Hills & Melville,,subdistrict,,45464,45858,55013,0,35620-D133,36103-06
@@ -1326,13 +1316,11 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35620-SD211,34031-01,34031,"Wayne, Hawthorne & Pompton Lakes",,subdistrict,,147862,150029,70952,0,35620-D134,34031-01
 35620-SD212,36119-05,36119,Yonkers,,subdistrict,,220159,221067,62557,0,35620-D135,36119-05
 35620-SD213,36119-05,36119,"New Rochelle, Mamaroneck & Eastchester",,subdistrict,,153998,159137,50890,0,35620-D135,36119-05
-35620-SD214,36047-13,36047,Brooklyn: Bensonhurst & Gravesend,,subdistrict,,198527,192569,51298,0,35620-D136,36047-13
-35620-SD215,36047-13,36047,Brooklyn: Sheepshead Bay & Coney Island,,subdistrict,,276797,268490,121382,0,35620-D136,36047-13
 35620-SD216,36103-07,36103,"Stony Brook, Setauket & Port Jefferson",,subdistrict,,49426,50663,23946,0,35620-D137,36103-07
 35620-SD217,36103-07,36103,"Medford, Miller Place & Rocky Point",,subdistrict,,116443,119068,32835,0,35620-D137,36103-07
-35620-SD218,36103-07,36103,"Shirley, Mastic & Bellport",,subdistrict,,75188,76856,16494,0,35620-D137,36103-07
-35620-SD219,36103-07,36103,"Riverhead, Moriches & North Fork",,subdistrict,,140818,144291,48912,0,35620-D137,36103-07
-35620-SD220,36103-07,36103,"East Hampton, Southampton & Sag Harbor",,subdistrict,,55271,57297,23630,0,35620-D137,36103-07
+35620-SD218,36103-07,36103,"Shirley, Mastic & the Moriches",,subdistrict,,105038,107381,24374,0,35620-D137,36103-07
+35620-SD219,36103-07,36103,Riverhead & the North Fork,,subdistrict,,71629,73062,29057,0,35620-D137,36103-07
+35620-SD220,36103-07,36103,The Hamptons,,subdistrict,,94610,98001,35605,0,35620-D137,36103-07
 35620-SD221,34017-01,34017,Kearny & Harrison,,subdistrict,,64043,65541,21688,0,35620-D138,34017-01
 35620-SD222,34017-01,34017,Jersey City: Bergen-Lafayette & Greenville,,subdistrict,,126560,130573,23544,0,35620-D138,34017-01
 35620-SD223,34017-01,34017,Jersey City: Downtown & Journal Square,,subdistrict,,165889,171147,109544,0,35620-D138,34017-01
@@ -1345,8 +1333,8 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35620-SD230,34003-06,34003,Englewood & Tenafly,,subdistrict,,50059,50667,34445,0,35620-D140,34003-06
 35620-SD231,36119-01,36119,"Peekskill, Cortlandt & Croton-on-Hudson",,subdistrict,,67976,68326,19250,0,35620-D141,36119-01
 35620-SD232,36119-01,36119,"Ossining, Yorktown & Mount Kisco",,subdistrict,,224184,223299,101827,0,35620-D141,36119-01
-35620-SD233,36087,36087,"Spring Valley, Monsey & Stony Point",,subdistrict,,207470,222321,69245,0,35620-D142,36087
-35620-SD234,36087,36087,"New City, Nanuet & Pearl River",,subdistrict,,130859,135076,68859,0,35620-D142,36087
+35620-SD233,36087,36087,"Ramapo: Spring Valley, Monsey & Suffern",,subdistrict,,164102,177088,58741,0,35620-D142,36087
+35620-SD234,36087,36087,"Clarkstown, Orangetown & Haverstraw",,subdistrict,,174227,180309,79363,0,35620-D142,36087
 35620-SD235,36061-11,36061,Manhattan: Chelsea & Hell's Kitchen,,subdistrict,,129265,127021,226469,0,35620-D143,36061-11
 35620-SD236,36061-11,36061,"Manhattan: Murray Hill, Gramercy & Flatiron",,subdistrict,,147874,145311,455486,0,35620-D143,36061-11
 35620-SD237,36061-11,36061,Manhattan: Midtown & Turtle Bay,,subdistrict,,71340,70102,810962,0,35620-D143,36061-11
@@ -1359,7 +1347,6 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35620-SD244,34039-02,34039,Plainfield & North Plainfield,,subdistrict,,85168,88061,15140,0,35620-D147,34039-02;34035-02
 35620-SD245,34039-02,34039,"Summit, Cranford & Springfield",,subdistrict,,102153,107343,70256,0,35620-D147,34039-02
 35620-SD246,34039-02,34039,"Westfield, Rahway & Scotch Plains",,subdistrict,,101100,106307,43785,0,35620-D147,34039-02
-35620-SD247,36047-14,36047,Brooklyn: Downtown & Fort Greene,,subdistrict,,127650,123818,185521,0,35620-D148,36047-14
 35620-SD248,36119-06,36119,"Greenburgh, Scarsdale & Tarrytown",,subdistrict,,105060,104300,53103,0,35620-D149,36119-06
 35620-SD249,36119-06,36119,"White Plains, Port Chester & Rye",,subdistrict,,146109,154065,92537,0,35620-D149,36119-06
 35620-SD250,36085,36085,Staten Island: Port Richmond & Willowbrook,,subdistrict,,133830,135327,60641,0,35620-D25,36085
@@ -1385,7 +1372,28 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 35620-SD270,34025,34025,"Neptune, Belmar & Manasquan",,subdistrict,,69910,70161,29136,0,35620-D73,34025
 35620-SD271,34035-01,34035,"Franklin, Hillsborough & Montgomery",,subdistrict,,158328,162801,76790,0,35620-D79,34035-01
 35620-SD272,34035-01,34035,"Bridgewater, Bernards & Warren",,subdistrict,,108557,111214,81395,0,35620-D79,34035-01
-35620-SD273,34035-01,34035,"Somerville, Raritan & Hillsborough",,subdistrict,,55668,59588,41321,0,35620-D79,34035-01
+35620-SD273,34035-01,34035,"Somerville, Raritan & Branchburg",,subdistrict,,55668,59588,41321,0,35620-D79,34035-01
+35620-SD274,36047-15,36047,Brooklyn: Bay Ridge & Dyker Heights,,subdistrict,,134319,130287,33102,0,35620-D153,36047-15
+35620-SD275,36047-15,36047,Brooklyn: Sunset Park,,subdistrict,,110079,106777,63662,0,35620-D153,36047-15
+35620-SD276,36047-15,36047,Brooklyn: Bensonhurst & Bath Beach,,subdistrict,,198527,192569,51298,0,35620-D153,36047-15
+35620-SD277,36047-15,36047,Brooklyn: Borough Park,,subdistrict,,129537,125649,70279,0,35620-D153,36047-15
+35620-SD278,36047-16,36047,Brooklyn: Flatbush & Ditmas Park,,subdistrict,,109519,106233,27106,0,35620-D157,36047-16
+35620-SD279,36047-16,36047,Brooklyn: East Flatbush,,subdistrict,,160243,155433,23480,0,35620-D157,36047-16
+35620-SD280,36047-16,36047,Brooklyn: Canarsie & Flatlands,,subdistrict,,157024,152312,32018,0,35620-D157,36047-16
+35620-SD281,36047-17,36047,Brooklyn: Coney Island & Brighton Beach,,subdistrict,,113451,110046,55030,0,35620-D159,36047-17
+35620-SD282,36047-17,36047,"Brooklyn: Midwood, Homecrest & Madison",,subdistrict,,186290,180701,63330,0,35620-D159,36047-17
+35620-SD283,36047-17,36047,Brooklyn: Sheepshead Bay & Marine Park,,subdistrict,,116065,112581,43963,0,35620-D159,36047-17
+35620-SD284,36047-18,36047,Brooklyn: Crown Heights & Lefferts Gardens,,subdistrict,,185393,179830,32665,0,35620-D165,36047-18
+35620-SD285,36047-18,36047,Brooklyn: Bedford-Stuyvesant,,subdistrict,,173842,168624,34412,0,35620-D165,36047-18
+35620-SD286,36047-19,36047,Brooklyn: Park Slope & Prospect Heights,,subdistrict,,140101,135897,48302,0,35620-D167,36047-19
+35620-SD287,36047-19,36047,Brooklyn: Downtown & Fort Greene,,subdistrict,,127650,123818,185521,0,35620-D167,36047-19
+35620-SD288,36047-19,36047,Brooklyn: Kensington & Windsor Terrace,,subdistrict,,65385,63423,21310,0,35620-D167,36047-19
+35620-SD289,36047-20,36047,Brooklyn: South Williamsburg,,subdistrict,,60306,58497,42703,0,35620-D168,36047-20
+35620-SD290,36047-20,36047,Brooklyn: Greenpoint & North Williamsburg,,subdistrict,,117211,113693,65931,0,35620-D168,36047-20
+35620-SD291,36047-20,36047,Brooklyn: Bushwick & East Williamsburg,,subdistrict,,147355,142932,55254,0,35620-D168,36047-20
+35620-SD292,36047-21,36047,Brooklyn: Brownsville & Ocean Hill,,subdistrict,,102095,99031,15215,0,35620-D169,36047-21
+35620-SD293,36047-21,36047,Brooklyn: East New York & Cypress Hills,,subdistrict,,201682,195630,44605,0,35620-D169,36047-21
+35620-SD294,36081-16,36081,Queens: Forest Hills & Rego Park,,subdistrict,,119706,117353,61287,0,35620-D170,36081-16
 35840-SD001,12115-05,12115,Sarasota,,subdistrict,,54951,58552,54425,0,35840-D10,12115-05
 35840-SD002,12115-05,12115,"Sarasota Springs, Bee Ridge & Gulf Gate",,subdistrict,,81296,86046,37293,0,35840-D10,12115-05
 35840-SD004,12081-03,12081,Bradenton,,subdistrict,,63693,68617,41057,0,35840-D08,12081-03
