@@ -145,7 +145,10 @@ def draft(west='westside'):
     sc['dn']['31080-D96'] = 'Huntington Beach, Costa Mesa & Newport'
     for d in ('31080-D81', '31080-D96', '31080-D94'): sc['d2s'][d] = 'P-S-OC'
     sc['dn']['31080-D94'] = 'Santa Ana'
-    irv = S('Irvine: South & East'); move(sc, comms(S('Irvine: Southwest')), irv); sc['sdn'][irv] = 'Irvine: South & Business Complex'
+    irv, irn = S('Irvine: South & East'), S('Irvine: Northeast & Portola Springs')
+    move(sc, comms(S('Irvine: Southwest')), irv)
+    move(sc, ['06059-05-05924-01', '31080-SD048-04', '31080-SD048-07', '31080-SD049-03'], irn)   # Great Park, Northwood, Woodbury: keeps Irvine South under 300k
+    sc['sdn'][irv] = 'Irvine: Woodbridge, UCI & Business Complex'; sc['sdn'][irn] = 'Irvine: Great Park, Woodbury & Portola'
     # --- Glendale & Burbank with Pasadena; an Eastside district for Silver Lake, Echo Park and Northeast LA
     hw, wl = S('Los Angeles: Hollywood & Los Feliz'), S('Los Angeles: Westlake & Silver Lake')
     new_sd(sc, 'P-SD-SL', 'Los Angeles: Silver Lake & Echo Park', None,

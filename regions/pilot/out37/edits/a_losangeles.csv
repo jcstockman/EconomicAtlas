@@ -1,0 +1,729 @@
+flag,op,a,b,name,note
+LA,new_sd,06037-06-03732-08;06037-06-03732-09;06037-06-03732-10;06037-06-03734-09;31080-SD055-05;31080-SD055-06;31080-SD068-02;31080-SD069-01;31080-SD069-02,31080-D99,Los Angeles: Silver Lake & Echo Park,Los Angeles review: P-SD-SL
+LA,move_c,06037-02-03731-02,31080-SD006,,Los Angeles review
+LA,move_c,06037-02-03748-12,31080-SD086,,Los Angeles review
+LA,move_c,06037-19-03731-01,31080-SD119,,Los Angeles review
+LA,move_c,06059-01-05925-02,31080-SD133,,Los Angeles review
+LA,move_c,06059-05-05924-01,31080-SD134,,Los Angeles review
+LA,move_c,31080-SD007-07,31080-SD086,,Los Angeles review
+LA,move_c,31080-SD007-09,31080-SD086,,Los Angeles review
+LA,move_c,31080-SD007-10,31080-SD086,,Los Angeles review
+LA,move_c,31080-SD046-01,31080-SD133,,Los Angeles review
+LA,move_c,31080-SD048-04,31080-SD134,,Los Angeles review
+LA,move_c,31080-SD048-07,31080-SD134,,Los Angeles review
+LA,move_c,31080-SD049-03,31080-SD134,,Los Angeles review
+LA,rename,subdistrict,31080-SD006,"Beverly Hills, Bel Air & Westwood",Los Angeles review
+LA,rename,subdistrict,31080-SD086,"Culver City, Venice & Mar Vista",Los Angeles review
+LA,rename,subdistrict,31080-SD119,Hollywood & West Hollywood,Los Angeles review
+LA,rename,subdistrict,31080-SD128,Los Angeles: Westlake & Temple-Beaudry,Los Angeles review
+LA,rename,subdistrict,31080-SD133,"Irvine: Woodbridge, UCI & Business Complex",Los Angeles review
+LA,rename,subdistrict,31080-SD134,"Irvine: Great Park, Woodbury & Portola",Los Angeles review
+LA,move_sd,31080-SD023,31080-D83,,Los Angeles review
+LA,move_sd,31080-SD116,31080-D96,,Los Angeles review
+LA,move_sd,31080-SD118,31080-D96,,Los Angeles review
+LA,new_d,31080-SD120;NEWSD1,,"Silver Lake, Echo Park & Northeast LA",Los Angeles review: P-D-ES
+LA,new_d,31080-SD111;31080-SD112;31080-SD113,,"Fullerton, Brea & Yorba Linda",Los Angeles review: P-D-FB
+LA,rename,district,31080-D34,Westside,Los Angeles review
+LA,rename,district,31080-D57,"North Hollywood, Van Nuys & Sherman Oaks",Los Angeles review
+LA,rename,district,31080-D80,Anaheim & Orange,Los Angeles review
+LA,rename,district,31080-D81,"Garden Grove, Westminster & Buena Park",Los Angeles review
+LA,rename,district,31080-D83,Glendale & Burbank,Los Angeles review
+LA,rename,district,31080-D85,"Koreatown, Westlake & South Central",Los Angeles review
+LA,rename,district,31080-D94,Santa Ana,Los Angeles review
+LA,rename,district,31080-D96,"Huntington Beach, Costa Mesa & Newport",Los Angeles review
+LA,move_d,31080-D81,31080-S27,Central Orange County & the Coast,Los Angeles review
+LA,move_d,31080-D83,31080-S28,"Glendale, Burbank & Pasadena",Los Angeles review
+LA,move_d,31080-D86,31080-S28,,Los Angeles review
+LA,move_d,31080-D94,31080-S27,,Los Angeles review
+LA,move_d,31080-D96,31080-S27,,Los Angeles review
+LA,move_d,31080-D99,31080-S26,,Los Angeles review
+LA,rename,submetro,31080-S19,South Orange County,Los Angeles review
+LA,rename,submetro,31080-S26,West Los Angeles,Los Angeles review
+LA,rename,community,06037-01-03767-04,Wilmington (Banning Park),Los Angeles naming pass
+LA,rename,community,06037-01-03767-06,San Pedro (Peck Park),Los Angeles naming pass
+LA,rename,community,06037-01-03767-07,Downtown San Pedro & Barton Hill,Los Angeles naming pass (check)
+LA,rename,community,31080-SD003-02,San Pedro (South Shores),Los Angeles naming pass (check)
+LA,rename,community,31080-SD003-03,Central San Pedro,Los Angeles naming pass (check)
+LA,rename,community,31080-SD003-04,Point Fermin,Los Angeles naming pass
+LA,rename,community,31080-SD003-05,Wilmington (Wilmington Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD003-06,Wilmington (Waterfront Park),Los Angeles naming pass
+LA,rename,community,06037-02-03776-02,Westwood Village,Los Angeles naming pass
+LA,rename,community,06037-02-03776-03,Westwood (UCLA),Los Angeles naming pass
+LA,rename,community,31080-SD006-01,West Los Angeles (University High),Los Angeles naming pass
+LA,rename,community,31080-SD006-02,Sawtelle,Los Angeles naming pass
+LA,rename,community,31080-SD006-03,West Los Angeles (Stoner Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD006-04,Little Holmby,Los Angeles naming pass (check)
+LA,rename,community,31080-SD006-05,Westwood (Westwood Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD006-06,Holmby Hills & Wilshire Corridor,Los Angeles naming pass
+LA,rename,community,31080-SD006-08,Hollywood Hills West,Los Angeles naming pass
+LA,rename,community,31080-SD006-09,Hollywood (Runyon Canyon),Los Angeles naming pass
+LA,rename,community,31080-SD006-07,Rancho Park,Los Angeles naming pass
+LA,rename,community,31080-SD007-01,Mar Vista (Walgrove Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-02,Del Rey (Villa Marina),Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-03,Westdale,Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-04,Mar Vista (Grand View),Los Angeles naming pass
+LA,rename,community,31080-SD007-05,Palms (Westwood Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-06,Del Rey (Mar Vista Gardens),Los Angeles naming pass (check)
+LA,rename,community,31080-SD008-01,Palms (Woodbine Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD008-02,Century City & Cheviot Hills,Los Angeles naming pass
+LA,rename,community,31080-SD008-03,Palms (Motor Avenue),Los Angeles naming pass
+LA,rename,community,06037-19-03730-08,Koreatown (St. Andrews Place),Los Angeles naming pass (check)
+LA,rename,community,31080-SD008-04,Carthay Square & Faircrest Heights,Los Angeles naming pass (check)
+LA,rename,community,31080-SD009-01,Picfair Village & Wilshire Vista,Los Angeles naming pass (check)
+LA,rename,community,31080-SD009-02,Fairfax District,Los Angeles naming pass (check)
+LA,rename,community,31080-SD009-03,Hancock Park & Windsor Square,Los Angeles naming pass
+LA,rename,community,06037-03-03725-02,Canoga Park (Lanark Park),Los Angeles naming pass
+LA,rename,community,06037-03-03725-03,Canoga Park (Old Town),Los Angeles naming pass
+LA,rename,community,06037-03-03725-06,Woodland Hills (Valley Circle),Los Angeles naming pass
+LA,rename,community,06037-03-03725-07,Woodland Hills (Mulholland Drive),Los Angeles naming pass (check)
+LA,rename,community,31080-SD011-07,Winnetka (Sherman Way),Los Angeles naming pass
+LA,rename,community,31080-SD011-08,Winnetka (Saticoy Street),Los Angeles naming pass
+LA,rename,community,31080-SD012-01,West Hills (Knapp Ranch Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD012-02,West Hills (Shadow Ranch),Los Angeles naming pass
+LA,rename,community,31080-SD012-03,Warner Center,Los Angeles naming pass (check)
+LA,rename,community,31080-SD012-04,Winnetka (Vanowen Street),Los Angeles naming pass
+LA,rename,community,31080-SD013-01,Woodland Hills (Pierce College),Los Angeles naming pass
+LA,rename,community,06037-03-03705-04,Northridge (Fashion Center),Los Angeles naming pass
+LA,rename,community,06037-03-03705-06,Northridge (Dearborn Park),Los Angeles naming pass
+LA,rename,community,31080-SD011-02,Chatsworth (Stoney Point),Los Angeles naming pass
+LA,rename,community,31080-SD011-03,Canoga Park (Parthenia Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD011-04,Chatsworth (Devonshire Street),Los Angeles naming pass
+LA,rename,community,31080-SD011-05,Winnetka (Nordhoff Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD011-06,Porter Ranch (Sierra Canyon),Los Angeles naming pass (check)
+LA,rename,community,31080-SD011-09,Chatsworth (Lassen Street),Los Angeles naming pass
+LA,rename,community,31080-SD014-01,Porter Ranch (Town Center),Los Angeles naming pass
+LA,rename,community,31080-SD014-02,Porter Ranch (Devonshire Street),Los Angeles naming pass
+LA,rename,community,31080-SD014-03,Northridge (Reseda Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD014-05,Northridge (Lindley Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-03-03724-02,Reseda (Reseda Park),Los Angeles naming pass
+LA,rename,community,06037-03-03724-04,Reseda (Cleveland High),Los Angeles naming pass
+LA,rename,community,06037-03-03724-05,Lake Balboa (Birmingham High),Los Angeles naming pass
+LA,rename,community,31080-SD011-10,Reseda Ranch,Los Angeles naming pass
+LA,rename,community,31080-SD012-05,Reseda (Tampa Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD012-06,Tarzana (Burbank Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD012-07,Reseda (Reseda High),Los Angeles naming pass
+LA,rename,community,31080-SD012-08,Tarzana (Vanalden Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD013-02,Tarzana (El Caballero),Los Angeles naming pass
+LA,rename,community,31080-SD013-04,Encino (Ventura Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD013-05,Encino (White Oak Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD013-06,Encino Hills,Los Angeles naming pass (check)
+LA,rename,community,31080-SD014-04,Reseda (Reseda Boulevard),Los Angeles naming pass
+LA,rename,community,06037-21-03722-01,Lake Balboa (Woodley Avenue),Los Angeles naming pass
+LA,rename,community,06037-21-03722-02,Van Nuys (Sepulveda Boulevard),Los Angeles naming pass
+LA,rename,community,06037-21-03722-03,Van Nuys (Saticoy Street),Los Angeles naming pass
+LA,rename,community,06037-21-03722-04,Van Nuys (Civic Center),Los Angeles naming pass
+LA,rename,community,31080-SD019-01,Encino (Royal Oaks),Los Angeles naming pass (check)
+LA,rename,community,31080-SD019-02,Sherman Oaks (Burbank Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD019-03,Sherman Oaks (Magnolia Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD019-04,Sherman Oaks (Beverly Glen),Los Angeles naming pass (check)
+LA,rename,community,31080-SD019-05,Sherman Oaks (Fashion Square),Los Angeles naming pass
+LA,rename,community,31080-SD019-06,Valley Glen (Victory Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD019-07,Sherman Oaks (Buckley School),Los Angeles naming pass (check)
+LA,rename,community,31080-SD019-08,Valley Glen (Valley College),Los Angeles naming pass
+LA,rename,community,31080-SD020-01,Van Nuys (Hazeltine Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD020-02,Van Nuys (Woodman Avenue),Los Angeles naming pass
+LA,rename,community,06037-05-03721-01,North Hollywood (Oxnard Street),Los Angeles naming pass
+LA,rename,community,06037-05-03721-03,North Hollywood (Vineland Avenue),Los Angeles naming pass
+LA,rename,community,06037-05-03721-05,NoHo Arts District,Los Angeles naming pass
+LA,rename,community,06037-05-03721-06,North Hollywood (Toluca Woods),Los Angeles naming pass (check)
+LA,rename,community,06037-05-03775-01,Studio City (Coldwater Canyon),Los Angeles naming pass (check)
+LA,rename,community,31080-SD020-03,Valley Glen (Vanowen Street),Los Angeles naming pass
+LA,rename,community,31080-SD020-06,North Hollywood (Whitsett Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD021-01,North Hollywood (Valley Plaza),Los Angeles naming pass
+LA,rename,community,31080-SD021-02,Studio City,Los Angeles naming pass
+LA,rename,community,31080-SD021-03,Studio City (Fryman Canyon),Los Angeles naming pass
+LA,rename,community,31080-SD021-04,Toluca Lake,Los Angeles naming pass
+LA,rename,community,31080-SD022-02,North Hollywood (Colfax Avenue),Los Angeles naming pass
+LA,rename,community,06037-05-03708-05,Sun Valley (Glenoaks Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD020-04,Sun Valley (Branford Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD020-05,North Hollywood (Strathern Park),Los Angeles naming pass
+LA,rename,community,31080-SD022-01,Sun Valley (Polytechnic High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD022-03,North Hollywood (Roscoe Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD022-04,North Hollywood (Sherman Way),Los Angeles naming pass
+LA,rename,community,31080-SD022-05,Sun Valley (San Fernando Road),Los Angeles naming pass
+LA,rename,community,31080-SD022-06,Shadow Hills & Stonehurst,Los Angeles naming pass (check)
+LA,rename,community,31080-SD022-07,Sunland,Los Angeles naming pass
+LA,rename,community,31080-SD022-08,Tujunga (McGroarty Park),Los Angeles naming pass
+LA,rename,community,31080-SD022-09,Tujunga (Foothill Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD071-01,Baldwin Village & Village Green,Los Angeles naming pass (check)
+LA,rename,community,31080-SD071-03,Baldwin Hills (Crenshaw Plaza),Los Angeles naming pass
+LA,rename,community,31080-SD071-04,Crenshaw District (Dorsey High),Los Angeles naming pass
+LA,rename,community,31080-SD071-05,Hyde Park & View Heights,Los Angeles naming pass
+LA,rename,community,31080-SD071-06,Wellington Square,Los Angeles naming pass (check)
+LA,rename,community,31080-SD071-07,Jefferson Park,Los Angeles naming pass
+LA,rename,community,31080-SD071-08,Hyde Park (Florence Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD071-09,West Vernon (Vernon Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-01,Harvard Park (Western Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-02,West Vernon (Slauson Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-03,Vermont Square (Normandie Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-04,Harvard Park (Gage Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-05,West Vernon (Hoover Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD072-08,Vermont Square (Vernon Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD072-09,Harvard Park (Mt. Carmel Park),Los Angeles naming pass (check)
+LA,rename,community,06037-14-03758-06,Harbor Gateway North,Los Angeles naming pass
+LA,rename,community,31080-SD072-06,Vermont Knolls (Manchester Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-07,Vermont Knolls (Florence Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD072-10,Florence (Gage Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD072-11,Florence (Fremont High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD072-12,Florence (Avalon Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD073-01,Vermont Vista (Century Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD073-02,Vermont Vista (Algin Sutton Park),Los Angeles naming pass
+LA,rename,community,31080-SD073-03,Century Palms/Cove (Main Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD073-04,Century Palms/Cove (Imperial Highway),Los Angeles naming pass (check)
+LA,rename,community,31080-SD073-05,Century Palms/Cove (Locke High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD073-06,Watts (Nickerson Gardens),Los Angeles naming pass (check)
+LA,rename,community,31080-SD073-07,Watts (Watts Towers),Los Angeles naming pass
+LA,rename,community,31080-SD073-08,Watts (Jordan Downs),Los Angeles naming pass
+LA,rename,community,06037-06-03732-01,Hollywood (Walk of Fame),Los Angeles naming pass
+LA,rename,community,06037-06-03732-03,Hollywood Media District & Larchmont,Los Angeles naming pass (check)
+LA,rename,community,06037-06-03732-04,Hollywood (Sunset & Gower),Los Angeles naming pass (check)
+LA,rename,community,06037-06-03732-05,Thai Town,Los Angeles naming pass (check)
+LA,rename,community,31080-SD055-01,Hollywood Studio District,Los Angeles naming pass (check)
+LA,rename,community,31080-SD055-02,Little Armenia,Los Angeles naming pass
+LA,rename,community,31080-SD055-03,East Hollywood (LA City College),Los Angeles naming pass
+LA,rename,community,31080-SD055-04,Virgil Village,Los Angeles naming pass
+LA,rename,community,31080-SD056-04,East Hollywood (Beverly Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-16-03735-04,Montecito Heights & Happy Valley,Los Angeles naming pass (check)
+LA,rename,community,31080-SD068-03,El Sereno (Rose Hill),Los Angeles naming pass (check)
+LA,rename,community,31080-SD068-04,El Sereno (Cal State LA),Los Angeles naming pass
+LA,rename,community,31080-SD068-05,El Sereno (Huntington Drive),Los Angeles naming pass
+LA,rename,community,31080-SD069-03,Glassell Park (Verdugo Road),Los Angeles naming pass (check)
+LA,rename,community,31080-SD069-04,Glassell Park (Eagle Rock Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD069-05,Eagle Rock (Occidental College),Los Angeles naming pass
+LA,rename,community,31080-SD069-06,Eagle Rock (Colorado Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD069-07,Highland Park (Sycamore Grove),Los Angeles naming pass
+LA,rename,community,31080-SD069-08,Eagle Rock (Figueroa Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD069-09,Highland Park & Garvanza,Los Angeles naming pass
+LA,rename,community,31080-SD069-10,Hermon & Monterey Hills,Los Angeles naming pass
+LA,rename,community,31080-SD070-08,City Terrace (Eastern Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-06-03733-05,Pico-Union (Vermont Avenue),Los Angeles naming pass
+LA,rename,community,06037-06-03734-04,Pico-Union (Alvarado Terrace),Los Angeles naming pass
+LA,rename,community,06037-22-03746-04,Exposition Park,Los Angeles naming pass
+LA,rename,community,31080-SD057-01,Jefferson Park (Western Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD057-02,Exposition Park (Western Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD056-01,Koreatown (Olympic Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD056-02,Koreatown (Wiltern),Los Angeles naming pass
+LA,rename,community,31080-SD056-03,Wilshire Center (Beverly Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD056-05,Koreatown (Seoul International Park),Los Angeles naming pass
+LA,rename,community,31080-SD056-06,Koreatown (RFK Community Schools),Los Angeles naming pass
+LA,rename,community,31080-SD056-07,Little Bangladesh,Los Angeles naming pass
+LA,rename,community,31080-SD056-08,Wilshire Center (Virgil Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD056-09,Wilshire Center (Wilshire/Vermont),Los Angeles naming pass
+LA,rename,community,06037-06-03734-07,Westlake (Sixth Street),Los Angeles naming pass (check)
+LA,rename,community,06037-06-03734-08,Temple-Beaudry,Los Angeles naming pass
+LA,rename,community,31080-SD055-05,Silver Lake (Sunset Junction),Los Angeles naming pass
+LA,rename,community,31080-SD055-06,Silver Lake Reservoir & Franklin Hills,Los Angeles naming pass (check)
+LA,rename,community,31080-SD056-10,Lafayette Park,Los Angeles naming pass
+LA,rename,community,31080-SD056-11,Rampart Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD056-12,MacArthur Park,Los Angeles naming pass
+LA,rename,community,31080-SD056-13,Westlake (Good Samaritan Hospital),Los Angeles naming pass
+LA,rename,community,31080-SD068-01,Historic Filipinotown,Los Angeles naming pass
+LA,rename,community,31080-SD069-01,Silver Lake (Edendale),Los Angeles naming pass (check)
+LA,rename,community,31080-SD069-02,Elysian Valley,Los Angeles naming pass
+LA,rename,community,06037-22-03745-03,Vernon Central (Pueblo del Rio),Los Angeles naming pass
+LA,rename,community,31080-SD057-03,South Park (Broadway),Los Angeles naming pass
+LA,rename,community,31080-SD057-04,South Park (Wetlands Park),Los Angeles naming pass
+LA,rename,community,31080-SD057-05,Historic South-Central (Grand Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD057-06,South Park (Gilbert Lindsay Park),Los Angeles naming pass
+LA,rename,community,31080-SD067-03,Vernon Central (Avalon Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD067-04,Historic South-Central (Jefferson High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD067-05,Historic South-Central (Central Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD067-06,Vernon Central (Compton Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD067-07,Vernon Central (Long Beach Avenue),Los Angeles naming pass
+LA,rename,community,06037-20-03706-03,Sylmar (Glenoaks Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-23-03706-01,Granada Hills (Knollwood),Los Angeles naming pass
+LA,rename,community,06037-23-03706-03,Granada Hills (Devonshire Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD016-01,Granada Hills (Zelzah Avenue),Los Angeles naming pass
+LA,rename,community,31080-SD016-02,Granada Hills (Balboa Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD016-03,Granada Hills (Kennedy High School),Los Angeles naming pass (check)
+LA,rename,community,31080-SD016-04,Sylmar (Cascades Golf Club),Los Angeles naming pass (check)
+LA,rename,community,31080-SD016-05,Sylmar (San Fernando Road),Los Angeles naming pass (check)
+LA,rename,community,31080-SD017-03,Arleta (Osborne Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD017-04,Arleta (Arleta High School),Los Angeles naming pass (check)
+LA,rename,community,31080-SD017-05,Pacoima (Ritchie Valens Park),Los Angeles naming pass
+LA,rename,community,31080-SD017-06,Pacoima (Laurel Canyon Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD018-01,Sylmar (Hubbard Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD018-02,Sylmar (Olive View),Los Angeles naming pass
+LA,rename,community,31080-SD018-03,Pacoima (San Fernando Road),Los Angeles naming pass (check)
+LA,rename,community,31080-SD018-04,Sylmar (Foothill Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD018-05,Pacoima (Whiteman Airport),Los Angeles naming pass
+LA,rename,community,31080-SD018-06,Pacoima (Glenoaks Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-23-03723-01,North Hills (Sepulveda VA),Los Angeles naming pass
+LA,rename,community,06037-23-03723-02,North Hills (Sepulveda Boulevard),Los Angeles naming pass
+LA,rename,community,06037-23-03723-03,North Hills (Plummer Street),Los Angeles naming pass (check)
+LA,rename,community,06037-23-03723-06,Panorama City (Van Nuys Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-23-03723-08,Panorama City (Panorama Mall),Los Angeles naming pass
+LA,rename,community,31080-SD017-02,Panorama City (Chase Street),Los Angeles naming pass (check)
+LA,rename,community,06037-06-03744-02,Skid Row & Fashion District,Los Angeles naming pass (check)
+LA,rename,community,06037-06-03744-03,Chinatown & Arts District,Los Angeles naming pass
+LA,rename,community,06037-06-03744-04,Boyle Heights (Mariachi Plaza),Los Angeles naming pass (check)
+LA,rename,community,06037-16-03744-04,Boyle Heights (Hazard Park),Los Angeles naming pass
+LA,rename,community,31080-SD067-01,Downtown (South Park),Los Angeles naming pass
+LA,rename,community,31080-SD067-02,Downtown (Financial District),Los Angeles naming pass
+LA,rename,community,31080-SD070-01,Bunker Hill & Historic Core,Los Angeles naming pass
+LA,rename,community,31080-SD070-02,Boyle Heights (Hollenbeck Park),Los Angeles naming pass
+LA,rename,community,31080-SD070-03,Boyle Heights (White Memorial),Los Angeles naming pass
+LA,rename,community,31080-SD070-04,Boyle Heights (Estrada Courts),Los Angeles naming pass
+LA,rename,community,31080-SD070-05,Boyle Heights (Roosevelt High),Los Angeles naming pass
+LA,rename,community,31080-SD070-06,Boyle Heights (Soto Street),Los Angeles naming pass
+LA,rename,community,31080-SD070-07,Boyle Heights (Whittier Boulevard),Los Angeles naming pass
+LA,rename,community,31080-SD010-04,Palisades Highlands,Los Angeles naming pass
+LA,rename,community,31080-SD010-05,Sullivan Canyon & Rustic Canyon,Los Angeles naming pass (check)
+LA,rename,community,31080-SD013-03,Pacific Palisades,Los Angeles naming pass
+LA,rename,community,31080-SD013-07,Brentwood (Getty Center),Los Angeles naming pass (check)
+LA,rename,community,31080-SD013-08,Brentwood Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD013-09,Brentwood (San Vicente Boulevard),Los Angeles naming pass
+LA,rename,community,06037-02-03748-08,Playa del Rey,Los Angeles naming pass
+LA,rename,community,06037-02-03748-09,Westchester (Manchester Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-08,Westport Heights & Loyola Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-11,Westchester (La Tijera Boulevard),Los Angeles naming pass
+LA,rename,community,06037-01-03762-01,Carson (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,06037-01-03762-03,Carson (Wilmington Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD004-01,Avalon Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD004-02,Carson (Veterans Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD004-03,Carson (Dominguez Hills),Los Angeles naming pass (check)
+LA,rename,community,31080-SD004-04,Carson (Dominguez Channel),Los Angeles naming pass (check)
+LA,rename,community,06037-02-03728-01,North of Montana,Los Angeles naming pass
+LA,rename,community,06037-02-03728-02,Pico Neighborhood,Los Angeles naming pass (check)
+LA,rename,community,06037-02-03728-04,Ocean Park & Sunset Park,Los Angeles naming pass
+LA,rename,community,31080-SD005-01,Wilmont,Los Angeles naming pass (check)
+LA,rename,community,31080-SD005-02,Downtown Santa Monica,Los Angeles naming pass
+LA,rename,community,31080-SD005-03,Mid-City (Santa Monica),Los Angeles naming pass (check)
+LA,rename,community,06037-17-03771-01,Sand Canyon & Fair Oaks Ranch,Los Angeles naming pass (check)
+LA,rename,community,06037-17-03771-02,Newhall,Los Angeles naming pass (check)
+LA,rename,community,06037-17-03771-03,Old Town Newhall,Los Angeles naming pass
+LA,rename,community,06037-17-03771-04,Canyon Country (Golden Valley),Los Angeles naming pass (check)
+LA,rename,community,06037-17-03773-02,Northbridge & Seco Canyon,Los Angeles naming pass (check)
+LA,rename,community,06037-17-03773-03,Copper Hill & Haskell Canyon,Los Angeles naming pass (check)
+LA,rename,community,06037-17-03773-04,Plum Canyon & Whites Canyon,Los Angeles naming pass (check)
+LA,rename,community,06037-17-03773-05,Valencia (Town Center),Los Angeles naming pass
+LA,rename,community,06037-05-03720-02,Burbank (Brace Canyon),Los Angeles naming pass (check)
+LA,rename,community,06037-05-03720-03,Downtown Burbank,Los Angeles naming pass
+LA,rename,community,06037-05-03720-04,Media District & Rancho,Los Angeles naming pass (check)
+LA,rename,community,31080-SD023-01,Magnolia Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD023-02,Burbank (Victory Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD023-03,Burbank (Olive Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-09-03703-01,Lancaster (Antelope Valley College),Los Angeles naming pass (check)
+LA,rename,community,06037-09-03703-02,Lancaster (Antelope Valley Fairgrounds),Los Angeles naming pass (check)
+LA,rename,community,06037-09-03703-03,Downtown Lancaster,Los Angeles naming pass
+LA,rename,community,06037-09-03703-04,Lancaster (20th Street East),Los Angeles naming pass (check)
+LA,rename,community,06037-09-03703-06,West Lancaster,Los Angeles naming pass (check)
+LA,rename,community,06037-09-03703-08,Lancaster (City Park),Los Angeles naming pass (check)
+LA,rename,community,06037-09-03704-03,Downtown Palmdale,Los Angeles naming pass
+LA,rename,community,06037-09-03704-05,Palmdale (Avenue S),Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-03,Rancho Vista,Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-04,West Palmdale & Anaverde,Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-05,Acton,Los Angeles naming pass
+LA,rename,community,31080-SD025-06,Palmdale (Antelope Valley Mall),Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-07,Palmdale (McAdam Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-08,Palmdale (Pearblossom Highway),Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-09,Pearland,Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-10,Palmdale (Avenue R),Los Angeles naming pass (check)
+LA,rename,community,31080-SD025-11,Pearblossom & Llano,Los Angeles naming pass (check)
+LA,rename,community,06037-08-03718-02,Northwest Pasadena,Los Angeles naming pass
+LA,rename,community,06037-08-03718-03,Linda Vista & Historic Highlands,Los Angeles naming pass (check)
+LA,rename,community,06037-08-03718-05,Pasadena (City College),Los Angeles naming pass (check)
+LA,rename,community,31080-SD026-01,Pasadena (Arroyo Seco),Los Angeles naming pass (check)
+LA,rename,community,31080-SD026-02,West Altadena,Los Angeles naming pass
+LA,rename,community,31080-SD026-03,Downtown Pasadena,Los Angeles naming pass
+LA,rename,community,31080-SD026-04,Pasadena (Caltech),Los Angeles naming pass
+LA,rename,community,31080-SD026-05,Altadena (Eaton Canyon),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03757-03,Richland Farms,Los Angeles naming pass (check)
+LA,rename,community,31080-SD035-01,West Rancho Dominguez,Los Angeles naming pass
+LA,rename,community,31080-SD035-02,Compton (Airport),Los Angeles naming pass (check)
+LA,rename,community,31080-SD035-03,Willowbrook,Los Angeles naming pass
+LA,rename,community,31080-SD035-04,Downtown Compton,Los Angeles naming pass
+LA,rename,community,31080-SD035-05,Compton (Compton Creek),Los Angeles naming pass (check)
+LA,rename,community,31080-SD035-06,Compton (Compton College),Los Angeles naming pass (check)
+LA,rename,community,31080-SD035-07,Compton (Lueders Park),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03752-07,Hollydale,Los Angeles naming pass
+LA,rename,community,31080-SD037-01,South Gate (State Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD037-02,South Gate (Long Beach Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD037-03,South Gate (Firestone Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD037-04,South Gate (Tweedy Mile),Los Angeles naming pass (check)
+LA,rename,community,31080-SD037-05,South Gate (Garfield Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03752-02,Lynwood (Imperial Highway),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03752-05,Lynwood (City Park),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03752-06,Lynwood (Atlantic Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03782-01,Paramount (Garfield Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD038-01,Paramount (Rosecrans Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD038-02,Paramount (Downey Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03754-02,South Whittier (Mayberry Park),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03754-05,La Mirada (Regional Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD052-01,South Whittier (Adventure Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD052-02,La Mirada (Biola University),Los Angeles naming pass (check)
+LA,rename,community,31080-SD052-03,South Whittier (Sorensen Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD052-04,La Mirada (Alondra Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03739a-02,Whittier (Rio Hondo College),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03739b-01,Hacienda Heights (Steinmetz Park),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03739b-02,Hacienda Heights (Colima Road),Los Angeles naming pass (check)
+LA,rename,community,31080-SD053-01,Los Nietos,Los Angeles naming pass
+LA,rename,community,31080-SD053-02,West Whittier,Los Angeles naming pass (check)
+LA,rename,community,31080-SD053-03,Whittier (The Quad),Los Angeles naming pass (check)
+LA,rename,community,31080-SD053-05,Whittwood,Los Angeles naming pass (check)
+LA,rename,community,06037-04-03714-01,Rowland Heights (Otterbein Park),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03714-02,Rowland Heights (Pathfinder Park),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03714-03,Diamond Bar (Pathfinder Road),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03714-04,Diamond Bar (Golden Springs),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03712-01,Pomona (Palomares Park),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03712-03,Pomona (Ganesha Hills),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03712-04,Phillips Ranch,Los Angeles naming pass (check)
+LA,rename,community,06037-04-03712-07,Pomona (Lincoln Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD061-01,Pomona (Cal Poly),Los Angeles naming pass
+LA,rename,community,31080-SD061-02,Pomona (Mission Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD061-03,Pomona (Fairplex),Los Angeles naming pass
+LA,rename,community,31080-SD061-04,South Pomona,Los Angeles naming pass (check)
+LA,rename,community,31080-SD061-05,Downtown Pomona,Los Angeles naming pass (check)
+LA,rename,community,31080-SD061-06,Pomona (Reservoir Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD061-07,Pomona (Towne Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-12-03743-01,City Terrace,Los Angeles naming pass
+LA,rename,community,06037-12-03743-06,East Los Angeles (Saybrook Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-01,East Los Angeles (Indiana Station),Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-02,East Los Angeles (Obregon Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-03,East Los Angeles (Union Pacific),Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-04,Belvedere,Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-05,East Los Angeles (Whittier Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-06,Eastmont,Los Angeles naming pass (check)
+LA,rename,community,31080-SD080-07,East Los Angeles (Atlantic Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-12-03740-01,Montebello (Town Center),Los Angeles naming pass (check)
+LA,rename,community,06037-12-03740-03,Montebello (Washington Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-12-03740-04,Pico Rivera (Towne Center),Los Angeles naming pass (check)
+LA,rename,community,06037-12-03740-05,Pico Rivera (Whittier Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-12-03740-06,Pico Rivera (Slauson Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD082-01,Montebello (Garfield Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD082-02,Downtown Montebello,Los Angeles naming pass (check)
+LA,rename,community,06037-18-03719-01,Highway Highlands & Sparr Heights,Los Angeles naming pass (check)
+LA,rename,community,06037-18-03719-02,Verdugo Woodlands & Glenoaks Canyon,Los Angeles naming pass (check)
+LA,rename,community,06037-18-03719-04,Grandview & Kenneth Village,Los Angeles naming pass (check)
+LA,rename,community,06037-18-03719-05,Downtown Glendale,Los Angeles naming pass
+LA,rename,community,06037-18-03719-06,Glendale (Galleria),Los Angeles naming pass (check)
+LA,rename,community,06037-18-03719-07,Tropico & Adams Hill,Los Angeles naming pass (check)
+LA,rename,community,06037-18-03719-09,Chevy Chase Canyon & Emerald Isle,Los Angeles naming pass (check)
+LA,rename,community,31080-SD085-01,Riverside Rancho & Grand Central,Los Angeles naming pass (check)
+LA,rename,community,31080-SD085-02,Pelanconi,Los Angeles naming pass (check)
+LA,rename,community,31080-SD085-03,Glendale (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,31080-SD085-04,Citrus Grove,Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-07,Sunkist Park & Culver West,Los Angeles naming pass (check)
+LA,rename,community,31080-SD007-09,Downtown Culver City,Los Angeles naming pass
+LA,rename,community,31080-SD007-10,Fox Hills & Ladera Heights,Los Angeles naming pass
+LA,rename,community,06037-11-03742-01,Florence-Firestone (Florence Station),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03742-03,Florence-Firestone (Compton Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03742-04,Florence-Firestone (Firestone Station),Los Angeles naming pass (check)
+LA,rename,community,31080-SD036-01,Florence-Firestone (Bethune Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD036-02,Huntington Park (Santa Fe Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD036-04,Huntington Park (Pacific Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD036-05,Huntington Park (Salt Lake Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD039-01,Bell Gardens (Eastern Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD039-02,Bell Gardens (Veterans Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD039-04,Bell Gardens (Ford Park),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03753-02,Downtown Downey,Los Angeles naming pass (check)
+LA,rename,community,06037-11-03753-03,Downey (Furman Park),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03753-04,Downey (Rio San Gabriel Park),Los Angeles naming pass (check)
+LA,rename,community,06037-11-03753-05,Downey (Space Center),Los Angeles naming pass
+LA,rename,community,31080-SD039-03,Downey (Los Amigos),Los Angeles naming pass (check)
+LA,rename,community,31080-SD039-05,Downey (Apollo Park),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03764-01,Lakewood (Bolivar Park),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03764-03,Lakewood (Carson Street),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03764-04,Cerritos (Los Cerritos Center),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03764-06,Lakewood (Palms Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD050-01,Lakewood (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,31080-SD050-02,Lakewood (Mayfair),Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-07,Cerritos (Regional Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-09,Cerritos (Heritage Park),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03782-01,Bellflower (Simms Park),Los Angeles naming pass
+LA,rename,community,06037-07-03782-03,Bellflower (Thompson Park),Los Angeles naming pass
+LA,rename,community,31080-SD051-01,Downtown Bellflower,Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-02,Bellflower (Caruthers Park),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03781-01,Norwalk (Firestone Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-13-03781-02,Norwalk (Cerritos College),Los Angeles naming pass
+LA,rename,community,31080-SD051-03,Norwalk (Norwalk High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-04,Norwalk (Pioneer Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-05,Norwalk (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-06,Norwalk (Bloomfield Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD051-08,Norwalk (Metrolink Station),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03766-01,West Long Beach (Admiral Kidd Park),Los Angeles naming pass
+LA,rename,community,06037-07-03766-04,Downtown Long Beach,Los Angeles naming pass
+LA,rename,community,06037-07-03780-04,Zaferia & Traffic Circle,Los Angeles naming pass (check)
+LA,rename,community,31080-SD078-01,Willmore City & Drake Park,Los Angeles naming pass
+LA,rename,community,31080-SD078-02,Long Beach (Washington School),Los Angeles naming pass (check)
+LA,rename,community,31080-SD078-03,Hellman,Los Angeles naming pass (check)
+LA,rename,community,31080-SD078-04,Craftsman Village,Los Angeles naming pass
+LA,rename,community,31080-SD078-05,Alamitos Beach & Bluff Park,Los Angeles naming pass
+LA,rename,community,31080-SD078-06,Rose Park & Bluff Heights,Los Angeles naming pass
+LA,rename,community,31080-SD079-01,Wrigley (Daisy Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD079-02,Wrigley (Willow Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD079-03,Long Beach (MLK Jr. Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD079-04,Long Beach (Poly High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD079-05,Long Beach (Orizaba Park),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03763-05,West Long Beach (Silverado Park),Los Angeles naming pass
+LA,rename,community,06037-07-03763-06,Los Cerritos & Wrigley Heights,Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-01,DeForest Park,Los Angeles naming pass
+LA,rename,community,31080-SD077-02,North Long Beach (Jordan High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-03,North Long Beach (Scherer Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-04,California Heights & Bixby Knolls,Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-05,Houghton Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-06,Bixby Knolls,Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-07,North Long Beach (Cherry Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-08,North Long Beach (Ramona Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD077-09,North Long Beach (Hamilton),Los Angeles naming pass (check)
+LA,rename,community,06037-07-03779-01,Lakewood Village & Carson Park,Los Angeles naming pass (check)
+LA,rename,community,06037-07-03779-02,Alamitos Heights & Bixby Village,Los Angeles naming pass (check)
+LA,rename,community,06037-07-03779-06,Belmont Shore & Naples,Los Angeles naming pass
+LA,rename,community,31080-SD077-10,El Dorado Park Estates,Los Angeles naming pass (check)
+LA,rename,community,31080-SD079-06,Long Beach (San Gabriel River),Los Angeles naming pass (check)
+LA,rename,community,06037-14-03759-02,Hawthorne (Imperial Highway),Los Angeles naming pass (check)
+LA,rename,community,31080-SD084-02,Hawthorne (Ramona),Los Angeles naming pass (check)
+LA,rename,community,31080-SD084-03,Hawthorne (Rosecrans Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD084-04,Hawthorne (Holly Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD084-06,Moneta Gardens,Los Angeles naming pass (check)
+LA,rename,community,31080-SD084-07,Hawthorne (Bodger Park),Los Angeles naming pass (check)
+LA,rename,community,06037-14-03778-02,Downtown Inglewood,Los Angeles naming pass (check)
+LA,rename,community,06037-14-03778-04,Crenshaw-Imperial,Los Angeles naming pass (check)
+LA,rename,community,06037-14-03778-05,Morningside Park & Hollywood Park,Los Angeles naming pass
+LA,rename,community,31080-SD083-01,North Inglewood,Los Angeles naming pass (check)
+LA,rename,community,31080-SD083-03,Inglewood (Arbor Vitae),Los Angeles naming pass (check)
+LA,rename,community,31080-SD083-04,Fairview Heights,Los Angeles naming pass (check)
+LA,rename,community,06037-14-03758-04,Gardena (Rowley Park),Los Angeles naming pass (check)
+LA,rename,community,06037-14-03758-05,Gardena (Artesia Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD083-05,Westmont (Southwest College),Los Angeles naming pass
+LA,rename,community,31080-SD083-06,West Athens,Los Angeles naming pass
+LA,rename,community,31080-SD083-07,Westmont (Jesse Owens Park),Los Angeles naming pass
+LA,rename,community,31080-SD084-08,Gardena (Western Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD027-01,San Gabriel (Mission District),Los Angeles naming pass
+LA,rename,community,31080-SD027-02,San Gabriel (Country Club),Los Angeles naming pass
+LA,rename,community,31080-SD027-04,San Gabriel (Valley Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06037-24-03738-05,El Monte (Five Points),Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-03,Arden Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-05,Downtown El Monte,Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-06,El Monte (Garvey Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-07,El Monte (Tyler Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-08,Norwood Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-09,El Monte (Mountain View),Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-10,El Monte (Maxson Road),Los Angeles naming pass (check)
+LA,rename,community,06037-08-03717-02,Santa Anita Oaks & Arcadia Highlands,Los Angeles naming pass (check)
+LA,rename,community,06037-08-03717-03,Monrovia (Monrovia High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD027-06,Arcadia (Arboretum),Los Angeles naming pass
+LA,rename,community,31080-SD027-08,Arcadia (Santa Anita Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD029-02,Monrovia (Recreation Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD029-03,Monrovia (Canyon Park),Los Angeles naming pass (check)
+LA,rename,community,06037-08-03710b-02,Baldwin Park (Arrow Highway),Los Angeles naming pass (check)
+LA,rename,community,31080-SD058-02,Baldwin Park (Francisquito Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD058-04,Downtown Baldwin Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD058-05,Baldwin Park (Puente Avenue),Los Angeles naming pass (check)
+LA,rename,community,06037-08-03710a-03,Downtown Azusa,Los Angeles naming pass
+LA,rename,community,31080-SD029-05,Azusa (Gladstone Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD029-06,Rosedale & Mountain Cove,Los Angeles naming pass (check)
+LA,rename,community,06037-08-03736-03,Alhambra (Bean Tract),Los Angeles naming pass (check)
+LA,rename,community,06037-08-03736-04,Alhambra (Midwick Tract),Los Angeles naming pass (check)
+LA,rename,community,31080-SD081-03,Alhambra (Emery Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD081-04,Downtown Alhambra,Los Angeles naming pass (check)
+LA,rename,community,31080-SD081-06,Alhambra (Almansor Park),Los Angeles naming pass
+LA,rename,community,31080-SD028-01,Rosemead (Garvey Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD028-02,Rosemead (Rosemead Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD081-02,Monterey Park (East LA College),Los Angeles naming pass
+LA,rename,community,31080-SD081-05,Monterey Park (Atlantic Times Square),Los Angeles naming pass (check)
+LA,rename,community,31080-SD081-07,Monterey Park (Barnes Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD059-02,West Covina (Orangewood Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD059-03,West Covina (Civic Center),Los Angeles naming pass
+LA,rename,community,31080-SD059-05,West Covina (Del Norte Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD059-06,West Covina (Cameron Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD059-07,West Covina (South Hills),Los Angeles naming pass (check)
+LA,rename,community,31080-SD059-08,West Covina (Shadow Oak),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03713-03,Covina (Grand Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD030-01,Covina (Azusa Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD030-03,Downtown Covina,Los Angeles naming pass (check)
+LA,rename,community,06037-01-03760-03,North Redondo Beach,Los Angeles naming pass
+LA,rename,community,06037-01-03760-06,Golden Hills & El Nido,Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-01,Redondo Beach Pier & Riviera Village,Los Angeles naming pass
+LA,rename,community,31080-SD002-03,Redondo Beach (Alta Vista Park),Los Angeles naming pass (check)
+LA,rename,community,06037-01-03768-05,Rancho Palos Verdes (Hesse Park),Los Angeles naming pass (check)
+LA,rename,community,06037-01-03761-01,Torrance (Del Amo),Los Angeles naming pass (check)
+LA,rename,community,06037-01-03761-04,Southwood & Seaside,Los Angeles naming pass (check)
+LA,rename,community,06037-01-03761-05,Torrance (Zamperini Field),Los Angeles naming pass
+LA,rename,community,06037-01-03768-02,Walteria & Hollywood Riviera,Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-04,West Torrance,Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-06,North Torrance,Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-07,Old Torrance,Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-08,Torrance (Guenser Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-09,Northeast Torrance,Los Angeles naming pass (check)
+LA,rename,community,31080-SD002-10,Torrance (Wilson Park),Los Angeles naming pass (check)
+LA,rename,community,06037-08-03711-01,Glendora Foothills,Los Angeles naming pass (check)
+LA,rename,community,31080-SD030-04,Glendora (Citrus College),Los Angeles naming pass (check)
+LA,rename,community,31080-SD030-05,Glendora (Route 66),Los Angeles naming pass (check)
+LA,rename,community,06037-04-03711-01,Charter Oak,Los Angeles naming pass
+LA,rename,community,31080-SD030-06,Claremont (Padua Hills),Los Angeles naming pass (check)
+LA,rename,community,31080-SD030-07,Claremont (Indian Hill Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD030-08,Claremont Village & Colleges,Los Angeles naming pass (check)
+LA,rename,community,06059-04-05916-05,Santa Ana (Segerstrom High),Los Angeles naming pass (check)
+LA,rename,community,06059-04-05916-06,Santa Ana (Centennial Park),Los Angeles naming pass
+LA,rename,community,06059-04-05917-04,Park Santiago,Los Angeles naming pass (check)
+LA,rename,community,06059-04-05917-05,Sandpointe & Delhi,Los Angeles naming pass (check)
+LA,rename,community,06059-04-05917-06,Santa Ana (Edinger Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-01,Riverview West,Los Angeles naming pass
+LA,rename,community,31080-SD031-02,Santa Ana (Euclid Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-03,Santa Ana (Willowick),Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-04,Windsor Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-05,Artesia Pilar,Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-06,Santa Ana (McFadden Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-07,Santa Ana (Santa Ana College),Los Angeles naming pass
+LA,rename,community,31080-SD031-08,Floral Park,Los Angeles naming pass
+LA,rename,community,31080-SD031-09,Willard & Civic Center,Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-10,Wilshire Square,Los Angeles naming pass
+LA,rename,community,31080-SD031-11,Downtown Santa Ana,Los Angeles naming pass
+LA,rename,community,31080-SD031-12,French Park & Washington Square,Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-13,Madison Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-14,Logan & Lacy,Los Angeles naming pass (check)
+LA,rename,community,31080-SD031-15,Santa Ana (Grand Avenue),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05919-08,Orange (UCI Medical Center),Los Angeles naming pass
+LA,rename,community,06059-02-05920-03,Marlboro,Los Angeles naming pass (check)
+LA,rename,community,06059-02-05920-04,Orange (Orange High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD034-01,Olive & Mabury Ranch,Los Angeles naming pass (check)
+LA,rename,community,31080-SD034-02,Orange (Grijalva Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD034-03,Villa Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD034-04,El Modena,Los Angeles naming pass
+LA,rename,community,31080-SD034-05,Santiago Hills & Orange Park Acres,Los Angeles naming pass (check)
+LA,rename,community,06059-03-05912-06,Westminster (Beach Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD041-01,Westminster (Bolsa Chica Road),Los Angeles naming pass (check)
+LA,rename,community,31080-SD041-02,Westminster (Westminster Mall),Los Angeles naming pass
+LA,rename,community,31080-SD041-03,Westminster (Civic Center),Los Angeles naming pass
+LA,rename,community,31080-SD041-04,Midway City & Bolsa Avenue,Los Angeles naming pass (check)
+LA,rename,community,31080-SD041-05,Westminster (La Quinta High),Los Angeles naming pass (check)
+LA,rename,community,06059-01-05918-02,Costa Mesa (Fairview Park),Los Angeles naming pass (check)
+LA,rename,community,06059-01-05918-04,Downtown Costa Mesa,Los Angeles naming pass (check)
+LA,rename,community,31080-SD044-01,Mesa Verde,Los Angeles naming pass
+LA,rename,community,31080-SD044-02,Costa Mesa (Orange Coast College),Los Angeles naming pass
+LA,rename,community,31080-SD044-03,College Park,Los Angeles naming pass
+LA,rename,community,31080-SD044-04,Halecrest,Los Angeles naming pass (check)
+LA,rename,community,31080-SD044-05,Costa Mesa Eastside,Los Angeles naming pass (check)
+LA,rename,community,31080-SD044-06,South Coast Metro,Los Angeles naming pass
+LA,rename,community,06059-01-05918-06,West Newport,Los Angeles naming pass
+LA,rename,community,06059-01-05925-01,Westcliff & Eastbluff,Los Angeles naming pass (check)
+LA,rename,community,06059-01-05925-03,Newport Heights & Lido Isle,Los Angeles naming pass
+LA,rename,community,06059-01-05925-04,Corona del Mar & Newport Coast,Los Angeles naming pass
+LA,rename,community,06059-05-05922-01,Tustin (First Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD047-01,Tustin Legacy,Los Angeles naming pass
+LA,rename,community,31080-SD047-02,Old Town Tustin,Los Angeles naming pass (check)
+LA,rename,community,31080-SD047-03,Tustin (Red Hill Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD047-04,Tustin Meadows,Los Angeles naming pass (check)
+LA,rename,community,31080-SD047-06,Tustin Ranch,Los Angeles naming pass
+LA,rename,community,06059-01-05925-06,Aliso Viejo (Aliso Niguel High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD062-02,Aliso Viejo (Soka University),Los Angeles naming pass
+LA,rename,community,31080-SD062-03,Aliso Viejo (Town Center),Los Angeles naming pass
+LA,rename,community,31080-SD062-04,Laguna Hills,Los Angeles naming pass
+LA,rename,community,06059-06-05928-01,Laguna Niguel (Niguel Road),Los Angeles naming pass (check)
+LA,rename,community,06059-06-05928-02,Laguna Niguel (Crown Valley Parkway),Los Angeles naming pass (check)
+LA,rename,community,06059-06-05928-03,Laguna Niguel (Salt Creek),Los Angeles naming pass (check)
+LA,rename,community,06059-01-05921-01,Foothill Ranch & Portola Hills,Los Angeles naming pass
+LA,rename,community,06059-01-05921-02,El Toro,Los Angeles naming pass
+LA,rename,community,06059-01-05921-03,Lake Forest (Sports Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD064-01,Lake Forest (Lake Forest Drive),Los Angeles naming pass (check)
+LA,rename,community,06059-06-05926-03,Mission Viejo (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,06059-06-05926-04,Lake Mission Viejo,Los Angeles naming pass
+LA,rename,community,06059-06-05926-05,Mission Viejo (Saddleback College),Los Angeles naming pass
+LA,rename,community,31080-SD065-01,Mission Viejo (Trabuco Hills High),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05908-03,Buena Park (Knott's Berry Farm),Los Angeles naming pass
+LA,rename,community,31080-SD074-01,Buena Park (Artesia Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD074-02,Buena Park (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,31080-SD074-03,Old Town Buena Park,Los Angeles naming pass (check)
+LA,rename,community,31080-SD074-04,Buena Park (Clark Regional Park),Los Angeles naming pass
+LA,rename,community,06059-02-05919-02,Anaheim (Pearson Park),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05919-07,Anaheim (Angel Stadium),Los Angeles naming pass (check)
+LA,rename,community,06059-07-05909-03,Anaheim (Western High),Los Angeles naming pass
+LA,rename,community,31080-SD032-01,Anaheim (Lincoln Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD032-02,Anaheim (State College Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD032-03,Anaheim (Kraemer Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-01,Anaheim (Magnolia Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-02,Anaheim (Savanna High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-03,Anaheim Shores,Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-04,Anaheim (Brookhurst Street),Los Angeles naming pass
+LA,rename,community,31080-SD075-05,Anaheim (Loara High),Los Angeles naming pass
+LA,rename,community,31080-SD075-06,Anaheim (Crescent Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-07,Anaheim (Ball Road),Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-08,Anaheim (Euclid Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD075-09,Anaheim (La Palma Park),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05907-03,Fullerton (Laguna Lake),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05907-04,Fullerton (Craig Park),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05907-05,Fullerton (Cal State),Los Angeles naming pass (check)
+LA,rename,community,31080-SD033-01,Placentia (Alta Vista),Los Angeles naming pass (check)
+LA,rename,community,31080-SD033-02,Placentia (Tri-City Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD033-03,Placentia (Old Town & Atwood),Los Angeles naming pass (check)
+LA,rename,community,31080-SD076-01,Fullerton (Municipal Airport),Los Angeles naming pass (check)
+LA,rename,community,31080-SD076-03,Sunny Hills,Los Angeles naming pass
+LA,rename,community,31080-SD076-04,Fullerton (Amerige Heights),Los Angeles naming pass (check)
+LA,rename,community,31080-SD076-06,Fullerton (Euclid Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD076-07,Downtown Fullerton,Los Angeles naming pass
+LA,rename,community,31080-SD076-08,Fullerton & Placentia (Orangethorpe),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05906-02,La Habra (Harbor Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05907-02,La Habra (Westridge),Los Angeles naming pass (check)
+LA,rename,community,31080-SD076-02,La Habra (Beach Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD076-05,La Habra (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05906-03,Brea (Carbon Canyon),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05906-04,Downtown Brea & Brea Mall,Los Angeles naming pass (check)
+LA,rename,community,06059-02-05906-06,Yorba Linda (Vista del Verde),Los Angeles naming pass (check)
+LA,rename,community,06059-02-05906-07,Yorba Linda (Bryant Ranch),Los Angeles naming pass (check)
+LA,rename,community,31080-SD033-04,Yorba Linda (Old Town),Los Angeles naming pass (check)
+LA,rename,community,31080-SD032-04,Anaheim Hills (Imperial Highway),Los Angeles naming pass (check)
+LA,rename,community,31080-SD032-05,Anaheim Hills (Nohl Ranch),Los Angeles naming pass (check)
+LA,rename,community,31080-SD032-06,Anaheim Hills (Weir Canyon),Los Angeles naming pass (check)
+LA,rename,community,31080-SD040-01,Cypress (Lincoln Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD040-02,Cypress (Los Alamitos Race Course),Los Angeles naming pass (check)
+LA,rename,community,31080-SD040-03,Cypress (Cypress College),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05914-05,Huntington Beach (Adams Avenue),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05914-06,Downtown Huntington Beach,Los Angeles naming pass (check)
+LA,rename,community,06059-03-05914-07,Huntington Beach (Edison High),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05914-08,Huntington Beach (Bushard Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-01,Huntington Harbour & Sunset Beach,Los Angeles naming pass
+LA,rename,community,31080-SD042-02,Huntington Harbour (Bolsa Chica Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-03,Bolsa Chica & Edwards Hill,Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-04,Huntington Beach (Golden West College),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-05,Huntington Beach (Central Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-06,Huntington Beach (Ocean View High),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-07,Huntington Beach (Oak View),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05912-03,Stanton (Katella Avenue),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05913-04,Garden Grove (Magnolia Street),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05913-06,Garden Grove (Newhope Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD040-04,West Garden Grove,Los Angeles naming pass
+LA,rename,community,31080-SD040-05,Stanton (Western Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD040-06,Stanton (Chapman Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD040-07,Anaheim (Katella Avenue West),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-01,Garden Grove (Orangewood Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-02,Garden Grove (Lampson Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-03,Garden Grove (Trask Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-04,Garden Grove (Hazard Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-05,Garden Grove (Garden Grove Boulevard),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-06,Garden Grove (Brookhurst Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-07,Garden Grove (Chapman Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-08,Garden Grove (Civic Center),Los Angeles naming pass (check)
+LA,rename,community,31080-SD043-09,Garden Grove (Harbor Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06059-03-05918-01,Fountain Valley (Talbert Avenue),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-08,Fountain Valley (Mile Square Park),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-09,Fountain Valley (Euclid Street),Los Angeles naming pass (check)
+LA,rename,community,31080-SD042-10,Fountain Valley (Harbor Boulevard),Los Angeles naming pass (check)
+LA,rename,community,06059-01-05925-02,Irvine (San Joaquin Marsh),Los Angeles naming pass (check)
+LA,rename,community,31080-SD046-01,Irvine Business Complex,Los Angeles naming pass (check)
+LA,rename,community,06059-05-05924-01,Great Park Neighborhoods,Los Angeles naming pass (check)
+LA,rename,community,06059-05-05924-04,Turtle Rock,Los Angeles naming pass
+LA,rename,community,31080-SD046-02,UC Irvine,Los Angeles naming pass
+LA,rename,community,31080-SD046-03,University Park & Rancho San Joaquin,Los Angeles naming pass (check)
+LA,rename,community,31080-SD046-04,Westpark,Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-01,Woodbridge (South Lake),Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-02,Woodbridge (North Lake),Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-03,Irvine (Walnut Village),Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-04,Northwood,Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-05,Irvine (Jeffrey Open Space Trail),Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-06,Oak Creek,Los Angeles naming pass (check)
+LA,rename,community,31080-SD048-07,Woodbury,Los Angeles naming pass (check)
+LA,rename,community,31080-SD049-01,Cypress Village,Los Angeles naming pass (check)
+LA,rename,community,31080-SD049-02,Quail Hill & Turtle Ridge,Los Angeles naming pass (check)
+LA,rename,community,31080-SD049-03,Woodbury East,Los Angeles naming pass (check)
+LA,rename,community,06059-05-05921-01,Orchard Hills,Los Angeles naming pass (check)
+LA,rename,community,31080-SD049-04,Irvine (Loma Ridge),Los Angeles naming pass (check)
+LA,rename,community,31080-SD049-05,Stonegate East,Los Angeles naming pass (check)
+LA,rename,community,31080-SD049-06,Portola Springs,Los Angeles naming pass
+LA,rename,community,06059-06-05928-06,Forster Ranch & North Beach,Los Angeles naming pass (check)
+LA,rename,community,06059-06-05928-07,Talega,Los Angeles naming pass
+LA,rename,community,06059-06-05928-08,San Clemente (Pier),Los Angeles naming pass (check)
+LA,rename,community,31080-SD066-01,San Juan Capistrano,Los Angeles naming pass
+LA,rename,community,06059-06-05927-02,Rancho Santa Margarita (Dove Canyon),Los Angeles naming pass (check)
+LA,rename,community,31080-SD066-02,Ladera Ranch,Los Angeles naming pass
+LA,rename,community,31080-SD066-03,Rancho Santa Margarita (Town Center),Los Angeles naming pass (check)

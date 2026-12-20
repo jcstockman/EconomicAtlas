@@ -1,0 +1,729 @@
+flag,op,ids,note
+LA,new_sd,NEWSD101,Los Angeles: Silver Lake & Echo Park
+LA,move_c,06037-02-03731-02 31080-SD006,Los Angeles review
+LA,move_c,06037-02-03748-12 31080-SD086,Los Angeles review
+LA,move_c,06037-19-03731-01 31080-SD119,Los Angeles review
+LA,move_c,06059-01-05925-02 31080-SD133,Los Angeles review
+LA,move_c,06059-05-05924-01 31080-SD134,Los Angeles review
+LA,move_c,31080-SD007-07 31080-SD086,Los Angeles review
+LA,move_c,31080-SD007-09 31080-SD086,Los Angeles review
+LA,move_c,31080-SD007-10 31080-SD086,Los Angeles review
+LA,move_c,31080-SD046-01 31080-SD133,Los Angeles review
+LA,move_c,31080-SD048-04 31080-SD134,Los Angeles review
+LA,move_c,31080-SD048-07 31080-SD134,Los Angeles review
+LA,move_c,31080-SD049-03 31080-SD134,Los Angeles review
+LA,rename,subdistrict 31080-SD006,"Beverly Hills, Bel Air & Westwood"
+LA,rename,subdistrict 31080-SD086,"Culver City, Venice & Mar Vista"
+LA,rename,subdistrict 31080-SD119,Hollywood & West Hollywood
+LA,rename,subdistrict 31080-SD128,Los Angeles: Westlake & Temple-Beaudry
+LA,rename,subdistrict 31080-SD133,"Irvine: Woodbridge, UCI & Business Complex"
+LA,rename,subdistrict 31080-SD134,"Irvine: Great Park, Woodbury & Portola"
+LA,move_sd,31080-SD023 31080-D83,Los Angeles review
+LA,move_sd,31080-SD116 31080-D96,Los Angeles review
+LA,move_sd,31080-SD118 31080-D96,Los Angeles review
+LA,new_d,NEWD101,"Silver Lake, Echo Park & Northeast LA"
+LA,new_d,NEWD102,"Fullerton, Brea & Yorba Linda"
+LA,rename,district 31080-D34,Westside
+LA,rename,district 31080-D57,"North Hollywood, Van Nuys & Sherman Oaks"
+LA,rename,district 31080-D80,Anaheim & Orange
+LA,rename,district 31080-D81,"Garden Grove, Westminster & Buena Park"
+LA,rename,district 31080-D83,Glendale & Burbank
+LA,rename,district 31080-D85,"Koreatown, Westlake & South Central"
+LA,rename,district 31080-D94,Santa Ana
+LA,rename,district 31080-D96,"Huntington Beach, Costa Mesa & Newport"
+LA,move_d,31080-D81 31080-S27,Central Orange County & the Coast
+LA,move_d,31080-D83 31080-S28,"Glendale, Burbank & Pasadena"
+LA,move_d,31080-D86 31080-S28,Los Angeles review
+LA,move_d,31080-D94 31080-S27,Los Angeles review
+LA,move_d,31080-D96 31080-S27,Los Angeles review
+LA,move_d,31080-D99 31080-S26,Los Angeles review
+LA,rename,submetro 31080-S19,South Orange County
+LA,rename,submetro 31080-S26,West Los Angeles
+LA,rename,community 06037-01-03767-04,Wilmington (Banning Park)
+LA,rename,community 06037-01-03767-06,San Pedro (Peck Park)
+LA,rename,community 06037-01-03767-07,Downtown San Pedro & Barton Hill
+LA,rename,community 31080-SD003-02,San Pedro (South Shores)
+LA,rename,community 31080-SD003-03,Central San Pedro
+LA,rename,community 31080-SD003-04,Point Fermin
+LA,rename,community 31080-SD003-05,Wilmington (Wilmington Boulevard)
+LA,rename,community 31080-SD003-06,Wilmington (Waterfront Park)
+LA,rename,community 06037-02-03776-02,Westwood Village
+LA,rename,community 06037-02-03776-03,Westwood (UCLA)
+LA,rename,community 31080-SD006-01,West Los Angeles (University High)
+LA,rename,community 31080-SD006-02,Sawtelle
+LA,rename,community 31080-SD006-03,West Los Angeles (Stoner Park)
+LA,rename,community 31080-SD006-04,Little Holmby
+LA,rename,community 31080-SD006-05,Westwood (Westwood Boulevard)
+LA,rename,community 31080-SD006-06,Holmby Hills & Wilshire Corridor
+LA,rename,community 31080-SD006-08,Hollywood Hills West
+LA,rename,community 31080-SD006-09,Hollywood (Runyon Canyon)
+LA,rename,community 31080-SD006-07,Rancho Park
+LA,rename,community 31080-SD007-01,Mar Vista (Walgrove Avenue)
+LA,rename,community 31080-SD007-02,Del Rey (Villa Marina)
+LA,rename,community 31080-SD007-03,Westdale
+LA,rename,community 31080-SD007-04,Mar Vista (Grand View)
+LA,rename,community 31080-SD007-05,Palms (Westwood Boulevard)
+LA,rename,community 31080-SD007-06,Del Rey (Mar Vista Gardens)
+LA,rename,community 31080-SD008-01,Palms (Woodbine Park)
+LA,rename,community 31080-SD008-02,Century City & Cheviot Hills
+LA,rename,community 31080-SD008-03,Palms (Motor Avenue)
+LA,rename,community 06037-19-03730-08,Koreatown (St. Andrews Place)
+LA,rename,community 31080-SD008-04,Carthay Square & Faircrest Heights
+LA,rename,community 31080-SD009-01,Picfair Village & Wilshire Vista
+LA,rename,community 31080-SD009-02,Fairfax District
+LA,rename,community 31080-SD009-03,Hancock Park & Windsor Square
+LA,rename,community 06037-03-03725-02,Canoga Park (Lanark Park)
+LA,rename,community 06037-03-03725-03,Canoga Park (Old Town)
+LA,rename,community 06037-03-03725-06,Woodland Hills (Valley Circle)
+LA,rename,community 06037-03-03725-07,Woodland Hills (Mulholland Drive)
+LA,rename,community 31080-SD011-07,Winnetka (Sherman Way)
+LA,rename,community 31080-SD011-08,Winnetka (Saticoy Street)
+LA,rename,community 31080-SD012-01,West Hills (Knapp Ranch Park)
+LA,rename,community 31080-SD012-02,West Hills (Shadow Ranch)
+LA,rename,community 31080-SD012-03,Warner Center
+LA,rename,community 31080-SD012-04,Winnetka (Vanowen Street)
+LA,rename,community 31080-SD013-01,Woodland Hills (Pierce College)
+LA,rename,community 06037-03-03705-04,Northridge (Fashion Center)
+LA,rename,community 06037-03-03705-06,Northridge (Dearborn Park)
+LA,rename,community 31080-SD011-02,Chatsworth (Stoney Point)
+LA,rename,community 31080-SD011-03,Canoga Park (Parthenia Street)
+LA,rename,community 31080-SD011-04,Chatsworth (Devonshire Street)
+LA,rename,community 31080-SD011-05,Winnetka (Nordhoff Street)
+LA,rename,community 31080-SD011-06,Porter Ranch (Sierra Canyon)
+LA,rename,community 31080-SD011-09,Chatsworth (Lassen Street)
+LA,rename,community 31080-SD014-01,Porter Ranch (Town Center)
+LA,rename,community 31080-SD014-02,Porter Ranch (Devonshire Street)
+LA,rename,community 31080-SD014-03,Northridge (Reseda Boulevard)
+LA,rename,community 31080-SD014-05,Northridge (Lindley Avenue)
+LA,rename,community 06037-03-03724-02,Reseda (Reseda Park)
+LA,rename,community 06037-03-03724-04,Reseda (Cleveland High)
+LA,rename,community 06037-03-03724-05,Lake Balboa (Birmingham High)
+LA,rename,community 31080-SD011-10,Reseda Ranch
+LA,rename,community 31080-SD012-05,Reseda (Tampa Avenue)
+LA,rename,community 31080-SD012-06,Tarzana (Burbank Boulevard)
+LA,rename,community 31080-SD012-07,Reseda (Reseda High)
+LA,rename,community 31080-SD012-08,Tarzana (Vanalden Avenue)
+LA,rename,community 31080-SD013-02,Tarzana (El Caballero)
+LA,rename,community 31080-SD013-04,Encino (Ventura Boulevard)
+LA,rename,community 31080-SD013-05,Encino (White Oak Avenue)
+LA,rename,community 31080-SD013-06,Encino Hills
+LA,rename,community 31080-SD014-04,Reseda (Reseda Boulevard)
+LA,rename,community 06037-21-03722-01,Lake Balboa (Woodley Avenue)
+LA,rename,community 06037-21-03722-02,Van Nuys (Sepulveda Boulevard)
+LA,rename,community 06037-21-03722-03,Van Nuys (Saticoy Street)
+LA,rename,community 06037-21-03722-04,Van Nuys (Civic Center)
+LA,rename,community 31080-SD019-01,Encino (Royal Oaks)
+LA,rename,community 31080-SD019-02,Sherman Oaks (Burbank Boulevard)
+LA,rename,community 31080-SD019-03,Sherman Oaks (Magnolia Boulevard)
+LA,rename,community 31080-SD019-04,Sherman Oaks (Beverly Glen)
+LA,rename,community 31080-SD019-05,Sherman Oaks (Fashion Square)
+LA,rename,community 31080-SD019-06,Valley Glen (Victory Boulevard)
+LA,rename,community 31080-SD019-07,Sherman Oaks (Buckley School)
+LA,rename,community 31080-SD019-08,Valley Glen (Valley College)
+LA,rename,community 31080-SD020-01,Van Nuys (Hazeltine Avenue)
+LA,rename,community 31080-SD020-02,Van Nuys (Woodman Avenue)
+LA,rename,community 06037-05-03721-01,North Hollywood (Oxnard Street)
+LA,rename,community 06037-05-03721-03,North Hollywood (Vineland Avenue)
+LA,rename,community 06037-05-03721-05,NoHo Arts District
+LA,rename,community 06037-05-03721-06,North Hollywood (Toluca Woods)
+LA,rename,community 06037-05-03775-01,Studio City (Coldwater Canyon)
+LA,rename,community 31080-SD020-03,Valley Glen (Vanowen Street)
+LA,rename,community 31080-SD020-06,North Hollywood (Whitsett Avenue)
+LA,rename,community 31080-SD021-01,North Hollywood (Valley Plaza)
+LA,rename,community 31080-SD021-02,Studio City
+LA,rename,community 31080-SD021-03,Studio City (Fryman Canyon)
+LA,rename,community 31080-SD021-04,Toluca Lake
+LA,rename,community 31080-SD022-02,North Hollywood (Colfax Avenue)
+LA,rename,community 06037-05-03708-05,Sun Valley (Glenoaks Boulevard)
+LA,rename,community 31080-SD020-04,Sun Valley (Branford Park)
+LA,rename,community 31080-SD020-05,North Hollywood (Strathern Park)
+LA,rename,community 31080-SD022-01,Sun Valley (Polytechnic High)
+LA,rename,community 31080-SD022-03,North Hollywood (Roscoe Boulevard)
+LA,rename,community 31080-SD022-04,North Hollywood (Sherman Way)
+LA,rename,community 31080-SD022-05,Sun Valley (San Fernando Road)
+LA,rename,community 31080-SD022-06,Shadow Hills & Stonehurst
+LA,rename,community 31080-SD022-07,Sunland
+LA,rename,community 31080-SD022-08,Tujunga (McGroarty Park)
+LA,rename,community 31080-SD022-09,Tujunga (Foothill Boulevard)
+LA,rename,community 31080-SD071-01,Baldwin Village & Village Green
+LA,rename,community 31080-SD071-03,Baldwin Hills (Crenshaw Plaza)
+LA,rename,community 31080-SD071-04,Crenshaw District (Dorsey High)
+LA,rename,community 31080-SD071-05,Hyde Park & View Heights
+LA,rename,community 31080-SD071-06,Wellington Square
+LA,rename,community 31080-SD071-07,Jefferson Park
+LA,rename,community 31080-SD071-08,Hyde Park (Florence Avenue)
+LA,rename,community 31080-SD071-09,West Vernon (Vernon Avenue)
+LA,rename,community 31080-SD072-01,Harvard Park (Western Avenue)
+LA,rename,community 31080-SD072-02,West Vernon (Slauson Avenue)
+LA,rename,community 31080-SD072-03,Vermont Square (Normandie Avenue)
+LA,rename,community 31080-SD072-04,Harvard Park (Gage Avenue)
+LA,rename,community 31080-SD072-05,West Vernon (Hoover Street)
+LA,rename,community 31080-SD072-08,Vermont Square (Vernon Avenue)
+LA,rename,community 31080-SD072-09,Harvard Park (Mt. Carmel Park)
+LA,rename,community 06037-14-03758-06,Harbor Gateway North
+LA,rename,community 31080-SD072-06,Vermont Knolls (Manchester Avenue)
+LA,rename,community 31080-SD072-07,Vermont Knolls (Florence Avenue)
+LA,rename,community 31080-SD072-10,Florence (Gage Avenue)
+LA,rename,community 31080-SD072-11,Florence (Fremont High)
+LA,rename,community 31080-SD072-12,Florence (Avalon Boulevard)
+LA,rename,community 31080-SD073-01,Vermont Vista (Century Boulevard)
+LA,rename,community 31080-SD073-02,Vermont Vista (Algin Sutton Park)
+LA,rename,community 31080-SD073-03,Century Palms/Cove (Main Street)
+LA,rename,community 31080-SD073-04,Century Palms/Cove (Imperial Highway)
+LA,rename,community 31080-SD073-05,Century Palms/Cove (Locke High)
+LA,rename,community 31080-SD073-06,Watts (Nickerson Gardens)
+LA,rename,community 31080-SD073-07,Watts (Watts Towers)
+LA,rename,community 31080-SD073-08,Watts (Jordan Downs)
+LA,rename,community 06037-06-03732-01,Hollywood (Walk of Fame)
+LA,rename,community 06037-06-03732-03,Hollywood Media District & Larchmont
+LA,rename,community 06037-06-03732-04,Hollywood (Sunset & Gower)
+LA,rename,community 06037-06-03732-05,Thai Town
+LA,rename,community 31080-SD055-01,Hollywood Studio District
+LA,rename,community 31080-SD055-02,Little Armenia
+LA,rename,community 31080-SD055-03,East Hollywood (LA City College)
+LA,rename,community 31080-SD055-04,Virgil Village
+LA,rename,community 31080-SD056-04,East Hollywood (Beverly Boulevard)
+LA,rename,community 06037-16-03735-04,Montecito Heights & Happy Valley
+LA,rename,community 31080-SD068-03,El Sereno (Rose Hill)
+LA,rename,community 31080-SD068-04,El Sereno (Cal State LA)
+LA,rename,community 31080-SD068-05,El Sereno (Huntington Drive)
+LA,rename,community 31080-SD069-03,Glassell Park (Verdugo Road)
+LA,rename,community 31080-SD069-04,Glassell Park (Eagle Rock Boulevard)
+LA,rename,community 31080-SD069-05,Eagle Rock (Occidental College)
+LA,rename,community 31080-SD069-06,Eagle Rock (Colorado Boulevard)
+LA,rename,community 31080-SD069-07,Highland Park (Sycamore Grove)
+LA,rename,community 31080-SD069-08,Eagle Rock (Figueroa Street)
+LA,rename,community 31080-SD069-09,Highland Park & Garvanza
+LA,rename,community 31080-SD069-10,Hermon & Monterey Hills
+LA,rename,community 31080-SD070-08,City Terrace (Eastern Avenue)
+LA,rename,community 06037-06-03733-05,Pico-Union (Vermont Avenue)
+LA,rename,community 06037-06-03734-04,Pico-Union (Alvarado Terrace)
+LA,rename,community 06037-22-03746-04,Exposition Park
+LA,rename,community 31080-SD057-01,Jefferson Park (Western Avenue)
+LA,rename,community 31080-SD057-02,Exposition Park (Western Avenue)
+LA,rename,community 31080-SD056-01,Koreatown (Olympic Boulevard)
+LA,rename,community 31080-SD056-02,Koreatown (Wiltern)
+LA,rename,community 31080-SD056-03,Wilshire Center (Beverly Boulevard)
+LA,rename,community 31080-SD056-05,Koreatown (Seoul International Park)
+LA,rename,community 31080-SD056-06,Koreatown (RFK Community Schools)
+LA,rename,community 31080-SD056-07,Little Bangladesh
+LA,rename,community 31080-SD056-08,Wilshire Center (Virgil Avenue)
+LA,rename,community 31080-SD056-09,Wilshire Center (Wilshire/Vermont)
+LA,rename,community 06037-06-03734-07,Westlake (Sixth Street)
+LA,rename,community 06037-06-03734-08,Temple-Beaudry
+LA,rename,community 31080-SD055-05,Silver Lake (Sunset Junction)
+LA,rename,community 31080-SD055-06,Silver Lake Reservoir & Franklin Hills
+LA,rename,community 31080-SD056-10,Lafayette Park
+LA,rename,community 31080-SD056-11,Rampart Village
+LA,rename,community 31080-SD056-12,MacArthur Park
+LA,rename,community 31080-SD056-13,Westlake (Good Samaritan Hospital)
+LA,rename,community 31080-SD068-01,Historic Filipinotown
+LA,rename,community 31080-SD069-01,Silver Lake (Edendale)
+LA,rename,community 31080-SD069-02,Elysian Valley
+LA,rename,community 06037-22-03745-03,Vernon Central (Pueblo del Rio)
+LA,rename,community 31080-SD057-03,South Park (Broadway)
+LA,rename,community 31080-SD057-04,South Park (Wetlands Park)
+LA,rename,community 31080-SD057-05,Historic South-Central (Grand Avenue)
+LA,rename,community 31080-SD057-06,South Park (Gilbert Lindsay Park)
+LA,rename,community 31080-SD067-03,Vernon Central (Avalon Boulevard)
+LA,rename,community 31080-SD067-04,Historic South-Central (Jefferson High)
+LA,rename,community 31080-SD067-05,Historic South-Central (Central Avenue)
+LA,rename,community 31080-SD067-06,Vernon Central (Compton Avenue)
+LA,rename,community 31080-SD067-07,Vernon Central (Long Beach Avenue)
+LA,rename,community 06037-20-03706-03,Sylmar (Glenoaks Boulevard)
+LA,rename,community 06037-23-03706-01,Granada Hills (Knollwood)
+LA,rename,community 06037-23-03706-03,Granada Hills (Devonshire Street)
+LA,rename,community 31080-SD016-01,Granada Hills (Zelzah Avenue)
+LA,rename,community 31080-SD016-02,Granada Hills (Balboa Boulevard)
+LA,rename,community 31080-SD016-03,Granada Hills (Kennedy High School)
+LA,rename,community 31080-SD016-04,Sylmar (Cascades Golf Club)
+LA,rename,community 31080-SD016-05,Sylmar (San Fernando Road)
+LA,rename,community 31080-SD017-03,Arleta (Osborne Street)
+LA,rename,community 31080-SD017-04,Arleta (Arleta High School)
+LA,rename,community 31080-SD017-05,Pacoima (Ritchie Valens Park)
+LA,rename,community 31080-SD017-06,Pacoima (Laurel Canyon Boulevard)
+LA,rename,community 31080-SD018-01,Sylmar (Hubbard Street)
+LA,rename,community 31080-SD018-02,Sylmar (Olive View)
+LA,rename,community 31080-SD018-03,Pacoima (San Fernando Road)
+LA,rename,community 31080-SD018-04,Sylmar (Foothill Boulevard)
+LA,rename,community 31080-SD018-05,Pacoima (Whiteman Airport)
+LA,rename,community 31080-SD018-06,Pacoima (Glenoaks Boulevard)
+LA,rename,community 06037-23-03723-01,North Hills (Sepulveda VA)
+LA,rename,community 06037-23-03723-02,North Hills (Sepulveda Boulevard)
+LA,rename,community 06037-23-03723-03,North Hills (Plummer Street)
+LA,rename,community 06037-23-03723-06,Panorama City (Van Nuys Boulevard)
+LA,rename,community 06037-23-03723-08,Panorama City (Panorama Mall)
+LA,rename,community 31080-SD017-02,Panorama City (Chase Street)
+LA,rename,community 06037-06-03744-02,Skid Row & Fashion District
+LA,rename,community 06037-06-03744-03,Chinatown & Arts District
+LA,rename,community 06037-06-03744-04,Boyle Heights (Mariachi Plaza)
+LA,rename,community 06037-16-03744-04,Boyle Heights (Hazard Park)
+LA,rename,community 31080-SD067-01,Downtown (South Park)
+LA,rename,community 31080-SD067-02,Downtown (Financial District)
+LA,rename,community 31080-SD070-01,Bunker Hill & Historic Core
+LA,rename,community 31080-SD070-02,Boyle Heights (Hollenbeck Park)
+LA,rename,community 31080-SD070-03,Boyle Heights (White Memorial)
+LA,rename,community 31080-SD070-04,Boyle Heights (Estrada Courts)
+LA,rename,community 31080-SD070-05,Boyle Heights (Roosevelt High)
+LA,rename,community 31080-SD070-06,Boyle Heights (Soto Street)
+LA,rename,community 31080-SD070-07,Boyle Heights (Whittier Boulevard)
+LA,rename,community 31080-SD010-04,Palisades Highlands
+LA,rename,community 31080-SD010-05,Sullivan Canyon & Rustic Canyon
+LA,rename,community 31080-SD013-03,Pacific Palisades
+LA,rename,community 31080-SD013-07,Brentwood (Getty Center)
+LA,rename,community 31080-SD013-08,Brentwood Park
+LA,rename,community 31080-SD013-09,Brentwood (San Vicente Boulevard)
+LA,rename,community 06037-02-03748-08,Playa del Rey
+LA,rename,community 06037-02-03748-09,Westchester (Manchester Avenue)
+LA,rename,community 31080-SD007-08,Westport Heights & Loyola Village
+LA,rename,community 31080-SD007-11,Westchester (La Tijera Boulevard)
+LA,rename,community 06037-01-03762-01,Carson (Civic Center)
+LA,rename,community 06037-01-03762-03,Carson (Wilmington Avenue)
+LA,rename,community 31080-SD004-01,Avalon Village
+LA,rename,community 31080-SD004-02,Carson (Veterans Park)
+LA,rename,community 31080-SD004-03,Carson (Dominguez Hills)
+LA,rename,community 31080-SD004-04,Carson (Dominguez Channel)
+LA,rename,community 06037-02-03728-01,North of Montana
+LA,rename,community 06037-02-03728-02,Pico Neighborhood
+LA,rename,community 06037-02-03728-04,Ocean Park & Sunset Park
+LA,rename,community 31080-SD005-01,Wilmont
+LA,rename,community 31080-SD005-02,Downtown Santa Monica
+LA,rename,community 31080-SD005-03,Mid-City (Santa Monica)
+LA,rename,community 06037-17-03771-01,Sand Canyon & Fair Oaks Ranch
+LA,rename,community 06037-17-03771-02,Newhall
+LA,rename,community 06037-17-03771-03,Old Town Newhall
+LA,rename,community 06037-17-03771-04,Canyon Country (Golden Valley)
+LA,rename,community 06037-17-03773-02,Northbridge & Seco Canyon
+LA,rename,community 06037-17-03773-03,Copper Hill & Haskell Canyon
+LA,rename,community 06037-17-03773-04,Plum Canyon & Whites Canyon
+LA,rename,community 06037-17-03773-05,Valencia (Town Center)
+LA,rename,community 06037-05-03720-02,Burbank (Brace Canyon)
+LA,rename,community 06037-05-03720-03,Downtown Burbank
+LA,rename,community 06037-05-03720-04,Media District & Rancho
+LA,rename,community 31080-SD023-01,Magnolia Park
+LA,rename,community 31080-SD023-02,Burbank (Victory Boulevard)
+LA,rename,community 31080-SD023-03,Burbank (Olive Avenue)
+LA,rename,community 06037-09-03703-01,Lancaster (Antelope Valley College)
+LA,rename,community 06037-09-03703-02,Lancaster (Antelope Valley Fairgrounds)
+LA,rename,community 06037-09-03703-03,Downtown Lancaster
+LA,rename,community 06037-09-03703-04,Lancaster (20th Street East)
+LA,rename,community 06037-09-03703-06,West Lancaster
+LA,rename,community 06037-09-03703-08,Lancaster (City Park)
+LA,rename,community 06037-09-03704-03,Downtown Palmdale
+LA,rename,community 06037-09-03704-05,Palmdale (Avenue S)
+LA,rename,community 31080-SD025-03,Rancho Vista
+LA,rename,community 31080-SD025-04,West Palmdale & Anaverde
+LA,rename,community 31080-SD025-05,Acton
+LA,rename,community 31080-SD025-06,Palmdale (Antelope Valley Mall)
+LA,rename,community 31080-SD025-07,Palmdale (McAdam Park)
+LA,rename,community 31080-SD025-08,Palmdale (Pearblossom Highway)
+LA,rename,community 31080-SD025-09,Pearland
+LA,rename,community 31080-SD025-10,Palmdale (Avenue R)
+LA,rename,community 31080-SD025-11,Pearblossom & Llano
+LA,rename,community 06037-08-03718-02,Northwest Pasadena
+LA,rename,community 06037-08-03718-03,Linda Vista & Historic Highlands
+LA,rename,community 06037-08-03718-05,Pasadena (City College)
+LA,rename,community 31080-SD026-01,Pasadena (Arroyo Seco)
+LA,rename,community 31080-SD026-02,West Altadena
+LA,rename,community 31080-SD026-03,Downtown Pasadena
+LA,rename,community 31080-SD026-04,Pasadena (Caltech)
+LA,rename,community 31080-SD026-05,Altadena (Eaton Canyon)
+LA,rename,community 06037-11-03757-03,Richland Farms
+LA,rename,community 31080-SD035-01,West Rancho Dominguez
+LA,rename,community 31080-SD035-02,Compton (Airport)
+LA,rename,community 31080-SD035-03,Willowbrook
+LA,rename,community 31080-SD035-04,Downtown Compton
+LA,rename,community 31080-SD035-05,Compton (Compton Creek)
+LA,rename,community 31080-SD035-06,Compton (Compton College)
+LA,rename,community 31080-SD035-07,Compton (Lueders Park)
+LA,rename,community 06037-11-03752-07,Hollydale
+LA,rename,community 31080-SD037-01,South Gate (State Street)
+LA,rename,community 31080-SD037-02,South Gate (Long Beach Boulevard)
+LA,rename,community 31080-SD037-03,South Gate (Firestone Boulevard)
+LA,rename,community 31080-SD037-04,South Gate (Tweedy Mile)
+LA,rename,community 31080-SD037-05,South Gate (Garfield Avenue)
+LA,rename,community 06037-11-03752-02,Lynwood (Imperial Highway)
+LA,rename,community 06037-11-03752-05,Lynwood (City Park)
+LA,rename,community 06037-11-03752-06,Lynwood (Atlantic Avenue)
+LA,rename,community 06037-11-03782-01,Paramount (Garfield Avenue)
+LA,rename,community 31080-SD038-01,Paramount (Rosecrans Avenue)
+LA,rename,community 31080-SD038-02,Paramount (Downey Avenue)
+LA,rename,community 06037-13-03754-02,South Whittier (Mayberry Park)
+LA,rename,community 06037-13-03754-05,La Mirada (Regional Park)
+LA,rename,community 31080-SD052-01,South Whittier (Adventure Park)
+LA,rename,community 31080-SD052-02,La Mirada (Biola University)
+LA,rename,community 31080-SD052-03,South Whittier (Sorensen Park)
+LA,rename,community 31080-SD052-04,La Mirada (Alondra Boulevard)
+LA,rename,community 06037-13-03739a-02,Whittier (Rio Hondo College)
+LA,rename,community 06037-13-03739b-01,Hacienda Heights (Steinmetz Park)
+LA,rename,community 06037-13-03739b-02,Hacienda Heights (Colima Road)
+LA,rename,community 31080-SD053-01,Los Nietos
+LA,rename,community 31080-SD053-02,West Whittier
+LA,rename,community 31080-SD053-03,Whittier (The Quad)
+LA,rename,community 31080-SD053-05,Whittwood
+LA,rename,community 06037-04-03714-01,Rowland Heights (Otterbein Park)
+LA,rename,community 06037-04-03714-02,Rowland Heights (Pathfinder Park)
+LA,rename,community 06037-04-03714-03,Diamond Bar (Pathfinder Road)
+LA,rename,community 06037-04-03714-04,Diamond Bar (Golden Springs)
+LA,rename,community 06037-04-03712-01,Pomona (Palomares Park)
+LA,rename,community 06037-04-03712-03,Pomona (Ganesha Hills)
+LA,rename,community 06037-04-03712-04,Phillips Ranch
+LA,rename,community 06037-04-03712-07,Pomona (Lincoln Park)
+LA,rename,community 31080-SD061-01,Pomona (Cal Poly)
+LA,rename,community 31080-SD061-02,Pomona (Mission Boulevard)
+LA,rename,community 31080-SD061-03,Pomona (Fairplex)
+LA,rename,community 31080-SD061-04,South Pomona
+LA,rename,community 31080-SD061-05,Downtown Pomona
+LA,rename,community 31080-SD061-06,Pomona (Reservoir Street)
+LA,rename,community 31080-SD061-07,Pomona (Towne Avenue)
+LA,rename,community 06037-12-03743-01,City Terrace
+LA,rename,community 06037-12-03743-06,East Los Angeles (Saybrook Park)
+LA,rename,community 31080-SD080-01,East Los Angeles (Indiana Station)
+LA,rename,community 31080-SD080-02,East Los Angeles (Obregon Park)
+LA,rename,community 31080-SD080-03,East Los Angeles (Union Pacific)
+LA,rename,community 31080-SD080-04,Belvedere
+LA,rename,community 31080-SD080-05,East Los Angeles (Whittier Boulevard)
+LA,rename,community 31080-SD080-06,Eastmont
+LA,rename,community 31080-SD080-07,East Los Angeles (Atlantic Boulevard)
+LA,rename,community 06037-12-03740-01,Montebello (Town Center)
+LA,rename,community 06037-12-03740-03,Montebello (Washington Boulevard)
+LA,rename,community 06037-12-03740-04,Pico Rivera (Towne Center)
+LA,rename,community 06037-12-03740-05,Pico Rivera (Whittier Boulevard)
+LA,rename,community 06037-12-03740-06,Pico Rivera (Slauson Avenue)
+LA,rename,community 31080-SD082-01,Montebello (Garfield Avenue)
+LA,rename,community 31080-SD082-02,Downtown Montebello
+LA,rename,community 06037-18-03719-01,Highway Highlands & Sparr Heights
+LA,rename,community 06037-18-03719-02,Verdugo Woodlands & Glenoaks Canyon
+LA,rename,community 06037-18-03719-04,Grandview & Kenneth Village
+LA,rename,community 06037-18-03719-05,Downtown Glendale
+LA,rename,community 06037-18-03719-06,Glendale (Galleria)
+LA,rename,community 06037-18-03719-07,Tropico & Adams Hill
+LA,rename,community 06037-18-03719-09,Chevy Chase Canyon & Emerald Isle
+LA,rename,community 31080-SD085-01,Riverside Rancho & Grand Central
+LA,rename,community 31080-SD085-02,Pelanconi
+LA,rename,community 31080-SD085-03,Glendale (Civic Center)
+LA,rename,community 31080-SD085-04,Citrus Grove
+LA,rename,community 31080-SD007-07,Sunkist Park & Culver West
+LA,rename,community 31080-SD007-09,Downtown Culver City
+LA,rename,community 31080-SD007-10,Fox Hills & Ladera Heights
+LA,rename,community 06037-11-03742-01,Florence-Firestone (Florence Station)
+LA,rename,community 06037-11-03742-03,Florence-Firestone (Compton Avenue)
+LA,rename,community 06037-11-03742-04,Florence-Firestone (Firestone Station)
+LA,rename,community 31080-SD036-01,Florence-Firestone (Bethune Park)
+LA,rename,community 31080-SD036-02,Huntington Park (Santa Fe Avenue)
+LA,rename,community 31080-SD036-04,Huntington Park (Pacific Boulevard)
+LA,rename,community 31080-SD036-05,Huntington Park (Salt Lake Park)
+LA,rename,community 31080-SD039-01,Bell Gardens (Eastern Avenue)
+LA,rename,community 31080-SD039-02,Bell Gardens (Veterans Park)
+LA,rename,community 31080-SD039-04,Bell Gardens (Ford Park)
+LA,rename,community 06037-11-03753-02,Downtown Downey
+LA,rename,community 06037-11-03753-03,Downey (Furman Park)
+LA,rename,community 06037-11-03753-04,Downey (Rio San Gabriel Park)
+LA,rename,community 06037-11-03753-05,Downey (Space Center)
+LA,rename,community 31080-SD039-03,Downey (Los Amigos)
+LA,rename,community 31080-SD039-05,Downey (Apollo Park)
+LA,rename,community 06037-07-03764-01,Lakewood (Bolivar Park)
+LA,rename,community 06037-07-03764-03,Lakewood (Carson Street)
+LA,rename,community 06037-07-03764-04,Cerritos (Los Cerritos Center)
+LA,rename,community 06037-07-03764-06,Lakewood (Palms Park)
+LA,rename,community 31080-SD050-01,Lakewood (Civic Center)
+LA,rename,community 31080-SD050-02,Lakewood (Mayfair)
+LA,rename,community 31080-SD051-07,Cerritos (Regional Park)
+LA,rename,community 31080-SD051-09,Cerritos (Heritage Park)
+LA,rename,community 06037-07-03782-01,Bellflower (Simms Park)
+LA,rename,community 06037-07-03782-03,Bellflower (Thompson Park)
+LA,rename,community 31080-SD051-01,Downtown Bellflower
+LA,rename,community 31080-SD051-02,Bellflower (Caruthers Park)
+LA,rename,community 06037-13-03781-01,Norwalk (Firestone Boulevard)
+LA,rename,community 06037-13-03781-02,Norwalk (Cerritos College)
+LA,rename,community 31080-SD051-03,Norwalk (Norwalk High)
+LA,rename,community 31080-SD051-04,Norwalk (Pioneer Boulevard)
+LA,rename,community 31080-SD051-05,Norwalk (Civic Center)
+LA,rename,community 31080-SD051-06,Norwalk (Bloomfield Avenue)
+LA,rename,community 31080-SD051-08,Norwalk (Metrolink Station)
+LA,rename,community 06037-07-03766-01,West Long Beach (Admiral Kidd Park)
+LA,rename,community 06037-07-03766-04,Downtown Long Beach
+LA,rename,community 06037-07-03780-04,Zaferia & Traffic Circle
+LA,rename,community 31080-SD078-01,Willmore City & Drake Park
+LA,rename,community 31080-SD078-02,Long Beach (Washington School)
+LA,rename,community 31080-SD078-03,Hellman
+LA,rename,community 31080-SD078-04,Craftsman Village
+LA,rename,community 31080-SD078-05,Alamitos Beach & Bluff Park
+LA,rename,community 31080-SD078-06,Rose Park & Bluff Heights
+LA,rename,community 31080-SD079-01,Wrigley (Daisy Avenue)
+LA,rename,community 31080-SD079-02,Wrigley (Willow Street)
+LA,rename,community 31080-SD079-03,Long Beach (MLK Jr. Park)
+LA,rename,community 31080-SD079-04,Long Beach (Poly High)
+LA,rename,community 31080-SD079-05,Long Beach (Orizaba Park)
+LA,rename,community 06037-07-03763-05,West Long Beach (Silverado Park)
+LA,rename,community 06037-07-03763-06,Los Cerritos & Wrigley Heights
+LA,rename,community 31080-SD077-01,DeForest Park
+LA,rename,community 31080-SD077-02,North Long Beach (Jordan High)
+LA,rename,community 31080-SD077-03,North Long Beach (Scherer Park)
+LA,rename,community 31080-SD077-04,California Heights & Bixby Knolls
+LA,rename,community 31080-SD077-05,Houghton Park
+LA,rename,community 31080-SD077-06,Bixby Knolls
+LA,rename,community 31080-SD077-07,North Long Beach (Cherry Avenue)
+LA,rename,community 31080-SD077-08,North Long Beach (Ramona Park)
+LA,rename,community 31080-SD077-09,North Long Beach (Hamilton)
+LA,rename,community 06037-07-03779-01,Lakewood Village & Carson Park
+LA,rename,community 06037-07-03779-02,Alamitos Heights & Bixby Village
+LA,rename,community 06037-07-03779-06,Belmont Shore & Naples
+LA,rename,community 31080-SD077-10,El Dorado Park Estates
+LA,rename,community 31080-SD079-06,Long Beach (San Gabriel River)
+LA,rename,community 06037-14-03759-02,Hawthorne (Imperial Highway)
+LA,rename,community 31080-SD084-02,Hawthorne (Ramona)
+LA,rename,community 31080-SD084-03,Hawthorne (Rosecrans Avenue)
+LA,rename,community 31080-SD084-04,Hawthorne (Holly Park)
+LA,rename,community 31080-SD084-06,Moneta Gardens
+LA,rename,community 31080-SD084-07,Hawthorne (Bodger Park)
+LA,rename,community 06037-14-03778-02,Downtown Inglewood
+LA,rename,community 06037-14-03778-04,Crenshaw-Imperial
+LA,rename,community 06037-14-03778-05,Morningside Park & Hollywood Park
+LA,rename,community 31080-SD083-01,North Inglewood
+LA,rename,community 31080-SD083-03,Inglewood (Arbor Vitae)
+LA,rename,community 31080-SD083-04,Fairview Heights
+LA,rename,community 06037-14-03758-04,Gardena (Rowley Park)
+LA,rename,community 06037-14-03758-05,Gardena (Artesia Boulevard)
+LA,rename,community 31080-SD083-05,Westmont (Southwest College)
+LA,rename,community 31080-SD083-06,West Athens
+LA,rename,community 31080-SD083-07,Westmont (Jesse Owens Park)
+LA,rename,community 31080-SD084-08,Gardena (Western Avenue)
+LA,rename,community 31080-SD027-01,San Gabriel (Mission District)
+LA,rename,community 31080-SD027-02,San Gabriel (Country Club)
+LA,rename,community 31080-SD027-04,San Gabriel (Valley Boulevard)
+LA,rename,community 06037-24-03738-05,El Monte (Five Points)
+LA,rename,community 31080-SD028-03,Arden Village
+LA,rename,community 31080-SD028-05,Downtown El Monte
+LA,rename,community 31080-SD028-06,El Monte (Garvey Avenue)
+LA,rename,community 31080-SD028-07,El Monte (Tyler Avenue)
+LA,rename,community 31080-SD028-08,Norwood Village
+LA,rename,community 31080-SD028-09,El Monte (Mountain View)
+LA,rename,community 31080-SD028-10,El Monte (Maxson Road)
+LA,rename,community 06037-08-03717-02,Santa Anita Oaks & Arcadia Highlands
+LA,rename,community 06037-08-03717-03,Monrovia (Monrovia High)
+LA,rename,community 31080-SD027-06,Arcadia (Arboretum)
+LA,rename,community 31080-SD027-08,Arcadia (Santa Anita Park)
+LA,rename,community 31080-SD029-02,Monrovia (Recreation Park)
+LA,rename,community 31080-SD029-03,Monrovia (Canyon Park)
+LA,rename,community 06037-08-03710b-02,Baldwin Park (Arrow Highway)
+LA,rename,community 31080-SD058-02,Baldwin Park (Francisquito Avenue)
+LA,rename,community 31080-SD058-04,Downtown Baldwin Park
+LA,rename,community 31080-SD058-05,Baldwin Park (Puente Avenue)
+LA,rename,community 06037-08-03710a-03,Downtown Azusa
+LA,rename,community 31080-SD029-05,Azusa (Gladstone Street)
+LA,rename,community 31080-SD029-06,Rosedale & Mountain Cove
+LA,rename,community 06037-08-03736-03,Alhambra (Bean Tract)
+LA,rename,community 06037-08-03736-04,Alhambra (Midwick Tract)
+LA,rename,community 31080-SD081-03,Alhambra (Emery Park)
+LA,rename,community 31080-SD081-04,Downtown Alhambra
+LA,rename,community 31080-SD081-06,Alhambra (Almansor Park)
+LA,rename,community 31080-SD028-01,Rosemead (Garvey Park)
+LA,rename,community 31080-SD028-02,Rosemead (Rosemead Park)
+LA,rename,community 31080-SD081-02,Monterey Park (East LA College)
+LA,rename,community 31080-SD081-05,Monterey Park (Atlantic Times Square)
+LA,rename,community 31080-SD081-07,Monterey Park (Barnes Park)
+LA,rename,community 31080-SD059-02,West Covina (Orangewood Park)
+LA,rename,community 31080-SD059-03,West Covina (Civic Center)
+LA,rename,community 31080-SD059-05,West Covina (Del Norte Park)
+LA,rename,community 31080-SD059-06,West Covina (Cameron Park)
+LA,rename,community 31080-SD059-07,West Covina (South Hills)
+LA,rename,community 31080-SD059-08,West Covina (Shadow Oak)
+LA,rename,community 06037-04-03713-03,Covina (Grand Avenue)
+LA,rename,community 31080-SD030-01,Covina (Azusa Avenue)
+LA,rename,community 31080-SD030-03,Downtown Covina
+LA,rename,community 06037-01-03760-03,North Redondo Beach
+LA,rename,community 06037-01-03760-06,Golden Hills & El Nido
+LA,rename,community 31080-SD002-01,Redondo Beach Pier & Riviera Village
+LA,rename,community 31080-SD002-03,Redondo Beach (Alta Vista Park)
+LA,rename,community 06037-01-03768-05,Rancho Palos Verdes (Hesse Park)
+LA,rename,community 06037-01-03761-01,Torrance (Del Amo)
+LA,rename,community 06037-01-03761-04,Southwood & Seaside
+LA,rename,community 06037-01-03761-05,Torrance (Zamperini Field)
+LA,rename,community 06037-01-03768-02,Walteria & Hollywood Riviera
+LA,rename,community 31080-SD002-04,West Torrance
+LA,rename,community 31080-SD002-06,North Torrance
+LA,rename,community 31080-SD002-07,Old Torrance
+LA,rename,community 31080-SD002-08,Torrance (Guenser Park)
+LA,rename,community 31080-SD002-09,Northeast Torrance
+LA,rename,community 31080-SD002-10,Torrance (Wilson Park)
+LA,rename,community 06037-08-03711-01,Glendora Foothills
+LA,rename,community 31080-SD030-04,Glendora (Citrus College)
+LA,rename,community 31080-SD030-05,Glendora (Route 66)
+LA,rename,community 06037-04-03711-01,Charter Oak
+LA,rename,community 31080-SD030-06,Claremont (Padua Hills)
+LA,rename,community 31080-SD030-07,Claremont (Indian Hill Boulevard)
+LA,rename,community 31080-SD030-08,Claremont Village & Colleges
+LA,rename,community 06059-04-05916-05,Santa Ana (Segerstrom High)
+LA,rename,community 06059-04-05916-06,Santa Ana (Centennial Park)
+LA,rename,community 06059-04-05917-04,Park Santiago
+LA,rename,community 06059-04-05917-05,Sandpointe & Delhi
+LA,rename,community 06059-04-05917-06,Santa Ana (Edinger Avenue)
+LA,rename,community 31080-SD031-01,Riverview West
+LA,rename,community 31080-SD031-02,Santa Ana (Euclid Street)
+LA,rename,community 31080-SD031-03,Santa Ana (Willowick)
+LA,rename,community 31080-SD031-04,Windsor Village
+LA,rename,community 31080-SD031-05,Artesia Pilar
+LA,rename,community 31080-SD031-06,Santa Ana (McFadden Avenue)
+LA,rename,community 31080-SD031-07,Santa Ana (Santa Ana College)
+LA,rename,community 31080-SD031-08,Floral Park
+LA,rename,community 31080-SD031-09,Willard & Civic Center
+LA,rename,community 31080-SD031-10,Wilshire Square
+LA,rename,community 31080-SD031-11,Downtown Santa Ana
+LA,rename,community 31080-SD031-12,French Park & Washington Square
+LA,rename,community 31080-SD031-13,Madison Park
+LA,rename,community 31080-SD031-14,Logan & Lacy
+LA,rename,community 31080-SD031-15,Santa Ana (Grand Avenue)
+LA,rename,community 06059-02-05919-08,Orange (UCI Medical Center)
+LA,rename,community 06059-02-05920-03,Marlboro
+LA,rename,community 06059-02-05920-04,Orange (Orange High)
+LA,rename,community 31080-SD034-01,Olive & Mabury Ranch
+LA,rename,community 31080-SD034-02,Orange (Grijalva Park)
+LA,rename,community 31080-SD034-03,Villa Park
+LA,rename,community 31080-SD034-04,El Modena
+LA,rename,community 31080-SD034-05,Santiago Hills & Orange Park Acres
+LA,rename,community 06059-03-05912-06,Westminster (Beach Boulevard)
+LA,rename,community 31080-SD041-01,Westminster (Bolsa Chica Road)
+LA,rename,community 31080-SD041-02,Westminster (Westminster Mall)
+LA,rename,community 31080-SD041-03,Westminster (Civic Center)
+LA,rename,community 31080-SD041-04,Midway City & Bolsa Avenue
+LA,rename,community 31080-SD041-05,Westminster (La Quinta High)
+LA,rename,community 06059-01-05918-02,Costa Mesa (Fairview Park)
+LA,rename,community 06059-01-05918-04,Downtown Costa Mesa
+LA,rename,community 31080-SD044-01,Mesa Verde
+LA,rename,community 31080-SD044-02,Costa Mesa (Orange Coast College)
+LA,rename,community 31080-SD044-03,College Park
+LA,rename,community 31080-SD044-04,Halecrest
+LA,rename,community 31080-SD044-05,Costa Mesa Eastside
+LA,rename,community 31080-SD044-06,South Coast Metro
+LA,rename,community 06059-01-05918-06,West Newport
+LA,rename,community 06059-01-05925-01,Westcliff & Eastbluff
+LA,rename,community 06059-01-05925-03,Newport Heights & Lido Isle
+LA,rename,community 06059-01-05925-04,Corona del Mar & Newport Coast
+LA,rename,community 06059-05-05922-01,Tustin (First Street)
+LA,rename,community 31080-SD047-01,Tustin Legacy
+LA,rename,community 31080-SD047-02,Old Town Tustin
+LA,rename,community 31080-SD047-03,Tustin (Red Hill Avenue)
+LA,rename,community 31080-SD047-04,Tustin Meadows
+LA,rename,community 31080-SD047-06,Tustin Ranch
+LA,rename,community 06059-01-05925-06,Aliso Viejo (Aliso Niguel High)
+LA,rename,community 31080-SD062-02,Aliso Viejo (Soka University)
+LA,rename,community 31080-SD062-03,Aliso Viejo (Town Center)
+LA,rename,community 31080-SD062-04,Laguna Hills
+LA,rename,community 06059-06-05928-01,Laguna Niguel (Niguel Road)
+LA,rename,community 06059-06-05928-02,Laguna Niguel (Crown Valley Parkway)
+LA,rename,community 06059-06-05928-03,Laguna Niguel (Salt Creek)
+LA,rename,community 06059-01-05921-01,Foothill Ranch & Portola Hills
+LA,rename,community 06059-01-05921-02,El Toro
+LA,rename,community 06059-01-05921-03,Lake Forest (Sports Park)
+LA,rename,community 31080-SD064-01,Lake Forest (Lake Forest Drive)
+LA,rename,community 06059-06-05926-03,Mission Viejo (Civic Center)
+LA,rename,community 06059-06-05926-04,Lake Mission Viejo
+LA,rename,community 06059-06-05926-05,Mission Viejo (Saddleback College)
+LA,rename,community 31080-SD065-01,Mission Viejo (Trabuco Hills High)
+LA,rename,community 06059-03-05908-03,Buena Park (Knott's Berry Farm)
+LA,rename,community 31080-SD074-01,Buena Park (Artesia Boulevard)
+LA,rename,community 31080-SD074-02,Buena Park (Civic Center)
+LA,rename,community 31080-SD074-03,Old Town Buena Park
+LA,rename,community 31080-SD074-04,Buena Park (Clark Regional Park)
+LA,rename,community 06059-02-05919-02,Anaheim (Pearson Park)
+LA,rename,community 06059-02-05919-07,Anaheim (Angel Stadium)
+LA,rename,community 06059-07-05909-03,Anaheim (Western High)
+LA,rename,community 31080-SD032-01,Anaheim (Lincoln Avenue)
+LA,rename,community 31080-SD032-02,Anaheim (State College Boulevard)
+LA,rename,community 31080-SD032-03,Anaheim (Kraemer Boulevard)
+LA,rename,community 31080-SD075-01,Anaheim (Magnolia Avenue)
+LA,rename,community 31080-SD075-02,Anaheim (Savanna High)
+LA,rename,community 31080-SD075-03,Anaheim Shores
+LA,rename,community 31080-SD075-04,Anaheim (Brookhurst Street)
+LA,rename,community 31080-SD075-05,Anaheim (Loara High)
+LA,rename,community 31080-SD075-06,Anaheim (Crescent Avenue)
+LA,rename,community 31080-SD075-07,Anaheim (Ball Road)
+LA,rename,community 31080-SD075-08,Anaheim (Euclid Street)
+LA,rename,community 31080-SD075-09,Anaheim (La Palma Park)
+LA,rename,community 06059-02-05907-03,Fullerton (Laguna Lake)
+LA,rename,community 06059-02-05907-04,Fullerton (Craig Park)
+LA,rename,community 06059-02-05907-05,Fullerton (Cal State)
+LA,rename,community 31080-SD033-01,Placentia (Alta Vista)
+LA,rename,community 31080-SD033-02,Placentia (Tri-City Park)
+LA,rename,community 31080-SD033-03,Placentia (Old Town & Atwood)
+LA,rename,community 31080-SD076-01,Fullerton (Municipal Airport)
+LA,rename,community 31080-SD076-03,Sunny Hills
+LA,rename,community 31080-SD076-04,Fullerton (Amerige Heights)
+LA,rename,community 31080-SD076-06,Fullerton (Euclid Street)
+LA,rename,community 31080-SD076-07,Downtown Fullerton
+LA,rename,community 31080-SD076-08,Fullerton & Placentia (Orangethorpe)
+LA,rename,community 06059-02-05906-02,La Habra (Harbor Boulevard)
+LA,rename,community 06059-02-05907-02,La Habra (Westridge)
+LA,rename,community 31080-SD076-02,La Habra (Beach Boulevard)
+LA,rename,community 31080-SD076-05,La Habra (Civic Center)
+LA,rename,community 06059-02-05906-03,Brea (Carbon Canyon)
+LA,rename,community 06059-02-05906-04,Downtown Brea & Brea Mall
+LA,rename,community 06059-02-05906-06,Yorba Linda (Vista del Verde)
+LA,rename,community 06059-02-05906-07,Yorba Linda (Bryant Ranch)
+LA,rename,community 31080-SD033-04,Yorba Linda (Old Town)
+LA,rename,community 31080-SD032-04,Anaheim Hills (Imperial Highway)
+LA,rename,community 31080-SD032-05,Anaheim Hills (Nohl Ranch)
+LA,rename,community 31080-SD032-06,Anaheim Hills (Weir Canyon)
+LA,rename,community 31080-SD040-01,Cypress (Lincoln Avenue)
+LA,rename,community 31080-SD040-02,Cypress (Los Alamitos Race Course)
+LA,rename,community 31080-SD040-03,Cypress (Cypress College)
+LA,rename,community 06059-03-05914-05,Huntington Beach (Adams Avenue)
+LA,rename,community 06059-03-05914-06,Downtown Huntington Beach
+LA,rename,community 06059-03-05914-07,Huntington Beach (Edison High)
+LA,rename,community 06059-03-05914-08,Huntington Beach (Bushard Street)
+LA,rename,community 31080-SD042-01,Huntington Harbour & Sunset Beach
+LA,rename,community 31080-SD042-02,Huntington Harbour (Bolsa Chica Street)
+LA,rename,community 31080-SD042-03,Bolsa Chica & Edwards Hill
+LA,rename,community 31080-SD042-04,Huntington Beach (Golden West College)
+LA,rename,community 31080-SD042-05,Huntington Beach (Central Park)
+LA,rename,community 31080-SD042-06,Huntington Beach (Ocean View High)
+LA,rename,community 31080-SD042-07,Huntington Beach (Oak View)
+LA,rename,community 06059-03-05912-03,Stanton (Katella Avenue)
+LA,rename,community 06059-03-05913-04,Garden Grove (Magnolia Street)
+LA,rename,community 06059-03-05913-06,Garden Grove (Newhope Street)
+LA,rename,community 31080-SD040-04,West Garden Grove
+LA,rename,community 31080-SD040-05,Stanton (Western Avenue)
+LA,rename,community 31080-SD040-06,Stanton (Chapman Avenue)
+LA,rename,community 31080-SD040-07,Anaheim (Katella Avenue West)
+LA,rename,community 31080-SD043-01,Garden Grove (Orangewood Avenue)
+LA,rename,community 31080-SD043-02,Garden Grove (Lampson Avenue)
+LA,rename,community 31080-SD043-03,Garden Grove (Trask Avenue)
+LA,rename,community 31080-SD043-04,Garden Grove (Hazard Avenue)
+LA,rename,community 31080-SD043-05,Garden Grove (Garden Grove Boulevard)
+LA,rename,community 31080-SD043-06,Garden Grove (Brookhurst Street)
+LA,rename,community 31080-SD043-07,Garden Grove (Chapman Avenue)
+LA,rename,community 31080-SD043-08,Garden Grove (Civic Center)
+LA,rename,community 31080-SD043-09,Garden Grove (Harbor Boulevard)
+LA,rename,community 06059-03-05918-01,Fountain Valley (Talbert Avenue)
+LA,rename,community 31080-SD042-08,Fountain Valley (Mile Square Park)
+LA,rename,community 31080-SD042-09,Fountain Valley (Euclid Street)
+LA,rename,community 31080-SD042-10,Fountain Valley (Harbor Boulevard)
+LA,rename,community 06059-01-05925-02,Irvine (San Joaquin Marsh)
+LA,rename,community 31080-SD046-01,Irvine Business Complex
+LA,rename,community 06059-05-05924-01,Great Park Neighborhoods
+LA,rename,community 06059-05-05924-04,Turtle Rock
+LA,rename,community 31080-SD046-02,UC Irvine
+LA,rename,community 31080-SD046-03,University Park & Rancho San Joaquin
+LA,rename,community 31080-SD046-04,Westpark
+LA,rename,community 31080-SD048-01,Woodbridge (South Lake)
+LA,rename,community 31080-SD048-02,Woodbridge (North Lake)
+LA,rename,community 31080-SD048-03,Irvine (Walnut Village)
+LA,rename,community 31080-SD048-04,Northwood
+LA,rename,community 31080-SD048-05,Irvine (Jeffrey Open Space Trail)
+LA,rename,community 31080-SD048-06,Oak Creek
+LA,rename,community 31080-SD048-07,Woodbury
+LA,rename,community 31080-SD049-01,Cypress Village
+LA,rename,community 31080-SD049-02,Quail Hill & Turtle Ridge
+LA,rename,community 31080-SD049-03,Woodbury East
+LA,rename,community 06059-05-05921-01,Orchard Hills
+LA,rename,community 31080-SD049-04,Irvine (Loma Ridge)
+LA,rename,community 31080-SD049-05,Stonegate East
+LA,rename,community 31080-SD049-06,Portola Springs
+LA,rename,community 06059-06-05928-06,Forster Ranch & North Beach
+LA,rename,community 06059-06-05928-07,Talega
+LA,rename,community 06059-06-05928-08,San Clemente (Pier)
+LA,rename,community 31080-SD066-01,San Juan Capistrano
+LA,rename,community 06059-06-05927-02,Rancho Santa Margarita (Dove Canyon)
+LA,rename,community 31080-SD066-02,Ladera Ranch
+LA,rename,community 31080-SD066-03,Rancho Santa Margarita (Town Center)
