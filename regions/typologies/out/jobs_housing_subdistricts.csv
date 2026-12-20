@@ -1235,7 +1235,6 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD018,35620,Hempstead & Uniondale,66136,46494,6053,1.42,0.13,0.092,Job-rich,Low
 35620-SD032,35620,Putnam County,26052,48806,9300,0.53,0.191,0.357,Residential,Moderate
 35620-SD044,35620,Manhattan: Washington Heights & Inwood,48081,89760,6209,0.54,0.069,0.129,Residential,Very low
-35620-SD058,35620,Brooklyn: Park Slope & Carroll Gardens,55639,76853,3732,0.72,0.049,0.067,Residential,Very low
 35620-SD065,35620,Piscataway & South Plainfield,58955,51083,7607,1.15,0.149,0.129,Balanced,Low
 35620-SD080,35620,Paterson,42149,65570,11938,0.64,0.182,0.283,Residential,Moderate
 35620-SD081,35620,Clifton & Passaic,60582,70647,11332,0.86,0.16,0.187,Balanced,Moderate
@@ -1257,7 +1256,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD142,35620,Queens: Astoria & Ditmars-Steinway,83515,108249,7048,0.77,0.065,0.084,Residential,Very low
 35620-SD143,35620,"Queens: Ridgewood, Maspeth & Middle Village",48800,95221,5793,0.51,0.061,0.119,Residential,Very low
 35620-SD144,35620,Queens: Jackson Heights & East Elmhurst,37881,71597,3676,0.53,0.051,0.097,Residential,Very low
-35620-SD145,35620,"Queens: Elmhurst, Corona & Forest Hills",96595,131603,10309,0.73,0.078,0.107,Residential,Very low
+35620-SD145,35620,Queens: Elmhurst & Corona,47614,73867,2963,0.64,0.04,0.062,Residential,Very low
 35620-SD146,35620,South Brunswick & Plainsboro,52549,36814,4889,1.43,0.133,0.093,Job-rich,Low
 35620-SD147,35620,East Brunswick & North Brunswick,51713,59521,8127,0.87,0.137,0.157,Balanced,Low
 35620-SD148,35620,Monroe Township & Jamesburg,28220,28584,2789,0.99,0.098,0.099,Balanced,Very low
@@ -1279,22 +1278,16 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD164,35620,The Bronx: Soundview & Parkchester,36607,75015,3947,0.49,0.053,0.108,Bedroom,Very low
 35620-SD165,35620,The Bronx: Wakefield & Co-op City,31476,85747,4005,0.37,0.047,0.127,Bedroom,Very low
 35620-SD166,35620,The Bronx: Throgs Neck & Pelham Bay,61131,91779,7124,0.67,0.078,0.117,Residential,Very low
-35620-SD167,35620,Brooklyn: Crown Heights & East Flatbush,71970,157238,8037,0.46,0.051,0.112,Bedroom,Very low
-35620-SD168,35620,"Brooklyn: Canarsie, Flatlands & Marine Park",48041,101330,4831,0.47,0.048,0.101,Bedroom,Very low
-35620-SD169,35620,Brooklyn: East New York & Brownsville,76030,130065,6972,0.58,0.054,0.092,Residential,Very low
 35620-SD170,35620,Queens: The Rockaways,64414,48781,5838,1.32,0.12,0.091,Job-rich,Low
 35620-SD171,35620,Queens: Ozone Park & Richmond Hill,61488,116424,8893,0.53,0.076,0.145,Residential,Very low
 35620-SD172,35620,"Queens: Jamaica, Hollis & St. Albans",49921,89028,4809,0.56,0.054,0.096,Residential,Very low
-35620-SD173,35620,Queens: Springfield Gardens & Laurelton,21803,36000,773,0.61,0.021,0.035,Residential,Very low
+35620-SD173,35620,Queens: Queens Village & Laurelton,31036,60881,1770,0.51,0.029,0.057,Residential,Very low
 35620-SD174,35620,"Queens: Flushing, Whitestone & College Point",99461,105592,18910,0.94,0.179,0.19,Balanced,Moderate
 35620-SD175,35620,Queens: Fresh Meadows & Kew Gardens Hills,44285,61116,3608,0.72,0.059,0.081,Residential,Very low
-35620-SD176,35620,Queens: Bayside & Queens Village,70511,97111,7558,0.73,0.078,0.107,Residential,Very low
+35620-SD176,35620,"Queens: Bayside, Bellerose & Little Neck",61278,72230,5978,0.85,0.083,0.098,Balanced,Very low
 35620-SD177,35620,"The Bronx: Concourse, Morrisania & Tremont",55245,125380,5718,0.44,0.046,0.104,Bedroom,Very low
 35620-SD178,35620,"The Bronx: Mott Haven, Melrose & Hunts Point",75597,65385,4699,1.16,0.072,0.062,Balanced,Very low
 35620-SD179,35620,The Bronx: Morris Heights & Mount Hope,26201,71641,2302,0.37,0.032,0.088,Bedroom,Very low
-35620-SD180,35620,Brooklyn: Bay Ridge & Sunset Park,96328,109670,12623,0.88,0.115,0.131,Balanced,Low
-35620-SD181,35620,Brooklyn: Borough Park & Kensington,73285,61359,13096,1.19,0.213,0.179,Balanced,Moderate
-35620-SD182,35620,"Brooklyn: Flatbush, Midwood & Ditmas Park",54436,97298,6466,0.56,0.066,0.119,Residential,Very low
 35620-SD183,35620,"West Orange, Livingston & Maplewood",71113,70836,8680,1.0,0.123,0.122,Balanced,Low
 35620-SD184,35620,"The Caldwells, Fairfield & Roseland",43874,24064,3363,1.82,0.14,0.077,Job-rich,Low
 35620-SD185,35620,Irvington,8679,27813,1163,0.31,0.042,0.134,Bedroom,Very low
@@ -1309,9 +1302,6 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD194,35620,"Centereach, Selden & Coram",35220,72291,7409,0.49,0.102,0.21,Bedroom,Low
 35620-SD195,35620,Manhattan: Harlem & Morningside Heights,87268,114711,10988,0.76,0.096,0.126,Residential,Very low
 35620-SD196,35620,Manhattan: East Harlem,58864,55929,3193,1.05,0.057,0.054,Balanced,Very low
-35620-SD197,35620,Brooklyn: Williamsburg & Greenpoint,124851,104580,12353,1.19,0.118,0.099,Balanced,Low
-35620-SD198,35620,Brooklyn: Bedford-Stuyvesant,51878,105719,3892,0.49,0.037,0.075,Bedroom,Very low
-35620-SD199,35620,Brooklyn: Bushwick,28281,59666,2413,0.47,0.04,0.085,Bedroom,Very low
 35620-SD200,35620,Long Beach & the Five Towns,22742,35424,5332,0.64,0.151,0.234,Residential,Moderate
 35620-SD201,35620,"Elmont, Franklin Square & Floral Park",22456,50976,3890,0.44,0.076,0.173,Bedroom,Very low
 35620-SD202,35620,"Valley Stream, Lynbrook & West Hempstead",51403,76519,7192,0.67,0.094,0.14,Residential,Very low
@@ -1326,13 +1316,11 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD211,35620,"Wayne, Hawthorne & Pompton Lakes",70952,81414,11953,0.87,0.147,0.168,Balanced,Low
 35620-SD212,35620,Yonkers,62557,97848,17420,0.64,0.178,0.278,Residential,Moderate
 35620-SD213,35620,"New Rochelle, Mamaroneck & Eastchester",50890,67198,11571,0.76,0.172,0.227,Residential,Moderate
-35620-SD214,35620,Brooklyn: Bensonhurst & Gravesend,45393,83933,7258,0.54,0.086,0.16,Residential,Very low
-35620-SD215,35620,Brooklyn: Sheepshead Bay & Coney Island,87824,119781,26399,0.73,0.22,0.301,Residential,High
 35620-SD216,35620,"Stony Brook, Setauket & Port Jefferson",24177,21729,3658,1.11,0.168,0.151,Balanced,Moderate
 35620-SD217,35620,"Medford, Miller Place & Rocky Point",32930,61116,8965,0.54,0.147,0.272,Residential,Low
-35620-SD218,35620,"Shirley, Mastic & Bellport",16556,39728,4107,0.42,0.103,0.248,Bedroom,Low
-35620-SD219,35620,"Riverhead, Moriches & North Fork",49020,66161,21259,0.74,0.321,0.434,Residential,High
-35620-SD220,35620,"East Hampton, Southampton & Sag Harbor",23672,22528,10188,1.05,0.452,0.43,Balanced,High
+35620-SD218,35620,"Shirley, Mastic & the Moriches",24460,55238,8227,0.44,0.149,0.336,Bedroom,Low
+35620-SD219,35620,Riverhead & the North Fork,29113,32988,10326,0.88,0.313,0.355,Balanced,High
+35620-SD220,35620,The Hamptons,35675,40191,17031,0.89,0.424,0.477,Balanced,High
 35620-SD221,35620,Kearny & Harrison,21894,30524,3055,0.72,0.1,0.14,Residential,Low
 35620-SD222,35620,Jersey City: Bergen-Lafayette & Greenville,23952,56765,4129,0.42,0.073,0.172,Bedroom,Very low
 35620-SD223,35620,Jersey City: Downtown & Journal Square,110165,93267,11365,1.18,0.122,0.103,Balanced,Low
@@ -1345,8 +1333,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD230,35620,Englewood & Tenafly,34445,24199,2970,1.42,0.123,0.086,Job-rich,Low
 35620-SD231,35620,"Peekskill, Cortlandt & Croton-on-Hudson",19250,32053,5400,0.6,0.168,0.281,Residential,Moderate
 35620-SD232,35620,"Ossining, Yorktown & Mount Kisco",101827,102447,24080,0.99,0.235,0.236,Balanced,High
-35620-SD233,35620,"Spring Valley, Monsey & Stony Point",67728,86743,28753,0.78,0.331,0.425,Residential,High
-35620-SD234,35620,"New City, Nanuet & Pearl River",70376,66092,17815,1.06,0.27,0.253,Balanced,High
+35620-SD233,35620,"Ramapo: Spring Valley, Monsey & Suffern",55862,66325,22300,0.84,0.336,0.399,Balanced,High
+35620-SD234,35620,"Clarkstown, Orangetown & Haverstraw",82242,86510,27577,0.95,0.319,0.335,Balanced,High
 35620-SD235,35620,Manhattan: Chelsea & Hell's Kitchen,227105,70809,7639,3.21,0.108,0.034,Employment centre,Low
 35620-SD236,35620,"Manhattan: Murray Hill, Gramercy & Flatiron",456524,73857,11703,6.18,0.158,0.026,Employment centre,Moderate
 35620-SD237,35620,Manhattan: Midtown & Turtle Bay,811304,39189,14499,20.7,0.37,0.018,Employment centre,High
@@ -1359,7 +1347,6 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD244,35620,Plainfield & North Plainfield,15140,39346,3168,0.38,0.081,0.209,Bedroom,Very low
 35620-SD245,35620,"Summit, Cranford & Springfield",70256,51049,7446,1.38,0.146,0.106,Job-rich,Low
 35620-SD246,35620,"Westfield, Rahway & Scotch Plains",43785,52931,6443,0.83,0.122,0.147,Balanced,Low
-35620-SD247,35620,Brooklyn: Downtown & Fort Greene,195230,70909,5163,2.75,0.073,0.026,Employment centre,Very low
 35620-SD248,35620,"Greenburgh, Scarsdale & Tarrytown",53103,46762,6053,1.14,0.129,0.114,Balanced,Low
 35620-SD249,35620,"White Plains, Port Chester & Rye",92537,64771,13588,1.43,0.21,0.147,Job-rich,Moderate
 35620-SD250,35620,Staten Island: Port Richmond & Willowbrook,60641,62399,7836,0.97,0.126,0.129,Balanced,Low
@@ -1385,7 +1372,28 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35620-SD270,35620,"Neptune, Belmar & Manasquan",29136,35887,6165,0.81,0.172,0.212,Balanced,Moderate
 35620-SD271,35620,"Franklin, Hillsborough & Montgomery",76790,84367,12006,0.91,0.142,0.156,Balanced,Low
 35620-SD272,35620,"Bridgewater, Bernards & Warren",81395,55307,9143,1.47,0.165,0.112,Job-rich,Moderate
-35620-SD273,35620,"Somerville, Raritan & Hillsborough",41321,31941,3796,1.29,0.119,0.092,Job-rich,Low
+35620-SD273,35620,"Somerville, Raritan & Branchburg",41321,31941,3796,1.29,0.119,0.092,Job-rich,Low
+35620-SD274,35620,Brooklyn: Bay Ridge & Dyker Heights,34966,64524,4505,0.54,0.07,0.129,Residential,Very low
+35620-SD275,35620,Brooklyn: Sunset Park,61362,45146,4072,1.36,0.09,0.066,Job-rich,Very low
+35620-SD276,35620,Brooklyn: Bensonhurst & Bath Beach,45393,83933,7258,0.54,0.086,0.16,Residential,Very low
+35620-SD277,35620,Brooklyn: Borough Park,61568,43323,10507,1.42,0.243,0.171,Job-rich,High
+35620-SD278,35620,Brooklyn: Flatbush & Ditmas Park,24918,56346,1797,0.44,0.032,0.072,Bedroom,Very low
+35620-SD279,35620,Brooklyn: East Flatbush,30366,76030,1951,0.4,0.026,0.064,Bedroom,Very low
+35620-SD280,35620,Brooklyn: Canarsie & Flatlands,34389,76441,2574,0.45,0.034,0.075,Bedroom,Very low
+35620-SD281,35620,Brooklyn: Coney Island & Brighton Beach,40725,48353,6161,0.84,0.127,0.151,Balanced,Low
+35620-SD282,35620,"Brooklyn: Midwood, Homecrest & Madison",55308,81398,9820,0.68,0.121,0.178,Residential,Low
+35620-SD283,35620,Brooklyn: Sheepshead Bay & Marine Park,34961,55871,4274,0.63,0.076,0.122,Residential,Very low
+35620-SD284,35620,Brooklyn: Crown Heights & Lefferts Gardens,44033,91206,4297,0.48,0.047,0.098,Bedroom,Very low
+35620-SD285,35620,Brooklyn: Bedford-Stuyvesant,42257,81663,2962,0.52,0.036,0.07,Residential,Very low
+35620-SD286,35620,Brooklyn: Park Slope & Prospect Heights,57019,77583,3584,0.73,0.046,0.063,Residential,Very low
+35620-SD287,35620,Brooklyn: Downtown & Fort Greene,195230,70909,5163,2.75,0.073,0.026,Employment centre,Very low
+35620-SD288,35620,Brooklyn: Kensington & Windsor Terrace,17529,31364,1106,0.56,0.035,0.063,Residential,Very low
+35620-SD289,35620,Brooklyn: South Williamsburg,30832,20810,4929,1.48,0.237,0.16,Job-rich,High
+35620-SD290,35620,Brooklyn: Greenpoint & North Williamsburg,88437,70775,4619,1.25,0.065,0.052,Balanced,Very low
+35620-SD291,35620,Brooklyn: Bushwick & East Williamsburg,33863,72661,3120,0.47,0.043,0.092,Bedroom,Very low
+35620-SD292,35620,Brooklyn: Brownsville & Ocean Hill,19030,42786,768,0.44,0.018,0.04,Bedroom,Very low
+35620-SD293,35620,Brooklyn: East New York & Cypress Hills,57000,87279,4220,0.65,0.048,0.074,Residential,Very low
+35620-SD294,35620,Queens: Forest Hills & Rego Park,48981,57736,4474,0.85,0.077,0.091,Balanced,Very low
 35840-SD001,35840,Sarasota,55512,22678,5877,2.45,0.259,0.106,Employment centre,High
 35840-SD002,35840,"Sarasota Springs, Bee Ridge & Gulf Gate",32294,35139,7017,0.92,0.2,0.217,Balanced,Moderate
 35840-SD004,35840,Bradenton,35414,28430,5323,1.25,0.187,0.15,Balanced,Moderate

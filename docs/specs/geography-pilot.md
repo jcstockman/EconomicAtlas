@@ -202,6 +202,36 @@ Source: the local-geography review of 2026-12-19 (`docs/reviews/2026-12-19/geogr
 
 **Checks.** The app's 33 checks pass; 70 of 70 page tests at 1440 and 390 px; Denver and Indianapolis districts checked by eye in the Metro Viewer. **Published** as atlas v296–v300 (2026-12-20; 166 files, 116 MB in five publishes; the publish service confirmed no live file had changed since v295).
 
+## Geography release 3.5 (2026-12-20): New York review, separation rule, sub-metro floor splits
+
+Source: the New York review (`regions/pilot/ny_review/`, review page with the owner's verdict: Brooklyn **redraw**,
+names **all**), the separation rule and the 11 floor splits (both sections above). Edits in `regions/pilot/out36/edits/`
+(`a_separation.csv` 20, `b_newyork.csv` 660, `c_floor.csv` 23), checked and applied by `fix36.py` (703 edits, 0 errors,
+0 new problems in 16 metros).
+
+**What changed**
+- **New York:** Brooklyn's sub-districts redrawn into 20 culturally and politically coherent ones in 7 districts
+  (vote spread inside sub-districts 26.4 to 15.4 points, income spread 0.289 to 0.244); oversized districts split
+  (Queens 6, Bronx 3, Nassau 3, Middlesex 2); small fixes; 595 community areas renamed from compass-suffix names to
+  local neighbourhood names (355 flagged in the review for a local check, all taken on the owner's verdict).
+- **Separation rule:** seven new single-district sub-metros (Staten Island, Clark County & Vancouver, Northwest Indiana,
+  Wilmington/New Castle & Cecil, District of Columbia, Southeast New Hampshire, York & Lancaster).
+- **Floor splits:** 11 sub-metros split with parts of 450k+ (Baltimore City, St. Louis City & North County, Oakland/
+  Berkeley & Alameda, Seattle, Cobb County, South Macomb, Loudoun & Jefferson, Seminole County, Westside, Central
+  Phoenix & Tempe, Ocean County).
+
+**Install** (`install36.sh`: `prep36.py`, `release30.py` with `GEO_VERSION=3.5 PILOT_OUT=out36r`, release, units, pops,
+`check_metros.py`, all ok; `check_metros.py`'s natural sub-metro range now starts at 450k). Frozen as pieces release
+3.5. Result: 110 sub-metros, 627 districts (624 outside Puerto Rico), 2,166 sub-districts, 13,681 community areas,
+3,576 atlas units (519 county pieces).
+
+**Downstream** as in 3.4: keys, QCEW and BEA (sum checks 0 failed), pillar move from 3.4 (`move30.py`,
+`OLD_RELEASE=3.4 NEW_RELEASE=3.5`, old units in `regions/pilot/base34/`; 23 re-cut units; totals within 3e-8),
+indicators (checks pass), Global connections, momentum, typologies, community files, housing levels, outcomes,
+mobility, list places, atlas geography and places, search index.
+
+**Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Brooklyn, Staten Island, Seattle and Washington checked by eye in the Metro Viewer. Not yet published.
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
