@@ -200,4 +200,4 @@ Source: the local-geography review of 2026-12-19 (`docs/reviews/2026-12-19/geogr
 
 **Downstream** as in 3.3: keys, QCEW and BEA (sum checks 0 failed), pillar move from 3.3.1 (`move30.py`, `OLD_RELEASE=3.3.1 NEW_RELEASE=3.4`, old units in `regions/pilot/base331/`; 55 re-cut units; totals within 4e-8), Global connections, momentum, typology types (`make types`), indicators (checks pass: additivity, ACS, consistency), community files, Economic Base, outcomes, mobility, list places, the atlas geography (whole `units.json`, so its keys are current again) and the Metro Viewer outlines, and `us_units.geojson`.
 
-**Checks.** The app's 33 checks pass; 70 of 70 page tests at 1440 and 390 px; Denver and Indianapolis districts checked by eye in the Metro Viewer.
+**Checks.** The app's 33 checks pass; 70 of 70 page tests at 1440 and 390 px; Denver and Indianapolis districts checked by eye in the Metro Viewer. Not yet published: 166 files differ from the live atlas (v295), 116 MB.
