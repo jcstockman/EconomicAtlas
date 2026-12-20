@@ -1159,5 +1159,6 @@ From `docs/reviews/2026-12-19/ux.md`:
   a browser download. "Copy link & citation" copies `<area> (<level> in <metro>). Metro Economic Atlas, Metro Viewer,
   <version>, built <date>. <atlas link>#<view> (accessed <date>).`; the link is the published atlas's address plus
   this view's hash.
+- Published as atlas v302-v303 (2026-12-20); the page now declares the downloads capability (runtime contract 0.2.111).
 - Still open from batch 7: a job-access measure, margins of error on screen.
 
