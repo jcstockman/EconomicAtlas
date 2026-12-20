@@ -1,0 +1,21 @@
+flag,op,a,b,name,note
+SEP,move_d,35620-D25,35620-S38,Staten Island,separation rule: island borough (501k) its own sub-metro
+SEP,rename,submetro,35620-S31,Brooklyn,Brooklyn alone after Staten Island leaves
+SEP,move_d,38900-D03,38900-S03,Clark County & Vancouver,separation rule: Washington side of the Columbia (544k)
+SEP,rename,submetro,38900-S01,Portland,Oregon side: Portland and Gresham (786k)
+SEP,move_d,16980-D32,16980-S23,,Southland (Illinois side) joins Will & Kendall
+SEP,rename,submetro,16980-S21,Northwest Indiana,separation rule: Indiana side (728k)
+SEP,rename,submetro,16980-S23,"Southland, Will & Kendall",takes South & Southwest Cook
+SEP,move_d,37980-D08,37980-S07,,Chester County (Pennsylvania side) joins Montgomery & Bucks
+SEP,rename,submetro,37980-S09,"Wilmington, New Castle & Cecil",separation rule: Delaware and Maryland side (695k)
+SEP,rename,submetro,37980-S07,"Montgomery, Bucks & Chester",takes Chester County
+SEP,move_d,47900-D04,47900-S08,District of Columbia,separation rule: the District (693k)
+SEP,rename,submetro,47900-S02,Prince George's & Charles,Maryland side after DC leaves
+SEP,move_d,14460-D07,14460-S07,Southeast New Hampshire,separation rule: New Hampshire side (459k)
+SEP,rename,submetro,14460-S04,Essex County,Massachusetts side after Southeast NH leaves
+SEP,move_sd,16740-SD012,16740-D22,,Lancaster County (SC) joins York & Chester
+SEP,rename,district,16740-D22,"York, Lancaster & Chester",the South Carolina side
+SEP,rename,district,16740-D19,Union & Anson,North Carolina side
+SEP,move_d,16740-D19,16740-S07,,Union & Anson (NC side) join the outer North Carolina counties
+SEP,rename,submetro,16740-S07,"Cabarrus, Iredell, Gaston & Union",takes Union and Anson
+SEP,rename,submetro,16740-S08,York & Lancaster,separation rule: South Carolina side (453k)

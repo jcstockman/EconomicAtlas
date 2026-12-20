@@ -250,6 +250,23 @@ def main():
         a = CF['areas'][c]
         out['comm'][c] = {'name': NAME[c], 'pop': round(POP[c]), 'kind': a['k'], 'county': cty(c),
                           'vote': val(c, 'pres_margin_2024'), 'inc': val(c, 'median_hh_income'), 'g': simp(G[c], 0.0004)}
+        if c in prop and final[c] != NAME[c]:
+            out['comm'][c].update(nn=final[c], check=prop[c]['check'].strip().lower() == 'yes', why=prop[c]['reason'].strip())
+    # proposed names from the naming pass (pilot/ny_review/naming/names_*.csv), checked for uniqueness in the metro
+    import glob, os
+    prop = {}
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), 'naming', 'names_*.csv'))):
+        for r in csv.DictReader(open(f, encoding='utf-8')):
+            if r['id'] in CM and r['proposed'].strip(): prop[r['id']] = r
+    final = {c: (prop[c]['proposed'].strip() if c in prop else NAME[c]) for c in CM}
+    dup = collections.Counter(final.values())
+    probs = []
+    for c, r in prop.items():
+        n = final[c]
+        if dup[n] > 1: probs.append(f'duplicate: {n}')
+        if len(n) > 40: probs.append(f'long: {n}')
+        if re.search(r'\((?:Far )?(?:North|South|East|West|Central|Northeast|Northwest|Southeast|Southwest)(?:, |\))', n) and n.count(',') : probs.append(f'compass list: {n}')
+    out['naming'] = {'proposed': len(prop), 'changed': sum(1 for c in prop if final[c] != NAME[c]), 'check': sum(1 for r in prop.values() if r['check'].strip().lower() == 'yes'), 'problems': sorted(set(probs))}
     feat_ix = {}
     def fid(lv, cs):
         k = (lv, tuple(sorted(cs)))
@@ -286,6 +303,7 @@ def main():
     for k in ('today', 'mix:brooklyn', 'redraw:brooklyn'):
         print(k, 'metro districts', out['metrics'][k]['metro']['d']['n'], 'sub-districts', out['metrics'][k]['metro']['sd']['n'])
     print('SI', out['si'])
+    print('naming', out['naming'])
 
 if __name__ == '__main__':
     main()

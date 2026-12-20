@@ -201,3 +201,28 @@ Source: the local-geography review of 2026-12-19 (`docs/reviews/2026-12-19/geogr
 **Downstream** as in 3.3: keys, QCEW and BEA (sum checks 0 failed), pillar move from 3.3.1 (`move30.py`, `OLD_RELEASE=3.3.1 NEW_RELEASE=3.4`, old units in `regions/pilot/base331/`; 55 re-cut units; totals within 4e-8), Global connections, momentum, typology types (`make types`), indicators (checks pass: additivity, ACS, consistency), community files, Economic Base, outcomes, mobility, list places, the atlas geography (whole `units.json`, so its keys are current again) and the Metro Viewer outlines, and `us_units.geojson`.
 
 **Checks.** The app's 33 checks pass; 70 of 70 page tests at 1440 and 390 px; Denver and Indianapolis districts checked by eye in the Metro Viewer. **Published** as atlas v296–v300 (2026-12-20; 166 files, 116 MB in five publishes; the publish service confirmed no live file had changed since v295).
+
+## Separation rule (owner, 2026-12-20; for geography release 3.5)
+
+A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
+stands as its own sub-metro when it has 450,000+ residents. Such a sub-metro may hold a single district (it then shares
+the district's name) and may sit below the usual 600k floor; check_metros.py's natural sub-metro range starts at 450k.
+What remains joins a neighbouring sub-metro when it would fall to a single district. Areas already their own sub-metro
+(Manhattan, Long Island's counties, Metro East) are unaffected; state-line parts under 450k stay (St. Paul & East Metro's
+Wisconsin counties, 141k; Fairfax, Loudoun & Arlington's West Virginia county, 63k).
+
+The seven cases (edits in `regions/pilot/out36/edits/a_separation.csv`, checked by `fix36.py`: 20 edits, 0 errors):
+
+| Metro | New sub-metro | Remainder |
+|---|---|---|
+| New York | Staten Island (501k; 35620-S38) | Brooklyn (2.65M) |
+| Portland | Clark County & Vancouver (544k; 38900-S03) | Portland (786k) |
+| Chicago | Northwest Indiana (728k; 16980-S21 renamed) | South & Southwest Cook joins Will & Kendall: Southland, Will & Kendall (1.71M) |
+| Philadelphia | Wilmington, New Castle & Cecil (695k; 37980-S09 renamed) | Chester County joins Montgomery & Bucks: Montgomery, Bucks & Chester (2.09M) |
+| Washington | District of Columbia (693k; 47900-S08) | Prince George's & Charles (1.15M) |
+| Boston | Southeast New Hampshire (459k; 14460-S07) | Essex County (826k) |
+| Charlotte | York & Lancaster (453k; Lancaster County moves into York, Lancaster & Chester) | Union & Anson join the outer counties: Cabarrus, Iredell, Gaston & Union (1.25M) |
+
+Tooling: `fix36.py` (fix34 on the 3.4 base; move_d may name a new sub-metro, rename takes "submetro"), `prep36.py`
+(also writes submetro_names.csv, which prep31.py now reads for new or renamed sub-metros), `install36.sh`.
+

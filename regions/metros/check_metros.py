@@ -32,7 +32,9 @@ import redraw_districts as rdd
 HERE = bm.HERE
 
 
-PLAN_LO, PLAN_HI = 500_000, 4_500_000   # natural sub-metros (release 2.1): a soft range; two or more districts is the rule
+PLAN_LO, PLAN_HI = 450_000, 4_500_000   # natural sub-metros (release 2.1): a soft range; two or more districts is the rule
+# 3.5 separation rule (owner, 2026-12-20): a part of a sub-metro across a state line, or on an island linked only by bridges
+# and ferries, stands as its own sub-metro at 450,000+ residents, with one district if need be (floor 500k -> 450k)
 
 
 def main():
