@@ -33,7 +33,7 @@ Five independent read-only reviews of the live atlas (v288) and the repository. 
   residents; leftover machinery (26 numbered names, 354 double-compass brackets, 11 repeated places); duplicated
   hospital/airport names in typologies.
 
-### 4. Local geography: fixed 2026-12-20 as geography release 3.4 (323 edits; geography-pilot.md), not yet published
+### 4. Local geography: fixed 2026-12-20 as geography release 3.4 (323 edits; geography-pilot.md), live as v296-v300
 - 8 community areas with a stray detached tract; Brunswick MD in the wrong sub-district; Lakewood OH split into a
   Cleveland district.
 - Downtown districts inside horseshoe districts (Denver, Indianapolis, Austin) and rings round small cores
