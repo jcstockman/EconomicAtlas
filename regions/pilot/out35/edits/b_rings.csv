@@ -1,0 +1,81 @@
+flag,op,a,b,name,note
+H5,move_t,06029003213;06029003221,12540-SD002-01,,Bakersfield city tracts on the west edge join Old River so the city sits in one district
+H5,rename,community,12540-SD013-01,Millux & Lost Hills,no longer holds Bakersfield city
+H5,new_sd,06029-02-02906-05;12540-SD013-01;12540-SD013-02,12540-D09,"Shafter, Taft & Lost Hills",west-side half of the ring sub-district joins the Delano & Wasco district (north-west outer district)
+H5,rename,subdistrict,12540-SD022,"Arvin, Lamont & Weedpatch",remaining south part of the ring sub-district
+H5,move_sd,12540-SD021,12540-D07,,Oildale joins the core (west/north half of Bakersfield)
+H5,move_sd,12540-SD017,12540-D08,,core too big for one district with East Niles and Oildale (581k > 480k): east half of the city forms the second core district
+H5,move_sd,12540-SD018,12540-D08,,east half of the city
+H5,move_sd,12540-SD019,12540-D08,,east half of the city
+H5,rename,district,12540-D07,"Bakersfield: Downtown, Westside & Oildale",west/north core district
+H5,rename,district,12540-D08,"East Bakersfield, East Niles & Arvin",east core district with East Niles and the Arvin-Lamont south valley (68k south district alone would be far below the 120k floor)
+M2,rename,district,12540-D09,"Delano, Wasco & Shafter","north-west outer district; absorbs Shafter, Millux and Taft, lifting the 96k district into the band"
+M6,move_t,06029006002,06029-01-02905-07,,Tehachapi city tract joins the rest of the town
+M6,rename,community,06029-01-02905-07,Tehachapi & Golden Hills,now holds all of Tehachapi
+M6,rename,community,12540-SD007-01,Bear Valley Springs & Stallion Springs,Tehachapi part moved out
+H5,move_sd,44180-SD009,44180-D04,,"south outer district: Republic, Nixa and Ozark"
+H5,move_sd,44180-SD005,44180-D06,,"north/east outer district: Bolivar, Willard, Strafford, Marshfield"
+H5,move_sd,44180-SD006,44180-D06,,north/east outer district
+H5,rename,district,44180-D04,"Nixa, Ozark & Republic",south half of the outer ring
+H5,rename,district,44180-D06,"Bolivar, Marshfield & Willard",north and east half of the outer ring
+H5,move_t,29077004304,44180-SD002-01,,Springfield city tract joins West Springfield (city whole)
+H5,move_t,29077004500,44180-SD002-03,,Springfield city tract joins East Springfield (city whole)
+H5,new_sd,29077-02703-04;29077-02703-05;29077-02703-06,,Springfield: South Side & Galloway,Springfield City was a single sub-district; south side becomes the second
+H5,rename,subdistrict,44180-SD002,"Springfield: Downtown, North & West Side",after the south side split off
+M6,move_t,29167960401;29167960402,44180-SD004-03,,Bolivar town re-merged into one community area (24k)
+M6,rename,community,44180-SD004-03,Bolivar,now holds all of Bolivar
+M1,move_sd,30460-SD009,30460-D04,,South Lexington joins the Lexington-Fayette core district (338k)
+H5,move_sd,30460-SD003,30460-D05,,Winchester & Paris leave the core; pair with Georgetown (north-east outer district)
+H5,move_sd,30460-SD004,30460-D06,,Jessamine & Woodford form the south-west outer district (ends the crescent)
+M1,rename,district,30460-D04,Lexington-Fayette,whole consolidated city-county
+H5,rename,district,30460-D05,"Georgetown, Winchester & Paris","north-east outer counties; 117k, just under the 120k floor, accepted (Fayette is ringed by six small counties: no grouping of them reaches the band without a ring or splitting Woodford)"
+H5,rename,district,30460-D06,Nicholasville & Versailles,"south-west outer counties; 80k, below the floor, accepted: Jessamine touches only Fayette and Woodford, and Woodford (26k) is too small for its own sub-district"
+M1,move_t,55025011405,55025-02102-03,,Madison city tract (East Towne) joins Northeast Madison
+M1,move_t,55025011508;55025011700,31540-SD004-04,,rest of the Seminary Springs (NE) area joins Sun Prairie
+M1,rename,community,31540-SD004-04,Northeast Sun Prairie & Bristol,takes Bristol town
+M1,move_t,55025011407,31540-SD007-01,,Madison city tract joins East Madison
+M1,move_t,55025012002;55025012100,55025-02105-07,,rest of the Pleasant Springs area (7k) joins Stoughton
+M1,rename,community,55025-02105-07,Stoughton & Pleasant Springs,takes Pleasant Springs and Albion
+M1,new_d,31540-SD011;31540-SD015;31540-SD016,,Madison,"one core district for Madison city (with its enclaves Monona, Maple Bluff, Shorewood Hills)"
+M1,move_sd,31540-SD009,31540-D05,,Middleton/Waunakee join the western outer district
+M1,rename,district,31540-D04,"Sun Prairie, Stoughton & Columbia County",eastern outer district
+M1,rename,district,31540-D05,"Fitchburg, Middleton & Verona",western outer district
+M1,move_c,30780-SD004-01,30780-SD011,,west Pulaski area holding a Little Rock city tract joins Little Rock: West
+M1,move_t,05119004205,05119-01502-01,,Little Rock city tract joins Far West Little Rock
+M1,move_t,05119004307,05119-01501-05,,North Little Rock city tract joins North Little Rock (Northwest); Maumelle & Little Rock area ends
+M1,move_t,05119004104,30780-SD006-01,,Little Rock city tract (Far Southwest) joins South Little Rock
+M1,move_c,05119-01502-12,30780-SD012,,Clinton National Airport (Little Rock city) joins central Little Rock
+M1,move_c,30780-SD004-02,30780-SD014,,"Maumelle (21k, too small alone) joins Jacksonville"
+M1,rename,subdistrict,30780-SD014,Jacksonville & Maumelle,takes Maumelle
+M1,new_d,30780-SD011;30780-SD012,,Little Rock,one core district for Little Rock city
+M1,rename,district,30780-D07,"Benton, Bryant & Hot Springs Village",Saline County district without Little Rock or Maumelle
+M1,rename,district,30780-D08,"North Little Rock, Sherwood & Jacksonville",north Pulaski district
+H1,move_t,05119002600,30780-SD004-06,,detached North Little Rock tract joins the touching North Little Rock area
+M3,move_c,30780-SD003-01,30780-SD002,,Southeast Conway joins the rest of Conway (75k)
+M3,rename,subdistrict,30780-SD002,Conway,now all of Conway
+H5,move_sd,41700-SD031,41700-D22,,Wilson County joins the eastern district (ends the Medina-Atascosa-Wilson crescent)
+H5,move_sd,41700-SD036,41700-D26,,"south-west Bexar joins Medina and Atascosa: compact south-west district (248k, size exception gone)"
+H5,move_sd,41700-SD037,41700-D23,,Alamo Ranch & Helotes join the north-west district (D24 ends)
+M4,move_sd,41700-SD021,41700-D25,,Boerne & Kendall County leave the San Antonio city district for the Comal district
+H5,rename,district,41700-D26,"Southwest Bexar, Medina & Atascosa",new composition
+H5,rename,district,41700-D23,"Northwest San Antonio, Alamo Ranch & Helotes",takes Helotes and Alamo Ranch
+M4,rename,district,41700-D25,"New Braunfels, Canyon Lake & Boerne",takes Kendall County
+H5,rename,district,41700-D22,"Northeast Bexar, Guadalupe & Wilson",takes Wilson County
+M3,move_c,41700-SD015-07,41700-SD011,,Northeast New Braunfels joins the New Braunfels sub-district
+M3,move_t,48091310803,41700-SD011-01,,New Braunfels city tract joins Southwest New Braunfels
+M3,move_t,48091310801,41700-SD015-02,,"Garden Ridge (8k, left alone) joins Bulverde"
+M3,rename,community,41700-SD015-02,Bulverde & Garden Ridge,takes Garden Ridge
+M3,move_t,48187210509;48187210510,41700-SD011-02,,New Braunfels city tract (Guadalupe County) joins Southeast New Braunfels
+M3,rename,community,48187-01,Redwood & Northern Guadalupe County,New Braunfels part moved out
+M2,merge_d,42660-D33,42660-D30,,"Gig Harbor peninsula (69k) joins Tacoma, its only in-metro link (Narrows Bridge). Accepted NEW problem: D30 reports 4 pieces = main + Gig Harbor peninsula (no land link inside the metro) + the existing Vashon and Fox Island islands"
+M2,rename,district,42660-D30,Tacoma & Gig Harbor,takes Gig Harbor
+M3,move_c,42660-SD005-01,42660-SD003,,"Northeast Tacoma joins the Tacoma sub-district (Tacoma whole, 243k)"
+M3,rename,subdistrict,42660-SD053,"Edgewood, Fife & Milton",Northeast Tacoma moved out
+M5,move_sd,28140-SD033,28140-D14,,Platte City & KCI join the Northland district
+M5,move_sd,28140-SD034,28140-D14,,Riverside & Weatherby Lake join the Northland district
+M5,rename,district,28140-D14,"Northland: Clay, Platte & Ray Counties",Platte and Clay together
+M5,move_sd,28140-SD019,28140-D11,,Cass County joins eastern Jackson County (Missouri side)
+M5,move_sd,28140-SD038,28140-D13,,"Gardner, Spring Hill & Miami County join Johnson County (Kansas side); D17 ends"
+M5,move_sd,28140-SD007,28140-D15,,Shawnee joins the Wyandotte district to keep the Johnson County district under 640k
+M5,rename,district,28140-D15,"Kansas City KS, Shawnee & Leavenworth",Kansas-side district
+M5,rename,district,28140-D11,Eastern Jackson & Cass Counties,takes Cass County

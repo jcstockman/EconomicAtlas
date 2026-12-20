@@ -42,7 +42,7 @@ Every level is computed in the same way from additive components per unit. As a 
    Nothing is imputed at this stage.
    - **Government jobs** are QCEW total minus private jobs, both of which BLS always publishes, so a withheld federal, state or local cell does not blank them.
    - **Supersector shares** are blank wherever a member county has that supersector withheld.
-4. **BEA combined areas.** BEA reports Virginia's independent cities together with a neighbouring county, and Maui with Kalawao. These units have no BEA values of their own. A district or metro that holds every member of a combined area takes the combined area's figure.
+4. **BEA combined areas.** BEA reports Virginia's independent cities together with a neighbouring county, and Maui with Kalawao. Since 2026-12-19 each combined area is shared among its members as the pillars share it: GDP and earnings by QCEW wages, personal income, transfers and population by residents (estimated values).
 5. **Population, 2025 and change.**
    - **Counties:** the 2025 figure is the Census Bureau's Vintage 2025 estimate. Change is measured from the April 2020 estimates base, as the Census Bureau does. The census count differs from that base by 0.5%+ in 49 counties; in Luce County, Michigan, using the count gave +18.7% instead of −1.2%.
    - **County pieces (the sub-county method):** before this, a piece got its county's estimate shared by 2020 counts, so every piece showed its county's growth rate.
@@ -173,5 +173,5 @@ Since 2026-11-29 the indicators are in the Metro Economic Atlas (`atlas_app/`, `
 - **ACS gap in Suffolk County, NY:** the 2024 ACS tract file has no rows for 14 of Suffolk's 2020 tracts (76,505 residents in 2020). ACS counts summed for Suffolk's pieces, districts and subregion are about 4% low; rates are unaffected. Housing on atlas units corrects for it (`docs/specs/layers.md`).
 - **No margins of error.** ACS estimates for small pieces and districts are less precise than for counties; summing the published MOEs (root sum of squares) would give one.
 - **Puerto Rico** has no BEA indicators.
-- **Withheld QCEW supersectors** leave some shares blank, for example Information in 18 metros. A residual allocation (private total minus the published supersectors, shared by the withheld sectors' keys) could fill them.
+- **Withheld QCEW cells** are estimated (2026-12-19): withheld ownerships share the total less the published ones, and withheld supersectors share the private total less the published ones, each by its national total. A county with one withheld cell no longer blanks its metro's industry shares (7,097 supersector cells and 24 private totals filled). Below the unit level the sectors are raked (iterative proportional fitting) so each area's shares add to 100% and each sector adds to its parent's.
 - **Years differ by source:** ACS 2020–2024 against QCEW and BEA 2025. Time series are a later step.

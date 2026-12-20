@@ -66,7 +66,7 @@ const ROUTES = [
   ['metro-33340-community!s=g:hood', 'metro', /^metro-33340-community/, /Neighbourhood type[\s\S]*Postwar suburb/],   // typologies release B
   ['metro-31540-subarea!s=g:jh', 'metro', /^metro-31540-subarea/, /Jobs-housing role[\s\S]*(Bedroom|Residential)/],
   ['metro-31540-district!s=g:jhself', 'metro', /^metro-31540-district/, /Work inside the area[\s\S]*(High|Moderate|Low|Very low)\s+\d/],
-  ['metro-31540-community!s=g:mom', 'metro', /^metro-31540-community/, /Job momentum 2019–24[\s\S]*Steep decline/],
+  ['metro-31540-community!s=g:mom', 'metro', /^metro-31540-community/, /job momentum 2019–24[\s\S]*Steep decline/i],
   ['metro-12060-community!s=g:settle', 'metro', /^metro-12060-community/, /Settlement type[\s\S]*Satellite town[\s\S]*Compact single-family|Settlement type[\s\S]*Compact single-family[\s\S]*Satellite town/],
   ['base-cbsa!m=mg', 'pillar', /^base/, /Job momentum 2019–25[\s\S]*Surging/],
   ['metro-33340-community!s=g:hood&c=2', 'metro', /^metro-33340-community!s=g%3Ahood&c=2/, /showing Postwar suburb only/],   // click to filter a type (kept in the link)

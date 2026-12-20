@@ -1,0 +1,293 @@
+finding,severity,id,level,current,proposed,reason,confidence
+H1,high,06071-03-07104-02,community,PiÃ±on Hills & Wrightwood,Piñon Hills & Wrightwood,mojibake (UTF-8 read as Latin-1) in a displayed name; places column has the same fault (also La CaÃ±ada Flintridge),high
+H2,high,06075-03,piece,East Oakland & Alameda,Treasure Island,SF County piece holds only Treasure Island (2.7k); name cites Oakland and Alameda,high
+H2,high,12033-02,piece,"Navarre, Midway & Gulf Breeze",Pensacola Beach,"Escambia piece is Pensacola Beach only; Navarre, Midway and Gulf Breeze are in Santa Rosa County",high
+H2,high,12057-08,piece,Wesley Chapel & Land O' Lakes,Pebble Creek,Hillsborough piece is Pebble Creek only; Wesley Chapel and Land O' Lakes are in Pasco County,high
+H2,high,12097-02,piece,"Meadow Woods, Lake Nona & Oak Ridge",Northwest Kissimmee,"Osceola piece holds one Kissimmee-area community; Meadow Woods, Lake Nona and Oak Ridge are in Orange County",high
+H2,high,12115-03,piece,"South Bradenton, Bayshore Gardens & Palma",Longboat Key (Sarasota County),"Sarasota piece is Longboat Key only; South Bradenton, Bayshore Gardens and Palma Sola are in Manatee County",high
+H2,high,19153-06,piece,"Indianola, Norwalk & Winterset",Airport & Southeast West Des Moines,"Polk IA piece = Des Moines airport and SE West Des Moines; Indianola, Norwalk, Winterset are in Warren/Madison counties",high
+H2,high,28049-02,piece,"Pearl, Brandon & Fannin",East Jackson,"Hinds piece is East Jackson only; Pearl, Brandon and Fannin are in Rankin County",high
+H2,high,29047-04,piece,Riverside & Weatherby Lake,North Kansas City,Clay County piece is North Kansas City only; Riverside and Weatherby Lake are in Platte County,high
+H2,high,31055-03,piece,"Papillion, La Vista & Ralston",Ralston,Douglas NE piece is Ralston only; Papillion and La Vista are in Sarpy County,high
+H2,high,40027-03,piece,"Far West Oklahoma City, El Reno & Piedmont",Oklahoma City (Cleveland County West),Cleveland County piece is a south OKC slice; El Reno and Piedmont are in Canadian County,high
+H2,high,41051-03,piece,"Beaverton, Aloha & Cedar Mill",Southwest Hills (Multnomah County),"Multnomah piece is Portland's SW Hills; Beaverton, Aloha, Cedar Mill are in Washington County",high
+H2,high,41051-06,piece,"Lake Oswego, West Linn & Oregon City",Lake Oswego (Multnomah County),Multnomah piece is the Lake Oswego part only; West Linn and Oregon City are in Clackamas,high
+H2,high,45015-03,piece,Charleston: Downtown & James Island,Charleston: Daniel Island & Cainhoy,"Berkeley County piece is the Berkeley part of Charleston city, not Downtown or James Island",high
+H2,high,45019-03,piece,"Goose Creek, Hanahan & Ladson",North Charleston: Woodstock,Charleston County piece is one North Charleston community; Goose Creek and Hanahan are in Berkeley County,high
+H2,high,47037-07,piece,Hendersonville & Goodlettsville,Goodlettsville (Davidson County),Davidson piece is the Goodlettsville part only; Hendersonville is in Sumner County,high
+H2,high,48167-02,piece,"Dayton, Cleveland & Liberty",Bolivar Peninsula,"Galveston County piece is Bolivar Peninsula only; Dayton, Cleveland and Liberty are in Liberty County",high
+H2,high,48491-06,piece,Pflugerville & Wells Branch,Southwest Round Rock,Williamson piece holds West Round Rock (South); Pflugerville and Wells Branch are in Travis County,high
+H2,high,53033-18,piece,Tacoma & Vashon,Vashon & Maury Island,King County piece is Vashon only; Tacoma is in Pierce County,high
+H2,high,08005-04,piece,Denver: University Park & Hampden,Glendale & Holly Hills,"Arapahoe piece = Glendale, Holly Hills, SW Aurora; University Park and Hampden are in Denver",high
+H2,high,26081-04,piece,"Walker, Grand Haven & Spring Lake",Walker,Kent piece is Walker only; Grand Haven and Spring Lake are in Ottawa County,high
+H2,high,39049-13,piece,"Reynoldsburg, Pataskala & Johnstown",Reynoldsburg (Franklin County),Franklin piece is the Reynoldsburg part only; Pataskala and Johnstown are in Licking County,high
+H2,high,37063-04,piece,Carrboro & Hillsborough & Chapel Hill,South Durham & East Chapel Hill,Durham piece (9k) holds Durham and the Durham-County part of Chapel Hill; Carrboro and Hillsborough are in Orange County,high
+H2,high,48167-01,piece,"Pearland, Galveston & Friendswood","League City, Galveston & Texas City","Galveston piece: League City 32%, Galveston 15%, Texas City 14%; Pearland is in Brazoria/Harris",high
+H2,high,48113-16,piece,Grand Prairie & Best Southwest,Best Southwest Cities,"Dallas piece = DeSoto, Cedar Hill, Lancaster, Duncanville; Grand Prairie is elsewhere (see district 19100-D63)",high
+H2,high,06065-17,piece,Lake Elsinore & Temescal Valley,"Lake Elsinore, Wildomar & Mead Valley","Temescal Valley is in the Corona sub-district, not this piece (see 40140-D39)",high
+H2,high,24033-07,piece,"Bowie, Mitchellville & Westphalia",Central & Southern Prince George's,"405k piece: Bowie 14%, Clinton 11%, Suitland, Fort Washington, Oxon Hill; named after one northern sub-district and a CDP it lacks",high
+H2,medium,25005-01,piece,"Attleboro, Taunton & Somerset","Taunton, Attleboro & North Attleborough","Somerset is not in this piece (places Taunton, Attleboro, N. Attleborough, Easton, Mansfield, Seekonk)",high
+H2,medium,20173-03,piece,"Newton, Bel Aire & Valley Center","Bel Aire, Valley Center & Maize",Sedgwick piece; Newton is in Harvey County,high
+H2,medium,20173-04,piece,"Derby, Mulvane & Wellington","Derby, Haysville & Mulvane",Sedgwick piece; Wellington is in Sumner County,high
+H2,medium,36001-02,piece,"Bethlehem, Guilderland & Cobleskill","Bethlehem, Guilderland & the Hilltowns",Albany County piece; Cobleskill is in Schoharie County,high
+H2,medium,39045-01,piece,"Lancaster, Pickerington & New Lexington",Lancaster & Pickerington,Fairfield County piece; New Lexington is in Perry County,high
+H2,medium,40113-03,piece,"Skiatook, Pawhuska & Cleveland","Pawhuska, Skiatook & Hominy",Osage piece; Cleveland is in Pawnee County,high
+H2,medium,28049-01,piece,"Jackson & Clinton, Byram & Crystal Springs","Jackson, Clinton, Byram & Raymond","Hinds piece; Crystal Springs is in Copiah County; also mixed ""A & B, C & D"" punctuation",high
+H2,medium,31055-02,piece,"Elkhorn, Blair & Wahoo",Elkhorn & Northwest Douglas County,Douglas NE piece; Blair (Washington Co.) and Wahoo (Saunders Co.) are outside it,high
+H2,medium,29077-03,piece,"Strafford, Rogersville & Marshfield",Strafford & East Springfield,"Greene piece = Strafford 60%, Springfield 40%; Marshfield is in Webster County",high
+H2,medium,42129-02,piece,"Charleroi, Monessen & Donora",Rostraver & Monessen,Westmoreland piece; Charleroi and Donora are in Washington County,high
+H2,medium,45079-04,piece,Lower Richland & St. Matthews,Lower Richland & Fort Jackson,Richland piece; St. Matthews is in Calhoun County,high
+H2,medium,48453-07,piece,"Pflugerville, Hutto & Manor","Pflugerville, Manor & Wells Branch",Travis piece; Hutto is in Williamson County,high
+L9,low,45019-05,piece,North Charleston,North Charleston (Charleston County),"two atlas units in one metro and district are both ""North Charleston"" (also 45035-02)",medium
+L9,low,45035-02,piece,North Charleston,North Charleston (Dorchester County),duplicate unit name in the metro,medium
+H3,high,12420-SD002,subdistrict,Georgetown & Brushy Creek,"Georgetown, Santa Rita Ranch & Jarrell",Brushy Creek is a community of the Round Rock sub-district,high
+H3,high,14460-SD047,subdistrict,"Salem, Hampstead & Plaistow","Raymond, Hampstead & Plaistow","Salem NH is in the Derry, Londonderry & Windham sub-district",high
+H3,high,25540-SD018,subdistrict,Glastonbury & Rocky Hill,Glastonbury,Rocky Hill is in the Newington & Wethersfield sub-district; this one is Glastonbury only,high
+H3,high,31080-SD025,subdistrict,"Palmdale, Castaic & Sun Village","Palmdale, Acton & Sun Village","Castaic is in the Santa Clarita sub-district (community ""Valencia & Castaic & Val Verde"")",high
+H3,high,31080-SD125,subdistrict,"Azusa, Duarte & Sierra Madre","Azusa, Duarte & Citrus",Sierra Madre is a community of the Arcadia & Monrovia sub-district,high
+H3,high,33460-SD036,subdistrict,"Lake Minnetonka, Rogers & Champlin","Lake Minnetonka, Medina & Corcoran",Rogers and Champlin are in the Maple Grove sub-district,high
+H3,high,37100-SD010,subdistrict,"Simi Valley, Moorpark & Oak Park",Simi Valley & Moorpark,Oak Park is in the Thousand Oaks sub-district (Conejo Valley),high
+H3,high,38060-SD037,subdistrict,"Buckeye, Citrus Park & Wickenburg","Buckeye, Wickenburg & Gila Bend",Citrus Park is in the Avondale & Tolleson sub-district,high
+H3,high,40140-SD055,subdistrict,"Temescal Valley, Mead Valley & Woodcrest","Mead Valley, Woodcrest & Good Hope",Temescal Valley is in the Corona sub-district,high
+H3,high,41620-SD018,subdistrict,"Murray, Holladay & South Salt Lake",Murray & Holladay,South Salt Lake is in the Salt Lake City: Downtown & West Side sub-district,high
+H3,high,46520-SD020,subdistrict,"Waipahu, Waikele & Mililani Mauka","Waipahu, Waipio & Waikele","Mililani Mauka is in the Wahiawa, Schofield & Wheeler sub-district",high
+H3,high,38860-SD011,subdistrict,"Sanford, Kennebunk & Waterboro","Sanford, Waterboro & Buxton","Kennebunk is in the Biddeford, Saco & Old Orchard Beach sub-district",high
+H3,high,19100-D63,district,Grand Prairie & Best Southwest,Best Southwest Cities,"district = DeSoto, Cedar Hill, Lancaster, Duncanville; Grand Prairie has its own sub-districts elsewhere",high
+H3,high,40140-D39,district,Lake Elsinore & Temescal Valley,"Lake Elsinore, Wildomar & Mead Valley",Temescal Valley is in the Corona district,high
+M1,medium,16700-SD002,subdistrict,Moncks Corner & Sangaree,"Moncks Corner, Cane Bay & Nexton","no Sangaree community or place inside; children are Cane Bay, Nexton, Jedburg, Moncks Corner",medium
+M1,medium,47900-SD071,subdistrict,"Bowie, Mitchellville & Westphalia","Bowie, Kettering & Westphalia",Mitchellville CDP is not a majority place of any tract here; Kettering 10% is,medium
+M1,medium,42540-SD008,subdistrict,"Hanover Township, Mountain Top & Freeland","Hanover Township, Mountain Top & Butler","Freeland is not inside (places Hanover, Mountain Top, Butler, Bear Creek)",medium
+M1,low,17140-SD030,subdistrict,Union & Walton,Walton & Union,Walton is the main place (45%); Union is only a partial community,low
+H4,medium,38060-SD004-03,community,Coolidge & North Casa Grande,Casa Blanca (Gila River),holds only Casa Blanca CDP (Gila River Indian Community); Coolidge is 31 km away,medium
+H4,high,16980-SD038-06,community,McHenry (Northeast),Johnsburg & Pistakee Highlands,"places Johnsburg 60%, Pistakee Highlands 40%; no McHenry",high
+H4,high,19820-SD029-01,community,South Warren (Northwest),Center Line,Center Line city 100%; not part of Warren,high
+H4,high,33100-SD014-06,community,North Boynton Beach (East),"Hypoluxo, Ocean Ridge & San Castle",no Boynton Beach residents; the three places hold all,high
+H4,high,33100-SD022-06,community,Miami Shores (East),Biscayne Park,Biscayne Park village 100%; not Miami Shores,high
+H4,high,47900-SD022-04,community,West Falls Church (East),Lake Barcroft,Lake Barcroft CDP 100%; not West Falls Church,high
+H4,high,47900-SD022-06,community,Bailey's Crossroads (Northwest),Seven Corners,Seven Corners CDP 100%; not Bailey's Crossroads,high
+H4,high,41180-SD008-03,community,Affton & Crestwood,Concord (St. Louis County),Concord CDP 100%; Affton and Crestwood are other areas,high
+H4,high,40900-SD007-07,community,South Lake Tahoe (South),Meyers & Christmas Valley,Meyers CDP 100%; south of South Lake Tahoe city,high
+H4,high,42660-SD007-04,community,South Lake Stevens & Snohomish,Cavalero & Bunk Foss,"Cavalero 69%, Bunk Foss 31%; neither Lake Stevens nor Snohomish",high
+H4,high,17900-SD006-05,community,Oak Grove (East),South Congaree,South Congaree town 100%; Oak Grove not inside,high
+H4,medium,30460-SD004-02,community,Versailles (East),Midway & Northeast Woodford,Midway city 100%; Versailles not inside,medium
+H4,medium,30780-SD004-04,community,Maumelle & Sherwood,Gibson & North Pulaski,Gibson CDP 100%; Maumelle (13 km) and Sherwood are other areas,medium
+H4,medium,30780-SD001-01,community,East End (West),Alexander,Alexander city 100%; East End CDP 13 km away,medium
+H4,medium,32820-SD003-01,community,Hernando (West),Lynchburg & West DeSoto,Lynchburg CDP 100%; Hernando 13 km away,medium
+H4,medium,28140-SD018-03,community,Louisburg (Northwest),South Spring Hill,Spring Hill city 100%; Louisburg 10 km away,medium
+H4,high,19820-SD022-07,community,Lapeer & Mayfield Township (Southeast),"Attica, Almont & Arcadia Townships","places Attica 32%, Almont 28%, Arcadia 21%; Lapeer 19 km away",high
+H4,high,19820-SD022-08,community,Lapeer & Mayfield Township (East),Imlay City & Imlay Township,"Imlay City 35%, Burnside 35%, Imlay Twp 30%; Lapeer 22 km away",high
+H4,high,24340-SD006-01,community,Irving Township (South),Yankee Springs & Orangeville Townships,"Yankee Springs 61%, Orangeville 39%; no Irving Township",high
+H4,high,24340-SD006-05,community,Hastings & Castleton Township (South),Johnstown & Assyria Townships,"Johnstown 58%, Assyria 42%; Hastings 18 km away",high
+H4,high,33460-SD013-08,community,Elko New Market,Credit River & Spring Lake Townships,"places Spring Lake Twp 58%, Credit River 42%; Elko New Market 13 km away",high
+H4,medium,35620-SD106-08,community,Holiday City-Berkeley (Southeast),South Toms River & Holiday City South,"places S. Toms River, Holiday Heights, Holiday City South; Holiday City-Berkeley not inside",medium
+H4,high,13820-SD011-04,community,Highland Lakes,South Hoover & Shoal Creek,"Hoover 65%, Shoal Creek 35%; Highland Lakes CDP is in sibling 13820-SD011-03",high
+H4,medium,12540-SD003-02,community,Cottonwood & Downtown Bakersfield,Benton Park & Old Stine,"unincorporated Benton Park 70%, Old Stine 30%; not Downtown Bakersfield",medium
+H4,low,26420-SD019-05,community,Humble (West),Houston: IAH Airport Area,"Houston city 100%; Humble city is in sibling ""Humble (East)""",low
+H4,low,31080-SD046-01,community,South Tustin (Southwest),Irvine: Westpark,Irvine city 100%; South Tustin is a different place,low
+H4,medium,22220-SD001-08,community,Lowell (East),Southeast Rogers,Rogers city 100%; Lowell is a separate city 10 km away,medium
+H4,low,33100-SD039-02,community,Oakland Park (North),Fort Lauderdale: Coral Ridge,Fort Lauderdale city 100%; not Oakland Park,low
+H4,low,46140-SD007-01,community,Collinsville (Southwest),Turley & Skiatook Area,"Skiatook 42%, Tulsa 29%, Turley 29%; Collinsville not inside",low
+H4,medium,47900-SD027-09,community,Mitchellville,Woodmore & Marlboro Meadows,"places Woodmore 43%, Bowie 29%, Marlboro Meadows 28%; Mitchellville CDP not inside",medium
+H4,medium,10420-SD005-04,community,Richfield,Sagamore Hills & Northfield Center,"centroid 41.31,-81.55 is Sagamore Hills/Northfield Center, 11 km from Richfield; Richfield village is in sibling -02",medium
+H4,medium,16740-SD004-05,community,Concord,Mount Pleasant & East Cabarrus,"centroid 12 km east of Concord (no Concord residents); also clashes with sub-district ""Concord""",medium
+H4,medium,40140-SD008-02,community,Rancho Cucamonga,West Fontana (unincorporated),"in the Fontana sub-district, no city residents; clashes with sub-district ""Rancho Cucamonga""",medium
+H4,low,12420-SD004-10,community,Sonterra (Southeast),Coupland & Southeast Taylor,Sonterra CDP is 37 km away (north Williamson),low
+H4,low,19100-SD003-10,community,Travis Ranch (Northeast),North Terrell & Northeast Kaufman County,Travis Ranch CDP is 22 km away,low
+H4,low,19100-SD003-12,community,Travis Ranch (Southeast),East Kaufman County,Travis Ranch CDP is 36 km away,low
+H4,low,40900-SD015-01,community,Vineyard (Southwest),Walnut Grove & the Delta,Vineyard CDP is 31 km away; centroid near Walnut Grove,low
+H4,low,33100-SD027-04,community,Palm Beach Gardens,North Palm Beach Gardens & Juno Ridge,"in the Jupiter sub-district; same name as sub-district 33100-SD062 ""Palm Beach Gardens""",low
+H4,low,35840-SD006-03,community,North Port,Wellen Park,"in the Venice sub-district; same name as sub-district 35840-SD007 ""North Port""",low
+H4,medium,45079-01401-06,community,Columbia,Northeast Columbia,"a 21k slice of Columbia city in the Killian sub-district named bare ""Columbia"", like sub-district 17900-SD005",medium
+H4,high,31080-SD027-09,community,Arcadia & Monrovia,Arcadia & Mayflower Village,"official part: Arcadia 60%, Mayflower Village 40%; Monrovia not inside; identical to parent sub-district name",high
+H4,low,32820-SD010-01,community,Covington & Atoka,[local review: Munford/Brighton area],"no places; named after its parent and both siblings (""Atoka"", ""Covington (...)"")",low
+H4,low,17140-SD009-03,community,Milford & Mount Repose,[local review],"no places; repeats parent ""Milford & Mount Repose"" while siblings are ""Milford"" and ""Mount Repose""",low
+M2,medium,04013-12-00118-02,community,"Central City (West, West)",Central City (Far West),same compass word repeated in the bracket,high
+M2,medium,06037-09-03703-06,community,"Lancaster & Del Sur (West, West)",Lancaster & Del Sur (Far West),same compass word repeated in the bracket,high
+M2,medium,06037-11-03753-04,community,"Downey (Northeast, Northeast)",Downey (Far Northeast),same compass word repeated in the bracket,high
+M2,medium,16980-SD012-01,community,Austin (Northwest 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,19100-SD013-06,community,North Dallas (South 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,19100-SD015-04,community,Northeast Dallas: Gifford (Southeast 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,21340-SD008-05,community,Northeast El Paso (Northeast 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,23420-SD012-02,community,Downtown Fresno (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,23420-SD013-03,community,Roosevelt (East 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,26420-SD028-01,community,Sharpstown: Townpark (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,26420-SD029-01,community,Sharpstown: Townpark (East 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,29820-SD013-03,community,"North Las Vegas (Southwest, Southeast, Southeast)",[local review],same compass word repeated in the bracket,high
+M2,medium,29820-SD014-06,community,North Las Vegas (East 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,31080-SD002-04,community,Torrance (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,31080-SD028-03,community,El Monte (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,31080-SD037-03,community,South Gate (Northwest 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,31080-SD079-06,community,"Long Beach (Northeast, East, East)",[local review],same compass word repeated in the bracket,high
+M2,medium,32003-01-00401-03,community,"North Las Vegas (Northwest, Northwest)",North Las Vegas (Far Northwest),same compass word repeated in the bracket,high
+M2,medium,32820-SD004-02,community,Cordova (Northwest 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,33340-SD016-05,community,West Allis (East 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,35001-01-00704-01,community,Near Heights (East) 1,[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,35001-01-00705-05,community,Near Heights (East) 2,[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,35620-SD033-09,community,"Bensonhurst (East, West, West)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD034-03,community,"Gravesend (West, Northeast, Northeast)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD043-08,community,"East Harlem (South, East, East)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD056-01,community,"Sunset Park (West, Southwest, Southwest)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD056-02,community,"Sunset Park (Central, Southwest, Southwest)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD061-10,community,"Bedford-Stuyvesant (East, East) (Southeast, Northwest)","Bedford-Stuyvesant (Far East) (Southeast, Northwest)",same compass word repeated in the bracket,high
+M2,medium,35620-SD128-03,community,Prospect Lefferts Gardens (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,35620-SD128-04,community,"Crown Heights (North, West, West)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD128-10,community,"Bedford-Stuyvesant (West, South, South)",[local review],same compass word repeated in the bracket,high
+M2,medium,35620-SD131-01,community,"Bedford-Stuyvesant (East, East) (Southeast 2)",[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,36047-03-04311-08,community,"Bensonhurst (East, East)",Bensonhurst (Far East),same compass word repeated in the bracket,high
+M2,medium,36061-03-04111-03,community,"East Harlem (North, North)",East Harlem (Far North),same compass word repeated in the bracket,high
+M2,medium,36067-00701-04,community,"Syracuse (North, North)",Syracuse (Far North),same compass word repeated in the bracket,high
+M2,medium,36081-04-04406-03,community,"Forest Hills (North, North)",Forest Hills (Far North),same compass word repeated in the bracket,high
+M2,medium,36740-SD004-01,community,Poinciana (Northwest 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,38060-SD030-01,community,Maryvale (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,38060-SD030-02,community,Maryvale (West 3),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,40900-SD008-07,community,Arden Arcade (North) 2,[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,41620-SD008-01,community,West Valley City (West 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,41700-SD005-02,community,"West Northwest (Southeast, Southeast)",West Northwest (Far Southeast),same compass word repeated in the bracket,high
+M2,medium,44700-SD001-03,community,Northwest Stockton (Northwest 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,44700-SD002-02,community,Northwest Stockton (Southeast 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,46520-SD010-04,community,Ewa (Northeast 2),[local review: neighbourhood name],numbered tie-breaker left in a published name,high
+M2,medium,48141-03308-04,community,"East El Paso (Northeast, Northeast)",East El Paso (Far Northeast),same compass word repeated in the bracket,high
+M2,low,21340-SD002-01,community,"East El Paso (West, Northeast, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,21340-SD003-01,community,"East El Paso (West, Northeast, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,23420-SD011-03,community,"McLane (West, Southwest, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,23420-SD011-05,community,"McLane (West, Southwest, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,23420-SD011-06,community,"McLane (West, Northeast, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,23420-SD011-08,community,"McLane (West, Northeast, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD011-01,community,"North Las Vegas (Southwest, Northwest, North)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD011-03,community,"North Las Vegas (Northwest, Southeast, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD013-01,community,"North Las Vegas (Southwest, Northwest, South)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD013-02,community,"North Las Vegas (Southwest, Southeast, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD013-03,community,"North Las Vegas (Southwest, Southeast, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD013-04,community,"North Las Vegas (Southeast, Northeast, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD013-05,community,"North Las Vegas (Southeast, Northeast, North)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD013-06,community,"North Las Vegas (Southeast, Northeast, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,29820-SD014-01,community,"North Las Vegas (Northwest, Southeast, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD039-03,community,"Downey (Southwest, North, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD039-05,community,"Downey (Southwest, North, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD051-04,community,"Norwalk (South, Northeast, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD051-06,community,"Norwalk (South, Northeast, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD077-08,community,"Long Beach (Northeast, Northwest, South)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD077-09,community,"Long Beach (Northeast, Northwest, North)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD077-10,community,"Long Beach (Northeast, East, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,31080-SD079-06,community,"Long Beach (Northeast, East, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD007-07,community,"Astoria (Central, South, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD007-08,community,"Astoria (Central, North, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD007-09,community,"Astoria (Central, South, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD007-10,community,"Astoria (Central, North, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD033-08,community,"Gravesend (West, Southwest, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD033-09,community,"Bensonhurst (East, West, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD033-10,community,"Gravesend (West, Southwest, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD033-13,community,"Bensonhurst (East, West, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD033-14,community,"Gravesend (West, Northeast, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD034-02,community,"Gravesend (West, Northeast, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD034-03,community,"Gravesend (West, Northeast, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD038-08,community,"Forest Hills (North, South, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD038-09,community,"Forest Hills (North, South, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD042-03,community,"Harlem (North, South, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD042-04,community,"Harlem (North, South, North)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD042-07,community,"Harlem (North, South, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-03,community,"East Harlem (South, West, South)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-04,community,"East Harlem (South, West, North)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-05,community,"East Harlem (South, East, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-06,community,"East Harlem (South, East, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-07,community,"East Harlem (North, South, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-08,community,"East Harlem (South, East, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD043-09,community,"East Harlem (North, South, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD056-01,community,"Sunset Park (West, Southwest, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD056-02,community,"Sunset Park (Central, Southwest, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD056-03,community,"Sunset Park (West, Southwest, Central)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD056-05,community,"Sunset Park (Central, Southwest, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD056-06,community,"Sunset Park (Central, Northeast, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD057-03,community,"Sunset Park (Central, Northeast, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD058-01,community,"Sunset Park (West, Southwest, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD061-01,community,"Bedford-Stuyvesant (West, South, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD061-07,community,"Bushwick (West, Southwest, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD061-09,community,"Bushwick (West, Southwest, East)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD128-04,community,"Crown Heights (North, West, West)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD128-06,community,"Bedford-Stuyvesant (West, South, Northwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD128-08,community,"Crown Heights (North, West, Southeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD128-09,community,"Crown Heights (North, West, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD128-10,community,"Bedford-Stuyvesant (West, South, South)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD131-04,community,"Bushwick (East, Southeast, North)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,35620-SD131-05,community,"Bushwick (East, Southeast, South)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,36047-01-04308-04,community,"Crown Heights (North, East, Southwest)",[local review],three stacked compass words (split of a split of a split),high
+M2,low,36047-01-04308-05,community,"Crown Heights (North, East, Northeast)",[local review],three stacked compass words (split of a split of a split),high
+M2,medium,35620-SD061-10,community,"Bedford-Stuyvesant (East, East) (Southeast, Northwest)",[local review],"two compass brackets: ""(East, East) (Southeast, Northwest)""",high
+M3,medium,12420-SD007-01,community,Austin: Lost Creek & Austin: River Hills (East),Austin: Lost Creek & River Hills (East),the same place repeated inside one name,high
+M3,medium,16980-SD022-07,community,South Elgin (Far Southwest) & South Elgin,South Elgin (Southwest),the same place repeated inside one name,high
+M3,medium,19100-SD012-01,community,Southeast Dallas: Kleberg & Southeast Dallas,Southeast Dallas: Kleberg,the same place repeated inside one name,high
+M3,medium,19820-SD019-05,community,Howell & Howell & Handy Townships,"Howell, Howell Township & Handy Township",the same place repeated inside one name,high
+M3,medium,20500-SD007-01,community,East Durham & East Durham: Oak Grove,East Durham: Oak Grove,the same place repeated inside one name,high
+M3,medium,31080-SD040-07,community,West Anaheim: Nutwood & West Anaheim,West Anaheim: Nutwood,the same place repeated inside one name,high
+M3,medium,38060-SD026-05,community,Encanto & Encanto: Bronze Boot,Encanto: Bronze Boot,the same place repeated inside one name,high
+M3,medium,24860-SD005-03,community,Southeast Five Forks & Five Forks,Five Forks (Southeast),the same place repeated inside one name,high
+M3,medium,40140-SD007-05,community,East Rancho Cucamonga & Rancho Cucamonga,East Rancho Cucamonga & West Ontario,the same place repeated inside one name,high
+M3,medium,12420-SD002-06,community,Southeast Georgetown & Georgetown (Northwest),Georgetown (Northwest),"redundant ""Southeast Georgetown & Georgetown""",high
+M3,medium,12420-SD002-09,community,Southeast Georgetown & Georgetown (Southeast),Georgetown (Southeast),"redundant ""Southeast Georgetown & Georgetown""",high
+M4,medium,14260-SD005-01,community,Far South Boise City,Far South Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,14260-SD005-02,community,South Boise City,South Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,14260-SD007-01,community,Far West Boise City,Far West Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,14260-SD008-01,community,Northwest Boise City,Northwest Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,14260-SD008-02,community,North Boise City,North Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,14260-SD009-01,community,Southeast Boise City,Southeast Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,16001-00701-04,community,West Boise City (Southwest),West Boise (Southwest),"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,16001-00702-01,community,West Boise City (North),West Boise (North),"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,16001-00702-04,community,West Boise City (Southeast),West Boise (Southeast),"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,16001-00702-05,community,West Boise City: Perkins,West Boise: Perkins,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,16001-00800-01,community,Southwest Boise City,Southwest Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,16001-00800-02,community,Downtown Boise City,Downtown Boise,"Census LSAD-style ""Boise City""; sub-districts, districts and pieces say ""Boise""",high
+M4,medium,06111-11104-01,community,West San Buenaventura (Ventura),West Ventura,"Census formal name; the city and its sub-district are ""Ventura""",high
+M4,medium,06111-11104-02,community,East San Buenaventura (Ventura): West Saticoy,West Saticoy,"Census formal name; the city and its sub-district are ""Ventura""",high
+M4,medium,37100-SD001-01,community,West San Buenaventura (Ventura): Pierpont Bay (Northwest),Pierpont Bay (Northwest),"Census formal name; the city and its sub-district are ""Ventura""",high
+M4,medium,37100-SD001-02,community,West San Buenaventura (Ventura): Pierpont Bay (Southeast),Pierpont Bay (Southeast),"Census formal name; the city and its sub-district are ""Ventura""",high
+M4,low,25025-00801-06,community,Fenway & Longwood (Boston city),Fenway & Longwood,"Census LSAD word (""city"") left in the name",high
+M4,low,42101-02-03227-09,community,Overbrook (Philadelphia city),Overbrook,"Census LSAD word (""city"") left in the name",high
+M4,low,48113-03-02312-05,community,"Northwest Dallas (Southeast, Dallas city)",Northwest Dallas (Southeast),"Census LSAD word (""city"") left in the name",high
+M5,medium,06037-18-03709-02,community,La Canada-Flintridge,La Cañada Flintridge,official spelling has ñ and no hyphen (parent sub-district already uses it),medium
+M5,low,06073-03-07311-04,community,Rancho Penasquitos (West),Rancho Peñasquitos (West),official San Diego community name has ñ,low
+M5,low,06073-07-07326-10,community,Rancho Penasquitos (East),Rancho Peñasquitos (East),official San Diego community name has ñ,low
+M5,low,46520-SD015,subdistrict,"Moanalua, Aliamanu & Hickam","Moanalua, Āliamanu & Hickam",its communities spell Āliamanu with a kahakō; pick one form for all levels (Hawaiian names elsewhere have none),low
+M5,medium,27260-SD017-04,community,Saint Augustine South,St. Augustine South,"Census place is ""St. Augustine South""",medium
+M5,medium,27260-SD018-02,community,St. Augustine Shores & Saint Augustine South,St. Augustine Shores & St. Augustine South,"""St."" and ""Saint"" mixed in one name",medium
+M5,medium,38940-SD005-04,community,North Port St. Lucie: Port Saint Lucie (North),North Port St. Lucie (North),"""St."" and ""Saint"" mixed; the sub-name repeats the city",medium
+M5,medium,38940-SD007-01,community,North Port St. Lucie: Port Saint Lucie (South),North Port St. Lucie (South),"""St."" and ""Saint"" mixed; the sub-name repeats the city",medium
+M5,medium,45017-01,community,Saint Matthews,St. Matthews,"Census place ""St. Matthews town""",medium
+M5,medium,22005-05,community,Saint Amant,St. Amant,"Census place ""St. Amant CDP""",medium
+M5,low,41180-SD003-02,community,North O'Fallon: Saint Paul (West),North O'Fallon: St. Paul (West),"the city is St. Paul, MO",low
+M5,low,41180-SD003-03,community,O'Fallon & West St. Peters,North O'Fallon: St. Paul (East),"the city is St. Paul, MO",low
+M5,low,26900-SD011-01,community,St Vincent / Greenbriar,St. Vincent & Greenbriar,"""St"" without full stop and "" / "" separator",low
+M5,medium,12420-SD004-04,community,Dessau Fountains (north),Dessau Fountains (North),lower-case compass word,medium
+M5,low,31080-SD008-04,community,Mid-city & Faircrest Heights (West),Mid-City & Faircrest Heights (West),"LA neighbourhood is ""Mid-City"" (parent sub-district spells it so)",low
+M5,low,31080-SD009-01,community,Mid-city & Faircrest Heights (East),Mid-City & Faircrest Heights (East),"LA neighbourhood is ""Mid-City""",low
+M5,medium,27053-02-01610-01,community,Calhoun Isle: Calhoun Beach,Lowry Hill & the Isles,"""Calhoun Isle"" misspells the city's ""Calhoun Isles""; members include East Bde Maka Ska (lake renamed 2018)",medium
+M5,medium,27053-02-01611-01,community,Calhoun Isle,Lowry Hill East & South Uptown,"bare ""Calhoun Isle"" repeats sibling; its members are Lowry Hill East and South Uptown",medium
+M5,medium,51053-02,community,Fort Barfoot (Fort Pickett),Fort Pickett,Fort Barfoot was renamed back to Fort Pickett in 2025 (own knowledge),medium
+M5,low,51760-76002-05,community,"Jeff Davis, Walmsley & Westover",[check city list: Jeff Davis],the Jefferson Davis Highway name has been retired in parts of Virginia; check Richmond's current neighbourhood list (own knowledge),low
+M6,medium,46140-E08,empdistrict,Saint Francis Hospital (61st & Yale),61st & Yale Medical Offices,"dense centre 46140-J03 is already ""Saint Francis Hospital (Yale Ave)""; two items name one hospital",medium
+M6,medium,45300-J06,centre,St. Joseph's Hospital & Raymond James Stadium,St. Joseph's Hospital,"L05 ""St. Joseph's Hospital & Dale Mabry"" also names the hospital; J06 is 45 characters (L/E limit 40)",medium
+M6,medium,45300-L05,centre_local,St. Joseph's Hospital & Dale Mabry,Dale Mabry & Raymond James Stadium,stadium is by Dale Mabry; leave the hospital to J06,medium
+M6,medium,42660-E02,empdistrict,Kent Valley & Sea-Tac Airport,Kent Valley Industrial Area,"Sea-Tac is also J09 ""Sea-Tac Airport"", E ""Sea-Tac Airport Terminal"" and ""Sea-Tac Airport South & Des Moines""",medium
+M6,medium,36740-E01,empdistrict,International Drive & Universal Orlando,International Drive Resort Area,"dense centre 36740-J03 is ""Universal Orlando""",medium
+M6,medium,31080-E21,empdistrict,Sun Valley & Hollywood Burbank Airport,Sun Valley & Pacoima Industrial,"E39 is ""Hollywood Burbank Airport""",medium
+M6,medium,26420-E07,empdistrict,Hobby Airport & South Houston,South Houston & Gulfgate Industrial,"E28 is ""William P. Hobby Airport""",medium
+M6,medium,32820-E01,empdistrict,Memphis Airport & FedEx World Hub,FedEx World Hub & Airways Logistics,"another district is ""Memphis International Airport""",medium
+M6,medium,15380-E05,empdistrict,Buffalo Airport & Lancaster Corridor,Cheektowaga & Lancaster Corridor,"E10 is ""Buffalo Niagara International Airport""",medium
+M6,medium,24660-E01,empdistrict,PTI Airport & Piedmont Centre,Piedmont Centre & Airport Logistics,"E06 is ""Piedmont Triad International Airport""",medium
+M6,medium,19100-L06,centre_local,"AT&T Stadium, Globe Life & Six Flags",[merge with or rename vs J17],"dense centre J17 ""Arlington Entertainment District"" covers the same stadiums (1.9 km); note in names.csv flags it",medium
+M6,medium,40140-J01,centre,Hunter Park & UC Riverside,Hunter Park & University Avenue,"E17 is ""UC Riverside""",medium
+M6,medium,28140-J02,centre,College Boulevard & Sprint Campus,College Boulevard Corridor,Sprint no longer exists (T-Mobile merger 2020; campus sold); outdated company name (own knowledge),medium
+M6,low,12420-J05,centre,Riata Office Park (Apple),Riata Office Park,company in brackets is not used elsewhere; Apple's main Austin campus is on Parmer Lane (own knowledge),medium
+M6,medium,24340-E02,empdistrict,Ford Airport & Patterson Avenue,Gerald R. Ford Airport & Patterson Avenue,"""Ford Airport"" reads as the carmaker",medium
+M7,low,06037-01-03768-02,community,Torrance,Central Torrance,"part of the city carries the bare city name, same as its parent sub-district and beside ""<city> (compass)"" siblings",medium
+M7,low,31080-SD059-08,community,West Covina,Central West Covina,"part of the city carries the bare city name, same as its parent sub-district and beside ""<city> (compass)"" siblings",medium
+M7,low,36055-00904-05,community,Greece,Greece (Central),"part of the city carries the bare city name, same as its parent sub-district and beside ""<city> (compass)"" siblings",medium
+M8,medium,17197-05,piece,"Romeoville, Plainfield & Crest Hill","Bolingbrook, Romeoville & Plainfield","Bolingbrook is 41% of the piece and the largest place, yet absent",medium
+M8,medium,01089-04,piece,"Hazel Green, Harvest & Monrovia","Madison, Hazel Green & Harvest","Madison is 30% and largest, absent",medium
+M8,medium,45079-03,piece,"St. Andrews, Killian & Forest Acres","Northeast Columbia, St. Andrews & Killian","Columbia city is 41% of residents, absent",medium
+M8,medium,49180-D06,district,Forsyth & Stokes Counties,"Winston-Salem, Forsyth & Stokes",Winston-Salem is 62%,medium
+M8,medium,16860-D04,district,Hamilton County,Chattanooga & Hamilton County,Chattanooga is 50%,medium
+M8,medium,22220-D03,district,Washington & Madison,"Fayetteville, Springdale & Madison County","""Washington & Madison"" reads as streets/presidents; Fayetteville 40%, Springdale 30%",medium
+M8,medium,14260-D04,district,"Ada, Gem & Owyhee","Meridian, Eagle & Kuna",Meridian is 46% (Idaho's 2nd city) behind three county names,medium
+M8,low,34980-SD026,subdistrict,Brentwood,Brentwood & Nolensville,Nolensville is 24% and two of four children,medium
+M8,low,16740-S09,subregion,Mecklenburg,Charlotte & Mecklenburg,Charlotte is 81%,medium
+M8,low,18140-D13,district,"Fairfield, Pickaway, Perry & Hocking","Lancaster, Circleville & Hocking",four bare county names; Fairfield also names a Cincinnati-area city,medium

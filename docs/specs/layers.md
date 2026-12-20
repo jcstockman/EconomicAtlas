@@ -1082,3 +1082,56 @@ buttons: clicking one greys out the other areas on the map and lists only that t
 again, or "show all", clears it. The business-centre functions and employment-district types in the map-detail legend
 work the same way, showing only that function's centres or that type's districts. The pick is kept in the link (`c=`
 for a shade's type, `cf=` for a centre function, `et=` for a district type) and cleared when the shade changes.
+
+## Wrong-number fixes from the 2026-12-19 review
+Published as atlas v289-v291 (133 files, 73 MB, in three parts).
+
+Findings: `docs/reviews/2026-12-19/` (data and task-based reviews). All in `regions/atlas/build_indicators.py` unless noted.
+- **Population change 2020-25**: a piece of a county without sub-county tract estimates took the whole county's April 2020
+  base; it now takes its share by 2020 census population. Columbus +4.82% (was -2.43%), Springfield MO +5.31% (-11.27%),
+  Charleston +11.21% (-7.46%), San Antonio +9.96% (+3.00%), Des Moines, Oklahoma City, Kansas City, Minneapolis, Tulsa, and
+  their districts, counties and pieces.
+- **Industry job shares**: withheld QCEW cells estimated from published totals (7,097 supersector cells, 24 private
+  totals), so the big metros' shares are no longer blank; county pieces, sub-districts and community areas raked so
+  shares add to 100% (54 community areas had been over 100%, one at 228%).
+- **Personal income**: an area with residents but no income key (group quarters; the Suffolk tracts the ACS file leaves
+  out) is blank instead of $0.
+- **BEA combined areas** (Virginia county-city areas, Maui + Kalawao): shared among members as the pillars share them;
+  Prince William, Maui and the other 48 units now have GDP and income.
+- **Turnout**: blank, not 0%, where no votes are recorded (Puerto Rico); Connecticut's citizens of voting age mapped from
+  2022 to 2020 tract codes (`regions/pillars/build_politics.py`), so its three metros have turnout.
+- **Shares over 100%** (votes or congregations counted where residents are not: 34 religion, 80 turnout, 11 transfer
+  shares) are left blank.
+- **Local job momentum, Michigan** (`regions/typologies/local_momentum.py`): its 2019-21 change is carried to 2024 by the
+  covered metros' 2021-24 change before grading; steep decline 9% of Michigan areas (was 22%) against 12% elsewhere.
+- New checks in `check_indicators.py` (consistency): population change within 3 points of the two counts (plus a
+  county's base-versus-count gap), industry shares adding to 100% within 1.5, no share over 100%.
+- Not changed: Suffolk's 14 missing ACS tracts still share their county's remainder (flagging them is in the interface
+  batch); Fulshear's one tract (70.5k) follows the city's estimated growth.
+
+## Race rule wording (2026-12-19, owner's decision)
+The five-reviewer pass found the home page and About saying race and ethnicity are "never used to rank or type places",
+while the Metro Viewer has compared them (ranks, map shading, similar areas) since 2026-12-04 at the owner's decision.
+Decision: keep the viewer as it is and fix the wording. The rule now reads: race and ethnicity never enter pillar points,
+scores, indices, typologies or groupings; the Metro Viewer shows the census groups' shares and, while "Compare by race and
+ethnicity" is on (the default), compares them like its other indicators; switched off, they are shown on fixed bands with
+no rank and left out of similar areas. Changed: `atlas_app/js/atlas.js` (home, About) and two registry notes.
+Amended the same day by the owner: **typologies may use race and ethnicity**; pillar points, scores, indices and
+groupings still may not. No typology uses them yet. The home page, About, a registry note and the typology check
+(`regions/typologies/check_typologies.py`, which still bars birthplace, vote and religion fields) follow the new rule.
+Published as atlas v292.
+
+
+## Interface fixes from the 2026-12-19 UX review
+
+From `docs/reviews/2026-12-19/ux.md`:
+- **Legend and map fit (H1):** the Metro Viewer draws its key before the map and fits the metro to the free space beside or above it, whichever draws the metro larger; the key is capped to the map's height and scrolls; method notes longer than a line or two sit behind "About this map"; a Hide/Show key button collapses it to its title (remembered; a filter in force keeps it open).
+- **No page jump (H2):** a selection scrolls only the panel on desktop (`scrollIntoView` also scrolled the window) and the page itself no longer scrolls in the Metro Viewer above 860 px.
+- **Phones (H3, H4):** one document scroll (the map takes 55% of the screen, the table and profile follow); toolbars fold behind "Map options" keeping their first control; the header description shows two lines until tapped; one finger scrolls the page and two pan and zoom the map (all three maps); controls are at least 32 px tall; the key is capped at 96 px.
+- **Keyboard (H5):** Metro Viewer table rows (and the metro total) are focusable and open with Enter or Space; a keyboard pick moves focus to the profile heading; the selected area is named in the tab title and the status line, in the Metro Viewer and the pillar views (where focus also stays on the panel after a ranking link).
+- **Contrast and palette (M1, M2):** badge and map-number text picks near-black or white by WCAG contrast; centre and district points get a dark ring with a light halo; Economic Base's "In step" grade is a darker warm grey (it merged with land outside CBSAs), and dark-mode Surging and Strong growth are further apart.
+- **Table (M3):** headers, long names and IDs wrap, so the colored measure stays in view at 1440 px.
+- **Bubble key (M4):** drawn at the bubbles' screen size (it was 5× too small when a view opened zoomed in).
+- **Words (M7):** one control name, "Color by", in every view; the Metro Viewer's LODES momentum is "Local job momentum 2019–24 (LODES)", distinct from the pillars' QCEW 2019–25; Home and the registry say 82 indicators, 2,158 sub-districts and 13,681 community areas.
+- **Search (L4):** a name with no match says so.
+**Published** as atlas v301 (2026-12-20; 7 files). Not done in this pass: per-metro data bundles (M5), URL state model (M6), silent level/shade switch notes (M8), loading skeletons (M11), US spelling across all labels, and the Metro Viewer area search (L2).

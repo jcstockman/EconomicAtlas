@@ -1,0 +1,71 @@
+flag,op,a,b,name,note
+H1,move_t,39049008330,39049-01-03410-06,,Columbus Greenlawn/Frank Road tract out of Grandview Heights & Marble Cliff into the touching Greenlawn/Frank Road area
+H1,move_t,37119005616,37119-02-03107-02,,Charlotte NE Middle & Outer tract out of Mint Hill into touching Charlotte area Newell (3 of its 6 neighbours)
+H1,move_t,06037113235,31080-SD011-01,,LA County Lake Manor tract out of Calabasas & Hidden Hills into touching West Hills & Lake Manor (same county)
+H1,move_t,39095005602,45780-SD005-02,,Toledo tract out of Oregon into touching Northeast Toledo (split twin of tract 5601)
+H1,move_t,51810045000,47260-SD007-02,,stray tract out of Bay Island into touching East Virginia Beach: Seatack (same sub-district)
+H1,move_t,06019001418;06019003004,23420-SD013-03,,Sunnyside CDP stray and the 2.5k remnant of the 'Sunnyside' area both join touching Roosevelt (Northeast); remnant would be a misnamed 2.5k area
+H1,rename,community,23420-SD013-03,Roosevelt (Northeast) & Sunnyside,holds the Sunnyside CDP tract
+H1,resolve,51059440504,,,"declined: Fairfax County tract (George Mason) enclosed by Fairfax city; it touches only Fairfax city (county 51600) tracts, so no same-county area touches it; left with a note"
+H2,move_c,47900-SD013-01,47900-SD090,,Brunswick MD joins touching Thurmont/Walkersville sub-district; district D44 unchanged
+H2,rename,subdistrict,47900-SD090,"Brunswick, Thurmont & Walkersville",Brunswick (11k) now the largest place
+H3,move_c,17410-SD022-02,17410-SD030,,"East Lakewood joins Lakewood (49k whole) and so district D16; D14 City of Cleveland is now Cleveland plus 1.4k Bratenahl, name still fits"
+H3,move_t,39035980200,39035-03-00703-01,,empty Edgewater Park tract stays in Cleveland (touches only Cleveland areas): to Cudell & Edgewater
+M4,move_c,13089-01504-05,12060-SD042,,Decatur GA out of Atlanta downtown sub-district into touching DeKalb sub-district Decatur & Druid Hills
+M4,move_t,13089980000,12060-SD021-02,,empty tract in the Decatur area touches only Edgewood & East Atlanta (East): stays in Atlanta
+M4,move_sd,33340-SD015,33340-D10,,Wauwatosa sub-district out of City of Milwaukee into touching suburban district (touches West Allis)
+M4,rename,district,33340-D10,"West Allis, Wauwatosa & Oak Creek",Wauwatosa (49k) now the second-largest place
+M4,move_sd,19100-SD024,19100-D63,,"Grand Prairie Dallas County part joins Best Southwest district (touches Cedar Hill & Duncanville); D63 186k->312k now in band, D64 266k"
+M4,rename,district,19100-D63,Grand Prairie & Best Southwest,now holds Grand Prairie East Side
+M4,new_sd,19100-SD010-01;19100-SD010-02;19100-SD010-03;19100-SD010-04;19100-SD010-05;48113-01-02315-01;48113-01-02315-02;48113-01-02315-03,,Dallas: West Dallas & North Oak Cliff,split 266k SD096 so D64 does not become a single-sub-district district (113k)
+M4,rename,subdistrict,19100-SD096,Dallas: Southwest Dallas & Red Bird,remaining southern part (153k)
+M4,rename,district,33100-D31,Miami & Key Biscayne,"Key Biscayne's only land link is via Virginia Key to Miami, so it cannot leave; renamed instead"
+M4,rename,subdistrict,33100-SD045,"Brickell, Coconut Grove & Key Biscayne",drop city-only label: holds Key Biscayne village
+M4,move_c,49035-01-35015-01,41620-SD013,,South Salt Lake out of Salt Lake City: Downtown & West Side into touching Millcreek sub-district (same district)
+M4,rename,subdistrict,41620-SD013,Millcreek & South Salt Lake,holds South Salt Lake
+L7,move_c,14260-SD004-04,14260-SD013,,"Garden City (13k, wedged between Boise areas) joins West Boise sub-district and Boise district"
+L7,rename,subdistrict,14260-SD013,West Boise & Garden City,holds Garden City
+L7,rename,district,14260-D05,Boise & Garden City,holds Garden City
+L7,rename,subdistrict,14260-SD010,"Eagle, Emmett & Star",Garden City left
+M7,move_t,51510980000,47900-SD010-08,,empty generated area North Alexandria: Del Ray (East) folded into touching Del Ray (Southeast)
+M8,move_t,48201980700,48201-04-04602b-01,,Downtown Houston Core merged into touching Downtown Houston (same county and sub-district; 15.5k)
+M8,move_t,24033980000,24033-02-01101-03,,"UMD College Park Campus merged into College Park (32.9k, under 45k); College Park city now in one area"
+L1,merge_sd,37340-SD011,37340-SD009,,Micco (10k) merged into touching West Melbourne & Grant-Valkaria (55k)
+L1,rename,subdistrict,37340-SD009,"West Melbourne, Micco & Grant-Valkaria",holds Micco
+L1,merge_sd,18140-SD035,18140-SD037,,"Columbus Far West & Lake Darby (18k) merged into touching Columbus: Hilltop, Westland & Franklinton (208k, under 210k)"
+L2,move_c,38060-SD025-06,38060-SD056,,Far North Scottsdale to touching Anthem/Cave Creek sub-district (same district)
+L2,move_c,04013-04-00112-05,38060-SD056,,"Pinnacle Peak Village too, so Scottsdale & Fountain Hills falls to 269k (one area alone left it at 307k); Paradise Valley/Rio Verde only touch Phoenix/Mesa-named units"
+L2,rename,subdistrict,38060-SD056,"Far North Scottsdale, Anthem & Cave Creek",now holds far north Scottsdale
+L2,new_sd,12103-01-10307-07;12103-01-10307-08;12103-01-10307-09;12103-01-10307-10;12103-01-10308-03;12103-01-10308-04;45300-SD022-01;45300-SD023-01;12103-01-10308-01,,"Downtown St. Petersburg, Gulfport & Beaches",St. Petersburg split north/south (south 150k)
+L2,rename,subdistrict,45300-SD023,St. Petersburg: Northeast & Tyrone,north part (152k)
+L2,move_c,10740-SD010-05,10740-SD009,,rural East Mountains (El Tablazon) to the rural Los Lunas/Belen/Torrance sub-district (touches Torrance County)
+L2,move_c,10740-SD010-03,10740-SD014,,"South Valley (North), unincorporated South Valley CDP, out of Albuquerque-named unit into South Valley (31k->55k, fixes its below-band size); SD012 229k->189k"
+L2,move_t,35001980300,35001-01-00705-04,,3-resident tract in the South Valley (North) area touches only Near Heights areas: stays in Albuquerque
+L2,rename,subdistrict,10740-SD012,Albuquerque: Near Heights & Foothills,East Mountains and South Valley left
+L7,move_c,40017-07,36420-SD001,,"Mustang (Canadian County) joins touching Far West OKC/El Reno sub-district; D19 158k->181k, above its 160k floor; D16 City named unit loses a separate town"
+L7,rename,subdistrict,36420-SD001,"Far West Oklahoma City, Mustang & El Reno",holds Mustang
+L7,rename,district,36420-D19,"Yukon, Mustang & El Reno",holds Mustang
+L7,rename,subdistrict,36420-SD015,Oklahoma City: Wheatland & Lillard Park,Mustang left
+M3,merge_sd,26420-SD096,26420-SD097,,Pearland's Brazoria part whole: West Pearland & Manvel merged with Central & East Pearland (157k); West Pearland areas do not touch SD097 without Brookside Village
+M3,rename,subdistrict,26420-SD097,Pearland & Manvel,merged sub-district
+M3,move_c,34980-SD006-03,34980-SD007,,Franklin TN area into Franklin sub-district
+M3,move_c,34980-SD006-08,34980-SD007,,East Franklin (South) into Franklin (122k); Spring Hill & Thompson's Station 52k
+M3,resolve,33100-SD026-10,,,"declined: West Palm Beach (Far West, North) does not touch West Palm Beach & Palm Beach (separated by the Grassy Waters catchment and Haverhill/Riviera Beach areas)"
+M3,resolve,36740-SD020-01,,,"declined: Ocoee's tracts south of SR 50 (in Ocoee, Bay Hill & Windermere) touch no Ocoee area or Pine Hills/Apopka/Ocoee sub-district"
+M3,move_t,12115002746,35840-SD007-04,,"North Port tract (7k) out of Southwest Venice & North Port into touching North Port (East, Southeast); NP tract 002731 (4.7k, in Plantation & Warm Mineral Springs) touches no North Port area and stays"
+M3,rename,community,35840-SD006-05,Venice,North Port tract left; now Venice city only (30k)
+M3,move_c,34980-SD003-02,34980-SD002,,Far West Murfreesboro into Murfreesboro (towns list)
+M3,move_c,34980-SD003-06,34980-SD002,,"North Murfreesboro into Murfreesboro (185k, under 210k): city whole"
+L1,merge_sd,34980-SD024,34980-SD022,,"Cannon County (14k, below band) merged into touching outer Rutherford sub-district, which falls to 38k after the Murfreesboro moves (52k together)"
+M3,rename,subdistrict,34980-SD022,Outer Rutherford & Cannon County,West Murfreesboro left; Cannon County joined
+M3,rename,subdistrict,34980-SD023,Smyrna & North Rutherford,North Murfreesboro left
+M3,move_c,19100-SD018-03,19100-SD059,,Northwest Denton (10.8k of Denton) into Denton & Corinth (212k); Sanger and Krum come with it
+M3,rename,subdistrict,19100-SD058,"Lake Dallas, Savannah & Pilot Point",Sanger left with Northwest Denton
+M3,move_c,19100-SD031-01,19100-SD081,,Far North Grand Prairie (Tarrant) from North Arlington into Grand Prairie: West & South (same district)
+M3,resolve,Conroe,,,declined: Far South Conroe (8k in The Woodlands) touches no Conroe sub-district area
+M3,resolve,Melbourne,,,declined: Melbourne's 7k beachside tract is across the Indian River; stays with Indian Harbour Beach and the beaches
+M3,resolve,Plano;Irving;Chandler;Gilbert,,,"declined: Plano (329k activity) is over the 300k ceiling; Irving 296k, Chandler 288k, Gilbert 279k would sit at the ceiling and need a redraw (Chandler D38 would become single-sub-district); each is split into two sub-districts inside one district"
+M3,resolve,district splits,,,"declined: Columbus, Nashville, Albuquerque and Oklahoma City exceed their district ceilings; Fresno (579k) fits under 640k but making it one district is an M1-scale redraw outside this pass; Atlanta's DeKalb remnant (Emory annexation, 7k) touches no other Atlanta area"
+M6,move_t,37119005829;37119005826,16740-SD018-03,,Pineville whole: its 2.8k NE fragment and the 3.2k Charlotte tract between them join Pineville (Central) (17.5k)
+M6,rename,community,16740-SD018-03,Pineville,whole town
+M6,resolve,Stallings;Seal Beach;Laguna Hills;Royse City;Warr Acres;Doraville;Carrollton;Riverdale,,,"declined: in each the minor part touches no tract of the town's main community area, so a re-merge would make a two-piece area"

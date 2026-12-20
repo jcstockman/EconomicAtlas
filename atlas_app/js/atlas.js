@@ -129,7 +129,7 @@
       <h2>Metro Economic Atlas</h2>
       <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized community areas.</p>
       <div class="hstart">
-        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, sub-districts and community areas, with every pillar and 70 indicators.</span></button>
+        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, sub-districts and community areas, with every pillar and 82 indicators.</span></button>
         <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
@@ -144,7 +144,7 @@
         <dt>Geography</dt><dd>OMB areas (counties, metro and micro areas, divisions, combined areas) and the atlas geography: metro areas of 500k+, sub-metros, districts, atlas units (large counties cut into pieces), subareas inside them, and community areas (official neighbourhoods or like tracts grouped, mostly 12,000–50,000 residents) inside those.</dd>
         <dt>Estimated values</dt><dd>Some county-only sources (BEA, QCEW) are shared to pieces, sub-districts and community areas by allocation keys; they are marked estimated or keyed, and keyed values are not ranked.</dd>
       </dl>
-      <p class="note">Race and ethnicity are never used to rank or type places. <button type="button" class="lnk" data-p="about">About the atlas, sources and method changes</button></p>
+      <p class="note">Race and ethnicity never enter pillar points, scores or groupings; typologies may use them. The Metro Viewer shows them and, unless you switch it off, compares them like its other indicators. <button type="button" class="lnk" data-p="about">About the atlas, sources and method changes</button></p>
     </div>`;
   }
 
@@ -165,7 +165,7 @@
       <h3>Rules</h3><ul>
         <li>Each data series counts once, in one pillar.</li>
         <li>Context layers and outcomes are described, never turned into points.</li>
-        <li>Race and ethnicity are shown as values but never used to rank, type or score places.</li>
+        <li>Race and ethnicity never enter pillar points, scores, indices or groupings. Typologies may use them (the owner’s rule, 2026-12-19; none does yet). The Metro Viewer shows the census groups’ shares and, while “Compare by race and ethnicity” is on (the default), ranks, maps and matches similar areas on them like its other indicators; switched off, they are shown on fixed bands with no rank and left out of similar areas.</li>
         <li>The Composite and Regions are views you control, not official rankings.</li></ul>
       <h3>Sources by pillar</h3><table class="spec"><tbody>${srcs}</tbody></table>
       <details class="more"><summary>Method decisions and changes (${at.decisions.length})</summary><p class="note">In the order adopted; a later decision can supersede an earlier one, as marked.</p><ul>${dec}</ul></details>
@@ -204,7 +204,7 @@
     home: 'Economic indices of US metro areas: what each metro economy does, how strong it is at it, and how its residents are doing.',
     cpi: 'Corporate Power: where America\u2019s largest companies are run from, and where they operate. <b>1,000</b> points from <b>3,071</b> companies (\u221arevenue), placed at headquarters, divisions and major sites, summed to counties, metros and the atlas geography. The company ledger, with sectors and control flows, is one link away.',
     about: 'About the atlas: how pillars are built, the rules they follow, their sources and the record of method changes.',
-    metro: 'Metro Viewer: one metro area at a time, from the metro to its sub-metros, districts, sub-districts and community areas, with <b>82</b> Context and Outcomes indicators (adult health, income inequality, presidential votes and religion among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>612</b> districts, <b>2,158</b> sub-districts (whole towns and city parts, geography release 3.3) and <b>13,736</b> neighbourhood-sized community areas.',
+    metro: 'Metro Viewer: one metro area at a time, from the metro to its sub-metros, districts, sub-districts and community areas, with <b>82</b> Context and Outcomes indicators (adult health, income inequality, presidential votes and religion among them), settlement types, the most similar areas anywhere in the atlas, and every pillar\u2019s points. <b>113</b> metro areas of 500k+, <b>614</b> districts, <b>2,158</b> sub-districts (whole towns and city parts, geography release 3.4) and <b>13,681</b> neighbourhood-sized community areas.',
     base: 'Economic Base: the size of each economy (GDP, income, population, jobs). A context layer for every other pillar; shown, not ranked.',
     labor: 'Talent: where the skills are (degree holders and skilled occupations) and how fast young firms hire. Its headline is size-adjusted, since talent follows population closely. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
     tech: 'Technology & Information: where software, data and telecommunications are made and run, and where computing and electronics are invented: tech jobs, their pay and technology patents. <b>1,000</b> points across <b>3,144</b> counties, summed to metros, divisions and CSAs, and to the atlas geography (metro areas, sub-metros, districts, atlas units).',
@@ -313,6 +313,18 @@
       A.reg = await getJSON('data/registry.json');
       renderBar(); route();
       window.addEventListener('hashchange', route);
+      // phones (UX review 2026-12-19, H3): toolbars fold behind "Map options" keeping their first control, and the
+      // header description shows two lines until tapped
+      const fold = () => document.querySelectorAll('.toolbar').forEach(tb => {
+        if (tb.classList.contains('tb-fold') || tb.children.length < 3) return;
+        tb.classList.add('tb-fold');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pvbtn tb-more'; b.setAttribute('aria-expanded', 'false'); b.textContent = 'Map options ▾';
+        b.addEventListener('click', () => { const o = tb.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Fewer options ▴' : 'Map options ▾'; });
+        tb.children[0].after(b);
+      });
+      fold(); new MutationObserver(fold).observe(document.body, { childList: true, subtree: true });
+      const sub = document.querySelector('header.top .sub');
+      if (sub) sub.addEventListener('click', () => sub.classList.toggle('open'));
     } catch (e) {
       $('#view').innerHTML = '<div class="inner"><p class="note">The atlas registry could not be loaded: ' + esc(e.message) + '</p></div>';
     }

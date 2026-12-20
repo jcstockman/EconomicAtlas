@@ -144,6 +144,33 @@ SUPERSECTORS = {"1011": "Natural resources and mining", "1012": "Construction", 
                 "1026": "Leisure and hospitality", "1027": "Other services", "1029": "Unclassified"}
 BEA_COMP = {"bea_gdp": ("CAGDP2", "1"), "bea_gdp_real": ("CAGDP9", "1"), "bea_personal_income": ("CAINC4", "10"),
             "bea_population": ("CAINC4", "20"), "bea_transfers": ("CAINC4", "47"), "bea_earnings_pow": ("CAINC4", "35")}
+SECT = ["qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS]
+def rake_sectors(kids, parent, it=60):
+    """(2026-12-19 review) sector jobs and the total are shared by different keys, so a small area's sectors could add
+    to 300% of its jobs. Iterative proportional fitting: each child's sectors add to its total jobs, each sector adds
+    to the parent's, then the rows are made exact."""
+    cols = [n for n in SECT if parent.get(n) is not None]
+    if not cols or parent.get("qcew_jobs") in (None, 0) or any(k.get("qcew_jobs") is None for k in kids):
+        return
+    P = parent["qcew_jobs"]; share = sum(parent[n] for n in cols) / P if P else 0
+    rows = [k["qcew_jobs"] * share for k in kids]
+    M = [[max(0.0, k.get(n) or 0.0) for n in cols] for k in kids]
+    for i, r in enumerate(M):   # a child with jobs but no sector keys starts from the parent's mix
+        if rows[i] > 0 and not sum(r):
+            M[i] = [parent[n] for n in cols]
+    for _ in range(it):
+        for i, r in enumerate(M):
+            s_ = sum(r); M[i] = [x * rows[i] / s_ if s_ else 0.0 for x in r]
+        for j, n in enumerate(cols):
+            s_ = sum(M[i][j] for i in range(len(M))); f = parent[n] / s_ if s_ else 0.0
+            for i in range(len(M)):
+                M[i][j] *= f
+    for i, k in enumerate(kids):
+        s_ = sum(M[i]); f = rows[i] / s_ if s_ else 0.0
+        for j, n in enumerate(cols):
+            k[n] = M[i][j] * f
+
+
 
 # measures (measures.yaml, docs/specs/layers.md): the single registry of every measure's rollup rule and tier; the
 # catalogue and themes below are read from it, so every level (and any custom area) is rolled up the same way
@@ -317,8 +344,16 @@ def main():
     for g, k in unit_of.items():
         if g in tre and units[k]["unit_type"] == "piece":
             tbase[k] += tre[g][2]
+    # (2026-12-19 review) a piece of a county with no sub-county tract estimates takes its share of the county's base by
+    # 2020 census population, not the whole county's base (which made 9 newly split counties' growth negative)
+    cp20 = collections.Counter()
     for k, u in units.items():
-        comp[k]["pop_base2020"] = tbase[k] if k in tbase else float(est[u["county_fips"]][0])
+        if u["unit_type"] == "piece" and k not in tbase:
+            cp20[u["county_fips"]] += float(u["pop2020"])
+    for k, u in units.items():
+        b0 = float(est[u["county_fips"]][0])
+        comp[k]["pop_base2020"] = tbase[k] if k in tbase else b0 * float(u["pop2020"]) / cp20[u["county_fips"]] \
+            if u["unit_type"] == "piece" and cp20[u["county_fips"]] else b0
     # subareas: 2020 count, estimates base and 2025 estimate from their tracts; 2025 rounded by largest remainder within
     # each piece, so a piece's subareas add up to its 2025 estimate
     s20, sbase, s25 = collections.Counter(), collections.Counter(), collections.Counter()
@@ -561,13 +596,49 @@ def main():
             c["_private"] = e
         elif r["level"] == "supersector" and r["own_code"] == "5":
             c[f"qcew_jobs_{r['industry_code']}"] = e
+    # (2026-12-19 review) cells BLS withholds are estimated from what it publishes: the withheld ownerships share the total
+    # less the published ones, and the withheld supersectors share the private total less the published ones, each by its
+    # national total (published cells), so a county with one withheld cell no longer blanks its metro's industry shares
+    own = collections.defaultdict(dict)
+    for r in csv.DictReader(open(os.path.join(R, "data", f"qcew_{QCEW_YEAR}_units.csv"))):
+        if r["level"] == "ownership":
+            own[r["unit_id"]][r["own_code"]] = num(r["emplvl"])
+    nat_own, nat_ss = collections.Counter(), collections.Counter()
     for k in units:
-        c = comp[k]; pv = c.pop("_private", None)
-        c["qcew_jobs_gov"] = None if c["qcew_jobs"] is None or pv is None else c["qcew_jobs"] - pv  # total - private
-        if c["qcew_jobs"] is not None:
+        for o, v in own[k].items():
+            nat_own[o] += v or 0.0
+        for s in SUPERSECTORS:
+            nat_ss[s] += comp[k].get(f"qcew_jobs_{s}") or 0.0
+    def share_out(resid, keys, nat):
+        w = sum(nat[x] for x in keys) or len(keys)
+        return {x: max(0.0, resid) * (nat[x] if sum(nat[y] for y in keys) else 1.0) / w for x in keys}
+    QCEW_FILLED = collections.Counter()
+    for k in units:
+        c = comp[k]; pv = c.pop("_private", None); tot = c["qcew_jobs"]
+        if tot is not None and pv is None and own[k]:
+            wh = [o for o, v in own[k].items() if v is None]
+            if "5" in wh:
+                pv = share_out(tot - sum(v for v in own[k].values() if v is not None), wh, nat_own)["5"]; QCEW_FILLED["private"] += 1
+        c["qcew_jobs_gov"] = None if tot is None or pv is None else tot - pv  # total - private
+        if tot is not None:
             for s in SUPERSECTORS:
                 if f"qcew_jobs_{s}" not in c:
                     c[f"qcew_jobs_{s}"] = 0.0  # no row: no private jobs in that supersector
+            wh = [s for s in SUPERSECTORS if c[f"qcew_jobs_{s}"] is None]
+            if wh and pv is not None:
+                for s, v in share_out(pv - sum(c[f"qcew_jobs_{x}"] for x in SUPERSECTORS if x not in wh), wh, nat_ss).items():
+                    c[f"qcew_jobs_{s}"] = v
+                QCEW_FILLED["supersector cells"] += len(wh)
+    print("QCEW withheld cells estimated:", dict(QCEW_FILLED), flush=True)
+    # pieces of a county: sectors and total are shared among them by different keys, so each county's pieces are raked to
+    # their own totals and the county's sector totals (2026-12-19 review)
+    byc = collections.defaultdict(list)
+    for k, u in units.items():
+        if u["unit_type"] == "piece" and comp[k]["qcew_jobs"] is not None:
+            byc[u["county_fips"]].append(comp[k])
+    for c_, ks in byc.items():
+        par = {n: (None if any(x[n] is None for x in ks) else sum(x[n] for x in ks)) for n in SECT + ["qcew_jobs"]}
+        rake_sectors(ks, par)
     # BEA, latest year: 2025 since 2026-12-02 (combined areas: kept apart, used where a level holds all their members)
     combos = collections.defaultdict(set)
     for r in csv.DictReader(open(os.path.join(R, "data", "bea_units.csv"))):
@@ -583,7 +654,16 @@ def main():
             if t2 == t:
                 for cb in combos:
                     combo_val[cb][name] = data.get(cb, {}).get(l)
-    combo_of = {m: cb for cb, ms in combos.items() for m in ms}
+    # (2026-12-19 review) a BEA combined area (Virginia county-city areas, Maui + Kalawao) is shared among its members as
+    # the pillars share it: GDP and earnings by QCEW wages, income, transfers and population by residents (estimated)
+    for cb, ms in combos.items():
+        wg = {m: comp[m]["qcew_wages"] or 0.0 for m in ms}; pp = {m: comp[m]["pop2025"] or 0.0 for m in ms}
+        for name in BEA_COMP:
+            v = combo_val[cb].get(name); w = wg if name in ("bea_gdp", "bea_gdp_real", "bea_earnings_pow") and sum(wg.values()) else pp
+            for m in ms:
+                comp[m][name] = None if v is None or not sum(w.values()) else v * w[m] / sum(w.values())
+    print("BEA combined areas shared among members:", len(combos), "areas,", sum(len(ms) for ms in combos.values()), "units", flush=True)
+    combos, combo_of = collections.defaultdict(set), {}
 
     names = ["pop2020", "pop2025", "pop_base2020", "land_sqmi", "park_sqmi", "inst_sqmi", "resland_sqmi"] + list(ACS_COMP) + ["acs_commuters"] + list(OUT_COMP) + PLACES_COMP + SETTLE_COMP + SETTLE2_COMP + list(POL_COMP) + ["qcew_estabs", "qcew_jobs", "qcew_wages",
              "qcew_job_weeks", "qcew_jobs_gov"] + [f"qcew_jobs_{s}" for s in SUPERSECTORS] + list(BEA_COMP)
@@ -611,16 +691,24 @@ def main():
     by_piece = collections.defaultdict(list)
     for pt in parts:
         by_piece[pt[1]].append(pt)
+    partv = collections.defaultdict(dict)
     for n in [x for x in names if x.startswith("qcew_") or x in BEA_COMP]:
         if n == "qcew_job_weeks":
             continue
         kv = spop if n == "bea_population" else keyed(SKEY[n])
-        acc = {}
         for p, ss in by_piece.items():
             v = comp[p][n]; t = sum(kv[pt] for pt in ss); w = kv if t > 0 else spop; t = t if t > 0 else sum(spop[pt] for pt in ss)
             for pt in ss:
-                x = None if v is None else v * w[pt] / t if t else None
-                acc[pt[0]] = x if pt[0] not in acc else (None if acc[pt[0]] is None or x is None else acc[pt[0]] + x)
+                partv[pt][n] = None if v is None else v * w[pt] / t if t else None
+    for p, ss in by_piece.items():
+        rake_sectors([partv[pt] for pt in ss], comp[p])
+    for n in [x for x in names if x.startswith("qcew_") or x in BEA_COMP]:
+        if n == "qcew_job_weeks":
+            continue
+        acc = {}
+        for pt, d in partv.items():
+            x = d.get(n)
+            acc[pt[0]] = x if pt[0] not in acc else (None if acc[pt[0]] is None or x is None else acc[pt[0]] + x)
         for sa in sub_piece:
             scomp[sa][n] = acc.get(sa)
     for sa in sub_piece:
@@ -648,6 +736,12 @@ def main():
             t = t if t > 0 else sum(cpop[k] for k in ks)
             for k in ks:
                 ccomp[k][n] = None if v is None else v * w[k] / t if t else None
+                # (2026-12-19 review) income shared by residents' income keys: an area with residents but no income key
+                # (group quarters; Suffolk tracts the ACS file leaves out) is left blank rather than shown as $0
+                if n in ("bea_personal_income", "bea_transfers") and t > 0 and kv is not cpop and not kv[k] and cpop[k] > 0:
+                    ccomp[k][n] = None
+    for p, ks in cpar.items():
+        rake_sectors([ccomp[k] for k in ks], scomp[p] if p in scomp else comp[p])
     for k in comm_head:
         j = ccomp[k]["qcew_jobs"]; ccomp[k]["qcew_job_weeks"] = None if j is None else j * 52
     with open(os.path.join(HERE, "components_communities.csv"), "w", newline="") as fh:   # QCEW and BEA columns modelled
@@ -679,6 +773,7 @@ def main():
             out[n] = None if any(v is None for v in vs) else sum(vs)
         return out
 
+    RATE_OVER = collections.Counter()
     def indicators(c):
         row = {}
         for iid, _, unit, kind, nu, de, sc, *_ in CATALOGUE:
@@ -696,8 +791,14 @@ def main():
                 n_, d_ = c[nu], c[de]
                 if n_ is None or not d_:
                     row[iid] = ""
+                elif iid == "turnout_2024" and not n_:
+                    row[iid] = ""   # no presidential votes recorded (Puerto Rico, uninhabited areas): not 0%
                 else:
                     v = (n_ / d_ - 1) * sc if kind == "change" else n_ / d_ * sc
+                    # (2026-12-19 review) a share over 100% comes from a numerator and denominator that do not match
+                    # (votes cast where voters live elsewhere, congregations counted where they meet): left blank
+                    if unit == "%" and kind == "rate" and v > 100.5:
+                        row[iid] = ""; RATE_OVER[iid] += 1; continue
                     row[iid] = round(v) if unit.startswith("$") or unit == "per sq mi" else round(v, 1 if unit == "minutes" else 2)
         return row
 
@@ -771,6 +872,7 @@ def main():
             w = csv.DictWriter(fh, list(out[0])); w.writeheader(); w.writerows(out)
         blanks[lvl] = {i: sum(r[i] == "" for r in out) for i in iids}
         print(f"{lvl}: {len(out):,} rows", flush=True)
+    print("rates over 100% left blank:", dict(RATE_OVER), flush=True)
     # national row: every unit (BEA without Puerto Rico, which it does not cover)
     # (2026-12-01) the 50 states and DC, as the pillar views' national figures (Puerto Rico had been counted outside BEA)
     us_units = sorted(u for u in units if u[:2] != "72")

@@ -23,7 +23,7 @@ Run order (`make typologies CACHE=...`, before `make keys`):
    names in `regions/metros/job_centre_names.csv` (by top tract; `carry_centre_names.py` carries them when a centre's
    top tract changes).
 6. `check_typologies.py`: payroll moves balance, every item named and unique in its metro, one CBD per metro, types
-   valid, no tract in two clusters, no race, ethnicity, birthplace, vote or religion field read.
+   valid, no tract in two clusters, no birthplace, vote or religion field read (race and ethnicity may be used since 2026-12-19).
 7. `regions/atlas/build_map_layers.py --typologies-only` writes the centres and districts into the Metro Viewer's
    per-metro layer files (`layer_features.py`).
 

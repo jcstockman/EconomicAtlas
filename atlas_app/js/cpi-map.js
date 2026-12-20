@@ -295,7 +295,7 @@ function layout() {
   gBase.append('path').attr('class', 'states').attr('d', path(states));
   render();
 }
-const zoom = d3.zoom().scaleExtent([1, 24]).on('zoom', e => { root.attr('transform', e.transform); K = e.transform.k; sizeMarks(); });
+const zoom = d3.zoom().filter((ev) => (!ev.ctrlKey || ev.type === 'wheel') && !ev.button && !(ev.type === 'touchstart' && ev.touches.length < 2 && matchMedia('(max-width: 860px)').matches)).scaleExtent([1, 24]).on('zoom', e => { root.attr('transform', e.transform); K = e.transform.k; sizeMarks(); });
 svg.call(zoom).on('dblclick.zoom', null);
 document.getElementById('zin').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.8);
 document.getElementById('zout').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8);

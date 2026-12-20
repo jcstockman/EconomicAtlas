@@ -16,7 +16,7 @@ Owner's request: "Plan atlas integration". Nothing here is built yet; the open d
 | Local momentum: 7 grades + driver | community, sub-district | Metro Viewer shade "Job momentum 2019-24", area panels | LODES 8 WAC 2019 and 2024 |
 | Metro momentum: 7 grades + driver | metro and micro area, county | Economic Base view, next to the growth pattern | QCEW 2019 and 2025 pillar jobs |
 
-Rules kept: no typology reads race, ethnicity, birthplace, vote or religion fields (checked by script). The
+Rules kept: no typology reads birthplace, vote or religion fields (checked by script); since 2026-12-19 typologies may use race and ethnicity (owner's rule; none does yet). The
 neighbourhood type is the one typology built from census context measures; that is recorded as an exception to the
 rule that context measures stay out of typologies.
 

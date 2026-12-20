@@ -1,0 +1,155 @@
+flag,op,a,b,name,note
+M6,move_t,06071010426;06071010432;06071010433;06071010434;06071010415;06071010422,40140-SD006-04,,Twentynine Palms: all city tracts into one area (27.0k)
+M6,move_t,06071010419;06071010420,40140-SD006-02,,Joshua Tree tracts join the Homestead Valley remainder; 40140-SD006-03 ends
+M6,rename,community,40140-SD006-02,Joshua Tree & Homestead Valley,leftover area no longer holds Twentynine Palms (15.5k)
+M6,resolve,37980-SD007-03,,,"Northampton Township PA (37980) is 35.1k with Churchville and Village Shires (unlabelled CDP tracts, 39.6k by census); over 35k, and its west tracts reach the east part only through Churchville, so it stays in two areas"
+M6,move_t,36027140700;36027140801,36027-02804-03,,"Town of Poughkeepsie: south town tracts join Spackenkill & Crown Heights (20.8k), so the town (45.8k with its CDPs, too big for one area) is in two areas instead of three"
+M6,move_t,36027190301;36027190401,28880-SD006-03,,Wappinger town: both parts in one area with Wappingers Falls (16.6k); 28880-SD006-02 ends
+M6,rename,community,28880-SD006-03,Wappinger & Wappingers Falls,whole Wappinger town
+M6,rename,community,36027-02804-03,South Poughkeepsie & Spackenkill,now holds the south part of the Town of Poughkeepsie
+M6,resolve,28880-SD005-01,,,"Hyde Park NY (28880): its enclosed tract reaches the main area only through Hyde Park CDP, and moving both splits Haviland from Fairview; the whole town (21k) with Haviland would leave Fairview (7.2k) without a home under 35k"
+M6,resolve,,,,"Lower Paxton Township (25420) is about 55k with Colonial Park, Paxtonia and Linglestown (CDP tracts unlabelled); over 35k and its two labelled pieces do not touch"
+M6,move_t,26125140600;26125140700;26125140800;26125981300;26125981500,26125-02-02904-08,,Auburn Hills: south part and Oakland University campus (2.9k residents; only link between the parts) join the city area (26.2k); 19820-SD005-01 and 26125-02-02904-09 end
+M6,rename,community,26125-02-02904-08,Auburn Hills & Oakland University,whole city
+M6,resolve,,,,"Wallingford CT (35300) is 44.7k with Wallingford Center CDP (19.6k, unlabelled tracts); over 35k so it stays in three areas"
+M6,resolve,,,,"Brownstown Township (19820) is two detached pieces split by Woodhaven and Flat Rock; the southeast piece cannot join the northwest area contiguously"
+M6,move_t,17111871205;17111871207;17111871107,16980-SD039-02,,Lake in the Hills: far-east part joins the main area (34.7k); 16980-SD039-04 ends
+M6,move_t,17111871112,16980-SD039-03,,Lakewood village joins Central Crystal Lake so Lake in the Hills fits under 35k
+M6,rename,community,16980-SD039-02,Lake in the Hills,whole village
+M6,rename,community,16980-SD039-03,"Central Crystal Lake, Woodstock & Lakewood",now holds Lakewood
+M6,resolve,,,,"Georgetown Township (24340) is about 54k with Jenison (unlabelled CDP tracts); over 35k, and taking its Hudsonville-side tracts would leave Hudsonville city under 10k"
+M6,move_t,42095017403;42095017404,10900-SD006-07,,Palmer Township: both parts in one area with Wilson (28.3k); 10900-SD006-06 ends
+M6,move_t,42095017101,10900-SD003-07,,Forks Township tract joins the rest of Forks (Chestnut Hill)
+M6,rename,community,10900-SD003-07,"Forks, Washington & Lower Mount Bethel",now holds all of Forks Township
+M6,move_t,37101040209;37101041005,39580-SD003-01,,Clayton: both parts in one area (34.4k); 39580-SD003-02 ends
+M6,rename,community,39580-SD003-01,Clayton,whole town
+M6,move_t,42003451101;42003451104;42003452000,38300-SD006-03,,Moon Township: both parts and Findlay in one area (33.0k); 38300-SD006-01 ends
+M6,rename,community,38300-SD006-03,Moon & Findlay Townships,whole of Moon with Carnot-Moon and Findlay
+M6,move_t,34015500703;34015500704;34015500705,37980-SD033-01,,Mantua tracts join Pitman & Sewell (Sewell is in Mantua) to make room for West Deptford
+M6,move_t,34015500100;34015500201;34015500202;34015500205;34015500300,37980-SD032-12,,"West Deptford: both parts with Thorofare (in the township, the link between them), Westville and National Park in one area (30.4k); 37980-SD032-14 ends"
+M6,rename,community,37980-SD032-12,"West Deptford, Westville & National Park",whole township
+M6,move_t,34015500400,37980-SD032-08,,Paulsboro joins East Greenwich; 37980-SD032-10 ends
+M6,rename,community,37980-SD032-08,East Greenwich & Paulsboro,now holds Paulsboro
+M6,rename,community,37980-SD033-01,"Mantua, Pitman & Sewell",now holds Mantua
+M6,resolve,,,,"Enfield CT (25540) is about 42k with Thompsonville, Southwood Acres and Hazardville (unlabelled CDP tracts); over 35k"
+M6,move_t,17089852101,16980-SD022-08,,South Elgin: southwest part joins the main area
+M6,move_t,17089851912,16980-SD022-08,,"Far West Elgin tract links the southwest part to the main area, so it joins too (31.2k); 16980-SD022-06 ends"
+M6,rename,community,16980-SD022-08,South Elgin,whole village
+M6,resolve,34023-00901-02,,,"Old Bridge Township (35620) is about 66k with Madison Park and Laurence Harbor (unlabelled CDP tracts); over 35k"
+M6,move_t,21117063608;21117065501;21117065502,17140-SD007-03,,Erlanger: southeast tract (it touches the main area only through Edgewood) joins with all of Edgewood (33.7k); 17140-SD007-05 ends
+M6,move_t,21117066801,17140-SD007-06,,leftover south Covington tract joins Taylor Mill & Fort Mitchell
+M6,rename,community,17140-SD007-03,"Erlanger, Edgewood & Lakeside Park",whole Erlanger and Edgewood
+M6,move_t,45015020505;45015020601,45015-02201-03,,Moncks Corner: southern town tract joins the main area via the tract between them (27.9k)
+M6,move_t,45015020602,16700-SD002-04,,remaining Moncks Corner-area tract joins Groomville; 16700-SD002-05 ends
+M6,rename,community,45015-02201-03,Moncks Corner,whole town
+M6,rename,community,16700-SD002-04,Groomville & Moncks Corner (South),no longer holds the town
+M6,resolve,35620-SD126-04,,,"Hillsborough Township NJ (35620) is about 43k with Blackwells Mills, Neshanic Station and Belle Mead (unlabelled CDP tracts); over 35k"
+M6,move_t,17097864511;17097864512;17097864514,16980-SD055-03,,Vernon Hills: southeast part and the tracts linking it join the main area (32.0k); 16980-SD040-08 ends
+M6,move_t,17097866200,16980-SD057-03,,leftover southwest Lake Forest tract joins Lake Forest
+M6,rename,community,16980-SD055-03,Vernon Hills,whole village
+M6,resolve,42091-03116-03,,,"Lower Merion Township (37980) is about 63k; over 35k"
+M6,resolve,35620-SD027-03,,,"Ramapo town (35620) is about 148k with its villages (Spring Valley, Airmont, New Hempstead etc.); the labelled pieces are its unincorporated balance; over 35k"
+M6,move_t,36087012505;36087012111,35620-SD027-03,,Airmont village: both tracts in one area; Viola (Ramapo) moves too since it would be cut off (20.9k)
+M6,rename,community,35620-SD027-04,Chestnut Ridge,no longer holds Airmont or Viola
+M6,rename,community,35620-SD027-03,"Airmont, Ramapo & Viola",whole Airmont village
+M6,move_t,24013507801;24013507702,24013-03,,Westminster MD: southeast city tract and the tract linking it join the main area (24.7k)
+M6,rename,community,24013-03,Westminster,whole city
+M6,resolve,35620-SD030-02,,,"Mount Pleasant town NY (35620) is about 44k with Pleasantville, Valhalla, Thornwood and Hawthorne; over 35k"
+M6,move_t,25005653101;25005653203;25005653102,39300-SD004-08,,Dartmouth: Smith Mills and Bliss Corner (unlabelled Dartmouth CDPs) and North Dartmouth join (34.8k); UMass Dartmouth campus stays a special area (would exceed 35k)
+M6,move_t,25005646101,39300-SD004-05,,North Westport joins Westport (16.8k); 39300-SD004-06 ends
+M6,rename,community,39300-SD004-08,Dartmouth,whole town except the UMass campus
+M6,move_t,34027044401;34027044503,35620-SD112-05,,Rockaway Township: northwest part and Mount Hope join the main area (32.7k)
+M6,move_t,34027045100,35620-SD112-02,,Wharton joins Dover; 35620-SD112-03 ends
+M6,rename,community,35620-SD112-02,Dover & Wharton,now holds Wharton
+M6,move_t,23005017305;23005017306,38860-SD001-04,,Scarborough ME: both parts in one area with Oak Hill (23.4k); 38860-SD001-02 ends
+M6,rename,community,38860-SD001-04,Scarborough,whole town
+M6,resolve,29183-01802-04,,,"Dardenne Prairie (41180): its two tracts do not touch each other, so it cannot be one contiguous area"
+M6,move_t,36067014300;36067014400;36067014500;36067014800;36067014900,45060-SD003-02,,De Witt town: all town tracts with De Witt CDP and East Syracuse in one area (25.5k); 36067-00703-05 and 45060-SD003-03 end
+M6,move_t,36067015400;36067015000;36067015201,45060-SD003-04,,"Minoa, Fayetteville and Manlius village join Manlius town (all in Manlius)"
+M6,rename,community,45060-SD003-04,"Manlius, Fayetteville & Minoa",whole Manlius town
+M6,resolve,16980-SD019-02,,,"Woodridge (16980): its north tract does not touch the main area; joining it through the unlabelled tract between would exceed 35k (36.6k)"
+M6,move_t,42029302104;42029302103,37980-SD018-04,,East Whiteland: both parts with Frazer in one area with Paoli and Malvern (24.1k)
+M6,rename,community,37980-SD018-04,"East Whiteland, Paoli & Malvern",now holds all of East Whiteland
+M6,rename,community,37980-SD018-01,"Charlestown, West Pikeland & Eagleview",no longer holds East Whiteland
+M6,move_t,37183054108;37183054112,37183-01-01204-03,,Knightdale: north town tract and the tract linking it join the main area (32.6k); 37183-01-01204-07 ends
+M6,move_t,37183054109,39580-SD001-04,,leftover tract joins South Raleigh (9.96k to 14.7k)
+M6,rename,community,37183-01-01204-03,Knightdale,whole town
+M6,move_t,21111009900;21111010001;21111010004,31140-SD011-03,,St. Matthews: east tract joins with Windy Hills (the link) and the rest of the small area (25.2k); 31140-SD011-05 ends
+M6,rename,community,31140-SD011-03,St. Matthews & Windy Hills,whole St. Matthews
+M6,resolve,35620-SD106-03,,,"Manchester Township NJ (35620) is about 45k with Crestwood Village and other CDPs; over 35k"
+M6,resolve,38300-SD025-04,,,"O'Hara Township (38300): its two tracts do not touch (Fox Chapel lies between)"
+M6,resolve,45060-SD005-01,,,"Lysander (45060): its two tracts do not touch (Baldwinsville and Radisson lie between)"
+M6,move_t,34025810401;34025810402,34025-01102-06,,Freehold Township: both parts with East Freehold in one area (23.3k); 34025-01102-04 ends
+M6,rename,community,34025-01102-06,Freehold Township,whole township area
+M6,resolve,16980-SD022-02,,,"North Aurora (16980): its west tract does not touch the main area"
+M6,resolve,14860-SD003-03,,,"Trumbull CT (14860) is about 37k with Daniels Farm and other CDPs; over 35k"
+M6,resolve,17031-02-03102-04,,,"Hanover Park (16980) spans Cook and DuPage counties; its two Cook pieces do not touch"
+M6,resolve,37980-SD009-02,,,"Bristol Township PA (37980) is about 54k with Levittown, Croydon and Fairless Hills; over 35k"
+M6,move_t,42091204101;42091204103;42091204104,37980-SD043-04,,Conshohocken joins Plymouth Township to make room for Whitemarsh
+M6,move_t,42091203000;42091203103;42091204007;42091204009;42091210300,37980-SD036-01,,Whitemarsh Township: both parts in one area with Plymouth Meeting and Flourtown (29.1k); 37980-SD036-02 ends
+M6,rename,community,37980-SD036-01,Whitemarsh Township & Plymouth Meeting,whole township
+M6,rename,community,37980-SD043-04,Plymouth Township & Conshohocken,now holds Conshohocken
+M6,move_t,42045403800;42045404103;42045404300,37980-SD013-05,,Ridley Township: both parts in one area with Prospect Park and Eddystone (31.0k); 37980-SD013-04 ends
+M6,rename,community,37980-SD013-05,"Ridley Township, Prospect Park & Norwood",whole Ridley labelled part
+M6,resolve,41180-SD006-03,,,"Ellisville (41180): its two tracts do not touch"
+M6,resolve,37980-SD013-10,,,"Darby Township PA (37980) is two detached pieces"
+M6,resolve,35620-SD017-03,,,"North Hempstead town (35620) is about 237k; the labelled pieces are scattered unincorporated balance"
+M6,resolve,29540-SD004-04,,,"Lancaster Township PA (29540): its south tract does not touch the main area"
+M6,resolve,17900-SD004-03,,,"Lexington SC (17900): its west tract does not touch the main town area"
+M6,move_t,42043024104;42043024400,25420-SD007-05,,Derry Township: both parts in one area with Hershey and Hummelstown (30.0k); 25420-SD007-03 ends
+M6,rename,community,25420-SD007-05,"Hershey, Derry Township & Hummelstown",whole township with Hummelstown
+M6,resolve,25540-SD010-05,,,"Simsbury (25540): its north tract reaches the main area only through Tariffville, and taking both would leave East Granby & Salmon Brook at 9.4k (below 10k)"
+M6,move_t,25023505201;25023505202,14460-SD013-03,,Scituate: south part and Scituate CDP join the main area (19.8k)
+M6,move_t,25023506205;25023506206,14460-SD013-04,,Ocean Bluff-Brant Rock joins the rest of Marshfield; 14460-SD013-05 ends
+M6,resolve,31140-SD013-01,,,"Shively (31140): its south tract does not touch the main area; joining through a Louisville tract would leave the West Core area at 7.6k"
+M6,move_t,34025806300;34025806400;34025806600;34025812400,34025-01103-04,,Ocean Township (Monmouth): both parts in one area with Oakhurst and Wanamassa (30.4k); 34025-01103-05 ends
+M6,rename,community,34025-01103-04,"Ocean Township, Oakhurst & Wanamassa",whole township
+M6,move_t,36067015800;36067016100;36067016200,45060-SD001-02,,Onondaga town: north tract with Nedrow and LaFayette join the main area (27.3k); 45060-SD001-03 ends
+M6,rename,community,45060-SD001-02,"Onondaga, LaFayette & Nedrow",whole town
+M6,move_t,36119012303;36119012301,35620-SD031-06,,North Castle: Armonk and the south tract join the main area (17.3k)
+M6,rename,community,35620-SD031-06,North Castle & Pound Ridge,now holds all of North Castle
+M6,rename,community,35620-SD030-04,Pleasantville & Mount Pleasant (Northeast),no longer holds Armonk
+M6,move_t,42091201411;42091203205;42091203207;42091203208,37980-SD035-06,,Whitpain Township: both parts in one area with Blue Bell (23.7k); 37980-SD035-07 ends
+M6,rename,community,37980-SD035-06,"Whitpain, Blue Bell & Fort Washington",whole township
+M6,move_t,42003426300;42003426400;42003426700,38300-SD011-01,,Shaler Township: north tract and Glenshaw join the main area (28.9k)
+M6,move_t,42003424000;42003425000,38300-SD025-02,,Etna and Sharpsburg join Fox Chapel & Aspinwall; 38300-SD011-03 ends
+M6,rename,community,38300-SD011-01,"Shaler Township, Glenshaw & Millvale",whole township
+M6,rename,community,38300-SD025-02,"Fox Chapel, Etna & Sharpsburg",now holds Etna and Sharpsburg
+M6,resolve,37980-SD041-05,,,"Douglass Township PA (37980): joining its two tracts leaves Halfway House & Stowe or Upper Hanover below 10k"
+M6,resolve,41180-SD006-09,,,"Town and Country (41180): its two tracts do not touch"
+M6,resolve,37135-04,,,"Carrboro (20500): its 1.9k tract does not touch the main area"
+M6,move_t,25005985600,25005-01002-01,,Easton MA: Stonehill College campus (5.9k residents) joins the town area (25.8k)
+M6,rename,community,25005-01002-01,Easton & Stonehill College,whole town
+M3,move_t,19153011028,19780-SD002-02,,West Des Moines: the 5.7k southeast area in the Indianola sub-district joins a West Des Moines area (19780-SD004-01 ends)
+M3,rename,community,19780-SD002-02,West Des Moines (South),now holds the southeast tract
+M3,move_c,19153-01503-10,19780-SD010,,Des Moines airport area would be cut off from its sub-district once the West Des Moines tract leaves; it joins the touching Des Moines south-side sub-district
+M3,move_t,19049050812,19780-SD002-01,,West Des Moines tract in Perry & Adel (36.1k) joins West Des Moines (West) in the same county (27.6k)
+M3,move_t,05143010508,05143-00202-01,,Fayetteville AR: the city tract in the Prairie Grove sub-district joins West Fayetteville (28.1k)
+M3,move_t,05143010515,22220-SD006-05,,leftover tract joins Farmington (East) (15.7k); 22220-SD006-03 ends
+M3,move_t,06001441503,41860-SD004-01,,Fremont: the city tract in the Hayward sub-district joins West Fremont: Albrae (26.1k)
+M3,move_t,06001437101;06001438400,41860-SD003-02,,leftover Hayward tracts join Southwest Hayward (25.7k); 41860-SD003-10 ends
+M3,move_t,09001020200;09001020302,14860-SD005-03,,Stamford: the two city tracts in the Greenwich sub-district join Far North Stamford (28.5k)
+M3,move_t,09001010202;09001010800,14860-SD004-04,,Cos Cob joins Riverside & Old Greenwich; 14860-SD004-03 ends
+M3,rename,community,14860-SD004-04,"Riverside, Old Greenwich & Cos Cob",now holds Cos Cob
+M3,move_t,06073021306,06073-02-07329-04,,Chula Vista: the city tract in Spring Valley (East) (38.2k) joins Eastlake Greens (21.0k)
+M3,merge_sd,41740-SD041,41740-SD042,,Chula Vista (activity about 264k) fits one sub-district (band 50-300k): its two sub-districts merge
+M3,rename,subdistrict,41740-SD042,Chula Vista,whole city
+M3,move_c,40900-SD016-01,40900-SD017,,Roseville: the 20.8k area (15.9k Roseville) joins the Roseville sub-district (181k)
+M3,rename,subdistrict,40900-SD016,Lincoln,now only Lincoln areas
+M3,move_t,28049010801;28049010808;28049010809,27140-SD005-01,,Jackson MS: the city tracts in Byram & Far Southwest Jackson join Far Southwest Jackson (25.6k)
+M3,rename,community,27140-SD004-05,Byram,now only Byram (11.3k)
+M3,move_t,28049001400,27140-SD005-04,,Jackson MS: the 3.1k East Jackson area in the Pearl sub-district joins Northeast Jackson (23.2k); 27140-SD002-01 ends
+M3,resolve,45079-01401-06,,,"Columbia SC (17900): its 6.2k tract in Northeast Columbia does not touch the Columbia sub-district (Fort Jackson and Forest Acres lie between)"
+M3,resolve,39113-03703-02,,,"Dayton (19430): Far Northeast Dayton (10.3k) does not touch the Dayton sub-district"
+M3,resolve,16980-SD022-03,,,"Elgin (16980): moving its 8.7k in Pingree Grove & Far West Elgin would drop the Gilberts, Pingree Grove & Hampshire sub-district below 50k"
+M3,resolve,,,,"Large cities in the list (Jersey City, St. Paul, St. Louis, Rochester, Augusta, Chattanooga, Charleston, Oxnard, Knoxville) exceed the sub-district maximum by activity, so their sub-district splits stay"
+M7,move_t,42101980701;42101980902;42101980905;42101980906,42101-02-03231-09,,Navy Yard: the (East) duplicate joins the main special area in the same sub-district; 37980-SD027-03 ends
+M7,move_t,42003980900;42003981200,42003-01-01701-16,,North Shore Riverfront & Chateau: the (East) duplicate joins the main special area; 38300-SD020-01 ends
+M7,move_t,25025981201,25025-00803-06,,Castle Island & Conley Terminal: the (East) duplicate joins the main special area; 14460-SD031-07 ends
+M7,move_t,25025981900,25025-00805-07,,West Roxbury Cemeteries & Millennium Park: the (East) duplicate joins the main special area; 14460-SD029-01 ends
+M7,move_t,26163983902;26163983903,26163-01-03203-12,,Ford World Headquarters Grounds: the (East) duplicate joins the main special area; 19820-SD009-01 ends
+M7,resolve,26163-01-03205-05,,,"North Taylor Industrial Area East and West (19820 SD034) do not touch each other (tracts 26163982500 and 26163982600 are not adjacent), so they stay two areas"
+M7,move_t,26163986600,26163-02-03213-07,,GM Factory Zero: the 0-resident (East) tract in SD026 joins the main site in SD032 (same district; activity change 11); 19820-SD026-01 ends
+M8,move_t,34013980100,35620-SD006-02,,"Port Newark & Newark Airport: the tract with 6.0k residents joins the touching Ironbound area (19.5k); the special area keeps the port/airport tract (10 residents)"
+M8,move_t,49049980300;49049980500,39340-SD007-03,,"East Bay & Ironton Industrial Area: both tracts hold residents (3.7k and 1.6k, 1,500+ each) and join the touching Downtown Provo (West) area (20.6k); 49049-49003-07 ends"
+M8,rename,community,39340-SD007-03,Downtown Provo (West) & East Bay,now holds East Bay

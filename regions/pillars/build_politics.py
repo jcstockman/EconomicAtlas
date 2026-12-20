@@ -184,7 +184,7 @@ def cvap_tracts(raw):
     with z.open("Tract.csv") as fh:
         for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")):
             if r["lnnumber"] == "1":   # the Total line only
-                out[r["geoid"][-11:]] = float(r["cvap_est"] or 0)
+                out[bx.tract_2020(r["geoid"][-11:])] = float(r["cvap_est"] or 0)   # Connecticut: 2022 codes -> 2020 (2026-12-19 review)
     return out
 
 

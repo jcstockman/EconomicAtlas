@@ -33,18 +33,19 @@ id,level,name,confidence,note
 12260-D05,district,Augusta & Burke,high,3.1: 3.1 review
 12260-D06,district,Aiken & North Augusta,high,3.1: 3.1 review
 12260-D07,district,Columbia County & Thomson,high,3.1: 3.1 review
-12420-D16,district,"South Austin, West Austin & Lake Travis",high,3.1: 3.1 review
+12420-D16,district,"Lake Travis, Oak Hill & West Austin",high,3.4: 3.4 geography review
 12420-D17,district,"Georgetown, Cedar Park & Leander",high,3.1: 3.1 review
 12420-D18,district,"Pflugerville, Manor & Bastrop",high,3.1: 3.1 review
 12420-D19,district,Hays County,high,3.1: 3.1 review
 12420-D20,district,North & East Austin,high,3.1: 3.1 review
 12420-D21,district,Round Rock & Far North Austin,high,3.1: 3.1 review
 12420-D22,district,Central Austin,high,3.1: 3.1 review
+12420-D23,district,"South Austin, Montopolis & Del Valle",high,3.4: 3.4 geography review
 12420-S05,subregion,Williamson & North Austin,high,3.0: kept
 12420-S06,subregion,Central Austin & Hays,high,3.0: kept
-12540-D07,district,Bakersfield,high,3.1: 3.1 review
-12540-D08,district,"Oildale, East Niles, Arvin & Shafter",high,3.2: 3.2 fix
-12540-D09,district,Delano & Wasco,high,3.1: 3.1 review
+12540-D07,district,"Bakersfield: Downtown, Westside & Oildale",high,3.4: 3.4 geography review
+12540-D08,district,"East Bakersfield, East Niles & Arvin",high,3.4: 3.4 geography review
+12540-D09,district,"Delano, Wasco & Shafter",high,3.4: 3.4 geography review
 12540-D10,district,East Kern,high,3.2: 3.2 fix
 12580-D06,district,Anne Arundel & Queen Anne's,high,3.1: 3.1 review
 12580-D07,district,Howard & Carroll,high,3.1: 3.1 review
@@ -61,8 +62,8 @@ id,level,name,confidence,note
 13820-D05,district,"North Jefferson, St. Clair & Walker",high,3.1: 3.1 review
 13820-D06,district,"Birmingham, Hoover & Bessemer",high,3.1: 3.1 review
 13820-D07,district,"Shelby, Chilton & Bibb",high,3.1: 3.1 review
-14260-D04,district,"Ada, Gem & Owyhee",high,3.1: 3.1 review
-14260-D05,district,Boise,high,3.1: 3.1 review
+14260-D04,district,"Meridian, Eagle & Kuna",high,3.1: 3.1 review
+14260-D05,district,Boise & Garden City,high,3.4: 3.4 geography review
 14260-D06,district,Caldwell & Middleton,high,3.1: 3.1 review
 14260-D07,district,City of Nampa,high,3.1: 3.1 review
 14460-D05,district,Norfolk County,high,3.1: 3.1 review
@@ -101,8 +102,8 @@ id,level,name,confidence,note
 16740-D26,district,Cabarrus County,high,3.1: 3.1 review
 16740-S07,subregion,"Cabarrus, Iredell & Gaston",high,3.0: kept
 16740-S08,subregion,"York, Lancaster & Union",high,3.0: kept
-16740-S09,subregion,Mecklenburg,high,3.0: kept
-16860-D04,district,Hamilton County,high,3.2: 3.2 fix
+16740-S09,subregion,Charlotte & Mecklenburg,high,3.0: kept
+16860-D04,district,Chattanooga & Hamilton County,high,3.2: 3.2 fix
 16860-D05,district,Northwest Georgia & Sequatchie Valley,high,3.2: 3.2 fix
 16980-D32,district,South & Southwest Cook,high,3.1: 3.1 review
 16980-D54,district,Oak Park & Near West Suburbs,high,3.1: 3.1 review
@@ -150,7 +151,7 @@ id,level,name,confidence,note
 17820-D08,district,"Tri-Lakes, Black Forest & Teller County",high,3.1: 3.1 review
 17900-D07,district,"Columbia, Kershaw & Fairfield",high,3.1: 3.1 review
 17900-D08,district,Lexington County & Lower Richland,high,3.1: 3.1 review
-18140-D13,district,"Fairfield, Pickaway, Perry & Hocking",high,3.2: 3.2 fix
+18140-D13,district,"Lancaster, Circleville & Hocking",high,3.2: 3.2 fix
 18140-D14,district,"Columbus: Downtown, East & South Sides",high,3.1: 3.1 review
 18140-D15,district,"Delaware, Union & Madison",high,3.1: 3.1 review
 18140-D16,district,"West Columbus, Grove City & Upper Arlington",high,3.1: 3.1 review
@@ -170,7 +171,7 @@ id,level,name,confidence,note
 19100-D60,district,North & Northwest Fort Worth,high,3.1: 3.1 review
 19100-D61,district,Northeast Tarrant,high,3.1: 3.1 review
 19100-D62,district,"South Dallas, Pleasant Grove & Seagoville",high,3.1: 3.1 review
-19100-D63,district,Grand Prairie & Best Southwest,high,3.1: 3.1 review
+19100-D63,district,Grand Prairie & Best Southwest,high,3.4: 3.4 geography review
 19100-D64,district,Dallas: West & Southwest,high,3.1: 3.1 review
 19100-D65,district,Parker & Wise,high,3.1: 3.1 review
 19100-D66,district,Johnson County,high,3.1: 3.1 review
@@ -187,10 +188,10 @@ id,level,name,confidence,note
 19660-D07,district,Daytona Beach & Ormond Beach,high,3.1: 3.1 review
 19740-D12,district,Aurora & Centennial,high,3.1: 3.1 review
 19740-D13,district,"Lakewood, Arvada & Golden",high,3.1: 3.1 review
-19740-D14,district,"Denver: East, Southeast & Southwest",high,3.1: 3.1 review
+19740-D14,district,"Denver: Wash Park, Hampden & Harvey Park",high,3.4: 3.4 geography review
 19740-D15,district,Adams County & Broomfield,high,3.1: 3.1 review
 19740-D16,district,Douglas County & Littleton,high,3.1: 3.1 review
-19740-D17,district,Central Denver,high,3.1: 3.1 review
+19740-D17,district,"Denver: Downtown, Park Hill & Montbello",high,3.4: 3.4 geography review
 19740-S01,subregion,"Denver, North & West Metro",high,3.0: kept
 19740-S02,subregion,South Metro Denver,high,3.0: kept
 19780-D05,district,"Des Moines, West Des Moines & Altoona",high,3.2: 3.2 fix
@@ -214,7 +215,7 @@ id,level,name,confidence,note
 21340-D06,district,Eastside & Mission Valley,high,3.1: 3.1 review
 21340-D07,district,Lower Valley & Horizon City,high,3.1: 3.1 review
 22220-D02,district,Benton County,high,3.1: 3.1 review
-22220-D03,district,Washington & Madison,high,3.1: 3.1 review
+22220-D03,district,"Fayetteville, Springdale & Madison County",high,3.1: 3.1 review
 23420-D09,district,"Southeast Fresno, Clovis & Sanger",high,3.1: 3.1 review
 23420-D10,district,Central & North Fresno,high,3.1: 3.1 review
 23420-D11,district,"Kerman, Coalinga & Selma",high,3.1: 3.1 review
@@ -258,9 +259,11 @@ id,level,name,confidence,note
 26900-D10,district,Hamilton & Madison,high,3.1: 3.1 review
 26900-D12,district,"Johnson, Morgan & Shelby",high,3.0: review
 26900-D13,district,Hendricks & Boone,high,3.0: review
-26900-D15,district,"Indianapolis: North, West & South",high,3.1: 3.1 review
+26900-D15,district,Indianapolis: Pike & Washington Townships,high,3.4: 3.4 geography review
 26900-D16,district,East Indianapolis & Hancock County,high,3.1: 3.1 review
 26900-D17,district,Central Indianapolis,high,3.1: 3.1 review
+26900-D18,district,"Indianapolis: West Side, Speedway & Decatur",high,3.4: 3.4 geography review
+26900-D19,district,Indianapolis: Perry & Franklin Townships,high,3.4: 3.4 geography review
 27140-D04,district,"Jackson, Clinton & Byram",high,3.1: 3.1 review
 27140-D05,district,"Rankin, Simpson & Scott Counties",high,3.2: 3.2 fix
 27140-D06,district,"Madison County, Yazoo & Holmes",high,3.1: 3.1 review
@@ -269,12 +272,11 @@ id,level,name,confidence,note
 27260-D17,district,St. Johns County,high,3.1: 3.1 review
 27260-D18,district,Clay County,high,3.1: 3.1 review
 27260-D19,district,"Nassau, Baker & West Jacksonville",high,3.2: 3.2 fix
-28140-D11,district,Eastern Jackson County,high,3.1: 3.1 review
+28140-D11,district,Eastern Jackson & Cass Counties,high,3.4: 3.4 geography review
 28140-D13,district,"Overland Park, Olathe & Lenexa",high,3.1: 3.1 review
-28140-D14,district,"Kansas City North, Clay & Ray Counties",high,3.1: 3.1 review
-28140-D15,district,"Wyandotte, Leavenworth & Platte",high,3.1: 3.1 review
+28140-D14,district,"Northland: Clay, Platte & Ray Counties",high,3.4: 3.4 geography review
+28140-D15,district,"Kansas City KS, Shawnee & Leavenworth",high,3.4: 3.4 geography review
 28140-D16,district,Kansas City: Downtown & South,high,3.1: 3.1 review
-28140-D17,district,"Cass, Miami & South Johnson County",high,3.1: 3.1 review
 28660-D02,district,"Killeen, Coryell & Lampasas",high,3.1: 3.1 review
 28660-D03,district,Temple & Belton,high,3.1: 3.1 review
 28880-D03,district,Dutchess County,high,3.1: 3.1 review
@@ -300,12 +302,13 @@ id,level,name,confidence,note
 29820-D25,district,Spring Valley,high,3.1: 3.1 review
 29820-D26,district,Northwest Las Vegas,high,3.1: 3.1 review
 29820-D27,district,Paradise & Winchester,high,3.1: 3.1 review
-30460-D04,district,"Central Lexington, Winchester & Paris",high,3.1: 3.1 review
-30460-D05,district,"Jessamine, Woodford & Scott",high,3.1: 3.1 review
-30460-D06,district,South Lexington,high,3.1: 3.1 review
-30780-D07,district,"Saline County, West Little Rock & Maumelle",high,3.1: 3.1 review
-30780-D08,district,Central Little Rock & North Pulaski,high,3.1: 3.1 review
+30460-D04,district,Lexington-Fayette,high,3.4: 3.4 geography review
+30460-D05,district,"Georgetown, Winchester & Paris",high,3.4: 3.4 geography review
+30460-D06,district,Nicholasville & Versailles,high,3.4: 3.4 geography review
+30780-D07,district,"Benton, Bryant & Hot Springs Village",high,3.4: 3.4 geography review
+30780-D08,district,"North Little Rock, Sherwood & Jacksonville",high,3.4: 3.4 geography review
 30780-D09,district,"Conway, Cabot & Vilonia",high,3.1: 3.1 review
+30780-D10,district,Little Rock,high,3.4: 3.4 geography review
 31080-D34,district,Westside & Beverly Hills,medium,3.3: 3.3 LA review
 31080-D54,district,"West Valley, Malibu & Calabasas",medium,3.3: 3.3 LA review
 31080-D57,district,"Burbank, North Hollywood & Sherman Oaks",high,3.1: 3.1 review
@@ -349,15 +352,16 @@ id,level,name,confidence,note
 31140-D13,district,"Bullitt, Nelson & Spencer",high,3.1: 3.1 review
 31140-D14,district,Oldham & Shelby,high,3.1: 3.1 review
 31140-D15,district,"East End, St. Matthews & Middletown",high,3.2: 3.2 fix
-31540-D04,district,"East Madison, Sun Prairie & Columbia County",high,3.1: 3.1 review
-31540-D05,district,"Central Madison, Fitchburg & Green County",high,3.1: 3.1 review
+31540-D04,district,"Sun Prairie, Stoughton & Columbia County",high,3.4: 3.4 geography review
+31540-D05,district,"Fitchburg, Middleton & Verona",high,3.4: 3.4 geography review
+31540-D06,district,Madison,high,3.4: 3.4 geography review
 32580-D07,district,Edinburg & Mid-Valley,high,3.1: 3.1 review
 32580-D08,district,"McAllen, Mission & La Joya",high,3.1: 3.1 review
 32580-D09,district,Pharr & South Hidalgo County,high,3.1: 3.1 review
 32820-D13,district,"East Shelby, Tipton & Fayette",high,3.1: 3.1 review
 32820-D14,district,Memphis Core & West Memphis,high,3.2: 3.2 fix
 32820-D15,district,"DeSoto, Tate & Tunica",high,3.2: 3.2 fix
-33100-D31,district,City of Miami,high,3.1: 3.1 review
+33100-D31,district,Miami & Key Biscayne,high,3.4: 3.4 geography review
 33100-D32,district,"Kendall, Westchester & Coral Gables",high,3.1: 3.1 review
 33100-D33,district,"Plantation, Sunrise, Davie & Weston",high,3.2: 3.2 fix
 33100-D34,district,"Hialeah, Doral & Miami Lakes",high,3.1: 3.1 review
@@ -375,7 +379,7 @@ id,level,name,confidence,note
 33340-D06,district,City of Milwaukee,high,3.0: review
 33340-D07,district,Waukesha County,high,3.0: review
 33340-D08,district,"Washington, Ozaukee & North Shore",high,3.1: 3.1 review
-33340-D10,district,"West Allis, Greenfield & Oak Creek",high,3.1: 3.1 review
+33340-D10,district,"West Allis, Wauwatosa & Oak Creek",high,3.4: 3.4 geography review
 33460-D15,district,Dakota County,high,3.1: 3.1 review
 33460-D18,district,Washington County & St. Croix Valley,high,3.1: 3.1 review
 33460-D22,district,Minneapolis,high,3.1: 3.1 review
@@ -461,7 +465,7 @@ id,level,name,confidence,note
 36420-D16,district,Oklahoma City,high,3.1: 3.1 review
 36420-D17,district,"Norman, Moore & Grady County",high,3.1: 3.1 review
 36420-D18,district,"Edmond, Midwest City & Logan",high,3.1: 3.1 review
-36420-D19,district,"Yukon, El Reno & Piedmont",high,3.1: 3.1 review
+36420-D19,district,"Yukon, Mustang & El Reno",high,3.4: 3.4 geography review
 36540-D07,district,Omaha,high,3.0: review
 36540-D08,district,Sarpy County & Council Bluffs,high,3.1: 3.1 review
 36540-D09,district,"Elkhorn, Blair & Saunders County",high,3.1: 3.1 review
@@ -556,7 +560,7 @@ id,level,name,confidence,note
 40140-D36,district,Temecula & Murrieta,high,3.1: 3.1 review
 40140-D37,district,"Redlands, Highland & Yucaipa",high,3.1: 3.1 review
 40140-D38,district,City of San Bernardino,high,3.1: 3.1 review
-40140-D39,district,Lake Elsinore & Temescal Valley,high,3.1: 3.1 review
+40140-D39,district,"Lake Elsinore, Wildomar & Mead Valley",high,3.1: 3.1 review
 40140-D40,district,Perris & Menifee,high,3.1: 3.1 review
 40140-S07,subregion,San Bernardino County,high,3.0: kept
 40140-S08,subregion,Riverside County,high,3.0: kept
@@ -588,11 +592,10 @@ id,level,name,confidence,note
 41700-D19,district,San Antonio: North & Northeast Side,high,3.1: 3.1 review
 41700-D20,district,"Downtown, Alamo Heights & Southside",high,3.1: 3.1 review
 41700-D21,district,Southwest San Antonio & Lackland,high,3.2: 3.2 fix
-41700-D22,district,Northeast Bexar & Guadalupe County,high,3.1: 3.1 review
-41700-D23,district,San Antonio: Northwest & Far West Side,high,3.1: 3.1 review
-41700-D24,district,Alamo Ranch & Southwest Bexar,high,3.1: 3.1 review
-41700-D25,district,Comal County,high,3.1: 3.1 review
-41700-D26,district,Medina & Bandera Counties,high,3.1: 3.1 review
+41700-D22,district,"Northeast Bexar, Guadalupe & Wilson",high,3.4: 3.4 geography review
+41700-D23,district,"Northwest San Antonio, Alamo Ranch & Helotes",high,3.4: 3.4 geography review
+41700-D25,district,"New Braunfels, Canyon Lake & Boerne",high,3.4: 3.4 geography review
+41700-D26,district,"Southwest Bexar, Medina & Atascosa",high,3.4: 3.4 geography review
 41700-S04,subregion,North San Antonio & New Braunfels,high,3.0: kept
 41700-S05,subregion,Central & West San Antonio,high,3.0: kept
 41740-D22,district,"San Diego: Coast, Mira Mesa & Clairemont",high,3.1: 3.1 review
@@ -637,18 +640,17 @@ id,level,name,confidence,note
 42660-D27,district,"Kent, Federal Way & Auburn",high,3.1: 3.1 review
 42660-D28,district,"Bellevue, Kirkland & Redmond",high,3.1: 3.1 review
 42660-D29,district,Outer Snohomish County,high,3.1: 3.1 review
-42660-D30,district,Tacoma & Fife,high,3.1: 3.1 review
+42660-D30,district,Tacoma & Gig Harbor,high,3.4: 3.4 geography review
 42660-D31,district,"Woodinville, Sammamish & Issaquah",high,3.1: 3.1 review
 42660-D32,district,South Seattle & West Seattle,high,3.1: 3.1 review
-42660-D33,district,Gig Harbor & Key Peninsula,high,3.1: 3.1 review
 42660-S04,subregion,Eastside & Snohomish County,high,3.0: kept
 42660-S05,subregion,Pierce County & South King,high,3.0: kept
 42660-S06,subregion,"Seattle, Renton & Burien",high,3.0: kept
 44060-D04,district,Spokane & West Plains,high,3.1: 3.1 review
 44060-D05,district,"Spokane Valley, Deer Park & Stevens County",high,3.1: 3.1 review
-44180-D04,district,"Republic, Nixa & Bolivar",high,3.1: 3.1 review
+44180-D04,district,"Nixa, Ozark & Republic",high,3.4: 3.4 geography review
 44180-D05,district,Springfield City,high,3.1: 3.1 review
-44180-D06,district,"Ozark, Rogersville & Marshfield",high,3.1: 3.1 review
+44180-D06,district,"Bolivar, Marshfield & Willard",high,3.4: 3.4 geography review
 44700-D05,district,Stockton & Lodi,high,3.1: 3.1 review
 44700-D06,district,"Manteca, Lathrop & Escalon",high,3.1: 3.1 review
 44700-D07,district,Tracy,high,3.1: 3.1 review
@@ -704,7 +706,7 @@ id,level,name,confidence,note
 48620-D04,district,"Derby, Andover & El Dorado",high,3.1: 3.1 review
 48620-D05,district,Newton & North Sedgwick County,high,3.1: 3.1 review
 49180-D03,district,"Davidson, Davie & Yadkin",high,3.1: 3.1 review
-49180-D06,district,Forsyth & Stokes Counties,high,3.1: 3.1 review
+49180-D06,district,"Winston-Salem, Forsyth & Stokes",high,3.1: 3.1 review
 49340-D03,district,"Fitchburg, Leominster & Gardner",high,3.1: 3.1 review
 49340-D04,district,Worcester,high,3.1: 3.1 review
 49340-D05,district,Blackstone Valley & South County,high,3.1: 3.1 review
