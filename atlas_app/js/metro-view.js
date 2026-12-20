@@ -218,7 +218,7 @@
       <div class="toolbar" role="toolbar" aria-label="Metro Viewer controls">
         <div class="ctl"><span id="mv-metro-l">Metro area</span><select id="mv-metro" aria-labelledby="mv-metro-l"></select></div>
         <div class="ctl"><span>Level</span><div class="seg" id="mv-level" role="group" aria-label="Level">${LEVELS.map(l => `<button type="button" data-v="${l[0]}" aria-pressed="false">${l[1]}</button>`).join('')}</div></div>
-        <div class="ctl"><span id="mv-shade-l">Shade by</span><select id="mv-shade" aria-labelledby="mv-shade-l"></select></div>
+        <div class="ctl"><span id="mv-shade-l">Color by</span><select id="mv-shade" aria-labelledby="mv-shade-l"></select></div>
         <div class="ctl" id="mv-norm-f"><span id="mv-norm-l">Normalize</span><select id="mv-norm" aria-labelledby="mv-norm-l"><option value="none">As published</option><option value="pop">Per resident</option><option value="land">Per square mile</option><option value="metro">Share of metro</option></select></div>
         <div class="ctl" id="mv-scale-f"><span id="mv-scale-l">Scale</span><div class="seg" id="mv-scale" role="group" aria-labelledby="mv-scale-l"><button type="button" data-v="national" aria-pressed="true" title="National classes: one value gets one colour in every metro (rural areas included)">National</button><button type="button" data-v="metros" aria-pressed="false" title="Relative to areas of the same kind in all 113 metro areas: urban areas only, no rural counties">All metros</button><button type="button" data-v="size" aria-pressed="false" title="Relative to areas of the same kind in metro areas of this one's size class (0.5–1M, 1–2.5M, 2.5–5M, 5M+)">Similar size</button><button type="button" data-v="metro" aria-pressed="false" title="Rescaled to the areas drawn: shows differences inside this metro">This metro</button></div></div>
         <label class="tog" id="mv-lines-f"><input type="checkbox" id="mv-lines"> <span id="mv-lines-t">Sub-districts</span></label>
@@ -247,7 +247,7 @@
     after.parentNode.insertBefore(host, after.nextSibling);
     els = { map: d3.select('#pl-map'), rows: d3.select('#pl-rows'), foot: d3.select('#pl-foot'), head: d3.select('#pl-thead'), legend: d3.select('#pl-legend'), tip: $('pl-tip'), panel: $('pl-panel') };
     fmt = d3.format(','); fmtM = v => (v / 1e6).toFixed(2) + 'M'; pct = d3.format('.1%'); f2 = d3.format(',.2f');
-    zoom = d3.zoom().scaleExtent([1, 24]).clickDistance(5).tapDistance(10);   // a click that drifts a few pixels still selects (pans need more)
+    zoom = d3.zoom().filter((ev) => (!ev.ctrlKey || ev.type === 'wheel') && !ev.button && !(ev.type === 'touchstart' && ev.touches.length < 2 && matchMedia('(max-width: 860px)').matches)).scaleExtent([1, 24]).clickDistance(5).tapDistance(10);   // a click that drifts a few pixels still selects (pans need more)
     els.map.call(zoom).on('dblclick.zoom', null);
     d3.select('#pl-zin').on('click', () => els.map.transition().duration(250).call(zoom.scaleBy, 2));
     d3.select('#pl-zout').on('click', () => els.map.transition().duration(250).call(zoom.scaleBy, 0.5));
@@ -285,7 +285,15 @@
     new MutationObserver(() => visible() && redraw()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
   const visible = () => ready && document.body.dataset.view === 'metro';
-  const lgH = () => Math.min(H * 0.35, ($('pl-legend').offsetHeight || 110) + 24);
+  // the map is fitted to the free space beside or above the legend, whichever draws the metro larger (UX review
+  // 2026-12-19, H1: the legend covered 19-46% of the metro); the legend is rendered before the frame for this
+  function fitProj(fc) {
+    const lg = $('pl-legend'), shown = lg && lg.offsetParent && lg.childElementCount;
+    const lw = shown ? lg.offsetWidth : 0, lh = shown ? lg.offsetHeight : 0;
+    const ext = [[[16, 16], [W - 56, H - 16]]];
+    if (shown) ext.splice(0, 1, [[16, 16], [W - 56, Math.max(H * 0.4, H - lh - 24)]], [[Math.min(W * 0.5, lw + 28), 16], [W - 56, H - 16]]);
+    return ext.map(e => d3.geoMercator().fitExtent(e, fc)).reduce((a, b) => (b.scale() > a.scale() ? b : a));
+  }
 
   // GeoJSON rings are planar (RFC 7946); d3-geo wants spherical winding: exterior clockwise, holes counter-clockwise.
   function area(r) { let a = 0; for (let i = 0, n = r.length - 1; i < n; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return a / 2; }
@@ -302,7 +310,10 @@
     return { collection: { type: 'MultiPolygon', coordinates: use.map(p => p.c) }, dropped: use.length < parts.length };
   }
   const seq = () => d3.interpolateRgbBasis(['--pl-seq-0', '--pl-seq-1', '--pl-seq-2', '--pl-seq-3', '--pl-seq-4', '--pl-seq-5'].map(tok));
-  const ink = fill => d3.hsl(fill).l > 0.62 ? '#0b0b0b' : '#ffffff';
+  // badge and map-number text: whichever of near-black and white has the higher WCAG contrast on the fill (HSL
+  // lightness put white on yellow at 1.6:1: UX review 2026-12-19, M1)
+  const lum = c => { const r = d3.rgb(c); return [r.r, r.g, r.b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0); };
+  const ink = fill => { const c = d3.color(fill); if (!c) return '#ffffff'; const L = lum(c); return (L + 0.05) / (lum('#0b0b0b') + 0.05) >= 1.05 / (L + 0.05) ? '#0b0b0b' : '#ffffff'; };
   const num = id => +id.slice(-2);
   const shortTitle = t => t.split(',')[0];
 
@@ -410,7 +421,7 @@
     shadeFit();
     zoomT = null; controls(); redraw();
     // a deep link to an area: bring its profile into view (it sat thousands of pixels down the panel, 2026-12-01)
-    if (sel && sel.lv && sel.lv !== 'metro') { const t0 = Date.now(), tryScroll = () => { const p = $('pl-profile'); if (p && p.offsetTop > 0) p.scrollIntoView({ block: 'start' }); else if (Date.now() - t0 < 8000) setTimeout(tryScroll, 250); }; setTimeout(tryScroll, 50); }
+    if (sel && sel.lv && sel.lv !== 'metro') { const t0 = Date.now(), tryScroll = () => { const p = $('pl-profile'); if (p && p.offsetTop > 0) toProfile(false); else if (Date.now() - t0 < 8000) setTimeout(tryScroll, 250); }; setTimeout(tryScroll, 50); }
   }
   function setLevel(lv) {
     if (lv === 'subregion' && !metro().big) return;
@@ -424,6 +435,20 @@
     if (opts && opts.level && lv !== 'metro' && state.level !== lv) { state.level = lv; controls(); redraw(); return; }
     hashNow(); renderTable(); renderProfile(); highlight();
     if (!(opts && opts.quiet)) pickScroll();
+    announce(opts && opts.kbd);
+  }
+  function announce(focus) {   // the selected area in the tab title and the status line; keyboard picks move focus to it
+    const nm = state.sel && state.sel.lv !== 'metro' ? nameOf(state.sel.lv, state.sel.id) : metro().title;
+    document.title = nm + ' · Metro Viewer · Metro Economic Atlas';
+    const st = $('srstatus'); if (st) st.textContent = nm + ' selected';
+    if (focus) {   // the profile may re-render once its data arrive: keep trying for a second
+      const t0 = Date.now(), go = () => {
+        const h = document.querySelector('#pl-profile h2.pl-pt') || document.querySelector('#pl-head h2');
+        if (h && document.activeElement !== h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+        if (Date.now() - t0 < 1200) setTimeout(go, 150);
+      };
+      setTimeout(go, 0);
+    }
   }
   function hashNow() {
     if (document.body.dataset.view !== 'metro') return;
@@ -442,7 +467,20 @@
     if (state.empSel && detail.districts) o.push('et=' + encodeURIComponent(state.empSel));
     window.Atlas.setHash('metro-' + state.cbsa + '-' + state.level + s + (o.length ? '!' + o.join('&') : ''), { replace: canon });
   }
-  function pickScroll() { const p = $('pl-profile'); if (p && els.panel.scrollTop + 40 < p.offsetTop - 200) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  // bring the profile into view: the panel scrolls on desktop, the page on phones (scrollIntoView also scrolled the
+  // window on desktop, hiding the toolbar after every click: UX review 2026-12-19, H2)
+  const phone = () => matchMedia('(max-width: 860px)').matches;
+  function toProfile(smooth) {
+    const p = $('pl-profile'); if (!p) return;
+    const behavior = smooth ? 'smooth' : 'auto';
+    if (phone()) { window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY - 8, behavior }); return; }
+    els.panel.scrollTo({ top: p.getBoundingClientRect().top - els.panel.getBoundingClientRect().top + els.panel.scrollTop - 8, behavior });
+  }
+  function pickScroll() {
+    const p = $('pl-profile'); if (!p) return;
+    const top = p.getBoundingClientRect().top - (phone() ? 0 : els.panel.getBoundingClientRect().top);
+    if (top > 240) toProfile(true);
+  }
 
   function detailSummary() {   // the dropdown button's text: the layers that are on
     const on = DETAIL.filter(([k]) => detail[k]).map(([, t]) => t);
@@ -472,7 +510,7 @@
     hp.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).attr('stroke', tok('--surface')).attr('stroke-width', 2.2);
     els.tip.style.display = 'none';
     const fitTo = mainland(feats);
-    const proj = d3.geoMercator().fitExtent([[16, 16], [W - 56, H - lgH()]], fitTo.collection);
+    const proj = fitProj(fitTo.collection);
     const root = els.map.append('g').attr('clip-path', 'url(#pl-frame)');
     const geo = root.append('g'), labels = root.append('g');
     const key = state.cbsa + W + 'x' + H;
@@ -547,8 +585,8 @@
       title: 'Jobs-housing role', note: () => 'Jobs per resident worker (LODES 8 origin–destination 2024, all jobs, with jobs moved off payroll addresses): employment centre 2+, job-rich 1.25–2, balanced 0.8–1.25, residential 0.5–0.8, bedroom under 0.5. Small areas lean to the ends: most residents of a community area work elsewhere.' },
     jhself: { menu: 'Work inside the area', where: 'community areas, sub-districts and districts', lv: ['community', 'subarea', 'district'], blk: 'jh', i: 1, labels: () => TY.jh.grades, col: i => SELF_C[i],
       title: 'Work inside the area (self-containment)', note: () => 'The share of resident workers who work in their own area (LODES 2024), graded within each level because the share falls as areas get smaller: high from 40% (districts), 22% (sub-districts) or 8% (community areas); moderate from 32%, 15% or 4%; low from 24%, 10% or 3%; very low below.' },
-    mom: { menu: 'Job momentum 2019–24', where: 'community areas and sub-districts', lv: ['community', 'subarea'], blk: 'mom', i: 0, labels: () => TY.mom.grades, col: i => MOM_C[i],
-      title: 'Job momentum 2019–24', note: () => `All jobs at the workplace, LODES 8 2019 and 2024, against the covered metros’ ${TY.mom.ref > 0 ? '+' : ''}${TY.mom.ref.toFixed(1)}% (Michigan, whose latest file is 2021: its 2019–21 change carried to 2024 by the covered metros’ 2021–24 change before grading): surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining (jobs down, up to 10%), steep decline (down more than 10%). Under 1,000 jobs in 2019: not graded. Jobs at their reported addresses; where one tract holds most of an area’s change the profile flags a likely reporting move.` },
+    mom: { menu: 'Local job momentum 2019–24 (LODES)', where: 'community areas and sub-districts', lv: ['community', 'subarea'], blk: 'mom', i: 0, labels: () => TY.mom.grades, col: i => MOM_C[i],
+      title: 'Local job momentum 2019–24', note: () => `All jobs at the workplace, LODES 8 2019 and 2024, against the covered metros’ ${TY.mom.ref > 0 ? '+' : ''}${TY.mom.ref.toFixed(1)}% (Michigan, whose latest file is 2021: its 2019–21 change carried to 2024 by the covered metros’ 2021–24 change before grading): surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining (jobs down, up to 10%), steep decline (down more than 10%). Under 1,000 jobs in 2019: not graded. Jobs at their reported addresses; where one tract holds most of an area’s change the profile flags a likely reporting move.` },
   };
   const catShade = () => state.shade === 'g:settle' || (state.shade.startsWith('g:') && !!TYK[state.shade.slice(2)]);
   const tyRow = (k, l, id) => { const t = TYK[k], L = TY && TY[t.blk].levels[IND_LEVEL[l]]; return L && L[id] != null ? L[id] : null; };
@@ -663,7 +701,8 @@
     const pick = sh && sh.cat && state.catSel != null ? state.catSel : null;   // a picked category: the other areas greyed
     const fill = id => lv === 'community' && isSpecial(id) && (!sh || sh.val(lvOf(lv, id), id) == null) ? 'url(#pl-special)' : sh ? (pick != null && sh.val(lvOf(lv, id), id) !== pick ? tok('--nodata') : sh.sc.c(sh.val(lvOf(lv, id), id))) : gc(id);
     state.fill = fill; state.sh = sh;
-    const fr = frame(m.districts), { path, root, dropped } = fr;
+    legend(sh, mainland(m.districts).dropped);   // before the frame, which fits the map beside it
+    const fr = frame(m.districts), { path, root } = fr;
     root.append('g').selectAll('path').data(feats).join('path').attr('class', 'pl-shape').attr('d', path).attr('fill', f => fill(fid(lv, f)))
       .on('pointerenter pointermove', (ev, f) => { highlight(fid(lv, f)); place(ev, tipHtml(lvOf(lv, fid(lv, f)), fid(lv, f))); })
       .on('pointerleave', () => { highlight(); els.tip.style.display = 'none'; })
@@ -752,7 +791,6 @@
       fr.place(fr.labels.selectAll('text.pl-ctr-lab').data(big).join('text').attr('class', 'pl-lab pl-ctr-lab').attr('dy', -12).text(f => f.properties.n));
     }
     state.path = path;
-    legend(sh, dropped);
     renderTable(); renderProfile(); highlight();
   }
   function legend(sh, dropped) {
@@ -811,6 +849,26 @@
     els.legend.selectAll('[data-catall]').on('click', () => { state.catSel = null; redraw(); });
     els.legend.selectAll('[data-cf]').on('click', function () { state.ctrSel = state.ctrSel === this.dataset.cf ? null : this.dataset.cf; redraw(); });
     els.legend.selectAll('[data-et]').on('click', function () { state.empSel = state.empSel === this.dataset.et ? null : this.dataset.et; redraw(); });
+    const lgEl = els.legend.node();
+    for (const d of [...lgEl.children]) {   // method notes longer than a line or two go behind "About this map"
+      if (d.matches('div.small') && d.textContent.length > 150) {
+        const det = document.createElement('details'); det.className = 'pl-lnote';
+        det.innerHTML = '<summary>About this map</summary>'; d.replaceWith(det); det.append(d);
+      }
+    }
+    const lt = lgEl.querySelector('.lt');
+    if (lt) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'pl-lgx';
+      const filtered = state.catSel != null || !!state.ctrSel || !!state.empSel;   // a filter in force keeps the key open, so its "show all" stays in reach
+      const set = () => { lgEl.classList.toggle('min', legendMin() && !filtered); const mn = legendMin() && !filtered; b.setAttribute('aria-expanded', String(!mn)); b.textContent = mn ? 'Show key' : 'Hide'; b.setAttribute('aria-label', mn ? 'Show the map key' : 'Hide the map key'); };
+      b.addEventListener('click', () => { try { localStorage.setItem('mv-legend-min', legendMin() ? '0' : '1'); } catch (e) { /* storage off */ } legendMinNow = !legendMin(); set(); redraw(); });
+      lt.append(b); set();
+    }
+  }
+  let legendMinNow = null;   // open by default (on phones it is capped at 92 px and scrolls); a choice is remembered
+  function legendMin() {
+    if (legendMinNow == null) { let v = null; try { v = localStorage.getItem('mv-legend-min'); } catch (e) { /* storage off */ } legendMinNow = v === '1'; }
+    return legendMinNow;
   }
   function place(ev, html) {
     const box = $('pl-mapwrap').getBoundingClientRect();
@@ -880,7 +938,7 @@
     const vlab = sh ? sh.col : lv === 'community' ? 'Areas' : 'Units';
     const th = (k, label, cls, title) => { const on = srt && srt.k === k, off = k === 'val' && valSortOff;
       return `<th class="${cls}"${on ? ` aria-sort="${srt.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pl-sortb${on ? ' on' : ''}" data-sort="${k}"${off ? ' disabled' : ''} title="${esc(off ? 'Not sorted: Compare by race and ethnicity is off (in the profile)' : title)}">${esc(label)}${on ? (srt.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`; };
-    els.head.html(`<tr><th>#</th>${th('name', srt ? LNAME[lv] : lv === 'community' ? 'Subarea or county / community area' : lv === 'subarea' ? 'District / sub-district' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Sub-Metro / district' : LNAME[lv], '', 'Sort by name')}${th('pop', '2025', 'n', 'Sort by residents, 2025')}${th('val', vlab.length > 18 ? vlab.slice(0, 16) + '…' : vlab, 'n', 'Sort by ' + (sh ? sh.label : 'number of ' + vlab.toLowerCase()) + ' (pick the measure in Shade by)')}</tr>`);
+    els.head.html(`<tr><th>#</th>${th('name', srt ? LNAME[lv] : lv === 'community' ? 'Subarea or county / community area' : lv === 'subarea' ? 'District / sub-district' : lv === 'unit' ? 'District / atlas unit' : lv === 'district' && m.big ? 'Sub-Metro / district' : LNAME[lv], '', 'Sort by name')}${th('pop', '2025', 'n', 'Sort by residents, 2025')}${th('val', vlab.length > 18 ? vlab.slice(0, 16) + '…' : vlab, 'n', 'Sort by ' + (sh ? sh.label : 'number of ' + vlab.toLowerCase()) + ' (pick the measure in Color by)')}</tr>`);
     els.head.selectAll('button[data-sort]').on('click', function () {
       const k = this.dataset.sort, cur = state.sort && state.sort.k === k ? state.sort : null, first = k === 'name' ? 1 : -1;
       state.sort = !cur ? { k, dir: first } : cur.dir === first ? { k, dir: -first } : null;
@@ -904,6 +962,8 @@
     els.rows.selectAll('tr').data(rows).join('tr').attr('class', r => r.kind).attr('data-id', r => r.id)
       .on('pointerenter', (ev, r) => highlight(r.kind !== 'sr' ? r.id : null)).on('pointerleave', () => highlight())
       .on('click', (ev, r) => pickArea(r.lv, r.id))
+      .attr('tabindex', 0).attr('aria-label', r => 'Open ' + nameOf(r.lv, r.id))
+      .on('keydown', (ev, r) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickArea(r.lv, r.id, { kbd: true }); } })
       .html(r => {
         const c = r.kind !== 'sr' ? fill(r.id) : groupColors()(r.id), badge = r.lv === 'subregion' ? 'SM' + num(r.id) : r.lv === 'district' ? num(r.id) : '';
         const v = sh ? `<td class="n">${esc(sh.f(sh.val(r.lv, r.id)))}</td>` : `<td class="n">${nUnits(r.lv, r.id) || ''}</td>`;
@@ -911,10 +971,11 @@
           <td>${esc(nameOf(r.lv, r.id))}<span class="pl-id">${esc(r.id)}${r.lv === 'unit' && window.AtlasGeo.isKeyed(r.id) ? ' · county piece' : ''}${r.lv === 'community' && COMM.byId.has(r.id) && COMM.byId.get(r.id).k.startsWith('official') ? ' · ' + esc(COMM.byId.get(r.id).o ? COMM.byId.get(r.id).o[0] + ' official' : 'official') : ''}</span></td><td class="n">${pop(r.id) != null || r.lv !== lv ? popTxt(r.lv, IND ? indVal(IND_LEVEL[r.lv], r.id, 'pop2025') : 0) : '—'}</td>${v}`;
       });
     els.foot.html(`<tr class="tot"><td></td><td>${state.cbsa === '72999' ? 'Region' : 'Metro'} total</td><td class="n">${fmtM(m.pop)}</td>${sh ? `<td class="n">${esc(sh.f(sh.val('metro', state.cbsa)))}</td>` : `<td class="n">${lv === 'community' ? (COMM.feats.get(state.cbsa) || []).length : m.units.length}</td>`}</tr>`);
-    els.foot.select('tr').on('click', () => pickArea('metro', state.cbsa));
+    els.foot.select('tr').attr('tabindex', 0).on('click', () => pickArea('metro', state.cbsa))
+      .on('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickArea('metro', state.cbsa, { kbd: true }); } });
     const nPieces = m.units.filter(f => fid('unit', f).includes('-')).length;
     $('pl-head').innerHTML = `<h2>${esc(m.title)}</h2><div class="chips"><span class="chip k">${fmtM(m.pop)} residents</span>${m.big ? `<span class="chip">${m.subregions.length} sub-metros</span>` : ''}<span class="chip">${m.districts.length} district${m.districts.length > 1 ? 's' : ''}</span><span class="chip">${m.units.length} atlas units${nPieces ? `, ${nPieces} county pieces` : ''}</span></div>
-      <p class="note">Drill down: sub-metros${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → sub-districts → community areas (atlas units, the county parts figures are shared to, are a level of their own). Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread. Click a column heading to sort the areas by name, residents or the measure picked in Shade by (again to reverse, a third time to group them by parent).</p>`;
+      <p class="note">Drill down: sub-metros${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → sub-districts → community areas (atlas units, the county parts figures are shared to, are a level of their own). Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread. Click a column heading to sort the areas by name, residents or the measure picked in Color by (again to reverse, a third time to group them by parent).</p>`;
     $('pl-key').textContent = lv === 'community' ? 'Community areas (geography releases 3.0–3.1): groups of whole census tracts inside sub-districts, most of 10,000–35,000 residents: whole towns up to 35,000, parts of larger towns that follow the 2.2 areas (themselves grouped by housing, income, age and work patterns), and official neighbourhoods. Where a city publishes official neighbourhoods (61 sets, among them Chicago’s community areas, New York City’s neighbourhood tabulation areas, Los Angeles County’s statistical areas, Houston’s super neighborhoods and Jacksonville’s neighbourhoods), its units are kept, small ones joined with their most similar neighbour and large ones split. Fort Worth publishes neighbourhood names but no full boundaries, and Jacksonville’s neighbourhoods leave out much of outer Duval County; there, areas take the names of the neighbourhoods they hold. Elsewhere, tracts are grouped by likeness within towns and city lines, and rivers and bays are not crossed. Values are sums of their tracts; jobs, wages, GDP and pillar points are not shown at this level. In the profile, * marks an ACS value to use with care and † one that is unreliable at this size.'
       : lv === 'unit' ? 'Atlas units: whole counties, and the district parts of counties a district line cuts (county pieces, geography release 3.4): the areas county data such as QCEW and BEA is shared to. Toggle Sub-districts to see their lines on the map.'
       : lv === 'subarea' ? 'Sub-districts (geography release 3.1): whole towns and parts of cities inside districts, built up from community areas for local coherence: towns kept whole, shared PUMAs as a weak signal, no rings round a city. Sizes vary: 50,000–300,000 residents plus a third of jobs in metro areas of 2.5M+, 35,000–210,000 in smaller ones. Small counties are grouped, and a sub-district can span atlas units. They replaced the PUMA subareas in release 3.0.'

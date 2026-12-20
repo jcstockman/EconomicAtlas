@@ -20,7 +20,7 @@ window.PillarView = (() => {
   const gqCats = () => GQ.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   // (typologies release B, 2026-12-18) Economic Base momentum: the ten scored pillars' own industries, QCEW 2019 vs 2025
   // (data/pillars/momentum), graded against the nation as regions/typologies/momentum_types.py and typ_common.grade do
-  const MG = [['Surging', '#0b5d3b', '#3fbf7f'], ['Strong growth', '#2f9a5e', '#5cc48a'], ['Growth', '#9ed3a3', '#9ed3a3'], ['In step', '#d9d6c8', '#8a8676'], ['Lagging', '#f0c060', '#f0c060'], ['Declining', '#e0743a', '#f08a52'], ['Steep decline', '#a3201c', '#e0605a']];
+  const MG = [['Surging', '#0b5d3b', '#9af5c4'], ['Strong growth', '#2f9a5e', '#3fae72'], ['Growth', '#9ed3a3', '#9ed3a3'], ['In step', '#b9b4a0', '#8a8676'], ['Lagging', '#f0c060', '#f0c060'], ['Declining', '#e0743a', '#f08a52'], ['Steep decline', '#a3201c', '#e0605a']];
   const mgCats = () => MG.map(([t, l, d]) => ({ t, c: dark() ? d : l }));
   const MGP = ['industrial', 'energy', 'professional', 'tech', 'finance', 'health', 'research', 'tourism', 'infrastructure', 'public'];
   const MGN = { industrial: 'Manufacturing', energy: 'Energy & Resources', professional: 'Professional Services', tech: 'Technology & Information', finance: 'Finance', health: 'Health Care', research: 'Universities & Research', tourism: 'Tourism', infrastructure: 'Infrastructure', public: 'Government & Defense' };
@@ -1546,6 +1546,9 @@ window.PillarView = (() => {
     $('#pvreset').onclick = () => { S.sel = null; S.cmp = null; S.picking = false; svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity); sync(); };
     $('#pvq').onchange = async e => {
       const v = e.target.value.trim(); const hit = D.search && D.search.get(v.toLowerCase());
+      // no match: say so beside the box (UX review 2026-12-19, L4: Enter on "Zzyzx" did nothing)
+      e.target.setCustomValidity(!hit && v ? 'No area matches "' + v + '". Pick a name from the list.' : ''); if (!hit && v) e.target.reportValidity();
+      const st = document.getElementById('srstatus'); if (st && !hit && v) st.textContent = 'No area matches ' + v;
       if (!hit) return;
       e.target.value = '';
       if (S.picking) {
@@ -1554,11 +1557,12 @@ window.PillarView = (() => {
       }
       if (hit.lv !== S.lv) await setLevel(hit.lv, true); select(hit.k);
     };
+    $('#pvq').oninput = e => e.target.setCustomValidity('');
     $('#pvzin').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.8);
     $('#pvzout').onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8);
     svg = d3.select('#pvmap'); root = svg.append('g');
     gC = root.append('g'); gMesh = root.append('g'); gBub = root.append('g'); gSel = root.append('g'); gFl = root.append('g'); gLab = root.append('g');
-    zoom = d3.zoom().scaleExtent([1, 32]).on('zoom', e => { root.attr('transform', e.transform); K = e.transform.k; gSel.selectAll('circle.rxa').attr('r', 3.6 / K).attr('stroke-width', 1.2 / K); gFl.selectAll('path.flow').attr('stroke-width', d => d.w / Math.sqrt(K)); sizeBubbles(); gLab.selectAll('text').attr('font-size', 11 / K).attr('stroke-width', 3 / K); });
+    zoom = d3.zoom().filter((ev) => (!ev.ctrlKey || ev.type === 'wheel') && !ev.button && !(ev.type === 'touchstart' && ev.touches.length < 2 && matchMedia('(max-width: 860px)').matches)).scaleExtent([1, 32]).on('zoom', e => { root.attr('transform', e.transform); K = e.transform.k; gSel.selectAll('circle.rxa').attr('r', 3.6 / K).attr('stroke-width', 1.2 / K); gFl.selectAll('path.flow').attr('stroke-width', d => d.w / Math.sqrt(K)); sizeBubbles(); gLab.selectAll('text').attr('font-size', 11 / K).attr('stroke-width', 3 / K); });
     svg.call(zoom).on('dblclick.zoom', null);
     svg.on('click', e => { if (S.pid === 'regions' && e.target === svg.node()) { if (RX.sel != null) { RX.sel = null; rxRefresh(false); } return; } if (e.target === svg.node() && !S.picking) { S.sel = null; S.cmp = null; sync(); } });
     new ResizeObserver(() => { if (document.body.dataset.view === 'pillar') layout(); }).observe($('#pvwrap'));
@@ -1800,7 +1804,9 @@ window.PillarView = (() => {
     const ctx = noVal + (S.lv === 'county' ? '' : `<span class="sw"><i class="sq" style="background:var(--land-metro)"></i>${S.mode === 'bubbles' ? (ATL(S.lv) ? 'Inside the 113 metro areas' : 'Inside CBSAs') : (ATL(S.lv) ? 'Outside the 113 metro areas' : 'Outside CBSAs')}</span>`);
     let bubKey = '';
     if (S.mode === 'bubbles') {
-      const f = Math.pow(K, -0.75), mx = rScale.domain()[1], smz = MEAS[S.pid].find(m => m.k === sizeK);
+      // the key is drawn in screen pixels: a bubble's map radius (r·K^-0.75) shows at r·K^0.25 on screen (the key had
+      // used K^-0.75 and drew 5× too small when the view opened zoomed in: UX review 2026-12-19, M4)
+      const f = Math.pow(K, 0.25), mx = rScale.domain()[1], smz = MEAS[S.pid].find(m => m.k === sizeK);
       const vals = [...new Set([mx / 50, mx / 10, mx / 2].map(v => +v.toPrecision(1)))].filter(v => v > 0);
       const lab = v => sizeK === 'pts' || sizeK.startsWith('p_') ? d3.format('~g')(v) : smz ? smz.f(v) : d3.format(',.3~s')(v);
       const big = Math.max(1.3, rScale(vals[vals.length - 1]) * f);
@@ -2526,7 +2532,7 @@ window.PillarView = (() => {
     const seg = (k, items, cur) => `<div class="seg" role="group">${items.map(([v, t]) => `<button type="button" data-rx${k}="${v}" aria-pressed="${v === cur}">${esc(t)}</button>`).join('')}</div>`;
     const busy = RX.busy ? `<p class="note"><b>${esc(RX.busy)}</b>${RX.busy.startsWith('Building') ? ' <button type="button" class="lnk" data-rxact="stop">Stop</button>' : ''}</p>` : '';
     const units = `<h3>Units</h3>${seg('unit', [['cbsa', 'CBSAs'], ['div', 'Divisions'], ['county', 'Counties']], RX.unit)}<p class="small">${RX.unit === 'cbsa' ? 'Metro and micro areas, plus each county outside them.' : RX.unit === 'div' ? 'As CBSAs, but the 13 metros the Census divides count as their 37 metropolitan divisions.' : 'Every county in the lower 48 states.'} ${f0(e.n)} units.</p><label class="tog"><input type="checkbox" id="rxsplit"${RX.split ? ' checked' : ''}> Split Los Angeles County into four pieces</label>`;
-    const colm = `<h3>Colour the map by</h3><div class="lchips" role="group" aria-label="Colour the map by">${Object.entries(RXI).map(([k, t]) => `<button type="button" data-rxcol="${k}" aria-pressed="${RX.color === k}"${k === 'int' && !n ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+    const colm = `<h3>Color by</h3><div class="lchips" role="group" aria-label="Color by">${Object.entries(RXI).map(([k, t]) => `<button type="button" data-rxcol="${k}" aria-pressed="${RX.color === k}"${k === 'int' && !n ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
     const clickm = `<h3>Clicking the map</h3>${seg('click', [['select', 'Selects a region'], ['move', 'Moves a unit'], ['add', 'Adds an anchor'], ['pin', 'Pins to selected']], RX.click)}${RX.click === 'move' ? '<p class="small">Click a unit, then choose one of the regions it borders.</p>' : ''}`;
     const addBox = `<div class="cmpbar"><input id="rxq" list="rxqlist" placeholder="Add an anchor by name" autocomplete="off" aria-label="Add an anchor by name" style="flex:1"><datalist id="rxqlist">${e.units.filter(u => u[2] >= (RX.unit === 'county' ? 20000 : 0)).map(u => `<option value="${esc(u[1])}">`).join('')}</datalist></div>`;
     const grow = `<h3>Build automatically</h3><div class="cmpbar">Grow to <input type="number" id="rxgrow" min="1" max="600" value="${RX.grow}" style="width:4.5em" aria-label="Number of regions"> regions by <select id="rxgm" aria-label="Method">${opt('best', RX.gm, 'adding the best next anchor')}${opt('largest', RX.gm, 'splitting the largest region')}${opt('weak', RX.gm, 'splitting the loosest region')}</select> <button type="button" class="pvbtn" data-rxact="grow">Go</button></div>
@@ -3841,7 +3847,17 @@ window.PillarView = (() => {
   // Corporate Power at the metro-area level writes 'metros': #cpi-metro-<cbsa> has always opened the company ledger (review 2026-12-05)
   const lvTok = () => S.pid === 'cpi' && S.lv === 'metro' ? 'metros' : S.lv;
   const hashOf = () => S.pid === 'regions' ? rxHash() : S.pid + (S.sel ? '-' + lvTok() + '-' + S.sel + (S.cmp ? (ATL(S.lv) ? '~' : '-') + S.cmp : '') : S.lv !== 'cbsa' ? '-' + S.lv : '') + optsOf();
-  function select(k, fromMap) { S.sel = k || null; S.cmp = null; S.picking = false; S.pickNote = ''; sync(); if (S.sel && !fromMap) zoomTo(S.sel); }
+  function select(k, fromMap) {
+    S.sel = k || null; S.cmp = null; S.picking = false; S.pickNote = ''; sync(); if (S.sel && !fromMap) zoomTo(S.sel);
+    // the panel re-renders: keep the keyboard on it, and name the area in the tab title and the status line (UX review
+    // 2026-12-19, H5: focus fell to the page and the status still read the view's name)
+    const h = document.querySelector('#pvpanel h2'), nm = h ? h.textContent.trim() : '';
+    if (S.sel && nm) {
+      document.title = nm + ' · ' + document.title.split(' · ').slice(-2).join(' · ');
+      const st = document.getElementById('srstatus'); if (st) st.textContent = nm + ' selected';
+      if (!fromMap && (document.activeElement === document.body || !document.activeElement)) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+  }
   function zoomTo(k) {
     if (!W) return;
     const ks = new Set([].concat(k));

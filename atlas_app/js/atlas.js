@@ -129,7 +129,7 @@
       <h2>Metro Economic Atlas</h2>
       <p class="lead">What each US metro economy does, how strong it is at it, and how its residents are doing, from counties up to metro areas and down to neighbourhood-sized community areas.</p>
       <div class="hstart">
-        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, sub-districts and community areas, with every pillar and 70 indicators.</span></button>
+        <button type="button" class="hbig" data-p="metro"><b>Explore one metro area</b><span>The Metro Viewer: 113 metro areas of 500k+, drilled down to sub-metros, districts, sub-districts and community areas, with every pillar and 82 indicators.</span></button>
         <button type="button" class="hbig" data-p="composite"><b>Compare metros across all pillars</b><span>The Composite: your weighting of the scored pillars, with metro profiles (command centres, research hubs, resorts and more).</span></button>
       </div>
       ${sec('Pillars', 'Each shares 1,000 points across the 3,144 counties: what a place does for the national economy, and how much of it.', P.filter(p => !p.role && !p.kind))}
@@ -313,6 +313,18 @@
       A.reg = await getJSON('data/registry.json');
       renderBar(); route();
       window.addEventListener('hashchange', route);
+      // phones (UX review 2026-12-19, H3): toolbars fold behind "Map options" keeping their first control, and the
+      // header description shows two lines until tapped
+      const fold = () => document.querySelectorAll('.toolbar').forEach(tb => {
+        if (tb.classList.contains('tb-fold') || tb.children.length < 3) return;
+        tb.classList.add('tb-fold');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pvbtn tb-more'; b.setAttribute('aria-expanded', 'false'); b.textContent = 'Map options ▾';
+        b.addEventListener('click', () => { const o = tb.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Fewer options ▴' : 'Map options ▾'; });
+        tb.children[0].after(b);
+      });
+      fold(); new MutationObserver(fold).observe(document.body, { childList: true, subtree: true });
+      const sub = document.querySelector('header.top .sub');
+      if (sub) sub.addEventListener('click', () => sub.classList.toggle('open'));
     } catch (e) {
       $('#view').innerHTML = '<div class="inner"><p class="note">The atlas registry could not be loaded: ' + esc(e.message) + '</p></div>';
     }

@@ -1120,3 +1120,18 @@ Amended the same day by the owner: **typologies may use race and ethnicity**; pi
 groupings still may not. No typology uses them yet. The home page, About, a registry note and the typology check
 (`regions/typologies/check_typologies.py`, which still bars birthplace, vote and religion fields) follow the new rule.
 Published as atlas v292.
+
+
+## Interface fixes from the 2026-12-19 UX review
+
+From `docs/reviews/2026-12-19/ux.md`:
+- **Legend and map fit (H1):** the Metro Viewer draws its key before the map and fits the metro to the free space beside or above it, whichever draws the metro larger; the key is capped to the map's height and scrolls; method notes longer than a line or two sit behind "About this map"; a Hide/Show key button collapses it to its title (remembered; a filter in force keeps it open).
+- **No page jump (H2):** a selection scrolls only the panel on desktop (`scrollIntoView` also scrolled the window) and the page itself no longer scrolls in the Metro Viewer above 860 px.
+- **Phones (H3, H4):** one document scroll (the map takes 55% of the screen, the table and profile follow); toolbars fold behind "Map options" keeping their first control; the header description shows two lines until tapped; one finger scrolls the page and two pan and zoom the map (all three maps); controls are at least 32 px tall; the key is capped at 96 px.
+- **Keyboard (H5):** Metro Viewer table rows (and the metro total) are focusable and open with Enter or Space; a keyboard pick moves focus to the profile heading; the selected area is named in the tab title and the status line, in the Metro Viewer and the pillar views (where focus also stays on the panel after a ranking link).
+- **Contrast and palette (M1, M2):** badge and map-number text picks near-black or white by WCAG contrast; centre and district points get a dark ring with a light halo; Economic Base's "In step" grade is a darker warm grey (it merged with land outside CBSAs), and dark-mode Surging and Strong growth are further apart.
+- **Table (M3):** headers, long names and IDs wrap, so the colored measure stays in view at 1440 px.
+- **Bubble key (M4):** drawn at the bubbles' screen size (it was 5× too small when a view opened zoomed in).
+- **Words (M7):** one control name, "Color by", in every view; the Metro Viewer's LODES momentum is "Local job momentum 2019–24 (LODES)", distinct from the pillars' QCEW 2019–25; Home and the registry say 82 indicators, 2,158 sub-districts and 13,681 community areas.
+- **Search (L4):** a name with no match says so.
+Not done in this pass: per-metro data bundles (M5), URL state model (M6), silent level/shade switch notes (M8), loading skeletons (M11), US spelling across all labels, and the Metro Viewer area search (L2).
