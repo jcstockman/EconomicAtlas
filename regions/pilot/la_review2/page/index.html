@@ -1,0 +1,308 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los Angeles boundaries review</title>
+<meta name="claude:search" content="A review board for the Los Angeles metro's atlas geography: today's sub-metros, districts, sub-districts and community areas beside a draft with Orange County in three sub-metros, Glendale and Burbank with Pasadena, an Eastside district, the Westside or a West LA sub-metro, and proposed community-area names, with a shared review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a boundary review a planner would mark up
+   IDEA survey map with a legend panel and a comment sheet
+   PICTURE the metro map itself at the chosen level, parent lines drawn over it
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown #a8551b, ink #13242e, route magenta #d6127e
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title row with level tabs; map 62% left, legend/detail panel right; review table below. phone: title, tabs, map, panel, table */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#16262e);--ink:light-dark(#13242e,#e6eef1);--mute:light-dark(#55656d,#9fb1b8);--line:light-dark(#a8551b,#e0965c);--hot:light-dark(#d6127e,#ff5cb0);--ok:light-dark(#1d7a4f,#5fd39a);--panel:light-dark(#ffffff,#10212a);--rule:light-dark(#d9d5c4,#2a3d46);--fillA:light-dark(#efe6cf,#22343c);--fillB:light-dark(#e3eed8,#1d3333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.sub{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.btn{font:600 15px Overpass,sans-serif;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.tabs .n{font-weight:400;opacity:.75;margin-left:4px}
+.grid{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:16px;align-items:stretch}
+.fig{position:relative;min-height:620px;background:var(--sea);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+path.a{stroke:var(--ink);stroke-opacity:.45;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+path.a:hover{fill:color-mix(in srgb,var(--hot) 30%,var(--land))}
+path.a.sel{fill:color-mix(in srgb,var(--hot) 45%,var(--land));stroke:var(--hot);stroke-width:2.5;stroke-opacity:1}
+path.par{fill:none;stroke:var(--line);stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
+path.flag{stroke-dasharray:3 2}
+svg text{font:600 12px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;pointer-events:none;text-anchor:middle}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--ink);border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;font:800 20px Overpass;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.key{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.key i{display:inline-block;width:18px;height:0;border-top:2.2px solid var(--line);vertical-align:middle;margin-right:6px}
+.key i.d{border-top:2px dashed var(--ink)}.key i.h{border:0;width:12px;height:12px;background:color-mix(in srgb,var(--hot) 45%,var(--land));border:2px solid var(--hot)}
+.panel{background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:720px;overflow:auto}
+.panel h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0}
+.lvl{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.facts div{border-top:1.5px solid var(--rule);padding-top:4px}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mute)}
+.chain button,.kids button{font:inherit;background:none;border:0;padding:2px 0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;text-align:left}
+.kids{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:2px 16px;font-size:15px}
+.kids li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:3px 0}
+.kids small{color:var(--mute);white-space:nowrap}
+ul{margin:0;padding-left:18px}
+.flags li{color:var(--hot);font-weight:600}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.status button[aria-pressed=true].ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.status button[aria-pressed=true].ch{background:var(--hot);border-color:var(--hot);color:#fff}
+textarea{width:100%;min-height:90px;font:16px/1.4 Overpass,sans-serif;padding:8px;border:1.5px solid var(--ink);border-radius:6px;background:var(--land);color:var(--ink)}
+.save{font-size:13px;color:var(--mute)}
+.muted{color:var(--mute);font-size:14px}
+h3{font-size:20px;margin:0 0 8px}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;padding:16px}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);cursor:pointer;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--hot) 10%,transparent)}
+.tag{display:inline-block;font-size:12px;border-radius:3px;padding:0 5px;margin:1px 3px 1px 0;border:1px solid var(--hot);color:var(--hot);white-space:nowrap}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);border-radius:6px;width:100%;margin-bottom:8px;background:var(--land);color:var(--ink)}
+@media(max-width:900px){.grid,.bottom{grid-template-columns:minmax(0,1fr)}.fig{min-height:480px}.panel{max-height:none}}
+@media(max-width:600px){.fig{min-height:400px}table{font-size:13px}th,td{padding:6px 4px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px}
+.ctl label{font-weight:600;font-size:14px}
+.ctl select{font:600 15px Overpass,sans-serif;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:6px;min-height:44px}
+.ctl select:disabled{opacity:.5}
+.cmp{margin-top:16px}
+.cmp table td.n,.cmp table th.n{text-align:right}
+.cmp td.best{font-weight:800}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bar span:first-child{width:9.5em;flex:none}
+.bar i{display:block;height:12px;background:var(--line);border-radius:2px}
+.bar.nj i{background:var(--hot)}
+.verdict{display:grid;gap:10px}
+.verdict fieldset{border:1px solid var(--rule);border-radius:6px;padding:8px 12px}
+.verdict legend{font-weight:700;font-size:14px}
+.verdict label{display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0;font-size:15px}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.newname{color:var(--ok);font-weight:600}
+</style>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Los Angeles metro boundaries</h1>
+      <p class="sub">Geography release 3.5 for the Los Angeles metro, beside a <b>draft</b> from your answers: Orange County in three sub-metros (North; Central &amp; the Coast, with Newport Beach and Costa Mesa joining Huntington Beach; South), Glendale split from Northeast LA (Glendale &amp; Burbank with Pasadena as a new sub-metro; Silver Lake, Echo Park &amp; Northeast LA as an Eastside district), and smaller fixes. A second switch shows the Westside alone or a <b>West LA</b> sub-metro with Hollywood &amp; Mid-City. Tinted areas are new or changed. Community areas show the proposed names from the naming pass.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
+  </div>
+  <div class="ctl">
+    <label for="scen">Geography</label><select id="scen"><option value="today">Today (release 3.5)</option><option value="draft">Draft</option></select>
+    <label for="si">West LA</label><select id="si"><option value="westside">Westside alone (today)</option><option value="westla">West LA: Westside + Hollywood &amp; Mid-City</option></select>
+    <label for="shade">Shade</label><select id="shade"><option value="par">By parent area</option><option value="vote">2024 presidential margin</option><option value="inc">Median household income</option></select>
+  </div>
+  <div class="grid">
+    <div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of the Los Angeles metro at the chosen level"></svg>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
+      <div class="key" id="key"></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="bottom cmp">
+    <div class="card"><h3>Today and the draft</h3><div class="scroll" id="cmpbk"></div></div>
+    <div class="card"><h3>What the draft changes</h3><div id="cmpsi"></div></div>
+  </div>
+  <div class="bottom">
+    <div class="card"><h3 id="listh">Areas</h3><input type="search" id="q" placeholder="Filter by name" aria-label="Filter areas"><div class="scroll"><table id="list"></table></div></div>
+    <div class="card"><h3>Your verdict and review sheet</h3>
+      <div class="verdict" id="verdict"></div>
+      <p class="muted" id="sheetnote" style="margin-top:12px">Areas you have marked, with your notes. Claude reads this sheet back to make the changes.</p><div class="scroll"><table id="sheet"></table></div></div>
+  </div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const LV = [['s', 'Sub-metros'], ['d', 'Districts'], ['sd', 'Sub-districts'], ['c', 'Community areas']];
+const LV1 = { s: 'Sub-metro', d: 'District', sd: 'Sub-district', c: 'Community area' };
+const PAR = { d: 's', sd: 'd', c: 'sd' }, KID = { s: 'd', d: 'sd', sd: 'c' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const big = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : Math.round(n).toLocaleString('en-US');
+const mg = v => v == null ? '—' : (v >= 0 ? 'Harris +' : 'Trump +') + Math.abs(v).toFixed(0);
+let D = null, scen = 'today', si = 'westside', lv = 'd', sel = null, shade = 'par', notes = {}, db = null, sortK = 'pop', sortD = -1, verdict = {};
+const skey = () => scen === 'today' ? 'today' : scen + ':' + si;
+const U = () => D.scen[skey()];
+const nkey = id => skey() + '~' + lv + '~' + id;
+function area(id, l = lv) {
+  if (l === 'c') { const c = D.comm[id]; const sdid = Object.entries(U().sd).find(([k, v]) => v.cs.includes(id)); return { name: c.nn || c.name, old: c.nn && c.nn !== c.name ? c.name : null, pop: c.pop, parent: sdid ? sdid[0] : null, kind: c.kind, vote: c.vote, inc: c.inc, same: true, ncheck: c.check, nwhy: c.why }; }
+  return U()[l][id];
+}
+let C2SD = {};
+function index() { C2SD = {}; for (const [k, v] of Object.entries(U().sd)) for (const c of v.cs) C2SD[c] = k; }
+function feats(l) {
+  if (l === 'c') return Object.entries(D.comm).map(([id, c]) => ({ type: 'Feature', id, geometry: c.g }));
+  return Object.entries(U()[l]).map(([id, u]) => ({ type: 'Feature', id, geometry: D.feats[u.f] }));
+}
+function kidsOf(id, l) {
+  if (l === 'sd') return U().sd[id].cs.slice();
+  const k = KID[l]; return Object.keys(U()[k]).filter(x => U()[k][x].parent === id);
+}
+function flags(id, l = lv) {
+  const a = l === 'c' ? null : U()[l][id], f = [];
+  if (l === 'c') { const c = D.comm[id]; if (c.check) f.push('proposed name to check locally'); return f; }
+  if (l === 'sd') { if (a.pop < 50000) f.push('small: under 50,000'); if (a.pop > 300000) f.push('large: over 300,000'); if (a.vote_sd > 30) f.push('very mixed vote (spread ' + a.vote_sd + ' points)'); }
+  if (l === 'd') { if (a.pop < 150000) f.push('small: under 150,000'); if (a.pop > 700000) f.push('large: over 700,000'); if (a.parts > 1) f.push('in ' + a.parts + ' pieces'); }
+  if (l === 's' && a.pop < 1e6) f.push('small: under 1 million');
+  return f;
+}
+const svg = d3.select('#map'), g = svg.append('g'), gPar = svg.append('g');
+let proj, path, zoom, W = 0, H = 0, zk = 1, FS = {};
+const vcol = d3.scaleDiverging([-60, 0, 60], t => d3.interpolateRdBu(t)).clamp(true);
+const icol = d3.scaleSequentialLog([30000, 250000], d3.interpolateYlGnBu).clamp(true);
+function setup() {
+  const box = document.getElementById('fig'); W = box.clientWidth; H = box.clientHeight;
+  proj = d3.geoMercator().fitExtent([[16, 16], [W - 16, H - 16]], { type: 'FeatureCollection', features: feats('s') }); path = d3.geoPath(proj);
+  zoom = d3.zoom().scaleExtent([1, 30]).on('zoom', e => { zk = e.transform.k; g.attr('transform', e.transform); gPar.attr('transform', e.transform); g.selectAll('text').style('font-size', 12 / zk + 'px').style('stroke-width', 4 / zk + 'px').attr('opacity', lv === 'd' && zk < 2.2 ? 0 : 1); });
+  svg.call(zoom); draw();
+}
+const anchor = d => { const gm = d.geometry; if (gm.type !== 'MultiPolygon') return path.centroid(d); let best = null, ba = -1; for (const c of gm.coordinates) { const f = { type: 'Feature', geometry: { type: 'Polygon', coordinates: c } }, a = path.area(f); if (a > ba) { ba = a; best = f; } } return path.centroid(best); };
+function draw() {
+  if (!path) return;
+  index();
+  const fs = feats(lv), parents = lv === 'c' ? Object.keys(U().sd) : PAR[lv] ? Object.keys(U()[PAR[lv]]) : [];
+  const fill = d => {
+    if (lv === 'c' && shade !== 'par') { const c = D.comm[d.id]; const v = shade === 'vote' ? c.vote : c.inc; return v == null || c.pop < 500 ? 'var(--land)' : shade === 'vote' ? vcol(v) : icol(v); }
+    if (lv === 'c') { const i = parents.indexOf(C2SD[d.id]); return i % 2 ? 'var(--fillB)' : 'var(--fillA)'; }
+    const a = U()[lv][d.id];
+    if (shade !== 'par') { return 'var(--fillA)'; }
+    if (scen !== 'today' && !a.same) return 'color-mix(in srgb,var(--line) 30%,var(--land))';
+    const i = a.parent ? parents.indexOf(a.parent) : 0; return i % 2 ? 'var(--fillB)' : 'var(--fillA)';
+  };
+  g.selectAll('path').data(fs, d => d.id).join('path').attr('class', d => 'a' + (d.id === sel ? ' sel' : '') + (flags(d.id).length ? ' flag' : '')).attr('d', path).attr('fill', fill)
+    .on('click', (e, d) => pick(d.id)).on('mousemove', (e, d) => { const t = document.getElementById('tip'), r = document.getElementById('fig').getBoundingClientRect(), a = area(d.id); t.hidden = false; t.textContent = a.name + ' · ' + big(a.pop) + (lv === 'c' && shade === 'vote' ? ' · ' + mg(a.vote) : lv === 'c' && shade === 'inc' && a.inc ? ' · $' + big(a.inc) : ''); t.style.left = Math.min(e.clientX - r.left + 12, W - 220) + 'px'; t.style.top = (e.clientY - r.top + 12) + 'px'; })
+    .on('mouseleave', () => { document.getElementById('tip').hidden = true; });
+  const pl = lv === 'c' ? 'sd' : PAR[lv];
+  gPar.selectAll('path').data(pl ? feats(pl) : [], d => d.id).join('path').attr('class', 'par').attr('d', path);
+  const lab = lv === 's' || lv === 'd' ? fs : [];
+  g.selectAll('text').data(lab, d => d.id).join('text').attr('x', d => anchor(d)[0]).attr('y', d => anchor(d)[1]).style('font-size', 12 / zk + 'px').style('stroke-width', 4 / zk + 'px').attr('opacity', lv === 'd' && zk < 2.2 ? 0 : 1).text(d => area(d.id).name);
+  g.selectAll('path.sel').raise();
+  document.getElementById('key').innerHTML = lv === 'c' && shade === 'vote' ? '<span><span class="swatch" style="background:' + vcol(-50) + '"></span>Trump +50</span><span><span class="swatch" style="background:' + vcol(0) + '"></span>even</span><span><span class="swatch" style="background:' + vcol(50) + '"></span>Harris +50</span>'
+    : lv === 'c' && shade === 'inc' ? '<span><span class="swatch" style="background:' + icol(40000) + '"></span>$40k</span><span><span class="swatch" style="background:' + icol(100000) + '"></span>$100k</span><span><span class="swatch" style="background:' + icol(220000) + '"></span>$220k</span>'
+    : '<span><i></i>parent boundary</span><span><i class="d"></i>flagged</span>' + (scen !== 'today' ? '<span><span class="swatch" style="background:color-mix(in srgb,var(--line) 30%,var(--land))"></span>new or changed</span>' : '') + (shade !== 'par' ? '<span class="muted">vote and income shade community areas</span>' : '');
+}
+function tabs() {
+  document.getElementById('tabs').innerHTML = LV.map(([k, t]) => `<button type="button" data-l="${k}" aria-pressed="${k === lv}">${t}<span class="n">${k === 'c' ? Object.keys(D.comm).length : Object.keys(U()[k]).length}</span></button>`).join('');
+}
+function chainOf(id) { const c = []; let l = lv, a = area(id); while (a && a.parent) { const pl = l === 'c' ? 'sd' : PAR[l]; c.unshift([pl, a.parent]); a = U()[pl][a.parent]; l = pl; } return c; }
+function pick(id, fly) {
+  sel = id; draw(); panel();
+  if (fly) { const f = feats(lv).find(x => x.id === id); if (f) { const [[x0, y0], [x1, y1]] = path.bounds(f), k = Math.min(20, 0.8 / Math.max((x1 - x0) / W, (y1 - y0) / H)); svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)); } }
+}
+function panel() {
+  const el = document.getElementById('panel');
+  if (!sel || !(lv === 'c' ? D.comm[sel] : U()[lv][sel])) {
+    sel = null;
+    const ch = lv === 'c' ? [] : Object.entries(U()[lv]).filter(([k, a]) => !a.same).sort((x, y) => y[1].pop - x[1].pop);
+    el.innerHTML = `<h2>${scen === 'today' ? 'Today' : 'Draft'}</h2><p class="muted">Click the map or a row below. ${scen === 'today' ? 'Pick a draft above to see the proposed changes.' : 'Tinted areas are new or changed in this draft.'}</p>
+      ${ch.length ? `<h3>New or changed ${esc(LV.find(x => x[0] === lv)[1].toLowerCase())} (${ch.length})</h3><ul style="display:grid;gap:6px">${ch.map(([k, a]) => `<li><button type="button" data-id="${esc(k)}" style="all:unset;cursor:pointer;text-decoration:underline">${esc(a.name)}</button> <span class="muted">${big(a.pop)}</span></li>`).join('')}</ul>` : ''}`;
+    return;
+  }
+  const a = area(sel), n = notes[nkey(sel)] || {}, fl = flags(sel);
+  const ks = lv === 'c' ? [] : kidsOf(sel, lv).sort((x, y) => area(y, KID[lv]).pop - area(x, KID[lv]).pop);
+  const facts = [['Residents 2025', big(a.pop)]];
+  if (lv !== 'c') { if (a.vote_sd != null) facts.push(['Vote spread inside', a.vote_sd + ' pts']); if (a.inc_sd != null) facts.push(['Income spread inside', a.inc_sd.toFixed(2)]); facts.push(['Compactness', a.pp.toFixed(2)]); if (ks.length) facts.push([LV.find(x => x[0] === KID[lv])[1], ks.length]); }
+  else { facts.push(['2024 margin', mg(a.vote)]); if (a.inc) facts.push(['Median income', '$' + big(a.inc)]); }
+  el.innerHTML = `<div><div class="lvl">${esc(LV1[lv])} · ${esc(sel)}</div><h2>${esc(a.name)}</h2>
+    ${a.old ? `<div class="muted">Today: ${esc(a.old)}${a.nwhy ? ' · ' + esc(a.nwhy) : ''}</div>` : ''}
+    <div class="chain lvl">${chainOf(sel).map(([l, p]) => `<button type="button" data-goto="${l}|${esc(p)}">${esc(U()[l][p].name)}</button>`).join(' › ') || 'Los Angeles-Long Beach-Anaheim'}</div></div>
+    <div class="facts">${facts.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
+    ${fl.length ? `<ul class="flags">${fl.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${scen !== 'today' && lv !== 'c' ? `<div><b>${a.same ? 'Unchanged from today' : 'New or changed in this draft'}</b></div>` : ''}
+    <div><b>Mark it</b><div class="status" style="margin-top:6px"><button type="button" class="btn ok" data-st="ok" aria-pressed="${n.status === 'ok'}">Looks right</button><button type="button" class="btn ch" data-st="change" aria-pressed="${n.status === 'change'}">Needs change</button></div>
+      <label for="note" class="muted" style="display:block;margin:8px 0 4px">Note (what to move, merge, split or rename)</label><textarea id="note"></textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><button type="button" class="btn" id="savebtn">Save note</button><span class="save" id="saved">${db ? '' : 'Saving needs the page opened on claude.ai; notes stay in this tab until then.'}</span></div></div>
+    ${ks.length ? `<div><b>${esc(LV.find(x => x[0] === KID[lv])[1])}</b><ul class="kids">${ks.map(k => `<li><button type="button" data-goto="${KID[lv]}|${esc(k)}">${esc(area(k, KID[lv]).name)}</button> <small>${big(area(k, KID[lv]).pop)}</small></li>`).join('')}</ul></div>` : ''}`;
+  document.getElementById('note').value = n.text || '';
+}
+function list() {
+  const q = (document.getElementById('q').value || '').toLowerCase();
+  const ids = lv === 'c' ? Object.keys(D.comm) : Object.keys(U()[lv]);
+  const rows = ids.filter(id => { const a = area(id); return !q || a.name.toLowerCase().includes(q) || (a.old || '').toLowerCase().includes(q) || (a.parent && area(a.parent, lv === 'c' ? 'sd' : PAR[lv]).name.toLowerCase().includes(q)); });
+  const key = { name: id => area(id).name, pop: id => area(id).pop, parent: id => { const a = area(id); return a.parent ? area(a.parent, lv === 'c' ? 'sd' : PAR[lv]).name : ''; }, mix: id => lv === 'c' ? (area(id).vote ?? -999) : (area(id).vote_sd ?? -1) };
+  rows.sort((x, y) => { const a = key[sortK](x), b = key[sortK](y); return (a > b ? 1 : a < b ? -1 : 0) * sortD; });
+  document.getElementById('listh').textContent = LV.find(x => x[0] === lv)[1] + ' (' + rows.length + ')';
+  document.getElementById('list').innerHTML = `<thead><tr><th data-k="name">Name</th><th data-k="parent">In</th><th data-k="pop" class="n">Residents</th><th data-k="mix" class="n">${lv === 'c' ? '2024 margin' : 'Vote spread'}</th></tr></thead><tbody>${rows.map(id => { const a = area(id); return `<tr class="row" data-id="${esc(id)}"><td>${esc(a.name)}${a.old ? `<div class="muted">today: ${esc(a.old)}</div>` : ''}${scen !== 'today' && lv !== 'c' && !a.same ? ' <span class="tag">changed</span>' : ''}${lv === 'c' && a.ncheck ? ' <span class="tag">check</span>' : ''}</td><td class="muted">${a.parent ? esc(area(a.parent, lv === 'c' ? 'sd' : PAR[lv]).name) : ''}</td><td class="n">${big(a.pop)}</td><td class="n">${lv === 'c' ? mg(a.vote) : a.vote_sd ?? '—'}</td></tr>`; }).join('')}</tbody>`;
+}
+function cmp() {
+  const cols = [['today', 'Today'], ['draft:westside', 'Draft'], ['draft:westla', 'Draft, West LA']];
+  const M = (k, g) => D.metrics[k][g];
+  const row = (g, lab, f, lower, fmt = v => v) => { const v = cols.map(([k]) => f(M(k, g))), b = lower == null ? null : (lower ? Math.min(...v) : Math.max(...v)); return `<tr><td>${lab}</td>${v.map(x => `<td class="n${x === b ? ' best' : ''}">${fmt(x)}</td>`).join('')}</tr>`; };
+  const blk = (g, t) => `<tr><td colspan="4"><b>${t}: sub-districts</b></td></tr>${row(g, 'Number', m => m.sd.n)}${row(g, 'Smallest', m => m.sd.pop_min, null, big)}${row(g, 'Largest', m => m.sd.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.sd.vote_sd, true)}${row(g, 'Compactness', m => m.sd.pp, false, v => v.toFixed(2))}
+    <tr><td colspan="4"><b>${t}: districts</b></td></tr>${row(g, 'Number', m => m.d.n)}${row(g, 'Smallest', m => m.d.pop_min, null, big)}${row(g, 'Largest', m => m.d.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.d.vote_sd, true)}${row(g, 'Income spread inside', m => m.d.inc_sd, true, v => v.toFixed(3))}${row(g, 'Compactness', m => m.d.pp, false, v => v.toFixed(2))}`;
+  document.getElementById('cmpbk').innerHTML = `<table><thead><tr><th></th>${cols.map(([, t]) => `<th class="n">${t}</th>`).join('')}</tr></thead><tbody>
+    ${blk('metro', 'Whole metro')}
+    <tr><td colspan="4"><b>Sub-metros</b></td></tr>${row('metro', 'Number', m => m.s.n)}${row('metro', 'Smallest', m => m.s.pop_min, null, big)}${row('metro', 'Largest', m => m.s.pop_max, null, big)}
+    ${blk('oc', 'Orange County')}
+    </tbody></table><p class="muted">Spreads are the population-weighted standard deviation across a unit's community areas, averaged over units by residents: the 2024 presidential margin in points, and median household income on a log scale. Lower means more alike inside. Compactness runs from 0 (sprawling) to 1 (round). Bold marks the best.</p>`;
+  const ch = k => Object.entries(D.scen[k].s).sort((a, b) => b[1].pop - a[1].pop).map(([, x]) => `<tr><td>${esc(x.name)}</td><td class="n">${big(x.pop)}</td><td>${x.same ? '' : 'changed'}</td></tr>`).join('');
+  document.getElementById('cmpsi').innerHTML = `<ul class="muted" style="display:grid;gap:6px;padding-left:18px">
+    <li><b>Orange County in three sub-metros:</b> North (Anaheim &amp; Orange; Fullerton, Brea &amp; Yorba Linda), Central &amp; the Coast (Santa Ana; Garden Grove, Westminster &amp; Buena Park; Huntington Beach, Costa Mesa &amp; Newport Beach) and South (Irvine &amp; Tustin, Saddleback Valley, San Clemente). Anaheim stays whole, Anaheim Hills included.</li>
+    <li><b>Glendale split from Northeast LA:</b> Glendale &amp; Burbank (the Verdugo cities) join Pasadena &amp; the Foothill Cities as a new sub-metro, Glendale, Burbank &amp; Pasadena. Highland Park and Eagle Rock join Silver Lake, Echo Park, Los Feliz and Atwater Village as an Eastside district; Westlake stays with Koreatown.</li>
+    <li><b>Small fixes:</b> West Hollywood joins Hollywood and Beverly Hills joins Bel Air &amp; Westwood (the 65k sub-district they shared had the metro's widest vote spread); Culver City joins Venice, Mar Vista &amp; Palms (it was under the 50k floor); Irvine's Westpark (22k, mostly offices) joins Irvine South.</li>
+    <li><b>West LA:</b> the Westside has been its own sub-metro since release 3.5, as one district (557k in the draft). Any two-way split of it leaves a part under the 260k district floor, so the draft keeps one district. The West LA option adds Hollywood &amp; Mid-City (388k) for a 945k sub-metro of two districts and leaves Central LA &amp; Eastside at 1.18M.</li></ul>
+    <div class="scroll"><table><thead><tr><th>Draft sub-metro</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:westside')}</tbody></table></div>`;
+}
+function verdictBox() {
+  const v = verdict;
+  const opt = (name, val, lab) => `<label><input type="radio" name="${name}" value="${val}"${v[name] === val ? ' checked' : ''}> ${lab}</label>`;
+  document.getElementById('verdict').innerHTML = `<fieldset><legend>Draft</legend>${opt('bk', 'draft', 'Take the draft')}${opt('bk', 'today', 'Keep today')}</fieldset><fieldset><legend>West LA</legend>${opt('si', 'westside', 'Westside alone')}${opt('si', 'westla', 'West LA with Hollywood & Mid-City')}</fieldset>
+    <fieldset><legend>Community names</legend>${opt('names', 'all', 'Take the proposals')}${opt('names', 'checked', 'Only those not flagged to check')}${opt('names', 'none', 'Keep today’s')}</fieldset>
+    <label for="vnote" class="muted" style="display:block">Anything else (districts, fixes, names)</label><textarea id="vnote">${esc(v.text || '')}</textarea>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn" id="vsave">Save verdict</button><span class="save" id="vsaved"></span></div>`;
+}
+function sheet() {
+  const ids = Object.keys(notes).filter(k => notes[k] && (notes[k].status || notes[k].text)).sort((x, y) => (notes[y].updated || '').localeCompare(notes[x].updated || ''));
+  document.getElementById('sheet').innerHTML = ids.length ? `<thead><tr><th>Area</th><th>Mark</th><th>Note</th></tr></thead><tbody>${ids.map(k => { const n = notes[k]; return `<tr><td>${esc(n.name)}<div class="muted">${esc(LV1[n.level] || '')} · ${esc(n.scenario)}</div></td><td>${n.status === 'ok' ? '<span class="tag ok">looks right</span>' : n.status === 'change' ? '<span class="tag">needs change</span>' : ''}</td><td>${esc(n.text || '')}</td></tr>`; }).join('')}</tbody>` : '<tbody><tr><td class="muted">Nothing marked yet.</td></tr></tbody>';
+}
+async function put(key, doc) {
+  if (!db) return 'Kept in this tab only: open the page on claude.ai to save.';
+  try { await db.doc('notes/' + key).set(doc); return 'Saved'; } catch (e) { return 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
+}
+async function save(patch) {
+  if (!sel) return;
+  const k = nkey(sel), cur = Object.assign({}, notes[k] || {}, patch, { area: sel, level: lv, scenario: skey(), name: area(sel).name, updated: new Date().toISOString() });
+  notes[k] = cur; sheet(); const s = document.getElementById('saved'); const r = await put(k.replace(/[^A-Za-z0-9_~:-]/g, '_'), cur); if (s) s.textContent = r;
+}
+function refresh() { document.getElementById('si').disabled = scen === 'today'; tabs(); draw(); panel(); list(); }
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-l],[data-id],[data-goto],[data-st],[data-k],#savebtn,#vsave,#zin,#zout,#zreset'); if (!t) return;
+  if (t.dataset.l) { lv = t.dataset.l; sel = null; refresh(); }
+  else if (t.dataset.goto) { const [l, id] = t.dataset.goto.split('|'); lv = l; refresh(); pick(id, true); }
+  else if (t.dataset.st) { const n = notes[nkey(sel)] || {}; await save({ status: n.status === t.dataset.st ? '' : t.dataset.st, text: document.getElementById('note').value }); panel(); }
+  else if (t.dataset.k) { sortD = sortK === t.dataset.k ? -sortD : (t.dataset.k === 'name' || t.dataset.k === 'parent' ? 1 : -1); sortK = t.dataset.k; list(); }
+  else if (t.id === 'savebtn') save({ text: document.getElementById('note').value });
+  else if (t.id === 'vsave') { const f = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || ''; verdict = { bk: f('bk'), si: f('si'), names: f('names'), text: document.getElementById('vnote').value, name: 'Verdict', level: '', scenario: 'overall', updated: new Date().toISOString() }; document.getElementById('vsaved').textContent = await put('verdict', verdict); }
+  else if (t.id === 'zin') svg.transition().call(zoom.scaleBy, 1.6);
+  else if (t.id === 'zout') svg.transition().call(zoom.scaleBy, 1 / 1.6);
+  else if (t.id === 'zreset') svg.transition().call(zoom.transform, d3.zoomIdentity);
+  else if (t.dataset.id) pick(t.dataset.id, true);
+});
+document.getElementById('q').addEventListener('input', list);
+document.getElementById('scen').addEventListener('change', e => { scen = e.target.value; refresh(); });
+document.getElementById('si').addEventListener('change', e => { si = e.target.value; refresh(); });
+document.getElementById('shade').addEventListener('change', e => { shade = e.target.value; if (shade !== 'par' && lv !== 'c') { lv = 'c'; sel = null; refresh(); } else draw(); });
+fetch('la_review.json').then(r => r.json()).then(d => {
+  D = d; refresh(); setup(); cmp(); verdictBox(); sheet();
+  new ResizeObserver(() => { const b = document.getElementById('fig'); if (Math.abs(b.clientWidth - W) > 4 || Math.abs(b.clientHeight - H) > 4) setup(); }).observe(document.getElementById('fig'));
+}).catch(() => { document.getElementById('panel').innerHTML = '<h2>Map data did not load</h2><p class="muted">Reload the page to try again.</p>'; });
+(async () => {
+  try {
+    db = window.claude ? await window.claude.use('db') : null; if (!db) { if (D) panel(); return; }
+    db.collection('notes').onSnapshot(snap => { const m = {}; snap.docs.forEach(x => { m[x.id] = Object.assign({}, x.data()); }); verdict = m.verdict || verdict; delete m.verdict; notes = m; if (D) { sheet(); verdictBox(); } }, () => { });
+    if (D && sel) panel();
+  } catch (e) { db = null; }
+})();
+}
+</script>
