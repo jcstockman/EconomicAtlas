@@ -246,12 +246,6 @@ def main():
     SC = {'today': BASE, 'mix': mix(), 'redraw': redraw()}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}, 'si': {}}
-    for c in CM:
-        a = CF['areas'][c]
-        out['comm'][c] = {'name': NAME[c], 'pop': round(POP[c]), 'kind': a['k'], 'county': cty(c),
-                          'vote': val(c, 'pres_margin_2024'), 'inc': val(c, 'median_hh_income'), 'g': simp(G[c], 0.0004)}
-        if c in prop and final[c] != NAME[c]:
-            out['comm'][c].update(nn=final[c], check=prop[c]['check'].strip().lower() == 'yes', why=prop[c]['reason'].strip())
     # proposed names from the naming pass (pilot/ny_review/naming/names_*.csv), checked for uniqueness in the metro
     import glob, os
     prop = {}
@@ -267,6 +261,12 @@ def main():
         if len(n) > 40: probs.append(f'long: {n}')
         if re.search(r'\((?:Far )?(?:North|South|East|West|Central|Northeast|Northwest|Southeast|Southwest)(?:, |\))', n) and n.count(',') : probs.append(f'compass list: {n}')
     out['naming'] = {'proposed': len(prop), 'changed': sum(1 for c in prop if final[c] != NAME[c]), 'check': sum(1 for r in prop.values() if r['check'].strip().lower() == 'yes'), 'problems': sorted(set(probs))}
+    for c in CM:
+        a = CF['areas'][c]
+        out['comm'][c] = {'name': NAME[c], 'pop': round(POP[c]), 'kind': a['k'], 'county': cty(c),
+                          'vote': val(c, 'pres_margin_2024'), 'inc': val(c, 'median_hh_income'), 'g': simp(G[c], 0.0004)}
+        if c in prop and final[c] != NAME[c]:
+            out['comm'][c].update(nn=final[c], check=prop[c]['check'].strip().lower() == 'yes', why=prop[c]['reason'].strip())
     feat_ix = {}
     def fid(lv, cs):
         k = (lv, tuple(sorted(cs)))
