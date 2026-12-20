@@ -58,3 +58,9 @@ Five independent read-only reviews of the live atlas (v288) and the repository. 
 ### 7. Product gaps (task-based review: 5 of 15 tasks fully answered)
 - No comparison table for 3-5 places; no search below metro level; no export, copy-link or citation; no list of centres
   and employment districts with their job change; no job-access measure; no margins of error shown.
+- **Built 2026-12-20, published as atlas v302-v303 (with the page's downloads capability):** a comparison of up to five areas (any level, any metro, kept in the link,
+  seeded from the most similar areas); one search box for every metro, sub-metro, district, atlas unit, sub-district,
+  community area, business centre and employment district (typos and partial names allowed); the pillar views' search
+  takes partial names; CSV downloads of the area table, the comparison and a metro's centres and districts; Copy link
+  & citation; each metro's centres and districts listed with jobs and their 2019-24 change (also in the map cards).
+  Still open: a job-access measure and margins of error on screen.

@@ -1135,3 +1135,30 @@ From `docs/reviews/2026-12-19/ux.md`:
 - **Words (M7):** one control name, "Color by", in every view; the Metro Viewer's LODES momentum is "Local job momentum 2019–24 (LODES)", distinct from the pillars' QCEW 2019–25; Home and the registry say 82 indicators, 2,158 sub-districts and 13,681 community areas.
 - **Search (L4):** a name with no match says so.
 **Published** as atlas v301 (2026-12-20; 7 files). Not done in this pass: per-metro data bundles (M5), URL state model (M6), silent level/shade switch notes (M8), loading skeletons (M11), US spelling across all labels, and the Metro Viewer area search (L2).
+
+## Find, compare and export (2026-12-20, task-based review batch 7)
+
+- **Job change at centres and districts.** `regions/typologies/centre_change.py` sums LODES 8 workplace jobs (C000)
+  over each business centre's and employment district's tracts in 2019 and the latest year (2024; Michigan 2021), as
+  reported (no payroll adjustment in either year, so the change is like for like). 2,460 items, 1,644 grew; 51.32M to
+  54.73M jobs (+6.6%). The map layers carry `j0`, `j1` (and `ey` when not 2024); map cards show the change.
+- **Centres and districts list.** A metro's profile lists its centres and employment districts with type, jobs 2024,
+  change and jobs added, sortable; a name marks the point on the map (turning its layer on).
+- **One search box.** `regions/atlas/build_search_index.py` writes `data/search.json` (20,180 entries, 1.2 MB, loaded
+  on first use): metro areas, sub-metros, districts, atlas units in metros, sub-districts, community areas, business
+  centres and employment districts. Every word typed must start a word of the name, be one typo away from one (4+
+  letters) or appear inside it (3+ letters); whole-phrase matches first, then larger areas. Arrow keys and Enter pick.
+  Built by `make typologies`. The pillar views' search now takes partial names too (a name starting with the text, then
+  a word starting with it, then any containing it; metro areas before counties).
+- **Comparison.** "+ Compare" adds the area to a side-by-side table of up to five areas of any level and metro (pillar
+  points and the 82 indicators); "Compare with most similar" adds the four nearest on the chosen similarity measures.
+  The areas are kept in the link (`k=d.12420-D17~m.18140`, levels m, s, d, u, b, c). Keyed QCEW/BEA values of
+  sub-districts and community areas are greyed.
+- **Export.** CSV (UTF-8 with BOM, a source line at the end) of the area table (residents and the Color by measure),
+  the comparison and the centres list; through the page's downloads capability where the atlas runs in claude.ai, else
+  a browser download. "Copy link & citation" copies `<area> (<level> in <metro>). Metro Economic Atlas, Metro Viewer,
+  <version>, built <date>. <atlas link>#<view> (accessed <date>).`; the link is the published atlas's address plus
+  this view's hash.
+- Published as atlas v302-v303 (2026-12-20); the page now declares the downloads capability (runtime contract 0.2.111).
+- Still open from batch 7: a job-access measure, margins of error on screen.
+

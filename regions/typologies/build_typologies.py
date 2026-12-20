@@ -17,5 +17,6 @@ def main():
     run(S('add_centres.py'), *C)
     run(S('centre_features.py'), *C)
     run(S('classify_centres.py'))
+    run(S('centre_change.py'), *C)   # job change 2019-24 per centre and district (task-based review M5)
 if __name__ == '__main__':
     main()

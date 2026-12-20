@@ -1545,7 +1545,14 @@ window.PillarView = (() => {
     $('#pvtop').onchange = e => { S.topN = +e.target.value; drawFlows(); };
     $('#pvreset').onclick = () => { S.sel = null; S.cmp = null; S.picking = false; svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity); sync(); };
     $('#pvq').onchange = async e => {
-      const v = e.target.value.trim(); const hit = D.search && D.search.get(v.toLowerCase());
+      const v = e.target.value.trim(); let hit = D.search && D.search.get(v.toLowerCase());
+      if (!hit && D.search && v.length >= 3) {   // partial names (task-based review 2026-12-19, M8): a name starting with the text, then one with a word starting with it, then any containing it; shortest first
+        const q = v.toLowerCase(), rank = k => k.startsWith(q) ? 0 : (' ' + k).includes(' ' + q) ? 1 : k.includes(q) ? 2 : 3;
+        const cost = (k, h) => k.length + (h.lv === 'cbsa' ? (/ micro area$/.test(k) ? 20 : 0) : 60);   // metro areas before counties and parts
+        let best = null, bs = Infinity;
+        for (const [k, h] of D.search) { const r = rank(k); if (r === 3) continue; const sc = r * 1000 + cost(k, h); if (sc < bs) { best = h; bs = sc; } }
+        if (best) hit = best;
+      }
       // no match: say so beside the box (UX review 2026-12-19, L4: Enter on "Zzyzx" did nothing)
       e.target.setCustomValidity(!hit && v ? 'No area matches "' + v + '". Pick a name from the list.' : ''); if (!hit && v) e.target.reportValidity();
       const st = document.getElementById('srstatus'); if (st && !hit && v) st.textContent = 'No area matches ' + v;
