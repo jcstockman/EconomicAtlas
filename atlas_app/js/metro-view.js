@@ -320,7 +320,7 @@
   // lightness put white on yellow at 1.6:1: UX review 2026-12-19, M1)
   const lum = c => { const r = d3.rgb(c); return [r.r, r.g, r.b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0); };
   const ink = fill => { const c = d3.color(fill); if (!c) return '#ffffff'; const L = lum(c); return (L + 0.05) / (lum('#0b0b0b') + 0.05) >= 1.05 / (L + 0.05) ? '#0b0b0b' : '#ffffff'; };
-  const num = id => +id.slice(-2);
+  const num = id => +((/(\d+)$/.exec(id) || [0, 0])[1]);   // last number of the ID (D100 and up too)
   const shortTitle = t => t.split(',')[0];
 
   // ---------- areas of the current metro ----------
