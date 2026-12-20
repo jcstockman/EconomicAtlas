@@ -1,0 +1,20 @@
+flag,op,a,b,name,note
+H4,new_sd,08031-01704-01;08031-01704-02;08031-01704-03;19740-SD010-01;19740-SD010-03;08031-01705-01;08031-01705-04;08031-01705-05;08031-01705-03;19740-SD011-01,19740-D14,"Denver: Capitol Hill, Congress Park & Lowry",split oversized SD028 (296k): northern half Capitol Hill to Lowry and Windsor
+H4,rename,subdistrict,19740-SD028,"Denver: Wash Park, University & Hampden",SD028 keeps southern half (Wash Park West to Hampden)
+M3,move_c,19740-SD011-05,19740-SD021,,Aurora piece (Hampden) leaves Denver-named unit for Centennial & Cherry Creek; ends Aurora/Denver district split
+H4,move_sd,19740-SD029,19740-D17,,Park Hill joins Downtown: north Denver sector
+H4,move_sd,19740-SD030,19740-D17,,Green Valley Ranch & Montbello join north Denver sector
+H4,rename,district,19740-D17,"Denver: Downtown, Park Hill & Montbello",north Denver sector (Downtown/Highland to GVR); no longer single-SD (L3)
+H4,rename,district,19740-D14,"Denver: Wash Park, Hampden & Harvey Park",south Denver sector (Harvey Park to Hampden); horseshoe removed
+L1,merge_sd,26900-SD035,26900-SD034,,Geist & Fall Creek (41k act; one area) joins neighbouring Lawrence
+L1,rename,subdistrict,26900-SD034,"Lawrence, Geist & Fall Creek",merged unit
+H4,new_sd,18097-03-02405-03;18097-03-02405-04;26900-SD001-02;26900-SD002-01,26900-D17,"Indianapolis: Near Eastside & Beech Grove",split central SD036 into west and east halves so Central Indianapolis is not single-SD (L3)
+H4,rename,subdistrict,26900-SD036,"Indianapolis: Downtown & Fountain Square",SD036 keeps Downtown; Near Northside; Riverside & Crown Hill; Fountain Square
+H4,new_d,26900-SD027;26900-SD029,,"Indianapolis: West Side, Speedway & Decatur",west sector (Wayne and Decatur townships) out of horseshoe D15
+H4,new_d,26900-SD030;26900-SD033,,"Indianapolis: Perry & Franklin Townships",south sector (Perry from D15 and Franklin Twp from D16)
+H4,rename,district,26900-D15,"Indianapolis: Pike & Washington Townships",D15 keeps north sector only
+M3,move_t,18081610101,26900-SD015-04,,Greenwood city tract (7k) in Mount Pleasant (East) joins Greenwood: town whole in SD015
+H4,new_sd,12420-SD008-02;12420-SD008-03;48453-02-05306-05;48453-03-05306-01,12420-D22,"Austin: Hyde Park & Crestview",split central SD032 so Central Austin is not single-SD (L3)
+H4,rename,subdistrict,12420-SD032,"Austin: Downtown, UT & Rosedale",SD032 keeps Downtown; UT; West University; Rosedale; Central West Austin
+H4,new_d,12420-SD019;12420-SD021;12420-SD022,,"South Austin, Montopolis & Del Valle",south sector out of horseshoe D16
+H4,rename,district,12420-D16,"Lake Travis, Oak Hill & West Austin",D16 keeps the western sector (Lake Travis to Oak Hill and NW Hills)

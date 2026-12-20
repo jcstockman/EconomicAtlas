@@ -339,8 +339,20 @@ def main():
                 edits.append(r)
         log = []
         S = apply_edits(G, S0, edits, log)
-        metros = {S["c_m"].get(e["a"].split(";")[0].strip()) or e["a"].split("-")[0] for e in edits if e.get("a")} | \
-                 {e.get("b", "").split("-")[0] for e in edits if e.get("b")}
+        # metros touched: any id in a or b (tracts, community, sub-district or district ids), looked up in the base
+        tm = {r["tract_geoid"]: r["cbsa"] for r in G.rows}
+        idm = dict(S0["c_m"]); idm.update(tm)
+        for c, sd in S0["c_sd"].items():
+            idm.setdefault(sd, S0["c_m"][c]); idm.setdefault(S0["sd_d"][sd], S0["c_m"][c])
+        metros = set()
+        for e in edits:
+            for k in ("a", "b"):
+                for x in (e.get(k) or "").split(";"):
+                    x = x.strip()
+                    if x in idm:
+                        metros.add(idm[x])
+                    elif x.split("-")[0] in G.P:
+                        metros.add(x.split("-")[0])
         metros = {x for x in metros if x in G.P}
         before = {(m, lv, i, t) for m, lv, i, t in problems(G, S0, metros)}
         after = problems(G, S, metros)
