@@ -1,29 +1,29 @@
 subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,district_view,work_inside
 12060-S12,12060,"Atlanta-Sandy Springs-Roswell, GA",Gwinnett & Forsyth,curated,kept,1509387,7,3,True,0.4159
 12060-S13,12060,"Atlanta-Sandy Springs-Roswell, GA",Fulton & DeKalb,curated,kept,1873185,4,3,True,0.6334
-12060-S14,12060,"Atlanta-Sandy Springs-Roswell, GA","Cherokee, Bartow & West Metro",curated,3.5 geography review,1101853,8,2,True,0.3291
+12060-S14,12060,"Atlanta-Sandy Springs-Roswell, GA","Cherokee, Bartow & West Metro",curated,kept,1101853,8,2,True,0.3291
 12060-S15,12060,"Atlanta-Sandy Springs-Roswell, GA",Southern Crescent,curated,kept,1204412,12,2,True,0.3898
-12060-S16,12060,"Atlanta-Sandy Springs-Roswell, GA",Cobb County,curated,3.5 geography review,793345,1,1,False,0.3597
+12060-S16,12060,"Atlanta-Sandy Springs-Roswell, GA",Cobb County,curated,kept,793345,1,1,False,0.3597
 12420-S05,12420,"Austin-Round Rock-San Marcos, TX",Williamson & North Austin,curated,kept,1419760,7,4,True,0.4337
 12420-S06,12420,"Austin-Round Rock-San Marcos, TX",Central Austin & Hays,curated,kept,1201185,4,4,True,0.5851
-12580-S03,12580,"Baltimore-Columbia-Towson, MD",Baltimore County & Harford,curated,3.5 geography review,1114096,3,3,True,0.4644
+12580-S03,12580,"Baltimore-Columbia-Towson, MD",Baltimore County & Harford,curated,kept,1114096,3,3,True,0.4644
 12580-S04,12580,"Baltimore-Columbia-Towson, MD","Anne Arundel, Howard & Carroll",curated,kept,1173688,4,2,True,0.4652
-12580-S05,12580,"Baltimore-Columbia-Towson, MD",Baltimore City,curated,3.5 geography review,569997,1,1,False,0.4372
+12580-S05,12580,"Baltimore-Columbia-Towson, MD",Baltimore City,curated,kept,569997,1,1,False,0.4372
 14460-S03,14460,"Boston-Cambridge-Newton, MA-NH",Boston & Cambridge,curated,kept,1544024,3,2,True,0.6816
-14460-S04,14460,"Boston-Cambridge-Newton, MA-NH",Essex County,curated,3.5 geography review,826653,2,2,True,0.4639
+14460-S04,14460,"Boston-Cambridge-Newton, MA-NH",Essex County,curated,kept,826653,2,2,True,0.4639
 14460-S05,14460,"Boston-Cambridge-Newton, MA-NH",Norfolk & Plymouth,curated,kept,1222084,3,2,True,0.4524
 14460-S06,14460,"Boston-Cambridge-Newton, MA-NH",Lowell & MetroWest,curated,kept,982340,2,2,True,0.4405
-14460-S07,14460,"Boston-Cambridge-Newton, MA-NH",Southeast New Hampshire,curated,3.5 geography review,459120,2,1,False,0.538
-16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Iredell, Gaston & Union",curated,3.5 geography review,1251263,7,4,True,0.4114
-16740-S08,16740,"Charlotte-Concord-Gastonia, NC-SC",York & Lancaster,curated,3.5 geography review,454184,3,1,False,0.4633
+14460-S07,14460,"Boston-Cambridge-Newton, MA-NH",Southeast New Hampshire,curated,kept,459120,2,1,False,0.538
+16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Iredell, Gaston & Union",curated,kept,1251263,7,4,True,0.4114
+16740-S08,16740,"Charlotte-Concord-Gastonia, NC-SC",York & Lancaster,curated,kept,454184,3,1,False,0.4633
 16740-S09,16740,"Charlotte-Concord-Gastonia, NC-SC",Charlotte & Mecklenburg,curated,kept,1233383,2,2,True,0.6806
 16980-S16,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago South Side,curated,kept,1421615,3,3,True,0.2603
 16980-S17,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago North & West Sides,curated,kept,1812517,3,3,True,0.6135
 16980-S18,16980,"Chicago-Naperville-Elgin, IL-IN",DuPage & Kane,curated,kept,1545787,5,3,True,0.4903
 16980-S20,16980,"Chicago-Naperville-Elgin, IL-IN",Lake & McHenry,curated,kept,1037090,3,3,True,0.4601
-16980-S21,16980,"Chicago-Naperville-Elgin, IL-IN",Northwest Indiana,curated,3.5 geography review,728743,5,2,True,0.6304
+16980-S21,16980,"Chicago-Naperville-Elgin, IL-IN",Northwest Indiana,curated,kept,728743,5,2,True,0.6304
 16980-S22,16980,"Chicago-Naperville-Elgin, IL-IN",North & Northwest Cook,curated,kept,1183920,2,2,True,0.3975
-16980-S23,16980,"Chicago-Naperville-Elgin, IL-IN","Southland, Will & Kendall",curated,3.5 geography review,1704451,6,3,True,0.4052
+16980-S23,16980,"Chicago-Naperville-Elgin, IL-IN","Southland, Will & Kendall",curated,kept,1704451,6,3,True,0.4052
 19100-S12,19100,"Dallas-Fort Worth-Arlington, TX",Collin County,curated,kept,1297179,2,2,True,0.3876
 19100-S14,19100,"Dallas-Fort Worth-Arlington, TX",Denton County,curated,kept,1069346,2,2,True,0.2481
 19100-S15,19100,"Dallas-Fort Worth-Arlington, TX",Dallas County,curated,kept,2661397,6,6,True,0.6382
@@ -32,24 +32,26 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 19740-S01,19740,"Denver-Aurora-Centennial, CO","Denver, North & West Metro",curated,kept,1934425,9,4,True,0.661
 19740-S02,19740,"Denver-Aurora-Centennial, CO",South Metro Denver,curated,kept,1157612,5,2,True,0.485
 19820-S07,19820,"Detroit-Warren-Dearborn, MI",Oakland & Livingston,curated,kept,1485652,5,4,True,0.5622
-19820-S08,19820,"Detroit-Warren-Dearborn, MI","North Macomb, St. Clair & Lapeer",curated,3.5 geography review,560947,3,1,False,0.3088
+19820-S08,19820,"Detroit-Warren-Dearborn, MI","North Macomb, St. Clair & Lapeer",curated,kept,560947,3,1,False,0.3088
 19820-S09,19820,"Detroit-Warren-Dearborn, MI",Wayne County,curated,kept,1769038,3,3,True,0.5453
-19820-S10,19820,"Detroit-Warren-Dearborn, MI",South Macomb,curated,3.5 geography review,575276,1,1,False,0.3337
+19820-S10,19820,"Detroit-Warren-Dearborn, MI",South Macomb,curated,kept,575276,1,1,False,0.3337
 26420-S02,26420,"Houston-Pasadena-The Woodlands, TX",East Harris & Bay Area,curated,kept,1128858,6,2,True,0.3852
 26420-S11,26420,"Houston-Pasadena-The Woodlands, TX",Central Houston,curated,kept,2159635,4,4,True,0.6163
 26420-S12,26420,"Houston-Pasadena-The Woodlands, TX",North Harris & Montgomery,curated,kept,2113575,3,3,True,0.4034
 26420-S13,26420,"Houston-Pasadena-The Woodlands, TX",Fort Bend & West Harris,curated,kept,1714250,5,3,True,0.2717
 26420-S14,26420,"Houston-Pasadena-The Woodlands, TX",Galveston & Brazoria,curated,kept,788309,2,2,True,0.3655
-31080-S16,31080,"Los Angeles-Long Beach-Anaheim, CA",North Orange County,curated,kept,1932619,3,3,True,0.438
+31080-S16,31080,"Los Angeles-Long Beach-Anaheim, CA",North Orange County,curated,kept,858980,2,2,True,0.3058
 31080-S18,31080,"Los Angeles-Long Beach-Anaheim, CA",Santa Clarita & Antelope Valley,curated,kept,684265,2,2,True,0.3347
-31080-S19,31080,"Los Angeles-Long Beach-Anaheim, CA",Irvine & South Orange County,curated,kept,1216888,4,4,True,0.5028
-31080-S20,31080,"Los Angeles-Long Beach-Anaheim, CA",South Bay & Harbor,curated,3.5 geography review,725406,2,2,True,0.3498
+31080-S19,31080,"Los Angeles-Long Beach-Anaheim, CA",South Orange County,curated,3.6 geography review,1026006,3,3,True,0.4525
+31080-S20,31080,"Los Angeles-Long Beach-Anaheim, CA",South Bay & Harbor,curated,kept,725406,2,2,True,0.3498
 31080-S21,31080,"Los Angeles-Long Beach-Anaheim, CA",South LA,curated,kept,1541931,3,3,True,0.2097
-31080-S22,31080,"Los Angeles-Long Beach-Anaheim, CA",Central LA & Eastside,curated,kept,1759431,4,4,True,0.378
-31080-S23,31080,"Los Angeles-Long Beach-Anaheim, CA",San Gabriel Valley,curated,kept,1632249,4,4,True,0.3945
-31080-S24,31080,"Los Angeles-Long Beach-Anaheim, CA",San Fernando Valley,curated,kept,1675603,3,3,True,0.4768
+31080-S22,31080,"Los Angeles-Long Beach-Anaheim, CA",Central LA & Eastside,curated,kept,1180706,3,3,True,0.2962
+31080-S23,31080,"Los Angeles-Long Beach-Anaheim, CA",San Gabriel Valley,curated,kept,1259159,3,3,True,0.325
+31080-S24,31080,"Los Angeles-Long Beach-Anaheim, CA",San Fernando Valley,curated,kept,1572573,3,3,True,0.3889
 31080-S25,31080,"Los Angeles-Long Beach-Anaheim, CA",Long Beach & Gateway Cities,curated,kept,1084230,2,2,True,0.2586
-31080-S26,31080,"Los Angeles-Long Beach-Anaheim, CA",Westside,curated,3.5 geography review,591819,1,1,False,0.3671
+31080-S26,31080,"Los Angeles-Long Beach-Anaheim, CA",West Los Angeles,curated,3.6 geography review,945246,2,2,True,0.4119
+31080-S27,31080,"Los Angeles-Long Beach-Anaheim, CA",Central Orange County & the Coast,curated,3.6 geography review,1264521,3,3,True,0.3464
+31080-S28,31080,"Los Angeles-Long Beach-Anaheim, CA","Glendale, Burbank & Pasadena",curated,3.6 geography review,701418,2,2,True,0.3461
 33100-S03,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Palm Beach,curated,kept,1575726,3,3,True,0.6633
 33100-S04,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Miami-Dade,curated,kept,2802029,5,5,True,0.7633
 33100-S05,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Broward,curated,kept,2013317,4,4,True,0.5965
@@ -61,51 +63,51 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 35620-S25,35620,"New York-Newark-Jersey City, NY-NJ",The Bronx,curated,kept,1406332,3,3,True,0.2228
 35620-S26,35620,"New York-Newark-Jersey City, NY-NJ",Bergen & Hudson,curated,kept,1712059,4,4,True,0.4124
 35620-S27,35620,"New York-Newark-Jersey City, NY-NJ",Lower Hudson Valley,curated,kept,1472168,5,4,True,0.452
-35620-S29,35620,"New York-Newark-Jersey City, NY-NJ",Monmouth County,curated,3.5 geography review,651035,1,1,False,0.4221
-35620-S31,35620,"New York-Newark-Jersey City, NY-NJ",Brooklyn,curated,3.5 geography review,2653963,7,7,True,0.3634
+35620-S29,35620,"New York-Newark-Jersey City, NY-NJ",Monmouth County,curated,kept,651035,1,1,False,0.4221
+35620-S31,35620,"New York-Newark-Jersey City, NY-NJ",Brooklyn,curated,kept,2653963,7,7,True,0.3634
 35620-S32,35620,"New York-Newark-Jersey City, NY-NJ",Queens,curated,kept,2358182,6,6,True,0.2981
 35620-S35,35620,"New York-Newark-Jersey City, NY-NJ",Manhattan,curated,kept,1664862,4,4,True,0.6676
 35620-S36,35620,"New York-Newark-Jersey City, NY-NJ",Nassau County,curated,kept,1398939,3,3,True,0.4301
 35620-S37,35620,"New York-Newark-Jersey City, NY-NJ","Passaic, Morris & Sussex",curated,kept,1203938,4,2,True,0.4353
-35620-S38,35620,"New York-Newark-Jersey City, NY-NJ",Staten Island,curated,3.5 geography review,501290,1,1,False,0.2429
-35620-S39,35620,"New York-Newark-Jersey City, NY-NJ",Ocean County,curated,3.5 geography review,673746,1,1,False,0.4474
+35620-S38,35620,"New York-Newark-Jersey City, NY-NJ",Staten Island,curated,kept,501290,1,1,False,0.2429
+35620-S39,35620,"New York-Newark-Jersey City, NY-NJ",Ocean County,curated,kept,673746,1,1,False,0.4474
 36740-S05,36740,"Orlando-Kissimmee-Sanford, FL",Orange County,curated,kept,2009720,5,4,True,0.6801
-36740-S06,36740,"Orlando-Kissimmee-Sanford, FL",Lake County,curated,3.5 geography review,456068,1,1,False,0.311
-36740-S07,36740,"Orlando-Kissimmee-Sanford, FL",Seminole County,curated,3.5 geography review,491884,1,1,False,0.3139
+36740-S06,36740,"Orlando-Kissimmee-Sanford, FL",Lake County,curated,kept,456068,1,1,False,0.311
+36740-S07,36740,"Orlando-Kissimmee-Sanford, FL",Seminole County,curated,kept,491884,1,1,False,0.3139
 37980-S03,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",South Jersey,curated,kept,1396156,4,3,True,0.5661
-37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Montgomery, Bucks & Chester",curated,3.5 geography review,2082587,4,4,True,0.6169
+37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Montgomery, Bucks & Chester",curated,kept,2082587,4,4,True,0.6169
 37980-S08,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Philadelphia & Delaware County,curated,kept,2155218,4,4,True,0.6189
-37980-S09,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Wilmington, New Castle & Cecil",curated,3.5 geography review,695157,2,1,False,0.7207
-38060-S10,38060,"Phoenix-Mesa-Chandler, AZ",Scottsdale & North Phoenix,curated,3.5 geography review,1149805,2,2,True,0.4503
+37980-S09,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Wilmington, New Castle & Cecil",curated,kept,695157,2,1,False,0.7207
+38060-S10,38060,"Phoenix-Mesa-Chandler, AZ",Scottsdale & North Phoenix,curated,kept,1149805,2,2,True,0.4503
 38060-S11,38060,"Phoenix-Mesa-Chandler, AZ",East Valley & Pinal County,curated,kept,1774732,3,3,True,0.4435
 38060-S12,38060,"Phoenix-Mesa-Chandler, AZ",West Valley,curated,kept,1659577,2,2,True,0.3785
-38060-S13,38060,"Phoenix-Mesa-Chandler, AZ",Central Phoenix & Tempe,curated,3.5 geography review,644824,1,1,False,0.4712
-38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,curated,3.5 geography review,786630,2,2,True,0.6257
+38060-S13,38060,"Phoenix-Mesa-Chandler, AZ",Central Phoenix & Tempe,curated,kept,644824,1,1,False,0.4712
+38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,curated,kept,786630,2,2,True,0.6257
 38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington & Clackamas Counties,curated,kept,1210864,6,2,True,0.6008
-38900-S03,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clark County & Vancouver,curated,3.5 geography review,544788,2,1,False,0.5202
+38900-S03,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clark County & Vancouver,curated,kept,544788,2,1,False,0.5202
 40140-S07,40140,"Riverside-San Bernardino-Ontario, CA",San Bernardino County,curated,kept,2224091,5,5,True,0.4661
 40140-S08,40140,"Riverside-San Bernardino-Ontario, CA",Riverside County,curated,kept,2544916,7,7,True,0.4762
 41180-S04,41180,"St. Louis, MO-IL",St. Charles & Jefferson,curated,kept,873413,5,2,True,0.4025
-41180-S06,41180,"St. Louis, MO-IL",West & South County,curated,3.5 geography review,544737,2,2,True,0.4235
+41180-S06,41180,"St. Louis, MO-IL",West & South County,curated,kept,544737,2,2,True,0.4235
 41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,8,2,True,0.5654
-41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,3.5 geography review,724318,2,2,True,0.6166
+41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,kept,724318,2,2,True,0.6166
 41700-S04,41700,"San Antonio-New Braunfels, TX",North San Antonio & New Braunfels,curated,kept,1524119,11,4,True,0.4373
 41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1289021,3,3,True,0.5287
 41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA","Central, South Bay & East County",curated,kept,2193741,4,4,True,0.7135
 41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,1088507,2,2,True,0.4799
 41860-S02,41860,"San Francisco-Oakland-Fremont, CA","San Francisco, Peninsula & Marin",curated,kept,1820745,6,6,True,0.6578
-41860-S05,41860,"San Francisco-Oakland-Fremont, CA","Hayward, Fremont & Tri-Valley",curated,3.5 geography review,953995,3,3,True,0.3455
+41860-S05,41860,"San Francisco-Oakland-Fremont, CA","Hayward, Fremont & Tri-Valley",curated,kept,953995,3,3,True,0.3455
 41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1170070,3,3,True,0.356
-41860-S07,41860,"San Francisco-Oakland-Fremont, CA","Oakland, Berkeley & Alameda",curated,3.5 geography review,685231,2,1,False,0.3648
+41860-S07,41860,"San Francisco-Oakland-Fremont, CA","Oakland, Berkeley & Alameda",curated,kept,685231,2,1,False,0.3648
 42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Eastside & Snohomish County,curated,kept,1541767,4,4,True,0.5899
 42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County & South King,curated,kept,1479133,4,3,True,0.5243
-42660-S06,42660,"Seattle-Tacoma-Bellevue, WA","South Seattle, Renton & Burien",curated,3.5 geography review,512171,2,2,True,0.3059
-42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,3.5 geography review,628812,1,1,False,0.5333
+42660-S06,42660,"Seattle-Tacoma-Bellevue, WA","South Seattle, Renton & Burien",curated,kept,512171,2,2,True,0.3059
+42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,kept,628812,1,1,False,0.5333
 45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough, Pasco & Hernando",curated,kept,2470332,7,6,True,0.6384
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081
-47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,3.5 geography review,1146967,3,2,True,0.3034
+47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,kept,1146967,3,2,True,0.3034
 47900-S03,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Montgomery & Frederick,curated,kept,1377465,3,3,True,0.529
-47900-S06,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fairfax, Arlington & Alexandria",curated,3.5 geography review,1614397,7,3,True,0.6021
+47900-S06,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fairfax, Arlington & Alexandria",curated,kept,1614397,7,3,True,0.6021
 47900-S07,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince William & Fredericksburg,curated,kept,1120399,11,2,True,0.4048
-47900-S08,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",District of Columbia,curated,3.5 geography review,693645,1,1,False,0.6886
-47900-S09,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Loudoun & Jefferson,curated,3.5 geography review,512851,2,1,False,0.3261
+47900-S08,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",District of Columbia,curated,kept,693645,1,1,False,0.6886
+47900-S09,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Loudoun & Jefferson,curated,kept,512851,2,1,False,0.3261
