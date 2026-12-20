@@ -4,7 +4,7 @@
 Reads out36/final/tracts35.csv and names35.csv (fix36.py apply) and writes them in the candidate format prep31.py reads
 (out36/final/tracts31.csv, names31.csv, submetro_names.csv): new areas NEWSDk / NEWDk become <cbsa>-SDMk / <cbsa>-DMk (prep31 gives them
 the next unused release numbers) and a new community area NEWCk becomes <its sub-district>-<nn> (next unused nn);
-names keep source "3.4" when unchanged, else "3.5 separation rule". Then runs prep31.py with IN_DIR=out36/final
+names keep source "3.4" when unchanged, else "3.5 geography review". Then runs prep31.py with IN_DIR=out36/final
 OUT_DIR=out36r BASE_GEO=out35r/geo30_tracts.csv (the installed 3.4 geography), which numbers the new IDs, repairs
 empty slivers, frames and cut-off fragments, and writes out36r/ for release30.py (GEO_VERSION=3.5 PILOT_OUT=out36r).
 usage: CACHE=<cache> python3 prep36.py
@@ -55,7 +55,7 @@ def main():
         if (lv, i) not in metro:
             continue
         m = metro[(lv, i)]
-        src = "3.4" if old.get((lv, i)) == nm else "3.5 separation rule"
+        src = "3.4" if old.get((lv, i)) == nm else "3.5 geography review"
         if lv == "community":
             out.append(dict(level="community", id=cmap.get(i, i), name=nm, source=src))
         elif lv == "subdistrict":
@@ -67,7 +67,7 @@ def main():
     with open(os.path.join(F, "submetro_names.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, ["id", "name"], lineterminator="\n"); w.writeheader(); w.writerows(sm_out)
     print(f"new community areas {len(cmap)}; names {len(out)} ({sum(1 for o in out if o['source'] != '3.2')} new or changed)")
-    env = dict(os.environ, IN_DIR="out36/final", OUT_DIR="out36r", BASE_GEO="out35r/geo30_tracts.csv", KEEP_SRC="3.4", NEW_LABEL="3.5 separation rule")
+    env = dict(os.environ, IN_DIR="out36/final", OUT_DIR="out36r", BASE_GEO="out35r/geo30_tracts.csv", KEEP_SRC="3.4", NEW_LABEL="3.5 geography review")
     subprocess.run([sys.executable, os.path.join(HERE, "prep31.py")], check=True, env=env)
 
 
