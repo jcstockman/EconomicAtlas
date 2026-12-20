@@ -76,9 +76,10 @@ id,level,name,confidence,note
 14460-D18,district,Merrimack Valley & Cape Ann,high,3.1: 3.1 review
 14460-D19,district,"Lynn, Salem & Peabody",high,3.1: 3.1 review
 14460-S03,subregion,Boston & Cambridge,high,3.0: kept
-14460-S04,subregion,Essex & Southeast NH,high,3.0: kept
+14460-S04,subregion,Essex County,high,3.5: 3.5 separation rule
 14460-S05,subregion,Norfolk & Plymouth,high,3.0: kept
 14460-S06,subregion,Lowell & MetroWest,high,3.0: kept
+14460-S07,subregion,Southeast New Hampshire,high,3.5: 3.5 separation rule
 14860-D08,district,"Norwalk, Westport & Fairfield",high,3.1: 3.1 review
 14860-D09,district,Greenwich & Stamford,high,3.1: 3.1 review
 14860-D10,district,Greater Danbury,high,3.1: 3.1 review
@@ -94,14 +95,14 @@ id,level,name,confidence,note
 16700-D07,district,Summerville & Dorchester County,high,3.1: 3.1 review
 16700-D08,district,Greater North Charleston,high,3.1: 3.1 review
 16740-D16,district,Gaston & Lincoln,high,3.1: 3.1 review
-16740-D19,district,"Union, Lancaster & Anson",high,3.1: 3.1 review
-16740-D22,district,York & Chester,high,3.1: 3.1 review
+16740-D19,district,Union & Anson,high,3.5: 3.5 separation rule
+16740-D22,district,"York, Lancaster & Chester",high,3.5: 3.5 separation rule
 16740-D23,district,"Huntersville, University City & Steele Creek",high,3.1: 3.1 review
 16740-D24,district,"Charlotte: Uptown, South & East",high,3.1: 3.1 review
 16740-D25,district,Rowan & Iredell,high,3.1: 3.1 review
 16740-D26,district,Cabarrus County,high,3.1: 3.1 review
-16740-S07,subregion,"Cabarrus, Iredell & Gaston",high,3.0: kept
-16740-S08,subregion,"York, Lancaster & Union",high,3.0: kept
+16740-S07,subregion,"Cabarrus, Iredell, Gaston & Union",high,3.5: 3.5 separation rule
+16740-S08,subregion,York & Lancaster,high,3.5: 3.5 separation rule
 16740-S09,subregion,Charlotte & Mecklenburg,high,3.0: kept
 16860-D04,district,Chattanooga & Hamilton County,high,3.2: 3.2 fix
 16860-D05,district,Northwest Georgia & Sequatchie Valley,high,3.2: 3.2 fix
@@ -128,9 +129,9 @@ id,level,name,confidence,note
 16980-S17,subregion,Chicago North & West Sides,high,3.0: kept
 16980-S18,subregion,DuPage & Kane,high,3.0: kept
 16980-S20,subregion,Lake & McHenry,high,3.0: kept
-16980-S21,subregion,Southland & Northwest Indiana,high,3.0: kept
+16980-S21,subregion,Northwest Indiana,high,3.5: 3.5 separation rule
 16980-S22,subregion,North & Northwest Cook,high,3.0: kept
-16980-S23,subregion,Will & Kendall,high,3.0: kept
+16980-S23,subregion,"Southland, Will & Kendall",high,3.5: 3.5 separation rule
 17140-D06,district,Butler County,high,3.1: 3.1 review
 17140-D07,district,Northern Kentucky,high,3.1: 3.1 review
 17140-D10,district,Clermont & Brown,high,3.1: 3.1 review
@@ -407,24 +408,12 @@ id,level,name,confidence,note
 35380-D08,district,Metairie & Kenner,high,3.1: 3.1 review
 35620-D108,district,Northern & Central Bergen,high,3.0: review
 35620-D117,district,Lower Manhattan,high,3.1: 3.1 review
-35620-D119,district,Western Queens,high,3.1: 3.1 review
-35620-D120,district,Middlesex County,high,3.1: 3.1 review
-35620-D121,district,"Oyster Bay, Levittown & Hempstead",high,3.1: 3.1 review
-35620-D122,district,North & East Bronx,high,3.1: 3.1 review
-35620-D123,district,"Crown Heights, East New York & Canarsie",high,3.1: 3.1 review
-35620-D124,district,"Jamaica, Ozone Park & the Rockaways",high,3.1: 3.1 review
-35620-D125,district,"Flushing, Bayside & Fresh Meadows",high,3.1: 3.1 review
-35620-D126,district,South Bronx,high,3.1: 3.1 review
-35620-D127,district,"Bay Ridge, Borough Park & Flatbush",high,3.1: 3.1 review
-35620-D128,district,"The Oranges, Bloomfield & Montclair",high,3.1: 3.1 review
+35620-D128,district,"The Oranges, Montclair & Livingston",high,3.5: 3.5 separation rule
 35620-D129,district,"Islip, Smithtown & Patchogue",high,3.1: 3.1 review
 35620-D130,district,"Harlem, Washington Heights & Inwood",high,3.1: 3.1 review
-35620-D131,district,"Bed-Stuy, Williamsburg & Bushwick",high,3.1: 3.1 review
-35620-D132,district,"Valley Stream, Garden City & Long Beach",high,3.1: 3.1 review
 35620-D133,district,Babylon & Huntington,high,3.1: 3.1 review
 35620-D134,district,"Paterson, Clifton & Wayne",high,3.1: 3.1 review
 35620-D135,district,"Yonkers, New Rochelle & Mount Vernon",high,3.1: 3.1 review
-35620-D136,district,"Bensonhurst, Coney Island & Sheepshead Bay",high,3.1: 3.1 review
 35620-D137,district,Brookhaven & the East End,high,3.1: 3.1 review
 35620-D138,district,"Jersey City, Bayonne & Kearny",high,3.1: 3.1 review
 35620-D139,district,Upper West Side & Upper East Side,high,3.1: 3.1 review
@@ -432,12 +421,32 @@ id,level,name,confidence,note
 35620-D141,district,Northern Westchester & Putnam,high,3.1: 3.1 review
 35620-D142,district,Rockland County,high,3.1: 3.1 review
 35620-D143,district,"Midtown, Chelsea & Murray Hill",high,3.1: 3.1 review
-35620-D144,district,City of Newark,high,3.1: 3.1 review
+35620-D144,district,Newark & Irvington,high,3.5: 3.5 separation rule
 35620-D145,district,"Elizabeth, Union & Linden",high,3.1: 3.1 review
 35620-D146,district,North Hudson & Hoboken,high,3.1: 3.1 review
 35620-D147,district,"Westfield, Summit & Plainfield",high,3.1: 3.1 review
-35620-D148,district,Brownstone Brooklyn,high,3.1: 3.1 review
 35620-D149,district,"White Plains, Greenburgh & Scarsdale",high,3.1: 3.1 review
+35620-D150,district,South Shore Nassau,high,3.5: 3.5 separation rule
+35620-D151,district,"Flushing, Bayside & Fresh Meadows",high,3.5: 3.5 separation rule
+35620-D152,district,East Bronx,high,3.5: 3.5 separation rule
+35620-D153,district,"Sunset Park, Bay Ridge & Bensonhurst",high,3.5: 3.5 separation rule
+35620-D154,district,New Brunswick & the Brunswicks,high,3.5: 3.5 separation rule
+35620-D155,district,"Hempstead, Garden City & Levittown",high,3.5: 3.5 separation rule
+35620-D156,district,South Bronx,high,3.5: 3.5 separation rule
+35620-D157,district,"Flatbush, East Flatbush & Canarsie",high,3.5: 3.5 separation rule
+35620-D158,district,"Edison, Woodbridge & Piscataway",high,3.5: 3.5 separation rule
+35620-D159,district,"Midwood, Sheepshead Bay & Coney Island",high,3.5: 3.5 separation rule
+35620-D160,district,Jamaica & Southeast Queens,high,3.5: 3.5 separation rule
+35620-D161,district,South Queens & the Rockaways,high,3.5: 3.5 separation rule
+35620-D162,district,"West Bronx: Fordham, Kingsbridge & Riverdale",high,3.5: 3.5 separation rule
+35620-D163,district,North Shore,high,3.5: 3.5 separation rule
+35620-D164,district,"Jackson Heights, Elmhurst & Corona",high,3.5: 3.5 separation rule
+35620-D165,district,Bedford-Stuyvesant & Crown Heights,high,3.5: 3.5 separation rule
+35620-D166,district,Astoria & Long Island City,high,3.5: 3.5 separation rule
+35620-D167,district,Brownstone Brooklyn,high,3.5: 3.5 separation rule
+35620-D168,district,"Williamsburg, Greenpoint & Bushwick",high,3.5: 3.5 separation rule
+35620-D169,district,East New York & Brownsville,high,3.5: 3.5 separation rule
+35620-D170,district,"Forest Hills, Ridgewood & Middle Village",high,3.5: 3.5 separation rule
 35620-D25,district,Staten Island,high,3.1: 3.1 review
 35620-D69,district,Ocean County,high,3.1: 3.1 review
 35620-D70,district,Morris & Sussex,high,3.1: 3.1 review
@@ -450,11 +459,12 @@ id,level,name,confidence,note
 35620-S26,subregion,Bergen & Hudson,high,3.0: kept
 35620-S27,subregion,Lower Hudson Valley,high,3.0: kept
 35620-S29,subregion,Monmouth & Ocean,high,3.0: kept
-35620-S31,subregion,Brooklyn & Staten Island,high,3.0: kept
+35620-S31,subregion,Brooklyn,high,3.5: 3.5 separation rule
 35620-S32,subregion,Queens,high,3.0: kept
 35620-S35,subregion,Manhattan,high,3.0: kept
 35620-S36,subregion,Nassau County,high,3.0: kept
 35620-S37,subregion,"Passaic, Morris & Sussex",high,3.0: kept
+35620-S38,subregion,Staten Island,high,3.5: 3.5 separation rule
 35840-D07,district,"Venice, North Port & Englewood",high,3.1: 3.1 review
 35840-D08,district,Bradenton & West Manatee,high,3.1: 3.1 review
 35840-D09,district,"Parrish, Palmetto & Lakewood Ranch",high,3.1: 3.1 review
@@ -498,9 +508,9 @@ id,level,name,confidence,note
 37980-D27,district,"Norristown, Pottstown & King of Prussia",high,3.1: 3.1 review
 37980-D28,district,Gloucester & Salem Counties,high,3.1: 3.1 review
 37980-S03,subregion,South Jersey,high,3.0: kept
-37980-S07,subregion,Montgomery & Bucks,high,3.0: kept
+37980-S07,subregion,"Montgomery, Bucks & Chester",high,3.5: 3.5 separation rule
 37980-S08,subregion,Philadelphia & Delaware County,high,3.0: kept
-37980-S09,subregion,Wilmington & Chester County,high,3.0: kept
+37980-S09,subregion,"Wilmington, New Castle & Cecil",high,3.5: 3.5 separation rule
 38060-D06,district,Pinal County,high,Single-county rule
 38060-D32,district,"Glendale, Peoria & Surprise",high,3.1: 3.1 review
 38060-D33,district,"Mesa, Gilbert & Queen Creek",high,3.1: 3.1 review
@@ -527,8 +537,9 @@ id,level,name,confidence,note
 38900-D09,district,Washington & Yamhill Counties,high,3.1: 3.1 review
 38900-D10,district,"Gresham, East & North Portland",high,3.1: 3.1 review
 38900-D11,district,Portland: Westside & Southeast,high,3.1: 3.1 review
-38900-S01,subregion,Portland & Vancouver,high,3.0: kept
+38900-S01,subregion,Portland,high,3.5: 3.5 separation rule
 38900-S02,subregion,Washington & Clackamas Counties,high,3.0: kept
+38900-S03,subregion,Clark County & Vancouver,high,3.5: 3.5 separation rule
 38940-D03,district,Port St. Lucie,high,3.0: review
 38940-D04,district,Martin County,high,3.1: 3.1 review
 38940-D05,district,Fort Pierce & Lakewood Park,high,3.1: 3.1 review
@@ -698,10 +709,11 @@ id,level,name,confidence,note
 47900-D42,district,"Fairfax City, Centreville & Burke",high,3.1: 3.1 review
 47900-D43,district,"Fredericksburg, Spotsylvania & Stafford",high,3.1: 3.1 review
 47900-D44,district,Frederick County,high,3.1: 3.1 review
-47900-S02,subregion,DC & Prince George's,high,3.0: kept
+47900-S02,subregion,Prince George's & Charles,high,3.5: 3.5 separation rule
 47900-S03,subregion,Montgomery & Frederick,high,3.0: kept
 47900-S06,subregion,"Fairfax, Loudoun & Arlington",high,3.0: kept
 47900-S07,subregion,Prince William & Fredericksburg,high,3.0: kept
+47900-S08,subregion,District of Columbia,high,3.5: 3.5 separation rule
 48620-D02,district,Wichita,high,3.0: review
 48620-D04,district,"Derby, Andover & El Dorado",high,3.1: 3.1 review
 48620-D05,district,Newton & North Sedgwick County,high,3.1: 3.1 review

@@ -8,19 +8,20 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 12580-S03,12580,"Baltimore-Columbia-Towson, MD","Baltimore City, County & Harford",curated,kept,1684093,4,4,True,0.6948
 12580-S04,12580,"Baltimore-Columbia-Towson, MD","Anne Arundel, Howard & Carroll",curated,kept,1173688,4,2,True,0.4652
 14460-S03,14460,"Boston-Cambridge-Newton, MA-NH",Boston & Cambridge,curated,kept,1544024,3,2,True,0.6816
-14460-S04,14460,"Boston-Cambridge-Newton, MA-NH",Essex & Southeast NH,curated,kept,1285773,4,3,True,0.5412
+14460-S04,14460,"Boston-Cambridge-Newton, MA-NH",Essex County,curated,3.5 separation rule,826653,2,2,True,0.4639
 14460-S05,14460,"Boston-Cambridge-Newton, MA-NH",Norfolk & Plymouth,curated,kept,1222084,3,2,True,0.4524
 14460-S06,14460,"Boston-Cambridge-Newton, MA-NH",Lowell & MetroWest,curated,kept,982340,2,2,True,0.4405
-16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Iredell & Gaston",curated,kept,961831,5,3,True,0.4151
-16740-S08,16740,"Charlotte-Concord-Gastonia, NC-SC","York, Lancaster & Union",curated,kept,743616,5,2,True,0.4208
+14460-S07,14460,"Boston-Cambridge-Newton, MA-NH",Southeast New Hampshire,curated,3.5 separation rule,459120,2,1,False,0.538
+16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Iredell, Gaston & Union",curated,3.5 separation rule,1251263,7,4,True,0.4114
+16740-S08,16740,"Charlotte-Concord-Gastonia, NC-SC",York & Lancaster,curated,3.5 separation rule,454184,3,1,False,0.4633
 16740-S09,16740,"Charlotte-Concord-Gastonia, NC-SC",Charlotte & Mecklenburg,curated,kept,1233383,2,2,True,0.6806
 16980-S16,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago South Side,curated,kept,1421615,3,3,True,0.2603
 16980-S17,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago North & West Sides,curated,kept,1812517,3,3,True,0.6135
 16980-S18,16980,"Chicago-Naperville-Elgin, IL-IN",DuPage & Kane,curated,kept,1545787,5,3,True,0.4903
 16980-S20,16980,"Chicago-Naperville-Elgin, IL-IN",Lake & McHenry,curated,kept,1037090,3,3,True,0.4601
-16980-S21,16980,"Chicago-Naperville-Elgin, IL-IN",Southland & Northwest Indiana,curated,kept,1476757,6,3,True,0.491
+16980-S21,16980,"Chicago-Naperville-Elgin, IL-IN",Northwest Indiana,curated,3.5 separation rule,728743,5,2,True,0.6304
 16980-S22,16980,"Chicago-Naperville-Elgin, IL-IN",North & Northwest Cook,curated,kept,1183920,2,2,True,0.3975
-16980-S23,16980,"Chicago-Naperville-Elgin, IL-IN",Will & Kendall,curated,kept,956437,5,2,True,0.3559
+16980-S23,16980,"Chicago-Naperville-Elgin, IL-IN","Southland, Will & Kendall",curated,3.5 separation rule,1704451,6,3,True,0.4052
 19100-S12,19100,"Dallas-Fort Worth-Arlington, TX",Collin County,curated,kept,1297179,2,2,True,0.3876
 19100-S14,19100,"Dallas-Fort Worth-Arlington, TX",Denton County,curated,kept,1069346,2,2,True,0.2481
 19100-S15,19100,"Dallas-Fort Worth-Arlington, TX",Dallas County,curated,kept,2661397,6,6,True,0.6382
@@ -52,27 +53,29 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 33460-S08,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",St. Paul & East Metro,curated,kept,1428023,6,4,True,0.5502
 35620-S19,35620,"New York-Newark-Jersey City, NY-NJ",Suffolk County,curated,kept,1546090,3,3,True,0.5788
 35620-S23,35620,"New York-Newark-Jersey City, NY-NJ",Essex & Union,curated,kept,1521125,5,4,True,0.4027
-35620-S24,35620,"New York-Newark-Jersey City, NY-NJ","Middlesex, Somerset & Hunterdon",curated,kept,1348719,3,2,True,0.4892
-35620-S25,35620,"New York-Newark-Jersey City, NY-NJ",The Bronx,curated,kept,1406332,2,2,True,0.2228
+35620-S24,35620,"New York-Newark-Jersey City, NY-NJ","Middlesex, Somerset & Hunterdon",curated,kept,1348719,4,3,True,0.4892
+35620-S25,35620,"New York-Newark-Jersey City, NY-NJ",The Bronx,curated,kept,1406332,3,3,True,0.2228
 35620-S26,35620,"New York-Newark-Jersey City, NY-NJ",Bergen & Hudson,curated,kept,1712059,4,4,True,0.4124
 35620-S27,35620,"New York-Newark-Jersey City, NY-NJ",Lower Hudson Valley,curated,kept,1472168,5,4,True,0.452
 35620-S29,35620,"New York-Newark-Jersey City, NY-NJ",Monmouth & Ocean,curated,kept,1324781,2,2,True,0.5448
-35620-S31,35620,"New York-Newark-Jersey City, NY-NJ",Brooklyn & Staten Island,curated,kept,3155253,6,6,True,0.3914
-35620-S32,35620,"New York-Newark-Jersey City, NY-NJ",Queens,curated,kept,2358182,3,3,True,0.2981
+35620-S31,35620,"New York-Newark-Jersey City, NY-NJ",Brooklyn,curated,3.5 separation rule,2653963,7,7,True,0.3634
+35620-S32,35620,"New York-Newark-Jersey City, NY-NJ",Queens,curated,kept,2358182,6,6,True,0.2981
 35620-S35,35620,"New York-Newark-Jersey City, NY-NJ",Manhattan,curated,kept,1664862,4,4,True,0.6676
-35620-S36,35620,"New York-Newark-Jersey City, NY-NJ",Nassau County,curated,kept,1398939,2,2,True,0.4301
+35620-S36,35620,"New York-Newark-Jersey City, NY-NJ",Nassau County,curated,kept,1398939,3,3,True,0.4301
 35620-S37,35620,"New York-Newark-Jersey City, NY-NJ","Passaic, Morris & Sussex",curated,kept,1203938,4,2,True,0.4353
+35620-S38,35620,"New York-Newark-Jersey City, NY-NJ",Staten Island,curated,3.5 separation rule,501290,1,1,False,0.2429
 36740-S05,36740,"Orlando-Kissimmee-Sanford, FL",Orange County,curated,kept,2009720,5,4,True,0.6801
 36740-S06,36740,"Orlando-Kissimmee-Sanford, FL","Seminole, Lake & Osceola",curated,kept,947952,2,2,True,0.3452
 37980-S03,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",South Jersey,curated,kept,1396156,4,3,True,0.5661
-37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Montgomery & Bucks,curated,kept,1525471,3,3,True,0.5607
+37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Montgomery, Bucks & Chester",curated,3.5 separation rule,2082587,4,4,True,0.6169
 37980-S08,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Philadelphia & Delaware County,curated,kept,2155218,4,4,True,0.6189
-37980-S09,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Wilmington & Chester County,curated,kept,1252273,3,2,True,0.6333
+37980-S09,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Wilmington, New Castle & Cecil",curated,3.5 separation rule,695157,2,1,False,0.7207
 38060-S10,38060,"Phoenix-Mesa-Chandler, AZ","Phoenix, Tempe & Scottsdale",curated,kept,1794629,3,3,True,0.7102
 38060-S11,38060,"Phoenix-Mesa-Chandler, AZ",East Valley & Pinal County,curated,kept,1774732,3,3,True,0.4435
 38060-S12,38060,"Phoenix-Mesa-Chandler, AZ",West Valley,curated,kept,1659577,2,2,True,0.3785
-38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland & Vancouver,curated,kept,1331418,4,3,True,0.6724
+38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,curated,3.5 separation rule,786630,2,2,True,0.6257
 38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington & Clackamas Counties,curated,kept,1210864,6,2,True,0.6008
+38900-S03,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clark County & Vancouver,curated,3.5 separation rule,544788,2,1,False,0.5202
 40140-S07,40140,"Riverside-San Bernardino-Ontario, CA",San Bernardino County,curated,kept,2224091,5,5,True,0.4661
 40140-S08,40140,"Riverside-San Bernardino-Ontario, CA",Riverside County,curated,kept,2544916,7,7,True,0.4762
 41180-S04,41180,"St. Louis, MO-IL",St. Charles & Jefferson,curated,kept,873413,5,2,True,0.4025
@@ -90,7 +93,8 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 42660-S06,42660,"Seattle-Tacoma-Bellevue, WA","Seattle, Renton & Burien",curated,kept,1140983,3,3,True,0.6286
 45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough, Pasco & Hernando",curated,kept,2470332,7,6,True,0.6384
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081
-47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",DC & Prince George's,curated,kept,1840612,4,3,True,0.6351
+47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,3.5 separation rule,1146967,3,2,True,0.3034
 47900-S03,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Montgomery & Frederick,curated,kept,1377465,3,3,True,0.529
 47900-S06,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fairfax, Loudoun & Arlington",curated,kept,2127248,9,4,True,0.6708
 47900-S07,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince William & Fredericksburg,curated,kept,1120399,11,2,True,0.4048
+47900-S08,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",District of Columbia,curated,3.5 separation rule,693645,1,1,False,0.6886
