@@ -1,0 +1,681 @@
+flag,op,ids,note
+SEP,move_d,35620-D25 35620-S38,Staten Island
+SEP,rename,submetro 35620-S31,Brooklyn
+SEP,move_d,38900-D03 38900-S03,Clark County & Vancouver
+SEP,rename,submetro 38900-S01,Portland
+SEP,move_d,16980-D32 16980-S23,Southland (Illinois side) joins Will & Kendall
+SEP,rename,submetro 16980-S21,Northwest Indiana
+SEP,rename,submetro 16980-S23,"Southland, Will & Kendall"
+SEP,move_d,37980-D08 37980-S07,Chester County (Pennsylvania side) joins Montgomery & Bucks
+SEP,rename,submetro 37980-S09,"Wilmington, New Castle & Cecil"
+SEP,rename,submetro 37980-S07,"Montgomery, Bucks & Chester"
+SEP,move_d,47900-D04 47900-S08,District of Columbia
+SEP,rename,submetro 47900-S02,Prince George's & Charles
+SEP,move_d,14460-D07 14460-S07,Southeast New Hampshire
+SEP,rename,submetro 14460-S04,Essex County
+SEP,move_sd,16740-SD012 16740-D22,Lancaster County (SC) joins York & Chester
+SEP,rename,district 16740-D22,"York, Lancaster & Chester"
+SEP,rename,district 16740-D19,Union & Anson
+SEP,move_d,16740-D19 16740-S07,Union & Anson (NC side) join the outer North Carolina counties
+SEP,rename,submetro 16740-S07,"Cabarrus, Iredell, Gaston & Union"
+SEP,rename,submetro 16740-S08,York & Lancaster
+NY,new_sd,NEWSD201,Queens: Forest Hills & Rego Park
+NY,new_sd,NEWSD202,Brooklyn: Greenpoint & North Williamsburg
+NY,new_sd,NEWSD203,Brooklyn: Kensington & Windsor Terrace
+NY,new_sd,NEWSD204,Brooklyn: Sunset Park
+NY,new_sd,NEWSD205,Brooklyn: Bay Ridge & Dyker Heights
+NY,new_sd,NEWSD206,Brooklyn: Borough Park
+NY,new_sd,NEWSD207,Brooklyn: Bensonhurst & Bath Beach
+NY,new_sd,NEWSD208,"Brooklyn: Midwood, Homecrest & Madison"
+NY,new_sd,NEWSD209,Brooklyn: Sheepshead Bay & Marine Park
+NY,new_sd,NEWSD210,Brooklyn: Coney Island & Brighton Beach
+NY,new_sd,NEWSD211,Brooklyn: Canarsie & Flatlands
+NY,new_sd,NEWSD212,Brooklyn: East New York & Cypress Hills
+NY,new_sd,NEWSD213,Brooklyn: South Williamsburg
+NY,new_sd,NEWSD214,Brooklyn: Brownsville & Ocean Hill
+NY,new_sd,NEWSD215,Brooklyn: Bushwick & East Williamsburg
+NY,new_sd,NEWSD216,Brooklyn: Bedford-Stuyvesant
+NY,new_sd,NEWSD217,Brooklyn: Downtown & Fort Greene
+NY,new_sd,NEWSD218,Brooklyn: Park Slope & Prospect Heights
+NY,new_sd,NEWSD219,Brooklyn: Crown Heights & Lefferts Gardens
+NY,new_sd,NEWSD220,Brooklyn: East Flatbush
+NY,new_sd,NEWSD221,Brooklyn: Flatbush & Ditmas Park
+NY,move_c,35620-SD025-05 35620-SD173,New York review
+NY,move_c,35620-SD025-06 35620-SD173,New York review
+NY,move_c,35620-SD027-05 35620-SD234,New York review
+NY,move_c,35620-SD027-06 35620-SD234,New York review
+NY,move_c,35620-SD095-01 35620-SD220,New York review
+NY,move_c,35620-SD095-04 35620-SD218,New York review
+NY,move_c,35620-SD095-05 35620-SD218,New York review
+NY,move_c,35620-SD095-08 35620-SD220,New York review
+NY,move_c,35620-SD095-10 35620-SD220,New York review
+NY,move_c,36081-01-04413-04 35620-SD173,New York review
+NY,move_c,36087-03001-03 35620-SD234,New York review
+NY,rename,subdistrict 35620-SD145,Queens: Elmhurst & Corona
+NY,rename,subdistrict 35620-SD173,Queens: Queens Village & Laurelton
+NY,rename,subdistrict 35620-SD176,"Queens: Bayside, Bellerose & Little Neck"
+NY,rename,subdistrict 35620-SD218,"Shirley, Mastic & the Moriches"
+NY,rename,subdistrict 35620-SD219,Riverhead & the North Fork
+NY,rename,subdistrict 35620-SD220,The Hamptons
+NY,rename,subdistrict 35620-SD233,"Ramapo: Spring Valley, Monsey & Suffern"
+NY,rename,subdistrict 35620-SD234,"Clarkstown, Orangetown & Haverstraw"
+NY,rename,subdistrict 35620-SD273,"Somerville, Raritan & Branchburg"
+NY,move_sd,35620-SD185 35620-D144,New York review
+NY,new_d,NEWD201,"West Bronx: Fordham, Kingsbridge & Riverdale"
+NY,new_d,NEWD202,South Bronx
+NY,new_d,NEWD203,East Bronx
+NY,new_d,NEWD204,"Williamsburg, Greenpoint & Bushwick"
+NY,new_d,NEWD205,Bedford-Stuyvesant & Crown Heights
+NY,new_d,NEWD206,Brownstone Brooklyn
+NY,new_d,NEWD207,"Flatbush, East Flatbush & Canarsie"
+NY,new_d,NEWD208,East New York & Brownsville
+NY,new_d,NEWD209,"Sunset Park, Bay Ridge & Bensonhurst"
+NY,new_d,NEWD210,"Midwood, Sheepshead Bay & Coney Island"
+NY,new_d,NEWD211,"Edison, Woodbridge & Piscataway"
+NY,new_d,NEWD212,New Brunswick & the Brunswicks
+NY,new_d,NEWD213,North Shore
+NY,new_d,NEWD214,"Hempstead, Garden City & Levittown"
+NY,new_d,NEWD215,South Shore Nassau
+NY,new_d,NEWD216,Astoria & Long Island City
+NY,new_d,NEWD217,"Jackson Heights, Elmhurst & Corona"
+NY,new_d,NEWD218,"Forest Hills, Ridgewood & Middle Village"
+NY,new_d,NEWD219,Jamaica & Southeast Queens
+NY,new_d,NEWD220,South Queens & the Rockaways
+NY,new_d,NEWD221,"Flushing, Bayside & Fresh Meadows"
+NY,rename,district 35620-D128,"The Oranges, Montclair & Livingston"
+NY,rename,district 35620-D144,Newark & Irvington
+NY,rename,community 35620-SD012-01,Highbridge (Ogden Avenue)
+NY,rename,community 35620-SD012-02,Highbridge (Jerome Avenue)
+NY,rename,community 35620-SD012-03,Melrose (Courtlandt Avenue)
+NY,rename,community 35620-SD012-04,Concourse (Bronx Museum)
+NY,rename,community 35620-SD012-05,East Concourse
+NY,rename,community 35620-SD013-01,Morris Heights (Sedgwick Avenue)
+NY,rename,community 35620-SD013-02,University Heights (Burnside Avenue)
+NY,rename,community 35620-SD013-03,Mount Hope (Grand Concourse)
+NY,rename,community 35620-SD013-04,Fordham Heights (183rd Street)
+NY,rename,community 35620-SD013-05,Mount Hope (Webster Avenue)
+NY,rename,community 35620-SD013-06,Fordham Heights (Valentine Avenue)
+NY,rename,community 35620-SD013-07,Tremont (Third Avenue)
+NY,rename,community 35620-SD013-08,Belmont (Arthur Avenue)
+NY,rename,community 35620-SD013-09,East Tremont (Crotona Park)
+NY,rename,community 35620-SD014-01,Melrose (The Hub)
+NY,rename,community 35620-SD014-02,Morrisania (Third Avenue)
+NY,rename,community 35620-SD014-03,Woodstock
+NY,rename,community 35620-SD014-04,Morrisania (163rd Street)
+NY,rename,community 35620-SD014-05,Longwood (East 149th Street)
+NY,rename,community 35620-SD014-06,Morrisania (McKinley Square)
+NY,rename,community 35620-SD014-07,Longwood
+NY,rename,community 35620-SD014-08,Longwood (Simpson Street)
+NY,rename,community 35620-SD014-09,Crotona Park East (Boston Road)
+NY,rename,community 35620-SD015-01,East Tremont (Southern Boulevard)
+NY,rename,community 35620-SD015-02,Crotona Park East (Charlotte Street)
+NY,rename,community 35620-SD015-03,Soundview (Elder Avenue)
+NY,rename,community 35620-SD015-04,Soundview (Soundview Park)
+NY,rename,community 35620-SD015-05,Soundview (St. Lawrence Avenue)
+NY,rename,community 35620-SD015-06,Soundview (North)
+NY,rename,community 35620-SD015-07,Soundview (Soundview Avenue)
+NY,rename,community 35620-SD015-08,Van Nest
+NY,rename,community 35620-SD015-09,Bronxdale
+NY,rename,community 35620-SD015-10,Parkchester (Metropolitan Oval)
+NY,rename,community 35620-SD015-11,Clason Point (Lafayette Avenue)
+NY,rename,community 35620-SD015-12,Parkchester (North Quadrangle)
+NY,rename,community 35620-SD016-01,Unionport
+NY,rename,community 35620-SD016-02,Parkchester (East Quadrangle)
+NY,rename,community 35620-SD016-03,Clason Point & Harding Park
+NY,rename,community 35620-SD016-04,Castle Hill
+NY,rename,community 35620-SD016-05,Castle Hill & Zerega
+NY,rename,community 35620-SD016-06,Pelham Bay
+NY,rename,community 35620-SD016-07,Country Club
+NY,rename,community 35620-SD016-08,Throggs Neck
+NY,rename,community 35620-SD016-09,City Island
+NY,rename,community 35620-SD053-01,Kingsbridge Heights
+NY,rename,community 35620-SD053-02,Jerome Park
+NY,rename,community 35620-SD053-03,Fordham Heights (Webster Avenue)
+NY,rename,community 35620-SD053-04,Van Cortlandt Village
+NY,rename,community 35620-SD053-05,Bedford Park (Kingsbridge Road)
+NY,rename,community 35620-SD053-06,Bedford Park (Webster Avenue)
+NY,rename,community 35620-SD053-07,Bedford Park (Botanical Garden)
+NY,rename,community 35620-SD054-01,Belmont (Fordham University)
+NY,rename,community 35620-SD054-02,Belmont (Bronx Zoo)
+NY,rename,community 35620-SD054-03,Norwood (Mosholu Parkway)
+NY,rename,community 35620-SD054-04,Norwood (Bainbridge Avenue)
+NY,rename,community 35620-SD054-05,Norwood (Montefiore)
+NY,rename,community 35620-SD054-06,Allerton (White Plains Road)
+NY,rename,community 35620-SD054-07,Allerton (Bronx Park East)
+NY,rename,community 35620-SD054-08,Pelham Parkway
+NY,rename,community 35620-SD054-09,Allerton
+NY,rename,community 35620-SD055-01,Pelham Gardens (Williamsbridge Road)
+NY,rename,community 35620-SD055-02,Pelham Gardens
+NY,rename,community 35620-SD055-03,Co-op City (Bay Plaza)
+NY,rename,community 35620-SD055-04,Co-op City
+NY,rename,community 35620-SD055-05,Co-op City (South)
+NY,rename,community 36005-01-04209-02,Soundview (Morrison Avenue)
+NY,rename,community 36005-01-04210-02,Schuylerville
+NY,rename,community 36005-01-04210-06,Silver Beach & Locust Point
+NY,rename,community 36005-01-04210-08,Pelham Bay Park (Hutchinson River)
+NY,rename,community 36005-01-04210-09,Pelham Bay Park (Orchard Beach)
+NY,rename,community 36005-01-04212-01,Woodlawn
+NY,rename,community 36005-01-04212-02,Williamsbridge (Gun Hill Road)
+NY,rename,community 36005-01-04212-03,Williamsbridge
+NY,rename,community 36005-01-04212-04,Wakefield (233rd Street)
+NY,rename,community 36005-01-04212-05,Williamsbridge (East)
+NY,rename,community 36005-01-04212-06,Wakefield
+NY,rename,community 36005-01-04212-07,Edenwald
+NY,rename,community 36005-01-04212-08,Eastchester (Dyre Avenue)
+NY,rename,community 36005-01-04212-09,Baychester
+NY,rename,community 36005-01-04221-01,Mott Haven
+NY,rename,community 36005-01-04221-02,Mott Haven (Brook Avenue)
+NY,rename,community 36005-01-04221-03,Port Morris
+NY,rename,community 36005-02-04204-02,Concourse (167th Street)
+NY,rename,community 36005-02-04204-04,Mount Eden
+NY,rename,community 36005-02-04204-05,Concourse Village
+NY,rename,community 36005-02-04204-06,Mount Eden (Claremont Park)
+NY,rename,community 36005-02-04204-07,Concourse (Yankee Stadium)
+NY,rename,community 36005-02-04205-03,Mount Hope (Tremont Avenue)
+NY,rename,community 36005-02-04207-02,University Heights (Fordham Road)
+NY,rename,community 36005-02-04207-03,Fordham Manor
+NY,rename,community 36005-02-04207-04,Fordham (Poe Park)
+NY,rename,community 36005-02-04207-06,Bedford Park
+NY,rename,community 36005-02-04208-01,Riverdale & Spuyten Duyvil
+NY,rename,community 36005-02-04208-02,Fieldston
+NY,rename,community 36005-02-04208-03,Kingsbridge
+NY,rename,community 36005-02-04208-04,North Riverdale
+NY,rename,community 35620-SD033-01,Bath Beach (Dyker Beach Park)
+NY,rename,community 35620-SD033-02,Bath Beach (Bath Avenue)
+NY,rename,community 35620-SD033-03,Bensonhurst (79th Street)
+NY,rename,community 35620-SD033-04,Sea Gate
+NY,rename,community 35620-SD033-05,Bath Beach (Bensonhurst Park)
+NY,rename,community 35620-SD033-06,Coney Island (Mermaid Avenue)
+NY,rename,community 35620-SD033-07,Bensonhurst (86th Street)
+NY,rename,community 35620-SD033-08,Gravesend (Cropsey Avenue)
+NY,rename,community 35620-SD033-09,Bensonhurst (18th Avenue)
+NY,rename,community 35620-SD033-10,Gravesend (25th Avenue)
+NY,rename,community 35620-SD033-11,Coney Island (Neptune Avenue)
+NY,rename,community 35620-SD033-12,Gravesend (Bay 50th Street)
+NY,rename,community 35620-SD033-13,Bensonhurst (Bay Parkway)
+NY,rename,community 35620-SD033-14,Gravesend (Stillwell Avenue)
+NY,rename,community 35620-SD034-01,Mapleton
+NY,rename,community 35620-SD034-02,Gravesend (Avenue U)
+NY,rename,community 35620-SD034-03,Gravesend (Kings Highway)
+NY,rename,community 35620-SD034-04,Midwood (Avenue N)
+NY,rename,community 35620-SD034-05,Gravesend (Avenue X)
+NY,rename,community 35620-SD034-06,Brighton Beach (Ocean Parkway)
+NY,rename,community 35620-SD034-07,Homecrest (Kings Highway)
+NY,rename,community 35620-SD034-08,Homecrest
+NY,rename,community 35620-SD034-09,Brighton Beach (Neptune Avenue)
+NY,rename,community 35620-SD034-10,Brighton Beach (Boardwalk)
+NY,rename,community 35620-SD035-01,Kensington (Church Avenue)
+NY,rename,community 35620-SD035-02,Kensington (Ditmas Avenue)
+NY,rename,community 35620-SD035-03,Kensington (Ocean Parkway)
+NY,rename,community 35620-SD035-04,Midwood (Avenue I)
+NY,rename,community 35620-SD035-05,Ditmas Park West
+NY,rename,community 35620-SD035-06,Fiske Terrace & Midwood Park
+NY,rename,community 35620-SD035-07,Ditmas Park & Prospect Park South
+NY,rename,community 35620-SD035-08,Flatbush (Beverley Road)
+NY,rename,community 35620-SD035-09,Flatbush (Cortelyou Road)
+NY,rename,community 35620-SD036-01,Madison (Avenue S)
+NY,rename,community 35620-SD036-02,Madison (Quentin Road)
+NY,rename,community 35620-SD036-03,Madison (Avenue U)
+NY,rename,community 35620-SD036-04,Marine Park
+NY,rename,community 35620-SD036-05,Marine Park (Kings Plaza)
+NY,rename,community 35620-SD036-06,Flatlands (Avenue M)
+NY,rename,community 35620-SD036-07,Mill Basin
+NY,rename,community 35620-SD056-01,Sunset Park (59th Street)
+NY,rename,community 35620-SD056-02,Sunset Park (Sixth Avenue)
+NY,rename,community 35620-SD056-03,Sunset Park (Fourth Avenue)
+NY,rename,community 35620-SD056-04,Dyker Heights (Fort Hamilton Pkwy)
+NY,rename,community 35620-SD056-05,Sunset Park (Eighth Avenue)
+NY,rename,community 35620-SD056-06,Sunset Park (Fifth Avenue)
+NY,rename,community 35620-SD057-01,Dyker Heights (13th Avenue)
+NY,rename,community 35620-SD057-02,Sunset Park (Tenth Avenue)
+NY,rename,community 35620-SD057-03,Sunset Park (Green-Wood)
+NY,rename,community 35620-SD057-04,Sunset Park (Maimonides)
+NY,rename,community 35620-SD057-05,Sunset Park (Ninth Avenue)
+NY,rename,community 35620-SD057-06,Borough Park (12th Avenue)
+NY,rename,community 35620-SD057-07,Borough Park (14th Avenue)
+NY,rename,community 35620-SD057-08,Borough Park (McDonald Avenue)
+NY,rename,community 35620-SD058-01,Sunset Park (Bush Terminal)
+NY,rename,community 35620-SD058-02,Cobble Hill
+NY,rename,community 35620-SD058-03,Carroll Gardens
+NY,rename,community 35620-SD058-04,Boerum Hill (Smith Street)
+NY,rename,community 35620-SD058-05,Park Slope (Fifth Avenue)
+NY,rename,community 35620-SD058-06,Center Slope
+NY,rename,community 35620-SD058-07,Park Slope (Seventh Avenue)
+NY,rename,community 35620-SD059-01,Downtown Brooklyn & DUMBO
+NY,rename,community 35620-SD059-02,Boerum Hill
+NY,rename,community 35620-SD059-03,Downtown Brooklyn (MetroTech)
+NY,rename,community 35620-SD059-04,Fort Greene (DeKalb Avenue)
+NY,rename,community 35620-SD059-05,Fort Greene (BAM)
+NY,rename,community 35620-SD059-06,Fort Greene (Navy Yard)
+NY,rename,community 35620-SD059-07,Clinton Hill (Pratt)
+NY,rename,community 35620-SD059-08,Bedford-Stuyvesant (Nostrand Avenue)
+NY,rename,community 35620-SD060-01,South Williamsburg (Kent Avenue)
+NY,rename,community 35620-SD060-02,Williamsburg (South Side)
+NY,rename,community 35620-SD060-03,South Williamsburg (Lee Avenue)
+NY,rename,community 35620-SD060-04,Greenpoint (Franklin Street)
+NY,rename,community 35620-SD060-05,Williamsburg (Grand Street)
+NY,rename,community 35620-SD060-06,South Williamsburg (Hewes Street)
+NY,rename,community 35620-SD060-07,Broadway Triangle
+NY,rename,community 35620-SD060-08,Greenpoint (McGuinness Blvd)
+NY,rename,community 35620-SD060-09,Greenpoint (McGolrick Park)
+NY,rename,community 35620-SD061-01,Bedford-Stuyvesant (Throop Avenue)
+NY,rename,community 35620-SD061-02,East Williamsburg (Graham Avenue)
+NY,rename,community 35620-SD061-03,East Williamsburg (Lorimer Street)
+NY,rename,community 35620-SD061-04,Bedford-Stuyvesant (Von King Park)
+NY,rename,community 35620-SD061-05,East Williamsburg (Montrose Avenue)
+NY,rename,community 35620-SD061-06,East Williamsburg (Morgan Avenue)
+NY,rename,community 35620-SD061-07,Bushwick (Flushing Avenue)
+NY,rename,community 35620-SD061-08,Bedford-Stuyvesant (Lewis Avenue)
+NY,rename,community 35620-SD061-09,Bushwick (Central Avenue)
+NY,rename,community 35620-SD061-10,Bedford-Stuyvesant (Gates Avenue)
+NY,rename,community 35620-SD128-01,Clinton Hill (Fulton Street)
+NY,rename,community 35620-SD128-02,Flatbush (Church Avenue)
+NY,rename,community 35620-SD128-03,Prospect Lefferts Gardens
+NY,rename,community 35620-SD128-04,Crown Heights (Franklin Avenue)
+NY,rename,community 35620-SD128-05,Lefferts Manor
+NY,rename,community 35620-SD128-06,Bedford-Stuyvesant (Bedford Avenue)
+NY,rename,community 35620-SD128-07,Flatbush (Rogers Avenue)
+NY,rename,community 35620-SD128-08,Crown Heights (Nostrand Avenue)
+NY,rename,community 35620-SD128-09,Crown Heights (Bergen Street)
+NY,rename,community 35620-SD128-10,Bedford-Stuyvesant (Franklin Avenue)
+NY,rename,community 35620-SD128-11,Wingate
+NY,rename,community 35620-SD128-12,East Flatbush (New York Avenue)
+NY,rename,community 35620-SD129-01,Wingate (Utica Avenue)
+NY,rename,community 35620-SD129-02,East Flatbush (Clarkson Avenue)
+NY,rename,community 35620-SD129-03,East Flatbush (Tilden Avenue)
+NY,rename,community 35620-SD129-04,East Flatbush (Linden Boulevard)
+NY,rename,community 35620-SD129-05,Remsen Village (Lefferts Avenue)
+NY,rename,community 35620-SD129-06,Brownsville (Rutland Road)
+NY,rename,community 35620-SD129-07,Remsen Village (Ralph Avenue)
+NY,rename,community 35620-SD129-08,Remsen Village (Church Avenue)
+NY,rename,community 35620-SD129-09,Ocean Hill (Eastern Parkway)
+NY,rename,community 35620-SD129-10,Brownsville (Pitkin Avenue)
+NY,rename,community 35620-SD130-01,East Flatbush (Brooklyn Avenue)
+NY,rename,community 35620-SD130-02,East Flatbush (Farragut Road)
+NY,rename,community 35620-SD130-03,East Flatbush (Avenue D)
+NY,rename,community 35620-SD130-04,Flatlands (Avenue J)
+NY,rename,community 35620-SD130-05,Flatlands (Glenwood Road)
+NY,rename,community 35620-SD130-06,Canarsie (Flatlands Avenue)
+NY,rename,community 35620-SD130-07,Canarsie (Fresh Creek)
+NY,rename,community 35620-SD130-08,Canarsie (Seaview Avenue)
+NY,rename,community 35620-SD131-01,Stuyvesant Heights (Ralph Avenue)
+NY,rename,community 35620-SD131-02,Ocean Hill (Saratoga Park)
+NY,rename,community 35620-SD131-03,Ocean Hill (Broadway Junction)
+NY,rename,community 35620-SD131-04,Bushwick (Wilson Avenue)
+NY,rename,community 35620-SD131-05,Bushwick (Evergreens Cemetery)
+NY,rename,community 35620-SD131-06,Cypress Hills (Arlington Avenue)
+NY,rename,community 35620-SD131-07,Cypress Hills (Crescent Street)
+NY,rename,community 35620-SD131-08,Cypress Hills (Highland Park)
+NY,rename,community 35620-SD132-01,Brownsville (Livonia Avenue)
+NY,rename,community 35620-SD132-02,East New York (Liberty Avenue)
+NY,rename,community 35620-SD132-03,New Lots (Pennsylvania Avenue)
+NY,rename,community 35620-SD132-04,East New York (Van Siclen Avenue)
+NY,rename,community 35620-SD132-05,New Lots (Linden Boulevard)
+NY,rename,community 35620-SD132-06,Starrett City
+NY,rename,community 35620-SD132-07,East New York (Shepherd Avenue)
+NY,rename,community 35620-SD132-08,City Line (Gateway Center)
+NY,rename,community 36047-01-04301-02,Williamsburg (Broadway)
+NY,rename,community 36047-01-04301-03,Williamsburg (McCarren Park)
+NY,rename,community 36047-01-04303-01,Bedford-Stuyvesant (Classon Avenue)
+NY,rename,community 36047-01-04303-03,Bedford-Stuyvesant (Flushing Avenue)
+NY,rename,community 36047-01-04303-05,Bedford-Stuyvesant (Myrtle Avenue)
+NY,rename,community 36047-01-04303-06,Stuyvesant Heights
+NY,rename,community 36047-01-04303-08,Bedford-Stuyvesant (Fulton Street)
+NY,rename,community 36047-01-04304-02,Bushwick (Maria Hernandez Park)
+NY,rename,community 36047-01-04304-03,Bushwick (Halsey Street)
+NY,rename,community 36047-01-04304-04,Bushwick (DeKalb Avenue)
+NY,rename,community 36047-01-04304-05,Bushwick (Irving Square Park)
+NY,rename,community 36047-01-04306-01,Red Hook
+NY,rename,community 36047-01-04306-03,Gowanus
+NY,rename,community 36047-01-04306-04,North Slope
+NY,rename,community 36047-01-04308-03,Crown Heights (Brower Park)
+NY,rename,community 36047-01-04308-04,Crown Heights (Utica Avenue)
+NY,rename,community 36047-01-04308-05,Weeksville
+NY,rename,community 36047-02-04305-02,City Line (Grant Avenue)
+NY,rename,community 36047-02-04305-05,New Lots (Fountain Avenue)
+NY,rename,community 36047-02-04305-07,City Line (Euclid Avenue)
+NY,rename,community 36047-02-04309-01,Crown Heights (Medgar Evers College)
+NY,rename,community 36047-02-04309-03,Crown Heights (Kingston Avenue)
+NY,rename,community 36047-02-04309-04,Crown Heights (Schenectady Avenue)
+NY,rename,community 36047-02-04316-03,Brownsville (Sutter Avenue)
+NY,rename,community 36047-02-04317-01,Flatbush (Nostrand Avenue)
+NY,rename,community 36047-02-04318-02,Canarsie (Remsen Avenue)
+NY,rename,community 36047-02-04318-03,Canarsie (Avenue L)
+NY,rename,community 36047-02-04318-04,Canarsie (Rockaway Parkway)
+NY,rename,community 36047-02-04318-06,Flatlands (Kings Highway)
+NY,rename,community 36047-02-04318-08,Bergen Beach & Georgetown
+NY,rename,community 36047-03-04311-03,Bensonhurst (20th Avenue)
+NY,rename,community 36047-03-04311-04,Bensonhurst (New Utrecht Avenue)
+NY,rename,community 36047-03-04311-08,Bensonhurst (Avenue O)
+NY,rename,community 36047-03-04312-02,Borough Park (55th Street)
+NY,rename,community 36047-03-04312-03,Borough Park (13th Avenue)
+NY,rename,community 36047-03-04312-05,Borough Park (16th Avenue)
+NY,rename,community 36047-03-04314-02,Flatbush (Parkside Avenue)
+NY,rename,community 36047-03-04314-04,Flatbush (Brooklyn College)
+NY,rename,community 36047-03-04314-05,Midwood (Avenue J)
+NY,rename,community 36047-03-04314-06,Midwood (Avenue M)
+NY,rename,community 36047-03-04314-07,East Midwood
+NY,rename,community 36047-04-04313-03,Coney Island (Luna Park)
+NY,rename,community 36047-04-04315-01,Gravesend (Neck Road)
+NY,rename,community 36047-04-04315-03,Manhattan Beach
+NY,rename,community 36047-04-04315-05,Sheepshead Bay
+NY,rename,community 36047-04-04315-06,Sheepshead Bay (Nostrand Avenue)
+NY,rename,community 36047-05-04307-04,Greenwood Heights
+NY,rename,community 36047-05-04307-05,Windsor Terrace & South Slope
+NY,rename,community 36047-05-04310-01,Bay Ridge (Shore Road)
+NY,rename,community 36047-05-04310-02,Bay Ridge (Third Avenue)
+NY,rename,community 36047-05-04310-03,Bay Ridge (Fifth Avenue)
+NY,rename,community 36047-05-04310-05,Bay Ridge (95th Street)
+NY,rename,community 36047-05-04310-06,Fort Hamilton
+NY,rename,community 36047-05-04310-07,Bay Ridge (86th Street)
+NY,rename,community 36047-05-04310-08,Dyker Heights
+NY,rename,community 35620-SD003-04,Orange Valley
+NY,rename,community 35620-SD041-01,Upper West Side (79th Street)
+NY,rename,community 35620-SD041-02,Upper West Side (86th Street)
+NY,rename,community 35620-SD041-03,Upper West Side (West 80s)
+NY,rename,community 35620-SD041-04,Bloomingdale
+NY,rename,community 35620-SD041-05,Bloomingdale (Straus Park)
+NY,rename,community 35620-SD041-06,Upper West Side (Columbus Avenue)
+NY,rename,community 35620-SD041-07,Upper West Side (Central Park West)
+NY,rename,community 35620-SD041-08,Morningside Heights (Morningside Park)
+NY,rename,community 35620-SD041-09,Manhattan Valley
+NY,rename,community 35620-SD041-10,Morningside Heights
+NY,rename,community 35620-SD041-11,Manhattan Valley (Cathedral Parkway)
+NY,rename,community 35620-SD042-01,Morningside Heights (Grant's Tomb)
+NY,rename,community 35620-SD042-02,Hamilton Heights (Riverside Drive)
+NY,rename,community 35620-SD042-03,Harlem (St. Nicholas Park)
+NY,rename,community 35620-SD042-04,Harlem (135th Street)
+NY,rename,community 35620-SD042-05,Sugar Hill
+NY,rename,community 35620-SD042-06,Bradhurst
+NY,rename,community 35620-SD042-07,Harlem (Lenox Terrace)
+NY,rename,community 35620-SD042-08,Polo Grounds
+NY,rename,community 35620-SD043-01,Harlem (Central Park North)
+NY,rename,community 35620-SD043-02,Harlem (116th Street)
+NY,rename,community 35620-SD043-03,East Harlem (103rd Street)
+NY,rename,community 35620-SD043-04,East Harlem (Mount Sinai)
+NY,rename,community 35620-SD043-05,East Harlem (Metropolitan Hospital)
+NY,rename,community 35620-SD043-06,East Harlem (110th Street)
+NY,rename,community 35620-SD043-07,East Harlem (Thomas Jefferson Park)
+NY,rename,community 35620-SD043-08,East Harlem & Randalls Island
+NY,rename,community 35620-SD043-09,East Harlem (Second Avenue)
+NY,rename,community 35620-SD044-01,Fort George (Wadsworth Avenue)
+NY,rename,community 35620-SD044-02,Fort George (Amsterdam Avenue)
+NY,rename,community 35620-SD044-03,Inwood (Dyckman Street)
+NY,rename,community 35620-SD044-04,Inwood (Isham Park)
+NY,rename,community 35620-SD044-05,Inwood (207th Street)
+NY,rename,community 35620-SD068-01,Upper West Side (Verdi Square)
+NY,rename,community 35620-SD069-01,Lincoln Square
+NY,rename,community 35620-SD069-02,Midtown (Carnegie Hall)
+NY,rename,community 35620-SD069-03,Upper West Side (The Dakota)
+NY,rename,community 35620-SD069-04,Upper West Side (Natural History Museum)
+NY,rename,community 35620-SD069-05,Midtown East
+NY,rename,community 35620-SD070-01,Lenox Hill (Second Avenue)
+NY,rename,community 35620-SD070-02,Yorkville (Second Avenue)
+NY,rename,community 35620-SD070-03,Lenox Hill (York Avenue)
+NY,rename,community 35620-SD070-04,Yorkville
+NY,rename,community 35620-SD070-05,Lenox Hill (John Jay Park)
+NY,rename,community 35620-SD070-06,Yorkville (First Avenue)
+NY,rename,community 35620-SD070-07,Yorkville (Carl Schurz Park)
+NY,rename,community 35620-SD073-01,Far West Village
+NY,rename,community 35620-SD073-02,West Village (Bleecker Street)
+NY,rename,community 35620-SD073-03,West Village (Abingdon Square)
+NY,rename,community 35620-SD073-04,Greenwich Village (Washington Square)
+NY,rename,community 35620-SD074-01,Battery Park City (Rector Place)
+NY,rename,community 35620-SD074-02,Battery Park City & World Trade Center
+NY,rename,community 35620-SD074-03,Financial District (Wall Street)
+NY,rename,community 35620-SD074-04,Chinatown
+NY,rename,community 35620-SD074-05,Chinatown (East Broadway)
+NY,rename,community 35620-SD074-06,Two Bridges
+NY,rename,community 35620-SD075-01,Greenwich Village (Fifth Avenue)
+NY,rename,community 35620-SD075-02,NoHo
+NY,rename,community 35620-SD075-03,Gramercy Park & Stuyvesant Square
+NY,rename,community 35620-SD076-01,West Chelsea
+NY,rename,community 35620-SD076-02,Chelsea
+NY,rename,community 35620-SD076-03,Midtown South (Penn Station)
+NY,rename,community 35620-SD076-04,Flatiron & Union Square
+NY,rename,community 35620-SD076-05,NoMad
+NY,rename,community 35620-SD077-01,Times Square & Garment District
+NY,rename,community 35620-SD078-01,Gramercy & Rose Hill
+NY,rename,community 35620-SD078-02,Murray Hill
+NY,rename,community 35620-SD078-03,Murray Hill (Tudor City)
+NY,rename,community 35620-SD078-04,Turtle Bay
+NY,rename,community 35620-SD082-01,Pleasant Plains & Woodrow
+NY,rename,community 35620-SD082-02,Rossville
+NY,rename,community 35620-SD082-03,Arden Heights (Arden Heights Woods)
+NY,rename,community 35620-SD082-04,Annadale & Huguenot
+NY,rename,community 35620-SD082-05,Prince's Bay
+NY,rename,community 35620-SD082-06,Arden Heights
+NY,rename,community 35620-SD083-01,Bulls Head & Travis
+NY,rename,community 35620-SD083-02,Arlington
+NY,rename,community 35620-SD083-03,Willowbrook
+NY,rename,community 35620-SD083-04,New Springville
+NY,rename,community 35620-SD083-05,Graniteville
+NY,rename,community 35620-SD083-06,Mariner's Harbor
+NY,rename,community 35620-SD083-07,Meiers Corners
+NY,rename,community 35620-SD083-08,Heartland Village & Richmondtown
+NY,rename,community 35620-SD083-09,Westerleigh
+NY,rename,community 35620-SD083-10,Todt Hill
+NY,rename,community 35620-SD083-11,Castleton Corners (Clove Lakes Park)
+NY,rename,community 35620-SD083-12,West Brighton
+NY,rename,community 35620-SD084-01,New Dorp & Grant City
+NY,rename,community 35620-SD084-02,Emerson Hill
+NY,rename,community 35620-SD084-03,Randall Manor & Silver Lake
+NY,rename,community 35620-SD084-04,Dongan Hills & Old Town
+NY,rename,community 35620-SD084-05,Grymes Hill
+NY,rename,community 35620-SD084-06,Midland Beach
+NY,rename,community 35620-SD084-07,Concord & Fox Hills
+NY,rename,community 35620-SD084-08,Grasmere & Arrochar
+NY,rename,community 35620-SD084-09,South Beach & Ocean Breeze
+NY,rename,community 35620-SD084-10,Rosebank & Shore Acres
+NY,rename,community 36061-01-04109-03,Manhattanville
+NY,rename,community 36061-01-04109-04,Hamilton Heights
+NY,rename,community 36061-01-04110-03,Mount Morris Park
+NY,rename,community 36061-01-04110-05,Strivers' Row
+NY,rename,community 36061-01-04112-02,Audubon Park
+NY,rename,community 36061-01-04112-03,Washington Heights (168th Street)
+NY,rename,community 36061-01-04112-04,Washington Heights (175th Street)
+NY,rename,community 36061-01-04112-05,Hudson Heights
+NY,rename,community 36061-01-04112-06,Washington Heights (181st Street)
+NY,rename,community 36061-01-04112-07,Washington Heights (Highbridge Park)
+NY,rename,community 36061-01-04112-09,Inwood (Fort Tryon Park)
+NY,rename,community 36061-02-04103-01,East Village
+NY,rename,community 36061-02-04103-02,East Village (Cooper Square)
+NY,rename,community 36061-02-04103-03,Alphabet City
+NY,rename,community 36061-02-04103-05,Lower East Side
+NY,rename,community 36061-02-04103-06,Lower East Side (Grand Street)
+NY,rename,community 36061-02-04103-07,Lower East Side (East River Park)
+NY,rename,community 36061-02-04103-08,Alphabet City (Avenue D)
+NY,rename,community 36061-02-04104-01,Chelsea (Penn South)
+NY,rename,community 36061-02-04104-03,Hudson Yards
+NY,rename,community 36061-02-04104-04,Hell's Kitchen (Manhattan Plaza)
+NY,rename,community 36061-02-04104-05,Hell's Kitchen (DeWitt Clinton Park)
+NY,rename,community 36061-02-04104-06,Hell's Kitchen
+NY,rename,community 36061-02-04121-04,Tribeca & Civic Center
+NY,rename,community 36061-02-04121-05,Financial District (Seaport)
+NY,rename,community 36061-02-04121-06,SoHo & Nolita
+NY,rename,community 36061-02-04165-04,Kips Bay
+NY,rename,community 36061-02-04165-05,Kips Bay (Bellevue)
+NY,rename,community 36061-02-04165-06,Stuyvesant Town & Peter Cooper Village
+NY,rename,community 36061-02-04165-09,Sutton Place & Beekman Place
+NY,rename,community 36061-03-04107-01,Lincoln Towers
+NY,rename,community 36061-03-04107-05,Upper West Side (96th Street)
+NY,rename,community 36061-03-04107-09,Riverside South
+NY,rename,community 36061-03-04107-10,Lincoln Center & Columbus Circle
+NY,rename,community 36061-03-04111-03,East Harlem (Marcus Garvey Park)
+NY,rename,community 36061-03-04111-05,East Harlem (125th Street)
+NY,rename,community 36061-04-04108-01,Upper East Side (Museum Mile)
+NY,rename,community 36061-04-04108-02,Carnegie Hill
+NY,rename,community 36061-04-04108-04,Yorkville (Asphalt Green)
+NY,rename,community 36061-04-04108-05,Upper East Side (Park Avenue)
+NY,rename,community 36061-04-04108-06,Lenox Hill (Queensboro Bridge)
+NY,rename,community 36061-04-04108-07,Lenox Hill
+NY,rename,community 36085-04501-04,St. George & New Brighton
+NY,rename,community 36085-04503-03,Eltingville & Greenridge
+NY,rename,community 36085-04503-04,Great Kills (Great Kills Harbor)
+NY,rename,community 36085-04503-05,Great Kills
+NY,rename,community 36085-04503-06,Oakwood
+NY,rename,community 36085-04503-07,Tottenville & Charleston
+NY,rename,community 35620-SD003-02,Orange (Central Avenue)
+NY,rename,community 35620-SD003-03,Downtown Orange
+NY,rename,community 35620-SD045-04,Ridgewood Village
+NY,rename,community 35620-SD007-01,Hunters Point (Gantry Plaza)
+NY,rename,community 35620-SD007-02,Hunters Point
+NY,rename,community 35620-SD007-03,Queensbridge
+NY,rename,community 35620-SD007-04,Court Square & Queens Plaza
+NY,rename,community 35620-SD007-05,Dutch Kills
+NY,rename,community 35620-SD007-06,Ravenswood
+NY,rename,community 35620-SD007-07,Astoria (Kaufman Studios)
+NY,rename,community 35620-SD007-08,Astoria (Broadway)
+NY,rename,community 35620-SD007-09,Astoria (30th Avenue)
+NY,rename,community 35620-SD007-10,Astoria (Astoria Boulevard)
+NY,rename,community 35620-SD008-01,Astoria (Steinway Street)
+NY,rename,community 35620-SD008-02,Ditmars
+NY,rename,community 35620-SD008-03,Ditmars (Astoria Park)
+NY,rename,community 35620-SD008-04,Astoria (31st Avenue)
+NY,rename,community 35620-SD008-05,Woodside (Boulevard Gardens)
+NY,rename,community 35620-SD008-06,Jackson Heights (Astoria Boulevard)
+NY,rename,community 35620-SD008-07,North Jackson Heights
+NY,rename,community 35620-SD008-08,East Elmhurst (Ditmars Boulevard)
+NY,rename,community 35620-SD008-09,Jackson Heights (Northern Boulevard)
+NY,rename,community 35620-SD008-10,Jackson Heights (37th Avenue)
+NY,rename,community 35620-SD009-01,Woodside (Doughboy Park)
+NY,rename,community 35620-SD009-02,Woodside (Winfield)
+NY,rename,community 35620-SD009-03,Maspeth (Long Island Expressway)
+NY,rename,community 35620-SD009-04,Elmhurst (Broadway)
+NY,rename,community 35620-SD009-05,Elmhurst (Queens Boulevard)
+NY,rename,community 35620-SD009-06,Elmhurst (Elmhurst Hospital)
+NY,rename,community 35620-SD009-07,Elmhurst (Grand Avenue)
+NY,rename,community 35620-SD009-08,Elmhurst (Newtown High School)
+NY,rename,community 35620-SD009-09,Elmhurst (Junction Boulevard)
+NY,rename,community 35620-SD010-01,East Elmhurst (LaGuardia)
+NY,rename,community 35620-SD010-02,North Corona (Northern Boulevard)
+NY,rename,community 35620-SD010-03,East Elmhurst (Flushing Bay)
+NY,rename,community 35620-SD010-04,North Corona (Louis Armstrong House)
+NY,rename,community 35620-SD010-05,North Corona (Citi Field)
+NY,rename,community 35620-SD010-06,College Point & LaGuardia
+NY,rename,community 35620-SD010-07,College Point (Corporate Park)
+NY,rename,community 35620-SD010-08,College Point (Powell's Cove)
+NY,rename,community 35620-SD010-09,Flushing (Main Street)
+NY,rename,community 35620-SD010-10,Flushing (Union Street)
+NY,rename,community 35620-SD011-01,East Flushing (Kissena Boulevard)
+NY,rename,community 35620-SD011-02,Whitestone
+NY,rename,community 35620-SD011-03,East Flushing (Kissena Park)
+NY,rename,community 35620-SD011-04,Pomonok
+NY,rename,community 35620-SD011-05,Electchester
+NY,rename,community 35620-SD011-06,Beechhurst & Malba
+NY,rename,community 35620-SD011-07,East Flushing (Francis Lewis Boulevard)
+NY,rename,community 35620-SD011-08,Auburndale (Northern Boulevard)
+NY,rename,community 35620-SD023-01,South Ozone Park (Rockaway Boulevard)
+NY,rename,community 35620-SD023-02,South Ozone Park (Van Wyck)
+NY,rename,community 35620-SD023-03,South Ozone Park (Sutter Avenue)
+NY,rename,community 35620-SD023-04,South Jamaica (Liberty Avenue)
+NY,rename,community 35620-SD023-05,Baisley Park (Sutphin Boulevard)
+NY,rename,community 35620-SD023-06,South Jamaica (Guy R. Brewer Boulevard)
+NY,rename,community 35620-SD023-07,Baisley Park
+NY,rename,community 35620-SD023-08,Baisley Park (Foch Boulevard)
+NY,rename,community 35620-SD023-09,Rochdale Village
+NY,rename,community 35620-SD023-10,Rochdale Village (Farmers Boulevard)
+NY,rename,community 35620-SD023-11,St. Albans (Roy Wilkins Park)
+NY,rename,community 35620-SD023-12,St. Albans (Linden Boulevard)
+NY,rename,community 35620-SD023-13,Laurelton (Merrick Boulevard)
+NY,rename,community 35620-SD023-14,Laurelton (Cross Island Parkway)
+NY,rename,community 35620-SD024-01,Breezy Point
+NY,rename,community 35620-SD024-02,Belle Harbor & Rockaway Park
+NY,rename,community 35620-SD024-03,Broad Channel
+NY,rename,community 35620-SD024-04,Rockaway Beach
+NY,rename,community 35620-SD024-05,Arverne
+NY,rename,community 35620-SD024-06,Edgemere
+NY,rename,community 35620-SD024-07,Springfield Gardens (North)
+NY,rename,community 35620-SD024-08,Rosedale (Idlewild Park)
+NY,rename,community 35620-SD024-09,Rosedale (Sunrise Highway)
+NY,rename,community 35620-SD025-01,Hillcrest (St. John's University)
+NY,rename,community 35620-SD025-02,Jamaica Hills
+NY,rename,community 35620-SD025-03,Jamaica (Hollis Avenue)
+NY,rename,community 35620-SD025-04,South Jamaica (Merrick Boulevard)
+NY,rename,community 35620-SD025-05,Queens Village (Hillside Avenue)
+NY,rename,community 35620-SD025-06,Queens Village (Braddock Avenue)
+NY,rename,community 35620-SD026-01,Auburndale (Hollis Court Boulevard)
+NY,rename,community 35620-SD026-02,Auburndale
+NY,rename,community 35620-SD026-03,Bayside (Crocheron Park)
+NY,rename,community 35620-SD026-04,Bayside (Bell Boulevard)
+NY,rename,community 35620-SD026-05,Bayside Hills
+NY,rename,community 35620-SD026-06,Bellerose Manor
+NY,rename,community 35620-SD026-07,Bellerose (Little Neck Parkway)
+NY,rename,community 35620-SD037-01,Ridgewood (Flushing Avenue)
+NY,rename,community 35620-SD037-02,Ridgewood (Grover Cleveland Park)
+NY,rename,community 35620-SD037-03,Ridgewood (Seneca Avenue)
+NY,rename,community 35620-SD037-04,West Maspeth
+NY,rename,community 35620-SD037-05,Ridgewood (Cypress Avenue)
+NY,rename,community 35620-SD037-06,Ridgewood (Fresh Pond Road)
+NY,rename,community 35620-SD037-07,Ridgewood (Forest Avenue)
+NY,rename,community 35620-SD037-08,Maspeth (Grand Avenue)
+NY,rename,community 35620-SD037-09,Glendale (Cooper Avenue)
+NY,rename,community 35620-SD037-10,Middle Village (Juniper Valley Park)
+NY,rename,community 35620-SD037-11,Glendale (Myrtle Avenue)
+NY,rename,community 35620-SD037-12,Middle Village (Metropolitan Avenue)
+NY,rename,community 35620-SD037-13,Middle Village (Eliot Avenue)
+NY,rename,community 35620-SD037-14,Glendale (Atlas Park)
+NY,rename,community 35620-SD037-15,Rego Park (Woodhaven Boulevard)
+NY,rename,community 35620-SD038-01,Elmhurst (Queens Center)
+NY,rename,community 35620-SD038-02,Elmhurst (Corona Avenue)
+NY,rename,community 35620-SD038-03,Rego Park (63rd Drive)
+NY,rename,community 35620-SD038-04,Corona (Corona Plaza)
+NY,rename,community 35620-SD038-05,Rego Park (Rego Center)
+NY,rename,community 35620-SD038-06,Corona (111th Street)
+NY,rename,community 35620-SD038-07,Corona (Spaghetti Park)
+NY,rename,community 35620-SD038-08,Forest Hills (108th Street)
+NY,rename,community 35620-SD038-09,Forest Hills (Cord Meyer)
+NY,rename,community 35620-SD038-10,Kew Gardens Hills (Jewel Avenue)
+NY,rename,community 35620-SD039-01,Woodhaven (Elderts Lane)
+NY,rename,community 35620-SD039-02,Ozone Park (Liberty Avenue)
+NY,rename,community 35620-SD039-03,Woodhaven (Jamaica Avenue)
+NY,rename,community 35620-SD039-04,Lindenwood
+NY,rename,community 35620-SD039-05,Richmond Hill (104th Street)
+NY,rename,community 35620-SD039-06,Ozone Park (101st Avenue)
+NY,rename,community 35620-SD039-07,Howard Beach
+NY,rename,community 35620-SD039-08,South Ozone Park (Aqueduct)
+NY,rename,community 35620-SD039-09,South Ozone Park (Belt Parkway)
+NY,rename,community 35620-SD039-10,South Ozone Park (Linden Boulevard)
+NY,rename,community 35620-SD040-01,Woodhaven (Forest Park)
+NY,rename,community 35620-SD040-02,Forest Hills (Austin Street)
+NY,rename,community 35620-SD040-03,Forest Hills (75th Avenue)
+NY,rename,community 35620-SD040-04,Richmond Hill (Myrtle Avenue)
+NY,rename,community 35620-SD040-05,Richmond Hill (Jamaica Hospital)
+NY,rename,community 35620-SD040-06,Briarwood
+NY,rename,community 35620-SD040-07,Kew Gardens Hills (Main Street)
+NY,rename,community 35620-SD040-08,Kew Gardens Hills (Union Turnpike)
+NY,rename,community 35620-SD040-09,Briarwood (Parsons Boulevard)
+NY,rename,community 35620-SD040-10,Jamaica (Hillside Avenue)
+NY,rename,community 36081-01-04412-01,Downtown Jamaica
+NY,rename,community 36081-01-04412-05,Jamaica (179th Street)
+NY,rename,community 36081-01-04412-08,St. Albans & Addisleigh Park
+NY,rename,community 36081-01-04413-04,Queens Village (Springfield Boulevard)
+NY,rename,community 36081-01-04414-03,Bayswater
+NY,rename,community 36081-01-04414-04,Far Rockaway (Wavecrest)
+NY,rename,community 36081-01-04414-05,Far Rockaway
+NY,rename,community 36081-01-04414-07,Fort Tilden & Riis Park
+NY,rename,community 36081-02-04401-03,Old Astoria & Hallets Point
+NY,rename,community 36081-02-04401-07,Steinway & Astoria Heights
+NY,rename,community 36081-02-04402-02,Sunnyside & Blissville
+NY,rename,community 36081-02-04402-03,Sunnyside (Queens Boulevard)
+NY,rename,community 36081-02-04402-04,Sunnyside Gardens
+NY,rename,community 36081-02-04402-06,Woodside
+NY,rename,community 36081-02-04403-01,Jackson Heights (Travers Park)
+NY,rename,community 36081-02-04403-03,Jackson Heights (Historic District)
+NY,rename,community 36081-02-04404-03,Elmhurst (Roosevelt Avenue)
+NY,rename,community 36081-02-04404-05,Corona & LeFrak City
+NY,rename,community 36081-02-04404-07,Corona Heights
+NY,rename,community 36081-03-04407-03,Bay Terrace & Clearview
+NY,rename,community 36081-03-04407-04,Flushing (College Point Boulevard)
+NY,rename,community 36081-03-04407-05,Flushing & Willets Point
+NY,rename,community 36081-03-04407-08,Murray Hill (Flushing)
+NY,rename,community 36081-03-04407-09,Linden Hill
+NY,rename,community 36081-03-04407-11,Broadway-Flushing
+NY,rename,community 36081-03-04408-03,Fresh Meadows & Utopia
+NY,rename,community 36081-03-04408-05,Jamaica Estates & Holliswood
+NY,rename,community 36081-03-04411-03,Oakland Gardens & Hollis Hills
+NY,rename,community 36081-03-04411-04,Douglaston & Little Neck
+NY,rename,community 36081-04-04406-02,Forest Hills (67th Avenue)
+NY,rename,community 36081-04-04406-03,Forest Hills (Horace Harding)
+NY,rename,community 36081-04-04406-05,Forest Hills Gardens
+NY,rename,community 36081-04-04410-02,South Ozone Park (Lefferts Boulevard)

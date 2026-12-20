@@ -95,7 +95,7 @@ def common(sc):
     new_sd(sc, 'P-SD-FH', 'Queens: Forest Hills & Rego Park', None, pick(ec, r'Forest Hills', r'Rego Park'))
     bq, sg = S('Queens: Bayside & Queens Village'), S('Queens: Springfield Gardens & Laurelton')
     move(sc, pick(bq, r'Queens Village'), sg)
-    sc['sdn'][bq] = 'Queens: Bayside, Bellerose & Little Neck'; sc['sdn'][sg] = 'Queens: Queens Village, Cambria Heights & Laurelton'
+    sc['sdn'][bq] = 'Queens: Bayside, Bellerose & Little Neck'; sc['sdn'][sg] = 'Queens: Queens Village & Laurelton'
     Q = '35620-S32'
     new_d(sc, 'P-D-Q1', 'Astoria & Long Island City', Q, [S('Queens: Sunnyside, Woodside & Hunters Point'), S('Queens: Astoria & Ditmars-Steinway')])
     new_d(sc, 'P-D-Q2', 'Jackson Heights, Elmhurst & Corona', Q, [S('Queens: Jackson Heights & East Elmhurst'), ec])
@@ -108,16 +108,15 @@ def common(sc):
     new_d(sc, 'P-D-B1', 'West Bronx: Fordham, Kingsbridge & Riverdale', X, [S('The Bronx: Riverdale & Kingsbridge'), S('The Bronx: Bedford Park, Norwood & Belmont'), S('The Bronx: Morris Heights & Mount Hope')])
     new_d(sc, 'P-D-B2', 'South Bronx', X, [S('The Bronx: Concourse, Morrisania & Tremont'), S('The Bronx: Mott Haven, Melrose & Hunts Point')])
     new_d(sc, 'P-D-B3', 'East Bronx', X, [S('The Bronx: Soundview & Parkchester'), S('The Bronx: Wakefield & Co-op City'), S('The Bronx: Throgs Neck & Pelham Bay')])
-    # 7 Nassau in four
+    # 7 Nassau in three (a fourth, Massapequa, Merrick & Wantagh, fell under the 260k floor)
     N = '35620-S36'
     new_d(sc, 'P-D-N1', 'North Shore', N, [S('Great Neck, Port Washington & Manhasset'), S('Glen Cove, Oyster Bay & Jericho'), S('Hicksville, Plainview & Syosset')])
-    new_d(sc, 'P-D-N2', 'Central Nassau: Hempstead, Garden City & Levittown', N, [S('Hempstead & Uniondale'), S('Levittown, East Meadow & Westbury'), S('Garden City, Mineola & New Hyde Park'), S('Elmont, Franklin Square & Floral Park')])
-    new_d(sc, 'P-D-N3', 'Southwest Nassau: Valley Stream, the Five Towns & Freeport', N, [S('Valley Stream, Lynbrook & West Hempstead'), S('Long Beach & the Five Towns'), S('Rockville Centre, Baldwin & Oceanside'), S('Freeport & Roosevelt')])
-    new_d(sc, 'P-D-N4', 'Massapequa, Merrick & Wantagh', N, [S('Merrick, Bellmore & Wantagh'), S('Massapequa & South Farmingdale')])
+    new_d(sc, 'P-D-N2', 'Hempstead, Garden City & Levittown', N, [S('Hempstead & Uniondale'), S('Levittown, East Meadow & Westbury'), S('Garden City, Mineola & New Hyde Park'), S('Elmont, Franklin Square & Floral Park')])
+    new_d(sc, 'P-D-N3', 'South Shore Nassau', N, [S('Valley Stream, Lynbrook & West Hempstead'), S('Long Beach & the Five Towns'), S('Rockville Centre, Baldwin & Oceanside'), S('Freeport & Roosevelt'), S('Merrick, Bellmore & Wantagh'), S('Massapequa & South Farmingdale')])
     # 8 Middlesex in two
     M = DX['35620-D120']['subregion_id']
-    new_d(sc, 'P-D-M1', 'North Middlesex: Edison, Woodbridge & Piscataway', M, [S('Woodbridge & Carteret'), S('Edison & Metuchen'), S('Piscataway & South Plainfield'), S('Perth Amboy')])
-    new_d(sc, 'P-D-M2', 'South Middlesex: New Brunswick & the Brunswicks', M, [S('New Brunswick & Highland Park'), S('East Brunswick & North Brunswick'), S('South Brunswick & Plainsboro'), S('Monroe Township & Jamesburg'), S('Old Bridge & Spotswood'), S('Sayreville & South Amboy')])
+    new_d(sc, 'P-D-M1', 'Edison, Woodbridge & Piscataway', M, [S('Woodbridge & Carteret'), S('Edison & Metuchen'), S('Piscataway & South Plainfield'), S('Perth Amboy')])
+    new_d(sc, 'P-D-M2', 'New Brunswick & the Brunswicks', M, [S('New Brunswick & Highland Park'), S('East Brunswick & North Brunswick'), S('South Brunswick & Plainsboro'), S('Monroe Township & Jamesburg'), S('Old Bridge & Spotswood'), S('Sayreville & South Amboy')])
 
 BK = '35620-S31'
 
@@ -134,8 +133,8 @@ def mix():
     new_d(sc, 'P-D-K2', 'Brownstone Brooklyn', BK, [S('Brooklyn: Park Slope & Carroll Gardens'), S('Brooklyn: Downtown & Fort Greene')])
     new_d(sc, 'P-D-K3', 'Crown Heights, Flatbush & East Flatbush', BK, [S('Brooklyn: Crown Heights & East Flatbush'), fm])
     new_d(sc, 'P-D-K4', 'East New York, Brownsville & Canarsie', BK, [S('Brooklyn: East New York & Brownsville'), cm])
-    new_d(sc, 'P-D-K5', 'Southwest Brooklyn: Bay Ridge, Borough Park & Bensonhurst', BK, [S('Brooklyn: Bay Ridge & Sunset Park'), bk, S('Brooklyn: Bensonhurst & Gravesend')])
-    new_d(sc, 'P-D-K6', 'South Brooklyn: Midwood, Sheepshead Bay & Coney Island', BK, ['P-SD-MW', 'P-SD-MP', S('Brooklyn: Sheepshead Bay & Coney Island')])
+    new_d(sc, 'P-D-K5', 'Bay Ridge, Borough Park & Bensonhurst', BK, [S('Brooklyn: Bay Ridge & Sunset Park'), bk, S('Brooklyn: Bensonhurst & Gravesend')])
+    new_d(sc, 'P-D-K6', 'Midwood, Sheepshead Bay & Coney Island', BK, ['P-SD-MW', 'P-SD-MP', S('Brooklyn: Sheepshead Bay & Coney Island')])
     cleanup(sc); return sc
 
 def redraw():
@@ -150,18 +149,18 @@ def redraw():
     R['R2'] = ('Brooklyn: South Williamsburg', pick(wg, r'^South Williamsburg', r'^Williamsburg \(Southwest\)'))
     R['R3'] = ('Brooklyn: Bushwick & East Williamsburg', comms(bw) + pick(wg, r'^East Williamsburg \((West|East), South\)'))
     R['R4'] = ('Brooklyn: Bedford-Stuyvesant', pick(bs, r'^Bedford-Stuyvesant'))
-    R['R5'] = ('Brooklyn: Downtown, Fort Greene & Clinton Hill', comms(dt))
-    R['R6'] = ('Brooklyn: Park Slope, Carroll Gardens & Prospect Heights', [c for c in comms(ps) if not re.search(r'Windsor Terrace|Green-Wood', NAME[c])] + pick(ch, r'^Prospect Heights'))
+    R['R5'] = ('Brooklyn: Downtown & Fort Greene', comms(dt))
+    R['R6'] = ('Brooklyn: Park Slope & Prospect Heights', [c for c in comms(ps) if not re.search(r'Windsor Terrace|Green-Wood', NAME[c])] + pick(ch, r'^Prospect Heights'))
     R['R10'] = ('Brooklyn: Kensington & Windsor Terrace', pick(ps, r'Windsor Terrace', r'Green-Wood') + pick(bk, r'^Kensington'))
-    R['R7'] = ('Brooklyn: Crown Heights & Prospect Lefferts Gardens', pick(ch, r'^Crown Heights', r'^Prospect Lefferts') + pick(bs, r'^Crown Heights'))
+    R['R7'] = ('Brooklyn: Crown Heights & Lefferts Gardens', pick(ch, r'^Crown Heights', r'^Prospect Lefferts') + pick(bs, r'^Crown Heights'))
     R['R8'] = ('Brooklyn: East Flatbush', pick(ch, r'^East Flatbush'))
     R['R9'] = ('Brooklyn: Flatbush & Ditmas Park', pick(fm, r'^Flatbush', r'^Ditmas Park'))
     R['R11'] = ('Brooklyn: Sunset Park', pick(br, r'^Sunset Park'))
     R['R12'] = ('Brooklyn: Bay Ridge & Dyker Heights', pick(br, r'^Bay Ridge', r'^Dyker'))
     R['R13'] = ('Brooklyn: Borough Park', pick(bk, r'^Borough Park', r'^Sunset Park & Borough Park'))
-    R['R14'] = ('Brooklyn: Bensonhurst, Bath Beach & Gravesend', comms(bg))
+    R['R14'] = ('Brooklyn: Bensonhurst & Bath Beach', comms(bg))
     R['R15'] = ('Brooklyn: Midwood, Homecrest & Madison', pick(fm, r'Midwood') + pick(sb, r'Homecrest', r'^Madison'))
-    R['R16'] = ('Brooklyn: Sheepshead Bay, Marine Park & Gerritsen Beach', pick(sb, r'^Sheepshead Bay', r'^Manhattan Beach', r'^Gerritsen') + pick(cn, r'Marine Park', r'Bergen Beach'))
+    R['R16'] = ('Brooklyn: Sheepshead Bay & Marine Park', pick(sb, r'^Sheepshead Bay', r'^Manhattan Beach', r'^Gerritsen') + pick(cn, r'Marine Park', r'Bergen Beach'))
     R['R17'] = ('Brooklyn: Coney Island & Brighton Beach', pick(sb, r'^Coney Island', r'^Brighton Beach', r'^Gravesend \((West|East)\)$'))
     R['R18'] = ('Brooklyn: Canarsie & Flatlands', pick(cn, r'^Canarsie', r'^Flatlands', r'Shirley Chisholm', r'Jamaica Bay'))
     R['R19'] = ('Brooklyn: East New York & Cypress Hills', pick(en, r'^Cypress Hills', r'^East New York', r'^Spring Creek'))
@@ -173,8 +172,8 @@ def redraw():
     for k, (n, cs) in R.items(): new_sd(sc, 'P-SD-' + k, n, None, cs)
     D = {'K1': ('Williamsburg, Greenpoint & Bushwick', ['R1', 'R2', 'R3']), 'K2': ('Bedford-Stuyvesant & Crown Heights', ['R4', 'R7']),
          'K3': ('Brownstone Brooklyn', ['R5', 'R6', 'R10']), 'K4': ('Flatbush, East Flatbush & Canarsie', ['R8', 'R9', 'R18']),
-         'K5': ('East New York & Brownsville', ['R19', 'R20']), 'K6': ('Southwest Brooklyn: Sunset Park, Bay Ridge & Bensonhurst', ['R11', 'R12', 'R13', 'R14']),
-         'K7': ('South Brooklyn: Midwood, Sheepshead Bay & Coney Island', ['R15', 'R16', 'R17'])}
+         'K5': ('East New York & Brownsville', ['R19', 'R20']), 'K6': ('Sunset Park, Bay Ridge & Bensonhurst', ['R11', 'R12', 'R13', 'R14']),
+         'K7': ('Midwood, Sheepshead Bay & Coney Island', ['R15', 'R16', 'R17'])}
     for k, (n, rs) in D.items(): new_d(sc, 'P-D-' + k, n, BK, ['P-SD-' + r for r in rs])
     cleanup(sc); return sc
 
