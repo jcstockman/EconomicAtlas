@@ -16,11 +16,11 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 10580-SD016,10580,Troy,19152,22086,3931,0.87,0.178,0.205,Balanced,Moderate
 10580-SD017,10580,"Colonie, Latham & Cohoes",88590,59319,15859,1.49,0.267,0.179,Job-rich,High
 10580-SD018,10580,Schoharie County & the Hilltowns,8842,15800,4243,0.56,0.269,0.48,Residential,High
-10740-SD009,10740,"Los Lunas, Belen & Torrance County",19924,37032,10336,0.54,0.279,0.519,Residential,High
+10740-SD009,10740,"Los Lunas, Belen & Torrance County",21746,44261,11197,0.49,0.253,0.515,Bedroom,High
 10740-SD011,10740,Albuquerque: Downtown & Old Town,122801,48032,17705,2.56,0.369,0.144,Employment centre,High
-10740-SD012,10740,Albuquerque: Near Heights & East Mountains,112264,102202,33424,1.1,0.327,0.298,Balanced,High
+10740-SD012,10740,Albuquerque: Near Heights & Foothills,96361,85266,25556,1.13,0.3,0.265,Balanced,High
 10740-SD013,10740,Albuquerque: Far Northeast Heights,77466,48766,11315,1.59,0.232,0.146,Job-rich,High
-10740-SD014,10740,South Valley,11569,12860,1165,0.9,0.091,0.101,Balanced,Very low
+10740-SD014,10740,South Valley,25650,22567,3116,1.14,0.138,0.121,Balanced,Low
 10740-SD016,10740,Albuquerque: Southwest Mesa,10429,37232,2212,0.28,0.059,0.212,Bedroom,Very low
 10740-SD017,10740,Albuquerque: Northwest Mesa,26581,56424,5528,0.47,0.098,0.208,Bedroom,Very low
 10740-SD018,10740,"Rio Rancho, Corrales & Bernalillo",36891,69925,16581,0.53,0.237,0.449,Residential,High
@@ -31,8 +31,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 10900-SD008,10900,"South Whitehall, Upper Macungie & Whitehall",86302,64508,16725,1.34,0.259,0.194,Job-rich,High
 10900-SD009,10900,"Nazareth, Northampton & Lehigh Township",25808,43680,6272,0.59,0.144,0.243,Residential,Low
 10900-SD010,10900,Bethlehem Township & Lower Saucon,36672,31490,4371,1.16,0.139,0.119,Balanced,Low
-10900-SD011,10900,Slate Belt,14226,22568,4056,0.63,0.18,0.285,Residential,Moderate
-10900-SD012,10900,"Easton, Palmer & Forks",20608,28751,4584,0.72,0.159,0.222,Residential,Moderate
+10900-SD011,10900,Slate Belt,15659,25685,4510,0.61,0.176,0.288,Residential,Moderate
+10900-SD012,10900,"Easton, Palmer & Forks",19175,25634,3935,0.75,0.154,0.205,Residential,Moderate
 10900-SD013,10900,"Lower Macungie, Emmaus & Upper Milford",41173,37962,7744,1.08,0.204,0.188,Balanced,Moderate
 10900-SD014,10900,"Upper Saucon, Salisbury & Fountain Hill",23970,15739,2018,1.52,0.128,0.084,Job-rich,Low
 12060-SD005,12060,"Carrollton, Bremen & Tallapoosa",55565,76098,29988,0.73,0.394,0.54,Residential,High
@@ -51,7 +51,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12060-SD037,12060,Sandy Springs,142183,53716,8162,2.65,0.152,0.057,Employment centre,Moderate
 12060-SD038,12060,Roswell,68179,47814,6298,1.43,0.132,0.092,Job-rich,Low
 12060-SD041,12060,Brookhaven & Chamblee,61782,36645,2636,1.69,0.072,0.043,Job-rich,Very low
-12060-SD042,12060,Decatur & Druid Hills,88761,33226,6782,2.67,0.204,0.076,Employment centre,Moderate
+12060-SD042,12060,Decatur & Druid Hills,108658,44601,10405,2.44,0.233,0.096,Employment centre,High
 12060-SD043,12060,Gresham Park & South DeKalb,23886,55160,2051,0.43,0.037,0.086,Bedroom,Very low
 12060-SD044,12060,Dunwoody,54568,23271,1980,2.34,0.085,0.036,Employment centre,Very low
 12060-SD045,12060,Tucker & Doraville,56972,45364,3647,1.26,0.08,0.064,Job-rich,Very low
@@ -70,7 +70,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12060-SD058,12060,Atlanta: Westside & Cascade,51190,62328,4393,0.82,0.07,0.086,Balanced,Very low
 12060-SD059,12060,"East Point, College Park & Hapeville",53332,24369,2569,2.19,0.105,0.048,Employment centre,Low
 12060-SD060,12060,Atlanta: Buckhead & Morningside,240866,80561,20351,2.99,0.253,0.084,Employment centre,High
-12060-SD061,12060,"Atlanta: Downtown, Midtown & Grant Park",242374,104898,24589,2.31,0.234,0.101,Employment centre,High
+12060-SD061,12060,"Atlanta: Downtown, Midtown & Grant Park",222477,93523,20499,2.38,0.219,0.092,Employment centre,Moderate
 12060-SD062,12060,Senoia & East Coweta,24075,43120,5693,0.56,0.132,0.236,Residential,Low
 12060-SD063,12060,Newnan,26159,31662,5886,0.83,0.186,0.225,Balanced,Moderate
 12060-SD064,12060,Lawrenceville & East Gwinnett,135889,123727,23495,1.1,0.19,0.173,Balanced,Moderate
@@ -90,7 +90,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12260-SD007,12260,Augusta: Downtown & West Augusta,69635,39472,14588,1.76,0.37,0.209,Job-rich,High
 12260-SD008,12260,North Augusta & Belvedere,15892,27988,4926,0.57,0.176,0.31,Residential,Moderate
 12260-SD009,12260,"Aiken, New Ellenton & Graniteville",58811,53568,27530,1.1,0.514,0.468,Balanced,High
-12420-SD002,12420,Georgetown & Brushy Creek,66861,128167,20927,0.52,0.163,0.313,Residential,Moderate
+12420-SD002,12420,"Georgetown, Santa Rita Ranch & Jarrell",66861,128167,20927,0.52,0.163,0.313,Residential,Moderate
 12420-SD003,12420,Round Rock,89553,84285,13776,1.06,0.163,0.154,Balanced,Moderate
 12420-SD005,12420,"Bastrop, Lockhart & Luling",31211,72559,13084,0.43,0.18,0.419,Bedroom,Moderate
 12420-SD012,12420,San Marcos,44264,32032,8787,1.38,0.274,0.199,Job-rich,High
@@ -110,18 +110,20 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12420-SD029,12420,Austin: North Lamar & North Burnet,155964,76441,13369,2.04,0.175,0.086,Employment centre,Moderate
 12420-SD030,12420,"Austin: East Austin, Mueller & Springdale",44518,45180,3112,0.99,0.069,0.07,Balanced,Very low
 12420-SD031,12420,Austin: Far North Austin & Pond Springs,28831,32268,1729,0.89,0.054,0.06,Balanced,Very low
-12420-SD032,12420,"Austin: Downtown, Hyde Park & Crestview",335960,72075,26764,4.66,0.371,0.08,Employment centre,High
+12420-SD032,12420,"Austin: Downtown, UT & Rosedale",259244,30896,9979,8.39,0.323,0.038,Employment centre,High
 12420-SD033,12420,Dripping Springs & Wimberley,21318,36988,5872,0.58,0.159,0.275,Residential,Moderate
+12420-SD034,12420,Austin: Hyde Park & Crestview,76716,41179,4328,1.86,0.105,0.056,Job-rich,Low
 12540-SD006,12540,"East Niles, Hillcrest & Potomac Park",17610,28547,2934,0.62,0.103,0.167,Residential,Low
 12540-SD011,12540,"Delano, Wasco & McFarland",29400,31635,10505,0.93,0.332,0.357,Balanced,High
 12540-SD015,12540,"Bakersfield: Downtown, Westside & Rosedale",72048,64577,17675,1.12,0.274,0.245,Balanced,High
-12540-SD016,12540,Bakersfield: Southwest & Old River,25995,48563,6498,0.54,0.134,0.25,Residential,Low
+12540-SD016,12540,Bakersfield: Southwest & Old River,27387,52895,7262,0.52,0.137,0.265,Residential,Low
 12540-SD017,12540,Bakersfield: Southeast & Wible Orchard,12876,26747,2090,0.48,0.078,0.162,Bedroom,Very low
 12540-SD018,12540,Bakersfield: East & Northeast,43314,19847,3539,2.18,0.178,0.082,Employment centre,Moderate
 12540-SD019,12540,Bakersfield: Mayfair & La Cresta,7849,19162,1107,0.41,0.058,0.141,Bedroom,Very low
 12540-SD020,12540,"Ridgecrest, Tehachapi & Rosamond",30953,42802,15892,0.72,0.371,0.513,Residential,High
 12540-SD021,12540,Oildale,22680,17729,2398,1.28,0.135,0.106,Job-rich,Low
-12540-SD022,12540,"Arvin, Lamont, Shafter & Taft",48222,43889,11928,1.1,0.272,0.247,Balanced,High
+12540-SD022,12540,"Arvin, Lamont & Weedpatch",13815,17941,3751,0.77,0.209,0.272,Residential,Moderate
+12540-SD023,12540,"Shafter, Taft & Lost Hills",33015,21616,6225,1.53,0.288,0.189,Job-rich,High
 12580-SD005,12580,Queen Anne's County,15346,24830,6475,0.62,0.261,0.422,Residential,High
 12580-SD006,12580,Carroll County,58359,86914,26235,0.67,0.302,0.45,Residential,High
 12580-SD015,12580,"Catonsville, Woodlawn & Arbutus",64154,55030,6970,1.17,0.127,0.109,Balanced,Low
@@ -169,10 +171,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 13820-SD019,13820,Alabaster & Montevallo,15582,20963,2804,0.74,0.134,0.18,Residential,Low
 13820-SD020,13820,"South Hoover, Pelham & Helena",63224,54908,11239,1.15,0.205,0.178,Balanced,Moderate
 13820-SD021,13820,"Calera, Columbiana & Chelsea",16919,28810,4273,0.59,0.148,0.253,Residential,Low
-14260-SD010,14260,"Eagle, Emmett & Garden City",32139,38263,8232,0.84,0.215,0.256,Balanced,Moderate
+14260-SD010,14260,"Eagle, Emmett & Star",21579,32975,6746,0.65,0.205,0.313,Residential,Moderate
 14260-SD011,14260,Meridian,71416,84642,21083,0.84,0.249,0.295,Balanced,High
 14260-SD012,14260,Kuna & South Boise,24666,19771,3024,1.25,0.153,0.123,Balanced,Moderate
-14260-SD013,14260,Boise: West Boise,68359,48153,11421,1.42,0.237,0.167,Job-rich,High
+14260-SD013,14260,West Boise & Garden City,78919,53441,14555,1.48,0.272,0.184,Job-rich,High
 14260-SD014,14260,"Boise: Downtown, North End & Southeast",111187,72198,33319,1.54,0.461,0.3,Job-rich,High
 14260-SD015,14260,"Caldwell, Middleton & Homedale",42638,61605,18305,0.69,0.297,0.429,Residential,High
 14260-SD016,14260,Nampa,52525,62920,18144,0.83,0.288,0.345,Balanced,High
@@ -192,7 +194,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 14460-SD044,14460,"Bridgewater, Abington & Whitman",45257,74929,12055,0.6,0.161,0.266,Residential,Moderate
 14460-SD045,14460,"Hingham, Marshfield & Scituate",61839,75341,19412,0.82,0.258,0.314,Balanced,High
 14460-SD046,14460,"Derry, Londonderry & Windham",59548,56356,14320,1.06,0.254,0.24,Balanced,High
-14460-SD047,14460,"Salem, Hampstead & Plaistow",31152,65952,11307,0.47,0.171,0.363,Bedroom,Moderate
+14460-SD047,14460,"Raymond, Hampstead & Plaistow",31152,65952,11307,0.47,0.171,0.363,Bedroom,Moderate
 14460-SD048,14460,"Rochester, Farmington & Barrington",17112,32344,7060,0.53,0.218,0.413,Residential,Moderate
 14460-SD049,14460,"Portsmouth, Hampton & Seabrook",81876,52655,24724,1.55,0.47,0.302,Job-rich,High
 14460-SD050,14460,"Dover, Somersworth & Durham",31640,32518,9028,0.97,0.278,0.285,Balanced,High
@@ -226,8 +228,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 14460-SD078,14460,"Salem, Beverly & Marblehead",54760,60556,16438,0.9,0.271,0.3,Balanced,High
 14860-SD001,14860,Fairfield,29300,26401,5277,1.11,0.2,0.18,Balanced,Moderate
 14860-SD002,14860,Bridgeport,41605,59338,12430,0.7,0.209,0.299,Residential,Moderate
-14860-SD004,14860,Greenwich,36056,27206,7069,1.33,0.26,0.196,Job-rich,High
-14860-SD005,14860,Stamford,76211,60812,20351,1.25,0.335,0.267,Job-rich,High
+14860-SD004,14860,Greenwich,34967,24091,6586,1.45,0.273,0.188,Job-rich,High
+14860-SD005,14860,Stamford,77300,63927,21518,1.21,0.337,0.278,Balanced,High
 14860-SD006,14860,Norwalk & Darien,48671,54466,13143,0.89,0.241,0.27,Balanced,High
 14860-SD008,14860,Danbury,40835,37193,10980,1.1,0.295,0.269,Balanced,High
 14860-SD011,14860,"Westport, Ridgefield & New Canaan",51069,43622,10301,1.17,0.236,0.202,Balanced,High
@@ -258,7 +260,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 15980-SD015,15980,North Cape Coral & Pine Island,20828,52441,6185,0.4,0.118,0.297,Bedroom,Low
 15980-SD016,15980,Cape Coral: South Cape,31737,39525,6497,0.8,0.164,0.205,Balanced,Moderate
 16700-SD001,16700,"Goose Creek, Hanahan & Ladson",24556,49851,5050,0.49,0.101,0.206,Bedroom,Low
-16700-SD002,16700,Moncks Corner & Sangaree,40032,56630,13199,0.71,0.233,0.33,Residential,High
+16700-SD002,16700,"Moncks Corner, Cane Bay & Nexton",40032,56630,13199,0.71,0.233,0.33,Residential,High
 16700-SD004,16700,North Charleston,116939,53466,17318,2.19,0.324,0.148,Employment centre,High
 16700-SD006,16700,Mount Pleasant,52390,50106,15989,1.05,0.319,0.305,Balanced,High
 16700-SD007,16700,Sea Islands & Hollywood,16216,26492,3935,0.61,0.149,0.243,Residential,Low
@@ -282,8 +284,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 16740-SD026,16740,Charlotte: Steele Creek & Southwest,137274,72322,14797,1.9,0.205,0.108,Job-rich,Moderate
 16740-SD027,16740,Charlotte: West Side,65828,56220,5370,1.17,0.096,0.082,Balanced,Very low
 16740-SD028,16740,Charlotte: North Side & Enderly Park,61452,51176,5061,1.2,0.099,0.082,Balanced,Very low
-16740-SD029,16740,Charlotte: University City,72416,58321,7016,1.24,0.12,0.097,Balanced,Low
-16740-SD030,16740,Mint Hill & Matthews,34639,48434,4182,0.72,0.086,0.121,Residential,Very low
+16740-SD029,16740,Charlotte: University City,72718,59578,7178,1.22,0.12,0.099,Balanced,Low
+16740-SD030,16740,Mint Hill & Matthews,34337,47177,4114,0.73,0.087,0.12,Residential,Very low
 16740-SD031,16740,Charlotte: South Side & Pineville,93369,82760,14320,1.13,0.173,0.153,Balanced,Moderate
 16740-SD032,16740,"Charlotte: Uptown, Dilworth & Myers Park",242850,70960,26182,3.42,0.369,0.108,Employment centre,High
 16740-SD033,16740,Charlotte: East Side & Windsor Park,65158,74364,7324,0.88,0.098,0.112,Balanced,Very low
@@ -362,8 +364,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 16980-SD121,16980,Streamwood & Bartlett,15311,36396,1869,0.42,0.051,0.122,Bedroom,Very low
 16980-SD122,16980,Hoffman Estates & South Barrington,35420,33888,2932,1.05,0.087,0.083,Balanced,Very low
 16980-SD123,16980,"Schaumburg, Palatine & Elk Grove Village",175167,114392,22780,1.53,0.199,0.13,Job-rich,Moderate
-16980-SD124,16980,"Mundelein, Vernon Hills & Lake Zurich",121088,102750,22751,1.18,0.221,0.188,Balanced,High
-16980-SD125,16980,"Highland Park, Buffalo Grove & Deerfield",108737,57662,13140,1.89,0.228,0.121,Job-rich,High
+16980-SD124,16980,"Mundelein, Vernon Hills & Lake Zurich",104794,100268,20488,1.05,0.204,0.196,Balanced,Moderate
+16980-SD125,16980,"Highland Park, Buffalo Grove & Deerfield",125031,60144,14749,2.08,0.245,0.118,Employment centre,High
 16980-SD126,16980,"Hammond, East Chicago & Munster",69625,62927,19997,1.11,0.318,0.287,Balanced,High
 16980-SD127,16980,"Gary, Griffith & Lake Station",31210,42414,6938,0.74,0.164,0.222,Residential,Moderate
 16980-SD128,16980,Merrillville & Hobart,36672,31795,5989,1.15,0.188,0.163,Balanced,Moderate
@@ -380,7 +382,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 17140-SD027,17140,Middletown,12455,21882,2511,0.57,0.115,0.202,Residential,Low
 17140-SD028,17140,"Williamstown, Warsaw & Brooksville",11443,25185,5202,0.45,0.207,0.455,Bedroom,Moderate
 17140-SD029,17140,Hebron & Francisville,59777,17622,4212,3.39,0.239,0.07,Employment centre,High
-17140-SD030,17140,Union & Walton,21857,19003,2592,1.15,0.136,0.119,Balanced,Low
+17140-SD030,17140,Walton & Union,21857,19003,2592,1.15,0.136,0.119,Balanced,Low
 17140-SD031,17140,"Covington, Erlanger & Elsmere",63860,66172,17170,0.97,0.259,0.269,Balanced,High
 17140-SD032,17140,Independence & Ryland Heights,6801,23590,1370,0.29,0.058,0.201,Bedroom,Very low
 17140-SD033,17140,"Newport, Fort Thomas & Bellevue",16122,22450,3244,0.72,0.144,0.201,Residential,Low
@@ -406,7 +408,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 17410-SD007,17410,Geauga County,35592,42120,10953,0.85,0.26,0.308,Balanced,High
 17410-SD009,17410,Ashtabula County,28218,38652,19457,0.73,0.503,0.69,Residential,High
 17410-SD010,17410,"Parma, Parma Heights & Brooklyn",44022,57605,7245,0.76,0.126,0.165,Residential,Low
-17410-SD015,17410,Cleveland: West Park & Detroit-Shoreway,42965,53091,6659,0.81,0.125,0.155,Balanced,Low
+17410-SD015,17410,Cleveland: West Park & Detroit-Shoreway,40344,46535,5671,0.87,0.122,0.141,Balanced,Low
 17410-SD023,17410,"Oberlin, Amherst & Wellington",26106,42753,8292,0.61,0.194,0.318,Residential,Moderate
 17410-SD024,17410,Elyria,21173,24659,4835,0.86,0.196,0.228,Balanced,Moderate
 17410-SD025,17410,"Cleveland: Downtown, Tremont & Old Brooklyn",146199,41705,10163,3.51,0.244,0.07,Employment centre,High
@@ -414,7 +416,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 17410-SD027,17410,"Westlake, North Olmsted & Bay Village",48778,51127,9005,0.95,0.176,0.185,Balanced,Moderate
 17410-SD028,17410,"Berea, Brook Park & Middleburg Heights",36122,26870,4183,1.34,0.156,0.116,Job-rich,Moderate
 17410-SD029,17410,Rocky River & Fairview Park,15137,19025,1855,0.8,0.098,0.123,Residential,Very low
-17410-SD030,17410,Lakewood,8899,20187,1637,0.44,0.081,0.184,Bedroom,Very low
+17410-SD030,17410,Lakewood,11520,26743,2463,0.43,0.092,0.214,Bedroom,Very low
 17410-SD031,17410,Mentor & Mentor-on-the-Lake,35281,26822,6721,1.32,0.251,0.19,Job-rich,High
 17410-SD032,17410,"Painesville, Concord & Madison",24614,45667,10203,0.54,0.223,0.415,Residential,High
 17410-SD033,17410,Garfield Heights & Maple Heights,14560,24547,1490,0.59,0.061,0.102,Residential,Very low
@@ -460,10 +462,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 18140-SD032,18140,Mount Gilead & Rural Delaware County,11344,29144,4045,0.39,0.139,0.357,Bedroom,Low
 18140-SD033,18140,Delaware,18080,19622,3809,0.92,0.194,0.211,Balanced,Moderate
 18140-SD034,18140,"Powell, Sunbury & North Westerville",46027,67264,8561,0.68,0.127,0.186,Residential,Low
-18140-SD035,18140,Columbus: Far West & Lake Darby,2847,11254,227,0.25,0.02,0.08,Bedroom,Very low
 18140-SD036,18140,Grove City,30085,32614,3908,0.92,0.12,0.13,Balanced,Low
-18140-SD037,18140,"Columbus: Hilltop, Westland & Franklinton",85567,86202,14082,0.99,0.163,0.165,Balanced,Moderate
-18140-SD038,18140,Upper Arlington & Grandview Heights,27818,26573,2495,1.05,0.094,0.09,Balanced,Very low
+18140-SD037,18140,"Columbus: Hilltop, Westland & Franklinton",88966,98295,16031,0.91,0.163,0.18,Balanced,Moderate
+18140-SD038,18140,Upper Arlington & Grandview Heights,27266,25734,2467,1.06,0.096,0.09,Balanced,Very low
 18140-SD039,18140,Dublin,61564,42406,6370,1.45,0.15,0.103,Job-rich,Moderate
 18140-SD040,18140,Columbus: Clintonville & Far North,139909,83722,15926,1.67,0.19,0.114,Job-rich,Moderate
 18140-SD041,18140,Columbus: Far Northwest,16292,22781,1282,0.72,0.056,0.079,Residential,Very low
@@ -489,8 +490,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD055,19100,"Forney, Heartland & Travis Ranch",9969,34752,1320,0.29,0.038,0.132,Bedroom,Very low
 19100-SD056,19100,"Terrell, Kaufman & Scurry",30284,53814,8745,0.56,0.163,0.289,Residential,Moderate
 19100-SD057,19100,"Northlake, Trophy Club & Roanoke",42400,45480,5453,0.93,0.12,0.129,Balanced,Low
-19100-SD058,19100,"Sanger, Oak Point & Lake Dallas",29577,93684,7228,0.32,0.077,0.244,Bedroom,Very low
-19100-SD059,19100,Denton & Corinth,80459,91590,23491,0.88,0.256,0.292,Balanced,High
+19100-SD058,19100,"Lake Dallas, Savannah & Pilot Point",23250,80834,5079,0.29,0.063,0.218,Bedroom,Very low
+19100-SD059,19100,Denton & Corinth,86786,104440,28331,0.83,0.271,0.326,Balanced,High
 19100-SD060,19100,Flower Mound & Highland Village,42288,64909,8294,0.65,0.128,0.196,Residential,Low
 19100-SD061,19100,Little Elm & Paloma Creek,7548,42046,1391,0.18,0.033,0.184,Bedroom,Very low
 19100-SD062,19100,Carrollton & Far North Dallas,34405,77650,3373,0.44,0.043,0.098,Bedroom,Very low
@@ -511,8 +512,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD077,19100,"Mansfield, Crowley & Forest Hill",48823,68804,7236,0.71,0.105,0.148,Residential,Low
 19100-SD078,19100,Arlington: Downtown & South,72954,117615,14094,0.62,0.12,0.193,Residential,Low
 19100-SD079,19100,East Arlington,80059,50378,5354,1.59,0.106,0.067,Job-rich,Low
-19100-SD080,19100,North Arlington,88514,40927,3369,2.16,0.082,0.038,Employment centre,Very low
-19100-SD081,19100,Grand Prairie: West & South,35145,32159,1486,1.09,0.046,0.042,Balanced,Very low
+19100-SD080,19100,North Arlington,67195,35475,2220,1.89,0.063,0.033,Job-rich,Very low
+19100-SD081,19100,Grand Prairie: West & South,56464,37611,2270,1.5,0.06,0.04,Job-rich,Very low
 19100-SD082,19100,"Benbrook, White Settlement & West Fort Worth",159748,90319,21133,1.77,0.234,0.132,Job-rich,High
 19100-SD083,19100,"Fort Worth: South Side, Fairmount & Wedgwood",103941,99252,15623,1.05,0.157,0.15,Balanced,Moderate
 19100-SD084,19100,Fort Worth: Meadowbrook & Polytechnic,49384,81327,5150,0.61,0.063,0.104,Residential,Very low
@@ -527,9 +528,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD093,19100,"Seagoville, Wilmer & Hutchins",20248,20313,1011,1.0,0.05,0.05,Balanced,Very low
 19100-SD094,19100,Cedar Hill & Duncanville,24553,43901,3212,0.56,0.073,0.131,Residential,Very low
 19100-SD095,19100,"Lancaster, DeSoto & Glenn Heights",28539,56909,3823,0.5,0.067,0.134,Residential,Very low
-19100-SD096,19100,Dallas: Southwest Dallas & West Dallas,114656,117164,13705,0.98,0.117,0.12,Balanced,Low
+19100-SD096,19100,Dallas: Southwest Dallas & Red Bird,60029,66522,4740,0.9,0.071,0.079,Balanced,Very low
 19100-SD097,19100,Weatherford & Willow Park,43186,77440,18933,0.56,0.244,0.438,Residential,High
 19100-SD098,19100,Wise County,21635,35157,8888,0.62,0.253,0.411,Residential,High
+19100-SD099,19100,Dallas: West Dallas & North Oak Cliff,54627,50642,3910,1.08,0.077,0.072,Balanced,Very low
 19430-SD002,19430,Dayton,76558,50734,13011,1.51,0.256,0.17,Job-rich,High
 19430-SD003,19430,Kettering & Oakwood,27994,30850,4230,0.91,0.137,0.151,Balanced,Low
 19430-SD004,19430,Huber Heights & Riverside,21531,34280,3466,0.63,0.101,0.161,Residential,Low
@@ -549,14 +551,14 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19660-SD011,19660,New Smyrna Beach & Edgewater,21134,29102,8511,0.73,0.292,0.403,Residential,High
 19740-SD005,19740,"Dakota Ridge, Ken Caryl & Columbine",27140,52851,4810,0.51,0.091,0.177,Residential,Very low
 19740-SD020,19740,Southeast Aurora & Elbert County,40563,66532,5996,0.61,0.09,0.148,Residential,Very low
-19740-SD021,19740,Centennial & Cherry Creek,98436,62982,8903,1.56,0.141,0.09,Job-rich,Low
+19740-SD021,19740,Centennial & Cherry Creek,99515,64550,10628,1.54,0.165,0.107,Job-rich,Moderate
 19740-SD022,19740,Aurora: Heather Ridge & Mission Viejo,71577,111304,11753,0.64,0.106,0.164,Residential,Low
 19740-SD023,19740,Aurora: City Center & Fitzsimons,74304,54798,6885,1.36,0.126,0.093,Job-rich,Low
 19740-SD024,19740,"Golden, Evergreen & Park County",72667,62798,16336,1.16,0.26,0.225,Balanced,High
 19740-SD025,19740,Arvada & West Westminster,67841,92857,12833,0.73,0.138,0.189,Residential,Low
 19740-SD026,19740,Lakewood & Wheat Ridge,99133,105136,17007,0.94,0.162,0.172,Balanced,Moderate
 19740-SD027,19740,"Denver: Harvey Park, Ruby Hill & Westwood",32864,55543,3844,0.59,0.069,0.117,Residential,Very low
-19740-SD028,19740,"Denver: Capitol Hill, Wash Park & Hampden",178824,142168,29245,1.26,0.206,0.164,Job-rich,Moderate
+19740-SD028,19740,"Denver: Wash Park, University & Hampden",86750,58787,6922,1.48,0.118,0.08,Job-rich,Low
 19740-SD029,19740,Denver: Park Hill & Central Park,71041,50197,4849,1.42,0.097,0.068,Job-rich,Very low
 19740-SD030,19740,Denver: Green Valley Ranch & Montbello,56199,41089,6268,1.37,0.153,0.112,Job-rich,Moderate
 19740-SD031,19740,Broomfield,39424,39065,4357,1.01,0.112,0.111,Balanced,Low
@@ -567,12 +569,13 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19740-SD036,19740,Highlands Ranch & Lone Tree,60302,66420,8600,0.91,0.129,0.143,Balanced,Low
 19740-SD037,19740,"Parker, Stonegate & Dove Valley",58736,76802,10250,0.76,0.133,0.175,Residential,Low
 19740-SD038,19740,"Denver: Downtown, Five Points & Highland",244236,84966,27639,2.87,0.325,0.113,Employment centre,High
-19780-SD001,19780,"Waukee, Adel & Perry",26550,50476,10389,0.53,0.206,0.391,Residential,Moderate
-19780-SD002,19780,West Des Moines,67915,33640,9264,2.02,0.275,0.136,Employment centre,High
+19740-SD039,19740,"Denver: Capitol Hill, Congress Park & Lowry",90995,81813,10987,1.11,0.134,0.121,Balanced,Low
+19780-SD001,19780,"Waukee, Adel & Perry",24620,47638,9835,0.52,0.206,0.399,Residential,Moderate
+19780-SD002,19780,West Des Moines,74677,39470,11949,1.89,0.303,0.16,Job-rich,High
 19780-SD003,19780,"Urbandale, Clive & Windsor Heights",43265,25290,4093,1.71,0.162,0.095,Job-rich,Moderate
-19780-SD004,19780,"Indianola, Norwalk & Winterset",23349,39967,8819,0.58,0.221,0.378,Residential,High
+19780-SD004,19780,"Indianola, Norwalk & Winterset",17120,36954,7925,0.46,0.214,0.463,Bedroom,Moderate
 19780-SD009,19780,Des Moines: Downtown & Northwest,75221,35996,8887,2.09,0.247,0.118,Employment centre,High
-19780-SD010,19780,Des Moines: East & South Sides,62613,66529,15007,0.94,0.226,0.24,Balanced,High
+19780-SD010,19780,Des Moines: East & South Sides,64010,66550,15402,0.96,0.231,0.241,Balanced,High
 19780-SD011,19780,"Altoona, Pleasant Hill & Fort Des Moines",13073,21951,2731,0.6,0.124,0.209,Residential,Low
 19780-SD012,19780,Jasper County,9905,17694,5233,0.56,0.296,0.528,Residential,High
 19780-SD013,19780,"Johnston, Grimes & Polk City",26434,27720,4649,0.95,0.168,0.176,Balanced,Moderate
@@ -586,10 +589,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19820-SD018,19820,"Lincoln Park, Southgate & Allen Park",64356,67541,12236,0.95,0.181,0.19,Balanced,Moderate
 19820-SD021,19820,Novi & Wixom,59818,37437,5325,1.6,0.142,0.089,Job-rich,Low
 19820-SD022,19820,Lapeer County,19773,37511,9229,0.53,0.246,0.467,Residential,High
-19820-SD026,19820,Detroit: East Side & Hamtramck,39146,60994,5832,0.64,0.096,0.149,Residential,Very low
+19820-SD026,19820,Detroit: East Side & Hamtramck,39107,60891,5813,0.64,0.095,0.149,Residential,Very low
 19820-SD029,19820,Warren & Center Line,103107,61481,9615,1.68,0.156,0.093,Job-rich,Moderate
 19820-SD031,19820,Detroit: West & Northwest Sides,24924,83726,5512,0.3,0.066,0.221,Bedroom,Very low
-19820-SD032,19820,"Detroit: Downtown, Midtown & Southwest",167693,50421,14515,3.33,0.288,0.087,Employment centre,High
+19820-SD032,19820,"Detroit: Downtown, Midtown & Southwest",167732,50524,14528,3.32,0.288,0.087,Employment centre,High
 19820-SD033,19820,"Van Buren, Romulus & Huron",50046,37936,5562,1.32,0.147,0.111,Job-rich,Low
 19820-SD034,19820,"Westland, Taylor & Dearborn Heights",67696,118021,15855,0.57,0.134,0.234,Residential,Low
 19820-SD035,19820,"Brownstown, Trenton & Woodhaven",21705,42406,5582,0.51,0.132,0.257,Residential,Low
@@ -633,10 +636,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 21340-SD015,21340,"Horizon City, Fabens & Tornillo",19963,51933,6234,0.38,0.12,0.312,Bedroom,Low
 22220-SD001,22220,"Siloam Springs, Centerton & Lowell",40180,44779,12648,0.9,0.282,0.315,Balanced,High
 22220-SD003,22220,Rogers,47287,39426,11114,1.2,0.282,0.235,Balanced,High
-22220-SD004,22220,Fayetteville,61016,43437,18933,1.4,0.436,0.31,Job-rich,High
+22220-SD004,22220,Fayetteville,61833,47222,20503,1.31,0.434,0.332,Job-rich,High
 22220-SD007,22220,Bella Vista,8510,29159,2909,0.29,0.1,0.342,Bedroom,Low
 22220-SD008,22220,Bentonville,58280,30152,12816,1.93,0.425,0.22,Job-rich,High
-22220-SD009,22220,"Prairie Grove, Farmington & Huntsville",14084,39504,5821,0.36,0.147,0.413,Bedroom,Low
+22220-SD009,22220,"Prairie Grove, Farmington & Huntsville",13267,35719,5508,0.37,0.154,0.415,Bedroom,Moderate
 22220-SD010,22220,Springdale & Tontitown,60715,44242,17224,1.37,0.389,0.284,Job-rich,High
 23420-SD001,23420,"Kerman, Coalinga & Mendota",39574,39326,12691,1.01,0.323,0.321,Balanced,High
 23420-SD004,23420,Clovis,41602,57731,10338,0.72,0.179,0.248,Residential,Moderate
@@ -700,7 +703,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 25540-SD015,25540,New Britain,26938,33358,5154,0.81,0.155,0.191,Balanced,Moderate
 25540-SD016,25540,Newington & Wethersfield,44190,41324,6391,1.07,0.155,0.145,Balanced,Moderate
 25540-SD017,25540,East Hartford,30531,27295,2637,1.12,0.097,0.086,Balanced,Very low
-25540-SD018,25540,Glastonbury & Rocky Hill,19308,17365,2651,1.11,0.153,0.137,Balanced,Moderate
+25540-SD018,25540,Glastonbury,19308,17365,2651,1.11,0.153,0.137,Balanced,Moderate
 25540-SD019,25540,Manchester,28684,30927,5375,0.93,0.174,0.187,Balanced,Moderate
 25540-SD020,25540,"Simsbury, Granby & Canton",17459,25431,4623,0.69,0.182,0.265,Residential,Moderate
 25540-SD021,25540,Farmington & Avon,35368,21604,4081,1.64,0.189,0.115,Job-rich,Moderate
@@ -763,8 +766,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 26420-SD093,26420,Houston: Spring Branch & Inwood,213888,87951,13039,2.43,0.148,0.061,Employment centre,Low
 26420-SD094,26420,"Houston: Heights, Northside & Garden Oaks",92206,90369,7523,1.02,0.083,0.082,Balanced,Very low
 26420-SD095,26420,"Lake Jackson, Angleton & Alvin",75539,104718,34657,0.72,0.331,0.459,Residential,High
-26420-SD096,26420,West Pearland & Manvel,24739,48813,2304,0.51,0.047,0.093,Residential,Very low
-26420-SD097,26420,Central & East Pearland,20888,33520,3433,0.62,0.102,0.164,Residential,Low
+26420-SD097,26420,Pearland & Manvel,45627,82333,8094,0.55,0.098,0.177,Residential,Very low
 26420-SD098,26420,"Texas City, Dickinson & La Marque",37376,72292,14096,0.52,0.195,0.377,Residential,Moderate
 26420-SD099,26420,Galveston,43243,23426,11314,1.85,0.483,0.262,Job-rich,High
 26420-SD100,26420,Sugar Land & Stafford,117879,82818,14192,1.42,0.171,0.12,Job-rich,Moderate
@@ -781,11 +783,11 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 26900-SD008,26900,Noblesville & Cicero,34648,54862,11391,0.63,0.208,0.329,Residential,Moderate
 26900-SD009,26900,Fishers,50306,56388,9155,0.89,0.162,0.182,Balanced,Moderate
 26900-SD014,26900,"Mooresville, Martinsville & Brown County",19851,42287,8347,0.47,0.197,0.42,Bedroom,Moderate
-26900-SD015,26900,Greenwood,31656,36046,5078,0.88,0.141,0.16,Balanced,Low
+26900-SD015,26900,Greenwood,44388,39297,7080,1.13,0.18,0.16,Balanced,Moderate
 26900-SD018,26900,"Zionsville, Whitestown & Lebanon",47319,39751,9334,1.19,0.235,0.197,Balanced,High
 26900-SD021,26900,"Anderson, Pendleton & Lapel",32179,40020,11551,0.8,0.289,0.359,Balanced,High
 26900-SD022,26900,"Elwood, Alexandria & Chesterfield",7687,18698,3115,0.41,0.167,0.405,Bedroom,Moderate
-26900-SD023,26900,Franklin & Bargersville,37805,45906,9952,0.82,0.217,0.263,Balanced,Moderate
+26900-SD023,26900,Franklin & Bargersville,25073,42655,8725,0.59,0.205,0.348,Residential,Moderate
 26900-SD024,26900,Shelby County,17849,23752,7599,0.75,0.32,0.426,Residential,High
 26900-SD025,26900,"Brownsburg, Avon & Danville",48157,79342,15637,0.61,0.197,0.325,Residential,Moderate
 26900-SD026,26900,Plainfield,38757,18818,3225,2.06,0.171,0.083,Employment centre,Moderate
@@ -796,12 +798,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 26900-SD031,26900,Indianapolis: Washington Township,78500,58192,9081,1.35,0.156,0.116,Job-rich,Moderate
 26900-SD032,26900,Indianapolis: Far Eastside & Irvington,51542,62183,7160,0.83,0.115,0.139,Balanced,Low
 26900-SD033,26900,Indianapolis: Franklin Township,32359,45819,4729,0.71,0.103,0.146,Residential,Low
-26900-SD034,26900,Lawrence,17737,19980,1446,0.89,0.072,0.082,Balanced,Very low
-26900-SD035,26900,Geist & Fall Creek,41860,17954,1897,2.33,0.106,0.045,Employment centre,Low
-26900-SD036,26900,Indianapolis: Downtown & Near Eastside,226447,82996,26676,2.73,0.321,0.118,Employment centre,High
-27140-SD002,27140,"Pearl, Brandon & Richland",85425,71169,29046,1.2,0.408,0.34,Balanced,High
-27140-SD004,27140,"Clinton, Byram & Crystal Springs",33352,48576,11028,0.69,0.227,0.331,Residential,High
-27140-SD005,27140,Jackson,86212,54183,20853,1.59,0.385,0.242,Job-rich,High
+26900-SD034,26900,"Lawrence, Geist & Fall Creek",59597,37934,5213,1.57,0.137,0.087,Job-rich,Low
+26900-SD036,26900,Indianapolis: Downtown & Fountain Square,200480,41147,13999,4.87,0.34,0.07,Employment centre,High
+26900-SD037,26900,Indianapolis: Near Eastside & Beech Grove,25967,41849,2640,0.62,0.063,0.102,Residential,Very low
+27140-SD002,27140,"Pearl, Brandon & Richland",78012,69677,27559,1.12,0.396,0.353,Balanced,High
+27140-SD004,27140,"Clinton, Byram & Crystal Springs",31709,44838,10258,0.71,0.229,0.324,Residential,High
+27140-SD005,27140,Jackson,95268,59413,24843,1.6,0.418,0.261,Job-rich,High
 27140-SD006,27140,Madison & Ridgeland,42926,24733,6352,1.74,0.257,0.148,Job-rich,High
 27140-SD007,27140,"Canton, Yazoo City & Holmes County",30446,40735,12995,0.75,0.319,0.427,Residential,High
 27140-SD008,27140,"Pelahatchie, Morton & Forest",18364,24486,6626,0.75,0.271,0.361,Residential,High
@@ -912,25 +914,24 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 30460-SD007,30460,Lexington: Downtown & Southwest,130526,55585,26550,2.35,0.478,0.203,Employment centre,High
 30460-SD008,30460,Lexington: East & Northeast,47131,37394,6677,1.26,0.179,0.142,Job-rich,Moderate
 30460-SD009,30460,Lexington: South Side,35203,54985,7555,0.64,0.137,0.215,Residential,Low
-30780-SD002,30780,Conway: Central & Northwest,24878,22153,6760,1.12,0.305,0.272,Balanced,High
+30780-SD002,30780,Conway,37969,30471,12440,1.25,0.408,0.328,Balanced,High
 30780-SD005,30780,"Cabot, Ward & Lonoke",16075,32259,7645,0.5,0.237,0.476,Bedroom,High
 30780-SD008,30780,Hot Springs Village & Perryville,6878,21456,2056,0.32,0.096,0.299,Bedroom,Very low
-30780-SD009,30780,"Benton, Bryant & Sheridan",30363,49508,11888,0.61,0.24,0.392,Residential,High
-30780-SD010,30780,Maumelle,22707,23029,3081,0.99,0.134,0.136,Balanced,Low
-30780-SD011,30780,Little Rock: West,42116,34295,6585,1.23,0.192,0.156,Balanced,Moderate
-30780-SD012,30780,"Little Rock: Downtown, Central & South",130133,49475,23029,2.63,0.465,0.177,Employment centre,High
-30780-SD013,30780,North Little Rock & Sherwood,70217,48874,14621,1.44,0.299,0.208,Job-rich,High
-30780-SD014,30780,Jacksonville,10462,20424,2357,0.51,0.115,0.225,Residential,Low
-30780-SD015,30780,Vilonia & Greenbrier,22252,35342,8016,0.63,0.227,0.36,Residential,High
+30780-SD009,30780,"Benton, Bryant & Sheridan",28893,48431,11522,0.6,0.238,0.399,Residential,High
+30780-SD011,30780,Little Rock: West,49399,43874,9888,1.13,0.225,0.2,Balanced,High
+30780-SD012,30780,"Little Rock: Downtown, Central & South",138652,50935,24962,2.72,0.49,0.18,Employment centre,High
+30780-SD013,30780,North Little Rock & Sherwood,71177,51045,14973,1.39,0.293,0.21,Job-rich,High
+30780-SD014,30780,Jacksonville & Maumelle,17877,31320,3889,0.57,0.124,0.218,Residential,Low
+30780-SD015,30780,Vilonia & Greenbrier,9161,27024,3842,0.34,0.142,0.419,Bedroom,Low
 31080-SD003,31080,"Los Angeles: San Pedro, Wilmington & Harbor City",73432,83119,11537,0.88,0.139,0.157,Balanced,Low
 31080-SD004,31080,Carson & West Carson,90419,60875,5859,1.49,0.096,0.065,Job-rich,Very low
 31080-SD005,31080,Santa Monica,89003,45781,7282,1.94,0.159,0.082,Job-rich,Moderate
 31080-SD006,31080,"Los Angeles: Bel Air, Westwood & West Los Angeles",162617,71555,10423,2.27,0.146,0.064,Employment centre,Low
-31080-SD010,31080,"Malibu, Calabasas & Agoura Hills",56597,39505,5663,1.43,0.143,0.1,Job-rich,Low
+31080-SD010,31080,"Malibu, Calabasas & Agoura Hills",56285,38462,5565,1.46,0.145,0.099,Job-rich,Low
 31080-SD015,31080,Santa Clarita,97813,144621,35830,0.68,0.248,0.366,Residential,High
 31080-SD023,31080,Burbank,269822,58617,16080,4.6,0.274,0.06,Employment centre,High
 31080-SD024,31080,Lancaster,49512,76864,19985,0.64,0.26,0.404,Residential,High
-31080-SD025,31080,"Palmdale, Castaic & Sun Village",53503,102097,18018,0.52,0.176,0.337,Residential,Moderate
+31080-SD025,31080,"Palmdale, Acton & Sun Village",53503,102097,18018,0.52,0.176,0.337,Residential,Moderate
 31080-SD026,31080,Pasadena & Altadena,118877,89240,19044,1.33,0.213,0.16,Job-rich,Moderate
 31080-SD031,31080,Santa Ana,148190,132629,22693,1.12,0.171,0.153,Balanced,Moderate
 31080-SD034,31080,Orange,137806,78033,10780,1.77,0.138,0.078,Job-rich,Low
@@ -957,7 +958,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD086,31080,"Los Angeles: Venice, Mar Vista & Palms",141844,88551,10707,1.6,0.121,0.075,Job-rich,Low
 31080-SD087,31080,Culver City & Ladera Heights,90354,24975,2337,3.62,0.094,0.026,Employment centre,Very low
 31080-SD088,31080,Los Angeles: Mid-Wilshire & Mid-City,121221,102375,11735,1.18,0.115,0.097,Balanced,Low
-31080-SD089,31080,Los Angeles: Woodland Hills & Canoga Park,97299,90177,14295,1.08,0.159,0.147,Balanced,Moderate
+31080-SD089,31080,Los Angeles: Woodland Hills & Canoga Park,97611,91220,14439,1.07,0.158,0.148,Balanced,Moderate
 31080-SD090,31080,Los Angeles: Northridge & Chatsworth,86256,81883,10860,1.05,0.133,0.126,Balanced,Low
 31080-SD091,31080,"Los Angeles: Reseda, Encino & Tarzana",73816,83255,10435,0.89,0.125,0.141,Balanced,Low
 31080-SD093,31080,Los Angeles: Van Nuys & Sherman Oaks,91101,98974,10847,0.92,0.11,0.119,Balanced,Low
@@ -992,7 +993,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD122,31080,El Monte & South El Monte,48792,55796,7552,0.87,0.135,0.155,Balanced,Low
 31080-SD123,31080,Arcadia & Monrovia,51263,55887,7256,0.92,0.13,0.142,Balanced,Low
 31080-SD124,31080,Baldwin Park,38583,37814,3645,1.02,0.096,0.094,Balanced,Very low
-31080-SD125,31080,"Azusa, Duarte & Sierra Madre",26628,36248,3140,0.73,0.087,0.118,Residential,Very low
+31080-SD125,31080,"Azusa, Duarte & Citrus",26628,36248,3140,0.73,0.087,0.118,Residential,Very low
 31080-SD126,31080,Los Angeles: University Park & Pico-Union,57363,48819,3451,1.18,0.071,0.06,Balanced,Very low
 31080-SD127,31080,Los Angeles: Koreatown & Wilshire Center,51951,45702,4277,1.14,0.094,0.082,Balanced,Very low
 31080-SD128,31080,Los Angeles: Westlake & Silver Lake,61943,76074,5671,0.81,0.075,0.092,Balanced,Very low
@@ -1036,9 +1037,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31540-SD001,31540,"Monroe, Dodgeville & Brodhead",26660,32853,13153,0.81,0.4,0.493,Balanced,High
 31540-SD009,31540,"Middleton, Cross Plains & Waunakee",41124,43255,9781,0.95,0.226,0.238,Balanced,High
 31540-SD010,31540,Columbia County,21922,32018,8591,0.68,0.268,0.392,Residential,High
-31540-SD011,31540,Madison: East & North Side,66288,62136,14977,1.07,0.241,0.226,Balanced,High
-31540-SD012,31540,"Stoughton, McFarland & Cottage Grove",17773,34398,5178,0.52,0.151,0.291,Residential,Moderate
-31540-SD013,31540,"Sun Prairie, DeForest & Windsor",39877,40597,9340,0.98,0.23,0.234,Balanced,High
+31540-SD011,31540,Madison: East & North Side,82334,66854,18145,1.23,0.271,0.22,Balanced,High
+31540-SD012,31540,"Stoughton, McFarland & Cottage Grove",16560,33247,4972,0.5,0.15,0.3,Bedroom,Moderate
+31540-SD013,31540,"Sun Prairie, DeForest & Windsor",25044,37030,6716,0.68,0.181,0.268,Residential,Moderate
 31540-SD014,31540,"Fitchburg, Verona & Oregon",45851,41771,9605,1.1,0.23,0.209,Balanced,High
 31540-SD015,31540,Madison: West Side,52259,48680,9376,1.07,0.193,0.179,Balanced,Moderate
 31540-SD016,31540,Madison: Downtown & South Madison,112427,30553,11619,3.68,0.38,0.103,Employment centre,High
@@ -1081,7 +1082,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 33100-SD036,33100,Sunrise,51301,44647,4176,1.15,0.094,0.081,Balanced,Very low
 33100-SD037,33100,Plantation,56283,45782,4690,1.23,0.102,0.083,Balanced,Low
 33100-SD040,33100,Fort Lauderdale,145226,82399,19494,1.76,0.237,0.134,Job-rich,High
-33100-SD045,33100,"Miami: Brickell, Coconut Grove & Flagami",114982,97596,17167,1.18,0.176,0.149,Balanced,Moderate
+33100-SD045,33100,"Brickell, Coconut Grove & Key Biscayne",114982,97596,17167,1.18,0.176,0.149,Balanced,Moderate
 33100-SD046,33100,"Miami: Downtown, Edgewater & Little Haiti",194365,95397,23301,2.04,0.244,0.12,Employment centre,High
 33100-SD047,33100,Far West Miami-Dade,8120,25554,1135,0.32,0.044,0.14,Bedroom,Very low
 33100-SD048,33100,Kendale Lakes & Kendall West,11264,41821,1928,0.27,0.046,0.171,Bedroom,Very low
@@ -1159,7 +1160,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 33460-SD033,33460,Woodbury,25390,41948,4742,0.61,0.113,0.187,Residential,Low
 33460-SD034,33460,Minneapolis: South & Southwest,72539,103433,13690,0.7,0.132,0.189,Residential,Low
 33460-SD035,33460,"Minneapolis: North, Northeast & University",285180,104909,36681,2.72,0.35,0.129,Employment centre,High
-33460-SD036,33460,"Lake Minnetonka, Rogers & Champlin",30198,37818,5789,0.8,0.153,0.192,Residential,Moderate
+33460-SD036,33460,"Lake Minnetonka, Medina & Corcoran",30198,37818,5789,0.8,0.153,0.192,Residential,Moderate
 33460-SD037,33460,"St. Michael, Albertville & Otsego",12494,31093,3496,0.4,0.112,0.28,Bedroom,Low
 33460-SD038,33460,Maple Grove,60756,65812,10342,0.92,0.157,0.17,Balanced,Moderate
 33460-SD039,33460,"Brooklyn Center, Crystal & Golden Valley",73423,60754,8186,1.21,0.135,0.111,Balanced,Low
@@ -1187,19 +1188,18 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 33700-SD008,33700,West Modesto & Salida,55515,51542,10281,1.08,0.199,0.185,Balanced,Moderate
 33700-SD009,33700,"Oakdale, Riverbank & Waterford",34786,48474,9629,0.72,0.199,0.277,Residential,Moderate
 33700-SD010,33700,Patterson & Newman,13324,18693,4092,0.71,0.219,0.307,Residential,Moderate
-34980-SD002,34980,Murfreesboro,76068,74851,21386,1.02,0.286,0.281,Balanced,High
+34980-SD002,34980,Murfreesboro,77995,86020,24932,0.91,0.29,0.32,Balanced,High
 34980-SD004,34980,"Dickson, Hickman & Fairview",26595,48187,13668,0.55,0.284,0.514,Residential,High
 34980-SD005,34980,Columbia & Spring Hill,42847,53670,18359,0.8,0.342,0.428,Residential,High
-34980-SD007,34980,Franklin,84920,37629,10694,2.26,0.284,0.126,Employment centre,High
+34980-SD007,34980,Franklin,93545,47547,14669,1.97,0.309,0.157,Job-rich,High
 34980-SD009,34980,Gallatin,22045,25891,5425,0.85,0.21,0.246,Balanced,Moderate
 34980-SD012,34980,"Lafayette, Carthage & Hartsville",12745,27277,7350,0.47,0.269,0.577,Bedroom,High
 34980-SD019,34980,"Springfield, White House & Greenbrier",23926,39227,8417,0.61,0.215,0.352,Residential,Moderate
 34980-SD021,34980,La Vergne,24344,19027,1966,1.28,0.103,0.081,Job-rich,Low
-34980-SD022,34980,West Murfreesboro & Outer Rutherford,7495,28787,1089,0.26,0.038,0.145,Bedroom,Very low
-34980-SD023,34980,Smyrna & North Murfreesboro,41093,59409,7838,0.69,0.132,0.191,Residential,Low
-34980-SD024,34980,Cannon County,2294,7198,875,0.32,0.122,0.381,Bedroom,Low
-34980-SD025,34980,Spring Hill & Thompson's Station,18604,35272,3039,0.53,0.086,0.163,Residential,Very low
-34980-SD026,34980,Brentwood,55756,35759,4713,1.56,0.132,0.085,Job-rich,Low
+34980-SD022,34980,Outer Rutherford & Cannon County,8403,29503,1911,0.28,0.065,0.227,Bedroom,Very low
+34980-SD023,34980,Smyrna & North Rutherford,40552,54722,7260,0.74,0.133,0.179,Residential,Low
+34980-SD025,34980,Spring Hill & Thompson's Station,9979,25354,1450,0.39,0.057,0.145,Bedroom,Very low
+34980-SD026,34980,Brentwood & Nolensville,55756,35759,4713,1.56,0.132,0.085,Job-rich,Low
 34980-SD027,34980,Cheatham County,9563,21815,2977,0.44,0.136,0.311,Bedroom,Low
 34980-SD028,34980,Nashville: Bellevue & Green Hills,75920,69579,10646,1.09,0.153,0.14,Balanced,Moderate
 34980-SD029,34980,"Nashville: Madison, Bordeaux & Whites Creek",32487,45262,3423,0.72,0.076,0.105,Residential,Very low
@@ -1389,8 +1389,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 35840-SD001,35840,Sarasota,55512,22678,5877,2.45,0.259,0.106,Employment centre,High
 35840-SD002,35840,"Sarasota Springs, Bee Ridge & Gulf Gate",32294,35139,7017,0.92,0.2,0.217,Balanced,Moderate
 35840-SD004,35840,Bradenton,35414,28430,5323,1.25,0.187,0.15,Balanced,Moderate
-35840-SD006,35840,"Venice, Englewood & South Venice",36446,38778,9827,0.94,0.253,0.27,Balanced,High
-35840-SD007,35840,North Port,12487,29132,3152,0.43,0.108,0.252,Bedroom,Low
+35840-SD006,35840,"Venice, Englewood & South Venice",36044,35915,9396,1.0,0.262,0.261,Balanced,High
+35840-SD007,35840,North Port,12889,31995,3501,0.4,0.109,0.272,Bedroom,Low
 35840-SD009,35840,"Palmer Ranch, Osprey & Laurel",38345,31479,5094,1.22,0.162,0.133,Balanced,Moderate
 35840-SD010,35840,"Bayshore Gardens, Palma Sola & Anna Maria",60503,59048,11023,1.02,0.187,0.182,Balanced,Moderate
 35840-SD011,35840,South Bradenton,10065,14721,786,0.68,0.053,0.078,Residential,Very low
@@ -1408,13 +1408,13 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 36260-SD015,36260,North Salt Lake & Woods Cross,22149,18865,1915,1.17,0.102,0.086,Balanced,Low
 36260-SD016,36260,Farmington & Centerville,17589,20833,2779,0.84,0.133,0.158,Balanced,Low
 36260-SD017,36260,Bountiful,16827,20968,2502,0.8,0.119,0.149,Balanced,Low
-36420-SD001,36420,"Far West Oklahoma City, El Reno & Piedmont",21525,31240,5356,0.69,0.171,0.249,Residential,Moderate
+36420-SD001,36420,"Far West Oklahoma City, Mustang & El Reno",26121,40820,7309,0.64,0.179,0.28,Residential,Moderate
 36420-SD002,36420,Edmond,37762,47232,9751,0.8,0.206,0.258,Residential,Moderate
 36420-SD004,36420,Logan & Lincoln,16834,35858,7224,0.47,0.201,0.429,Bedroom,Moderate
 36420-SD011,36420,Oklahoma City: North Side & Britton,38562,43532,4961,0.89,0.114,0.129,Balanced,Low
 36420-SD012,36420,Grady County,13648,24266,6628,0.56,0.273,0.486,Residential,High
 36420-SD013,36420,Moore,16606,27164,3333,0.61,0.123,0.201,Residential,Low
-36420-SD015,36420,Mustang & Southwest Oklahoma City,47227,33096,4460,1.43,0.135,0.094,Job-rich,Low
+36420-SD015,36420,Oklahoma City: Wheatland & Lillard Park,42631,23516,2590,1.81,0.11,0.061,Job-rich,Low
 36420-SD016,36420,Oklahoma City: Northwest,47359,40815,6377,1.16,0.156,0.135,Balanced,Moderate
 36420-SD017,36420,Bethany & Warr Acres,91348,53801,11726,1.7,0.218,0.128,Job-rich,Moderate
 36420-SD018,36420,Oklahoma City: Downtown & Central,100222,35285,8834,2.84,0.25,0.088,Employment centre,High
@@ -1462,14 +1462,13 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37100-SD007,37100,"Santa Paula, Ojai & Fillmore",32568,61603,11941,0.53,0.194,0.367,Residential,Moderate
 37100-SD008,37100,South Oxnard & Port Hueneme,58246,72640,17435,0.8,0.24,0.299,Balanced,High
 37100-SD009,37100,Oxnard: North & West,12614,30267,2440,0.42,0.081,0.193,Bedroom,Very low
-37100-SD010,37100,"Simi Valley, Moorpark & Oak Park",51308,83799,17525,0.61,0.209,0.342,Residential,Moderate
+37100-SD010,37100,Simi Valley & Moorpark,51308,83799,17525,0.61,0.209,0.342,Residential,Moderate
 37340-SD002,37340,Melbourne,61519,37598,10308,1.64,0.274,0.168,Job-rich,High
 37340-SD006,37340,"Titusville, Port St. John & Mims",33478,46276,12780,0.72,0.276,0.382,Residential,High
 37340-SD007,37340,"Viera, Suntree & Rockledge",57453,56125,13709,1.02,0.244,0.239,Balanced,High
 37340-SD008,37340,Merritt Island & the Beaches,43478,48349,11619,0.9,0.24,0.267,Balanced,High
-37340-SD009,37340,West Melbourne & Grant-Valkaria,14782,19045,1463,0.78,0.077,0.099,Residential,Very low
+37340-SD009,37340,"West Melbourne, Micco & Grant-Valkaria",15893,22119,1718,0.72,0.078,0.108,Residential,Very low
 37340-SD010,37340,Palm Bay,30864,61147,12497,0.5,0.204,0.405,Residential,Moderate
-37340-SD011,37340,Micco,1111,3074,165,0.36,0.054,0.149,Bedroom,Very low
 37860-SD001,37860,Beulah & Gonzalez,23535,30510,5774,0.77,0.189,0.245,Residential,Moderate
 37860-SD004,37860,Pensacola,60223,23300,8793,2.58,0.377,0.146,Employment centre,High
 37860-SD005,37860,"Pace, Milton & Allentown",28190,47989,13581,0.59,0.283,0.482,Residential,High
@@ -1514,7 +1513,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD075,37980,Cherry Hill & Haddonfield,61230,47136,6863,1.3,0.146,0.112,Job-rich,Low
 37980-SD076,37980,"Voorhees, Lindenwold & Stratford",28340,33742,3390,0.84,0.1,0.12,Balanced,Low
 37980-SD077,37980,"Lansdale, Hatfield & Montgomery Township",68630,59550,13719,1.15,0.23,0.2,Balanced,High
-37980-SD078,37980,"Upper Dublin, Whitemarsh & Horsham",122581,70818,14108,1.73,0.199,0.115,Job-rich,Moderate
+37980-SD078,37980,"Upper Dublin, Whitemarsh & Horsham",111155,65155,12351,1.71,0.19,0.111,Job-rich,Moderate
 37980-SD079,37980,Lower Merion & Narberth,55511,31124,4355,1.78,0.14,0.078,Job-rich,Low
 37980-SD080,37980,"Abington, Cheltenham & Jenkintown",50113,57961,7505,0.86,0.129,0.15,Balanced,Low
 37980-SD081,37980,"Willow Grove, Hatboro & Huntingdon Valley",24706,27293,2718,0.91,0.1,0.11,Balanced,Low
@@ -1524,10 +1523,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD085,37980,"Pottstown, Limerick & Upper Providence",61353,83441,16522,0.74,0.198,0.269,Residential,Moderate
 37980-SD086,37980,"Collegeville, Skippack & Harleysville",41785,49361,7287,0.85,0.148,0.174,Balanced,Low
 37980-SD087,37980,King of Prussia & Upper Merion,74539,22580,3810,3.3,0.169,0.051,Employment centre,Moderate
-37980-SD088,37980,"Norristown, Norriton & Plymouth",46513,39284,5534,1.18,0.141,0.119,Balanced,Low
+37980-SD088,37980,"Norristown, Norriton & Plymouth",57939,44947,6723,1.29,0.15,0.116,Job-rich,Moderate
 37980-SD089,37980,Salem County,21107,35431,7765,0.6,0.219,0.368,Residential,Moderate
-37980-SD090,37980,"Deptford, Woodbury & West Deptford",77761,82758,19455,0.94,0.235,0.25,Balanced,High
-37980-SD091,37980,"Washington Township, Glassboro & Pitman",34851,43651,6617,0.8,0.152,0.19,Residential,Moderate
+37980-SD090,37980,"Deptford, Woodbury & West Deptford",75180,77136,17396,0.97,0.226,0.231,Balanced,High
+37980-SD091,37980,"Washington Township, Glassboro & Pitman",37432,49273,7785,0.76,0.158,0.208,Residential,Moderate
 37980-SD092,37980,"Monroe, Franklin & Clayton",14342,33966,3796,0.42,0.112,0.265,Bedroom,Low
 38060-SD001,38060,Maricopa,6415,36198,3037,0.18,0.084,0.473,Bedroom,Very low
 38060-SD007,38060,Queen Creek,27292,37837,4111,0.72,0.109,0.151,Residential,Low
@@ -1539,7 +1538,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 38060-SD034,38060,Casa Grande,18772,30009,6467,0.63,0.216,0.345,Residential,Moderate
 38060-SD035,38060,San Tan Valley,8431,64258,2578,0.13,0.04,0.306,Bedroom,Very low
 38060-SD036,38060,Apache Junction & Gold Canyon,12988,30045,2667,0.43,0.089,0.205,Bedroom,Very low
-38060-SD037,38060,"Buckeye, Citrus Park & Wickenburg",42527,94561,11525,0.45,0.122,0.271,Bedroom,Low
+38060-SD037,38060,"Buckeye, Wickenburg & Gila Bend",42527,94561,11525,0.45,0.122,0.271,Bedroom,Low
 38060-SD038,38060,Surprise & Sun City West,34722,80174,9452,0.43,0.118,0.272,Bedroom,Low
 38060-SD039,38060,"Sun City, El Mirage & Youngtown",16457,34813,1854,0.47,0.053,0.113,Bedroom,Very low
 38060-SD040,38060,Mesa: Downtown & West,56090,55806,5811,1.01,0.104,0.104,Balanced,Low
@@ -1558,14 +1557,14 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 38060-SD053,38060,Phoenix: Central City & Encanto,317139,56253,13834,5.64,0.246,0.044,Employment centre,High
 38060-SD054,38060,Phoenix: Camelback East,105465,52873,6800,1.99,0.129,0.064,Job-rich,Low
 38060-SD055,38060,Tempe,248126,87536,21171,2.83,0.242,0.085,Employment centre,High
-38060-SD056,38060,"Anthem, New River & Cave Creek",21374,28687,3605,0.75,0.126,0.169,Residential,Low
-38060-SD057,38060,Scottsdale & Fountain Hills,262183,133776,43480,1.96,0.325,0.166,Job-rich,High
+38060-SD056,38060,"Far North Scottsdale, Anthem & Cave Creek",59162,49768,7544,1.19,0.152,0.128,Balanced,Moderate
+38060-SD057,38060,Scottsdale & Fountain Hills,224395,112695,32714,1.99,0.29,0.146,Job-rich,High
 38060-SD058,38060,Chandler: North & Downtown,98935,86426,13264,1.14,0.153,0.134,Balanced,Moderate
 38060-SD059,38060,Chandler: South & Sun Lakes,58589,59613,6839,0.98,0.115,0.117,Balanced,Low
 38300-SD003,38300,"Murrysville, New Kensington & Lower Burrell",27674,42199,8570,0.66,0.203,0.31,Residential,Moderate
 38300-SD004,38300,"Kittanning, East Franklin & Manor",16147,30080,8327,0.54,0.277,0.516,Residential,High
 38300-SD012,38300,"New Castle, Neshannock & Shenango",26810,38213,14581,0.7,0.382,0.544,Residential,High
-38300-SD025,38300,"West Deer, Richland & Harrison",51351,47820,10556,1.07,0.221,0.206,Balanced,High
+38300-SD025,38300,"West Deer, Richland & Harrison",55204,51151,11530,1.08,0.225,0.209,Balanced,High
 38300-SD026,38300,"Penn Hills, Monroeville & Plum",39111,47924,8296,0.82,0.173,0.212,Balanced,Moderate
 38300-SD027,38300,"Pittsburgh: Downtown, North & South Sides",170437,69213,21709,2.46,0.314,0.127,Employment centre,High
 38300-SD028,38300,Pittsburgh: Oakland & Squirrel Hill,133327,65430,24840,2.04,0.38,0.186,Employment centre,High
@@ -1575,7 +1574,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 38300-SD032,38300,"Greensburg, Hempfield & North Huntingdon",53001,51658,16168,1.03,0.313,0.305,Balanced,High
 38300-SD033,38300,"Jeannette, Penn Township & Trafford",9523,19157,2433,0.5,0.127,0.255,Bedroom,Low
 38300-SD034,38300,"McCandless, Allison Park & Pine",58004,55872,9955,1.04,0.178,0.172,Balanced,Moderate
-38300-SD035,38300,"Ross, Shaler & West View",27100,39791,4478,0.68,0.113,0.165,Residential,Low
+38300-SD035,38300,"Ross, Shaler & West View",23247,36460,3794,0.64,0.104,0.163,Residential,Low
 38300-SD036,38300,"Adams, Zelienople & Slippery Rock",39706,50553,13456,0.79,0.266,0.339,Residential,High
 38300-SD037,38300,Cranberry Township,28756,14787,2843,1.94,0.192,0.099,Job-rich,Moderate
 38300-SD038,38300,"Butler, Middlesex & Buffalo",21834,24897,5766,0.88,0.232,0.264,Balanced,High
@@ -1599,7 +1598,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 38860-SD008,38860,"Yarmouth, Cumberland & Gray",13846,19785,4014,0.7,0.203,0.29,Residential,Moderate
 38860-SD009,38860,"Brunswick, Freeport & Harpswell",19375,15729,4685,1.23,0.298,0.242,Balanced,High
 38860-SD010,38860,Sagadahoc County,16370,17605,5517,0.93,0.313,0.337,Balanced,High
-38860-SD011,38860,"Sanford, Kennebunk & Waterboro",18487,42661,9494,0.43,0.223,0.514,Bedroom,High
+38860-SD011,38860,"Sanford, Waterboro & Buxton",18487,42661,9494,0.43,0.223,0.514,Bedroom,High
 38860-SD012,38860,"Biddeford, Saco & Old Orchard Beach",29484,35064,10732,0.84,0.306,0.364,Balanced,High
 38900-SD002,38900,Vancouver,97459,86709,28882,1.12,0.333,0.296,Balanced,High
 38900-SD014,38900,McMinnville & Newberg,39254,49324,20263,0.8,0.411,0.516,Residential,High
@@ -1660,7 +1659,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 39340-SD012,39340,Spanish Fork,13374,24848,3097,0.54,0.125,0.232,Residential,Low
 39340-SD013,39340,Springville & Mapleton,15075,27084,3685,0.56,0.136,0.244,Residential,Low
 39580-SD005,39580,Cary,98168,86031,16484,1.14,0.192,0.168,Balanced,Moderate
-39580-SD010,39580,"Wendell, Knightdale & Zebulon",25810,54748,5090,0.47,0.093,0.197,Bedroom,Very low
+39580-SD010,39580,"Wendell, Knightdale & Zebulon",25586,52292,4855,0.49,0.093,0.19,Bedroom,Very low
 39580-SD011,39580,Franklin County,14154,36801,4947,0.38,0.134,0.35,Bedroom,Low
 39580-SD014,39580,Bayleaf & New Light,13305,25366,1643,0.52,0.065,0.123,Residential,Very low
 39580-SD015,39580,Wake Forest,17869,22098,2211,0.81,0.1,0.124,Balanced,Low
@@ -1673,7 +1672,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 39580-SD022,39580,Holly Springs,11239,19076,1613,0.59,0.085,0.144,Residential,Very low
 39580-SD023,39580,Fuquay-Varina,15038,25262,2218,0.6,0.088,0.147,Residential,Very low
 39580-SD024,39580,Southern Wake County,40699,41936,3432,0.97,0.082,0.084,Balanced,Very low
-39580-SD025,39580,Garner,26381,21950,1840,1.2,0.084,0.07,Balanced,Very low
+39580-SD025,39580,Garner,26605,24406,2012,1.09,0.082,0.076,Balanced,Very low
 39580-SD026,39580,"Smithfield, Selma, Benson & Willow Spring",41451,73779,14556,0.56,0.197,0.351,Residential,Moderate
 39580-SD027,39580,Clayton,21455,44507,4786,0.48,0.108,0.223,Bedroom,Low
 39580-SD028,39580,Morrisville,42771,19771,1911,2.16,0.097,0.045,Employment centre,Very low
@@ -1735,7 +1734,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 40140-SD052,40140,Highland,9370,30309,1356,0.31,0.045,0.145,Bedroom,Very low
 40140-SD053,40140,Redlands & Loma Linda,77091,48056,13383,1.6,0.278,0.174,Job-rich,High
 40140-SD054,40140,Yucaipa & Mentone,11457,29864,3517,0.38,0.118,0.307,Bedroom,Low
-40140-SD055,40140,"Temescal Valley, Mead Valley & Woodcrest",11093,28627,1518,0.39,0.053,0.137,Bedroom,Very low
+40140-SD055,40140,"Mead Valley, Woodcrest & Good Hope",11093,28627,1518,0.39,0.053,0.137,Bedroom,Very low
 40380-SD004,40380,"Chili, Gates & Ogden",42557,47076,9082,0.9,0.193,0.213,Balanced,Moderate
 40380-SD005,40380,"Geneseo, Livonia & Avon",19634,28194,8984,0.7,0.319,0.458,Residential,High
 40380-SD009,40380,"Canandaigua, Victor & Geneva",53951,54664,21915,0.99,0.401,0.406,Balanced,High
@@ -1758,8 +1757,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 40900-SD008,40900,Arden-Arcade,59553,45662,5268,1.3,0.115,0.088,Job-rich,Low
 40900-SD010,40900,Carmichael,18947,32067,2216,0.59,0.069,0.117,Residential,Very low
 40900-SD014,40900,West Sacramento,37362,26264,3932,1.42,0.15,0.105,Job-rich,Moderate
-40900-SD016,40900,Lincoln & West Roseville,17302,35069,3153,0.49,0.09,0.182,Bedroom,Very low
-40900-SD017,40900,Roseville,94525,61276,13595,1.54,0.222,0.144,Job-rich,High
+40900-SD016,40900,Lincoln,11776,22148,2271,0.53,0.103,0.193,Residential,Low
+40900-SD017,40900,Roseville,100051,74197,17046,1.35,0.23,0.17,Job-rich,High
 40900-SD018,40900,Rocklin,24491,31281,3790,0.78,0.121,0.155,Residential,Low
 40900-SD024,40900,Elk Grove,47162,85739,13159,0.55,0.153,0.279,Residential,Moderate
 40900-SD027,40900,"Antelope, Rio Linda & Elverta",18069,34255,2362,0.53,0.069,0.131,Residential,Very low
@@ -1806,12 +1805,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 41180-SD039,41180,"Oakville, Mehlville & Lemay",68437,62211,10053,1.1,0.162,0.147,Balanced,Moderate
 41180-SD040,41180,Monroe County & Millstadt,13463,29686,6685,0.45,0.225,0.497,Bedroom,High
 41620-SD004,41620,South Jordan,34641,40690,4035,0.85,0.099,0.116,Balanced,Very low
-41620-SD013,41620,Millcreek,41797,37701,3690,1.11,0.098,0.088,Balanced,Very low
+41620-SD013,41620,Millcreek & South Salt Lake,69833,50353,6445,1.39,0.128,0.092,Job-rich,Low
 41620-SD014,41620,West Jordan & Magna,60750,87218,10774,0.7,0.124,0.177,Residential,Low
 41620-SD015,41620,West Valley City & Kearns,120847,89212,20041,1.35,0.225,0.166,Job-rich,High
 41620-SD016,41620,Taylorsville,15936,30660,1452,0.52,0.047,0.091,Residential,Very low
-41620-SD017,41620,Salt Lake City: Downtown & West Side,190119,65267,19928,2.91,0.305,0.105,Employment centre,High
-41620-SD018,41620,"Murray, Holladay & South Salt Lake",56135,41296,5515,1.36,0.134,0.098,Job-rich,Low
+41620-SD017,41620,Salt Lake City: Downtown & West Side,162083,52615,14944,3.08,0.284,0.092,Employment centre,High
+41620-SD018,41620,Murray & Holladay,56135,41296,5515,1.36,0.134,0.098,Job-rich,Low
 41620-SD019,41620,Salt Lake City: Sugar House & Avenues,83556,44968,11398,1.86,0.253,0.136,Job-rich,High
 41620-SD020,41620,Tooele County,18868,44848,10854,0.42,0.242,0.575,Bedroom,High
 41620-SD021,41620,"Herriman, Riverton & Bluffdale",29406,67984,7153,0.43,0.105,0.243,Bedroom,Low
@@ -1820,7 +1819,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 41620-SD024,41620,Sandy & Cottonwood Heights,69994,72880,11721,0.96,0.161,0.167,Balanced,Moderate
 41700-SD009,41700,"Kirby, Windcrest & Eastern Bexar County",49782,69879,6125,0.71,0.088,0.123,Residential,Very low
 41700-SD010,41700,"Universal City, Converse & Live Oak",25261,37307,3301,0.68,0.088,0.131,Residential,Very low
-41700-SD011,41700,New Braunfels,36527,36461,8846,1.0,0.243,0.242,Balanced,High
+41700-SD011,41700,New Braunfels,47647,50560,13777,0.94,0.272,0.289,Balanced,High
 41700-SD014,41700,Timberwood Park & Northern Bexar County,15158,41790,1828,0.36,0.044,0.121,Bedroom,Very low
 41700-SD021,41700,Boerne & Kendall County,19469,21028,5728,0.93,0.272,0.294,Balanced,High
 41700-SD022,41700,San Antonio: Stone Oak,52280,37786,3868,1.38,0.102,0.074,Job-rich,Low
@@ -1833,12 +1832,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 41700-SD029,41700,San Antonio: Southwest Side & Lackland,67305,100967,10612,0.67,0.105,0.158,Residential,Low
 41700-SD031,41700,Wilson County,8737,24865,4026,0.35,0.162,0.461,Bedroom,Moderate
 41700-SD032,41700,Schertz & Cibolo,22140,37150,3678,0.6,0.099,0.166,Residential,Very low
-41700-SD033,41700,Seguin & McQueeney,28451,49252,11375,0.58,0.231,0.4,Residential,High
+41700-SD033,41700,Seguin & McQueeney,27439,43341,10626,0.63,0.245,0.387,Residential,High
 41700-SD034,41700,San Antonio: Far West Side & Leon Valley,59965,82528,11428,0.73,0.138,0.191,Residential,Low
 41700-SD035,41700,San Antonio: Medical Center & UTSA,130118,82323,15718,1.58,0.191,0.121,Job-rich,Moderate
 41700-SD036,41700,Macdona & Southwest Bexar County,20684,67491,3843,0.31,0.057,0.186,Bedroom,Very low
 41700-SD037,41700,"Alamo Ranch, Helotes & Scenic Oaks",15625,54914,1736,0.28,0.032,0.111,Bedroom,Very low
-41700-SD038,41700,"Canyon Lake, Bulverde & Garden Ridge",40260,54701,6680,0.74,0.122,0.166,Residential,Low
+41700-SD038,41700,"Canyon Lake, Bulverde & Garden Ridge",30152,46513,5269,0.65,0.113,0.175,Residential,Low
 41700-SD039,41700,"Lakehills, Devine & Hondo",12970,32740,6245,0.4,0.191,0.481,Bedroom,Moderate
 41740-SD001,41740,"Otay Mesa, San Ysidro & Imperial Beach",49076,82029,13902,0.6,0.169,0.283,Residential,Moderate
 41740-SD015,41740,Oceanside,48084,78735,14197,0.61,0.18,0.295,Residential,Moderate
@@ -1857,7 +1856,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 41740-SD030,41740,Poway,32804,23883,2867,1.37,0.12,0.087,Job-rich,Low
 41740-SD031,41740,National City,24492,30032,2865,0.82,0.095,0.117,Balanced,Very low
 41740-SD032,41740,La Mesa,27299,28968,2278,0.94,0.079,0.083,Balanced,Very low
-41740-SD033,41740,"Spring Valley, Lemon Grove & La Presa",31877,79819,7031,0.4,0.088,0.221,Bedroom,Very low
+41740-SD033,41740,"Spring Valley, Lemon Grove & La Presa",31539,76881,6778,0.41,0.088,0.215,Bedroom,Very low
 41740-SD034,41740,Santee,18743,32408,2904,0.58,0.09,0.155,Residential,Very low
 41740-SD035,41740,El Cajon,47187,57025,10255,0.83,0.18,0.217,Balanced,Moderate
 41740-SD036,41740,"Lakeside, Winter Gardens & Crest",13968,28013,2291,0.5,0.082,0.164,Bedroom,Very low
@@ -1865,17 +1864,16 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 41740-SD038,41740,"San Diego: Downtown, Uptown & North Park",162707,105051,21643,1.55,0.206,0.133,Job-rich,Moderate
 41740-SD039,41740,San Diego: City Heights & College Area,35589,78561,6412,0.45,0.082,0.18,Bedroom,Very low
 41740-SD040,41740,"San Diego: Encanto, Paradise Hills & Skyline",10797,57301,2446,0.19,0.043,0.227,Bedroom,Very low
-41740-SD041,41740,Chula Vista: Downtown & South,40908,61499,7625,0.67,0.124,0.186,Residential,Low
-41740-SD042,41740,Chula Vista: East & Eastlake,32286,72722,7007,0.44,0.096,0.217,Bedroom,Very low
+41740-SD042,41740,Chula Vista,73532,137159,24241,0.54,0.177,0.33,Residential,Moderate
 41860-SD002,41860,"Mill Valley, Corte Madera & Tiburon",37596,33432,6499,1.12,0.194,0.173,Balanced,Moderate
-41860-SD004,41860,Fremont & Newark,97929,139981,20505,0.7,0.146,0.209,Residential,Low
+41860-SD004,41860,Fremont & Newark,150027,144151,29199,1.04,0.203,0.195,Balanced,Moderate
 41860-SD005,41860,"Berkeley, Albany & Emeryville",100631,58856,13756,1.71,0.234,0.137,Job-rich,High
 41860-SD014,41860,Livermore,57265,48843,11817,1.17,0.242,0.206,Balanced,High
 41860-SD018,41860,"Menlo Park, East Palo Alto & North Fair Oaks",80451,49627,7712,1.62,0.155,0.096,Job-rich,Moderate
 41860-SD027,41860,Antioch,29351,52794,6533,0.56,0.124,0.223,Residential,Low
 41860-SD033,41860,Novato & West Marin,30274,33265,6159,0.91,0.185,0.203,Balanced,Moderate
 41860-SD034,41860,"San Rafael, San Anselmo & Fairfax",44010,40751,9952,1.08,0.244,0.226,Balanced,High
-41860-SD035,41860,Hayward,123527,87191,14077,1.42,0.161,0.114,Job-rich,Moderate
+41860-SD035,41860,Hayward,71429,83021,11733,0.86,0.141,0.164,Balanced,Low
 41860-SD036,41860,Union City,25028,36789,3255,0.68,0.088,0.13,Residential,Very low
 41860-SD037,41860,Alameda,34278,40254,5550,0.85,0.138,0.162,Balanced,Low
 41860-SD038,41860,"Oakland: North, West & Downtown",151771,100821,18564,1.51,0.184,0.122,Job-rich,Moderate
@@ -1925,14 +1923,14 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42540-SD004,42540,Scranton,34865,30121,8991,1.16,0.298,0.258,Balanced,High
 42540-SD006,42540,"Nanticoke, Plymouth & Newport",8009,20629,2615,0.39,0.127,0.327,Bedroom,Low
 42540-SD007,42540,"Pittston, Plains & Exeter",41046,31508,9424,1.3,0.299,0.23,Job-rich,High
-42540-SD008,42540,"Hanover Township, Mountain Top & Freeland",26976,23446,5187,1.15,0.221,0.192,Balanced,High
+42540-SD008,42540,"Hanover Township, Mountain Top & Butler",26976,23446,5187,1.15,0.221,0.192,Balanced,High
 42540-SD009,42540,Wilkes-Barre & Kingston,33176,32288,8044,1.03,0.249,0.242,Balanced,High
 42540-SD010,42540,"Olyphant, Old Forge & Archbald",45067,53705,17215,0.84,0.321,0.382,Balanced,High
 42540-SD011,42540,Dunmore & Moosic,18522,12132,2054,1.53,0.169,0.111,Job-rich,Moderate
 42540-SD012,42540,Tunkhannock & Back Mountain,17518,23735,6244,0.74,0.263,0.356,Residential,High
 42660-SD001,42660,"Gig Harbor, Artondale & Fox Island",18218,29827,5598,0.61,0.188,0.307,Residential,Moderate
 42660-SD002,42660,"Lakewood, University Place & Fort Lewis",45980,53967,9535,0.85,0.177,0.207,Balanced,Moderate
-42660-SD003,42660,Tacoma & Vashon,113238,97607,26399,1.16,0.27,0.233,Balanced,High
+42660-SD003,42660,Tacoma & Vashon,129041,107038,30902,1.21,0.289,0.239,Balanced,High
 42660-SD021,42660,Federal Way,30653,45681,4706,0.67,0.103,0.154,Residential,Low
 42660-SD022,42660,Kent & Des Moines,80031,79748,11341,1.0,0.142,0.142,Balanced,Low
 42660-SD029,42660,Redmond,119154,42411,13399,2.81,0.316,0.112,Employment centre,High
@@ -1959,7 +1957,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42660-SD050,42660,Kirkland,57325,48202,5533,1.19,0.115,0.097,Balanced,Low
 42660-SD051,42660,"Marysville, Lake Stevens & Arlington",52441,109847,25057,0.48,0.228,0.478,Bedroom,High
 42660-SD052,42660,"Snohomish, Monroe & Sultan",29216,49640,8557,0.59,0.172,0.293,Residential,Moderate
-42660-SD053,42660,"Northeast Tacoma, Fife & Edgewood",54465,38914,4226,1.4,0.109,0.078,Job-rich,Low
+42660-SD053,42660,"Edgewood, Fife & Milton",38662,29483,2815,1.31,0.095,0.073,Job-rich,Very low
 42660-SD054,42660,"Woodinville, Duvall & Snoqualmie",35973,57725,6707,0.62,0.116,0.186,Residential,Low
 42660-SD055,42660,Sammamish & Issaquah,40711,55679,6315,0.73,0.113,0.155,Residential,Low
 42660-SD056,42660,Seattle: West Seattle & Rainier Valley,128528,109629,16859,1.17,0.154,0.131,Balanced,Moderate
@@ -1969,13 +1967,14 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 44060-SD006,44060,West Plains & Glenrose,31566,36320,8618,0.87,0.237,0.273,Balanced,High
 44060-SD007,44060,"Deer Park, Mead & Otis Orchards",18553,38448,6064,0.48,0.158,0.327,Bedroom,Moderate
 44060-SD008,44060,Spokane Valley & Liberty Lake,71741,63849,23412,1.12,0.367,0.326,Balanced,High
-44180-SD002,44180,Springfield,141747,69347,42938,2.04,0.619,0.303,Employment centre,High
+44180-SD002,44180,"Springfield: Downtown, North & West Side",86023,44981,18695,1.91,0.416,0.217,Job-rich,High
 44180-SD005,44180,Bolivar & Buffalo,12679,21611,6701,0.59,0.31,0.529,Residential,High
-44180-SD006,44180,Willard & West Springfield,15730,17492,2443,0.9,0.14,0.155,Balanced,Low
+44180-SD006,44180,Willard & West Springfield,8897,16596,1704,0.54,0.103,0.192,Residential,Low
 44180-SD007,44180,Republic & Battlefield,15088,33172,3266,0.45,0.098,0.216,Bedroom,Very low
 44180-SD008,44180,Nixa & Clever,9532,19923,2723,0.48,0.137,0.286,Bedroom,Low
 44180-SD009,44180,Ozark,11291,22437,3833,0.5,0.171,0.339,Residential,Moderate
-44180-SD010,44180,"Strafford, Rogersville & Marshfield",22228,24916,6309,0.89,0.253,0.284,Balanced,High
+44180-SD010,44180,"Strafford, Rogersville & Marshfield",21581,23485,6072,0.92,0.259,0.281,Balanced,High
+44180-SD011,44180,Springfield: South Side & Galloway,63204,26693,8616,2.37,0.323,0.136,Employment centre,High
 44700-SD004,44700,Tracy & Mountain House,30309,52099,7468,0.58,0.143,0.246,Residential,Low
 44700-SD005,44700,Lathrop,37553,18946,2159,1.98,0.114,0.057,Job-rich,Low
 44700-SD009,44700,Stockton: North & Northwest,48580,84495,14985,0.57,0.177,0.308,Residential,Moderate
@@ -1994,7 +1993,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 45300-SD001,45300,Clearwater,75017,53610,11455,1.4,0.214,0.153,Job-rich,Moderate
 45300-SD009,45300,Town 'n' Country & Egypt Lake-Leto,106845,63118,9814,1.69,0.155,0.092,Job-rich,Moderate
 45300-SD015,45300,Brandon & Palm River-Clair Mel,78143,70437,9245,1.11,0.131,0.118,Balanced,Low
-45300-SD023,45300,St. Petersburg,160104,138605,48372,1.16,0.349,0.302,Balanced,High
+45300-SD023,45300,St. Petersburg: Northeast & Tyrone,86467,72763,14151,1.19,0.194,0.164,Balanced,Moderate
 45300-SD025,45300,"Palm Harbor, Dunedin & Tarpon Springs",80967,94250,20661,0.86,0.219,0.255,Balanced,Moderate
 45300-SD026,45300,"Holiday, New Port Richey & Bayonet Point",30789,63261,7728,0.49,0.122,0.251,Bedroom,Low
 45300-SD027,45300,Hudson & Shady Hills,14279,24274,1853,0.59,0.076,0.13,Residential,Very low
@@ -2016,6 +2015,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 45300-SD043,45300,Riverview & Gibsonton,30140,71682,4970,0.42,0.069,0.165,Bedroom,Very low
 45300-SD044,45300,"Valrico, FishHawk & Bloomingdale",16936,51603,3032,0.33,0.059,0.179,Bedroom,Very low
 45300-SD045,45300,"Plant City, Temple Terrace & Seffner",141400,91865,18972,1.54,0.207,0.134,Job-rich,Moderate
+45300-SD046,45300,"Downtown St. Petersburg, Gulfport & Beaches",73637,65842,15252,1.12,0.232,0.207,Balanced,High
 45780-SD006,45780,West Toledo,61402,73908,17842,0.83,0.241,0.291,Balanced,High
 45780-SD007,45780,Central Toledo & Oregon,72014,57363,17338,1.26,0.302,0.241,Job-rich,High
 45780-SD008,45780,Fulton County,18159,20675,8183,0.88,0.396,0.451,Balanced,High
@@ -2056,7 +2056,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 46520-SD017,46520,"Honolulu: Waikiki, Manoa & Kaimuki",109193,82067,33067,1.33,0.403,0.303,Job-rich,High
 46520-SD018,46520,Kailua & Kaneohe,20821,37593,5681,0.55,0.151,0.273,Residential,Moderate
 46520-SD019,46520,East Honolulu & Waimanalo,11693,28290,2385,0.41,0.084,0.204,Bedroom,Very low
-46520-SD020,46520,"Waipahu, Waikele & Mililani Mauka",16503,28933,2486,0.57,0.086,0.151,Residential,Very low
+46520-SD020,46520,"Waipahu, Waipio & Waikele",16503,28933,2486,0.57,0.086,0.151,Residential,Very low
 46520-SD021,46520,Pearl City & Aiea,20479,29141,2713,0.7,0.093,0.132,Residential,Very low
 47260-SD001,47260,Williamsburg & James City,41060,36791,15349,1.12,0.417,0.374,Balanced,High
 47260-SD002,47260,Newport News,99190,77070,29889,1.29,0.388,0.301,Job-rich,High
@@ -2109,7 +2109,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 47900-SD068,47900,South Arlington,60210,57249,4573,1.05,0.08,0.076,Balanced,Very low
 47900-SD069,47900,"La Plata, Bryans Road & Indian Head",15294,38532,5099,0.4,0.132,0.333,Bedroom,Low
 47900-SD070,47900,Waldorf,20811,40389,4466,0.52,0.111,0.215,Residential,Low
-47900-SD071,47900,"Bowie, Mitchellville & Westphalia",39296,70427,4540,0.56,0.064,0.116,Residential,Very low
+47900-SD071,47900,"Bowie, Kettering & Westphalia",39296,70427,4540,0.56,0.064,0.116,Residential,Very low
 47900-SD072,47900,"College Park, Langley Park & Chillum",39153,34474,2422,1.14,0.07,0.062,Balanced,Very low
 47900-SD073,47900,"Hyattsville, Riverdale & New Carrollton",35210,49570,3128,0.71,0.063,0.089,Residential,Very low
 47900-SD074,47900,"Laurel, Greenbelt & Beltsville",67665,59667,6027,1.13,0.101,0.089,Balanced,Low
@@ -2127,8 +2127,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 47900-SD086,47900,"Chantilly, Franklin Farm & Floris",42577,37493,2767,1.14,0.074,0.065,Balanced,Very low
 47900-SD087,47900,Fair Oaks & Fair Lakes,51059,27274,2287,1.87,0.084,0.045,Job-rich,Very low
 47900-SD088,47900,Fairfax City & Burke,80306,77568,9170,1.04,0.118,0.114,Balanced,Low
-47900-SD089,47900,Frederick & Ballenger Creek,73386,60860,18262,1.21,0.3,0.249,Balanced,High
-47900-SD090,47900,"Thurmont, Walkersville & Middletown",21880,52618,6378,0.42,0.121,0.291,Bedroom,Low
+47900-SD089,47900,Frederick & Ballenger Creek,72185,55715,16810,1.3,0.302,0.233,Job-rich,High
+47900-SD090,47900,"Brunswick, Thurmont & Walkersville",23081,57763,7075,0.4,0.122,0.307,Bedroom,Low
 47900-SD091,47900,"Urbana, Linganore & Green Valley",14824,29836,2177,0.5,0.073,0.147,Bedroom,Very low
 47900-SD092,47900,Purcellville & Western Loudoun,15883,29419,3771,0.54,0.128,0.237,Residential,Low
 48620-SD007,48620,"Andover, El Dorado & Augusta",19996,30693,9385,0.65,0.306,0.469,Residential,High
