@@ -711,16 +711,12 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 34003-06,34003,34003054400,"Fort Lee, Hackensack & Teaneck",active,3.1,3.1: a district part of its county (geography release 3.1)
 34007-01,34007,34007603400,Camden County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 34007-02,34007,34007608403,"Sicklerville, Winslow & Berlin",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-34013-01,34013,34013020800,"The Oranges, Bloomfield & Montclair",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-34013-02,34013,34013000700,City of Newark,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-34013-03,34013,34013020800,"The Oranges, Montclair & Livingston",active,3.5,3.5: a district part of its county (geography release 3.5)
-34013-04,34013,34013000700,Newark & Irvington,active,3.5,3.5: a district part of its county (geography release 3.5)
+34013-01,34013,34013020800,"The Oranges, Bloomfield & Montclair",active,3.1,3.1: a district part of its county (geography release 3.1)
+34013-02,34013,34013000700,City of Newark,active,3.1,3.1: a district part of its county (geography release 3.1)
 34017-01,34017,34017007601,"Jersey City, Bayonne & Kearny",active,3.1,3.1: a district part of its county (geography release 3.1)
 34017-02,34017,34017019800,North Hudson & Hoboken,active,3.1,3.1: a district part of its county (geography release 3.1)
 34023-01,34023,34023008214,"New Brunswick, Monroe & Old Bridge",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 34023-02,34023,34023000300,"Edison, Woodbridge & Piscataway",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-34023-03,34023,34023008214,New Brunswick & the Brunswicks,active,3.5,3.5: a district part of its county (geography release 3.5)
-34023-04,34023,34023000300,"Edison, Woodbridge & Piscataway",active,3.5,3.5: a district part of its county (geography release 3.5)
 34031-01,34031,34031223802,"Paterson, Clifton & Wayne",active,3.1,3.1: a district part of its county (geography release 3.1)
 34031-02,34031,34031116500,"West Milford, Wanaque & Ringwood",active,3.1,3.1: a district part of its county (geography release 3.1)
 34035-01,34035,34035054100,"Franklin, Hillsborough & Montgomery",active,3.2,3.2: a district part of its county (geography release 3.2)
@@ -747,11 +743,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 36005-02,36005,36005025100,West & Northwest Bronx,retired,1.0,3.0: retired in the geography 3.0 re-cut
 36005-03,36005,36005021001,South & East Bronx,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36005-04,36005,36005027900,North Bronx & Riverdale,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-36005-05,36005,36005021001,North & East Bronx,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36005-06,36005,36005018900,South Bronx,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36005-07,36005,36005021001,East Bronx,active,3.5,3.5: a district part of its county (geography release 3.5)
-36005-08,36005,36005018900,South Bronx,active,3.5,3.5: a district part of its county (geography release 3.5)
-36005-09,36005,36005023900,"West Bronx: Fordham, Kingsbridge & Riverdale",active,3.5,3.5: a district part of its county (geography release 3.5)
+36005-05,36005,36005021001,North & East Bronx,active,3.1,3.1: a district part of its county (geography release 3.1)
+36005-06,36005,36005018900,South Bronx,active,3.1,3.1: a district part of its county (geography release 3.1)
 36029-01,36029,36029014206,"Amherst, Cheektowaga & Lancaster",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 36029-02,36029,36029013501,Buffalo & Southtowns,retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
 36029-03,36029,36029007303,"Tonawanda, Kenmore & Grand Island",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.1: retired in the geography 3.1 re-cut
@@ -769,18 +762,11 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 36047-07,36047,36047032600,"Bensonhurst, Midwood & Coney Island",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36047-08,36047,36047010000,"Bay Ridge, Borough Park & Park Slope",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36047-09,36047,36047055500,"Williamsburg, Downtown Brooklyn & Bed-Stuy",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-36047-10,36047,36047030500,"Crown Heights, East New York & Canarsie",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36047-11,36047,36047010000,"Bay Ridge, Borough Park & Flatbush",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36047-12,36047,36047055500,"Bed-Stuy, Williamsburg & Bushwick",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36047-13,36047,36047032600,"Bensonhurst, Coney Island & Sheepshead Bay",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36047-14,36047,36047008500,Brownstone Brooklyn,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36047-15,36047,36047010000,"Sunset Park, Bay Ridge & Bensonhurst",active,3.5,3.5: a district part of its county (geography release 3.5)
-36047-16,36047,36047082200,"Flatbush, East Flatbush & Canarsie",active,3.5,3.5: a district part of its county (geography release 3.5)
-36047-17,36047,36047032600,"Midwood, Sheepshead Bay & Coney Island",active,3.5,3.5: a district part of its county (geography release 3.5)
-36047-18,36047,36047123700,Bedford-Stuyvesant & Crown Heights,active,3.5,3.5: a district part of its county (geography release 3.5)
-36047-19,36047,36047008500,Brownstone Brooklyn,active,3.5,3.5: a district part of its county (geography release 3.5)
-36047-20,36047,36047055500,"Williamsburg, Greenpoint & Bushwick",active,3.5,3.5: a district part of its county (geography release 3.5)
-36047-21,36047,36047105801,East New York & Brownsville,active,3.5,3.5: a district part of its county (geography release 3.5)
+36047-10,36047,36047030500,"Crown Heights, East New York & Canarsie",active,3.1,3.1: a district part of its county (geography release 3.1)
+36047-11,36047,36047010000,"Bay Ridge, Borough Park & Flatbush",active,3.1,3.1: a district part of its county (geography release 3.1)
+36047-12,36047,36047055500,"Bed-Stuy, Williamsburg & Bushwick",active,3.1,3.1: a district part of its county (geography release 3.1)
+36047-13,36047,36047032600,"Bensonhurst, Coney Island & Sheepshead Bay",active,3.1,3.1: a district part of its county (geography release 3.1)
+36047-14,36047,36047008500,Brownstone Brooklyn,active,3.1,3.1: a district part of its county (geography release 3.1)
 36055-01,36055,36055015200,"Greece, Brockport & Orleans",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36055-02,36055,36055013103,"Irondequoit, Webster & Penfield",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36055-03,36055,36055011707,Perinton & Pittsford,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -792,11 +778,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 36059-03,36059,36059408300,East Meadow & Levittown,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 36059-04,36059,36059303600,"North Hempstead, Oyster Bay & Levittown",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36059-05,36059,36059413900,Southwest Nassau,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-36059-06,36059,36059413900,"Oyster Bay, Levittown & Hempstead",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36059-07,36059,36059303600,"Valley Stream, Garden City & Long Beach",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36059-08,36059,36059413900,South Shore Nassau,active,3.5,3.5: a district part of its county (geography release 3.5)
-36059-09,36059,36059303600,"Hempstead, Garden City & Levittown",active,3.5,3.5: a district part of its county (geography release 3.5)
-36059-10,36059,36059517701,North Shore,active,3.5,3.5: a district part of its county (geography release 3.5)
+36059-06,36059,36059413900,"Oyster Bay, Levittown & Hempstead",active,3.1,3.1: a district part of its county (geography release 3.1)
+36059-07,36059,36059303600,"Valley Stream, Garden City & Long Beach",active,3.1,3.1: a district part of its county (geography release 3.1)
 36061-01,36061,36061021800,"Harlem, Washington Heights & Inwood",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 36061-02,36061,36061005200,Midtown & Lower Manhattan,retired,1.0,3.0: retired in the geography 3.0 re-cut
 36061-03,36061,36061018900,Upper West Side & East Harlem,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -822,14 +805,9 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 36081-06,36081,36081001902,"Astoria, Jackson Heights & Flushing",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36081-07,36081,36081046200,Southeast Queens & the Rockaways,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 36081-08,36081,36081045500,"Ridgewood, Forest Hills & Ozone Park",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-36081-09,36081,36081045500,Western Queens,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36081-10,36081,36081046200,"Jamaica, Ozone Park & the Rockaways",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.5: retired in the geography 3.5 re-cut
-36081-11,36081,36081104700,"Flushing, Bayside & Fresh Meadows",active,3.1,3.1: a district part of its county (geography release 3.1); 3.5: re-cut at the 3.5 district lines (kept ID: 90% match)
-36081-12,36081,36081046200,Jamaica & Southeast Queens,active,3.5,3.5: a district part of its county (geography release 3.5)
-36081-13,36081,36081099801,South Queens & the Rockaways,active,3.5,3.5: a district part of its county (geography release 3.5)
-36081-14,36081,36081045500,"Jackson Heights, Elmhurst & Corona",active,3.5,3.5: a district part of its county (geography release 3.5)
-36081-15,36081,36081001902,Astoria & Long Island City,active,3.5,3.5: a district part of its county (geography release 3.5)
-36081-16,36081,36081071304,"Forest Hills, Ridgewood & Middle Village",active,3.5,3.5: a district part of its county (geography release 3.5)
+36081-09,36081,36081045500,Western Queens,active,3.1,3.1: a district part of its county (geography release 3.1)
+36081-10,36081,36081046200,"Jamaica, Ozone Park & the Rockaways",active,3.1,3.1: a district part of its county (geography release 3.1)
+36081-11,36081,36081104700,"Flushing, Bayside & Fresh Meadows",active,3.1,3.1: a district part of its county (geography release 3.1)
 36103-01,36103,36103201200,"Western Suffolk: Islip, Babylon & Huntington",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match); 3.1: retired in the geography 3.1 re-cut
 36103-02,36103,36103158710,Eastern Suffolk: Brookhaven & East End,retired,1.0,3.0: retired in the geography 3.0 re-cut
 36103-03,36103,36103147804,"Sayville, Holbrook & Ronkonkoma",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
