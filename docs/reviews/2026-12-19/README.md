@@ -42,7 +42,7 @@ Five independent read-only reviews of the live atlas (v288) and the repository. 
 - Towns placed in a city's units (Decatur GA, Wauwatosa, Grand Prairie); 23 towns split between sub-districts, 60
   small towns split between community areas; special sites split in two.
 
-### 5. Interface: fixed 2026-12-20 except data bundles, URL state and spelling (layers.md, "Interface fixes"), not yet published
+### 5. Interface: fixed 2026-12-20 except data bundles, URL state and spelling (layers.md, "Interface fixes"), live as v301
 - The Metro Viewer legend hides 19-46% of the metro; map fit ignores it.
 - Clicking an area scrolls the whole page 246 px (`scrollIntoView` in metro-view.js).
 - Phone: controls take 70-81% of the first screen; nested scrollers in the Metro Viewer.

@@ -1134,4 +1134,4 @@ From `docs/reviews/2026-12-19/ux.md`:
 - **Bubble key (M4):** drawn at the bubbles' screen size (it was 5× too small when a view opened zoomed in).
 - **Words (M7):** one control name, "Color by", in every view; the Metro Viewer's LODES momentum is "Local job momentum 2019–24 (LODES)", distinct from the pillars' QCEW 2019–25; Home and the registry say 82 indicators, 2,158 sub-districts and 13,681 community areas.
 - **Search (L4):** a name with no match says so.
-Not done in this pass: per-metro data bundles (M5), URL state model (M6), silent level/shade switch notes (M8), loading skeletons (M11), US spelling across all labels, and the Metro Viewer area search (L2).
+**Published** as atlas v301 (2026-12-20; 7 files). Not done in this pass: per-metro data bundles (M5), URL state model (M6), silent level/shade switch notes (M8), loading skeletons (M11), US spelling across all labels, and the Metro Viewer area search (L2).
