@@ -232,6 +232,40 @@ mobility, list places, atlas geography and places, search index.
 
 **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Brooklyn, Staten Island, Seattle and Washington checked by eye in the Metro Viewer. **Published** as atlas v304–v308 (2026-12-20; 167 files, 117 MB in five publishes, code last).
 
+## Geography release 3.6 (2026-12-20): the Los Angeles review
+
+Source: the metro-by-metro review of Los Angeles (`regions/pilot/la_review2/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/8Yn5YfZEdesQmV6bW2FGgV). The owner's answers to the first pass: Orange County
+into three sub-metros, Newport Beach (with Costa Mesa) to a Coast district, split Glendale from Northeast LA, revise
+as needed, run the name check, West LA as a sub-metro; verdict on the page: take the draft with the **West LA**
+sub-metro and all proposed names. Edits in `regions/pilot/out37/edits/a_losangeles.csv` (`la_review2/to_edits.py`),
+checked and applied by `fix37.py` (728 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Orange County in three sub-metros:** North Orange County (Anaheim & Orange; Fullerton, Brea & Yorba Linda; 859k),
+  Central Orange County & the Coast (Santa Ana; Garden Grove, Westminster & Buena Park; Huntington Beach, Costa Mesa &
+  Newport; 1.26M) and South Orange County (1.03M). Anaheim stays whole; Costa Mesa & Newport Beach (191k, the metro's
+  only district under the floor) joins Huntington Beach and Fountain Valley.
+- **Glendale split from Northeast LA:** Glendale & Burbank with Pasadena & the Foothill Cities as a new sub-metro,
+  Glendale, Burbank & Pasadena (701k); Silver Lake, Echo Park, Los Feliz, Atwater Village, Highland Park and Eagle
+  Rock as an Eastside district (Silver Lake, Echo Park & Northeast LA, 283k); Westlake stays with Koreatown.
+- **West Los Angeles:** the Westside (one district) with Hollywood & Mid-City, a 945k sub-metro of two districts;
+  Central LA & Eastside 1.18M.
+- **Fixes:** West Hollywood with Hollywood, Beverly Hills with Bel Air & Westwood (the 65k sub-district they shared had
+  the metro's widest vote spread), Culver City with Venice, Mar Vista & Palms (under the 50k floor), the Irvine
+  Business Complex (22k) with Irvine South, and Great Park, Northwood and Woodbury to Irvine's northern sub-district
+  (keeping Irvine South under 300k).
+- **Names:** 688 of the 706 compass-style community names replaced by six naming agents (447 flagged for a local
+  check), e.g. Belmont Shore & Naples, Bixby Knolls, Walteria & Hollywood Riviera, Turtle Rock, Woodbridge (South Lake),
+  El Modena, Downtown Costa Mesa; several current labels found on the wrong areas were moved.
+
+**Install** (`install37.sh`: `prep37.py`, `release30.py` with `GEO_VERSION=3.6 PILOT_OUT=out37r`, release, units,
+pops, `check_metros.py`, all ok). 835 tracts changed piece; frozen as pieces release 3.6. Result: 112 sub-metros,
+629 districts (626 outside Puerto Rico), 2,164 sub-districts, 13,681 community areas, 3,578 atlas units (521 pieces).
+
+**Downstream** as in 3.5, with the pillar move from 3.5 (`OLD_RELEASE=3.5 NEW_RELEASE=3.6`, old units in
+`regions/pilot/base35/`).
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
