@@ -230,7 +230,7 @@ names **all**), the separation rule and the 11 floor splits (both sections above
 indicators (checks pass), Global connections, momentum, typologies, community files, housing levels, outcomes,
 mobility, list places, atlas geography and places, search index.
 
-**Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Brooklyn, Staten Island, Seattle and Washington checked by eye in the Metro Viewer. Not yet published.
+**Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Brooklyn, Staten Island, Seattle and Washington checked by eye in the Metro Viewer. **Published** as atlas v304–v308 (2026-12-20; 167 files, 117 MB in five publishes, code last).
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
