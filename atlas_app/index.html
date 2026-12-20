@@ -37,6 +37,7 @@
   --sel: #0b0b0b;
   --ring: rgba(11,11,11,.10);
   --chip: #ecebe6;
+  --pos: #17733f; --neg: #b3261e;
   --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -53,7 +54,7 @@
     --road: #0f0f0e; --hwy: #d99a2b; --rail: #b3b0a7; --rail-p: #b591e6; --rail-s: #f0efec; --rail-l: #4fc4b3; --air: #6da7ec; --port: #4cc0d1;
   --nodata: #5a5953; --ctl: #77766e; --accent: #6da7ec; --flow-out: #f07a45; --flow-in: #9085e9;
     --site-h: #f0efec; --site-d: #f07a45; --site-r: #2cc48c; --mid: #403b30; --sel: #f0efec;
-    --ring: rgba(255,255,255,.10); --chip: #2a2a27;
+    --ring: rgba(255,255,255,.10); --chip: #2a2a27; --pos: #4fd38e; --neg: #ff8a80;
   }
 }
 :root[data-theme="dark"] {
@@ -62,7 +63,7 @@
   --hair: #2c2c2a; --axis: #383835; --land: #232321; --land-metro: #2d2d2a; --state: #121211;
   --nodata: #5a5953; --ctl: #77766e; --accent: #6da7ec; --flow-out: #f07a45; --flow-in: #9085e9;
   --site-h: #f0efec; --site-d: #f07a45; --site-r: #2cc48c; --mid: #403b30; --sel: #f0efec;
-  --ring: rgba(255,255,255,.10); --chip: #2a2a27;
+  --ring: rgba(255,255,255,.10); --chip: #2a2a27; --pos: #4fd38e; --neg: #ff8a80;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -470,6 +471,41 @@ table.pl-prof tr.theme .pl-of { text-transform: none; letter-spacing: 0; font-fa
 .skip:focus { top: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [role="main"]:focus { outline: none; }
+/* Task-based review 2026-12-19, batch 7: find, compare, centres list, export */
+.mv-find-w { position: relative; }
+.mv-find input { font: inherit; font-size: 13px; width: 240px; max-width: 70vw; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.mv-find-r { position: absolute; z-index: 40; top: calc(100% + 3px); left: 0; width: min(380px, 88vw); max-height: 360px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.mv-find-r li { padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; font-size: 13px; }
+.mv-find-r li span { font-size: 11.5px; color: var(--ink-2); }
+.mv-find-r li.on, .mv-find-r li[data-i]:hover { background: var(--hair); }
+.mv-find-r li.none { cursor: default; color: var(--ink-2); }
+.pl-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 4px; }
+.pl-tools .pvbtn.on { border-color: var(--ink); font-weight: 600; }
+.pl-tools .pvbtn[disabled], .pvbtn[disabled] { opacity: .5; cursor: not-allowed; }
+.pl-cmp, .pl-work { margin: 12px 0; border: 1px solid var(--hair); border-radius: 8px; padding: 8px 10px; }
+.pl-cmp-h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.pl-cmp-h h3 { margin: 0 auto 0 0; }
+.pl-cmp-tw, .pl-work-tw { max-height: 420px; overflow: auto; }
+.pl-cmp-t { font-size: 12.5px; }
+.pl-cmp-t th.n { min-width: 84px; max-width: 120px; vertical-align: bottom; position: relative; padding-right: 16px; white-space: normal; }
+.pl-cmp-t th .pl-id { display: block; white-space: normal; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.pl-cmp-t th:first-child, .pl-cmp-t td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; min-width: 110px; }
+.pl-cmp-t tr.theme td { position: static; }
+.pl-cmp-t th .lnk { text-align: right; white-space: normal; }
+.pl-cmp-t .pl-x { position: absolute; top: 0; right: 0; border: 0; background: none; color: var(--ink-2); font-size: 15px; line-height: 1; cursor: pointer; padding: 2px 4px; }
+.pl-cmp-t td.keyed { color: var(--ink-2); font-style: italic; }
+.pl-work summary { cursor: pointer; font-weight: 600; }
+.pl-work-t td.up { color: var(--pos); }
+.pl-work-t td.down { color: var(--neg); }
+.pl-work-t tr.hl td { background: var(--hair); }
+.pl-work-t .small { font-size: 11.5px; color: var(--ink-2); }
+.mv-csv { font-size: 12px; }
+.pl-head .chips .mv-csv, #pl-head .chips .mv-csv { margin-left: auto; }
+.pl-citebox { margin: 8px 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.pl-citebox textarea { width: 100%; font: inherit; font-size: 12px; margin-top: 4px; }
+.pl-ctr-pt.pl-hl, .pl-emp-pt.pl-hl { stroke: var(--ink) !important; stroke-width: 3px !important; }
+@media (max-width: 860px) { .mv-find input { width: 100%; max-width: none; } .mv-find { flex: 1 1 100%; } }
 /* UX review 2026-12-19: legend, scrolling, phones, keyboard */
 #pl-legend { max-height: calc(100% - 24px); overflow: auto; }
 #pl-legend .lt { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
@@ -499,7 +535,7 @@ table.pl-t td.n:last-child { white-space: normal; min-width: 5.5em; }
   header.top .sub.open { display: block; }
   /* the toolbar folds behind "Map options", keeping its first control */
   .tb-more { display: inline-flex; }
-  .toolbar.tb-fold:not(.open) > :not(:first-child):not(.tb-more) { display: none; }
+  .toolbar.tb-fold:not(.open) > :not(:first-child):not(.tb-more):not(.tb-keep) { display: none; }
   #pl-legend { max-height: 96px; }   /* the phone cap (the desktop rule above would let the key cover the map) */
   .seg button, .pvbtn, .pl-swb, .pl-lgx, label.tog, table.l a, .pl-sortb { min-height: 32px; }
 }

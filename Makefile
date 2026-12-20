@@ -67,9 +67,10 @@ validate:                        ## metro-as-county validation of the keys (inde
 metros:                          ## districts and subregions, and their checks
 	cd $(R)/metros && $(PY) build_metros.py --cache $(CACHE) && $(PY) check_metros.py --cache $(CACHE)
 
-typologies:                      ## payroll addresses, business centres, employment districts and their checks (regions/typologies; before keys)
+typologies:                      ## payroll addresses, business centres, employment districts and their checks (regions/typologies; before keys); the search index
 	$(PY) $(R)/typologies/build_typologies.py --cache $(CACHE) && $(PY) $(R)/typologies/check_typologies.py --cache $(CACHE) \
-	  && $(PY) $(R)/atlas/build_map_layers.py --cache $(CACHE) --typologies-only
+	  && $(PY) $(R)/atlas/build_map_layers.py --cache $(CACHE) --typologies-only \
+	  && $(PY) $(R)/atlas/build_search_index.py
 
 types:                           ## typologies release B (after make atlas): jobs-housing, neighbourhood types, local and metro momentum, data/places/types.json
 	$(PY) $(R)/typologies/jobs_housing.py --cache $(CACHE) && $(PY) $(R)/typologies/neighbourhood_types.py --cache $(CACHE) \
