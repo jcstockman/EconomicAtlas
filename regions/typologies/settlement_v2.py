@@ -1,7 +1,9 @@
-"""Settlement type v2 (typologies release B, 2026-12-18): nine classes refining the atlas's six-class tract settlement type
+"""Settlement type v2 (typologies release B, 2026-12-18; ten classes since 2026-12-21): classes refining the atlas's six-class tract settlement type
 (regions/atlas/tract_sources.py) in the Metro Viewer's covered metros (tracts with a community area). Reviewed on the
 typology review page (rounds 2-4); the six-class type stays inside the geography build, Outcomes and Mobility.
 
+  dense urban            (owner, 2026-12-21) a tract urban with 15,000+ residents per square mile in its 3 km
+                         neighbourhood (tract_sources.area_density), and not compact single-family
   compact single-family  a tract urban by residential density (not by jobs: under 10,000 jobs per square mile) with 75%
                          or more of its occupied homes single-unit (ACS B25127)
   dense suburb           4,000-5,500 residents per square mile (the 3 km neighbourhood density of tract_sources)
@@ -18,10 +20,10 @@ usage: python3 settlement_v2.py --cache DIR
 import argparse, collections, csv, io, os, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, '..')
 sys.path.insert(0, os.path.join(R, 'pieces')); sys.path.insert(0, os.path.join(R, 'keys')); sys.path.insert(0, os.path.join(R, 'atlas'))
-SETTLEMENT2 = ['urban', 'compact_single_family', 'dense_suburb', 'mid_density_suburb', 'suburb', 'satellite_town', 'exurb', 'small_town', 'rural']
-LABEL2 = {'urban': 'Urban', 'compact_single_family': 'Compact single-family', 'dense_suburb': 'Dense suburb', 'mid_density_suburb': 'Mid-density suburb',
+SETTLEMENT2 = ['dense_urban', 'urban', 'compact_single_family', 'dense_suburb', 'mid_density_suburb', 'suburb', 'satellite_town', 'exurb', 'small_town', 'rural']
+LABEL2 = {'dense_urban': 'Dense urban', 'urban': 'Urban', 'compact_single_family': 'Compact single-family', 'dense_suburb': 'Dense suburb', 'mid_density_suburb': 'Mid-density suburb',
           'suburb': 'Suburb', 'satellite_town': 'Satellite town', 'exurb': 'Exurb', 'small_town': 'Small town', 'rural': 'Rural'}
-BIG, SHARE, SINGLE, JOBS_URBAN, DENSE = 250_000, 0.20, 0.75, 10_000, 4_000
+BIG, SHARE, SINGLE, JOBS_URBAN, DENSE, DENSE_URBAN = 250_000, 0.20, 0.75, 10_000, 4_000, 15_000
 UA_ZIP = 'https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_ua20_500k.zip'
 
 
@@ -63,6 +65,7 @@ def refine(st, metro_of, pop, land, pts, dens, jobs, cbd):
     for t in cov:
         jd = jobs.get(t, 0) / max(land.get(t, 0.0), 1e-3)
         if st[t] == 'urban' and single.get(t, 0) >= SINGLE and jd < JOBS_URBAN: new[t] = 'compact_single_family'
+        elif st[t] == 'urban' and dens.get(t, 0) >= DENSE_URBAN: new[t] = 'dense_urban'
         elif st[t] == 'dense_suburb' and dens.get(t, 0) < DENSE: new[t] = 'mid_density_suburb'
     ua = tract_ua({t: pts[t] for t in cov if t in pts})
     upop = collections.defaultdict(collections.Counter)
