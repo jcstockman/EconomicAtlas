@@ -425,7 +425,7 @@ pops, `check_metros.py`, all ok). 299 tracts changed piece; frozen as pieces rel
 **Downstream** as in 3.9, with the pillar move from 3.9 (`OLD_RELEASE=3.9 NEW_RELEASE=3.10`, old units in
 `regions/pilot/base39/`).
 
-Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); the pillar move re-cut 4 units with totals within 6e-8; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Washington checked by eye at district level (15 districts). Not yet published.
+Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); the pillar move re-cut 4 units with totals within 6e-8; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Washington checked by eye at district level (15 districts). Published as atlas v332–v337 (six parts, viewer code last).
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
