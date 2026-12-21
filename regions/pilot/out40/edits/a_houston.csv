@@ -1,0 +1,288 @@
+flag,op,a,b,name,note
+HOU,new_sd,48201-06-04629-06;48201-10-04626-01;48201-10-04626-05;48201-10-04626-06,26420-D54,Bammel & Lincoln Green,Houston review: P-SD-BL
+HOU,move_c,26420-SD019-01,26420-SD075,,Houston review
+HOU,move_c,26420-SD043-01,26420-SD077,,Houston review
+HOU,move_c,26420-SD043-03,26420-SD078,,Houston review
+HOU,move_c,26420-SD043-04,26420-SD078,,Houston review
+HOU,move_c,48201-03-04608-01,26420-SD075,,Houston review
+HOU,rename,subdistrict,26420-SD063,"Crosby, Highlands & Barrett",Houston review
+HOU,rename,subdistrict,26420-SD075,Aldine & Greenspoint,Houston review
+HOU,rename,subdistrict,26420-SD078,Kingwood & Huffman,Houston review
+HOU,move_sd,NEWSD1,26420-D51,,Houston review
+HOU,new_d,26420-SD068;26420-SD069,,Alief & Westchase,Houston review: P-D-AW
+HOU,move_sd,26420-SD061,26420-D04,,Houston review: into P-D-CE (same sub-metro first)
+HOU,new_d,26420-SD003;26420-SD050;26420-SD061,,"Conroe, East Montgomery & Liberty",Houston review: P-D-CE
+HOU,new_d,26420-SD076;26420-SD077;26420-SD078,,"Kingwood, Humble & Atascocita",Houston review: P-D-KW
+HOU,rename,district,26420-D04,"The Woodlands, Magnolia & Willis",Houston review
+HOU,rename,district,26420-D39,"Baytown, Channelview & Galena Park",Houston review
+HOU,rename,district,26420-D50,"Uptown, Bellaire & Sharpstown",Houston review
+HOU,rename,district,26420-D51,"Greenspoint, Aldine & East Houston",Houston review
+HOU,move_d,26420-D04,26420-S16,Montgomery & Liberty,Houston review
+HOU,move_d,26420-D32,26420-S17,"Cy-Fair, Katy, Klein, Tomball & Waller",Houston review
+HOU,move_d,26420-D49,26420-S15,West & Northwest Houston,Houston review
+HOU,move_d,26420-D54,26420-S17,,Houston review
+HOU,move_d,26420-D55,26420-S15,,Houston review
+HOU,move_d,NEWD1,26420-S15,,Houston review
+HOU,move_d,NEWD2,26420-S16,,Houston review
+HOU,rename,submetro,26420-S11,Inner Houston,Houston review
+HOU,rename,submetro,26420-S12,North & Northeast Harris,Houston review
+HOU,rename,submetro,26420-S13,Fort Bend County,Houston review
+HOU,rename,community,48201-04-04602b-01,Downtown (City Hall),Houston naming pass (check)
+HOU,rename,community,26420-SD046-01,Jersey Village & Addicks,Houston naming pass (check)
+HOU,rename,community,26420-SD027-06,Memorial Villages,Houston naming pass
+HOU,rename,community,48291-05,Dayton,Houston naming pass (check)
+HOU,rename,community,26420-SD006-01,Industry & New Ulm,Houston naming pass (check)
+HOU,rename,community,48407-02,Shepherd,Houston naming pass (check)
+HOU,rename,community,48407-01,Coldspring,Houston naming pass (check)
+HOU,rename,community,48339-04501-04,Cut and Shoot & Deerwood,Houston naming pass (check)
+HOU,rename,community,26420-SD020-02,Brazoria & Jones Creek,Houston naming pass (check)
+HOU,rename,community,48157-02-04907-05,Needville,Houston naming pass
+HOU,rename,community,26420-SD023-05,Dickinson & La Marque,Houston naming pass (check)
+HOU,rename,community,26420-SD045-05,Downtown Richmond,Houston naming pass (check)
+HOU,rename,community,26420-SD021-04,Silverlake & Southwyck,Houston naming pass (check)
+HOU,rename,community,26420-SD011-01,Pasadena (Beltway 8),Houston naming pass (check)
+HOU,rename,community,48201-01-04605-01,Pasadena (Memorial Park),Houston naming pass (check)
+HOU,rename,community,48201-01-04605-02,Red Bluff Terrace,Houston naming pass (check)
+HOU,rename,community,48201-01-04605-03,Pasadena (Southmore Avenue),Houston naming pass (check)
+HOU,rename,community,48201-01-04605-06,Pasadena (Strawberry Park),Houston naming pass (check)
+HOU,rename,community,48201-01-04605-07,Pasadena (Fairmont Parkway),Houston naming pass (check)
+HOU,rename,community,48201-01-04621-01,Pasadena (Armand Bayou),Houston naming pass
+HOU,rename,community,26420-SD008-01,Rosehill,Houston naming pass (check)
+HOU,rename,community,26420-SD008-02,Fairfield,Houston naming pass
+HOU,rename,community,48201-02-04639-05,Bridgeland,Houston naming pass
+HOU,rename,community,26420-SD007-01,Katy (Katy Mills),Houston naming pass (check)
+HOU,rename,community,26420-SD007-04,Memorial Parkway,Houston naming pass (check)
+HOU,rename,community,26420-SD007-07,Mission Bend (Westpark Tollway),Houston naming pass (check)
+HOU,rename,community,48201-07-04635-07,Mission Bend (Harris County),Houston naming pass (check)
+HOU,rename,community,26420-SD008-03,Towne Lake,Houston naming pass
+HOU,rename,community,26420-SD008-04,Cypress (Lone Star College),Houston naming pass (check)
+HOU,rename,community,48201-02-04634-01,Katy (Fry Road),Houston naming pass (check)
+HOU,rename,community,48201-02-04634-02,Westglen,Houston naming pass (check)
+HOU,rename,community,48201-01-04620-07,Friendswood (Harris County),Houston naming pass
+HOU,rename,community,26420-SD012-04,Deer Park,Houston naming pass
+HOU,rename,community,26420-SD012-06,La Porte (Lomax),Houston naming pass (check)
+HOU,rename,community,26420-SD012-07,La Porte (Sylvan Beach),Houston naming pass (check)
+HOU,rename,community,26420-SD013-05,Cloverleaf (Wallisville Road),Houston naming pass (check)
+HOU,rename,community,26420-SD013-06,Cloverleaf (East Freeway),Houston naming pass (check)
+HOU,rename,community,26420-SD013-07,Channelview (Beltway 8),Houston naming pass (check)
+HOU,rename,community,26420-SD013-08,Channelview (Carpenters Bayou),Houston naming pass (check)
+HOU,rename,community,26420-SD013-09,Channelview (Ship Channel),Houston naming pass (check)
+HOU,rename,community,26420-SD013-10,Channelview (Sheldon Road),Houston naming pass (check)
+HOU,rename,community,26420-SD014-02,McNair,Houston naming pass (check)
+HOU,rename,community,48201-14-04623-04,Baytown (Spur 330),Houston naming pass (check)
+HOU,rename,community,48201-14-04623-05,Baytown (Lee College),Houston naming pass
+HOU,rename,community,48201-14-04623-06,Baytown (Cedar Bayou),Houston naming pass (check)
+HOU,rename,community,26420-SD046-03,Windfern Forest,Houston naming pass (check)
+HOU,rename,community,26420-SD047-01,Windfern Lakes,Houston naming pass (check)
+HOU,rename,community,26420-SD025-01,Alief (Highway 6),Houston naming pass (check)
+HOU,rename,community,26420-SD025-02,Catalina Village,Houston naming pass (check)
+HOU,rename,community,26420-SD025-03,Alief (Keegans Bayou),Houston naming pass (check)
+HOU,rename,community,26420-SD019-03,Westfield (Lone Star College),Houston naming pass (check)
+HOU,rename,community,48201-06-04627-04,Spring (Cypresswood Drive),Houston naming pass (check)
+HOU,rename,community,48201-10-04626-02,Westfield (Richey Road),Houston naming pass (check)
+HOU,rename,community,48201-10-04626-04,Westfield (FM 1960),Houston naming pass (check)
+HOU,rename,community,26420-SD019-02,Spring (Aldine Westfield Road),Houston naming pass (check)
+HOU,rename,community,26420-SD019-04,Spring (Hardy Toll Road),Houston naming pass (check)
+HOU,rename,community,48201-06-04627-05,Spring (Spring Creek),Houston naming pass (check)
+HOU,rename,community,26420-SD041-01,Park Lakes,Houston naming pass (check)
+HOU,rename,community,26420-SD042-01,Humble,Houston naming pass
+HOU,rename,community,48201-03-04607-01,Fall Creek,Houston naming pass (check)
+HOU,rename,community,26420-SD042-02,Atascocita,Houston naming pass (check)
+HOU,rename,community,48201-03-04625-05,Atascocita Forest,Houston naming pass (check)
+HOU,rename,community,48201-03-04625-06,Eagle Springs,Houston naming pass (check)
+HOU,rename,community,26420-SD043-03,Newport,Houston naming pass (check)
+HOU,rename,community,26420-SD043-04,Huffman,Houston naming pass
+HOU,rename,community,26420-SD030-13,Almeda,Houston naming pass (check)
+HOU,rename,community,26420-SD017-02,Rock Creek,Houston naming pass (check)
+HOU,rename,community,48201-16-04631-02,Cypress (Spring Cypress Road),Houston naming pass (check)
+HOU,rename,community,26420-SD017-01,Northpointe,Houston naming pass (check)
+HOU,rename,community,48201-06-04630-02,Creekside Park,Houston naming pass
+HOU,rename,community,48201-06-04630-08,Gleannloch Farms,Houston naming pass (check)
+HOU,rename,community,26420-SD018-01,Champion Forest,Houston naming pass (check)
+HOU,rename,community,26420-SD018-02,Northgate Forest,Houston naming pass (check)
+HOU,rename,community,48201-10-04626-06,Westfield (Ella Boulevard),Houston naming pass (check)
+HOU,rename,community,26420-SD007-03,Nottingham Country,Houston naming pass (check)
+HOU,rename,community,26420-SD007-06,Park Ten & Barker Reservoir,Houston naming pass (check)
+HOU,rename,community,26420-SD010-01,Kingspoint,Houston naming pass (check)
+HOU,rename,community,26420-SD010-02,Kirkwood,Houston naming pass (check)
+HOU,rename,community,26420-SD010-03,Genoa,Houston naming pass (check)
+HOU,rename,community,48201-01-04618-01,Golfcrest & Park Place,Houston naming pass
+HOU,rename,community,48201-01-04618-03,Garden Villas,Houston naming pass (check)
+HOU,rename,community,26420-SD010-04,Clear Lake (Camino South),Houston naming pass (check)
+HOU,rename,community,26420-SD010-05,Clear Lake (Ellington),Houston naming pass (check)
+HOU,rename,community,26420-SD010-06,Clear Lake (Bay Area Boulevard),Houston naming pass (check)
+HOU,rename,community,26420-SD013-03,Northshore,Houston naming pass
+HOU,rename,community,26420-SD025-07,Alief (Arthur Storey Park),Houston naming pass (check)
+HOU,rename,community,48201-05-04638-02,Alief (Dairy Ashford),Houston naming pass (check)
+HOU,rename,community,48201-05-04638-03,Alief (Bissonnet),Houston naming pass (check)
+HOU,rename,community,48201-05-04638-04,Alief (Boone Road Park),Houston naming pass (check)
+HOU,rename,community,26420-SD025-04,Alief (Elsik),Houston naming pass (check)
+HOU,rename,community,26420-SD025-05,Alief (Community Park),Houston naming pass (check)
+HOU,rename,community,26420-SD025-06,Alief (Beechnut),Houston naming pass (check)
+HOU,rename,community,26420-SD026-01,Energy Corridor,Houston naming pass (check)
+HOU,rename,community,26420-SD027-01,Nottingham Forest,Houston naming pass (check)
+HOU,rename,community,26420-SD027-02,Memorial & Spring Branch West,Houston naming pass (check)
+HOU,rename,community,48201-05-04636-02,Lakeside,Houston naming pass (check)
+HOU,rename,community,48201-05-04636-04,Briargrove Park & Walnut Bend,Houston naming pass
+HOU,rename,community,48201-05-04637-01,Shadowbriar,Houston naming pass (check)
+HOU,rename,community,48201-05-04637-02,Ashford Park,Houston naming pass (check)
+HOU,rename,community,48201-05-04637-05,West Oaks,Houston naming pass
+HOU,rename,community,26420-SD028-02,Sharpstown (Gessner),Houston naming pass (check)
+HOU,rename,community,26420-SD028-04,Sharpstown,Houston naming pass
+HOU,rename,community,26420-SD028-05,Fondren Southwest,Houston naming pass
+HOU,rename,community,26420-SD028-06,Brays Oaks,Houston naming pass
+HOU,rename,community,26420-SD030-02,Brays Oaks (Hillcroft),Houston naming pass (check)
+HOU,rename,community,26420-SD030-04,Fondren Gardens,Houston naming pass (check)
+HOU,rename,community,26420-SD030-05,Westbury,Houston naming pass
+HOU,rename,community,48201-04-04615-01,Maplewood,Houston naming pass (check)
+HOU,rename,community,48201-04-04616-03,Brays Oaks (West Bellfort),Houston naming pass (check)
+HOU,rename,community,26420-SD028-01,Chinatown,Houston naming pass
+HOU,rename,community,26420-SD028-03,Sharpstown (Fondren),Houston naming pass (check)
+HOU,rename,community,26420-SD028-07,Sharpstown (Harwin),Houston naming pass (check)
+HOU,rename,community,26420-SD029-01,Sharpstown (PlazAmericas),Houston naming pass
+HOU,rename,community,26420-SD029-02,Gulfton,Houston naming pass
+HOU,rename,community,26420-SD029-03,Gulfton (Bayland Park),Houston naming pass
+HOU,rename,community,26420-SD033-01,Briargrove,Houston naming pass
+HOU,rename,community,26420-SD033-02,Briarcroft,Houston naming pass (check)
+HOU,rename,community,26420-SD033-03,Uptown (Westheimer),Houston naming pass (check)
+HOU,rename,community,26420-SD033-05,Tanglewood,Houston naming pass
+HOU,rename,community,48201-04-04604-06,Gulfton & Galleria,Houston naming pass (check)
+HOU,rename,community,48201-05-04613b-01,Woodlake & Rivercrest,Houston naming pass (check)
+HOU,rename,community,48201-05-04614-01,Mid West (Westpark),Houston naming pass (check)
+HOU,rename,community,26420-SD019-01,Greenspoint,Houston naming pass
+HOU,rename,community,48201-03-04608-01,Greenspoint (Imperial Valley),Houston naming pass (check)
+HOU,rename,community,26420-SD019-05,IAH / Airport Area,Houston naming pass
+HOU,rename,community,26420-SD043-02,Kingwood (Kingwood Lakes),Houston naming pass (check)
+HOU,rename,community,48201-03-04624-01,Kingwood,Houston naming pass
+HOU,rename,community,26420-SD030-07,Windsor Village,Houston naming pass (check)
+HOU,rename,community,26420-SD030-08,Hiram Clarke,Houston naming pass (check)
+HOU,rename,community,26420-SD030-12,Almeda Plaza,Houston naming pass (check)
+HOU,rename,community,26420-SD032-01,South Acres / Crestmont Park,Houston naming pass
+HOU,rename,community,26420-SD032-02,South Park,Houston naming pass
+HOU,rename,community,26420-SD032-03,Minnetex,Houston naming pass
+HOU,rename,community,26420-SD032-04,South Park (Sims Bayou),Houston naming pass (check)
+HOU,rename,community,48201-04-04617-01,Brentwood & South Main,Houston naming pass (check)
+HOU,rename,community,26420-SD029-04,Highland Village,Houston naming pass (check)
+HOU,rename,community,26420-SD029-05,Upper Kirby,Houston naming pass
+HOU,rename,community,26420-SD031-01,Montrose,Houston naming pass
+HOU,rename,community,26420-SD033-07,Memorial Park & Rice Military,Houston naming pass
+HOU,rename,community,26420-SD036-01,Hyde Park,Houston naming pass (check)
+HOU,rename,community,26420-SD036-02,Avondale & Westmoreland,Houston naming pass (check)
+HOU,rename,community,26420-SD036-03,First Ward & Sixth Ward,Houston naming pass
+HOU,rename,community,26420-SD030-09,Braes Heights & Southside Place,Houston naming pass (check)
+HOU,rename,community,26420-SD030-11,Braeswood Place,Houston naming pass
+HOU,rename,community,26420-SD031-02,Eastwood,Houston naming pass
+HOU,rename,community,26420-SD035-01,Denver Harbor & Kashmere Gardens,Houston naming pass (check)
+HOU,rename,community,26420-SD036-04,Downtown Houston,Houston naming pass (check)
+HOU,rename,community,26420-SD036-05,Second Ward & EaDo,Houston naming pass
+HOU,rename,community,26420-SD036-06,Port Houston & Pleasantville,Houston naming pass (check)
+HOU,rename,community,26420-SD016-01,Willowbrook,Houston naming pass
+HOU,rename,community,26420-SD027-03,Spring Branch West,Houston naming pass
+HOU,rename,community,26420-SD027-04,Westbranch & Carverdale,Houston naming pass (check)
+HOU,rename,community,26420-SD027-05,Shadow Oaks & Royal Oaks,Houston naming pass (check)
+HOU,rename,community,26420-SD027-07,Fairbanks / Northwest Crossing,Houston naming pass
+HOU,rename,community,26420-SD033-04,Spring Branch East,Houston naming pass
+HOU,rename,community,26420-SD034-01,Chateau Forest,Houston naming pass (check)
+HOU,rename,community,26420-SD034-02,Spring Branch East (Long Point),Houston naming pass (check)
+HOU,rename,community,26420-SD034-03,Langwood,Houston naming pass (check)
+HOU,rename,community,26420-SD034-04,Forest West,Houston naming pass (check)
+HOU,rename,community,26420-SD034-05,Inwood Forest,Houston naming pass
+HOU,rename,community,48201-08-04611-04,Lazybrook & Brookhollow,Houston naming pass (check)
+HOU,rename,community,48201-11-04612-01,Memorial City,Houston naming pass
+HOU,rename,community,26420-SD033-06,Cottage Grove & Lower Heights,Houston naming pass (check)
+HOU,rename,community,26420-SD034-06,Oak Forest,Houston naming pass
+HOU,rename,community,26420-SD034-07,Timbergrove & Shady Acres,Houston naming pass (check)
+HOU,rename,community,26420-SD034-08,Garden Oaks,Houston naming pass
+HOU,rename,community,26420-SD034-09,Highland Heights & Hidden Valley,Houston naming pass
+HOU,rename,community,48201-13-04601-03,Houston Heights,Houston naming pass
+HOU,rename,community,48201-13-04601-04,Sunset Heights & Brooke Smith,Houston naming pass (check)
+HOU,rename,community,48201-15-04609-04,Northline (Tidwell),Houston naming pass (check)
+HOU,rename,community,48201-15-04609-06,Northline (Little York),Houston naming pass (check)
+HOU,rename,community,48201-15-04609-07,Northline & Melrose Park,Houston naming pass (check)
+HOU,rename,community,26420-SD002-01,Alden Bridge,Houston naming pass (check)
+HOU,rename,community,26420-SD002-02,Indian Springs,Houston naming pass (check)
+HOU,rename,community,26420-SD002-03,Cochran's Crossing & Panther Creek,Houston naming pass (check)
+HOU,rename,community,26420-SD002-05,College Park,Houston naming pass (check)
+HOU,rename,community,48339-04503-01,Sterling Ridge,Houston naming pass
+HOU,rename,community,48339-04503-02,Alden Bridge (FM 1488),Houston naming pass (check)
+HOU,rename,community,48339-04501-05,Downtown Conroe,Houston naming pass (check)
+HOU,rename,community,48339-04501-06,Conroe (Regional Airport),Houston naming pass (check)
+HOU,rename,community,48339-04502-03,Conroe (Lake Conroe),Houston naming pass (check)
+HOU,rename,community,48339-04502-04,Conroe (Conroe High School),Houston naming pass (check)
+HOU,rename,community,26420-SD006-04,Waller & Prairie View,Houston naming pass
+HOU,rename,community,26420-SD006-06,Fields Store,Houston naming pass (check)
+HOU,rename,community,26420-SD001-02,Stagecoach & Decker Prairie,Houston naming pass (check)
+HOU,rename,community,48339-04501-02,Walden & Bentwater,Houston naming pass (check)
+HOU,rename,community,26420-SD005-02,Imperial Oaks,Houston naming pass (check)
+HOU,rename,community,26420-SD005-03,Harmony,Houston naming pass (check)
+HOU,rename,community,26420-SD004-04,Grangerland,Houston naming pass
+HOU,rename,community,26420-SD004-05,Grangerland (FM 1485),Houston naming pass (check)
+HOU,rename,community,26420-SD004-06,Tavola,Houston naming pass (check)
+HOU,rename,community,26420-SD005-04,Valley Ranch & Oakhurst,Houston naming pass (check)
+HOU,rename,community,26420-SD005-05,Royal Brook & Kings Mill,Houston naming pass (check)
+HOU,rename,community,48339-04504-05,Spring Trails & Benders Landing,Houston naming pass (check)
+HOU,rename,community,26420-SD015-03,Dayton & Kenefick,Houston naming pass (check)
+HOU,rename,community,26420-SD015-06,Hardin & Daisetta,Houston naming pass (check)
+HOU,rename,community,26420-SD015-07,Liberty,Houston naming pass
+HOU,rename,community,26420-SD015-04,Baytown (Chambers County),Houston naming pass (check)
+HOU,rename,community,26420-SD015-05,Beach City & Cove,Houston naming pass
+HOU,rename,community,26420-SD015-08,Anahuac,Houston naming pass
+HOU,rename,community,26420-SD015-10,Winnie & Stowell,Houston naming pass
+HOU,rename,community,26420-SD022-01,Clear Lake Shores & Glen Cove,Houston naming pass (check)
+HOU,rename,community,48167-04702-02,South Shore Harbour,Houston naming pass
+HOU,rename,community,48167-04702-03,Friendswood,Houston naming pass
+HOU,rename,community,48167-04702-04,Westover Park & Magnolia Creek,Houston naming pass (check)
+HOU,rename,community,48167-04702-05,Brittany Bay,Houston naming pass (check)
+HOU,rename,community,48167-04702-06,Downtown League City,Houston naming pass (check)
+HOU,rename,community,48167-04702-07,Tuscan Lakes & Mar Bella,Houston naming pass (check)
+HOU,rename,community,48167-04702-09,Victory Lakes & Bay Colony,Houston naming pass (check)
+HOU,rename,community,26420-SD044-03,Lakes of Bella Terra,Houston naming pass (check)
+HOU,rename,community,26420-SD045-01,Weston Lakes & Simonton,Houston naming pass (check)
+HOU,rename,community,26420-SD045-02,Rosenberg & Richmond,Houston naming pass (check)
+HOU,rename,community,26420-SD045-03,Rosenberg (Brazos Town Center),Houston naming pass (check)
+HOU,rename,community,26420-SD045-04,Pecan Grove Plantation,Houston naming pass (check)
+HOU,rename,community,26420-SD044-01,Jordan Ranch,Houston naming pass (check)
+HOU,rename,community,26420-SD044-02,Firethorne,Houston naming pass (check)
+HOU,rename,community,48157-01-04906-05,Tamarron,Houston naming pass (check)
+HOU,rename,community,26420-SD037-01,Grand Vista,Houston naming pass (check)
+HOU,rename,community,26420-SD037-02,Grand Lakes,Houston naming pass (check)
+HOU,rename,community,26420-SD037-03,Grand Mission,Houston naming pass (check)
+HOU,rename,community,26420-SD037-04,Harvest Green,Houston naming pass (check)
+HOU,rename,community,26420-SD044-05,Cinco Ranch,Houston naming pass
+HOU,rename,community,48157-01-04904-02,Seven Meadows & Westheimer Lakes,Houston naming pass (check)
+HOU,rename,community,48157-01-04904-05,Aliana,Houston naming pass (check)
+HOU,rename,community,26420-SD037-05,Mission Bend (Clodine),Houston naming pass (check)
+HOU,rename,community,26420-SD037-06,Mission Glen,Houston naming pass (check)
+HOU,rename,community,26420-SD037-07,Townewest,Houston naming pass
+HOU,rename,community,26420-SD020-03,Rosharon,Houston naming pass
+HOU,rename,community,26420-SD020-05,Angleton,Houston naming pass
+HOU,rename,community,26420-SD020-07,Sierra Vista,Houston naming pass (check)
+HOU,rename,community,26420-SD020-09,Danbury,Houston naming pass (check)
+HOU,rename,community,26420-SD020-10,Liverpool & Chocolate Bayou,Houston naming pass (check)
+HOU,rename,community,26420-SD021-05,Southfork,Houston naming pass (check)
+HOU,rename,community,26420-SD021-07,Hastings,Houston naming pass (check)
+HOU,rename,community,26420-SD021-01,Lakes of Savannah,Houston naming pass (check)
+HOU,rename,community,26420-SD021-02,Shadow Creek Ranch,Houston naming pass
+HOU,rename,community,26420-SD021-03,Pomona,Houston naming pass (check)
+HOU,rename,community,26420-SD023-01,Pearland (West Oaks),Houston naming pass (check)
+HOU,rename,community,26420-SD023-02,Pearland (Old Townsite),Houston naming pass (check)
+HOU,rename,community,48039-04801-02,Country Place & Southdown,Houston naming pass (check)
+HOU,rename,community,26420-SD023-03,Algoa,Houston naming pass (check)
+HOU,rename,community,26420-SD024-01,Dickinson,Houston naming pass
+HOU,rename,community,26420-SD024-02,Texas City (College of the Mainland),Houston naming pass (check)
+HOU,rename,community,26420-SD024-04,Downtown Texas City,Houston naming pass (check)
+HOU,rename,community,48167-04701-03,Texas City (Moses Lake),Houston naming pass (check)
+HOU,rename,community,26420-SD023-08,Offatts Bayou & West End,Houston naming pass (check)
+HOU,rename,community,26420-SD023-09,Galveston (Seawall),Houston naming pass (check)
+HOU,rename,community,26420-SD023-10,Downtown Galveston & East End,Houston naming pass
+HOU,rename,community,48167-04701-07,Midtown Galveston,Houston naming pass
+HOU,rename,community,26420-SD038-01,Telfair & Sweetwater,Houston naming pass (check)
+HOU,rename,community,26420-SD038-02,Covington Woods,Houston naming pass (check)
+HOU,rename,community,26420-SD038-03,Sugar Creek & Venetian Estates,Houston naming pass (check)
+HOU,rename,community,48157-02-04902-06,Stafford (South),Houston naming pass (check)
+HOU,rename,community,48157-02-04903-02,New Territory,Houston naming pass
+HOU,rename,community,48157-02-04903-05,Greatwood,Houston naming pass
+HOU,rename,community,26420-SD039-02,Lake Olympia & Riverstone,Houston naming pass (check)
+HOU,rename,community,26420-SD039-03,Parks Edge & Shadow Creek Ranch,Houston naming pass (check)
+HOU,rename,community,48157-02-04901-01,Missouri City (Texas Parkway),Houston naming pass (check)
+HOU,rename,community,48157-02-04901-05,Quail Valley,Houston naming pass

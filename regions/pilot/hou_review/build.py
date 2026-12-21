@@ -135,7 +135,7 @@ def split_sd(sc, sd, key, name, cs, rest_name=None):
     new_sd(sc, key, name, sc['sd2d'][sd], cs)
     if rest_name: sc['sdn'][sd] = rest_name
 
-def draft(lib='mont', inner='ring'):
+def draft(lib='mont', inner='ring', ne='C'):
     sc = json.loads(json.dumps(BASE)); S = sd_by_name; P = '26420-'
     # (4) Klein & Louetta: the eastern areas (Bammel, Lincoln Green, Chantilly Woods) apart from Louetta and Champion Forest
     kl = pick(S('Klein & Louetta'), r'^Lincoln Green East$', r'^Chantilly Woods$', r'^Bammel$', r'^Far North Harris \(West\)$')
@@ -164,6 +164,14 @@ def draft(lib='mont', inner='ring'):
         sc['sd2d'][S('Liberty County')] = 'P-D-CE'; sc['dn']['P-D-CE'] = 'Conroe, East Montgomery & Liberty'
     else:
         sc['dn'][P + 'D39'] = 'Baytown, Liberty & Galena Park'
+    if ne == 'C':   # owner 2026-12-21: layout C. Crosby, Highlands & Barrett to east Harris; Huffman with Kingwood;
+        # Humble & Northeast Harris with Kingwood (the district would fall under the floor); Klein & Tomball with Cy-Fair
+        east = pick(S('Highlands, Barrett & Crosby'), r'^Far East Harris & Highlands$', r'^Barrett$', r'^Highlands$', sc=sc)
+        huff = [c for c in comms(S('Highlands, Barrett & Crosby'), sc) if c not in east]
+        move(sc, huff, S('Kingwood')); sc['sdn'][S('Kingwood')] = 'Kingwood & Huffman'
+        sc['sdn'][S('Highlands, Barrett & Crosby')] = 'Crosby, Highlands & Barrett'
+        sc['sd2d'][S('Highlands, Barrett & Crosby')] = P + 'D39'
+        sc['sd2d'][S('Humble & Northeast Harris')] = 'P-D-KW'; sc['dn']['P-D-KW'] = 'Kingwood, Humble & Atascocita'
     # (1) sub-metros along county lines and the inner city
     if inner == 'ring':   # owner's note on the verdict (2026-12-21): compactness of the inner sub-metros
         inn = [(P + 'S11', 'Inner Houston', ('D53', 'D50')),
@@ -172,10 +180,10 @@ def draft(lib='mont', inner='ring'):
         inn = [(P + 'S11', 'Inner Houston', ('D53', 'D55')),
                ('P-S-WH', 'West Houston', ('D50', 'P-D-AW', 'D49'))]
     subs = inn + [
-            (P + 'S12', 'North Harris', ('D51', 'P-D-KW', 'D54')),
+            (P + 'S12', 'North & Northeast Harris' if ne == 'C' else 'North Harris', ('D51', 'P-D-KW') if ne == 'C' else ('D51', 'P-D-KW', 'D54')),
             ('P-S-MO', 'Montgomery & Liberty' if lib == 'mont' else 'Montgomery County', ('D04', 'P-D-CE')),
             (P + 'S13', 'Fort Bend County', ('D52', 'D58')),
-            ('P-S-WX', 'Cy-Fair, Katy & Waller', ('D32',)),
+            ('P-S-WX', 'Cy-Fair, Katy, Klein, Tomball & Waller' if ne == 'C' else 'Cy-Fair, Katy & Waller', ('D32', 'D54') if ne == 'C' else ('D32',)),
             (P + 'S02', 'East Harris & Bay Area', ('D39', 'D36')),
             (P + 'S14', 'Galveston & Brazoria', ('D56', 'D57'))]
     for k, nm, ds in subs:
@@ -186,7 +194,7 @@ def draft(lib='mont', inner='ring'):
     return sc
 
 def main():
-    SC = {'today': BASE, 'draft:ring': draft('mont', 'ring'), 'draft:first': draft('mont', 'first')}
+    SC = {'today': BASE, 'draft:c': draft('mont', 'ring', 'C'), 'draft:ring': draft('mont', 'ring', 'first')}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}}
     import glob, os
@@ -226,7 +234,7 @@ def main():
         out['metrics'][key]['metro']['s'] = {'n': len(info['s']), 'pop_min': min(u['pop'] for u in info['s'].values()), 'pop_max': max(u['pop'] for u in info['s'].values())}
     json.dump(out, open(f'{OUT}/hou_review.json', 'w'), separators=(',', ':'))
     for k, m in out['metrics'].items(): print(k, m['metro'])
-    for key in ('draft:ring', 'draft:first'):
+    for key in ('draft:c', 'draft:ring'):
         for lv in ('s', 'd', 'sd'):
             for k, u in sorted(out['scen'][key][lv].items(), key=lambda x: x[1]['name']):
                 if not u['same']: print(key, lv, k, u['name'], u['pop'], 'pp', u['pp'], 'parts', u['parts'], 'vote_sd', u['vote_sd'])

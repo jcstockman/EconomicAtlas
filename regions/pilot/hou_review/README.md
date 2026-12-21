@@ -20,3 +20,9 @@ Bellaire & Sharpstown (compactness 0.30 -> 0.56); West & Northwest Houston = Hei
 Northwest Harris + Alief & Westchase (0.26 -> 0.45); spreads unchanged. Also tested: Alief with Cy-Fair/Katy (B),
 the core with the Heights and Uptown (D, 1.54M), Uptown with Alief (E, F). Kingwood with Montgomery would make North
 Harris more compact (0.29 -> 0.38) but crosses the county line; not taken.
+
+Final (owner, 2026-12-21): "Use layout C" for north and east Harris after the compactness checks: Crosby, Highlands &
+Barrett with the east Harris district; Huffman with Kingwood; Humble & Northeast Harris with Kingwood (the district
+would otherwise fall under the floor): Kingwood, Humble & Atascocita; North & Northeast Harris = Greenspoint, Aldine &
+East Houston + Kingwood, Humble & Atascocita (822k, compactness 0.47); Klein, Champions & Tomball with Cy-Fair, Katy &
+Waller (1.25M); East Harris & Bay Area unchanged (978k). `build.py`'s `draft('mont', 'ring', 'C')`.
