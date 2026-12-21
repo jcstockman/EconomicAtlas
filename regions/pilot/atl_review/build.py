@@ -145,6 +145,8 @@ def draft():
     dm = S('Atlanta: Downtown, Midtown & Grant Park')
     new_sd(sc, 'P-SD-SS', 'Atlanta: Southside', sc['sd2d'][dm],
            byname(dm, sc, 'Capitol View & Perkerson', 'Mechanicsville & Chosewood Park', 'Glenrose Heights'))
+    # verdict build (2026-12-21): Campbellton Road (East) joins it, else 50k on scaled activity (the floor's measure)
+    move(sc, byname(S('Atlanta: Westside & Cascade'), sc, 'Campbellton Road (East)'), 'P-SD-SS')
     sc['sdn'][dm] = 'Atlanta: Downtown, Midtown & Grant Park'
     # (4) Newton County on its own (Butts to Griffin, Jasper to Walton & Morgan); West Cobb's Lost Mountain side to
     # Kennesaw & Acworth; Fayetteville & Tyrone apart from Peachtree City
@@ -157,7 +159,8 @@ def draft():
     move(sc, byname(wc, sc, 'Lost Mountain', 'Ridgewood Park'), S('Kennesaw & Acworth'))
     sc['sdn'][wc] = 'Powder Springs & Southwest Cobb'; sc['sdn'][S('Kennesaw & Acworth')] = 'Kennesaw, Acworth & West Cobb'
     pf = S('Peachtree City & Fayetteville')
-    new_sd(sc, 'P-SD-FT', 'Fayetteville & Tyrone', sc['sd2d'][pf], byname(pf, sc, 'Tyrone', 'Fayette Acres', 'Fayetteville'))
+    # verdict build (2026-12-21): Whitewater & Fayetteville joins Fayetteville & Tyrone (Whitewater alone cut Peachtree City in two), else 49k on scaled activity (the floor's measure)
+    new_sd(sc, 'P-SD-FT', 'Fayetteville & Tyrone', sc['sd2d'][pf], byname(pf, sc, 'Tyrone', 'Fayette Acres', 'Fayetteville', 'Whitewater & Fayetteville'))
     sc['sdn'][pf] = 'Peachtree City & Whitewater'
     # (2) Cobb: north (East Cobb, Kennesaw & West Cobb) and south (Smyrna, Marietta, Mableton, Powder Springs)
     new_d(sc, 'P-D-SC', 'Smyrna, Marietta & South Cobb', P + 'S16', [S(x) for x in ('Smyrna & Vinings', 'Marietta', 'Mableton & Austell', 'Fair Oaks & South Cobb')] + [wc])

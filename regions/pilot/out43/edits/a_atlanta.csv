@@ -1,0 +1,172 @@
+flag,op,a,b,name,note
+ATL,new_sd,12060-SD010-02;12060-SD010-04;12060-SD010-05;12060-SD010-06,12060-D51,Fayetteville & Tyrone,Atlanta review: P-SD-FT
+ATL,new_sd,12060-SD018-03;13121-01-01405-06;13121-01-01405-07;13121-01-01405-08,12060-D48,Atlanta: Southside,Atlanta review: P-SD-SS
+ATL,move_c,13035-01,12060-SD011,,Atlanta review
+ATL,move_c,13067-01304-01,12060-SD051,,Atlanta review
+ATL,move_c,13067-01304-02,12060-SD051,,Atlanta review
+ATL,move_c,13159-01,12060-SD024,,Atlanta review
+ATL,rename,subdistrict,12060-SD010,Peachtree City & Whitewater,Atlanta review
+ATL,rename,subdistrict,12060-SD011,"Griffin, Jackson & Zebulon",Atlanta review
+ATL,rename,subdistrict,12060-SD023,Covington & Newton County,Atlanta review
+ATL,rename,subdistrict,12060-SD050,Powder Springs & Southwest Cobb,Atlanta review
+ATL,rename,subdistrict,12060-SD051,"Kennesaw, Acworth & West Cobb",Atlanta review
+ATL,move_sd,NEWSD2,12060-D48,,Atlanta review
+ATL,move_sd,12060-SD013,12060-D51,,Atlanta review
+ATL,move_sd,12060-SD062,12060-D51,,Atlanta review: into P-D-FC (same sub-metro first)
+ATL,move_sd,12060-SD063,12060-D51,,Atlanta review: into P-D-FC (same sub-metro first)
+ATL,new_d,12060-SD010;12060-SD011;12060-SD062;12060-SD063;NEWSD1,,"Fayette, Coweta & Spalding",Atlanta review: P-D-FC
+ATL,new_d,12060-SD050;12060-SD053;12060-SD054;12060-SD055;12060-SD056,,"Smyrna, Marietta & South Cobb",Atlanta review: P-D-SC
+ATL,new_d,12060-SD043;12060-SD046;12060-SD047,,South DeKalb & Stone Mountain,Atlanta review: P-D-SD
+ATL,rename,district,12060-D09,North DeKalb & Decatur,Atlanta review
+ATL,rename,district,12060-D46,"East Cobb, Kennesaw & West Cobb",Atlanta review
+ATL,rename,district,12060-D47,"Rockdale, Newton & Walton",Atlanta review
+ATL,rename,district,12060-D49,"Douglas, Paulding & Carroll",Atlanta review
+ATL,rename,district,12060-D51,Clayton & Henry,Atlanta review
+ATL,move_d,12060-D44,12060-S17,North Fulton & Forsyth,Atlanta review
+ATL,move_d,12060-D53,12060-S17,,Atlanta review
+ATL,rename,submetro,12060-S12,Gwinnett & Barrow,Atlanta review
+ATL,rename,submetro,12060-S13,Atlanta & DeKalb,Atlanta review
+ATL,rename,community,13121-03-01403-01,Dunwoody Panhandle,Atlanta naming pass (check)
+ATL,rename,community,13121-03-01403-03,North Springs,Atlanta naming pass (check)
+ATL,rename,community,13121-03-01403-04,Sandy Springs (Riverside),Atlanta naming pass (check)
+ATL,rename,community,13121-03-01403-05,High Point & Lake Forrest,Atlanta naming pass (check)
+ATL,rename,community,12060-SD038-01,Roswell (Hembree Park),Atlanta naming pass (check)
+ATL,rename,community,12060-SD038-02,Historic Roswell & Martin's Landing,Atlanta naming pass (check)
+ATL,rename,community,12060-SD038-03,Horseshoe Bend,Atlanta naming pass (check)
+ATL,rename,community,13121-02-01401-03,Roswell (Woodstock Road),Atlanta naming pass (check)
+ATL,rename,community,13089-01501-03,Brookhaven (Murphey Candler Park),Atlanta naming pass
+ATL,rename,community,13089-01501-06,Brookhaven Village & Ashford Park,Atlanta naming pass (check)
+ATL,rename,community,13089-01501-07,Brookhaven (Buford Highway),Atlanta naming pass
+ATL,rename,community,12060-SD001-02,North Druid Hills,Atlanta naming pass
+ATL,rename,community,12060-SD003-04,Candler-McAfee,Atlanta naming pass
+ATL,rename,community,13089-01501-01,Dunwoody Village,Atlanta naming pass (check)
+ATL,rename,community,13089-01501-02,Perimeter Center & Georgetown,Atlanta naming pass
+ATL,rename,community,12060-SD002-01,Oak Grove & Briarlake,Atlanta naming pass (check)
+ATL,rename,community,12060-SD002-04,Tucker & Northlake,Atlanta naming pass
+ATL,rename,community,12060-SD002-05,Tucker (Hugh Howell Road),Atlanta naming pass (check)
+ATL,rename,community,12060-SD003-06,Belvedere Park,Atlanta naming pass
+ATL,rename,community,12060-SD003-07,Indian Creek,Atlanta naming pass (check)
+ATL,rename,community,13089-01502-04,Dunaire,Atlanta naming pass (check)
+ATL,rename,community,13089-01503-06,Rockbridge,Atlanta naming pass (check)
+ATL,rename,community,12060-SD004-01,Stonecrest (Mall at Stonecrest),Atlanta naming pass
+ATL,rename,community,12060-SD004-02,Fairington,Atlanta naming pass (check)
+ATL,rename,community,13089-01503-07,Hidden Hills,Atlanta naming pass (check)
+ATL,rename,community,13089-01506-01,Redan,Atlanta naming pass
+ATL,rename,community,13089-01506-06,Stonecrest (Arabia Mountain),Atlanta naming pass
+ATL,rename,community,12060-SD039-01,Crabapple & Birmingham,Atlanta naming pass (check)
+ATL,rename,community,12060-SD039-02,Downtown Alpharetta,Atlanta naming pass (check)
+ATL,rename,community,12060-SD039-03,Alpharetta (North Point Mall),Atlanta naming pass
+ATL,rename,community,13121-02-01401-02,Milton (Deerfield),Atlanta naming pass (check)
+ATL,rename,community,13121-02-01402-04,Windward,Atlanta naming pass (check)
+ATL,rename,community,13121-02-01402-03,Newtown,Atlanta naming pass (check)
+ATL,rename,community,13121-02-01402-05,Ocee,Atlanta naming pass (check)
+ATL,rename,community,13121-02-01402-06,Shakerag,Atlanta naming pass (check)
+ATL,rename,community,13121-02-01402-07,St. Ives,Atlanta naming pass (check)
+ATL,rename,community,13121-02-01402-08,Rivermont,Atlanta naming pass (check)
+ATL,rename,community,12060-SD040-02,South Fulton (Cedar Grove),Atlanta naming pass (check)
+ATL,rename,community,12060-SD040-04,Sandtown,Atlanta naming pass (check)
+ATL,rename,community,12060-SD040-06,South Fulton (Flat Shoals Road),Atlanta naming pass (check)
+ATL,rename,community,13121-01-01407-04,South Fulton (Old National Highway),Atlanta naming pass (check)
+ATL,rename,community,13121-01-01408-02,Cliftondale,Atlanta naming pass
+ATL,rename,community,12060-SD018-02,Cascade Heights,Atlanta naming pass (check)
+ATL,rename,community,12060-SD018-03,Adams Park & Venetian Hills,Atlanta naming pass (check)
+ATL,rename,community,12060-SD018-04,Grove Park & Hunter Hills,Atlanta naming pass (check)
+ATL,rename,community,12060-SD018-05,Cascade Avenue & Westview,Atlanta naming pass (check)
+ATL,rename,community,12060-SD019-01,Peachtree Battle & Peachtree Heights,Atlanta naming pass (check)
+ATL,rename,community,12060-SD019-02,Peachtree Park & Lenox,Atlanta naming pass
+ATL,rename,community,12060-SD019-03,Pine Hills,Atlanta naming pass
+ATL,rename,community,12060-SD020-01,Berkeley Park & Blandtown,Atlanta naming pass
+ATL,rename,community,12060-SD020-02,Home Park & Atlantic Station,Atlanta naming pass
+ATL,rename,community,12060-SD020-03,Edmund Park,Atlanta naming pass (check)
+ATL,rename,community,13121-01-01404-01,Bolton & Underwood Hills,Atlanta naming pass
+ATL,rename,community,12060-SD020-04,Candler Park & Lake Claire,Atlanta naming pass
+ATL,rename,community,12060-SD021-01,East Atlanta & Edgewood,Atlanta naming pass
+ATL,rename,community,12060-SD021-02,Kirkwood & East Lake,Atlanta naming pass
+ATL,rename,community,12060-SD005-01,Bowdon,Atlanta naming pass (check)
+ATL,rename,community,12060-SD005-02,Roopville,Atlanta naming pass (check)
+ATL,rename,community,12060-SD005-04,Whitesburg,Atlanta naming pass (check)
+ATL,rename,community,12060-SD005-06,Villa Rica (Downtown),Atlanta naming pass (check)
+ATL,rename,community,13045-02,Carrollton (University of West Georgia),Atlanta naming pass
+ATL,rename,community,12060-SD006-01,New Georgia,Atlanta naming pass (check)
+ATL,rename,community,12060-SD006-03,Nebo,Atlanta naming pass (check)
+ATL,rename,community,12060-SD007-01,Douglasville (Downtown),Atlanta naming pass (check)
+ATL,rename,community,12060-SD007-02,Douglasville (Arbor Place),Atlanta naming pass (check)
+ATL,rename,community,13097-03,Tributary & New Manchester,Atlanta naming pass (check)
+ATL,rename,community,12060-SD025-01,Braselton (Highway 211),Atlanta naming pass (check)
+ATL,rename,community,12060-SD025-03,Winder (Highway 11),Atlanta naming pass (check)
+ATL,rename,community,12060-SD025-04,Bethlehem,Atlanta naming pass
+ATL,rename,community,12060-SD025-05,Statham,Atlanta naming pass
+ATL,rename,community,12060-SD029-01,Amicalola,Atlanta naming pass (check)
+ATL,rename,community,12060-SD035-02,Taylorsville & Stilesboro,Atlanta naming pass (check)
+ATL,rename,community,12060-SD035-03,Atco,Atlanta naming pass (check)
+ATL,rename,community,12060-SD035-05,Cassville & White,Atlanta naming pass (check)
+ATL,rename,community,12060-SD035-06,Rowland Springs,Atlanta naming pass (check)
+ATL,rename,community,12060-SD035-07,Emerson & Red Top Mountain,Atlanta naming pass (check)
+ATL,rename,community,12060-SD036-01,Bells Ferry,Atlanta naming pass (check)
+ATL,rename,community,12060-SD036-02,Victoria & Kellogg Creek,Atlanta naming pass (check)
+ATL,rename,community,13067-01304-04,Macland,Atlanta naming pass (check)
+ATL,rename,community,13067-01301-05,Brookstone,Atlanta naming pass (check)
+ATL,rename,community,13067-01303-01,Town Center,Atlanta naming pass (check)
+ATL,rename,community,12060-SD015-01,Mableton & Austell,Atlanta naming pass
+ATL,rename,community,13067-01305-08,Mableton,Atlanta naming pass
+ATL,rename,community,12060-SD014-02,Marietta (Kennesaw Mountain),Atlanta naming pass
+ATL,rename,community,13067-01303-04,Marietta (Marietta Square),Atlanta naming pass
+ATL,rename,community,12060-SD016-02,Fair Oaks (Dobbins),Atlanta naming pass (check)
+ATL,rename,community,13067-01305-01,Concord,Atlanta naming pass (check)
+ATL,rename,community,12060-SD015-02,Smyrna (Market Village),Atlanta naming pass
+ATL,rename,community,13067-01305-04,Smyrna (Cooper Lake),Atlanta naming pass (check)
+ATL,rename,community,12060-SD008-01,Sargent,Atlanta naming pass (check)
+ATL,rename,community,12060-SD008-02,Grantville & Moreland,Atlanta naming pass
+ATL,rename,community,12060-SD008-06,Thomas Crossroads,Atlanta naming pass (check)
+ATL,rename,community,12060-SD008-07,Sharpsburg & Turin,Atlanta naming pass
+ATL,rename,community,12060-SD008-08,Summergrove,Atlanta naming pass (check)
+ATL,rename,community,12060-SD008-09,Lake Redwine,Atlanta naming pass (check)
+ATL,rename,community,12060-SD008-10,Haralson,Atlanta naming pass (check)
+ATL,rename,community,12060-SD008-11,Senoia,Atlanta naming pass
+ATL,rename,community,12060-SD008-03,Newnan (Court Square),Atlanta naming pass
+ATL,rename,community,12060-SD008-04,Newnan (Ashley Park),Atlanta naming pass
+ATL,rename,community,12060-SD008-05,Madras,Atlanta naming pass (check)
+ATL,rename,community,12060-SD033-04,Lawrenceville (Bethesda Park),Atlanta naming pass (check)
+ATL,rename,community,12060-SD033-05,Lawrenceville (Gwinnett Tech),Atlanta naming pass (check)
+ATL,rename,community,13135-01-01604-06,Lawrenceville (Highway 316),Atlanta naming pass (check)
+ATL,rename,community,13135-01-01602-04,Hamilton Mill,Atlanta naming pass (check)
+ATL,rename,community,13135-01-01602-05,Mill Creek,Atlanta naming pass (check)
+ATL,rename,community,12060-SD033-01,Peachtree Corners (Simpsonwood),Atlanta naming pass (check)
+ATL,rename,community,13135-01-01601-01,Peachtree Corners (The Forum),Atlanta naming pass (check)
+ATL,rename,community,13135-01-01601-06,Peachtree Corners (Town Center),Atlanta naming pass (check)
+ATL,rename,community,12060-SD034-02,Lilburn (Indian Trail),Atlanta naming pass (check)
+ATL,rename,community,12060-SD034-03,Mountain Park,Atlanta naming pass
+ATL,rename,community,12060-SD034-04,Yellow River,Atlanta naming pass (check)
+ATL,rename,community,13117-00702-06,Haw Creek,Atlanta naming pass (check)
+ATL,rename,community,12060-SD030-01,Daves Creek,Atlanta naming pass (check)
+ATL,rename,community,12060-SD030-02,Olde Atlanta & River Club,Atlanta naming pass (check)
+ATL,rename,community,13117-00702-02,Vickery & Sawnee Mountain,Atlanta naming pass (check)
+ATL,rename,community,13117-00702-05,Windermere & Sharon Springs,Atlanta naming pass (check)
+ATL,rename,community,12060-SD036-04,Canton (Great Sky),Atlanta naming pass (check)
+ATL,rename,community,12060-SD036-05,Canton (Etowah River),Atlanta naming pass (check)
+ATL,rename,community,12060-SD036-10,Canton & Ball Ground,Atlanta naming pass
+ATL,rename,community,13057-00802-02,Canton (Highway 140),Atlanta naming pass (check)
+ATL,rename,community,12060-SD010-01,Peachtree City (Lake Peachtree),Atlanta naming pass (check)
+ATL,rename,community,13113-04,Glenloch & Kedron,Atlanta naming pass (check)
+ATL,rename,community,12060-SD013-02,Dutchtown,Atlanta naming pass
+ATL,rename,community,12060-SD013-03,Luella & Hampton,Atlanta naming pass (check)
+ATL,rename,community,12060-SD013-04,Flippen & Eagle's Landing,Atlanta naming pass (check)
+ATL,rename,community,12060-SD013-05,McDonough (Avalon),Atlanta naming pass (check)
+ATL,rename,community,12060-SD013-06,McDonough,Atlanta naming pass
+ATL,rename,community,12060-SD013-07,Locust Grove,Atlanta naming pass
+ATL,rename,community,12060-SD013-08,Unity Grove,Atlanta naming pass (check)
+ATL,rename,community,12060-SD013-09,Ola,Atlanta naming pass
+ATL,rename,community,13151-02202-01,McDonough (South Point),Atlanta naming pass (check)
+ATL,rename,community,13247-02,Honey Creek,Atlanta naming pass (check)
+ATL,rename,community,12060-SD023-01,Brown Bridge,Atlanta naming pass (check)
+ATL,rename,community,12060-SD023-02,Fairview,Atlanta naming pass (check)
+ATL,rename,community,12060-SD023-03,Porterdale,Atlanta naming pass
+ATL,rename,community,12060-SD023-04,Oxford & Almon,Atlanta naming pass (check)
+ATL,rename,community,12060-SD023-05,Alcovy & Mansfield,Atlanta naming pass (check)
+ATL,rename,community,12060-SD024-02,Youth & Between,Atlanta naming pass (check)
+ATL,rename,community,12060-SD024-03,Windsor & Bold Springs,Atlanta naming pass (check)
+ATL,rename,community,12060-SD024-05,Rutledge & Bostwick,Atlanta naming pass (check)
+ATL,rename,community,12060-SD024-06,Madison,Atlanta naming pass
+ATL,rename,community,13297-01,Downtown Loganville,Atlanta naming pass (check)
+ATL,rename,community,12060-SD012-01,Glenwoods & Spring Valley,Atlanta naming pass (check)
+ATL,rename,community,13063-02301-05,Riverdale & Frog Hollow,Atlanta naming pass (check)
