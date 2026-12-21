@@ -466,6 +466,45 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.12 (2026-12-21): the Atlanta review
+
+Source: the metro-by-metro review of Atlanta (`regions/pilot/atl_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/VoD3Ddr8oUC1o45BVfYBUn). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names" with no area notes. Edits in
+`regions/pilot/out43/edits/a_atlanta.csv` (`atl_review/to_edits.py`), checked and applied by `fix43.py` (171 edits,
+0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros:** North Fulton & Forsyth (777k: Sandy Springs, Roswell, Alpharetta, Johns Creek, Forsyth, Dawson,
+  Lumpkin and Pickens), a new sub-metro along GA-400; Gwinnett & Barrow (1.12M) and Atlanta & DeKalb (1.49M) in place
+  of Gwinnett & Forsyth (1.51M) and Fulton & DeKalb (1.87M). Vote spread inside: Atlanta & DeKalb 32.3 -> 22.8,
+  Gwinnett 33.2 -> 24.3.
+- **Cobb and DeKalb split:** East Cobb, Kennesaw & West Cobb and Smyrna, Marietta & South Cobb (Cobb was one district
+  of 793k); North DeKalb & Decatur and South DeKalb & Stone Mountain.
+- **Southern Crescent regrouped:** Clayton & Henry (562k; vote spread 27.0, against 46.1 for the old Clayton, Fayette &
+  Spalding); Fayette, Coweta & Spalding (Coweta from West Metro); Rockdale, Newton & Walton (still mixed, 45.5); West
+  Metro becomes Douglas, Paulding & Carroll. The Southern Crescent sub-metro itself stays mixed (46.2).
+- **Mixed sub-districts:** Covington & Newton County (Butts to Griffin, Jasper to Walton & Morgan); West Cobb's Lost
+  Mountain side with Kennesaw & Acworth, leaving Powder Springs & Southwest Cobb (27.7 -> 9.1); Peachtree City &
+  Whitewater (vote spread 3.6) apart from Fayetteville & Tyrone (27.0).
+- **Atlanta: Southside** (Capitol View, Mechanicsville, Glenrose Heights, Campbellton Road East; 64k) apart from
+  Downtown, Midtown & Grant Park.
+- **Verdict-build fixes:** two new sub-districts were under the 50k floor on the check's activity (residents plus a
+  third of jobs, scaled so the metro's total equals its residents): Atlanta: Southside took Campbellton Road (East)
+  from Westside & Cascade, and Fayetteville & Tyrone took Whitewater & Fayetteville (Whitewater alone cut Peachtree City
+  in two).
+- **Names:** 144 of 150 compass-style or qualified community names replaced by three naming agents (103 flagged for a
+  local check); among them misplaced labels corrected (two of three "Pine Hills" are Peachtree Battle and Peachtree
+  Park; the "Edgewood & East Atlanta" parts are Candler Park & Lake Claire, East Atlanta & Edgewood, Kirkwood & East
+  Lake; "McDonough (East)" holds McDonough Square) and invented base names replaced by real towns in the outer counties.
+
+**Install** (`install43.sh`: `prep43.py`, `release30.py` with `GEO_VERSION=3.12 PILOT_OUT=out43r`, release, units,
+pops, `check_metros.py`, all ok). 377 tracts changed piece; frozen as pieces release 3.12. Result: 123 sub-metros,
+642 districts (639 outside Puerto Rico), 2,175 sub-districts, 13,681 community areas, 3,591 atlas units (538 pieces).
+
+**Downstream** as in 3.11, with the pillar move from 3.11 (`OLD_RELEASE=3.11 NEW_RELEASE=3.12`, old units in
+`regions/pilot/base311/`), and `build_makeup_json.py` after the community files.
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
