@@ -45,9 +45,12 @@ def main():
     for d, n in sorted(sc['dn'].items()):
         if not d.startswith('P-') and d in used_d and base['dn'].get(d) != n: E('rename', 'district', d, n)
     named = set()
+    # a new district is created in the sub-metro of its sub-districts (after the same-sub-metro moves above)
+    home_s = {d: base['d2s'][base['sd2d'][sorted(x for x in used_sd if sc['sd2d'][x] == d and x in base['sd2d'])[0]]]
+              if any(sc['sd2d'][x] == d and x in base['sd2d'] for x in used_sd) else None for d in used_d if d.startswith('P-')}
     for d in sorted(used_d):
         s = sc['d2s'][d]; tgt = NEW_S.get(s, s)
-        if s.startswith('P-') or (not d.startswith('P-') and base['d2s'].get(d) != s):
+        if s.startswith('P-') or base['d2s'].get(d, home_s.get(d)) != s:
             nm = sc['sn'][s] if s.startswith('P-') and s not in named else ''
             named.add(s); E('move_d', newd.get(d, d), tgt, nm)
     used_s = set(sc['d2s'][d] for d in used_d)
