@@ -505,6 +505,8 @@ pops, `check_metros.py`, all ok). 377 tracts changed piece; frozen as pieces rel
 **Downstream** as in 3.11, with the pillar move from 3.11 (`OLD_RELEASE=3.11 NEW_RELEASE=3.12`, old units in
 `regions/pilot/base311/`), and `build_makeup_json.py` after the community files.
 
+Checks: job, pay and GDP sum checks failed 0 (3,513 units; QCEW rows 55,454 and 55,464); pillar totals unchanged (within 1e-8); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v349-v355 (seven parts, the viewer code last), 2026-12-21.
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
