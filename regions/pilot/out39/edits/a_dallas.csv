@@ -1,0 +1,386 @@
+flag,op,a,b,name,note
+DFW,new_sd,19100-SD018-02;19100-SD018-04;48121-01-02005-01;48121-01-02005-04,19100-D42,Denton: Downtown & Universities,Dallas review: P-SD-DN
+DFW,new_sd,19100-SD005-04;48439-01-02513-02;48439-01-02515-04,19100-D57,Fort Worth: Downtown & Near Southside,Dallas review: P-SD-FW
+DFW,new_sd,19100-SD013-03;19100-SD013-05;19100-SD013-06;19100-SD014-02;19100-SD014-03;48113-03-02312-01;48113-03-02312-02,19100-D54,Park Cities & Preston Hollow,Dallas review: P-SD-PC
+DFW,move_c,19100-SD008-03,19100-SD083,,Dallas review
+DFW,move_c,19100-SD014-07,19100-SD069,,Dallas review
+DFW,move_c,19100-SD015-01,19100-SD069,,Dallas review
+DFW,move_c,19100-SD031-01,19100-SD024,,Dallas review
+DFW,move_c,19100-SD050-01,19100-SD066,,Dallas review
+DFW,move_c,19100-SD052-03,19100-SD045,,Dallas review
+DFW,move_c,48085-01-01901-05,19100-SD045,,Dallas review
+DFW,move_c,48439-03-02503-07,19100-SD024,,Dallas review
+DFW,move_c,48439-03-02504-04,19100-SD024,,Dallas review
+DFW,move_c,48439-03-02505-05,19100-SD024,,Dallas review
+DFW,rename,subdistrict,19100-SD024,Grand Prairie,Dallas review
+DFW,rename,subdistrict,19100-SD059,Corinth & Greater Denton,Dallas review
+DFW,rename,subdistrict,19100-SD066,"Farmers Branch, Addison & South Carrollton",Dallas review
+DFW,rename,subdistrict,19100-SD068,Dallas: Northwest Dallas & Love Field,Dallas review
+DFW,rename,subdistrict,19100-SD077,"Mansfield, Crowley & Kennedale",Dallas review
+DFW,rename,subdistrict,19100-SD083,Fort Worth: South Side & Wedgwood,Dallas review
+DFW,move_sd,NEWSD1,19100-D42,,Dallas review
+DFW,move_sd,NEWSD3,19100-D54,,Dallas review
+DFW,move_sd,NEWSD2,19100-D57,,Dallas review
+DFW,move_sd,19100-SD099,19100-D62,,Dallas review
+DFW,move_sd,19100-SD094,19100-D64,,Dallas review
+DFW,move_sd,19100-SD095,19100-D64,,Dallas review
+DFW,rename,district,19100-D56,"Arlington, Mansfield & Crowley",Dallas review
+DFW,rename,district,19100-D62,Dallas: Oak Cliff & Pleasant Grove,Dallas review
+DFW,rename,district,19100-D64,"Grand Prairie, Red Bird & Best Southwest",Dallas review
+DFW,move_d,19100-D56,19100-S20,Mid-Cities,Dallas review
+DFW,move_d,19100-D59,19100-S18,East Dallas County,Dallas review
+DFW,move_d,19100-D61,19100-S20,,Dallas review
+DFW,move_d,19100-D62,19100-S19,South Dallas County,Dallas review
+DFW,move_d,19100-D64,19100-S19,,Dallas review
+DFW,move_d,19100-D65,19100-S21,"Johnson, Parker & Wise",Dallas review
+DFW,move_d,19100-D66,19100-S21,,Dallas review
+DFW,rename,submetro,19100-S15,Dallas: Central & North,Dallas review
+DFW,rename,submetro,19100-S16,Fort Worth,Dallas review
+DFW,rename,submetro,19100-S17,"Ellis, Kaufman, Rockwall & Hunt",Dallas review
+DFW,rename,community,19100-SD034-01,Richwoods,Dallas naming pass (check)
+DFW,rename,community,48085-02-01908-04,Frisco (Panther Creek),Dallas naming pass (check)
+DFW,rename,community,48085-03-01909-03,Frisco (Custer Rd),Dallas naming pass (check)
+DFW,rename,community,48085-03-01909-04,Frisco (The Star),Dallas naming pass (check)
+DFW,rename,community,48085-03-01909-05,Frisco (Lebanon Rd),Dallas naming pass (check)
+DFW,rename,community,19100-SD035-01,Downtown Prosper,Dallas naming pass (check)
+DFW,rename,community,19100-SD035-02,Prosper (Whitley Place),Dallas naming pass (check)
+DFW,rename,community,19100-SD035-03,Celina,Dallas naming pass (check)
+DFW,rename,community,48085-02-01908-01,Light Farms & Legacy Hills,Dallas naming pass (check)
+DFW,rename,community,19100-SD036-01,Westridge,Dallas naming pass
+DFW,rename,community,19100-SD036-02,Craig Ranch (Eldorado Pkwy),Dallas naming pass (check)
+DFW,rename,community,19100-SD036-03,Stonebridge Ranch (Custer Rd),Dallas naming pass (check)
+DFW,rename,community,19100-SD036-04,Craig Ranch,Dallas naming pass
+DFW,rename,community,19100-SD036-05,Painted Tree,Dallas naming pass
+DFW,rename,community,19100-SD036-06,Stonebridge Ranch (Lake Forest),Dallas naming pass (check)
+DFW,rename,community,19100-SD036-07,McKinney (Collin McKinney Pkwy),Dallas naming pass (check)
+DFW,rename,community,48085-02-01905-03,McKinney (Collin College),Dallas naming pass (check)
+DFW,rename,community,48085-02-01905-04,Downtown McKinney,Dallas naming pass (check)
+DFW,rename,community,48085-02-01905-06,McKinney (Gabe Nesbitt Park),Dallas naming pass (check)
+DFW,rename,community,48085-02-01905-07,McKinney (Towne Lake),Dallas naming pass (check)
+DFW,rename,community,19100-SD039-01,Castle Hills & Lewisville Lake,Dallas naming pass (check)
+DFW,rename,community,48121-01-02002-01,Lewisville (Lewisville HS),Dallas naming pass (check)
+DFW,rename,community,48121-01-02002-03,Lewisville (Valley Ridge),Dallas naming pass (check)
+DFW,rename,community,48121-01-02002-04,Lewisville (Round Grove Rd),Dallas naming pass (check)
+DFW,rename,community,48121-01-02002-05,Vista Ridge,Dallas naming pass (check)
+DFW,rename,community,19100-SD043-02,Woodbridge,Dallas naming pass
+DFW,rename,community,48085-02-01907b-04,Wylie (Wylie East HS),Dallas naming pass (check)
+DFW,rename,community,48085-02-01907b-05,Downtown Wylie,Dallas naming pass (check)
+DFW,rename,community,19100-SD017-01,Harriet Creek Ranch,Dallas naming pass (check)
+DFW,rename,community,19100-SD017-02,Roanoke,Dallas naming pass
+DFW,rename,community,19100-SD019-01,Sendera Ranch,Dallas naming pass (check)
+DFW,rename,community,19100-SD019-05,Silverado & Cross Roads,Dallas naming pass (check)
+DFW,rename,community,19100-SD019-10,Sandbrock Ranch,Dallas naming pass (check)
+DFW,rename,community,19100-SD019-11,Windsong Ranch,Dallas naming pass
+DFW,rename,community,19100-SD018-02,Denton (UNT),Dallas naming pass
+DFW,rename,community,19100-SD018-03,Sanger & Krum,Dallas naming pass (check)
+DFW,rename,community,19100-SD018-04,Downtown Denton & TWU,Dallas naming pass
+DFW,rename,community,19100-SD018-06,Corinth,Dallas naming pass
+DFW,rename,community,48121-01-02005-01,Denton (North Lakes Park),Dallas naming pass
+DFW,rename,community,48121-01-02005-03,Denton (Golden Triangle Mall),Dallas naming pass (check)
+DFW,rename,community,48121-01-02005-04,Denton (Mayhill Rd),Dallas naming pass (check)
+DFW,rename,community,48121-01-02005-05,Denton (Teasley Ln),Dallas naming pass (check)
+DFW,rename,community,48121-01-02006-03,Denton (Ryan HS),Dallas naming pass (check)
+DFW,rename,community,19100-SD017-03,Flower Mound (Long Prairie Rd),Dallas naming pass (check)
+DFW,rename,community,19100-SD017-04,Flower Mound (Cross Timbers Rd),Dallas naming pass (check)
+DFW,rename,community,48121-01-02003-04,Wellington & Bridlewood,Dallas naming pass (check)
+DFW,rename,community,48121-01-02003-08,Lakeside DFW,Dallas naming pass (check)
+DFW,rename,community,19100-SD019-07,Paloma Creek South,Dallas naming pass
+DFW,rename,community,19100-SD019-08,Union Park,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-01,Little Elm (Lakefront),Dallas naming pass (check)
+DFW,rename,community,19100-SD041-02,Little Elm (Eldorado Pkwy),Dallas naming pass (check)
+DFW,rename,community,48121-02-02004-02,Little Elm (FM 423),Dallas naming pass (check)
+DFW,rename,community,19100-SD040-01,Carrollton (Hebron Station),Dallas naming pass (check)
+DFW,rename,community,19100-SD040-04,Carrollton (Hebron HS),Dallas naming pass (check)
+DFW,rename,community,48121-02-02001-04,Indian Creek,Dallas naming pass (check)
+DFW,rename,community,48121-02-02001-05,Timberglen,Dallas naming pass (check)
+DFW,rename,community,19100-SD040-02,The Colony (Stewart Creek),Dallas naming pass (check)
+DFW,rename,community,19100-SD040-05,Austin Ranch & Grandscape,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-03,Phillips Creek Ranch & Frisco Lakes,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-04,Grayhawk & The Trails,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-05,Edgestone,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-06,Newman Village,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-07,Hollyhock & Fields,Dallas naming pass (check)
+DFW,rename,community,19100-SD041-08,Stonebriar,Dallas naming pass (check)
+DFW,rename,community,48085-01-01901-01,Bent Tree North,Dallas naming pass (check)
+DFW,rename,community,48085-01-01901-02,Far North Dallas (Frankford Rd),Dallas naming pass (check)
+DFW,rename,community,48085-01-01901-03,Preston Highlands & Renner,Dallas naming pass (check)
+DFW,rename,community,48085-01-01902-01,Russell Creek,Dallas naming pass (check)
+DFW,rename,community,48085-01-01902-02,Deerfield,Dallas naming pass (check)
+DFW,rename,community,48085-01-01902-03,Ridgeview Ranch,Dallas naming pass (check)
+DFW,rename,community,48085-01-01902-04,Willow Bend,Dallas naming pass (check)
+DFW,rename,community,19100-SD051-01,Old Shepard Place,Dallas naming pass (check)
+DFW,rename,community,19100-SD052-01,Collin Creek,Dallas naming pass (check)
+DFW,rename,community,19100-SD052-02,Los Rios,Dallas naming pass (check)
+DFW,rename,community,48085-01-01903-01,Plano (Hedgcoxe Rd),Dallas naming pass (check)
+DFW,rename,community,48085-01-01903-02,Plano (Plano Senior High),Dallas naming pass (check)
+DFW,rename,community,48085-01-01903-03,Chase Oaks,Dallas naming pass (check)
+DFW,rename,community,48085-01-01903-04,Plano (Collin College),Dallas naming pass (check)
+DFW,rename,community,48085-01-01903-05,Plano (Bob Woodruff Park),Dallas naming pass (check)
+DFW,rename,community,48085-01-01904-05,Plano (Oak Point Park),Dallas naming pass (check)
+DFW,rename,community,19100-SD052-03,Richardson (Breckinridge Park),Dallas naming pass (check)
+DFW,rename,community,48085-01-01904-01,Allen (Watters Creek),Dallas naming pass (check)
+DFW,rename,community,48085-01-01904-02,Twin Creeks,Dallas naming pass (check)
+DFW,rename,community,48085-01-01904-03,Allen (Bethany Lakes),Dallas naming pass (check)
+DFW,rename,community,48085-01-01904-04,Allen (Allen Heights),Dallas naming pass (check)
+DFW,rename,community,48085-02-01907b-02,Allen (Celebration Park),Dallas naming pass (check)
+DFW,rename,community,19100-SD044-01,Inspiration & St. Paul,Dallas naming pass (check)
+DFW,rename,community,19100-SD044-02,Princeton,Dallas naming pass
+DFW,rename,community,19100-SD044-03,Lowry Crossing & Southridge,Dallas naming pass (check)
+DFW,rename,community,19100-SD044-04,Elevon,Dallas naming pass (check)
+DFW,rename,community,19100-SD044-05,Lavon & Josephine,Dallas naming pass (check)
+DFW,rename,community,19100-SD015-02,Vickery Meadow (Walnut Hill),Dallas naming pass (check)
+DFW,rename,community,19100-SD015-03,Vickery Meadow,Dallas naming pass
+DFW,rename,community,19100-SD015-04,Vickery Meadow (Skillman),Dallas naming pass (check)
+DFW,rename,community,19100-SD015-05,Hamilton Park & Richland College,Dallas naming pass (check)
+DFW,rename,community,19100-SD015-06,Lake Highlands North,Dallas naming pass (check)
+DFW,rename,community,48113-04-02302-01,Highland Meadows,Dallas naming pass (check)
+DFW,rename,community,48113-06-02307-01,Moss Farm & Forest Meadow,Dallas naming pass (check)
+DFW,rename,community,48113-06-02307-03,Forest Audelia,Dallas naming pass (check)
+DFW,rename,community,48113-06-02307-04,Lake Highlands,Dallas naming pass
+DFW,rename,community,19100-SD024-01,Grand Prairie (Joe Pool Lake),Dallas naming pass (check)
+DFW,rename,community,48113-01-02319-01,Grand Prairie (Epic Central),Dallas naming pass (check)
+DFW,rename,community,48113-01-02319-03,Grand Prairie (Prairie Lakes),Dallas naming pass (check)
+DFW,rename,community,48113-05-02320-04,Grand Prairie (Lone Star Park),Dallas naming pass (check)
+DFW,rename,community,19100-SD027-01,Mesquite (Vanston Park),Dallas naming pass (check)
+DFW,rename,community,19100-SD027-02,Mesquite (West Mesquite HS),Dallas naming pass (check)
+DFW,rename,community,19100-SD027-03,Balch Springs,Dallas naming pass
+DFW,rename,community,19100-SD027-04,Mesquite (Town East),Dallas naming pass
+DFW,rename,community,48113-02-02303-04,Mesquite (Poteet High School),Dallas naming pass (check)
+DFW,rename,community,48113-02-02303-05,Mesquite (Metro Airport),Dallas naming pass (check)
+DFW,rename,community,48113-02-02305-01,Mesquite (Eastfield College),Dallas naming pass
+DFW,rename,community,19100-SD045-01,Richardson (Huffhines Park),Dallas naming pass (check)
+DFW,rename,community,48113-06-02309-01,Canyon Creek,Dallas naming pass (check)
+DFW,rename,community,48113-06-02309-05,Richardson Heights,Dallas naming pass (check)
+DFW,rename,community,19100-SD046-01,Garland (Jupiter Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD046-02,Downtown Garland,Dallas naming pass
+DFW,rename,community,19100-SD046-03,Garland (Duck Creek),Dallas naming pass (check)
+DFW,rename,community,19100-SD046-04,Garland (Bobtown Road) & Sunnyvale,Dallas naming pass (check)
+DFW,rename,community,48113-04-02301-01,Garland (Firewheel Town Center),Dallas naming pass (check)
+DFW,rename,community,48113-04-02301-04,Garland (Rowlett Creek Preserve),Dallas naming pass (check)
+DFW,rename,community,48113-04-02302-02,Garland (Kingsley Road),Dallas naming pass (check)
+DFW,rename,community,48113-04-02302-03,Garland (Centerville Road),Dallas naming pass (check)
+DFW,rename,community,48113-04-02302-05,Garland (Lake Ray Hubbard),Dallas naming pass (check)
+DFW,rename,community,48113-04-02308-01,Garland (Shiloh Road),Dallas naming pass (check)
+DFW,rename,community,48113-04-02308-03,Garland (Spring Creek Preserve),Dallas naming pass
+DFW,rename,community,48113-04-02308-04,Firewheel,Dallas naming pass (check)
+DFW,rename,community,48113-04-02308-05,Garland (Miller Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD047-01,Downtown Rowlett,Dallas naming pass (check)
+DFW,rename,community,48113-04-02301-02,Sachse,Dallas naming pass
+DFW,rename,community,48113-04-02301-03,Rowlett (Muddy Creek),Dallas naming pass (check)
+DFW,rename,community,48113-04-02301-06,Rowlett (Lakeside Park),Dallas naming pass (check)
+DFW,rename,community,48113-05-02322-01,Old Town Coppell & Cypress Waters,Dallas naming pass (check)
+DFW,rename,community,48113-05-02322-02,Coppell,Dallas naming pass
+DFW,rename,community,48113-05-02322-03,Valley Ranch,Dallas naming pass
+DFW,rename,community,48113-05-02322-04,Irving (Freeport),Dallas naming pass (check)
+DFW,rename,community,48113-05-02322-05,Las Colinas,Dallas naming pass (check)
+DFW,rename,community,19100-SD049-01,Irving (University of Dallas),Dallas naming pass (check)
+DFW,rename,community,48113-05-02320-01,Irving (Bear Creek),Dallas naming pass (check)
+DFW,rename,community,48113-05-02320-02,Irving (Nimitz High School),Dallas naming pass (check)
+DFW,rename,community,48113-05-02320-03,Irving Heritage District,Dallas naming pass (check)
+DFW,rename,community,48113-05-02321-02,Irving (Harrington Park),Dallas naming pass (check)
+DFW,rename,community,48113-05-02321-03,Irving (Belt Line Road),Dallas naming pass (check)
+DFW,rename,community,48113-05-02321-04,Irving (Irving Mall),Dallas naming pass (check)
+DFW,rename,community,48113-03-02310-01,Carrollton (Trinity Mills),Dallas naming pass
+DFW,rename,community,48113-03-02310-02,Downtown Carrollton,Dallas naming pass (check)
+DFW,rename,community,48113-03-02310-04,Carrollton (Keller Springs),Dallas naming pass (check)
+DFW,rename,community,19100-SD050-01,Farmers Branch,Dallas naming pass
+DFW,rename,community,19100-SD013-01,Bachman Lake (Walnut Hill),Dallas naming pass (check)
+DFW,rename,community,19100-SD013-02,Medical District & Harry Hines,Dallas naming pass (check)
+DFW,rename,community,19100-SD013-03,Preston Hollow & Midway Hollow,Dallas naming pass (check)
+DFW,rename,community,19100-SD013-04,Oak Lawn,Dallas naming pass
+DFW,rename,community,19100-SD013-06,Preston Hollow (NorthPark),Dallas naming pass (check)
+DFW,rename,community,19100-SD014-01,Webb Royal,Dallas naming pass (check)
+DFW,rename,community,19100-SD014-02,Northaven Park & Midway Hills,Dallas naming pass (check)
+DFW,rename,community,19100-SD014-03,Hockaday & Glen Meadow,Dallas naming pass (check)
+DFW,rename,community,19100-SD014-07,Melshire Estates,Dallas naming pass (check)
+DFW,rename,community,19100-SD015-01,Hillcrest Forest,Dallas naming pass (check)
+DFW,rename,community,48113-03-02311-04,Bachman Lake,Dallas naming pass
+DFW,rename,community,48113-03-02312-01,Bluffview & Greenway Parks,Dallas naming pass (check)
+DFW,rename,community,48113-03-02312-05,Love Field West,Dallas naming pass
+DFW,rename,community,19100-SD014-04,Prestonwood (Town Center),Dallas naming pass (check)
+DFW,rename,community,19100-SD014-05,Preston Trail,Dallas naming pass (check)
+DFW,rename,community,19100-SD014-06,Galleria,Dallas naming pass
+DFW,rename,community,48113-06-02309-02,Northwood Hills,Dallas naming pass
+DFW,rename,community,48113-06-02309-03,Prestonwood,Dallas naming pass (check)
+DFW,rename,community,48113-06-02309-04,Spring Valley & Coit,Dallas naming pass (check)
+DFW,rename,community,19100-SD011-01,Victory Park,Dallas naming pass (check)
+DFW,rename,community,19100-SD011-02,Uptown,Dallas naming pass
+DFW,rename,community,48113-03-02313-01,M Streets & Lakewood Heights,Dallas naming pass (check)
+DFW,rename,community,48113-03-02313-02,Upper Greenville,Dallas naming pass (check)
+DFW,rename,community,48113-03-02313-05,Cityplace,Dallas naming pass (check)
+DFW,rename,community,48113-03-02313-06,Knox-Henderson & Lower Greenville,Dallas naming pass
+DFW,rename,community,48113-03-02313-07,Munger Place & Junius Heights,Dallas naming pass
+DFW,rename,community,19100-SD016-01,Merriman Park & Caruth Terrace,Dallas naming pass (check)
+DFW,rename,community,19100-SD016-02,Lakewood & Forest Hills,Dallas naming pass (check)
+DFW,rename,community,19100-SD016-03,Casa Linda & Lochwood,Dallas naming pass (check)
+DFW,rename,community,19100-SD016-04,Casa View,Dallas naming pass (check)
+DFW,rename,community,48113-04-02306-01,Far East Dallas,Dallas naming pass (check)
+DFW,rename,community,48113-04-02306-03,Alger Park & Ash Creek,Dallas naming pass (check)
+DFW,rename,community,48113-04-02306-04,Casa View (Ferguson Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD009-03,Singing Hills,Dallas naming pass
+DFW,rename,community,19100-SD011-03,UNT Dallas & University Hills,Dallas naming pass (check)
+DFW,rename,community,19100-SD011-04,Highland Hills,Dallas naming pass
+DFW,rename,community,19100-SD012-01,Pleasant Grove (C.F. Hawn),Dallas naming pass (check)
+DFW,rename,community,19100-SD012-02,Pleasant Grove (Lake June),Dallas naming pass (check)
+DFW,rename,community,19100-SD012-03,Pleasant Grove (Buckner Blvd),Dallas naming pass
+DFW,rename,community,19100-SD012-04,Pleasant Grove (St. Augustine),Dallas naming pass (check)
+DFW,rename,community,19100-SD012-05,Pleasant Grove (Prairie Creek),Dallas naming pass (check)
+DFW,rename,community,48113-01-02314-01,Oak Cliff (Dallas Zoo),Dallas naming pass (check)
+DFW,rename,community,48113-01-02314-02,South Oak Cliff,Dallas naming pass
+DFW,rename,community,48113-01-02314-03,Cedar Crest,Dallas naming pass (check)
+DFW,rename,community,48113-02-02304-02,Rylie,Dallas naming pass (check)
+DFW,rename,community,48113-02-02305-03,Scyene,Dallas naming pass (check)
+DFW,rename,community,48113-02-02314-03,South Dallas,Dallas naming pass
+DFW,rename,community,48113-02-02314-04,Piedmont,Dallas naming pass (check)
+DFW,rename,community,19100-SD026-02,Hutchins & Joppa,Dallas naming pass (check)
+DFW,rename,community,19100-SD026-03,Wilmer & Kleberg,Dallas naming pass
+DFW,rename,community,19100-SD025-01,Duncanville (Main Street),Dallas naming pass
+DFW,rename,community,48113-01-02318-03,Duncanville (I-20),Dallas naming pass (check)
+DFW,rename,community,48113-01-02318-05,Cedar Hill (Downtown),Dallas naming pass (check)
+DFW,rename,community,48113-01-02318-06,Cedar Hill (Dogwood Canyon),Dallas naming pass (check)
+DFW,rename,community,19100-SD025-02,DeSoto (Thorntree),Dallas naming pass
+DFW,rename,community,19100-SD026-01,Lancaster (Cedar Valley),Dallas naming pass
+DFW,rename,community,48113-01-02317-02,DeSoto (Town Center),Dallas naming pass
+DFW,rename,community,48113-01-02317-03,DeSoto (Belt Line),Dallas naming pass (check)
+DFW,rename,community,48113-01-02317-05,Lancaster (Town Square),Dallas naming pass (check)
+DFW,rename,community,19100-SD009-02,Dallas (Wheatland Road),Dallas naming pass (check)
+DFW,rename,community,48113-01-02316-01,Kimball,Dallas naming pass (check)
+DFW,rename,community,48113-01-02316-02,Kiestwood,Dallas naming pass (check)
+DFW,rename,community,48113-01-02316-03,Five Mile Creek,Dallas naming pass (check)
+DFW,rename,community,48113-01-02316-04,Wynnewood,Dallas naming pass (check)
+DFW,rename,community,48113-01-02316-05,Red Bird,Dallas naming pass
+DFW,rename,community,48113-01-02316-06,Wolf Creek,Dallas naming pass (check)
+DFW,rename,community,48113-01-02318-02,Mountain Creek,Dallas naming pass
+DFW,rename,community,19100-SD010-01,Stevens Park,Dallas naming pass (check)
+DFW,rename,community,19100-SD010-02,Hampton Hills,Dallas naming pass (check)
+DFW,rename,community,19100-SD010-03,Elmwood & Polk-Vernon,Dallas naming pass (check)
+DFW,rename,community,19100-SD010-04,Kessler Park & Winnetka Heights,Dallas naming pass
+DFW,rename,community,19100-SD010-05,Bishop Arts & Lake Cliff,Dallas naming pass (check)
+DFW,rename,community,48113-01-02315-01,West Dallas,Dallas naming pass
+DFW,rename,community,48113-01-02315-02,Arcadia Park,Dallas naming pass
+DFW,rename,community,48113-01-02315-03,Cockrell Hill & Beverly Hills,Dallas naming pass (check)
+DFW,rename,community,19100-SD005-04,Downtown Fort Worth,Dallas naming pass (check)
+DFW,rename,community,48439-01-02515-04,Cultural District & Arlington Heights,Dallas naming pass (check)
+DFW,rename,community,48085-01-01902-05,Legacy & West Plano,Dallas naming pass (check)
+DFW,rename,community,19100-SD048-01,Las Colinas Urban Center,Dallas naming pass (check)
+DFW,rename,community,48085-01-01901-05,CityLine & Galatyn Park,Dallas naming pass (check)
+DFW,rename,community,19100-SD018-07,Lake Dallas & Hickory Creek,Dallas naming pass
+DFW,rename,community,19100-SD002-01,Rockwall (Downtown),Dallas naming pass (check)
+DFW,rename,community,48397-01,Rowlett (Waterview),Dallas naming pass (check)
+DFW,rename,community,48397-04,Rockwall (The Harbor),Dallas naming pass (check)
+DFW,rename,community,19100-SD004-01,Caddo Mills,Dallas naming pass
+DFW,rename,community,19100-SD004-02,Royse City (Verandah),Dallas naming pass (check)
+DFW,rename,community,19100-SD004-04,Greenville (Downtown),Dallas naming pass (check)
+DFW,rename,community,19100-SD004-05,Greenville (Majors Field),Dallas naming pass (check)
+DFW,rename,community,19100-SD004-06,Commerce & Lone Oak,Dallas naming pass
+DFW,rename,community,19100-SD033-01,Godley,Dallas naming pass
+DFW,rename,community,19100-SD033-02,Joshua (Chisholm Trail Parkway),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-03,Cleburne (Lake Pat Cleburne),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-04,Downtown Cleburne,Dallas naming pass
+DFW,rename,community,19100-SD033-05,Cleburne (Nolan River Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-06,Burleson (Hulen Street),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-07,Joshua,Dallas naming pass
+DFW,rename,community,19100-SD033-08,Burleson (Old Town),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-09,Burleson (Hidden Creek),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-10,Alvarado (Alvarado Park Lake),Dallas naming pass (check)
+DFW,rename,community,19100-SD033-11,Grandview,Dallas naming pass
+DFW,rename,community,19100-SD033-14,Mansfield (South Pointe),Dallas naming pass (check)
+DFW,rename,community,19100-SD001-01,Midlothian (US 67),Dallas naming pass (check)
+DFW,rename,community,19100-SD001-02,Midlothian (Downtown),Dallas naming pass (check)
+DFW,rename,community,19100-SD001-03,Midlothian (Lawson Farms),Dallas naming pass (check)
+DFW,rename,community,19100-SD001-05,Ovilla & Oak Leaf,Dallas naming pass (check)
+DFW,rename,community,19100-SD001-06,Red Oak,Dallas naming pass
+DFW,rename,community,19100-SD001-07,Pecan Hill,Dallas naming pass (check)
+DFW,rename,community,19100-SD001-10,Palmer & Bristol,Dallas naming pass (check)
+DFW,rename,community,19100-SD001-04,Italy & Maypearl,Dallas naming pass
+DFW,rename,community,19100-SD001-08,Bardwell Lake,Dallas naming pass (check)
+DFW,rename,community,48139-05,Waxahachie (Downtown),Dallas naming pass
+DFW,rename,community,48139-06,Waxahachie (North Grove),Dallas naming pass (check)
+DFW,rename,community,19100-SD003-01,Forney (Downtown),Dallas naming pass (check)
+DFW,rename,community,19100-SD003-02,Travis Ranch,Dallas naming pass
+DFW,rename,community,19100-SD003-03,Heartland,Dallas naming pass
+DFW,rename,community,19100-SD003-04,Forney (Devonshire),Dallas naming pass
+DFW,rename,community,19100-SD003-06,Forney (Gateway Parks),Dallas naming pass
+DFW,rename,community,19100-SD003-07,Windmill Farms,Dallas naming pass (check)
+DFW,rename,community,19100-SD003-08,Talty & Post Oak Bend,Dallas naming pass (check)
+DFW,rename,community,19100-SD003-10,Poetry & Elmo,Dallas naming pass (check)
+DFW,rename,community,19100-SD003-12,Kaufman (East),Dallas naming pass (check)
+DFW,rename,community,19100-SD032-01,Brock & Millsap,Dallas naming pass
+DFW,rename,community,19100-SD032-02,Tin Top & Western Lake,Dallas naming pass (check)
+DFW,rename,community,19100-SD032-03,Weatherford (Downtown),Dallas naming pass
+DFW,rename,community,19100-SD032-04,Hudson Oaks & East Weatherford,Dallas naming pass (check)
+DFW,rename,community,19100-SD032-05,Springtown,Dallas naming pass
+DFW,rename,community,19100-SD032-10,Azle (Sanctuary),Dallas naming pass (check)
+DFW,rename,community,19100-SD032-12,Reno,Dallas naming pass (check)
+DFW,rename,community,19100-SD032-08,Alvord & Chico,Dallas naming pass
+DFW,rename,community,19100-SD032-11,Decatur,Dallas naming pass
+DFW,rename,community,19100-SD021-01,Haltom City,Dallas naming pass
+DFW,rename,community,19100-SD021-02,Richland Hills & Snow Heights,Dallas naming pass (check)
+DFW,rename,community,19100-SD021-03,North Richland Hills (Iron Horse),Dallas naming pass (check)
+DFW,rename,community,19100-SD021-04,North Richland Hills (Boulevard 26),Dallas naming pass (check)
+DFW,rename,community,19100-SD021-05,Smithfield & HomeTown,Dallas naming pass (check)
+DFW,rename,community,48439-02-02509-04,Hurst,Dallas naming pass
+DFW,rename,community,19100-SD023-01,Bedford (Boys Ranch),Dallas naming pass (check)
+DFW,rename,community,19100-SD023-02,Euless (Midway Park),Dallas naming pass (check)
+DFW,rename,community,48439-02-02501-05,Euless (Glade Parks),Dallas naming pass
+DFW,rename,community,48439-02-02502-01,Bedford (Central Drive),Dallas naming pass (check)
+DFW,rename,community,48439-02-02502-03,Euless (Bear Creek),Dallas naming pass (check)
+DFW,rename,community,19100-SD008-06,Mansfield (Historic Downtown),Dallas naming pass
+DFW,rename,community,48439-01-02506-05,Burleson (Tarrant County),Dallas naming pass (check)
+DFW,rename,community,48439-03-02505-04,Mansfield (US 287),Dallas naming pass (check)
+DFW,rename,community,48439-03-02505-06,Mansfield (Lake Ridge),Dallas naming pass (check)
+DFW,rename,community,19100-SD028-01,Dalworthington Gardens,Dallas naming pass
+DFW,rename,community,19100-SD029-01,Arlington (Bowman Springs),Dallas naming pass (check)
+DFW,rename,community,19100-SD029-02,Arlington (Little Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD029-03,Arlington (Tierra Verde),Dallas naming pass (check)
+DFW,rename,community,19100-SD029-04,Arlington (Martin High School),Dallas naming pass (check)
+DFW,rename,community,48439-03-02504-01,Arlington (South Cooper),Dallas naming pass (check)
+DFW,rename,community,48439-03-02504-03,Arlington (Webb),Dallas naming pass (check)
+DFW,rename,community,48439-03-02504-05,Arlington (South),Dallas naming pass (check)
+DFW,rename,community,48439-03-02507-02,Arlington (Randol Mill),Dallas naming pass (check)
+DFW,rename,community,48439-03-02503-02,Arlington (Entertainment District),Dallas naming pass
+DFW,rename,community,48439-03-02503-04,Arlington (Arkansas Lane),Dallas naming pass (check)
+DFW,rename,community,48439-03-02503-05,Arlington (New York Avenue),Dallas naming pass (check)
+DFW,rename,community,48439-03-02503-06,Arlington (GM Assembly Plant),Dallas naming pass (check)
+DFW,rename,community,19100-SD020-05,CentrePort & River Trails,Dallas naming pass (check)
+DFW,rename,community,48439-03-02502-01,Arlington (Viridian),Dallas naming pass
+DFW,rename,community,48439-03-02502-03,Arlington (River Legacy),Dallas naming pass
+DFW,rename,community,19100-SD031-01,Grand Prairie (Great Southwest),Dallas naming pass (check)
+DFW,rename,community,48439-03-02503-07,Grand Prairie (SH 360),Dallas naming pass (check)
+DFW,rename,community,48439-03-02504-04,Grand Prairie (Camp Wisdom),Dallas naming pass (check)
+DFW,rename,community,48439-03-02505-05,Mira Lagos,Dallas naming pass (check)
+DFW,rename,community,19100-SD008-01,Chisholm Trail Ranch & Tavolo Park,Dallas naming pass (check)
+DFW,rename,community,19100-SD037-08,Rockwood & River District,Dallas naming pass (check)
+DFW,rename,community,48439-01-02514-05,Mira Vista & Cityview,Dallas naming pass (check)
+DFW,rename,community,19100-SD005-03,Summer Creek & Candleridge,Dallas naming pass (check)
+DFW,rename,community,19100-SD006-01,South Hills,Dallas naming pass
+DFW,rename,community,19100-SD006-03,Garden Acres,Dallas naming pass (check)
+DFW,rename,community,19100-SD006-05,Fort Worth (Everman Parkway),Dallas naming pass (check)
+DFW,rename,community,48439-01-02506-02,Meadow Creek & Willow Creek,Dallas naming pass (check)
+DFW,rename,community,19100-SD007-01,Glen Park & Echo Heights,Dallas naming pass
+DFW,rename,community,19100-SD007-02,Stop Six,Dallas naming pass (check)
+DFW,rename,community,19100-SD007-03,Handley,Dallas naming pass
+DFW,rename,community,19100-SD020-03,Ryanwood,Dallas naming pass
+DFW,rename,community,48439-01-02508-02,Meadowbrook,Dallas naming pass
+DFW,rename,community,19100-SD005-01,Chapel Creek & Walsh Ranch,Dallas naming pass (check)
+DFW,rename,community,19100-SD037-02,Fort Worth (Silver Creek),Dallas naming pass (check)
+DFW,rename,community,19100-SD037-04,Fort Worth (Eagle Mountain Lake),Dallas naming pass (check)
+DFW,rename,community,19100-SD037-06,Fort Worth (Lake Worth),Dallas naming pass (check)
+DFW,rename,community,19100-SD037-10,Alliance & Bonds Ranch,Dallas naming pass (check)
+DFW,rename,community,48439-01-02516-04,Marine Creek & Lake Country,Dallas naming pass (check)
+DFW,rename,community,48439-02-02516-01,Fort Worth (Haslet),Dallas naming pass (check)
+DFW,rename,community,19100-SD037-07,River Oaks & Sansom Park,Dallas naming pass
+DFW,rename,community,19100-SD020-01,Fossil Creek,Dallas naming pass (check)
+DFW,rename,community,19100-SD038-01,Fort Worth (Bailey Boswell Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD038-02,Fort Worth (Blue Mound Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD038-03,Fort Worth (Harmon Road),Dallas naming pass (check)
+DFW,rename,community,19100-SD038-04,Heritage,Dallas naming pass (check)
+DFW,rename,community,19100-SD038-05,Fort Worth (Ray White Road),Dallas naming pass (check)
+DFW,rename,community,48439-02-02511-02,Woodland Springs,Dallas naming pass (check)
+DFW,rename,community,48439-02-02511-03,Park Glen,Dallas naming pass (check)
+DFW,rename,community,48439-02-02511-04,Summerfields,Dallas naming pass (check)
+DFW,rename,community,48439-02-02510-01,Keller (Hidden Lakes),Dallas naming pass (check)
+DFW,rename,community,48439-02-02510-02,Keller (Town Center),Dallas naming pass
+DFW,rename,community,19100-SD022-01,Grapevine (Main Street),Dallas naming pass
+DFW,rename,community,19100-SD022-02,Grapevine (Lake Grapevine),Dallas naming pass
+DFW,rename,community,48439-02-02501-04,Grapevine (Parr Park),Dallas naming pass (check)

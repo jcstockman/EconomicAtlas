@@ -1,0 +1,386 @@
+flag,op,ids,note
+DFW,new_sd,NEWSD101,Denton: Downtown & Universities
+DFW,new_sd,NEWSD102,Fort Worth: Downtown & Near Southside
+DFW,new_sd,NEWSD103,Park Cities & Preston Hollow
+DFW,move_c,19100-SD008-03 19100-SD083,Dallas review
+DFW,move_c,19100-SD014-07 19100-SD069,Dallas review
+DFW,move_c,19100-SD015-01 19100-SD069,Dallas review
+DFW,move_c,19100-SD031-01 19100-SD024,Dallas review
+DFW,move_c,19100-SD050-01 19100-SD066,Dallas review
+DFW,move_c,19100-SD052-03 19100-SD045,Dallas review
+DFW,move_c,48085-01-01901-05 19100-SD045,Dallas review
+DFW,move_c,48439-03-02503-07 19100-SD024,Dallas review
+DFW,move_c,48439-03-02504-04 19100-SD024,Dallas review
+DFW,move_c,48439-03-02505-05 19100-SD024,Dallas review
+DFW,rename,subdistrict 19100-SD024,Grand Prairie
+DFW,rename,subdistrict 19100-SD059,Corinth & Greater Denton
+DFW,rename,subdistrict 19100-SD066,"Farmers Branch, Addison & South Carrollton"
+DFW,rename,subdistrict 19100-SD068,Dallas: Northwest Dallas & Love Field
+DFW,rename,subdistrict 19100-SD077,"Mansfield, Crowley & Kennedale"
+DFW,rename,subdistrict 19100-SD083,Fort Worth: South Side & Wedgwood
+DFW,move_sd,NEWSD101 19100-D42,Dallas review
+DFW,move_sd,NEWSD103 19100-D54,Dallas review
+DFW,move_sd,NEWSD102 19100-D57,Dallas review
+DFW,move_sd,19100-SD099 19100-D62,Dallas review
+DFW,move_sd,19100-SD094 19100-D64,Dallas review
+DFW,move_sd,19100-SD095 19100-D64,Dallas review
+DFW,rename,district 19100-D56,"Arlington, Mansfield & Crowley"
+DFW,rename,district 19100-D62,Dallas: Oak Cliff & Pleasant Grove
+DFW,rename,district 19100-D64,"Grand Prairie, Red Bird & Best Southwest"
+DFW,move_d,19100-D56 19100-S20,Mid-Cities
+DFW,move_d,19100-D59 19100-S18,East Dallas County
+DFW,move_d,19100-D61 19100-S20,Dallas review
+DFW,move_d,19100-D62 19100-S19,South Dallas County
+DFW,move_d,19100-D64 19100-S19,Dallas review
+DFW,move_d,19100-D65 19100-S21,"Johnson, Parker & Wise"
+DFW,move_d,19100-D66 19100-S21,Dallas review
+DFW,rename,submetro 19100-S15,Dallas: Central & North
+DFW,rename,submetro 19100-S16,Fort Worth
+DFW,rename,submetro 19100-S17,"Ellis, Kaufman, Rockwall & Hunt"
+DFW,rename,community 19100-SD034-01,Richwoods
+DFW,rename,community 48085-02-01908-04,Frisco (Panther Creek)
+DFW,rename,community 48085-03-01909-03,Frisco (Custer Rd)
+DFW,rename,community 48085-03-01909-04,Frisco (The Star)
+DFW,rename,community 48085-03-01909-05,Frisco (Lebanon Rd)
+DFW,rename,community 19100-SD035-01,Downtown Prosper
+DFW,rename,community 19100-SD035-02,Prosper (Whitley Place)
+DFW,rename,community 19100-SD035-03,Celina
+DFW,rename,community 48085-02-01908-01,Light Farms & Legacy Hills
+DFW,rename,community 19100-SD036-01,Westridge
+DFW,rename,community 19100-SD036-02,Craig Ranch (Eldorado Pkwy)
+DFW,rename,community 19100-SD036-03,Stonebridge Ranch (Custer Rd)
+DFW,rename,community 19100-SD036-04,Craig Ranch
+DFW,rename,community 19100-SD036-05,Painted Tree
+DFW,rename,community 19100-SD036-06,Stonebridge Ranch (Lake Forest)
+DFW,rename,community 19100-SD036-07,McKinney (Collin McKinney Pkwy)
+DFW,rename,community 48085-02-01905-03,McKinney (Collin College)
+DFW,rename,community 48085-02-01905-04,Downtown McKinney
+DFW,rename,community 48085-02-01905-06,McKinney (Gabe Nesbitt Park)
+DFW,rename,community 48085-02-01905-07,McKinney (Towne Lake)
+DFW,rename,community 19100-SD039-01,Castle Hills & Lewisville Lake
+DFW,rename,community 48121-01-02002-01,Lewisville (Lewisville HS)
+DFW,rename,community 48121-01-02002-03,Lewisville (Valley Ridge)
+DFW,rename,community 48121-01-02002-04,Lewisville (Round Grove Rd)
+DFW,rename,community 48121-01-02002-05,Vista Ridge
+DFW,rename,community 19100-SD043-02,Woodbridge
+DFW,rename,community 48085-02-01907b-04,Wylie (Wylie East HS)
+DFW,rename,community 48085-02-01907b-05,Downtown Wylie
+DFW,rename,community 19100-SD017-01,Harriet Creek Ranch
+DFW,rename,community 19100-SD017-02,Roanoke
+DFW,rename,community 19100-SD019-01,Sendera Ranch
+DFW,rename,community 19100-SD019-05,Silverado & Cross Roads
+DFW,rename,community 19100-SD019-10,Sandbrock Ranch
+DFW,rename,community 19100-SD019-11,Windsong Ranch
+DFW,rename,community 19100-SD018-02,Denton (UNT)
+DFW,rename,community 19100-SD018-03,Sanger & Krum
+DFW,rename,community 19100-SD018-04,Downtown Denton & TWU
+DFW,rename,community 19100-SD018-06,Corinth
+DFW,rename,community 48121-01-02005-01,Denton (North Lakes Park)
+DFW,rename,community 48121-01-02005-03,Denton (Golden Triangle Mall)
+DFW,rename,community 48121-01-02005-04,Denton (Mayhill Rd)
+DFW,rename,community 48121-01-02005-05,Denton (Teasley Ln)
+DFW,rename,community 48121-01-02006-03,Denton (Ryan HS)
+DFW,rename,community 19100-SD017-03,Flower Mound (Long Prairie Rd)
+DFW,rename,community 19100-SD017-04,Flower Mound (Cross Timbers Rd)
+DFW,rename,community 48121-01-02003-04,Wellington & Bridlewood
+DFW,rename,community 48121-01-02003-08,Lakeside DFW
+DFW,rename,community 19100-SD019-07,Paloma Creek South
+DFW,rename,community 19100-SD019-08,Union Park
+DFW,rename,community 19100-SD041-01,Little Elm (Lakefront)
+DFW,rename,community 19100-SD041-02,Little Elm (Eldorado Pkwy)
+DFW,rename,community 48121-02-02004-02,Little Elm (FM 423)
+DFW,rename,community 19100-SD040-01,Carrollton (Hebron Station)
+DFW,rename,community 19100-SD040-04,Carrollton (Hebron HS)
+DFW,rename,community 48121-02-02001-04,Indian Creek
+DFW,rename,community 48121-02-02001-05,Timberglen
+DFW,rename,community 19100-SD040-02,The Colony (Stewart Creek)
+DFW,rename,community 19100-SD040-05,Austin Ranch & Grandscape
+DFW,rename,community 19100-SD041-03,Phillips Creek Ranch & Frisco Lakes
+DFW,rename,community 19100-SD041-04,Grayhawk & The Trails
+DFW,rename,community 19100-SD041-05,Edgestone
+DFW,rename,community 19100-SD041-06,Newman Village
+DFW,rename,community 19100-SD041-07,Hollyhock & Fields
+DFW,rename,community 19100-SD041-08,Stonebriar
+DFW,rename,community 48085-01-01901-01,Bent Tree North
+DFW,rename,community 48085-01-01901-02,Far North Dallas (Frankford Rd)
+DFW,rename,community 48085-01-01901-03,Preston Highlands & Renner
+DFW,rename,community 48085-01-01902-01,Russell Creek
+DFW,rename,community 48085-01-01902-02,Deerfield
+DFW,rename,community 48085-01-01902-03,Ridgeview Ranch
+DFW,rename,community 48085-01-01902-04,Willow Bend
+DFW,rename,community 19100-SD051-01,Old Shepard Place
+DFW,rename,community 19100-SD052-01,Collin Creek
+DFW,rename,community 19100-SD052-02,Los Rios
+DFW,rename,community 48085-01-01903-01,Plano (Hedgcoxe Rd)
+DFW,rename,community 48085-01-01903-02,Plano (Plano Senior High)
+DFW,rename,community 48085-01-01903-03,Chase Oaks
+DFW,rename,community 48085-01-01903-04,Plano (Collin College)
+DFW,rename,community 48085-01-01903-05,Plano (Bob Woodruff Park)
+DFW,rename,community 48085-01-01904-05,Plano (Oak Point Park)
+DFW,rename,community 19100-SD052-03,Richardson (Breckinridge Park)
+DFW,rename,community 48085-01-01904-01,Allen (Watters Creek)
+DFW,rename,community 48085-01-01904-02,Twin Creeks
+DFW,rename,community 48085-01-01904-03,Allen (Bethany Lakes)
+DFW,rename,community 48085-01-01904-04,Allen (Allen Heights)
+DFW,rename,community 48085-02-01907b-02,Allen (Celebration Park)
+DFW,rename,community 19100-SD044-01,Inspiration & St. Paul
+DFW,rename,community 19100-SD044-02,Princeton
+DFW,rename,community 19100-SD044-03,Lowry Crossing & Southridge
+DFW,rename,community 19100-SD044-04,Elevon
+DFW,rename,community 19100-SD044-05,Lavon & Josephine
+DFW,rename,community 19100-SD015-02,Vickery Meadow (Walnut Hill)
+DFW,rename,community 19100-SD015-03,Vickery Meadow
+DFW,rename,community 19100-SD015-04,Vickery Meadow (Skillman)
+DFW,rename,community 19100-SD015-05,Hamilton Park & Richland College
+DFW,rename,community 19100-SD015-06,Lake Highlands North
+DFW,rename,community 48113-04-02302-01,Highland Meadows
+DFW,rename,community 48113-06-02307-01,Moss Farm & Forest Meadow
+DFW,rename,community 48113-06-02307-03,Forest Audelia
+DFW,rename,community 48113-06-02307-04,Lake Highlands
+DFW,rename,community 19100-SD024-01,Grand Prairie (Joe Pool Lake)
+DFW,rename,community 48113-01-02319-01,Grand Prairie (Epic Central)
+DFW,rename,community 48113-01-02319-03,Grand Prairie (Prairie Lakes)
+DFW,rename,community 48113-05-02320-04,Grand Prairie (Lone Star Park)
+DFW,rename,community 19100-SD027-01,Mesquite (Vanston Park)
+DFW,rename,community 19100-SD027-02,Mesquite (West Mesquite HS)
+DFW,rename,community 19100-SD027-03,Balch Springs
+DFW,rename,community 19100-SD027-04,Mesquite (Town East)
+DFW,rename,community 48113-02-02303-04,Mesquite (Poteet High School)
+DFW,rename,community 48113-02-02303-05,Mesquite (Metro Airport)
+DFW,rename,community 48113-02-02305-01,Mesquite (Eastfield College)
+DFW,rename,community 19100-SD045-01,Richardson (Huffhines Park)
+DFW,rename,community 48113-06-02309-01,Canyon Creek
+DFW,rename,community 48113-06-02309-05,Richardson Heights
+DFW,rename,community 19100-SD046-01,Garland (Jupiter Road)
+DFW,rename,community 19100-SD046-02,Downtown Garland
+DFW,rename,community 19100-SD046-03,Garland (Duck Creek)
+DFW,rename,community 19100-SD046-04,Garland (Bobtown Road) & Sunnyvale
+DFW,rename,community 48113-04-02301-01,Garland (Firewheel Town Center)
+DFW,rename,community 48113-04-02301-04,Garland (Rowlett Creek Preserve)
+DFW,rename,community 48113-04-02302-02,Garland (Kingsley Road)
+DFW,rename,community 48113-04-02302-03,Garland (Centerville Road)
+DFW,rename,community 48113-04-02302-05,Garland (Lake Ray Hubbard)
+DFW,rename,community 48113-04-02308-01,Garland (Shiloh Road)
+DFW,rename,community 48113-04-02308-03,Garland (Spring Creek Preserve)
+DFW,rename,community 48113-04-02308-04,Firewheel
+DFW,rename,community 48113-04-02308-05,Garland (Miller Road)
+DFW,rename,community 19100-SD047-01,Downtown Rowlett
+DFW,rename,community 48113-04-02301-02,Sachse
+DFW,rename,community 48113-04-02301-03,Rowlett (Muddy Creek)
+DFW,rename,community 48113-04-02301-06,Rowlett (Lakeside Park)
+DFW,rename,community 48113-05-02322-01,Old Town Coppell & Cypress Waters
+DFW,rename,community 48113-05-02322-02,Coppell
+DFW,rename,community 48113-05-02322-03,Valley Ranch
+DFW,rename,community 48113-05-02322-04,Irving (Freeport)
+DFW,rename,community 48113-05-02322-05,Las Colinas
+DFW,rename,community 19100-SD049-01,Irving (University of Dallas)
+DFW,rename,community 48113-05-02320-01,Irving (Bear Creek)
+DFW,rename,community 48113-05-02320-02,Irving (Nimitz High School)
+DFW,rename,community 48113-05-02320-03,Irving Heritage District
+DFW,rename,community 48113-05-02321-02,Irving (Harrington Park)
+DFW,rename,community 48113-05-02321-03,Irving (Belt Line Road)
+DFW,rename,community 48113-05-02321-04,Irving (Irving Mall)
+DFW,rename,community 48113-03-02310-01,Carrollton (Trinity Mills)
+DFW,rename,community 48113-03-02310-02,Downtown Carrollton
+DFW,rename,community 48113-03-02310-04,Carrollton (Keller Springs)
+DFW,rename,community 19100-SD050-01,Farmers Branch
+DFW,rename,community 19100-SD013-01,Bachman Lake (Walnut Hill)
+DFW,rename,community 19100-SD013-02,Medical District & Harry Hines
+DFW,rename,community 19100-SD013-03,Preston Hollow & Midway Hollow
+DFW,rename,community 19100-SD013-04,Oak Lawn
+DFW,rename,community 19100-SD013-06,Preston Hollow (NorthPark)
+DFW,rename,community 19100-SD014-01,Webb Royal
+DFW,rename,community 19100-SD014-02,Northaven Park & Midway Hills
+DFW,rename,community 19100-SD014-03,Hockaday & Glen Meadow
+DFW,rename,community 19100-SD014-07,Melshire Estates
+DFW,rename,community 19100-SD015-01,Hillcrest Forest
+DFW,rename,community 48113-03-02311-04,Bachman Lake
+DFW,rename,community 48113-03-02312-01,Bluffview & Greenway Parks
+DFW,rename,community 48113-03-02312-05,Love Field West
+DFW,rename,community 19100-SD014-04,Prestonwood (Town Center)
+DFW,rename,community 19100-SD014-05,Preston Trail
+DFW,rename,community 19100-SD014-06,Galleria
+DFW,rename,community 48113-06-02309-02,Northwood Hills
+DFW,rename,community 48113-06-02309-03,Prestonwood
+DFW,rename,community 48113-06-02309-04,Spring Valley & Coit
+DFW,rename,community 19100-SD011-01,Victory Park
+DFW,rename,community 19100-SD011-02,Uptown
+DFW,rename,community 48113-03-02313-01,M Streets & Lakewood Heights
+DFW,rename,community 48113-03-02313-02,Upper Greenville
+DFW,rename,community 48113-03-02313-05,Cityplace
+DFW,rename,community 48113-03-02313-06,Knox-Henderson & Lower Greenville
+DFW,rename,community 48113-03-02313-07,Munger Place & Junius Heights
+DFW,rename,community 19100-SD016-01,Merriman Park & Caruth Terrace
+DFW,rename,community 19100-SD016-02,Lakewood & Forest Hills
+DFW,rename,community 19100-SD016-03,Casa Linda & Lochwood
+DFW,rename,community 19100-SD016-04,Casa View
+DFW,rename,community 48113-04-02306-01,Far East Dallas
+DFW,rename,community 48113-04-02306-03,Alger Park & Ash Creek
+DFW,rename,community 48113-04-02306-04,Casa View (Ferguson Road)
+DFW,rename,community 19100-SD009-03,Singing Hills
+DFW,rename,community 19100-SD011-03,UNT Dallas & University Hills
+DFW,rename,community 19100-SD011-04,Highland Hills
+DFW,rename,community 19100-SD012-01,Pleasant Grove (C.F. Hawn)
+DFW,rename,community 19100-SD012-02,Pleasant Grove (Lake June)
+DFW,rename,community 19100-SD012-03,Pleasant Grove (Buckner Blvd)
+DFW,rename,community 19100-SD012-04,Pleasant Grove (St. Augustine)
+DFW,rename,community 19100-SD012-05,Pleasant Grove (Prairie Creek)
+DFW,rename,community 48113-01-02314-01,Oak Cliff (Dallas Zoo)
+DFW,rename,community 48113-01-02314-02,South Oak Cliff
+DFW,rename,community 48113-01-02314-03,Cedar Crest
+DFW,rename,community 48113-02-02304-02,Rylie
+DFW,rename,community 48113-02-02305-03,Scyene
+DFW,rename,community 48113-02-02314-03,South Dallas
+DFW,rename,community 48113-02-02314-04,Piedmont
+DFW,rename,community 19100-SD026-02,Hutchins & Joppa
+DFW,rename,community 19100-SD026-03,Wilmer & Kleberg
+DFW,rename,community 19100-SD025-01,Duncanville (Main Street)
+DFW,rename,community 48113-01-02318-03,Duncanville (I-20)
+DFW,rename,community 48113-01-02318-05,Cedar Hill (Downtown)
+DFW,rename,community 48113-01-02318-06,Cedar Hill (Dogwood Canyon)
+DFW,rename,community 19100-SD025-02,DeSoto (Thorntree)
+DFW,rename,community 19100-SD026-01,Lancaster (Cedar Valley)
+DFW,rename,community 48113-01-02317-02,DeSoto (Town Center)
+DFW,rename,community 48113-01-02317-03,DeSoto (Belt Line)
+DFW,rename,community 48113-01-02317-05,Lancaster (Town Square)
+DFW,rename,community 19100-SD009-02,Dallas (Wheatland Road)
+DFW,rename,community 48113-01-02316-01,Kimball
+DFW,rename,community 48113-01-02316-02,Kiestwood
+DFW,rename,community 48113-01-02316-03,Five Mile Creek
+DFW,rename,community 48113-01-02316-04,Wynnewood
+DFW,rename,community 48113-01-02316-05,Red Bird
+DFW,rename,community 48113-01-02316-06,Wolf Creek
+DFW,rename,community 48113-01-02318-02,Mountain Creek
+DFW,rename,community 19100-SD010-01,Stevens Park
+DFW,rename,community 19100-SD010-02,Hampton Hills
+DFW,rename,community 19100-SD010-03,Elmwood & Polk-Vernon
+DFW,rename,community 19100-SD010-04,Kessler Park & Winnetka Heights
+DFW,rename,community 19100-SD010-05,Bishop Arts & Lake Cliff
+DFW,rename,community 48113-01-02315-01,West Dallas
+DFW,rename,community 48113-01-02315-02,Arcadia Park
+DFW,rename,community 48113-01-02315-03,Cockrell Hill & Beverly Hills
+DFW,rename,community 19100-SD005-04,Downtown Fort Worth
+DFW,rename,community 48439-01-02515-04,Cultural District & Arlington Heights
+DFW,rename,community 48085-01-01902-05,Legacy & West Plano
+DFW,rename,community 19100-SD048-01,Las Colinas Urban Center
+DFW,rename,community 48085-01-01901-05,CityLine & Galatyn Park
+DFW,rename,community 19100-SD018-07,Lake Dallas & Hickory Creek
+DFW,rename,community 19100-SD002-01,Rockwall (Downtown)
+DFW,rename,community 48397-01,Rowlett (Waterview)
+DFW,rename,community 48397-04,Rockwall (The Harbor)
+DFW,rename,community 19100-SD004-01,Caddo Mills
+DFW,rename,community 19100-SD004-02,Royse City (Verandah)
+DFW,rename,community 19100-SD004-04,Greenville (Downtown)
+DFW,rename,community 19100-SD004-05,Greenville (Majors Field)
+DFW,rename,community 19100-SD004-06,Commerce & Lone Oak
+DFW,rename,community 19100-SD033-01,Godley
+DFW,rename,community 19100-SD033-02,Joshua (Chisholm Trail Parkway)
+DFW,rename,community 19100-SD033-03,Cleburne (Lake Pat Cleburne)
+DFW,rename,community 19100-SD033-04,Downtown Cleburne
+DFW,rename,community 19100-SD033-05,Cleburne (Nolan River Road)
+DFW,rename,community 19100-SD033-06,Burleson (Hulen Street)
+DFW,rename,community 19100-SD033-07,Joshua
+DFW,rename,community 19100-SD033-08,Burleson (Old Town)
+DFW,rename,community 19100-SD033-09,Burleson (Hidden Creek)
+DFW,rename,community 19100-SD033-10,Alvarado (Alvarado Park Lake)
+DFW,rename,community 19100-SD033-11,Grandview
+DFW,rename,community 19100-SD033-14,Mansfield (South Pointe)
+DFW,rename,community 19100-SD001-01,Midlothian (US 67)
+DFW,rename,community 19100-SD001-02,Midlothian (Downtown)
+DFW,rename,community 19100-SD001-03,Midlothian (Lawson Farms)
+DFW,rename,community 19100-SD001-05,Ovilla & Oak Leaf
+DFW,rename,community 19100-SD001-06,Red Oak
+DFW,rename,community 19100-SD001-07,Pecan Hill
+DFW,rename,community 19100-SD001-10,Palmer & Bristol
+DFW,rename,community 19100-SD001-04,Italy & Maypearl
+DFW,rename,community 19100-SD001-08,Bardwell Lake
+DFW,rename,community 48139-05,Waxahachie (Downtown)
+DFW,rename,community 48139-06,Waxahachie (North Grove)
+DFW,rename,community 19100-SD003-01,Forney (Downtown)
+DFW,rename,community 19100-SD003-02,Travis Ranch
+DFW,rename,community 19100-SD003-03,Heartland
+DFW,rename,community 19100-SD003-04,Forney (Devonshire)
+DFW,rename,community 19100-SD003-06,Forney (Gateway Parks)
+DFW,rename,community 19100-SD003-07,Windmill Farms
+DFW,rename,community 19100-SD003-08,Talty & Post Oak Bend
+DFW,rename,community 19100-SD003-10,Poetry & Elmo
+DFW,rename,community 19100-SD003-12,Kaufman (East)
+DFW,rename,community 19100-SD032-01,Brock & Millsap
+DFW,rename,community 19100-SD032-02,Tin Top & Western Lake
+DFW,rename,community 19100-SD032-03,Weatherford (Downtown)
+DFW,rename,community 19100-SD032-04,Hudson Oaks & East Weatherford
+DFW,rename,community 19100-SD032-05,Springtown
+DFW,rename,community 19100-SD032-10,Azle (Sanctuary)
+DFW,rename,community 19100-SD032-12,Reno
+DFW,rename,community 19100-SD032-08,Alvord & Chico
+DFW,rename,community 19100-SD032-11,Decatur
+DFW,rename,community 19100-SD021-01,Haltom City
+DFW,rename,community 19100-SD021-02,Richland Hills & Snow Heights
+DFW,rename,community 19100-SD021-03,North Richland Hills (Iron Horse)
+DFW,rename,community 19100-SD021-04,North Richland Hills (Boulevard 26)
+DFW,rename,community 19100-SD021-05,Smithfield & HomeTown
+DFW,rename,community 48439-02-02509-04,Hurst
+DFW,rename,community 19100-SD023-01,Bedford (Boys Ranch)
+DFW,rename,community 19100-SD023-02,Euless (Midway Park)
+DFW,rename,community 48439-02-02501-05,Euless (Glade Parks)
+DFW,rename,community 48439-02-02502-01,Bedford (Central Drive)
+DFW,rename,community 48439-02-02502-03,Euless (Bear Creek)
+DFW,rename,community 19100-SD008-06,Mansfield (Historic Downtown)
+DFW,rename,community 48439-01-02506-05,Burleson (Tarrant County)
+DFW,rename,community 48439-03-02505-04,Mansfield (US 287)
+DFW,rename,community 48439-03-02505-06,Mansfield (Lake Ridge)
+DFW,rename,community 19100-SD028-01,Dalworthington Gardens
+DFW,rename,community 19100-SD029-01,Arlington (Bowman Springs)
+DFW,rename,community 19100-SD029-02,Arlington (Little Road)
+DFW,rename,community 19100-SD029-03,Arlington (Tierra Verde)
+DFW,rename,community 19100-SD029-04,Arlington (Martin High School)
+DFW,rename,community 48439-03-02504-01,Arlington (South Cooper)
+DFW,rename,community 48439-03-02504-03,Arlington (Webb)
+DFW,rename,community 48439-03-02504-05,Arlington (South)
+DFW,rename,community 48439-03-02507-02,Arlington (Randol Mill)
+DFW,rename,community 48439-03-02503-02,Arlington (Entertainment District)
+DFW,rename,community 48439-03-02503-04,Arlington (Arkansas Lane)
+DFW,rename,community 48439-03-02503-05,Arlington (New York Avenue)
+DFW,rename,community 48439-03-02503-06,Arlington (GM Assembly Plant)
+DFW,rename,community 19100-SD020-05,CentrePort & River Trails
+DFW,rename,community 48439-03-02502-01,Arlington (Viridian)
+DFW,rename,community 48439-03-02502-03,Arlington (River Legacy)
+DFW,rename,community 19100-SD031-01,Grand Prairie (Great Southwest)
+DFW,rename,community 48439-03-02503-07,Grand Prairie (SH 360)
+DFW,rename,community 48439-03-02504-04,Grand Prairie (Camp Wisdom)
+DFW,rename,community 48439-03-02505-05,Mira Lagos
+DFW,rename,community 19100-SD008-01,Chisholm Trail Ranch & Tavolo Park
+DFW,rename,community 19100-SD037-08,Rockwood & River District
+DFW,rename,community 48439-01-02514-05,Mira Vista & Cityview
+DFW,rename,community 19100-SD005-03,Summer Creek & Candleridge
+DFW,rename,community 19100-SD006-01,South Hills
+DFW,rename,community 19100-SD006-03,Garden Acres
+DFW,rename,community 19100-SD006-05,Fort Worth (Everman Parkway)
+DFW,rename,community 48439-01-02506-02,Meadow Creek & Willow Creek
+DFW,rename,community 19100-SD007-01,Glen Park & Echo Heights
+DFW,rename,community 19100-SD007-02,Stop Six
+DFW,rename,community 19100-SD007-03,Handley
+DFW,rename,community 19100-SD020-03,Ryanwood
+DFW,rename,community 48439-01-02508-02,Meadowbrook
+DFW,rename,community 19100-SD005-01,Chapel Creek & Walsh Ranch
+DFW,rename,community 19100-SD037-02,Fort Worth (Silver Creek)
+DFW,rename,community 19100-SD037-04,Fort Worth (Eagle Mountain Lake)
+DFW,rename,community 19100-SD037-06,Fort Worth (Lake Worth)
+DFW,rename,community 19100-SD037-10,Alliance & Bonds Ranch
+DFW,rename,community 48439-01-02516-04,Marine Creek & Lake Country
+DFW,rename,community 48439-02-02516-01,Fort Worth (Haslet)
+DFW,rename,community 19100-SD037-07,River Oaks & Sansom Park
+DFW,rename,community 19100-SD020-01,Fossil Creek
+DFW,rename,community 19100-SD038-01,Fort Worth (Bailey Boswell Road)
+DFW,rename,community 19100-SD038-02,Fort Worth (Blue Mound Road)
+DFW,rename,community 19100-SD038-03,Fort Worth (Harmon Road)
+DFW,rename,community 19100-SD038-04,Heritage
+DFW,rename,community 19100-SD038-05,Fort Worth (Ray White Road)
+DFW,rename,community 48439-02-02511-02,Woodland Springs
+DFW,rename,community 48439-02-02511-03,Park Glen
+DFW,rename,community 48439-02-02511-04,Summerfields
+DFW,rename,community 48439-02-02510-01,Keller (Hidden Lakes)
+DFW,rename,community 48439-02-02510-02,Keller (Town Center)
+DFW,rename,community 19100-SD022-01,Grapevine (Main Street)
+DFW,rename,community 19100-SD022-02,Grapevine (Lake Grapevine)
+DFW,rename,community 48439-02-02501-04,Grapevine (Parr Park)

@@ -170,11 +170,11 @@ def draft(gp='mid'):
     if gp == 'mid':
         new_d(sc, 'P-D-GP', 'Grand Prairie, Mansfield & Crowley', P + 'S16', (gpsd, mans))
     else:
-        sc['sd2d'][gpsd] = P + 'D64'; sc['dn'][P + 'D64'] = 'Grand Prairie, Southwest Dallas & Best Southwest'
+        sc['sd2d'][gpsd] = P + 'D64'; sc['dn'][P + 'D64'] = 'Grand Prairie, Red Bird & Best Southwest'
         sc['sd2d'][mans] = P + 'D56'; sc['dn'][P + 'D56'] = 'Arlington, Mansfield & Crowley'
         # Oak Cliff side of D64 then holds 4 sub-districts; West Dallas & North Oak Cliff joins South Dallas
         sc['sd2d'][S('Dallas: West Dallas & North Oak Cliff')] = P + 'D62'
-        sc['dn'][P + 'D62'] = 'Dallas: Oak Cliff, South Dallas & Pleasant Grove'
+        sc['dn'][P + 'D62'] = 'Dallas: Oak Cliff & Pleasant Grove'
     # (1) sub-metros along county lines and the city line
     subs = [(P + 'S15', 'Dallas: Central & North', ('D54', 'D52')),
             ('P-S-ED', 'East Dallas County', ('D59',)),
