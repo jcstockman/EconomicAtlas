@@ -389,6 +389,42 @@ pops, `check_metros.py`, all ok). 601 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,509 units; QCEW rows 55,400 and 55,390); the pillar move re-cut 7 units with totals within 8e-9; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Houston checked by eye at sub-metro and district level (eight sub-metros as layout C). Published as atlas v326–v331 (six parts, viewer code last).
 
+## Geography release 3.10 (2026-12-21): the Washington review
+
+Source: the metro-by-metro review of Washington (`regions/pilot/dc_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/G2zmakK2jLJSxifJ1itR1m). The owner asked for all six first-pass proposals to
+be drafted and saved the verdict "draft, Frederick County with Montgomery, all names" with the note "Clarke County VA
+to Loudoun Sub-Metro". Edits in `regions/pilot/out41/edits/a_washington.csv` (`dc_review/to_edits.py`), checked and
+applied by `fix41.py` (210 edits, 0 errors, 0 new problems). Release numbers sort numerically (`release.py` vkey), so
+3.10 follows 3.9.
+
+**What changed**
+- **District of Columbia in two districts** (one of 694k today): Washington: Northwest & Downtown (416k) and
+  Washington: Capitol Hill & East of the River (277k). East of the River (Wards 7 and 8, 151k) is its own
+  sub-district, apart from Capitol Hill & Near Northeast (income spread inside 0.50 today). NoMa & Truxton Circle
+  (today "Shaw (East)", with Union Station) joins Capitol Hill & Near Northeast: without it the new district was 248k
+  on activity (residents plus a third of jobs), under the 260k district floor.
+- **Fairfax, Arlington & Alexandria in four districts:** Arlington & Alexandria (405k), Tysons, McLean, Reston &
+  Herndon (368k), Annandale, Springfield & Mount Vernon (456k), and Fairfax City, Centreville & Burke (unchanged).
+- **Prince William, Fauquier & Culpeper in two:** Woodbridge, Dale City & Manassas (435k; Buckhall and Woodbine join
+  Manassas, linking it to Lake Ridge) and Gainesville, Fauquier & Culpeper (313k; Quantico stays with Gainesville).
+- **Clarke County** (owner's note) joins Purcellville & Western Loudoun (now Purcellville, Western Loudoun & Clarke);
+  the Loudoun sub-metro and district are Loudoun, Jefferson & Clarke (528k); the rest is Fauquier & Warren Counties.
+- **Charles County:** Bensville and Bryans Road join Waldorf (Waldorf, Bensville & Bryans Road); La Plata & Southern
+  Charles keeps the rest. Frederick County stays with Montgomery.
+- **Names:** 184 of 193 compass-style or qualified community names replaced by two naming agents (91 of all proposals
+  flagged for a local check), plus 3 misplaced names fixed by hand: Emmitsburg & Catoctin (was "Thurmont"), Woodsboro &
+  Libertytown (was "Walkersville") and Trinidad & Ivy City (was "Ivy City & Brookland"; Brookland's core is next
+  door). Some Stafford County names outside the briefs (Aquia Harbour, Sunnyside, Georgetown East) look misplaced and
+  are left for a later pass.
+
+**Install** (`install41.sh`: `prep41.py`, `release30.py` with `GEO_VERSION=3.10 PILOT_OUT=out41r`, release, units,
+pops, `check_metros.py`, all ok). 299 tracts changed piece; frozen as pieces release 3.10. Result: 121 sub-metros,
+639 districts (636 outside Puerto Rico), 2,172 sub-districts, 13,681 community areas, 3,589 atlas units (535 pieces).
+
+**Downstream** as in 3.9, with the pillar move from 3.9 (`OLD_RELEASE=3.9 NEW_RELEASE=3.10`, old units in
+`regions/pilot/base39/`).
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
