@@ -136,27 +136,43 @@ def draft(west='five'):
     gary, mh = S('Gary, Griffith & Lake Station'), S('Merrillville & Hobart')
     move(sc, pick(gary, r'^Griffith', r'^Lake Station'), mh); sc['sdn'][gary] = 'Gary'; sc['sdn'][mh] = 'Merrillville, Hobart & Griffith'
     wk = S('Waukegan, Gurnee & Zion')
-    new_sd(sc, 'P-SD-GZ', 'Gurnee, Zion & Antioch', BASE['sd2d'][wk], pick(wk, r'^Lakemoor', r'^Round Lake Heights', r'^Fox Lake', r'^Antioch', r'^Lake Villa', r'^Gurnee', r'^Zion & Beach Park', r'^Lindenhurst', r'^Gages Lake'))
-    sc['sdn'][wk] = 'Waukegan & North Chicago'
+    new_sd(sc, 'P-SD-GZ', 'Antioch, Fox Lake & Lake Villa', BASE['sd2d'][wk], pick(wk, r'^Lakemoor', r'^Round Lake Heights', r'^Fox Lake', r'^Antioch', r'^Lake Villa', r'^Lindenhurst'))
+    sc['sdn'][wk] = 'Waukegan, Gurnee & Zion'   # Zion & Beach Park and Gurnee & Gages Lake only touch Waukegan's areas
     # University Park stays in Will: its area (with Monee, 188 km2) would cut a deep notch in the Will district
     ag = S('Auburn Gresham, Beverly & Evergreen Park'); ol = S('Oak Lawn, Chicago Ridge & Worth')
-    move(sc, pick(ag, r'^Evergreen Park'), ol); sc['sdn'][ag] = 'Chicago: Auburn Gresham, Beverly & Morgan Park'; sc['sdn'][ol] = 'Oak Lawn, Evergreen Park & Chicago Ridge'
+    move(sc, pick(ag, r'^Evergreen Park'), ol); sc['sdn'][ag] = 'Chicago: Auburn Gresham & Beverly'; sc['sdn'][ol] = 'Oak Lawn, Evergreen Park & Chicago Ridge'
+    # --- owner 2026-12-21 ("check sub-districts and districts and adjust"): split the mixed or oversized city sub-districts
+    def split_sd(sd, keep_name, parts):
+        d = BASE['sd2d'][sd]
+        for key, nm, pats in parts: new_sd(sc, key, nm, d, pick(sd, *pats))
+        sc['sdn'][sd] = keep_name
+    split_sd(S('Chicago: Portage Park, Albany Park & Dunning'), 'Chicago: Norwood Park, Dunning & O\'Hare', [
+        ('P-SD-AP', 'Chicago: Albany Park & North Park', (r'^Albany Park', r'^North Park', r'^Forest Glen')),
+        ('P-SD-PP', 'Chicago: Portage Park & Jefferson Park', (r'^Portage Park', r'^Jefferson Park'))])
+    split_sd(S('Chicago: Rogers Park & West Ridge'), 'Chicago: West Ridge', [('P-SD-RP', 'Chicago: Rogers Park', (r'^Rogers Park',))])
+    split_sd(S('Chicago: Midway, Chicago Lawn & Ashburn'), 'Chicago: Chicago Lawn, West Lawn & Ashburn', [
+        ('P-SD-GR', 'Chicago: Garfield Ridge & Clearing', (r'^Garfield Ridge', r'^Clearing', r'^West Elsdon', r'^Archer Heights', r'^Midway Airport'))])
+    split_sd(S('Chicago: Little Village & Brighton Park'), 'Chicago: Brighton Park & Gage Park', [
+        ('P-SD-LV', 'Chicago: Pilsen & Little Village', (r'^South Lawndale', r'^Lower West Side')),
+        ('P-SD-BB', 'Chicago: Bridgeport & Back of the Yards', (r'^New City', r'^Bridgeport', r'^Armour Square'))])
+    split_sd(S('Chicago: South Shore, Chatham & Roseland'), 'Chicago: South Shore, Chatham & Roseland', [
+        ('P-SD-SE', 'Chicago: Southeast Side', (r'^East Side & Hegewisch', r'^South Deering', r'^South Chicago \(Southeast\)'))])
     # --- Chicago North: Rogers Park & West Ridge join Uptown/Edgewater as a Far North Side district
-    rp = S('Chicago: Rogers Park & West Ridge'); up = S('Chicago: Uptown, Edgewater & Lincoln Square')
-    sc['sd2d'][rp] = 'P-D-FN'; sc['sd2d'][up] = 'P-D-FN'; sc['dn']['P-D-FN'] = 'Chicago: Far North Side'; sc['d2s']['P-D-FN'] = '16980-S17'
-    sc['dn']['16980-D62'] = 'Chicago: Downtown, West Town & Near West Side'
+    up = S('Chicago: Uptown, Edgewater & Lincoln Square')
+    for x in (S('Chicago: Rogers Park & West Ridge'), 'P-SD-RP', up): sc['sd2d'][x] = 'P-D-FN'; sc['dn']['P-D-FN'] = 'Chicago: Far North Side'; sc['d2s']['P-D-FN'] = '16980-S17'
+    sc['dn']['16980-D62'] = 'Chicago: Downtown & West Town'
     # owner 2026-12-21: two North/West sub-metros, more compact: Lake View & Lincoln Park with Logan Square (north),
     # Downtown and the West Side with the near west suburbs (west); Belmont Cragin & Hermosa with the West Side
     for x in ('Chicago: Lake View & Lincoln Park', 'Chicago: Logan Square & Irving Park'): sc['sd2d'][S(x)] = 'P-D-LL'
-    sc['dn']['P-D-LL'] = 'Chicago: Lake View, Lincoln Park & Logan Square'; sc['d2s']['P-D-LL'] = '16980-S17'
+    sc['dn']['P-D-LL'] = 'Chicago: Lake View & Logan Square'; sc['d2s']['P-D-LL'] = '16980-S17'
     # --- Northwest & West Sides in two
     sc['dn']['16980-D56'] = 'Chicago: Northwest Side'
     for x in ('Chicago: Austin, Humboldt & Garfield Parks', 'Chicago: Belmont Cragin, Hermosa & Montclare'): sc['sd2d'][S(x)] = 'P-D-WS'
     sc['dn']['P-D-WS'] = 'Chicago: West Side'; sc['d2s']['P-D-WS'] = '16980-S17'
     # --- South Side in two (three tested: vote spread 18.6 against 16.5 for two)
     sc['dn']['16980-D58'] = 'Chicago: South Side, South Shore & Beverly'
-    for x in (S('Chicago: South Shore, Chatham & Roseland'), ag): sc['sd2d'][x] = '16980-D58'
-    for x in ('Chicago: Midway, Chicago Lawn & Ashburn', 'Chicago: Little Village & Brighton Park'): sc['sd2d'][S(x)] = '16980-D66'
+    for x in (S('Chicago: South Shore, Chatham & Roseland'), 'P-SD-SE', ag): sc['sd2d'][x] = '16980-D58'
+    for x in (S('Chicago: Midway, Chicago Lawn & Ashburn'), S('Chicago: Little Village & Brighton Park'), 'P-SD-GR', 'P-SD-LV', 'P-SD-BB'): sc['sd2d'][x] = '16980-D66'
     sc['dn']['16980-D66'] = 'Chicago: Southwest Side'
     # --- North Shore apart from the Northwest Suburbs
     for x in ('Evanston & Skokie', 'Glenview & Northbrook', 'Wilmette, Winnetka & Glencoe', 'Park Ridge, Niles & Morton Grove'): sc['sd2d'][S(x)] = 'P-D-NS'

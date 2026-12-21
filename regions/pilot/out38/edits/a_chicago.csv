@@ -1,0 +1,400 @@
+flag,op,a,b,name,note
+CHI,new_sd,16980-SD014-03;16980-SD014-05;16980-SD014-06;17031-08-03151-03;17031-08-03151-04;17031-08-03151-05,16980-D56,Chicago: Albany Park & North Park,Chicago review: P-SD-AP
+CHI,new_sd,16980-SD044-05;16980-SD044-07;16980-SD044-09;16980-SD045-01;16980-SD045-02;16980-SD045-03;17031-11-03162-04,16980-D58,Chicago: Bridgeport & Back of the Yards,Chicago review: P-SD-BB
+CHI,new_sd,16980-SD042-01;16980-SD042-02;16980-SD042-03;17031-07-03164-01;17031-07-03164-03;17031-07-03164-04;17031-07-03164-05,16980-D58,Chicago: Garfield Ridge & Clearing,Chicago review: P-SD-GR
+CHI,new_sd,16980-SD040-02;16980-SD040-05;16980-SD041-01;16980-SD041-04;16980-SD041-05;17097-09701-06,16980-D67,"Antioch, Fox Lake & Lake Villa",Chicago review: P-SD-GZ
+CHI,new_sd,16980-SD042-04;16980-SD042-06;16980-SD042-07;16980-SD042-08;16980-SD042-11;16980-SD044-04;16980-SD044-06;16980-SD044-10;17031-07-03163-03,16980-D58,Chicago: Pilsen & Little Village,Chicago review: P-SD-LV
+CHI,new_sd,16980-SD011-10;16980-SD011-11;16980-SD011-12;16980-SD013-02;16980-SD013-04;16980-SD014-01;16980-SD014-02,16980-D56,Chicago: Portage Park & Jefferson Park,Chicago review: P-SD-PP
+CHI,new_sd,17031-06-03153-01;17031-06-03153-02;17031-06-03153-03,16980-D57,Chicago: Rogers Park,Chicago review: P-SD-RP
+CHI,new_sd,16980-SD047-08;16980-SD047-09;16980-SD047-10;17031-04-03168-05,16980-D66,Chicago: Southeast Side,Chicago review: P-SD-SE
+CHI,move_c,17031-04-03164-03,16980-SD066,,Chicago review
+CHI,move_c,18089-00102-03,16980-SD128,,Chicago review
+CHI,move_c,18089-00102-05,16980-SD128,,Chicago review
+CHI,rename,subdistrict,16980-SD032,Chicago: West Ridge,Chicago review
+CHI,rename,subdistrict,16980-SD066,"Oak Lawn, Evergreen Park & Chicago Ridge",Chicago review
+CHI,rename,subdistrict,16980-SD077,"Chicago: Norwood Park, Dunning & O'Hare",Chicago review
+CHI,rename,subdistrict,16980-SD087,"Chicago: Chicago Lawn, West Lawn & Ashburn",Chicago review
+CHI,rename,subdistrict,16980-SD088,Chicago: Brighton Park & Gage Park,Chicago review
+CHI,rename,subdistrict,16980-SD117,Chicago: Auburn Gresham & Beverly,Chicago review
+CHI,rename,subdistrict,16980-SD127,Gary,Chicago review
+CHI,rename,subdistrict,16980-SD128,"Merrillville, Hobart & Griffith",Chicago review
+CHI,move_sd,NEWSD1,16980-D56,,Chicago review
+CHI,move_sd,NEWSD6,16980-D56,,Chicago review
+CHI,move_sd,16980-SD117,16980-D58,,Chicago review
+CHI,move_sd,16980-SD118,16980-D58,,Chicago review
+CHI,move_sd,NEWSD8,16980-D58,,Chicago review
+CHI,move_sd,16980-SD101,16980-D64,,Chicago review
+CHI,move_sd,16980-SD102,16980-D64,,Chicago review
+CHI,move_sd,16980-SD087,16980-D66,,Chicago review
+CHI,move_sd,16980-SD088,16980-D66,,Chicago review
+CHI,move_sd,NEWSD2,16980-D66,,Chicago review
+CHI,move_sd,NEWSD3,16980-D66,,Chicago review
+CHI,move_sd,NEWSD5,16980-D66,,Chicago review
+CHI,move_sd,NEWSD4,16980-D67,,Chicago review
+CHI,move_sd,16980-SD081,16980-D57,,Chicago review: into P-D-FN (same sub-metro first)
+CHI,new_d,16980-SD032;16980-SD081;NEWSD7,,Chicago: Far North Side,Chicago review: P-D-FN
+CHI,new_d,16980-SD080;16980-SD104,,Chicago: Lake View & Logan Square,Chicago review: P-D-LL
+CHI,new_d,16980-SD031;16980-SD084;16980-SD085;16980-SD086,,"Evanston, Skokie, Niles & the North Shore",Chicago review: P-D-NS
+CHI,new_d,16980-SD067;16980-SD069,,"Harvey, Chicago Heights & Calumet City",Chicago review: P-D-SL
+CHI,new_d,16980-SD078;16980-SD079,,Chicago: West Side,Chicago review: P-D-WS
+CHI,rename,district,16980-D32,"Orland Park, Oak Lawn & Tinley Park",Chicago review
+CHI,rename,district,16980-D56,Chicago: Northwest Side,Chicago review
+CHI,rename,district,16980-D57,"Arlington Heights, Des Plaines & Wheeling",Chicago review
+CHI,rename,district,16980-D58,"Chicago: South Side, South Shore & Beverly",Chicago review
+CHI,rename,district,16980-D61,"Kendall, DeKalb & Grundy",Chicago review
+CHI,rename,district,16980-D62,Chicago: Downtown & West Town,Chicago review
+CHI,rename,district,16980-D64,"Joliet, Bolingbrook & New Lenox",Chicago review
+CHI,rename,district,16980-D66,Chicago: Southwest Side,Chicago review
+CHI,move_d,16980-D32,16980-S24,South & Southwest Cook,Chicago review
+CHI,move_d,16980-D54,16980-S27,Near West Suburbs,Chicago review
+CHI,move_d,16980-D55,16980-S27,,Chicago review
+CHI,move_d,16980-D56,16980-S25,Far North & Northwest Sides,Chicago review
+CHI,move_d,16980-D66,16980-S26,West & Southwest Sides,Chicago review
+CHI,move_d,NEWD1,16980-S25,,Chicago review
+CHI,move_d,NEWD4,16980-S24,,Chicago review
+CHI,move_d,NEWD5,16980-S26,,Chicago review
+CHI,rename,submetro,16980-S16,South Side,Chicago review
+CHI,rename,submetro,16980-S17,Downtown & Near North Side,Chicago review
+CHI,rename,submetro,16980-S23,"Will, Kendall & DeKalb",Chicago review
+CHI,rename,community,16980-SD032-01,West Ridge (Peterson Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD032-02,West Ridge (Touhy Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD032-03,West Ridge (California Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD032-04,Arcadia Terrace,Chicago naming pass (check)
+CHI,rename,community,16980-SD032-05,West Ridge (Indian Boundary Park),Chicago naming pass
+CHI,rename,community,17031-06-03152-03,West Ridge (Warren Park),Chicago naming pass (check)
+CHI,rename,community,17031-06-03153-01,Rogers Park (Ridge Boulevard),Chicago naming pass (check)
+CHI,rename,community,17031-06-03153-02,Rogers Park (Howard Street),Chicago naming pass
+CHI,rename,community,17031-06-03153-03,Rogers Park (Loyola University),Chicago naming pass
+CHI,rename,community,16980-SD011-02,Belmont Heights & Irving Woods,Chicago naming pass (check)
+CHI,rename,community,16980-SD011-04,Oriole Park,Chicago naming pass
+CHI,rename,community,16980-SD011-06,Norwood Park West,Chicago naming pass
+CHI,rename,community,16980-SD011-07,Schorsch Village,Chicago naming pass (check)
+CHI,rename,community,16980-SD011-08,Old Norwood Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD011-09,Dunning (Wright College),Chicago naming pass (check)
+CHI,rename,community,16980-SD011-10,Gladstone Park,Chicago naming pass
+CHI,rename,community,16980-SD011-11,Portage Park (Dunham Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD011-12,Portage Park (Merrimac Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD013-02,Portage Park (Chopin Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD014-01,Jefferson Park,Chicago naming pass
+CHI,rename,community,16980-SD014-02,Six Corners,Chicago naming pass (check)
+CHI,rename,community,16980-SD014-03,Albany Park (Pulaski Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD014-05,Albany Park (Lawrence Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD014-06,Ravenswood Manor,Chicago naming pass (check)
+CHI,rename,community,17031-08-03151-05,Mayfair & North Mayfair,Chicago naming pass (check)
+CHI,rename,community,16980-SD012-01,Galewood,Chicago naming pass
+CHI,rename,community,16980-SD013-01,Belmont Central,Chicago naming pass
+CHI,rename,community,16980-SD013-03,Belmont Cragin (Cragin Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD013-05,Belmont Cragin (Cicero Avenue),Chicago naming pass (check)
+CHI,rename,community,17031-12-03157-02,Belmont Cragin (Riis Park),Chicago naming pass
+CHI,rename,community,17031-12-03157-04,Hanson Park,Chicago naming pass (check)
+CHI,rename,community,17031-12-03157-05,Cragin,Chicago naming pass (check)
+CHI,rename,community,16980-SD012-02,Austin (Division Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD012-03,Austin (Columbus Park),Chicago naming pass
+CHI,rename,community,16980-SD012-04,Austin (Eisenhower Expressway),Chicago naming pass (check)
+CHI,rename,community,16980-SD012-05,Austin (Chicago Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD012-06,West Humboldt Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD012-07,K-Town,Chicago naming pass
+CHI,rename,community,16980-SD015-01,Humboldt Park (Chicago Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD015-02,North Lawndale (Ogden Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD015-04,North Lawndale (Douglass Park),Chicago naming pass
+CHI,rename,community,17031-09-03157-02,Humboldt Park (Pulaski Road),Chicago naming pass (check)
+CHI,rename,community,17031-09-03157-03,Humboldt Park (Kedzie Avenue),Chicago naming pass (check)
+CHI,rename,community,17031-09-03158-03,North Austin,Chicago naming pass
+CHI,rename,community,17031-09-03158-04,Austin (Madison Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD013-06,Belmont Gardens,Chicago naming pass
+CHI,rename,community,16980-SD013-07,Avondale (Belmont Blue Line),Chicago naming pass (check)
+CHI,rename,community,16980-SD013-08,Horner Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD013-09,Avondale,Chicago naming pass
+CHI,rename,community,16980-SD013-10,Logan Square (Western Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD013-11,North Center (Lane Tech),Chicago naming pass (check)
+CHI,rename,community,16980-SD014-04,Independence Park,Chicago naming pass
+CHI,rename,community,16980-SD015-03,Palmer Square,Chicago naming pass
+CHI,rename,community,16980-SD034-01,Bucktown,Chicago naming pass
+CHI,rename,community,16980-SD034-02,Roscoe Village,Chicago naming pass
+CHI,rename,community,17031-05-03155-01,Old Irving Park,Chicago naming pass
+CHI,rename,community,17031-05-03155-04,Logan Square,Chicago naming pass
+CHI,rename,community,17031-05-03155-05,Logan Square (Mozart Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD014-07,Budlong Woods & Bowmanville,Chicago naming pass
+CHI,rename,community,16980-SD014-08,Lincoln Square (Winnemac Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD014-09,Lincoln Square,Chicago naming pass
+CHI,rename,community,16980-SD033-01,North Center,Chicago naming pass
+CHI,rename,community,16980-SD033-02,Edgewater Glen,Chicago naming pass (check)
+CHI,rename,community,16980-SD033-03,Edgewater Beach & Lakewood Balmoral,Chicago naming pass
+CHI,rename,community,16980-SD033-04,Edgewater (Thorndale Station),Chicago naming pass (check)
+CHI,rename,community,17031-05-03153-01,Andersonville,Chicago naming pass
+CHI,rename,community,17031-05-03153-03,Ravenswood,Chicago naming pass (check)
+CHI,rename,community,17031-05-03153-04,Uptown,Chicago naming pass
+CHI,rename,community,17031-05-03153-05,Buena Park,Chicago naming pass
+CHI,rename,community,16980-SD042-01,Garfield Ridge (Harlem Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-02,Garfield Ridge (Kennedy High School),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-03,Garfield Ridge (Vittum Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-05,West Lawn (Pulaski Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD043-01,Scottsdale,Chicago naming pass
+CHI,rename,community,16980-SD043-02,West Lawn,Chicago naming pass
+CHI,rename,community,16980-SD043-03,Ford City,Chicago naming pass (check)
+CHI,rename,community,16980-SD043-04,Ashburn (87th Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD043-05,Wrightwood,Chicago naming pass
+CHI,rename,community,17031-04-03165-01,Chicago Lawn (63rd Street),Chicago naming pass (check)
+CHI,rename,community,17031-04-03165-04,Chicago Lawn (California Avenue),Chicago naming pass (check)
+CHI,rename,community,17031-04-03165-05,Marquette Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD042-04,Little Village (Piotrowski Park),Chicago naming pass
+CHI,rename,community,16980-SD042-06,Little Village (Lawndale Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-07,Little Village (Sanitary Canal),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-08,Little Village (26th Street),Chicago naming pass
+CHI,rename,community,16980-SD042-09,Gage Park (Solorio Academy),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-10,Gage Park (Senka Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD042-11,Little Village (La Villita Park),Chicago naming pass
+CHI,rename,community,16980-SD044-01,Brighton Park (Kelly Park),Chicago naming pass
+CHI,rename,community,16980-SD044-02,Brighton Park (Archer & Western),Chicago naming pass
+CHI,rename,community,16980-SD044-03,Gage Park (Western Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD044-04,Heart of Chicago,Chicago naming pass (check)
+CHI,rename,community,16980-SD044-05,Back of the Yards (Cornell Square),Chicago naming pass (check)
+CHI,rename,community,16980-SD044-06,Pilsen (Harrison Park),Chicago naming pass
+CHI,rename,community,16980-SD044-07,Back of the Yards (Davis Square),Chicago naming pass
+CHI,rename,community,16980-SD044-09,Bridgeport (Bosley Park),Chicago naming pass
+CHI,rename,community,16980-SD044-10,Pilsen (18th Street),Chicago naming pass
+CHI,rename,community,16980-SD045-01,Canaryville & Back of the Yards,Chicago naming pass (check)
+CHI,rename,community,16980-SD045-02,Bridgeport (35th & Halsted),Chicago naming pass
+CHI,rename,community,16980-SD045-03,Bridgeport (Palmisano Park),Chicago naming pass
+CHI,rename,community,17031-07-03163-03,Marshall Square,Chicago naming pass (check)
+CHI,rename,community,17031-07-03163-04,Brighton Park (Archer & Kedzie),Chicago naming pass
+CHI,rename,community,16980-SD043-07,West Englewood (Ogden Park),Chicago naming pass
+CHI,rename,community,16980-SD044-08,West Englewood (Lindblom Park),Chicago naming pass
+CHI,rename,community,16980-SD045-04,Bronzeville (State Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD045-05,Bronzeville (47th & King),Chicago naming pass
+CHI,rename,community,16980-SD045-06,Oakland & Oakwood Shores,Chicago naming pass (check)
+CHI,rename,community,16980-SD045-07,Hyde Park (University of Chicago),Chicago naming pass
+CHI,rename,community,16980-SD045-08,Woodlawn (Jackson Park),Chicago naming pass
+CHI,rename,community,16980-SD045-09,Hyde Park (Promontory Point),Chicago naming pass
+CHI,rename,community,16980-SD046-03,Park Manor,Chicago naming pass (check)
+CHI,rename,community,16980-SD046-05,Grand Crossing (75th Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD046-06,Grand Crossing (Oak Woods),Chicago naming pass (check)
+CHI,rename,community,16980-SD046-07,West Woodlawn,Chicago naming pass
+CHI,rename,community,16980-SD015-05,Tri-Taylor & Medical District,Chicago naming pass
+CHI,rename,community,16980-SD034-03,Wicker Park,Chicago naming pass
+CHI,rename,community,16980-SD035-01,East Village,Chicago naming pass
+CHI,rename,community,16980-SD036-01,Little Italy (Taylor Street),Chicago naming pass
+CHI,rename,community,16980-SD036-02,University Village (UIC),Chicago naming pass
+CHI,rename,community,17031-05-03159-01,East Humboldt Park,Chicago naming pass (check)
+CHI,rename,community,17031-05-03159-02,Ukrainian Village,Chicago naming pass
+CHI,rename,community,17031-05-03159-04,Fulton Market & Union Park,Chicago naming pass (check)
+CHI,rename,community,17031-05-03159-05,Noble Square & River West,Chicago naming pass
+CHI,rename,community,17031-05-03159-06,West Loop & Greektown,Chicago naming pass
+CHI,rename,community,16980-SD033-05,Wrigleyville & Northalsted,Chicago naming pass
+CHI,rename,community,16980-SD034-04,Lincoln Park (Clybourn Corridor),Chicago naming pass
+CHI,rename,community,16980-SD034-05,Lincoln Park (DePaul University),Chicago naming pass
+CHI,rename,community,16980-SD034-06,Wrightwood Neighbors,Chicago naming pass (check)
+CHI,rename,community,16980-SD034-07,Ranch Triangle,Chicago naming pass (check)
+CHI,rename,community,16980-SD034-08,Lake View (Belmont & Clark),Chicago naming pass (check)
+CHI,rename,community,16980-SD034-09,Park West,Chicago naming pass (check)
+CHI,rename,community,16980-SD034-10,Old Town Triangle,Chicago naming pass (check)
+CHI,rename,community,17031-05-03154-01,Southport Corridor & Graceland West,Chicago naming pass
+CHI,rename,community,17031-05-03154-02,West Lakeview,Chicago naming pass (check)
+CHI,rename,community,17031-05-03154-03,Lake View (Irving Park Road),Chicago naming pass (check)
+CHI,rename,community,17031-05-03154-05,Lakeview East,Chicago naming pass
+CHI,rename,community,16980-SD035-02,Gold Coast,Chicago naming pass
+CHI,rename,community,16980-SD035-03,Magnificent Mile & Streeterville,Chicago naming pass
+CHI,rename,community,16980-SD037-01,River North,Chicago naming pass
+CHI,rename,community,17031-05-03160-01,Near North Side (Seward Park),Chicago naming pass (check)
+CHI,rename,community,17031-05-03160-02,Old Town,Chicago naming pass
+CHI,rename,community,17031-05-03160-03,Near North Side (Washington Square),Chicago naming pass (check)
+CHI,rename,community,16980-SD036-03,South Loop (Roosevelt Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD036-04,Printer's Row & Dearborn Park,Chicago naming pass
+CHI,rename,community,16980-SD036-05,Prairie District & Museum Campus,Chicago naming pass
+CHI,rename,community,16980-SD037-02,Loop (Willis Tower),Chicago naming pass
+CHI,rename,community,16980-SD037-03,Lakeshore East & Grant Park,Chicago naming pass
+CHI,rename,community,16980-SD046-04,Chatham (Cole Park),Chicago naming pass
+CHI,rename,community,16980-SD046-08,Avalon Park & Marynook,Chicago naming pass
+CHI,rename,community,16980-SD046-09,South Shore (Cultural Center),Chicago naming pass (check)
+CHI,rename,community,16980-SD046-10,South Chicago (Cheltenham),Chicago naming pass (check)
+CHI,rename,community,16980-SD046-11,Windsor Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD047-05,Roseland & North Pullman,Chicago naming pass (check)
+CHI,rename,community,16980-SD047-06,Roseland (Chicago State University),Chicago naming pass
+CHI,rename,community,16980-SD047-07,Chatham (Cottage Grove),Chicago naming pass (check)
+CHI,rename,community,16980-SD047-08,South Chicago (Commercial Avenue),Chicago naming pass
+CHI,rename,community,16980-SD047-09,East Side (Ewing Avenue),Chicago naming pass
+CHI,rename,community,16980-SD047-10,Hegewisch & East Side,Chicago naming pass (check)
+CHI,rename,community,17031-04-03167-03,Roseland & Historic Pullman,Chicago naming pass
+CHI,rename,community,17031-04-03168-01,Jackson Park Highlands & Parkside,Chicago naming pass (check)
+CHI,rename,community,17031-04-03168-02,South Shore (Rosenblum Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD016-01,Naperville (Route 59 Station),Chicago naming pass (check)
+CHI,rename,community,16980-SD016-02,Naperville (Neuqua Valley),Chicago naming pass
+CHI,rename,community,16980-SD016-03,Naperville (Ashbury),Chicago naming pass (check)
+CHI,rename,community,16980-SD016-04,Downtown Naperville,Chicago naming pass
+CHI,rename,community,16980-SD016-05,Naperville (Knoch Knolls),Chicago naming pass (check)
+CHI,rename,community,17043-01-04305-05,Naperville (Springbrook Prairie),Chicago naming pass (check)
+CHI,rename,community,17043-02-04306-03,Naperville (Maplebrook),Chicago naming pass
+CHI,rename,community,17043-02-04306-04,Naperville (North Central College),Chicago naming pass (check)
+CHI,rename,community,17197-19701-02,Naperville (Tall Grass),Chicago naming pass
+CHI,rename,community,16980-SD026-01,Elgin (Providence),Chicago naming pass (check)
+CHI,rename,community,17089-08902-04,Elgin (Big Timber),Chicago naming pass
+CHI,rename,community,17089-08902-06,Elgin (Community College),Chicago naming pass
+CHI,rename,community,16980-SD048-02,Sycamore,Chicago naming pass
+CHI,rename,community,17037-04,Downtown DeKalb,Chicago naming pass (check)
+CHI,rename,community,17037-05,DeKalb (NIU),Chicago naming pass (check)
+CHI,rename,community,16980-SD022-05,Mill Creek (Geneva),Chicago naming pass
+CHI,rename,community,16980-SD022-07,Thornwood (South Elgin),Chicago naming pass (check)
+CHI,rename,community,16980-SD024-03,Aurora (Aurora University),Chicago naming pass
+CHI,rename,community,16980-SD024-04,Downtown Aurora & Tanner District,Chicago naming pass (check)
+CHI,rename,community,16980-SD024-05,Aurora (Pigeon Hill),Chicago naming pass (check)
+CHI,rename,community,17089-08904-04,Aurora (Phillips Park),Chicago naming pass
+CHI,rename,community,16980-SD023-03,Carpentersville & West Dundee,Chicago naming pass
+CHI,rename,community,17089-08902-02,Carpentersville (Meadowdale),Chicago naming pass
+CHI,rename,community,17043-01-04305-03,Aurora (Rush Copley),Chicago naming pass (check)
+CHI,rename,community,17043-01-04305-04,Fox Valley Villages,Chicago naming pass (check)
+CHI,rename,community,16980-SD027-01,West Chicago,Chicago naming pass
+CHI,rename,community,17043-01-04301-01,Bartlett (Villa Olivia),Chicago naming pass (check)
+CHI,rename,community,16980-SD017-02,Glendale Heights,Chicago naming pass
+CHI,rename,community,16980-SD027-03,Cantigny & Blackwell,Chicago naming pass (check)
+CHI,rename,community,17043-01-04301-02,Hanover Park (Mallard Lake),Chicago naming pass (check)
+CHI,rename,community,17043-01-04301-05,Carol Stream,Chicago naming pass
+CHI,rename,community,17043-01-04304-03,Wheaton (Danada),Chicago naming pass
+CHI,rename,community,17043-01-04304-04,Downtown Wheaton,Chicago naming pass
+CHI,rename,community,16980-SD049-01,Millbrook & Silver Springs,Chicago naming pass (check)
+CHI,rename,community,16980-SD049-02,Yorkville,Chicago naming pass
+CHI,rename,community,16980-SD049-03,Montgomery (Route 30),Chicago naming pass (check)
+CHI,rename,community,16980-SD049-06,Joliet (Kendall County),Chicago naming pass (check)
+CHI,rename,community,16980-SD049-04,Oswego,Chicago naming pass
+CHI,rename,community,16980-SD049-07,Oswego (Wolf's Crossing),Chicago naming pass (check)
+CHI,rename,community,17197-19701-01,Aurora (Wheatlands),Chicago naming pass (check)
+CHI,rename,community,16980-SD058-02,Romeoville (Lewis University),Chicago naming pass
+CHI,rename,community,16980-SD058-03,Crest Hill,Chicago naming pass
+CHI,rename,community,17197-19701-07,Plainfield (Plainfield North High),Chicago naming pass (check)
+CHI,rename,community,17197-19701-09,Romeoville,Chicago naming pass
+CHI,rename,community,17197-19702-01,Plainfield,Chicago naming pass
+CHI,rename,community,16980-SD058-01,Bolingbrook (Southwest),Chicago naming pass (check)
+CHI,rename,community,17197-19701-04,Bolingbrook (Clow Airport),Chicago naming pass
+CHI,rename,community,17197-19701-05,Bolingbrook,Chicago naming pass
+CHI,rename,community,17197-19701-06,Bolingbrook (Boughton Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD019-02,Woodridge (Seven Bridges),Chicago naming pass
+CHI,rename,community,16980-SD019-04,Downers Grove,Chicago naming pass
+CHI,rename,community,16980-SD020-01,Woodridge,Chicago naming pass
+CHI,rename,community,16980-SD017-01,Roselle,Chicago naming pass
+CHI,rename,community,17043-01-04303-01,Lombard,Chicago naming pass
+CHI,rename,community,17043-01-04303-04,Lombard (Roosevelt Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD020-03,Westmont,Chicago naming pass
+CHI,rename,community,16980-SD020-06,Hinsdale,Chicago naming pass
+CHI,rename,community,16980-SD021-02,Elmhurst & Oak Brook,Chicago naming pass
+CHI,rename,community,16980-SD021-03,Downtown Elmhurst,Chicago naming pass
+CHI,rename,community,17043-01-04302-06,Elmhurst (Grand Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD050-02,Joliet (Black Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD050-03,Joliet (Joliet Junior College),Chicago naming pass
+CHI,rename,community,16980-SD050-04,Preston Heights & Elwood,Chicago naming pass
+CHI,rename,community,16980-SD050-05,Ridgewood & Ingalls Park,Chicago naming pass
+CHI,rename,community,16980-SD050-06,Downtown Joliet & East Side,Chicago naming pass (check)
+CHI,rename,community,17197-19702-04,Joliet (Theodore Street),Chicago naming pass (check)
+CHI,rename,community,17197-19703-01,Joliet (Rock Run),Chicago naming pass (check)
+CHI,rename,community,17197-19703-02,Joliet (Cathedral Area),Chicago naming pass
+CHI,rename,community,16980-SD055-05,North Chicago,Chicago naming pass
+CHI,rename,community,16980-SD056-02,Grandwood Park & Wadsworth,Chicago naming pass (check)
+CHI,rename,community,16980-SD056-03,Park City & Lakehurst,Chicago naming pass (check)
+CHI,rename,community,16980-SD056-05,Beach Park & Waukegan (North),Chicago naming pass (check)
+CHI,rename,community,17097-09702-04,Waukegan (Belvidere Road),Chicago naming pass (check)
+CHI,rename,community,17097-09702-06,Downtown Waukegan,Chicago naming pass
+CHI,rename,community,16980-SD040-04,Lake Barrington & North Barrington,Chicago naming pass (check)
+CHI,rename,community,16980-SD040-06,Fremont & Libertyville Townships,Chicago naming pass (check)
+CHI,rename,community,16980-SD055-01,Mundelein,Chicago naming pass
+CHI,rename,community,16980-SD055-02,Mundelein (St. Mary of the Lake),Chicago naming pass
+CHI,rename,community,16980-SD057-04,Highland Park,Chicago naming pass
+CHI,rename,community,17097-09705-04,Buffalo Grove (Aptakisic Road),Chicago naming pass
+CHI,rename,community,16980-SD038-01,Sun City Huntley,Chicago naming pass (check)
+CHI,rename,community,16980-SD038-02,Huntley,Chicago naming pass
+CHI,rename,community,16980-SD039-03,Lakewood & Crystal Lake (Randall Road),Chicago naming pass
+CHI,rename,community,16980-SD039-05,Downtown Crystal Lake,Chicago naming pass
+CHI,rename,community,16980-SD038-03,McHenry,Chicago naming pass
+CHI,rename,community,16980-SD005-01,Portage (McCool),Chicago naming pass (check)
+CHI,rename,community,16980-SD005-03,Portage & Ogden Dunes,Chicago naming pass
+CHI,rename,community,16980-SD005-07,Beverly Shores & Jackson Township,Chicago naming pass (check)
+CHI,rename,community,16980-SD005-08,Washington Township (Porter County),Chicago naming pass (check)
+CHI,rename,community,16980-SD003-03,Crown Point (Courthouse Square),Chicago naming pass
+CHI,rename,community,18089-00104-05,Crown Point (Government Center),Chicago naming pass
+CHI,rename,community,18089-00101-01,Robertsdale & Downtown Hammond,Chicago naming pass
+CHI,rename,community,18089-00101-02,East Chicago & Whiting,Chicago naming pass
+CHI,rename,community,18089-00101-03,Woodmar,Chicago naming pass
+CHI,rename,community,18089-00101-04,Hessville,Chicago naming pass
+CHI,rename,community,18089-00102-01,Tolleston & Brunswick,Chicago naming pass
+CHI,rename,community,18089-00102-02,Miller Beach & Downtown Gary,Chicago naming pass
+CHI,rename,community,18089-00102-04,Glen Park,Chicago naming pass
+CHI,rename,community,16980-SD004-01,Merrillville,Chicago naming pass
+CHI,rename,community,17031-02-03102-01,Elgin (Lords Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD031-01,Skokie (Touhy Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD031-02,Downtown Skokie,Chicago naming pass
+CHI,rename,community,16980-SD031-03,Skokie (McCormick Boulevard),Chicago naming pass (check)
+CHI,rename,community,16980-SD031-04,West Evanston,Chicago naming pass (check)
+CHI,rename,community,16980-SD031-05,South Evanston,Chicago naming pass
+CHI,rename,community,16980-SD031-06,Downtown Evanston,Chicago naming pass (check)
+CHI,rename,community,16980-SD031-07,Evanston (Main-Dempster Mile),Chicago naming pass (check)
+CHI,rename,community,17031-06-03107-01,Old Orchard,Chicago naming pass
+CHI,rename,community,17031-06-03107-03,Skokie (Weber Park),Chicago naming pass (check)
+CHI,rename,community,17031-01-03115-04,Orland Park (Wolf Road),Chicago naming pass (check)
+CHI,rename,community,17031-01-03115-05,Orland Park (Orland Square),Chicago naming pass
+CHI,rename,community,16980-SD006-04,Tinley Park (Oak Park Avenue),Chicago naming pass (check)
+CHI,rename,community,17031-01-03116-01,Orland Hills & Tinley Park,Chicago naming pass
+CHI,rename,community,16980-SD007-03,Oak Lawn (Centennial Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD007-04,Columbus Manor,Chicago naming pass (check)
+CHI,rename,community,16980-SD007-05,Oak Lawn (Wolfe Wildlife Refuge),Chicago naming pass (check)
+CHI,rename,community,16980-SD007-06,Oak Lawn (Christ Hospital),Chicago naming pass
+CHI,rename,community,16980-SD007-07,Oak Lawn (Oak View Center),Chicago naming pass (check)
+CHI,rename,community,16980-SD008-03,Hazel Crest,Chicago naming pass
+CHI,rename,community,16980-SD008-05,Park Forest,Chicago naming pass
+CHI,rename,community,16980-SD010-02,Chicago Heights,Chicago naming pass
+CHI,rename,community,16980-SD009-07,Calumet City (River Oaks),Chicago naming pass (check)
+CHI,rename,community,16980-SD009-08,Calumet City (State Line),Chicago naming pass (check)
+CHI,rename,community,16980-SD010-05,Lansing,Chicago naming pass
+CHI,rename,community,17031-03-03111-02,Downtown Oak Park,Chicago naming pass
+CHI,rename,community,17031-03-03111-03,Frank Lloyd Wright Historic District,Chicago naming pass (check)
+CHI,rename,community,17031-03-03111-08,Oak Park (Harrison Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD063-02,Berwyn (Cermak Plaza),Chicago naming pass (check)
+CHI,rename,community,16980-SD063-03,Berwyn (Roosevelt Road),Chicago naming pass
+CHI,rename,community,16980-SD063-04,Berwyn (Ridgeland Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD063-05,Morton Park & Boulevard Manor,Chicago naming pass (check)
+CHI,rename,community,16980-SD063-06,Parkholme,Chicago naming pass (check)
+CHI,rename,community,16980-SD063-07,Cicero (Morton College),Chicago naming pass
+CHI,rename,community,16980-SD063-08,Cicero (Laramie Avenue),Chicago naming pass (check)
+CHI,rename,community,16980-SD063-09,Grant Works,Chicago naming pass (check)
+CHI,rename,community,16980-SD063-10,Cicero (Hawthorne Works),Chicago naming pass (check)
+CHI,rename,community,17031-07-03112-02,Berwyn (Depot District),Chicago naming pass
+CHI,rename,community,16980-SD028-01,Mount Prospect (Randhurst),Chicago naming pass (check)
+CHI,rename,community,16980-SD053-05,Arlington Heights (Golf Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD054-01,Buffalo Grove (Willow Stream Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD054-02,Wheeling (Elmhurst Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD054-03,Wheeling (Milwaukee Avenue),Chicago naming pass (check)
+CHI,rename,community,17031-02-03104-01,Downtown Arlington Heights,Chicago naming pass
+CHI,rename,community,17031-02-03104-03,Downtown Mount Prospect,Chicago naming pass (check)
+CHI,rename,community,17031-02-03105-03,Arlington Heights (Euclid Avenue),Chicago naming pass (check)
+CHI,rename,community,17031-02-03105-04,Arlington Heights (Lake Arlington),Chicago naming pass
+CHI,rename,community,17031-02-03105-05,Wheeling Township (Rand Road),Chicago naming pass (check)
+CHI,rename,community,17031-02-03104-04,Des Plaines (Algonquin Road),Chicago naming pass (check)
+CHI,rename,community,17031-10-03108-01,Des Plaines (Cumberland),Chicago naming pass (check)
+CHI,rename,community,17031-10-03108-06,Des Plaines (Lake Opeka),Chicago naming pass (check)
+CHI,rename,community,16980-SD029-01,Uptown Park Ridge,Chicago naming pass
+CHI,rename,community,16980-SD030-01,Maine Township (Dee Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD030-03,Maine Township (Golf Mill),Chicago naming pass (check)
+CHI,rename,community,17031-10-03108-03,Park Ridge (Lutheran General),Chicago naming pass
+CHI,rename,community,16980-SD030-02,Glenview (Glenbrook South),Chicago naming pass (check)
+CHI,rename,community,16980-SD030-04,Downtown Northbrook,Chicago naming pass (check)
+CHI,rename,community,17031-06-03106-02,Northbrook (Sanders Road),Chicago naming pass (check)
+CHI,rename,community,17031-06-03106-03,The Glen,Chicago naming pass
+CHI,rename,community,17031-06-03106-07,Downtown Glenview,Chicago naming pass
+CHI,rename,community,16980-SD043-06,Foster Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD046-01,Auburn Park,Chicago naming pass (check)
+CHI,rename,community,16980-SD046-02,Gresham,Chicago naming pass (check)
+CHI,rename,community,16980-SD047-01,Brainerd,Chicago naming pass
+CHI,rename,community,16980-SD047-02,Washington Heights,Chicago naming pass
+CHI,rename,community,16980-SD047-03,West Pullman (115th Street),Chicago naming pass (check)
+CHI,rename,community,16980-SD047-04,West Pullman & Stewart Ridge,Chicago naming pass (check)
+CHI,rename,community,17031-02-03102-03,Streamwood (Route 59),Chicago naming pass (check)
+CHI,rename,community,17031-02-03102-04,Bartlett & Hanover Park,Chicago naming pass
+CHI,rename,community,17031-02-03102-05,Streamwood (Irving Park Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD051-01,Hoffman Estates (Golf Road),Chicago naming pass (check)
+CHI,rename,community,17031-02-03103-02,Hoffman Estates (Bode Road),Chicago naming pass (check)
+CHI,rename,community,16980-SD052-01,Woodfield,Chicago naming pass
+CHI,rename,community,16980-SD053-01,Palatine (Harper College),Chicago naming pass
+CHI,rename,community,16980-SD053-02,Rolling Meadows,Chicago naming pass
+CHI,rename,community,16980-SD053-03,Palatine (Community Park),Chicago naming pass (check)
+CHI,rename,community,16980-SD053-04,Palatine (Rand Road),Chicago naming pass (check)
+CHI,rename,community,17031-02-03101-01,Palatine (Deer Grove),Chicago naming pass (check)
+CHI,rename,community,17031-02-03103-01,Schaumburg (Town Square),Chicago naming pass
+CHI,rename,community,17031-02-03103-04,Weathersfield,Chicago naming pass (check)
+CHI,rename,community,17031-02-03103-05,Elk Grove Village (Meacham Road),Chicago naming pass (check)
+CHI,rename,community,17031-02-03104-05,Elk Grove Village (Busse Woods),Chicago naming pass (check)
