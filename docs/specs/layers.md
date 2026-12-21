@@ -1224,3 +1224,5 @@ selected) to another tab in the info pane between Profile and Lists".
   build, Outcomes and Mobility is unchanged.
 - **Panel tabs:** Profile, the areas at the map's level (the tab is named after it, e.g. "Districts 24"), Lists. A row
   click opens its profile. In links as `tb=areas`.
+
+Published as atlas v347 (57 data files) and v348 (60 data files, index.html, metro-view.js, registry, manifest), 2026-12-21.
