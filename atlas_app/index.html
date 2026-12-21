@@ -366,6 +366,17 @@ table.pl-t tr.cur td { background: color-mix(in srgb, var(--accent) 14%, transpa
 .pl-ctr-local { stroke-width: 1.1; stroke-dasharray: 4 2; fill-opacity: 0.08; }
 .pl-emp { fill-opacity: 0.16; stroke-width: 1; stroke-dasharray: 1.5 2; vector-effect: non-scaling-stroke; pointer-events: none; }
 .pl-emp-pt { stroke: var(--surface); stroke-width: 1.2; cursor: pointer; }
+.pl-ctr.pl-on, .pl-emp.pl-on { stroke-width: 3; fill-opacity: 0.3; stroke-dasharray: none; }
+path.pl-ctr:not(.pl-on), path.pl-emp:not(.pl-on) { display: none; }
+.pl-shapes.pl-muted { opacity: 0.32; }
+.pl-wv { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; font-size: 12px; }
+.pl-wv select { font: inherit; font-size: 12px; padding: 1px 4px; max-width: 190px; }
+.pl-mk { margin: 10px 0; }
+.pl-mk > summary { cursor: pointer; font-weight: 600; }
+.pl-mkh { margin: 10px 0 4px; font-size: 13px; font-weight: 600; }
+.pl-mkbar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: var(--nodata); }
+.pl-mkbar span { display: block; height: 100%; }
+.pl-mkl { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 4px; font-size: 12px; }
 .pl-ctr-pt, .pl-dk-centres { fill: var(--ctr); stroke: var(--surface); stroke-width: 1.2; background: var(--ctr); border-radius: 50%; }
 /* centre and district points: a dark ring with a light halo, so a point on a fill of its own hue still shows (UX review M2) */
 .pl-ctr-pt, .pl-emp-pt { stroke: var(--ink); stroke-width: 1.4; paint-order: stroke; filter: drop-shadow(0 0 1px var(--surface)) drop-shadow(0 0 1px var(--surface)); }

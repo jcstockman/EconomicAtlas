@@ -1491,7 +1491,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37860-SD009,37860,Ensley & Ferry Pass,54947,35294,9630,1.56,0.273,0.175,Job-rich,High
 37980-SD001,37980,Cecil County,33875,48566,15699,0.7,0.323,0.463,Residential,High
 37980-SD004,37980,Wilmington,52525,33627,6980,1.56,0.208,0.133,Job-rich,Moderate
-37980-SD011,37980,"Chester, Upper Chichester & Village Green",29688,39638,5684,0.75,0.143,0.191,Residential,Low
+37980-SD011,37980,"Chester, Upland & Nether Providence",22215,30403,3352,0.73,0.11,0.151,Residential,Low
 37980-SD044,37980,"Newark, Pike Creek Valley & Brookside",30152,30757,4551,0.98,0.148,0.151,Balanced,Low
 37980-SD045,37980,"Middletown, Glasgow & Delaware City",29140,57096,9719,0.51,0.17,0.334,Residential,Moderate
 37980-SD046,37980,"Bear, New Castle & Elsmere",142729,112558,46922,1.27,0.417,0.329,Job-rich,High
@@ -1501,12 +1501,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD050,37980,"Lower Makefield, Northampton & Warminster",74409,93642,17958,0.79,0.192,0.241,Residential,Moderate
 37980-SD051,37980,"Bensalem, Middletown & Lower Southampton",68749,54827,10743,1.25,0.196,0.156,Job-rich,Moderate
 37980-SD052,37980,"Levittown, Bristol & Falls",48767,66305,13389,0.74,0.202,0.275,Residential,Moderate
-37980-SD053,37980,"Concord, Middletown & Aston",35393,32597,4288,1.09,0.132,0.121,Balanced,Low
-37980-SD054,37980,"Radnor, Marple & Media",65757,42707,6975,1.54,0.163,0.106,Job-rich,Moderate
-37980-SD055,37980,"Ridley, Swarthmore & Darby Township",47170,67022,10337,0.7,0.154,0.219,Residential,Moderate
-37980-SD056,37980,"Upper Darby, Haverford & Springfield",52612,102387,13506,0.51,0.132,0.257,Residential,Low
+37980-SD053,37980,"Concord, Aston & Upper Chichester",46546,49031,8516,0.95,0.174,0.183,Balanced,Moderate
+37980-SD054,37980,"Radnor, Haverford, Marple & Media",88921,81686,15336,1.09,0.188,0.172,Balanced,Moderate
+37980-SD055,37980,"Ridley, Swarthmore & Prospect Park",31057,35645,5085,0.87,0.143,0.164,Balanced,Low
+37980-SD056,37980,"Upper Darby, Darby & Yeadon",41881,87586,10102,0.48,0.115,0.241,Bedroom,Low
 37980-SD057,37980,"Kennett Square, Oxford & West Grove",29583,44395,11591,0.67,0.261,0.392,Residential,High
-37980-SD058,37980,"Coatesville, Downingtown & Caln",34076,67073,12679,0.51,0.189,0.372,Residential,Moderate
+37980-SD058,37980,"Downingtown, Coatesville & Coventry",44367,88527,16089,0.5,0.182,0.363,Residential,Moderate
 37980-SD059,37980,"West Chester, Goshen & Exton",80525,68195,15476,1.18,0.227,0.192,Balanced,High
 37980-SD060,37980,"Tredyffrin, Phoenixville & Paoli",116021,67994,16253,1.71,0.239,0.14,Job-rich,High
 37980-SD061,37980,"Mount Laurel, Moorestown & Maple Shade",58780,56217,9233,1.05,0.164,0.157,Balanced,Moderate
@@ -1515,10 +1515,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD064,37980,"Burlington, Bordentown & Florence",37833,34696,5074,1.09,0.146,0.134,Balanced,Low
 37980-SD065,37980,"Mount Holly, Browns Mills & Fort Dix",43664,69183,12068,0.63,0.174,0.276,Residential,Moderate
 37980-SD066,37980,Philadelphia: Northwest,36568,89847,7652,0.41,0.085,0.209,Bedroom,Very low
-37980-SD067,37980,Philadelphia: Lower North & River Wards,51385,75092,6951,0.68,0.093,0.135,Residential,Very low
+37980-SD067,37980,Philadelphia: Kensington & River Wards,28863,42212,3682,0.68,0.087,0.128,Residential,Very low
 37980-SD068,37980,"Philadelphia: Olney, Logan & Hunting Park",61591,87601,9998,0.7,0.114,0.162,Residential,Low
 37980-SD069,37980,Philadelphia: Wynnefield & Cobbs Creek,23266,64404,3777,0.36,0.059,0.162,Bedroom,Very low
-37980-SD070,37980,Philadelphia: South & Southwest,179528,120012,26664,1.5,0.222,0.149,Job-rich,High
+37980-SD070,37980,Philadelphia: South Philadelphia,58190,69664,8512,0.84,0.122,0.146,Balanced,Low
 37980-SD071,37980,Philadelphia: Center City & Fairmount,300830,69991,25312,4.3,0.362,0.084,Employment centre,High
 37980-SD072,37980,Camden & Pennsauken,60368,49765,10628,1.21,0.214,0.176,Balanced,Moderate
 37980-SD073,37980,"Collingswood, Bellmawr & Gloucester City",29658,57160,7101,0.52,0.124,0.239,Residential,Low
@@ -1530,17 +1530,18 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD079,37980,Lower Merion & Narberth,55511,31124,4355,1.78,0.14,0.078,Job-rich,Low
 37980-SD080,37980,"Abington, Cheltenham & Jenkintown",50113,57961,7505,0.86,0.129,0.15,Balanced,Low
 37980-SD081,37980,"Willow Grove, Hatboro & Huntingdon Valley",24706,27293,2718,0.91,0.1,0.11,Balanced,Low
-37980-SD082,37980,Philadelphia: Mayfair & Oxford Circle,57189,111158,12645,0.51,0.114,0.221,Residential,Low
+37980-SD082,37980,"Philadelphia: Mayfair, Tacony & Rhawnhurst",38959,60703,5193,0.64,0.086,0.133,Residential,Very low
 37980-SD083,37980,Philadelphia: Far Northeast,52145,60810,8946,0.86,0.147,0.172,Balanced,Low
-37980-SD084,37980,"Upper Uwchlan, Coventry & West Vincent",10291,21454,1785,0.48,0.083,0.173,Bedroom,Very low
 37980-SD085,37980,"Pottstown, Limerick & Upper Providence",61353,83441,16522,0.74,0.198,0.269,Residential,Moderate
 37980-SD086,37980,"Collegeville, Skippack & Harleysville",41785,49361,7287,0.85,0.148,0.174,Balanced,Low
-37980-SD087,37980,King of Prussia & Upper Merion,74539,22580,3810,3.3,0.169,0.051,Employment centre,Moderate
-37980-SD088,37980,"Norristown, Norriton & Plymouth",57939,44947,6723,1.29,0.15,0.116,Job-rich,Moderate
+37980-SD088,37980,"Norristown, King of Prussia & Plymouth",132478,67527,15590,1.96,0.231,0.118,Job-rich,High
 37980-SD089,37980,Salem County,21107,35431,7765,0.6,0.219,0.368,Residential,Moderate
 37980-SD090,37980,"Deptford, Woodbury & West Deptford",75180,77136,17396,0.97,0.226,0.231,Balanced,High
 37980-SD091,37980,"Washington Township, Glassboro & Pitman",37432,49273,7785,0.76,0.158,0.208,Residential,Moderate
 37980-SD092,37980,"Monroe, Franklin & Clayton",14342,33966,3796,0.42,0.112,0.265,Bedroom,Low
+37980-SD093,37980,Philadelphia: North Central & Brewerytown,22522,32880,1500,0.68,0.046,0.067,Residential,Very low
+37980-SD094,37980,Philadelphia: University City & Southwest,121338,50348,9263,2.41,0.184,0.076,Employment centre,Moderate
+37980-SD095,37980,Philadelphia: Frankford & Oxford Circle,18230,50455,2494,0.36,0.049,0.137,Bedroom,Very low
 38060-SD001,38060,Maricopa,6415,36198,3037,0.18,0.084,0.473,Bedroom,Very low
 38060-SD007,38060,Queen Creek,27292,37837,4111,0.72,0.109,0.151,Residential,Low
 38060-SD016,38060,Peoria,47620,102675,8419,0.46,0.082,0.177,Bedroom,Very low

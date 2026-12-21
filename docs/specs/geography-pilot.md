@@ -427,6 +427,45 @@ pops, `check_metros.py`, all ok). 299 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); the pillar move re-cut 4 units with totals within 6e-8; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Washington checked by eye at district level (15 districts). Published as atlas v332–v337 (six parts, viewer code last).
 
+## Geography release 3.11 (2026-12-21): the Philadelphia review
+
+Source: the metro-by-metro review of Philadelphia (`regions/pilot/phl_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/WWSGEDzv3P1mubbC45zZnW). The owner asked for all six first-pass proposals
+to be drafted, then: "Keep Philadelphia whole; merge Montgomery and Bucks", and saved the verdict "draft, all names".
+Edits in `regions/pilot/out42/edits/a_philadelphia.csv` (`phl_review/to_edits.py`), checked and applied by
+`fix42.py` (170 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros along county lines** (today two of 2.08M and 2.16M): Philadelphia (1.57M), Montgomery & Bucks
+  Counties (1.53M) and the new Delaware & Chester Counties (1.14M); South Jersey and Wilmington unchanged.
+- **Montgomery:** Abington, Cheltenham & Lower Merion (368k) and Lansdale, Norristown & Pottstown (510k), in place of
+  a district joining Lower Merion with Lansdale and Hatfield.
+- **Philadelphia sub-districts split:** Lower North & River Wards into Kensington & River Wards and North Central &
+  Brewerytown; South & Southwest into South Philadelphia and University City & Southwest; Mayfair & Oxford Circle
+  (288k) into Frankford & Oxford Circle and Mayfair, Tacony & Rhawnhurst.
+- **Delaware County sub-districts:** the inner boroughs as Upper Darby, Darby & Yeadon; Haverford and Springfield
+  with Radnor, Marple & Media; Chester, Upland & Nether Providence apart from Upper Chichester and Village Green (now
+  with Concord & Aston; vote spread 37.7 -> 25.6). Nether Providence joined Chester in the verdict build: without it
+  the sub-district was 49.9k on activity, under the 50k floor. The county stays one district (a split left the inner
+  half as mixed as the county).
+- **Under the floor:** King of Prussia (42k) with Norristown & Plymouth; Upper Uwchlan & Coventry (43k) with
+  Downingtown & Coatesville.
+- **Names:** 125 of 151 compass-style or qualified community names replaced by three naming agents (76 of all
+  proposals flagged for a local check), plus 6 misplaced fixed names corrected by hand: Newtown & Upper Makefield,
+  Langhorne & Holland, Fox Chase & Burholme, Navy Yard & Stadiums, Newark (White Clay Creek) (the old "Pike Creek
+  Valley", whose name moves to the area that holds the Pike Creek Valley CDP) and Chesapeake City & Cecilton (was
+  "Hack Point"). Left for a later pass: South Jersey names with three places ("Audubon, Mount Ephraim & Oaklyn" and
+  others) and the fixed "Overbrook".
+
+**Install** (`install42.sh`: `prep42.py`, `release30.py` with `GEO_VERSION=3.11 PILOT_OUT=out42r`, release, units,
+pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces release 3.11. Result: 122 sub-metros,
+639 districts (636 outside Puerto Rico), 2,173 sub-districts, 13,681 community areas, 3,589 atlas units (535 pieces).
+
+**Downstream** as in 3.10, with the pillar move from 3.10 (`OLD_RELEASE=3.10 NEW_RELEASE=3.11`, old units in
+`regions/pilot/base310/`).
+
+Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,

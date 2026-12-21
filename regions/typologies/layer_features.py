@@ -54,6 +54,15 @@ def features(cache):
         if c['end_year'] != '2024': o['ey'] = int(c['end_year'])
         return o
     pch = lambda i: [chg(i).get('j0'), chg(i).get('j1'), chg(i).get('ey')]
+    # sector make-up for the Metro Viewer's centre and district views (2026-12-21): office & professional, health,
+    # education & government, retail & visitor, industrial & logistics; high-pay share (LODES SE03) for centres only
+    CF = {r['centre_id']: r for r in rd('centre_features.csv')}
+    f3 = lambda x: round(float(x or 0), 3)
+    def csx(i):
+        c = CF.get(i)
+        if not c: return {}
+        return {'of': f3(c['s_office']), 'he': f3(c['s_health']), 'ed': f3(float(c['s_edu'] or 0) + float(c['s_gov'] or 0)),
+                'rv': f3(float(c['s_retail'] or 0) + float(c['s_visitor'] or 0)), 'in': f3(c['s_industrial']), 'hp': f3(c['hi_pay'])}
     pr = lambda ts: -sum(rem[t][0] for t in ts if t in rem)
     dense = list(csv.DictReader(open(os.path.join(R, 'metros', 'job_centres.csv'))))
     dg = {f['properties']['centre_id']: f['geometry'] for f in json.load(open(os.path.join(R, 'metros', 'job_centres.geojson')))['features']}
@@ -76,13 +85,13 @@ def features(cache):
     for r in dense:
         i = r['centre_id']; f, p = fp(i); j = int(r['jobs']); o = out[r['cbsa']]
         o['centres']['features'].append({'type': 'Feature', 'geometry': dg[i], 'properties': {'id': i, 'k': r['kind'], 'n': r['name'], 'j': j, 'f': f, 'p': p,
-                                         'g': csize(j), 'fl': ty[i]['flags'], 'pr': pr(dt[i]), **chg(i)}})
+                                         'g': csize(j), 'fl': ty[i]['flags'], 'pr': pr(dt[i]), 'sx': csx(i), **chg(i)}})
         o['points'].append([float(r['lon']), float(r['lat']), i, r['kind'], r['name'], j, f, csize(j)] + pch(i))
     for r in rd('centres_added.csv'):
         i = r['centre_id']; f, p = fp(i); j = int(r['jobs']); o = out[r['cbsa']]; nm = NM[i]['name'] if i in NM else r['name']
         k = 'cbd' if p == 'CBD' else 'local'
         o['centres']['features'].append({'type': 'Feature', 'geometry': rnd(union(lt[i]), .0005), 'properties': {'id': i, 'k': k, 'n': nm, 'j': j, 'f': f, 'p': p,
-                                         'g': csize(j), 'fl': ty[i]['flags'], 'pr': pr(lt[i]), **chg(i)}})
+                                         'g': csize(j), 'fl': ty[i]['flags'], 'pr': pr(lt[i]), 'sx': csx(i), **chg(i)}})
         o['points'].append([float(r['lon']), float(r['lat']), i, k, nm, j, f, csize(j)] + pch(i))
     for r in rd('employment_districts.csv'):
         i = r['district_id']; j = int(r['jobs']); t = r['type']; n = NM.get(i)
@@ -92,7 +101,8 @@ def features(cache):
         g = union(et[i]); pt = g.representative_point()
         out[r['cbsa']]['districts']['features'].append({'type': 'Feature', 'geometry': rnd(g, .0008), 'properties': {'c': [round(pt.x, 4), round(pt.y, 4)],
             'id': i, 'n': n['name'] if n else r['name'], 't': t, 'fa': r['family'], 'j': j, 'g': esize(j), 'km': float(r['km2']),
-            'po': r['port'].split(',')[0], 's': s, 'pr': pr(et[i]), **chg(i)}})
+            'po': r['port'].split(',')[0], 's': s, 'pr': pr(et[i]), **chg(i),
+            'sx': {'of': f3(float(r['office']) + float(r['mgmt'])), 'he': f3(r['health']), 'ed': f3(r['inst']), 'rv': f3(r['retail_visitor']), 'in': f3(r['ind_share'])}}})
     # dense CBDs a local centre replaced (classify_centres.py) become major centres or centres
     for c, o in out.items():
         if any(f['properties']['k'] == 'cbd' and f['properties']['id'].split('-')[1].startswith('L') for f in o['centres']['features']):

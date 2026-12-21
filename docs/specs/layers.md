@@ -1162,3 +1162,25 @@ From `docs/reviews/2026-12-19/ux.md`:
 - Published as atlas v302-v303 (2026-12-20); the page now declares the downloads capability (runtime contract 0.2.111).
 - Still open from batch 7: a job-access measure, margins of error on screen.
 
+
+## Metro Viewer: make-up bars, hover outlines and centre views (2026-12-21)
+
+Owner's request: bar charts for categorical values in the info pane, outlines when hovering over business centres
+and employment districts, and different views for them. Drafted with options on a review page
+(https://claude.ai/artifact/CFg81DtSy37SAzfHE1mvmH); the owner chose make-up option A and hover option B.
+
+- **Make-up of this area** (profile, every level above community areas): one stacked bar per typology, with each
+  type's share and the metro's share below it: residents by neighbourhood type, settlement type and jobs-housing role,
+  and jobs by local job momentum 2019–24. Each community area counts once with its own type, weighted by 2025
+  residents (2024 jobs for momentum). Clicking a type shades the community areas by it, showing that type only.
+- **Hover outlines:** a business centre's or employment district's area is drawn only while it is hovered, tapped or
+  picked from the centres list (the map otherwise shows the points alone).
+- **Colour by** (map key, Economy row): type (default), job change 2019–24, or the share of jobs in office &
+  professional, health, education & government, retail & visitor or industrial & logistics work, plus the high-pay
+  share (LODES SE03) for centres. Area colours fade while a view is on; hover cards give the value; the view is kept
+  in the link (`wv=`). The sector shares are a new `sx` field in the centre and district map layers
+  (`regions/typologies/layer_features.py`, centres from `centre_features.csv`, districts from
+  `employment_districts.csv`), rebuilt with `build_map_layers.py --typologies-only`.
+
+Published as atlas v344 (55 layer files) and v345 (the other 56 layer files, index.html, metro-view.js, registry,
+manifest), 2026-12-21.
