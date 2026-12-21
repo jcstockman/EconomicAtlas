@@ -311,7 +311,7 @@ pops, `check_metros.py`, all ok). 1,280 tracts changed piece; frozen as pieces r
 634 districts (631 outside Puerto Rico), 2,172 sub-districts, 13,681 community areas, 3,583 atlas units (526 pieces).
 
 **Downstream** as in 3.6, with the pillar move from 3.6 (`OLD_RELEASE=3.6 NEW_RELEASE=3.7`, old units in
-`regions/pilot/base36/`); all sum checks pass (0 failures), 13 re-cut units, pillar totals within 8e-9; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Chicago checked by eye in the Metro Viewer (nine sub-metros as decided). The first build (five inner sub-metros, 116 in all) was replaced before publishing; release 3.7 was reinstalled with the nine. Not yet published.
+`regions/pilot/base36/`); all sum checks pass (0 failures), 13 re-cut units, pillar totals within 8e-9; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Chicago checked by eye in the Metro Viewer (nine sub-metros as decided). The first build (five inner sub-metros, 116 in all) was replaced before publishing; release 3.7 was reinstalled with the nine. **Published** as atlas v314–v319 (2026-12-21; 167 files, 117 MB in six publishes, code last).
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
