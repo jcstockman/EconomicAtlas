@@ -1098,8 +1098,9 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48085-04,48085,48085030307,"McKinney, Frisco & Celina",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48085-05,48085,48085031003,"Allen, Wylie & Melissa",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48085-06,48085,48085031639,Plano & Richardson,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-48085-07,48085,48085030511,"Plano, Frisco & Allen",active,3.1,3.1: a district part of its county (geography release 3.1)
+48085-07,48085,48085030511,"Plano, Frisco & Allen",active,3.1,3.1: a district part of its county (geography release 3.1); 3.8: re-cut at the 3.8 district lines (kept ID: 90% match)
 48085-08,48085,48085030307,"McKinney, Wylie & Celina",active,3.1,3.1: a district part of its county (geography release 3.1)
+48085-09,48085,48085031813,Richardson,active,3.8,3.8: a district part of its county (geography release 3.8)
 48091-01,48091,48091310904,"Canyon Lake, Boerne & Garden Ridge",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48091-02,48091,48091310502,New Braunfels,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48113-01,48113,48113010704,Southern Dallas & Best Southwest,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -1115,9 +1116,11 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48113-11,48113,48113013729,"Irving, Coppell & Farmers Branch",active,3.0,3.0: a district part of its county (geography release 3.0)
 48113-12,48113,48113012302,"Dallas: Downtown, North & East Dallas",active,3.1,3.1: a district part of its county (geography release 3.1)
 48113-13,48113,48113019042,"Garland, Mesquite & Richardson",active,3.1,3.1: a district part of its county (geography release 3.1)
-48113-14,48113,48113016521,Dallas: West & Southwest,active,3.1,3.1: a district part of its county (geography release 3.1)
-48113-15,48113,48113012000,"South Dallas, Pleasant Grove & Seagoville",active,3.1,3.1: a district part of its county (geography release 3.1)
-48113-16,48113,48113016623,Best Southwest Cities,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
+48113-14,48113,48113016521,Dallas: West & Southwest,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.8: retired in the geography 3.8 re-cut
+48113-15,48113,48113012000,"South Dallas, Pleasant Grove & Seagoville",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.8: retired in the geography 3.8 re-cut
+48113-16,48113,48113016623,Best Southwest Cities,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19); 3.8: retired in the geography 3.8 re-cut
+48113-17,48113,48113016623,Dallas: Southwest Dallas & Red Bird,active,3.8,3.8: a district part of its county (geography release 3.8)
+48113-18,48113,48113012000,Dallas: Oak Cliff & Pleasant Grove,active,3.8,3.8: a district part of its county (geography release 3.8)
 48121-01,48121,48121021512,"Denton, Lewisville & Flower Mound",retired,1.0,renamed 1.3.1 (was Denton & Lewisville): local review; 3.0: retired in the geography 3.0 re-cut
 48121-02,48121,48121021535,"West Frisco, Carrollton & The Colony",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48121-03,48121,48121020128,East Denton County: Oak Point & West Prosper,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -1184,10 +1187,12 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48439-05,48439,48439113622,Northeast Tarrant & East Fort Worth,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48439-06,48439,48439111522,Arlington & Grand Prairie,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48439-07,48439,48439114109,North & Northwest Fort Worth,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-48439-08,48439,48439111319,"Arlington, Mansfield & Grand Prairie",active,3.1,3.1: a district part of its county (geography release 3.1)
-48439-09,48439,48439106004,"Central, East & South Fort Worth",active,3.1,3.1: a district part of its county (geography release 3.1)
+48439-08,48439,48439111319,"Arlington, Mansfield & Grand Prairie",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.8: retired in the geography 3.8 re-cut
+48439-09,48439,48439106004,"Central, East & South Fort Worth",active,3.1,3.1: a district part of its county (geography release 3.1); 3.8: re-cut at the 3.8 district lines (kept ID: 90% match)
 48439-10,48439,48439114109,North & Northwest Fort Worth,active,3.1,3.1: a district part of its county (geography release 3.1)
 48439-11,48439,48439113622,Northeast Tarrant,active,3.1,3.1: a district part of its county (geography release 3.1)
+48439-12,48439,48439111319,"Arlington, Mansfield & Crowley",active,3.8,3.8: a district part of its county (geography release 3.8)
+48439-13,48439,48439111538,Grand Prairie,active,3.8,3.8: a district part of its county (geography release 3.8)
 48453-01,48453,48453032400,"Northeast Austin, Pflugerville & Manor",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48453-02,48453,48453001308,Central & South Austin,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48453-03,48453,48453036600,Northwest Austin & Lake Travis,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut

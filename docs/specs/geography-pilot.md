@@ -313,6 +313,45 @@ pops, `check_metros.py`, all ok). 1,280 tracts changed piece; frozen as pieces r
 **Downstream** as in 3.6, with the pillar move from 3.6 (`OLD_RELEASE=3.6 NEW_RELEASE=3.7`, old units in
 `regions/pilot/base36/`); all sum checks pass (0 failures), 13 re-cut units, pillar totals within 8e-9; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Chicago checked by eye in the Metro Viewer (nine sub-metros as decided). The first build (five inner sub-metros, 116 in all) was replaced before publishing; release 3.7 was reinstalled with the nine. **Published** as atlas v314–v319 (2026-12-21; 167 files, 117 MB in six publishes, code last).
 
+## Geography release 3.8 (2026-12-21): the Dallas–Fort Worth review
+
+Source: the metro-by-metro review of Dallas–Fort Worth (`regions/pilot/dfw_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/DemumbYENTdEKYMStr4JCm). The owner asked for all five proposals
+of the first pass to be drafted ("Draft all five") and saved the verdict "draft, Grand Prairie with Best Southwest, all
+names". Edits in `regions/pilot/out39/edits/a_dallas.csv` (`dfw_review/to_edits.py`), checked and applied by
+`fix39.py` (385 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Nine sub-metros along county lines and the city line** (today five, 1.07M–2.66M): Dallas: Central & North
+  (Downtown, North & East Dallas; Irving, Coppell & Farmers Branch; 1.11M), East Dallas County (Garland, Mesquite &
+  Richardson; 634k), South Dallas County (Grand Prairie, Red Bird & Best Southwest; Dallas: Oak Cliff & Pleasant Grove;
+  1.04M), Fort Worth (1.16M), Mid-Cities (Arlington, Mansfield & Crowley; Northeast Tarrant; 1.01M), Ellis, Kaufman,
+  Rockwall & Hunt (714k) and Johnson, Parker & Wise (487k), the two halves of the old Outer Counties, which did not
+  touch; Collin County (1.26M) and Denton County (1.07M) unchanged.
+- **Cities whole:** Grand Prairie (211k) as one sub-district, with Best Southwest (Cedar Hill, Duncanville, DeSoto,
+  Lancaster; the 200k district under the floor goes) and Red Bird; Richardson whole (its Collin County part, 41k, under
+  the sub-district floor, rejoins); Farmers Branch (41k) with Addison & South Carrollton; Mansfield & Crowley with
+  Arlington.
+- **Fort Worth's core:** a Fort Worth: Downtown & Near Southside sub-district (88k: downtown, the Cultural District and
+  West 7th, the Near Southside and Medical District), which sat in "Benbrook, White Settlement & West Fort Worth" and
+  the South Side; Forest Hill moves from Mansfield to south Fort Worth.
+- **Mixed sub-districts split:** Park Cities & Preston Hollow apart from Dallas: Northwest Dallas & Love Field (vote
+  spread 28.7 → 17.0 and 10.6; two areas north of the Park Cities join Dallas: North Dallas); Denton: Downtown &
+  Universities apart from Corinth & Greater Denton (31.9 → 14.6 and 14.1).
+- **Names:** 341 of 345 compass-style or qualified community names replaced by five naming agents (260 flagged for a
+  local check), plus six misplaced names fixed by hand: Downtown Fort Worth (was "Como & Ridglea Hills & Downtown Fort
+  Worth"), Cultural District & Arlington Heights (was "Ridgmar"), Legacy & West Plano (was "Downtown Plano"), Las
+  Colinas Urban Center (was "Downtown Irving"), CityLine & Galatyn Park (was "Downtown Richardson") and Lake Dallas &
+  Hickory Creek (was "Lake Dallas & Corinth"). The Tarrant agent used the Fort Worth neighbourhood-association layer
+  (`pieces/inputs/official/fort_worth__neighborhood_associations.geojson`) for names; it is not yet an official set.
+
+**Install** (`install39.sh`: `prep39.py`, `release30.py` with `GEO_VERSION=3.8 PILOT_OUT=out39r`, release, units,
+pops, `check_metros.py`, all ok). 356 tracts changed piece; frozen as pieces release 3.8. Result: 118 sub-metros,
+633 districts (630 outside Puerto Rico), 2,172 sub-districts, 13,681 community areas, 3,584 atlas units (527 pieces).
+
+**Downstream** as in 3.7, with the pillar move from 3.7 (`OLD_RELEASE=3.7 NEW_RELEASE=3.8`, old units in
+`regions/pilot/base37/`); all sum checks pass (0 failures), 7 re-cut units, pillar totals within 1e-8; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Dallas–Fort Worth checked by eye in the Metro Viewer at sub-metro and district level. **Published** as atlas v320–v325 (2026-12-21; 167 files, 117 MB in six publishes, code last).
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,

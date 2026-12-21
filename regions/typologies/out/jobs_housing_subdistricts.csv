@@ -482,7 +482,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD015,19100,Dallas: Northeast Dallas,80526,62239,4743,1.29,0.076,0.059,Job-rich,Very low
 19100-SD021,19100,"North Richland Hills, Haltom City & Hurst",73133,92323,10419,0.79,0.113,0.142,Residential,Low
 19100-SD023,19100,Euless & Bedford,36279,58362,4575,0.62,0.078,0.126,Residential,Very low
-19100-SD024,19100,Grand Prairie: East Side,46902,62013,5955,0.76,0.096,0.127,Residential,Very low
+19100-SD024,19100,Grand Prairie,103366,99624,13351,1.04,0.134,0.129,Balanced,Low
 19100-SD027,19100,Mesquite & Balch Springs,61566,77458,10062,0.79,0.13,0.163,Residential,Low
 19100-SD033,19100,"Cleburne, Burleson & Joshua",59000,97012,23087,0.61,0.238,0.391,Residential,High
 19100-SD034,19100,Frisco,82116,73349,9558,1.12,0.13,0.116,Balanced,Low
@@ -490,7 +490,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD036,19100,McKinney,76983,111627,15041,0.69,0.135,0.195,Residential,Low
 19100-SD039,19100,Lewisville,64141,66024,5872,0.97,0.089,0.092,Balanced,Very low
 19100-SD043,19100,Wylie & Murphy,20313,49105,4512,0.41,0.092,0.222,Bedroom,Very low
-19100-SD045,19100,Richardson,88752,39185,4730,2.26,0.121,0.053,Employment centre,Low
+19100-SD045,19100,Richardson,143155,60903,10223,2.35,0.168,0.071,Employment centre,Moderate
 19100-SD046,19100,Garland,71728,118344,11236,0.61,0.095,0.157,Residential,Very low
 19100-SD047,19100,Rowlett & Sachse,14966,41005,1393,0.36,0.034,0.093,Bedroom,Very low
 19100-SD053,19100,"Ennis, Midlothian & Red Oak",39636,75718,12021,0.52,0.159,0.303,Residential,Moderate
@@ -499,31 +499,28 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD056,19100,"Terrell, Kaufman & Scurry",30284,53814,8745,0.56,0.163,0.289,Residential,Moderate
 19100-SD057,19100,"Northlake, Trophy Club & Roanoke",42400,45480,5453,0.93,0.12,0.129,Balanced,Low
 19100-SD058,19100,"Lake Dallas, Savannah & Pilot Point",23250,80834,5079,0.29,0.063,0.218,Bedroom,Very low
-19100-SD059,19100,Denton & Corinth,86786,104440,28331,0.83,0.271,0.326,Balanced,High
+19100-SD059,19100,Corinth & Greater Denton,30075,61072,5191,0.49,0.085,0.173,Bedroom,Very low
 19100-SD060,19100,Flower Mound & Highland Village,42288,64909,8294,0.65,0.128,0.196,Residential,Low
 19100-SD061,19100,Little Elm & Paloma Creek,7548,42046,1391,0.18,0.033,0.184,Bedroom,Very low
 19100-SD062,19100,Carrollton & Far North Dallas,34405,77650,3373,0.44,0.043,0.098,Bedroom,Very low
 19100-SD063,19100,The Colony & West Frisco,35732,76182,4059,0.47,0.053,0.114,Bedroom,Very low
 19100-SD064,19100,Coppell & North Irving,167672,57070,9226,2.94,0.162,0.055,Employment centre,Moderate
 19100-SD065,19100,"Irving: Downtown, South & West",211952,96006,16204,2.21,0.169,0.076,Employment centre,Moderate
-19100-SD066,19100,South Carrollton & Addison,147494,38357,5023,3.85,0.131,0.034,Employment centre,Low
-19100-SD067,19100,Farmers Branch,146496,23832,2926,6.15,0.123,0.02,Employment centre,Low
-19100-SD068,19100,Park Cities & Northwest Dallas,285937,98722,19442,2.9,0.197,0.068,Employment centre,Moderate
-19100-SD069,19100,Dallas: North Dallas,46082,42065,1803,1.1,0.043,0.039,Balanced,Very low
+19100-SD066,19100,"Farmers Branch, Addison & South Carrollton",293990,62189,13310,4.73,0.214,0.045,Employment centre,Moderate
+19100-SD068,19100,Dallas: Northwest Dallas & Love Field,160043,41619,5695,3.85,0.137,0.036,Employment centre,Low
+19100-SD069,19100,Dallas: North Dallas,95817,53457,3802,1.79,0.071,0.04,Job-rich,Very low
 19100-SD070,19100,Dallas: Downtown & Central,257460,79863,20397,3.22,0.255,0.079,Employment centre,High
 19100-SD071,19100,Dallas: East Dallas,24482,51635,2258,0.47,0.044,0.092,Bedroom,Very low
 19100-SD072,19100,Far North Dallas & Renner,17761,28744,849,0.62,0.03,0.048,Residential,Very low
 19100-SD073,19100,Central Plano,148928,64459,9768,2.31,0.152,0.066,Employment centre,Moderate
 19100-SD074,19100,East Plano,118447,84024,11110,1.41,0.132,0.094,Job-rich,Low
-19100-SD075,19100,Downtown & East Richardson,54403,21718,2110,2.5,0.097,0.039,Employment centre,Very low
 19100-SD076,19100,Allen,47537,69307,7727,0.69,0.111,0.163,Residential,Low
-19100-SD077,19100,"Mansfield, Crowley & Forest Hill",48823,68804,7236,0.71,0.105,0.148,Residential,Low
+19100-SD077,19100,"Mansfield, Crowley & Kennedale",45325,61702,6708,0.73,0.109,0.148,Residential,Low
 19100-SD078,19100,Arlington: Downtown & South,72954,117615,14094,0.62,0.12,0.193,Residential,Low
 19100-SD079,19100,East Arlington,80059,50378,5354,1.59,0.106,0.067,Job-rich,Low
 19100-SD080,19100,North Arlington,67195,35475,2220,1.89,0.063,0.033,Job-rich,Very low
-19100-SD081,19100,Grand Prairie: West & South,56464,37611,2270,1.5,0.06,0.04,Job-rich,Very low
-19100-SD082,19100,"Benbrook, White Settlement & West Fort Worth",159748,90319,21133,1.77,0.234,0.132,Job-rich,High
-19100-SD083,19100,"Fort Worth: South Side, Fairmount & Wedgwood",103941,99252,15623,1.05,0.157,0.15,Balanced,Moderate
+19100-SD082,19100,"Benbrook, White Settlement & West Fort Worth",47889,65641,6441,0.73,0.098,0.134,Residential,Very low
+19100-SD083,19100,Fort Worth: South Side & Wedgwood,60886,95148,9614,0.64,0.101,0.158,Residential,Low
 19100-SD084,19100,Fort Worth: Meadowbrook & Polytechnic,49384,81327,5150,0.61,0.063,0.104,Residential,Very low
 19100-SD085,19100,"Princeton, Farmersville & Nevada",15008,64968,4419,0.23,0.068,0.294,Bedroom,Very low
 19100-SD086,19100,Melissa & Anna,4731,22037,929,0.21,0.042,0.196,Bedroom,Very low
@@ -540,6 +537,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 19100-SD097,19100,Weatherford & Willow Park,43186,77440,18933,0.56,0.244,0.438,Residential,High
 19100-SD098,19100,Wise County,21635,35157,8888,0.62,0.253,0.411,Residential,High
 19100-SD099,19100,Dallas: West Dallas & North Oak Cliff,54627,50642,3910,1.08,0.077,0.072,Balanced,Very low
+19100-SD100,19100,Denton: Downtown & Universities,56711,43368,11399,1.31,0.263,0.201,Job-rich,High
+19100-SD101,19100,Park Cities & Preston Hollow,76159,45711,4701,1.67,0.103,0.062,Job-rich,Low
+19100-SD102,19100,Fort Worth: Downtown & Near Southside,158412,35884,9008,4.41,0.251,0.057,Employment centre,High
 19430-SD002,19430,Dayton,76558,50734,13011,1.51,0.256,0.17,Job-rich,High
 19430-SD003,19430,Kettering & Oakwood,27994,30850,4230,0.91,0.137,0.151,Balanced,Low
 19430-SD004,19430,Huber Heights & Riverside,21531,34280,3466,0.63,0.101,0.161,Residential,Low
