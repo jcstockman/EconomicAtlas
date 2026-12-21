@@ -141,6 +141,9 @@ def draft(fr='keep'):
                r'^Douglas', r'^Congress Heights$', r'^South Washington$')
     new_sd(sc, 'P-SD-ER', 'Washington: East of the River', P + 'D04', eor)
     sc['sdn'][ch] = 'Washington: Capitol Hill & Near Northeast'
+    # NoMa & Truxton Circle (today "Shaw (East)", with Union Station) joins it: without it the new district falls just
+    # under the 260k district floor on activity (residents plus a third of jobs), 248k
+    move(sc, [c for c in comms(S('Washington: Downtown, Shaw & West End'), sc) if NAME[c] == 'Shaw (East)'], ch)
     new_d(sc, 'P-D-DE', 'Washington: Capitol Hill & East of the River', P + 'S08', (ch, 'P-SD-ER'))
     sc['dn'][P + 'D04'] = 'Washington: Northwest & Downtown'
     # (2) Fairfax, Arlington & Alexandria in four districts
@@ -162,10 +165,17 @@ def draft(fr='keep'):
     move(sc, pick(lp, r'^Bryans Road', r'^Bensville$'), S('Waldorf'))
     sc['sdn'][S('Waldorf')] = 'Waldorf, Bensville & Bryans Road'
     sc['sdn'][lp] = 'La Plata & Southern Charles'
+    # owner's verdict (2026-12-21): "Clarke County VA to Loudoun Sub-Metro": Clarke (Berryville) joins Purcellville &
+    # Western Loudoun, which it borders across the Blue Ridge
+    fq = S('Fauquier, Warren & Clarke Counties')
+    move(sc, [c for c in comms(fq, sc) if cty(c) == '51043'], S('Purcellville & Western Loudoun'))
+    sc['sdn'][S('Purcellville & Western Loudoun')] = 'Purcellville, Western Loudoun & Clarke'
+    sc['sdn'][fq] = 'Fauquier & Warren Counties'
+    sc['dn'][P + 'D07'] = 'Loudoun, Jefferson & Clarke'; sc['sn'][P + 'S09'] = 'Loudoun, Jefferson & Clarke'
     # (4) Frederick County
     if fr == 'loudoun':
         sc['d2s'][P + 'D44'] = P + 'S09'
-        sc['sn'][P + 'S09'] = 'Frederick, Loudoun & Jefferson'
+        sc['sn'][P + 'S09'] = 'Frederick, Loudoun, Jefferson & Clarke'
         sc['sn'][P + 'S03'] = 'Montgomery County'
     cleanup(sc)
     return sc
