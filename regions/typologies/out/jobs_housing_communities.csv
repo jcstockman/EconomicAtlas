@@ -1300,7 +1300,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 10003-00101-02,37980,Woodbrook,25690,9455,1418,2.72,0.15,0.055,Employment centre,High
 10003-00101-06,37980,North Star & Pike Creek,2037,6628,292,0.31,0.044,0.143,Bedroom,Moderate
 10003-00102-01,37980,Elsmere,19938,16698,1517,1.19,0.091,0.076,Balanced,High
-10003-00102-02,37980,Southwest Wilmington,3763,6978,194,0.54,0.028,0.052,Residential,Very low
+10003-00102-02,37980,Hilltop & West Center City,3763,6978,194,0.54,0.028,0.052,Residential,Very low
 10003-00102-06,37980,Port of Wilmington,103,50,0,2.06,0.0,0.0,Employment centre,Very low
 10003-00103-03,37980,Taylortown,1250,7023,151,0.18,0.022,0.121,Bedroom,Very low
 10003-00103-04,37980,Coventry,51000,7568,1334,6.74,0.176,0.026,Employment centre,High
@@ -4670,9 +4670,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 24013-06,12580,Walnut Grove Mills,3418,8943,505,0.38,0.056,0.148,Bedroom,Moderate
 24013-09,12580,Eldersburg,12676,18411,2317,0.69,0.126,0.183,Residential,High
 24015-01,37980,Perryville,8446,13057,2023,0.65,0.155,0.24,Residential,High
-24015-03,37980,North East Harbor,7008,11072,1377,0.63,0.124,0.196,Residential,High
+24015-03,37980,North East & Charlestown,7008,11072,1377,0.63,0.124,0.196,Residential,High
 24015-04,37980,Elkton,9162,7964,1219,1.15,0.153,0.133,Balanced,High
-24015-05,37980,Hack Point,3088,4797,657,0.64,0.137,0.213,Residential,High
+24015-05,37980,Chesapeake City & Cecilton,3088,4797,657,0.64,0.137,0.213,Residential,High
 24017-02,47900,Waldorf (Pinefield),6078,13137,514,0.46,0.039,0.085,Bedroom,Low
 24017-03,47900,Waldorf (Crain Highway),7811,15714,778,0.5,0.05,0.1,Bedroom,Moderate
 24017-04,47900,St. Charles (Smallwood),6237,4904,220,1.27,0.045,0.035,Job-rich,Moderate
@@ -7455,21 +7455,21 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 34005-02001-04,37980,Willingboro Township,6121,18459,921,0.33,0.05,0.15,Bedroom,Moderate
 34005-02002-01,37980,Maple Shade Township,6432,11248,583,0.57,0.052,0.091,Residential,Moderate
 34005-02002-02,37980,Moorestown-Lenola,23411,10267,1130,2.28,0.11,0.048,Employment centre,High
-34005-02002-03,37980,Southwest Mount Laurel Township,1280,6777,121,0.19,0.018,0.095,Bedroom,Very low
-34005-02002-04,37980,Northeast Mount Laurel Township,16954,12571,998,1.35,0.079,0.059,Job-rich,Moderate
+34005-02002-03,37980,Mount Laurel (Larchmont),1280,6777,121,0.19,0.018,0.095,Bedroom,Very low
+34005-02002-04,37980,Mount Laurel (Masonville),16954,12571,998,1.35,0.079,0.059,Job-rich,Moderate
 34005-02002-05,37980,Marlton & Ramblewood,40868,10264,1001,3.98,0.098,0.024,Employment centre,High
-34005-02002-06,37980,North Evesham Township,1688,7472,137,0.23,0.018,0.081,Bedroom,Very low
-34005-02002-07,37980,South Evesham Township,13841,11324,740,1.22,0.065,0.053,Balanced,Moderate
+34005-02002-06,37980,Marlton (Route 70),1688,7472,137,0.23,0.018,0.081,Bedroom,Very low
+34005-02002-07,37980,Kings Grant & Marlton Lakes,13841,11324,740,1.22,0.065,0.053,Balanced,Moderate
 34005-02002-08,37980,Medford Township,9932,14338,1755,0.69,0.122,0.177,Residential,High
 34005-02003-06,37980,Albert C. Wagner & Garden State Prisons,89,566,2,0.16,0.004,0.022,Bedroom,Very low
 34005-02003-07,37980,Joint Base McGuire-Dix-Lakehurst,1212,1083,5,1.12,0.005,0.004,Balanced,Very low
-34007-02101-03,37980,South Pennsauken Township,7074,7167,291,0.99,0.041,0.041,Balanced,Moderate
+34007-02101-03,37980,Merchantville & Pennsauken,7074,7167,291,0.99,0.041,0.041,Balanced,Moderate
 34007-02102-03,37980,Westmont,1797,6969,263,0.26,0.038,0.146,Bedroom,Low
 34007-02103-02,37980,Runnemede & Glendora,4054,9145,391,0.44,0.043,0.096,Bedroom,Moderate
 34007-02103-03,37980,Gloucester Township,10704,19380,1272,0.55,0.066,0.119,Residential,Moderate
 34007-02103-04,37980,Pine Hill,1483,5886,158,0.25,0.027,0.107,Bedroom,Very low
-34007-02103-06,37980,Northwest Sicklerville,6098,17347,685,0.35,0.039,0.112,Bedroom,Low
-34007-02103-07,37980,Southeast Sicklerville,832,6757,68,0.12,0.01,0.082,Bedroom,Very low
+34007-02103-06,37980,Erial & Sicklerville,6098,17347,685,0.35,0.039,0.112,Bedroom,Low
+34007-02103-07,37980,Sicklerville,832,6757,68,0.12,0.01,0.082,Bedroom,Very low
 34007-02104-02,37980,Haddonfield,4536,5944,390,0.76,0.066,0.086,Residential,Moderate
 34007-02104-05,37980,Springdale,2175,6866,280,0.32,0.041,0.129,Bedroom,Moderate
 34007-02104-06,37980,Voorhees Township,17241,10067,775,1.71,0.077,0.045,Job-rich,Moderate
@@ -7508,8 +7508,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 34013-01407-09,35620,South Broad Valley & Dayton,8331,7636,280,1.09,0.037,0.034,Balanced,Low
 34015-02201-03,37980,Oak Valley & Woodbury Heights,2248,5641,187,0.4,0.033,0.083,Bedroom,Low
 34015-02201-04,37980,Deptford Township,14251,14593,1095,0.98,0.075,0.077,Balanced,Moderate
-34015-02201-05,37980,Northwest Washington Township,7905,9230,576,0.86,0.062,0.073,Balanced,Moderate
-34015-02201-06,37980,Southeast Washington Township,13285,16640,1435,0.8,0.086,0.108,Residential,High
+34015-02201-05,37980,Turnersville & Hurffville,7905,9230,576,0.86,0.062,0.073,Balanced,Moderate
+34015-02201-06,37980,Washington Township,13285,16640,1435,0.8,0.086,0.108,Residential,High
 34015-02202-05,37980,Glassboro,9451,9447,684,1.0,0.072,0.072,Balanced,Moderate
 34015-02202-06,37980,Monroe Township,5889,11929,735,0.49,0.062,0.125,Bedroom,Moderate
 34015-02202-07,37980,Williamstown,2887,6852,314,0.42,0.046,0.109,Bedroom,Moderate
@@ -9436,89 +9436,89 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37860-SD005-03,37860,Bagdad,3013,5270,270,0.57,0.051,0.09,Residential,Moderate
 37860-SD005-04,37860,Milton & Point Baker & Bagdad,4319,7455,653,0.58,0.088,0.151,Residential,High
 37860-SD006-01,37860,Pensacola Beach,3040,954,97,3.19,0.102,0.032,Employment centre,High
-37980-SD001-01,37980,Everbreeze (West),2105,6398,361,0.33,0.056,0.171,Bedroom,Moderate
-37980-SD001-02,37980,Everbreeze (East),4066,5278,331,0.77,0.063,0.081,Residential,Moderate
-37980-SD002-01,37980,South Glasgow,6871,8576,444,0.8,0.052,0.065,Balanced,Moderate
+37980-SD001-01,37980,Fair Hill & Calvert,2105,6398,361,0.33,0.056,0.171,Bedroom,Moderate
+37980-SD001-02,37980,West Creek Village & Appleton,4066,5278,331,0.77,0.063,0.081,Residential,Moderate
+37980-SD002-01,37980,Glasgow,6871,8576,444,0.8,0.052,0.065,Balanced,Moderate
 37980-SD002-02,37980,Deer Run,10973,11712,708,0.94,0.06,0.065,Balanced,Moderate
-37980-SD002-03,37980,Pike Creek Valley,13554,10402,786,1.3,0.076,0.058,Job-rich,Moderate
+37980-SD002-03,37980,Newark (White Clay Creek),13554,10402,786,1.3,0.076,0.058,Job-rich,Moderate
 37980-SD002-04,37980,Jamisons Corner,3351,18503,866,0.18,0.047,0.258,Bedroom,Moderate
 37980-SD002-05,37980,Bear,5145,12031,440,0.43,0.037,0.086,Bedroom,Low
-37980-SD003-01,37980,Pike Creek Valley: Mermaid Run,2005,5597,201,0.36,0.036,0.1,Bedroom,Low
+37980-SD003-01,37980,Pike Creek Valley,2005,5597,201,0.36,0.036,0.1,Bedroom,Low
 37980-SD003-02,37980,Manette Heights,14413,17732,1577,0.81,0.089,0.109,Balanced,High
-37980-SD003-03,37980,New Castle & Wilmington Manor (Southwest),20190,7266,675,2.78,0.093,0.033,Employment centre,High
-37980-SD003-04,37980,New Castle & Wilmington Manor (Northeast),8387,8301,473,1.01,0.057,0.056,Balanced,Moderate
+37980-SD003-03,37980,New Castle & Wilmington Manor,20190,7266,675,2.78,0.093,0.033,Employment centre,High
+37980-SD003-04,37980,Minquadale & Collins Park,8387,8301,473,1.01,0.057,0.056,Balanced,Moderate
 37980-SD003-05,37980,Talleys Corner,20027,19740,2316,1.01,0.117,0.116,Balanced,High
 37980-SD003-06,37980,Claymont & Edgemoor,5786,11457,602,0.51,0.053,0.104,Residential,Moderate
-37980-SD004-01,37980,West Wilmington (West),4245,5594,280,0.76,0.05,0.066,Residential,Moderate
-37980-SD004-02,37980,West Wilmington (North),27799,5214,861,5.33,0.165,0.031,Employment centre,High
-37980-SD004-03,37980,West Wilmington (Southeast),10536,5118,269,2.06,0.053,0.026,Employment centre,Moderate
-37980-SD004-04,37980,East Wilmington,6079,10673,429,0.57,0.04,0.071,Residential,Moderate
+37980-SD004-01,37980,Wawaset Park & Union Park Gardens,4245,5594,280,0.76,0.05,0.066,Residential,Moderate
+37980-SD004-02,37980,Downtown Wilmington & Trolley Square,27799,5214,861,5.33,0.165,0.031,Employment centre,High
+37980-SD004-03,37980,Browntown & Southbridge,10536,5118,269,2.06,0.053,0.026,Employment centre,Moderate
+37980-SD004-04,37980,East Side & Brandywine Village,6079,10673,429,0.57,0.04,0.071,Residential,Moderate
 37980-SD005-01,37980,Milford Township & Quakertown,8982,11460,1310,0.78,0.114,0.146,Residential,High
 37980-SD005-02,37980,Richland Township,6712,8298,508,0.81,0.061,0.076,Balanced,Moderate
 37980-SD005-03,37980,Rockhill Townships & Sellersville,8539,9788,847,0.87,0.087,0.099,Balanced,High
 37980-SD005-04,37980,Hilltown & Perkasie,8802,15017,1466,0.59,0.098,0.167,Residential,High
 37980-SD005-05,37980,"Bedminster, Springfield & Haycock",3416,9074,501,0.38,0.055,0.147,Bedroom,Moderate
 37980-SD005-06,37980,"Tinicum, Nockamixon & Durham",2222,5001,601,0.44,0.12,0.27,Bedroom,High
-37980-SD007-01,37980,West Northampton Township,7503,11485,859,0.65,0.075,0.114,Residential,Moderate
-37980-SD007-02,37980,Upper Makefield Township,6069,12605,907,0.48,0.072,0.149,Bedroom,Moderate
-37980-SD007-03,37980,Northampton Township,4048,9695,461,0.42,0.048,0.114,Bedroom,Moderate
-37980-SD007-04,37980,Middletown Township (Bucks),15391,12598,1018,1.22,0.081,0.066,Balanced,High
+37980-SD007-01,37980,Churchville & Village Shires,7503,11485,859,0.65,0.075,0.114,Residential,Moderate
+37980-SD007-02,37980,Newtown & Upper Makefield,6069,12605,907,0.48,0.072,0.149,Bedroom,Moderate
+37980-SD007-03,37980,Langhorne & Holland,4048,9695,461,0.42,0.048,0.114,Bedroom,Moderate
+37980-SD007-04,37980,Middletown Township (Core Creek Park),15391,12598,1018,1.22,0.081,0.066,Balanced,High
 37980-SD007-05,37980,Newtown Township & Woodbourne,14313,8741,842,1.64,0.096,0.059,Job-rich,High
 37980-SD008-01,37980,Croydon & Bristol,7969,10760,968,0.74,0.09,0.121,Residential,High
-37980-SD009-01,37980,South Bristol Township,12284,7267,553,1.69,0.076,0.045,Job-rich,Moderate
+37980-SD009-01,37980,Newportville & Edgely,12284,7267,553,1.69,0.076,0.045,Job-rich,Moderate
 37980-SD009-02,37980,Fairless Hills,3179,5754,219,0.55,0.038,0.069,Residential,Low
-37980-SD009-03,37980,Northeast Levittown (East),2247,12250,380,0.18,0.031,0.169,Bedroom,Low
+37980-SD009-03,37980,Levittown (Falls Township),2247,12250,380,0.18,0.031,0.169,Bedroom,Low
 37980-SD009-04,37980,Falls Township,12049,7105,446,1.7,0.063,0.037,Job-rich,Moderate
 37980-SD010-01,37980,Concord Township,10952,7872,614,1.39,0.078,0.056,Job-rich,Moderate
 37980-SD010-02,37980,"Thornbury, Aston & Chadds Ford",9340,9774,595,0.96,0.061,0.064,Balanced,Moderate
 37980-SD010-03,37980,Bethel & Boothwyn,2881,7116,201,0.4,0.028,0.07,Bedroom,Very low
-37980-SD010-04,37980,Middletown Township (Delaware),9935,7724,522,1.29,0.068,0.053,Job-rich,Moderate
-37980-SD010-05,37980,Upper Providence (Delaware Co.),14660,10856,943,1.35,0.087,0.064,Job-rich,High
-37980-SD011-01,37980,Upper Chichester Townships (East),6979,10674,732,0.65,0.069,0.105,Residential,Moderate
+37980-SD010-04,37980,Middletown Township (Delaware Co.),9935,7724,522,1.29,0.068,0.053,Job-rich,Moderate
+37980-SD010-05,37980,Media & Upper Providence,14660,10856,943,1.35,0.087,0.064,Job-rich,High
+37980-SD011-01,37980,Upper Chichester & Marcus Hook,6979,10674,732,0.65,0.069,0.105,Residential,Moderate
 37980-SD011-02,37980,Village Green-Green Ridge,4174,5760,318,0.72,0.055,0.076,Residential,Moderate
 37980-SD011-03,37980,"Brookhaven, Upland & Chester Township",8482,9385,642,0.9,0.068,0.076,Balanced,Moderate
-37980-SD011-04,37980,Southwest Chester,10053,13819,1104,0.73,0.08,0.11,Residential,High
+37980-SD011-04,37980,Chester,10053,13819,1104,0.73,0.08,0.11,Residential,High
 37980-SD012-01,37980,Newtown Township & Wayne,21588,10392,1058,2.08,0.102,0.049,Employment centre,High
 37980-SD012-02,37980,Radnor Township & Villanova,17897,9199,665,1.95,0.072,0.037,Job-rich,Moderate
 37980-SD013-01,37980,Nether Providence Township,3680,7199,327,0.51,0.045,0.089,Residential,Moderate
 37980-SD013-02,37980,Woodlyn & Ridley Park,3910,10105,441,0.39,0.044,0.113,Bedroom,Moderate
 37980-SD013-03,37980,"Folsom, Swarthmore & Morton",7999,8604,613,0.93,0.071,0.077,Balanced,Moderate
 37980-SD013-05,37980,"Ridley Township, Prospect Park & Norwood",18464,16851,1702,1.1,0.101,0.092,Balanced,High
-37980-SD013-06,37980,Upper Darby Township (Northwest),3739,7614,224,0.49,0.029,0.06,Bedroom,Very low
+37980-SD013-06,37980,Clifton Heights & Secane,3739,7614,224,0.49,0.029,0.06,Bedroom,Very low
 37980-SD013-07,37980,Darby Township & Aldan,1681,6508,130,0.26,0.02,0.077,Bedroom,Very low
 37980-SD013-08,37980,Glenolden & Folcroft,4744,7436,298,0.64,0.04,0.063,Residential,Moderate
 37980-SD013-09,37980,Collingdale,2486,4465,125,0.56,0.028,0.05,Residential,Very low
 37980-SD013-10,37980,Sharon Hill & Colwyn,3522,5769,153,0.61,0.027,0.043,Residential,Very low
-37980-SD014-01,37980,Drexel Hill (West),2829,6547,146,0.43,0.022,0.052,Bedroom,Very low
-37980-SD014-02,37980,Drexel Hill (Northeast),2092,5975,151,0.35,0.025,0.072,Bedroom,Very low
-37980-SD014-03,37980,Drexel Hill (Southeast),856,5163,56,0.17,0.011,0.065,Bedroom,Very low
+37980-SD014-01,37980,Drexel Hill (Drexelbrook),2829,6547,146,0.43,0.022,0.052,Bedroom,Very low
+37980-SD014-02,37980,Drexel Hill (Township Line Road),2092,5975,151,0.35,0.025,0.072,Bedroom,Very low
+37980-SD014-03,37980,Drexel Hill (Garrettford),856,5163,56,0.17,0.011,0.065,Bedroom,Very low
 37980-SD015-01,37980,Oxford & Lower Oxford,4973,6135,706,0.81,0.115,0.142,Balanced,High
-37980-SD015-02,37980,East Nottingham Township (Southeast),1675,4527,247,0.37,0.055,0.147,Bedroom,Moderate
-37980-SD015-03,37980,New London & Penn Townships (Northwest),4507,9389,953,0.48,0.102,0.211,Bedroom,High
+37980-SD015-02,37980,East Nottingham Township,1675,4527,247,0.37,0.055,0.147,Bedroom,Moderate
+37980-SD015-03,37980,New London & Penn Townships,4507,9389,953,0.48,0.102,0.211,Bedroom,High
 37980-SD015-04,37980,West Caln & Valley,3033,8204,430,0.37,0.052,0.142,Bedroom,Moderate
-37980-SD015-05,37980,"East Fallowfield, Sadsbury & Parkesburg",2277,8152,358,0.28,0.044,0.157,Bedroom,Moderate
+37980-SD015-05,37980,East Fallowfield & Parkesburg,2277,8152,358,0.28,0.044,0.157,Bedroom,Moderate
 37980-SD015-06,37980,"Franklin, London Britain & Elk",721,4932,143,0.15,0.029,0.198,Bedroom,Very low
 37980-SD015-07,37980,Coatesville,1201,5930,192,0.2,0.032,0.16,Bedroom,Low
 37980-SD015-08,37980,London Grove Township,2806,6556,479,0.43,0.073,0.171,Bedroom,Moderate
-37980-SD015-09,37980,"East Marlborough, Newlin & West Sadsbury",6785,7266,609,0.93,0.084,0.09,Balanced,High
+37980-SD015-09,37980,East Marlborough & West Sadsbury,6785,7266,609,0.93,0.084,0.09,Balanced,High
 37980-SD015-10,37980,Kennett Township & Kennett Square,9165,7310,1126,1.25,0.154,0.123,Job-rich,High
 37980-SD016-01,37980,Honey Brook Township,2818,4545,586,0.62,0.129,0.208,Residential,High
-37980-SD016-02,37980,"West Brandywine, Wallace & West Nantmeal",3649,6974,430,0.52,0.062,0.118,Residential,Moderate
-37980-SD016-03,37980,East Brandywine Townships (Southeast),5599,9647,523,0.58,0.054,0.093,Residential,Moderate
+37980-SD016-02,37980,West Brandywine & Glenmoore,3649,6974,430,0.52,0.062,0.118,Residential,Moderate
+37980-SD016-03,37980,East Brandywine & Caln,5599,9647,523,0.58,0.054,0.093,Residential,Moderate
 37980-SD016-04,37980,Downingtown & Thorndale,7181,8603,628,0.83,0.073,0.087,Balanced,Moderate
 37980-SD016-05,37980,Upper Uwchlan Township,3829,6599,320,0.58,0.048,0.084,Residential,Moderate
-37980-SD016-06,37980,"West Vincent, South Coventry & Warwick",3059,6934,484,0.44,0.07,0.158,Bedroom,Moderate
+37980-SD016-06,37980,West Vincent & South Coventry,3059,6934,484,0.44,0.07,0.158,Bedroom,Moderate
 37980-SD016-07,37980,Uwchlan & East Caln,6170,6007,207,1.03,0.034,0.034,Balanced,Low
 37980-SD016-08,37980,East & North Coventry,3403,7921,408,0.43,0.052,0.12,Bedroom,Moderate
 37980-SD016-09,37980,Lionville & Exton,13460,9095,669,1.48,0.074,0.05,Job-rich,Moderate
 37980-SD016-10,37980,East Vincent & Spring City,2536,6035,256,0.42,0.042,0.101,Bedroom,Moderate
-37980-SD017-01,37980,East Bradford Townships,1735,4855,148,0.36,0.03,0.085,Bedroom,Low
+37980-SD017-01,37980,East Bradford Township,1735,4855,148,0.36,0.03,0.085,Bedroom,Low
 37980-SD017-02,37980,"Pocopson, Birmingham & Pennsbury",4814,7112,422,0.68,0.059,0.088,Residential,Moderate
 37980-SD017-03,37980,Westtown Township,3468,5595,232,0.62,0.041,0.067,Residential,Moderate
 37980-SD018-01,37980,"Charlestown, West Pikeland & Eagleview",12891,6801,437,1.9,0.064,0.034,Job-rich,Moderate
 37980-SD018-02,37980,Schuylkill & East Pikeland,6250,8910,572,0.7,0.064,0.092,Residential,Moderate
 37980-SD018-03,37980,Phoenixville,5622,10512,678,0.53,0.064,0.121,Residential,Moderate
-37980-SD018-04,37980,"East Whiteland, Paoli & Malvern",32518,12530,1454,2.6,0.116,0.045,Employment centre,High
+37980-SD018-04,37980,Malvern & Paoli,32518,12530,1454,2.6,0.116,0.045,Employment centre,High
 37980-SD018-05,37980,Willistown Township,2309,3929,141,0.59,0.036,0.061,Residential,Low
 37980-SD018-06,37980,Easttown & Berwyn,4365,4941,206,0.88,0.042,0.047,Balanced,Moderate
 37980-SD018-07,37980,Tredyffrin Township,49530,14336,1776,3.45,0.124,0.036,Employment centre,High
@@ -9526,7 +9526,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD019-02,37980,Cinnaminson Township,8701,9566,762,0.91,0.08,0.088,Balanced,High
 37980-SD019-03,37980,Delran Township,5916,9564,697,0.62,0.073,0.118,Residential,Moderate
 37980-SD019-04,37980,"Edgewater Park, Riverside & Delanco",4649,12763,722,0.36,0.057,0.155,Bedroom,Moderate
-37980-SD020-01,37980,Tabernacle & Shamong Townships (South),2592,7263,561,0.36,0.077,0.216,Bedroom,Moderate
+37980-SD020-01,37980,Tabernacle & Shamong,2592,7263,561,0.36,0.077,0.216,Bedroom,Moderate
 37980-SD020-02,37980,Southampton & Leisuretowne,4459,7015,450,0.64,0.064,0.101,Residential,Moderate
 37980-SD021-01,37980,Burlington City,5566,5775,346,0.96,0.06,0.062,Balanced,Moderate
 37980-SD021-02,37980,Burlington Township,18139,13077,1220,1.39,0.093,0.067,Job-rich,High
@@ -9537,57 +9537,57 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD021-07,37980,Eastampton & Fort Dix,4190,9255,394,0.45,0.043,0.094,Bedroom,Moderate
 37980-SD021-08,37980,"Chesterfield, North Hanover & Springfield",3348,7701,595,0.43,0.077,0.178,Bedroom,Moderate
 37980-SD021-09,37980,Browns Mills,2572,10312,665,0.25,0.064,0.259,Bedroom,Moderate
-37980-SD022-01,37980,Graduate Hospital (East),3319,6034,205,0.55,0.034,0.062,Residential,Low
-37980-SD022-02,37980,Washington Square West (East),22627,5553,440,4.07,0.079,0.019,Employment centre,Moderate
-37980-SD022-03,37980,Fishtown - Lower Kensington (Southwest),6019,7242,299,0.83,0.041,0.05,Balanced,Moderate
-37980-SD022-04,37980,Fishtown - Lower Kensington (Northeast),4151,8750,285,0.47,0.033,0.069,Bedroom,Low
-37980-SD022-05,37980,Richmond & Bridesburg (West),2567,4849,98,0.53,0.02,0.038,Residential,Very low
-37980-SD022-06,37980,Richmond & Bridesburg (Central),4467,6430,276,0.69,0.043,0.062,Residential,Moderate
-37980-SD023-01,37980,West Oak Lane (Northeast),628,5287,32,0.12,0.006,0.051,Bedroom,Very low
-37980-SD023-02,37980,West Oak Lane (Southeast),927,4840,46,0.19,0.01,0.05,Bedroom,Very low
-37980-SD023-03,37980,Olney & Fern Rock (Southwest),969,4928,68,0.2,0.014,0.07,Bedroom,Very low
-37980-SD023-04,37980,Olney & Fern Rock (Northwest),1636,7700,72,0.21,0.009,0.044,Bedroom,Very low
-37980-SD023-05,37980,Olney & Fern Rock (East),1813,4978,85,0.36,0.017,0.047,Bedroom,Very low
-37980-SD023-06,37980,Oxford Circle & Burholme (North),1733,5249,70,0.33,0.013,0.04,Bedroom,Very low
-37980-SD024-01,37980,Upper Kensington (West),2890,3559,119,0.81,0.033,0.041,Balanced,Low
-37980-SD024-02,37980,Upper Kensington (East),1721,5142,91,0.33,0.018,0.053,Bedroom,Very low
-37980-SD024-03,37980,Frankford (West),1840,4817,85,0.38,0.018,0.046,Bedroom,Very low
-37980-SD024-04,37980,Frankford (East),3530,6474,178,0.55,0.027,0.05,Residential,Very low
-37980-SD024-05,37980,Richmond & Bridesburg (East),2916,4258,144,0.68,0.034,0.049,Residential,Low
-37980-SD025-01,37980,Oxford Circle & Burholme (South),777,5760,41,0.13,0.007,0.053,Bedroom,Very low
-37980-SD025-02,37980,Oxford Circle & Burholme (West),1359,5045,70,0.27,0.014,0.052,Bedroom,Very low
-37980-SD025-03,37980,Oxford Circle & Burholme (East),886,4108,44,0.22,0.011,0.05,Bedroom,Very low
-37980-SD025-04,37980,Mayfair (Southwest),1743,4539,40,0.38,0.009,0.023,Bedroom,Very low
-37980-SD025-05,37980,Rhawnhurst (Southwest),5972,3709,82,1.61,0.022,0.014,Job-rich,Very low
-37980-SD025-06,37980,Mayfair (Central),1422,3702,45,0.38,0.012,0.032,Bedroom,Very low
-37980-SD025-07,37980,Mayfair (Northeast),1015,3157,27,0.32,0.009,0.027,Bedroom,Very low
-37980-SD026-01,37980,Rhawnhurst (Northwest),1205,5242,93,0.23,0.018,0.077,Bedroom,Very low
-37980-SD026-02,37980,Bustleton (Northwest),2319,5091,107,0.46,0.021,0.046,Bedroom,Very low
-37980-SD026-03,37980,Rhawnhurst (East),4710,3495,132,1.35,0.038,0.028,Job-rich,Low
-37980-SD026-04,37980,Bustleton (South),2241,3800,77,0.59,0.02,0.034,Residential,Very low
-37980-SD026-05,37980,Somerton & Byberry (West),2716,3699,174,0.73,0.047,0.064,Residential,Moderate
-37980-SD026-06,37980,Bustleton (East),4917,5501,238,0.89,0.043,0.048,Balanced,Moderate
-37980-SD026-07,37980,Somerton & Byberry (Central),2104,4941,168,0.43,0.034,0.08,Bedroom,Low
-37980-SD026-08,37980,Somerton & Byberry (East),9904,5837,346,1.7,0.059,0.035,Job-rich,Moderate
-37980-SD027-01,37980,Cobbs Creek & Dunlap (Southeast),689,5118,43,0.13,0.008,0.062,Bedroom,Very low
-37980-SD027-02,37980,Spruce Hill & Cedar Park (South),1803,7176,163,0.25,0.023,0.09,Bedroom,Very low
-37980-SD028-01,37980,Cobbs Creek & Dunlap (West),1178,6389,62,0.18,0.01,0.053,Bedroom,Very low
-37980-SD028-02,37980,Cobbs Creek & Dunlap (Northeast),1700,6426,92,0.26,0.014,0.054,Bedroom,Very low
-37980-SD028-03,37980,Spruce Hill & Cedar Park (North),2255,6017,92,0.37,0.015,0.041,Bedroom,Very low
-37980-SD028-04,37980,University City & Powelton (West),46842,3273,330,14.31,0.101,0.007,Employment centre,High
-37980-SD028-05,37980,University City & Powelton (East),40714,3208,273,12.69,0.085,0.007,Employment centre,High
-37980-SD029-01,37980,Overbrook (Northwest),2339,5274,65,0.44,0.012,0.028,Bedroom,Very low
-37980-SD029-02,37980,Overbrook (Southeast),896,6049,57,0.15,0.009,0.064,Bedroom,Very low
-37980-SD029-03,37980,"Carroll Park, Mantua & Belmont (West)",3077,6182,113,0.5,0.018,0.037,Bedroom,Very low
-37980-SD029-04,37980,"Carroll Park, Mantua & Belmont (East)",1353,5823,59,0.23,0.01,0.044,Bedroom,Very low
-37980-SD029-05,37980,North Central & Sharswood (South),2960,5283,73,0.56,0.014,0.025,Residential,Very low
-37980-SD029-06,37980,North Central & Sharswood (North),854,4034,27,0.21,0.007,0.032,Bedroom,Very low
+37980-SD022-01,37980,Queen Village & Bella Vista,3319,6034,205,0.55,0.034,0.062,Residential,Low
+37980-SD022-02,37980,Society Hill & Washington Square,22627,5553,440,4.07,0.079,0.019,Employment centre,Moderate
+37980-SD022-03,37980,Fishtown & Olde Kensington,6019,7242,299,0.83,0.041,0.05,Balanced,Moderate
+37980-SD022-04,37980,East Kensington & Olde Richmond,4151,8750,285,0.47,0.033,0.069,Bedroom,Low
+37980-SD022-05,37980,Port Richmond (Frankford Avenue),2567,4849,98,0.53,0.02,0.038,Residential,Very low
+37980-SD022-06,37980,Port Richmond,4467,6430,276,0.69,0.043,0.062,Residential,Moderate
+37980-SD023-01,37980,West Oak Lane (Cheltenham Avenue),628,5287,32,0.12,0.006,0.051,Bedroom,Very low
+37980-SD023-02,37980,West Oak Lane (Ogontz Avenue),927,4840,46,0.19,0.01,0.05,Bedroom,Very low
+37980-SD023-03,37980,Olney (Roosevelt Boulevard),969,4928,68,0.2,0.014,0.07,Bedroom,Very low
+37980-SD023-04,37980,Olney & Fern Rock,1636,7700,72,0.21,0.009,0.044,Bedroom,Very low
+37980-SD023-05,37980,Olney (Rising Sun Avenue),1813,4978,85,0.36,0.017,0.047,Bedroom,Very low
+37980-SD023-06,37980,Oxford Circle (Jardel Recreation Center),1733,5249,70,0.33,0.013,0.04,Bedroom,Very low
+37980-SD024-01,37980,Upper Kensington (Front Street),2890,3559,119,0.81,0.033,0.041,Balanced,Low
+37980-SD024-02,37980,Upper Kensington (McPherson Square),1721,5142,91,0.33,0.018,0.053,Bedroom,Very low
+37980-SD024-03,37980,Frankford (Womrath Park),1840,4817,85,0.38,0.018,0.046,Bedroom,Very low
+37980-SD024-04,37980,Frankford (Margaret-Orthodox),3530,6474,178,0.55,0.027,0.05,Residential,Very low
+37980-SD024-05,37980,Bridesburg,2916,4258,144,0.68,0.034,0.049,Residential,Low
+37980-SD025-01,37980,Oxford Circle,777,5760,41,0.13,0.007,0.053,Bedroom,Very low
+37980-SD025-02,37980,Oxford Circle (Max Myers Playground),1359,5045,70,0.27,0.014,0.052,Bedroom,Very low
+37980-SD025-03,37980,Castor Gardens,886,4108,44,0.22,0.011,0.05,Bedroom,Very low
+37980-SD025-04,37980,Mayfair (Roosevelt Boulevard),1743,4539,40,0.38,0.009,0.023,Bedroom,Very low
+37980-SD025-05,37980,Rhawnhurst (Northeast High School),5972,3709,82,1.61,0.022,0.014,Job-rich,Very low
+37980-SD025-06,37980,Mayfair (Tyson Avenue),1422,3702,45,0.38,0.012,0.032,Bedroom,Very low
+37980-SD025-07,37980,Mayfair (Frankford & Cottman),1015,3157,27,0.32,0.009,0.027,Bedroom,Very low
+37980-SD026-01,37980,Rhawnhurst,1205,5242,93,0.23,0.018,0.077,Bedroom,Very low
+37980-SD026-02,37980,Krewstown,2319,5091,107,0.46,0.021,0.046,Bedroom,Very low
+37980-SD026-03,37980,Lexington Park,4710,3495,132,1.35,0.038,0.028,Job-rich,Low
+37980-SD026-04,37980,Bustleton (Welsh Road),2241,3800,77,0.59,0.02,0.034,Residential,Very low
+37980-SD026-05,37980,Somerton (Red Lion Road),2716,3699,174,0.73,0.047,0.064,Residential,Moderate
+37980-SD026-06,37980,Bustleton,4917,5501,238,0.89,0.043,0.048,Balanced,Moderate
+37980-SD026-07,37980,Somerton,2104,4941,168,0.43,0.034,0.08,Bedroom,Low
+37980-SD026-08,37980,Byberry & Somerton,9904,5837,346,1.7,0.059,0.035,Job-rich,Moderate
+37980-SD027-01,37980,Cobbs Creek (Malcolm X Park),689,5118,43,0.13,0.008,0.062,Bedroom,Very low
+37980-SD027-02,37980,Spruce Hill & Cedar Park,1803,7176,163,0.25,0.023,0.09,Bedroom,Very low
+37980-SD028-01,37980,Cobbs Creek,1178,6389,62,0.18,0.01,0.053,Bedroom,Very low
+37980-SD028-02,37980,Cobbs Creek (52nd Street),1700,6426,92,0.26,0.014,0.054,Bedroom,Very low
+37980-SD028-03,37980,Walnut Hill & West Powelton,2255,6017,92,0.37,0.015,0.041,Bedroom,Very low
+37980-SD028-04,37980,University City (40th Street),46842,3273,330,14.31,0.101,0.007,Employment centre,High
+37980-SD028-05,37980,University City & Powelton Village,40714,3208,273,12.69,0.085,0.007,Employment centre,High
+37980-SD029-01,37980,Overbrook (St. Joseph's University),2339,5274,65,0.44,0.012,0.028,Bedroom,Very low
+37980-SD029-02,37980,Overbrook (Lancaster Avenue),896,6049,57,0.15,0.009,0.064,Bedroom,Very low
+37980-SD029-03,37980,Carroll Park & West Parkside,3077,6182,113,0.5,0.018,0.037,Bedroom,Very low
+37980-SD029-04,37980,Mantua & Belmont,1353,5823,59,0.23,0.01,0.044,Bedroom,Very low
+37980-SD029-05,37980,Sharswood & Cecil B. Moore,2960,5283,73,0.56,0.014,0.025,Residential,Very low
+37980-SD029-06,37980,North Central (Diamond Street),854,4034,27,0.21,0.007,0.032,Bedroom,Very low
 37980-SD030-01,37980,West Mount Airy & Chestnut Hill,6885,10754,562,0.64,0.052,0.082,Residential,Moderate
-37980-SD030-02,37980,West Oak Lane (West),705,5869,48,0.12,0.008,0.068,Bedroom,Very low
-37980-SD031-01,37980,Graduate Hospital (West),4031,8164,158,0.49,0.019,0.039,Bedroom,Very low
-37980-SD031-02,37980,Rittenhouse (West),22451,6662,397,3.37,0.06,0.018,Employment centre,Moderate
-37980-SD031-03,37980,Rittenhouse (East),63514,6770,728,9.38,0.108,0.011,Employment centre,High
-37980-SD031-04,37980,Washington Square West (West),50789,5454,637,9.31,0.117,0.013,Employment centre,High
+37980-SD030-02,37980,West Oak Lane (Simons Recreation Center),705,5869,48,0.12,0.008,0.068,Bedroom,Very low
+37980-SD031-01,37980,Graduate Hospital,4031,8164,158,0.49,0.019,0.039,Bedroom,Very low
+37980-SD031-02,37980,Rittenhouse & Fitler Square,22451,6662,397,3.37,0.06,0.018,Employment centre,Moderate
+37980-SD031-03,37980,Rittenhouse (Avenue of the Arts),63514,6770,728,9.38,0.108,0.011,Employment centre,High
+37980-SD031-04,37980,Washington Square West & Market East,50789,5454,637,9.31,0.117,0.013,Employment centre,High
 37980-SD032-01,37980,Pennsville,3134,7296,848,0.43,0.116,0.271,Bedroom,High
 37980-SD032-02,37980,Carneys Point & Penns Grove,4837,7052,787,0.69,0.112,0.163,Residential,High
 37980-SD032-03,37980,"Salem, Quinton & Lower Alloways Creek",4333,6522,830,0.66,0.127,0.192,Residential,High
@@ -9598,15 +9598,15 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD032-08,37980,East Greenwich & Paulsboro,3570,9227,587,0.39,0.064,0.164,Bedroom,Moderate
 37980-SD032-09,37980,Harrison Townships,6709,6936,597,0.97,0.086,0.089,Balanced,High
 37980-SD032-11,37980,Elk & South Harrison,1693,4254,188,0.4,0.044,0.111,Bedroom,Moderate
-37980-SD032-12,37980,"West Deptford, Westville & National Park",16545,16271,1663,1.02,0.102,0.101,Balanced,High
+37980-SD032-12,37980,West Deptford & Westville,16545,16271,1663,1.02,0.102,0.101,Balanced,High
 37980-SD032-13,37980,Woodbury,6457,5209,281,1.24,0.054,0.044,Balanced,Moderate
-37980-SD032-15,37980,Pittsgrove Township (Southeast),2581,4803,337,0.54,0.07,0.131,Residential,Moderate
+37980-SD032-15,37980,Pittsgrove Township,2581,4803,337,0.54,0.07,0.131,Residential,Moderate
 37980-SD033-01,37980,"Mantua, Pitman & Sewell",6791,13956,1183,0.49,0.085,0.174,Bedroom,High
 37980-SD033-02,37980,Clayton,1387,4859,191,0.29,0.039,0.138,Bedroom,Low
 37980-SD034-01,37980,Berlin & Clementon,5059,6533,309,0.77,0.047,0.061,Residential,Moderate
 37980-SD034-02,37980,Winslow Township,4842,8195,431,0.59,0.053,0.089,Residential,Moderate
-37980-SD034-03,37980,"Atco, Berlin & Berlin Township (East)",7679,9647,868,0.8,0.09,0.113,Residential,High
-37980-SD035-01,37980,Lower Salford Township (Southeast),6837,8529,646,0.8,0.076,0.094,Balanced,Moderate
+37980-SD034-03,37980,Atco & West Berlin,7679,9647,868,0.8,0.09,0.113,Residential,High
+37980-SD035-01,37980,Lower Salford & Harleysville,6837,8529,646,0.8,0.076,0.094,Balanced,Moderate
 37980-SD035-02,37980,Franconia Township,7036,6930,573,1.02,0.083,0.081,Balanced,High
 37980-SD035-03,37980,Kulpsville,4441,5387,215,0.82,0.04,0.048,Balanced,Moderate
 37980-SD035-04,37980,Worcester Township,4545,8873,401,0.51,0.045,0.088,Residential,Moderate
@@ -9618,22 +9618,22 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD036-05,37980,Oreland & Springfield Township,5111,9885,595,0.52,0.06,0.116,Residential,Moderate
 37980-SD036-06,37980,Upper Dublin & Roslyn,17433,13878,831,1.26,0.06,0.048,Job-rich,Moderate
 37980-SD037-01,37980,Glenside & Elkins Park,15081,11129,763,1.36,0.069,0.051,Job-rich,Moderate
-37980-SD037-02,37980,Northwest Abington Township,11314,10819,676,1.05,0.062,0.06,Balanced,Moderate
-37980-SD037-03,37980,Southeast Abington Township,10892,13645,815,0.8,0.06,0.075,Residential,Moderate
+37980-SD037-02,37980,Ardsley & North Hills,11314,10819,676,1.05,0.062,0.06,Balanced,Moderate
+37980-SD037-03,37980,Rydal & Meadowbrook,10892,13645,815,0.8,0.06,0.075,Residential,Moderate
 37980-SD038-01,37980,Gloucester City,3866,7125,625,0.54,0.088,0.162,Residential,High
 37980-SD038-02,37980,Bellmawr,5300,6424,392,0.83,0.061,0.074,Balanced,Moderate
 37980-SD038-03,37980,Collingswood,5268,8837,530,0.6,0.06,0.101,Residential,Moderate
 37980-SD038-04,37980,"Audubon, Mount Ephraim & Oaklyn",4633,10736,566,0.43,0.053,0.122,Bedroom,Moderate
 37980-SD038-05,37980,Haddon Heights & Barrington,4740,7924,501,0.6,0.063,0.106,Residential,Moderate
-37980-SD039-01,37980,Southwest Camden (Northwest),24557,5080,586,4.83,0.115,0.024,Employment centre,High
-37980-SD039-02,37980,Southwest Camden & Far South Camden,3810,7624,306,0.5,0.04,0.08,Bedroom,Moderate
-37980-SD039-03,37980,Southwest Camden (Southeast),6324,4851,193,1.3,0.04,0.031,Job-rich,Moderate
-37980-SD039-04,37980,Northeast Camden (North),1787,5950,173,0.3,0.029,0.097,Bedroom,Very low
-37980-SD039-05,37980,Northeast Camden (South),1897,5614,142,0.34,0.025,0.075,Bedroom,Very low
-37980-SD039-06,37980,Northeast Pennsauken Township (West),3786,5544,213,0.68,0.038,0.056,Residential,Low
-37980-SD039-07,37980,Northeast Pennsauken Township (East),11133,7935,463,1.4,0.058,0.042,Job-rich,Moderate
+37980-SD039-01,37980,Downtown Camden & North Camden,24557,5080,586,4.83,0.115,0.024,Employment centre,High
+37980-SD039-02,37980,Fairview & Morgan Village,3810,7624,306,0.5,0.04,0.08,Bedroom,Moderate
+37980-SD039-03,37980,Parkside & Whitman Park,6324,4851,193,1.3,0.04,0.031,Job-rich,Moderate
+37980-SD039-04,37980,Cramer Hill,1787,5950,173,0.3,0.029,0.097,Bedroom,Very low
+37980-SD039-05,37980,East Camden,1897,5614,142,0.34,0.025,0.075,Bedroom,Very low
+37980-SD039-06,37980,Pennsauken (Petty's Island),3786,5544,213,0.68,0.038,0.056,Residential,Low
+37980-SD039-07,37980,Delair & East Pennsauken,11133,7935,463,1.4,0.058,0.042,Job-rich,Moderate
 37980-SD039-08,37980,Barclay & Golden Triangle,12538,6013,212,2.09,0.035,0.017,Employment centre,Low
-37980-SD039-09,37980,Cherry Hill Mall (Northwest),14091,8528,418,1.65,0.049,0.03,Job-rich,Moderate
+37980-SD039-09,37980,Cherry Hill Mall,14091,8528,418,1.65,0.049,0.03,Job-rich,Moderate
 37980-SD039-10,37980,Kingston Estates & Ellisburg,8875,5243,285,1.69,0.054,0.032,Job-rich,Moderate
 37980-SD040-01,37980,"Somerdale, Magnolia & Lawnside",5947,7153,384,0.83,0.054,0.065,Balanced,Moderate
 37980-SD040-02,37980,Stratford & Laurel Springs,2045,5693,211,0.36,0.037,0.103,Bedroom,Low
@@ -9644,7 +9644,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD041-02,37980,Pottstown,8092,11995,1284,0.67,0.107,0.159,Residential,High
 37980-SD041-03,37980,Sanatoga & Pottsgrove,3810,6512,235,0.59,0.036,0.062,Residential,Low
 37980-SD041-04,37980,New Hanover Township,1726,6933,254,0.25,0.037,0.147,Bedroom,Low
-37980-SD041-05,37980,Upper Hanover Township (Southwest),6442,8053,511,0.8,0.063,0.079,Residential,Moderate
+37980-SD041-05,37980,Upper Hanover & Gilbertsville,6442,8053,511,0.8,0.063,0.079,Residential,Moderate
 37980-SD041-06,37980,"Pennsburg, East Greenville & Red Hill",2388,5182,405,0.46,0.078,0.17,Bedroom,Moderate
 37980-SD041-07,37980,Frederick & Marlborough Townships,3585,10653,620,0.34,0.058,0.173,Bedroom,Moderate
 37980-SD042-01,37980,"Collegeville, Trappe & Lower Providence",5168,7674,495,0.67,0.065,0.096,Residential,Moderate
@@ -9654,9 +9654,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 37980-SD043-02,37980,West Norriton Township,9052,8841,414,1.02,0.047,0.046,Balanced,Moderate
 37980-SD043-03,37980,Upper Merion Township,22366,8954,534,2.5,0.06,0.024,Employment centre,Moderate
 37980-SD043-04,37980,Plymouth Township & Conshohocken,29773,12993,1262,2.29,0.097,0.042,Employment centre,High
-37980-SD043-05,37980,Northeast Ardmore,10375,5389,351,1.93,0.065,0.034,Job-rich,Moderate
-37980-SD043-06,37980,Bala Cynwyd (Southwest),7310,5414,164,1.35,0.03,0.022,Job-rich,Low
-37980-SD043-07,37980,Bala Cynwyd (Northeast),21957,7719,672,2.84,0.087,0.031,Employment centre,High
+37980-SD043-05,37980,Ardmore,10375,5389,351,1.93,0.065,0.034,Job-rich,Moderate
+37980-SD043-06,37980,Penn Wynne & Wynnewood,7310,5414,164,1.35,0.03,0.022,Job-rich,Low
+37980-SD043-07,37980,Bala Cynwyd & Merion Station,21957,7719,672,2.84,0.087,0.031,Employment centre,High
 38060-SD001-01,38060,West Maricopa (West),3514,6574,427,0.53,0.065,0.122,Residential,Moderate
 38060-SD001-02,38060,West Maricopa (North),1300,7003,124,0.19,0.018,0.095,Bedroom,Very low
 38060-SD001-03,38060,West Maricopa (Southeast),1076,6161,96,0.17,0.016,0.089,Bedroom,Very low
@@ -11424,13 +11424,13 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42017-03013-04,37980,Warminster Township,16044,18393,1794,0.87,0.098,0.112,Balanced,High
 42017-03013-07,37980,Upper Southampton Township,10702,8147,684,1.31,0.084,0.064,Job-rich,High
 42017-03014-01,37980,Lower Southampton Township,14548,10762,1042,1.35,0.097,0.072,Job-rich,High
-42017-03014-02,37980,North Bensalem Township,20833,16616,1581,1.25,0.095,0.076,Job-rich,High
-42017-03014-04,37980,West Levittown,4024,8006,301,0.5,0.038,0.075,Residential,Low
-42017-03014-05,37980,Southwest Bensalem Township,6451,6679,321,0.97,0.048,0.05,Balanced,Moderate
-42017-03014-06,37980,South Bensalem Township,11526,8172,482,1.41,0.059,0.042,Job-rich,Moderate
+42017-03014-02,37980,Bensalem (Neshaminy Mall),20833,16616,1581,1.25,0.095,0.076,Job-rich,High
+42017-03014-04,37980,Levittown (Middletown Township),4024,8006,301,0.5,0.038,0.075,Residential,Low
+42017-03014-05,37980,Bensalem (Andalusia),6451,6679,321,0.97,0.048,0.05,Balanced,Moderate
+42017-03014-06,37980,Cornwells Heights & Eddington,11526,8172,482,1.41,0.059,0.042,Job-rich,Moderate
 42017-03015-01,37980,Lower Makefield Township,10410,16977,1416,0.61,0.083,0.136,Residential,High
 42017-03015-03,37980,Morrisville,2003,5208,248,0.38,0.048,0.124,Bedroom,Moderate
-42017-03015-04,37980,South Levittown,2799,9868,302,0.28,0.031,0.108,Bedroom,Low
+42017-03015-04,37980,Levittown (Bristol Township),2799,9868,302,0.28,0.031,0.108,Bedroom,Low
 42017-03015-08,37980,Keystone Industrial Port Complex,2213,87,5,25.44,0.057,0.002,Employment centre,Moderate
 42019-03,38300,Homeacre-Lyndora,8621,6107,809,1.41,0.132,0.094,Job-rich,High
 42019-05,38300,Butler,7923,6333,848,1.25,0.134,0.107,Job-rich,High
@@ -11453,13 +11453,13 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42043-02401-06,25420,Paxtonia & Linglestown,10270,6790,415,1.51,0.061,0.04,Job-rich,Moderate
 42043-02401-08,25420,West Harrisburg,35861,5130,1099,6.99,0.214,0.031,Employment centre,High
 42043-02401-09,25420,Southeast Harrisburg,6115,10614,466,0.58,0.044,0.076,Residential,Moderate
-42045-03311-03,37980,Northeast Haverford Township,6025,13450,520,0.45,0.039,0.086,Bedroom,Low
+42045-03311-03,37980,Oakmont & Haverford College,6025,13450,520,0.45,0.039,0.086,Bedroom,Low
 42045-03311-05,37980,Marple Township & Broomall,11612,12260,961,0.95,0.078,0.083,Balanced,Moderate
-42045-03311-06,37980,South Haverford Township,6650,12584,742,0.53,0.059,0.112,Residential,Moderate
+42045-03311-06,37980,Manoa & Brookline,6650,12584,742,0.53,0.059,0.112,Residential,Moderate
 42045-03312-01,37980,Springfield Township,10489,12945,973,0.81,0.075,0.093,Balanced,Moderate
 42045-03312-04,37980,Lansdowne,1927,5510,111,0.35,0.02,0.058,Bedroom,Very low
-42045-03312-05,37980,North Upper Darby Township,8522,10421,477,0.82,0.046,0.056,Balanced,Moderate
-42045-03312-06,37980,East Upper Darby Township,5041,10969,402,0.46,0.037,0.08,Bedroom,Low
+42045-03312-05,37980,Upper Darby (69th Street),8522,10421,477,0.82,0.046,0.056,Balanced,Moderate
+42045-03312-06,37980,East Lansdowne & Stonehurst,5041,10969,402,0.46,0.037,0.08,Bedroom,Low
 42045-03312-07,37980,Yeadon,1730,5991,130,0.29,0.022,0.075,Bedroom,Very low
 42045-03312-08,37980,Darby,2712,5218,127,0.52,0.024,0.047,Residential,Very low
 42045-03313-08,37980,Philadelphia Airport (Tinicum),684,85,0,8.05,0.0,0.0,Employment centre,Very low
@@ -11489,14 +11489,14 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42091-03113-04,37980,Montgomery Township,17534,12924,1005,1.36,0.078,0.057,Job-rich,Moderate
 42091-03113-05,37980,Upper Gwynedd Township,18843,10063,826,1.87,0.082,0.044,Job-rich,High
 42091-03114-04,37980,East Norriton Township,10421,7620,426,1.37,0.056,0.041,Job-rich,Moderate
-42091-03114-05,37980,Southwest Norristown,4481,5195,199,0.86,0.038,0.044,Balanced,Low
-42091-03114-06,37980,Northeast Norristown,4179,10217,385,0.41,0.038,0.092,Bedroom,Low
+42091-03114-05,37980,Norristown (Main Street),4481,5195,199,0.86,0.038,0.044,Balanced,Low
+42091-03114-06,37980,Norristown (Markley Street),4179,10217,385,0.41,0.038,0.092,Bedroom,Low
 42091-03114-09,37980,Norristown Farm Park,33,81,0,0.41,0.0,0.0,Bedroom,Very low
 42091-03115-03,37980,Horsham,21853,8800,670,2.48,0.076,0.031,Employment centre,Moderate
 42091-03115-06,37980,Willow Grove,4552,5932,207,0.77,0.035,0.045,Residential,Low
 42091-03115-07,37980,Upper Moreland Township,12893,13535,933,0.95,0.069,0.072,Balanced,Moderate
 42091-03115-08,37980,Lower Moreland Township,7261,7826,649,0.93,0.083,0.089,Balanced,High
-42091-03116-03,37980,Central Lower Merion Township,15869,12602,885,1.26,0.07,0.056,Job-rich,Moderate
+42091-03116-03,37980,Bryn Mawr & Gladwyne,15869,12602,885,1.26,0.07,0.056,Job-rich,Moderate
 42091-03116-06,37980,Valley Forge National Historical Park,202,125,1,1.62,0.008,0.005,Job-rich,Very low
 42091-03116-07,37980,King of Prussia Business Park,10220,113,5,90.44,0.044,0.0,Employment centre,Moderate
 42091-03117-05,37980,Cheltenham Township,7715,12483,422,0.62,0.034,0.055,Residential,Low
@@ -11520,7 +11520,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42101-01-03221-07,37980,Northeast Philadelphia Airport,12024,100,7,120.24,0.07,0.001,Employment centre,Moderate
 42101-01-03222-01,37980,Lawndale,3827,9113,270,0.42,0.03,0.071,Bedroom,Low
 42101-01-03222-02,37980,"Mayfair, Summerdale & Northwood",4278,9889,153,0.43,0.015,0.036,Bedroom,Very low
-42101-01-03222-04,37980,Fox Chase & Lexington Park,6642,9625,371,0.69,0.039,0.056,Residential,Low
+42101-01-03222-04,37980,Fox Chase & Burholme,6642,9625,371,0.69,0.039,0.056,Residential,Low
 42101-01-03222-08,37980,Pennypack Park,15,125,0,0.12,0.0,0.0,Bedroom,Very low
 42101-01-03223-02,37980,Tacony,3048,8079,133,0.38,0.016,0.044,Bedroom,Very low
 42101-01-03223-03,37980,Holmesburg,2449,6740,77,0.36,0.011,0.031,Bedroom,Very low
@@ -11540,8 +11540,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42101-01-03225-08,37980,Hunting Park East Industrial Area,5855,108,1,54.21,0.009,0.0,Employment centre,Very low
 42101-02-03227-02,37980,Wynnefield & Wynnefield Heights,6336,8662,272,0.73,0.031,0.043,Residential,Low
 42101-02-03227-04,37980,Haddington & Mill Creek,3905,10514,218,0.37,0.021,0.056,Bedroom,Very low
-42101-02-03227-06,37980,West Fairmount Park (South),493,116,0,4.25,0.0,0.0,Employment centre,Very low
-42101-02-03227-07,37980,West Fairmount Park (Belmont Plateau),682,74,0,9.22,0.0,0.0,Employment centre,Very low
+42101-02-03227-06,37980,East Fairmount Park,493,116,0,4.25,0.0,0.0,Employment centre,Very low
+42101-02-03227-07,37980,West Fairmount Park,682,74,0,9.22,0.0,0.0,Employment centre,Very low
 42101-02-03227-08,37980,Cobbs Creek Park,0,94,0,0.0,0.0,,Bedroom,Very low
 42101-02-03227-09,37980,Overbrook,1111,3799,40,0.29,0.011,0.036,Bedroom,Very low
 42101-02-03229-01,37980,Paschall,1341,4628,71,0.29,0.015,0.053,Bedroom,Very low
@@ -11563,7 +11563,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 42101-02-03231-06,37980,Girard Estates & Packer Park,6219,9744,495,0.64,0.051,0.08,Residential,Moderate
 42101-02-03231-07,37980,Lower Moyamensing,3782,8411,243,0.45,0.029,0.064,Bedroom,Very low
 42101-02-03231-08,37980,Whitman & Pennsport,2986,7147,146,0.42,0.02,0.049,Bedroom,Very low
-42101-02-03231-09,37980,"Navy Yard, Stadiums & South Philly Port",30087,658,20,45.72,0.03,0.001,Employment centre,Low
+42101-02-03231-09,37980,Navy Yard & Stadiums,30087,658,20,45.72,0.03,0.001,Employment centre,Low
 42101-03-03228-01,37980,Brewerytown,1819,6292,136,0.29,0.022,0.075,Bedroom,Very low
 42101-03-03228-02,37980,Strawberry Mansion & Stanton,1986,9916,149,0.2,0.015,0.075,Bedroom,Very low
 42101-03-03228-04,37980,Yorktown & Ludlow,14410,7239,199,1.99,0.027,0.014,Job-rich,Very low
