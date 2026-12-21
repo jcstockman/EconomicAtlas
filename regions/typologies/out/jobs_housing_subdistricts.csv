@@ -926,7 +926,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD003,31080,"Los Angeles: San Pedro, Wilmington & Harbor City",73432,83119,11537,0.88,0.139,0.157,Balanced,Low
 31080-SD004,31080,Carson & West Carson,90419,60875,5859,1.49,0.096,0.065,Job-rich,Very low
 31080-SD005,31080,Santa Monica,89003,45781,7282,1.94,0.159,0.082,Job-rich,Moderate
-31080-SD006,31080,"Los Angeles: Bel Air, Westwood & West Los Angeles",162617,71555,10423,2.27,0.146,0.064,Employment centre,Low
+31080-SD006,31080,"Beverly Hills, Bel Air & Westwood",219021,88151,16274,2.48,0.185,0.074,Employment centre,Moderate
 31080-SD010,31080,"Malibu, Calabasas & Agoura Hills",56285,38462,5565,1.46,0.145,0.099,Job-rich,Low
 31080-SD015,31080,Santa Clarita,97813,144621,35830,0.68,0.248,0.366,Residential,High
 31080-SD023,31080,Burbank,269822,58617,16080,4.6,0.274,0.06,Employment centre,High
@@ -944,7 +944,6 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD047,31080,Tustin & North Tustin,63128,58406,5289,1.08,0.091,0.084,Balanced,Very low
 31080-SD052,31080,"South Whittier, La Mirada & Santa Fe Springs",89868,67271,7070,1.34,0.105,0.079,Job-rich,Low
 31080-SD053,31080,"Whittier, Hacienda Heights & Los Nietos",53269,86702,8539,0.61,0.098,0.16,Residential,Very low
-31080-SD054,31080,West Hollywood & Beverly Hills,88121,38409,5251,2.29,0.137,0.06,Employment centre,Low
 31080-SD060,31080,"Diamond Bar, Rowland Heights & Walnut",54802,59349,8498,0.92,0.143,0.155,Balanced,Low
 31080-SD061,31080,Pomona,57545,66514,7596,0.87,0.114,0.132,Balanced,Low
 31080-SD062,31080,"Aliso Viejo, Laguna Hills & Laguna Beach",58876,57143,7996,1.03,0.14,0.136,Balanced,Low
@@ -955,8 +954,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD080,31080,East Los Angeles & Commerce,76835,53261,5574,1.44,0.105,0.073,Job-rich,Low
 31080-SD082,31080,Montebello & Pico Rivera,44682,59234,5271,0.75,0.089,0.118,Residential,Very low
 31080-SD085,31080,"Glendale, La Cañada Flintridge & La Crescenta",124382,116329,27746,1.07,0.239,0.223,Balanced,High
-31080-SD086,31080,"Los Angeles: Venice, Mar Vista & Palms",141844,88551,10707,1.6,0.121,0.075,Job-rich,Low
-31080-SD087,31080,Culver City & Ladera Heights,90354,24975,2337,3.62,0.094,0.026,Employment centre,Very low
+31080-SD086,31080,"Culver City, Venice & Mar Vista",232198,113526,18925,2.05,0.167,0.082,Employment centre,Moderate
 31080-SD088,31080,Los Angeles: Mid-Wilshire & Mid-City,121221,102375,11735,1.18,0.115,0.097,Balanced,Low
 31080-SD089,31080,Los Angeles: Woodland Hills & Canoga Park,97611,91220,14439,1.07,0.158,0.148,Balanced,Moderate
 31080-SD090,31080,Los Angeles: Northridge & Chatsworth,86256,81883,10860,1.05,0.133,0.126,Balanced,Low
@@ -987,7 +985,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD116,31080,Huntington Beach,53680,91395,11081,0.59,0.121,0.206,Residential,Low
 31080-SD117,31080,Garden Grove & Stanton,70220,120788,14429,0.58,0.119,0.205,Residential,Low
 31080-SD118,31080,Fountain Valley,31846,30367,2723,1.05,0.09,0.086,Balanced,Very low
-31080-SD119,31080,Los Angeles: Hollywood & Los Feliz,110029,101421,11294,1.08,0.111,0.103,Balanced,Low
+31080-SD119,31080,Hollywood & West Hollywood,128201,105397,13509,1.22,0.128,0.105,Balanced,Low
 31080-SD120,31080,Los Angeles: Highland Park & Eagle Rock,41377,87257,6506,0.47,0.075,0.157,Bedroom,Very low
 31080-SD121,31080,"Temple City, San Gabriel & San Marino",27973,52098,5629,0.54,0.108,0.201,Residential,Low
 31080-SD122,31080,El Monte & South El Monte,48792,55796,7552,0.87,0.135,0.155,Balanced,Low
@@ -996,13 +994,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD125,31080,"Azusa, Duarte & Citrus",26628,36248,3140,0.73,0.087,0.118,Residential,Very low
 31080-SD126,31080,Los Angeles: University Park & Pico-Union,57363,48819,3451,1.18,0.071,0.06,Balanced,Very low
 31080-SD127,31080,Los Angeles: Koreatown & Wilshire Center,51951,45702,4277,1.14,0.094,0.082,Balanced,Very low
-31080-SD128,31080,Los Angeles: Westlake & Silver Lake,61943,76074,5671,0.81,0.075,0.092,Balanced,Very low
+31080-SD128,31080,Los Angeles: Westlake & Temple-Beaudry,40515,40508,2451,1.0,0.061,0.06,Balanced,Very low
 31080-SD129,31080,Los Angeles: Vernon Central & South Park,23254,41524,2213,0.56,0.053,0.095,Residential,Very low
 31080-SD130,31080,Alhambra & South Pasadena,41952,52847,5085,0.79,0.096,0.121,Residential,Very low
 31080-SD131,31080,Monterey Park & Rosemead,43026,53150,6524,0.81,0.123,0.152,Balanced,Low
-31080-SD132,31080,Irvine: Southwest,169647,10296,2026,16.48,0.197,0.012,Employment centre,Moderate
-31080-SD133,31080,Irvine: South & East,163978,95049,18392,1.73,0.194,0.112,Job-rich,Moderate
-31080-SD134,31080,Irvine: Northeast & Portola Springs,6153,26953,1150,0.23,0.043,0.187,Bedroom,Very low
+31080-SD133,31080,"Irvine: Woodbridge, UCI & Business Complex",300877,81678,22154,3.68,0.271,0.074,Employment centre,High
+31080-SD134,31080,"Irvine: Great Park, Woodbury & Portola",38901,50620,3922,0.77,0.077,0.101,Residential,Very low
 31080-SD135,31080,"Los Angeles: Sylmar, Pacoima & Granada Hills",75295,131912,17682,0.57,0.134,0.235,Residential,Low
 31080-SD136,31080,Los Angeles: Panorama City & North Hills,27158,55644,3902,0.49,0.07,0.144,Bedroom,Very low
 31080-SD137,31080,"La Puente, Valinda & West Puente Valley",63781,54149,6249,1.18,0.115,0.098,Balanced,Low
@@ -1018,6 +1015,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD147,31080,Los Angeles: Downtown & Boyle Heights,370686,76685,14285,4.83,0.186,0.039,Employment centre,Moderate
 31080-SD148,31080,Los Angeles: Pacific Palisades & Brentwood,26583,26089,1941,1.02,0.074,0.073,Balanced,Very low
 31080-SD149,31080,"Los Angeles: Westchester, Playa Vista & LAX",96962,31977,2958,3.03,0.093,0.031,Employment centre,Very low
+31080-SD150,31080,Los Angeles: Silver Lake & Echo Park,34973,53403,3454,0.65,0.065,0.099,Residential,Very low
 31140-SD001,31140,Meade County,6104,12836,2911,0.48,0.227,0.477,Bedroom,High
 31140-SD002,31140,Corydon & Salem,15522,30526,8294,0.51,0.272,0.534,Residential,High
 31140-SD003,31140,New Albany & Galena,32780,40622,11031,0.81,0.272,0.337,Balanced,High
