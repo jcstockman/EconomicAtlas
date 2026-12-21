@@ -135,7 +135,7 @@ def split_sd(sc, sd, key, name, cs, rest_name=None):
     new_sd(sc, key, name, sc['sd2d'][sd], cs)
     if rest_name: sc['sdn'][sd] = rest_name
 
-def draft(lib='mont'):
+def draft(lib='mont', inner='ring'):
     sc = json.loads(json.dumps(BASE)); S = sd_by_name; P = '26420-'
     # (4) Klein & Louetta: the eastern areas (Bammel, Lincoln Green, Chantilly Woods) apart from Louetta and Champion Forest
     kl = pick(S('Klein & Louetta'), r'^Lincoln Green East$', r'^Chantilly Woods$', r'^Bammel$', r'^Far North Harris \(West\)$')
@@ -165,8 +165,13 @@ def draft(lib='mont'):
     else:
         sc['dn'][P + 'D39'] = 'Baytown, Liberty & Galena Park'
     # (1) sub-metros along county lines and the inner city
-    subs = [(P + 'S11', 'Inner Houston', ('D53', 'D55')),
-            ('P-S-WH', 'West Houston', ('D50', 'P-D-AW', 'D49')),
+    if inner == 'ring':   # owner's note on the verdict (2026-12-21): compactness of the inner sub-metros
+        inn = [(P + 'S11', 'Inner Houston', ('D53', 'D50')),
+               ('P-S-WH', 'West & Northwest Houston', ('D55', 'D49', 'P-D-AW'))]
+    else:
+        inn = [(P + 'S11', 'Inner Houston', ('D53', 'D55')),
+               ('P-S-WH', 'West Houston', ('D50', 'P-D-AW', 'D49'))]
+    subs = inn + [
             (P + 'S12', 'North Harris', ('D51', 'P-D-KW', 'D54')),
             ('P-S-MO', 'Montgomery & Liberty' if lib == 'mont' else 'Montgomery County', ('D04', 'P-D-CE')),
             (P + 'S13', 'Fort Bend County', ('D52', 'D58')),
@@ -181,7 +186,7 @@ def draft(lib='mont'):
     return sc
 
 def main():
-    SC = {'today': BASE, 'draft:mont': draft('mont'), 'draft:east': draft('east')}
+    SC = {'today': BASE, 'draft:ring': draft('mont', 'ring'), 'draft:first': draft('mont', 'first')}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}}
     import glob, os
@@ -221,7 +226,7 @@ def main():
         out['metrics'][key]['metro']['s'] = {'n': len(info['s']), 'pop_min': min(u['pop'] for u in info['s'].values()), 'pop_max': max(u['pop'] for u in info['s'].values())}
     json.dump(out, open(f'{OUT}/hou_review.json', 'w'), separators=(',', ':'))
     for k, m in out['metrics'].items(): print(k, m['metro'])
-    for key in ('draft:mont', 'draft:east'):
+    for key in ('draft:ring', 'draft:first'):
         for lv in ('s', 'd', 'sd'):
             for k, u in sorted(out['scen'][key][lv].items(), key=lambda x: x[1]['name']):
                 if not u['same']: print(key, lv, k, u['name'], u['pop'], 'pp', u['pp'], 'parts', u['parts'], 'vote_sd', u['vote_sd'])

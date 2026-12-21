@@ -13,3 +13,10 @@ naming pass and a review page (https://claude.ai/artifact/Sh7LrFb2YCtyMGidXdZwbf
 - Naming: four agents (`naming/brief_*.txt` -> `names_*.csv`), 252 areas, plus `names_fixes.csv` for 13 misplaced
   names outside the briefs (Downtown Houston, Jersey Village & Addicks, Memorial Villages, Dayton, Needville, Downtown
   Richmond and others). 265 proposals, 259 changed, 190 flagged to check.
+
+Verdict (2026-12-21): draft, Liberty County with Conroe & East Montgomery, all names; note "Look at compactness of
+inner sub-metros". Draft 2 (`draft('mont', 'ring')`): Inner Houston = Downtown, Third Ward & Sunnyside + Uptown,
+Bellaire & Sharpstown (compactness 0.30 -> 0.56); West & Northwest Houston = Heights, Northside & Spring Branch +
+Northwest Harris + Alief & Westchase (0.26 -> 0.45); spreads unchanged. Also tested: Alief with Cy-Fair/Katy (B),
+the core with the Heights and Uptown (D, 1.54M), Uptown with Alief (E, F). Kingwood with Montgomery would make North
+Harris more compact (0.29 -> 0.38) but crosses the county line; not taken.
