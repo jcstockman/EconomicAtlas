@@ -601,10 +601,7 @@
   const tyOf = (k, l, id) => { const r = tyRow(k, l, id), t = TYK[k]; return r == null ? null : t.i == null ? r : r[t.i]; };
   const stOf = (l, id) => { const t = IND && IND.settlement && IND.settlement.levels[IND_LEVEL[l]]; return t && t[id] != null ? t[id] : null; };
   const stLabel = v => v == null || !IND || !IND.settlement ? '—' : IND.settlement.labels[v];
-  // draft options for review (2026-12-21): make-up bars a (stacked) or b (bar list); hover outlines a (always drawn,
-  // the hovered one bold) or b (only the hovered one); read from localStorage 'mv-ov' until the owner picks
-  const OV = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('mv-ov') || '{}') || {}; } catch (e) { /* storage off */ } return { bars: o.bars === 'b' ? 'b' : 'a', hov: o.hov === 'b' ? 'b' : 'a' }; })();
-  document.body.classList.toggle('mv-hovB', OV.hov === 'b');
+  // owner's choices (2026-12-21): make-up as one stacked bar per typology; centre and district outlines drawn only on hover
   // business centres and employment districts coloured by type (default), job change or the share of jobs in a sector
   const WV = { type: 'Type', chg: 'Job change 2019–24', of: 'Office & professional jobs', he: 'Health jobs', ed: 'Education & government jobs', rv: 'Retail & visitor jobs', in: 'Industrial & logistics jobs', hp: 'High-pay jobs (centres)' };
   const WV_CHG = { th: [-10, -3, 3, 10, 25], col: ['#a3201c', '#e0743a', '#d9d6c8', '#9ed3a3', '#2f9a5e', '#0b5d3b'], lab: ['under −10%', '−10 to −3%', '−3 to +3%', '+3 to +10%', '+10 to +25%', '+25% or more'] };
@@ -650,13 +647,9 @@
     const blocks = mk.map((b, bi) => {
       const sk = 'g:' + b.k, idx = b.labels.map((_, i) => i).filter(i => b.sh[i] > 0 || (ref && ref[bi].sh[i] > 0));
       if (!idx.length) return '';
-      const head = `<div class="pl-mkh">${esc(b.title)} <span class="pl-of">share of ${b.by}${ref ? ' · grey tick: the metro' : ''}</span></div>`;
-      if (OV.bars === 'a') {
+      const head = `<div class="pl-mkh">${esc(b.title)} <span class="pl-of">share of ${b.by}</span></div>`;
         return head + `<div class="pl-mkbar" role="img" aria-label="${esc(b.title + ': ' + idx.filter(i => b.sh[i] > 0).map(i => b.labels[i] + ' ' + pc(b.sh[i])).join(', '))}">${idx.filter(i => b.sh[i] > 0).map(i => `<span style="width:${(100 * b.sh[i]).toFixed(2)}%;background:${b.col(i)}" title="${esc(b.labels[i])}: ${pc(b.sh[i])}"></span>`).join('')}</div>`
           + `<div class="pl-mkl">${idx.filter(i => b.sh[i] >= 0.01).sort((x, y) => b.sh[y] - b.sh[x]).map(i => `<button type="button" class="sw pl-swb" data-mk="${sk}|${i}" title="Shade community areas by ${esc(b.title.toLowerCase())}, showing ${esc(b.labels[i])} only"><span class="pl-sw" style="background:${b.col(i)}"></span>${esc(b.labels[i])} <span class="pl-of">${pc(b.sh[i])}${ref ? ' · metro ' + pc(ref[bi].sh[i]) : ''}</span></button>`).join('')}</div>`;
-      }
-      const mx = Math.max(...idx.map(i => Math.max(b.sh[i], ref ? ref[bi].sh[i] : 0))) || 1;
-      return head + `<div class="pl-mkt">${idx.sort((x, y) => b.sh[y] - b.sh[x]).map(i => `<button type="button" class="pl-mkr" data-mk="${sk}|${i}" title="Shade community areas by ${esc(b.title.toLowerCase())}, showing ${esc(b.labels[i])} only"><span class="pl-mkn">${esc(b.labels[i])}</span><span class="pl-mktr"><span class="pl-mkb" style="width:${(100 * b.sh[i] / mx).toFixed(1)}%;background:${b.col(i)}"></span>${ref ? `<span class="pl-mktk" style="left:${(100 * ref[bi].sh[i] / mx).toFixed(1)}%" title="Metro: ${pc(ref[bi].sh[i])}"></span>` : ''}</span><span class="pl-mkv">${pc(b.sh[i])}</span></button>`).join('')}</div>`;
     }).join('');
     return `<details class="pl-mk" open><summary>Make-up of this area <span class="pl-of">from its ${fmt(mk[0].n)} community areas</span></summary>${blocks}<p class="note">Each community area counts once, with its own type, weighted by its 2025 residents (2024 jobs for job momentum). Click a type to shade the community areas by it.</p></details>`;
   }
@@ -1208,6 +1201,7 @@
       + ' Types (shade menu; typologies release B, 2026-12-18): the settlement type has nine classes (six base types by neighbourhood density, refined into compact single-family, mid-density suburb and satellite town); neighbourhood type (community areas) from ACS housing age, building type, ages and seasonal homes, reading no race, ethnicity, birthplace, vote or religion field; jobs-housing role and work inside the area from LODES 2024 commuting; job momentum 2019\u201324 from LODES workplace jobs. Each legend gives its rules.'
       + ' Find, compare and export (2026-12-20): one search box finds any metro area, sub-metro, district, atlas unit, sub-district, community area, business centre or employment district (data/search.json); the comparison holds up to five areas of any level and metro, kept in the link; the table, the comparison and a metro’s centres and districts download as CSV; Copy link & citation gives this view’s link and a citation. Job change at centres and districts: LODES 8 jobs at the same tracts in 2019 and 2024 (Michigan 2021), as reported.'
       + ' Business centres and employment districts (map detail, Economy): LODES 8 workplace jobs 2024 by tract, on Census Gazetteer land (rivers and lakes left out). Dense centres have 4,000+ jobs per km² and 10,000+ jobs; local centres 2,000–2,500 per km² and 5,000–7,500 jobs by metro size. Each is typed by its jobs’ function (office, government, medical, university…) and its position (CBD, core, urban, suburban, satellite). Employment districts are lower-density job areas: airports, industrial areas (port, utilities and energy, logistics, manufacturing, mixed) and workplace areas with 1.5 times more jobs than residents (corporate campus, business park, medical campus, institutional, retail and services, mixed). Jobs that school districts, college systems, home-care agencies and staffing firms report at one office (NCES Common Core of Data 2023, IPEDS 2024) are counted where they are worked: at the district’s schools by teachers, the college’s campuses, or across the county; the job counts in the area panels use the same move.';
+      + ' Views and make-up (2026-12-21): the map key’s Colour by menu colours business centres and employment districts by type, job change 2019–24 (LODES 8) or the share of their jobs in office & professional, health, education & government, retail & visitor or industrial & logistics work (LODES 8 2024 workplace jobs by NAICS sector), or, for centres, jobs paying over $3,333 a month; an area’s outline is drawn when you hover over or tap it. The profile’s make-up bars split an area’s residents by its community areas’ neighbourhood, settlement and jobs-housing types, and its jobs by their local job momentum; each community area counts once with its own type.'
   }
 
   // ---------- find, compare, workplaces, export (task-based review 2026-12-19, batch 7) ----------

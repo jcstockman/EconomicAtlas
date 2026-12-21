@@ -367,7 +367,7 @@ table.pl-t tr.cur td { background: color-mix(in srgb, var(--accent) 14%, transpa
 .pl-emp { fill-opacity: 0.16; stroke-width: 1; stroke-dasharray: 1.5 2; vector-effect: non-scaling-stroke; pointer-events: none; }
 .pl-emp-pt { stroke: var(--surface); stroke-width: 1.2; cursor: pointer; }
 .pl-ctr.pl-on, .pl-emp.pl-on { stroke-width: 3; fill-opacity: 0.3; stroke-dasharray: none; }
-.mv-hovB path.pl-ctr:not(.pl-on), .mv-hovB path.pl-emp:not(.pl-on) { display: none; }
+path.pl-ctr:not(.pl-on), path.pl-emp:not(.pl-on) { display: none; }
 .pl-shapes.pl-muted { opacity: 0.32; }
 .pl-wv { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; font-size: 12px; }
 .pl-wv select { font: inherit; font-size: 12px; padding: 1px 4px; max-width: 190px; }
@@ -377,14 +377,6 @@ table.pl-t tr.cur td { background: color-mix(in srgb, var(--accent) 14%, transpa
 .pl-mkbar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: var(--nodata); }
 .pl-mkbar span { display: block; height: 100%; }
 .pl-mkl { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 4px; font-size: 12px; }
-.pl-mkt { display: grid; gap: 2px; }
-.pl-mkr { display: grid; grid-template-columns: minmax(0, 13.5em) 1fr 3.2em; align-items: center; gap: 8px; width: 100%; padding: 1px 0; border: 0; background: none; font: inherit; font-size: 12px; color: inherit; text-align: left; cursor: pointer; }
-.pl-mkr:hover .pl-mkn, .pl-mkr:focus-visible .pl-mkn { text-decoration: underline; }
-.pl-mkn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pl-mktr { position: relative; height: 10px; background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 2px; }
-.pl-mkb { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
-.pl-mktk { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--ink-2); }
-.pl-mkv { text-align: right; font-variant-numeric: tabular-nums; }
 .pl-ctr-pt, .pl-dk-centres { fill: var(--ctr); stroke: var(--surface); stroke-width: 1.2; background: var(--ctr); border-radius: 50%; }
 /* centre and district points: a dark ring with a light halo, so a point on a fill of its own hue still shows (UX review M2) */
 .pl-ctr-pt, .pl-emp-pt { stroke: var(--ink); stroke-width: 1.4; paint-order: stroke; filter: drop-shadow(0 0 1px var(--surface)) drop-shadow(0 0 1px var(--surface)); }
