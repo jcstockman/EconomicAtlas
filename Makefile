@@ -75,7 +75,7 @@ typologies:                      ## payroll addresses, business centres, employm
 types:                           ## typologies release B (after make atlas): jobs-housing, neighbourhood types, local and metro momentum, data/places/types.json
 	$(PY) $(R)/typologies/jobs_housing.py --cache $(CACHE) && $(PY) $(R)/typologies/neighbourhood_types.py --cache $(CACHE) \
 	  && $(PY) $(R)/typologies/local_momentum.py --cache $(CACHE) && $(PY) $(R)/typologies/momentum_types.py --cache $(CACHE) \
-	  && $(PY) $(R)/typologies/build_types_json.py && $(PY) $(R)/typologies/check_typologies.py --cache $(CACHE) --types
+	  && $(PY) $(R)/typologies/build_types_json.py && $(PY) $(R)/typologies/build_makeup_json.py && $(PY) $(R)/typologies/check_typologies.py --cache $(CACHE) --types
 
 atlas: shapes                    ## indicator tables (measures.yaml) and their checks
 	cd $(R)/atlas && $(PY) build_indicators.py --cache $(CACHE) && $(PY) check_indicators.py --cache $(CACHE)

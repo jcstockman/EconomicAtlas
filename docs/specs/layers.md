@@ -1184,3 +1184,24 @@ and employment districts, and different views for them. Drafted with options on 
 
 Published as atlas v344 (55 layer files) and v345 (the other 56 layer files, index.html, metro-view.js, registry,
 manifest), 2026-12-21.
+
+## Metro Viewer: profile first, Lists, centre picks from the map (2026-12-21)
+
+Owner's request: "move the 'profile' above the unit list. Allow selection on list from clicking business centers or
+employment districts on map. Add Lists feature which includes the stacked bar charts to compare multiple metros at once."
+
+- **Panel order:** metro header, then two tabs (Profile, Lists), then the list of areas ("Districts in this metro" and
+  so on, with its CSV download, whose button had lost its handler and now works). Picking an area scrolls the panel to
+  the tabs.
+- **Centres and districts in every profile:** below the metro, a profile lists the business centres and employment
+  districts whose point lies inside the area (d3.geoContains on the area's shape). A centre or district clicked on the
+  map opens the list, marks its row and scrolls to it: the selected area's list when the point is inside it, else the
+  metro's (the profile switches to the metro).
+- **Lists:** many areas' make-up bars side by side, one typology at a time (neighbourhood type, settlement type,
+  jobs-housing role, local job momentum). Areas: all metro areas, by size class (2.5M+, 1-2.5M, under 1M), the
+  sub-metros or districts of this metro (with the whole metro as a reference row), all sub-metros, all districts, or the
+  areas in the comparison. Sort by residents, jobs, name, or the share of any type (click its swatch). A name opens the
+  area on the map. CSV download. In links as `ls=<areas>.<typology>.<sort>`.
+- **Data:** `data/places/makeup.json` (`regions/typologies/build_makeup_json.py`, in `make types`): for 111 metros,
+  122 sub-metros and 634 districts, community areas, residents, jobs and the shares by type, weighted by 2025 residents
+  (2024 jobs for momentum), the same sums as the profile's bars. 218 kB.
