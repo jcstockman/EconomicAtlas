@@ -25,3 +25,9 @@ West Town & Near West Side; West Side with Belmont Cragin & Hermosa; Oak Park & 
 0.28 -> 0.40). Will County as one district (0.44) and Kendall, DeKalb & Grundy another (0.36), replacing the
 DeKalb-Bolingbrook crescent (0.27). University Park stays in Will (moving its 188 km2 area cut the Will district to
 0.30). O'Hare stays in the Northwest Side (moving it lowers the suburban side more than it helps the city side).
+
+Draft 3 (owner, 2026-12-21: "Use five-way D"): inner Chicago in five sub-metros: Downtown & Near North Side (684k),
+Far North & Northwest Sides (601k), West & Southwest Sides (855k), South Side (589k), Near West Suburbs (614k; named
+"Near West" because "the western suburbs" usually means DuPage). Compared on the page: three-way (draft 2), the
+three-way breakout, four-way layouts A-C and five-way D and E; D had the lowest vote (21.3) and income (0.279)
+spreads inside, at compactness 0.33.

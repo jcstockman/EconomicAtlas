@@ -94,12 +94,12 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
 <div class="band"><div class="wrap">
   <div class="top">
     <div><h1>Chicago metro boundaries</h1>
-      <p class="sub">Geography release 3.6 for the Chicago metro, beside a <b>draft</b> from your answers: the four oversized districts split (North Shore and Northwest Suburbs; Downtown, West Side and Northwest Side; Southland and Southwest Suburbs; South Side and Southwest Side), Rogers Park and West Ridge moved into a city district by the character test (Mount Greenwood stays with Oak Lawn), South &amp; Southwest Cook as a sub-metro of its own, Will County as one district, and smaller fixes, redrawn for compactness after your first notes. A second switch shows Chicago North &amp; West as two sub-metros (your preference) or one. Tinted areas are new or changed. Community areas show the proposed names from the naming pass.</p></div>
+      <p class="sub">Geography release 3.6 for the Chicago metro, beside a <b>draft</b> from your answers: the four oversized districts split (North Shore and Northwest Suburbs; Downtown, West Side and Northwest Side; Southland and Southwest Suburbs; South Side and Southwest Side), Rogers Park and West Ridge moved into a city district by the character test (Mount Greenwood stays with Oak Lawn), South &amp; Southwest Cook as a sub-metro of its own, Will County as one district, and smaller fixes, redrawn for compactness after your first notes. Inner Chicago is in five sub-metros (your choice); a second switch shows draft 2's three for comparison. Tinted areas are new or changed. Community areas show the proposed names from the naming pass.</p></div>
     <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
   </div>
   <div class="ctl">
     <label for="scen">Geography</label><select id="scen"><option value="today">Today (release 3.5)</option><option value="draft">Draft</option></select>
-    <label for="si">North &amp; West</label><select id="si"><option value="split">Two sub-metros: North Side; West Side &amp; Near West Suburbs</option><option value="one">One sub-metro (as today)</option></select>
+    <label for="si">Inner sub-metros</label><select id="si"><option value="five">Five (your choice)</option><option value="three">Three (draft 2)</option></select>
     <label for="shade">Shade</label><select id="shade"><option value="par">By parent area</option><option value="vote">2024 presidential margin</option><option value="inc">Median household income</option></select>
   </div>
   <div class="grid">
@@ -131,7 +131,7 @@ const PAR = { d: 's', sd: 'd', c: 'sd' }, KID = { s: 'd', d: 'sd', sd: 'c' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const big = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : Math.round(n).toLocaleString('en-US');
 const mg = v => v == null ? '—' : (v >= 0 ? 'Harris +' : 'Trump +') + Math.abs(v).toFixed(0);
-let D = null, scen = 'today', si = 'split', lv = 'd', sel = null, shade = 'par', notes = {}, db = null, sortK = 'pop', sortD = -1, verdict = {};
+let D = null, scen = 'today', si = 'five', lv = 'd', sel = null, shade = 'par', notes = {}, db = null, sortK = 'pop', sortD = -1, verdict = {};
 const skey = () => scen === 'today' ? 'today' : scen + ':' + si;
 const U = () => D.scen[skey()];
 const nkey = id => skey() + '~' + lv + '~' + id;
@@ -236,7 +236,7 @@ function list() {
   document.getElementById('list').innerHTML = `<thead><tr><th data-k="name">Name</th><th data-k="parent">In</th><th data-k="pop" class="n">Residents</th><th data-k="mix" class="n">${lv === 'c' ? '2024 margin' : 'Vote spread'}</th></tr></thead><tbody>${rows.map(id => { const a = area(id); return `<tr class="row" data-id="${esc(id)}"><td>${esc(a.name)}${a.old ? `<div class="muted">today: ${esc(a.old)}</div>` : ''}${scen !== 'today' && lv !== 'c' && !a.same ? ' <span class="tag">changed</span>' : ''}${lv === 'c' && a.ncheck ? ' <span class="tag">check</span>' : ''}</td><td class="muted">${a.parent ? esc(area(a.parent, lv === 'c' ? 'sd' : PAR[lv]).name) : ''}</td><td class="n">${big(a.pop)}</td><td class="n">${lv === 'c' ? mg(a.vote) : a.vote_sd ?? '—'}</td></tr>`; }).join('')}</tbody>`;
 }
 function cmp() {
-  const cols = [['today', 'Today'], ['draft:split', 'Draft, two'], ['draft:one', 'Draft, one']];
+  const cols = [['today', 'Today'], ['draft:five', 'Draft, five'], ['draft:three', 'Draft 2, three']];
   const M = (k, g) => D.metrics[k][g];
   const row = (g, lab, f, lower, fmt = v => v) => { const v = cols.map(([k]) => f(M(k, g))), b = lower == null ? null : (lower ? Math.min(...v) : Math.max(...v)); return `<tr><td>${lab}</td>${v.map(x => `<td class="n${x === b ? ' best' : ''}">${fmt(x)}</td>`).join('')}</tr>`; };
   const blk = (g, t) => `<tr><td colspan="4"><b>${t}: sub-districts</b></td></tr>${row(g, 'Number', m => m.sd.n)}${row(g, 'Smallest', m => m.sd.pop_min, null, big)}${row(g, 'Largest', m => m.sd.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.sd.vote_sd, true)}${row(g, 'Compactness', m => m.sd.pp, false, v => v.toFixed(2))}
@@ -250,15 +250,15 @@ function cmp() {
   document.getElementById('cmpsi').innerHTML = `<ul class="muted" style="display:grid;gap:6px;padding-left:18px">
     <li><b>Rogers Park and West Ridge</b> leave the suburban district for a new Chicago: Far North Side district with Uptown, Edgewater and Lincoln Square: on margin, income, degrees, tenure, density and age most of their community areas are closer to North Park, Lincoln Square and Edgewater than to Evanston or Lincolnwood. <b>Mount Greenwood</b> stays with the suburbs: it is closer to Oak Lawn than to Beverly. Evergreen Park, a suburb in a city sub-district, joins Oak Lawn.</li>
     <li><b>District splits:</b> Evanston, Skokie, Niles &amp; the North Shore apart from Arlington Heights, Des Plaines &amp; Wheeling; Harvey, Chicago Heights &amp; Calumet City (the Southland) apart from Orland Park, Oak Lawn &amp; Tinley Park; Chicago's South Side, South Shore &amp; Beverly apart from the Southwest Side (three South Side districts were tested and mixed more).</li>
-    <li><b>North and West, two sub-metros (your preference), redrawn for compactness:</b> Chicago North Side (956k: Far North Side; Lake View, Lincoln Park &amp; Logan Square; Northwest Side) and Downtown, West Side &amp; Near West Suburbs (989k: Downtown, West Town &amp; Near West Side; the West Side with Belmont Cragin and Hermosa; Oak Park &amp; the near west suburbs). The first draft's North Side wrapped round the West Side (compactness 0.16); now 0.32 and 0.29.</li>
+    <li><b>Inner Chicago in five sub-metros (your choice, layout D):</b> Downtown &amp; Near North Side (684k: Downtown, West Town &amp; Near West Side; Lake View, Lincoln Park &amp; Logan Square), Far North &amp; Northwest Sides (601k), West &amp; Southwest Sides (855k: the West Side with Belmont Cragin and Hermosa; Little Village to Ashburn), South Side (589k: South Side, South Shore &amp; Beverly) and Near West Suburbs (614k: Oak Park to Maywood; Cicero, Berwyn, La Grange &amp; Burbank). The weakest is Far North &amp; Northwest (compactness 0.24, the widest vote mix). The second switch shows draft 2's three for comparison.</li>
     <li><b>Will, Kendall &amp; DeKalb:</b> the crescent from DeKalb through Oswego to Bolingbrook goes. Will County is one district (Joliet, Bolingbrook &amp; New Lenox, 643k, compactness 0.44) and Kendall, DeKalb &amp; Grundy another (313k). South &amp; Southwest Cook (772k) is a sub-metro of its own.</li>
     <li><b>Smaller fixes:</b> Gary apart from Griffith and Lake Station (to Merrillville &amp; Hobart); Waukegan &amp; North Chicago apart from Gurnee, Zion &amp; Antioch (the old sub-district was over 300k). University Park stays in Will: its large rural area would cut a deep notch in the Will district.</li></ul>
-    <div class="scroll"><table><thead><tr><th>Draft sub-metro (two)</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:split')}</tbody></table></div>`;
+    <div class="scroll"><table><thead><tr><th>Draft sub-metro</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:five')}</tbody></table></div>`;
 }
 function verdictBox() {
   const v = verdict;
   const opt = (name, val, lab) => `<label><input type="radio" name="${name}" value="${val}"${v[name] === val ? ' checked' : ''}> ${lab}</label>`;
-  document.getElementById('verdict').innerHTML = `<fieldset><legend>Draft</legend>${opt('bk', 'draft', 'Take the draft')}${opt('bk', 'today', 'Keep today')}</fieldset><fieldset><legend>North &amp; West</legend>${opt('si', 'split', 'Two sub-metros')}${opt('si', 'one', 'One sub-metro')}</fieldset>
+  document.getElementById('verdict').innerHTML = `<fieldset><legend>Draft</legend>${opt('bk', 'draft', 'Take the draft')}${opt('bk', 'today', 'Keep today')}</fieldset><fieldset><legend>Inner sub-metros</legend>${opt('si', 'five', 'Five')}${opt('si', 'three', 'Three (draft 2)')}</fieldset>
     <fieldset><legend>Community names</legend>${opt('names', 'all', 'Take the proposals')}${opt('names', 'checked', 'Only those not flagged to check')}${opt('names', 'none', 'Keep today’s')}</fieldset>
     <label for="vnote" class="muted" style="display:block">Anything else (districts, fixes, names)</label><textarea id="vnote">${esc(v.text || '')}</textarea>
     <div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn" id="vsave">Save verdict</button><span class="save" id="vsaved"></span></div>`;

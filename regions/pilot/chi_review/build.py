@@ -4,8 +4,7 @@ Owner's answers (2026-12-21): (1) Chicago neighbourhoods in suburban units move 
 matches the adjacent suburbs better than the adjacent city neighbourhoods (tested on margin, income, degrees, tenure,
 density and age: Rogers Park and West Ridge move; Mount Greenwood stays with Oak Lawn); (2) split the oversized
 districts; (3) split the Southland sub-metro and see where North and West stand after the district changes; (4) the
-naming pass. Variant: Chicago North & West as one sub-metro, or split into Chicago North Side and West Side & Near
-West Suburbs.
+naming pass. Variants: five inner sub-metros (owner's choice, layout D) or draft 2's three.
 
 usage (from regions/): python3 pilot/chi_review/build.py OUTDIR   -> OUTDIR/chi_review.json
 """
@@ -131,7 +130,7 @@ def summary(L, filt):
 
 
 
-def draft(west='split'):
+def draft(west='five'):
     sc = json.loads(json.dumps(BASE)); S = sd_by_name
     # --- sub-district fixes
     gary, mh = S('Gary, Griffith & Lake Station'), S('Merrillville & Hobart')
@@ -172,7 +171,15 @@ def draft(west='split'):
     sc['sn']['P-S-SC'] = 'South & Southwest Cook'
     for d in ('16980-D32', 'P-D-SL'): sc['d2s'][d] = 'P-S-SC'
     sc['sn']['16980-S23'] = 'Will, Kendall & DeKalb'
-    if west == 'split':
+    if west == 'five':   # owner 2026-12-21: five inner sub-metros (layout D)
+        for k, nm, ds in (('16980-S17', 'Downtown & Near North Side', ('16980-D62', 'P-D-LL')),
+                          ('P-S-FN', 'Far North & Northwest Sides', ('P-D-FN', '16980-D56')),
+                          ('P-S-WS', 'West & Southwest Sides', ('P-D-WS', '16980-D66')),
+                          ('16980-S16', 'South Side', ('16980-D58',)),
+                          ('P-S-WB', 'Near West Suburbs', ('16980-D54', '16980-D55'))):
+            sc['sn'][k] = nm
+            for d in ds: sc['d2s'][d] = k
+    elif west == 'three':   # draft 2
         sc['sn']['16980-S17'] = 'Chicago North Side'
         sc['sn']['P-S-WS'] = 'Downtown, West Side & Near West Suburbs'
         for d in ('16980-D62', 'P-D-WS', '16980-D54'): sc['d2s'][d] = 'P-S-WS'
@@ -180,7 +187,7 @@ def draft(west='split'):
     return sc
 
 def main():
-    SC = {'today': BASE, 'draft:one': draft('one'), 'draft:split': draft('split')}
+    SC = {'today': BASE, 'draft:five': draft('five'), 'draft:three': draft('three')}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}}
     import glob, os
@@ -220,7 +227,7 @@ def main():
         out['metrics'][key]['metro']['s'] = {'n': len(info['s']), 'pop_min': min(u['pop'] for u in info['s'].values()), 'pop_max': max(u['pop'] for u in info['s'].values())}
     json.dump(out, open(f'{OUT}/chi_review.json', 'w'), separators=(',', ':'))
     for k, m in out['metrics'].items(): print(k, m['metro'])
-    for key in ('draft:one', 'draft:split'):
+    for key in ('draft:five', 'draft:three'):
         for lv in ('s', 'd', 'sd'):
             for k, u in sorted(out['scen'][key][lv].items(), key=lambda x: x[1]['name']):
                 if not u['same']: print(key, lv, k, u['name'], u['pop'], 'pp', u['pp'], 'parts', u['parts'], 'vote_sd', u['vote_sd'])
