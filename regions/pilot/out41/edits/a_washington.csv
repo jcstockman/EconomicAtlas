@@ -1,0 +1,211 @@
+flag,op,a,b,name,note
+DC,new_sd,11001-00104-01;11001-00104-02;11001-00104-03;11001-00104-04;11001-00104-05;11001-00104-06;11001-00104-07;11001-00104-08;11001-00106-05,47900-D04,Washington: East of the River,Washington review: P-SD-ER
+DC,move_c,47900-SD004-04,47900-SD049,,Washington review
+DC,move_c,47900-SD029-09,47900-SD058,,Washington review
+DC,move_c,47900-SD043-02,47900-SD070,,Washington review
+DC,move_c,47900-SD043-03,47900-SD070,,Washington review
+DC,move_c,51043-01,47900-SD092,,Washington review
+DC,move_c,51153-68701-04,47900-SD058,,Washington review
+DC,rename,subdistrict,47900-SD049,Washington: Capitol Hill & Near Northeast,Washington review
+DC,rename,subdistrict,47900-SD055,Fauquier & Warren Counties,Washington review
+DC,rename,subdistrict,47900-SD069,La Plata & Southern Charles,Washington review
+DC,rename,subdistrict,47900-SD070,"Waldorf, Bensville & Bryans Road",Washington review
+DC,rename,subdistrict,47900-SD092,"Purcellville, Western Loudoun & Clarke",Washington review
+DC,move_sd,47900-SD067,47900-D36,,Washington review
+DC,move_sd,47900-SD068,47900-D36,,Washington review
+DC,new_d,47900-SD022;47900-SD061;47900-SD062,,"Annandale, Springfield & Mount Vernon",Washington review: P-D-AS
+DC,new_d,47900-SD049;NEWSD1,,Washington: Capitol Hill & East of the River,Washington review: P-D-DE
+DC,new_d,47900-SD058;47900-SD059;47900-SD060,,"Woodbridge, Dale City & Manassas",Washington review: P-D-PW
+DC,rename,district,47900-D04,Washington: Northwest & Downtown,Washington review
+DC,rename,district,47900-D07,"Loudoun, Jefferson & Clarke",Washington review
+DC,rename,district,47900-D35,"Gainesville, Fauquier & Culpeper",Washington review
+DC,rename,district,47900-D36,Arlington & Alexandria,Washington review
+DC,rename,district,47900-D37,"Tysons, McLean, Reston & Herndon",Washington review
+DC,rename,submetro,47900-S09,"Loudoun, Jefferson & Clarke",Washington review
+DC,rename,community,24031-01-01003-06,Woodley Gardens & Fallsmead,Washington naming pass (check)
+DC,rename,community,24031-01-01003-07,Rockville Town Center & Twinbrook,Washington naming pass
+DC,rename,community,47900-SD018-01,King Farm & Fallsgrove,Washington naming pass
+DC,rename,community,47900-SD018-02,Redland,Washington naming pass
+DC,rename,community,24031-03-01008-03,Downtown Bethesda,Washington naming pass
+DC,rename,community,47900-SD031-01,Bradley Hills & Kenwood,Washington naming pass (check)
+DC,rename,community,47900-SD031-02,Fernwood & Wyngate,Washington naming pass (check)
+DC,rename,community,47900-SD031-03,Sumner & Wood Acres,Washington naming pass (check)
+DC,rename,community,47900-SD031-04,Chevy Chase Village & Friendship Heights,Washington naming pass (check)
+DC,rename,community,47900-SD044-04,Camp Springs,Washington naming pass
+DC,rename,community,47900-SD044-05,Suitland,Washington naming pass
+DC,rename,community,24033-03-01106-02,Clinton (Surrattsville),Washington naming pass (check)
+DC,rename,community,47900-SD045-01,Fort Washington,Washington naming pass
+DC,rename,community,47900-SD045-03,Clinton (Cosca Park),Washington naming pass (check)
+DC,rename,community,11001-00102-05,Brookland,Washington naming pass (check)
+DC,rename,community,47900-SD002-01,16th Street Heights & Crestwood,Washington naming pass
+DC,rename,community,47900-SD002-02,Shepherd Park & Takoma,Washington naming pass
+DC,rename,community,47900-SD002-05,Manor Park & Brightwood,Washington naming pass
+DC,rename,community,47900-SD004-01,Brightwood Park,Washington naming pass
+DC,rename,community,47900-SD004-02,Petworth,Washington naming pass
+DC,rename,community,11001-00106-04,Southwest Waterfront & Navy Yard,Washington naming pass
+DC,rename,community,47900-SD001-01,West End,Washington naming pass
+DC,rename,community,47900-SD002-04,Logan Circle,Washington naming pass
+DC,rename,community,47900-SD003-01,Foggy Bottom,Washington naming pass
+DC,rename,community,47900-SD004-04,NoMa & Truxton Circle,Washington naming pass
+DC,rename,community,11001-00105-01,Mount Pleasant,Washington naming pass
+DC,rename,community,11001-00105-02,Columbia Heights,Washington naming pass
+DC,rename,community,11001-00105-03,Park View,Washington naming pass
+DC,rename,community,11001-00105-06,Pleasant Plains & Meridian Hill,Washington naming pass (check)
+DC,rename,community,47900-SD002-03,Shaw & U Street,Washington naming pass
+DC,rename,community,47900-SD004-03,LeDroit Park & Bloomingdale,Washington naming pass
+DC,rename,community,11001-00106-05,Bolling & St. Elizabeths,Washington naming pass (check)
+DC,rename,community,47900-SD003-02,Capitol Hill,Washington naming pass
+DC,rename,community,47900-SD005-01,Stanton Park & Near Northeast,Washington naming pass
+DC,rename,community,47900-SD005-02,Eastern Market & Barracks Row,Washington naming pass
+DC,rename,community,47900-SD005-03,Kingman Park & Rosedale,Washington naming pass
+DC,rename,community,47900-SD005-04,Hill East,Washington naming pass
+DC,rename,community,47900-SD043-01,Nanjemoy & Pomfret,Washington naming pass (check)
+DC,rename,community,47900-SD043-04,Port Tobacco & Newburg,Washington naming pass (check)
+DC,rename,community,24017-02,Waldorf (Pinefield),Washington naming pass (check)
+DC,rename,community,24017-03,Waldorf (Crain Highway),Washington naming pass (check)
+DC,rename,community,24017-04,St. Charles (Smallwood),Washington naming pass (check)
+DC,rename,community,24017-06,St. Charles (Fairway),Washington naming pass (check)
+DC,rename,community,24033-01-01105-02,Bowie (Town Center),Washington naming pass (check)
+DC,rename,community,47900-SD027-08,Bowie (Bowie State University),Washington naming pass (check)
+DC,rename,community,47900-SD024-01,Chillum,Washington naming pass
+DC,rename,community,47900-SD024-02,Chillum (West Hyattsville Metro),Washington naming pass (check)
+DC,rename,community,47900-SD024-04,University Hills & Green Meadows,Washington naming pass (check)
+DC,rename,community,47900-SD026-04,Laurel,Washington naming pass
+DC,rename,community,47900-SD025-06,Landover,Washington naming pass
+DC,rename,community,47900-SD027-01,Coral Hills & Seat Pleasant,Washington naming pass
+DC,rename,community,47900-SD027-02,Marlboro Pike,Washington naming pass (check)
+DC,rename,community,47900-SD027-05,Forestville,Washington naming pass
+DC,rename,community,24031-01-01002-02,Germantown Town Center,Washington naming pass
+DC,rename,community,24031-01-01002-03,Germantown (Milestone),Washington naming pass (check)
+DC,rename,community,24031-01-01002-04,Germantown (Seneca Valley),Washington naming pass (check)
+DC,rename,community,24031-01-01002-08,Montgomery Village (Lake Whetstone),Washington naming pass
+DC,rename,community,47900-SD017-03,Montgomery Village (Stewartown),Washington naming pass (check)
+DC,rename,community,24031-01-01004-03,Potomac Village,Washington naming pass (check)
+DC,rename,community,24031-01-01004-04,Potomac (Tuckerman Lane),Washington naming pass (check)
+DC,rename,community,47900-SD016-03,Cabin John & Avenel,Washington naming pass (check)
+DC,rename,community,24031-01-01003-01,Gaithersburg (Watkins Mill),Washington naming pass (check)
+DC,rename,community,47900-SD015-01,Kentlands & Lakelands,Washington naming pass
+DC,rename,community,47900-SD015-02,Gaithersburg (Bohrer Park),Washington naming pass (check)
+DC,rename,community,47900-SD015-03,Shady Grove (Life Sciences Center),Washington naming pass (check)
+DC,rename,community,47900-SD015-04,Gaithersburg (Olde Towne),Washington naming pass
+DC,rename,community,24031-01-01004-05,Luxmanor & Tilden Woods,Washington naming pass (check)
+DC,rename,community,24031-01-01004-06,White Flint & Randolph Hills,Washington naming pass
+DC,rename,community,47900-SD032-01,Grosvenor & Ashburton,Washington naming pass (check)
+DC,rename,community,24031-02-01005-02,Aspen Hill (Bel Pre),Washington naming pass (check)
+DC,rename,community,24031-02-01005-06,Downtown Wheaton,Washington naming pass (check)
+DC,rename,community,47900-SD032-02,South Kensington,Washington naming pass
+DC,rename,community,47900-SD032-03,Wheaton Woods & Viers Mill Village,Washington naming pass (check)
+DC,rename,community,47900-SD032-04,Kensington,Washington naming pass
+DC,rename,community,47900-SD032-05,Wheaton (Wheaton Regional Park),Washington naming pass (check)
+DC,rename,community,47900-SD033-01,Aspen Hill (Norbeck),Washington naming pass (check)
+DC,rename,community,24031-02-01007-02,Downtown Silver Spring,Washington naming pass
+DC,rename,community,24031-02-01007-06,Oakview,Washington naming pass (check)
+DC,rename,community,47900-SD032-06,Forest Glen,Washington naming pass
+DC,rename,community,47900-SD034-01,Lyttonsville & Montgomery Hills,Washington naming pass (check)
+DC,rename,community,47900-SD034-02,Woodside Park & East Silver Spring,Washington naming pass (check)
+DC,rename,community,47900-SD034-03,Sligo Park Hills & Indian Spring,Washington naming pass (check)
+DC,rename,community,47900-SD034-04,Long Branch,Washington naming pass
+DC,rename,community,24031-02-01006-06,Galway,Washington naming pass (check)
+DC,rename,community,47900-SD035-03,White Oak,Washington naming pass
+DC,rename,community,24021-00301-04,Frederick (Golden Mile),Washington naming pass
+DC,rename,community,47900-SD012-01,Clover Hill & Whittier,Washington naming pass (check)
+DC,rename,community,47900-SD012-02,Downtown Frederick,Washington naming pass (check)
+DC,rename,community,47900-SD012-03,Worman's Mill & Dearbought,Washington naming pass (check)
+DC,rename,community,47900-SD013-01,Brunswick,Washington naming pass
+DC,rename,community,47900-SD013-04,Thurmont & Myersville,Washington naming pass (check)
+DC,rename,community,47900-SD013-05,Walkersville & Yellow Springs,Washington naming pass (check)
+DC,rename,community,47900-SD013-06,Emmitsburg & Catoctin,Washington naming pass
+DC,rename,community,47900-SD013-10,Woodsboro & Libertytown,Washington naming pass
+DC,rename,community,11001-00103-04,Trinidad & Ivy City,Washington naming pass
+DC,rename,community,47900-SD010-01,Landmark,Washington naming pass
+DC,rename,community,47900-SD010-02,Eisenhower West,Washington naming pass (check)
+DC,rename,community,47900-SD010-03,Van Dorn & Holmes Run,Washington naming pass (check)
+DC,rename,community,47900-SD010-04,Beauregard & Mark Center,Washington naming pass
+DC,rename,community,47900-SD010-05,Seminary Valley & Cameron Station,Washington naming pass
+DC,rename,community,47900-SD010-06,Parkfairfax & North Ridge,Washington naming pass (check)
+DC,rename,community,47900-SD010-07,Del Ray,Washington naming pass
+DC,rename,community,47900-SD010-08,Old Town North & Parker-Gray,Washington naming pass (check)
+DC,rename,community,51510-02,Arlandria & Potomac Yard,Washington naming pass
+DC,rename,community,51510-05,Rosemont & Taylor Run,Washington naming pass (check)
+DC,rename,community,47900-SD022-01,Pine Spring & Broyhill Park,Washington naming pass (check)
+DC,rename,community,47900-SD022-02,Annandale,Washington naming pass
+DC,rename,community,47900-SD022-03,Lincolnia,Washington naming pass
+DC,rename,community,47900-SD022-05,Bren Mar & Pinecrest,Washington naming pass (check)
+DC,rename,community,47900-SD022-07,Culmore,Washington naming pass
+DC,rename,community,47900-SD022-08,Bailey's Crossroads,Washington naming pass
+DC,rename,community,51059-01-05907-01,Ravensworth & Holmes Run Acres,Washington naming pass (check)
+DC,rename,community,51059-02-61001-06,West Falls Church,Washington naming pass
+DC,rename,community,47900-SD036-01,Chancellorsville,Washington naming pass (check)
+DC,rename,community,47900-SD036-05,Salem Church,Washington naming pass
+DC,rename,community,47900-SD036-07,Four Mile Fork,Washington naming pass (check)
+DC,rename,community,47900-SD036-08,Lee's Hill & Harrison Crossing,Washington naming pass (check)
+DC,rename,community,47900-SD036-09,Artillery Ridge,Washington naming pass (check)
+DC,rename,community,47900-SD037-01,Hartwood,Washington naming pass
+DC,rename,community,47900-SD037-02,Celebrate Virginia & England Run,Washington naming pass (check)
+DC,rename,community,47900-SD037-03,Embrey Mill & Austin Ridge,Washington naming pass (check)
+DC,rename,community,47900-SD037-04,Aquia & Park Ridge,Washington naming pass (check)
+DC,rename,community,47900-SD007-07,Lenah Run & Stone Ridge North,Washington naming pass (check)
+DC,rename,community,47900-SD007-09,South Riding,Washington naming pass
+DC,rename,community,47900-SD007-10,South Riding & East Gate,Washington naming pass
+DC,rename,community,51107-10702-09,Dulles Airport,Washington naming pass
+DC,rename,community,51107-10703-03,Leesburg (Ida Lee Park),Washington naming pass
+DC,rename,community,51107-10703-04,Leesburg (Battlefield Parkway),Washington naming pass
+DC,rename,community,47900-SD008-02,Ashburn (Loudoun Station),Washington naming pass (check)
+DC,rename,community,47900-SD008-03,Ashburn Village,Washington naming pass
+DC,rename,community,47900-SD028-03,Catalpa & Cedar Mountain,Washington naming pass (check)
+DC,rename,community,47900-SD028-04,Rixeyville,Washington naming pass
+DC,rename,community,47900-SD028-05,Brandy Station & Stevensburg,Washington naming pass
+DC,rename,community,47900-SD029-02,Dominion Valley & Somerset Crossing,Washington naming pass (check)
+DC,rename,community,47900-SD029-03,Braemar,Washington naming pass
+DC,rename,community,47900-SD029-04,Heritage Hunt & Victory Lakes,Washington naming pass (check)
+DC,rename,community,47900-SD029-05,Bristow,Washington naming pass
+DC,rename,community,51683-01,Manassas (Georgetown South),Washington naming pass (check)
+DC,rename,community,51683-02,Manassas (Old Town),Washington naming pass (check)
+DC,rename,community,47900-SD030-01,Westridge,Washington naming pass (check)
+DC,rename,community,47900-SD030-02,Lake Ridge,Washington naming pass
+DC,rename,community,51153-15302-01,Lake Ridge (Occoquan Reservoir),Washington naming pass (check)
+DC,rename,community,51153-15302-03,Dale City (Hoadly Road),Washington naming pass (check)
+DC,rename,community,51153-15302-04,Dale City,Washington naming pass
+DC,rename,community,51153-15302-05,Dale City (Neabsco Creek),Washington naming pass (check)
+DC,rename,community,47900-SD030-03,Woodbridge,Washington naming pass (check)
+DC,rename,community,47900-SD030-04,Marumsco & Belmont Bay,Washington naming pass (check)
+DC,rename,community,47900-SD030-05,Woodbridge (Gordon Boulevard),Washington naming pass (check)
+DC,rename,community,51153-15303-05,Leesylvania,Washington naming pass
+DC,rename,community,47900-SD023-04,Rose Hill,Washington naming pass
+DC,rename,community,51059-02-05902-04,Reston (Sunrise Valley),Washington naming pass (check)
+DC,rename,community,51059-02-05902-05,Reston Town Center & Hunters Woods,Washington naming pass
+DC,rename,community,51059-02-05902-06,Lake Anne & North Point,Washington naming pass
+DC,rename,community,51059-02-05902-09,Udvar-Hazy Center,Washington naming pass (check)
+DC,rename,community,47900-SD041-03,Wolf Trap,Washington naming pass
+DC,rename,community,47900-SD042-03,Chesterbrook & Kent Gardens,Washington naming pass
+DC,rename,community,51059-02-61001-02,McLean,Washington naming pass
+DC,rename,community,51059-02-05904-03,Oakton,Washington naming pass
+DC,rename,community,51059-02-05904-06,Oakton (Vienna Metro),Washington naming pass (check)
+DC,rename,community,47900-SD009-01,East Falls Church & Yorktown,Washington naming pass
+DC,rename,community,47900-SD009-02,Cherrydale & Williamsburg,Washington naming pass (check)
+DC,rename,community,47900-SD009-03,Bluemont & Arlington Forest,Washington naming pass
+DC,rename,community,47900-SD009-04,Westover & Waverly Hills,Washington naming pass
+DC,rename,community,47900-SD009-05,Donaldson Run & Old Glebe,Washington naming pass (check)
+DC,rename,community,47900-SD009-06,Ballston,Washington naming pass
+DC,rename,community,47900-SD009-07,Virginia Square,Washington naming pass
+DC,rename,community,47900-SD011-01,Clarendon & Lyon Village,Washington naming pass
+DC,rename,community,47900-SD011-03,Courthouse & Colonial Village,Washington naming pass
+DC,rename,community,47900-SD011-05,Rosslyn,Washington naming pass
+DC,rename,community,47900-SD011-02,Green Valley & Douglas Park,Washington naming pass
+DC,rename,community,47900-SD011-04,Arlington View & Foxcroft Heights,Washington naming pass (check)
+DC,rename,community,47900-SD011-06,Arlington Ridge & Long Branch Creek,Washington naming pass
+DC,rename,community,51013-01302-01,Lyon Park & Penrose,Washington naming pass (check)
+DC,rename,community,51013-01302-02,Columbia Forest & Claremont,Washington naming pass
+DC,rename,community,51013-01302-03,Buckingham & Barcroft,Washington naming pass (check)
+DC,rename,community,51013-01302-06,Crystal City & Pentagon City,Washington naming pass
+DC,rename,community,47900-SD039-01,Sully Station & Virginia Run,Washington naming pass (check)
+DC,rename,community,47900-SD039-02,Little Rocky Run & Old Centreville,Washington naming pass (check)
+DC,rename,community,51059-02-05901a-02,Centreville,Washington naming pass
+DC,rename,community,47900-SD040-01,Greenbriar & Brookfield,Washington naming pass (check)
+DC,rename,community,47900-SD040-05,Fair Oaks,Washington naming pass
+DC,rename,community,47900-SD021-01,Cardinal Forest & Rolling Valley,Washington naming pass (check)
+DC,rename,community,51059-01-60001-05,Burke,Washington naming pass
+DC,rename,community,47900-SD007-01,Round Hill,Washington naming pass (check)
+DC,rename,community,47900-SD007-02,Purcellville,Washington naming pass
+DC,rename,community,47900-SD007-03,Hillsboro & Between the Hills,Washington naming pass (check)
+DC,rename,community,47900-SD007-05,Lovettsville & Waterford,Washington naming pass (check)
