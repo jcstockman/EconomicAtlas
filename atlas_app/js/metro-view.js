@@ -15,7 +15,7 @@
   const LEVELS = [['subregion', 'Sub-Metros'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Sub-districts'], ['community', 'Community areas']];
   const LNAME = { metro: 'Metro area', subregion: 'Sub-Metro', district: 'District', unit: 'Atlas unit', subarea: 'Sub-district', community: 'Community area' };
   const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas', community: 'communities' };
-  const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'sub-districts (whole towns and city parts within districts, 2,164 in the 111 metro areas outside Puerto Rico)', communities: 'community areas (13,681 in the 111 metro areas outside Puerto Rico)' };
+  const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'sub-districts (whole towns and city parts within districts, 2,172 in the 111 metro areas outside Puerto Rico)', communities: 'community areas (13,681 in the 111 metro areas outside Puerto Rico)' };
   const NO_COMM = new Set(['41980', '72999']);   // Puerto Rico: no community areas
   // point pillars in the profile (registry ids), with the field holding their points
   const PILLARS = [['cpi', 'Corporate Power', 'cp'], ['labor', 'Talent', 'pts'], ['tech', 'Technology & Information', 'pts'], ['infrastructure', 'Infrastructure & Logistics', 'pts'],
@@ -545,7 +545,7 @@
     const lo = d3.min(vals), hi = d3.max(vals), q = d3.scaleQuantize().domain([lo, hi === lo ? lo + 1 : hi]).range(ramp());
     return { q, refVals: vals, th: [lo, ...q.thresholds(), hi], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
   }
-  const REF = { subareas: 'all 2,164 sub-districts', subarea: 'all 2,164 sub-districts', units: 'all 3,578 atlas units', districts: 'all 626 districts', subregions: 'all 112 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,490 atlas units outside Puerto Rico', district: 'all 626 districts outside Puerto Rico', subregion: 'all 112 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
+  const REF = { subareas: 'all 2,172 sub-districts', subarea: 'all 2,172 sub-districts', units: 'all 3,583 atlas units', districts: 'all 631 districts', subregions: 'all 116 sub-metros', metros: 'all 113 metro areas', unit: 'all 3,490 atlas units outside Puerto Rico', district: 'all 631 districts outside Puerto Rico', subregion: 'all 116 sub-metros', metro: 'the 111 metro areas outside Puerto Rico' };
   const VLV = { units: 'unit', districts: 'district', subregions: 'subregion', metros: 'metro', subareas: 'subarea', communities: 'community' };
   REF.communities = REF.community = 'the community areas loaded so far';   // all 13,681 once communities/all.json is in (injectAll)
   const popOf = (l, id) => IND ? indVal(IND_LEVEL[l], id, 'pop2025') : null;

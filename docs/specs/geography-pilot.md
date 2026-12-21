@@ -266,6 +266,48 @@ pops, `check_metros.py`, all ok). 835 tracts changed piece; frozen as pieces rel
 **Downstream** as in 3.5, with the pillar move from 3.5 (`OLD_RELEASE=3.5 NEW_RELEASE=3.6`, old units in
 `regions/pilot/base35/`); all sum checks pass, 10 re-cut units, totals within 1.2e-8. District IDs reach D100 in Los Angeles, so the Metro Viewer's district number now reads the whole trailing number (it took the last two digits). **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Los Angeles checked by eye in the Metro Viewer. **Published** as atlas v309–v313 (2026-12-21; 167 files, 117 MB in five publishes, code last).
 
+## Geography release 3.7 (2026-12-21): the Chicago review
+
+Source: the metro-by-metro review of Chicago (`regions/pilot/chi_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/Uwxdd4U1MCqBFoZcfWBDFr). The owner's answers to the first pass: move a city
+neighbourhood that sits in a suburban unit to the city unless its character matches the adjacent suburbs better than
+the adjacent city neighbourhoods; split the large districts; split the Southland and see where the North and West Sides
+stand afterwards; run the name pass. After two drafts (compactness of the North/West sub-metros and the Will County
+crescent) and a comparison of three-, four- and five-way inner layouts, the owner chose five-way **D** and saved the
+verdict "draft, five, all names" with the note "check sub-districts and districts and adjust new sub-metro model
+accordingly". Edits in `regions/pilot/out38/edits/a_chicago.csv` (`chi_review/to_edits.py`), checked and applied by
+`fix38.py` (399 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Character test:** Rogers Park and West Ridge (closer to their city neighbours) move from the North Shore into the
+  city; Mount Greenwood stays with Oak Lawn (closer to the suburbs); Evergreen Park joins Oak Lawn & Chicago Ridge.
+- **Inner Chicago in five sub-metros:** Downtown & Near North Side (Downtown & West Town; Lake View & Logan Square;
+  684k), Far North & Northwest Sides (Far North Side; Northwest Side; 601k), West & Southwest Sides (West Side with
+  Belmont Cragin & Hermosa; Southwest Side; 855k), South Side (South Side, South Shore & Beverly; 589k) and Near West
+  Suburbs (Oak Park & near west suburbs; Cicero, Berwyn & Burbank; 614k).
+- **South & Southwest Cook** becomes its own sub-metro (Harvey, Chicago Heights & Calumet City; Orland Park, Oak Lawn
+  & Tinley Park; 772k), leaving Will, Kendall & DeKalb (Joliet, Bolingbrook & New Lenox; Kendall, DeKalb & Grundy;
+  956k), which replaces the long DeKalb-to-Bolingbrook crescent.
+- **District splits:** Evanston, Skokie, Niles & the North Shore; Arlington Heights, Des Plaines & Wheeling; the city's
+  Northwest/West and Southwest/South districts as above. Districts now run 268k–643k (was 292k–832k); the average
+  vote spread inside districts falls from 21.1 to 17.3 points.
+- **Sub-districts adjusted** (the verdict's note): Norwood Park, Dunning & O'Hare / Albany Park & North Park / Portage
+  Park & Jefferson Park; West Ridge / Rogers Park; Chicago Lawn, West Lawn & Ashburn / Garfield Ridge & Clearing;
+  Brighton Park & Gage Park / Pilsen & Little Village / Bridgeport & Back of the Yards; a Southeast Side sub-district;
+  Gary apart from Griffith and Lake Station; Waukegan, Gurnee & Zion with a new Antioch, Fox Lake & Lake Villa
+  sub-district (the old one was over 300k). University Park stays in Will (moving it cut the Will district's
+  compactness from 0.44 to 0.30); O'Hare stays in the Northwest Side.
+- **Names:** 342 of the 353 compass-style community names replaced by four naming agents (178 flagged for a local
+  check), e.g. Wicker Park, Ukrainian Village, Gold Coast, Bucktown, Schorsch Village, Marquette Park, Hessville,
+  Miller Beach & Downtown Gary; misplaced labels fixed (the real downtown Naperville, the Cathedral Area in Joliet).
+
+**Install** (`install38.sh`: `prep38.py`, `release30.py` with `GEO_VERSION=3.7 PILOT_OUT=out38r`, release, units,
+pops, `check_metros.py`, all ok). 1,280 tracts changed piece; frozen as pieces release 3.7. Result: 116 sub-metros,
+634 districts (631 outside Puerto Rico), 2,172 sub-districts, 13,681 community areas, 3,583 atlas units (526 pieces).
+
+**Downstream** as in 3.6, with the pillar move from 3.6 (`OLD_RELEASE=3.6 NEW_RELEASE=3.7`, old units in
+`regions/pilot/base36/`).
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
