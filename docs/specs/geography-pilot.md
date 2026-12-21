@@ -387,7 +387,7 @@ pops, `check_metros.py`, all ok). 601 tracts changed piece; frozen as pieces rel
 **Downstream** as in 3.8, with the pillar move from 3.8 (`OLD_RELEASE=3.8 NEW_RELEASE=3.9`, old units in
 `regions/pilot/base38/`).
 
-Checks: job, pay and GDP sum checks failed 0 (3,509 units; QCEW rows 55,400 and 55,390); the pillar move re-cut 7 units with totals within 8e-9; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Houston checked by eye at sub-metro and district level (eight sub-metros as layout C). Not yet published.
+Checks: job, pay and GDP sum checks failed 0 (3,509 units; QCEW rows 55,400 and 55,390); the pillar move re-cut 7 units with totals within 8e-9; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Houston checked by eye at sub-metro and district level (eight sub-metros as layout C). Published as atlas v326–v331 (six parts, viewer code last).
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
