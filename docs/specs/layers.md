@@ -1205,3 +1205,5 @@ employment districts on map. Add Lists feature which includes the stacked bar ch
 - **Data:** `data/places/makeup.json` (`regions/typologies/build_makeup_json.py`, in `make types`): for 111 metros,
   122 sub-metros and 634 districts, community areas, residents, jobs and the shares by type, weighted by 2025 residents
   (2024 jobs for momentum), the same sums as the profile's bars. 218 kB.
+
+Published as atlas v346 (index.html, metro-view.js, makeup.json, registry, manifest), 2026-12-21.
