@@ -1491,7 +1491,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 37860-SD009,12033-01,12033,Ensley & Ferry Pass,,subdistrict,,84660,88424,53494,0,37860-D02,12033-01
 37980-SD001,24015,24015,Cecil County,,subdistrict,,103725,107131,33875,0,37980-D04,24015
 37980-SD004,10003,10003,Wilmington,,subdistrict,,70898,73494,52525,0,37980-D04,10003
-37980-SD011,42045,42045,"Chester, Upper Chichester & Village Green",,subdistrict,,82448,83937,29125,0,37980-D06,42045
+37980-SD011,42045,42045,"Chester, Upland & Nether Providence",,subdistrict,,65916,67339,21795,0,37980-D06,42045
 37980-SD044,10003,10003,"Newark, Pike Creek Valley & Brookside",,subdistrict,,73904,74916,30152,0,37980-D04,10003
 37980-SD045,10003,10003,"Middletown, Glasgow & Delaware City",,subdistrict,,109760,114955,29140,0,37980-D04,10003
 37980-SD046,10003,10003,"Bear, New Castle & Elsmere",,subdistrict,,226735,232766,142729,0,37980-D04,10003
@@ -1501,12 +1501,12 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 37980-SD050,42017,42017,"Lower Makefield, Northampton & Warminster",,subdistrict,,186232,186467,74409,0,37980-D05,42017
 37980-SD051,42017,42017,"Bensalem, Middletown & Lower Southampton",,subdistrict,,109507,109714,68749,0,37980-D05,42017
 37980-SD052,42017,42017,"Levittown, Bristol & Falls",,subdistrict,,125886,126013,48767,0,37980-D05,42017
-37980-SD053,42045,42045,"Concord, Middletown & Aston",,subdistrict,,67485,68133,34714,0,37980-D06,42045
-37980-SD054,42045,42045,"Radnor, Marple & Media",,subdistrict,,93480,94009,68889,0,37980-D06,42045
-37980-SD055,42045,42045,"Ridley, Swarthmore & Darby Township",,subdistrict,,129500,129768,46275,0,37980-D06,42045
-37980-SD056,42045,42045,"Upper Darby, Haverford & Springfield",,subdistrict,,203917,205090,51617,0,37980-D06,42045
+37980-SD053,42045,42045,"Concord, Aston & Upper Chichester",,subdistrict,,99559,100355,45654,0,37980-D06,42045
+37980-SD054,42045,42045,"Radnor, Haverford, Marple & Media",,subdistrict,,168867,169828,91614,0,37980-D06,42045
+37980-SD055,42045,42045,"Ridley, Swarthmore & Prospect Park",,subdistrict,,67268,67455,30465,0,37980-D06,42045
+37980-SD056,42045,42045,"Upper Darby, Darby & Yeadon",,subdistrict,,175220,175960,41092,0,37980-D06,42045
 37980-SD057,42029,42029,"Kennett Square, Oxford & West Grove",,subdistrict,,89590,93683,29583,0,37980-D08,42029
-37980-SD058,42029,42029,"Coatesville, Downingtown & Caln",,subdistrict,,133658,138585,34909,0,37980-D08,42029
+37980-SD058,42029,42029,"Downingtown, Coatesville & Coventry",,subdistrict,,175328,181911,45133,0,37980-D08,42029
 37980-SD059,42029,42029,"West Chester, Goshen & Exton",,subdistrict,,137830,143486,79975,0,37980-D08,42029
 37980-SD060,42029,42029,"Tredyffrin, Phoenixville & Paoli",,subdistrict,,131665,138036,115805,0,37980-D08,42029
 37980-SD061,34005,34005,"Mount Laurel, Moorestown & Maple Shade",,subdistrict,,106201,110614,58780,0,37980-D09,34005
@@ -1515,32 +1515,33 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 37980-SD064,34005,34005,"Burlington, Bordentown & Florence",,subdistrict,,62848,65575,37833,0,37980-D09,34005
 37980-SD065,34005,34005,"Mount Holly, Browns Mills & Fort Dix",,subdistrict,,136164,141970,43664,0,37980-D09,34005
 37980-SD066,42101-06,42101,Philadelphia: Northwest,,subdistrict,,188146,184684,36568,0,37980-D22,42101-06
-37980-SD067,42101-06,42101,Philadelphia: Lower North & River Wards,,subdistrict,,174661,171445,51385,0,37980-D22,42101-06
+37980-SD067,42101-06,42101,Philadelphia: Kensington & River Wards,,subdistrict,,89411,87764,28863,0,37980-D22,42101-06
 37980-SD068,42101-06,42101,"Philadelphia: Olney, Logan & Hunting Park",,subdistrict,,225913,221756,61591,0,37980-D22,42101-06
 37980-SD069,42101-07,42101,Philadelphia: Wynnefield & Cobbs Creek,,subdistrict,,151109,148328,23266,0,37980-D23,42101-07
-37980-SD070,42101-07,42101,Philadelphia: South & Southwest,,subdistrict,,274232,269186,179528,0,37980-D23,42101-07
+37980-SD070,42101-07,42101,Philadelphia: South Philadelphia,,subdistrict,,145924,143239,58190,0,37980-D23,42101-07
 37980-SD071,42101-07,42101,Philadelphia: Center City & Fairmount,,subdistrict,,151916,149119,300830,0,37980-D23,42101-07
 37980-SD072,34007,34007,Camden & Pennsauken,,subdistrict,,112685,113918,59793,0,37980-D24,34007
 37980-SD073,34007,34007,"Collingswood, Bellmawr & Gloucester City",,subdistrict,,106954,108840,29411,0,37980-D24,34007
 37980-SD074,34007,34007,"Gloucester Township, Sicklerville & Berlin",,subdistrict,,139076,143382,38283,0,37980-D24,34007
 37980-SD075,34007,34007,Cherry Hill & Haddonfield,,subdistrict,,96524,99352,60705,0,37980-D24,34007
 37980-SD076,34007,34007,"Voorhees, Lindenwold & Stratford",,subdistrict,,68246,70307,28101,0,37980-D24,34007
-37980-SD077,42091-03,42091,"Lansdale, Hatfield & Montgomery Township",,subdistrict,,115595,118265,68630,0,37980-D25,42091-03
-37980-SD078,42091-03,42091,"Upper Dublin, Whitemarsh & Horsham",,subdistrict,,127055,130395,111155,0,37980-D25,42091-03
-37980-SD079,42091-03,42091,Lower Merion & Narberth,,subdistrict,,68125,69896,55511,0,37980-D25,42091-03
-37980-SD080,42091-03,42091,"Abington, Cheltenham & Jenkintown",,subdistrict,,113869,116867,50113,0,37980-D25,42091-03
-37980-SD081,42091-03,42091,"Willow Grove, Hatboro & Huntingdon Valley",,subdistrict,,49543,50886,24706,0,37980-D25,42091-03
-37980-SD082,42101-08,42101,Philadelphia: Mayfair & Oxford Circle,,subdistrict,,293381,287982,57189,0,37980-D26,42101-08
+37980-SD077,42091-05,42091,"Lansdale, Hatfield & Montgomery Township",,subdistrict,,115595,118266,68630,0,37980-D27,42091-05
+37980-SD078,42091-06,42091,"Upper Dublin, Whitemarsh & Horsham",,subdistrict,,127055,130395,111155,0,37980-D25,42091-06
+37980-SD079,42091-06,42091,Lower Merion & Narberth,,subdistrict,,68125,69896,55511,0,37980-D25,42091-06
+37980-SD080,42091-06,42091,"Abington, Cheltenham & Jenkintown",,subdistrict,,113869,116867,50113,0,37980-D25,42091-06
+37980-SD081,42091-06,42091,"Willow Grove, Hatboro & Huntingdon Valley",,subdistrict,,49543,50886,24706,0,37980-D25,42091-06
+37980-SD082,42101-08,42101,"Philadelphia: Mayfair, Tacony & Rhawnhurst",,subdistrict,,160844,157884,38959,0,37980-D26,42101-08
 37980-SD083,42101-08,42101,Philadelphia: Far Northeast,,subdistrict,,144439,141781,52145,0,37980-D26,42101-08
-37980-SD084,42029,42029,"Upper Uwchlan, Coventry & West Vincent",,subdistrict,,41670,43326,10224,0,37980-D08,42029
-37980-SD085,42091-04,42091,"Pottstown, Limerick & Upper Providence",,subdistrict,,156312,159541,61353,0,37980-D27,42091-04
-37980-SD086,42091-04,42091,"Collegeville, Skippack & Harleysville",,subdistrict,,97094,99799,41785,0,37980-D27,42091-04
-37980-SD087,42091-04,42091,King of Prussia & Upper Merion,,subdistrict,,40120,41789,74539,0,37980-D27,42091-04
-37980-SD088,42091-04,42091,"Norristown, Norriton & Plymouth",,subdistrict,,88840,90205,57939,0,37980-D27,42091-04
+37980-SD085,42091-05,42091,"Pottstown, Limerick & Upper Providence",,subdistrict,,156312,159540,61353,0,37980-D27,42091-05
+37980-SD086,42091-05,42091,"Collegeville, Skippack & Harleysville",,subdistrict,,97094,99799,41785,0,37980-D27,42091-05
+37980-SD088,42091-05,42091,"Norristown, King of Prussia & Plymouth",,subdistrict,,128960,131994,132478,0,37980-D27,42091-05
 37980-SD089,34033,34033,Salem County,,subdistrict,,64837,66280,21107,0,37980-D28,34033
 37980-SD090,34015,34015,"Deptford, Woodbury & West Deptford",,subdistrict,,142375,146860,75180,0,37980-D28,34015
 37980-SD091,34015,34015,"Washington Township, Glassboro & Pitman",,subdistrict,,95841,99566,37432,0,37980-D28,34015
 37980-SD092,34015,34015,"Monroe, Franklin & Clayton",,subdistrict,,64078,66212,14342,0,37980-D28,34015
+37980-SD093,42101-06,42101,Philadelphia: North Central & Brewerytown,,subdistrict,,85250,83681,22522,0,37980-D22,42101-06
+37980-SD094,42101-07,42101,Philadelphia: University City & Southwest,,subdistrict,,128308,125947,121338,0,37980-D23,42101-07
+37980-SD095,42101-08,42101,Philadelphia: Frankford & Oxford Circle,,subdistrict,,132537,130098,18230,0,37980-D26,42101-08
 38060-SD001,04021,04021,Maricopa,,subdistrict,,58153,78474,6415,0,38060-D06,04021
 38060-SD007,04013-21,04013,Queen Creek,,subdistrict,,65048,89973,27196,0,38060-D33,04013-21
 38060-SD016,04013-28,04013,Peoria,,subdistrict,,206966,217731,44401,0,38060-D32,04013-28
