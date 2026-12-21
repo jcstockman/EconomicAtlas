@@ -1207,3 +1207,22 @@ employment districts on map. Add Lists feature which includes the stacked bar ch
   (2024 jobs for momentum), the same sums as the profile's bars. 218 kB.
 
 Published as atlas v346 (index.html, metro-view.js, makeup.json, registry, manifest), 2026-12-21.
+
+## Settlement type: Dense urban; the area list in its own tab (2026-12-21)
+
+Owner's request: "add a 'Dense Urban' or 'Urban Core' settlement type; move units (e.g. Districts/Sub-Metro level
+selected) to another tab in the info pane between Profile and Lists".
+
+- **Dense urban** (owner's pick of four cuts shown with their counts): a tract urban with 15,000+ residents per square
+  mile in its 3 km neighbourhood (`tract_sources.area_density`), and not compact single-family. The settlement type now
+  has ten classes (`regions/typologies/settlement_v2.py`); in the covered metros Dense urban holds 13.7M residents (29%
+  of what was Urban): New York 8.9M, Chicago 1.2M, Los Angeles 1.2M, then Boston, San Francisco, Philadelphia,
+  Washington, Seattle, Miami, Honolulu and a campus area of Madison. 968 community areas move from Urban to Dense urban
+  (6 others change class as Urban splits). Rebuilt: `settlement_v2_tracts.csv`, the indicator tables (only
+  `settlement2_type` changes), the community files and `makeup.json`; `check_typologies.py` now expects ten classes.
+  The viewer's ramp is ten evenly spaced viridis stops (densest darkest). The six-class type inside the geography
+  build, Outcomes and Mobility is unchanged.
+- **Panel tabs:** Profile, the areas at the map's level (the tab is named after it, e.g. "Districts 24"), Lists. A row
+  click opens its profile. In links as `tb=areas`.
+
+Published as atlas v347 (57 data files) and v348 (60 data files, index.html, metro-view.js, registry, manifest), 2026-12-21.

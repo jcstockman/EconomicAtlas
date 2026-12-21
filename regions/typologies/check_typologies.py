@@ -79,7 +79,7 @@ def main():
         if sds - set(T['jh']['levels']['subareas']): bad.append(f"jobs-housing: {len(sds - set(T['jh']['levels']['subareas']))} sub-districts without a role")
         if sds - set(T['mom']['levels']['subareas']): bad.append(f"momentum: {len(sds - set(T['mom']['levels']['subareas']))} sub-districts without a grade")
         IJ = json.load(open(os.path.join(R, 'atlas', 'indicators.json')))['settlement']
-        if len(IJ['labels']) != 9: bad.append(f"indicators.json settlement: {len(IJ['labels'])} classes, not 9")
+        if len(IJ['labels']) != 10: bad.append(f"indicators.json settlement: {len(IJ['labels'])} classes, not 10")   # ten since 2026-12-21 (dense urban)
         sc = [(r['settlement_type'], r['settlement2_type']) for r in csv.DictReader(open(os.path.join(R, 'atlas', 'indicators_communities.csv')))]
         n = sum(1 for v1, v2 in sc if v1 and not v2)   # areas without residents have neither type
         if n: bad.append(f"{n} community areas with a six-class settlement type but no nine-class one")
