@@ -17,13 +17,15 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Iredell, Gaston & Union",curated,kept,1251263,7,4,True,0.4114
 16740-S08,16740,"Charlotte-Concord-Gastonia, NC-SC",York & Lancaster,curated,kept,454184,3,1,False,0.4633
 16740-S09,16740,"Charlotte-Concord-Gastonia, NC-SC",Charlotte & Mecklenburg,curated,kept,1233383,2,2,True,0.6806
-16980-S16,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago South Side,curated,kept,1421615,3,3,True,0.2603
-16980-S17,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago North & West Sides,curated,kept,1812517,3,3,True,0.6135
-16980-S18,16980,"Chicago-Naperville-Elgin, IL-IN",DuPage & Kane,curated,kept,1545787,5,3,True,0.4903
-16980-S20,16980,"Chicago-Naperville-Elgin, IL-IN",Lake & McHenry,curated,kept,1037090,3,3,True,0.4601
+16980-S16,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago: South & Southwest Sides,curated,kept,1106255,2,2,True,0.2111
+16980-S17,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago: Loop & North Side,curated,kept,1285025,4,4,True,0.594
+16980-S18,16980,"Chicago-Naperville-Elgin, IL-IN",Inner West Suburbs,curated,kept,991471,3,2,True,0.4211
+16980-S20,16980,"Chicago-Naperville-Elgin, IL-IN",Northern Suburbs,curated,kept,1037090,3,3,True,0.4601
 16980-S21,16980,"Chicago-Naperville-Elgin, IL-IN",Northwest Indiana,curated,kept,728743,5,2,True,0.6304
-16980-S22,16980,"Chicago-Naperville-Elgin, IL-IN",North & Northwest Cook,curated,kept,1183920,2,2,True,0.3975
-16980-S23,16980,"Chicago-Naperville-Elgin, IL-IN","Southland, Will & Kendall",curated,kept,1704451,6,3,True,0.4052
+16980-S22,16980,"Chicago-Naperville-Elgin, IL-IN",Inner North Suburbs,curated,kept,1051893,3,3,True,0.3987
+16980-S23,16980,"Chicago-Naperville-Elgin, IL-IN",South & Southwest Suburbs,curated,kept,1414621,3,3,True,0.4001
+16980-S24,16980,"Chicago-Naperville-Elgin, IL-IN",Western Suburbs,curated,kept,867632,6,2,True,0.3542
+16980-S25,16980,"Chicago-Naperville-Elgin, IL-IN","Chicago: West Side, Cicero & Oak Park",curated,kept,951393,3,3,True,0.2643
 19100-S12,19100,"Dallas-Fort Worth-Arlington, TX",Collin County,curated,kept,1297179,2,2,True,0.3876
 19100-S14,19100,"Dallas-Fort Worth-Arlington, TX",Denton County,curated,kept,1069346,2,2,True,0.2481
 19100-S15,19100,"Dallas-Fort Worth-Arlington, TX",Dallas County,curated,kept,2661397,6,6,True,0.6382
@@ -42,16 +44,16 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 26420-S14,26420,"Houston-Pasadena-The Woodlands, TX",Galveston & Brazoria,curated,kept,788309,2,2,True,0.3655
 31080-S16,31080,"Los Angeles-Long Beach-Anaheim, CA",North Orange County,curated,kept,858980,2,2,True,0.3058
 31080-S18,31080,"Los Angeles-Long Beach-Anaheim, CA",Santa Clarita & Antelope Valley,curated,kept,684265,2,2,True,0.3347
-31080-S19,31080,"Los Angeles-Long Beach-Anaheim, CA",South Orange County,curated,3.6 geography review,1026006,3,3,True,0.4525
+31080-S19,31080,"Los Angeles-Long Beach-Anaheim, CA",South Orange County,curated,kept,1026006,3,3,True,0.4525
 31080-S20,31080,"Los Angeles-Long Beach-Anaheim, CA",South Bay & Harbor,curated,kept,725406,2,2,True,0.3498
 31080-S21,31080,"Los Angeles-Long Beach-Anaheim, CA",South LA,curated,kept,1541931,3,3,True,0.2097
 31080-S22,31080,"Los Angeles-Long Beach-Anaheim, CA",Central LA & Eastside,curated,kept,1180706,3,3,True,0.2962
 31080-S23,31080,"Los Angeles-Long Beach-Anaheim, CA",San Gabriel Valley,curated,kept,1259159,3,3,True,0.325
 31080-S24,31080,"Los Angeles-Long Beach-Anaheim, CA",San Fernando Valley,curated,kept,1572573,3,3,True,0.3889
 31080-S25,31080,"Los Angeles-Long Beach-Anaheim, CA",Long Beach & Gateway Cities,curated,kept,1084230,2,2,True,0.2586
-31080-S26,31080,"Los Angeles-Long Beach-Anaheim, CA",West Los Angeles,curated,3.6 geography review,945246,2,2,True,0.4119
-31080-S27,31080,"Los Angeles-Long Beach-Anaheim, CA",Central Orange County & the Coast,curated,3.6 geography review,1264521,3,3,True,0.3464
-31080-S28,31080,"Los Angeles-Long Beach-Anaheim, CA","Glendale, Burbank & Pasadena",curated,3.6 geography review,701418,2,2,True,0.3461
+31080-S26,31080,"Los Angeles-Long Beach-Anaheim, CA",West Los Angeles,curated,kept,945246,2,2,True,0.4119
+31080-S27,31080,"Los Angeles-Long Beach-Anaheim, CA",Central Orange County & the Coast,curated,kept,1264521,3,3,True,0.3464
+31080-S28,31080,"Los Angeles-Long Beach-Anaheim, CA","Glendale, Burbank & Pasadena",curated,kept,701418,2,2,True,0.3461
 33100-S03,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Palm Beach,curated,kept,1575726,3,3,True,0.6633
 33100-S04,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Miami-Dade,curated,kept,2802029,5,5,True,0.7633
 33100-S05,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Broward,curated,kept,2013317,4,4,True,0.5965

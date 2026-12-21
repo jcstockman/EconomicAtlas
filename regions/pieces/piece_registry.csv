@@ -474,7 +474,7 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 16001-02,16001,16001002000,Boise,active,3.0,3.0: a district part of its county (geography release 3.0); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match)
 16027-01,16027,16027020601,City of Nampa,active,3.1,3.1: a district part of its county (geography release 3.1)
 16027-02,16027,16027021702,Caldwell & Middleton,active,3.1,3.1: a district part of its county (geography release 3.1)
-17031-01,17031,17031824300,South & Southwest Suburbs,active,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
+17031-01,17031,17031824300,South & Southwest Suburbs,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match); 3.7: retired in the geography 3.7 re-cut
 17031-02,17031,17031805110,Northwest Suburbs: Schaumburg & Palatine,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 17031-03,17031,17031812301,Near West Suburbs: Oak Park & Proviso,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 17031-04,17031,17031670200,South Side & Far South Side,retired,1.0,renamed in 1.3 (0.9M cap); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -498,13 +498,24 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 17031-22,17031,17031823703,"Cicero, Berwyn & Burbank",active,3.0,3.0: a district part of its county (geography release 3.0)
 17031-23,17031,17031804403,Elgin,active,3.0,3.0: a district part of its county (geography release 3.0)
 17031-24,17031,17031831600,Chicago: Northwest & West Sides,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-17031-25,17031,17031020702,"Arlington Heights, Evanston & Skokie",active,3.1,3.1: a district part of its county (geography release 3.1)
-17031-26,17031,17031842800,Chicago: Southwest Side & Hyde Park,active,3.1,3.1: a district part of its county (geography release 3.1)
+17031-25,17031,17031020702,"Arlington Heights, Evanston & Skokie",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.7: retired in the geography 3.7 re-cut
+17031-26,17031,17031842800,Chicago: Southwest Side & Hyde Park,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.7: retired in the geography 3.7 re-cut
 17031-27,17031,17031081800,"Chicago: Downtown, Lincoln Park & Lake View",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-17031-28,17031,17031550100,Far South Side,active,3.1,3.1: a district part of its county (geography release 3.1)
+17031-28,17031,17031550100,Far South Side,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.7: retired in the geography 3.7 re-cut
 17031-29,17031,17031804202,"Schaumburg, Hoffman Estates & Streamwood",active,3.1,3.1: a district part of its county (geography release 3.1)
-17031-30,17031,17031831600,Chicago: Northwest & West Sides,active,3.2,3.2: a district part of its county (geography release 3.2)
-17031-31,17031,17031081800,Chicago: Downtown & North Lakefront,active,3.2,3.2: a district part of its county (geography release 3.2)
+17031-30,17031,17031831600,Chicago: Northwest & West Sides,retired,3.2,3.2: a district part of its county (geography release 3.2); 3.7: retired in the geography 3.7 re-cut
+17031-31,17031,17031081800,Chicago: Downtown & North Lakefront,retired,3.2,3.2: a district part of its county (geography release 3.2); 3.7: retired in the geography 3.7 re-cut
+17031-32,17031,17031550100,"Chicago: South Side, South Shore & Beverly",active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-33,17031,17031842800,Chicago: Southwest Side,active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-34,17031,17031806002,"Evanston, Skokie, Niles & the North Shore",active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-35,17031,17031824123,"Orland Park, Oak Lawn & Tinley Park",active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-36,17031,17031830003,"Harvey, Chicago Heights & Calumet City",active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-37,17031,17031060900,Chicago: Lake View & Logan Square,active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-38,17031,17031831600,Chicago: West Side,active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-39,17031,17031081800,Chicago: Downtown & West Town,active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-40,17031,17031150200,Chicago: Northwest Side,active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-41,17031,17031020702,Chicago: Far North Side,active,3.7,3.7: a district part of its county (geography release 3.7)
+17031-42,17031,17031805111,"Arlington Heights, Des Plaines & Wheeling",active,3.7,3.7: a district part of its county (geography release 3.7)
 17043-01,17043,17043841401,North & West DuPage,retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 17043-02,17043,17043845100,Southeast DuPage: Downers Grove & Lisle,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 17043-03,17043,17043846504,"Naperville, Wheaton & Elmhurst",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -518,8 +529,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 17197-01,17197,17197883505,"Bolingbrook, Plainfield & New Lenox",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 17197-02,17197,17197881108,Joliet & Shorewood,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 17197-03,17197,17197880323,Naperville,active,3.0,3.0: a district part of its county (geography release 3.0)
-17197-04,17197,17197883505,"Joliet, New Lenox & Frankfort",active,3.1,3.1: a district part of its county (geography release 3.1)
-17197-05,17197,17197880314,"Bolingbrook, Romeoville & Plainfield",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
+17197-04,17197,17197883505,"Joliet, New Lenox & Frankfort",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.7: retired in the geography 3.7 re-cut
+17197-05,17197,17197880314,"Bolingbrook, Romeoville & Plainfield",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19); 3.7: retired in the geography 3.7 re-cut
+17197-06,17197,17197883505,"Joliet, Bolingbrook & New Lenox",active,3.7,3.7: a district part of its county (geography release 3.7)
+17197-07,17197,17197880324,Oswego & Boulder Hill,active,3.7,3.7: a district part of its county (geography release 3.7)
 18089-01,18089,18089042000,"Hammond, Gary & Merrillville",active,3.1,3.1: a district part of its county (geography release 3.1)
 18089-02,18089,18089042901,"Crown Point, Schererville & St. John",active,3.1,3.1: a district part of its county (geography release 3.1)
 18097-01,18097,18097390409,North & East Indianapolis,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: retired in the geography 3.0 re-cut
