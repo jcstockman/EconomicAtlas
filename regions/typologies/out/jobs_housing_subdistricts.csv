@@ -38,12 +38,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12060-SD005,12060,"Carrollton, Bremen & Tallapoosa",55565,76098,29988,0.73,0.394,0.54,Residential,High
 12060-SD006,12060,Paulding County,31563,90714,11373,0.35,0.125,0.36,Bedroom,Low
 12060-SD007,12060,Douglas County,57068,70612,12467,0.81,0.177,0.218,Balanced,Moderate
-12060-SD010,12060,Peachtree City & Fayetteville,54218,56217,13154,0.96,0.234,0.243,Balanced,High
-12060-SD011,12060,"Griffin, Zebulon & Greenville",33382,49322,11666,0.68,0.237,0.349,Residential,High
+12060-SD010,12060,Peachtree City & Whitewater,28112,23043,4416,1.22,0.192,0.157,Balanced,Moderate
+12060-SD011,12060,"Griffin, Jackson & Zebulon",41871,59731,15092,0.7,0.253,0.36,Residential,High
 12060-SD013,12060,"McDonough, Stockbridge & Locust Grove",79008,120088,24304,0.66,0.202,0.308,Residential,Moderate
 12060-SD022,12060,Rockdale County,38387,43131,6777,0.89,0.157,0.177,Balanced,Moderate
-12060-SD023,12060,Covington & Jackson,38499,70386,14747,0.55,0.21,0.383,Residential,Moderate
-12060-SD024,12060,"Monroe, Loganville & Madison",36254,58646,13577,0.62,0.232,0.374,Residential,High
+12060-SD023,12060,Covington & Newton County,27629,54716,9587,0.5,0.175,0.347,Residential,Moderate
+12060-SD024,12060,"Monroe, Loganville & Madison",38635,63907,15067,0.6,0.236,0.39,Residential,High
 12060-SD025,12060,"Winder, Auburn & Bethlehem",23892,45758,6508,0.52,0.142,0.272,Residential,Low
 12060-SD029,12060,"Jasper, Dahlonega & Dawsonville",28159,44680,10308,0.63,0.231,0.366,Residential,High
 12060-SD035,12060,Bartow County,46934,57241,17276,0.82,0.302,0.368,Balanced,High
@@ -59,18 +59,18 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12060-SD047,12060,"Stonecrest, Redan & Lithonia",21358,63696,2911,0.34,0.046,0.136,Bedroom,Very low
 12060-SD048,12060,Alpharetta & Milton,107473,49354,9453,2.18,0.192,0.088,Employment centre,Moderate
 12060-SD049,12060,Johns Creek,27756,41125,2999,0.67,0.073,0.108,Residential,Very low
-12060-SD050,12060,West Cobb & Powder Springs,28491,67464,4891,0.42,0.072,0.172,Bedroom,Very low
-12060-SD051,12060,Kennesaw & Acworth,30458,47056,4269,0.65,0.091,0.14,Residential,Very low
+12060-SD050,12060,Powder Springs & Southwest Cobb,18573,45120,2342,0.41,0.052,0.126,Bedroom,Very low
+12060-SD051,12060,"Kennesaw, Acworth & West Cobb",40376,69400,7415,0.58,0.107,0.184,Residential,Low
 12060-SD052,12060,East Cobb,114882,108178,16555,1.06,0.153,0.144,Balanced,Moderate
 12060-SD053,12060,Mableton & Austell,19079,24541,1341,0.78,0.055,0.07,Residential,Very low
 12060-SD054,12060,Marietta,57370,23446,2823,2.45,0.12,0.049,Employment centre,Low
 12060-SD055,12060,Fair Oaks & South Cobb,93812,48970,4850,1.92,0.099,0.052,Job-rich,Very low
 12060-SD056,12060,Smyrna & Vinings,72895,48975,4015,1.49,0.082,0.055,Job-rich,Very low
 12060-SD057,12060,"South Fulton, Union City & Fairburn",79753,80186,9432,0.99,0.118,0.118,Balanced,Low
-12060-SD058,12060,Atlanta: Westside & Cascade,51190,62328,4393,0.82,0.07,0.086,Balanced,Very low
+12060-SD058,12060,Atlanta: Westside & Cascade,49153,57764,3914,0.85,0.068,0.08,Balanced,Very low
 12060-SD059,12060,"East Point, College Park & Hapeville",53332,24369,2569,2.19,0.105,0.048,Employment centre,Low
 12060-SD060,12060,Atlanta: Buckhead & Morningside,240866,80561,20351,2.99,0.253,0.084,Employment centre,High
-12060-SD061,12060,"Atlanta: Downtown, Midtown & Grant Park",222477,93523,20499,2.38,0.219,0.092,Employment centre,Moderate
+12060-SD061,12060,"Atlanta: Downtown, Midtown & Grant Park",209492,71345,15824,2.94,0.222,0.076,Employment centre,High
 12060-SD062,12060,Senoia & East Coweta,24075,43120,5693,0.56,0.132,0.236,Residential,Low
 12060-SD063,12060,Newnan,26159,31662,5886,0.83,0.186,0.225,Balanced,Moderate
 12060-SD064,12060,Lawrenceville & East Gwinnett,135889,123727,23495,1.1,0.19,0.173,Balanced,Moderate
@@ -84,6 +84,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12060-SD072,12060,Cumming & North Forsyth,29276,71330,8720,0.41,0.122,0.298,Bedroom,Low
 12060-SD073,12060,South Forsyth,71584,59262,8024,1.21,0.135,0.112,Balanced,Low
 12060-SD074,12060,"Canton, Holly Springs & Ball Ground",40188,65098,12506,0.62,0.192,0.311,Residential,Moderate
+12060-SD075,12060,Atlanta: Southside,15022,26742,735,0.56,0.027,0.049,Residential,Very low
+12060-SD076,12060,Fayetteville & Tyrone,26106,33174,4486,0.79,0.135,0.172,Residential,Low
 12260-SD001,12260,"Grovetown, Harlem & Thomson",21931,47396,9177,0.46,0.194,0.418,Bedroom,Moderate
 12260-SD002,12260,Martinez & Evans,25995,29570,5642,0.88,0.191,0.217,Balanced,Moderate
 12260-SD006,12260,South Augusta & Waynesboro,37228,49000,11057,0.76,0.226,0.297,Residential,High
