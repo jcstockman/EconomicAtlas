@@ -13,6 +13,7 @@
   const getJSON = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
   let fmt, fmtM, pct, f2;
   const LEVELS = [['subregion', 'Sub-Metros'], ['district', 'Districts'], ['unit', 'Atlas units'], ['subarea', 'Sub-districts'], ['community', 'Community areas']];
+  const LNAMES = { metro: 'Metro areas', subregion: 'Sub-metros', district: 'Districts', unit: 'Atlas units', subarea: 'Sub-districts', community: 'Community areas' };
   const LNAME = { metro: 'Metro area', subregion: 'Sub-Metro', district: 'District', unit: 'Atlas unit', subarea: 'Sub-district', community: 'Community area' };
   const IND_LEVEL = { metro: 'metros', subregion: 'subregions', district: 'districts', unit: 'units', subarea: 'subareas', community: 'communities' };
   const PEERS = { metros: 'metro areas', subregions: 'sub-metros', districts: 'districts', units: 'atlas units', subareas: 'sub-districts (whole towns and city parts within districts, 2,173 in the 111 metro areas outside Puerto Rico)', communities: 'community areas (13,681 in the 111 metro areas outside Puerto Rico)' };
@@ -28,7 +29,7 @@
   const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
     all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
   let indLoading = null;
-  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', catSel: null, ctrSel: null, empSel: null, wview: 'type', polyHl: null, race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national', cmp: [], wsort: { k: 'j', dir: -1 }, wOpen: false, ptHl: null };
+  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', catSel: null, ctrSel: null, empSel: null, wview: 'type', polyHl: null, race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national', tab: 'profile', ls: { a: 'metros', t: 'hood', s: 'pop' }, cmp: [], wsort: { k: 'j', dir: -1 }, wOpen: false, ptHl: null };
   // map detail (release 2.2; transport layers and classed institutions 2026-12-11): one main file per metro (data/places/layers/<cbsa>.json,
   // regions/atlas/build_map_layers.py) loaded when any layer is on; parks and the highway and rail lines come in bundles of
   // metros (land-<nn>.json, lines-<nn>.json) loaded when their layer is turned on
@@ -242,10 +243,13 @@
         </div>
         <aside class="panel" id="pl-panel" aria-label="Area profile">
           <div id="pl-head"></div>
-          <div class="pl-tw"><table class="pl-t" id="pl-table"><thead id="pl-thead"></thead><tbody id="pl-rows"></tbody><tfoot id="pl-foot"></tfoot></table></div>
-          <p class="note" id="pl-key"></p>
+          <div class="pl-tabs" role="tablist" aria-label="Panel view"><button type="button" role="tab" id="pl-tab-profile" data-tab="profile" aria-selected="true" aria-controls="pl-profile">Profile</button><button type="button" role="tab" id="pl-tab-lists" data-tab="lists" aria-selected="false" aria-controls="pl-lists">Lists</button></div>
           <div class="pl-citebox" id="mv-cite-box" hidden><label>Copy this link and citation:<textarea rows="4" readonly></textarea></label><button type="button" class="pvbtn" data-citeclose="1">Close</button></div>
-          <div id="pl-profile"></div>
+          <div id="pl-profile" role="tabpanel" aria-labelledby="pl-tab-profile"></div>
+          <div id="pl-lists" role="tabpanel" aria-labelledby="pl-tab-lists" hidden></div>
+          <section class="pl-areas" aria-label="Areas of this metro"><div id="pl-areas-h"></div>
+          <div class="pl-tw"><table class="pl-t" id="pl-table"><thead id="pl-thead"></thead><tbody id="pl-rows"></tbody><tfoot id="pl-foot"></tfoot></table></div>
+          <p class="note" id="pl-key"></p></section>
           <p class="note" id="pl-src"></p>
         </aside>
       </div>`;
@@ -258,6 +262,8 @@
     d3.select('#pl-zin').on('click', () => els.map.transition().duration(250).call(zoom.scaleBy, 2));
     d3.select('#pl-zout').on('click', () => els.map.transition().duration(250).call(zoom.scaleBy, 0.5));
     d3.select('#pl-zreset').on('click', () => els.map.transition().duration(250).call(zoom.transform, d3.zoomIdentity));
+    document.querySelectorAll('#pl-panel .pl-tabs [data-tab]').forEach(b => b.addEventListener('click', () => tabSet(b.dataset.tab)));
+    $('pl-areas-h').addEventListener('click', ev => { const b = ev.target.closest('.mv-csv'); if (!b) return; const [n, t] = csvFor(b.dataset.csv); saveFile(n, t, $('mv-tbl-msg')); });
     d3.selectAll('#mv-level button').on('click', function () { setLevel(this.dataset.v); });
     d3.select('#mv-metro').on('change', function () { go(this.value); });
     d3.select('#mv-shade').on('change', function () { state.shade = this.value; state.catSel = null; if (state.shade.startsWith('p:')) loadPillars().then(redraw); controls(); redraw(); });
@@ -437,7 +443,7 @@
     state.level = lv; shadeFit(); controls(); redraw();
   }
   function pickArea(lv, id, opts) {   // select an area; from the profile's breadcrumb or child list, also move the map to its level
-    state.sel = { lv, id };
+    state.sel = { lv, id }; if (!(opts && opts.keepTab)) tabSet('profile', true);
     if (opts && opts.level && lv !== 'metro' && state.level !== lv) { state.level = lv; controls(); redraw(); return; }
     hashNow(); renderTable(); renderProfile(); highlight();
     if (!(opts && opts.quiet)) pickScroll();
@@ -473,13 +479,14 @@
     if (state.empSel && detail.districts) o.push('et=' + encodeURIComponent(state.empSel));
     if (state.wview !== 'type' && (detail.centres || detail.districts)) o.push('wv=' + state.wview);
     if (state.cmp.length) o.push('k=' + state.cmp.map(a => LV1[a.lv] + '.' + a.id).join('~'));   // areas in the comparison
+    if (state.tab === 'lists') o.push('ls=' + [state.ls.a, state.ls.t, state.ls.s].join('.'));   // the Lists tab and its choices
     window.Atlas.setHash('metro-' + state.cbsa + '-' + state.level + s + (o.length ? '!' + o.join('&') : ''), { replace: canon });
   }
   // bring the profile into view: the panel scrolls on desktop, the page on phones (scrollIntoView also scrolled the
   // window on desktop, hiding the toolbar after every click: UX review 2026-12-19, H2)
   const phone = () => matchMedia('(max-width: 860px)').matches;
   function toProfile(smooth) {
-    const p = $('pl-profile'); if (!p) return;
+    const p = document.querySelector('#pl-panel .pl-tabs') || $('pl-profile'); if (!p) return;   // the tabs stay in view above the profile
     const behavior = smooth ? 'smooth' : 'auto';
     if (phone()) { window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY - 8, behavior }); return; }
     els.panel.scrollTo({ top: p.getBoundingClientRect().top - els.panel.getBoundingClientRect().top + els.panel.scrollTop - 8, behavior });
@@ -828,7 +835,7 @@
     }
     // hover shows a card; a click or tap pins it until the next click on the map (touch has no hover)
     const tipOn = html => [(ev, f) => { if (!tipPinned) { place(ev, html(f)); polyHl(f.properties.id); } }, () => { if (!tipPinned) { els.tip.style.display = 'none'; polyHl(state.ptHl); } },
-      (ev, f) => { ev.stopPropagation(); tipPinned = false; place(ev, html(f)); polyHl(f.properties.id); tipPinned = true; }];
+      (ev, f) => { ev.stopPropagation(); tipPinned = false; place(ev, html(f)); polyHl(f.properties.id); tipPinned = true; workPick(f.properties.id); }];
     root.on('click.tip', () => { if (tipPinned) { tipPinned = false; els.tip.style.display = 'none'; polyHl(state.ptHl); } });
     if (L && detail.districts && L.districts) {   // employment districts: a square at a point inside each, sized by jobs, coloured by type
       const pts = L.districts.features.filter(d => !state.empSel || state.wview !== 'type' || d.properties.t === state.empSel).map(d => ptf(d.properties.c, Object.assign({}, d.properties, { pr0: d.properties.pr, pr: 3e8 + d.properties.j })));
@@ -852,7 +859,7 @@
     }
     state.path = path;
     polyHl(state.ptHl);
-    renderTable(); renderProfile(); highlight();
+    renderTable(); renderProfile(); renderLists(); highlight();
   }
   function legend(sh, dropped) {
     const m = metro(), lv = state.level;
@@ -1042,7 +1049,8 @@
     els.foot.select('tr').attr('tabindex', 0).on('click', () => pickArea('metro', state.cbsa))
       .on('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickArea('metro', state.cbsa, { kbd: true }); } });
     const nPieces = m.units.filter(f => fid('unit', f).includes('-')).length;
-    $('pl-head').innerHTML = `<h2>${esc(m.title)}</h2><div class="chips"><span class="chip k">${fmtM(m.pop)} residents</span>${m.big ? `<span class="chip">${m.subregions.length} sub-metros</span>` : ''}<span class="chip">${m.districts.length} district${m.districts.length > 1 ? 's' : ''}</span><span class="chip">${m.units.length} atlas units${nPieces ? `, ${nPieces} county pieces` : ''}</span><button type="button" class="pvbtn mv-csv" data-csv="table" title="The areas listed below, with residents and the measure picked in Color by">Download table (CSV)</button></div>
+    $('pl-head').innerHTML = `<h2>${esc(m.title)}</h2><div class="chips"><span class="chip k">${fmtM(m.pop)} residents</span>${m.big ? `<span class="chip">${m.subregions.length} sub-metros</span>` : ''}<span class="chip">${m.districts.length} district${m.districts.length > 1 ? 's' : ''}</span><span class="chip">${m.units.length} atlas units${nPieces ? `, ${nPieces} county pieces` : ''}</span></div>`;
+    $('pl-areas-h').innerHTML = `<div class="pl-areas-t"><h3>${esc(LNAMES[lv] || 'Areas')} in this metro <span class="pl-of">${state.tbl.rows.length} listed</span></h3><button type="button" class="pvbtn mv-csv" data-csv="table" title="The areas listed below, with residents and the measure picked in Color by">Download table (CSV)</button><span class="pl-msg" id="mv-tbl-msg" role="status"></span></div>
       <p class="note">Drill down: sub-metros${m.big ? '' : ' (only in metro areas of 2.5M+)'} → districts → sub-districts → community areas (atlas units, the county parts figures are shared to, are a level of their own). Click an area, a row or the total for its profile; Normalize and Scale change how counts are shown and how colours are spread. Click a column heading to sort the areas by name, residents or the measure picked in Color by (again to reverse, a third time to group them by parent).</p>`;
     $('pl-key').textContent = lv === 'community' ? 'Community areas (geography releases 3.0–3.1): groups of whole census tracts inside sub-districts, most of 10,000–35,000 residents: whole towns up to 35,000, parts of larger towns that follow the 2.2 areas (themselves grouped by housing, income, age and work patterns), and official neighbourhoods. Where a city publishes official neighbourhoods (61 sets, among them Chicago’s community areas, New York City’s neighbourhood tabulation areas, Los Angeles County’s statistical areas, Houston’s super neighborhoods and Jacksonville’s neighbourhoods), its units are kept, small ones joined with their most similar neighbour and large ones split. Fort Worth publishes neighbourhood names but no full boundaries, and Jacksonville’s neighbourhoods leave out much of outer Duval County; there, areas take the names of the neighbourhoods they hold. Elsewhere, tracts are grouped by likeness within towns and city lines, and rivers and bays are not crossed. Values are sums of their tracts; jobs, wages, GDP and pillar points are not shown at this level. In the profile, * marks an ACS value to use with care and † one that is unreliable at this size.'
       : lv === 'unit' ? 'Atlas units: whole counties, and the district parts of counties a district line cuts (county pieces, geography release 3.11): the areas county data such as QCEW and BEA is shared to. Toggle Sub-districts to see their lines on the map.'
@@ -1174,7 +1182,7 @@
     const flagNote = lv === 'community' ? ' <span class="pl-flag">*</span> use with care, <span class="pl-flag">†</span> unreliable: the ACS 2020–2024 margin of error is large for an area this size (coefficient of variation over 0.15, over 0.30; medians, the Gini index, CDC PLACES, life expectancy and mobility are not flagged).' : '';
     const spHtml = lv === 'community' && isSpecial(id) ? `<p class="note pl-spnote">Mostly ${esc(LU_LABEL[COMM.byId.get(id).u] || 'parks or institutional land')}, carved out of the neighbourhoods around it (geography release 2.2) so its few residents and many jobs do not blur theirs. Its residents’ rates are shown but not ranked or coloured with the residential areas; counts (jobs, establishments) are.</p>` : '';
     const stv = stOf(lv, id), stHtml = (stv != null ? `<p class="note">Settlement type: <b>${esc(stLabel(stv))}</b> (the type of tract holding the most residents; shares under Settlement type below).</p>` : '') + typesHtml(lv, id);
-    box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${toolsHtml(lv, id)}${cmpHtml()}${lv === 'metro' ? workHtml(id) : ''}${spHtml}${stHtml}${makeupHtml(lv, id)}${kidHtml}${peersHtml(lv, id)}
+    box.innerHTML = `<h3>Profile</h3><div class="pl-crumb">${crumb}</div><h2 class="pl-pt">${esc(nameOf(lv, id))}</h2><p class="full">${esc(sub)}</p>${toolsHtml(lv, id)}${cmpHtml()}${lv === 'community' ? '' : workHtml(state.cbsa, lv, id)}${spHtml}${stHtml}${makeupHtml(lv, id)}${kidHtml}${peersHtml(lv, id)}
       <p class="note">Click an indicator or pillar to shade the map by it. Rank: highest first, among all ${PEERS[il]} in the atlas.${flagNote} Tier: <span class="pl-tier derived">dotted</span> values are derived, <span class="pl-tier estimated">dashed</span> ones estimated (pillar points in county pieces come from each pillar\u2019s own sources placed in pieces and subareas: all are built on atlas units). ${plv ? `Open this ${LNAME[lv].toLowerCase()} in a pillar: <select id="mv-open" aria-label="Open in a pillar"><option value="">choose…</option>${PILLARS.map(p => `<option value="${p[0]}">${esc(p[1])}</option>`).join('')}</select>` : lv === 'community' ? `Community areas: population, ACS, life expectancy, mobility, CDC PLACES and settlement figures are sums of their 2020 tracts (the 2025 estimate from the sub-county method, rounded within the parent). Jobs are the parent area’s QCEW jobs shared by the LODES jobs counted at the area’s workplaces; pay, GDP and income are <b>modelled</b> (the parent’s figures shared by allocation keys; experimental, greyed and not ranked). <b>Smoothed</b> values (experimental) beside flagged rates shrink them towards the parent area’s rate by empirical Bayes. Pillar points are not shown at this level: open its parent (above) for those.` : `Sub-districts: population and ACS figures are exact sums of their tracts; jobs, wages, GDP and income are their atlas units\u2019 figures shared by the same allocation keys one level down (estimated); pillar points are moved from the pillars\u2019 own placement in 2.2 subareas and units by jobs or residents (modelled, geography release 3.0). Open its district (above) to see it in a pillar.`}</p>
       <div class="pl-tw"><table class="pl-t pl-prof"><thead><tr><th>Measure</th><th class="n">This area</th>${comp ? `<th class="n">${state.cbsa === '72999' ? 'Region' : 'Metro'}</th>` : ''}<th class="n">US</th><th class="n">Rank</th></tr></thead>
       <tbody>${rows.join('')}</tbody></table></div>`;
@@ -1200,6 +1208,7 @@
       + 'Pillar points: every pillar is built on atlas units, so points in county pieces and subareas are placed from each pillar’s own sources (facility and campus locations, ZIP codes, tracts, jobs at the workplace) and whole counties keep their county values; every level adds up from units. Puerto Rico has none. Metro areas: the 112 CBSAs of 500k+ (OMB July 2023, Vintage 2025; before 2026-11-30 the viewer covered only metros of 1M+) and the rest of Puerto Rico. Geography release 3.1 (the coherence run, redrawn in all 111 metro areas outside Puerto Rico; 3.2 settled the local review’s flags by hand edits; 3.3 regrouped the Los Angeles metro’s districts and sub-metros after a review there; 3.4 fixed the local review’s findings: core cities re-cut into sector districts (Denver, Indianapolis, Austin), whole cores for Lexington, Madison and Little Rock, rings round small cores redrawn, and split towns and stray tracts put back together): sub-districts and districts are built up from community areas, merging the touching pair that fits best: town and county lines, shared PUMAs as a weak signal, settlement type and shape; areas are sized by residents plus a third of their jobs, towns are kept whole where they fit, no area rings or wraps round a city, and outlying towns join the nearest district they touch; a local review named the areas and moved community areas that did not belong. Districts run from max(120k, 0.4 × target) to 1.6 × target, the target 300k, 400k, 500k or 650k of residents plus a third of jobs by metro size (626 outside Puerto Rico; every atlas unit lies in one); sub-metros in the 26 metro areas of 2.5M+ are natural subdivisions, such as boroughs, counties and valleys (geography release 2.1; release 3.5 makes a part across a state line or on an island its own sub-metro when it has 450k+ residents, and splits 11 more where both parts have 450k+, for 110; release 3.6 adds the Los Angeles review, for 112, and release 3.7 the Chicago review (nine sub-metros), for 114, and release 3.8 the Dallas-Fort Worth review (nine), for 118, and release 3.9 the Houston review (eight), for 121 in all; release 3.10, the Washington review, kept the six; release 3.11 the Philadelphia review (five), for 122 in all). Sub-districts (2,173; new in 3.0, replacing the PUMA subareas) are whole towns and parts of cities of 50–300k in metros of 2.5M+ and 35–210k in smaller ones. Community areas (13,681): groups of whole tracts by density (about 15,000 urban, 20,000 suburban, 10,000 rural), whole towns of up to 35,000, and official neighbourhoods in 61 cities; names from the 2.2 areas they come from, towns and a local review. Special land-use areas (geography release 2.2): community areas carved out where the Census Bureau’s special land-use tracts or large parks, airports, bases, campuses, prisons and cemeteries (TIGER landmarks, TIGER military installations, PAD-US) hold most of the land and few residents; their rates are shown but not ranked or classed with residential areas. Map detail (release 2.2): Census 2020 urban areas, inland water (TIGER), parks and institutional land, and business centres: dense LODES 2024 job clusters (4,000+ jobs per km2, 10,000+ jobs; the downtown marked as the CBD), named after a local review.'
       + ' Types (shade menu; typologies release B, 2026-12-18): the settlement type has nine classes (six base types by neighbourhood density, refined into compact single-family, mid-density suburb and satellite town); neighbourhood type (community areas) from ACS housing age, building type, ages and seasonal homes, reading no race, ethnicity, birthplace, vote or religion field; jobs-housing role and work inside the area from LODES 2024 commuting; job momentum 2019\u201324 from LODES workplace jobs. Each legend gives its rules.'
       + ' Find, compare and export (2026-12-20): one search box finds any metro area, sub-metro, district, atlas unit, sub-district, community area, business centre or employment district (data/search.json); the comparison holds up to five areas of any level and metro, kept in the link; the table, the comparison and a metro’s centres and districts download as CSV; Copy link & citation gives this view’s link and a citation. Job change at centres and districts: LODES 8 jobs at the same tracts in 2019 and 2024 (Michigan 2021), as reported.'
+      + ' Panel (2026-12-21): the profile of the selected area comes first, under two tabs, Profile and Lists, with the list of areas below them. Lists sets the make-up bars of many areas side by side (all metro areas, a size class, the sub-metros or districts of this metro or of all metros, or the areas in the comparison), one typology at a time, sorted by residents, jobs, name or the share of any type; the make-up comes from data/places/makeup.json, the same sums as the profile. A business centre or employment district clicked on the map is picked in the profile’s list: the selected area’s when it lies inside it, else the metro’s. Below the metro, a profile lists the centres and districts whose point is inside the area.'
       + ' Business centres and employment districts (map detail, Economy): LODES 8 workplace jobs 2024 by tract, on Census Gazetteer land (rivers and lakes left out). Dense centres have 4,000+ jobs per km² and 10,000+ jobs; local centres 2,000–2,500 per km² and 5,000–7,500 jobs by metro size. Each is typed by its jobs’ function (office, government, medical, university…) and its position (CBD, core, urban, suburban, satellite). Employment districts are lower-density job areas: airports, industrial areas (port, utilities and energy, logistics, manufacturing, mixed) and workplace areas with 1.5 times more jobs than residents (corporate campus, business park, medical campus, institutional, retail and services, mixed). Jobs that school districts, college systems, home-care agencies and staffing firms report at one office (NCES Common Core of Data 2023, IPEDS 2024) are counted where they are worked: at the district’s schools by teachers, the college’s campuses, or across the county; the job counts in the area panels use the same move.';
       + ' Views and make-up (2026-12-21): the map key’s Colour by menu colours business centres and employment districts by type, job change 2019–24 (LODES 8) or the share of their jobs in office & professional, health, education & government, retail & visitor or industrial & logistics work (LODES 8 2024 workplace jobs by NAICS sector), or, for centres, jobs paying over $3,333 a month; an area’s outline is drawn when you hover over or tap it. The profile’s make-up bars split an area’s residents by its community areas’ neighbourhood, settlement and jobs-housing types, and its jobs by their local job momentum; each community area counts once with its own type.'
   }
@@ -1348,26 +1357,137 @@
       <div class="pl-tw pl-cmp-tw"><table class="pl-t pl-cmp-t"><thead><tr><th>Measure</th>${head}</tr></thead><tbody>${body}</tbody></table></div></section>`;
   }
   // a metro's business centres and employment districts with their jobs and change since 2019
-  function workItems(c) {
+  function featOf(lv, id) {   // the drawn feature of an area of this metro, at any level
+    const m = metro(); if (!m) return null;
+    const arr = lv === 'community' ? COMM.feats.get(m.id) || [] : lv === 'subarea' ? M.subByMetro.get(m.id) || [] : lv === 'subregion' ? m.subregions : lv === 'district' ? m.districts : lv === 'unit' ? m.units : [];
+    return arr.find(f => fid(lv, f) === id) || null;
+  }
+  function workItems(c, lv, id) {   // a metro's centres and districts; with an area below the metro, those whose point is inside it
     const y = layerMain(c); if (!y.data) return null;
     const L = y.data, it = [];
-    for (const f of (L.centres || { features: [] }).features) { const q = f.properties; it.push({ id: q.id, n: q.n, k: 'j', t: (CTR_KIND[q.k] || 'Business centre') + (q.f ? ' · ' + q.f : ''), j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
-    for (const f of (L.districts || { features: [] }).features) { const q = f.properties; it.push({ id: q.id, n: q.n, k: 'e', t: 'Employment district · ' + q.t, j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
+    const ft = lv && lv !== 'metro' ? featOf(lv, id) : null;
+    if (lv && lv !== 'metro' && !ft) return [];
+    const at = new Map((L.points || []).map(p => [p[2], [p[0], p[1]]]));
+    const inside = q => !ft || (() => { const xy = q.c || at.get(q.id); return xy ? d3.geoContains(ft, xy) : false; })();
+    for (const f of (L.centres || { features: [] }).features) { const q = f.properties; if (inside(q)) it.push({ id: q.id, n: q.n, k: 'j', t: (CTR_KIND[q.k] || 'Business centre') + (q.f ? ' · ' + q.f : ''), j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
+    for (const f of (L.districts || { features: [] }).features) { const q = f.properties; if (inside(q)) it.push({ id: q.id, n: q.n, k: 'e', t: 'Employment district · ' + q.t, j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
     const s = state.wsort, key = s.k === 'n' ? x => x.n : s.k === 't' ? x => x.t : s.k === 'c' ? x => x.c : s.k === 'd' ? x => (x.j1 != null && x.j0 != null ? x.j1 - x.j0 : null) : x => x.j;
     return it.sort((a, b) => { const x = key(a), z = key(b); if (x == null || z == null) return x == null && z == null ? 0 : x == null ? 1 : -1; return s.dir * (typeof x === 'string' ? x.localeCompare(z) : x - z); });
   }
-  function workHtml(c) {
+  function workHtml(c, lv, id) {
     if (c.startsWith('72')) return '';
-    const it = workItems(c);
+    const it = workItems(c, lv, id);
     if (!it) return `<details class="pl-work"><summary>Business centres and employment districts <span class="pl-of">loading…</span></summary></details>`;
     if (!it.length) return '';
+    const here = lv && lv !== 'metro';
     const ey = it.find(x => x.ey) ? it.find(x => x.ey).ey : 2024, s = state.wsort;
     const th = (k, t, cls) => `<th class="${cls || ''}"${s.k === k ? ` aria-sort="${s.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pl-sortb${s.k === k ? ' on' : ''}" data-ws="${k}">${t}</button></th>`;
     const grow = it.filter(x => x.c != null && x.c > 0).length, withC = it.filter(x => x.c != null).length;
-    return `<details class="pl-work"${state.wOpen ? ' open' : ''}><summary>Business centres and employment districts <span class="pl-of">${it.length} · ${grow} of ${withC} gained jobs 2019–${String(ey).slice(2)}</span></summary>
-      <p class="note">Jobs: LODES 8 workplace jobs, 2024, with payroll-address jobs counted where they are worked. Change: jobs at the same census tracts in 2019 and ${ey}, as reported (Michigan’s LODES stops at 2021). Pick a name to mark it on the map. <button type="button" class="pvbtn mv-csv" data-csv="work">Download list (CSV)</button></p>
+    return `<details class="pl-work"${state.wOpen ? ' open' : ''}><summary>Business centres and employment districts${here ? ' in this area' : ''} <span class="pl-of">${it.length} · ${grow} of ${withC} gained jobs 2019–${String(ey).slice(2)}</span></summary>
+      <p class="note">Jobs: LODES 8 workplace jobs, 2024, with payroll-address jobs counted where they are worked. Change: jobs at the same census tracts in 2019 and ${ey}, as reported (Michigan’s LODES stops at 2021). Pick a name to mark it on the map, or click a centre or district on the map to find it here${here ? ' (one outside this area opens the metro’s list)' : ''}. <button type="button" class="pvbtn mv-csv" data-csv="work">Download list (CSV)</button></p>
       <div class="pl-tw pl-work-tw"><table class="pl-t pl-work-t"><thead><tr>${th('n', 'Name')}${th('t', 'Type')}${th('j', 'Jobs 2024', 'n')}${th('c', 'Change', 'n')}${th('d', 'Jobs added', 'n')}</tr></thead>
       <tbody>${it.map(x => `<tr data-wid="${esc(x.id)}" class="${x.id === state.ptHl ? 'hl' : ''}"><td><button type="button" class="lnk" data-wp="${esc(x.id)}" data-wk="${x.k}">${esc(x.n)}</button></td><td class="small">${esc(x.t)}</td><td class="n">${fmt(x.j)}</td><td class="n ${x.c == null ? '' : x.c >= 0 ? 'up' : 'down'}">${x.c == null ? '—' : sgn(x.c)}</td><td class="n">${x.j1 == null || x.j0 == null ? '—' : (x.j1 - x.j0 >= 0 ? '+' : '−') + fmt(Math.abs(x.j1 - x.j0))}</td></tr>`).join('')}</tbody></table></div></details>`;
+  }
+  // a centre or district clicked on the map: marked, and picked in the profile's list (the selected area's when it is
+  // inside it, else the metro's); the list opens and scrolls to its row (owner's request, 2026-12-21)
+  function workPick(wid) {
+    state.ptHl = wid; state.wOpen = true;
+    const s = state.sel || { lv: 'metro', id: state.cbsa };
+    if (s.lv === 'community' || (s.lv !== 'metro' && !(workItems(state.cbsa, s.lv, s.id) || []).some(x => x.id === wid))) state.sel = { lv: 'metro', id: state.cbsa };
+    tabSet('profile', true);
+    d3.selectAll('circle.pl-ctr-pt, rect.pl-emp-pt').classed('pl-hl', d => d && d.properties && d.properties.id === wid);
+    renderProfile(); highlight(); hashNow();
+    const r = document.querySelector(`#pl-profile tr[data-wid="${CSS.escape(wid)}"]`);
+    if (r) { r.classList.add('hl'); const P = els.panel; if (phone()) window.scrollTo({ top: r.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' }); else P.scrollTo({ top: r.getBoundingClientRect().top - P.getBoundingClientRect().top + P.scrollTop - P.clientHeight / 3, behavior: 'smooth' }); }
+  }
+  // the panel's two tabs: Profile (the selected area) and Lists (many areas' make-up side by side)
+  function tabSet(t, quiet) {
+    state.tab = t;
+    for (const b of document.querySelectorAll('#pl-panel .pl-tabs [data-tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === t));
+    $('pl-profile').hidden = t !== 'profile'; $('pl-lists').hidden = t !== 'lists';
+    if (t === 'lists') renderLists();
+    if (!quiet) hashNow();
+  }
+  // Lists (owner's request, 2026-12-21): the make-up bars of many areas at once, one typology at a time, from
+  // data/places/makeup.json (regions/typologies/build_makeup_json.py: the same sums as the profile's bars)
+  let MKD = null, mkdLoading = null;
+  const loadMakeup = () => mkdLoading || (mkdLoading = getJSON(D + 'makeup.json').then(d => { MKD = d; if (visible() && state.tab === 'lists') renderLists(); return d; }).catch(() => { mkdLoading = null; return null; }));
+  const LS_A = [['metros', 'All metro areas'], ['big', 'Metro areas of 2.5M+'], ['mid', 'Metro areas of 1–2.5M'], ['small', 'Metro areas under 1M'],
+    ['subs_here', 'Sub-metros of this metro'], ['dists_here', 'Districts of this metro'], ['subs', 'All sub-metros'], ['dists', 'All districts'], ['cmp', 'Areas in the comparison']];
+  const LS_T = { hood: ['Neighbourhood type', i => HOOD_C[i]], settle: ['Settlement type', i => tok(ST_COL[i])], jh: ['Jobs-housing role', i => JH_C[i]], mom: ['Local job momentum 2019–24', i => MOM_C[i]] };
+  const LS_TI = { hood: 3, settle: 4, jh: 5, mom: 6 };
+  function lsRows() {
+    const a = state.ls.a, L = MKD.levels, out = [], m0 = metro();
+    const mrow = (id, r) => ({ lv: 'metro', id, c: id, n: shortTitle(M.byId.get(id).title), w: '', r });
+    if (['metros', 'big', 'mid', 'small'].includes(a)) {
+      for (const [id, r] of Object.entries(L.metros)) {
+        if (!M.byId.has(id)) continue; const p = r[1];
+        if ((a === 'big' && p < 2.5e6) || (a === 'mid' && (p < 1e6 || p >= 2.5e6)) || (a === 'small' && p >= 1e6)) continue;
+        out.push(mrow(id, r));
+      }
+    } else if (a === 'subs' || a === 'subs_here' || a === 'dists' || a === 'dists_here') {
+      const sub = a.startsWith('subs'), here = a.endsWith('_here'), B = sub ? L.subregions : L.districts, P = sub ? M.subs : M.dists;
+      for (const [id, r] of Object.entries(B)) {
+        const q = P.get(id); if (!q) continue;
+        const c = q.cbsa || id.split('-')[0]; if (here && c !== state.cbsa) continue; if (!M.byId.has(c)) continue;
+        out.push({ lv: sub ? 'subregion' : 'district', id, c, n: q.name, w: here ? '' : shortTitle(M.byId.get(c).title), r });
+      }
+    } else if (a === 'cmp') {
+      for (const x of state.cmp) {
+        const B = x.lv === 'metro' ? L.metros : x.lv === 'subregion' ? L.subregions : x.lv === 'district' ? L.districts : null, r = B && B[x.id];
+        if (!r) continue;
+        const c = x.lv === 'metro' ? x.id : (x.lv === 'subregion' ? M.subs : M.dists).get(x.id)?.cbsa || x.id.split('-')[0];
+        out.push({ lv: x.lv, id: x.id, c, n: x.lv === 'metro' ? shortTitle(M.byId.get(x.id).title) : nameOf(x.lv, x.id), w: x.lv === 'metro' ? '' : shortTitle((M.byId.get(c) || { title: '' }).title), r });
+      }
+    }
+    const t = LS_TI[state.ls.t], so = state.ls.s;
+    const key = so === 'name' ? x => x.n : so === 'pop' ? x => -x.r[1] : so === 'jobs' ? x => -x.r[2] : x => -(x.r[t][+so.slice(1)] || 0);
+    out.sort((x, y) => { const p = key(x), q = key(y); return typeof p === 'string' ? p.localeCompare(q) : p - q || x.n.localeCompare(y.n); });
+    const ref = a.endsWith('_here') && m0 && L.metros[m0.id] ? mrow(m0.id, L.metros[m0.id]) : null;
+    return { rows: out, ref };
+  }
+  function renderLists() {
+    const box = $('pl-lists'); if (!box || state.tab !== 'lists') return;
+    if (!MKD) { box.innerHTML = '<p class="note">Loading the make-up of every area…</p>'; loadMakeup().then(d => { if (!d) box.innerHTML = '<p class="note">Could not load the make-up file.</p>'; }); return; }
+    const ls = state.ls, T = LS_T[ls.t], ti = LS_TI[ls.t], labels = MKD.labels[ls.t], by = MKD.by[ls.t];
+    if (ls.a === 'subs_here' && !metro().big) ls.a = 'dists_here';
+    const { rows, ref } = lsRows(), all = ref ? [ref].concat(rows) : rows;
+    const pc = x => x >= 0.995 ? '100%' : x < 0.005 && x > 0 ? '<1%' : Math.round(100 * x) + '%';
+    const used = labels.map((_, i) => i).filter(i => all.some(x => x.r[ti][i] > 0));
+    const si = /^i\d+$/.test(ls.s) ? +ls.s.slice(1) : null;
+    const bar = x => `<div class="pl-mkbar" role="img" aria-label="${esc(x.n + ', ' + T[0] + ': ' + used.filter(i => x.r[ti][i] > 0).map(i => labels[i] + ' ' + pc(x.r[ti][i])).join(', '))}">${used.filter(i => x.r[ti][i] > 0).map(i => `<span style="width:${(100 * x.r[ti][i]).toFixed(2)}%;background:${T[1](i)}" title="${esc(labels[i])}: ${pc(x.r[ti][i])}"></span>`).join('')}</div>`;
+    const row = (x, isRef) => {
+      const cur = x.lv === 'metro' ? state.cbsa === x.id && !isRef && !(state.sel && state.sel.lv !== 'metro') : state.sel && state.sel.lv === x.lv && state.sel.id === x.id;
+      return `<li class="pl-lrow${cur ? ' cur' : ''}${isRef ? ' ref' : ''}"><div class="pl-lrh"><button type="button" class="lnk" data-lgo="${x.lv}|${esc(x.id)}|${x.c}">${esc(x.n)}</button>${x.w ? `<span class="pl-of">${esc(x.w)}</span>` : ''}${isRef ? '<span class="pl-of">the whole metro</span>' : ''}
+        <span class="pl-lv">${si != null ? pc(x.r[ti][si]) : ls.s === 'jobs' ? fmtM(x.r[2]) + ' jobs' : fmtM(x.r[1])}</span></div>${bar(x)}</li>`;
+    };
+    const opt = (v, t, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+    const aOpts = LS_A.filter(([v]) => v !== 'subs_here' || metro().big).filter(([v]) => v !== 'cmp' || state.cmp.some(x => ['metro', 'subregion', 'district'].includes(x.lv))).map(([v, t]) => opt(v, t.replace('this metro', shortTitle(metro().title)), ls.a)).join('');
+    const sOpts = [opt('pop', 'Residents', ls.s), opt('jobs', 'Jobs', ls.s), opt('name', 'Name', ls.s)].concat(used.map(i => opt('i' + i, 'Share: ' + labels[i], ls.s))).join('');
+    const tOpts = Object.entries(LS_T).map(([k, v]) => opt(k, v[0], ls.t)).join('');
+    box.innerHTML = `<h3>Lists <span class="pl-of">${rows.length} area${rows.length === 1 ? '' : 's'}</span></h3>
+      <p class="note">The make-up of many areas side by side: each bar splits an area’s ${by} by the type of its community areas. Pick the areas, the typology and the order; click a type below to sort by its share, or a name to open it on the map.</p>
+      <div class="pl-lsctl"><label><span>Areas</span><select id="mv-ls-a">${aOpts}</select></label><label><span>Typology</span><select id="mv-ls-t">${tOpts}</select></label><label><span>Sort by</span><select id="mv-ls-s">${sOpts}</select></label></div>
+      <div class="pl-mkl pl-lsleg">${used.map(i => `<button type="button" class="sw pl-swb${si === i ? ' on' : ''}" data-lsort="i${i}" aria-pressed="${si === i}" title="Sort by the share of ${esc(labels[i])}"><span class="pl-sw" style="background:${T[1](i)}"></span>${esc(labels[i])}</button>`).join('')}</div>
+      ${rows.length ? `<ol class="pl-list">${ref ? row(ref, true) : ''}${rows.map(x => row(x, false)).join('')}</ol>` : '<p class="note">No areas to list: add metro areas, sub-metros or districts to the comparison from their profiles.</p>'}
+      <p class="note">${esc(T[0])}: each community area counts once with its own type, weighted by its 2025 residents (2024 jobs for job momentum), the same sums as the profile’s make-up bars. Puerto Rico has no community areas. <button type="button" class="pvbtn mv-csv" data-csv="lists">Download list (CSV)</button><span class="pl-msg" id="mv-ls-msg" role="status"></span></p>`;
+    const set = (k, v) => { state.ls[k] = v; if (k === 't' && /^i\d+$/.test(state.ls.s)) state.ls.s = 'pop'; renderLists(); hashNow(); };
+    $('mv-ls-a').onchange = e => set('a', e.target.value); $('mv-ls-t').onchange = e => set('t', e.target.value); $('mv-ls-s').onchange = e => set('s', e.target.value);
+    box.querySelectorAll('[data-lsort]').forEach(b => b.addEventListener('click', () => set('s', state.ls.s === b.dataset.lsort ? 'pop' : b.dataset.lsort)));
+    box.querySelectorAll('[data-lgo]').forEach(b => b.addEventListener('click', () => {
+      const [lv, id, c] = b.dataset.lgo.split('|');
+      if (lv === 'metro') { if (c !== state.cbsa) go(c); else { state.sel = { lv: 'metro', id: c }; redraw(); hashNow(); } return; }
+      if (c === state.cbsa) { state.sel = { lv, id }; if (state.level !== lv) { state.level = lv; controls(); } redraw(); hashNow(); }
+      else go(c, lv, { lv, id });
+    }));
+    box.querySelectorAll('.mv-csv').forEach(b => b.addEventListener('click', () => { const [n, t] = csvFor(b.dataset.csv); saveFile(n, t, $('mv-ls-msg')); }));
+  }
+  function listsCsv(src) {
+    const ls = state.ls, ti = LS_TI[ls.t], labels = MKD.labels[ls.t], { rows, ref } = lsRows(), all = ref ? [ref].concat(rows) : rows;
+    const out = [['Area', 'Level', 'Area ID', 'Metro', 'Community areas', 'Residents 2025', 'Jobs 2024'].concat(labels.map(l => LS_T[ls.t][0] + ': ' + l + ' (share of ' + MKD.by[ls.t] + ')'))];
+    for (const x of all) out.push([x.n, LNAME[x.lv], x.id, shortTitle((M.byId.get(x.c) || { title: '' }).title), x.r[0], x.r[1], x.r[2]].concat(x.r[ti]));
+    out.push([]); out.push(['Source: ' + MKD.note + ' ' + src]);
+    return [`atlas-list-${slug(LS_A.find(a => a[0] === ls.a)[1])}-${ls.t}.csv`, csvOf(out)];
   }
   // CSV files and the link with a citation
   const csvCell = v => { if (v == null) return ''; const t = String(v); return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
@@ -1384,6 +1504,7 @@
   const stamp = () => { const r = window.Atlas && window.Atlas.reg && window.Atlas.reg.atlas; return { v: r ? r.version : '', b: r ? r.built : '' }; };
   function csvFor(what) {
     const m = metro(), st = stamp(), src = `Metro Economic Atlas ${st.v}, built ${st.b}; ${ATLAS_URL}`;
+    if (what === 'lists') return listsCsv(src);
     if (what === 'table') {
       const T = state.tbl || { rows: [] }, sh = T.sh;
       const rows = [['Area', 'ID', 'Level', 'Residents 2025'].concat(sh ? [sh.col || sh.label] : [])];
@@ -1398,11 +1519,11 @@
       rows.push([]); rows.push(['Source: ' + src + '; rates as fractions, money in dollars']);
       return ['atlas-comparison.csv', csvOf(rows)];
     }
-    const it = workItems(state.cbsa) || [];
+    const ws = state.sel && state.sel.lv !== 'community' ? state.sel : { lv: 'metro', id: state.cbsa }, it = workItems(state.cbsa, ws.lv, ws.id) || [];
     const rows = [['Name', 'ID', 'Type', 'Jobs 2024', 'Jobs 2019 (tracts, as reported)', 'Jobs latest year (tracts, as reported)', 'Latest year', 'Change %']];
     for (const x of it) rows.push([x.n, x.id, x.t, x.j, x.j0, x.j1, x.ey || 2024, x.c == null ? '' : +x.c.toFixed(2)]);
     rows.push([]); rows.push(['Source: LODES 8 (Census LEHD); ' + src]);
-    return [`${slug(m.title)}-centres-and-districts.csv`, csvOf(rows)];
+    return [`${slug(ws.lv === 'metro' ? m.title : nameOf(ws.lv, ws.id))}-centres-and-districts.csv`, csvOf(rows)];
   }
   function citeText(lv, id) {
     hashNow();
@@ -1572,10 +1693,14 @@
       if (ok(o.np)) state.norm.pil = o.np;
       if (ok(o.ps)) state.peerSet = o.ps;
       state.cmp = cmpFromHash(o.k);
+      const lp = /^([a-z_]+)\.([a-z]+)\.(pop|jobs|name|i\d{1,2})$/.exec(o.ls || '');
+      if (lp && LS_A.some(a => a[0] === lp[1]) && LS_T[lp[2]]) { state.ls = { a: lp[1], t: lp[2], s: lp[3] }; state.tab = 'lists'; } else state.tab = 'profile';
       if (ok(o.d)) { const on = new Set(o.d.split(':')); for (const [k] of DETAIL) detail[k] = on.has(k); try { detailSummary(); d3.selectAll('#mv-detail-p input').property('checked', function () { return detail[this.dataset.k]; }); } catch (e) { /* controls not built yet */ } }
       if (state.shade.startsWith('p:')) loadPillars().then(() => { if (visible()) redraw(); }).catch(() => { });
     }
     const q = parse(hb);
+    if (!opt) state.tab = 'profile';
+    tabSet(state.tab, true);
     if (q && M.byId.has(q.cbsa)) go(q.cbsa, q.level, q.sel);
     else if (q && q.cbsa) {   // (review 2026-12-01) a CBSA the Metro Viewer does not cover: say so instead of silently opening another
       go(state.cbsa || M.order[0].id);
