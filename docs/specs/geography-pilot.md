@@ -350,7 +350,7 @@ pops, `check_metros.py`, all ok). 356 tracts changed piece; frozen as pieces rel
 633 districts (630 outside Puerto Rico), 2,172 sub-districts, 13,681 community areas, 3,584 atlas units (527 pieces).
 
 **Downstream** as in 3.7, with the pillar move from 3.7 (`OLD_RELEASE=3.7 NEW_RELEASE=3.8`, old units in
-`regions/pilot/base37/`).
+`regions/pilot/base37/`); all sum checks pass (0 failures), 7 re-cut units, pillar totals within 1e-8; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Dallas–Fort Worth checked by eye in the Metro Viewer at sub-metro and district level. Not yet published.
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
