@@ -182,11 +182,10 @@ def draft(phil='one'):
     move(sc, comms(S('Upper Uwchlan, Coventry & West Vincent'), sc), S('Coatesville, Downingtown & Caln'))
     sc['sdn'][S('Coatesville, Downingtown & Caln')] = 'Downingtown, Coatesville & Coventry'
     # (1) sub-metros along county lines
-    subs = [(P + 'S08', 'Philadelphia', ('D23', 'D22', 'D26')) if phil == 'one' else (P + 'S08', 'Philadelphia: Center City, West & South', ('D23',)),
+    # owner (2026-12-21): "Keep Philadelphia whole; merge Montgomery and Bucks"
+    subs = [(P + 'S08', 'Philadelphia', ('D23', 'D22', 'D26')),
             ('P-S-DC', 'Delaware & Chester Counties', ('D06', 'D08')),
-            (P + 'S07', 'Montgomery County', ('D25', 'D27')),
-            ('P-S-BU', 'Bucks County', ('D05',))]
-    if phil == 'two': subs.append(('P-S-PN', 'Philadelphia: North & Northeast', ('D22', 'D26')))
+            (P + 'S07', 'Montgomery & Bucks Counties', ('D25', 'D27', 'D05'))]
     for k2, nm, ds in subs:
         sc['sn'][k2] = nm
         for d in ds: sc['d2s'][d if d.startswith('P-') else P + d] = k2
@@ -194,7 +193,7 @@ def draft(phil='one'):
     return sc
 
 def main():
-    SC = {'today': BASE, 'draft:one': draft('one'), 'draft:two': draft('two')}
+    SC = {'today': BASE, 'draft:one': draft('one')}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}}
     import glob, os
@@ -234,7 +233,7 @@ def main():
         out['metrics'][key]['metro']['s'] = {'n': len(info['s']), 'pop_min': min(u['pop'] for u in info['s'].values()), 'pop_max': max(u['pop'] for u in info['s'].values())}
     json.dump(out, open(f'{OUT}/phl_review.json', 'w'), separators=(',', ':'))
     for k, m in out['metrics'].items(): print(k, m['metro'])
-    for key in ('draft:one', 'draft:two'):
+    for key in ('draft:one',):
         for lv in ('s', 'd', 'sd'):
             for k, u in sorted(out['scen'][key][lv].items(), key=lambda x: x[1]['name']):
                 if not u['same']: print(key, lv, k, u['name'], u['pop'], 'pp', u['pp'], 'parts', u['parts'], 'vote_sd', u['vote_sd'])

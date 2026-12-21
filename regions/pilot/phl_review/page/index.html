@@ -94,12 +94,12 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
 <div class="band"><div class="wrap">
   <div class="top">
     <div><h1>Philadelphia boundaries</h1>
-      <p class="sub">Geography release 3.10 for the Philadelphia metro, beside a <b>draft</b> of all six proposals: sub-metros along county lines (Philadelphia; Delaware &amp; Chester Counties; Montgomery County; Bucks County; South Jersey and Wilmington unchanged), Montgomery&rsquo;s districts regrouped east and west, three mixed Philadelphia sub-districts split, Delaware County&rsquo;s sub-districts regrouped, two sub-districts under the floor merged, and the naming pass. The second switch keeps Philadelphia as one sub-metro or splits it in two. Tinted areas are new or changed. Community areas show the proposed names.</p></div>
+      <p class="sub">Geography release 3.10 for the Philadelphia metro, beside a <b>draft</b> of all six proposals: sub-metros along county lines (Philadelphia; Delaware &amp; Chester Counties; Montgomery &amp; Bucks Counties; South Jersey and Wilmington unchanged), Montgomery&rsquo;s districts regrouped east and west, three mixed Philadelphia sub-districts split, Delaware County&rsquo;s sub-districts regrouped, two sub-districts under the floor merged, and the naming pass. After your note: Philadelphia stays whole and Montgomery and Bucks stay together. Tinted areas are new or changed. Community areas show the proposed names.</p></div>
     <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
   </div>
   <div class="ctl">
     <label for="scen">Geography</label><select id="scen"><option value="today">Today (release 3.10)</option><option value="draft">Draft</option></select>
-    <label for="si">Philadelphia</label><select id="si"><option value="one">One sub-metro</option><option value="two">Two sub-metros</option></select>
+    <select id="si" hidden><option value="one">Draft</option></select>
     <label for="shade">Shade</label><select id="shade"><option value="par">By parent area</option><option value="vote">2024 presidential margin</option><option value="inc">Median household income</option></select>
   </div>
   <div class="grid">
@@ -236,7 +236,7 @@ function list() {
   document.getElementById('list').innerHTML = `<thead><tr><th data-k="name">Name</th><th data-k="parent">In</th><th data-k="pop" class="n">Residents</th><th data-k="mix" class="n">${lv === 'c' ? '2024 margin' : 'Vote spread'}</th></tr></thead><tbody>${rows.map(id => { const a = area(id); return `<tr class="row" data-id="${esc(id)}"><td>${esc(a.name)}${a.old ? `<div class="muted">today: ${esc(a.old)}</div>` : ''}${scen !== 'today' && lv !== 'c' && !a.same ? ' <span class="tag">changed</span>' : ''}${lv === 'c' && a.ncheck ? ' <span class="tag">check</span>' : ''}</td><td class="muted">${a.parent ? esc(area(a.parent, lv === 'c' ? 'sd' : PAR[lv]).name) : ''}</td><td class="n">${big(a.pop)}</td><td class="n">${lv === 'c' ? mg(a.vote) : a.vote_sd ?? '—'}</td></tr>`; }).join('')}</tbody>`;
 }
 function cmp() {
-  const cols = [['today', 'Today'], ['draft:one', 'Draft, Philadelphia one'], ['draft:two', 'Draft, Philadelphia two']];
+  const cols = [['today', 'Today'], ['draft:one', 'Draft']];
   const M = (k, g) => D.metrics[k][g];
   const row = (g, lab, f, lower, fmt = v => v) => { const v = cols.map(([k]) => f(M(k, g))), b = lower == null ? null : (lower ? Math.min(...v) : Math.max(...v)); return `<tr><td>${lab}</td>${v.map(x => `<td class="n${x === b ? ' best' : ''}">${fmt(x)}</td>`).join('')}</tr>`; };
   const blk = (g, t) => `<tr><td colspan="4"><b>${t}: sub-districts</b></td></tr>${row(g, 'Number', m => m.sd.n)}${row(g, 'Smallest', m => m.sd.pop_min, null, big)}${row(g, 'Largest', m => m.sd.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.sd.vote_sd, true)}${row(g, 'Compactness', m => m.sd.pp, false, v => v.toFixed(2))}
@@ -248,7 +248,7 @@ function cmp() {
     </tbody></table><p class="muted">Spreads are the population-weighted standard deviation across a unit's community areas, averaged over units by residents: the 2024 presidential margin in points, and median household income on a log scale. Lower means more alike inside. Compactness runs from 0 (sprawling) to 1 (round). Bold marks the best.</p>`;
   const ch = k => Object.entries(D.scen[k].s).sort((a, b) => b[1].pop - a[1].pop).map(([, x]) => `<tr><td>${esc(x.name)}</td><td class="n">${big(x.pop)}</td><td>${x.same ? '' : 'changed'}</td></tr>`).join('');
   document.getElementById('cmpsi').innerHTML = `<ul class="muted" style="display:grid;gap:6px;padding-left:18px">
-    <li><b>Sub-metros along county lines:</b> Philadelphia (1.57M), Delaware &amp; Chester Counties (1.14M), Montgomery County (878k) and Bucks County (648k), in place of Philadelphia &amp; Delaware County (2.16M) and Montgomery, Bucks &amp; Chester (2.08M); South Jersey and Wilmington are unchanged. The second switch splits Philadelphia into Center City, West &amp; South (567k) and North &amp; Northeast (1.01M; vote spread 35.7, as North Philadelphia and the Far Northeast vote far apart).</li>
+    <li><b>Sub-metros along county lines:</b> Philadelphia (1.57M), Delaware &amp; Chester Counties (1.14M) and Montgomery &amp; Bucks Counties (1.53M), in place of Philadelphia &amp; Delaware County (2.16M) and Montgomery, Bucks &amp; Chester (2.08M); South Jersey and Wilmington are unchanged. As you asked, Philadelphia stays one sub-metro and Montgomery and Bucks stay together.</li>
     <li><b>Montgomery County:</b> Abington, Cheltenham &amp; Lower Merion (368k: Abington, Cheltenham, Upper Dublin, Whitemarsh, Willow Grove, Lower Merion) and Lansdale, Norristown &amp; Pottstown (510k), in place of a district joining Lower Merion with Lansdale and Hatfield.</li>
     <li><b>Philadelphia sub-districts split:</b> Lower North &amp; River Wards into Kensington &amp; River Wards (88k) and North Central &amp; Brewerytown (84k); South &amp; Southwest (269k) into South Philadelphia (143k) and University City &amp; Southwest (126k); Mayfair &amp; Oxford Circle (288k) into Frankford &amp; Oxford Circle (130k) and Mayfair, Tacony &amp; Rhawnhurst (158k).</li>
     <li><b>Delaware County sub-districts:</b> Upper Darby, Darby &amp; Yeadon (the inner boroughs, 176k; vote spread 25.5 → 23.2); Haverford and Springfield join Radnor, Marple &amp; Media; Chester, Upland &amp; Brookhaven (52k) apart from Upper Chichester and Village Green, which join Concord &amp; Aston (vote spread 37.7 → 27.9). The county stays one district: a split into two left the inner half as mixed as the county.</li>
@@ -259,7 +259,7 @@ function cmp() {
 function verdictBox() {
   const v = verdict;
   const opt = (name, val, lab) => `<label><input type="radio" name="${name}" value="${val}"${v[name] === val ? ' checked' : ''}> ${lab}</label>`;
-  document.getElementById('verdict').innerHTML = `<fieldset><legend>Draft</legend>${opt('bk', 'draft', 'Take the draft')}${opt('bk', 'today', 'Keep today')}</fieldset><fieldset><legend>Philadelphia</legend>${opt('si', 'one', 'One sub-metro')}${opt('si', 'two', 'Two sub-metros')}</fieldset>
+  document.getElementById('verdict').innerHTML = `<fieldset><legend>Draft</legend>${opt('bk', 'draft', 'Take the draft')}${opt('bk', 'today', 'Keep today')}</fieldset>
     <fieldset><legend>Community names</legend>${opt('names', 'all', 'Take the proposals')}${opt('names', 'checked', 'Only those not flagged to check')}${opt('names', 'none', 'Keep today’s')}</fieldset>
     <label for="vnote" class="muted" style="display:block">Anything else (districts, fixes, names)</label><textarea id="vnote">${esc(v.text || '')}</textarea>
     <div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn" id="vsave">Save verdict</button><span class="save" id="vsaved"></span></div>`;
