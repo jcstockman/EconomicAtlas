@@ -281,13 +281,18 @@ accordingly". Edits in `regions/pilot/out38/edits/a_chicago.csv` (`chi_review/to
 **What changed**
 - **Character test:** Rogers Park and West Ridge (closer to their city neighbours) move from the North Shore into the
   city; Mount Greenwood stays with Oak Lawn (closer to the suburbs); Evergreen Park joins Oak Lawn & Chicago Ridge.
-- **Inner Chicago in five sub-metros:** Downtown & Near North Side (Downtown & West Town; Lake View & Logan Square;
-  684k), Far North & Northwest Sides (Far North Side; Northwest Side; 601k), West & Southwest Sides (West Side with
-  Belmont Cragin & Hermosa; Southwest Side; 855k), South Side (South Side, South Shore & Beverly; 589k) and Near West
-  Suburbs (Oak Park & near west suburbs; Cicero, Berwyn & Burbank; 614k).
-- **South & Southwest Cook** becomes its own sub-metro (Harvey, Chicago Heights & Calumet City; Orland Park, Oak Lawn
-  & Tinley Park; 772k), leaving Will, Kendall & DeKalb (Joliet, Bolingbrook & New Lenox; Kendall, DeKalb & Grundy;
-  956k), which replaces the long DeKalb-to-Bolingbrook crescent.
+- **Nine sub-metros** (owner, 2026-12-21, after reviewing the five-way inner layout in the first 3.7 build, which was
+  not published): sub-metros follow county lines and the city line. Northern Suburbs (Lake & McHenry; 1.04M),
+  Western Suburbs (Elgin, Aurora & Fox Valley; Kendall, DeKalb & Grundy; 868k), Inner West Suburbs (DuPage: Naperville,
+  Wheaton & Carol Stream; Downers Grove, Lombard & Elmhurst; 991k), Inner North Suburbs (Arlington Heights; Schaumburg;
+  Evanston & the North Shore; 1.05M), Chicago: Loop & North Side (Downtown & West Town; Lake View & Logan Square; Far
+  North Side; Northwest Side; 1.29M), Chicago: West Side, Cicero & Oak Park (951k), Chicago: South & Southwest Sides
+  (1.11M), South & Southwest Suburbs (Joliet, Bolingbrook & New Lenox; Orland Park, Oak Lawn & Tinley Park; Harvey,
+  Chicago Heights & Calumet City; 1.42M; the owner placed the Southland here rather than with the South Side) and
+  Northwest Indiana (729k). Three cities stay whole across a county line: Elgin's Cook County edge (29k) with Kane,
+  Naperville's Will County part (57k) with DuPage, and Grundy County (54k) with Kendall & DeKalb. Against the eleven of
+  the first build: population-weighted compactness 0.46 (0.42), vote spread 25.2 points (22.2), income spread 0.313
+  (0.290).
 - **District splits:** Evanston, Skokie, Niles & the North Shore; Arlington Heights, Des Plaines & Wheeling; the city's
   Northwest/West and Southwest/South districts as above. Districts now run 268k–643k (was 292k–832k); the average
   vote spread inside districts falls from 21.1 to 17.3 points.
@@ -302,11 +307,11 @@ accordingly". Edits in `regions/pilot/out38/edits/a_chicago.csv` (`chi_review/to
   Miller Beach & Downtown Gary; misplaced labels fixed (the real downtown Naperville, the Cathedral Area in Joliet).
 
 **Install** (`install38.sh`: `prep38.py`, `release30.py` with `GEO_VERSION=3.7 PILOT_OUT=out38r`, release, units,
-pops, `check_metros.py`, all ok). 1,280 tracts changed piece; frozen as pieces release 3.7. Result: 116 sub-metros,
+pops, `check_metros.py`, all ok). 1,280 tracts changed piece; frozen as pieces release 3.7. Result: 114 sub-metros,
 634 districts (631 outside Puerto Rico), 2,172 sub-districts, 13,681 community areas, 3,583 atlas units (526 pieces).
 
 **Downstream** as in 3.6, with the pillar move from 3.6 (`OLD_RELEASE=3.6 NEW_RELEASE=3.7`, old units in
-`regions/pilot/base36/`); all sum checks pass (0 failures), 13 re-cut units, pillar totals within 8e-9; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Chicago checked by eye in the Metro Viewer at sub-metro and district level. Not yet published.
+`regions/pilot/base36/`); all sum checks pass (0 failures), 13 re-cut units, pillar totals within 8e-9; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Chicago checked by eye in the Metro Viewer at sub-metro and district level. The first build (five inner sub-metros, 116 in all) was replaced before publishing; release 3.7 was reinstalled with the nine. Not yet published.
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 

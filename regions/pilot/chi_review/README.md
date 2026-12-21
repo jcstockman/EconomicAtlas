@@ -31,3 +31,11 @@ Far North & Northwest Sides (601k), West & Southwest Sides (855k), South Side (5
 "Near West" because "the western suburbs" usually means DuPage). Compared on the page: three-way (draft 2), the
 three-way breakout, four-way layouts A-C and five-way D and E; D had the lowest vote (21.3) and income (0.279)
 spreads inside, at compactness 0.33.
+
+Final (owner, 2026-12-21, after the first release 3.7 build): nine sub-metros along county lines and the city line,
+`build.py`'s `draft('nine')`: Northern Suburbs (Lake & McHenry), Western Suburbs (Kane, Kendall, DeKalb & Grundy),
+Inner West Suburbs (DuPage), Inner North Suburbs (north and northwest Cook), Chicago: Loop & North Side, Chicago: West
+Side, Cicero & Oak Park, Chicago: South & Southwest Sides, South & Southwest Suburbs (Will, southwest Cook and the
+Southland; the owner chose this over placing the Southland with the South Side) and Northwest Indiana. Districts,
+sub-districts and names as in draft 3. `to_edits.py` now writes the nine (run it from a copy of the 3.6 metros files,
+since it diffs against release 3.6).
