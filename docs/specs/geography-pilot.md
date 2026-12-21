@@ -264,7 +264,7 @@ pops, `check_metros.py`, all ok). 835 tracts changed piece; frozen as pieces rel
 629 districts (626 outside Puerto Rico), 2,164 sub-districts, 13,681 community areas, 3,578 atlas units (521 pieces).
 
 **Downstream** as in 3.5, with the pillar move from 3.5 (`OLD_RELEASE=3.5 NEW_RELEASE=3.6`, old units in
-`regions/pilot/base35/`); all sum checks pass, 10 re-cut units, totals within 1.2e-8. District IDs reach D100 in Los Angeles, so the Metro Viewer's district number now reads the whole trailing number (it took the last two digits). **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Los Angeles checked by eye in the Metro Viewer. Not yet published.
+`regions/pilot/base35/`); all sum checks pass, 10 re-cut units, totals within 1.2e-8. District IDs reach D100 in Los Angeles, so the Metro Viewer's district number now reads the whole trailing number (it took the last two digits). **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Los Angeles checked by eye in the Metro Viewer. **Published** as atlas v309–v313 (2026-12-21; 167 files, 117 MB in five publishes, code last).
 
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
