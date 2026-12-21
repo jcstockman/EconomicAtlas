@@ -17,3 +17,11 @@ areas (North Park, Lincoln Square, Edgewater) than to Evanston or Lincolnwood, s
 North Side district; Mount Greenwood is closer to Oak Lawn than to Beverly, so it stays with the suburbs; Evergreen
 Park (a suburb in a city sub-district) joins Oak Lawn. South Side: three districts were tested (vote spread 18.6)
 and two kept (16.5).
+
+Draft 2 (owner: two North/West sub-metros, but more compact sub-metros and districts): Chicago North Side (Far North
+Side; Lake View, Lincoln Park & Logan Square; Northwest Side) and Downtown, West Side & Near West Suburbs (Downtown,
+West Town & Near West Side; West Side with Belmont Cragin & Hermosa; Oak Park & near west suburbs): compactness
+0.16 -> 0.32 and 0.23 -> 0.29. Park Ridge, Niles & Morton Grove to the North Shore district (Northwest Suburbs
+0.28 -> 0.40). Will County as one district (0.44) and Kendall, DeKalb & Grundy another (0.36), replacing the
+DeKalb-Bolingbrook crescent (0.27). University Park stays in Will (moving its 188 km2 area cut the Will district to
+0.30). O'Hare stays in the Northwest Side (moving it lowers the suburban side more than it helps the city side).
