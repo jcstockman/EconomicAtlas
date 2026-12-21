@@ -1,4 +1,4 @@
-"""Turn the owner's Chicago verdict (2026-12-21: take the draft with five inner sub-metros, all proposed community
+"""Turn the owner's Chicago verdict (2026-12-21: take the draft, revised to nine sub-metros along county lines and the city line, all proposed community
 names, sub-districts and districts checked and adjusted) into fix38.py edits: pilot/out38/edits/a_chicago.csv.
 
 usage (from regions/): python3 pilot/chi_review/to_edits.py
@@ -8,10 +8,10 @@ sys.argv = [sys.argv[0], '/tmp']
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build as B
 OUT = os.path.join(HERE, '..', 'out38', 'edits', 'a_chicago.csv')
-NEW_S = {'P-S-SC': '16980-S24', 'P-S-FN': '16980-S25', 'P-S-WS': '16980-S26', 'P-S-WB': '16980-S27'}
+NEW_S = {'P-S-WE': '16980-S24', 'P-S-WS': '16980-S25'}   # nine sub-metros (owner, 2026-12-21)
 
 def main():
-    sc = B.draft('five'); base = B.BASE
+    sc = B.draft('nine'); base = B.BASE
     rows = []; tag = 'Chicago review'
     E = lambda op, a, b='', name='', note=tag: rows.append({'flag': 'CHI', 'op': op, 'a': a, 'b': b, 'name': name, 'note': note})
     newsd = {}; c2 = dict(base['c2sd'])

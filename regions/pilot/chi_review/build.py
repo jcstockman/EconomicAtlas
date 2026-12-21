@@ -195,6 +195,20 @@ def draft(west='five'):
                           ('P-S-WB', 'Near West Suburbs', ('16980-D54', '16980-D55'))):
             sc['sn'][k] = nm
             for d in ds: sc['d2s'][d] = k
+    elif west == 'nine':   # owner 2026-12-21 (after draft 3): nine sub-metros following county lines and the city line;
+        # the Southland goes with Will & Southwest Cook (layout A)
+        for k, nm, ds in (('16980-S20', 'Northern Suburbs', ('16980-D67', '16980-D69', '16980-D71')),
+                          ('P-S-WE', 'Western Suburbs', ('16980-D59', '16980-D61')),
+                          ('16980-S18', 'Inner West Suburbs', ('16980-D60', '16980-D63')),
+                          ('16980-S22', 'Inner North Suburbs', ('16980-D57', '16980-D68', 'P-D-NS')),
+                          ('16980-S17', 'Chicago: Loop & North Side', ('16980-D62', 'P-D-LL', 'P-D-FN', '16980-D56')),
+                          ('P-S-WS', 'Chicago: West Side, Cicero & Oak Park', ('P-D-WS', '16980-D54', '16980-D55')),
+                          ('16980-S16', 'Chicago: South & Southwest Sides', ('16980-D58', '16980-D66')),
+                          ('16980-S23', 'South & Southwest Suburbs', ('16980-D64', '16980-D32', 'P-D-SL')),
+                          ('16980-S21', 'Northwest Indiana', ('16980-D65', '16980-D70'))):
+            sc['sn'][k] = nm
+            for d in ds: sc['d2s'][d] = k
+        assert all(sc['d2s'][d] in ('16980-S20', 'P-S-WE', '16980-S18', '16980-S22', '16980-S17', 'P-S-WS', '16980-S16', '16980-S23', '16980-S21') for d in set(sc['sd2d'].values())), 'district left out'
     elif west == 'three':   # draft 2
         sc['sn']['16980-S17'] = 'Chicago North Side'
         sc['sn']['P-S-WS'] = 'Downtown, West Side & Near West Suburbs'
