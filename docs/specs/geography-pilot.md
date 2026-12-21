@@ -352,6 +352,43 @@ pops, `check_metros.py`, all ok). 356 tracts changed piece; frozen as pieces rel
 **Downstream** as in 3.7, with the pillar move from 3.7 (`OLD_RELEASE=3.7 NEW_RELEASE=3.8`, old units in
 `regions/pilot/base37/`); all sum checks pass (0 failures), 7 re-cut units, pillar totals within 1e-8; indicator checks pass. **Checks.** All 33 app checks pass; 72 of 72 page tests at 1440 and 390 px; Dallas–Fort Worth checked by eye in the Metro Viewer at sub-metro and district level. **Published** as atlas v320–v325 (2026-12-21; 167 files, 117 MB in six publishes, code last).
 
+## Geography release 3.9 (2026-12-21): the Houston review
+
+Source: the metro-by-metro review of Houston (`regions/pilot/hou_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/Sh7LrFb2YCtyMGidXdZwbf). The owner asked for all five first-pass proposals to
+be drafted, saved the verdict "draft, Liberty County with Montgomery, all names" with the note "Look at compactness
+of inner sub-metros" (draft 2 regroups them), then asked for the same check on East and North Harris and chose layout
+C after a test of breaking the Kingwood district. Edits in `regions/pilot/out40/edits/a_houston.csv`
+(`hou_review/to_edits.py`), checked and applied by `fix40.py` (287 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Eight sub-metros** (today five, 788k–2.16M): Inner Houston (Downtown, Third Ward & Sunnyside; Uptown, Bellaire &
+  Sharpstown; 1.11M, compactness 0.56), West & Northwest Houston (Heights, Northside & Spring Branch; Northwest Harris;
+  Alief & Westchase; 1.05M, 0.45), North & Northeast Harris (Greenspoint, Aldine & East Houston; Kingwood, Humble &
+  Atascocita; 822k, 0.47), Cy-Fair, Katy, Klein, Tomball & Waller (1.25M), Montgomery & Liberty (932k), Fort Bend
+  County (975k), East Harris & Bay Area (978k) and Galveston & Brazoria (788k). Houston's city limits are too
+  irregular for a city-line split (Kingwood and Clear Lake are annexed far from the core).
+- **Districts split:** Alief & Westchase apart from Uptown, Bellaire & Sharpstown (805k today); Kingwood, Humble &
+  Atascocita apart from Greenspoint, Aldine & East Houston (736k today); Montgomery in two (The Woodlands, Magnolia &
+  Willis; Conroe, East Montgomery & Liberty).
+- **Liberty County** (Trump +60) leaves Galena Park and Cloverleaf for Conroe & East Montgomery; Crosby, Highlands &
+  Barrett join the east Harris district (Baytown, Channelview & Galena Park).
+- **Sub-districts:** Klein & Louetta split (Bammel & Lincoln Green to the Greenspoint district); Lake Houston to
+  Atascocita; Huffman with Kingwood; Greenspoint (44k, under the floor) with Aldine.
+- **Names:** 246 of 252 compass-style or qualified community names replaced by four naming agents (190 of all
+  proposals flagged for a local check), plus 13 misplaced names fixed by hand, among them Downtown Houston (the main
+  downtown sat in "Second Ward & Greater Eastwood (Northwest)"; the old "Downtown Houston" is the City Hall corner),
+  Memorial Villages, Jersey Village & Addicks, Needville, Dayton, Downtown Richmond and Brazoria & Jones Creek.
+
+**Install** (`install40.sh`: `prep40.py`, `release30.py` with `GEO_VERSION=3.9 PILOT_OUT=out40r`, release, units,
+pops, `check_metros.py`, all ok). 601 tracts changed piece; frozen as pieces release 3.9. Result: 121 sub-metros,
+636 districts (633 outside Puerto Rico), 2,171 sub-districts, 13,681 community areas, 3,587 atlas units (531 pieces).
+
+**Downstream** as in 3.8, with the pillar move from 3.8 (`OLD_RELEASE=3.8 NEW_RELEASE=3.9`, old units in
+`regions/pilot/base38/`).
+
+Checks: job, pay and GDP sum checks failed 0 (3,509 units; QCEW rows 55,400 and 55,390); the pillar move re-cut 7 units with totals within 8e-9; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Houston checked by eye at sub-metro and district level (eight sub-metros as layout C). Published as atlas v326–v331 (six parts, viewer code last).
+
 ## Separation rule (owner, 2026-12-20; for geography release 3.5)
 
 A part of a sub-metro that lies across a state line, or on an island linked to the rest only by bridges and ferries,
