@@ -166,8 +166,11 @@ def draft(phil='one'):
     move(sc, byname(ud, sc, 'Northeast Haverford Township', 'South Haverford Township', 'Springfield Township'), rm)
     move(sc, byname(rs, sc, 'Darby Township & Aldan', 'Collingdale', 'Sharon Hill & Colwyn', 'Glenolden & Folcroft'), ud)
     move(sc, byname(ch, sc, 'Village Green-Green Ridge', 'Upper Chichester Townships (East)'), cm)
-    sc['sdn'][ud] = 'Upper Darby, Darby & Yeadon'; sc['sdn'][rs] = 'Ridley, Swarthmore & Nether Providence'
-    sc['sdn'][rm] = 'Radnor, Haverford, Marple & Media'; sc['sdn'][ch] = 'Chester, Upland & Brookhaven'
+    # Nether Providence joins Chester (verdict build, 2026-12-21): without it Chester, Upland & Brookhaven is 49.9k on
+    # activity, under the 50k floor; with it the Chester vote spread falls 27.9 -> 25.6 and Ridley's 20.0 -> 16.1
+    move(sc, byname(rs, sc, 'Nether Providence Township'), ch)
+    sc['sdn'][ud] = 'Upper Darby, Darby & Yeadon'; sc['sdn'][rs] = 'Ridley, Swarthmore & Prospect Park'
+    sc['sdn'][rm] = 'Radnor, Haverford, Marple & Media'; sc['sdn'][ch] = 'Chester, Upland & Nether Providence'
     sc['sdn'][cm] = 'Concord, Aston & Upper Chichester'
     # (a split into two districts, Upper Darby, Ridley & Chester and Radnor, Media & Concord, was tested and dropped: the
     # inner half stayed as mixed as the county, vote spread 29.2 against 27.8, and both halves were stretched)

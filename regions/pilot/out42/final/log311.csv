@@ -1,0 +1,171 @@
+flag,op,ids,note
+PHL,new_sd,NEWSD101,Philadelphia: Frankford & Oxford Circle
+PHL,new_sd,NEWSD102,Philadelphia: North Central & Brewerytown
+PHL,new_sd,NEWSD103,Philadelphia: University City & Southwest
+PHL,move_c,37980-SD011-01 37980-SD053,Philadelphia review
+PHL,move_c,37980-SD011-02 37980-SD053,Philadelphia review
+PHL,move_c,37980-SD013-01 37980-SD011,Philadelphia review
+PHL,move_c,37980-SD013-07 37980-SD056,Philadelphia review
+PHL,move_c,37980-SD013-08 37980-SD056,Philadelphia review
+PHL,move_c,37980-SD013-09 37980-SD056,Philadelphia review
+PHL,move_c,37980-SD013-10 37980-SD056,Philadelphia review
+PHL,move_c,37980-SD016-05 37980-SD058,Philadelphia review
+PHL,move_c,37980-SD016-06 37980-SD058,Philadelphia review
+PHL,move_c,37980-SD016-08 37980-SD058,Philadelphia review
+PHL,move_c,37980-SD043-01 37980-SD088,Philadelphia review
+PHL,move_c,37980-SD043-03 37980-SD088,Philadelphia review
+PHL,move_c,42045-03311-03 37980-SD054,Philadelphia review
+PHL,move_c,42045-03311-06 37980-SD054,Philadelphia review
+PHL,move_c,42045-03312-01 37980-SD054,Philadelphia review
+PHL,move_c,42091-03116-07 37980-SD088,Philadelphia review
+PHL,rename,subdistrict 37980-SD011,"Chester, Upland & Nether Providence"
+PHL,rename,subdistrict 37980-SD053,"Concord, Aston & Upper Chichester"
+PHL,rename,subdistrict 37980-SD054,"Radnor, Haverford, Marple & Media"
+PHL,rename,subdistrict 37980-SD055,"Ridley, Swarthmore & Prospect Park"
+PHL,rename,subdistrict 37980-SD056,"Upper Darby, Darby & Yeadon"
+PHL,rename,subdistrict 37980-SD058,"Downingtown, Coatesville & Coventry"
+PHL,rename,subdistrict 37980-SD067,Philadelphia: Kensington & River Wards
+PHL,rename,subdistrict 37980-SD070,Philadelphia: South Philadelphia
+PHL,rename,subdistrict 37980-SD082,"Philadelphia: Mayfair, Tacony & Rhawnhurst"
+PHL,rename,subdistrict 37980-SD088,"Norristown, King of Prussia & Plymouth"
+PHL,move_sd,NEWSD102 37980-D22,Philadelphia review
+PHL,move_sd,NEWSD103 37980-D23,Philadelphia review
+PHL,move_sd,NEWSD101 37980-D26,Philadelphia review
+PHL,move_sd,37980-SD077 37980-D27,Philadelphia review
+PHL,rename,district 37980-D25,"Abington, Cheltenham & Lower Merion"
+PHL,rename,district 37980-D27,"Lansdale, Norristown & Pottstown"
+PHL,move_d,37980-D06 37980-S10,Delaware & Chester Counties
+PHL,move_d,37980-D08 37980-S10,Philadelphia review
+PHL,rename,submetro 37980-S07,Montgomery & Bucks Counties
+PHL,rename,submetro 37980-S08,Philadelphia
+PHL,rename,community 37980-SD007-02,Newtown & Upper Makefield
+PHL,rename,community 37980-SD007-03,Langhorne & Holland
+PHL,rename,community 42101-01-03222-04,Fox Chase & Burholme
+PHL,rename,community 42101-02-03231-09,Navy Yard & Stadiums
+PHL,rename,community 37980-SD002-03,Newark (White Clay Creek)
+PHL,rename,community 24015-05,Chesapeake City & Cecilton
+PHL,rename,community 24015-03,North East & Charlestown
+PHL,rename,community 37980-SD001-01,Fair Hill & Calvert
+PHL,rename,community 37980-SD001-02,West Creek Village & Appleton
+PHL,rename,community 10003-00102-02,Hilltop & West Center City
+PHL,rename,community 37980-SD004-01,Wawaset Park & Union Park Gardens
+PHL,rename,community 37980-SD004-02,Downtown Wilmington & Trolley Square
+PHL,rename,community 37980-SD004-03,Browntown & Southbridge
+PHL,rename,community 37980-SD004-04,East Side & Brandywine Village
+PHL,rename,community 37980-SD003-01,Pike Creek Valley
+PHL,rename,community 37980-SD002-01,Glasgow
+PHL,rename,community 37980-SD003-03,New Castle & Wilmington Manor
+PHL,rename,community 37980-SD003-04,Minquadale & Collins Park
+PHL,rename,community 34005-02002-03,Mount Laurel (Larchmont)
+PHL,rename,community 34005-02002-04,Mount Laurel (Masonville)
+PHL,rename,community 34005-02002-06,Marlton (Route 70)
+PHL,rename,community 34005-02002-07,Kings Grant & Marlton Lakes
+PHL,rename,community 37980-SD020-01,Tabernacle & Shamong
+PHL,rename,community 34007-02101-03,Merchantville & Pennsauken
+PHL,rename,community 37980-SD039-01,Downtown Camden & North Camden
+PHL,rename,community 37980-SD039-02,Fairview & Morgan Village
+PHL,rename,community 37980-SD039-03,Parkside & Whitman Park
+PHL,rename,community 37980-SD039-04,Cramer Hill
+PHL,rename,community 37980-SD039-05,East Camden
+PHL,rename,community 37980-SD039-06,Pennsauken (Petty's Island)
+PHL,rename,community 37980-SD039-07,Delair & East Pennsauken
+PHL,rename,community 34007-02103-06,Erial & Sicklerville
+PHL,rename,community 34007-02103-07,Sicklerville
+PHL,rename,community 37980-SD034-03,Atco & West Berlin
+PHL,rename,community 37980-SD039-09,Cherry Hill Mall
+PHL,rename,community 37980-SD032-15,Pittsgrove Township
+PHL,rename,community 37980-SD032-12,West Deptford & Westville
+PHL,rename,community 34015-02201-05,Turnersville & Hurffville
+PHL,rename,community 34015-02201-06,Washington Township
+PHL,rename,community 37980-SD011-01,Upper Chichester & Marcus Hook
+PHL,rename,community 37980-SD011-04,Chester
+PHL,rename,community 37980-SD007-01,Churchville & Village Shires
+PHL,rename,community 37980-SD007-04,Middletown Township (Core Creek Park)
+PHL,rename,community 42017-03014-02,Bensalem (Neshaminy Mall)
+PHL,rename,community 42017-03014-05,Bensalem (Andalusia)
+PHL,rename,community 42017-03014-06,Cornwells Heights & Eddington
+PHL,rename,community 37980-SD009-01,Newportville & Edgely
+PHL,rename,community 37980-SD009-03,Levittown (Falls Township)
+PHL,rename,community 42017-03014-04,Levittown (Middletown Township)
+PHL,rename,community 42017-03015-04,Levittown (Bristol Township)
+PHL,rename,community 37980-SD010-04,Middletown Township (Delaware Co.)
+PHL,rename,community 37980-SD010-05,Media & Upper Providence
+PHL,rename,community 37980-SD013-06,Clifton Heights & Secane
+PHL,rename,community 37980-SD014-01,Drexel Hill (Drexelbrook)
+PHL,rename,community 37980-SD014-02,Drexel Hill (Township Line Road)
+PHL,rename,community 37980-SD014-03,Drexel Hill (Garrettford)
+PHL,rename,community 42045-03311-03,Oakmont & Haverford College
+PHL,rename,community 42045-03311-06,Manoa & Brookline
+PHL,rename,community 42045-03312-05,Upper Darby (69th Street)
+PHL,rename,community 42045-03312-06,East Lansdowne & Stonehurst
+PHL,rename,community 37980-SD015-02,East Nottingham Township
+PHL,rename,community 37980-SD015-03,New London & Penn Townships
+PHL,rename,community 37980-SD015-05,East Fallowfield & Parkesburg
+PHL,rename,community 37980-SD015-09,East Marlborough & West Sadsbury
+PHL,rename,community 37980-SD016-02,West Brandywine & Glenmoore
+PHL,rename,community 37980-SD016-03,East Brandywine & Caln
+PHL,rename,community 37980-SD017-01,East Bradford Township
+PHL,rename,community 37980-SD018-04,Malvern & Paoli
+PHL,rename,community 37980-SD043-05,Ardmore
+PHL,rename,community 37980-SD043-06,Penn Wynne & Wynnewood
+PHL,rename,community 37980-SD043-07,Bala Cynwyd & Merion Station
+PHL,rename,community 42091-03116-03,Bryn Mawr & Gladwyne
+PHL,rename,community 37980-SD037-02,Ardsley & North Hills
+PHL,rename,community 37980-SD037-03,Rydal & Meadowbrook
+PHL,rename,community 37980-SD016-06,West Vincent & South Coventry
+PHL,rename,community 37980-SD041-05,Upper Hanover & Gilbertsville
+PHL,rename,community 37980-SD035-01,Lower Salford & Harleysville
+PHL,rename,community 42091-03114-05,Norristown (Main Street)
+PHL,rename,community 42091-03114-06,Norristown (Markley Street)
+PHL,rename,community 37980-SD023-01,West Oak Lane (Cheltenham Avenue)
+PHL,rename,community 37980-SD023-02,West Oak Lane (Ogontz Avenue)
+PHL,rename,community 37980-SD030-02,West Oak Lane (Simons Recreation Center)
+PHL,rename,community 37980-SD022-03,Fishtown & Olde Kensington
+PHL,rename,community 37980-SD022-04,East Kensington & Olde Richmond
+PHL,rename,community 37980-SD022-05,Port Richmond (Frankford Avenue)
+PHL,rename,community 37980-SD022-06,Port Richmond
+PHL,rename,community 37980-SD024-05,Bridesburg
+PHL,rename,community 37980-SD029-05,Sharswood & Cecil B. Moore
+PHL,rename,community 37980-SD029-06,North Central (Diamond Street)
+PHL,rename,community 42101-02-03227-06,East Fairmount Park
+PHL,rename,community 37980-SD023-03,Olney (Roosevelt Boulevard)
+PHL,rename,community 37980-SD023-04,Olney & Fern Rock
+PHL,rename,community 37980-SD023-05,Olney (Rising Sun Avenue)
+PHL,rename,community 37980-SD024-01,Upper Kensington (Front Street)
+PHL,rename,community 37980-SD024-02,Upper Kensington (McPherson Square)
+PHL,rename,community 37980-SD027-01,Cobbs Creek (Malcolm X Park)
+PHL,rename,community 37980-SD028-01,Cobbs Creek
+PHL,rename,community 37980-SD028-02,Cobbs Creek (52nd Street)
+PHL,rename,community 37980-SD029-01,Overbrook (St. Joseph's University)
+PHL,rename,community 37980-SD029-02,Overbrook (Lancaster Avenue)
+PHL,rename,community 37980-SD029-03,Carroll Park & West Parkside
+PHL,rename,community 37980-SD029-04,Mantua & Belmont
+PHL,rename,community 42101-02-03227-07,West Fairmount Park
+PHL,rename,community 37980-SD027-02,Spruce Hill & Cedar Park
+PHL,rename,community 37980-SD028-03,Walnut Hill & West Powelton
+PHL,rename,community 37980-SD028-04,University City (40th Street)
+PHL,rename,community 37980-SD028-05,University City & Powelton Village
+PHL,rename,community 37980-SD022-01,Queen Village & Bella Vista
+PHL,rename,community 37980-SD022-02,Society Hill & Washington Square
+PHL,rename,community 37980-SD031-01,Graduate Hospital
+PHL,rename,community 37980-SD031-02,Rittenhouse & Fitler Square
+PHL,rename,community 37980-SD031-03,Rittenhouse (Avenue of the Arts)
+PHL,rename,community 37980-SD031-04,Washington Square West & Market East
+PHL,rename,community 37980-SD023-06,Oxford Circle (Jardel Recreation Center)
+PHL,rename,community 37980-SD024-03,Frankford (Womrath Park)
+PHL,rename,community 37980-SD024-04,Frankford (Margaret-Orthodox)
+PHL,rename,community 37980-SD025-01,Oxford Circle
+PHL,rename,community 37980-SD025-02,Oxford Circle (Max Myers Playground)
+PHL,rename,community 37980-SD025-03,Castor Gardens
+PHL,rename,community 37980-SD025-04,Mayfair (Roosevelt Boulevard)
+PHL,rename,community 37980-SD025-05,Rhawnhurst (Northeast High School)
+PHL,rename,community 37980-SD025-06,Mayfair (Tyson Avenue)
+PHL,rename,community 37980-SD025-07,Mayfair (Frankford & Cottman)
+PHL,rename,community 37980-SD026-01,Rhawnhurst
+PHL,rename,community 37980-SD026-03,Lexington Park
+PHL,rename,community 37980-SD026-02,Krewstown
+PHL,rename,community 37980-SD026-04,Bustleton (Welsh Road)
+PHL,rename,community 37980-SD026-05,Somerton (Red Lion Road)
+PHL,rename,community 37980-SD026-06,Bustleton
+PHL,rename,community 37980-SD026-07,Somerton
+PHL,rename,community 37980-SD026-08,Byberry & Somerton
