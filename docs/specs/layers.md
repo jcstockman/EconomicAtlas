@@ -1181,3 +1181,6 @@ and employment districts, and different views for them. Drafted with options on 
   in the link (`wv=`). The sector shares are a new `sx` field in the centre and district map layers
   (`regions/typologies/layer_features.py`, centres from `centre_features.csv`, districts from
   `employment_districts.csv`), rebuilt with `build_map_layers.py --typologies-only`.
+
+Published as atlas v344 (55 layer files) and v345 (the other 56 layer files, index.html, metro-view.js, registry,
+manifest), 2026-12-21.
