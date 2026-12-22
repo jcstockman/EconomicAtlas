@@ -1551,7 +1551,7 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 38060-SD001,Maricopa,Surging,broad gains,4216,6415,52.2,46.6,Broad-based growth,Visitor,Energy & resources,,-19,-50,136,36,64,181,434,617,257,172,228,29,77,37,2024
 38060-SD007,Queen Creek,Surging,broad gains,15877,27196,71.3,65.7,Broad-based growth,Education,Energy & resources,,793,-129,703,55,170,292,2047,1472,1357,315,1510,1211,1143,380,2024
 38060-SD016,Peoria,Strong growth,broad gains,37326,44401,19.0,13.4,Broad-based growth,Health care,Information,,165,-24,643,-94,712,1861,42,706,190,-4,54,1164,1349,311,2024
-38060-SD017,Glendale,Strong growth,led by Health care,80247,91270,13.7,8.1,Led by Health care,Health care,Retail,,893,-16,-251,-128,1971,6112,-243,3531,154,189,-1394,1080,-1185,310,2024
+38060-SD017,South & Central Glendale,Strong growth,led by Visitor,41465,47423,14.4,8.8,Led by Visitor,Visitor,Business services,,880,-13,245,27,318,542,-211,3250,439,193,-47,908,-650,77,2024
 38060-SD019,Goodyear,Surging,broad gains,26611,42201,58.6,53.0,Broad-based growth,Logistics & wholesale,Energy & resources,,1471,-245,233,153,726,1466,353,652,5978,398,1009,798,2203,395,2024
 38060-SD022,Avondale & Tolleson,Surging,broad gains,36782,48883,32.9,27.3,Broad-based growth,Logistics & wholesale,Energy & resources,,690,-410,595,-78,394,991,534,2234,4278,285,352,622,1623,-9,2024
 38060-SD033,"Florence, Coolidge & Eloy",Strong growth,led by Manufacturing,25235,29147,15.5,9.9,Led by Manufacturing,Manufacturing,Government,,2300,-482,421,-35,71,566,183,785,304,-656,143,505,-316,123,2024
@@ -1561,26 +1561,30 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 38060-SD037,"Buckeye, Wickenburg & Gila Bend",Surging,broad gains,30462,41012,34.6,29.0,Broad-based growth,Visitor,Health care,,539,566,578,171,1400,-731,477,1989,255,209,1947,1941,988,221,2024
 38060-SD038,Surprise & Sun City West,Strong growth,broad gains,28120,35303,25.5,19.9,Broad-based growth,Health care,Finance & real estate,,48,-11,343,143,-311,1401,611,931,855,448,829,960,756,180,2024
 38060-SD039,"Sun City, El Mirage & Youngtown",Strong growth,led by Health care,13269,15620,17.7,12.1,Led by Health care,Health care,Construction,,100,0,6,40,12,1490,15,78,64,54,211,-21,270,32,2024
-38060-SD040,Mesa: Downtown & West,In step,led by Logistics & wholesale,59972,63766,6.3,0.7,In step,Logistics & wholesale,Business services,,1233,-10,510,-817,-232,267,220,1499,2059,702,19,531,-2111,-76,2024
+38060-SD040,Mesa: Downtown & West,Growth,broad gains,93363,103073,10.4,4.8,Broad-based growth,Logistics & wholesale,Information,,2535,-19,1071,-2212,336,1072,432,1319,3072,701,593,1805,-1146,151,2024
 38060-SD041,"Mesa: Central, East & Northeast",Strong growth,broad gains,69691,82338,18.1,12.6,Broad-based growth,Health care,Logistics & wholesale,,1170,34,728,46,37,4836,370,1270,-11,-1,1302,1745,870,251,2024
-38060-SD042,Gilbert: North,Strong growth,broad gains,73185,87851,20.0,14.4,Broad-based growth,Health care,Information,,1348,5,1301,-1300,1745,3826,1339,-196,1215,52,1980,1721,1096,534,2024
+38060-SD042,Gilbert: North,Strong growth,broad gains,39794,48544,22.0,16.4,Broad-based growth,Health care,Visitor,,46,14,740,95,1177,3021,1127,-16,202,53,1406,447,131,307,2024
 38060-SD043,Gilbert: South,Surging,broad gains,15125,23871,57.8,52.2,Broad-based growth,Health care,Government,,656,13,671,227,312,2839,441,1589,555,-2,25,507,552,361,2024
 38060-SD044,Mesa: Far East,Strong growth,broad gains,22247,25658,15.3,9.7,Broad-based growth,Health care,Business services,,89,-16,450,161,207,1456,409,768,-194,-1,577,236,-1000,269,2024
-38060-SD045,Phoenix: Deer Valley,In step,led by Professional services,42844,45438,6.1,0.5,In step,Professional services,Business services,,-59,43,1555,-392,-320,1101,-298,647,580,1,700,1119,-2164,81,2024
+38060-SD045,Phoenix: Deer Valley & Moon Valley,Declining,losses in Business services,54161,52505,-3.1,-8.7,Shrinking (Business services),Construction,Business services,,-168,6,1300,-614,-2672,624,239,-33,997,-1,221,1932,-3729,242,2024
 38060-SD046,Phoenix: Alhambra & North Central,In step,led by Education,71489,75876,6.1,0.5,In step,Education,Business services,reporting move?,-14,5,416,-128,1543,1866,2195,741,182,-27,-381,107,-1984,-134,2024
-38060-SD047,Phoenix: North Mountain & Moon Valley,In step,broad gains,150886,159260,5.5,-0.0,In step,Health care,Business services,,520,149,-654,110,-242,3333,2150,-447,580,-43,1944,2408,-2411,977,2024
-38060-SD048,Phoenix: Desert View & Paradise Valley,Strong growth,led by Visitor,69423,80561,16.0,10.4,Led by Visitor,Visitor,Education,,185,41,699,88,150,1493,-3479,6065,600,52,-57,801,4120,380,2024
+38060-SD047,Phoenix: North Mountain & Sunnyslope,Lagging,led by Retail,63571,64638,1.7,-3.9,Lagging,Retail,Professional services,,351,11,-2305,216,-134,1054,-1241,-324,-458,-41,1702,582,1164,490,2024
+38060-SD048,Phoenix: Desert View & Desert Ridge,Growth,broad gains,83285,93930,12.8,7.2,Broad-based growth,Health care,Business services,,436,159,1386,37,355,3448,84,1653,982,65,1331,737,-214,186,2024
 38060-SD049,Phoenix: Maryvale,Strong growth,led by Logistics & wholesale,23017,27096,17.7,12.1,Led by Logistics & wholesale,Logistics & wholesale,Business services,,-76,68,-28,-52,-120,1340,200,188,2489,0,266,179,-764,389,2024
 38060-SD050,Phoenix: Laveen & Estrella,Strong growth,led by Logistics & wholesale,76064,93396,22.8,17.2,Led by Logistics & wholesale,Logistics & wholesale,Visitor,,463,128,379,-142,398,1378,88,-334,10955,37,738,2214,974,56,2024
 38060-SD051,Phoenix: Maryvale & West Alhambra,Declining,losses in Business services,42880,42339,-1.3,-6.9,Shrinking (Business services),Construction,Business services,,-405,27,54,-273,342,590,457,252,-1084,-6,293,759,-1696,149,2024
-38060-SD052,Phoenix: Ahwatukee & South Mountain,Strong growth,broad gains,81266,94128,15.8,10.2,Broad-based growth,Business services,Information,reporting move?,1215,129,1440,-517,468,911,237,713,740,1007,723,1552,4012,232,2024
+38060-SD052,Phoenix: Ahwatukee Foothills,Declining,losses in Business services,20541,20383,-0.8,-6.4,Shrinking (Business services),Retail,Business services,,30,4,424,111,-560,-336,84,110,765,0,776,-365,-1227,26,2024
 38060-SD053,Phoenix: Central City & Encanto,In step,broad gains,297298,316106,6.3,0.7,In step,Construction,Finance & real estate,,584,475,-1651,-301,-3803,4114,2303,-707,3402,3655,770,4563,3230,2174,2024
 38060-SD054,Phoenix: Camelback East,Growth,broad gains,96378,107092,11.1,5.5,Broad-based growth,Information,Manufacturing,,-1031,-156,1090,2853,-67,2432,-614,1854,2179,271,744,1482,91,-414,2024
 38060-SD055,Tempe,In step,led by Construction,237831,249318,4.8,-0.8,In step,Construction,Business services,,-1266,-139,3530,798,-2342,3390,464,508,1368,-63,1765,10004,-6293,-237,2024
-38060-SD056,"Far North Scottsdale, Anthem & Cave Creek",Surging,broad gains,40950,58167,42.0,36.4,Broad-based growth,Manufacturing,Energy & resources,,3748,-51,1564,562,1563,1538,525,2795,-49,51,1240,1167,2051,513,2024
+38060-SD056,"Far North Scottsdale, Carefree & Cave Creek",Surging,broad gains,33368,44025,31.9,26.3,Broad-based growth,Visitor,Logistics & wholesale,,766,-4,1169,494,1250,616,548,2552,-84,16,976,141,1928,289,2024
 38060-SD057,Scottsdale & Fountain Hills,Growth,broad gains,206480,224558,8.8,3.2,Broad-based growth,Health care,Manufacturing,reporting move?,-1546,56,239,563,452,7976,131,3816,1258,1030,-83,1459,1525,1202,2024
 38060-SD058,Chandler: North & Downtown,Growth,broad gains,95790,107883,12.6,7.0,Broad-based growth,Health care,Professional services,,1158,184,-1315,-649,1549,5585,-127,154,969,175,1326,1748,747,589,2024
 38060-SD059,Chandler: South & Sun Lakes,Strong growth,broad gains,46720,55751,19.3,13.7,Broad-based growth,Health care,Education,,-265,178,995,435,192,2929,-2193,2132,1042,1,221,1083,1908,373,2024
+38060-SD060,North Glendale & Arrowhead,Growth,led by Health care,38782,43847,13.1,7.5,Led by Health care,Health care,Retail,reporting move?,13,-3,-496,-155,1653,5570,-32,281,-285,-4,-1347,172,-535,233,2024
+38060-SD061,Phoenix: Paradise Valley Village,Strong growth,broad gains,60110,70432,17.2,11.6,Broad-based growth,Visitor,Retail,,-2,25,553,89,1737,656,-715,4936,157,-13,-784,867,2294,522,2024
+38060-SD062,Phoenix: South Mountain,Strong growth,broad gains,60725,73745,21.4,15.8,Broad-based growth,Business services,Information,reporting move?,1185,125,1016,-628,1028,1247,153,603,-25,1007,-53,1917,5239,206,2024
+38060-SD063,"Anthem, New River & North Gateway",Surging,broad gains,9608,17896,86.3,80.7,Broad-based growth,Manufacturing,Education,,3011,-15,1061,146,615,1067,-17,276,117,35,381,1236,153,222,2024
 38300-SD003,"Murrysville, New Kensington & Lower Burrell",Declining,losses in Logistics & wholesale,28918,27674,-4.3,-9.9,Shrinking (Logistics & wholesale),Retail,Logistics & wholesale,,-522,69,-238,46,67,-155,-191,-29,-663,23,480,47,-144,-34,2024
 38300-SD004,"Kittanning, East Franklin & Manor",Declining,losses in Manufacturing,16682,16147,-3.2,-8.8,Shrinking (Manufacturing),Construction,Manufacturing,,-273,-191,19,-90,29,-159,-117,70,-68,-69,7,282,78,-53,2024
 38300-SD012,"New Castle, Neshannock & Shenango",Declining,broad losses,28296,26810,-5.3,-10.8,Shrinking (broad),Health care,Construction,,-201,134,10,-18,-314,401,-115,98,-180,-158,-81,-487,-409,-166,2024
