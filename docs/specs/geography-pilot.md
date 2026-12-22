@@ -507,7 +507,7 @@ container, so the input cache was rebuilt from the pinned sources:
   21 December feed). List places changed only in Miami, apart from one Michigan bank holding company the newer FDIC
   assets no longer matched; its 3.12 placement is kept.
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Outside Miami, the 112 other community files changed only in atlas-wide ranks and quantile edges. Published as atlas v356-v361 (six parts, the viewer code last), 2026-12-22.
 
 ## Geography release 3.12 (2026-12-21): the Atlanta review
 
