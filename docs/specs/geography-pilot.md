@@ -504,7 +504,7 @@ outside Puerto Rico: 2,975 counties whole and 169 counties as 542 pieces).
 `PIECES_ACCEPT_DRIFT=1`, `IAPD_FEED` set to the 21 December adviser feed and the Michigan bank holding company kept at
 its 3.12 placement, as in 3.13.
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; map files and list places changed only in Phoenix; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v362-v367 (six parts, the viewer code last), 2026-12-22.
 
 ## Geography release 3.13 (2026-12-22): the Miami review
 
