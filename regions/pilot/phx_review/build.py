@@ -165,10 +165,42 @@ def draft():
     cleanup(sc)
     return sc
 
+def draft_band(anthem=False):
+    """Owner's verdict (2026-12-22): draft, all names; "Can we improve compactness esp in Deer Valley & Desert View
+    district?" North Phoenix regrouped east-west instead of along I-17: Deer Valley & Moon Valley and Desert View
+    (with North Gateway) north of about Bell Road; North Mountain & Sunnyslope, Paradise Valley Village and Alhambra
+    south of it. With anthem=True, Anthem, New River and North Gateway also leave the Scottsdale district."""
+    sc = draft(); P = '38060-'
+    dv, dw, nm = P + 'SD045', P + 'SD048', P + 'SD047'
+    ids = lambda sd, *n: byname(sd, sc, *n)
+    north_dv = ids(dv, 'Deer Valley (North, Northwest)', 'Deer Valley (North, Southeast)', 'Deer Valley (East)', 'Deer Valley (Southeast)', 'Deer Valley (South)') \
+        + ids(nm, 'Deer Valley: Quail Country Place', 'Deer Valley: Moon Valley Canyon')
+    ng = ids(dv, 'North Gateway & Rio Vista (Southeast)')
+    north_dw = ids(dw, 'Desert View (North)', 'Desert View & Deer Valley: Wild Flower', 'Desert View (Northeast)', 'Desert View (South)', 'Paradise Valley (Northwest)') \
+        + ids(nm, 'Deer Valley: Wild Flower', 'Paradise Valley (North)')
+    nm_s = ids(dv, 'North Mountain', 'North Mountain (Northeast)', 'North Mountain (Northwest): Cheyenne Village') \
+        + ids(nm, 'North Mountain (Northeast): Sunset North', 'North Mountain (East)', 'North Mountain (South): Canyon Village', 'North Mountain: Sunnyslope')
+    pv = ids(nm, 'Paradise Valley (Central)', 'Paradise Valley (Southwest)', 'Paradise Valley (South)') + ids(dw, 'Paradise Valley (West)', 'Paradise Valley (East)', 'Paradise Valley (Southeast)')
+    move(sc, north_dv, dv); sc['sdn'][dv] = 'Phoenix: Deer Valley & Moon Valley'; sc['sd2d'][dv] = 'P-D-DV'
+    move(sc, north_dw, dw); sc['sd2d'][dw] = 'P-D-DV'
+    move(sc, nm_s, nm); sc['sdn'][nm] = 'Phoenix: North Mountain & Sunnyslope'; sc['sd2d'][nm] = P + 'D34'
+    new_sd(sc, 'P-SD-PV', 'Phoenix: Paradise Valley Village', P + 'D34', pv)
+    sc['dn']['P-D-DV'] = 'North Phoenix: Deer Valley & Desert View'
+    if anthem:
+        an = ids(P + 'SD056', 'New River & Anthem', 'New River State Trust Land', 'North Gateway & Rio Vista (Northwest)', 'Anthem')
+        new_sd(sc, 'P-SD-AN', 'Anthem, New River & North Gateway', 'P-D-DV', ng + an)
+        sc['sdn'][dw] = 'Phoenix: Desert View & Desert Ridge'
+        sc['sdn'][P + 'SD056'] = 'Far North Scottsdale, Carefree & Cave Creek'; sc['dn'][P + 'D37'] = 'Scottsdale, Fountain Hills & Cave Creek'
+        sc['dn']['P-D-DV'] = 'North Phoenix, Anthem & Desert View'
+    else:
+        move(sc, ng, dw); sc['sdn'][dw] = 'Phoenix: Desert View & North Gateway'
+    cleanup(sc)
+    return sc
+
 B_NAME = lambda c: NAME[c]
 
 def main():
-    SC = {'today': BASE, 'draft:one': draft()}
+    SC = {'today': BASE, 'draft:one': draft(), 'draft:band': draft_band(), 'draft:anthem': draft_band(True)}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}}
     import glob, os

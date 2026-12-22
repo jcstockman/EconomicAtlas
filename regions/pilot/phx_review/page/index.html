@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phoenix boundaries review</title>
-<meta name="claude:search" content="A review board for the Phoenix metro's atlas geography: today's sub-metros, districts, sub-districts and community areas beside a draft with West and South Phoenix apart from the Southwest Valley, a larger central Phoenix sub-metro, Mesa apart from Gilbert, North Phoenix and Glendale split, proposed community-area names and a shared review sheet.">
+<meta name="claude:search" content="A review board for the Phoenix metro's atlas geography: today's sub-metros, districts, sub-districts and community areas beside a draft with West and South Phoenix apart from the Southwest Valley, a larger central Phoenix sub-metro, Mesa apart from Gilbert, North Phoenix and Glendale split (with two east-west options for North Phoenix), proposed community-area names and a shared review sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -99,7 +99,7 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
   </div>
   <div class="ctl">
     <label for="scen">Geography</label><select id="scen"><option value="today">Today (release 3.13)</option><option value="draft">Draft</option></select>
-    <select id="si" hidden><option value="one">Draft</option></select>
+    <label for="si">North Phoenix</label><select id="si"><option value="one">As drafted</option><option value="band">East&ndash;west</option><option value="anthem">East&ndash;west, with Anthem</option></select>
     <label for="shade">Shade</label><select id="shade"><option value="par">By parent area</option><option value="vote">2024 presidential margin</option><option value="inc">Median household income</option></select>
   </div>
   <div class="grid">
@@ -236,14 +236,14 @@ function list() {
   document.getElementById('list').innerHTML = `<thead><tr><th data-k="name">Name</th><th data-k="parent">In</th><th data-k="pop" class="n">Residents</th><th data-k="mix" class="n">${lv === 'c' ? '2024 margin' : 'Vote spread'}</th></tr></thead><tbody>${rows.map(id => { const a = area(id); return `<tr class="row" data-id="${esc(id)}"><td>${esc(a.name)}${a.old ? `<div class="muted">today: ${esc(a.old)}</div>` : ''}${scen !== 'today' && lv !== 'c' && !a.same ? ' <span class="tag">changed</span>' : ''}${lv === 'c' && a.ncheck ? ' <span class="tag">check</span>' : ''}</td><td class="muted">${a.parent ? esc(area(a.parent, lv === 'c' ? 'sd' : PAR[lv]).name) : ''}</td><td class="n">${big(a.pop)}</td><td class="n">${lv === 'c' ? mg(a.vote) : a.vote_sd ?? '—'}</td></tr>`; }).join('')}</tbody>`;
 }
 function cmp() {
-  const cols = [['today', 'Today'], ['draft:one', 'Draft']];
+  const cols = [['today', 'Today'], ['draft:one', 'Draft'], ['draft:band', 'East\u2013west'], ['draft:anthem', 'With Anthem']];
   const M = (k, g) => D.metrics[k][g];
   const row = (g, lab, f, lower, fmt = v => v) => { const v = cols.map(([k]) => f(M(k, g))), b = lower == null ? null : (lower ? Math.min(...v) : Math.max(...v)); return `<tr><td>${lab}</td>${v.map(x => `<td class="n${x === b ? ' best' : ''}">${fmt(x)}</td>`).join('')}</tr>`; };
-  const blk = (g, t) => `<tr><td colspan="4"><b>${t}: sub-districts</b></td></tr>${row(g, 'Number', m => m.sd.n)}${row(g, 'Smallest', m => m.sd.pop_min, null, big)}${row(g, 'Largest', m => m.sd.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.sd.vote_sd, true)}${row(g, 'Compactness', m => m.sd.pp, false, v => v.toFixed(2))}
-    <tr><td colspan="4"><b>${t}: districts</b></td></tr>${row(g, 'Number', m => m.d.n)}${row(g, 'Smallest', m => m.d.pop_min, null, big)}${row(g, 'Largest', m => m.d.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.d.vote_sd, true)}${row(g, 'Income spread inside', m => m.d.inc_sd, true, v => v.toFixed(3))}${row(g, 'Compactness', m => m.d.pp, false, v => v.toFixed(2))}`;
+  const blk = (g, t) => `<tr><td colspan="5"><b>${t}: sub-districts</b></td></tr>${row(g, 'Number', m => m.sd.n)}${row(g, 'Smallest', m => m.sd.pop_min, null, big)}${row(g, 'Largest', m => m.sd.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.sd.vote_sd, true)}${row(g, 'Compactness', m => m.sd.pp, false, v => v.toFixed(2))}
+    <tr><td colspan="5"><b>${t}: districts</b></td></tr>${row(g, 'Number', m => m.d.n)}${row(g, 'Smallest', m => m.d.pop_min, null, big)}${row(g, 'Largest', m => m.d.pop_max, null, big)}${row(g, 'Vote spread inside (points)', m => m.d.vote_sd, true)}${row(g, 'Income spread inside', m => m.d.inc_sd, true, v => v.toFixed(3))}${row(g, 'Compactness', m => m.d.pp, false, v => v.toFixed(2))}`;
   document.getElementById('cmpbk').innerHTML = `<table><thead><tr><th></th>${cols.map(([, t]) => `<th class="n">${t}</th>`).join('')}</tr></thead><tbody>
     ${blk('metro', 'Whole metro')}
-    <tr><td colspan="4"><b>Sub-metros</b></td></tr>${row('metro', 'Number', m => m.s.n)}${row('metro', 'Smallest', m => m.s.pop_min, null, big)}${row('metro', 'Largest', m => m.s.pop_max, null, big)}
+    <tr><td colspan="5"><b>Sub-metros</b></td></tr>${row('metro', 'Number', m => m.s.n)}${row('metro', 'Smallest', m => m.s.pop_min, null, big)}${row('metro', 'Largest', m => m.s.pop_max, null, big)}
     ${blk('oc', 'Maricopa County')}
     </tbody></table><p class="muted">Spreads are the population-weighted standard deviation across a unit's community areas, averaged over units by residents: the 2024 presidential margin in points, and median household income on a log scale. Lower means more alike inside. Compactness runs from 0 (sprawling) to 1 (round). Bold marks the best.</p>`;
   const ch = k => Object.entries(D.scen[k].s).sort((a, b) => b[1].pop - a[1].pop).map(([, x]) => `<tr><td>${esc(x.name)}</td><td class="n">${big(x.pop)}</td><td>${x.same ? '' : 'changed'}</td></tr>`).join('');
@@ -252,6 +252,7 @@ function cmp() {
     <li><b>A larger central sub-metro:</b> Central, West &amp; South Phoenix and Tempe (1.07M, vote spread 12.2) in place of Central Phoenix &amp; Tempe (645k); West Valley becomes Glendale, Peoria &amp; Surprise with the Southwest Valley (1.23M; 25.3 &rarr; 17.9).</li>
     <li><b>Mesa</b> (551k) apart from <b>Gilbert &amp; Queen Creek</b> (386k), in place of one district of 937k, the metro&rsquo;s largest.</li>
     <li><b>North Phoenix in two:</b> North Central Phoenix (460k: Alhambra, North Mountain &amp; Moon Valley) and Deer Valley &amp; Desert View (332k; vote spread 8.9), in place of one district of 792k (18.6).</li>
+    <li><b>North Phoenix options</b> (your note on compactness; choose with &ldquo;North Phoenix&rdquo; above the map): <b>East&ndash;west</b> splits it at about Bell Road instead of along I-17: North Phoenix: Deer Valley &amp; Desert View (324k, compactness 0.23 &rarr; 0.39, vote spread 8.5) and North Central Phoenix (467k, 0.43 &rarr; 0.50), with sub-districts Deer Valley &amp; Moon Valley, Desert View &amp; North Gateway, North Mountain &amp; Sunnyslope and Paradise Valley Village. <b>With Anthem</b> also moves Anthem, New River and North Gateway (81k) from the Scottsdale district to North Phoenix: North Phoenix, Anthem &amp; Desert View (382k, compactness 0.41, vote spread 12.3) and Scottsdale, Fountain Hills &amp; Cave Creek (300k, 0.30 &rarr; 0.35, vote spread 15.0 &rarr; 11.7).</li>
     <li><b>Sub-districts:</b> Phoenix: South Mountain (139k, vote spread 4.6) apart from Phoenix: Ahwatukee Foothills (84k, 4.0), which stays with Tempe; Glendale (261k, 17.4) as South &amp; Central Glendale (152k, 10.7) and North Glendale &amp; Arrowhead (109k, 6.8).</li>
     <li><b>Names:</b> the community areas with compass-style or qualified names, from the naming pass.</li></ul>
     <div class="scroll"><table><thead><tr><th>Draft sub-metro</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:' + si)}</tbody></table></div>`;
@@ -260,6 +261,7 @@ function verdictBox() {
   const v = verdict;
   const opt = (name, val, lab) => `<label><input type="radio" name="${name}" value="${val}"${v[name] === val ? ' checked' : ''}> ${lab}</label>`;
   document.getElementById('verdict').innerHTML = `<fieldset><legend>Draft</legend>${opt('bk', 'draft', 'Take the draft')}${opt('bk', 'today', 'Keep today')}</fieldset>
+    <fieldset><legend>North Phoenix</legend>${opt('si', 'one', 'As drafted')}${opt('si', 'band', 'East\u2013west')}${opt('si', 'anthem', 'East\u2013west, with Anthem')}</fieldset>
     <fieldset><legend>Community names</legend>${opt('names', 'all', 'Take the proposals')}${opt('names', 'checked', 'Only those not flagged to check')}${opt('names', 'none', 'Keep today’s')}</fieldset>
     <label for="vnote" class="muted" style="display:block">Anything else (districts, fixes, names)</label><textarea id="vnote">${esc(v.text || '')}</textarea>
     <div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn" id="vsave">Save verdict</button><span class="save" id="vsaved"></span></div>`;
