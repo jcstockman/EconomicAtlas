@@ -8,7 +8,7 @@ sys.argv = [sys.argv[0], '/tmp']
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import build as B
 OUT = os.path.join(HERE, '..', 'out44', 'edits', 'a_miami.csv')
-NEW_S = {'P-S-KS': '33100-S06'}
+NEW_S = {'P-S-KS': '33100-S07'}   # 33100-S06 is retired (registry)
 
 def main():
     sc = B.draft(); base = B.BASE
