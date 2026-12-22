@@ -178,6 +178,16 @@ def draft():
     new_d(sc, 'P-D-LT', 'Lauderhill, Tamarac & Sunrise', P + 'S05', [S(x) for x in ('Lauderhill & Lauderdale Lakes', 'Tamarac & North Lauderdale', 'Sunrise')])
     sc['dn'][P + 'D39'] = 'Fort Lauderdale & Oakland Park'
     sc['dn'][P + 'D33'] = 'Plantation, Davie & Weston'
+    # owner's verdict (2026-12-22): "Plantation to Lauderhill district, Miramar/Pembroke Pines to Davie district; Hollywood
+    # to Fort Lauderdale district; Miami Beach to Miami district" (Hallandale Beach & West Park go with Hollywood, the rest
+    # of its district; Aventura & Sunny Isles Beach stay with North Dade)
+    sc['sd2d'][S('Plantation')] = 'P-D-LT'; sc['dn']['P-D-LT'] = 'Lauderhill, Plantation, Sunrise & Tamarac'
+    for x in ('Pembroke Pines', 'Miramar'): sc['sd2d'][S(x)] = P + 'D33'
+    sc['dn'][P + 'D33'] = 'Davie, Weston, Pembroke Pines & Miramar'
+    for x in ('Hollywood & Dania Beach', 'Hallandale Beach & West Park'): sc['sd2d'][S(x)] = P + 'D39'
+    sc['dn'][P + 'D39'] = 'Fort Lauderdale & Hollywood'
+    sc['sd2d'][S('Miami Beach, Surfside & Bay Harbor Islands')] = P + 'D31'
+    sc['dn'][P + 'D31'] = 'Miami, Miami Beach & Key Biscayne'; sc['dn'][P + 'D37'] = 'North Dade, Opa-locka & Aventura'
     # (1) Miami-Dade in two sub-metros
     sc['sn']['P-S-KS'] = 'Kendall & South Dade'
     for d in (P + 'D32', 'P-D-CG', P + 'D41'): sc['d2s'][d] = 'P-S-KS'
