@@ -466,6 +466,49 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.13 (2026-12-22): the Miami review
+
+Source: the metro-by-metro review of Miami (`regions/pilot/mia_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/TUU4vwgujEDCxS7PKqa13n). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names" with four notes: Plantation to the Lauderhill district, Miramar and
+Pembroke Pines to the Davie district, Hollywood to the Fort Lauderdale district, Miami Beach to the Miami district.
+Edits in `regions/pilot/out44/edits/a_miami.csv` (`mia_review/to_edits.py`), checked and applied by `fix44.py` (328
+edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros:** Miami-Dade in two: Miami, Hialeah & North Dade (1.63M) and Kendall & South Dade (1.17M; id
+  `33100-S07`, since `33100-S06` is retired in the registry); Broward (2.01M) and Palm Beach (1.58M) as before.
+- **Districts (13, was 12):** Miami, Miami Beach & Key Biscayne; Hialeah, Doral & Miami Lakes; North Dade, Opa-locka &
+  Aventura (West Little River and Opa-locka with Miami Gardens); Coral Gables, Westchester & Sweetwater and Kendall,
+  the Hammocks & Kendale Lakes (the old Kendall district in two); South Dade; Fort Lauderdale & Hollywood; Lauderhill,
+  Plantation, Sunrise & Tamarac; Davie, Weston, Pembroke Pines & Miramar; North Broward; the three Palm Beach districts.
+- **Mixed or stretched sub-districts** split as drafted (Brickell and Coconut Grove apart from Key Biscayne; Downtown,
+  Edgewater and Little Haiti; the Glades towns apart from the Acreage; Fort Lauderdale beach and west side; Hialeah).
+- **Names:** 284 of 293 compass-style or colon-qualified community names replaced by three naming agents (225 flagged
+  for a local check; the agents reached web search only); misplaced labels corrected (Coral Ridge, Imperial Point;
+  Allapattah, Overtown & Wynwood, Midtown & Omni, Civic Center and Edgewater; Cresthaven, Forest Hill Village and Lake
+  Belvedere Estates near Greenacres).
+
+**Install** (`install44.sh`: `prep44.py`, `release30.py` with `GEO_VERSION=3.13 PILOT_OUT=out44r`, release, units,
+pops, `check_metros.py`, all ok). 1,156 tracts changed piece; frozen as pieces release 3.13. Result: 124 sub-metros,
+643 districts (640 outside Puerto Rico), 2,179 sub-districts, 13,681 community areas, 3,592 atlas units (539 pieces;
+3,514 outside Puerto Rico, 2,975 counties whole and 169 counties as 539 pieces). Three count texts left at their 3.11
+values in 3.12 (sub-metros in the viewer's rank note, districts on the home page, units outside Puerto Rico) are
+corrected with these.
+
+**Downstream** as in 3.12 (`OLD_RELEASE=3.12 NEW_RELEASE=3.13`, old units in `regions/pilot/base312/`), in a fresh
+container, so the input cache was rebuilt from the pinned sources:
+- 26 TIGERweb tract-layer queries no longer return the pinned bytes; `build_crosswalk.py` gained
+  `PIECES_ACCEPT_DRIFT=1` (owner's permission, 2026-12-22), which logs each mismatch to `drifted_inputs.tsv` in the
+  cache and goes on. The indicator tables came out identical to 3.12 outside the changed Miami rows.
+- The two ERS files refuse the build's plain download (403); fetched with the build's user agent and verified against
+  their pins.
+- The pinned SEC adviser feed (29 November) has been taken down; `build_list_places.py` reads `IAPD_FEED` (here the
+  21 December feed). List places changed only in Miami, apart from one Michigan bank holding company the newer FDIC
+  assets no longer matched; its 3.12 placement is kept.
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed.
+
 ## Geography release 3.12 (2026-12-21): the Atlanta review
 
 Source: the metro-by-metro review of Atlanta (`regions/pilot/atl_review/`: diagnostics, draft builder, naming pass,
