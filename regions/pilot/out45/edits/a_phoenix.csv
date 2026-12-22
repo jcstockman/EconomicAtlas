@@ -1,0 +1,263 @@
+flag,op,a,b,name,note
+PHX,new_sd,04013-09-00129-08;38060-SD011-01;38060-SD023-01;38060-SD023-02;38060-SD023-03,38060-D37,"Anthem, New River & North Gateway",Phoenix review: P-SD-AN
+PHX,new_sd,04013-03-00126-01;38060-SD017-03;38060-SD017-05;38060-SD017-06;38060-SD017-07;38060-SD017-09;38060-SD017-10;38060-SD017-12,38060-D32,North Glendale & Arrowhead,Phoenix review: P-SD-GN
+PHX,new_sd,04013-04-00113-02;04013-04-00113-03;04013-04-00113-04;04013-11-00114-03;04013-11-00114-05;38060-SD014-04,38060-D34,Phoenix: Paradise Valley Village,Phoenix review: P-SD-PV
+PHX,new_sd,04013-08-00109-02;04013-12-00119-01;04013-12-00119-03;04013-12-00119-04;04013-12-00119-05;04013-12-00119-06;04013-12-00120-02;38060-SD028-01,38060-D36,Phoenix: South Mountain,Phoenix review: P-SD-SM
+PHX,move_c,04013-09-00128-06,38060-SD047,,Phoenix review
+PHX,move_c,04013-11-00114-01,38060-SD045,,Phoenix review
+PHX,move_c,04013-11-00114-02,38060-SD048,,Phoenix review
+PHX,move_c,04013-13-00115-01,38060-SD045,,Phoenix review
+PHX,move_c,04013-13-00125-01,38060-SD047,,Phoenix review
+PHX,move_c,04013-13-00125-02,38060-SD047,,Phoenix review
+PHX,move_c,38060-SD014-01,38060-SD048,,Phoenix review
+PHX,rename,subdistrict,38060-SD017,South & Central Glendale,Phoenix review
+PHX,rename,subdistrict,38060-SD045,Phoenix: Deer Valley & Moon Valley,Phoenix review
+PHX,rename,subdistrict,38060-SD047,Phoenix: North Mountain & Sunnyslope,Phoenix review
+PHX,rename,subdistrict,38060-SD048,Phoenix: Desert View & Desert Ridge,Phoenix review
+PHX,rename,subdistrict,38060-SD052,Phoenix: Ahwatukee Foothills,Phoenix review
+PHX,rename,subdistrict,38060-SD056,"Far North Scottsdale, Carefree & Cave Creek",Phoenix review
+PHX,move_sd,NEWSD2,38060-D32,,Phoenix review
+PHX,move_sd,NEWSD3,38060-D34,,Phoenix review
+PHX,new_d,38060-SD045;38060-SD048;NEWSD1,,"North Phoenix, Anthem & Desert View",Phoenix review: P-D-DV
+PHX,new_d,38060-SD007;38060-SD042;38060-SD043,,Gilbert & Queen Creek,Phoenix review: P-D-GQ
+PHX,move_sd,NEWSD4,38060-D35,,Phoenix review: into P-D-WS (same sub-metro first)
+PHX,new_d,38060-SD049;38060-SD050;38060-SD051;NEWSD4,,West & South Phoenix,Phoenix review: P-D-WS
+PHX,rename,district,38060-D33,Mesa,Phoenix review
+PHX,rename,district,38060-D34,North Central Phoenix,Phoenix review
+PHX,rename,district,38060-D35,"Buckeye, Goodyear & Avondale",Phoenix review
+PHX,rename,district,38060-D37,"Scottsdale, Fountain Hills & Cave Creek",Phoenix review
+PHX,move_d,NEWD3,38060-S13,,Phoenix review
+PHX,rename,submetro,38060-S13,"Central, West & South Phoenix and Tempe",Phoenix review
+PHX,rename,community,04021-00807-02,Province & Tortosa,Phoenix naming pass (check)
+PHX,rename,community,38060-SD001-01,Glennwilde & Sorrento,Phoenix naming pass (check)
+PHX,rename,community,38060-SD001-02,Rancho El Dorado,Phoenix naming pass
+PHX,rename,community,38060-SD001-03,Alterra & Maricopa Meadows,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00135-07,Downtown Queen Creek,Phoenix naming pass (check)
+PHX,rename,community,38060-SD007-01,Queen Creek Station,Phoenix naming pass (check)
+PHX,rename,community,38060-SD007-02,Queen Creek (Germann Rd),Phoenix naming pass (check)
+PHX,rename,community,38060-SD007-03,Mesa (Gateway),Phoenix naming pass (check)
+PHX,rename,community,38060-SD007-04,Hastings Farms,Phoenix naming pass (check)
+PHX,rename,community,38060-SD002-02,Arizona City,Phoenix naming pass
+PHX,rename,community,38060-SD002-03,Eloy,Phoenix naming pass
+PHX,rename,community,38060-SD004-02,Thunderbird Farms & Hidden Valley,Phoenix naming pass (check)
+PHX,rename,community,38060-SD004-03,Gila River Indian Community,Phoenix naming pass (check)
+PHX,rename,community,38060-SD004-08,Picacho & Valley Farms,Phoenix naming pass (check)
+PHX,rename,community,04021-00807-04,Casa Grande (Villago),Phoenix naming pass (check)
+PHX,rename,community,04021-00807-05,Downtown Casa Grande,Phoenix naming pass
+PHX,rename,community,38060-SD002-01,Casa Grande (Promenade),Phoenix naming pass (check)
+PHX,rename,community,38060-SD003-01,San Tan Heights,Phoenix naming pass
+PHX,rename,community,38060-SD003-02,Rancho Bella Vista,Phoenix naming pass (check)
+PHX,rename,community,38060-SD003-03,San Tan Valley (Ironwood Dr),Phoenix naming pass (check)
+PHX,rename,community,38060-SD003-04,Johnson Ranch,Phoenix naming pass
+PHX,rename,community,38060-SD003-05,Pecan Creek North,Phoenix naming pass (check)
+PHX,rename,community,38060-SD003-06,San Tan Valley (Combs Rd),Phoenix naming pass (check)
+PHX,rename,community,38060-SD004-04,Circle Cross Ranch,Phoenix naming pass (check)
+PHX,rename,community,38060-SD004-06,Copper Basin,Phoenix naming pass (check)
+PHX,rename,community,04021-00803-01,Apache Junction (Lost Dutchman),Phoenix naming pass (check)
+PHX,rename,community,04021-00803-02,Apache Junction (Old West Hwy),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00103-01,Mesa (Banner Desert),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00103-02,Fiesta District,Phoenix naming pass (check)
+PHX,rename,community,04013-05-00103-04,Mesa (Kleinman Park),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00103-05,Dobson Ranch,Phoenix naming pass
+PHX,rename,community,04013-05-00102-01,Mesa (Riverview),Phoenix naming pass
+PHX,rename,community,04013-05-00102-02,Mesa (Hohokam Stadium),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00102-03,Mesa (Mountain View HS),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00102-04,Mesa (Gene Autry Park),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00104-01,Mesa (Gilbert Rd Station),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00104-02,Mesa (Superstition Fwy),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00104-03,Suntrails,Phoenix naming pass (check)
+PHX,rename,community,04013-05-00104-05,Sunland Village,Phoenix naming pass (check)
+PHX,rename,community,38060-SD009-01,Mesa (Val Vista & Main),Phoenix naming pass (check)
+PHX,rename,community,38060-SD009-02,Dreamland Villa,Phoenix naming pass
+PHX,rename,community,38060-SD010-01,Falcon Field & Red Mountain Ranch,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00105-01,Downtown Gilbert & The Islands,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00105-02,Val Vista Lakes,Phoenix naming pass
+PHX,rename,community,04013-02-00105-03,Agritopia,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00105-05,Morrison Ranch,Phoenix naming pass
+PHX,rename,community,04013-02-00105-07,Gilbert (SanTan Village),Phoenix naming pass
+PHX,rename,community,38060-SD006-01,Gilbert (Crossroads Park),Phoenix naming pass (check)
+PHX,rename,community,38060-SD006-02,Gilbert (Banner Gateway),Phoenix naming pass (check)
+PHX,rename,community,04013-02-00135-01,Cooley Station & Lyons Gate,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00135-02,Power Ranch,Phoenix naming pass
+PHX,rename,community,04013-02-00135-03,Layton Lakes,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00135-04,Seville,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00135-05,Gilbert (Regional Park),Phoenix naming pass (check)
+PHX,rename,community,04013-05-00101-04,Sunland Springs Village,Phoenix naming pass (check)
+PHX,rename,community,38060-SD010-02,Superstition Springs,Phoenix naming pass
+PHX,rename,community,38060-SD010-03,Leisure World & Fountain of the Sun,Phoenix naming pass
+PHX,rename,community,38060-SD010-04,Las Sendas,Phoenix naming pass (check)
+PHX,rename,community,38060-SD010-05,Mesa (Hawes Rd),Phoenix naming pass (check)
+PHX,rename,community,38060-SD010-06,Augusta Ranch,Phoenix naming pass (check)
+PHX,rename,community,38060-SD010-07,Mesa (Usery Mountain),Phoenix naming pass (check)
+PHX,rename,community,38060-SD010-08,Eastmark,Phoenix naming pass
+PHX,rename,community,04013-02-00106-01,Chandler (Dobson Rd),Phoenix naming pass (check)
+PHX,rename,community,04013-02-00106-03,Andersen Springs,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00106-05,Chandler (McQueen Rd),Phoenix naming pass (check)
+PHX,rename,community,04013-02-00106-06,Chandler (Chandler-Gilbert CC),Phoenix naming pass (check)
+PHX,rename,community,04013-08-00108-04,Chandler (Kyrene Rd),Phoenix naming pass (check)
+PHX,rename,community,04013-08-00108-05,Chandler (Fashion Center),Phoenix naming pass (check)
+PHX,rename,community,38060-SD005-01,Chandler (Arizona Ave),Phoenix naming pass (check)
+PHX,rename,community,04013-02-00107-01,Ocotillo,Phoenix naming pass
+PHX,rename,community,04013-02-00107-02,Chandler Airpark,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00107-03,Sun Groves & Chandler Heights,Phoenix naming pass (check)
+PHX,rename,community,04013-02-00107-05,Chandler (Riggs Rd),Phoenix naming pass (check)
+PHX,rename,community,04013-09-00128-01,Stetson Valley,Phoenix naming pass
+PHX,rename,community,04013-09-00128-02,Stetson Hills,Phoenix naming pass (check)
+PHX,rename,community,04013-09-00128-03,Deer Valley (35th Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-09-00128-04,Deer Valley (Bell Road),Phoenix naming pass (check)
+PHX,rename,community,04013-09-00128-05,Deer Valley (Loop 101),Phoenix naming pass (check)
+PHX,rename,community,04013-09-00128-06,Phoenix (Greenway & 35th Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-13-00125-01,Phoenix (ASU West),Phoenix naming pass (check)
+PHX,rename,community,04013-13-00125-02,Phoenix (Cactus & 31st Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD011-01,Sonoran Foothills & Tramonto,Phoenix naming pass (check)
+PHX,rename,community,04013-11-00116a-01,North Central & Royal Palm,Phoenix naming pass (check)
+PHX,rename,community,04013-11-00125-01,Phoenix (Bethany Home & 35th Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-13-00125-04,Phoenix (Northern & 35th Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD012-01,Phoenix (Cortez Park),Phoenix naming pass (check)
+PHX,rename,community,38060-SD012-02,Metrocenter,Phoenix naming pass
+PHX,rename,community,38060-SD026-02,Christown,Phoenix naming pass (check)
+PHX,rename,community,38060-SD026-03,Washington Park,Phoenix naming pass (check)
+PHX,rename,community,38060-SD026-04,Melrose & Windsor Square,Phoenix naming pass (check)
+PHX,rename,community,04013-04-00113-04,Shadow Mountain,Phoenix naming pass (check)
+PHX,rename,community,04013-11-00114-01,Deer Valley (Union Hills),Phoenix naming pass (check)
+PHX,rename,community,04013-11-00114-02,Phoenix (Paradise Valley College),Phoenix naming pass (check)
+PHX,rename,community,04013-11-00114-03,Phoenix (Greenway & 28th Street),Phoenix naming pass (check)
+PHX,rename,community,04013-11-00114-05,Phoenix (Cactus & 24th Street),Phoenix naming pass (check)
+PHX,rename,community,04013-13-00115-01,Deer Valley (Turf Paradise),Phoenix naming pass (check)
+PHX,rename,community,04013-13-00115-02,Phoenix (Thunderbird & 23rd Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-13-00115-03,Phoenix (Shaw Butte),Phoenix naming pass (check)
+PHX,rename,community,38060-SD013-01,Moon Valley,Phoenix naming pass (check)
+PHX,rename,community,38060-SD013-02,Sunnyslope,Phoenix naming pass
+PHX,rename,community,38060-SD014-01,Deer Valley (Airport),Phoenix naming pass (check)
+PHX,rename,community,04013-04-00113-02,Phoenix (Greenway & 36th Street),Phoenix naming pass (check)
+PHX,rename,community,04013-04-00113-03,Phoenix (Paradise Valley Mall),Phoenix naming pass (check)
+PHX,rename,community,38060-SD014-02,Desert Ridge,Phoenix naming pass
+PHX,rename,community,38060-SD014-03,Phoenix (Union Hills & Tatum),Phoenix naming pass (check)
+PHX,rename,community,38060-SD014-04,Kierland,Phoenix naming pass
+PHX,rename,community,38060-SD023-04,Norterra,Phoenix naming pass (check)
+PHX,rename,community,38060-SD023-05,Tatum Highlands,Phoenix naming pass (check)
+PHX,rename,community,38060-SD023-06,Tatum Ranch,Phoenix naming pass (check)
+PHX,rename,community,04013-08-00109-02,South Phoenix (40th Street),Phoenix naming pass (check)
+PHX,rename,community,04013-08-00120-01,Ahwatukee Lakes,Phoenix naming pass (check)
+PHX,rename,community,04013-08-00120-03,Mountain Park Ranch & Lakewood,Phoenix naming pass (check)
+PHX,rename,community,04013-12-00119-01,Phoenix (Lower Buckeye Road),Phoenix naming pass (check)
+PHX,rename,community,04013-12-00119-03,South Phoenix (19th Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-12-00119-04,South Phoenix (Central Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-12-00119-05,South Phoenix (Rio Salado),Phoenix naming pass (check)
+PHX,rename,community,04013-12-00119-06,South Phoenix (Esteban Park),Phoenix naming pass (check)
+PHX,rename,community,38060-SD028-01,South Mountain Foothills,Phoenix naming pass (check)
+PHX,rename,community,38060-SD028-02,The Foothills & Club West,Phoenix naming pass (check)
+PHX,rename,community,04013-12-00118-02,Capitol & University Park,Phoenix naming pass (check)
+PHX,rename,community,04013-12-00118-03,Downtown Phoenix,Phoenix naming pass
+PHX,rename,community,38060-SD026-01,Encanto-Palmcroft & F.Q. Story,Phoenix naming pass (check)
+PHX,rename,community,38060-SD026-05,Midtown,Phoenix naming pass (check)
+PHX,rename,community,38060-SD026-06,Coronado & Willo,Phoenix naming pass (check)
+PHX,rename,community,38060-SD027-01,Phoenix (Sky Harbor),Phoenix naming pass (check)
+PHX,rename,community,38060-SD029-01,Eastlake & Central City South,Phoenix naming pass (check)
+PHX,rename,community,04013-14-00117-02,Biltmore,Phoenix naming pass
+PHX,rename,community,04013-14-00117-03,Arcadia Lite,Phoenix naming pass (check)
+PHX,rename,community,04013-14-00117-04,Arcadia,Phoenix naming pass
+PHX,rename,community,04013-14-00117-05,Phoenix (Thomas & 44th Street),Phoenix naming pass (check)
+PHX,rename,community,04013-14-00117-06,Phoenix (Papago Park),Phoenix naming pass (check)
+PHX,rename,community,04013-08-00108-02,Warner Ranch,Phoenix naming pass (check)
+PHX,rename,community,04013-08-00108-03,The Lakes,Phoenix naming pass (check)
+PHX,rename,community,04013-08-00109-01,North Tempe & Tempe Town Lake,Phoenix naming pass (check)
+PHX,rename,community,04013-08-00109-04,Riverside & Sunset,Phoenix naming pass (check)
+PHX,rename,community,04013-08-00109-06,Tempe (Apache Boulevard),Phoenix naming pass (check)
+PHX,rename,community,04013-08-00109-07,Tempe (Price Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD024-01,Guadalupe & Arizona Mills,Phoenix naming pass (check)
+PHX,rename,community,38060-SD024-02,Tempe (Kiwanis Park),Phoenix naming pass (check)
+PHX,rename,community,38060-SD024-03,Tempe (ASU),Phoenix naming pass (check)
+PHX,rename,community,38060-SD024-04,Broadmor & Shalimar,Phoenix naming pass (check)
+PHX,rename,community,04013-04-00112-05,DC Ranch & Grayhawk,Phoenix naming pass
+PHX,rename,community,38060-SD023-01,Rio Vista,Phoenix naming pass (check)
+PHX,rename,community,38060-SD025-06,Troon North & Desert Mountain,Phoenix naming pass
+PHX,rename,community,04013-04-00110-01,McCormick Ranch & Gainey Ranch,Phoenix naming pass
+PHX,rename,community,04013-04-00110-03,Scottsdale (Chaparral Park),Phoenix naming pass (check)
+PHX,rename,community,04013-04-00111-02,Scottsdale (WestWorld),Phoenix naming pass (check)
+PHX,rename,community,38060-SD025-01,Scottsdale (Eldorado Park),Phoenix naming pass (check)
+PHX,rename,community,38060-SD025-02,Scottsdale (Vista del Camino),Phoenix naming pass (check)
+PHX,rename,community,38060-SD025-03,Scottsdale (Cactus Corridor),Phoenix naming pass (check)
+PHX,rename,community,38060-SD025-04,Scottsdale Ranch & Ancala,Phoenix naming pass (check)
+PHX,rename,community,38060-SD025-05,McDowell Mountain Ranch,Phoenix naming pass (check)
+PHX,rename,community,04013-03-00127-01,Fletcher Heights,Phoenix naming pass
+PHX,rename,community,04013-03-00127-02,Peoria (Sports Complex),Phoenix naming pass
+PHX,rename,community,04013-03-00127-03,Old Town Peoria,Phoenix naming pass
+PHX,rename,community,04013-03-00127-04,Peoria (Centennial High),Phoenix naming pass (check)
+PHX,rename,community,04013-09-00129-06,Westwing Mountain & Terramar,Phoenix naming pass (check)
+PHX,rename,community,38060-SD016-01,Vistancia,Phoenix naming pass
+PHX,rename,community,38060-SD016-02,Ventana Lakes,Phoenix naming pass (check)
+PHX,rename,community,38060-SD016-03,Peoria (Park West),Phoenix naming pass (check)
+PHX,rename,community,38060-SD021-02,Corte Bella,Phoenix naming pass (check)
+PHX,rename,community,04013-03-00124-02,Rovey Farm Estates,Phoenix naming pass (check)
+PHX,rename,community,04013-03-00124-03,Downtown Glendale,Phoenix naming pass
+PHX,rename,community,04013-03-00124-06,Glendale (O'Neil Park),Phoenix naming pass (check)
+PHX,rename,community,04013-03-00126-01,Arrowhead Ranch,Phoenix naming pass
+PHX,rename,community,38060-SD017-01,Glendale (Westgate),Phoenix naming pass
+PHX,rename,community,38060-SD017-02,Glendale (Heroes Park),Phoenix naming pass
+PHX,rename,community,38060-SD017-03,Glendale (Arrowhead Towne Center),Phoenix naming pass
+PHX,rename,community,38060-SD017-04,Glendale (Bethany Home Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-05,Glendale (Midwestern University),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-06,Glendale (Thunderbird Campus),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-07,Glendale (Ironwood High School),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-08,Sahuaro Ranch,Phoenix naming pass
+PHX,rename,community,38060-SD017-09,Glendale (Thunderbird Paseo Park),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-10,Glendale (Peoria Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-11,Glendale (Glen Lakes),Phoenix naming pass (check)
+PHX,rename,community,38060-SD017-12,Glendale (43rd Avenue),Phoenix naming pass (check)
+PHX,rename,community,04013-01-00132-02,PebbleCreek,Phoenix naming pass
+PHX,rename,community,04013-01-00132-03,Canyon Trails,Phoenix naming pass (check)
+PHX,rename,community,04013-01-00132-04,Goodyear (Civic Square),Phoenix naming pass (check)
+PHX,rename,community,04013-01-00132-05,Estrella Mountain Ranch,Phoenix naming pass
+PHX,rename,community,38060-SD019-01,Palm Valley,Phoenix naming pass
+PHX,rename,community,04013-01-00133-02,Garden Lakes & Rancho Santa Fe,Phoenix naming pass (check)
+PHX,rename,community,04013-01-00133-04,Historic Avondale,Phoenix naming pass
+PHX,rename,community,38060-SD022-01,Avondale (Estrella Mountain College),Phoenix naming pass
+PHX,rename,community,38060-SD022-02,Alamar,Phoenix naming pass (check)
+PHX,rename,community,38060-SD022-03,Tolleson & Cashion,Phoenix naming pass (check)
+PHX,rename,community,04013-01-00134-04,Downtown Buckeye,Phoenix naming pass
+PHX,rename,community,38060-SD018-02,Festival Ranch & Tartesso,Phoenix naming pass (check)
+PHX,rename,community,38060-SD018-03,Gila Bend & Palo Verde,Phoenix naming pass
+PHX,rename,community,38060-SD018-04,Buckeye (Miller Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD018-05,Buckeye (Watson Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD018-06,Sundance,Phoenix naming pass (check)
+PHX,rename,community,38060-SD018-07,Verrado,Phoenix naming pass (check)
+PHX,rename,community,38060-SD018-08,Rainbow Valley & Komatke,Phoenix naming pass (check)
+PHX,rename,community,04013-10-00131-01,Sierra Montana & Surprise Farms,Phoenix naming pass (check)
+PHX,rename,community,04013-10-00131-02,Sun City Grand,Phoenix naming pass
+PHX,rename,community,04013-10-00131-04,Greer Ranch,Phoenix naming pass (check)
+PHX,rename,community,38060-SD015-01,Asante & Sterling Grove,Phoenix naming pass (check)
+PHX,rename,community,38060-SD015-02,Ashton Ranch & Rancho Gabriela,Phoenix naming pass (check)
+PHX,rename,community,38060-SD015-03,Marley Park,Phoenix naming pass
+PHX,rename,community,38060-SD015-04,Surprise (City Center),Phoenix naming pass
+PHX,rename,community,38060-SD015-05,Surprise (Litchfield Road),Phoenix naming pass (check)
+PHX,rename,community,04013-10-00130-02,Sun City (Boswell),Phoenix naming pass (check)
+PHX,rename,community,38060-SD021-03,Sun City (Sun Bowl),Phoenix naming pass (check)
+PHX,rename,community,04013-01-00133-03,Villa de Paz,Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-01,Maryvale (Pendergast),Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-02,Maryvale (91st Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-03,Maryvale (83rd Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-04,Maryvale (I-10 & 75th Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-05,Maryvale (Desert Sky Mall),Phoenix naming pass
+PHX,rename,community,38060-SD030-06,Maryvale (Trevor Browne High),Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-07,Maryvale (Osborn Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD030-08,Maryvale (Desert West Park),Phoenix naming pass
+PHX,rename,community,38060-SD030-09,Maryvale (GCU Golf Course),Phoenix naming pass (check)
+PHX,rename,community,04013-07-00121-02,Maryvale (McDowell Road),Phoenix naming pass (check)
+PHX,rename,community,04013-07-00121-05,Laveen (Salt River),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-01,Estrella (107th Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-02,Estrella (Tres Rios),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-03,Estrella (Buckeye Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-04,Laveen (67th Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-05,Estrella (Lower Buckeye Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-06,Laveen (51st Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD031-07,Laveen (South Mountain),Phoenix naming pass (check)
+PHX,rename,community,38060-SD032-02,Fowler,Phoenix naming pass (check)
+PHX,rename,community,38060-SD032-06,Estrella (Van Buren Street),Phoenix naming pass (check)
+PHX,rename,community,04013-07-00122-01,Maryvale (Baseball Park),Phoenix naming pass
+PHX,rename,community,04013-07-00122-04,Maryvale (43rd Avenue),Phoenix naming pass (check)
+PHX,rename,community,38060-SD032-01,Maryvale (Maryvale Park),Phoenix naming pass
+PHX,rename,community,38060-SD032-03,Maryvale (Grand Canal),Phoenix naming pass (check)
+PHX,rename,community,38060-SD032-04,Alhambra (Camelback Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD032-05,Alhambra (Indian School Road),Phoenix naming pass (check)
+PHX,rename,community,38060-SD032-07,Grand Canyon University,Phoenix naming pass

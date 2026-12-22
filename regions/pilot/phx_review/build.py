@@ -146,7 +146,7 @@ def draft():
     sc['sdn'][am] = 'Phoenix: Ahwatukee Foothills'
     # (1) West & South Phoenix apart from the Southwest Valley
     new_d(sc, 'P-D-WS', 'West & South Phoenix', P + 'S13', ['P-SD-SM'] + [S(x) for x in ('Phoenix: Maryvale', 'Phoenix: Maryvale & West Alhambra', 'Phoenix: Laveen & Estrella')])
-    sc['dn'][P + 'D35'] = 'Southwest Valley: Buckeye, Goodyear & Avondale'
+    sc['dn'][P + 'D35'] = 'Buckeye, Goodyear & Avondale'
     # (2) a larger central Phoenix sub-metro
     sc['sn'][P + 'S13'] = 'Central, West & South Phoenix and Tempe'
     sc['dn'][P + 'D36'] = 'Central Phoenix, Tempe & Ahwatukee'
