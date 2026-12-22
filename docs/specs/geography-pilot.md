@@ -466,6 +466,46 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.14 (2026-12-22): the Phoenix review
+
+Source: the metro-by-metro review of Phoenix (`regions/pilot/phx_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/UUJJ3AXCkd1yqfSYDacodB). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names" with the note "Can we improve compactness esp in Deer Valley & Desert
+View district?"; of the two options then added to the page the owner chose "east-west, with Anthem". Edits in
+`regions/pilot/out45/edits/a_phoenix.csv` (`phx_review/to_edits.py`, from `build.draft_band(True)`), checked and
+applied by `fix45.py` (262 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros:** Central, West & South Phoenix and Tempe (1.07M) in place of Central Phoenix & Tempe (645k); West
+  Valley (1.23M) keeps Glendale, Peoria & Surprise and Buckeye, Goodyear & Avondale. Four sub-metros as before.
+- **Districts (11, was 8):** West & South Phoenix (565k: Maryvale, Laveen & Estrella, South Mountain) apart from
+  Buckeye, Goodyear & Avondale (460k; vote spread 26.4 -> 18.8); Mesa (585k) apart from Gilbert & Queen Creek (351k);
+  North Phoenix split east-west at about Bell Road: North Central Phoenix (467k: Alhambra, North Mountain & Sunnyslope,
+  Paradise Valley Village) and North Phoenix, Anthem & Desert View (381k: Deer Valley & Moon Valley, Desert View &
+  Desert Ridge, Anthem, New River & North Gateway); Scottsdale, Fountain Hills & Cave Creek (300k) without Anthem.
+  Compactness of the North Phoenix districts 0.23 -> 0.41 and 0.43 -> 0.50; Scottsdale 0.30 -> 0.35.
+- **Sub-districts:** Phoenix: South Mountain apart from Phoenix: Ahwatukee Foothills (which stays with Tempe);
+  Glendale as South & Central Glendale and North Glendale & Arrowhead (La Fontana Heights (Northwest) stays south: it
+  does not touch the north); the four north Phoenix sub-districts above.
+- **Install repair:** Northwest Gilbert (Falfa, 35k) is cut off from the rest of Gilbert & Queen Creek, so the
+  contiguity repair placed it in Mesa (Mesa 551k -> 585k, Gilbert & Queen Creek 386k -> 351k).
+- **Names:** 233 of 235 compass-style or qualified community names replaced by three naming agents (180 flagged for a
+  local check; the agents reached web search only, not Wikipedia, city maps or OpenStreetMap); misplaced labels
+  corrected ("Arizona City (North)" is rural land between Maricopa and Casa Grande, "Northeast Eloy (East)" is Picacho,
+  the Harmony Villa area is Dreamland Villa) and obscure subdivision qualifiers replaced. Not changed: the area named
+  "Rio Verde" also takes in the Salt River and Fort McDowell reservation land east of Scottsdale.
+
+**Install** (`install45.sh`: `prep45.py`, `release30.py` with `GEO_VERSION=3.14 PILOT_OUT=out45r`, release, units,
+pops, `check_metros.py`, all ok). 789 tracts changed piece; frozen as pieces release 3.14. Result: 124 sub-metros,
+646 districts (643 outside Puerto Rico), 2,183 sub-districts, 13,681 community areas, 3,595 atlas units (3,517
+outside Puerto Rico: 2,975 counties whole and 169 counties as 542 pieces).
+
+**Downstream** as in 3.13 (`OLD_RELEASE=3.13 NEW_RELEASE=3.14`, old units in `regions/pilot/base313/`), with
+`PIECES_ACCEPT_DRIFT=1`, `IAPD_FEED` set to the 21 December adviser feed and the Michigan bank holding company kept at
+its 3.12 placement, as in 3.13.
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed.
+
 ## Geography release 3.13 (2026-12-22): the Miami review
 
 Source: the metro-by-metro review of Miami (`regions/pilot/mia_review/`: diagnostics, draft builder, naming pass,
