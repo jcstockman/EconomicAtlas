@@ -1551,7 +1551,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 38060-SD001,38060,Maricopa,6415,36198,3037,0.18,0.084,0.473,Bedroom,Very low
 38060-SD007,38060,Queen Creek,27292,37837,4111,0.72,0.109,0.151,Residential,Low
 38060-SD016,38060,Peoria,47620,102675,8419,0.46,0.082,0.177,Bedroom,Very low
-38060-SD017,38060,Glendale,90154,114991,13036,0.78,0.113,0.145,Residential,Low
+38060-SD017,38060,South & Central Glendale,47912,65964,5100,0.73,0.077,0.106,Residential,Very low
 38060-SD019,38060,Goodyear,42367,52821,5631,0.8,0.107,0.133,Balanced,Low
 38060-SD022,38060,Avondale & Tolleson,49082,59714,5316,0.82,0.089,0.108,Balanced,Very low
 38060-SD033,38060,"Florence, Coolidge & Eloy",29147,56687,9836,0.51,0.174,0.337,Residential,Moderate
@@ -1561,26 +1561,30 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 38060-SD037,38060,"Buckeye, Wickenburg & Gila Bend",42527,94561,11525,0.45,0.122,0.271,Bedroom,Low
 38060-SD038,38060,Surprise & Sun City West,34722,80174,9452,0.43,0.118,0.272,Bedroom,Low
 38060-SD039,38060,"Sun City, El Mirage & Youngtown",16457,34813,1854,0.47,0.053,0.113,Bedroom,Very low
-38060-SD040,38060,Mesa: Downtown & West,56090,55806,5811,1.01,0.104,0.104,Balanced,Low
+38060-SD040,38060,Mesa: Downtown & West,91557,72570,9752,1.26,0.134,0.107,Job-rich,Low
 38060-SD041,38060,"Mesa: Central, East & Northeast",88125,113122,14628,0.78,0.129,0.166,Residential,Low
-38060-SD042,38060,Gilbert: North,86674,84153,11547,1.03,0.137,0.133,Balanced,Low
+38060-SD042,38060,Gilbert: North,51207,67389,5940,0.76,0.088,0.116,Residential,Very low
 38060-SD043,38060,Gilbert: South,25412,57008,3253,0.45,0.057,0.128,Bedroom,Very low
 38060-SD044,38060,Mesa: Far East,29811,83787,5134,0.36,0.061,0.172,Bedroom,Very low
-38060-SD045,38060,Phoenix: Deer Valley,47099,89342,5716,0.53,0.064,0.121,Residential,Very low
+38060-SD045,38060,Phoenix: Deer Valley & Moon Valley,54206,81982,6031,0.66,0.074,0.111,Residential,Very low
 38060-SD046,38060,Phoenix: Alhambra & North Central,72301,87563,6988,0.83,0.08,0.097,Balanced,Very low
-38060-SD047,38060,Phoenix: North Mountain & Moon Valley,154292,124069,19090,1.24,0.154,0.124,Balanced,Moderate
-38060-SD048,38060,Phoenix: Desert View & Paradise Valley,82830,76386,8632,1.08,0.113,0.104,Balanced,Low
+38060-SD047,38060,Phoenix: North Mountain & Sunnyslope,64875,62129,4793,1.04,0.077,0.074,Balanced,Very low
+38060-SD048,38060,Phoenix: Desert View & Desert Ridge,92445,69747,8322,1.33,0.119,0.09,Job-rich,Low
 38060-SD049,38060,Phoenix: Maryvale,27783,59736,2642,0.47,0.044,0.095,Bedroom,Very low
 38060-SD050,38060,Phoenix: Laveen & Estrella,94708,89010,11137,1.06,0.125,0.118,Balanced,Low
 38060-SD051,38060,Phoenix: Maryvale & West Alhambra,43409,39129,2724,1.11,0.07,0.063,Balanced,Very low
-38060-SD052,38060,Phoenix: Ahwatukee & South Mountain,95773,105798,10884,0.91,0.103,0.114,Balanced,Low
+38060-SD052,38060,Phoenix: Ahwatukee Foothills,21439,42845,2858,0.5,0.067,0.133,Residential,Very low
 38060-SD053,38060,Phoenix: Central City & Encanto,317139,56253,13834,5.64,0.246,0.044,Employment centre,High
 38060-SD054,38060,Phoenix: Camelback East,105465,52873,6800,1.99,0.129,0.064,Job-rich,Low
 38060-SD055,38060,Tempe,248126,87536,21171,2.83,0.242,0.085,Employment centre,High
-38060-SD056,38060,"Far North Scottsdale, Anthem & Cave Creek",59162,49768,7544,1.19,0.152,0.128,Balanced,Moderate
+38060-SD056,38060,"Far North Scottsdale, Carefree & Cave Creek",44353,23829,3499,1.86,0.147,0.079,Job-rich,Low
 38060-SD057,38060,Scottsdale & Fountain Hills,224395,112695,32714,1.99,0.29,0.146,Job-rich,High
 38060-SD058,38060,Chandler: North & Downtown,98935,86426,13264,1.14,0.153,0.134,Balanced,Moderate
 38060-SD059,38060,Chandler: South & Sun Lakes,58589,59613,6839,0.98,0.115,0.117,Balanced,Low
+38060-SD060,38060,North Glendale & Arrowhead,42242,49027,3854,0.86,0.079,0.091,Balanced,Very low
+38060-SD061,38060,Phoenix: Paradise Valley Village,68680,63370,6867,1.08,0.108,0.1,Balanced,Low
+38060-SD062,38060,Phoenix: South Mountain,74334,62953,5613,1.18,0.089,0.076,Balanced,Very low
+38060-SD063,38060,"Anthem, New River & North Gateway",18824,38508,3817,0.49,0.099,0.203,Bedroom,Very low
 38300-SD003,38300,"Murrysville, New Kensington & Lower Burrell",27674,42199,8570,0.66,0.203,0.31,Residential,Moderate
 38300-SD004,38300,"Kittanning, East Franklin & Manor",16147,30080,8327,0.54,0.277,0.516,Residential,High
 38300-SD012,38300,"New Castle, Neshannock & Shenango",26810,38213,14581,0.7,0.382,0.544,Residential,High
