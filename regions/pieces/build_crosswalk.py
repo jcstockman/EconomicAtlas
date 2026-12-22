@@ -38,8 +38,11 @@ def _open(url):
 # Frozen inputs (freeze_inputs.py, spec rule 6). Query answers from local-government hosts are snapshotted in
 # inputs/snapshot/ and read first; every other input (Census, LEHD) is pinned by SHA-256 in inputs/manifest.csv and
 # checked when read. PIECES_REFRESH=1 ignores the snapshot and the pins (to fetch newer sources on purpose).
+# PIECES_ACCEPT_DRIFT=1 (2026-12-22, rebuilding a lost cache) keeps the snapshot and the pins but, where a fresh
+# download no longer matches its pin, logs it to CACHE/drifted_inputs.tsv and goes on instead of stopping.
 INPUTS = os.path.join(HERE, "inputs")
 REFRESH = os.environ.get("PIECES_REFRESH") == "1"
+ACCEPT_DRIFT = os.environ.get("PIECES_ACCEPT_DRIFT") == "1"
 _PINS, _LOGGED = None, set()
 
 
@@ -68,7 +71,12 @@ def _use(kind, input_id, source, sha):
     """Log an input to CACHE/used_inputs.tsv (read by freeze_inputs.py) and check it against its pin."""
     pin = pins().get(input_id)
     if pin and pin != sha and not REFRESH:
-        raise SystemExit(f"input {input_id} ({source}) differs from its pinned SHA-256; set PIECES_REFRESH=1 to accept a newer source")
+        if not ACCEPT_DRIFT:
+            raise SystemExit(f"input {input_id} ({source}) differs from its pinned SHA-256; set PIECES_REFRESH=1 to accept a newer source")
+        if CACHE and ("drift", input_id) not in _LOGGED:
+            _LOGGED.add(("drift", input_id))
+            with open(os.path.join(CACHE, "drifted_inputs.tsv"), "a") as fh:
+                fh.write(f"{kind}\t{input_id}\t{source}\t{pin}\t{sha}\n")
     if input_id not in _LOGGED and CACHE:
         _LOGGED.add(input_id)
         with open(os.path.join(CACHE, "used_inputs.tsv"), "a") as fh:

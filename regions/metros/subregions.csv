@@ -1,10 +1,10 @@
 subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,district_view,work_inside
-12060-S12,12060,"Atlanta-Sandy Springs-Roswell, GA",Gwinnett & Barrow,curated,3.12 geography review,1117872,3,2,True,0.392
-12060-S13,12060,"Atlanta-Sandy Springs-Roswell, GA",Atlanta & DeKalb,curated,3.12 geography review,1487580,4,3,True,0.5504
+12060-S12,12060,"Atlanta-Sandy Springs-Roswell, GA",Gwinnett & Barrow,curated,kept,1117872,3,2,True,0.392
+12060-S13,12060,"Atlanta-Sandy Springs-Roswell, GA",Atlanta & DeKalb,curated,kept,1487580,4,3,True,0.5504
 12060-S14,12060,"Atlanta-Sandy Springs-Roswell, GA","Cherokee, Bartow & West Metro",curated,kept,941613,7,2,True,0.3191
 12060-S15,12060,"Atlanta-Sandy Springs-Roswell, GA",Southern Crescent,curated,kept,1364652,13,3,True,0.4189
 12060-S16,12060,"Atlanta-Sandy Springs-Roswell, GA",Cobb County,curated,kept,793345,2,2,True,0.3597
-12060-S17,12060,"Atlanta-Sandy Springs-Roswell, GA",North Fulton & Forsyth,curated,3.12 geography review,777120,5,2,True,0.4091
+12060-S17,12060,"Atlanta-Sandy Springs-Roswell, GA",North Fulton & Forsyth,curated,kept,777120,5,2,True,0.4091
 12420-S05,12420,"Austin-Round Rock-San Marcos, TX",Williamson & North Austin,curated,kept,1419760,7,4,True,0.4337
 12420-S06,12420,"Austin-Round Rock-San Marcos, TX",Central Austin & Hays,curated,kept,1201185,4,4,True,0.5851
 12580-S03,12580,"Baltimore-Columbia-Towson, MD",Baltimore County & Harford,curated,kept,1114096,3,3,True,0.4644
@@ -63,8 +63,9 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 31080-S27,31080,"Los Angeles-Long Beach-Anaheim, CA",Central Orange County & the Coast,curated,kept,1264521,3,3,True,0.3464
 31080-S28,31080,"Los Angeles-Long Beach-Anaheim, CA","Glendale, Burbank & Pasadena",curated,kept,701418,2,2,True,0.3461
 33100-S03,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Palm Beach,curated,kept,1575726,3,3,True,0.6633
-33100-S04,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Miami-Dade,curated,kept,2802029,5,5,True,0.7633
+33100-S04,33100,"Miami-Fort Lauderdale-West Palm Beach, FL","Miami, Hialeah & North Dade",curated,3.13 geography review,1628396,3,3,True,0.621
 33100-S05,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Broward,curated,kept,2013317,4,4,True,0.5965
+33100-S07,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Kendall & South Dade,curated,3.13 geography review,1173633,3,3,True,0.3955
 33460-S07,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Minneapolis & West Metro,curated,kept,2362272,14,6,True,0.7698
 33460-S08,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",St. Paul & East Metro,curated,kept,1428023,6,4,True,0.5502
 35620-S19,35620,"New York-Newark-Jersey City, NY-NJ",Suffolk County,curated,kept,1546090,3,3,True,0.5788

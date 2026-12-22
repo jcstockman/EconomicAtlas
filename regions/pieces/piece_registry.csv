@@ -349,10 +349,13 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12011-06,12011,12011050301,"Fort Lauderdale, Plantation & Sunrise",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12011-07,12011,12011090700,"Hollywood, Davie & Plantation",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
 12011-08,12011,12011010503,North Broward,active,3.1,3.1: a district part of its county (geography release 3.1)
-12011-09,12011,12011050301,Fort Lauderdale & Central Broward,active,3.1,3.1: a district part of its county (geography release 3.1)
+12011-09,12011,12011050301,Fort Lauderdale & Central Broward,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.13: retired in the geography 3.13 re-cut
 12011-10,12011,12011110361,Pembroke Pines & Miramar,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-12011-11,12011,12011110361,"Hollywood, Pembroke Pines & Miramar",active,3.2,3.2: a district part of its county (geography release 3.2)
-12011-12,12011,12011070306,"Plantation, Sunrise, Davie & Weston",active,3.2,3.2: a district part of its county (geography release 3.2)
+12011-11,12011,12011110361,"Hollywood, Pembroke Pines & Miramar",retired,3.2,3.2: a district part of its county (geography release 3.2); 3.13: retired in the geography 3.13 re-cut
+12011-12,12011,12011070306,"Plantation, Sunrise, Davie & Weston",retired,3.2,3.2: a district part of its county (geography release 3.2); 3.13: retired in the geography 3.13 re-cut
+12011-13,12011,12011110361,"Davie, Weston, Pembroke Pines & Miramar",active,3.13,3.13: a district part of its county (geography release 3.13)
+12011-14,12011,12011090700,Fort Lauderdale & Hollywood,active,3.13,3.13: a district part of its county (geography release 3.13)
+12011-15,12011,12011050301,"Lauderhill, Plantation, Sunrise & Tamarac",active,3.13,3.13: a district part of its county (geography release 3.13)
 12031-01,12031,12031014414,"Southside, Arlington & the Beaches",retired,1.0,"renamed 1.3.1 (was Southside, Arlington & Beaches): local review; 3.0: retired in the geography 3.0 re-cut"
 12031-02,12031,12031002702,"Downtown, Northside & Westside",retired,1.0,3.0: retired in the geography 3.0 re-cut
 12031-03,12031,12031013723,"Downtown, Northside & Westside",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -392,11 +395,16 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12086-08,12086,12086019902,"Kendall, Westchester & Coral Gables",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12086-09,12086,12086009803,North Dade & Miami Beach,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12086-10,12086,12086012701,"Hialeah, Doral & South Dade",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-12086-11,12086,12086003710,City of Miami,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
-12086-12,12086,12086019902,"Kendall, Westchester & Coral Gables",active,3.1,3.1: a district part of its county (geography release 3.1)
-12086-13,12086,12086012701,"Hialeah, Doral & Miami Lakes",active,3.1,3.1: a district part of its county (geography release 3.1)
-12086-14,12086,12086009803,North Dade & Miami Beach,active,3.1,3.1: a district part of its county (geography release 3.1)
+12086-11,12086,12086003710,City of Miami,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.13: retired in the geography 3.13 re-cut
+12086-12,12086,12086019902,"Kendall, Westchester & Coral Gables",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.13: retired in the geography 3.13 re-cut
+12086-13,12086,12086012701,"Hialeah, Doral & Miami Lakes",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.13: retired in the geography 3.13 re-cut
+12086-14,12086,12086009803,North Dade & Miami Beach,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.13: retired in the geography 3.13 re-cut
 12086-15,12086,12086011015,South Dade,active,3.1,3.1: a district part of its county (geography release 3.1)
+12086-16,12086,12086003710,"Miami, Miami Beach & Key Biscayne",active,3.13,3.13: a district part of its county (geography release 3.13)
+12086-17,12086,12086009803,"North Dade, Opa-locka & Aventura",active,3.13,3.13: a district part of its county (geography release 3.13)
+12086-18,12086,12086012701,"Hialeah, Doral & Miami Lakes",active,3.13,3.13: a district part of its county (geography release 3.13)
+12086-19,12086,12086019902,"Kendall, the Hammocks & Kendale Lakes",active,3.13,3.13: a district part of its county (geography release 3.13)
+12086-20,12086,12086009015,"Coral Gables, Westchester & Sweetwater",active,3.13,3.13: a district part of its county (geography release 3.13)
 12095-01,12095,12095013603,Orlando & East Orange,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 12095-02,12095,12095014814,West Orange & Tourist Corridor,retired,1.0,3.0: retired in the geography 3.0 re-cut
 12095-03,12095,12095014601,Pine Hills & West Orlando,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -414,8 +422,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12099-03,12099,12099007774,"Boca Raton, Delray Beach & Boynton Beach",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12099-04,12099,12099007850,"West Palm Beach, Wellington & North County",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12099-05,12099,12099007850,"West Palm Beach, Jupiter & Wellington",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
-12099-06,12099,12099004815,"Greenacres, Boynton Beach & Boca Raton",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
-12099-07,12099,12099007774,"West Boca, West Delray & West Boynton",active,3.1,3.1: a district part of its county (geography release 3.1)
+12099-06,12099,12099004815,"Greenacres, Boynton Beach & Boca Raton",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.13: retired in the geography 3.13 re-cut
+12099-07,12099,12099007774,"West Boca, West Delray & West Boynton",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.13: retired in the geography 3.13 re-cut
+12099-08,12099,12099005946,"Boynton Beach, Greenacres & Lake Worth",active,3.13,3.13: a district part of its county (geography release 3.13)
+12099-09,12099,12099007774,Boca Raton & Delray Beach,active,3.13,3.13: a district part of its county (geography release 3.13)
 12103-01,12103,12103024505,St. Petersburg & South Pinellas,retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
 12103-02,12103,12103027404,Clearwater & North Pinellas,active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
 12103-03,12103,12103025207,Greater Largo,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut

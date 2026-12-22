@@ -1,0 +1,329 @@
+flag,op,a,b,name,note
+MIA,new_sd,12011-02-01108-03;33100-SD040-01;33100-SD040-03;33100-SD040-04,33100-D39,Fort Lauderdale: Northwest & West,Miami review: P-SD-FW
+MIA,new_sd,12086-03-08601-04;12086-03-08607-03;12086-03-08607-04;12086-03-08607-06;12086-03-08609-02;12086-03-08609-04;33100-SD034-03;33100-SD035-01;33100-SD035-02;33100-SD035-06,33100-D34,Hialeah: North & Hialeah Gardens,Miami review: P-SD-HN
+MIA,new_sd,12086-04-08613-01;12086-04-08613-04;12086-04-08615-01;12086-04-08615-02;12086-04-08615-04;12086-04-08615-05;12086-04-08615-06;33100-SD041-01;33100-SD041-02;33100-SD041-03;33100-SD042-01;33100-SD042-02;33100-SD042-04;33100-SD043-01;33100-SD043-02;33100-SD044-01,33100-D31,Miami: Little Havana & Flagami,Miami review: P-SD-HV
+MIA,new_sd,12086-07-08611-01;12086-07-08611-03;33100-SD042-03;33100-SD044-02;33100-SD044-03;33100-SD044-04,33100-D31,Miami: Little Haiti & Model City,Miami review: P-SD-LH
+MIA,new_sd,12099-01-09906-06;12099-01-09907-01;12099-01-09907-03;12099-01-09907-04;12099-01-09910-06;12099-02-09911-06;33100-SD010-03,33100-D40,West Delray,Miami review: P-SD-WD
+MIA,move_c,12086-04-08614-01,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-02,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-03,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-04,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-05,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-06,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-07,33100-SD046,,Miami review
+MIA,move_c,12086-04-08614-08,33100-SD046,,Miami review
+MIA,rename,subdistrict,33100-SD035,Hialeah: Downtown & Miami Springs,Miami review
+MIA,rename,subdistrict,33100-SD040,Fort Lauderdale: Downtown & Beaches,Miami review
+MIA,rename,subdistrict,33100-SD046,"Miami: Downtown, Brickell & Coconut Grove",Miami review
+MIA,rename,subdistrict,33100-SD079,West Boynton & West Greenacres,Miami review
+MIA,move_sd,33100-SD072,33100-D31,,Miami review
+MIA,move_sd,NEWSD3,33100-D31,,Miami review
+MIA,move_sd,NEWSD4,33100-D31,,Miami review
+MIA,move_sd,33100-SD016,33100-D33,,Miami review
+MIA,move_sd,33100-SD017,33100-D33,,Miami review
+MIA,move_sd,NEWSD2,33100-D34,,Miami review
+MIA,move_sd,33100-SD079,33100-D36,,Miami review
+MIA,move_sd,33100-SD059,33100-D37,,Miami review
+MIA,move_sd,33100-SD055,33100-D39,,Miami review
+MIA,move_sd,33100-SD056,33100-D39,,Miami review
+MIA,move_sd,NEWSD1,33100-D39,,Miami review
+MIA,move_sd,33100-SD013,33100-D40,,Miami review
+MIA,move_sd,33100-SD065,33100-D40,,Miami review
+MIA,move_sd,NEWSD5,33100-D40,,Miami review
+MIA,new_d,33100-SD049;33100-SD051;33100-SD052;33100-SD053,,"Coral Gables, Westchester & Sweetwater",Miami review: P-D-CG
+MIA,new_d,33100-SD036;33100-SD037;33100-SD076;33100-SD077,,"Lauderhill, Plantation, Sunrise & Tamarac",Miami review: P-D-LT
+MIA,rename,district,33100-D31,"Miami, Miami Beach & Key Biscayne",Miami review
+MIA,rename,district,33100-D32,"Kendall, the Hammocks & Kendale Lakes",Miami review
+MIA,rename,district,33100-D33,"Davie, Weston, Pembroke Pines & Miramar",Miami review
+MIA,rename,district,33100-D36,"Boynton Beach, Greenacres & Lake Worth",Miami review
+MIA,rename,district,33100-D37,"North Dade, Opa-locka & Aventura",Miami review
+MIA,rename,district,33100-D39,Fort Lauderdale & Hollywood,Miami review
+MIA,rename,district,33100-D40,Boca Raton & Delray Beach,Miami review
+MIA,move_d,33100-D32,33100-S07,Kendall & South Dade,Miami review
+MIA,move_d,33100-D41,33100-S07,,Miami review
+MIA,move_d,NEWD1,33100-S07,,Miami review
+MIA,rename,submetro,33100-S04,"Miami, Hialeah & North Dade",Miami review
+MIA,rename,community,12011-03-01104-02,Downtown Pompano Beach,Miami naming pass (check)
+MIA,rename,community,12011-03-01104-04,Pompano Beach (Airpark),Miami naming pass (check)
+MIA,rename,community,33100-SD004-01,Palm Aire,Miami naming pass (check)
+MIA,rename,community,33100-SD004-02,Pompano Highlands & Cresthaven,Miami naming pass (check)
+MIA,rename,community,33100-SD004-03,Lauderdale-by-the-Sea & Pompano Pier,Miami naming pass (check)
+MIA,rename,community,12011-01-01111-03,Pembroke Falls,Miami naming pass (check)
+MIA,rename,community,12011-01-01111-04,Century Village Pembroke Pines,Miami naming pass (check)
+MIA,rename,community,12011-01-01111-05,Pembroke Pines (Raintree),Miami naming pass (check)
+MIA,rename,community,12011-01-01111-06,Pembroke Pines (C.B. Smith Park),Miami naming pass
+MIA,rename,community,12011-01-01113-02,Pembroke Pines (North Perry Airport),Miami naming pass
+MIA,rename,community,33100-SD016-01,Chapel Trail,Miami naming pass (check)
+MIA,rename,community,33100-SD016-02,Pembroke Pines (Academic Village),Miami naming pass (check)
+MIA,rename,community,33100-SD016-03,Pembroke Shores,Miami naming pass (check)
+MIA,rename,community,33100-SD016-04,Pembroke Isles,Miami naming pass (check)
+MIA,rename,community,33100-SD016-05,Pasadena Lakes,Miami naming pass (check)
+MIA,rename,community,33100-SD016-06,Pembroke Pines (Broward College),Miami naming pass (check)
+MIA,rename,community,12011-01-01112-04,Miramar Park,Miami naming pass (check)
+MIA,rename,community,12011-01-01112-05,Monarch Lakes,Miami naming pass (check)
+MIA,rename,community,12011-01-01114-02,Welwyn Park,Miami naming pass (check)
+MIA,rename,community,33100-SD017-01,Sunset Lakes,Miami naming pass (check)
+MIA,rename,community,33100-SD017-02,Silver Lakes,Miami naming pass (check)
+MIA,rename,community,33100-SD017-03,Miramar (Flamingo Road),Miami naming pass (check)
+MIA,rename,community,33100-SD017-04,Historic Miramar,Miami naming pass (check)
+MIA,rename,community,33100-SD017-05,Miramar (Miramar Parkway),Miami naming pass (check)
+MIA,rename,community,12011-02-01106-03,Sunrise Lakes,Miami naming pass (check)
+MIA,rename,community,12011-02-01106-04,Welleby & Springtree,Miami naming pass (check)
+MIA,rename,community,33100-SD036-01,Sunrise (Sawgrass Mills),Miami naming pass
+MIA,rename,community,33100-SD036-02,Sunrise Golf Village West,Miami naming pass (check)
+MIA,rename,community,33100-SD036-03,Sunrise Golf Village East,Miami naming pass (check)
+MIA,rename,community,33100-SD036-04,Sunrise (Sunrise Boulevard),Miami naming pass (check)
+MIA,rename,community,12011-02-01106-02,Plantation Acres,Miami naming pass
+MIA,rename,community,12011-02-01106-05,Plantation Midtown & Jacaranda,Miami naming pass (check)
+MIA,rename,community,12011-02-01106-06,Plantation (Lauderdale West),Miami naming pass (check)
+MIA,rename,community,33100-SD037-01,Plantation Park & Plantation Isles,Miami naming pass (check)
+MIA,rename,community,12011-02-01108-06,Croissant Park & Rio Vista,Miami naming pass (check)
+MIA,rename,community,33100-SD040-01,Melrose Park,Miami naming pass (check)
+MIA,rename,community,33100-SD040-02,Riverland & River Oaks,Miami naming pass (check)
+MIA,rename,community,33100-SD040-03,Lauderdale Manors & Lake Ridge,Miami naming pass (check)
+MIA,rename,community,33100-SD040-04,Sailboat Bend & Riverside Park,Miami naming pass (check)
+MIA,rename,community,33100-SD040-05,Imperial Point,Miami naming pass
+MIA,rename,community,33100-SD040-06,Coral Ridge,Miami naming pass
+MIA,rename,community,33100-SD040-07,Coral Ridge Country Club Estates,Miami naming pass (check)
+MIA,rename,community,12011-01-01117-02,Bonaventure & Weston Hills,Miami naming pass (check)
+MIA,rename,community,12011-01-01117-03,Davie (Long Key Natural Area),Miami naming pass (check)
+MIA,rename,community,12011-04-01110-02,Davie (Pine Island Road),Miami naming pass (check)
+MIA,rename,community,12011-04-01110-03,Davie (Nova Southeastern University),Miami naming pass
+MIA,rename,community,33100-SD015-01,Weston (Weston Regional Park),Miami naming pass (check)
+MIA,rename,community,33100-SD015-02,Weston (Town Center),Miami naming pass (check)
+MIA,rename,community,33100-SD018-01,Davie (Flamingo Gardens),Miami naming pass
+MIA,rename,community,33100-SD018-02,Cooper City (Brian Piccolo Park),Miami naming pass (check)
+MIA,rename,community,33100-SD018-03,Davie (Tree Tops Park),Miami naming pass
+MIA,rename,community,33100-SD018-04,Cooper City (Monterra),Miami naming pass (check)
+MIA,rename,community,33100-SD018-05,Downtown Davie & Broadview Park,Miami naming pass (check)
+MIA,rename,community,12011-01-01113-03,Boulevard Heights,Miami naming pass (check)
+MIA,rename,community,12011-01-01113-04,Hillcrest,Miami naming pass (check)
+MIA,rename,community,12011-01-01113-05,Hollywood Hills,Miami naming pass (check)
+MIA,rename,community,12011-04-01109-02,Dania Beach (Griffin Road),Miami naming pass (check)
+MIA,rename,community,12011-04-01109-03,Emerald Hills,Miami naming pass (check)
+MIA,rename,community,33100-SD019-01,Driftwood Estates,Miami naming pass (check)
+MIA,rename,community,33100-SD019-02,Driftwood,Miami naming pass (check)
+MIA,rename,community,33100-SD019-03,North Central Hollywood,Miami naming pass (check)
+MIA,rename,community,33100-SD019-04,Downtown Dania Beach,Miami naming pass (check)
+MIA,rename,community,33100-SD019-05,Hollywood Beach & Hollywood Lakes,Miami naming pass
+MIA,rename,community,12011-01-01114-03,West Park & Pembroke Park,Miami naming pass
+MIA,rename,community,12011-01-01114-04,Hallandale Beach (Gulfstream Park),Miami naming pass (check)
+MIA,rename,community,33100-SD019-06,Golden Isles & Three Islands,Miami naming pass
+MIA,rename,community,12011-03-01101-01,Parkland Golf & Country Club,Miami naming pass (check)
+MIA,rename,community,12011-03-01101-03,Heron Bay & Cypress Head,Miami naming pass (check)
+MIA,rename,community,12011-03-01115-01,Coral Springs (Westchester),Miami naming pass (check)
+MIA,rename,community,33100-SD001-01,Eagle Trace,Miami naming pass (check)
+MIA,rename,community,33100-SD001-02,Turtle Run,Miami naming pass (check)
+MIA,rename,community,33100-SD001-03,Coral Springs (Mullins Park),Miami naming pass (check)
+MIA,rename,community,33100-SD001-04,Coral Springs (Coral Square),Miami naming pass (check)
+MIA,rename,community,33100-SD001-05,Downtown Coral Springs,Miami naming pass (check)
+MIA,rename,community,33100-SD001-06,Ramblewood,Miami naming pass (check)
+MIA,rename,community,33100-SD001-07,Coral Springs (Royal Palm Boulevard),Miami naming pass (check)
+MIA,rename,community,33100-SD001-08,Forest Hills,Miami naming pass (check)
+MIA,rename,community,33100-SD001-09,Wyndham Lakes,Miami naming pass (check)
+MIA,rename,community,33100-SD001-10,Coral Springs (Sample Road),Miami naming pass (check)
+MIA,rename,community,12011-03-01102-01,Margate Estates,Miami naming pass (check)
+MIA,rename,community,12011-03-01102-03,Margate (City Center),Miami naming pass (check)
+MIA,rename,community,12011-03-01102-04,Wynmoor,Miami naming pass (check)
+MIA,rename,community,33100-SD001-11,Coconut Creek (Butterfly World),Miami naming pass (check)
+MIA,rename,community,33100-SD002-06,Holiday Springs,Miami naming pass (check)
+MIA,rename,community,33100-SD002-09,Oriole Gardens,Miami naming pass (check)
+MIA,rename,community,33100-SD002-10,Coral Gate & Coral Lake,Miami naming pass (check)
+MIA,rename,community,12011-03-01103-01,Deer Creek,Miami naming pass (check)
+MIA,rename,community,33100-SD003-01,Century Village East,Miami naming pass (check)
+MIA,rename,community,33100-SD003-02,Crystal Lake,Miami naming pass (check)
+MIA,rename,community,33100-SD003-03,Deerfield Beach (Dixie Highway),Miami naming pass (check)
+MIA,rename,community,33100-SD003-04,The Cove & Deerfield Beach Island,Miami naming pass (check)
+MIA,rename,community,12011-03-01102-05,North Lauderdale (Kimberly Boulevard),Miami naming pass (check)
+MIA,rename,community,33100-SD002-01,Tamarac (Tamarac Sports Complex),Miami naming pass (check)
+MIA,rename,community,33100-SD002-02,Tamarac (Colony West),Miami naming pass (check)
+MIA,rename,community,33100-SD002-03,Tamarac (Commercial Boulevard),Miami naming pass (check)
+MIA,rename,community,33100-SD002-04,Woodmont,Miami naming pass (check)
+MIA,rename,community,33100-SD002-05,North Lauderdale (City Hall),Miami naming pass (check)
+MIA,rename,community,33100-SD002-07,Mainlands & The Woodlands,Miami naming pass (check)
+MIA,rename,community,33100-SD002-08,North Lauderdale (McNab Road),Miami naming pass (check)
+MIA,rename,community,12011-02-01107-02,Inverrary,Miami naming pass
+MIA,rename,community,12011-02-01107-03,Lauderhill (City Hall),Miami naming pass (check)
+MIA,rename,community,33100-SD038-01,Lauderhill (University Drive),Miami naming pass (check)
+MIA,rename,community,33100-SD038-02,Lauderhill (Lauderhill Mall),Miami naming pass (check)
+MIA,rename,community,33100-SD038-03,Lauderhill (Central Broward Park),Miami naming pass (check)
+MIA,rename,community,33100-SD039-01,Lauderdale Lakes,Miami naming pass
+MIA,rename,community,33100-SD039-02,Fort Lauderdale (Executive Airport),Miami naming pass (check)
+MIA,rename,community,33100-SD039-03,Lloyd Estates,Miami naming pass (check)
+MIA,rename,community,33100-SD039-04,Downtown Oakland Park,Miami naming pass (check)
+MIA,rename,community,33100-SD039-05,North Andrews Gardens,Miami naming pass (check)
+MIA,rename,community,12086-01-08621-01,The Hammocks (West Kendall Baptist),Miami naming pass
+MIA,rename,community,12086-01-08621-06,Richmond West (SW 157th Avenue),Miami naming pass (check)
+MIA,rename,community,33100-SD005-01,The Hammocks (SW 120th Street),Miami naming pass (check)
+MIA,rename,community,33100-SD005-02,The Hammocks (Hammocks Town Center),Miami naming pass
+MIA,rename,community,33100-SD005-03,The Hammocks (Hammocks Boulevard),Miami naming pass (check)
+MIA,rename,community,33100-SD005-04,The Hammocks (Lindgren Road),Miami naming pass
+MIA,rename,community,33100-SD005-05,Richmond West (Eureka Drive),Miami naming pass (check)
+MIA,rename,community,12086-03-08601-04,Hialeah Heights,Miami naming pass (check)
+MIA,rename,community,12086-03-08607-03,Hialeah (Westland Mall),Miami naming pass (check)
+MIA,rename,community,12086-03-08607-04,Hialeah (Hialeah-Miami Lakes High),Miami naming pass
+MIA,rename,community,12086-03-08607-06,Hialeah (Bucky Dent Park),Miami naming pass (check)
+MIA,rename,community,12086-03-08609-02,Hialeah (Milander Park),Miami naming pass (check)
+MIA,rename,community,12086-03-08609-04,Hialeah (Hialeah Senior High),Miami naming pass (check)
+MIA,rename,community,33100-SD035-01,Hialeah (West),Miami naming pass (check)
+MIA,rename,community,33100-SD035-02,Hialeah (Palmetto Expressway),Miami naming pass (check)
+MIA,rename,community,33100-SD035-03,Holiday Acres,Miami naming pass (check)
+MIA,rename,community,33100-SD035-04,Holiday Acres (North),Miami naming pass (check)
+MIA,rename,community,33100-SD035-05,Holiday Acres (South),Miami naming pass (check)
+MIA,rename,community,33100-SD035-06,Hialeah (Amelia Earhart Park),Miami naming pass (check)
+MIA,rename,community,33100-SD035-07,Hialeah (Okeechobee Road),Miami naming pass (check)
+MIA,rename,community,33100-SD035-08,Downtown Hialeah,Miami naming pass (check)
+MIA,rename,community,33100-SD035-09,Hialeah (Hialeah Park),Miami naming pass
+MIA,rename,community,33100-SD035-10,Hialeah (Leah Arts District),Miami naming pass (check)
+MIA,rename,community,12086-04-08615-02,Grapeland Heights,Miami naming pass
+MIA,rename,community,33100-SD041-01,Flagami,Miami naming pass
+MIA,rename,community,33100-SD041-02,Fairlawn,Miami naming pass (check)
+MIA,rename,community,33100-SD041-03,Kinloch & West Flagler,Miami naming pass (check)
+MIA,rename,community,12086-04-08613-01,Sewell Park,Miami naming pass
+MIA,rename,community,33100-SD042-01,Melrose,Miami naming pass (check)
+MIA,rename,community,33100-SD042-02,Curtis Park,Miami naming pass (check)
+MIA,rename,community,33100-SD042-03,Allapattah & Earlington Heights,Miami naming pass (check)
+MIA,rename,community,33100-SD042-04,Little Havana (Marlins Ballpark),Miami naming pass
+MIA,rename,community,33100-SD043-01,Little Havana (Calle Ocho),Miami naming pass
+MIA,rename,community,33100-SD043-02,Riverside,Miami naming pass (check)
+MIA,rename,community,33100-SD044-01,Civic Center & Spring Garden,Miami naming pass (check)
+MIA,rename,community,33100-SD044-02,Overtown & Wynwood,Miami naming pass (check)
+MIA,rename,community,33100-SD044-03,Little Haiti & Buena Vista,Miami naming pass (check)
+MIA,rename,community,33100-SD044-04,Little River,Miami naming pass (check)
+MIA,rename,community,33100-SD044-05,Midtown & Omni,Miami naming pass (check)
+MIA,rename,community,33100-SD044-06,Edgewater,Miami naming pass (check)
+MIA,rename,community,33100-SD031-03,West Kendall (Miller Drive),Miami naming pass (check)
+MIA,rename,community,33100-SD031-04,West Kendall (Coral Way),Miami naming pass (check)
+MIA,rename,community,33100-SD031-05,Lago Mar,Miami naming pass (check)
+MIA,rename,community,33100-SD031-06,West Kendall (Braddock High),Miami naming pass (check)
+MIA,rename,community,12086-01-08619-03,Kendale Lakes (SW 137th Avenue),Miami naming pass (check)
+MIA,rename,community,12086-01-08619-05,Kendale Lakes (SW 127th Avenue),Miami naming pass (check)
+MIA,rename,community,33100-SD006-01,Kendall West (Sunset Drive),Miami naming pass (check)
+MIA,rename,community,33100-SD006-02,Lakes of the Meadow,Miami naming pass (check)
+MIA,rename,community,33100-SD006-03,Kendall West (Kendall Drive),Miami naming pass
+MIA,rename,community,33100-SD006-04,Westwind Lakes,Miami naming pass (check)
+MIA,rename,community,33100-SD006-05,Kendale Lakes (Miller Drive),Miami naming pass
+MIA,rename,community,12086-01-08618-03,Tamiami (Coral Way),Miami naming pass
+MIA,rename,community,12086-03-08608-01,Tamiami (West Flagler),Miami naming pass
+MIA,rename,community,33100-SD006-06,Tamiami (Bird Road),Miami naming pass
+MIA,rename,community,12086-05-08616-04,Kendall (The Falls),Miami naming pass
+MIA,rename,community,12086-05-08620-01,Kendall (Indian Hammocks Park),Miami naming pass (check)
+MIA,rename,community,12086-05-08620-05,Dadeland,Miami naming pass (check)
+MIA,rename,community,33100-SD008-01,The Crossings,Miami naming pass
+MIA,rename,community,33100-SD009-03,Olympia Heights,Miami naming pass
+MIA,rename,community,12086-03-08608-04,Fontainebleau (FIU Engineering),Miami naming pass (check)
+MIA,rename,community,33100-SD009-01,Fontainebleau (SW 97th Avenue),Miami naming pass (check)
+MIA,rename,community,33100-SD009-02,Fontainebleau Park,Miami naming pass (check)
+MIA,rename,community,33100-SD009-04,Fontainebleau (Mall of the Americas),Miami naming pass
+MIA,rename,community,33100-SD009-05,Fontainebleau (NW 87th Avenue),Miami naming pass (check)
+MIA,rename,community,12086-05-08617-01,Westchester (Bird Road),Miami naming pass
+MIA,rename,community,12086-05-08617-02,Westchester (Coral Way),Miami naming pass
+MIA,rename,community,12086-05-08617-03,Westchester (Tropical Park),Miami naming pass
+MIA,rename,community,12086-05-08616-02,North Gables & Miracle Mile,Miami naming pass (check)
+MIA,rename,community,33100-SD009-07,Coral Terrace,Miami naming pass
+MIA,rename,community,33100-SD009-09,West Miami & Granada,Miami naming pass (check)
+MIA,rename,community,33100-SD009-10,Coral Gables (Biltmore),Miami naming pass
+MIA,rename,community,33100-SD009-11,Cocoplum & Gables by the Sea,Miami naming pass (check)
+MIA,rename,community,12086-03-08610-02,Doral Park & Doral Isles,Miami naming pass (check)
+MIA,rename,community,33100-SD034-01,Doral (Legacy Park),Miami naming pass (check)
+MIA,rename,community,33100-SD034-02,Doral (Doral Glades Park),Miami naming pass (check)
+MIA,rename,community,33100-SD034-04,Downtown Doral,Miami naming pass (check)
+MIA,rename,community,12086-03-08601-03,Country Club (Country Club of Miami),Miami naming pass (check)
+MIA,rename,community,33100-SD020-01,Country Club (NW 87th Avenue),Miami naming pass (check)
+MIA,rename,community,33100-SD020-02,Country Club (Red Road),Miami naming pass (check)
+MIA,rename,community,12086-02-08606-03,West Little River (Northside),Miami naming pass (check)
+MIA,rename,community,12086-02-08606-05,West Little River (MDC North Campus),Miami naming pass (check)
+MIA,rename,community,12086-02-08602-04,Lake Lucerne,Miami naming pass (check)
+MIA,rename,community,33100-SD021-01,Myrtle Grove,Miami naming pass (check)
+MIA,rename,community,33100-SD021-02,Carol City,Miami naming pass (check)
+MIA,rename,community,33100-SD021-03,Opa-locka North & Bunche Park,Miami naming pass (check)
+MIA,rename,community,33100-SD021-04,Scott Lake,Miami naming pass (check)
+MIA,rename,community,33100-SD021-05,Miami Gardens (Hard Rock Stadium),Miami naming pass
+MIA,rename,community,33100-SD021-06,Norland,Miami naming pass (check)
+MIA,rename,community,12086-02-08603-01,Uleta,Miami naming pass (check)
+MIA,rename,community,12086-02-08603-03,Sky Lake,Miami naming pass (check)
+MIA,rename,community,12086-02-08603-05,North Miami Beach (163rd Street),Miami naming pass (check)
+MIA,rename,community,33100-SD021-07,Biscayne Gardens,Miami naming pass (check)
+MIA,rename,community,33100-SD021-08,Ives Estates (I-95),Miami naming pass (check)
+MIA,rename,community,33100-SD021-10,Ives Estates (Ives Estates Park),Miami naming pass
+MIA,rename,community,33100-SD024-02,Eastern Shores & Greynolds Park,Miami naming pass (check)
+MIA,rename,community,12086-02-08605-02,North Miami (NW 7th Avenue),Miami naming pass (check)
+MIA,rename,community,33100-SD022-05,Miami Shores,Miami naming pass
+MIA,rename,community,33100-SD023-01,Downtown North Miami,Miami naming pass (check)
+MIA,rename,community,33100-SD023-02,North Miami (Enchanted Forest),Miami naming pass (check)
+MIA,rename,community,33100-SD023-03,Sans Souci & Keystone Point,Miami naming pass (check)
+MIA,rename,community,33100-SD024-03,Aventura (Founders Park),Miami naming pass (check)
+MIA,rename,community,33100-SD024-04,Aventura (Aventura Mall),Miami naming pass
+MIA,rename,community,33100-SD024-05,Aventura (Country Club Drive),Miami naming pass (check)
+MIA,rename,community,12086-07-08612-05,Mid-Beach,Miami naming pass
+MIA,rename,community,33100-SD025-02,West Avenue & Flamingo Park,Miami naming pass
+MIA,rename,community,33100-SD025-03,South of Fifth & Ocean Drive,Miami naming pass
+MIA,rename,community,33100-SD025-04,Normandy Isles,Miami naming pass
+MIA,rename,community,33100-SD025-05,City Center & Collins Park,Miami naming pass
+MIA,rename,community,33100-SD031-01,Redland & Everglades,Miami naming pass (check)
+MIA,rename,community,33100-SD032-01,Homestead (Redland Road),Miami naming pass (check)
+MIA,rename,community,33100-SD032-03,Downtown Homestead,Miami naming pass
+MIA,rename,community,33100-SD032-04,Homestead (Campbell Drive),Miami naming pass (check)
+MIA,rename,community,33100-SD032-05,Homestead (Air Base),Miami naming pass (check)
+MIA,rename,community,33100-SD032-06,Keys Gate,Miami naming pass (check)
+MIA,rename,community,33100-SD033-01,Leisure City (Modello Park),Miami naming pass (check)
+MIA,rename,community,33100-SD033-03,Naranja (Allapattah Road),Miami naming pass (check)
+MIA,rename,community,12086-06-08623-03,Lakes by the Bay,Miami naming pass
+MIA,rename,community,33100-SD007-03,Cutler Ridge & Saga Bay,Miami naming pass
+MIA,rename,community,12099-01-09908-05,Boca Raton (Town Center),Miami naming pass
+MIA,rename,community,12099-01-09908-06,Boca Raton (Camino Real),Miami naming pass (check)
+MIA,rename,community,33100-SD013-01,Woodfield & Broken Sound,Miami naming pass (check)
+MIA,rename,community,33100-SD013-02,Boca Raton (FAU),Miami naming pass
+MIA,rename,community,33100-SD013-03,Boca Raton (Spanish River),Miami naming pass (check)
+MIA,rename,community,12099-02-09901-05,Abacoa,Miami naming pass
+MIA,rename,community,12099-02-09901-06,Juno Beach & Jupiter Inlet,Miami naming pass (check)
+MIA,rename,community,33100-SD027-01,Palm Beach Country Estates,Miami naming pass (check)
+MIA,rename,community,33100-SD027-02,Jupiter (Indiantown Road),Miami naming pass (check)
+MIA,rename,community,33100-SD027-04,Juno Ridge & Jonathan's Landing,Miami naming pass (check)
+MIA,rename,community,12099-02-09903-01,Palm Beach Lakes,Miami naming pass (check)
+MIA,rename,community,12099-02-09903-06,West Palm Beach (Palm Beach Outlets),Miami naming pass (check)
+MIA,rename,community,12099-02-09903-09,West Palm Beach (Dreher Park),Miami naming pass (check)
+MIA,rename,community,33100-SD030-01,Northwood,Miami naming pass
+MIA,rename,community,12099-02-09911-01,The Acreage,Miami naming pass
+MIA,rename,community,33100-SD026-04,The Acreage & Twenty Mile Bend,Miami naming pass (check)
+MIA,rename,community,33100-SD026-10,Bear Lakes & Ibis,Miami naming pass (check)
+MIA,rename,community,12099-01-09910-01,Wellington (Equestrian Preserve),Miami naming pass (check)
+MIA,rename,community,33100-SD026-06,Wellington (Town Center),Miami naming pass (check)
+MIA,rename,community,33100-SD026-07,La Mancha & Crestwood,Miami naming pass (check)
+MIA,rename,community,33100-SD026-08,Royal Palm Beach (Southern Blvd),Miami naming pass (check)
+MIA,rename,community,33100-SD026-09,Palm Beach Polo & Olympia,Miami naming pass (check)
+MIA,rename,community,12099-02-09902-02,BallenIsles & PGA National,Miami naming pass (check)
+MIA,rename,community,33100-SD029-01,Mirasol & Old Palm,Miami naming pass (check)
+MIA,rename,community,33100-SD029-02,Palm Beach Gardens (Gardens Mall),Miami naming pass
+MIA,rename,community,12099-02-09902-05,Riviera Beach & Singer Island,Miami naming pass
+MIA,rename,community,33100-SD029-03,North Palm Beach & Lake Park,Miami naming pass
+MIA,rename,community,33100-SD011-02,Golden Lakes,Miami naming pass (check)
+MIA,rename,community,33100-SD011-05,Greenacres (Forest Hill Blvd),Miami naming pass (check)
+MIA,rename,community,33100-SD011-06,Greenacres (Lake Worth Road),Miami naming pass (check)
+MIA,rename,community,33100-SD011-08,Palm Springs,Miami naming pass (check)
+MIA,rename,community,33100-SD028-01,Cresthaven,Miami naming pass (check)
+MIA,rename,community,33100-SD028-02,Lake Belvedere Estates,Miami naming pass (check)
+MIA,rename,community,33100-SD028-03,Forest Hill Village,Miami naming pass (check)
+MIA,rename,community,33100-SD028-04,Century Village,Miami naming pass
+MIA,rename,community,33100-SD028-05,Palm Beach Farms (Military Trail),Miami naming pass (check)
+MIA,rename,community,33100-SD028-07,Gun Club Estates,Miami naming pass (check)
+MIA,rename,community,12099-01-09907-06,The Set & Lake Ida,Miami naming pass (check)
+MIA,rename,community,33100-SD012-02,Delray Beach (Barwick Road),Miami naming pass (check)
+MIA,rename,community,33100-SD012-03,Delray Beach (Congress Avenue),Miami naming pass (check)
+MIA,rename,community,33100-SD012-04,Downtown Delray & Highland Beach,Miami naming pass (check)
+MIA,rename,community,33100-SD014-01,Boynton Beach (Quantum Park),Miami naming pass (check)
+MIA,rename,community,33100-SD014-02,Boynton Beach (Woolbright Road),Miami naming pass (check)
+MIA,rename,community,33100-SD014-03,Boynton Beach (Boynton Beach Blvd),Miami naming pass (check)
+MIA,rename,community,12099-02-09905-01,Downtown Lake Worth Beach,Miami naming pass (check)
+MIA,rename,community,33100-SD014-04,Lake Worth Beach (Lake Osborne),Miami naming pass (check)
+MIA,rename,community,33100-SD014-05,Tropical Ridge & Royal Poinciana,Miami naming pass (check)
+MIA,rename,community,12099-01-09905-01,Lakeview Estates & Lantern Key,Miami naming pass (check)
+MIA,rename,community,12099-01-09906-01,Aberdeen,Miami naming pass (check)
+MIA,rename,community,12099-01-09906-02,West Boynton (Hypoluxo Road),Miami naming pass (check)
+MIA,rename,community,12099-01-09907-03,Villages of Oriole,Miami naming pass (check)
+MIA,rename,community,12099-01-09910-05,Bellaggio & Lacuna,Miami naming pass (check)
+MIA,rename,community,12099-01-09910-06,Agricultural Reserve,Miami naming pass (check)
+MIA,rename,community,33100-SD010-03,West Delray (Linton Boulevard),Miami naming pass (check)
+MIA,rename,community,33100-SD011-01,Wycliffe & Sherbrooke,Miami naming pass (check)
+MIA,rename,community,12099-01-09909-01,Boca West,Miami naming pass (check)
+MIA,rename,community,12099-01-09909-06,West Boca (Boca Lago),Miami naming pass (check)

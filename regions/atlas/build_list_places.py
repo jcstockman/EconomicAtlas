@@ -158,6 +158,9 @@ def main():
             d = dict(zip(h, [x.strip() for x in row])); nm = re.sub(r" (city|town|village|CDP|borough|municipality)$", "", d["NAME"])
             gaz[(d["USPS"], norm(nm))].append(d["GEOID"]); gpt[d["GEOID"]] = (d["INTPTLAT"], d["INTPTLONG"])
     import build_finance_units as bf
+    # IAPD_FEED (2026-12-22): the compilation feeds are posted daily and taken down after some weeks; a rebuild after the
+    # pinned feed is gone may read a later one (it only locates the listed advisers by name, then by AUM)
+    bf.IAPD = os.environ.get("IAPD_FEED", bf.IAPD)
     inst = bf.fdic("institutions", "ACTIVE:1", "CERT,ASSET,RSSDHCR,CITYHCR,STALPHCR,CITY,STALP,STCNTY")
     hc = collections.defaultdict(lambda: [0.0, None, None])
     for i in inst:
