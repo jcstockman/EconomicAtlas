@@ -130,9 +130,9 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 12009-03,12009,"Brevard, Florida","Titusville, Viera & Merritt Island","Viera, Suntree & Rockledge / Merritt Island & the Beaches / Titusville, Port St. John & Mims",district_part,341227,358892
 12009-04,12009,"Brevard, Florida",Melbourne & Palm Bay,Palm Bay / Melbourne / West Melbourne & Grant-Valkaria,district_part,265385,305090
 12011-08,12011,"Broward, Florida",North Broward,Coral Springs & Parkland / Coconut Creek & Margate / Pompano Beach,district_part,504146,523268
-12011-09,12011,"Broward, Florida",Fort Lauderdale & Central Broward,Fort Lauderdale / Lauderhill & Lauderdale Lakes / Tamarac & North Lauderdale,district_part,474590,487513
-12011-11,12011,"Broward, Florida","Hollywood, Pembroke Pines & Miramar",Hollywood & Dania Beach / Pembroke Pines / Miramar,district_part,554538,574939
-12011-12,12011,"Broward, Florida","Plantation, Sunrise, Davie & Weston","Davie, Weston & Cooper City / Plantation / Sunrise",district_part,411101,427597
+12011-13,12011,"Broward, Florida","Davie, Weston, Pembroke Pines & Miramar","Davie, Weston & Cooper City / Pembroke Pines / Miramar",district_part,530443,551332
+12011-14,12011,"Broward, Florida",Fort Lauderdale & Hollywood,Hollywood & Dania Beach / Fort Lauderdale: Downtown & Beaches / Oakland Park & Wilton Manors,district_part,500138,514879
+12011-15,12011,"Broward, Florida","Lauderhill, Plantation, Sunrise & Tamarac",Lauderhill & Lauderdale Lakes / Tamarac & North Lauderdale / Plantation,district_part,409648,423839
 12031-07,12031,"Duval, Florida","Southside, Arlington & the Beaches",Jacksonville: Southside & Baymeadows / Jacksonville: San Jose & Mandarin / Jacksonville: Arlington & Regency,district_part,552523,588270
 12031-09,12031,"Duval, Florida","Jacksonville: Downtown, Westside & Northside",Jacksonville: Westside & Riverside / Jacksonville: Downtown & Springfield / Jacksonville: Highlands & Oceanway,district_part,393265,421461
 12031-10,12031,"Duval, Florida",West Jacksonville & Baker County,West Jacksonville & Baker County,district_part,49779,53232
@@ -148,19 +148,20 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 12071-03,12071,"Lee, Florida",Cape Coral,North Cape Coral & Pine Island / Cape Coral: South Cape,district_part,210198,254666
 12081-03,12081,"Manatee, Florida",Bradenton & West Manatee,"Bayshore Gardens, Palma Sola & Anna Maria / Bradenton / South Bradenton",district_part,231455,268492
 12081-04,12081,"Manatee, Florida","Parrish, Palmetto & Lakewood Ranch","Parrish, Palmetto & Ellenton / Lakewood Ranch",district_part,168255,199708
-12086-11,12086,"Miami-Dade, Florida",City of Miami,"Miami: Downtown, Edgewater & Little Haiti / Miami: Brickell, Coconut Grove & Flagami",district_part,458419,505842
-12086-12,12086,"Miami-Dade, Florida","Kendall, Westchester & Coral Gables","Kendall & The Crossings / Coral Gables, South Miami & Pinecrest / The Hammocks, Richmond West & Country Walk",district_part,734074,750509
-12086-13,12086,"Miami-Dade, Florida","Hialeah, Doral & Miami Lakes","Hialeah & Miami Springs / West Little River, Opa-locka & Brownsville / Country Club & Miami Lakes",district_part,565147,584351
-12086-14,12086,"Miami-Dade, Florida",North Dade & Miami Beach,"Miami Gardens / North Miami Beach & Golden Glades / Miami Beach, Surfside & Bay Harbor Islands",district_part,531849,538202
 12086-15,12086,"Miami-Dade, Florida",South Dade,"Homestead, Florida City & Leisure City / South Miami Heights, Princeton & Goulds / Cutler Bay & Palmetto Bay",district_part,412278,423125
+12086-16,12086,"Miami-Dade, Florida","Miami, Miami Beach & Key Biscayne","Miami: Little Havana & Flagami / Miami: Downtown, Brickell & Coconut Grove / Miami Beach, Surfside & Bay Harbor Islands",district_part,564817,610833
+12086-17,12086,"Miami-Dade, Florida","North Dade, Opa-locka & Aventura","Miami Gardens / North Miami Beach & Golden Glades / West Little River, Opa-locka & Brownsville",district_part,534797,544335
+12086-18,12086,"Miami-Dade, Florida","Hialeah, Doral & Miami Lakes",Hialeah: North & Hialeah Gardens / Hialeah: Downtown & Miami Springs / Country Club & Miami Lakes,district_part,455801,473228
+12086-19,12086,"Miami-Dade, Florida","Kendall, the Hammocks & Kendale Lakes","Kendall & The Crossings / The Hammocks, Richmond West & Country Walk / Kendale Lakes & Kendall West",district_part,406314,414617
+12086-20,12086,"Miami-Dade, Florida","Coral Gables, Westchester & Sweetwater","Coral Gables, South Miami & Pinecrest / Fountainebleau & Sweetwater / Westchester",district_part,327760,335891
 12095-08,12095,"Orange, Florida","West Orange, Apopka & Winter Park","Pine Hills, Apopka & Ocoee / Horizon West, Hunters Creek & Dr. Phillips / Winter Park & Maitland",district_part,561626,600323
 12095-09,12095,"Orange, Florida","Orlando, Meadow Woods & Lake Nona","Orlando: Downtown, Audubon Park & Conway / Orlando: MetroWest, Kirkman & Rosemont / Meadow Woods, Lake Nona & Southchase",district_part,516849,554918
 12095-10,12095,"Orange, Florida",East Orange & Alafaya,"Alafaya, Bithlo & Wedgefield / Azalea Park, Rio Pinar & Goldenrod / University",district_part,351433,372762
 12097-01,12097,"Osceola, Florida",Osceola County,"St. Cloud & Buenaventura Lakes / Poinciana, Four Corners & Celebration / Kissimmee",district_part,381751,473293
 12097-02,12097,"Osceola, Florida",Northwest Kissimmee,"Meadow Woods, Lake Nona & Oak Ridge",district_part,6905,8425
 12099-05,12099,"Palm Beach, Florida","West Palm Beach, Jupiter & Wellington","The Acreage & the Glades / Jupiter, Jupiter Farms & Tequesta / West Palm Beach & Palm Beach",district_part,555324,593129
-12099-06,12099,"Palm Beach, Florida","Greenacres, Boynton Beach & Boca Raton","Greenacres, Palm Springs & Haverhill / Boynton Beach / Boca Raton",district_part,529617,552631
-12099-07,12099,"Palm Beach, Florida","West Boca, West Delray & West Boynton",West Boynton & West Delray / West Boca,district_part,407250,429966
+12099-08,12099,"Palm Beach, Florida","Boynton Beach, Greenacres & Lake Worth","Greenacres, Palm Springs & Haverhill / West Boynton & West Greenacres / Boynton Beach",district_part,534292,559631
+12099-09,12099,"Palm Beach, Florida",Boca Raton & Delray Beach,West Boca / West Delray / Boca Raton,district_part,402575,422966
 12103-02,12103,"Pinellas, Florida",Clearwater & North Pinellas,"Palm Harbor & Dunedin / Clearwater / East Lake, Tarpon Springs & Safety Harbor",district_part,333251,325709
 12103-04,12103,"Pinellas, Florida","Largo, Pinellas Park & Seminole","Pinellas Park, Lealman & Seminole / Largo / Walsingham, Bardmoor & Treasure Island",district_part,334246,326667
 12103-05,12103,"Pinellas, Florida",St. Petersburg,"St. Petersburg / Gulfport, St. Pete Beach & South Pasadena",district_part,291610,296187
