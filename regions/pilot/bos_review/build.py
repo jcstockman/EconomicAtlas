@@ -149,7 +149,7 @@ def draft():
     new_sd(sc, 'P-SD-EB', 'Boston: East Boston & Charlestown', sc['sd2d'][dt],
            byname(dt, sc, 'East Boston (West)', 'East Boston (Southwest)', 'East Boston (Northeast)', 'Charlestown', 'Logan Airport'))
     move(sc, sb, dt); sc['sdn'][dt] = 'Boston: Downtown, Beacon Hill & South Boston'
-    new_sd(sc, 'P-SD-RX', 'Boston: Roxbury, Mission Hill & Jamaica Plain', sc['sd2d'][dr], rx)
+    new_sd(sc, 'P-SD-RX', 'Boston: Roxbury & Jamaica Plain', sc['sd2d'][dr], rx)
     sc['sdn'][dr] = 'Boston: Dorchester & Mattapan'
     # (1) Boston in two districts
     new_d(sc, 'P-D-SB', 'South & Southwest Boston', P + 'S03', [dr, wr, 'P-SD-RX'])
