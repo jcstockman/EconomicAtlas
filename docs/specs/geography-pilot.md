@@ -466,6 +466,38 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.16 (2026-12-23): the Riverside review
+
+Source: the metro-by-metro review of Riverside-San Bernardino (`regions/pilot/rsd_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/5Pf5aJPKY5ne3oK2rMUTcj). The owner asked for all five first-pass
+proposals to be drafted and saved the verdict "draft, all names" with no area notes. Edits in
+`regions/pilot/out47/edits/a_riverside.csv` (`rsd_review/to_edits.py`), checked and applied by `fix47.py` (229 edits,
+0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (6, was 2):** the two counties (2.55M and 2.22M) become six by valley: Western Riverside (1.08M: City of
+  Riverside; Corona, Jurupa Valley & Eastvale; Moreno Valley & Perris), Southwest Riverside & San Jacinto Valley
+  (`40140-S10`, 978k: Temecula & Murrieta; Lake Elsinore, Wildomar & Mead Valley; Hemet, San Jacinto, Menifee & the
+  Pass), Coachella Valley (`S11`, 483k), West Valley (1.02M: Ontario, Rancho Cucamonga & Chino; Fontana & Rialto), East
+  Valley (`S12`, 560k: San Bernardino & Highland; Redlands, Loma Linda, Yucaipa & Colton) and High Desert & Mountains
+  (`S13`, 642k). `S01`-`S06` and `S09` are redrawn or retired in the registry.
+- **Districts (12 as before, regrouped):** Moreno Valley & Perris (332k) and Hemet, San Jacinto, Menifee & the Pass
+  (455k) in place of Moreno Valley, Hemet & Beaumont (576k, compactness 0.22) and Perris & Menifee (212k, two pieces);
+  San Bernardino & Highland (296k; the City of San Bernardino district was 229k, under the floor), Redlands, Loma Linda,
+  Yucaipa & Colton (263k; still mixed, vote spread 19.5) and Fontana & Rialto (349k).
+- **Sub-districts:** Riverside: South & East (vote spread 20.9) as Riverside: Central & East and Riverside: Orangecrest &
+  Mission Grove; Palm Springs & Cathedral City (18.9) without Desert Hot Springs & Rancho Mirage.
+- **Names:** 204 of 211 compass-style or qualified community names replaced by three naming agents, plus "Serrano
+  Heights", which covers Hidden Springs (now "Hidden Springs"); 154 flagged for a local check. Misplaced labels
+  corrected (Ontario's downtown, Redlands' downtown, "Southeast Hemet & West La Quinta" as McSweeny Farms & Sage);
+  Riverside's names follow the city's 2023 neighbourhood map; Jurupa Valley's its former CDPs.
+
+**Install** (`install47.sh`: `prep47.py`, `release30.py` with `GEO_VERSION=3.16 PILOT_OUT=out47r`, release, units,
+pops, `check_metros.py`, all ok). 334 tracts changed piece; frozen as pieces release 3.16. Result: 128 sub-metros,
+648 districts (645 outside Puerto Rico), 2,187 sub-districts, 13,681 community areas, 3,598 atlas units.
+
+**Downstream** as in 3.15 (`OLD_RELEASE=3.15 NEW_RELEASE=3.16`, old units in `regions/pilot/base315/`).
+
 ## Geography release 3.15 (2026-12-23): the Boston review
 
 Source: the metro-by-metro review of Boston (`regions/pilot/bos_review/`: diagnostics, draft builder, naming pass,
