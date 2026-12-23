@@ -1744,14 +1744,14 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 40140-SD035,Eastvale & Norco,Growth,led by Logistics & wholesale,44219,49648,12.3,6.7,Led by Logistics & wholesale,Logistics & wholesale,Business services,,60,111,-354,20,128,1173,1012,919,4166,64,386,-713,-1692,149,2024
 40140-SD036,Corona,In step,broad gains,86433,92138,6.6,1.0,In step,Health care,Manufacturing,,-2185,65,608,522,-277,2150,580,268,1510,437,213,824,864,126,2024
 40140-SD037,"Riverside: La Sierra, Arlanza & Downtown",In step,broad gains,99376,106120,6.8,1.2,In step,Government,Education,,-252,-111,522,32,69,2501,-421,811,132,3081,-245,-332,503,454,2024
-40140-SD038,Riverside: South & East,Growth,led by Health care,54310,60981,12.3,6.7,Led by Health care,Health care,Logistics & wholesale,,-931,-146,148,-153,136,6750,1071,-250,-1105,-104,-287,1692,-79,-71,2024
+40140-SD038,Riverside: Central & East,Growth,led by Health care,43295,48456,11.9,6.3,Led by Health care,Health care,Logistics & wholesale,,-688,31,197,-152,132,4735,1156,-107,-1324,-103,-364,1899,-191,-60,2024
 40140-SD039,"Big Bear, Lake Arrowhead & Crestline",Strong growth,led by Visitor,22782,27893,22.4,16.8,Led by Visitor,Visitor,Logistics & wholesale,reporting move?,95,-40,-101,10,129,72,11,3376,-416,719,230,393,544,89,2024
 40140-SD040,"Victorville, Adelanto & Phelan",Growth,led by Health care,37620,42612,13.3,7.7,Led by Health care,Health care,Manufacturing,,-683,444,-124,-118,80,2591,694,468,726,102,125,375,37,275,2024
 40140-SD041,Hesperia,Strong growth,broad gains,16137,19213,19.1,13.5,Broad-based growth,Health care,Manufacturing,,-86,60,220,34,20,758,604,36,130,-5,522,258,393,132,2024
 40140-SD042,Apple Valley,Strong growth,broad gains,13914,16758,20.4,14.8,Broad-based growth,Logistics & wholesale,Information,,158,14,23,-38,-16,566,382,313,578,180,206,205,248,25,2024
 40140-SD043,"Barstow, Silver Lakes & Needles",In step,led by Education,18056,18704,3.6,-2.0,In step,Education,Business services,,-88,-226,36,5,74,403,780,-17,33,62,-6,-165,-303,60,2024
 40140-SD044,"Mecca, Thermal & Blythe",Declining,losses in Energy & resources,18139,17743,-2.2,-7.8,Shrinking (Energy & resources),Education,Energy & resources,,355,-1255,-78,33,80,94,498,-285,25,-247,139,243,-5,7,2024
-40140-SD045,Palm Springs & Cathedral City,In step,broad gains,65112,68859,5.8,0.2,In step,Health care,Business services,,350,-62,258,-144,-344,1474,480,228,103,413,410,822,-604,363,2024
+40140-SD045,Palm Springs & Cathedral City,In step,broad gains,37601,39613,5.4,-0.2,In step,Visitor,Other services,,-5,-67,248,-149,-93,348,397,772,-115,399,225,316,-103,-161,2024
 40140-SD046,"Palm Desert, La Quinta & Indian Wells",Growth,broad gains,48252,53581,11.0,5.4,Broad-based growth,Health care,Retail,,-30,541,3,-67,-225,2360,229,1617,2,43,-361,706,69,442,2024
 40140-SD047,Indio & Coachella,Growth,broad gains,26316,28624,8.8,3.2,Broad-based growth,Health care,Energy & resources,,333,-820,87,-27,391,771,-194,651,-34,39,617,220,42,232,2024
 40140-SD048,Hemet & San Jacinto,Strong growth,broad gains,34929,40421,15.7,10.1,Broad-based growth,Health care,Information,,637,445,146,-111,71,1636,914,826,129,57,-74,364,292,160,2024
@@ -1761,6 +1761,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 40140-SD053,Redlands & Loma Linda,Strong growth,led by Health care,65140,76799,17.9,12.3,Led by Health care,Health care,Business services,reporting move?,-288,156,-1673,2601,371,6047,500,853,5725,379,-160,217,-3364,295,2024
 40140-SD054,Yucaipa & Mentone,In step,broad gains,10573,11363,7.5,1.9,In step,Visitor,Logistics & wholesale,,87,-18,51,-29,-3,173,114,292,-256,41,95,121,10,112,2024
 40140-SD055,"Mead Valley, Woodcrest & Good Hope",Strong growth,broad gains,9300,11093,19.3,13.7,Broad-based growth,Logistics & wholesale,Manufacturing,,-283,73,64,39,4,210,70,63,588,0,207,563,112,83,2024
+40140-SD056,Riverside: Orangecrest & Mission Grove,Strong growth,led by Health care,11015,12525,13.7,8.1,Led by Health care,Health care,Manufacturing,,-243,-177,-49,-1,4,2015,-85,-143,219,-1,77,-207,112,-11,2024
+40140-SD057,Desert Hot Springs & Rancho Mirage,In step,led by Health care,27511,29246,6.3,0.7,In step,Health care,Visitor,,355,5,10,5,-251,1126,83,-544,218,14,185,506,-501,524,2024
 40380-SD004,"Chili, Gates & Ogden",Strong growth,broad gains,36471,42557,16.7,11.1,Broad-based growth,Logistics & wholesale,Government,,1238,62,9,89,-18,180,134,33,2840,-259,246,434,997,101,2024
 40380-SD005,"Geneseo, Livonia & Avon",Declining,broad losses,20274,19634,-3.2,-8.8,Shrinking (broad),Construction,Government,,-159,58,26,-66,-37,-102,7,-162,113,-255,-123,424,-230,-134,2024
 40380-SD009,"Canandaigua, Victor & Geneva",Lagging,led by Business services,53542,53951,0.8,-4.8,Lagging,Business services,Manufacturing,,-646,152,355,-85,64,-536,-369,-318,213,-60,-233,44,2199,-371,2024
