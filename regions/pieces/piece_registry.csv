@@ -634,17 +634,22 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 25005-02,25005,25005646101,"Fall River, Dartmouth & Westport",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 25009-01,25009,25009250800,Merrimack Valley & Cape Ann,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 25009-02,25009,25009203100,"Lynn, Salem & Peabody",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
-25017-01,25017,25017350702,"Cambridge, Somerville & Malden",active,1.0,2.0: re-cut at the 1.9.1 district lines
+25017-01,25017,25017350702,"Cambridge, Somerville & Malden",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.15: retired in the geography 3.15 re-cut
 25017-02,25017,25017363105,"MetroWest, Lexington & Burlington",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 25017-03,25017,25017314301,Greater Lowell,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 25017-04,25017,25017368400,Newton & Waltham,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 25017-05,25017,25017368400,"Newton, Waltham & MetroWest",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 25017-06,25017,25017314301,Greater Lowell,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
+25017-07,25017,25017356400,"Cambridge, Somerville & Arlington",active,3.15,3.15: a district part of its county (geography release 3.15)
+25017-08,25017,25017333100,"Melrose, Wakefield & Reading",active,3.15,3.15: a district part of its county (geography release 3.15)
 25021-01,25021,25021417901,"Norfolk County: Quincy, Needham & Franklin",active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
 25021-02,25021,25021400800,Brookline,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
 25021-03,25021,25021423102,Cohasset,active,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines
 25025-01,25025,25025140400,Boston: Dorchester & Mattapan,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 25025-02,25025,25025170702,"Central Boston, Chelsea & Revere",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
+25025-03,25025,25025000502,"Boston: Downtown, Beacon Hill & South Boston",active,3.15,3.15: a district part of its county (geography release 3.15)
+25025-04,25025,25025140400,South & Southwest Boston,active,3.15,3.15: a district part of its county (geography release 3.15)
+25025-05,25025,25025170702,"Revere, Chelsea & Winthrop",active,3.15,3.15: a district part of its county (geography release 3.15)
 25027-01,25027,25027756102,"Shrewsbury, Milford & Southbridge",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 25027-02,25027,25027713100,"Fitchburg, Leominster & Gardner",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 25027-03,25027,25027730600,Worcester,active,3.0,3.0: a district part of its county (geography release 3.0)
