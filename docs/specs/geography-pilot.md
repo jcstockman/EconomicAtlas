@@ -502,6 +502,8 @@ outside Puerto Rico: 2,974 counties whole and 170 counties as 546 pieces).
 
 **Downstream** as in 3.14 (`OLD_RELEASE=3.14 NEW_RELEASE=3.15`, old units in `regions/pilot/base314/`).
 
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; map files and list places changed only in Boston; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v368-v373 (six parts, the viewer code last), 2026-12-23.
+
 ## Geography release 3.14 (2026-12-22): the Phoenix review
 
 Source: the metro-by-metro review of Phoenix (`regions/pilot/phx_review/`: diagnostics, draft builder, naming pass,
