@@ -466,6 +466,42 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.15 (2026-12-23): the Boston review
+
+Source: the metro-by-metro review of Boston (`regions/pilot/bos_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/MpBoWGpMS2A7ynruGyGw1L). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names" with no area notes. Edits in `regions/pilot/out46/edits/a_boston.csv`
+(`bos_review/to_edits.py`) and `b_chelsea.csv`, checked and applied by `fix46.py` (190 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Districts (11, was 9):** Boston, Brookline & Chelsea (856k, compactness 0.12) in two: Central Boston & Brookline
+  (391k: Downtown, Beacon Hill & South Boston, East Boston & Charlestown, Back Bay, Fenway & South End,
+  Allston-Brighton, Brookline) and South & Southwest Boston (345k: Dorchester & Mattapan, Roxbury & Jamaica Plain, West
+  Roxbury, Roslindale & Hyde Park); Cambridge, Somerville, Malden & Woburn (688k, vote spread 22.6) in two: Cambridge,
+  Somerville & Arlington (377k) and North Suburbs: Malden, Revere & Woburn (429k, with Revere, Chelsea & Winthrop from
+  the Boston district). Five sub-metros as before.
+- **Sub-districts:** Dorchester, Roxbury & South Boston (261k) regrouped: Dorchester & Mattapan; Roxbury & Jamaica Plain
+  (with Mission Hill; Jamaica Plain from West Roxbury, Roslindale & Hyde Park); South Boston with Downtown & Beacon Hill
+  (alone it is 43k, under the 50k floor); East Boston & Charlestown its own. Milton & Randolph apart from Braintree,
+  which joins Weymouth & Braintree (vote spread 21.3 -> 11.0 and 3.3). Dracut & Tyngsborough join Lowell (Lowell,
+  Dracut & Tyngsborough; Westford, Groton & Pepperell): Westford's vote spread falls 15.3 -> 11.7, Lowell's rises
+  8.5 -> 15.1.
+- **Tract fix (`b_chelsea.csv`):** a Fort Point Channel tract with no residents (25025061202) had been assigned to the
+  South Chelsea community area; once Chelsea left the Boston district it was a cut-off fragment, and the first install
+  of 3.15 moved all of South Chelsea into downtown with it. The tract now belongs to South Boston, and 3.15 was
+  reinstalled (it had not been published).
+- **Names:** 168 of 172 compass-style or qualified community names replaced by three naming agents (98 flagged for a
+  local check), plus "Downtown Lynn", which covers West Lynn and Pine Hill (now "West Lynn & Pine Hill"); misplaced
+  labels corrected (Lynn's downtown, the two Londonderry areas, Andover in "North Andover", Campello, Framingham and
+  Natick centres). Not changed: South Chelsea's outline takes in harbour water as far as South Boston.
+
+**Install** (`install46.sh`: `prep46.py`, `release30.py` with `GEO_VERSION=3.15 PILOT_OUT=out46r`, release, units,
+pops, `check_metros.py`, all ok). 396 tracts changed piece; frozen as pieces release 3.15. Result: 124 sub-metros,
+648 districts (645 outside Puerto Rico), 2,185 sub-districts, 13,681 community areas, 3,598 atlas units (3,520
+outside Puerto Rico: 2,974 counties whole and 170 counties as 546 pieces).
+
+**Downstream** as in 3.14 (`OLD_RELEASE=3.14 NEW_RELEASE=3.15`, old units in `regions/pilot/base314/`).
+
 ## Geography release 3.14 (2026-12-22): the Phoenix review
 
 Source: the metro-by-metro review of Phoenix (`regions/pilot/phx_review/`: diagnostics, draft builder, naming pass,
