@@ -201,12 +201,14 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06065-11,06065,06065040609,"Corona, Jurupa Valley & Eastvale",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 06065-12,06065,06065040901,City of Riverside,active,3.0,3.0: a district part of its county (geography release 3.0)
 06065-13,06065,06065043297,Coachella Valley & Blythe,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-06065-14,06065,06065043823,"Moreno Valley, Hemet & Beaumont",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+06065-14,06065,06065043823,"Moreno Valley, Hemet & Beaumont",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.16: retired in the geography 3.16 re-cut
 06065-15,06065,06065040609,"Corona, Jurupa Valley & Eastvale",active,3.1,3.1: a district part of its county (geography release 3.1)
 06065-16,06065,06065043235,Temecula & Murrieta,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 06065-17,06065,06065042733,"Lake Elsinore, Wildomar & Mead Valley",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
-06065-18,06065,06065042726,Perris & Menifee,active,3.1,3.1: a district part of its county (geography release 3.1)
+06065-18,06065,06065042726,Perris & Menifee,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.16: retired in the geography 3.16 re-cut
 06065-19,06065,06065044507,Coachella Valley & Blythe,active,3.2,3.2: a district part of its county (geography release 3.2)
+06065-20,06065,06065043823,"Hemet, San Jacinto, Menifee & the Pass",active,3.16,3.16: a district part of its county (geography release 3.16)
+06065-21,06065,06065042300,Moreno Valley & Perris,active,3.16,3.16: a district part of its county (geography release 3.16)
 06067-01,06067,06067005101,"Sacramento, Elk Grove & Rancho Cordova",retired,1.0,3.0: retired in the geography 3.0 re-cut
 06067-02,06067,06067007503,"Natomas, Arden-Arcade & Citrus Heights",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06067-03,06067,06067008508,Folsom & Orangevale,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -229,9 +231,12 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06071-08,06071,06071002706,Victor Valley,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 06071-09,06071,06071001906,"Ontario, Rancho Cucamonga & Chino",active,3.1,3.1: a district part of its county (geography release 3.1)
 06071-10,06071,06071002706,High Desert & San Bernardino Mountains,active,3.1,3.1: a district part of its county (geography release 3.1)
-06071-11,06071,06071002308,"Fontana, Rialto & Colton",active,3.1,3.1: a district part of its county (geography release 3.1)
-06071-12,06071,06071007904,"Redlands, Highland & Yucaipa",active,3.1,3.1: a district part of its county (geography release 3.1)
-06071-13,06071,06071004601,City of San Bernardino,active,3.1,3.1: a district part of its county (geography release 3.1)
+06071-11,06071,06071002308,"Fontana, Rialto & Colton",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.16: retired in the geography 3.16 re-cut
+06071-12,06071,06071007904,"Redlands, Highland & Yucaipa",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.16: retired in the geography 3.16 re-cut
+06071-13,06071,06071004601,City of San Bernardino,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.16: retired in the geography 3.16 re-cut
+06071-14,06071,06071002308,Fontana & Rialto,active,3.16,3.16: a district part of its county (geography release 3.16)
+06071-15,06071,06071004601,San Bernardino & Highland,active,3.16,3.16: a district part of its county (geography release 3.16)
+06071-16,06071,06071008715,"Redlands, Loma Linda, Yucaipa & Colton",active,3.16,3.16: a district part of its county (geography release 3.16)
 06073-01,06073,06073020023,Escondido & San Marcos,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06073-02,06073,06073012101,South Bay & Southeastern San Diego,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06073-03,06073,06073009706,"Pacific Beach, La Jolla & Mira Mesa",retired,1.0,"renamed in 1.2 (0.9M cap); renamed 1.3.1 (was La Jolla, Mira Mesa, Poway & Encinitas): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut"
