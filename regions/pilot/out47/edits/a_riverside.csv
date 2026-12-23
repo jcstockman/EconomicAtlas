@@ -1,0 +1,230 @@
+flag,op,a,b,name,note
+RSD,new_sd,40140-SD023-01;40140-SD023-02;40140-SD023-03;40140-SD023-04,40140-D33,Desert Hot Springs & Rancho Mirage,Riverside review: P-SD-DH
+RSD,new_sd,06065-01-06520-08;06065-01-06520-09;40140-SD034-01,40140-D30,Riverside: Orangecrest & Mission Grove,Riverside review: P-SD-OC
+RSD,rename,subdistrict,40140-SD038,Riverside: Central & East,Riverside review
+RSD,move_sd,NEWSD2,40140-D30,,Riverside review
+RSD,move_sd,NEWSD1,40140-D33,,Riverside review
+RSD,move_sd,40140-SD020,40140-D34,,Riverside review
+RSD,move_sd,40140-SD010,40140-D37,,Riverside review
+RSD,move_sd,40140-SD052,40140-D38,,Riverside review
+RSD,move_sd,40140-SD027,40140-D40,,Riverside review
+RSD,move_sd,40140-SD048,40140-D40,,Riverside review
+RSD,rename,district,40140-D34,Moreno Valley & Perris,Riverside review
+RSD,rename,district,40140-D35,Fontana & Rialto,Riverside review
+RSD,rename,district,40140-D37,"Redlands, Loma Linda, Yucaipa & Colton",Riverside review
+RSD,rename,district,40140-D38,San Bernardino & Highland,Riverside review
+RSD,rename,district,40140-D40,"Hemet, San Jacinto, Menifee & the Pass",Riverside review
+RSD,move_d,40140-D32,40140-S13,High Desert & Mountains,Riverside review
+RSD,move_d,40140-D33,40140-S11,Coachella Valley,Riverside review
+RSD,move_d,40140-D36,40140-S10,Southwest Riverside & San Jacinto Valley,Riverside review
+RSD,move_d,40140-D37,40140-S12,East Valley,Riverside review
+RSD,move_d,40140-D38,40140-S12,,Riverside review
+RSD,move_d,40140-D39,40140-S10,,Riverside review
+RSD,move_d,40140-D40,40140-S10,,Riverside review
+RSD,rename,submetro,40140-S07,West Valley,Riverside review
+RSD,rename,submetro,40140-S08,Western Riverside,Riverside review
+RSD,rename,community,06065-05-06518-02,Hidden Springs,Riverside naming pass (check)
+RSD,rename,community,06071-01-07107-03,San Bernardino (Hospitality Lane),Riverside naming pass (check)
+RSD,rename,community,06071-01-07108-04,Perris Hill & Shandin Hills,Riverside naming pass (check)
+RSD,rename,community,06071-01-07108-06,San Bernardino (Rialto Avenue),Riverside naming pass (check)
+RSD,rename,community,06071-01-07108-08,San Bernardino (Valley College),Riverside naming pass
+RSD,rename,community,40140-SD001-01,San Bernardino University District,Riverside naming pass
+RSD,rename,community,40140-SD001-02,Westside San Bernardino,Riverside naming pass (check)
+RSD,rename,community,40140-SD001-03,Delmann Heights,Riverside naming pass
+RSD,rename,community,40140-SD001-04,San Bernardino (Base Line),Riverside naming pass (check)
+RSD,rename,community,40140-SD001-05,Arrowhead Farms,Riverside naming pass (check)
+RSD,rename,community,40140-SD001-06,Little Mountain,Riverside naming pass (check)
+RSD,rename,community,40140-SD001-07,Northpark,Riverside naming pass (check)
+RSD,rename,community,40140-SD001-08,San Bernardino (E Street),Riverside naming pass (check)
+RSD,rename,community,40140-SD001-09,Downtown San Bernardino,Riverside naming pass
+RSD,rename,community,40140-SD001-10,Wildwood,Riverside naming pass (check)
+RSD,rename,community,40140-SD001-11,Del Rosa (Sterling Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD001-12,Del Rosa (Arden Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD001-13,Patton,Riverside naming pass
+RSD,rename,community,06071-02-07111-02,Alta Loma,Riverside naming pass
+RSD,rename,community,06071-02-07111-06,Cucamonga,Riverside naming pass
+RSD,rename,community,06071-02-07111-07,Alta Loma (Red Hill),Riverside naming pass (check)
+RSD,rename,community,06071-02-07111-08,Rancho Cucamonga (Civic Center),Riverside naming pass (check)
+RSD,rename,community,06071-02-07111-09,Terra Vista & Victoria Gardens,Riverside naming pass
+RSD,rename,community,40140-SD007-01,San Antonio Heights & Alta Loma,Riverside naming pass (check)
+RSD,rename,community,40140-SD007-02,Rancho Cucamonga (Chaffey College),Riverside naming pass
+RSD,rename,community,40140-SD007-03,Rancho Cucamonga (Central Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD007-04,Victoria (Rancho Cucamonga),Riverside naming pass (check)
+RSD,rename,community,40140-SD007-05,Etiwanda,Riverside naming pass (check)
+RSD,rename,community,40140-SD007-06,North Etiwanda,Riverside naming pass
+RSD,rename,community,06071-01-07110-02,Fontana (Base Line),Riverside naming pass (check)
+RSD,rename,community,06071-01-07117-01,Sierra Lakes,Riverside naming pass
+RSD,rename,community,06071-02-07111-05,Hunter's Ridge & Coyote Canyon,Riverside naming pass (check)
+RSD,rename,community,06071-02-07111-10,Fontana (Beech Avenue),Riverside naming pass (check)
+RSD,rename,community,06071-04-07115-03,Fontana (Mango Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-01,Southridge Village (Cherry Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-02,Fontana (Speedway),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-03,Southridge Village (Jurupa Hills),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-04,Fontana (San Bernardino Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-05,Fontana (Juniper Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-06,Downtown Fontana,Riverside naming pass
+RSD,rename,community,40140-SD008-07,Fontana (Arrow Boulevard),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-08,Fontana (Fontana High School),Riverside naming pass (check)
+RSD,rename,community,40140-SD008-09,Fontana (Citrus Avenue),Riverside naming pass (check)
+RSD,rename,community,06071-01-07117-02,North Rialto,Riverside naming pass
+RSD,rename,community,40140-SD009-01,Rialto (Cedar Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD009-02,Rialto (Eisenhower High),Riverside naming pass (check)
+RSD,rename,community,40140-SD009-03,Rialto (Foothill Boulevard),Riverside naming pass (check)
+RSD,rename,community,40140-SD009-05,Downtown Rialto,Riverside naming pass
+RSD,rename,community,40140-SD009-06,Rialto (Riverside Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD009-07,Rialto (Base Line),Riverside naming pass (check)
+RSD,rename,community,06071-01-07116-02,Downtown Colton & South Colton,Riverside naming pass (check)
+RSD,rename,community,06071-01-07116-05,Reche Canyon & Cooley Ranch,Riverside naming pass (check)
+RSD,rename,community,40140-SD010-01,Bloomington,Riverside naming pass
+RSD,rename,community,40140-SD010-02,Colton (Arrowhead Medical Center),Riverside naming pass (check)
+RSD,rename,community,06071-02-07119-01,Chino Hills (The Shoppes),Riverside naming pass (check)
+RSD,rename,community,06071-02-07119-03,North Chino,Riverside naming pass (check)
+RSD,rename,community,06071-02-07119-05,Chino Hills (Carbon Canyon),Riverside naming pass (check)
+RSD,rename,community,06071-02-07119-06,Los Serranos,Riverside naming pass (check)
+RSD,rename,community,06071-02-07119-07,Butterfield Ranch,Riverside naming pass (check)
+RSD,rename,community,06071-02-07119-08,The Preserve (Chino),Riverside naming pass
+RSD,rename,community,40140-SD015-01,Chino (Ayala Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD015-02,Chino (College Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD016-01,Chino (Ramona Avenue),Riverside naming pass (check)
+RSD,rename,community,06071-02-07112-02,Downtown Upland,Riverside naming pass (check)
+RSD,rename,community,06071-02-07112-03,Upland (Cable Airport),Riverside naming pass
+RSD,rename,community,40140-SD016-02,Montclair (Montclair High),Riverside naming pass (check)
+RSD,rename,community,40140-SD016-03,Montclair (Mission Boulevard),Riverside naming pass (check)
+RSD,rename,community,40140-SD016-04,North Montclair,Riverside naming pass
+RSD,rename,community,40140-SD016-05,Upland Hills & The Colonies,Riverside naming pass (check)
+RSD,rename,community,06071-02-07118-05,Downtown Ontario,Riverside naming pass
+RSD,rename,community,40140-SD017-01,Ontario (Mountain Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-02,Ontario (Ontario High),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-03,Ontario (Chaffey High),Riverside naming pass
+RSD,rename,community,40140-SD017-04,Ontario (Mission Boulevard),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-05,Ontario (Philadelphia Street),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-06,Ontario (Holt Boulevard),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-07,Ontario (Grove Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-08,Ontario (Vineyard Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-09,Ontario (Creekside),Riverside naming pass (check)
+RSD,rename,community,40140-SD017-10,Ontario Ranch,Riverside naming pass
+RSD,rename,community,40140-SD017-11,Ontario Center & Ontario Mills,Riverside naming pass (check)
+RSD,rename,community,06071-01-07107-01,San Bernardino (Waterman Canyon),Riverside naming pass (check)
+RSD,rename,community,06071-03-07102-01,Old Town Adelanto,Riverside naming pass (check)
+RSD,rename,community,06071-03-07102-02,Victorville (Mojave Drive),Riverside naming pass (check)
+RSD,rename,community,06071-03-07102-03,Adelanto (Adelanto High),Riverside naming pass (check)
+RSD,rename,community,06071-03-07102-04,Victorville (Silverado High),Riverside naming pass (check)
+RSD,rename,community,06071-03-07102-05,Victorville (Amargosa Road),Riverside naming pass (check)
+RSD,rename,community,06071-03-07102-06,Old Town Victorville & Green Tree,Riverside naming pass (check)
+RSD,rename,community,40140-SD021-02,Victorville (Mall of Victor Valley),Riverside naming pass (check)
+RSD,rename,community,06071-03-07103-06,Hesperia (Ranchero Road),Riverside naming pass (check)
+RSD,rename,community,40140-SD022-02,Hesperia (Hesperia Lake),Riverside naming pass (check)
+RSD,rename,community,40140-SD022-04,Hesperia (Bear Valley Road),Riverside naming pass (check)
+RSD,rename,community,40140-SD022-05,Hesperia (Civic Plaza),Riverside naming pass (check)
+RSD,rename,community,40140-SD022-06,Spring Valley Lake & Hesperia (East),Riverside naming pass (check)
+RSD,rename,community,06071-03-07103-01,Apple Valley Village,Riverside naming pass (check)
+RSD,rename,community,06071-03-07103-02,Jess Ranch,Riverside naming pass (check)
+RSD,rename,community,06071-03-07103-03,Apple Valley (Civic Center),Riverside naming pass (check)
+RSD,rename,community,40140-SD002-01,Del Rosa,Riverside naming pass (check)
+RSD,rename,community,40140-SD002-02,Highland (San Gorgonio High),Riverside naming pass (check)
+RSD,rename,community,40140-SD002-04,Highland (Town Center),Riverside naming pass (check)
+RSD,rename,community,06071-01-07105-02,Downtown Redlands & Lugonia,Riverside naming pass (check)
+RSD,rename,community,06071-01-07105-04,Redlands (University of Redlands),Riverside naming pass
+RSD,rename,community,06071-01-07105-06,Uptown Yucaipa & North Bench,Riverside naming pass (check)
+RSD,rename,community,06071-01-07105-07,Yucaipa (County Line Road),Riverside naming pass (check)
+RSD,rename,community,06065-06-06516-01,Alberhill & Country Club Heights,Riverside naming pass (check)
+RSD,rename,community,06065-06-06516-02,Downtown Lake Elsinore & Tuscany Hills,Riverside naming pass (check)
+RSD,rename,community,40140-SD011-03,Canyon Hills & Canyon Lake,Riverside naming pass
+RSD,rename,community,06065-02-06517-02,Quail Valley,Riverside naming pass (check)
+RSD,rename,community,06065-02-06517-03,Sun City,Riverside naming pass
+RSD,rename,community,40140-SD013-01,Menifee (Paloma Valley),Riverside naming pass (check)
+RSD,rename,community,40140-SD013-02,Romoland & Heritage Lake,Riverside naming pass (check)
+RSD,rename,community,40140-SD013-03,Menifee Lakes,Riverside naming pass (check)
+RSD,rename,community,06065-02-06509-01,North Perris & May Ranch,Riverside naming pass (check)
+RSD,rename,community,06065-02-06509-04,Perris (Perris Boulevard),Riverside naming pass (check)
+RSD,rename,community,40140-SD020-01,Downtown Perris & Green Valley,Riverside naming pass (check)
+RSD,rename,community,06065-03-06502-02,Sunrise Park & Demuth Park,Riverside naming pass (check)
+RSD,rename,community,06065-03-06502-03,Dream Homes & Panorama,Riverside naming pass (check)
+RSD,rename,community,06065-03-06502-04,Cathedral City (Date Palm Drive),Riverside naming pass (check)
+RSD,rename,community,06065-03-06502-05,Downtown Cathedral City & The Cove,Riverside naming pass (check)
+RSD,rename,community,40140-SD023-01,Downtown Desert Hot Springs,Riverside naming pass (check)
+RSD,rename,community,40140-SD023-02,Mission Lakes & Two Bunch Palms,Riverside naming pass (check)
+RSD,rename,community,40140-SD023-03,Rancho Mirage,Riverside naming pass
+RSD,rename,community,40140-SD029-05,Downtown Palm Springs & Movie Colony,Riverside naming pass (check)
+RSD,rename,community,40140-SD029-06,Deepwell & Indian Canyons,Riverside naming pass
+RSD,rename,community,06065-03-06515-03,Desert Willow & University Park,Riverside naming pass (check)
+RSD,rename,community,40140-SD024-01,El Paseo & Indian Wells,Riverside naming pass (check)
+RSD,rename,community,40140-SD024-02,La Quinta,Riverside naming pass
+RSD,rename,community,06065-03-06501-01,Shadow Hills & Terra Lago,Riverside naming pass (check)
+RSD,rename,community,06065-03-06501-02,Indio (Municipal Golf Course),Riverside naming pass (check)
+RSD,rename,community,06065-03-06501-03,Indio (Fred Waring Drive),Riverside naming pass (check)
+RSD,rename,community,40140-SD024-04,Indian Palms,Riverside naming pass (check)
+RSD,rename,community,40140-SD024-05,Indio (Fairgrounds),Riverside naming pass (check)
+RSD,rename,community,40140-SD024-06,Downtown Indio,Riverside naming pass (check)
+RSD,rename,community,40140-SD024-07,Downtown Coachella & Rancho Las Flores,Riverside naming pass (check)
+RSD,rename,community,40140-SD024-09,Coachella (Bagdouma Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD024-10,Coachella (Dateland Park),Riverside naming pass (check)
+RSD,rename,community,06065-02-06524-02,California Oaks & Alta Murrieta,Riverside naming pass (check)
+RSD,rename,community,06065-02-06524-03,Greer Ranch & Los Alamos Hills,Riverside naming pass (check)
+RSD,rename,community,06065-02-06524-06,Downtown Murrieta,Riverside naming pass (check)
+RSD,rename,community,40140-SD012-01,Bear Creek & Copper Canyon,Riverside naming pass (check)
+RSD,rename,community,40140-SD012-02,Murrieta Hot Springs,Riverside naming pass
+RSD,rename,community,06065-02-06523-04,Paloma del Sol & Vail Ranch,Riverside naming pass (check)
+RSD,rename,community,40140-SD014-01,Old Town Temecula & Margarita Village,Riverside naming pass (check)
+RSD,rename,community,40140-SD014-02,Harveston & Meadowview,Riverside naming pass (check)
+RSD,rename,community,40140-SD014-05,Crowne Hill,Riverside naming pass (check)
+RSD,rename,community,40140-SD014-06,Redhawk & Wolf Creek,Riverside naming pass
+RSD,rename,community,40140-SD018-02,Lake Mathews & Gavilan Hills,Riverside naming pass (check)
+RSD,rename,community,40140-SD018-05,Mead Valley,Riverside naming pass
+RSD,rename,community,06065-04-06519-01,Moreno Valley (Kitching Street),Riverside naming pass (check)
+RSD,rename,community,06065-04-06519-02,Moreno Valley (Moreno Valley College),Riverside naming pass (check)
+RSD,rename,community,06065-05-06518-01,TownGate & Box Springs,Riverside naming pass (check)
+RSD,rename,community,06065-05-06518-03,Sunnymead,Riverside naming pass
+RSD,rename,community,06065-05-06518-05,Moreno Valley (Eucalyptus Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-01,Edgemont,Riverside naming pass
+RSD,rename,community,40140-SD019-02,Moreno Valley (Pigeon Pass),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-03,Moreno Valley (March Field),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-04,Moreno Valley (Heacock Street),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-05,Sunnymead Ranch,Riverside naming pass
+RSD,rename,community,40140-SD019-06,Moreno Valley (Cactus Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-07,Moreno Valley (Lasselle Street),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-08,Moreno Valley (RUHS Medical Center),Riverside naming pass (check)
+RSD,rename,community,40140-SD019-09,Moreno Valley Ranch,Riverside naming pass (check)
+RSD,rename,community,06065-04-06507-03,Sundance & Seneca Springs,Riverside naming pass (check)
+RSD,rename,community,40140-SD027-01,Fairway Canyon & Oak Valley,Riverside naming pass
+RSD,rename,community,40140-SD027-03,Downtown Beaumont & Cherry Valley,Riverside naming pass (check)
+RSD,rename,community,40140-SD027-04,Banning (Sun Lakes),Riverside naming pass (check)
+RSD,rename,community,40140-SD027-05,Downtown Banning,Riverside naming pass (check)
+RSD,rename,community,06065-01-06514-02,Mira Loma,Riverside naming pass
+RSD,rename,community,06065-01-06514-03,Glen Avon,Riverside naming pass
+RSD,rename,community,06065-01-06514-04,Pedley & Indian Hills,Riverside naming pass (check)
+RSD,rename,community,06065-01-06514-05,Sunnyslope & Belltown,Riverside naming pass (check)
+RSD,rename,community,06065-01-06514-06,Rubidoux,Riverside naming pass
+RSD,rename,community,06065-01-06514-07,Eastvale (American Heroes Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD030-01,Eastvale (Community Center),Riverside naming pass (check)
+RSD,rename,community,40140-SD030-02,Eastvale (Santa Ana River),Riverside naming pass (check)
+RSD,rename,community,40140-SD030-03,Eastvale (Cedar Creek Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD030-04,Eastvale (Orchard Park),Riverside naming pass (check)
+RSD,rename,community,40140-SD030-05,Eastvale (Hamner Avenue) & Mira Loma,Riverside naming pass (check)
+RSD,rename,community,06065-01-06521-03,Eagle Glen & El Cerrito,Riverside naming pass
+RSD,rename,community,06065-01-06522-02,Downtown Corona,Riverside naming pass
+RSD,rename,community,06065-01-06522-03,North Corona,Riverside naming pass (check)
+RSD,rename,community,06065-01-06522-04,Corona Hills,Riverside naming pass
+RSD,rename,community,06065-01-06522-05,Sierra del Oro & Green River,Riverside naming pass
+RSD,rename,community,06065-01-06522-06,Corona (Regional Medical Center),Riverside naming pass (check)
+RSD,rename,community,40140-SD018-01,Temescal Valley,Riverside naming pass
+RSD,rename,community,06065-01-06511-02,La Sierra Acres,Riverside naming pass (check)
+RSD,rename,community,06065-01-06511-03,Arlanza,Riverside naming pass
+RSD,rename,community,06065-01-06511-04,Ramona & Airport,Riverside naming pass (check)
+RSD,rename,community,06065-01-06511-06,La Sierra South & La Sierra Hills,Riverside naming pass
+RSD,rename,community,06065-01-06511-07,La Sierra,Riverside naming pass
+RSD,rename,community,06065-01-06520-07,Arlington South & Presidential Park,Riverside naming pass
+RSD,rename,community,06065-01-06520-01,Eastside,Riverside naming pass
+RSD,rename,community,06065-01-06520-02,University,Riverside naming pass (check)
+RSD,rename,community,06065-01-06520-08,Orangecrest & Mission Grove,Riverside naming pass
+RSD,rename,community,40140-SD034-01,Alessandro Heights & Canyon Crest,Riverside naming pass (check)
+RSD,rename,community,40140-SD034-02,UC Riverside & Canyon Crest,Riverside naming pass
+RSD,rename,community,06065-02-06525-03,Downtown Hemet,Riverside naming pass
+RSD,rename,community,40140-SD026-01,Hemet (Diamond Valley),Riverside naming pass (check)
+RSD,rename,community,40140-SD026-02,Hemet (Cawston Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD026-03,Hemet (Hemet Valley Mall),Riverside naming pass (check)
+RSD,rename,community,40140-SD026-04,Seven Hills,Riverside naming pass (check)
+RSD,rename,community,40140-SD028-01,San Jacinto (Ramona Expressway),Riverside naming pass (check)
+RSD,rename,community,40140-SD028-02,Downtown San Jacinto,Riverside naming pass
+RSD,rename,community,40140-SD028-03,San Jacinto (Esplanade Avenue),Riverside naming pass (check)
+RSD,rename,community,40140-SD029-03,McSweeny Farms & Sage,Riverside naming pass (check)
