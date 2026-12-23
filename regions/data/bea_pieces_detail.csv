@@ -34220,239 +34220,102 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 25009-02,25009,25009,CAEMP25N,2000,Government and government enterprises,2022,19295.5,published
 25009-02,25009,25009,CAEMP25N,10,Total employment (number of jobs),2022,228784.3,published
 25009-02,25009,25009,CAEMP25N,20,Wage and salary employment,2022,170632.1,published
-25017-01,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,1943.3,published
-25017-01,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,39518.4,published
-25017-01,25017,25017,CAGDP2,10,Utilities,2025,685945.1,published
-25017-01,25017,25017,CAGDP2,11,Construction,2025,2736236.0,published
-25017-01,25017,25017,CAGDP2,12,Manufacturing,2025,5767899.9,published
-25017-01,25017,25017,CAGDP2,34,Wholesale trade,2025,4200074.3,published
-25017-01,25017,25017,CAGDP2,35,Retail trade,2025,2713093.5,published
-25017-01,25017,25017,CAGDP2,36,Transportation and warehousing,2025,1310426.6,published
-25017-01,25017,25017,CAGDP2,45,Information,2025,11558032.1,published
-25017-01,25017,25017,CAGDP2,51,Finance and insurance,2025,3509943.3,published
-25017-01,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,12308884.8,published
-25017-01,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,24846524.0,published
-25017-01,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,3156112.6,published
-25017-01,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,1947219.9,published
-25017-01,25017,25017,CAGDP2,69,Educational services,2025,6809288.7,published
-25017-01,25017,25017,CAGDP2,70,Health care and social assistance,2025,6062628.7,published
-25017-01,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,548412.0,published
-25017-01,25017,25017,CAGDP2,79,Accommodation and food services,2025,2551480.4,published
-25017-01,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,1556430.9,published
-25017-01,25017,25017,CAGDP2,83,Government and government enterprises,2025,5199671.5,published
-25017-01,25017,25017,CAGDP2,2,Private industries,2025,92310095.3,published
-25017-01,25017,25017,CAGDP2,1,All industry total,2025,97509766.8,published
-25017-01,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,1428.1,published
-25017-01,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,25422.0,published
-25017-01,25017,25017,CAGDP9,10,Utilities,2025,515109.0,published
-25017-01,25017,25017,CAGDP9,11,Construction,2025,1763605.6,published
-25017-01,25017,25017,CAGDP9,12,Manufacturing,2025,5015188.1,published
-25017-01,25017,25017,CAGDP9,34,Wholesale trade,2025,2740488.5,published
-25017-01,25017,25017,CAGDP9,35,Retail trade,2025,2079078.8,published
-25017-01,25017,25017,CAGDP9,36,Transportation and warehousing,2025,1014871.0,published
-25017-01,25017,25017,CAGDP9,45,Information,2025,12541831.1,published
-25017-01,25017,25017,CAGDP9,51,Finance and insurance,2025,2400109.3,published
-25017-01,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,9492068.2,published
-25017-01,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,24081917.2,published
-25017-01,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,2490803.3,published
-25017-01,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,1516289.4,published
-25017-01,25017,25017,CAGDP9,69,Educational services,2025,5468380.5,published
-25017-01,25017,25017,CAGDP9,70,Health care and social assistance,2025,4940165.2,published
-25017-01,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,396326.3,published
-25017-01,25017,25017,CAGDP9,79,Accommodation and food services,2025,1692579.9,published
-25017-01,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,958609.0,published
-25017-01,25017,25017,CAGDP9,83,Government and government enterprises,2025,3926494.3,published
-25017-01,25017,25017,CAGDP9,2,Private industries,2025,77522604.9,published
-25017-01,25017,25017,CAGDP9,1,All industry total,2025,81397351.1,published
-25017-01,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,958.2,published
-25017-01,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,24296.9,published
-25017-01,25017,25017,CAINC5N,300,Utilities,2025,327951.7,published
-25017-01,25017,25017,CAINC5N,400,Construction,2025,2601407.5,published
-25017-01,25017,25017,CAINC5N,500,Manufacturing,2025,2247920.1,published
-25017-01,25017,25017,CAINC5N,600,Wholesale trade,2025,2022746.3,published
-25017-01,25017,25017,CAINC5N,700,Retail trade,2025,1706344.2,published
-25017-01,25017,25017,CAINC5N,800,Transportation and warehousing,2025,1033680.7,published
-25017-01,25017,25017,CAINC5N,900,Information,2025,4701594.9,published
-25017-01,25017,25017,CAINC5N,1000,Finance and insurance,2025,2253865.9,published
-25017-01,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,898875.8,published
-25017-01,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,20238024.7,published
-25017-01,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,2814984.7,published
-25017-01,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,1572735.3,published
-25017-01,25017,25017,CAINC5N,1500,Educational services,2025,5700694.2,published
-25017-01,25017,25017,CAINC5N,1600,Health care and social assistance,2025,5524137.4,published
-25017-01,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,413615.9,published
-25017-01,25017,25017,CAINC5N,1800,Accommodation and food services,2025,1613988.3,published
-25017-01,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,1457896.2,published
-25017-01,25017,25017,CAINC5N,2001,Federal civilian,2025,537903.0,published
-25017-01,25017,25017,CAINC5N,2002,Military,2025,116481.2,published
-25017-01,25017,25017,CAINC5N,2011,State government,2025,752766.4,published
-25017-01,25017,25017,CAINC5N,2012,Local government,2025,2413638.3,published
-25017-01,25017,25017,CAINC5N,81,Farm earnings,2025,3629.8,published
-25017-01,25017,25017,CAINC5N,50,Wages and salaries,2025,46606093.1,published
-25017-01,25017,25017,CAINC5N,60,Supplements to wages and salaries,2025,7948095.5,published
-25017-01,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,5671529.7,published
-25017-01,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,57155718.8,published
-25017-01,25017,25017,CAINC5N,2010,State and local,2025,3166404.7,published
-25017-01,25017,25017,CAINC5N,2000,Government and government enterprises,2025,3820788.9,published
-25017-01,25017,25017,CAINC5N,35,Earnings by place of work,2025,60980137.5,published
-25017-01,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,53917504.3,published
-25017-01,25017,25017,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,18701651.5,published
-25017-01,25017,25017,CAINC4,36,Less: Contributions for government social insurance 5/,2025,6140457.9,published
-25017-01,25017,25017,CAINC4,50,Wages and salaries,2025,46606093.1,published
-25017-01,25017,25017,CAINC4,60,Supplements to wages and salaries,2025,7948095.5,published
-25017-01,25017,25017,CAINC4,70,Proprietors' income 9/,2025,5671529.7,published
-25017-01,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,7606801.6,published
-25017-01,25017,25017,CAINC4,35,Earnings by place of work,2025,60980137.5,published
-25017-01,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,80225957.4,published
-25017-01,25017,25017,CAINC4,20,Population (persons) 3/,2025,687639.0,published
-25017-01,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,-922175.3,published
-25017-01,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,116668.7,published
-25017-01,25017,25017,CAINC35,2110,Social Security benefits,2022,1959490.7,published
-25017-01,25017,25017,CAINC35,2120,Excluding Social Security benefits 1/,2022,24178.0,published
-25017-01,25017,25017,CAINC35,2210,Medicare benefits,2022,1588457.0,published
-25017-01,25017,25017,CAINC35,2220,Public assistance medical care benefits 2/,2022,1133252.6,published
-25017-01,25017,25017,CAINC35,2230,Military medical insurance benefits 3/,2022,6607.1,published
-25017-01,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,66161.3,published
-25017-01,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,48270.2,published
-25017-01,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,181311.5,published
-25017-01,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,572162.4,published
-25017-01,25017,25017,CAINC35,2400,Unemployment insurance compensation,2022,91085.4,published
-25017-01,25017,25017,CAINC35,2500,Veterans' benefits,2022,117387.4,published
-25017-01,25017,25017,CAINC35,2600,Education and training assistance 5/,2022,103738.7,published
-25017-01,25017,25017,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,107669.4,published
-25017-01,25017,25017,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,162147.7,published
-25017-01,25017,25017,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,129899.0,published
-25017-01,25017,25017,CAINC35,2100,Retirement and disability insurance benefits,2022,1983668.7,published
-25017-01,25017,25017,CAINC35,2200,Medical benefits,2022,2728316.7,published
-25017-01,25017,25017,CAINC35,2300,Income maintenance benefits,2022,867905.3,published
-25017-01,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,5999771.6,published
-25017-01,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,6291818.3,published
-25017-01,25017,25017,CAEMP25N,100,"Forestry, fishing, and related activities",2022,29.7,published
-25017-01,25017,25017,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,318.1,published
-25017-01,25017,25017,CAEMP25N,300,Utilities,2022,917.9,published
-25017-01,25017,25017,CAEMP25N,400,Construction,2022,23595.7,published
-25017-01,25017,25017,CAEMP25N,500,Manufacturing,2022,13611.9,published
-25017-01,25017,25017,CAEMP25N,600,Wholesale trade,2022,14459.4,published
-25017-01,25017,25017,CAEMP25N,700,Retail trade,2022,33317.4,published
-25017-01,25017,25017,CAEMP25N,800,Transportation and warehousing,2022,17691.9,published
-25017-01,25017,25017,CAEMP25N,900,Information,2022,18708.5,published
-25017-01,25017,25017,CAEMP25N,1000,Finance and insurance,2022,24224.4,published
-25017-01,25017,25017,CAEMP25N,1100,Real estate and rental and leasing,2022,26500.0,published
-25017-01,25017,25017,CAEMP25N,1200,"Professional, scientific, and technical services",2022,111215.6,published
-25017-01,25017,25017,CAEMP25N,1300,Management of companies and enterprises,2022,11243.1,published
-25017-01,25017,25017,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,26640.5,published
-25017-01,25017,25017,CAEMP25N,1500,Educational services,2022,62268.1,published
-25017-01,25017,25017,CAEMP25N,1600,Health care and social assistance,2022,53980.3,published
-25017-01,25017,25017,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,9786.2,published
-25017-01,25017,25017,CAEMP25N,1800,Accommodation and food services,2022,29260.9,published
-25017-01,25017,25017,CAEMP25N,1900,Other services (except government and government enterprises),2022,22710.7,published
-25017-01,25017,25017,CAEMP25N,2001,Federal civilian,2022,3274.0,published
-25017-01,25017,25017,CAEMP25N,2002,Military,2022,1264.9,published
-25017-01,25017,25017,CAEMP25N,2011,State government,2022,6135.4,published
-25017-01,25017,25017,CAEMP25N,2012,Local government,2022,21122.7,published
-25017-01,25017,25017,CAEMP25N,70,Farm employment,2022,84.2,published
-25017-01,25017,25017,CAEMP25N,40,Proprietors employment,2022,121508.2,published
-25017-01,25017,25017,CAEMP25N,90,Private nonfarm employment,2022,500480.3,published
-25017-01,25017,25017,CAEMP25N,2010,State and local,2022,27258.1,published
-25017-01,25017,25017,CAEMP25N,2000,Government and government enterprises,2022,31797.0,published
-25017-01,25017,25017,CAEMP25N,10,Total employment (number of jobs),2022,532361.5,published
-25017-01,25017,25017,CAEMP25N,20,Wage and salary employment,2022,410853.3,published
-25017-05,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,14926.5,published
-25017-05,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,23562.7,published
-25017-05,25017,25017,CAGDP2,10,Utilities,2025,364683.6,published
-25017-05,25017,25017,CAGDP2,11,Construction,2025,2594068.3,published
-25017-05,25017,25017,CAGDP2,12,Manufacturing,2025,9738226.0,published
-25017-05,25017,25017,CAGDP2,34,Wholesale trade,2025,3551986.7,published
-25017-05,25017,25017,CAGDP2,35,Retail trade,2025,2733985.6,published
-25017-05,25017,25017,CAGDP2,36,Transportation and warehousing,2025,720162.0,published
-25017-05,25017,25017,CAGDP2,45,Information,2025,10931967.0,published
-25017-05,25017,25017,CAGDP2,51,Finance and insurance,2025,3955000.0,published
-25017-05,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,10175609.6,published
-25017-05,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,12311796.0,published
-25017-05,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,4870799.4,published
-25017-05,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,1969269.3,published
-25017-05,25017,25017,CAGDP2,69,Educational services,2025,2378813.6,published
-25017-05,25017,25017,CAGDP2,70,Health care and social assistance,2025,5495520.9,published
-25017-05,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,658541.1,published
-25017-05,25017,25017,CAGDP2,79,Accommodation and food services,2025,1617386.2,published
-25017-05,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,1232854.8,published
+25017-05,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,14959.5,published
+25017-05,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,24628.7,published
+25017-05,25017,25017,CAGDP2,10,Utilities,2025,366692.8,published
+25017-05,25017,25017,CAGDP2,11,Construction,2025,2631835.0,published
+25017-05,25017,25017,CAGDP2,12,Manufacturing,2025,9792513.5,published
+25017-05,25017,25017,CAGDP2,34,Wholesale trade,2025,3573988.5,published
+25017-05,25017,25017,CAGDP2,35,Retail trade,2025,2744649.1,published
+25017-05,25017,25017,CAGDP2,36,Transportation and warehousing,2025,732720.0,published
+25017-05,25017,25017,CAGDP2,45,Information,2025,10819391.7,published
+25017-05,25017,25017,CAGDP2,51,Finance and insurance,2025,3984267.6,published
+25017-05,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,10187975.5,published
+25017-05,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,12208696.7,published
+25017-05,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,4826823.2,published
+25017-05,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,1987866.3,published
+25017-05,25017,25017,CAGDP2,69,Educational services,2025,2323057.8,published
+25017-05,25017,25017,CAGDP2,70,Health care and social assistance,2025,5520269.3,published
+25017-05,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,658858.3,published
+25017-05,25017,25017,CAGDP2,79,Accommodation and food services,2025,1625284.4,published
+25017-05,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,1238908.3,published
 25017-05,25017,25017,CAGDP2,83,Government and government enterprises,2025,4810595.3,published
-25017-05,25017,25017,CAGDP2,2,Private industries,2025,75339160.0,published
-25017-05,25017,25017,CAGDP2,1,All industry total,2025,80149755.4,published
-25017-05,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,10968.7,published
-25017-05,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,15157.8,published
-25017-05,25017,25017,CAGDP9,10,Utilities,2025,273858.4,published
-25017-05,25017,25017,CAGDP9,11,Construction,2025,1671973.2,published
-25017-05,25017,25017,CAGDP9,12,Manufacturing,2025,8467386.0,published
-25017-05,25017,25017,CAGDP9,34,Wholesale trade,2025,2317620.6,published
-25017-05,25017,25017,CAGDP9,35,Retail trade,2025,2095088.7,published
-25017-05,25017,25017,CAGDP9,36,Transportation and warehousing,2025,557735.6,published
-25017-05,25017,25017,CAGDP9,45,Information,2025,11862476.5,published
-25017-05,25017,25017,CAGDP9,51,Finance and insurance,2025,2704440.4,published
-25017-05,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,7846980.5,published
-25017-05,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,11932922.8,published
-25017-05,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,3844033.7,published
-25017-05,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,1533459.1,published
-25017-05,25017,25017,CAGDP9,69,Educational services,2025,1910369.5,published
-25017-05,25017,25017,CAGDP9,70,Health care and social assistance,2025,4478054.4,published
-25017-05,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,475914.4,published
-25017-05,25017,25017,CAGDP9,79,Accommodation and food services,2025,1072928.2,published
-25017-05,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,759317.8,published
+25017-05,25017,25017,CAGDP2,2,Private industries,2025,75263386.9,published
+25017-05,25017,25017,CAGDP2,1,All industry total,2025,80073982.2,published
+25017-05,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,10993.0,published
+25017-05,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,15843.5,published
+25017-05,25017,25017,CAGDP9,10,Utilities,2025,275367.2,published
+25017-05,25017,25017,CAGDP9,11,Construction,2025,1696315.3,published
+25017-05,25017,25017,CAGDP9,12,Manufacturing,2025,8514588.9,published
+25017-05,25017,25017,CAGDP9,34,Wholesale trade,2025,2331976.4,published
+25017-05,25017,25017,CAGDP9,35,Retail trade,2025,2103260.3,published
+25017-05,25017,25017,CAGDP9,36,Transportation and warehousing,2025,567461.3,published
+25017-05,25017,25017,CAGDP9,45,Information,2025,11740319.0,published
+25017-05,25017,25017,CAGDP9,51,Finance and insurance,2025,2724453.6,published
+25017-05,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,7856516.6,published
+25017-05,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,11832996.2,published
+25017-05,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,3809327.8,published
+25017-05,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,1547940.5,published
+25017-05,25017,25017,CAGDP9,69,Educational services,2025,1865593.3,published
+25017-05,25017,25017,CAGDP9,70,Health care and social assistance,2025,4498220.7,published
+25017-05,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,476143.6,published
+25017-05,25017,25017,CAGDP9,79,Accommodation and food services,2025,1078167.7,published
+25017-05,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,763046.1,published
 25017-05,25017,25017,CAGDP9,83,Government and government enterprises,2025,3632686.3,published
-25017-05,25017,25017,CAGDP9,2,Private industries,2025,62530697.0,published
-25017-05,25017,25017,CAGDP9,1,All industry total,2025,66112319.7,published
-25017-05,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,7359.9,published
-25017-05,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,14487.0,published
-25017-05,25017,25017,CAINC5N,300,Utilities,2025,174356.0,published
-25017-05,25017,25017,CAINC5N,400,Construction,2025,2466245.1,published
-25017-05,25017,25017,CAINC5N,500,Manufacturing,2025,3795272.8,published
-25017-05,25017,25017,CAINC5N,600,Wholesale trade,2025,1710628.8,published
-25017-05,25017,25017,CAINC5N,700,Retail trade,2025,1719483.9,published
-25017-05,25017,25017,CAINC5N,800,Transportation and warehousing,2025,568072.7,published
-25017-05,25017,25017,CAINC5N,900,Information,2025,4446923.2,published
-25017-05,25017,25017,CAINC5N,1000,Finance and insurance,2025,2539653.5,published
-25017-05,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,847695.5,published
-25017-05,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,10028220.9,published
-25017-05,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,4344339.8,published
-25017-05,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,1590544.2,published
-25017-05,25017,25017,CAINC5N,1500,Educational services,2025,1991527.9,published
-25017-05,25017,25017,CAINC5N,1600,Health care and social assistance,2025,5007400.9,published
-25017-05,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,496676.1,published
-25017-05,25017,25017,CAINC5N,1800,Accommodation and food services,2025,1023108.9,published
-25017-05,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,1154805.1,published
+25017-05,25017,25017,CAGDP9,2,Private industries,2025,62411029.5,published
+25017-05,25017,25017,CAGDP9,1,All industry total,2025,65992610.7,published
+25017-05,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,7376.2,published
+25017-05,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,15142.4,published
+25017-05,25017,25017,CAINC5N,300,Utilities,2025,175316.6,published
+25017-05,25017,25017,CAINC5N,400,Construction,2025,2502150.9,published
+25017-05,25017,25017,CAINC5N,500,Manufacturing,2025,3816430.3,published
+25017-05,25017,25017,CAINC5N,600,Wholesale trade,2025,1721224.8,published
+25017-05,25017,25017,CAINC5N,700,Retail trade,2025,1726190.5,published
+25017-05,25017,25017,CAINC5N,800,Transportation and warehousing,2025,577978.6,published
+25017-05,25017,25017,CAINC5N,900,Information,2025,4401129.6,published
+25017-05,25017,25017,CAINC5N,1000,Finance and insurance,2025,2558447.3,published
+25017-05,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,852410.7,published
+25017-05,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,9944244.3,published
+25017-05,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,4305116.8,published
+25017-05,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,1605564.7,published
+25017-05,25017,25017,CAINC5N,1500,Educational services,2025,1944849.5,published
+25017-05,25017,25017,CAINC5N,1600,Health care and social assistance,2025,5029951.1,published
+25017-05,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,496915.2,published
+25017-05,25017,25017,CAINC5N,1800,Accommodation and food services,2025,1028105.1,published
+25017-05,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,1160475.3,published
 25017-05,25017,25017,CAINC5N,2001,Federal civilian,2025,302456.7,published
 25017-05,25017,25017,CAINC5N,2002,Military,2025,220101.0,published
 25017-05,25017,25017,CAINC5N,2011,State government,2025,660819.8,published
 25017-05,25017,25017,CAINC5N,2012,Local government,2025,2351513.0,published
-25017-05,25017,25017,CAINC5N,81,Farm earnings,2025,27879.6,published
+25017-05,25017,25017,CAINC5N,81,Farm earnings,2025,27941.3,published
 25017-05,25017,25017,CAINC5N,50,Wages and salaries,2025,36938572.7,published
 25017-05,25017,25017,CAINC5N,60,Supplements to wages and salaries,2025,6299418.9,published
-25017-05,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,6200204.6,published
-25017-05,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,43926802.1,published
+25017-05,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,6198617.0,published
+25017-05,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,43869019.9,published
 25017-05,25017,25017,CAINC5N,2010,State and local,2025,3012332.8,published
 25017-05,25017,25017,CAINC5N,2000,Government and government enterprises,2025,3534890.5,published
-25017-05,25017,25017,CAINC5N,35,Earnings by place of work,2025,47489572.2,published
-25017-05,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,44203638.5,published
+25017-05,25017,25017,CAINC5N,35,Earnings by place of work,2025,47431851.7,published
+25017-05,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,44203065.9,published
 25017-05,25017,25017,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,19195875.0,published
 25017-05,25017,25017,CAINC4,36,Less: Contributions for government social insurance 5/,2025,4866740.3,published
 25017-05,25017,25017,CAINC4,50,Wages and salaries,2025,36938572.7,published
 25017-05,25017,25017,CAINC4,60,Supplements to wages and salaries,2025,6299418.9,published
-25017-05,25017,25017,CAINC4,70,Proprietors' income 9/,2025,6200204.6,published
-25017-05,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,6269358.4,published
-25017-05,25017,25017,CAINC4,35,Earnings by place of work,2025,47489572.2,published
-25017-05,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,69668871.8,published
+25017-05,25017,25017,CAINC4,70,Proprietors' income 9/,2025,6198617.0,published
+25017-05,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,6270979.1,published
+25017-05,25017,25017,CAINC4,35,Earnings by place of work,2025,47431851.7,published
+25017-05,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,69669920.0,published
 25017-05,25017,25017,CAINC4,20,Population (persons) 3/,2025,523417.0,published
-25017-05,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,1580806.6,published
-25017-05,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,133104.0,published
+25017-05,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,1637954.6,published
+25017-05,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,133106.0,published
 25017-05,25017,25017,CAINC35,2110,Social Security benefits,2022,1870567.8,published
 25017-05,25017,25017,CAINC35,2120,Excluding Social Security benefits 1/,2022,21816.2,published
 25017-05,25017,25017,CAINC35,2210,Medicare benefits,2022,1433290.3,published
 25017-05,25017,25017,CAINC35,2220,Public assistance medical care benefits 2/,2022,772355.4,published
 25017-05,25017,25017,CAINC35,2230,Military medical insurance benefits 3/,2022,5869.5,published
-25017-05,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,40217.3,published
-25017-05,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,29341.9,published
-25017-05,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,110213.4,published
-25017-05,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,347799.1,published
+25017-05,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,40319.5,published
+25017-05,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,29416.4,published
+25017-05,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,110493.4,published
+25017-05,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,348682.8,published
 25017-05,25017,25017,CAINC35,2400,Unemployment insurance compensation,2022,63300.6,published
 25017-05,25017,25017,CAINC35,2500,Veterans' benefits,2022,104283.6,published
 25017-05,25017,25017,CAINC35,2600,Education and training assistance 5/,2022,79644.5,published
@@ -34461,9 +34324,9 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 25017-05,25017,25017,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,99728.8,published
 25017-05,25017,25017,CAINC35,2100,Retirement and disability insurance benefits,2022,1892384.0,published
 25017-05,25017,25017,CAINC35,2200,Medical benefits,2022,2211515.3,published
-25017-05,25017,25017,CAINC35,2300,Income maintenance benefits,2022,527571.6,published
-25017-05,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,4961361.8,published
-25017-05,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,5185578.1,published
+25017-05,25017,25017,CAINC35,2300,Income maintenance benefits,2022,528912.2,published
+25017-05,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,4962702.4,published
+25017-05,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,5186918.7,published
 25017-05,25017,25017,CAEMP25N,100,"Forestry, fishing, and related activities",2022,232.5,published
 25017-05,25017,25017,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,193.1,published
 25017-05,25017,25017,CAEMP25N,300,Utilities,2022,496.9,published
@@ -34494,102 +34357,102 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 25017-05,25017,25017,CAEMP25N,2000,Government and government enterprises,2022,30196.1,published
 25017-05,25017,25017,CAEMP25N,10,Total employment (number of jobs),2022,428124.3,published
 25017-05,25017,25017,CAEMP25N,20,Wage and salary employment,2022,313667.7,published
-25017-06,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,29579.1,published
-25017-06,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,2852.9,published
-25017-06,25017,25017,CAGDP2,10,Utilities,2025,256864.3,published
-25017-06,25017,25017,CAGDP2,11,Construction,2025,2405720.7,published
-25017-06,25017,25017,CAGDP2,12,Manufacturing,2025,15609108.0,published
-25017-06,25017,25017,CAGDP2,34,Wholesale trade,2025,4208751.0,published
-25017-06,25017,25017,CAGDP2,35,Retail trade,2025,1942026.9,published
-25017-06,25017,25017,CAGDP2,36,Transportation and warehousing,2025,1147310.5,published
-25017-06,25017,25017,CAGDP2,45,Information,2025,7311202.9,published
-25017-06,25017,25017,CAGDP2,51,Finance and insurance,2025,2037122.7,published
-25017-06,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,5886364.6,published
-25017-06,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,12980388.0,published
-25017-06,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,1389534.0,published
-25017-06,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,1259558.8,published
-25017-06,25017,25017,CAGDP2,69,Educational services,2025,511852.7,published
-25017-06,25017,25017,CAGDP2,70,Health care and social assistance,2025,4263178.3,published
-25017-06,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,369264.9,published
-25017-06,25017,25017,CAGDP2,79,Accommodation and food services,2025,1453851.4,published
-25017-06,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,874303.3,published
-25017-06,25017,25017,CAGDP2,83,Government and government enterprises,2025,5691148.2,published
-25017-06,25017,25017,CAGDP2,2,Private industries,2025,63938835.7,published
-25017-06,25017,25017,CAGDP2,1,All industry total,2025,69629983.9,published
-25017-06,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,21736.2,published
-25017-06,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,1835.3,published
-25017-06,25017,25017,CAGDP9,10,Utilities,2025,192891.7,published
-25017-06,25017,25017,CAGDP9,11,Construction,2025,1550576.2,published
-25017-06,25017,25017,CAGDP9,12,Manufacturing,2025,13572117.0,published
-25017-06,25017,25017,CAGDP9,34,Wholesale trade,2025,2746149.9,published
-25017-06,25017,25017,CAGDP9,35,Retail trade,2025,1488200.5,published
-25017-06,25017,25017,CAGDP9,36,Transportation and warehousing,2025,888544.4,published
-25017-06,25017,25017,CAGDP9,45,Information,2025,7933519.4,published
-25017-06,25017,25017,CAGDP9,51,Finance and insurance,2025,1392990.3,published
-25017-06,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,4539304.3,published
-25017-06,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,12580940.0,published
-25017-06,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,1096619.9,published
-25017-06,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,980811.5,published
-25017-06,25017,25017,CAGDP9,69,Educational services,2025,411057.0,published
-25017-06,25017,25017,CAGDP9,70,Health care and social assistance,2025,3473873.5,published
-25017-06,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,266860.3,published
-25017-06,25017,25017,CAGDP9,79,Accommodation and food services,2025,964443.9,published
-25017-06,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,538485.2,published
-25017-06,25017,25017,CAGDP9,83,Government and government enterprises,2025,4297629.4,published
-25017-06,25017,25017,CAGDP9,2,Private industries,2025,53528127.1,published
-25017-06,25017,25017,CAGDP9,1,All industry total,2025,57758254.2,published
-25017-06,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,14584.8,published
-25017-06,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,1754.1,published
-25017-06,25017,25017,CAINC5N,300,Utilities,2025,122807.3,published
-25017-06,25017,25017,CAINC5N,400,Construction,2025,2287178.4,published
-25017-06,25017,25017,CAINC5N,500,Manufacturing,2025,6083328.1,published
-25017-06,25017,25017,CAINC5N,600,Wholesale trade,2025,2026924.9,published
-25017-06,25017,25017,CAINC5N,700,Retail trade,2025,1221397.8,published
-25017-06,25017,25017,CAINC5N,800,Transportation and warehousing,2025,905012.7,published
-25017-06,25017,25017,CAINC5N,900,Information,2025,2974062.9,published
-25017-06,25017,25017,CAINC5N,1000,Finance and insurance,2025,1308112.7,published
-25017-06,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,406183.7,published
-25017-06,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,10572803.4,published
-25017-06,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,1239346.5,published
-25017-06,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,1017323.5,published
-25017-06,25017,25017,CAINC5N,1500,Educational services,2025,428519.9,published
-25017-06,25017,25017,CAINC5N,1600,Health care and social assistance,2025,3884516.7,published
-25017-06,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,278502.0,published
-25017-06,25017,25017,CAINC5N,1800,Accommodation and food services,2025,919661.8,published
-25017-06,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,818952.7,published
+25017-06,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,29644.6,published
+25017-06,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,2982.0,published
+25017-06,25017,25017,CAGDP2,10,Utilities,2025,258279.5,published
+25017-06,25017,25017,CAGDP2,11,Construction,2025,2440745.3,published
+25017-06,25017,25017,CAGDP2,12,Manufacturing,2025,15696123.8,published
+25017-06,25017,25017,CAGDP2,34,Wholesale trade,2025,4234820.9,published
+25017-06,25017,25017,CAGDP2,35,Retail trade,2025,1949601.5,published
+25017-06,25017,25017,CAGDP2,36,Transportation and warehousing,2025,1167317.0,published
+25017-06,25017,25017,CAGDP2,45,Information,2025,7235913.5,published
+25017-06,25017,25017,CAGDP2,51,Finance and insurance,2025,2052197.7,published
+25017-06,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,5889790.3,published
+25017-06,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,12871689.9,published
+25017-06,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,1376988.6,published
+25017-06,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,1271453.7,published
+25017-06,25017,25017,CAGDP2,69,Educational services,2025,499855.7,published
+25017-06,25017,25017,CAGDP2,70,Health care and social assistance,2025,4282377.0,published
+25017-06,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,369442.7,published
+25017-06,25017,25017,CAGDP2,79,Accommodation and food services,2025,1460951.0,published
+25017-06,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,878596.1,published
+25017-06,25017,25017,CAGDP2,83,Government and government enterprises,2025,5691148.1,published
+25017-06,25017,25017,CAGDP2,2,Private industries,2025,63968771.3,published
+25017-06,25017,25017,CAGDP2,1,All industry total,2025,69659919.5,published
+25017-06,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,21784.3,published
+25017-06,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,1918.3,published
+25017-06,25017,25017,CAGDP9,10,Utilities,2025,193954.4,published
+25017-06,25017,25017,CAGDP9,11,Construction,2025,1573150.9,published
+25017-06,25017,25017,CAGDP9,12,Manufacturing,2025,13647777.1,published
+25017-06,25017,25017,CAGDP9,34,Wholesale trade,2025,2763160.2,published
+25017-06,25017,25017,CAGDP9,35,Retail trade,2025,1494005.0,published
+25017-06,25017,25017,CAGDP9,36,Transportation and warehousing,2025,904038.6,published
+25017-06,25017,25017,CAGDP9,45,Information,2025,7851821.5,published
+25017-06,25017,25017,CAGDP9,51,Finance and insurance,2025,1403298.7,published
+25017-06,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,4541946.1,published
+25017-06,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,12475586.9,published
+25017-06,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,1086719.1,published
+25017-06,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,990073.9,published
+25017-06,25017,25017,CAGDP9,69,Educational services,2025,401422.4,published
+25017-06,25017,25017,CAGDP9,70,Health care and social assistance,2025,3489517.6,published
+25017-06,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,266988.8,published
+25017-06,25017,25017,CAGDP9,79,Accommodation and food services,2025,969153.6,published
+25017-06,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,541129.2,published
+25017-06,25017,25017,CAGDP9,83,Government and government enterprises,2025,4297629.3,published
+25017-06,25017,25017,CAGDP9,2,Private industries,2025,53505096.0,published
+25017-06,25017,25017,CAGDP9,1,All industry total,2025,57735215.1,published
+25017-06,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,14617.1,published
+25017-06,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,1833.4,published
+25017-06,25017,25017,CAINC5N,300,Utilities,2025,123483.9,published
+25017-06,25017,25017,CAINC5N,400,Construction,2025,2320477.2,published
+25017-06,25017,25017,CAINC5N,500,Manufacturing,2025,6117240.7,published
+25017-06,25017,25017,CAINC5N,600,Wholesale trade,2025,2039480.2,published
+25017-06,25017,25017,CAINC5N,700,Retail trade,2025,1226161.7,published
+25017-06,25017,25017,CAINC5N,800,Transportation and warehousing,2025,920794.1,published
+25017-06,25017,25017,CAINC5N,900,Information,2025,2943436.6,published
+25017-06,25017,25017,CAINC5N,1000,Finance and insurance,2025,1317792.9,published
+25017-06,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,408443.1,published
+25017-06,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,10484266.4,published
+25017-06,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,1228157.0,published
+25017-06,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,1026930.8,published
+25017-06,25017,25017,CAINC5N,1500,Educational services,2025,418476.1,published
+25017-06,25017,25017,CAINC5N,1600,Health care and social assistance,2025,3902010.2,published
+25017-06,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,278636.1,published
+25017-06,25017,25017,CAINC5N,1800,Accommodation and food services,2025,924152.8,published
+25017-06,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,822973.9,published
 25017-06,25017,25017,CAINC5N,2001,Federal civilian,2025,1038536.3,published
 25017-06,25017,25017,CAINC5N,2002,Military,2025,77896.8,published
 25017-06,25017,25017,CAINC5N,2011,State government,2025,551692.8,published
 25017-06,25017,25017,CAINC5N,2012,Local government,2025,2513806.7,published
-25017-06,25017,25017,CAINC5N,81,Farm earnings,2025,55247.6,published
+25017-06,25017,25017,CAINC5N,81,Farm earnings,2025,55369.9,published
 25017-06,25017,25017,CAINC5N,50,Wages and salaries,2025,31268510.2,published
 25017-06,25017,25017,CAINC5N,60,Supplements to wages and salaries,2025,5332459.6,published
-25017-06,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,2952979.7,published
-25017-06,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,36510974.0,published
+25017-06,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,2952223.6,published
+25017-06,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,36519364.0,published
 25017-06,25017,25017,CAINC5N,2010,State and local,2025,3065499.4,published
 25017-06,25017,25017,CAINC5N,2000,Government and government enterprises,2025,4181932.6,published
-25017-06,25017,25017,CAINC5N,35,Earnings by place of work,2025,40748154.3,published
-25017-06,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,29497768.2,published
+25017-06,25017,25017,CAINC5N,35,Earnings by place of work,2025,40756666.4,published
+25017-06,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,29497386.1,published
 25017-06,25017,25017,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,10598886.5,published
 25017-06,25017,25017,CAINC4,36,Less: Contributions for government social insurance 5/,2025,4119696.8,published
 25017-06,25017,25017,CAINC4,50,Wages and salaries,2025,31268510.2,published
 25017-06,25017,25017,CAINC4,60,Supplements to wages and salaries,2025,5332459.6,published
-25017-06,25017,25017,CAINC4,70,Proprietors' income 9/,2025,2952979.7,published
-25017-06,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,6060040.1,published
-25017-06,25017,25017,CAINC4,35,Earnings by place of work,2025,40748154.3,published
-25017-06,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,46156694.8,published
+25017-06,25017,25017,CAINC4,70,Proprietors' income 9/,2025,2952223.6,published
+25017-06,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,6062594.1,published
+25017-06,25017,25017,CAINC4,35,Earnings by place of work,2025,40756666.4,published
+25017-06,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,46158866.7,published
 25017-06,25017,25017,CAINC4,20,Population (persons) 3/,2025,458923.0,published
-25017-06,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,-7130689.3,published
-25017-06,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,100576.1,published
+25017-06,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,-7139583.5,published
+25017-06,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,100580.9,published
 25017-06,25017,25017,CAINC35,2110,Social Security benefits,2022,1530341.5,published
 25017-06,25017,25017,CAINC35,2120,Excluding Social Security benefits 1/,2022,18288.9,published
 25017-06,25017,25017,CAINC35,2210,Medicare benefits,2022,1201552.7,published
 25017-06,25017,25017,CAINC35,2220,Public assistance medical care benefits 2/,2022,900944.9,published
 25017-06,25017,25017,CAINC35,2230,Military medical insurance benefits 3/,2022,6815.4,published
-25017-06,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,63374.4,published
-25017-06,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,46236.9,published
-25017-06,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,173674.2,published
-25017-06,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,548061.5,published
+25017-06,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,63535.4,published
+25017-06,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,46354.4,published
+25017-06,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,174115.5,published
+25017-06,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,549454.2,published
 25017-06,25017,25017,CAINC35,2400,Unemployment insurance compensation,2022,64096.0,published
 25017-06,25017,25017,CAINC35,2500,Veterans' benefits,2022,121089.0,published
 25017-06,25017,25017,CAINC35,2600,Education and training assistance 5/,2022,69639.8,published
@@ -34598,9 +34461,9 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 25017-06,25017,25017,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,87201.2,published
 25017-06,25017,25017,CAINC35,2100,Retirement and disability insurance benefits,2022,1548630.3,published
 25017-06,25017,25017,CAINC35,2200,Medical benefits,2022,2109313.1,published
-25017-06,25017,25017,CAINC35,2300,Income maintenance benefits,2022,831347.0,published
-25017-06,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,4816393.6,published
-25017-06,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,5012444.6,published
+25017-06,25017,25017,CAINC35,2300,Income maintenance benefits,2022,833459.5,published
+25017-06,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,4818506.1,published
+25017-06,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,5014557.0,published
 25017-06,25017,25017,CAEMP25N,100,"Forestry, fishing, and related activities",2022,447.7,published
 25017-06,25017,25017,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,22.7,published
 25017-06,25017,25017,CAEMP25N,300,Utilities,2022,340.1,published
@@ -34631,6 +34494,280 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 25017-06,25017,25017,CAEMP25N,2000,Government and government enterprises,2022,33662.9,published
 25017-06,25017,25017,CAEMP25N,10,Total employment (number of jobs),2022,340699.2,published
 25017-06,25017,25017,CAEMP25N,20,Wage and salary employment,2022,270340.1,published
+25017-07,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,388.1,published
+25017-07,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,765.3,published
+25017-07,25017,25017,CAGDP2,10,Utilities,2025,408614.8,published
+25017-07,25017,25017,CAGDP2,11,Construction,2025,867620.9,published
+25017-07,25017,25017,CAGDP2,12,Manufacturing,2025,2387407.9,published
+25017-07,25017,25017,CAGDP2,34,Wholesale trade,2025,2225420.4,published
+25017-07,25017,25017,CAGDP2,35,Retail trade,2025,1610124.4,published
+25017-07,25017,25017,CAGDP2,36,Transportation and warehousing,2025,404403.5,published
+25017-07,25017,25017,CAGDP2,45,Information,2025,10737983.5,published
+25017-07,25017,25017,CAGDP2,51,Finance and insurance,2025,1784606.9,published
+25017-07,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,7447350.5,published
+25017-07,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,20888168.8,published
+25017-07,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,2946244.2,published
+25017-07,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,901086.1,published
+25017-07,25017,25017,CAGDP2,69,Educational services,2025,6696982.0,published
+25017-07,25017,25017,CAGDP2,70,Health care and social assistance,2025,3536846.0,published
+25017-07,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,371240.9,published
+25017-07,25017,25017,CAGDP2,79,Accommodation and food services,2025,1512651.4,published
+25017-07,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,911250.0,published
+25017-07,25017,25017,CAGDP2,83,Government and government enterprises,2025,2991625.2,published
+25017-07,25017,25017,CAGDP2,2,Private industries,2025,65639156.0,published
+25017-07,25017,25017,CAGDP2,1,All industry total,2025,68630781.2,published
+25017-07,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,285.2,published
+25017-07,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,492.3,published
+25017-07,25017,25017,CAGDP9,10,Utilities,2025,306848.4,published
+25017-07,25017,25017,CAGDP9,11,Construction,2025,559213.9,published
+25017-07,25017,25017,CAGDP9,12,Manufacturing,2025,2075850.8,published
+25017-07,25017,25017,CAGDP9,34,Wholesale trade,2025,1452055.0,published
+25017-07,25017,25017,CAGDP9,35,Retail trade,2025,1233859.3,published
+25017-07,25017,25017,CAGDP9,36,Transportation and warehousing,2025,313193.7,published
+25017-07,25017,25017,CAGDP9,45,Information,2025,11651981.4,published
+25017-07,25017,25017,CAGDP9,51,Finance and insurance,2025,1220319.3,published
+25017-07,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,5743067.7,published
+25017-07,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,20245373.2,published
+25017-07,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,2325175.2,published
+25017-07,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,701670.7,published
+25017-07,25017,25017,CAGDP9,69,Educational services,2025,5378189.6,published
+25017-07,25017,25017,CAGDP9,70,Health care and social assistance,2025,2882017.7,published
+25017-07,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,268288.3,published
+25017-07,25017,25017,CAGDP9,79,Accommodation and food services,2025,1003450.1,published
+25017-07,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,561240.8,published
+25017-07,25017,25017,CAGDP9,83,Government and government enterprises,2025,2259104.1,published
+25017-07,25017,25017,CAGDP9,2,Private industries,2025,56742909.2,published
+25017-07,25017,25017,CAGDP9,1,All industry total,2025,58976450.5,published
+25017-07,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,191.3,published
+25017-07,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,470.5,published
+25017-07,25017,25017,CAINC5N,300,Utilities,2025,195359.6,published
+25017-07,25017,25017,CAINC5N,400,Construction,2025,824868.7,published
+25017-07,25017,25017,CAINC5N,500,Manufacturing,2025,930443.0,published
+25017-07,25017,25017,CAINC5N,600,Wholesale trade,2025,1071757.4,published
+25017-07,25017,25017,CAINC5N,700,Retail trade,2025,1012654.6,published
+25017-07,25017,25017,CAINC5N,800,Transportation and warehousing,2025,318998.5,published
+25017-07,25017,25017,CAINC5N,900,Information,2025,4368014.2,published
+25017-07,25017,25017,CAINC5N,1000,Finance and insurance,2025,1145962.9,published
+25017-07,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,511939.9,published
+25017-07,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,17013859.8,published
+25017-07,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,2627799.9,published
+25017-07,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,727791.4,published
+25017-07,25017,25017,CAINC5N,1500,Educational services,2025,5606671.7,published
+25017-07,25017,25017,CAINC5N,1600,Health care and social assistance,2025,3222698.3,published
+25017-07,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,279992.3,published
+25017-07,25017,25017,CAINC5N,1800,Accommodation and food services,2025,956856.9,published
+25017-07,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,853560.5,published
+25017-07,25017,25017,CAINC5N,2001,Federal civilian,2025,275032.1,published
+25017-07,25017,25017,CAINC5N,2002,Military,2025,75227.5,published
+25017-07,25017,25017,CAINC5N,2011,State government,2025,498197.5,published
+25017-07,25017,25017,CAINC5N,2012,Local government,2025,1349829.5,published
+25017-07,25017,25017,CAINC5N,81,Farm earnings,2025,724.8,published
+25017-07,25017,25017,CAINC5N,50,Wages and salaries,2025,32133302.3,published
+25017-07,25017,25017,CAINC5N,60,Supplements to wages and salaries,2025,5479939.2,published
+25017-07,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,3421260.0,published
+25017-07,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,41669891.3,published
+25017-07,25017,25017,CAINC5N,2010,State and local,2025,1848027.1,published
+25017-07,25017,25017,CAINC5N,2000,Government and government enterprises,2025,2198286.6,published
+25017-07,25017,25017,CAINC5N,35,Earnings by place of work,2025,43868902.7,published
+25017-07,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,32823832.9,published
+25017-07,25017,25017,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,12926938.7,published
+25017-07,25017,25017,CAINC4,36,Less: Contributions for government social insurance 5/,2025,4233635.1,published
+25017-07,25017,25017,CAINC4,50,Wages and salaries,2025,32133302.3,published
+25017-07,25017,25017,CAINC4,60,Supplements to wages and salaries,2025,5479939.2,published
+25017-07,25017,25017,CAINC4,70,Proprietors' income 9/,2025,3421260.0,published
+25017-07,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,3756199.0,published
+25017-07,25017,25017,CAINC4,35,Earnings by place of work,2025,43868902.7,published
+25017-07,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,49506970.6,published
+25017-07,25017,25017,CAINC4,20,Population (persons) 3/,2025,377594.0,published
+25017-07,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,-6811434.8,published
+25017-07,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,131111.6,published
+25017-07,25017,25017,CAINC35,2110,Social Security benefits,2022,1027109.4,published
+25017-07,25017,25017,CAINC35,2120,Excluding Social Security benefits 1/,2022,12362.0,published
+25017-07,25017,25017,CAINC35,2210,Medicare benefits,2022,812165.2,published
+25017-07,25017,25017,CAINC35,2220,Public assistance medical care benefits 2/,2022,480475.7,published
+25017-07,25017,25017,CAINC35,2230,Military medical insurance benefits 3/,2022,3026.6,published
+25017-07,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,30246.4,published
+25017-07,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,22067.3,published
+25017-07,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,82888.6,published
+25017-07,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,261570.6,published
+25017-07,25017,25017,CAINC35,2400,Unemployment insurance compensation,2022,45176.8,published
+25017-07,25017,25017,CAINC35,2500,Veterans' benefits,2022,53773.9,published
+25017-07,25017,25017,CAINC35,2600,Education and training assistance 5/,2022,56871.8,published
+25017-07,25017,25017,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,59026.6,published
+25017-07,25017,25017,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,88892.8,published
+25017-07,25017,25017,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,71213.4,published
+25017-07,25017,25017,CAINC35,2100,Retirement and disability insurance benefits,2022,1039471.4,published
+25017-07,25017,25017,CAINC35,2200,Medical benefits,2022,1295667.5,published
+25017-07,25017,25017,CAINC35,2300,Income maintenance benefits,2022,396772.8,published
+25017-07,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,2946760.9,published
+25017-07,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3106867.2,published
+25017-07,25017,25017,CAEMP25N,100,"Forestry, fishing, and related activities",2022,5.7,published
+25017-07,25017,25017,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,5.7,published
+25017-07,25017,25017,CAEMP25N,300,Utilities,2022,524.2,published
+25017-07,25017,25017,CAEMP25N,400,Construction,2022,7108.2,published
+25017-07,25017,25017,CAEMP25N,500,Manufacturing,2022,5400.6,published
+25017-07,25017,25017,CAEMP25N,600,Wholesale trade,2022,7339.3,published
+25017-07,25017,25017,CAEMP25N,700,Retail trade,2022,18984.8,published
+25017-07,25017,25017,CAEMP25N,800,Transportation and warehousing,2022,5172.5,published
+25017-07,25017,25017,CAEMP25N,900,Information,2022,16927.9,published
+25017-07,25017,25017,CAEMP25N,1000,Finance and insurance,2022,11784.9,published
+25017-07,25017,25017,CAEMP25N,1100,Real estate and rental and leasing,2022,14467.3,published
+25017-07,25017,25017,CAEMP25N,1200,"Professional, scientific, and technical services",2022,90883.0,published
+25017-07,25017,25017,CAEMP25N,1300,Management of companies and enterprises,2022,10208.7,published
+25017-07,25017,25017,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,11771.8,published
+25017-07,25017,25017,CAEMP25N,1500,Educational services,2022,60446.8,published
+25017-07,25017,25017,CAEMP25N,1600,Health care and social assistance,2022,30218.3,published
+25017-07,25017,25017,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,6382.4,published
+25017-07,25017,25017,CAEMP25N,1800,Accommodation and food services,2022,16639.8,published
+25017-07,25017,25017,CAEMP25N,1900,Other services (except government and government enterprises),2022,12753.8,published
+25017-07,25017,25017,CAEMP25N,2001,Federal civilian,2022,1674.0,published
+25017-07,25017,25017,CAEMP25N,2002,Military,2022,816.9,published
+25017-07,25017,25017,CAEMP25N,2011,State government,2022,4060.6,published
+25017-07,25017,25017,CAEMP25N,2012,Local government,2022,11812.9,published
+25017-07,25017,25017,CAEMP25N,70,Farm employment,2022,16.2,published
+25017-07,25017,25017,CAEMP25N,40,Proprietors employment,2022,63238.5,published
+25017-07,25017,25017,CAEMP25N,90,Private nonfarm employment,2022,327025.7,published
+25017-07,25017,25017,CAEMP25N,2010,State and local,2022,15873.4,published
+25017-07,25017,25017,CAEMP25N,2000,Government and government enterprises,2022,18364.4,published
+25017-07,25017,25017,CAEMP25N,10,Total employment (number of jobs),2022,345406.2,published
+25017-07,25017,25017,CAEMP25N,20,Wage and salary employment,2022,282167.7,published
+25017-08,25017,25017,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,1456.8,published
+25017-08,25017,25017,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,37558.0,published
+25017-08,25017,25017,CAGDP2,10,Utilities,2025,273905.8,published
+25017-08,25017,25017,CAGDP2,11,Construction,2025,1795823.7,published
+25017-08,25017,25017,CAGDP2,12,Manufacturing,2025,3239188.8,published
+25017-08,25017,25017,CAGDP2,34,Wholesale trade,2025,1926582.2,published
+25017-08,25017,25017,CAGDP2,35,Retail trade,2025,1084731.0,published
+25017-08,25017,25017,CAGDP2,36,Transportation and warehousing,2025,873458.5,published
+25017-08,25017,25017,CAGDP2,45,Information,2025,1007913.3,published
+25017-08,25017,25017,CAGDP2,51,Finance and insurance,2025,1680993.8,published
+25017-08,25017,25017,CAGDP2,56,Real estate and rental and leasing,2025,4845742.7,published
+25017-08,25017,25017,CAGDP2,60,"Professional, scientific, and technical services",2025,4170152.7,published
+25017-08,25017,25017,CAGDP2,64,Management of companies and enterprises,2025,266390.0,published
+25017-08,25017,25017,CAGDP2,65,Administrative and support and waste management and remediation services,2025,1015642.0,published
+25017-08,25017,25017,CAGDP2,69,Educational services,2025,180059.6,published
+25017-08,25017,25017,CAGDP2,70,Health care and social assistance,2025,2481835.7,published
+25017-08,25017,25017,CAGDP2,76,"Arts, entertainment, and recreation",2025,176676.1,published
+25017-08,25017,25017,CAGDP2,79,Accommodation and food services,2025,1023831.2,published
+25017-08,25017,25017,CAGDP2,82,Other services (except government and government enterprises),2025,634834.6,published
+25017-08,25017,25017,CAGDP2,83,Government and government enterprises,2025,2208046.4,published
+25017-08,25017,25017,CAGDP2,2,Private industries,2025,26716776.8,published
+25017-08,25017,25017,CAGDP2,1,All industry total,2025,28924823.2,published
+25017-08,25017,25017,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,1070.5,published
+25017-08,25017,25017,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,24160.9,published
+25017-08,25017,25017,CAGDP9,10,Utilities,2025,205689.0,published
+25017-08,25017,25017,CAGDP9,11,Construction,2025,1157475.0,published
+25017-08,25017,25017,CAGDP9,12,Manufacturing,2025,2816474.2,published
+25017-08,25017,25017,CAGDP9,34,Wholesale trade,2025,1257067.4,published
+25017-08,25017,25017,CAGDP9,35,Retail trade,2025,831243.5,published
+25017-08,25017,25017,CAGDP9,36,Transportation and warehousing,2025,676457.4,published
+25017-08,25017,25017,CAGDP9,45,Information,2025,1093705.1,published
+25017-08,25017,25017,CAGDP9,51,Finance and insurance,2025,1149468.4,published
+25017-08,25017,25017,CAGDP9,56,Real estate and rental and leasing,2025,3736822.7,published
+25017-08,25017,25017,CAGDP9,60,"Professional, scientific, and technical services",2025,4041823.8,published
+25017-08,25017,25017,CAGDP9,64,Management of companies and enterprises,2025,210234.9,published
+25017-08,25017,25017,CAGDP9,65,Administrative and support and waste management and remediation services,2025,790874.8,published
+25017-08,25017,25017,CAGDP9,69,Educational services,2025,144601.6,published
+25017-08,25017,25017,CAGDP9,70,Health care and social assistance,2025,2022336.9,published
+25017-08,25017,25017,CAGDP9,76,"Arts, entertainment, and recreation",2025,127680.3,published
+25017-08,25017,25017,CAGDP9,79,Accommodation and food services,2025,679180.7,published
+25017-08,25017,25017,CAGDP9,82,Other services (except government and government enterprises),2025,390995.9,published
+25017-08,25017,25017,CAGDP9,83,Government and government enterprises,2025,1667390.3,published
+25017-08,25017,25017,CAGDP9,2,Private industries,2025,20922394.3,published
+25017-08,25017,25017,CAGDP9,1,All industry total,2025,22563648.7,published
+25017-08,25017,25017,CAINC5N,100,"Forestry, fishing, and related activities",2025,718.3,published
+25017-08,25017,25017,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,23091.7,published
+25017-08,25017,25017,CAINC5N,300,Utilities,2025,130954.9,published
+25017-08,25017,25017,CAINC5N,400,Construction,2025,1707334.2,published
+25017-08,25017,25017,CAINC5N,500,Manufacturing,2025,1262407.1,published
+25017-08,25017,25017,CAINC5N,600,Wholesale trade,2025,927837.6,published
+25017-08,25017,25017,CAINC5N,700,Retail trade,2025,682219.2,published
+25017-08,25017,25017,CAINC5N,800,Transportation and warehousing,2025,688994.8,published
+25017-08,25017,25017,CAINC5N,900,Information,2025,410000.6,published
+25017-08,25017,25017,CAINC5N,1000,Finance and insurance,2025,1079429.0,published
+25017-08,25017,25017,CAINC5N,1100,Real estate and rental and leasing,2025,379961.3,published
+25017-08,25017,25017,CAINC5N,1200,"Professional, scientific, and technical services",2025,3396678.5,published
+25017-08,25017,25017,CAINC5N,1300,Management of companies and enterprises,2025,237597.3,published
+25017-08,25017,25017,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,820316.2,published
+25017-08,25017,25017,CAINC5N,1500,Educational services,2025,150744.7,published
+25017-08,25017,25017,CAINC5N,1600,Health care and social assistance,2025,2261395.5,published
+25017-08,25017,25017,CAINC5N,1700,"Arts, entertainment, and recreation",2025,133250.3,published
+25017-08,25017,25017,CAINC5N,1800,Accommodation and food services,2025,647644.2,published
+25017-08,25017,25017,CAINC5N,1900,Other services (except government and government enterprises),2025,594644.4,published
+25017-08,25017,25017,CAINC5N,2001,Federal civilian,2025,262870.9,published
+25017-08,25017,25017,CAINC5N,2002,Military,2025,41253.8,published
+25017-08,25017,25017,CAINC5N,2011,State government,2025,254568.9,published
+25017-08,25017,25017,CAINC5N,2012,Local government,2025,1063808.8,published
+25017-08,25017,25017,CAINC5N,81,Farm earnings,2025,2721.0,published
+25017-08,25017,25017,CAINC5N,50,Wages and salaries,2025,14472790.8,published
+25017-08,25017,25017,CAINC5N,60,Supplements to wages and salaries,2025,2468156.3,published
+25017-08,25017,25017,CAINC5N,70,Proprietors' income 7/,2025,2252613.4,published
+25017-08,25017,25017,CAINC5N,90,Private nonfarm earnings,2025,15535219.8,published
+25017-08,25017,25017,CAINC5N,2010,State and local,2025,1318377.7,published
+25017-08,25017,25017,CAINC5N,2000,Government and government enterprises,2025,1622502.3,published
+25017-08,25017,25017,CAINC5N,35,Earnings by place of work,2025,17160443.2,published
+25017-08,25017,25017,CAINC4,45,Equals: Net earnings by place of residence,2025,21094626.0,published
+25017-08,25017,25017,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,5774712.8,published
+25017-08,25017,25017,CAINC4,36,Less: Contributions for government social insurance 5/,2025,1906822.8,published
+25017-08,25017,25017,CAINC4,50,Wages and salaries,2025,14472790.8,published
+25017-08,25017,25017,CAINC4,60,Supplements to wages and salaries,2025,2468156.3,published
+25017-08,25017,25017,CAINC4,70,Proprietors' income 9/,2025,2252613.4,published
+25017-08,25017,25017,CAINC4,47,Plus: Personal current transfer receipts,2025,3846427.8,published
+25017-08,25017,25017,CAINC4,35,Earnings by place of work,2025,17160443.2,published
+25017-08,25017,25017,CAINC4,10,Personal income (thousands of dollars),2025,30715766.6,published
+25017-08,25017,25017,CAINC4,20,Population (persons) 3/,2025,310045.0,published
+25017-08,25017,25017,CAINC4,42,Plus: Adjustment for residence 6/,2025,5841005.7,published
+25017-08,25017,25017,CAINC4,30,Per capita personal income (dollars) 4/,2025,99068.7,published
+25017-08,25017,25017,CAINC35,2110,Social Security benefits,2022,932381.3,published
+25017-08,25017,25017,CAINC35,2120,Excluding Social Security benefits 1/,2022,11816.0,published
+25017-08,25017,25017,CAINC35,2210,Medicare benefits,2022,776291.8,published
+25017-08,25017,25017,CAINC35,2220,Public assistance medical care benefits 2/,2022,652777.0,published
+25017-08,25017,25017,CAINC35,2230,Military medical insurance benefits 3/,2022,3580.4,published
+25017-08,25017,25017,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,35651.7,published
+25017-08,25017,25017,CAINC35,2320,Earned Income Tax Credit (EITC),2022,26010.9,published
+25017-08,25017,25017,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,97701.5,published
+25017-08,25017,25017,CAINC35,2340,Other income maintenance benefits 4/,2022,308315.4,published
+25017-08,25017,25017,CAINC35,2400,Unemployment insurance compensation,2022,45908.6,published
+25017-08,25017,25017,CAINC35,2500,Veterans' benefits,2022,63613.5,published
+25017-08,25017,25017,CAINC35,2600,Education and training assistance 5/,2022,46866.9,published
+25017-08,25017,25017,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,48642.7,published
+25017-08,25017,25017,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,73254.9,published
+25017-08,25017,25017,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,58685.6,published
+25017-08,25017,25017,CAINC35,2100,Retirement and disability insurance benefits,2022,944197.3,published
+25017-08,25017,25017,CAINC35,2200,Medical benefits,2022,1432649.2,published
+25017-08,25017,25017,CAINC35,2300,Income maintenance benefits,2022,467679.5,published
+25017-08,25017,25017,CAINC35,2000,Current transfer receipts of individuals from governments,2022,3049557.6,published
+25017-08,25017,25017,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3181498.1,published
+25017-08,25017,25017,CAEMP25N,100,"Forestry, fishing, and related activities",2022,24.0,published
+25017-08,25017,25017,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,312.4,published
+25017-08,25017,25017,CAEMP25N,300,Utilities,2022,393.8,published
+25017-08,25017,25017,CAEMP25N,400,Construction,2022,16487.4,published
+25017-08,25017,25017,CAEMP25N,500,Manufacturing,2022,8211.3,published
+25017-08,25017,25017,CAEMP25N,600,Wholesale trade,2022,7120.1,published
+25017-08,25017,25017,CAEMP25N,700,Retail trade,2022,14332.6,published
+25017-08,25017,25017,CAEMP25N,800,Transportation and warehousing,2022,12519.4,published
+25017-08,25017,25017,CAEMP25N,900,Information,2022,1780.6,published
+25017-08,25017,25017,CAEMP25N,1000,Finance and insurance,2022,12439.6,published
+25017-08,25017,25017,CAEMP25N,1100,Real estate and rental and leasing,2022,12032.8,published
+25017-08,25017,25017,CAEMP25N,1200,"Professional, scientific, and technical services",2022,20332.6,published
+25017-08,25017,25017,CAEMP25N,1300,Management of companies and enterprises,2022,1034.4,published
+25017-08,25017,25017,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,14868.7,published
+25017-08,25017,25017,CAEMP25N,1500,Educational services,2022,1821.2,published
+25017-08,25017,25017,CAEMP25N,1600,Health care and social assistance,2022,23762.1,published
+25017-08,25017,25017,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,3403.8,published
+25017-08,25017,25017,CAEMP25N,1800,Accommodation and food services,2022,12621.1,published
+25017-08,25017,25017,CAEMP25N,1900,Other services (except government and government enterprises),2022,9956.8,published
+25017-08,25017,25017,CAEMP25N,2001,Federal civilian,2022,1600.0,published
+25017-08,25017,25017,CAEMP25N,2002,Military,2022,448.0,published
+25017-08,25017,25017,CAEMP25N,2011,State government,2022,2074.9,published
+25017-08,25017,25017,CAEMP25N,2012,Local government,2022,9309.8,published
+25017-08,25017,25017,CAEMP25N,70,Farm employment,2022,68.0,published
+25017-08,25017,25017,CAEMP25N,40,Proprietors employment,2022,58269.8,published
+25017-08,25017,25017,CAEMP25N,90,Private nonfarm employment,2022,173454.6,published
+25017-08,25017,25017,CAEMP25N,2010,State and local,2022,11384.7,published
+25017-08,25017,25017,CAEMP25N,2000,Government and government enterprises,2022,13432.6,published
+25017-08,25017,25017,CAEMP25N,10,Total employment (number of jobs),2022,186955.3,published
+25017-08,25017,25017,CAEMP25N,20,Wage and salary employment,2022,128685.5,published
 25021-01,25021,25021,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,18298.6,published
 25021-01,25021,25021,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,36733.0,published
 25021-01,25021,25021,CAGDP2,10,Utilities,2025,2735412.0,published
@@ -35042,6 +35179,417 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 25021-03,25021,25021,CAEMP25N,2000,Government and government enterprises,2022,470.2,published
 25021-03,25021,25021,CAEMP25N,10,Total employment (number of jobs),2022,4250.5,published
 25021-03,25021,25021,CAEMP25N,20,Wage and salary employment,2022,2229.1,published
+25025-03,25025,25025,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,9085.3,published
+25025-03,25025,25025,CAGDP2,11,Construction,2025,1192455.3,published
+25025-03,25025,25025,CAGDP2,34,Wholesale trade,2025,498950.4,published
+25025-03,25025,25025,CAGDP2,35,Retail trade,2025,1139299.0,published
+25025-03,25025,25025,CAGDP2,36,Transportation and warehousing,2025,636576.1,published
+25025-03,25025,25025,CAGDP2,45,Information,2025,598720.3,published
+25025-03,25025,25025,CAGDP2,51,Finance and insurance,2025,2144449.2,published
+25025-03,25025,25025,CAGDP2,56,Real estate and rental and leasing,2025,8266013.0,published
+25025-03,25025,25025,CAGDP2,60,"Professional, scientific, and technical services",2025,2639977.2,published
+25025-03,25025,25025,CAGDP2,64,Management of companies and enterprises,2025,620903.3,published
+25025-03,25025,25025,CAGDP2,65,Administrative and support and waste management and remediation services,2025,401246.8,published
+25025-03,25025,25025,CAGDP2,69,Educational services,2025,1389077.5,published
+25025-03,25025,25025,CAGDP2,70,Health care and social assistance,2025,10358627.0,published
+25025-03,25025,25025,CAGDP2,76,"Arts, entertainment, and recreation",2025,100760.4,published
+25025-03,25025,25025,CAGDP2,79,Accommodation and food services,2025,872334.6,published
+25025-03,25025,25025,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,7970.5,withheld (residual share)
+25025-03,25025,25025,CAGDP2,10,Utilities,2025,218538.8,withheld (residual share)
+25025-03,25025,25025,CAGDP2,12,Manufacturing,2025,232070.1,withheld (residual share)
+25025-03,25025,25025,CAGDP2,82,Other services (except government and government enterprises),2025,1288248.4,withheld (residual share)
+25025-03,25025,25025,CAGDP2,83,Government and government enterprises,2025,5965651.0,published
+25025-03,25025,25025,CAGDP2,2,Private industries,2025,32615303.3,published
+25025-03,25025,25025,CAGDP2,1,All industry total,2025,38580954.2,published
+25025-03,25025,25025,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,5677.2,published
+25025-03,25025,25025,CAGDP9,11,Construction,2025,768581.7,published
+25025-03,25025,25025,CAGDP9,34,Wholesale trade,2025,325558.0,published
+25025-03,25025,25025,CAGDP9,35,Retail trade,2025,873059.4,published
+25025-03,25025,25025,CAGDP9,36,Transportation and warehousing,2025,513297.6,published
+25025-03,25025,25025,CAGDP9,45,Information,2025,645335.1,published
+25025-03,25025,25025,CAGDP9,51,Finance and insurance,2025,1466759.3,published
+25025-03,25025,25025,CAGDP9,56,Real estate and rental and leasing,2025,6370235.9,published
+25025-03,25025,25025,CAGDP9,60,"Professional, scientific, and technical services",2025,2377091.6,published
+25025-03,25025,25025,CAGDP9,64,Management of companies and enterprises,2025,490016.7,published
+25025-03,25025,25025,CAGDP9,65,Administrative and support and waste management and remediation services,2025,314152.4,published
+25025-03,25025,25025,CAGDP9,69,Educational services,2025,1115535.6,published
+25025-03,25025,25025,CAGDP9,70,Health care and social assistance,2025,8186526.0,published
+25025-03,25025,25025,CAGDP9,76,"Arts, entertainment, and recreation",2025,76862.4,published
+25025-03,25025,25025,CAGDP9,79,Accommodation and food services,2025,593875.5,published
+25025-03,25025,25025,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,3092.1,withheld (residual share)
+25025-03,25025,25025,CAGDP9,10,Utilities,2025,84780.6,withheld (residual share)
+25025-03,25025,25025,CAGDP9,12,Manufacturing,2025,90030.0,withheld (residual share)
+25025-03,25025,25025,CAGDP9,82,Other services (except government and government enterprises),2025,499767.0,withheld (residual share)
+25025-03,25025,25025,CAGDP9,83,Government and government enterprises,2025,4494607.5,published
+25025-03,25025,25025,CAGDP9,2,Private industries,2025,24800234.0,published
+25025-03,25025,25025,CAGDP9,1,All industry total,2025,29282917.4,published
+25025-03,25025,25025,CAINC5N,300,Utilities,2025,298173.1,published
+25025-03,25025,25025,CAINC5N,400,Construction,2025,1083826.8,published
+25025-03,25025,25025,CAINC5N,600,Wholesale trade,2025,361871.0,published
+25025-03,25025,25025,CAINC5N,700,Retail trade,2025,701912.0,published
+25025-03,25025,25025,CAINC5N,800,Transportation and warehousing,2025,355598.4,published
+25025-03,25025,25025,CAINC5N,900,Information,2025,297903.8,published
+25025-03,25025,25025,CAINC5N,1000,Finance and insurance,2025,1612192.2,published
+25025-03,25025,25025,CAINC5N,1100,Real estate and rental and leasing,2025,380052.5,published
+25025-03,25025,25025,CAINC5N,1200,"Professional, scientific, and technical services",2025,2119799.3,published
+25025-03,25025,25025,CAINC5N,1300,Management of companies and enterprises,2025,559815.4,published
+25025-03,25025,25025,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,308985.7,published
+25025-03,25025,25025,CAINC5N,1500,Educational services,2025,1162904.4,published
+25025-03,25025,25025,CAINC5N,1600,Health care and social assistance,2025,8795330.0,published
+25025-03,25025,25025,CAINC5N,1700,"Arts, entertainment, and recreation",2025,82691.6,published
+25025-03,25025,25025,CAINC5N,1800,Accommodation and food services,2025,473778.1,published
+25025-03,25025,25025,CAINC5N,100,"Forestry, fishing, and related activities",2025,6536.7,withheld (residual share)
+25025-03,25025,25025,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,2736.3,withheld (residual share)
+25025-03,25025,25025,CAINC5N,500,Manufacturing,2025,190324.5,withheld (residual share)
+25025-03,25025,25025,CAINC5N,1900,Other services (except government and government enterprises),2025,1056513.6,withheld (residual share)
+25025-03,25025,25025,CAINC5N,2001,Federal civilian,2025,1064056.1,published
+25025-03,25025,25025,CAINC5N,2002,Military,2025,96995.9,published
+25025-03,25025,25025,CAINC5N,2011,State government,2025,1941388.9,published
+25025-03,25025,25025,CAINC5N,2012,Local government,2025,1475519.4,published
+25025-03,25025,25025,CAINC5N,81,Farm earnings,2025,0.0,published
+25025-03,25025,25025,CAINC5N,50,Wages and salaries,2025,22891693.3,published
+25025-03,25025,25025,CAINC5N,60,Supplements to wages and salaries,2025,3805189.7,published
+25025-03,25025,25025,CAINC5N,70,Proprietors' income 7/,2025,5781590.7,published
+25025-03,25025,25025,CAINC5N,90,Private nonfarm earnings,2025,19850945.3,published
+25025-03,25025,25025,CAINC5N,2010,State and local,2025,3416908.3,published
+25025-03,25025,25025,CAINC5N,2000,Government and government enterprises,2025,4577960.4,published
+25025-03,25025,25025,CAINC5N,35,Earnings by place of work,2025,24428905.7,published
+25025-03,25025,25025,CAINC4,45,Equals: Net earnings by place of residence,2025,21737760.0,published
+25025-03,25025,25025,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,6735922.2,published
+25025-03,25025,25025,CAINC4,36,Less: Contributions for government social insurance 5/,2025,2912282.8,published
+25025-03,25025,25025,CAINC4,50,Wages and salaries,2025,22891693.3,published
+25025-03,25025,25025,CAINC4,60,Supplements to wages and salaries,2025,3805189.7,published
+25025-03,25025,25025,CAINC4,70,Proprietors' income 9/,2025,5781590.7,published
+25025-03,25025,25025,CAINC4,47,Plus: Personal current transfer receipts,2025,7101918.3,published
+25025-03,25025,25025,CAINC4,35,Earnings by place of work,2025,24428905.7,published
+25025-03,25025,25025,CAINC4,10,Personal income (thousands of dollars),2025,35575600.5,published
+25025-03,25025,25025,CAINC4,20,Population (persons) 3/,2025,345324.0,published
+25025-03,25025,25025,CAINC4,42,Plus: Adjustment for residence 6/,2025,221137.2,published
+25025-03,25025,25025,CAINC4,30,Per capita personal income (dollars) 4/,2025,103020.9,published
+25025-03,25025,25025,CAINC35,2110,Social Security benefits,2022,788279.6,published
+25025-03,25025,25025,CAINC35,2120,Excluding Social Security benefits 1/,2022,11900.8,published
+25025-03,25025,25025,CAINC35,2210,Medicare benefits,2022,920618.7,published
+25025-03,25025,25025,CAINC35,2220,Public assistance medical care benefits 2/,2022,2752557.6,published
+25025-03,25025,25025,CAINC35,2230,Military medical insurance benefits 3/,2022,1249.8,published
+25025-03,25025,25025,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,124997.6,published
+25025-03,25025,25025,CAINC35,2320,Earned Income Tax Credit (EITC),2022,65747.5,published
+25025-03,25025,25025,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,348186.6,published
+25025-03,25025,25025,CAINC35,2340,Other income maintenance benefits 4/,2022,678589.8,published
+25025-03,25025,25025,CAINC35,2400,Unemployment insurance compensation,2022,61098.1,published
+25025-03,25025,25025,CAINC35,2500,Veterans' benefits,2022,73577.0,published
+25025-03,25025,25025,CAINC35,2600,Education and training assistance 5/,2022,96928.5,published
+25025-03,25025,25025,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,67580.5,published
+25025-03,25025,25025,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,82469.5,published
+25025-03,25025,25025,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,65633.7,published
+25025-03,25025,25025,CAINC35,2100,Retirement and disability insurance benefits,2022,800180.4,published
+25025-03,25025,25025,CAINC35,2200,Medical benefits,2022,3674426.2,published
+25025-03,25025,25025,CAINC35,2300,Income maintenance benefits,2022,1217521.5,published
+25025-03,25025,25025,CAINC35,2000,Current transfer receipts of individuals from governments,2022,5991312.2,published
+25025-03,25025,25025,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,6139415.4,published
+25025-03,25025,25025,CAEMP25N,300,Utilities,2022,1159.7,published
+25025-03,25025,25025,CAEMP25N,400,Construction,2022,7889.6,published
+25025-03,25025,25025,CAEMP25N,500,Manufacturing,2022,1556.8,published
+25025-03,25025,25025,CAEMP25N,600,Wholesale trade,2022,2337.8,published
+25025-03,25025,25025,CAEMP25N,700,Retail trade,2022,12330.7,published
+25025-03,25025,25025,CAEMP25N,800,Transportation and warehousing,2022,4268.5,published
+25025-03,25025,25025,CAEMP25N,900,Information,2022,1310.1,published
+25025-03,25025,25025,CAEMP25N,1000,Finance and insurance,2022,5694.0,published
+25025-03,25025,25025,CAEMP25N,1100,Real estate and rental and leasing,2022,5756.5,published
+25025-03,25025,25025,CAEMP25N,1200,"Professional, scientific, and technical services",2022,9483.2,published
+25025-03,25025,25025,CAEMP25N,1300,Management of companies and enterprises,2022,1875.9,published
+25025-03,25025,25025,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,3516.2,published
+25025-03,25025,25025,CAEMP25N,1500,Educational services,2022,14745.8,published
+25025-03,25025,25025,CAEMP25N,1600,Health care and social assistance,2022,77245.4,published
+25025-03,25025,25025,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,1010.4,published
+25025-03,25025,25025,CAEMP25N,1800,Accommodation and food services,2022,6826.6,published
+25025-03,25025,25025,CAEMP25N,1900,Other services (except government and government enterprises),2022,10251.6,published
+25025-03,25025,25025,CAEMP25N,100,"Forestry, fishing, and related activities",2022,121.2,withheld (residual share)
+25025-03,25025,25025,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,50.7,withheld (residual share)
+25025-03,25025,25025,CAEMP25N,2001,Federal civilian,2022,6113.5,published
+25025-03,25025,25025,CAEMP25N,2002,Military,2022,972.0,published
+25025-03,25025,25025,CAEMP25N,2011,State government,2022,12898.7,published
+25025-03,25025,25025,CAEMP25N,2012,Local government,2022,9633.3,published
+25025-03,25025,25025,CAEMP25N,70,Farm employment,2022,0.0,published
+25025-03,25025,25025,CAEMP25N,40,Proprietors employment,2022,77644.4,published
+25025-03,25025,25025,CAEMP25N,90,Private nonfarm employment,2022,167430.9,published
+25025-03,25025,25025,CAEMP25N,2010,State and local,2022,22532.0,published
+25025-03,25025,25025,CAEMP25N,2000,Government and government enterprises,2022,29617.5,published
+25025-03,25025,25025,CAEMP25N,10,Total employment (number of jobs),2022,197048.3,published
+25025-03,25025,25025,CAEMP25N,20,Wage and salary employment,2022,119404.0,published
+25025-04,25025,25025,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,0.0,published
+25025-04,25025,25025,CAGDP2,11,Construction,2025,2232515.6,published
+25025-04,25025,25025,CAGDP2,34,Wholesale trade,2025,2084181.4,published
+25025-04,25025,25025,CAGDP2,35,Retail trade,2025,2661127.1,published
+25025-04,25025,25025,CAGDP2,36,Transportation and warehousing,2025,5263570.7,published
+25025-04,25025,25025,CAGDP2,45,Information,2025,13547741.8,published
+25025-04,25025,25025,CAGDP2,51,Finance and insurance,2025,41918833.2,published
+25025-04,25025,25025,CAGDP2,56,Real estate and rental and leasing,2025,17346356.5,published
+25025-04,25025,25025,CAGDP2,60,"Professional, scientific, and technical services",2025,34628491.7,published
+25025-04,25025,25025,CAGDP2,64,Management of companies and enterprises,2025,2422807.8,published
+25025-04,25025,25025,CAGDP2,65,Administrative and support and waste management and remediation services,2025,4421823.3,published
+25025-04,25025,25025,CAGDP2,69,Educational services,2025,5315520.1,published
+25025-04,25025,25025,CAGDP2,70,Health care and social assistance,2025,10935315.5,published
+25025-04,25025,25025,CAGDP2,76,"Arts, entertainment, and recreation",2025,1765852.2,published
+25025-04,25025,25025,CAGDP2,79,Accommodation and food services,2025,6795058.6,published
+25025-04,25025,25025,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,8694.8,withheld (residual share)
+25025-04,25025,25025,CAGDP2,10,Utilities,2025,165200.7,withheld (residual share)
+25025-04,25025,25025,CAGDP2,12,Manufacturing,2025,1206597.8,withheld (residual share)
+25025-04,25025,25025,CAGDP2,82,Other services (except government and government enterprises),2025,2917294.9,withheld (residual share)
+25025-04,25025,25025,CAGDP2,83,Government and government enterprises,2025,8921535.8,published
+25025-04,25025,25025,CAGDP2,2,Private industries,2025,155636983.8,published
+25025-04,25025,25025,CAGDP2,1,All industry total,2025,164558519.6,published
+25025-04,25025,25025,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,0.0,published
+25025-04,25025,25025,CAGDP9,11,Construction,2025,1438939.2,published
+25025-04,25025,25025,CAGDP9,34,Wholesale trade,2025,1359898.4,published
+25025-04,25025,25025,CAGDP9,35,Retail trade,2025,2039255.8,published
+25025-04,25025,25025,CAGDP9,36,Transportation and warehousing,2025,4244234.1,published
+25025-04,25025,25025,CAGDP9,45,Information,2025,14602532.6,published
+25025-04,25025,25025,CAGDP9,51,Finance and insurance,2025,28671622.4,published
+25025-04,25025,25025,CAGDP9,56,Real estate and rental and leasing,2025,13368038.9,published
+25025-04,25025,25025,CAGDP9,60,"Professional, scientific, and technical services",2025,31180230.1,published
+25025-04,25025,25025,CAGDP9,64,Management of companies and enterprises,2025,1912079.3,published
+25025-04,25025,25025,CAGDP9,65,Administrative and support and waste management and remediation services,2025,3462024.1,published
+25025-04,25025,25025,CAGDP9,69,Educational services,2025,4268769.8,published
+25025-04,25025,25025,CAGDP9,70,Health care and social assistance,2025,8642288.7,published
+25025-04,25025,25025,CAGDP9,76,"Arts, entertainment, and recreation",2025,1347034.0,published
+25025-04,25025,25025,CAGDP9,79,Accommodation and food services,2025,4625998.8,published
+25025-04,25025,25025,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,3373.1,withheld (residual share)
+25025-04,25025,25025,CAGDP9,10,Utilities,2025,64088.5,withheld (residual share)
+25025-04,25025,25025,CAGDP9,12,Manufacturing,2025,468091.2,withheld (residual share)
+25025-04,25025,25025,CAGDP9,82,Other services (except government and government enterprises),2025,1131744.2,withheld (residual share)
+25025-04,25025,25025,CAGDP9,83,Government and government enterprises,2025,6721613.8,published
+25025-04,25025,25025,CAGDP9,2,Private industries,2025,122830243.0,published
+25025-04,25025,25025,CAGDP9,1,All industry total,2025,129499124.3,published
+25025-04,25025,25025,CAINC5N,300,Utilities,2025,225398.9,published
+25025-04,25025,25025,CAINC5N,400,Construction,2025,2029141.2,published
+25025-04,25025,25025,CAINC5N,600,Wholesale trade,2025,1511582.9,published
+25025-04,25025,25025,CAINC5N,700,Retail trade,2025,1639496.7,published
+25025-04,25025,25025,CAINC5N,800,Transportation and warehousing,2025,2940288.2,published
+25025-04,25025,25025,CAINC5N,900,Information,2025,6740917.6,published
+25025-04,25025,25025,CAINC5N,1000,Finance and insurance,2025,31514486.4,published
+25025-04,25025,25025,CAINC5N,1100,Real estate and rental and leasing,2025,2847735.7,published
+25025-04,25025,25025,CAINC5N,1200,"Professional, scientific, and technical services",2025,27805335.6,published
+25025-04,25025,25025,CAINC5N,1300,Management of companies and enterprises,2025,2184438.6,published
+25025-04,25025,25025,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,3405086.2,published
+25025-04,25025,25025,CAINC5N,1500,Educational services,2025,4450033.8,published
+25025-04,25025,25025,CAINC5N,1600,Health care and social assistance,2025,9284986.2,published
+25025-04,25025,25025,CAINC5N,1700,"Arts, entertainment, and recreation",2025,1449191.7,published
+25025-04,25025,25025,CAINC5N,1800,Accommodation and food services,2025,3690499.1,published
+25025-04,25025,25025,CAINC5N,100,"Forestry, fishing, and related activities",2025,7130.7,withheld (residual share)
+25025-04,25025,25025,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,0.0,withheld (residual share)
+25025-04,25025,25025,CAINC5N,500,Manufacturing,2025,989550.5,withheld (residual share)
+25025-04,25025,25025,CAINC5N,1900,Other services (except government and government enterprises),2025,2392521.1,withheld (residual share)
+25025-04,25025,25025,CAINC5N,2001,Federal civilian,2025,1206825.1,published
+25025-04,25025,25025,CAINC5N,2002,Military,2025,101460.2,published
+25025-04,25025,25025,CAINC5N,2011,State government,2025,3146521.6,published
+25025-04,25025,25025,CAINC5N,2012,Local government,2025,2391459.8,published
+25025-04,25025,25025,CAINC5N,81,Farm earnings,2025,0.0,published
+25025-04,25025,25025,CAINC5N,50,Wages and salaries,2025,79580533.1,published
+25025-04,25025,25025,CAINC5N,60,Supplements to wages and salaries,2025,13228336.5,published
+25025-04,25025,25025,CAINC5N,70,Proprietors' income 7/,2025,8870004.3,published
+25025-04,25025,25025,CAINC5N,90,Private nonfarm earnings,2025,105107821.1,published
+25025-04,25025,25025,CAINC5N,2010,State and local,2025,5537981.4,published
+25025-04,25025,25025,CAINC5N,2000,Government and government enterprises,2025,6846266.7,published
+25025-04,25025,25025,CAINC5N,35,Earnings by place of work,2025,111954087.8,published
+25025-04,25025,25025,CAINC4,45,Equals: Net earnings by place of residence,2025,31301059.9,published
+25025-04,25025,25025,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,14816362.0,published
+25025-04,25025,25025,CAINC4,36,Less: Contributions for government social insurance 5/,2025,10124241.0,published
+25025-04,25025,25025,CAINC4,50,Wages and salaries,2025,79580533.1,published
+25025-04,25025,25025,CAINC4,60,Supplements to wages and salaries,2025,13228336.5,published
+25025-04,25025,25025,CAINC4,70,Proprietors' income 9/,2025,8870004.3,published
+25025-04,25025,25025,CAINC4,47,Plus: Personal current transfer receipts,2025,4143726.0,published
+25025-04,25025,25025,CAINC4,35,Earnings by place of work,2025,111954087.8,published
+25025-04,25025,25025,CAINC4,10,Personal income (thousands of dollars),2025,50261147.8,published
+25025-04,25025,25025,CAINC4,20,Population (persons) 3/,2025,327228.0,published
+25025-04,25025,25025,CAINC4,42,Plus: Adjustment for residence 6/,2025,-70528787.0,published
+25025-04,25025,25025,CAINC4,30,Per capita personal income (dollars) 4/,2025,153596.7,published
+25025-04,25025,25025,CAINC35,2110,Social Security benefits,2022,585383.6,published
+25025-04,25025,25025,CAINC35,2120,Excluding Social Security benefits 1/,2022,7896.8,published
+25025-04,25025,25025,CAINC35,2210,Medicare benefits,2022,610879.8,published
+25025-04,25025,25025,CAINC35,2220,Public assistance medical care benefits 2/,2022,1360170.3,published
+25025-04,25025,25025,CAINC35,2230,Military medical insurance benefits 3/,2022,880.3,published
+25025-04,25025,25025,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,65871.9,published
+25025-04,25025,25025,CAINC35,2320,Earned Income Tax Credit (EITC),2022,34648.0,published
+25025-04,25025,25025,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,183489.3,published
+25025-04,25025,25025,CAINC35,2340,Other income maintenance benefits 4/,2022,357607.1,published
+25025-04,25025,25025,CAINC35,2400,Unemployment insurance compensation,2022,45655.0,published
+25025-04,25025,25025,CAINC35,2500,Veterans' benefits,2022,51820.8,published
+25025-04,25025,25025,CAINC35,2600,Education and training assistance 5/,2022,86145.6,published
+25025-04,25025,25025,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,60062.5,published
+25025-04,25025,25025,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,73295.2,published
+25025-04,25025,25025,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,58332.3,published
+25025-04,25025,25025,CAINC35,2100,Retirement and disability insurance benefits,2022,593280.4,published
+25025-04,25025,25025,CAINC35,2200,Medical benefits,2022,1971930.4,published
+25025-04,25025,25025,CAINC35,2300,Income maintenance benefits,2022,641616.4,published
+25025-04,25025,25025,CAINC35,2000,Current transfer receipts of individuals from governments,2022,3450511.1,published
+25025-04,25025,25025,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3582138.5,published
+25025-04,25025,25025,CAEMP25N,300,Utilities,2022,822.3,published
+25025-04,25025,25025,CAEMP25N,400,Construction,2022,13855.4,published
+25025-04,25025,25025,CAEMP25N,500,Manufacturing,2022,7592.6,published
+25025-04,25025,25025,CAEMP25N,600,Wholesale trade,2022,9159.9,published
+25025-04,25025,25025,CAEMP25N,700,Retail trade,2022,27016.3,published
+25025-04,25025,25025,CAEMP25N,800,Transportation and warehousing,2022,33106.8,published
+25025-04,25025,25025,CAEMP25N,900,Information,2022,27806.1,published
+25025-04,25025,25025,CAEMP25N,1000,Finance and insurance,2022,104403.9,published
+25025-04,25025,25025,CAEMP25N,1100,Real estate and rental and leasing,2022,40459.7,published
+25025-04,25025,25025,CAEMP25N,1200,"Professional, scientific, and technical services",2022,116680.0,published
+25025-04,25025,25025,CAEMP25N,1300,Management of companies and enterprises,2022,6866.2,published
+25025-04,25025,25025,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,36347.2,published
+25025-04,25025,25025,CAEMP25N,1500,Educational services,2022,52929.4,published
+25025-04,25025,25025,CAEMP25N,1600,Health care and social assistance,2022,76491.1,published
+25025-04,25025,25025,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,16610.4,published
+25025-04,25025,25025,CAEMP25N,1800,Accommodation and food services,2022,49880.0,published
+25025-04,25025,25025,CAEMP25N,1900,Other services (except government and government enterprises),2022,21776.3,published
+25025-04,25025,25025,CAEMP25N,100,"Forestry, fishing, and related activities",2022,124.0,withheld (residual share)
+25025-04,25025,25025,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,0.0,withheld (residual share)
+25025-04,25025,25025,CAEMP25N,2001,Federal civilian,2022,6933.8,published
+25025-04,25025,25025,CAEMP25N,2002,Military,2022,1016.7,published
+25025-04,25025,25025,CAEMP25N,2011,State government,2022,20905.7,published
+25025-04,25025,25025,CAEMP25N,2012,Local government,2022,15613.2,published
+25025-04,25025,25025,CAEMP25N,70,Farm employment,2022,0.0,published
+25025-04,25025,25025,CAEMP25N,40,Proprietors employment,2022,59034.2,published
+25025-04,25025,25025,CAEMP25N,90,Private nonfarm employment,2022,641927.7,published
+25025-04,25025,25025,CAEMP25N,2010,State and local,2022,36518.9,published
+25025-04,25025,25025,CAEMP25N,2000,Government and government enterprises,2022,44469.4,published
+25025-04,25025,25025,CAEMP25N,10,Total employment (number of jobs),2022,686397.1,published
+25025-04,25025,25025,CAEMP25N,20,Wage and salary employment,2022,627362.9,published
+25025-05,25025,25025,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,1260.7,published
+25025-05,25025,25025,CAGDP2,11,Construction,2025,167483.1,published
+25025-05,25025,25025,CAGDP2,34,Wholesale trade,2025,378357.2,published
+25025-05,25025,25025,CAGDP2,35,Retail trade,2025,398927.0,published
+25025-05,25025,25025,CAGDP2,36,Transportation and warehousing,2025,354070.1,published
+25025-05,25025,25025,CAGDP2,45,Information,2025,74141.9,published
+25025-05,25025,25025,CAGDP2,51,Finance and insurance,2025,213882.6,published
+25025-05,25025,25025,CAGDP2,56,Real estate and rental and leasing,2025,2275663.5,published
+25025-05,25025,25025,CAGDP2,60,"Professional, scientific, and technical services",2025,166358.1,published
+25025-05,25025,25025,CAGDP2,64,Management of companies and enterprises,2025,138017.0,published
+25025-05,25025,25025,CAGDP2,65,Administrative and support and waste management and remediation services,2025,267881.8,published
+25025-05,25025,25025,CAGDP2,69,Educational services,2025,11587.4,published
+25025-05,25025,25025,CAGDP2,70,Health care and social assistance,2025,525576.5,published
+25025-05,25025,25025,CAGDP2,76,"Arts, entertainment, and recreation",2025,28488.3,published
+25025-05,25025,25025,CAGDP2,79,Accommodation and food services,2025,308773.8,published
+25025-05,25025,25025,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,1234.6,withheld (residual share)
+25025-05,25025,25025,CAGDP2,10,Utilities,2025,0.0,withheld (residual share)
+25025-05,25025,25025,CAGDP2,12,Manufacturing,2025,115124.2,withheld (residual share)
+25025-05,25025,25025,CAGDP2,82,Other services (except government and government enterprises),2025,151081.2,withheld (residual share)
+25025-05,25025,25025,CAGDP2,83,Government and government enterprises,2025,1326941.3,published
+25025-05,25025,25025,CAGDP2,2,Private industries,2025,5577909.0,published
+25025-05,25025,25025,CAGDP2,1,All industry total,2025,6904850.2,published
+25025-05,25025,25025,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2025,787.8,published
+25025-05,25025,25025,CAGDP9,11,Construction,2025,107949.1,published
+25025-05,25025,25025,CAGDP9,34,Wholesale trade,2025,246872.6,published
+25025-05,25025,25025,CAGDP9,35,Retail trade,2025,305702.8,published
+25025-05,25025,25025,CAGDP9,36,Transportation and warehousing,2025,285501.3,published
+25025-05,25025,25025,CAGDP9,45,Information,2025,79914.3,published
+25025-05,25025,25025,CAGDP9,51,Finance and insurance,2025,146291.3,published
+25025-05,25025,25025,CAGDP9,56,Real estate and rental and leasing,2025,1753749.2,published
+25025-05,25025,25025,CAGDP9,60,"Professional, scientific, and technical services",2025,149792.3,published
+25025-05,25025,25025,CAGDP9,64,Management of companies and enterprises,2025,108923.0,published
+25025-05,25025,25025,CAGDP9,65,Administrative and support and waste management and remediation services,2025,209735.5,published
+25025-05,25025,25025,CAGDP9,69,Educational services,2025,9305.6,published
+25025-05,25025,25025,CAGDP9,70,Health care and social assistance,2025,415368.3,published
+25025-05,25025,25025,CAGDP9,76,"Arts, entertainment, and recreation",2025,21731.6,published
+25025-05,25025,25025,CAGDP9,79,Accommodation and food services,2025,210209.7,published
+25025-05,25025,25025,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2025,478.9,withheld (residual share)
+25025-05,25025,25025,CAGDP9,10,Utilities,2025,0.0,withheld (residual share)
+25025-05,25025,25025,CAGDP9,12,Manufacturing,2025,44661.6,withheld (residual share)
+25025-05,25025,25025,CAGDP9,82,Other services (except government and government enterprises),2025,58610.9,withheld (residual share)
+25025-05,25025,25025,CAGDP9,83,Government and government enterprises,2025,999736.7,published
+25025-05,25025,25025,CAGDP9,2,Private industries,2025,4155586.0,published
+25025-05,25025,25025,CAGDP9,1,All industry total,2025,5153224.2,published
+25025-05,25025,25025,CAINC5N,300,Utilities,2025,0.0,published
+25025-05,25025,25025,CAINC5N,400,Construction,2025,152226.0,published
+25025-05,25025,25025,CAINC5N,600,Wholesale trade,2025,274409.0,published
+25025-05,25025,25025,CAINC5N,700,Retail trade,2025,245775.3,published
+25025-05,25025,25025,CAINC5N,800,Transportation and warehousing,2025,197787.4,published
+25025-05,25025,25025,CAINC5N,900,Information,2025,36890.6,published
+25025-05,25025,25025,CAINC5N,1000,Finance and insurance,2025,160796.5,published
+25025-05,25025,25025,CAINC5N,1100,Real estate and rental and leasing,2025,59295.8,published
+25025-05,25025,25025,CAINC5N,1200,"Professional, scientific, and technical services",2025,133579.1,published
+25025-05,25025,25025,CAINC5N,1300,Management of companies and enterprises,2025,124438.1,published
+25025-05,25025,25025,CAINC5N,1400,Administrative and support and waste management and remediation services,2025,206286.1,published
+25025-05,25025,25025,CAINC5N,1500,Educational services,2025,9700.7,published
+25025-05,25025,25025,CAINC5N,1600,Health care and social assistance,2025,446257.9,published
+25025-05,25025,25025,CAINC5N,1700,"Arts, entertainment, and recreation",2025,23379.7,published
+25025-05,25025,25025,CAINC5N,1800,Accommodation and food services,2025,167699.7,published
+25025-05,25025,25025,CAINC5N,100,"Forestry, fishing, and related activities",2025,1012.5,withheld (residual share)
+25025-05,25025,25025,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2025,379.7,withheld (residual share)
+25025-05,25025,25025,CAINC5N,500,Manufacturing,2025,94415.2,withheld (residual share)
+25025-05,25025,25025,CAINC5N,1900,Other services (except government and government enterprises),2025,123904.2,withheld (residual share)
+25025-05,25025,25025,CAINC5N,2001,Federal civilian,2025,211937.7,published
+25025-05,25025,25025,CAINC5N,2002,Military,2025,38554.9,published
+25025-05,25025,25025,CAINC5N,2011,State government,2025,342053.5,published
+25025-05,25025,25025,CAINC5N,2012,Local government,2025,425730.8,published
+25025-05,25025,25025,CAINC5N,81,Farm earnings,2025,0.0,published
+25025-05,25025,25025,CAINC5N,50,Wages and salaries,2025,3430026.5,published
+25025-05,25025,25025,CAINC5N,60,Supplements to wages and salaries,2025,570158.8,published
+25025-05,25025,25025,CAINC5N,70,Proprietors' income 7/,2025,1701971.0,published
+25025-05,25025,25025,CAINC5N,90,Private nonfarm earnings,2025,2458233.6,published
+25025-05,25025,25025,CAINC5N,2010,State and local,2025,767784.3,published
+25025-05,25025,25025,CAINC5N,2000,Government and government enterprises,2025,1018276.9,published
+25025-05,25025,25025,CAINC5N,35,Earnings by place of work,2025,3476510.5,published
+25025-05,25025,25025,CAINC4,45,Equals: Net earnings by place of residence,2025,6154156.1,published
+25025-05,25025,25025,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2025,1160396.9,published
+25025-05,25025,25025,CAINC4,36,Less: Contributions for government social insurance 5/,2025,436368.2,published
+25025-05,25025,25025,CAINC4,50,Wages and salaries,2025,3430026.5,published
+25025-05,25025,25025,CAINC4,60,Supplements to wages and salaries,2025,570158.8,published
+25025-05,25025,25025,CAINC4,70,Proprietors' income 9/,2025,1701971.0,published
+25025-05,25025,25025,CAINC4,47,Plus: Personal current transfer receipts,2025,2573584.7,published
+25025-05,25025,25025,CAINC4,35,Earnings by place of work,2025,3476510.5,published
+25025-05,25025,25025,CAINC4,10,Personal income (thousands of dollars),2025,9888137.7,published
+25025-05,25025,25025,CAINC4,20,Population (persons) 3/,2025,119339.0,published
+25025-05,25025,25025,CAINC4,42,Plus: Adjustment for residence 6/,2025,3114013.9,published
+25025-05,25025,25025,CAINC4,30,Per capita personal income (dollars) 4/,2025,82857.6,published
+25025-05,25025,25025,CAINC35,2110,Social Security benefits,2022,282557.8,published
+25025-05,25025,25025,CAINC35,2120,Excluding Social Security benefits 1/,2022,3925.4,published
+25025-05,25025,25025,CAINC35,2210,Medicare benefits,2022,303660.4,published
+25025-05,25025,25025,CAINC35,2220,Public assistance medical care benefits 2/,2022,1133136.1,published
+25025-05,25025,25025,CAINC35,2230,Military medical insurance benefits 3/,2022,438.9,published
+25025-05,25025,25025,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,35771.5,published
+25025-05,25025,25025,CAINC35,2320,Earned Income Tax Credit (EITC),2022,18815.5,published
+25025-05,25025,25025,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,99643.1,published
+25025-05,25025,25025,CAINC35,2340,Other income maintenance benefits 4/,2022,194197.0,published
+25025-05,25025,25025,CAINC35,2400,Unemployment insurance compensation,2022,21635.9,published
+25025-05,25025,25025,CAINC35,2500,Veterans' benefits,2022,25836.2,published
+25025-05,25025,25025,CAINC35,2600,Education and training assistance 5/,2022,32610.9,published
+25025-05,25025,25025,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,22737.0,published
+25025-05,25025,25025,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,27746.3,published
+25025-05,25025,25025,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,22082.0,published
+25025-05,25025,25025,CAINC35,2100,Retirement and disability insurance benefits,2022,286483.2,published
+25025-05,25025,25025,CAINC35,2200,Medical benefits,2022,1437235.4,published
+25025-05,25025,25025,CAINC35,2300,Income maintenance benefits,2022,348427.0,published
+25025-05,25025,25025,CAINC35,2000,Current transfer receipts of individuals from governments,2022,2174965.7,published
+25025-05,25025,25025,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,2224794.1,published
+25025-05,25025,25025,CAEMP25N,300,Utilities,2022,0.0,published
+25025-05,25025,25025,CAEMP25N,400,Construction,2022,1331.0,published
+25025-05,25025,25025,CAEMP25N,500,Manufacturing,2022,927.6,published
+25025-05,25025,25025,CAEMP25N,600,Wholesale trade,2022,2129.3,published
+25025-05,25025,25025,CAEMP25N,700,Retail trade,2022,5186.0,published
+25025-05,25025,25025,CAEMP25N,800,Transportation and warehousing,2022,2851.7,published
+25025-05,25025,25025,CAEMP25N,900,Information,2022,194.9,published
+25025-05,25025,25025,CAEMP25N,1000,Finance and insurance,2022,682.1,published
+25025-05,25025,25025,CAEMP25N,1100,Real estate and rental and leasing,2022,1078.8,published
+25025-05,25025,25025,CAEMP25N,1200,"Professional, scientific, and technical services",2022,717.8,published
+25025-05,25025,25025,CAEMP25N,1300,Management of companies and enterprises,2022,500.9,published
+25025-05,25025,25025,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,2819.6,published
+25025-05,25025,25025,CAEMP25N,1500,Educational services,2022,147.7,published
+25025-05,25025,25025,CAEMP25N,1600,Health care and social assistance,2022,4707.5,published
+25025-05,25025,25025,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,343.1,published
+25025-05,25025,25025,CAEMP25N,1800,Accommodation and food services,2022,2902.4,published
+25025-05,25025,25025,CAEMP25N,1900,Other services (except government and government enterprises),2022,1444.1,published
+25025-05,25025,25025,CAEMP25N,100,"Forestry, fishing, and related activities",2022,22.6,withheld (residual share)
+25025-05,25025,25025,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,8.5,withheld (residual share)
+25025-05,25025,25025,CAEMP25N,2001,Federal civilian,2022,1217.7,published
+25025-05,25025,25025,CAEMP25N,2002,Military,2022,386.3,published
+25025-05,25025,25025,CAEMP25N,2011,State government,2022,2272.6,published
+25025-05,25025,25025,CAEMP25N,2012,Local government,2022,2779.5,published
+25025-05,25025,25025,CAEMP25N,70,Farm employment,2022,0.0,published
+25025-05,25025,25025,CAEMP25N,40,Proprietors employment,2022,22597.5,published
+25025-05,25025,25025,CAEMP25N,90,Private nonfarm employment,2022,27995.4,published
+25025-05,25025,25025,CAEMP25N,2010,State and local,2022,5052.1,published
+25025-05,25025,25025,CAEMP25N,2000,Government and government enterprises,2022,6656.1,published
+25025-05,25025,25025,CAEMP25N,10,Total employment (number of jobs),2022,34651.6,published
+25025-05,25025,25025,CAEMP25N,20,Wage and salary employment,2022,12054.1,published
 25027-02,25027,25027,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2025,38532.7,published
 25027-02,25027,25027,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2025,38699.8,published
 25027-02,25027,25027,CAGDP2,10,Utilities,2025,153667.6,published

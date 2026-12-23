@@ -186,12 +186,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 14460-SD021,14460,Cambridge,161796,57785,18465,2.8,0.32,0.114,Employment centre,High
 14460-SD022,14460,Somerville,34158,46479,3754,0.73,0.081,0.11,Residential,Very low
 14460-SD028,14460,Newton,52760,40716,5421,1.3,0.133,0.103,Job-rich,Low
-14460-SD037,14460,"Revere, Chelsea & Winthrop",29966,57641,7056,0.52,0.122,0.235,Residential,Low
+14460-SD037,14460,"Revere, Chelsea & Winthrop",29903,57498,7047,0.52,0.123,0.236,Residential,Low
 14460-SD038,14460,"Franklin, Walpole & Foxborough",72534,88998,18063,0.82,0.203,0.249,Balanced,Moderate
 14460-SD039,14460,"Needham, Wellesley & Dedham",76396,50275,7644,1.52,0.152,0.1,Job-rich,Moderate
 14460-SD040,14460,"Norwood, Stoughton & Canton",81497,67420,11462,1.21,0.17,0.141,Balanced,Moderate
-14460-SD041,14460,"Randolph, Braintree & Milton",45456,55992,6527,0.81,0.117,0.144,Balanced,Low
-14460-SD042,14460,Weymouth,20666,32797,3639,0.63,0.111,0.176,Residential,Low
+14460-SD041,14460,Milton & Randolph,16532,34446,2536,0.48,0.074,0.153,Bedroom,Very low
+14460-SD042,14460,Weymouth & Braintree,49590,54343,8373,0.91,0.154,0.169,Balanced,Moderate
 14460-SD043,14460,Brockton,38769,55151,11028,0.7,0.2,0.284,Residential,Moderate
 14460-SD044,14460,"Bridgewater, Abington & Whitman",45257,74929,12055,0.6,0.161,0.266,Residential,Moderate
 14460-SD045,14460,"Hingham, Marshfield & Scituate",61839,75341,19412,0.82,0.258,0.314,Balanced,High
@@ -209,16 +209,16 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 14460-SD057,14460,"Acton, Concord & Sudbury",59240,64489,10888,0.92,0.169,0.184,Balanced,Moderate
 14460-SD058,14460,Framingham,44496,33938,5479,1.31,0.161,0.123,Job-rich,Moderate
 14460-SD059,14460,Waltham,67121,33147,6309,2.02,0.19,0.094,Employment centre,Moderate
-14460-SD060,14460,"Chelmsford, Dracut & Westford",64614,89635,17034,0.72,0.19,0.264,Residential,Moderate
-14460-SD061,14460,Lowell,39117,53442,10251,0.73,0.192,0.262,Residential,Moderate
+14460-SD060,14460,"Westford, Groton & Pepperell",52783,62544,11549,0.84,0.185,0.219,Balanced,Moderate
+14460-SD061,14460,"Lowell, Dracut & Tyngsborough",50948,80533,17629,0.63,0.219,0.346,Residential,Moderate
 14460-SD062,14460,"Billerica, Tewksbury & Wilmington",61089,49196,7648,1.24,0.155,0.125,Balanced,Moderate
 14460-SD063,14460,"Burlington, Lexington & Bedford",92788,42550,7899,2.18,0.186,0.085,Employment centre,Moderate
-14460-SD064,14460,"Boston: West Roxbury, Roslindale & Hyde Park",36119,71863,5844,0.5,0.081,0.162,Residential,Very low
+14460-SD064,14460,"Boston: West Roxbury, Roslindale & Hyde Park",19609,52482,3104,0.37,0.059,0.158,Bedroom,Very low
 14460-SD065,14460,Boston: Allston-Brighton,46294,37835,4571,1.22,0.121,0.099,Balanced,Low
 14460-SD066,14460,Brookline,20834,29971,2279,0.7,0.076,0.109,Residential,Very low
-14460-SD067,14460,"Boston: Dorchester, Roxbury & South Boston",198987,136305,30656,1.46,0.225,0.154,Job-rich,High
+14460-SD067,14460,Boston: Dorchester & Mattapan,32994,65343,4593,0.5,0.07,0.139,Residential,Very low
 14460-SD068,14460,"Boston: Back Bay, Fenway & South End",139118,39873,7428,3.49,0.186,0.053,Employment centre,Moderate
-14460-SD069,14460,"Boston: Downtown, Charlestown & East Boston",287381,58433,17943,4.92,0.307,0.062,Employment centre,High
+14460-SD069,14460,"Boston: Downtown, Beacon Hill & South Boston",320045,54754,19326,5.85,0.353,0.06,Employment centre,High
 14460-SD070,14460,Methuen,16033,29103,3180,0.55,0.109,0.198,Residential,Low
 14460-SD071,14460,Lawrence,30815,42004,9575,0.73,0.228,0.311,Residential,High
 14460-SD072,14460,Andover & North Andover,49057,31288,6120,1.57,0.196,0.125,Job-rich,Moderate
@@ -228,6 +228,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 14460-SD076,14460,Lynn & Saugus,34727,71666,11407,0.48,0.159,0.328,Bedroom,Moderate
 14460-SD077,14460,Peabody & Danvers,64790,54246,11688,1.19,0.215,0.18,Balanced,Moderate
 14460-SD078,14460,"Salem, Beverly & Marblehead",54760,60556,16438,0.9,0.271,0.3,Balanced,High
+14460-SD079,14460,Boston: East Boston & Charlestown,36352,33236,2909,1.09,0.088,0.08,Balanced,Very low
+14460-SD080,14460,Boston: Roxbury & Jamaica Plain,113550,60929,10933,1.86,0.179,0.096,Job-rich,Moderate
 14860-SD001,14860,Fairfield,29300,26401,5277,1.11,0.2,0.18,Balanced,Moderate
 14860-SD002,14860,Bridgeport,41605,59338,12430,0.7,0.209,0.299,Residential,Moderate
 14860-SD004,14860,Greenwich,34967,24091,6586,1.45,0.273,0.188,Job-rich,High

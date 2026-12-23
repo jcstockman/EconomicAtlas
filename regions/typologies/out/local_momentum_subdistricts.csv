@@ -186,12 +186,12 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 14460-SD021,Cambridge,Growth,led by Professional services,143500,161796,12.7,7.2,Led by Professional services,Professional services,Visitor,,-58,220,11904,4574,-744,1912,533,-1582,621,329,-470,85,1017,-45,2024
 14460-SD022,Somerville,Declining,losses in Health care,35444,34158,-3.6,-9.2,Shrinking (Health care),Professional services,Health care,,26,72,1293,375,134,-2819,217,-630,-268,-186,-153,-271,909,15,2024
 14460-SD028,Newton,Declining,losses in Business services,56394,52760,-6.4,-12.0,Shrinking (Business services),Professional services,Business services,,-78,11,353,77,215,280,-559,-34,-310,-260,-275,-221,-2583,-250,2024
-14460-SD037,"Revere, Chelsea & Winthrop",Declining,losses in Manufacturing,30496,29966,-1.7,-7.3,Shrinking (Manufacturing),Government,Manufacturing,,-932,2,74,-106,-24,-297,117,286,-490,970,43,-11,-63,-99,2024
+14460-SD037,"Revere, Chelsea & Winthrop",Lagging,led by Government,29835,29903,0.2,-5.4,Lagging,Government,Manufacturing,,-697,2,71,-106,-20,-297,117,289,-144,970,56,-11,-63,-99,2024
 14460-SD038,"Franklin, Walpole & Foxborough",Declining,losses in Manufacturing,73461,72534,-1.3,-6.9,Shrinking (Manufacturing),Health care,Manufacturing,,-922,147,461,-278,-254,843,-338,88,202,-476,-433,468,-506,71,2024
 14460-SD039,"Needham, Wellesley & Dedham",In step,led by Business services,73982,76396,3.3,-2.3,In step,Business services,Education,,-137,42,1020,0,-255,-408,-464,79,252,-30,106,323,2148,-262,2024
 14460-SD040,"Norwood, Stoughton & Canton",In step,led by Finance & real estate,77230,81497,5.5,-0.1,In step,Finance & real estate,Business services,reporting move?,29,53,282,-49,3088,562,534,708,-489,78,-363,1124,-1109,-181,2024
-14460-SD041,"Randolph, Braintree & Milton",Declining,losses in Retail,47387,45456,-4.1,-9.7,Shrinking (Retail),Finance & real estate,Retail,,311,33,-229,-248,661,116,-810,-722,195,300,-1042,334,-721,-109,2024
-14460-SD042,Weymouth,Growth,led by Education,18371,20666,12.5,6.9,Led by Education,Education,Finance & real estate,,-120,-19,313,85,-310,479,1171,35,179,343,86,261,-200,-8,2024
+14460-SD041,Milton & Randolph,Declining,losses in Education,17298,16532,-4.4,-10.0,Shrinking (Education),Manufacturing,Education,,262,0,51,-81,-44,-258,-462,-252,-81,153,-160,144,-103,65,2024
+14460-SD042,Weymouth & Braintree,Lagging,led by Health care,48460,49590,2.3,-3.3,Lagging,Health care,Business services,,-71,14,33,-82,395,853,823,-435,455,490,-796,451,-818,-182,2024
 14460-SD043,Brockton,Declining,broad losses,40879,38769,-5.2,-10.8,Shrinking (broad),Other services,Health care,,-280,-24,-90,60,-286,-657,64,-332,-44,66,-484,-149,-441,487,2024
 14460-SD044,"Bridgewater, Abington & Whitman",Lagging,led by Finance & real estate,44891,45257,0.8,-4.8,Lagging,Finance & real estate,Retail,,-378,-16,234,-11,563,-316,365,190,-174,-179,-476,374,362,-172,2024
 14460-SD045,"Hingham, Marshfield & Scituate",In step,broad gains,59245,61839,4.4,-1.2,In step,Education,Retail,,-155,79,319,-216,78,594,981,127,-92,8,-418,918,167,204,2024
@@ -209,16 +209,16 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 14460-SD057,"Acton, Concord & Sudbury",Declining,losses in Information,60398,59240,-1.9,-7.5,Shrinking (Information),Health care,Information,,7,90,312,-2446,241,1342,-606,-857,62,59,-115,231,792,-270,2024
 14460-SD058,Framingham,Declining,losses in Manufacturing,46504,44496,-4.3,-9.9,Shrinking (Manufacturing),Logistics & wholesale,Manufacturing,,-1113,12,-483,-290,119,-507,314,167,825,-170,-466,306,-418,-304,2024
 14460-SD059,Waltham,Lagging,led by Education,65724,67121,2.1,-3.5,Lagging,Education,Manufacturing,,-657,109,502,-424,381,613,1215,-545,-278,-34,-18,770,-56,-181,2024
-14460-SD060,"Chelmsford, Dracut & Westford",Lagging,led by Manufacturing,63366,64614,2.0,-3.6,Lagging,Manufacturing,Business services,,769,263,399,-314,377,-585,142,-320,288,335,14,355,-589,114,2024
-14460-SD061,Lowell,Declining,losses in Health care,41637,39117,-6.1,-11.6,Shrinking (Health care),Education,Health care,,-110,53,-705,-599,-155,-1676,831,-98,-46,-90,339,-212,65,-117,2024
+14460-SD060,"Westford, Groton & Pepperell",Lagging,led by Manufacturing,52315,52783,0.9,-4.7,Lagging,Manufacturing,Health care,,612,147,279,-289,382,-670,-15,-364,455,302,-29,163,-585,80,2024
+14460-SD061,"Lowell, Dracut & Tyngsborough",Declining,losses in Health care,52688,50948,-3.3,-8.9,Shrinking (Health care),Education,Health care,,47,169,-585,-624,-160,-1591,988,-54,-213,-57,382,-20,61,-83,2024
 14460-SD062,"Billerica, Tewksbury & Wilmington",Declining,losses in Business services,61812,61089,-1.2,-6.8,Shrinking (Business services),Health care,Business services,,-84,560,-202,-197,-81,1490,648,-252,-377,-508,-165,-293,-777,-485,2024
 14460-SD063,"Burlington, Lexington & Bedford",Declining,losses in Information,94457,92788,-1.8,-7.4,Shrinking (Information),Business services,Information,reporting move?,364,9,1226,-1385,-203,-414,-848,-274,-1017,-377,-506,-118,1999,-125,2024
-14460-SD064,"Boston: West Roxbury, Roslindale & Hyde Park",In step,broad gains,34297,36119,5.3,-0.3,In step,Business services,Construction,,-120,266,346,143,19,396,506,116,349,-47,-204,-584,600,36,2024
+14460-SD064,"Boston: West Roxbury, Roslindale & Hyde Park",In step,led by Business services,18811,19609,4.2,-1.4,In step,Business services,Retail,,-84,266,182,24,13,-241,204,253,332,-66,-251,-138,478,-174,2024
 14460-SD065,Boston: Allston-Brighton,Strong growth,led by Education,39452,46294,17.3,11.7,Led by Education,Education,Health care,reporting move?,-91,2,413,-50,-82,-1646,8064,15,-183,-16,-703,49,1229,-159,2024
 14460-SD066,Brookline,Growth,led by Health care,18925,20834,10.1,4.5,Led by Health care,Health care,Education,,-35,-118,149,177,122,1606,-467,-241,44,230,-25,131,526,-190,2024
-14460-SD067,"Boston: Dorchester, Roxbury & South Boston",Growth,led by Health care,182746,198987,8.9,3.3,Led by Health care,Health care,Education,,102,230,5203,1190,1365,12389,-4251,1389,-754,-256,-132,-214,-319,299,2024
+14460-SD067,Boston: Dorchester & Mattapan,Declining,broad losses,34209,32994,-3.6,-9.1,Shrinking (broad),Business services,Education,,-109,143,248,-203,-415,-555,-567,-76,53,33,-14,-135,399,-17,2024
 14460-SD068,"Boston: Back Bay, Fenway & South End",Declining,losses in Health care,149729,139118,-7.1,-12.7,Shrinking (Health care),Education,Health care,reporting move?,249,154,3464,-1645,516,-18509,4944,717,1776,279,-2847,-341,1209,-577,2024
-14460-SD069,"Boston: Downtown, Charlestown & East Boston",Lagging,led by Information,280624,287381,2.4,-3.2,Lagging,Information,Business services,,35,49,3096,5559,3667,4018,-561,175,-394,600,-978,151,-7993,-667,2024
+14460-SD069,"Boston: Downtown, Beacon Hill & South Boston",In step,led by Professional services,304804,320045,5.0,-0.6,In step,Professional services,Business services,,-123,100,8121,6814,5282,3997,-270,653,-1152,1293,-800,431,-8476,-629,2024
 14460-SD070,Methuen,Declining,losses in Retail,16487,16033,-2.8,-8.3,Shrinking (Retail),Education,Retail,,-169,8,109,-14,121,-228,224,13,-60,-61,-254,83,-240,14,2024
 14460-SD071,Lawrence,In step,broad gains,29154,30815,5.7,0.1,In step,Construction,Health care,,398,-43,160,-117,43,-251,-13,-61,70,410,18,696,274,77,2024
 14460-SD072,Andover & North Andover,Declining,losses in Business services,53378,49057,-8.1,-13.7,Shrinking (Business services),Logistics & wholesale,Business services,,-2076,-138,117,-291,-691,37,152,9,1198,-45,-374,187,-2431,25,2024
@@ -228,6 +228,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 14460-SD076,Lynn & Saugus,Declining,losses in Manufacturing,37951,34727,-8.5,-14.1,Shrinking (Manufacturing),Education,Manufacturing,,-2906,121,177,-115,-78,-1739,833,-337,107,-331,-290,708,431,195,2024
 14460-SD077,Peabody & Danvers,In step,broad gains,62215,64790,4.1,-1.5,In step,Health care,Retail,,65,-14,595,-221,76,1188,514,148,723,-289,-865,205,604,-154,2024
 14460-SD078,"Salem, Beverly & Marblehead",In step,led by Manufacturing,53363,54760,2.6,-3.0,In step,Manufacturing,Health care,,799,-243,502,-80,-225,-684,129,266,258,-110,107,263,367,48,2024
+14460-SD079,Boston: East Boston & Charlestown,Declining,losses in Health care,38288,36352,-5.1,-10.7,Shrinking (Health care),Visitor,Health care,,115,30,-225,159,-88,-1255,30,1137,-346,-971,55,-59,-427,-91,2024
+14460-SD080,Boston: Roxbury & Jamaica Plain,Growth,led by Health care,102216,113550,11.1,5.5,Led by Health care,Health care,Education,,-17,6,322,98,255,14857,-3703,-290,-32,8,-317,-746,314,579,2024
 14860-SD001,Fairfield,Strong growth,broad gains,25508,29300,14.9,9.3,Broad-based growth,Education,Business services,,202,-5,573,510,209,585,1632,602,216,25,-214,112,-455,-200,2024
 14860-SD002,Bridgeport,Lagging,led by Health care,41401,41605,0.5,-5.1,Lagging,Health care,Finance & real estate,,-357,-89,68,-341,-738,1186,365,111,94,-105,-116,147,219,-240,2024
 14860-SD004,Greenwich,In step,led by Finance & real estate,33156,34967,5.5,-0.1,In step,Finance & real estate,Information,,82,-41,437,-607,1080,622,286,116,46,-228,-355,100,504,-231,2024
