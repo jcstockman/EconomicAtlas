@@ -501,6 +501,8 @@ atlas units (3,524 outside Puerto Rico: 2,974 counties whole and 170 counties as
 
 **Downstream** as in 3.18 (`OLD_RELEASE=3.18 NEW_RELEASE=3.19`, old units in `regions/pilot/base318/`).
 
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; map files changed only in Seattle-Tacoma, and of the list places only Boeing Field moved (to Seattle: Beacon Hill & Rainier Valley); all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.18 (2026-12-24): the Detroit review
 
 Source: the metro-by-metro review of Detroit (`regions/pilot/det_review/`: diagnostics, draft builder, naming pass,
