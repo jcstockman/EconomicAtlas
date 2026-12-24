@@ -604,9 +604,9 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 19820-SD026,Detroit: East Side & Hamtramck,Lagging,broad losses,42623,39107,-8.2,-4.6,Shrinking (broad),Manufacturing,Visitor,,1250,8,-319,-57,-78,-1307,-156,-1583,-44,-354,-264,232,-283,-561,2021
 19820-SD029,Warren & Center Line,Growth,led by Professional services,100003,103107,3.1,7.9,Led by Professional services,Professional services,Manufacturing,,-1293,107,4246,18,-30,119,-348,-1111,-34,-189,-372,-22,2155,-142,2021
 19820-SD031,Detroit: West & Northwest Sides,In step,broad losses,26499,24924,-5.9,-2.1,In step,Manufacturing,Health care,,219,-55,-115,176,14,-678,-108,-589,-193,6,53,145,-133,-317,2021
-19820-SD032,"Detroit: Downtown, Midtown & Southwest",Declining,losses in Visitor,185160,167732,-9.4,-5.9,Shrinking (Visitor),Finance & real estate,Visitor,,-1316,-81,429,-471,2866,123,-518,-11003,-174,-3968,-306,61,-2315,-755,2021
+19820-SD032,Detroit: Downtown & Midtown,Declining,losses in Visitor,170216,154259,-9.4,-5.9,Shrinking (Visitor),Finance & real estate,Visitor,,-251,-137,294,-485,2878,47,-461,-10649,-28,-3975,-321,-9,-2166,-694,2021
 19820-SD033,"Van Buren, Romulus & Huron",Lagging,broad losses,54865,50046,-8.8,-5.2,Shrinking (broad),Health care,Visitor,,-423,-3,-423,21,-215,710,-160,-1723,-1197,-229,-473,-6,-285,-413,2021
-19820-SD034,"Westland, Taylor & Dearborn Heights",In step,broad losses,70792,67696,-4.4,-0.4,In step,Manufacturing,Visitor,,982,-8,152,219,-180,-821,-482,-906,-363,-96,-674,-348,-269,-302,2021
+19820-SD034,"Westland, Dearborn Heights & Inkster",In step,broad losses,45967,43908,-4.5,-0.5,In step,Manufacturing,Health care,,1291,9,54,77,-104,-959,-245,-797,-291,6,-474,-67,-414,-145,2021
 19820-SD035,"Brownstown, Trenton & Woodhaven",Lagging,broad losses,23479,21705,-7.6,-3.9,Shrinking (broad),Business services,Visitor,,-505,-5,-66,-49,-131,-96,-78,-555,82,-111,-44,-249,189,-156,2021
 19820-SD036,"Clinton, Harrison & Mount Clemens",Lagging,broad losses,64202,59558,-7.2,-3.5,Shrinking (broad),Logistics & wholesale,Education,,-1001,-7,-140,-110,166,-625,-1046,-710,214,-567,-49,-140,-320,-309,2021
 19820-SD037,"St. Clair Shores, Roseville & Eastpointe",Declining,broad losses,37365,33269,-11.0,-7.6,Shrinking (broad),Information,Visitor,,-571,11,-88,40,-64,-377,-284,-1520,23,14,6,-183,-732,-371,2021
@@ -630,6 +630,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 19820-SD055,West Bloomfield Township,Declining,broad losses,16751,14970,-10.6,-7.3,Shrinking (broad),Logistics & wholesale,Health care,,-10,4,43,-76,-229,-807,-67,-459,56,-87,-56,-9,23,-107,2021
 19820-SD056,Farmington Hills & Farmington,Lagging,broad losses,75536,69771,-7.6,-3.9,Shrinking (broad),Retail,Visitor,,-1107,-11,-600,-126,-535,-570,-390,-1207,-294,-72,132,-59,-121,-805,2021
 19820-SD057,Grosse Pointes & Harper Woods,In step,losses in Information,15358,15068,-1.9,2.4,In step,Business services,Information,,28,17,34,-458,-13,-294,-115,-207,-17,-90,257,72,649,-153,2021
+19820-SD058,Detroit: Southwest,Declining,losses in Manufacturing,14944,13473,-9.8,-6.4,Shrinking (Manufacturing),Professional services,Manufacturing,,-1065,56,135,14,-12,76,-57,-354,-146,7,15,70,-149,-61,2021
+19820-SD059,Taylor,In step,broad losses,24825,23788,-4.2,-0.1,In step,Business services,Manufacturing,,-309,-17,98,142,-76,138,-237,-109,-72,-102,-200,-281,145,-157,2021
 20500-SD001,Chatham County,Surging,broad gains,17209,22091,28.4,22.8,Broad-based growth,Construction,Information,,295,174,489,-266,147,485,548,634,72,373,179,762,703,287,2024
 20500-SD002,Carrboro & Hillsborough,In step,broad gains,35878,38793,8.1,2.5,In step,Health care,Visitor,,241,9,493,279,325,630,342,-265,-2,-15,-209,614,207,266,2024
 20500-SD003,Chapel Hill,In step,led by Professional services,40358,42652,5.7,0.1,In step,Professional services,Education,,22,-15,1776,288,35,1033,-1713,361,205,153,-348,38,881,-422,2024

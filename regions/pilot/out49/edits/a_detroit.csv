@@ -1,0 +1,130 @@
+flag,op,a,b,name,note
+DET,new_sd,19820-SD028-03;26163-02-03211-09;26163-02-03212-02;26163-02-03212-06;26163-02-03212-08,19820-D36,Detroit: Southwest,Detroit review: P-SD-SW
+DET,new_sd,26163-01-03205-02;26163-01-03205-03;26163-01-03205-05;26163-01-03205-06,19820-D37,Taylor,Detroit review: P-SD-TY
+DET,rename,subdistrict,19820-SD032,Detroit: Downtown & Midtown,Detroit review
+DET,rename,subdistrict,19820-SD034,"Westland, Dearborn Heights & Inkster",Detroit review
+DET,move_sd,NEWSD1,19820-D36,,Detroit review
+DET,move_sd,19820-SD049,19820-D41,,Detroit review
+DET,move_sd,19820-SD003,19820-D42,,Detroit review
+DET,move_sd,19820-SD046,19820-D42,,Detroit review
+DET,new_d,19820-SD018;19820-SD033;19820-SD035;NEWSD2,,Downriver,Detroit review: P-D-DR
+DET,new_d,19820-SD036;19820-SD037,,"Clinton, St. Clair Shores & Roseville",Detroit review: P-D-SC
+DET,rename,district,19820-D37,"Dearborn, Westland & Inkster",Detroit review
+DET,rename,district,19820-D38,Warren & Sterling Heights,Detroit review
+DET,rename,district,19820-D41,"Southfield, Royal Oak & Birmingham",Detroit review
+DET,rename,district,19820-D42,"Troy, Rochester, Pontiac & Orion",Detroit review
+DET,move_d,19820-D36,19820-S11,Detroit & the Grosse Pointes,Detroit review
+DET,rename,submetro,19820-S09,Western & Downriver Wayne,Detroit review
+DET,rename,community,19820-SD023-02,Armada & Richmond Townships,Detroit naming pass
+DET,rename,community,26125-02-02902-03,Independence Township (Pine Knob),Detroit naming pass (check)
+DET,rename,community,26125-02-02902-04,Orion Township (Gingellville),Detroit naming pass (check)
+DET,rename,community,26125-02-02902-05,Lake Orion,Detroit naming pass
+DET,rename,community,26125-02-02902-07,Clarkston,Detroit naming pass
+DET,rename,community,19820-SD010-01,Utica & River Bends,Detroit naming pass (check)
+DET,rename,community,19820-SD010-02,Shelby (Packard Proving Grounds),Detroit naming pass (check)
+DET,rename,community,26099-03002-01,Yates,Detroit naming pass (check)
+DET,rename,community,26099-03002-02,Shelby Township (Disco),Detroit naming pass (check)
+DET,rename,community,19820-SD011-01,Sterling Heights (Dodge Park),Detroit naming pass (check)
+DET,rename,community,19820-SD011-02,Sterling Heights (Freedom Hill),Detroit naming pass (check)
+DET,rename,community,26099-03003-01,Sterling Heights (Ryan & 19 Mile),Detroit naming pass (check)
+DET,rename,community,26099-03003-02,Sterling Heights (Lakeside),Detroit naming pass
+DET,rename,community,26099-03003-03,Sterling Heights (Dequindre & 17 Mile),Detroit naming pass (check)
+DET,rename,community,26099-03003-04,Sterling Heights (Nelson Park),Detroit naming pass (check)
+DET,rename,community,26099-03002-03,Macomb Corners & Meade,Detroit naming pass (check)
+DET,rename,community,26099-03002-06,Macomb Township (Hayes Road),Detroit naming pass (check)
+DET,rename,community,26099-03002-07,Waldenburg,Detroit naming pass (check)
+DET,rename,community,26099-03002-08,Macomb Township (North Avenue),Detroit naming pass (check)
+DET,rename,community,19820-SD021-01,Novi (Island Lake),Detroit naming pass (check)
+DET,rename,community,26125-03-02905-04,Novi (Twelve Oaks),Detroit naming pass
+DET,rename,community,26125-03-02905-06,Novi (Meadowbrook Lake),Detroit naming pass (check)
+DET,rename,community,19820-SD022-04,Mayfield Township,Detroit naming pass
+DET,rename,community,19820-SD029-02,Warren (Van Dyke),Detroit naming pass (check)
+DET,rename,community,19820-SD029-03,Warren (Macomb College South Campus),Detroit naming pass (check)
+DET,rename,community,19820-SD029-04,Warren (Cousino High School),Detroit naming pass (check)
+DET,rename,community,26099-03006-02,Warren Woods,Detroit naming pass (check)
+DET,rename,community,26099-03006-04,Warren (Fitzgerald),Detroit naming pass (check)
+DET,rename,community,19820-SD013-01,Cady,Detroit naming pass (check)
+DET,rename,community,19820-SD013-02,Broad Acres,Detroit naming pass
+DET,rename,community,19820-SD013-03,Clintondale,Detroit naming pass (check)
+DET,rename,community,19820-SD013-04,Harrison Township,Detroit naming pass
+DET,rename,community,26099-03004-01,Clinton Township (Chippewa Valley),Detroit naming pass (check)
+DET,rename,community,26099-03004-02,Clinton Township (Partridge Creek),Detroit naming pass (check)
+DET,rename,community,26099-03005-01,St. Clair Shores (Lake Shore),Detroit naming pass (check)
+DET,rename,community,26099-03005-02,Roseville (Utica Junction),Detroit naming pass (check)
+DET,rename,community,26099-03005-03,Roseville (Macomb Mall),Detroit naming pass
+DET,rename,community,26099-03005-04,St. Clair Shores (Blossom Heath),Detroit naming pass (check)
+DET,rename,community,26099-03005-06,Lakeshore Village & Nautical Mile,Detroit naming pass (check)
+DET,rename,community,19820-SD023-04,Richmond & New Haven,Detroit naming pass (check)
+DET,rename,community,19820-SD023-03,Chesterfield Township (Milton),Detroit naming pass (check)
+DET,rename,community,26099-03001-06,Chesterfield Township (Anchor Bay),Detroit naming pass (check)
+DET,rename,community,19820-SD024-02,Columbus & Casco Townships,Detroit naming pass
+DET,rename,community,19820-SD024-05,Marine City & East China,Detroit naming pass (check)
+DET,rename,community,19820-SD024-06,St. Clair & St. Clair Township,Detroit naming pass
+DET,rename,community,26125-02-02904-01,Drayton Plains & Clintonville,Detroit naming pass
+DET,rename,community,26125-02-02904-03,Elizabeth Lake,Detroit naming pass
+DET,rename,community,26125-02-02904-04,Waterford Village,Detroit naming pass (check)
+DET,rename,community,19820-SD002-01,Pontiac (Orchard Lake Road),Detroit naming pass (check)
+DET,rename,community,19820-SD002-02,Downtown Pontiac & Silverdome,Detroit naming pass (check)
+DET,rename,community,26125-02-02904-02,Pontiac (Walton Boulevard),Detroit naming pass (check)
+DET,rename,community,26125-02-02904-06,Pontiac (Oakland County Complex),Detroit naming pass (check)
+DET,rename,community,26125-01-02906-02,Bloomfield Hills,Detroit naming pass (check)
+DET,rename,community,26125-01-02906-05,Bloomfield Township (Wing Lake),Detroit naming pass (check)
+DET,rename,community,19820-SD015-01,Southfield (Evergreen & 12 Mile),Detroit naming pass (check)
+DET,rename,community,19820-SD015-02,Lathrup Village & Northland,Detroit naming pass
+DET,rename,community,26125-03-02907-03,Southfield (City Centre),Detroit naming pass (check)
+DET,rename,community,26125-03-02907-08,Southfield (Plum Hollow),Detroit naming pass (check)
+DET,rename,community,26125-01-02908-03,Northwood,Detroit naming pass (check)
+DET,rename,community,26125-01-02908-04,Royal Oak (Downtown),Detroit naming pass (check)
+DET,rename,community,26125-02-02903-01,Rochester Hills (Adams),Detroit naming pass (check)
+DET,rename,community,26125-02-02903-03,Rochester Hills (Avondale),Detroit naming pass (check)
+DET,rename,community,26125-02-02903-04,Brooklands,Detroit naming pass (check)
+DET,rename,community,26125-02-02903-05,Somerset & Northfield Hills,Detroit naming pass (check)
+DET,rename,community,26125-02-02903-06,Troy Corners,Detroit naming pass (check)
+DET,rename,community,26125-02-02903-07,Troy (Civic Center),Detroit naming pass (check)
+DET,rename,community,26125-02-02903-08,Troy (Oakland Mall),Detroit naming pass
+DET,rename,community,19820-SD020-01,Commerce Township (Proud Lake),Detroit naming pass (check)
+DET,rename,community,19820-SD020-02,Union Lake,Detroit naming pass (check)
+DET,rename,community,19820-SD020-03,Commerce Village,Detroit naming pass (check)
+DET,rename,community,19820-SD014-01,West Bloomfield (Green Lake),Detroit naming pass (check)
+DET,rename,community,26125-01-02906-03,West Bloomfield (Haggerty Road),Detroit naming pass (check)
+DET,rename,community,26125-01-02906-04,West Bloomfield (Walnut Lake),Detroit naming pass (check)
+DET,rename,community,26125-03-02907-01,Farmington Hills (Heritage Park),Detroit naming pass (check)
+DET,rename,community,26125-03-02907-02,Farmington Hills (Orchard Ridge),Detroit naming pass (check)
+DET,rename,community,26125-03-02907-05,Farmington Hills (Halsted Road),Detroit naming pass (check)
+DET,rename,community,26125-03-02907-07,Farmington Hills (Botsford),Detroit naming pass (check)
+DET,rename,community,19820-SD007-01,Laurel Park,Detroit naming pass
+DET,rename,community,19820-SD007-02,Coventry Gardens,Detroit naming pass (check)
+DET,rename,community,26163-04-03202-02,Livonia (Clarenceville),Detroit naming pass (check)
+DET,rename,community,26163-04-03202-03,Redford Township (Redford Union),Detroit naming pass (check)
+DET,rename,community,26163-04-03202-04,Livonia (Rosedale Gardens),Detroit naming pass (check)
+DET,rename,community,26163-04-03202-05,South Redford,Detroit naming pass (check)
+DET,rename,community,19820-SD009-02,East Dearborn (Civic Center),Detroit naming pass (check)
+DET,rename,community,19820-SD009-03,East Dearborn (Downtown),Detroit naming pass (check)
+DET,rename,community,26163-01-03203-03,Fordson,Detroit naming pass (check)
+DET,rename,community,26163-01-03203-04,Eastborn & Southend,Detroit naming pass (check)
+DET,rename,community,26163-01-03203-07,Dearborn Hills & Snow Woods,Detroit naming pass (check)
+DET,rename,community,26163-01-03203-09,Wyoming Avenue Industrial Corridor,Detroit naming pass
+DET,rename,community,26163-01-03207-03,Lincoln Park (Dix Highway),Detroit naming pass (check)
+DET,rename,community,26163-01-03207-04,Lincoln Park (Council Point Park),Detroit naming pass (check)
+DET,rename,community,26163-02-03211-07,East Riverside & Foch,Detroit naming pass (check)
+DET,rename,community,26163-02-03211-08,Detroit Assembly Complex,Detroit naming pass
+DET,rename,community,26163-01-03201-09,Michigan Ave Industrial Area (Canton),Detroit naming pass
+DET,rename,community,19820-SD008-01,Westland (Central City Park),Detroit naming pass (check)
+DET,rename,community,19820-SD008-02,Norwayne & Annapolis Park,Detroit naming pass (check)
+DET,rename,community,19820-SD008-03,Dearborn Heights (Hines Park),Detroit naming pass (check)
+DET,rename,community,26163-01-03203-01,Dearborn Heights (Warren Valley),Detroit naming pass (check)
+DET,rename,community,26163-01-03203-06,Dearborn Heights (Crestwood),Detroit naming pass (check)
+DET,rename,community,26163-01-03204-01,Westland (Westland Mall),Detroit naming pass
+DET,rename,community,26163-01-03204-02,Westland (Nankin Mills),Detroit naming pass (check)
+DET,rename,community,26163-01-03205-02,Taylor (Ecorse Road),Detroit naming pass (check)
+DET,rename,community,26163-01-03205-03,Heritage Park & Southland,Detroit naming pass (check)
+DET,rename,community,26163-01-03205-05,Van Born Road Industrial Area,Detroit naming pass (check)
+DET,rename,community,26163-01-03205-06,Inkster Road Industrial Area,Detroit naming pass (check)
+DET,rename,community,19820-SD017-06,Gibraltar & Rockwood,Detroit naming pass (check)
+DET,rename,community,19820-SD017-07,Trenton,Detroit naming pass
+DET,rename,community,26163-01-03206-02,Brownstown Township,Detroit naming pass (check)
+DET,rename,community,26163-01-03206-10,Ford Woodhaven Stamping Plant,Detroit naming pass
+DET,rename,community,26163-01-03201-03,Sunflower Village,Detroit naming pass (check)
+DET,rename,community,26163-01-03201-04,Cherry Hill,Detroit naming pass
+DET,rename,community,26163-01-03201-05,Canton (Fellows Creek),Detroit naming pass (check)
+DET,rename,community,26163-01-03201-06,Canton (Ford Road),Detroit naming pass (check)
