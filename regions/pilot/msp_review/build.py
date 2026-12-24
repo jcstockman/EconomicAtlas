@@ -171,10 +171,28 @@ def draft():
     cleanup(sc)
     return sc
 
+VARIANTS = {   # the owner's question (2026-12-24): does North Hennepin belong with Minneapolis? Same districts, other sub-metros
+    'one': None,
+    'inner': {'S07': ('Minneapolis & Inner Southwest', ['D22', 'P-D-SW']), 'P-S-SW': ('West Metro', ['D23', 'D26', 'D25'])},
+    'alone': {'S07': ('Minneapolis', ['D22']), 'P-S-SW': ('Hennepin Suburbs', ['D23', 'D26', 'P-D-SW']),
+              'P-S-SE': ('Dakota, Scott & Carver', ['D15', 'D25']), 'S08': ('St. Paul & East Metro', ['D27', 'D29', 'D18'])},
+    'north': {'S07': ('Minneapolis & Inner Southwest', ['D22', 'P-D-SW']), 'P-S-NO': ('North Metro', ['D23', 'D24', 'D28']),
+              'P-S-SW': ('West Metro', ['D26', 'D25'])},
+}
+
+def variant(v):
+    sc = draft(); P = '33460-'
+    for s, (name, ds) in (VARIANTS[v] or {}).items():
+        sk = s if s.startswith('P-') else P + s
+        sc['sn'][sk] = name
+        for d in ds: sc['d2s'][d if d.startswith('P-') else P + d] = sk
+    cleanup(sc)
+    return sc
+
 B_NAME = lambda c: NAME[c]
 
 def main():
-    SC = {'today': BASE, 'draft:one': draft()}
+    SC = {'today': BASE, **{'draft:' + v: variant(v) for v in VARIANTS}}
     base_members = {lv: {tuple(sorted(u['cs'])) for u in levels(BASE)[lv].values()} for lv in ('sd', 'd', 's')}
     out = {'cbsa': CB, 'comm': {}, 'scen': {}, 'feats': {}, 'metrics': {}}
     import glob, os
@@ -214,7 +232,7 @@ def main():
         out['metrics'][key]['metro']['s'] = {'n': len(info['s']), 'pop_min': min(u['pop'] for u in info['s'].values()), 'pop_max': max(u['pop'] for u in info['s'].values())}
     json.dump(out, open(f'{OUT}/msp_review.json', 'w'), separators=(',', ':'))
     for k, m in out['metrics'].items(): print(k, m['metro'])
-    for key in ('draft:one',):
+    for key in ['draft:' + v for v in VARIANTS]:
         for lv in ('s', 'd', 'sd'):
             for k, u in sorted(out['scen'][key][lv].items(), key=lambda x: x[1]['name']):
                 if not u['same']: print(key, lv, k, u['name'], u['pop'], 'pp', u['pp'], 'parts', u['parts'], 'vote_sd', u['vote_sd'])
