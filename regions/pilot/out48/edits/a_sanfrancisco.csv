@@ -1,0 +1,223 @@
+flag,op,a,b,name,note
+SFO,new_sd,06075-07507-01;06075-07507-04;06075-07507-05;06075-07507-06;06075-07507-07;41860-SD010-04;41860-SD010-05;41860-SD029-01;41860-SD029-07;41860-SD029-08;41860-SD029-09,41860-D34,San Francisco: Excelsior & Bayview,San Francisco review: P-SD-EX
+SFO,move_c,41860-SD020-06,41860-SD051,,San Francisco review
+SFO,move_c,41860-SD020-07,41860-SD051,,San Francisco review
+SFO,rename,subdistrict,41860-SD048,"San Francisco: Mission, Castro & Noe Valley",San Francisco review
+SFO,rename,subdistrict,41860-SD050,Pittsburg & Bay Point,San Francisco review
+SFO,rename,subdistrict,41860-SD051,"Concord, Pleasant Hill & Martinez",San Francisco review
+SFO,move_sd,41860-SD051,41860-D31,,San Francisco review
+SFO,move_sd,NEWSD1,41860-D34,,San Francisco review
+SFO,move_sd,41860-SD041,41860-D37,,San Francisco review
+SFO,move_sd,41860-SD035,41860-D40,,San Francisco review
+SFO,new_d,41860-SD037;41860-SD039,,East Oakland & Alameda,San Francisco review: P-D-EO
+SFO,rename,district,41860-D19,"Fremont, Newark & Union City",San Francisco review
+SFO,rename,district,41860-D22,Berkeley & North Oakland,San Francisco review
+SFO,rename,district,41860-D31,Central Contra Costa,San Francisco review
+SFO,rename,district,41860-D35,East Contra Costa,San Francisco review
+SFO,rename,district,41860-D37,Tri-Valley,San Francisco review
+SFO,rename,district,41860-D40,"Hayward, San Leandro & Castro Valley",San Francisco review
+SFO,move_d,41860-D36,41860-S08,Peninsula,San Francisco review
+SFO,move_d,41860-D38,41860-S08,,San Francisco review
+SFO,move_d,41860-D39,41860-S08,,San Francisco review
+SFO,rename,submetro,41860-S02,San Francisco & Marin,San Francisco review
+SFO,rename,community,06001-01-00117-03,Old Town Newark,San Francisco naming pass (check)
+SFO,rename,community,06001-01-00117-04,Newark (NewPark Mall),San Francisco naming pass (check)
+SFO,rename,community,06001-01-00118-03,Brookvale & Parkmont,San Francisco naming pass (check)
+SFO,rename,community,06001-01-00118-05,Centerville,San Francisco naming pass
+SFO,rename,community,06001-01-00118-06,Niles & Cameron Hills,San Francisco naming pass
+SFO,rename,community,06001-01-00121-04,Warm Springs,San Francisco naming pass
+SFO,rename,community,41860-SD004-01,Ardenwood,San Francisco naming pass
+SFO,rename,community,41860-SD004-02,Fremont (Northgate),San Francisco naming pass (check)
+SFO,rename,community,41860-SD004-03,Glenmoor,San Francisco naming pass (check)
+SFO,rename,community,41860-SD004-04,Blacow,San Francisco naming pass (check)
+SFO,rename,community,41860-SD004-05,Grimmer & Sundale,San Francisco naming pass (check)
+SFO,rename,community,41860-SD004-06,Irvington,San Francisco naming pass (check)
+SFO,rename,community,41860-SD004-07,Kimber-Gomes & Mission Valley,San Francisco naming pass (check)
+SFO,rename,community,41860-SD004-08,Mission San Jose,San Francisco naming pass
+SFO,rename,community,06001-03-00120-02,Springtown & East Avenue,San Francisco naming pass (check)
+SFO,rename,community,06001-03-00120-03,Livermore (Lawrence Livermore Lab),San Francisco naming pass (check)
+SFO,rename,community,06001-03-00120-04,Downtown Livermore,San Francisco naming pass (check)
+SFO,rename,community,06013-01-01308-01,Antioch (Somersville),San Francisco naming pass (check)
+SFO,rename,community,06013-01-01308-02,Antioch (Rivertown),San Francisco naming pass (check)
+SFO,rename,community,06013-01-01308-03,Antioch (Lone Tree),San Francisco naming pass
+SFO,rename,community,41860-SD027-01,Dallas Ranch & Sand Creek,San Francisco naming pass (check)
+SFO,rename,community,06001-01-00116-02,Downtown Hayward & Upper B Street,San Francisco naming pass (check)
+SFO,rename,community,06001-01-00122-04,Jackson Triangle,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-01,Winton Grove,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-02,Mt. Eden & Southgate,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-03,Longwood & Whitman-Mocine,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-04,Burbank & Santa Clara,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-05,Hayward (Weekes Park),San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-08,Mission-Foothill,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-09,Harder-Tennyson,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-11,Tennyson-Alquire & Fairway Park,San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-12,Five Canyons & Mission-Garin,San Francisco naming pass (check)
+SFO,rename,community,06001-01-00118-01,Decoto,San Francisco naming pass
+SFO,rename,community,06001-01-00118-02,Union City (BART),San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-06,Union City (Union Landing),San Francisco naming pass (check)
+SFO,rename,community,41860-SD003-07,Alvarado,San Francisco naming pass (check)
+SFO,rename,community,06013-01-01312-04,Walnut Creek (Larkey Park),San Francisco naming pass (check)
+SFO,rename,community,06013-01-01313-08,Northgate & Shadelands,San Francisco naming pass (check)
+SFO,rename,community,41860-SD022-01,Rossmoor & Saranap,San Francisco naming pass
+SFO,rename,community,41860-SD022-02,Downtown Walnut Creek,San Francisco naming pass
+SFO,rename,community,41860-SD022-03,Buena Vista & Lakewood,San Francisco naming pass (check)
+SFO,rename,community,06013-02-01305-02,Crow Canyon Country Club,San Francisco naming pass (check)
+SFO,rename,community,06013-02-01305-04,San Ramon (Bishop Ranch),San Francisco naming pass (check)
+SFO,rename,community,06013-02-01305-05,San Ramon (Pine Valley),San Francisco naming pass (check)
+SFO,rename,community,06013-02-01305-06,Canyon Lakes & Windemere,San Francisco naming pass (check)
+SFO,rename,community,41860-SD022-05,Downtown Danville & Greenbrook,San Francisco naming pass (check)
+SFO,rename,community,41860-SD023-01,Gale Ranch,San Francisco naming pass (check)
+SFO,rename,community,06013-02-01309-01,Downtown Oakley,San Francisco naming pass (check)
+SFO,rename,community,06013-02-01309-02,Summer Lake & Bethel Island,San Francisco naming pass (check)
+SFO,rename,community,06013-02-01309-03,Brentwood (Fairview Avenue),San Francisco naming pass (check)
+SFO,rename,community,06013-02-01309-04,Downtown Brentwood,San Francisco naming pass (check)
+SFO,rename,community,41860-SD024-02,Deer Ridge & Shadow Lakes,San Francisco naming pass (check)
+SFO,rename,community,06013-01-01301-01,Iron Triangle & North Richmond,San Francisco naming pass
+SFO,rename,community,06013-01-01301-03,Richmond (23rd Street),San Francisco naming pass (check)
+SFO,rename,community,41860-SD019-01,Point Richmond & Marina Bay,San Francisco naming pass
+SFO,rename,community,41860-SD019-02,Coronado & Santa Fe,San Francisco naming pass (check)
+SFO,rename,community,41860-SD019-03,Hilltop & Parchester Village,San Francisco naming pass (check)
+SFO,rename,community,41860-SD019-04,Richmond Annex & Pullman,San Francisco naming pass
+SFO,rename,community,41860-SD020-05,Hercules,San Francisco naming pass
+SFO,rename,community,06013-01-01312-01,Reliez Valley & Acalanes Ridge,San Francisco naming pass (check)
+SFO,rename,community,06013-01-01314-02,San Marco,San Francisco naming pass
+SFO,rename,community,06013-01-01314-03,Highlands Ranch & Oak Hills,San Francisco naming pass (check)
+SFO,rename,community,06013-01-01314-04,Old Town Pittsburg,San Francisco naming pass
+SFO,rename,community,06013-01-01314-05,Pittsburg (Los Medanos College),San Francisco naming pass (check)
+SFO,rename,community,41860-SD020-06,Downtown Martinez & Hidden Valley,San Francisco naming pass (check)
+SFO,rename,community,41860-SD020-07,Virginia Hills,San Francisco naming pass (check)
+SFO,rename,community,06013-01-01311-05,Monument Corridor,San Francisco naming pass
+SFO,rename,community,06013-01-01313-01,Concord (Willow Pass Park),San Francisco naming pass (check)
+SFO,rename,community,06013-01-01313-03,Ygnacio Valley,San Francisco naming pass (check)
+SFO,rename,community,41860-SD025-01,Concord (Lime Ridge),San Francisco naming pass (check)
+SFO,rename,community,41860-SD025-02,Dana Estates,San Francisco naming pass (check)
+SFO,rename,community,41860-SD025-03,Clayton Valley,San Francisco naming pass (check)
+SFO,rename,community,41860-SD025-04,Pine Hollow,San Francisco naming pass (check)
+SFO,rename,community,06001-03-00119-01,Downtown Dublin & Silvergate,San Francisco naming pass (check)
+SFO,rename,community,06001-03-00119-02,Dublin (Camp Parks),San Francisco naming pass (check)
+SFO,rename,community,06001-03-00120-01,Dublin Ranch,San Francisco naming pass
+SFO,rename,community,06001-03-00119-03,Pleasanton (Hacienda),San Francisco naming pass (check)
+SFO,rename,community,06001-03-00119-04,Downtown Pleasanton & Stoneridge,San Francisco naming pass (check)
+SFO,rename,community,06001-03-00119-05,Ruby Hill & Castlewood,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00114b-01,Broadmoor & Estudillo Estates,San Francisco naming pass
+SFO,rename,community,06001-02-00114b-02,San Leandro (Marina Boulevard),San Francisco naming pass (check)
+SFO,rename,community,06001-02-00114b-03,Washington Manor,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00114b-04,Downtown San Leandro,San Francisco naming pass
+SFO,rename,community,41860-SD012-01,San Lorenzo,San Francisco naming pass
+SFO,rename,community,41860-SD012-02,Ashland,San Francisco naming pass
+SFO,rename,community,41860-SD012-04,Castro Valley (BART),San Francisco naming pass (check)
+SFO,rename,community,41860-SD012-05,Castro Valley (Lake Chabot),San Francisco naming pass (check)
+SFO,rename,community,41860-SD012-06,Downtown Castro Valley,San Francisco naming pass (check)
+SFO,rename,community,41860-SD012-07,Castro Valley (Center Street),San Francisco naming pass (check)
+SFO,rename,community,41860-SD012-08,Fairview,San Francisco naming pass
+SFO,rename,community,41860-SD012-09,Palomares Hills & Jensen Ranch,San Francisco naming pass (check)
+SFO,rename,community,41860-SD005-07,Downtown Berkeley & Southside,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00101-03,Thousand Oaks & North Berkeley Hills,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00101-06,Elmwood,San Francisco naming pass (check)
+SFO,rename,community,41860-SD005-01,West Berkeley,San Francisco naming pass
+SFO,rename,community,41860-SD005-02,Westbrae,San Francisco naming pass (check)
+SFO,rename,community,41860-SD005-03,South Berkeley (San Pablo Park),San Francisco naming pass (check)
+SFO,rename,community,41860-SD005-04,Central Berkeley (Ohlone Park),San Francisco naming pass (check)
+SFO,rename,community,41860-SD005-05,South Berkeley (Ashby BART),San Francisco naming pass (check)
+SFO,rename,community,41860-SD005-06,North Shattuck & Northside,San Francisco naming pass
+SFO,rename,community,06001-02-00114a-02,Alameda Point & Marina Village,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00114a-05,Bay Farm Island,San Francisco naming pass
+SFO,rename,community,06001-02-00114a-06,East End & Fernside,San Francisco naming pass
+SFO,rename,community,41860-SD008-02,West End (Webster Street),San Francisco naming pass
+SFO,rename,community,41860-SD008-03,Gold Coast & Crown Beach,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-04,Park Street & South Shore,San Francisco naming pass
+SFO,rename,community,06001-02-00111-04,Adams Point & Northgate,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00112-02,Montclair & North Oakland Hills,San Francisco naming pass (check)
+SFO,rename,community,41860-SD006-01,Prescott & Clawson,San Francisco naming pass (check)
+SFO,rename,community,41860-SD006-02,Oak Center & Acorn,San Francisco naming pass (check)
+SFO,rename,community,41860-SD006-03,Hoover-Foster & McClymonds,San Francisco naming pass (check)
+SFO,rename,community,41860-SD006-04,Santa Fe & Longfellow,San Francisco naming pass (check)
+SFO,rename,community,41860-SD006-05,Bushrod,San Francisco naming pass (check)
+SFO,rename,community,41860-SD006-06,Temescal,San Francisco naming pass
+SFO,rename,community,41860-SD006-07,Rockridge,San Francisco naming pass
+SFO,rename,community,41860-SD007-01,Piedmont Avenue & Grand Lake,San Francisco naming pass
+SFO,rename,community,41860-SD007-03,Glenview & Crocker Highlands,San Francisco naming pass
+SFO,rename,community,41860-SD007-04,Dimond,San Francisco naming pass
+SFO,rename,community,41860-SD007-05,Redwood Heights,San Francisco naming pass
+SFO,rename,community,06001-02-00113-01,Maxwell Park & Mills College,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00113-05,Millsmont & Toler Heights,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00123-01,Eastlake & Cleveland Heights,San Francisco naming pass
+SFO,rename,community,06001-02-00123-02,Jingletown & Kennedy Tract,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00123-04,Peralta Hacienda,San Francisco naming pass (check)
+SFO,rename,community,06001-02-00123-05,Laurel & Allendale,San Francisco naming pass
+SFO,rename,community,41860-SD007-02,San Antonio & Clinton,San Francisco naming pass
+SFO,rename,community,41860-SD008-05,Fruitvale,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-06,Melrose,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-07,Brookfield Village & Sobrante Park,San Francisco naming pass
+SFO,rename,community,41860-SD008-08,Lockwood & Fitchburg,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-09,Havenscourt,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-10,Arroyo Viejo,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-11,Stonehurst,San Francisco naming pass (check)
+SFO,rename,community,41860-SD008-12,Eastmont,San Francisco naming pass
+SFO,rename,community,41860-SD008-13,Elmhurst & Castlemont,San Francisco naming pass (check)
+SFO,rename,community,06081-08101-04,Pacific Manor & Sharp Park,San Francisco naming pass (check)
+SFO,rename,community,06081-08101-06,Linda Mar & Rockaway Beach,San Francisco naming pass
+SFO,rename,community,06081-08103-05,North Central & Shoreview,San Francisco naming pass (check)
+SFO,rename,community,06081-08104-02,Sunnybrae & Bay Meadows,San Francisco naming pass (check)
+SFO,rename,community,41860-SD016-02,Laurelwood & Sugarloaf,San Francisco naming pass (check)
+SFO,rename,community,41860-SD016-03,Hillsdale & Beresford Park,San Francisco naming pass
+SFO,rename,community,41860-SD016-04,San Mateo (Marina Lagoon),San Francisco naming pass (check)
+SFO,rename,community,06081-08105-01,Redwood Shores,San Francisco naming pass
+SFO,rename,community,06081-08105-06,Farm Hill & Eagle Hill,San Francisco naming pass (check)
+SFO,rename,community,41860-SD017-01,Mount Carmel & Roosevelt,San Francisco naming pass (check)
+SFO,rename,community,41860-SD017-02,Redwood Oaks & Dove-Beeger,San Francisco naming pass (check)
+SFO,rename,community,41860-SD017-03,Downtown Redwood City,San Francisco naming pass (check)
+SFO,rename,community,06081-08102-01,Brisbane & Bayshore,San Francisco naming pass (check)
+SFO,rename,community,41860-SD031-01,Westlake Palisades,San Francisco naming pass (check)
+SFO,rename,community,41860-SD031-02,Broadmoor & St. Francis Heights,San Francisco naming pass (check)
+SFO,rename,community,41860-SD031-03,Original Daly City,San Francisco naming pass (check)
+SFO,rename,community,41860-SD031-04,Westlake,San Francisco naming pass (check)
+SFO,rename,community,41860-SD031-05,Serramonte,San Francisco naming pass
+SFO,rename,community,41860-SD031-07,Hillside,San Francisco naming pass (check)
+SFO,rename,community,06081-08102-03,Paradise Valley & Sign Hill,San Francisco naming pass (check)
+SFO,rename,community,06081-08102-04,Downtown South San Francisco,San Francisco naming pass (check)
+SFO,rename,community,06081-08102-05,Downtown San Bruno & Belle Air,San Francisco naming pass
+SFO,rename,community,41860-SD031-06,Westborough,San Francisco naming pass
+SFO,rename,community,41860-SD031-08,Winston Manor & Avalon Park,San Francisco naming pass (check)
+SFO,rename,community,41860-SD031-09,Buri Buri,San Francisco naming pass (check)
+SFO,rename,community,41860-SD032-01,Rollingwood & Portola Highlands,San Francisco naming pass (check)
+SFO,rename,community,41860-SD032-02,Crestmoor & Mills Park,San Francisco naming pass
+SFO,rename,community,06041-04103-01,Indian Valley & Hamilton,San Francisco naming pass (check)
+SFO,rename,community,06041-04103-02,Downtown Novato & San Marin,San Francisco naming pass (check)
+SFO,rename,community,06041-04104-04,Downtown San Rafael & Gerstle Park,San Francisco naming pass
+SFO,rename,community,06041-04104-06,Canal District,San Francisco naming pass
+SFO,rename,community,41860-SD001-04,Terra Linda,San Francisco naming pass
+SFO,rename,community,41860-SD001-05,Santa Venetia & Peacock Gap,San Francisco naming pass (check)
+SFO,rename,community,06075-07512-01,Outer Parkside,San Francisco naming pass (check)
+SFO,rename,community,41860-SD009-02,Outer Sunset (Noriega),San Francisco naming pass
+SFO,rename,community,41860-SD009-03,Outer Sunset (Judah),San Francisco naming pass
+SFO,rename,community,41860-SD009-04,Central Sunset,San Francisco naming pass
+SFO,rename,community,41860-SD009-05,Golden Gate Heights & Inner Sunset,San Francisco naming pass (check)
+SFO,rename,community,41860-SD009-06,Inner Sunset & Parnassus Heights,San Francisco naming pass
+SFO,rename,community,41860-SD010-01,Parkside & Forest Hill,San Francisco naming pass (check)
+SFO,rename,community,41860-SD010-02,West Portal & Ingleside Terraces,San Francisco naming pass
+SFO,rename,community,41860-SD010-03,Miraloma Park & Sunnyside,San Francisco naming pass
+SFO,rename,community,06075-07508-01,Outer Richmond,San Francisco naming pass
+SFO,rename,community,06075-07508-02,Central Richmond & Sea Cliff,San Francisco naming pass (check)
+SFO,rename,community,41860-SD011-02,Fillmore & Japantown,San Francisco naming pass
+SFO,rename,community,41860-SD011-04,Cathedral Hill & Western Addition,San Francisco naming pass (check)
+SFO,rename,community,41860-SD028-01,Civic Center,San Francisco naming pass
+SFO,rename,community,41860-SD028-02,Tenderloin & Lower Nob Hill,San Francisco naming pass
+SFO,rename,community,41860-SD028-03,Tenderloin,San Francisco naming pass
+SFO,rename,community,41860-SD030-01,North Beach & Telegraph Hill,San Francisco naming pass (check)
+SFO,rename,community,41860-SD010-04,Crocker-Amazon,San Francisco naming pass
+SFO,rename,community,41860-SD010-05,Excelsior (Mission Street),San Francisco naming pass
+SFO,rename,community,41860-SD010-06,Glen Park & Holly Park,San Francisco naming pass (check)
+SFO,rename,community,41860-SD011-01,Eureka Valley & Dolores Heights,San Francisco naming pass
+SFO,rename,community,41860-SD011-03,Castro & Duboce Triangle,San Francisco naming pass
+SFO,rename,community,41860-SD029-01,Excelsior & University Mound,San Francisco naming pass (check)
+SFO,rename,community,41860-SD029-02,Mission (16th Street BART),San Francisco naming pass
+SFO,rename,community,41860-SD029-03,Mission (24th Street BART),San Francisco naming pass
+SFO,rename,community,41860-SD029-04,Mission (Valencia Street),San Francisco naming pass
+SFO,rename,community,41860-SD029-05,Bernal Heights,San Francisco naming pass
+SFO,rename,community,41860-SD029-06,Peralta Heights & St. Mary's Park,San Francisco naming pass (check)
+SFO,rename,community,41860-SD029-07,Silver Terrace,San Francisco naming pass
+SFO,rename,community,41860-SD029-08,Candlestick Point & Little Hollywood,San Francisco naming pass (check)
+SFO,rename,community,41860-SD029-09,Bayview & Hunters Point,San Francisco naming pass (check)
+SFO,rename,community,41860-SD028-04,Western SoMa,San Francisco naming pass (check)
+SFO,rename,community,41860-SD030-02,Central SoMa,San Francisco naming pass (check)
