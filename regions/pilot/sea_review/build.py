@@ -145,9 +145,10 @@ def draft():
     ws = S('Seattle: West Seattle & Rainier Valley')
     new_sd(sc, 'P-SD-RV', 'Seattle: Beacon Hill & Rainier Valley', sc['sd2d'][ws],
            byname(ws, sc, 'South Beacon Hill/NewHolly (South)', 'South Beacon Hill/NewHolly (North)', 'Rainier Beach & Seward Park (North)', 'Rainier Beach & Seward Park (South)', 'North Beacon Hill/Jefferson Park', 'Mt. Baker/North Rainier', 'Columbia City'))
-    sc['sdn'][ws] = 'Seattle: West Seattle & Vashon'
-    tac = S('Tacoma & Vashon')
-    move(sc, byname(tac, sc, 'Vashon'), ws); sc['sdn'][tac] = 'Tacoma'
+    sc['sdn'][ws] = 'Seattle: West Seattle'
+    # Vashon stays with Tacoma (owner's verdict, 2026-12-24: Claude's call, leaning Tacoma): moved to West Seattle it
+    # would leave Gig Harbor as a separate piece of the Tacoma district, since the atlas links Gig Harbor to Tacoma only
+    # across the water gaps by Vashon and Maury Island.
     # (2) the city of Seattle as two districts
     sc['sd2d'][S('Seattle: Downtown, Capitol Hill & Queen Anne')] = P + 'D32'
     sc['dn'][P + 'D25'] = 'North Seattle & Shoreline'; sc['dn'][P + 'D32'] = 'Central, South & West Seattle'

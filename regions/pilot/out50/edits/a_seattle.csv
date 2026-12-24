@@ -1,0 +1,147 @@
+flag,op,a,b,name,note
+SEA,new_sd,53033-02-23318-01;53033-02-23318-02;53033-02-23318-03;53033-02-23318-04;53033-02-23318-05;53033-02-23318-06;53033-02-23318-07,42660-D25,"Seattle: Northgate, Lake City & Bitter Lake",Seattle review: P-SD-NG
+SEA,new_sd,42660-SD024-05;42660-SD024-06;42660-SD024-07;42660-SD026-02;53033-05-23313-01;53033-05-23313-02;53033-05-23313-04,42660-D32,Seattle: Beacon Hill & Rainier Valley,Seattle review: P-SD-RV
+SEA,rename,subdistrict,42660-SD039,Seattle: University District & Ravenna,Seattle review
+SEA,rename,subdistrict,42660-SD056,Seattle: West Seattle,Seattle review
+SEA,move_sd,NEWSD1,42660-D25,,Seattle review
+SEA,move_sd,42660-SD053,42660-D26,,Seattle review
+SEA,move_sd,42660-SD002,42660-D30,,Seattle review
+SEA,move_sd,42660-SD040,42660-D32,,Seattle review
+SEA,move_sd,NEWSD2,42660-D32,,Seattle review
+SEA,rename,district,42660-D25,North Seattle & Shoreline,Seattle review
+SEA,rename,district,42660-D26,"Puyallup, Spanaway & East Pierce",Seattle review
+SEA,rename,district,42660-D30,"Tacoma, Lakewood & Gig Harbor",Seattle review
+SEA,rename,district,42660-D32,"Central, South & West Seattle",Seattle review
+SEA,move_d,42660-D27,42660-S06,,Seattle review
+SEA,move_d,42660-D28,42660-S08,Eastside,Seattle review
+SEA,move_d,42660-D31,42660-S08,,Seattle review
+SEA,move_d,42660-D32,42660-S07,,Seattle review
+SEA,rename,submetro,42660-S04,Snohomish County,Seattle review
+SEA,rename,submetro,42660-S05,Pierce County,Seattle review
+SEA,rename,submetro,42660-S06,South King County,Seattle review
+SEA,rename,community,53033-04-23310-04,Renton Highlands,Seattle naming pass (check)
+SEA,rename,community,42660-SD021-01,Downtown Federal Way & Steel Lake,Seattle naming pass (check)
+SEA,rename,community,53033-03-23308-02,Adelaide & Lakota,Seattle naming pass (check)
+SEA,rename,community,53033-03-23308-03,Laurelwood,Seattle naming pass (check)
+SEA,rename,community,53033-03-23308-04,West Campus & Marine Hills,Seattle naming pass (check)
+SEA,rename,community,53033-03-23308-05,Twin Lakes,Seattle naming pass (check)
+SEA,rename,community,42660-SD022-01,Des Moines,Seattle naming pass
+SEA,rename,community,42660-SD022-02,West Hill & Star Lake,Seattle naming pass (check)
+SEA,rename,community,42660-SD022-03,Scenic Hill & Kent Valley,Seattle naming pass (check)
+SEA,rename,community,42660-SD022-04,Panther Lake,Seattle naming pass
+SEA,rename,community,53033-03-23309-02,East Hill & Downtown Kent,Seattle naming pass
+SEA,rename,community,53033-03-23309-04,Lake Meridian,Seattle naming pass
+SEA,rename,community,42660-SD029-01,Education Hill & North Redmond,Seattle naming pass
+SEA,rename,community,53033-01-23303-04,Downtown Redmond & Grass Lawn,Seattle naming pass (check)
+SEA,rename,community,53033-01-23303-07,Overlake & Idylwood,Seattle naming pass
+SEA,rename,community,42660-SD030-01,Downtown Burien & Normandy Park,Seattle naming pass (check)
+SEA,rename,community,53033-04-23311-01,Shorewood & Manhattan,Seattle naming pass (check)
+SEA,rename,community,53033-04-23310-03,Renton City Center,Seattle naming pass (check)
+SEA,rename,community,53033-04-23310-05,Kennydale & East Plateau,Seattle naming pass (check)
+SEA,rename,community,53033-04-23310-06,Benson Hill & Talbot Hill,Seattle naming pass
+SEA,rename,community,53033-04-23310-07,Cascade & Rolling Hills,Seattle naming pass (check)
+SEA,rename,community,42660-SD015-01,Richmond Beach & Hillwood,Seattle naming pass
+SEA,rename,community,42660-SD015-02,Richmond Highlands & Innis Arden,Seattle naming pass (check)
+SEA,rename,community,42660-SD015-03,Echo Lake,Seattle naming pass
+SEA,rename,community,42660-SD015-04,Ridgecrest & Parkwood,Seattle naming pass
+SEA,rename,community,42660-SD015-05,North City & Ballinger,Seattle naming pass
+SEA,rename,community,42660-SD016-03,Wallingford (Stone Way),Seattle naming pass (check)
+SEA,rename,community,42660-SD016-04,University District (UW Campus),Seattle naming pass (check)
+SEA,rename,community,42660-SD017-01,Wallingford,Seattle naming pass
+SEA,rename,community,42660-SD017-02,University District,Seattle naming pass
+SEA,rename,community,42660-SD017-03,Roosevelt,Seattle naming pass (check)
+SEA,rename,community,42660-SD017-04,Ravenna/Bryant,Seattle naming pass
+SEA,rename,community,53033-02-23318-01,Crown Hill & North Greenwood,Seattle naming pass (check)
+SEA,rename,community,42660-SD016-01,North Queen Anne,Seattle naming pass
+SEA,rename,community,42660-SD016-02,Upper Queen Anne,Seattle naming pass
+SEA,rename,community,42660-SD025-01,Belltown,Seattle naming pass
+SEA,rename,community,42660-SD025-02,Westlake,Seattle naming pass (check)
+SEA,rename,community,42660-SD025-03,Denny Triangle,Seattle naming pass
+SEA,rename,community,42660-SD025-04,South Lake Union & Eastlake,Seattle naming pass
+SEA,rename,community,42660-SD025-05,Capitol Hill (Broadway),Seattle naming pass (check)
+SEA,rename,community,42660-SD025-06,Pike/Pine,Seattle naming pass (check)
+SEA,rename,community,42660-SD025-07,Squire Park,Seattle naming pass
+SEA,rename,community,42660-SD025-08,Central District & Madrona,Seattle naming pass (check)
+SEA,rename,community,42660-SD026-01,Downtown Seattle & Pioneer Square,Seattle naming pass
+SEA,rename,community,53033-02-23315-02,Lower Queen Anne,Seattle naming pass
+SEA,rename,community,42660-SD020-03,Algona-Pacific & South Auburn,Seattle naming pass (check)
+SEA,rename,community,42660-SD020-04,Downtown Auburn,Seattle naming pass (check)
+SEA,rename,community,53033-03-23307-02,Auburn (Emerald Downs),Seattle naming pass (check)
+SEA,rename,community,53033-03-23307-03,Lea Hill,Seattle naming pass
+SEA,rename,community,42660-SD023-01,Shadow Lake & Lake Youngs,Seattle naming pass (check)
+SEA,rename,community,42660-SD023-02,East Renton Highlands & Mirrormont,Seattle naming pass
+SEA,rename,community,42660-SD020-06,Lake Morton-Berrydale,Seattle naming pass
+SEA,rename,community,53033-01-23301-03,Downtown Bothell & Norway Hill,Seattle naming pass (check)
+SEA,rename,community,42660-SD006-01,Newport & Factoria,Seattle naming pass (check)
+SEA,rename,community,42660-SD006-02,Bridle Trails & Northwest Bellevue,Seattle naming pass
+SEA,rename,community,53033-01-23304-04,Lake Hills & Eastgate,Seattle naming pass (check)
+SEA,rename,community,53033-01-23304-05,Crossroads,Seattle naming pass
+SEA,rename,community,53033-01-23304-06,West Lake Sammamish,Seattle naming pass (check)
+SEA,rename,community,53033-01-23304-07,Somerset & Lakemont,Seattle naming pass
+SEA,rename,community,42660-SD027-02,Houghton & Clyde Hill,Seattle naming pass (check)
+SEA,rename,community,53033-01-23303-01,Juanita,Seattle naming pass
+SEA,rename,community,53033-01-23303-02,Finn Hill & Totem Lake,Seattle naming pass
+SEA,rename,community,53033-01-23303-03,Rose Hill & Norkirk,Seattle naming pass (check)
+SEA,rename,community,53033-01-23305-01,Inglewood & Sahalee,Seattle naming pass (check)
+SEA,rename,community,53033-01-23305-02,Klahanie & Pine Lake,Seattle naming pass
+SEA,rename,community,53033-01-23305-03,Beaver Lake & Sammamish Town Center,Seattle naming pass (check)
+SEA,rename,community,53033-01-23305-05,Downtown Issaquah & Squak Mountain,Seattle naming pass (check)
+SEA,rename,community,53033-01-23305-06,Issaquah Highlands,Seattle naming pass
+SEA,rename,community,42660-SD024-02,Admiral & Delridge,Seattle naming pass (check)
+SEA,rename,community,42660-SD024-03,Westwood & Riverview,Seattle naming pass (check)
+SEA,rename,community,42660-SD024-04,Highland Park & Roxhill,Seattle naming pass (check)
+SEA,rename,community,42660-SD024-05,South Beacon Hill/NewHolly & South Park,Seattle naming pass (check)
+SEA,rename,community,42660-SD024-06,Seward Park,Seattle naming pass
+SEA,rename,community,42660-SD024-07,Rainier Beach,Seattle naming pass
+SEA,rename,community,42660-SD026-02,Mid-Beacon Hill,Seattle naming pass (check)
+SEA,rename,community,53033-05-23312-02,West Seattle Junction/Genesee Hill,Seattle naming pass
+SEA,rename,community,42660-SD002-03,Joint Base Lewis-McChord,Seattle naming pass
+SEA,rename,community,42660-SD002-04,Tillicum & Oakbrook,Seattle naming pass (check)
+SEA,rename,community,53053-01-25307-01,Fircrest & University Place,Seattle naming pass (check)
+SEA,rename,community,53053-01-25307-02,University Place (Chambers Bay),Seattle naming pass
+SEA,rename,community,53053-01-25307-03,Lake Steilacoom & Custer,Seattle naming pass (check)
+SEA,rename,community,53053-01-25307-05,Lakewood (Clover Park),Seattle naming pass
+SEA,rename,community,42660-SD003-01,Westgate & Point Defiance,Seattle naming pass
+SEA,rename,community,42660-SD003-02,West End (Tacoma Community College),Seattle naming pass (check)
+SEA,rename,community,42660-SD003-03,Manitou,Seattle naming pass (check)
+SEA,rename,community,42660-SD003-04,North End (University of Puget Sound),Seattle naming pass
+SEA,rename,community,42660-SD003-05,Tacoma Mall & South Tacoma Way,Seattle naming pass
+SEA,rename,community,42660-SD003-06,Proctor & Old Town,Seattle naming pass
+SEA,rename,community,42660-SD003-07,Fern Hill,Seattle naming pass (check)
+SEA,rename,community,42660-SD003-08,Wapato,Seattle naming pass (check)
+SEA,rename,community,42660-SD003-10,Lincoln District,Seattle naming pass
+SEA,rename,community,42660-SD003-11,Eastside (East 64th Street),Seattle naming pass (check)
+SEA,rename,community,42660-SD003-12,McKinley Hill,Seattle naming pass
+SEA,rename,community,42660-SD003-13,Salishan & Stewart Heights,Seattle naming pass (check)
+SEA,rename,community,53053-02-25301-04,Oakland-Madrona,Seattle naming pass (check)
+SEA,rename,community,42660-SD011-02,Lynnwood City Center,Seattle naming pass
+SEA,rename,community,53061-26104-01,Lynnwood (Meadowdale),Seattle naming pass (check)
+SEA,rename,community,53061-26104-02,Downtown Edmonds & Esperance,Seattle naming pass
+SEA,rename,community,53061-26104-03,Five Corners & Perrinville,Seattle naming pass (check)
+SEA,rename,community,42660-SD013-01,Holly & Westmont,Seattle naming pass (check)
+SEA,rename,community,42660-SD013-02,Boulevard Bluffs & Harborview,Seattle naming pass (check)
+SEA,rename,community,42660-SD013-03,Silver Lake & Twin Creeks,Seattle naming pass (check)
+SEA,rename,community,42660-SD013-04,Port Gardner & View Ridge-Madison,Seattle naming pass (check)
+SEA,rename,community,42660-SD013-05,Lowell & Pinehurst,Seattle naming pass (check)
+SEA,rename,community,53061-26106-01,Downtown & North Everett,Seattle naming pass
+SEA,rename,community,53061-26106-03,Mariner,Seattle naming pass
+SEA,rename,community,42660-SD012-04,Martha Lake,Seattle naming pass
+SEA,rename,community,53061-26103-05,Canyon Park,Seattle naming pass
+SEA,rename,community,42660-SD018-01,Roy & McKenna,Seattle naming pass (check)
+SEA,rename,community,42660-SD018-02,South Creek,Seattle naming pass (check)
+SEA,rename,community,42660-SD018-04,Graham,Seattle naming pass
+SEA,rename,community,42660-SD018-05,Eatonville & Kapowsin,Seattle naming pass (check)
+SEA,rename,community,42660-SD004-01,Parkland (Franklin Pierce),Seattle naming pass (check)
+SEA,rename,community,42660-SD004-02,Parkland (Garfield Street),Seattle naming pass (check)
+SEA,rename,community,42660-SD018-03,Frederickson,Seattle naming pass
+SEA,rename,community,42660-SD005-05,Downtown Puyallup,Seattle naming pass
+SEA,rename,community,42660-SD005-07,Puyallup (Pierce College),Seattle naming pass (check)
+SEA,rename,community,42660-SD005-08,Puyallup (Shaw Road),Seattle naming pass (check)
+SEA,rename,community,42660-SD019-01,South Hill (Thun Field),Seattle naming pass
+SEA,rename,community,42660-SD019-02,South Hill (South Hill Mall),Seattle naming pass
+SEA,rename,community,53053-02-25303-03,Lakeland Hills,Seattle naming pass
+SEA,rename,community,42660-SD007-01,Arlington,Seattle naming pass
+SEA,rename,community,42660-SD007-02,Sunnyside & Whiskey Ridge,Seattle naming pass
+SEA,rename,community,42660-SD007-03,Lake Stevens,Seattle naming pass
+SEA,rename,community,53061-26101-04,Smokey Point & Shoultes,Seattle naming pass (check)
+SEA,rename,community,53061-26101-06,Downtown Marysville,Seattle naming pass
