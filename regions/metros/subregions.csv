@@ -40,9 +40,9 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 19740-S02,19740,"Denver-Aurora-Centennial, CO",South Metro Denver,curated,kept,1157612,5,2,True,0.485
 19820-S07,19820,"Detroit-Warren-Dearborn, MI",Oakland & Livingston,curated,kept,1485652,5,4,True,0.5622
 19820-S08,19820,"Detroit-Warren-Dearborn, MI","North Macomb, St. Clair & Lapeer",curated,kept,560946,3,1,False,0.3088
-19820-S09,19820,"Detroit-Warren-Dearborn, MI",Western & Downriver Wayne,curated,3.18 geography review,1030234,3,3,True,0.462
+19820-S09,19820,"Detroit-Warren-Dearborn, MI",Western & Downriver Wayne,curated,kept,1030234,3,3,True,0.462
 19820-S10,19820,"Detroit-Warren-Dearborn, MI",South Macomb,curated,kept,575277,2,2,True,0.3337
-19820-S11,19820,"Detroit-Warren-Dearborn, MI",Detroit & the Grosse Pointes,curated,3.18 geography review,738804,1,1,False,0.3196
+19820-S11,19820,"Detroit-Warren-Dearborn, MI",Detroit & the Grosse Pointes,curated,kept,738804,1,1,False,0.3196
 26420-S02,26420,"Houston-Pasadena-The Woodlands, TX",East Harris & Bay Area,curated,kept,978006,4,2,True,0.3923
 26420-S11,26420,"Houston-Pasadena-The Woodlands, TX",Inner Houston,curated,kept,1114211,2,2,True,0.4844
 26420-S12,26420,"Houston-Pasadena-The Woodlands, TX",North & Northeast Harris,curated,kept,822334,2,2,True,0.2235
@@ -117,10 +117,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1022073,3,3,True,0.3479
 41860-S07,41860,"San Francisco-Oakland-Fremont, CA","Oakland, Berkeley & Alameda",curated,kept,685231,3,2,True,0.3648
 41860-S08,41860,"San Francisco-Oakland-Fremont, CA",Peninsula,curated,kept,743568,3,3,True,0.3821
-42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Eastside & Snohomish County,curated,kept,1541767,4,4,True,0.5899
-42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County & South King,curated,kept,1479133,4,3,True,0.5243
-42660-S06,42660,"Seattle-Tacoma-Bellevue, WA","South Seattle, Renton & Burien",curated,kept,512171,2,2,True,0.3059
-42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,kept,628812,1,1,False,0.5333
+42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Snohomish County,curated,3.19 geography review,870656,2,2,True,0.431
+42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County,curated,3.19 geography review,957178,3,2,True,0.4857
+42660-S06,42660,"Seattle-Tacoma-Bellevue, WA",South King County,curated,3.19 geography review,815833,2,2,True,0.4005
+42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,kept,847105,2,2,True,0.5875
+42660-S08,42660,"Seattle-Tacoma-Bellevue, WA",Eastside,curated,3.19 geography review,671111,2,2,True,0.4883
 45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough, Pasco & Hernando",curated,kept,2470332,7,6,True,0.6384
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081
 47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,kept,1146967,3,2,True,0.3034

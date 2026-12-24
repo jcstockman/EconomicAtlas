@@ -466,6 +466,43 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.19 (2026-12-24): the Seattle review
+
+Source: the metro-by-metro review of Seattle-Tacoma (`regions/pilot/sea_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/And5syDPUqnp44BBd8PDdR). Seattle had only the floor splits of 3.5 before.
+The owner asked for all five first-pass proposals to be drafted and saved the verdict "draft, all names", leaving
+Vashon Island to Claude ("leaning Tacoma"). The draft had moved Vashon to West Seattle (King County, the main ferry,
+a Seattle-like vote); kept with Tacoma, as today, because the atlas links Gig Harbor to the Tacoma district only across
+the water gaps by Vashon and Maury Island (moved, the district checked as three pieces). Edits in
+`regions/pilot/out50/edits/a_seattle.csv` (`sea_review/to_edits.py`), checked and applied by `fix50.py` (146 edits,
+0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (5, was 4), by county and city:** Eastside (`42660-S08`, 671k, vote spread 7.2) and Snohomish County
+  (871k) in place of Eastside & Snohomish County (1.54M); Seattle (847k: the whole city with Shoreline); South King
+  County (816k: Renton, Burien & SeaTac with Kent, Federal Way & Auburn) in place of South Seattle, Renton & Burien;
+  Pierce County (957k) in place of Pierce County & South King (1.48M, eight pieces).
+- **Districts (10):** Seattle & Shoreline (629k) and South Seattle & West Seattle (218k, under the floor, in another
+  sub-metro) as North Seattle & Shoreline (412k) and Central, South & West Seattle (435k); Tacoma & Gig Harbor and
+  Lakewood, Puyallup & Graham (vote spread 17.3) as Tacoma, Lakewood & Gig Harbor (469k) and Puyallup, Spanaway & East
+  Pierce (488k, 13.3).
+- **Sub-districts:** Seattle: University District & Northgate (238k) as University District & Ravenna (132k) and
+  Northgate, Lake City & Bitter Lake (106k); West Seattle & Rainier Valley (218k) as West Seattle (102k) and Beacon
+  Hill & Rainier Valley (116k).
+- **Names:** 125 of 129 compass-style or qualified community names replaced by two naming agents, plus "Downtown
+  Renton", which covers the Renton Highlands (now "Renton Highlands"; downtown is in "Renton City Center"); 66 flagged
+  for a local check. Seattle's follow its Community Reporting Areas; misplaced labels corrected (the "Downtown Everett"
+  areas in south Everett, Crossroads in "East Bellevue: Highlands", the "Leber" areas in rural south Pierce).
+
+**Install** (`install50.sh`: `prep50.py`, `release30.py` with `GEO_VERSION=3.19 PILOT_OUT=out50r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 382 tracts changed piece; frozen as pieces release 3.19.
+Result: 131 sub-metros, 651 districts (648 outside Puerto Rico), 2,192 sub-districts, 13,681 community areas, 3,602
+atlas units (3,524 outside Puerto Rico: 2,974 counties whole and 170 counties as 550 pieces).
+
+**Downstream** as in 3.18 (`OLD_RELEASE=3.18 NEW_RELEASE=3.19`, old units in `regions/pilot/base318/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; map files changed only in Seattle-Tacoma, and of the list places only Boeing Field moved (to Seattle: Beacon Hill & Rainier Valley); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v392-v397 (six parts, the viewer code last), 2026-12-24.
+
 ## Geography release 3.18 (2026-12-24): the Detroit review
 
 Source: the metro-by-metro review of Detroit (`regions/pilot/det_review/`: diagnostics, draft builder, naming pass,
