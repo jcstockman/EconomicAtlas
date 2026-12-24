@@ -466,6 +466,41 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.17 (2026-12-24): the San Francisco review
+
+Source: the metro-by-metro review of San Francisco-Oakland (`regions/pilot/sfo_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/N7P1GNwp84t4h2RH8UAvoj). The owner asked for all six first-pass
+proposals to be drafted and saved the verdict "draft, all names" with no area notes (the first save did not reach the
+page's sheet, which had been opened before its database was declared; saved again after a reload). Edits in
+`regions/pilot/out48/edits/a_sanfrancisco.csv` (`sfo_review/to_edits.py`), checked and applied by `fix48.py` (222
+edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (5, was 4):** San Francisco & Marin (1.08M) and the Peninsula (`41860-S08`, 743k: Daly City, South San
+  Francisco & San Bruno; San Mateo, Burlingame & Pacifica; Redwood City & Menlo Park) in place of San Francisco,
+  Peninsula & Marin (1.82M, compactness 0.14, four pieces).
+- **Districts (14, was 13):** Oakland, Berkeley & Alameda (685k, one district) as Berkeley & North Oakland (362k) and
+  East Oakland & Alameda (322k); Contra Costa as East Contra Costa (361k), Central Contra Costa (386k, with Martinez) and
+  Richmond & El Cerrito, with San Ramon & Danville moving to the Tri-Valley (381k, in the Hayward, Fremont & Tri-Valley
+  sub-metro); Hayward, San Leandro & Castro Valley (381k) and Fremont, Newark & Union City (338k) in place of Fremont,
+  Hayward, Union City & Newark (502k) and San Leandro, San Lorenzo & Castro Valley (219k, under the floor).
+- **Sub-districts:** San Francisco: Mission, Excelsior & Bayview (vote spread 20.6) as Mission, Castro & Noe Valley
+  (5.4) and Excelsior & Bayview (9.3); Martinez with Concord & Pleasant Hill, leaving Pittsburg & Bay Point.
+- **Names:** 200 of 203 compass-style or qualified community names replaced by three naming agents, plus "Elmwood &
+  Claremont", which covers Downtown Berkeley and Southside (now "Downtown Berkeley & Southside"); 133 flagged for a
+  local check. San Francisco's follow the city's neighbourhood map, Fremont's and Hayward's their official lists;
+  misplaced labels corrected (the "Downtown Berkeley" and "Rockridge" parts, North Beach, Hayward's hills). Not
+  changed: Treasure Island (City of San Francisco) sits in the Alameda sub-district.
+
+**Install** (`install48.sh`: `prep48.py`, `release30.py` with `GEO_VERSION=3.17 PILOT_OUT=out48r`, release, units,
+pops, `check_metros.py`, all ok). 517 tracts changed piece; frozen as pieces release 3.17. Result: 129 sub-metros,
+649 districts (646 outside Puerto Rico), 2,188 sub-districts, 13,681 community areas, 3,600 atlas units (3,522
+outside Puerto Rico: 2,974 counties whole and 170 counties as 548 pieces).
+
+**Downstream** as in 3.16 (`OLD_RELEASE=3.16 NEW_RELEASE=3.17`, old units in `regions/pilot/base316/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (7 re-cut units); indicator checks passed; map files and list places changed only in San Francisco-Oakland; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v380-v385 (six parts, the viewer code last), 2026-12-24.
+
 ## Geography release 3.16 (2026-12-23): the Riverside review
 
 Source: the metro-by-metro review of Riverside-San Bernardino (`regions/pilot/rsd_review/`: diagnostics, draft builder,

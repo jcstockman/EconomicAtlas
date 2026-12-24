@@ -97,12 +97,12 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,curated,kept,786630,2,2,True,0.6257
 38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington & Clackamas Counties,curated,kept,1210864,6,2,True,0.6008
 38900-S03,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clark County & Vancouver,curated,kept,544788,2,1,False,0.5202
-40140-S07,40140,"Riverside-San Bernardino-Ontario, CA",West Valley,curated,3.16 geography review,1021072,2,2,True,0.3204
-40140-S08,40140,"Riverside-San Bernardino-Ontario, CA",Western Riverside,curated,3.16 geography review,1083037,3,3,True,0.34
-40140-S10,40140,"Riverside-San Bernardino-Ontario, CA",Southwest Riverside & San Jacinto Valley,curated,3.16 geography review,978845,3,3,True,0.3204
-40140-S11,40140,"Riverside-San Bernardino-Ontario, CA",Coachella Valley,curated,3.16 geography review,483034,1,1,False,0.6068
-40140-S12,40140,"Riverside-San Bernardino-Ontario, CA",East Valley,curated,3.16 geography review,560037,2,2,True,0.3639
-40140-S13,40140,"Riverside-San Bernardino-Ontario, CA",High Desert & Mountains,curated,3.16 geography review,642982,1,1,False,0.2974
+40140-S07,40140,"Riverside-San Bernardino-Ontario, CA",West Valley,curated,kept,1021072,2,2,True,0.3204
+40140-S08,40140,"Riverside-San Bernardino-Ontario, CA",Western Riverside,curated,kept,1083037,3,3,True,0.34
+40140-S10,40140,"Riverside-San Bernardino-Ontario, CA",Southwest Riverside & San Jacinto Valley,curated,kept,978845,3,3,True,0.3204
+40140-S11,40140,"Riverside-San Bernardino-Ontario, CA",Coachella Valley,curated,kept,483034,1,1,False,0.6068
+40140-S12,40140,"Riverside-San Bernardino-Ontario, CA",East Valley,curated,kept,560037,2,2,True,0.3639
+40140-S13,40140,"Riverside-San Bernardino-Ontario, CA",High Desert & Mountains,curated,kept,642982,1,1,False,0.2974
 41180-S04,41180,"St. Louis, MO-IL",St. Charles & Jefferson,curated,kept,873413,5,2,True,0.4025
 41180-S06,41180,"St. Louis, MO-IL",West & South County,curated,kept,544737,2,2,True,0.4235
 41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,8,2,True,0.5654
@@ -111,10 +111,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1289021,3,3,True,0.5287
 41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA","Central, South Bay & East County",curated,kept,2193741,4,4,True,0.7135
 41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,1088507,2,2,True,0.4799
-41860-S02,41860,"San Francisco-Oakland-Fremont, CA","San Francisco, Peninsula & Marin",curated,kept,1820745,6,6,True,0.6578
-41860-S05,41860,"San Francisco-Oakland-Fremont, CA","Hayward, Fremont & Tri-Valley",curated,kept,953995,3,3,True,0.3455
-41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1170070,3,3,True,0.356
-41860-S07,41860,"San Francisco-Oakland-Fremont, CA","Oakland, Berkeley & Alameda",curated,kept,685231,2,1,False,0.3648
+41860-S02,41860,"San Francisco-Oakland-Fremont, CA",San Francisco & Marin,curated,3.17 geography review,1077177,3,3,True,0.595
+41860-S05,41860,"San Francisco-Oakland-Fremont, CA","Hayward, Fremont & Tri-Valley",curated,kept,1101992,4,3,True,0.362
+41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1022073,3,3,True,0.3479
+41860-S07,41860,"San Francisco-Oakland-Fremont, CA","Oakland, Berkeley & Alameda",curated,kept,685231,3,2,True,0.3648
+41860-S08,41860,"San Francisco-Oakland-Fremont, CA",Peninsula,curated,3.17 geography review,743568,3,3,True,0.3821
 42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Eastside & Snohomish County,curated,kept,1541767,4,4,True,0.5899
 42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County & South King,curated,kept,1479133,4,3,True,0.5243
 42660-S06,42660,"Seattle-Tacoma-Bellevue, WA","South Seattle, Renton & Burien",curated,kept,512171,2,2,True,0.3059
