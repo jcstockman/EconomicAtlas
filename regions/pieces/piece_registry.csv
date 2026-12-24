@@ -676,18 +676,22 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 26099-01,26099,26099224001,"Sterling Heights, Clinton & Macomb Township",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26099-02,26099,26099268000,South Macomb,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26099-03,26099,26099215500,"Chesterfield, Washington & New Baltimore",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-26099-04,26099,26099242500,"Warren, Sterling Heights & Clinton Township",active,3.1,3.1: a district part of its county (geography release 3.1)
+26099-04,26099,26099242500,"Warren, Sterling Heights & Clinton Township",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.18: retired in the geography 3.18 re-cut
 26099-05,26099,26099224001,Macomb Township & Shelby Township & Utica,active,3.1,3.1: a district part of its county (geography release 3.1)
+26099-06,26099,26099242500,"Clinton, St. Clair Shores & Roseville",active,3.18,3.18: a district part of its county (geography release 3.18)
+26099-07,26099,26099230602,Warren & Sterling Heights,active,3.18,3.18: a district part of its county (geography release 3.18)
 26125-01,26125,26125156900,"Royal Oak, Birmingham & the Bloomfields",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 26125-02,26125,26125141002,North Oakland: Troy & Pontiac,retired,1.0,3.0: retired in the geography 3.0 re-cut
 26125-03,26125,26125138302,"Southfield, Novi & West Oakland",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 26125-04,26125,26125128900,"Troy, Pontiac & North Oakland",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26125-05,26125,26125156200,South Oakland,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26125-06,26125,26125138302,"Commerce, Lyon & Milford & Novi & Wixom",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-26125-07,26125,26125128900,"Pontiac, Birmingham & Southfield",active,3.1,3.1: a district part of its county (geography release 3.1)
-26125-08,26125,26125196100,"Royal Oak, Troy & Rochester Hills",active,3.1,3.1: a district part of its county (geography release 3.1)
+26125-07,26125,26125128900,"Pontiac, Birmingham & Southfield",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.18: retired in the geography 3.18 re-cut
+26125-08,26125,26125196100,"Royal Oak, Troy & Rochester Hills",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.18: retired in the geography 3.18 re-cut
 26125-09,26125,26125137102,"Farmington Hills, Novi & West Bloomfield",active,3.1,3.1: a district part of its county (geography release 3.1)
 26125-10,26125,26125138302,"White Lake, Lyon & Highland",active,3.1,3.1: a district part of its county (geography release 3.1)
+26125-11,26125,26125128900,"Troy, Rochester, Pontiac & Orion",active,3.18,3.18: a district part of its county (geography release 3.18)
+26125-12,26125,26125181200,"Southfield, Royal Oak & Birmingham",active,3.18,3.18: a district part of its county (geography release 3.18)
 26163-01,26163,26163570800,Western Wayne & Downriver,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 26163-02,26163,26163553800,Detroit & the Grosse Pointes,retired,1.0,renamed 1.3.1 (was Detroit & Grosse Pointes): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 26163-03,26163,26163545800,Northwest Detroit,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -697,8 +701,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 26163-07,26163,26163552801,Detroit East Side & Grosse Pointes,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26163-08,26163,26163545800,West Side & Southwest Detroit,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26163-09,26163,26163552801,Detroit & the Grosse Pointes,active,3.1,3.1: a district part of its county (geography release 3.1)
-26163-10,26163,26163590401,"Downriver, Dearborn & Westland",active,3.1,3.1: a district part of its county (geography release 3.1)
+26163-10,26163,26163590401,"Downriver, Dearborn & Westland",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.18: retired in the geography 3.18 re-cut
 26163-11,26163,26163564504,"Livonia, Canton & Plymouth",active,3.1,3.1: a district part of its county (geography release 3.1)
+26163-12,26163,26163590401,Downriver,active,3.18,3.18: a district part of its county (geography release 3.18)
+26163-13,26163,26163573600,"Dearborn, Westland & Inkster",active,3.18,3.18: a district part of its county (geography release 3.18)
 27053-01,27053,27053026505,North & West Suburbs,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 27053-02,27053,27053109400,Minneapolis & Bloomington,retired,1.0,3.0: retired in the geography 3.0 re-cut
 27053-03,27053,27053023502,Southwest Suburbs: Edina & Minnetonka,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
