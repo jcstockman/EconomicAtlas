@@ -1,0 +1,230 @@
+flag,op,ids,note
+RSD,new_sd,NEWSD101,Desert Hot Springs & Rancho Mirage
+RSD,new_sd,NEWSD102,Riverside: Orangecrest & Mission Grove
+RSD,rename,subdistrict 40140-SD038,Riverside: Central & East
+RSD,move_sd,NEWSD102 40140-D30,Riverside review
+RSD,move_sd,NEWSD101 40140-D33,Riverside review
+RSD,move_sd,40140-SD020 40140-D34,Riverside review
+RSD,move_sd,40140-SD010 40140-D37,Riverside review
+RSD,move_sd,40140-SD052 40140-D38,Riverside review
+RSD,move_sd,40140-SD027 40140-D40,Riverside review
+RSD,move_sd,40140-SD048 40140-D40,Riverside review
+RSD,rename,district 40140-D34,Moreno Valley & Perris
+RSD,rename,district 40140-D35,Fontana & Rialto
+RSD,rename,district 40140-D37,"Redlands, Loma Linda, Yucaipa & Colton"
+RSD,rename,district 40140-D38,San Bernardino & Highland
+RSD,rename,district 40140-D40,"Hemet, San Jacinto, Menifee & the Pass"
+RSD,move_d,40140-D32 40140-S13,High Desert & Mountains
+RSD,move_d,40140-D33 40140-S11,Coachella Valley
+RSD,move_d,40140-D36 40140-S10,Southwest Riverside & San Jacinto Valley
+RSD,move_d,40140-D37 40140-S12,East Valley
+RSD,move_d,40140-D38 40140-S12,Riverside review
+RSD,move_d,40140-D39 40140-S10,Riverside review
+RSD,move_d,40140-D40 40140-S10,Riverside review
+RSD,rename,submetro 40140-S07,West Valley
+RSD,rename,submetro 40140-S08,Western Riverside
+RSD,rename,community 06065-05-06518-02,Hidden Springs
+RSD,rename,community 06071-01-07107-03,San Bernardino (Hospitality Lane)
+RSD,rename,community 06071-01-07108-04,Perris Hill & Shandin Hills
+RSD,rename,community 06071-01-07108-06,San Bernardino (Rialto Avenue)
+RSD,rename,community 06071-01-07108-08,San Bernardino (Valley College)
+RSD,rename,community 40140-SD001-01,San Bernardino University District
+RSD,rename,community 40140-SD001-02,Westside San Bernardino
+RSD,rename,community 40140-SD001-03,Delmann Heights
+RSD,rename,community 40140-SD001-04,San Bernardino (Base Line)
+RSD,rename,community 40140-SD001-05,Arrowhead Farms
+RSD,rename,community 40140-SD001-06,Little Mountain
+RSD,rename,community 40140-SD001-07,Northpark
+RSD,rename,community 40140-SD001-08,San Bernardino (E Street)
+RSD,rename,community 40140-SD001-09,Downtown San Bernardino
+RSD,rename,community 40140-SD001-10,Wildwood
+RSD,rename,community 40140-SD001-11,Del Rosa (Sterling Avenue)
+RSD,rename,community 40140-SD001-12,Del Rosa (Arden Avenue)
+RSD,rename,community 40140-SD001-13,Patton
+RSD,rename,community 06071-02-07111-02,Alta Loma
+RSD,rename,community 06071-02-07111-06,Cucamonga
+RSD,rename,community 06071-02-07111-07,Alta Loma (Red Hill)
+RSD,rename,community 06071-02-07111-08,Rancho Cucamonga (Civic Center)
+RSD,rename,community 06071-02-07111-09,Terra Vista & Victoria Gardens
+RSD,rename,community 40140-SD007-01,San Antonio Heights & Alta Loma
+RSD,rename,community 40140-SD007-02,Rancho Cucamonga (Chaffey College)
+RSD,rename,community 40140-SD007-03,Rancho Cucamonga (Central Park)
+RSD,rename,community 40140-SD007-04,Victoria (Rancho Cucamonga)
+RSD,rename,community 40140-SD007-05,Etiwanda
+RSD,rename,community 40140-SD007-06,North Etiwanda
+RSD,rename,community 06071-01-07110-02,Fontana (Base Line)
+RSD,rename,community 06071-01-07117-01,Sierra Lakes
+RSD,rename,community 06071-02-07111-05,Hunter's Ridge & Coyote Canyon
+RSD,rename,community 06071-02-07111-10,Fontana (Beech Avenue)
+RSD,rename,community 06071-04-07115-03,Fontana (Mango Avenue)
+RSD,rename,community 40140-SD008-01,Southridge Village (Cherry Avenue)
+RSD,rename,community 40140-SD008-02,Fontana (Speedway)
+RSD,rename,community 40140-SD008-03,Southridge Village (Jurupa Hills)
+RSD,rename,community 40140-SD008-04,Fontana (San Bernardino Avenue)
+RSD,rename,community 40140-SD008-05,Fontana (Juniper Avenue)
+RSD,rename,community 40140-SD008-06,Downtown Fontana
+RSD,rename,community 40140-SD008-07,Fontana (Arrow Boulevard)
+RSD,rename,community 40140-SD008-08,Fontana (Fontana High School)
+RSD,rename,community 40140-SD008-09,Fontana (Citrus Avenue)
+RSD,rename,community 06071-01-07117-02,North Rialto
+RSD,rename,community 40140-SD009-01,Rialto (Cedar Avenue)
+RSD,rename,community 40140-SD009-02,Rialto (Eisenhower High)
+RSD,rename,community 40140-SD009-03,Rialto (Foothill Boulevard)
+RSD,rename,community 40140-SD009-05,Downtown Rialto
+RSD,rename,community 40140-SD009-06,Rialto (Riverside Avenue)
+RSD,rename,community 40140-SD009-07,Rialto (Base Line)
+RSD,rename,community 06071-01-07116-02,Downtown Colton & South Colton
+RSD,rename,community 06071-01-07116-05,Reche Canyon & Cooley Ranch
+RSD,rename,community 40140-SD010-01,Bloomington
+RSD,rename,community 40140-SD010-02,Colton (Arrowhead Medical Center)
+RSD,rename,community 06071-02-07119-01,Chino Hills (The Shoppes)
+RSD,rename,community 06071-02-07119-03,North Chino
+RSD,rename,community 06071-02-07119-05,Chino Hills (Carbon Canyon)
+RSD,rename,community 06071-02-07119-06,Los Serranos
+RSD,rename,community 06071-02-07119-07,Butterfield Ranch
+RSD,rename,community 06071-02-07119-08,The Preserve (Chino)
+RSD,rename,community 40140-SD015-01,Chino (Ayala Park)
+RSD,rename,community 40140-SD015-02,Chino (College Park)
+RSD,rename,community 40140-SD016-01,Chino (Ramona Avenue)
+RSD,rename,community 06071-02-07112-02,Downtown Upland
+RSD,rename,community 06071-02-07112-03,Upland (Cable Airport)
+RSD,rename,community 40140-SD016-02,Montclair (Montclair High)
+RSD,rename,community 40140-SD016-03,Montclair (Mission Boulevard)
+RSD,rename,community 40140-SD016-04,North Montclair
+RSD,rename,community 40140-SD016-05,Upland Hills & The Colonies
+RSD,rename,community 06071-02-07118-05,Downtown Ontario
+RSD,rename,community 40140-SD017-01,Ontario (Mountain Avenue)
+RSD,rename,community 40140-SD017-02,Ontario (Ontario High)
+RSD,rename,community 40140-SD017-03,Ontario (Chaffey High)
+RSD,rename,community 40140-SD017-04,Ontario (Mission Boulevard)
+RSD,rename,community 40140-SD017-05,Ontario (Philadelphia Street)
+RSD,rename,community 40140-SD017-06,Ontario (Holt Boulevard)
+RSD,rename,community 40140-SD017-07,Ontario (Grove Avenue)
+RSD,rename,community 40140-SD017-08,Ontario (Vineyard Avenue)
+RSD,rename,community 40140-SD017-09,Ontario (Creekside)
+RSD,rename,community 40140-SD017-10,Ontario Ranch
+RSD,rename,community 40140-SD017-11,Ontario Center & Ontario Mills
+RSD,rename,community 06071-01-07107-01,San Bernardino (Waterman Canyon)
+RSD,rename,community 06071-03-07102-01,Old Town Adelanto
+RSD,rename,community 06071-03-07102-02,Victorville (Mojave Drive)
+RSD,rename,community 06071-03-07102-03,Adelanto (Adelanto High)
+RSD,rename,community 06071-03-07102-04,Victorville (Silverado High)
+RSD,rename,community 06071-03-07102-05,Victorville (Amargosa Road)
+RSD,rename,community 06071-03-07102-06,Old Town Victorville & Green Tree
+RSD,rename,community 40140-SD021-02,Victorville (Mall of Victor Valley)
+RSD,rename,community 06071-03-07103-06,Hesperia (Ranchero Road)
+RSD,rename,community 40140-SD022-02,Hesperia (Hesperia Lake)
+RSD,rename,community 40140-SD022-04,Hesperia (Bear Valley Road)
+RSD,rename,community 40140-SD022-05,Hesperia (Civic Plaza)
+RSD,rename,community 40140-SD022-06,Spring Valley Lake & Hesperia (East)
+RSD,rename,community 06071-03-07103-01,Apple Valley Village
+RSD,rename,community 06071-03-07103-02,Jess Ranch
+RSD,rename,community 06071-03-07103-03,Apple Valley (Civic Center)
+RSD,rename,community 40140-SD002-01,Del Rosa
+RSD,rename,community 40140-SD002-02,Highland (San Gorgonio High)
+RSD,rename,community 40140-SD002-04,Highland (Town Center)
+RSD,rename,community 06071-01-07105-02,Downtown Redlands & Lugonia
+RSD,rename,community 06071-01-07105-04,Redlands (University of Redlands)
+RSD,rename,community 06071-01-07105-06,Uptown Yucaipa & North Bench
+RSD,rename,community 06071-01-07105-07,Yucaipa (County Line Road)
+RSD,rename,community 06065-06-06516-01,Alberhill & Country Club Heights
+RSD,rename,community 06065-06-06516-02,Downtown Lake Elsinore & Tuscany Hills
+RSD,rename,community 40140-SD011-03,Canyon Hills & Canyon Lake
+RSD,rename,community 06065-02-06517-02,Quail Valley
+RSD,rename,community 06065-02-06517-03,Sun City
+RSD,rename,community 40140-SD013-01,Menifee (Paloma Valley)
+RSD,rename,community 40140-SD013-02,Romoland & Heritage Lake
+RSD,rename,community 40140-SD013-03,Menifee Lakes
+RSD,rename,community 06065-02-06509-01,North Perris & May Ranch
+RSD,rename,community 06065-02-06509-04,Perris (Perris Boulevard)
+RSD,rename,community 40140-SD020-01,Downtown Perris & Green Valley
+RSD,rename,community 06065-03-06502-02,Sunrise Park & Demuth Park
+RSD,rename,community 06065-03-06502-03,Dream Homes & Panorama
+RSD,rename,community 06065-03-06502-04,Cathedral City (Date Palm Drive)
+RSD,rename,community 06065-03-06502-05,Downtown Cathedral City & The Cove
+RSD,rename,community 40140-SD023-01,Downtown Desert Hot Springs
+RSD,rename,community 40140-SD023-02,Mission Lakes & Two Bunch Palms
+RSD,rename,community 40140-SD023-03,Rancho Mirage
+RSD,rename,community 40140-SD029-05,Downtown Palm Springs & Movie Colony
+RSD,rename,community 40140-SD029-06,Deepwell & Indian Canyons
+RSD,rename,community 06065-03-06515-03,Desert Willow & University Park
+RSD,rename,community 40140-SD024-01,El Paseo & Indian Wells
+RSD,rename,community 40140-SD024-02,La Quinta
+RSD,rename,community 06065-03-06501-01,Shadow Hills & Terra Lago
+RSD,rename,community 06065-03-06501-02,Indio (Municipal Golf Course)
+RSD,rename,community 06065-03-06501-03,Indio (Fred Waring Drive)
+RSD,rename,community 40140-SD024-04,Indian Palms
+RSD,rename,community 40140-SD024-05,Indio (Fairgrounds)
+RSD,rename,community 40140-SD024-06,Downtown Indio
+RSD,rename,community 40140-SD024-07,Downtown Coachella & Rancho Las Flores
+RSD,rename,community 40140-SD024-09,Coachella (Bagdouma Park)
+RSD,rename,community 40140-SD024-10,Coachella (Dateland Park)
+RSD,rename,community 06065-02-06524-02,California Oaks & Alta Murrieta
+RSD,rename,community 06065-02-06524-03,Greer Ranch & Los Alamos Hills
+RSD,rename,community 06065-02-06524-06,Downtown Murrieta
+RSD,rename,community 40140-SD012-01,Bear Creek & Copper Canyon
+RSD,rename,community 40140-SD012-02,Murrieta Hot Springs
+RSD,rename,community 06065-02-06523-04,Paloma del Sol & Vail Ranch
+RSD,rename,community 40140-SD014-01,Old Town Temecula & Margarita Village
+RSD,rename,community 40140-SD014-02,Harveston & Meadowview
+RSD,rename,community 40140-SD014-05,Crowne Hill
+RSD,rename,community 40140-SD014-06,Redhawk & Wolf Creek
+RSD,rename,community 40140-SD018-02,Lake Mathews & Gavilan Hills
+RSD,rename,community 40140-SD018-05,Mead Valley
+RSD,rename,community 06065-04-06519-01,Moreno Valley (Kitching Street)
+RSD,rename,community 06065-04-06519-02,Moreno Valley (Moreno Valley College)
+RSD,rename,community 06065-05-06518-01,TownGate & Box Springs
+RSD,rename,community 06065-05-06518-03,Sunnymead
+RSD,rename,community 06065-05-06518-05,Moreno Valley (Eucalyptus Avenue)
+RSD,rename,community 40140-SD019-01,Edgemont
+RSD,rename,community 40140-SD019-02,Moreno Valley (Pigeon Pass)
+RSD,rename,community 40140-SD019-03,Moreno Valley (March Field)
+RSD,rename,community 40140-SD019-04,Moreno Valley (Heacock Street)
+RSD,rename,community 40140-SD019-05,Sunnymead Ranch
+RSD,rename,community 40140-SD019-06,Moreno Valley (Cactus Avenue)
+RSD,rename,community 40140-SD019-07,Moreno Valley (Lasselle Street)
+RSD,rename,community 40140-SD019-08,Moreno Valley (RUHS Medical Center)
+RSD,rename,community 40140-SD019-09,Moreno Valley Ranch
+RSD,rename,community 06065-04-06507-03,Sundance & Seneca Springs
+RSD,rename,community 40140-SD027-01,Fairway Canyon & Oak Valley
+RSD,rename,community 40140-SD027-03,Downtown Beaumont & Cherry Valley
+RSD,rename,community 40140-SD027-04,Banning (Sun Lakes)
+RSD,rename,community 40140-SD027-05,Downtown Banning
+RSD,rename,community 06065-01-06514-02,Mira Loma
+RSD,rename,community 06065-01-06514-03,Glen Avon
+RSD,rename,community 06065-01-06514-04,Pedley & Indian Hills
+RSD,rename,community 06065-01-06514-05,Sunnyslope & Belltown
+RSD,rename,community 06065-01-06514-06,Rubidoux
+RSD,rename,community 06065-01-06514-07,Eastvale (American Heroes Park)
+RSD,rename,community 40140-SD030-01,Eastvale (Community Center)
+RSD,rename,community 40140-SD030-02,Eastvale (Santa Ana River)
+RSD,rename,community 40140-SD030-03,Eastvale (Cedar Creek Park)
+RSD,rename,community 40140-SD030-04,Eastvale (Orchard Park)
+RSD,rename,community 40140-SD030-05,Eastvale (Hamner Avenue) & Mira Loma
+RSD,rename,community 06065-01-06521-03,Eagle Glen & El Cerrito
+RSD,rename,community 06065-01-06522-02,Downtown Corona
+RSD,rename,community 06065-01-06522-03,North Corona
+RSD,rename,community 06065-01-06522-04,Corona Hills
+RSD,rename,community 06065-01-06522-05,Sierra del Oro & Green River
+RSD,rename,community 06065-01-06522-06,Corona (Regional Medical Center)
+RSD,rename,community 40140-SD018-01,Temescal Valley
+RSD,rename,community 06065-01-06511-02,La Sierra Acres
+RSD,rename,community 06065-01-06511-03,Arlanza
+RSD,rename,community 06065-01-06511-04,Ramona & Airport
+RSD,rename,community 06065-01-06511-06,La Sierra South & La Sierra Hills
+RSD,rename,community 06065-01-06511-07,La Sierra
+RSD,rename,community 06065-01-06520-07,Arlington South & Presidential Park
+RSD,rename,community 06065-01-06520-01,Eastside
+RSD,rename,community 06065-01-06520-02,University
+RSD,rename,community 06065-01-06520-08,Orangecrest & Mission Grove
+RSD,rename,community 40140-SD034-01,Alessandro Heights & Canyon Crest
+RSD,rename,community 40140-SD034-02,UC Riverside & Canyon Crest
+RSD,rename,community 06065-02-06525-03,Downtown Hemet
+RSD,rename,community 40140-SD026-01,Hemet (Diamond Valley)
+RSD,rename,community 40140-SD026-02,Hemet (Cawston Avenue)
+RSD,rename,community 40140-SD026-03,Hemet (Hemet Valley Mall)
+RSD,rename,community 40140-SD026-04,Seven Hills
+RSD,rename,community 40140-SD028-01,San Jacinto (Ramona Expressway)
+RSD,rename,community 40140-SD028-02,Downtown San Jacinto
+RSD,rename,community 40140-SD028-03,San Jacinto (Esplanade Avenue)
+RSD,rename,community 40140-SD029-03,McSweeny Farms & Sage
