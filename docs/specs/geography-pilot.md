@@ -495,6 +495,8 @@ atlas units (3,524 outside Puerto Rico: 2,974 counties whole and 170 counties as
 
 **Downstream** as in 3.17 (`OLD_RELEASE=3.17 NEW_RELEASE=3.18`, old units in `regions/pilot/base317/`).
 
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; map files changed only in Detroit, and of the list places only the Detroit-Wayne County port moved (to Detroit: Southwest); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v386-v391 (six parts, the viewer code last), 2026-12-24.
+
 ## Geography release 3.17 (2026-12-24): the San Francisco review
 
 Source: the metro-by-metro review of San Francisco-Oakland (`regions/pilot/sfo_review/`: diagnostics, draft builder,
