@@ -178,10 +178,22 @@ VARIANTS = {   # the owner's question (2026-12-24): does North Hennepin belong w
               'P-S-SE': ('Dakota, Scott & Carver', ['D15', 'D25']), 'S08': ('St. Paul & East Metro', ['D27', 'D29', 'D18'])},
     'north': {'S07': ('Minneapolis & Inner Southwest', ['D22', 'P-D-SW']), 'P-S-NO': ('North Metro', ['D23', 'D24', 'D28']),
               'P-S-SW': ('West Metro', ['D26', 'D25'])},
+    # owner's follow-up (2026-12-24): Golden Valley and Brooklyn Center look more like St. Louis Park than Maple Grove;
+    # new inner-ring districts, Minneapolis with them
+    'ring': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23', 'P-D-SW']), 'P-S-SW': ('West Metro', ['D26', 'D25'])},
 }
+
+RING = {'D23': ('Golden Valley, St. Louis Park & Brooklyn Park', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Brooklyn Park')),
+        'P-D-SW': ('Edina, Bloomington & Minnetonka', ('Edina & Richfield', 'Bloomington', 'Eden Prairie', 'Minnetonka')),
+        'D26': ('Maple Grove, Plymouth & Lake Minnetonka', ('Maple Grove', 'Plymouth', 'Lake Minnetonka, Medina & Corcoran'))}
 
 def variant(v):
     sc = draft(); P = '33460-'
+    if v == 'ring':
+        for d, (name, sds) in RING.items():
+            dk = d if d.startswith('P-') else P + d
+            sc['dn'][dk] = name
+            for x in sds: sc['sd2d'][sd_by_name(x)] = dk
     for s, (name, ds) in (VARIANTS[v] or {}).items():
         sk = s if s.startswith('P-') else P + s
         sc['sn'][sk] = name
