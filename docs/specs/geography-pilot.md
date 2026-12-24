@@ -499,6 +499,8 @@ outside Puerto Rico: 2,974 counties whole and 170 counties as 548 pieces).
 
 **Downstream** as in 3.16 (`OLD_RELEASE=3.16 NEW_RELEASE=3.17`, old units in `regions/pilot/base316/`).
 
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (7 re-cut units); indicator checks passed; map files and list places changed only in San Francisco-Oakland; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v380-v385 (six parts, the viewer code last), 2026-12-24.
+
 ## Geography release 3.16 (2026-12-23): the Riverside review
 
 Source: the metro-by-metro review of Riverside-San Bernardino (`regions/pilot/rsd_review/`: diagnostics, draft builder,
