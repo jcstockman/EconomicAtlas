@@ -181,16 +181,23 @@ VARIANTS = {   # the owner's question (2026-12-24): does North Hennepin belong w
     # owner's follow-up (2026-12-24): Golden Valley and Brooklyn Center look more like St. Louis Park than Maple Grove;
     # new inner-ring districts, Minneapolis with them
     'ring': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23', 'P-D-SW']), 'P-S-SW': ('West Metro', ['D26', 'D25'])},
+    # owner's last proposal (2026-12-24): Minnetonka, Eden Prairie and Bloomington out of the inner ring
+    'outer': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
 }
 
-RING = {'D23': ('Golden Valley, St. Louis Park & Brooklyn Park', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Brooklyn Park')),
-        'P-D-SW': ('Edina, Bloomington & Minnetonka', ('Edina & Richfield', 'Bloomington', 'Eden Prairie', 'Minnetonka')),
-        'D26': ('Maple Grove, Plymouth & Lake Minnetonka', ('Maple Grove', 'Plymouth', 'Lake Minnetonka, Medina & Corcoran'))}
+DISTRICTS = {
+    'ring': {'D23': ('Golden Valley, St. Louis Park & Brooklyn Park', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Brooklyn Park')),
+             'P-D-SW': ('Edina, Bloomington & Minnetonka', ('Edina & Richfield', 'Bloomington', 'Eden Prairie', 'Minnetonka')),
+             'D26': ('Maple Grove, Plymouth & Lake Minnetonka', ('Maple Grove', 'Plymouth', 'Lake Minnetonka, Medina & Corcoran'))},
+    'outer': {'D23': ('Golden Valley, St. Louis Park & Edina', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Edina & Richfield')),
+              'P-D-SW': ('Bloomington, Eden Prairie & Minnetonka', ('Bloomington', 'Eden Prairie', 'Minnetonka', 'Lake Minnetonka, Medina & Corcoran')),
+              'D26': ('Brooklyn Park, Maple Grove & Plymouth', ('Brooklyn Park', 'Maple Grove', 'Plymouth'))},
+}
 
 def variant(v):
     sc = draft(); P = '33460-'
-    if v == 'ring':
-        for d, (name, sds) in RING.items():
+    if v in DISTRICTS:
+        for d, (name, sds) in DISTRICTS[v].items():
             dk = d if d.startswith('P-') else P + d
             sc['dn'][dk] = name
             for x in sds: sc['sd2d'][sd_by_name(x)] = dk
