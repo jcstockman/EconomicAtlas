@@ -466,6 +466,35 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.18 (2026-12-24): the Detroit review
+
+Source: the metro-by-metro review of Detroit (`regions/pilot/det_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/WtKnTGtqPoBuXtxdxcB6z6). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names" with no area notes. Edits in `regions/pilot/out49/edits/a_detroit.csv`
+(`det_review/to_edits.py`), checked and applied by `fix49.py` (129 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (5, was 4):** Wayne County (1.77M, vote spread 38.8) as Detroit & the Grosse Pointes (`19820-S11`, 739k,
+  21.5) and Western & Downriver Wayne (`19820-S09`, 1.03M, 20.7).
+- **Districts (11, was 9):** Downriver (396k: Taylor; Lincoln Park, Southgate & Allen Park; Brownstown, Trenton &
+  Woodhaven; Van Buren, Romulus & Huron) apart from Dearborn, Westland & Inkster (322k), in place of one district of
+  718k in three pieces; Southfield, Royal Oak & Birmingham (353k) and Troy, Rochester, Pontiac & Orion (414k) in place
+  of Pontiac, Birmingham & Southfield (vote spread 35.3) and Royal Oak, Troy & Rochester Hills; South Macomb (575k, one
+  district) as Warren & Sterling Heights (279k) and Clinton, St. Clair Shores & Roseville (296k). Average vote spread
+  inside districts 19.1 to 18.2.
+- **Sub-districts:** Detroit: Downtown, Midtown & Southwest (compactness 0.24) as Detroit: Downtown & Midtown (123k,
+  vote spread 1.6) and Detroit: Southwest (63k, 3.0); Taylor (61k) apart from Westland, Dearborn Heights & Inkster.
+- **Names:** 112 of 117 compass-style or qualified community names replaced by two naming agents, plus "Richmond", which
+  covers Armada and Richmond townships (the city sits in another area); 90 flagged for a local check. Misplaced labels
+  corrected (downtown Pontiac, the "Peters" parts in St. Clair County, Annapolis Park in Westland).
+
+**Install** (`install49.sh`: `prep49.py`, `release30.py` with `GEO_VERSION=3.18 PILOT_OUT=out49r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 629 tracts changed piece; frozen as pieces release 3.18.
+Result: 130 sub-metros, 651 districts (648 outside Puerto Rico), 2,190 sub-districts, 13,681 community areas, 3,602
+atlas units (3,524 outside Puerto Rico: 2,974 counties whole and 170 counties as 550 pieces).
+
+**Downstream** as in 3.17 (`OLD_RELEASE=3.17 NEW_RELEASE=3.18`, old units in `regions/pilot/base317/`).
+
 ## Geography release 3.17 (2026-12-24): the San Francisco review
 
 Source: the metro-by-metro review of San Francisco-Oakland (`regions/pilot/sfo_review/`: diagnostics, draft builder,
