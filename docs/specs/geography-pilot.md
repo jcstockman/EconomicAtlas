@@ -501,6 +501,8 @@ atlas units (3,528 outside Puerto Rico: 2,973 counties whole and 171 counties as
 
 **Downstream** as in 3.20 (`OLD_RELEASE=3.20 NEW_RELEASE=3.21`, old units in `regions/pilot/base320/`).
 
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; map files changed only in San Diego, and no list places moved; all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.20 (2026-12-25): the Minneapolis-St. Paul review
 
 Source: the metro-by-metro review of Minneapolis-St. Paul (`regions/pilot/msp_review/`: diagnostics, draft builder,
