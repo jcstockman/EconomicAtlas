@@ -505,7 +505,7 @@ between two sub-metros).
 
 **Downstream** as in 3.21 (`OLD_RELEASE=3.21 NEW_RELEASE=3.22`, old units in `regions/pilot/base321/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Tampa; six list places moved, all inside Tampa into the new sub-districts (Busch Gardens to University Area & North Tampa, the Tampa port's half and DoubleLine to Downtown, Ybor & East Tampa, Mease Countryside Hospital to East Lake, Oldsmar & Safety Harbor, St. Anthony's to St. Petersburg: Downtown & South, HCA Florida St. Petersburg to West, Gulfport & the Beaches); all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Tampa; six list places moved, all inside Tampa into the new sub-districts (Busch Gardens to University Area & North Tampa, the Tampa port's half and DoubleLine to Downtown, Ybor & East Tampa, Mease Countryside Hospital to East Lake, Oldsmar & Safety Harbor, St. Anthony's to St. Petersburg: Downtown & South, HCA Florida St. Petersburg to West, Gulfport & the Beaches); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v413-v419 (seven parts, the viewer code last), 2026-12-25.
 
 ## Geography release 3.21 (2026-12-25): the San Diego review
 
