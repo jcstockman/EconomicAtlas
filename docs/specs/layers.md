@@ -1291,3 +1291,5 @@ every district (650), sub-metro (137), metro (111) and atlas unit (3,498, nation
 into Michigan, whose latest file is 2021) carries each tract to 2024 by the covered metros' change before summing.
 Community-area and sub-district results are unchanged byte for byte. `types.json` carries the new levels; the shade works
 at every level and the profile shows the grade; `check_typologies.py` checks the counts.
+
+Published as atlas v411 (index.html, metro-view.js, types.json, registry, manifest), 2026-12-25.
