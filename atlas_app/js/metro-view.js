@@ -382,6 +382,7 @@
     if (sel.selectAll('optgroup').empty() || (IND && sel.selectAll('optgroup[data-k="ind"]').empty())) {
       const groups = [{ label: 'Geography', k: 'geo', opts: [['group', 'Sub-Metro or district colours'], ['g:work_inside', 'Work inside (commuting)'], ['g:settle', 'Settlement type (urban to rural)'], ['g:pop2025', 'Residents, 2025']] },
         { label: 'Types', k: 'typ', opts: Object.entries(TYK).map(([k, t]) => ['g:' + k, t.menu]) },
+        { label: 'Bands', k: 'bands', opts: Object.entries(GK).map(([k, t]) => ['g:' + k, t.menu]) },
         { label: 'Pillar intensity (points per resident, US = 1×)', k: 'pil', opts: PILLARS.map(p => ['p:' + p[0], p[1]]) }]
         .concat(IND ? groupsOf(IND.catalogue.filter(c => !NORANK.has(c.id))).map(([g, cs]) => ({ label: g, k: 'ind', opts: cs.map(c => ['i:' + c.id, c.label]) })) : [])
         .concat(IND ? [{ label: 'Race and ethnicity', k: 'race', opts: RACE.filter(r => IDX.has(r)).map(r => ['i:' + r, catOf(r).label]) }] : []);
@@ -534,6 +535,7 @@
     zoom.on('zoom', ev => apply(ev.transform));
     const t0 = zoomT && zoomT.key === key ? zoomT.t : d3.zoomIdentity;
     els.map.call(zoom.transform, t0);
+    FRP = d3.geoPath(proj);
     return { path: d3.geoPath(proj), root: geo, labels, dropped: fitTo.dropped, place: sel => { sel.each(function (d) { this._c = d3.geoPath(proj).centroid(d); }); apply(zoomT && zoomT.key === key ? zoomT.t : t0); } };
   }
   // Colours. Scales "all metros" and "similar size": sevenths of the areas of the kind drawn in all 113 metro areas, or in the
@@ -604,7 +606,20 @@
     mom: { menu: 'Local job momentum 2019–24 (LODES)', where: 'community areas and sub-districts', lv: ['community', 'subarea'], blk: 'mom', i: 0, labels: () => TY.mom.grades, col: i => MOM_C[i],
       title: 'Local job momentum 2019–24', note: () => `All jobs at the workplace, LODES 8 2019 and 2024, against the covered metros’ ${TY.mom.ref > 0 ? '+' : ''}${TY.mom.ref.toFixed(1)}% (Michigan, whose latest file is 2021: its 2019–21 change carried to 2024 by the covered metros’ 2021–24 change before grading): surging +20 points or more, strong growth +8 to +20, growth +3 to +8, in step within 3, lagging below with jobs still up, declining (jobs down, up to 10%), steep decline (down more than 10%). Under 1,000 jobs in 2019: not graded. Jobs at their reported addresses; where one tract holds most of an area’s change the profile flags a likely reporting move.` },
   };
-  const catShade = () => state.shade === 'g:settle' || (state.shade.startsWith('g:') && !!TYK[state.shade.slice(2)]);
+  // graduated bands of an indicator, as categories (owner's request, 2026-12-25: the make-up's 2024 vote and income)
+  const GK = {
+    vote7: { field: 'pres_margin_2024', edges: [-30, -15, -5, 5, 15, 30], title: '2024 presidential margin, in bands', menu: '2024 presidential margin (bands)',
+      labels: ['R+30 or more', 'R+15 to 30', 'R+5 to 15', 'Within 5', 'D+5 to 15', 'D+15 to 30', 'D+30 or more'], cols: ['#8f1d1d', '#c8483e', '#eaa199', '#ddd7ca', '#9cbfe0', '#4f8ac2', '#1d4f8f'],
+      note: 'Each area by its own 2024 presidential margin (two-party, from precinct results).' },
+    inc6: { field: 'median_hh_income', edges: [50e3, 75e3, 100e3, 150e3, 200e3], title: 'Median household income, in bands', menu: 'Median household income (bands)',
+      labels: ['Under $50k', '$50–75k', '$75–100k', '$100–150k', '$150–200k', '$200k or more'], cols: ['#f1e3b5', '#e3c46d', '#b9b56a', '#6fa38a', '#2e7a66', '#0d4f43'],
+      note: 'Each area by its own median household income (ACS 2020–24).' } };
+  const gkOf = (k, l, id) => {
+    const g = GK[k], L = IND && IND.levels[IND_LEVEL[l]], r = L && L[id], v = r ? r[IDX.get(g.field)] : null;
+    if (v == null || !isFinite(v) || (l === 'community' && isSpecial(id))) return null;
+    let i = 0; while (i < g.edges.length && v >= g.edges[i]) i++; return i;
+  };
+  const catShade = () => state.shade === 'g:settle' || (state.shade.startsWith('g:') && (!!TYK[state.shade.slice(2)] || !!GK[state.shade.slice(2)]));
   const tyRow = (k, l, id) => { const t = TYK[k], L = TY && TY[t.blk].levels[IND_LEVEL[l]]; return L && L[id] != null ? L[id] : null; };
   const tyOf = (k, l, id) => { const r = tyRow(k, l, id), t = TYK[k]; return r == null ? null : t.i == null ? r : r[t.i]; };
   const stOf = (l, id) => { const t = IND && IND.settlement && IND.settlement.levels[IND_LEVEL[l]]; return t && t[id] != null ? t[id] : null; };
@@ -630,18 +645,30 @@
     ['hood', 'Neighbourhood type', 'residents', c => tyRow('hood', 'community', c), () => TY.hood.labels, i => HOOD_C[i]],
     ['settle', 'Settlement type', 'residents', c => stOf('community', c), () => IND.settlement.labels, i => tok(ST_COL[i])],
     ['jh', 'Jobs-housing role', 'residents', c => { const r = tyRow('jh', 'community', c); return r ? r[0] : null; }, () => TY.jh.roles, i => JH_C[i]],
-    ['mom', 'Local job momentum 2019–24', 'jobs', c => { const r = tyRow('mom', 'community', c); return r ? r[0] : null; }, () => TY.mom.grades, i => MOM_C[i]]];
+    ['mom', 'Local job momentum 2019–24', 'jobs', c => { const r = tyRow('mom', 'community', c); return r ? r[0] : null; }, () => TY.mom.grades, i => MOM_C[i]],
+    // owner's request (2026-12-25): the 2024 vote and median household income graduated by community area; race and
+    // ethnicity as one composite of the residents (a value only: race never enters points, scores, indices or groupings)
+    ['vote7', '2024 presidential vote', 'residents', c => gkOf('vote7', 'community', c), () => GK.vote7.labels, i => GK.vote7.cols[i]],
+    ['race', 'Race and ethnicity', 'residents', null, () => RACE_MK.map(r => r[0]), i => RACE_MK[i][2], c => {
+      const r = (IND.levels.communities || {})[c]; if (!r) return null;
+      const v = RACE_MK.slice(0, 4).map(x => { const q = r[IDX.get(x[1])]; return q == null ? null : q / 100; });
+      if (v.some(q => q == null)) return null;
+      return v.concat([Math.max(0, 1 - v.reduce((a, b) => a + b, 0))]);
+    }],
+    ['inc6', 'Community areas by median household income', 'residents', c => gkOf('inc6', 'community', c), () => GK.inc6.labels, i => GK.inc6.cols[i]]];
+  const RACE_MK = [['Hispanic', 'share_hispanic', '#d9822b'], ['White', 'share_nh_white', '#8aa4b8'], ['Black', 'share_nh_black', '#6b4c9a'], ['Asian', 'share_nh_asian', '#3a9e8f'], ['Other & two or more', null, '#c9b26b']];
   function makeupOf(lv, id) {
     const pi = IDX.get('pop2025'), rows = IND.levels.communities || {};
     const cs = [...COMM.byId.entries()].filter(([, a]) => a.cbsa === state.cbsa).map(([c]) => c).filter(c => lv === 'metro' || commAnc(c).has(lv + '|' + id));
-    return MK.map(([k, title, by, cat, labels, col]) => {
+    return MK.map(([k, title, by, cat, labels, col, comp]) => {
       const w = labels().map(() => 0); let tot = 0;
       for (const c of cs) {
+        if (comp) { if (isSpecial(c)) continue; const q = comp(c); if (!q) continue; const x = (rows[c] || [])[pi] || 0; q.forEach((y, j) => { w[j] += x * y; }); tot += x; continue; }
         const v = cat(c); if (v == null) continue;
         const x = by === 'jobs' ? ((tyRow('mom', 'community', c) || [])[6] || 0) : ((rows[c] || [])[pi] || 0);
         w[v] += x; tot += x;
       }
-      return { k, title, by, labels: labels(), col, sh: w.map(x => tot ? x / tot : 0), n: cs.length };
+      return { k, title, by, comp: !!comp, labels: labels(), col, sh: w.map(x => tot ? x / tot : 0), n: cs.length };
     });
   }
   function makeupHtml(lv, id) {
@@ -655,11 +682,17 @@
     const blocks = mk.map((b, bi) => {
       const sk = 'g:' + b.k, idx = b.labels.map((_, i) => i).filter(i => b.sh[i] > 0 || (ref && ref[bi].sh[i] > 0));
       if (!idx.length) return '';
-      const head = `<div class="pl-mkh">${esc(b.title)} <span class="pl-of">share of ${b.by}</span></div>`;
+      const own = b.k === 'vote7' ? (() => { const L = IND.levels[IND_LEVEL[lv]], r = L && L[lv === 'metro' ? id : id], m = r ? r[IDX.get('pres_margin_2024')] : null; return m == null ? '' : ` · the area as a whole <b>${m >= 0 ? 'D' : 'R'}+${Math.abs(m).toFixed(0)}</b>`; })() : '';
+      const head = `<div class="pl-mkh">${esc(b.title)} <span class="pl-of">share of ${b.by}${own}</span></div>`;
         return head + `<div class="pl-mkbar" role="img" aria-label="${esc(b.title + ': ' + idx.filter(i => b.sh[i] > 0).map(i => b.labels[i] + ' ' + pc(b.sh[i])).join(', '))}">${idx.filter(i => b.sh[i] > 0).map(i => `<span style="width:${(100 * b.sh[i]).toFixed(2)}%;background:${b.col(i)}" title="${esc(b.labels[i])}: ${pc(b.sh[i])}"></span>`).join('')}</div>`
-          + `<div class="pl-mkl">${idx.filter(i => b.sh[i] >= 0.01).sort((x, y) => b.sh[y] - b.sh[x]).map(i => `<button type="button" class="sw pl-swb" data-mk="${sk}|${i}" title="Shade community areas by ${esc(b.title.toLowerCase())}, showing ${esc(b.labels[i])} only"><span class="pl-sw" style="background:${b.col(i)}"></span>${esc(b.labels[i])} <span class="pl-of">${pc(b.sh[i])}${ref ? ' · metro ' + pc(ref[bi].sh[i]) : ''}</span></button>`).join('')}</div>`;
+          + `<div class="pl-mkl">${(b.comp || GK[b.k] ? idx.filter(i => b.sh[i] >= 0.01) : idx.filter(i => b.sh[i] >= 0.01).sort((x, y) => b.sh[y] - b.sh[x])).map(i => {
+            const lab = `<span class="pl-sw" style="background:${b.col(i)}"></span>${esc(b.labels[i])} <span class="pl-of">${pc(b.sh[i])}${ref ? ' · metro ' + pc(ref[bi].sh[i]) : ''}</span>`;
+            if (b.comp) { const f = RACE_MK[i][1]; if (!f) return `<span class="sw">${lab}</span>`; const on = state.shade === 'i:' + f;
+              return `<button type="button" class="sw pl-swb${on ? ' on' : ''}" aria-pressed="${on}" data-mk="i:${f}|-1" title="${on ? 'Click again to clear' : 'Shade community areas by their share ' + esc(b.labels[i])}">${lab}</button>`; }
+            const on = state.shade === sk && state.catSel === i;
+            return `<button type="button" class="sw pl-swb${on ? ' on' : ''}" aria-pressed="${on}" data-mk="${sk}|${i}" title="${on ? 'Click again to clear the filter' : 'Shade community areas by ' + esc(b.title.toLowerCase()) + ', showing ' + esc(b.labels[i]) + ' only'}">${lab}</button>`; }).join('')}</div>`;
     }).join('');
-    return `<details class="pl-mk" open><summary>Make-up of this area <span class="pl-of">from its ${fmt(mk[0].n)} community areas</span></summary>${blocks}<p class="note">Each community area counts once, with its own type, weighted by its 2025 residents (2024 jobs for job momentum). Click a type to shade the community areas by it.</p></details>`;
+    return `<details class="pl-mk" open><summary>Make-up of this area <span class="pl-of">from its ${fmt(mk[0].n)} community areas</span></summary>${blocks}<p class="note">Each community area counts once, with its own type, weighted by its 2025 residents (2024 jobs for job momentum); race and ethnicity sums its residents by group (ACS 2020–24, a value only). Click a type or band to shade the community areas by it and show only it; click it again to clear.</p></details>`;
   }
   // the area's types (typologies release B): neighbourhood type, jobs-housing role and work inside, job momentum
   function typesHtml(lv, id) {
@@ -678,6 +711,12 @@
       const sc = { cat: true, c: v => v == null ? tok('--nodata') : tok(ST_COL[v]) };
       return { val: stOf, sc, label: 'Settlement type', f: stLabel, col: 'Settlement', note: '',
         cat: { title: 'Settlement type', labels: IND.settlement.labels, col: i => tok(ST_COL[i]), note: 'The type of census tract holding the most residents. Each tract is typed by the residents per square mile of land within 3 km of it: dense urban 15,000+, urban 5,500+ (or a downtown of 10,000+ jobs per square mile), dense suburb 4,000+, mid-density suburb 2,500+, suburb 750+, exurb 100+ in metropolitan counties; small town 750+ outside them; rural below. Two classes refine these: compact single-family (urban density with 75%+ of homes single-unit, under 10,000 jobs per square mile) and satellite town (a built-up tract in a Census urban area other than the metro’s main one, under 250,000 residents and 20% of the metro). The profile gives each area’s shares of residents by the six base types.' } };
+    }
+    const gk = state.shade.startsWith('g:') && GK[state.shade.slice(2)];
+    if (gk) {
+      const k = state.shade.slice(2), col = i => gk.cols[i];
+      return { val: (l, id) => gkOf(k, l, id), sc: { cat: true, c: v => v == null ? tok('--nodata') : col(v) }, label: gk.title, f: v => v == null ? '—' : gk.labels[v], col: gk.menu, note: '',
+        cat: { title: gk.title, labels: gk.labels, col, note: gk.note } };
     }
     const tk = state.shade.startsWith('g:') && TYK[state.shade.slice(2)];
     if (tk) {
@@ -1190,7 +1229,14 @@
       <tbody>${rows.join('')}</tbody></table></div>`;
     d3.selectAll('#pl-profile tbody tr[data-shade]').on('click', function () { state.shade = this.dataset.shade; controls(); redraw(); });
     d3.selectAll('#pl-profile [data-lv]').on('click', function () { pickArea(this.dataset.lv, this.dataset.id, { level: true }); });
-    d3.selectAll('#pl-profile [data-mk]').on('click', function () { const [k, i] = this.dataset.mk.split('|'); state.shade = k; state.catSel = +i; if (state.level !== 'community') setLevel('community'); else { controls(); redraw(); } });
+    d3.selectAll('#pl-profile [data-mk]').on('click', function () {   // a second click on the active chip clears it (owner's request, 2026-12-25)
+      const [k, i] = this.dataset.mk.split('|');
+      if (+i < 0) { if (state.shade === k) { state.shade = state.mkPrev || 'g:settle'; state.mkPrev = null; } else { if (!state.shade.startsWith('i:share_')) state.mkPrev = state.shade; state.shade = k; } state.catSel = null; }
+      else if (state.shade === k && state.catSel === +i) state.catSel = null;
+      else { state.shade = k; state.catSel = +i; }
+      if (state.level !== 'community') setLevel('community'); else { controls(); redraw(); }
+      renderProfile(); hashNow();
+    });
     bindExtras(lv, id);
     const op = $('mv-open'); if (op) op.onchange = () => { if (op.value) location.hash = `${op.value}-${op.value === 'cpi' && plv === 'metro' ? 'metros' : plv}-${id}`; };
     const ps = $('mv-peerset'); if (ps) ps.onchange = () => { state.peerSet = ps.value; renderProfile(); hashNow(); };
@@ -1222,7 +1268,7 @@
   const CMP_MAX = 5;
   // the published atlas: links copied from inside the page point here (the page itself runs in a frame with another address)
   const ATLAS_URL = 'https://claude.ai/artifact/2dG4oEWsCRYNXv4BZvmQF3';
-  let FIX = null, DL = null;
+  let FIX = null, DL = null, FRP = null;
   try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DL = d; }).catch(() => { }); } catch (e) { /* no runtime */ }
   const loadFind = () => FIX || (FIX = getJSON('data/search.json').then(d => {
     const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -1371,25 +1417,64 @@
     if (lv && lv !== 'metro' && !ft) return [];
     const at = new Map((L.points || []).map(p => [p[2], [p[0], p[1]]]));
     const inside = q => !ft || (() => { const xy = q.c || at.get(q.id); return xy ? d3.geoContains(ft, xy) : false; })();
-    for (const f of (L.centres || { features: [] }).features) { const q = f.properties; if (inside(q)) it.push({ id: q.id, n: q.n, k: 'j', t: (CTR_KIND[q.k] || 'Business centre') + (q.f ? ' · ' + q.f : ''), j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
-    for (const f of (L.districts || { features: [] }).features) { const q = f.properties; if (inside(q)) it.push({ id: q.id, n: q.n, k: 'e', t: 'Employment district · ' + q.t, j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
-    const s = state.wsort, key = s.k === 'n' ? x => x.n : s.k === 't' ? x => x.t : s.k === 'c' ? x => x.c : s.k === 'd' ? x => (x.j1 != null && x.j0 != null ? x.j1 - x.j0 : null) : x => x.j;
+    for (const f of (L.centres || { features: [] }).features) { const q = f.properties; if (inside(q)) it.push({ id: q.id, n: q.n, k: 'j', f: q.f, sx: q.sx, t: (CTR_KIND[q.k] || 'Business centre') + (q.f ? ' · ' + q.f : ''), j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
+    for (const f of (L.districts || { features: [] }).features) { const q = f.properties; if (inside(q)) it.push({ id: q.id, n: q.n, k: 'e', f: q.t, sx: q.sx, t: 'Employment district · ' + q.t, j: q.j, j0: q.j0, j1: q.j1, ey: q.ey, c: chgPct(q) }); }
+    const sv = WV_SEC() ? state.wview : null;
+    const s = state.wsort, key = s.k === 'n' ? x => x.n : s.k === 't' ? x => x.t : s.k === 'c' ? x => x.c : s.k === 'd' ? (sv ? x => (x.sx && x.sx[sv] != null ? x.sx[sv] : null) : x => (x.j1 != null && x.j0 != null ? x.j1 - x.j0 : null)) : x => x.j;
     return it.sort((a, b) => { const x = key(a), z = key(b); if (x == null || z == null) return x == null && z == null ? 0 : x == null ? 1 : -1; return s.dir * (typeof x === 'string' ? x.localeCompare(z) : x - z); });
   }
+  // the list (owner's choices, 2026-12-25): a bar of jobs by type whose chips filter the list and the map (click again to
+  // clear), the last column following the map's colouring, rows that outline on hover and frame on the map, the largest
+  // ten first, and the share of the area's jobs in its centres and districts
+  const WV_SEC = () => state.wview !== 'type' && state.wview !== 'chg';
   function workHtml(c, lv, id) {
     if (c.startsWith('72')) return '';
-    const it = workItems(c, lv, id);
-    if (!it) return `<details class="pl-work"><summary>Business centres and employment districts <span class="pl-of">loading…</span></summary></details>`;
-    if (!it.length) return '';
+    const all = workItems(c, lv, id);
+    if (!all) return `<details class="pl-work"><summary>Business centres and employment districts <span class="pl-of">loading…</span></summary></details>`;
+    if (!all.length) return '';
     const here = lv && lv !== 'metro';
-    const ey = it.find(x => x.ey) ? it.find(x => x.ey).ey : 2024, s = state.wsort;
+    const ey = all.find(x => x.ey) ? all.find(x => x.ey).ey : 2024, s = state.wsort, sv = WV_SEC() ? state.wview : null;
     const th = (k, t, cls) => `<th class="${cls || ''}"${s.k === k ? ` aria-sort="${s.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" class="pl-sortb${s.k === k ? ' on' : ''}" data-ws="${k}">${t}</button></th>`;
-    const grow = it.filter(x => x.c != null && x.c > 0).length, withC = it.filter(x => x.c != null).length;
-    return `<details class="pl-work"${state.wOpen ? ' open' : ''}><summary>Business centres and employment districts${here ? ' in this area' : ''} <span class="pl-of">${it.length} · ${grow} of ${withC} gained jobs 2019–${String(ey).slice(2)}</span></summary>
-      <p class="note">Jobs: LODES 8 workplace jobs, 2024, with payroll-address jobs counted where they are worked. Change: jobs at the same census tracts in 2019 and ${ey}, as reported (Michigan’s LODES stops at 2021). Pick a name to mark it on the map, or click a centre or district on the map to find it here${here ? ' (one outside this area opens the metro’s list)' : ''}. <button type="button" class="pvbtn mv-csv" data-csv="work">Download list (CSV)</button></p>
-      <div class="pl-tw pl-work-tw"><table class="pl-t pl-work-t"><thead><tr>${th('n', 'Name')}${th('t', 'Type')}${th('j', 'Jobs 2024', 'n')}${th('c', 'Change', 'n')}${th('d', 'Jobs added', 'n')}</tr></thead>
-      <tbody>${it.map(x => `<tr data-wid="${esc(x.id)}" class="${x.id === state.ptHl ? 'hl' : ''}"><td><button type="button" class="lnk" data-wp="${esc(x.id)}" data-wk="${x.k}">${esc(x.n)}</button></td><td class="small">${esc(x.t)}</td><td class="n">${fmt(x.j)}</td><td class="n ${x.c == null ? '' : x.c >= 0 ? 'up' : 'down'}">${x.c == null ? '—' : sgn(x.c)}</td><td class="n">${x.j1 == null || x.j0 == null ? '—' : (x.j1 - x.j0 >= 0 ? '+' : '−') + fmt(Math.abs(x.j1 - x.j0))}</td></tr>`).join('')}</tbody></table></div></details>`;
+    const grow = all.filter(x => x.c != null && x.c > 0).length, withC = all.filter(x => x.c != null).length;
+    // jobs by type, centres first then districts
+    const by = new Map(); for (const x of all) { const key = x.k + '|' + x.f; by.set(key, (by.get(key) || 0) + (x.j || 0)); }
+    const tot = [...by.values()].reduce((a, b) => a + b, 0) || 1;
+    const types = [...by.entries()].sort((a, b) => (a[0][0] === b[0][0] ? b[1] - a[1] : a[0][0] === 'j' ? -1 : 1));
+    const tcol = k => { const [kk, f] = k.split('|'); return (kk === 'j' ? FCOL[f] : ECOL[f]) || '#999'; };
+    const pc = x => x >= 0.995 ? '100%' : x < 0.005 && x > 0 ? '<1%' : Math.round(100 * x) + '%';
+    const selK = state.ctrSel ? 'j|' + state.ctrSel : state.empSel ? 'e|' + state.empSel : null;
+    const bar = `<div class="pl-mkh">Jobs by type <span class="pl-of">${fmt(tot)} jobs in ${all.length} centres and districts</span></div>
+      <div class="pl-mkbar" role="img" aria-label="${esc(types.map(([k, j]) => k.split('|')[1] + ' ' + pc(j / tot)).join(', '))}">${types.map(([k, j]) => `<span style="width:${(100 * j / tot).toFixed(2)}%;background:${tcol(k)}" title="${esc(k.split('|')[1])}: ${pc(j / tot)}"></span>`).join('')}</div>
+      <div class="pl-mkl">${types.filter(([, j]) => j / tot >= 0.01).map(([k, j]) => { const on = selK === k, [kk, f] = k.split('|');
+        return `<button type="button" class="sw pl-swb${on ? ' on' : ''}" aria-pressed="${on}" data-wt="${esc(k)}" title="${on ? 'Click again to clear' : 'List and map only ' + esc(f) + (kk === 'j' ? ' centres' : ' districts')}"><span class="pl-sw" style="background:${tcol(k)}"></span>${esc(f)}${kk === 'e' ? ' <span class="pl-of">district</span>' : ''} <span class="pl-of">${pc(j / tot)}</span></button>`; }).join('')}</div>`;
+    // share of the area's jobs (LODES 2024 at the workplace, summed over its community areas)
+    let shareLine = '';
+    if (TY && COMM.files.has(c)) {
+      const cs = [...COMM.byId.entries()].filter(([, a]) => a.cbsa === c).map(([k]) => k).filter(k => !here || commAnc(k).has(lv + '|' + id));
+      const aj = cs.reduce((a, k) => a + (((tyRow('mom', 'community', k) || [])[6]) || 0), 0);
+      const cj = all.filter(x => x.k === 'j').reduce((a, x) => a + (x.j || 0), 0), ej = all.filter(x => x.k === 'e').reduce((a, x) => a + (x.j || 0), 0);
+      if (aj > 0) shareLine = `<p class="note">The centres listed hold about ${pc(Math.min(1, cj / aj))} of the area’s ${fmt(aj)} jobs (LODES 2024), the employment districts about ${pc(Math.min(1, ej / aj))}${here ? '; one that reaches past the area’s edge counts whole' : ''}.</p>`;
+    }
+    const it = all.filter(x => !selK || x.k + '|' + x.f === selK);
+    const shown = state.wAll || it.length <= 10 ? it : it.slice(0, 10);
+    const lastH = sv ? WV[sv].replace(' (centres)', '') : 'Jobs added';
+    const lastV = x => { if (sv) { const v = x.sx && x.sx[sv] != null ? x.sx[sv] : null; return v == null ? '—' : Math.round(100 * v) + '%'; } return x.j1 == null || x.j0 == null ? '—' : (x.j1 - x.j0 >= 0 ? '+' : '−') + fmt(Math.abs(x.j1 - x.j0)); };
+    return `<details class="pl-work"${state.wOpen ? ' open' : ''}><summary>Business centres and employment districts${here ? ' in this area' : ''} <span class="pl-of">${all.length} · ${grow} of ${withC} gained jobs 2019–${String(ey).slice(2)}</span></summary>
+      ${bar}${shareLine}
+      <p class="note">Jobs: LODES 8 workplace jobs, 2024, with payroll-address jobs counted where they are worked. Change: jobs at the same census tracts in 2019 and ${ey}, as reported (Michigan’s LODES stops at 2021). Click a type to list and map only those; click it again to clear. Pick a name to mark it on the map (hovering a row outlines it; ⤢ frames it), or click a centre or district on the map to find it here${here ? ' (one outside this area opens the metro’s list)' : ''}. The last column follows the map’s “Colour by”. <button type="button" class="pvbtn mv-csv" data-csv="work">Download list (CSV)</button></p>
+      <div class="pl-tw pl-work-tw"><table class="pl-t pl-work-t"><thead><tr>${th('n', 'Name')}${th('t', 'Type')}${th('j', 'Jobs 2024', 'n')}${th('c', 'Change', 'n')}${th('d', esc(lastH), 'n')}</tr></thead>
+      <tbody>${shown.map(x => `<tr data-wid="${esc(x.id)}" class="${x.id === state.ptHl ? 'hl' : ''}"><td><button type="button" class="lnk" data-wp="${esc(x.id)}" data-wk="${x.k}">${esc(x.n)}</button> <button type="button" class="pl-wz" data-wz="${esc(x.id)}" aria-label="Frame ${esc(x.n)} on the map" title="Frame it on the map">⤢</button></td><td class="small">${esc(x.t)}</td><td class="n">${fmt(x.j)}</td><td class="n ${x.c == null ? '' : x.c >= 0 ? 'up' : 'down'}">${x.c == null ? '—' : sgn(x.c)}</td><td class="n">${lastV(x)}</td></tr>`).join('')}</tbody></table></div>
+      ${it.length > 10 ? `<p><button type="button" class="pvbtn" data-wall="1">${state.wAll ? 'Show the first 10' : 'Show all ' + it.length}</button></p>` : ''}</details>`;
   }
+  // frame a centre or district on the map
+  function zoomWork(wid) {
+    const L = layerMain(state.cbsa).data; if (!L || !FRP) return;
+    const f = [...((L.centres || {}).features || []), ...((L.districts || {}).features || [])].find(q => q.properties && q.properties.id === wid);
+    if (!f) return;
+    const [[x0, y0], [x1, y1]] = FRP.bounds(f), k = Math.max(1, Math.min(12, 0.5 / Math.max((x1 - x0) / W, (y1 - y0) / H, 1e-6)));
+    els.map.transition().duration(450).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k));
+  }
+
   // a centre or district clicked on the map: marked, and picked in the profile's list (the selected area's when it is
   // inside it, else the metro's); the list opens and scrolls to its row (owner's request, 2026-12-21)
   function workPick(wid) {
@@ -1560,6 +1645,16 @@
     box.querySelectorAll('.mv-csv').forEach(b => b.addEventListener('click', () => { const [n, t] = csvFor(b.dataset.csv); saveFile(n, t, msg()); }));
     const ct = box.querySelector('[data-cite]'); if (ct) ct.addEventListener('click', () => { const c = citeText(lv, id); copyText(c.text, msg()); });
     const wd = box.querySelector('details.pl-work'); if (wd) wd.addEventListener('toggle', () => { state.wOpen = wd.open; });
+    box.querySelectorAll('[data-wt]').forEach(b => b.addEventListener('click', () => {   // a type chip: list and map only it; again to clear
+      const [kk, f] = b.dataset.wt.split('|'), cur = kk === 'j' ? state.ctrSel : state.empSel;
+      state.ctrSel = null; state.empSel = null; state.wAll = false;
+      if (cur !== f) { if (kk === 'j') state.ctrSel = f; else state.empSel = f; state.wview = 'type';
+        const k = kk === 'j' ? 'centres' : 'districts'; if (!detail[k]) { detail[k] = true; try { localStorage.setItem('mv-detail', JSON.stringify(detail)); } catch (e) { /* storage off */ } d3.selectAll('#mv-detail-p input').property('checked', function () { return detail[this.dataset.k]; }); detailSummary(); } }
+      redraw(); renderProfile(); hashNow();
+    }));
+    box.querySelectorAll('[data-wall]').forEach(b => b.addEventListener('click', () => { state.wAll = !state.wAll; renderProfile(); }));
+    box.querySelectorAll('[data-wz]').forEach(b => b.addEventListener('click', () => zoomWork(b.dataset.wz)));
+    box.querySelectorAll('.pl-work-t tbody tr[data-wid]').forEach(r => { r.addEventListener('mouseenter', () => polyHl(r.dataset.wid)); r.addEventListener('mouseleave', () => polyHl(null)); });
     box.querySelectorAll('[data-ws]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.ws, cur = state.wsort; state.wsort = cur.k === k ? { k, dir: -cur.dir } : { k, dir: k === 'n' || k === 't' ? 1 : -1 }; renderProfile(); }));
     box.querySelectorAll('[data-wp]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.wk === 'j' ? 'centres' : 'districts', wid = b.dataset.wp;
