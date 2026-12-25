@@ -78,6 +78,13 @@ def main():
         sds = {r['subdistrict_id'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'crosswalk_subdistrict_metro.csv')))}
         if sds - set(T['jh']['levels']['subareas']): bad.append(f"jobs-housing: {len(sds - set(T['jh']['levels']['subareas']))} sub-districts without a role")
         if sds - set(T['mom']['levels']['subareas']): bad.append(f"momentum: {len(sds - set(T['mom']['levels']['subareas']))} sub-districts without a grade")
+        # higher levels (2026-12-25): every district, sub-metro and metro outside Puerto Rico, and every atlas unit outside Puerto Rico and Alaska (no LODES 2019 file)
+        for lvl, need in (('districts', {r['district_id'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'districts.csv'))) if not r['cbsa'] in ('41980', '72999')}),
+                          ('subregions', {r['subregion_id'] for r in csv.DictReader(open(os.path.join(R, 'metros', 'subregions.csv'))) if not r['cbsa'] in ('41980', '72999')}),
+                          ('units', {r['unit_id'] for r in csv.DictReader(open(os.path.join(R, 'units', 'atlas_units.csv'))) if r['state_fips'] not in ('72', '02')})):
+            miss = need - set(T['mom']['levels'].get(lvl, {}))
+            if miss: bad.append(f"momentum: {len(miss)} {lvl} without a grade: " + ', '.join(sorted(miss)[:6]))
+        if len(T['mom']['levels'].get('metros', {})) < 111: bad.append(f"momentum: only {len(T['mom']['levels'].get('metros', {}))} metros graded")
         IJ = json.load(open(os.path.join(R, 'atlas', 'indicators.json')))['settlement']
         if len(IJ['labels']) != 10: bad.append(f"indicators.json settlement: {len(IJ['labels'])} classes, not 10")   # ten since 2026-12-21 (dense urban)
         sc = [(r['settlement_type'], r['settlement2_type']) for r in csv.DictReader(open(os.path.join(R, 'atlas', 'indicators_communities.csv')))]
