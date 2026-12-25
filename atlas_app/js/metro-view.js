@@ -583,7 +583,11 @@
     if (SETTLE_ST[id] != null) return hue7(tok(ST_COL[SETTLE_ST[id]]));
     const f = RF[famOf(id)]; return f ? seq7(f[0], f[1]) : null;
   }
-  const ramp = () => { const r = shadeRamp(); if (r) return r; const ip = seq(); return d3.range(CLASSES).map(i => ip(0.1 + 0.9 * i / (CLASSES - 1))); };
+  // the viewer's own choice (owner's request, 2026-12-25): the key's ⇄ button reverses a one-way ramp (dark = high in the dark theme,
+  // or pale = high in the light one); kept in this browser only, not in links. Diverging, fixed-band and vote colours never reverse.
+  try { state.rev = localStorage.getItem('mv-ramp-rev') === '1'; } catch (e) { state.rev = false; }
+  const revOk = () => !(oFam() && state.oramp === 'mid');
+  const ramp = () => { const r = shadeRamp(), ip = seq(), out = r || d3.range(CLASSES).map(i => ip(0.1 + 0.9 * i / (CLASSES - 1))); return state.rev && revOk() ? out.slice().reverse() : out; };
   function classScale(refVals) {
     const q = d3.scaleQuantile().domain(refVals).range(ramp());
     return { q, refVals, th: [d3.min(refVals), ...q.quantiles(), d3.max(refVals)], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
@@ -955,7 +959,7 @@
       const th = sh.sc.th;
       const of = oFam();
       els.legend.html(`<div class="lt">${esc(sh.label)}</div>${of ? `<div class="small pl-oramp">Colours: <button type="button" class="lnk${state.oramp !== 'mid' ? ' on' : ''}" data-oramp="dir" aria-pressed="${state.oramp !== 'mid'}">by direction</button> · <button type="button" class="lnk${state.oramp === 'mid' ? ' on' : ''}" data-oramp="mid" aria-pressed="${state.oramp === 'mid'}">above or below the middle</button></div>` : ''}
-        <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.sc.lab ? sh.sc.lab[i] : sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
+        <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.sc.lab ? sh.sc.lab[i] : sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}${!sh.sc.vote && !sh.sc.fixedNote && revOk() ? `<button type="button" class="pl-rev" data-rev aria-pressed="${!!state.rev}" title="Reverse the colour order" aria-label="Reverse the colour order">⇄</button>` : ''}
           <span class="pl-v">${sh.sc.vote ? 'R+30 or more to D+30 or more' : sh.sc.span ? esc(sh.sc.span) : `${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}`}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
         <div class="small">${of ? (state.oramp === 'mid' ? 'Green: better off than the middle seventh, purple: worse off, neutral: the middle seventh. ' : of === 'good' ? 'Deeper teal: better off. ' : 'Deeper red: more hardship. ') : ''}${sh.sc.fixedNote ? esc(sh.sc.fixedNote) + ' ' : ''}${sh.sc.fixedNote ? '' : sh.sc.vote ? `Fixed bands centred on an even result, the same for every area and metro: R+30 or more, R+15–30, R+5–15, within 5 points, D+5–15, D+15–30, D+30 or more (red: Republican lead; blue: Democratic lead). Margins are shares of all presidential votes; precinct results placed in census tracts.` : sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Compare by race and ethnicity is off (in the profile), so the shares are not ranked or placed against other areas.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
@@ -1003,6 +1007,7 @@
     // click to filter (typologies): a type in a categorical shade, a centre function, an employment-district type; again to clear
     els.legend.selectAll('[data-ci]').on('click', function () { const i = +this.dataset.ci; state.catSel = state.catSel === i ? null : i; redraw(); });
     els.legend.selectAll('[data-catall]').on('click', () => { state.catSel = null; redraw(); });
+    els.legend.selectAll('[data-rev]').on('click', () => { state.rev = !state.rev; try { localStorage.setItem('mv-ramp-rev', state.rev ? '1' : '0'); } catch (e) { /* storage off */ } redraw(); });
     els.legend.selectAll('[data-oramp]').on('click', function () { state.oramp = this.dataset.oramp === 'mid' ? 'mid' : 'dir'; redraw(); hashNow(); });
     els.legend.selectAll('[data-cf]').on('click', function () { state.ctrSel = state.ctrSel === this.dataset.cf ? null : this.dataset.cf; redraw(); });
     els.legend.selectAll('[data-et]').on('click', function () { state.empSel = state.empSel === this.dataset.et ? null : this.dataset.et; redraw(); });

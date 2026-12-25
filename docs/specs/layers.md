@@ -1293,3 +1293,9 @@ Community-area and sub-district results are unchanged byte for byte. `types.json
 at every level and the profile shows the grade; `check_typologies.py` checks the counts.
 
 Published as atlas v411 (index.html, metro-view.js, types.json, registry, manifest), 2026-12-25.
+
+**Reverse toggle (2026-12-25).** Owner: "What if the user could flip a toggle for it? Would need to be very compact." The
+map key's ⇄ button, after the swatches, reverses any one-way ramp (counts' blue, pillar points, the indicator ramps), so a
+viewer in the dark theme can have dark = high (or pale = high in the light theme). Default unchanged: deep = high in the
+light theme, bright = high in the dark one. Hidden for diverging, fixed-band and vote colours and outcomes option B. Kept in
+the browser (`localStorage` `mv-ramp-rev`), not in links.

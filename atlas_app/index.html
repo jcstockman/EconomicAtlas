@@ -404,6 +404,8 @@ path.pl-ctr:not(.pl-on), path.pl-emp:not(.pl-on) { display: none; }
 .pl-ramp { gap: 0 !important; }
 .pl-sw { display: inline-block; width: 18px; height: 10px; vertical-align: middle; }
 .pl-ramp .pl-v { margin-left: 8px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pl-ramp .pl-rev { margin-left: 6px; padding: 0 5px; min-width: 22px; height: 18px; line-height: 16px; font-size: 13px; border: 1px solid var(--hair); border-radius: 3px; background: none; color: var(--ink-2); cursor: pointer; }
+.pl-ramp .pl-rev[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .pl-ramp > span:last-child { margin-left: 12px; }
 .plv .tip { line-height: 1.45; }
 .plv .tip > div { margin-top: 2px; }
