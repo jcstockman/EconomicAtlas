@@ -161,15 +161,17 @@ def draft():
     sc['sdn'][en] = 'Encinitas & Solana Beach'; sc['sdn'][rb] = 'San Diego: Rancho Bernardo & Scripps Ranch'
     # (2) the city of San Diego
     sc['dn'][P + 'D22'] = 'San Diego: Coast & Clairemont'
-    new_d(sc, 'P-D-NSD', 'Northern San Diego', P + 'S05', [S('San Diego: Mira Mesa & Carmel Valley'), S('San Diego: Navajo & Tierrasanta'), rb])
+    new_d(sc, 'P-D-NSD', 'San Diego: Mira Mesa & Rancho Bernardo', P + 'S05', [S('San Diego: Mira Mesa & Carmel Valley'), S('San Diego: Navajo & Tierrasanta'), rb])
     # (3) North County coastal and inland
     sc['sd2d'][en] = P + 'D23'; sc['sd2d'][S('Fallbrook, Camp Pendleton & Valley Center')] = P + 'D24'
     sc['dn'][P + 'D23'] = 'North County Coastal'; sc['dn'][P + 'D24'] = 'North County Inland'
     # (4) East County and South Bay in two districts each
     new_d(sc, 'P-D-EC', 'Santee, Lakeside & the Backcountry', P + 'S05', [S('Santee'), S('Lakeside, Winter Gardens & Crest'), bc])
     sc['dn'][P + 'D25'] = 'La Mesa, El Cajon & Spring Valley'
-    new_d(sc, 'P-D-SB', 'National City, Otay Mesa & Imperial Beach', P + 'S05', [S('National City'), S('Otay Mesa, San Ysidro & Imperial Beach')])
-    sc['dn'][P + 'D27'] = 'Chula Vista'
+    # National City joins Chula Vista: it does not touch Otay Mesa, San Ysidro & Imperial Beach (the 3.21 install's repair
+    # moved it there; made explicit)
+    new_d(sc, 'P-D-SB', 'Otay Mesa, San Ysidro & Imperial Beach', P + 'S05', [S('Otay Mesa, San Ysidro & Imperial Beach')])
+    sc['dn'][P + 'D27'] = 'Chula Vista & National City'
     # (1) five sub-metros
     sc['sn'][P + 'S05'] = 'Central San Diego'
     sc['sn']['P-S-NSD'] = 'Northern San Diego'
