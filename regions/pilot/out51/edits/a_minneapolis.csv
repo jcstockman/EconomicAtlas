@@ -1,0 +1,125 @@
+flag,op,a,b,name,note
+MSP,new_sd,27053-02-01609-01;27053-02-01609-03;27053-02-01611-02;27053-02-01611-03;27053-02-01611-04;27053-02-01611-05;27053-02-01611-06,33460-D22,"Minneapolis: Downtown, Phillips & Powderhorn",Minneapolis review: P-SD-DT
+MSP,new_sd,33460-SD025-01;33460-SD025-02;33460-SD025-03;33460-SD026-02,33460-D22,Minneapolis: Longfellow & Nokomis,Minneapolis review: P-SD-LN
+MSP,new_sd,27053-02-01608-02;27053-02-01608-03;33460-SD024-01;33460-SD024-02;33460-SD024-03,33460-D22,Minneapolis: North,Minneapolis review: P-SD-MN
+MSP,move_c,27053-01-01602-03,33460-SD038,,Minneapolis review
+MSP,rename,subdistrict,33460-SD034,Minneapolis: Southwest,Minneapolis review
+MSP,rename,subdistrict,33460-SD035,Minneapolis: Northeast & University,Minneapolis review
+MSP,rename,subdistrict,33460-SD038,Maple Grove & Northwest Plymouth,Minneapolis review
+MSP,move_sd,NEWSD1,33460-D22,,Minneapolis review
+MSP,move_sd,NEWSD2,33460-D22,,Minneapolis review
+MSP,move_sd,NEWSD3,33460-D22,,Minneapolis review
+MSP,move_sd,33460-SD019,33460-D23,,Minneapolis review
+MSP,move_sd,33460-SD048,33460-D23,,Minneapolis review
+MSP,move_sd,33460-SD036,33460-D26,,Minneapolis review
+MSP,move_sd,33460-SD037,33460-D26,,Minneapolis review
+MSP,move_sd,33460-SD038,33460-D26,,Minneapolis review
+MSP,move_sd,33460-SD043,33460-D29,,Minneapolis review
+MSP,new_d,33460-SD015;33460-SD020;33460-SD046;33460-SD047,,"Bloomington, Eden Prairie & Plymouth",Minneapolis review: P-D-SW
+MSP,rename,district,33460-D23,"Brooklyn Park, St. Louis Park & Edina",Minneapolis review
+MSP,rename,district,33460-D25,Scott & Carver,Minneapolis review
+MSP,rename,district,33460-D26,"Maple Grove, Otsego & Lake Minnetonka",Minneapolis review
+MSP,rename,district,33460-D28,"Wright, Sherburne, Isanti & Chisago",Minneapolis review
+MSP,rename,district,33460-D29,"Roseville, Fridley & White Bear Lake",Minneapolis review
+MSP,move_d,33460-D15,33460-S11,"Dakota, Washington & St. Croix",Minneapolis review
+MSP,move_d,33460-D18,33460-S11,,Minneapolis review
+MSP,move_d,33460-D24,33460-S10,Anoka & the Northern Exurbs,Minneapolis review
+MSP,move_d,33460-D25,33460-S09,West Metro,Minneapolis review
+MSP,move_d,33460-D26,33460-S09,,Minneapolis review
+MSP,move_d,33460-D28,33460-S10,,Minneapolis review
+MSP,move_d,NEWD1,33460-S09,,Minneapolis review
+MSP,rename,submetro,33460-S07,Minneapolis & Inner Ring,Minneapolis review
+MSP,rename,submetro,33460-S08,St. Paul & Ramsey County,Minneapolis review
+MSP,rename,community,27037-01701-03,Cedar Grove,Minneapolis naming pass (check)
+MSP,rename,community,27037-01701-04,Blackhawk & Thomas Lake,Minneapolis naming pass (check)
+MSP,rename,community,27037-01701-05,Eagan (Wescott Road),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD009-01,North Hudson & Town of Hudson,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD009-02,River Falls & Prescott,Minneapolis naming pass
+MSP,rename,community,27139-01,Downtown Shakopee,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD013-06,Shakopee (Southbridge),Minneapolis naming pass (check)
+MSP,rename,community,27037-01703-01,Burnsville (Cliff Road),Minneapolis naming pass (check)
+MSP,rename,community,27037-01703-02,Burnsville (Crystal Lake),Minneapolis naming pass (check)
+MSP,rename,community,27037-01703-03,Burnsville (Heart of the City),Minneapolis naming pass (check)
+MSP,rename,community,27037-01703-04,Apple Valley (Hayes Park),Minneapolis naming pass (check)
+MSP,rename,community,27037-01703-05,Apple Valley (Minnesota Zoo),Minneapolis naming pass
+MSP,rename,community,27037-01703-06,Apple Valley (Cobblestone Lake),Minneapolis naming pass (check)
+MSP,rename,community,27037-01704-01,Lakeville (Kenwood Trail),Minneapolis naming pass (check)
+MSP,rename,community,27037-01704-02,Lakeville (Cedar Ave),Minneapolis naming pass (check)
+MSP,rename,community,27037-01704-03,Downtown Lakeville & Lake Marion,Minneapolis naming pass
+MSP,rename,community,27037-01702-02,Inver Grove Heights (Argenta Trail),Minneapolis naming pass (check)
+MSP,rename,community,27037-01702-03,Inver Grove Heights (Cahill Ave),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD008-03,Cottage Grove (Hamlet Park),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD008-04,Cottage Grove (Ravine Park),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD008-07,Stillwater,Minneapolis naming pass
+MSP,rename,community,27163-01402-01,Tamarack & Colby Lake,Minneapolis naming pass (check)
+MSP,rename,community,27163-01402-02,Woodbury (Valley Creek),Minneapolis naming pass (check)
+MSP,rename,community,27163-01402-03,Stonemill Farms,Minneapolis naming pass (check)
+MSP,rename,community,27003-01302-03,Riverdale,Minneapolis naming pass (check)
+MSP,rename,community,27003-01302-04,Coon Rapids (Coon Rapids Blvd),Minneapolis naming pass (check)
+MSP,rename,community,27003-01303-01,Blaine (Highway 65),Minneapolis naming pass (check)
+MSP,rename,community,27003-01303-02,Blaine (Radisson Road),Minneapolis naming pass (check)
+MSP,rename,community,27003-01303-03,Blaine (Northtown),Minneapolis naming pass
+MSP,rename,community,33460-SD022-02,Spring Lake Park & Circle Pines,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD023-07,Rush City & Fish Lake Township,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD023-08,Wyoming,Minneapolis naming pass
+MSP,rename,community,33460-SD023-10,Taylors Falls & Shafer,Minneapolis naming pass (check)
+MSP,rename,community,27123-01504-04,West Seventh-Fort Road,Minneapolis naming pass
+MSP,rename,community,33460-SD002-01,Merriam Park,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD002-02,Summit Hill & Cathedral Hill,Minneapolis naming pass
+MSP,rename,community,33460-SD002-03,Frogtown (Victoria St),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD002-04,Frogtown (Western Ave),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD003-01,Downtown St. Paul,Minneapolis naming pass
+MSP,rename,community,33460-SD003-02,Payne-Phalen (Lake Phalen),Minneapolis naming pass
+MSP,rename,community,33460-SD003-03,Payne-Phalen (Arcade Street),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD003-04,Payne-Phalen (Railroad Island),Minneapolis naming pass
+MSP,rename,community,33460-SD003-05,Phalen Village & Prosperity Heights,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD003-06,Hayden Heights & Hillcrest,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD003-07,Hazel Park & Beaver Lake,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD021-01,East St. Cloud & Clear Lake,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD021-05,Baldwin Township,Minneapolis naming pass
+MSP,rename,community,27123-01502-01,Roseville & Falcon Heights,Minneapolis naming pass
+MSP,rename,community,27123-01502-02,Roseville (Central Park),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD004-01,Maplewood (Gladstone),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD004-03,Maplewood (Maplewood Mall),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD004-05,Maplewood (Carver Lake),Minneapolis naming pass (check)
+MSP,rename,community,27053-02-01608-02,Willard-Hay & Jordan,Minneapolis naming pass
+MSP,rename,community,27053-02-01608-03,Near North & Harrison,Minneapolis naming pass
+MSP,rename,community,27053-02-01609-04,Prospect Park-East River Road,Minneapolis naming pass
+MSP,rename,community,27123-01503-04,Hamline-Midway,Minneapolis naming pass
+MSP,rename,community,27123-01504-01,Macalester-Groveland,Minneapolis naming pass
+MSP,rename,community,27123-01504-03,Summit-University,Minneapolis naming pass
+MSP,rename,community,27053-01-01602-03,Plymouth (Wayzata High School),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01602-04,Plymouth (Schmidt Lake),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01602-05,Plymouth (Gleason Lake),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01602-06,Plymouth (Parkers Lake),Minneapolis naming pass
+MSP,rename,community,27053-02-01607-01,Richfield (Veterans Park),Minneapolis naming pass
+MSP,rename,community,27053-02-01607-04,Richfield (Wood Lake),Minneapolis naming pass
+MSP,rename,community,27053-03-01606-04,Edina (Southdale),Minneapolis naming pass
+MSP,rename,community,27053-03-01606-05,Edina (Grandview),Minneapolis naming pass
+MSP,rename,community,27053-02-01607-02,Normandale,Minneapolis naming pass (check)
+MSP,rename,community,27053-02-01607-03,Oxboro,Minneapolis naming pass (check)
+MSP,rename,community,27053-02-01607-06,Bloomington (Hyland),Minneapolis naming pass (check)
+MSP,rename,community,27053-02-01611-03,Central & Lyndale,Minneapolis naming pass
+MSP,rename,community,33460-SD025-01,Northrop & Ericsson,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD025-02,Keewaydin & Minnehaha,Minneapolis naming pass
+MSP,rename,community,33460-SD024-01,Webber-Camden & Cleveland,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD024-02,Lind-Bohanon & Shingle Creek,Minneapolis naming pass
+MSP,rename,community,33460-SD024-03,Folwell & McKinley,Minneapolis naming pass
+MSP,rename,community,33460-SD025-03,Howe & Hiawatha,Minneapolis naming pass
+MSP,rename,community,33460-SD026-01,Waite Park & Holland,Minneapolis naming pass (check)
+MSP,rename,community,33460-SD026-02,Seward & Cooper,Minneapolis naming pass
+MSP,rename,community,27053-01-01602-01,Maple Grove (Bass Lake Road),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01602-02,Maple Grove (Weaver Lake),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD014-02,Maple Grove (Elm Creek),Minneapolis naming pass (check)
+MSP,rename,community,33460-SD014-03,Maple Grove (Arbor Lakes),Minneapolis naming pass
+MSP,rename,community,27053-01-01603-01,Brooklyn Park (Edinburgh),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01603-03,Osseo & Brooklyn Park (Highway 169),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01603-04,Brooklyn Park (Brooklyn Boulevard),Minneapolis naming pass (check)
+MSP,rename,community,27053-01-01603-05,Brooklyn Park (Highway 252),Minneapolis naming pass (check)
+MSP,rename,community,27053-03-01605-03,Eden Prairie (Flying Cloud),Minneapolis naming pass (check)
+MSP,rename,community,27053-03-01605-04,Eden Prairie (Staring Lake),Minneapolis naming pass (check)
+MSP,rename,community,27053-03-01605-05,Eden Prairie (Town Center),Minneapolis naming pass (check)
+MSP,rename,community,27053-03-01605-01,Minnetonka (Ridgedale),Minneapolis naming pass
+MSP,rename,community,27053-03-01605-02,Minnetonka (Glen Lake),Minneapolis naming pass
+MSP,rename,community,27053-03-01606-01,St. Louis Park (Cedar Lake Road),Minneapolis naming pass (check)
+MSP,rename,community,27053-03-01606-02,St. Louis Park (Excelsior Boulevard),Minneapolis naming pass (check)
