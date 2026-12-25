@@ -1,0 +1,137 @@
+flag,op,a,b,name,note
+TPA,new_sd,45300-SD006-08;45300-SD007-01;45300-SD007-02,45300-D10,Connerton & East Land O' Lakes,Tampa review: P-SD-CON
+TPA,new_sd,12057-01-05701-06;12057-01-05701-08;45300-SD011-07;45300-SD012-06,45300-D12,"Tampa: Downtown, Ybor & East Tampa",Tampa review: P-SD-DT
+TPA,new_sd,12103-02-10301-05;12103-02-10302-01;45300-SD003-01,45300-D09,"East Lake, Oldsmar & Safety Harbor",Tampa review: P-SD-ESH
+TPA,new_sd,45300-SD014-01;45300-SD014-02;45300-SD014-03,45300-D19,"Temple Terrace, USF & East Lake",Tampa review: P-SD-TT
+TPA,new_sd,12103-01-10308-01;12103-01-10308-02;12103-01-10308-03;45300-SD022-01,45300-D16,"St. Petersburg: West, Gulfport & the Beaches",Tampa review: P-SD-WSP
+TPA,move_c,12057-01-05701-01,45300-SD033,,Tampa review
+TPA,move_c,12057-01-05701-02,45300-SD033,,Tampa review
+TPA,move_c,12057-01-05701-03,45300-SD033,,Tampa review
+TPA,move_c,12101-10101-05,45300-SD030,,Tampa review
+TPA,move_c,12103-01-10307-05,45300-SD046,,Tampa review
+TPA,move_c,45300-SD006-09,45300-SD030,,Tampa review
+TPA,rename,subdistrict,45300-SD023,St. Petersburg: North & Northeast,Tampa review
+TPA,rename,subdistrict,45300-SD028,"Trinity, Odessa & Land O' Lakes",Tampa review
+TPA,rename,subdistrict,45300-SD029,Zephyrhills & Dade City,Tampa review
+TPA,rename,subdistrict,45300-SD033,University Area & North Tampa,Tampa review
+TPA,rename,subdistrict,45300-SD035,Tampa: Seminole Heights & West Tampa,Tampa review
+TPA,rename,subdistrict,45300-SD045,"Plant City, Seffner & Thonotosassa",Tampa review
+TPA,rename,subdistrict,45300-SD046,St. Petersburg: Downtown & South,Tampa review
+TPA,move_sd,NEWSD3,45300-D09,,Tampa review
+TPA,move_sd,NEWSD2,45300-D12,,Tampa review
+TPA,move_sd,NEWSD5,45300-D16,,Tampa review
+TPA,move_sd,45300-SD015,45300-D19,,Tampa review
+TPA,move_sd,45300-SD044,45300-D19,,Tampa review
+TPA,new_d,45300-SD028;NEWSD1,,Central Pasco,Tampa review: P-D-CP
+TPA,new_d,45300-SD029;45300-SD030,,East Pasco,Tampa review: P-D-EP
+TPA,new_d,45300-SD033;45300-SD036;NEWSD4,,"USF, Temple Terrace & New Tampa",Tampa review: P-D-USF
+TPA,rename,district,45300-D10,West Pasco,Tampa review
+TPA,rename,district,45300-D18,Riverview & the South Shore,Tampa review
+TPA,move_d,45300-D11,45300-S06,Tampa & North Hillsborough,Tampa review
+TPA,move_d,45300-D12,45300-S06,,Tampa review
+TPA,move_d,45300-D18,45300-S07,South & East Hillsborough,Tampa review
+TPA,move_d,45300-D19,45300-S07,,Tampa review
+TPA,move_d,NEWD3,45300-S06,,Tampa review
+TPA,rename,submetro,45300-S03,Pasco & Hernando,Tampa review
+TPA,rename,community,12057-01-05702-01,Egypt Lake-Leto (Waters Avenue),Tampa naming pass (check)
+TPA,rename,community,12057-01-05703-03,Bay Port Colony & Countryway,Tampa naming pass (check)
+TPA,rename,community,12057-01-05703-05,Byars Heights,Tampa naming pass (check)
+TPA,rename,community,45300-SD009-01,Town 'n' Country Park & Twelve Oaks,Tampa naming pass (check)
+TPA,rename,community,45300-SD009-02,Bay Crest Park,Tampa naming pass (check)
+TPA,rename,community,45300-SD009-03,Town 'n' Country (Anderson Road),Tampa naming pass (check)
+TPA,rename,community,45300-SD009-04,Leto,Tampa naming pass (check)
+TPA,rename,community,45300-SD009-05,Egypt Lake,Tampa naming pass
+TPA,rename,community,12057-02-05707-04,Brandon (Lumsden Road),Tampa naming pass (check)
+TPA,rename,community,45300-SD015-01,Providence Lakes,Tampa naming pass
+TPA,rename,community,45300-SD015-02,Brandon (Kings Avenue),Tampa naming pass (check)
+TPA,rename,community,45300-SD015-03,Brandon (Kingsway Road),Tampa naming pass (check)
+TPA,rename,community,45300-SD015-04,Brandon (Bell Shoals Road),Tampa naming pass (check)
+TPA,rename,community,45300-SD008-01,Citrus Park,Tampa naming pass
+TPA,rename,community,12057-03-05705-04,University Area (Bruce B. Downs),Tampa naming pass (check)
+TPA,rename,community,45300-SD010-03,University Area (Nebraska Avenue),Tampa naming pass (check)
+TPA,rename,community,45300-SD010-04,University Area (Bearss Avenue),Tampa naming pass (check)
+TPA,rename,community,45300-SD010-05,University Area (22nd Street),Tampa naming pass (check)
+TPA,rename,community,45300-SD011-01,Port Tampa,Tampa naming pass (check)
+TPA,rename,community,45300-SD011-02,Gandy-Sun Bay South & Bayside West,Tampa naming pass (check)
+TPA,rename,community,45300-SD011-03,Interbay & MacDill Air Force Base,Tampa naming pass (check)
+TPA,rename,community,45300-SD011-04,Bayshore Beautiful & Virginia Park,Tampa naming pass (check)
+TPA,rename,community,45300-SD011-05,Palma Ceia & Palma Ceia West,Tampa naming pass (check)
+TPA,rename,community,45300-SD011-06,Westshore & Bon Air,Tampa naming pass (check)
+TPA,rename,community,45300-SD012-03,Hyde Park & North Hyde Park,Tampa naming pass (check)
+TPA,rename,community,12057-01-05701-01,Sulphur Springs & University Square,Tampa naming pass (check)
+TPA,rename,community,45300-SD011-07,Downtown Tampa & Tampa Heights,Tampa naming pass (check)
+TPA,rename,community,45300-SD012-01,West Tampa & Drew Park,Tampa naming pass (check)
+TPA,rename,community,45300-SD012-02,Plaza Terrace & Wellswood,Tampa naming pass (check)
+TPA,rename,community,45300-SD012-05,South Seminole Heights,Tampa naming pass (check)
+TPA,rename,community,45300-SD012-06,Ybor City & Channel District,Tampa naming pass (check)
+TPA,rename,community,45300-SD013-02,Seminole Heights East,Tampa naming pass (check)
+TPA,rename,community,45300-SD013-03,University of South Florida,Tampa naming pass (check)
+TPA,rename,community,45300-SD013-04,Tampa Palms,Tampa naming pass (check)
+TPA,rename,community,45300-SD013-05,West Meadows & Grand Hampton,Tampa naming pass (check)
+TPA,rename,community,45300-SD013-06,Hunter's Green & Cross Creek,Tampa naming pass (check)
+TPA,rename,community,45300-SD017-02,Wimauma (Little Manatee River),Tampa naming pass (check)
+TPA,rename,community,12057-02-05709-03,Boyette & Triple Creek,Tampa naming pass (check)
+TPA,rename,community,12057-02-05711-02,Lake St. Charles,Tampa naming pass (check)
+TPA,rename,community,12057-02-05711-04,Riverview (Alafia River),Tampa naming pass (check)
+TPA,rename,community,12057-02-05711-05,Riverview (US 301),Tampa naming pass (check)
+TPA,rename,community,12057-02-05711-06,Panther Trace & Summerfield,Tampa naming pass (check)
+TPA,rename,community,12057-02-05711-07,South Fork & South Cove,Tampa naming pass (check)
+TPA,rename,community,45300-SD016-04,Lithia & Pinecrest,Tampa naming pass (check)
+TPA,rename,community,45300-SD018-01,Valrico & Diamond Hill,Tampa naming pass (check)
+TPA,rename,community,45300-SD018-02,Buckhorn & River Hills,Tampa naming pass (check)
+TPA,rename,community,45300-SD014-01,USF Area (56th Street),Tampa naming pass (check)
+TPA,rename,community,45300-SD016-02,Walden Lake,Tampa naming pass (check)
+TPA,rename,community,45300-SD016-03,Plant City,Tampa naming pass
+TPA,rename,community,45300-SD016-05,Plant City (Park Road),Tampa naming pass (check)
+TPA,rename,community,12103-02-10303-01,Skycrest & Coachman Ridge,Tampa naming pass (check)
+TPA,rename,community,12103-02-10303-04,Morningside Meadows & Bayview,Tampa naming pass (check)
+TPA,rename,community,45300-SD001-02,Lake Bellevue & Harbor Oaks,Tampa naming pass (check)
+TPA,rename,community,45300-SD001-03,Countryside,Tampa naming pass
+TPA,rename,community,12103-01-10307-01,Fossil Park & Rio Vista,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-02,Riviera Bay & Gateway,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-03,Shore Acres & Venetian Isles,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-04,Kenwood & Woodlawn,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-05,Crescent Lake & Euclid-St. Paul,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-06,Crescent Heights & Snell Isle,Tampa naming pass (check)
+TPA,rename,community,12103-01-10308-02,Disston Heights & Crossroads,Tampa naming pass (check)
+TPA,rename,community,45300-SD023-02,Meadowlawn & Barcley Estates,Tampa naming pass (check)
+TPA,rename,community,12103-02-10301-02,Ozona & Crystal Beach,Tampa naming pass
+TPA,rename,community,12103-02-10301-04,Highland Lakes & Lansbrook,Tampa naming pass (check)
+TPA,rename,community,45300-SD002-01,Palm Harbor,Tampa naming pass (check)
+TPA,rename,community,45300-SD002-02,Greenbriar,Tampa naming pass (check)
+TPA,rename,community,45300-SD004-03,Gulf Harbors,Tampa naming pass (check)
+TPA,rename,community,45300-SD005-02,Jasmine Estates,Tampa naming pass
+TPA,rename,community,45300-SD005-03,Bayonet Point,Tampa naming pass
+TPA,rename,community,45300-SD006-03,Hudson (Fivay),Tampa naming pass (check)
+TPA,rename,community,12101-10104-03,Concord Station & Ivy Lake Estates,Tampa naming pass (check)
+TPA,rename,community,45300-SD006-01,Gulf Trace & Thousand Oaks,Tampa naming pass (check)
+TPA,rename,community,45300-SD006-02,Trinity,Tampa naming pass
+TPA,rename,community,45300-SD006-04,Starkey Ranch & Longleaf,Tampa naming pass (check)
+TPA,rename,community,45300-SD006-06,Odessa,Tampa naming pass
+TPA,rename,community,45300-SD006-07,Ballantrae & Oakstead,Tampa naming pass (check)
+TPA,rename,community,12101-10101-05,Epperson & Mirada,Tampa naming pass (check)
+TPA,rename,community,45300-SD006-09,Saddlebrook & Quail Hollow,Tampa naming pass (check)
+TPA,rename,community,45300-SD006-10,Avalon Park West & Two Rivers,Tampa naming pass (check)
+TPA,rename,community,45300-SD007-02,Land O' Lakes,Tampa naming pass (check)
+TPA,rename,community,45300-SD007-03,Seven Oaks & Wiregrass,Tampa naming pass (check)
+TPA,rename,community,45300-SD007-04,Meadow Pointe & Lake Bernadette,Tampa naming pass (check)
+TPA,rename,community,12103-03-10304-04,Largo (East Bay Drive),Tampa naming pass (check)
+TPA,rename,community,45300-SD020-03,Downtown Largo,Tampa naming pass (check)
+TPA,rename,community,45300-SD020-04,Largo (Highland Avenue),Tampa naming pass (check)
+TPA,rename,community,45300-SD021-04,South Highpoint & Feather Sound,Tampa naming pass
+TPA,rename,community,12103-01-10306-02,Pinellas Park (Mainlands),Tampa naming pass (check)
+TPA,rename,community,45300-SD021-02,West Lealman & Kenneth City,Tampa naming pass
+TPA,rename,community,45300-SD021-03,Pinellas Park (Park Boulevard),Tampa naming pass (check)
+TPA,rename,community,45300-SD024-04,Royal Highlands,Tampa naming pass (check)
+TPA,rename,community,45300-SD024-07,Hill 'n Dale,Tampa naming pass (check)
+TPA,rename,community,12053-05,Spring Hill (Suncoast Parkway),Tampa naming pass (check)
+TPA,rename,community,12053-06,Spring Hill (Brooksville Airport),Tampa naming pass (check)
+TPA,rename,community,12053-08,Spring Hill (Anderson Snow Park),Tampa naming pass (check)
+TPA,rename,community,45300-SD024-02,Spring Hill (Mariner Boulevard),Tampa naming pass (check)
+TPA,rename,community,45300-SD024-03,Spring Hill (Seven Hills),Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-07,Midtown,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-08,Lakewood Estates & Lake Maggiore,Tampa naming pass (check)
+TPA,rename,community,12103-01-10307-10,Pinellas Point,Tampa naming pass
+TPA,rename,community,12103-01-10308-01,Azalea & Jungle Prada,Tampa naming pass (check)
+TPA,rename,community,12103-01-10308-04,Childs Park,Tampa naming pass
+TPA,rename,community,45300-SD023-01,Broadwater,Tampa naming pass (check)

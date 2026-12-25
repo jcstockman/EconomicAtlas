@@ -113,11 +113,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,kept,724318,2,2,True,0.6166
 41700-S04,41700,"San Antonio-New Braunfels, TX",North San Antonio & New Braunfels,curated,kept,1524119,11,4,True,0.4373
 41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1289021,3,3,True,0.5287
-41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA",Central San Diego,curated,3.21 geography review,500725,1,1,False,0.2277
+41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA",Central San Diego,curated,kept,500725,1,1,False,0.2277
 41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,924461,2,2,True,0.4699
-41740-S07,41740,"San Diego-Chula Vista-Carlsbad, CA",Northern San Diego,curated,3.21 geography review,826856,2,2,True,0.5118
-41740-S08,41740,"San Diego-Chula Vista-Carlsbad, CA",South Bay,curated,3.21 geography review,498884,2,2,True,0.29
-41740-S09,41740,"San Diego-Chula Vista-Carlsbad, CA",East County,curated,3.21 geography review,531322,2,2,True,0.2857
+41740-S07,41740,"San Diego-Chula Vista-Carlsbad, CA",Northern San Diego,curated,kept,826856,2,2,True,0.5118
+41740-S08,41740,"San Diego-Chula Vista-Carlsbad, CA",South Bay,curated,kept,498884,2,2,True,0.29
+41740-S09,41740,"San Diego-Chula Vista-Carlsbad, CA",East County,curated,kept,531322,2,2,True,0.2857
 41860-S02,41860,"San Francisco-Oakland-Fremont, CA",San Francisco & Marin,curated,kept,1077177,3,3,True,0.595
 41860-S05,41860,"San Francisco-Oakland-Fremont, CA","Hayward, Fremont & Tri-Valley",curated,kept,1101992,4,3,True,0.362
 41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1022073,3,3,True,0.3479
@@ -128,8 +128,10 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 42660-S06,42660,"Seattle-Tacoma-Bellevue, WA",South King County,curated,kept,815833,2,2,True,0.4005
 42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,kept,847105,2,2,True,0.5875
 42660-S08,42660,"Seattle-Tacoma-Bellevue, WA",Eastside,curated,kept,671111,2,2,True,0.4883
-45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough, Pasco & Hernando",curated,kept,2470332,7,6,True,0.6384
+45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL",Pasco & Hernando,curated,3.22 geography review,913020,5,4,True,0.3258
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081
+45300-S06,45300,"Tampa-St. Petersburg-Clearwater, FL",Tampa & North Hillsborough,curated,3.22 geography review,891995,3,3,True,0.5599
+45300-S07,45300,"Tampa-St. Petersburg-Clearwater, FL",South & East Hillsborough,curated,3.22 geography review,665317,2,2,True,0.236
 47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,kept,1146967,3,2,True,0.3034
 47900-S03,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Montgomery & Frederick,curated,kept,1377465,3,3,True,0.529
 47900-S06,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fairfax, Arlington & Alexandria",curated,kept,1614397,7,4,True,0.6021

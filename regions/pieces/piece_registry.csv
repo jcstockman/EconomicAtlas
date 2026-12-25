@@ -399,13 +399,18 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12057-01,12057,12057000601,Tampa & Northwest Hillsborough,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 12057-02,12057,12057013407,"Brandon, Plant City & South County",retired,1.0,renamed 1.3.1 (was Brandon & South County): local review; 3.0: retired in the geography 3.0 re-cut
 12057-03,12057,12057011019,"New Tampa, USF & Temple Terrace",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
-12057-04,12057,12057011616,Northwest Hillsborough,active,3.0,3.0: a district part of its county (geography release 3.0)
-12057-05,12057,12057011019,Tampa,active,3.0,3.0: a district part of its county (geography release 3.0)
+12057-04,12057,12057011616,Northwest Hillsborough,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.22: retired in the geography 3.22 re-cut
+12057-05,12057,12057011019,Tampa,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.22: retired in the geography 3.22 re-cut
 12057-06,12057,12057013913,"Brandon, Plant City & Temple Terrace",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12057-07,12057,12057013916,Riverview & South County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12057-08,12057,12057010216,Pebble Creek,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
-12057-09,12057,12057013916,"Brandon, Riverview & South Shore",active,3.1,3.1: a district part of its county (geography release 3.1)
-12057-10,12057,12057012103,East Hillsborough,active,3.1,3.1: a district part of its county (geography release 3.1)
+12057-09,12057,12057013916,"Brandon, Riverview & South Shore",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.22: retired in the geography 3.22 re-cut
+12057-10,12057,12057012103,East Hillsborough,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.22: retired in the geography 3.22 re-cut
+12057-11,12057,12057013923,East Hillsborough,active,3.22,3.22: a district part of its county (geography release 3.22)
+12057-12,12057,12057011616,Northwest Hillsborough,active,3.22,3.22: a district part of its county (geography release 3.22)
+12057-13,12057,12057005000,Tampa,active,3.22,3.22: a district part of its county (geography release 3.22)
+12057-14,12057,12057013916,Riverview & the South Shore,active,3.22,3.22: a district part of its county (geography release 3.22)
+12057-15,12057,12057011019,"USF, Temple Terrace & New Tampa",active,3.22,3.22: a district part of its county (geography release 3.22)
 12071-01,12071,12071050311,"Fort Myers, Estero & Bonita Springs",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 12071-02,12071,12071040301,Lehigh Acres & North Fort Myers,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 12071-03,12071,12071010404,Cape Coral,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
@@ -454,6 +459,9 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12099-07,12099,12099007774,"West Boca, West Delray & West Boynton",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.13: retired in the geography 3.13 re-cut
 12099-08,12099,12099005946,"Boynton Beach, Greenacres & Lake Worth",active,3.13,3.13: a district part of its county (geography release 3.13)
 12099-09,12099,12099007774,Boca Raton & Delray Beach,active,3.13,3.13: a district part of its county (geography release 3.13)
+12101-01,12101,12101031003,West Pasco,active,3.22,3.22: a district part of its county (geography release 3.22)
+12101-02,12101,12101031603,Central Pasco,active,3.22,3.22: a district part of its county (geography release 3.22)
+12101-03,12101,12101032107,East Pasco,active,3.22,3.22: a district part of its county (geography release 3.22)
 12103-01,12103,12103024505,St. Petersburg & South Pinellas,retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
 12103-02,12103,12103027404,Clearwater & North Pinellas,active,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
 12103-03,12103,12103025207,Greater Largo,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
