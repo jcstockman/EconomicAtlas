@@ -466,6 +466,45 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.22 (2026-12-25): the Tampa review
+
+Source: the metro-by-metro review of Tampa-St. Petersburg (`regions/pilot/tpa_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/HuPQCZCV85mkqQax1WqEhU). The owner asked for all six first-pass
+proposals to be drafted and saved the verdict "draft, all names". One first-pass idea changed in drafting: Dunedin does
+not touch Safety Harbor (Clearwater lies between), so Dunedin stays with Palm Harbor and Tarpon Springs and East Lake,
+Oldsmar & Safety Harbor became its own sub-district. Edits in `regions/pilot/out53/edits/a_tampa.csv`
+(`tpa_review/to_edits.py`), checked and applied by `fix53.py` (136 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (4, was 2):** Tampa & North Hillsborough (`45300-S06`, 892k, vote spread 22.5), South & East
+  Hillsborough (`45300-S07`, 665k, 19.0) and Pasco & Hernando (913k, 11.5) in place of Hillsborough, Pasco & Hernando
+  (2.47M, 23.5); Pinellas (949k) unchanged.
+- **Districts (12, was 9):** Tampa (291k: South Tampa, downtown, Ybor, West Tampa, Seminole Heights), USF, Temple
+  Terrace & New Tampa (242k) and Northwest Hillsborough (359k) in place of Tampa (406k, three pieces, compactness 0.10)
+  and Northwest Hillsborough (416k); East Hillsborough (398k: Brandon, Valrico, FishHawk, Seffner, Plant City) and
+  Riverview & the South Shore (267k) in place of Brandon, Riverview & South Shore (531k) and East Hillsborough (205k,
+  vote spread 30.8); West, Central and East Pasco (228-233k) in place of Pasco County (691k). Average vote spread inside
+  districts 14.9 to 12.4.
+- **Sub-districts (31, was 26):** Temple Terrace, USF & East Lake out of Plant City, Seffner & Thonotosassa; Tampa as
+  Downtown, Ybor & East Tampa and Seminole Heights & West Tampa, with North Tampa joining the University Area;
+  St. Petersburg as Downtown & South, West, Gulfport & the Beaches, and North & Northeast; East Lake, Oldsmar & Safety
+  Harbor out of Palm Harbor, Dunedin & Tarpon Springs; Zephyrhills & Dade City, Connerton & East Land O' Lakes, and
+  North Wesley Chapel with Wesley Chapel & Pebble Creek. Largest sub-district 232k to 168k.
+- **Names:** 102 of the 104 compass-style or qualified community names replaced by two naming agents (Hillsborough;
+  Pinellas, Pasco & Hernando); 88 flagged for a local check (page fetches were blocked, so boundaries were placed from
+  search snippets, points and bounding boxes). Misplaced labels corrected: the two "Downtown River Arts" areas (Ybor
+  City & Channel District; Downtown Tampa & Tampa Heights), "University of Tampa (West)" (Westshore & Bon Air), the "Old
+  Seminole Heights" pair, "Far North Pinellas" (Greenbriar) and several St. Petersburg compass labels (Midtown, Kenwood
+  & Woodlawn, Pinellas Point, Childs Park).
+
+**Install** (`install53.sh`: `prep53.py`, `release30.py` with `GEO_VERSION=3.22 PILOT_OUT=out53r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 463 tracts changed piece; frozen as pieces release 3.22.
+Result: 139 sub-metros, 658 districts (655 outside Puerto Rico), 2,202 sub-districts, 13,681 community areas, 3,609
+atlas units (3,531 outside Puerto Rico: 2,972 counties whole and 172 counties as 559 pieces; Hillsborough is now split
+between two sub-metros).
+
+**Downstream** as in 3.21 (`OLD_RELEASE=3.21 NEW_RELEASE=3.22`, old units in `regions/pilot/base321/`).
+
 ## Geography release 3.21 (2026-12-25): the San Diego review
 
 Source: the metro-by-metro review of San Diego (`regions/pilot/sdg_review/`: diagnostics, draft builder, naming pass,
