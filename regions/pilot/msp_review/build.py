@@ -185,6 +185,8 @@ VARIANTS = {   # the owner's question (2026-12-24): does North Hennepin belong w
     'outer': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
     # owner's follow-up (2026-12-24): F with Brooklyn Park in the inner ring
     'outerbp': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
+    # owner's follow-up (2026-12-25): G without a district under the floor
+    'outerbp2': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
 }
 
 DISTRICTS = {
@@ -197,10 +199,16 @@ DISTRICTS = {
     'outerbp': {'D23': ('Brooklyn Park, St. Louis Park & Edina', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Edina & Richfield', 'Brooklyn Park')),
                 'P-D-SW': ('Bloomington, Eden Prairie & Minnetonka', ('Bloomington', 'Eden Prairie', 'Minnetonka')),
                 'D26': ('Maple Grove, Plymouth & Lake Minnetonka', ('Maple Grove', 'Plymouth', 'Lake Minnetonka, Medina & Corcoran'))},
+    'outerbp2': {'D23': ('Brooklyn Park, St. Louis Park & Edina', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Edina & Richfield', 'Brooklyn Park')),
+                 'P-D-SW': ('Bloomington, Eden Prairie & Plymouth', ('Bloomington', 'Eden Prairie', 'Minnetonka', 'Plymouth')),
+                 'D26': ('Maple Grove, Otsego & Lake Minnetonka', ('Maple Grove', 'Lake Minnetonka, Medina & Corcoran', 'St. Michael, Albertville & Otsego'))},
 }
 
 def variant(v):
     sc = draft(); P = '33460-'
+    if v == 'outerbp2':   # Northwest Plymouth with Maple Grove, so both new districts clear the floor
+        move(sc, [c for c in comms(sd_by_name('Plymouth'), sc) if NAME[c] == 'Northwest Plymouth'], sd_by_name('Maple Grove'))
+        sc['sdn'][sd_by_name('Maple Grove')] = 'Maple Grove & Northwest Plymouth'
     if v in DISTRICTS:
         for d, (name, sds) in DISTRICTS[v].items():
             dk = d if d.startswith('P-') else P + d
