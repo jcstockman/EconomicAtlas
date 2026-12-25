@@ -1,0 +1,97 @@
+<title>Make-up proposals</title>
+<meta name="claude:search" content="A mock-up of proposed additions to the Metro Viewer's make-up panel for San Diego: political leaning by community area, race and ethnicity, household income in two views, click-again-to-clear filters, and a reworked business centres and employment districts list with type filters, a jobs summary bar and a sector column. Pick an area to see its real numbers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#101614);--card:light-dark(#fff,#18201d);--ink:light-dark(#14201b,#e6eee9);--mut:light-dark(#5b6b63,#9cb0a6);--line:light-dark(#dde4df,#2a3631);--acc:light-dark(#00463c,#7fd4b8);--new:light-dark(#fff4d6,#3a3214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--acc);color:light-dark(#fff,#0b1512);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+h1{font:700 clamp(28px,4vw,44px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 10px}h2{font:700 21px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+.top p{max-width:70ch;margin:0;opacity:.92}.wrap{max-width:1180px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.pick button,.chip{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.blk{margin:14px 0 6px}.blk.new{background:var(--new);margin-inline:-10px;padding:8px 10px;border-radius:8px}
+.h{font-weight:600}.of{color:var(--mut);font-size:13px;font-weight:400}.tag{font-size:11px;font-weight:700;background:var(--acc);color:var(--card);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:6px 0}.bar span{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px}.leg button{font:inherit;font-size:13px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:5px 8px;min-height:34px;cursor:pointer}
+.leg button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;font-weight:600}.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.note{color:var(--mut);font-size:13px;margin:6px 0 0}.status{font-size:13px;margin:10px 0 0;padding:8px 10px;border-radius:6px;background:light-dark(#eef3f0,#202a26)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.up{color:light-dark(#1d7a4c,#7fd4a0)}.down{color:light-dark(#a3201c,#f08a80)}
+.scroll{overflow-x:auto}.ideas{margin:0;padding-left:18px}.ideas li{margin:6px 0}
+ol.prop{margin:8px 0 0;padding-left:20px}ol.prop li{margin:5px 0}
+</style>
+<div class="band top"><div class="wrap"><h1>Make-up panel: four additions</h1><p>A working mock-up with real San Diego numbers (release 3.21). Yellow blocks are new; the grey ones already exist. Pick an area, then click a legend chip twice to see the new clear-on-second-click behaviour.</p></div></div>
+<div class="band"><div class="wrap grid">
+<div class="card"><h2>Make-up of this area</h2><div class="pick" id="pick"></div><div id="mk"></div><div class="status" id="st" role="status"></div></div>
+<div><div class="card"><h2>Business centres and employment districts</h2><p class="note" style="margin-top:0">Proposed rework, for the San Diego metro.</p><div id="wk"></div></div>
+<div class="card" style="margin-top:22px"><h2>Other ideas for this list</h2><ul class="ideas">
+<li><b>Hover a row, outline on the map</b>: the same outline the map shows on hover, so a name in the list is easy to find.</li>
+<li><b>Zoom to it</b>: a small button per row that frames the centre or district on the map.</li>
+<li><b>Show 10 / show all</b>: the largest ten first; large metros list 40+.</li>
+<li><b>Share of the area's jobs</b>: a line under the summary bar, "centres hold 41% of this area's jobs, employment districts 12%".</li>
+<li><b>Similar centres elsewhere</b>: for a picked centre, the three most alike in other metros (type, size, sector mix).</li>
+<li><b>Download the list</b> as a CSV (the atlas already allows downloads).</li></ul></div></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap card"><h2>What would change, and how</h2><ol class="prop">
+<li><b>Click again to clear.</b> Clicking the active chip a second time clears the filter and keeps the map shaded by the whole typology; the active chip is marked. A third click picks it again.</li>
+<li><b>Political leaning, graduated.</b> Residents by their community area's 2024 presidential margin in seven bands, with the area's own margin above the bar. Click a band to shade and filter community areas.</li>
+<li><b>Race and ethnicity, composite.</b> The area's residents by group (summed over its community areas from the ACS shares already in the atlas). Click a group to shade community areas by that group's share. Shown as a value like the existing race indicators; never used in points, scores or groupings.</li>
+<li><b>Household income, both views.</b> Composite: households under $25k, $25k–200k and $200k+. Graduated: residents by their community area's median household income in six bands. Click a band to shade and filter.</li>
+<li><b>Data.</b> All four come from the community-area files the viewer already loads; no new downloads. The Lists tab could offer the same bars later.</li></ol></div></div>
+<script>
+{
+const D={"areas": [{"name": "San Diego metro", "n": 187, "vote": [0.03781317338773207, 0.05375734926857007, 0.047622864167628384, 0.058800243429046134, 0.1874735825545361, 0.3715791408002989, 0.24295364639218833], "margin": 17.221060668625356, "race": [0.3471295760196182, 0.422263260102473, 0.043452026498050106, 0.122081896838866, 0.06507324054099273], "inc": [0.10750760581682056, 0.6839473305847509, 0.20854506359842864], "incg": [0.006405097260387104, 0.1579003665758633, 0.2450792317662106, 0.44302227461100263, 0.12327999002879521, 0.02431303975774117]}, {"name": "San Diego: Coast & Clairemont", "n": 25, "vote": [0.0, 0.0, 0.0, 0.0, 0.0, 0.3401141017673025, 0.6598858982326975], "margin": 35.28724328430357, "race": [0.1933030028737922, 0.5769507123392456, 0.025854614269095313, 0.12826817075956293, 0.07562349975830396], "inc": [0.10691390203608973, 0.6597803795955443, 0.23330571836836597], "incg": [0.0, 0.0, 0.22177335819349492, 0.6482977694910572, 0.12992887231544784, 0.0]}, {"name": "Chula Vista & National City", "n": 22, "vote": [0.0, 0.0, 0.0, 0.0, 0.36887014428412873, 0.6311298557158712, 0.0], "margin": 17.0139425527192, "race": [0.6196411009988901, 0.1463005250462449, 0.04672540288568258, 0.14292241331853497, 0.044410557750647395], "inc": [0.11694405504994451, 0.7230860543100259, 0.1599698906400296], "incg": [0.0, 0.3758786533481317, 0.0999511653718091, 0.39809100998890123, 0.12607917129115798, 0.0]}, {"name": "Santee, Lakeside & the Backcountry", "n": 14, "vote": [0.514003554222607, 0.30600696760189394, 0.15075206190478163, 0.02923741627071743, 0.0, 0.0, 0.0], "margin": -25.905024999689317, "race": [0.246065285435558, 0.6387307349121594, 0.013958711780715236, 0.033635857052315005, 0.06760941081925242], "inc": [0.09391223472782029, 0.700767598994213, 0.20532016627796673], "incg": [0.0, 0.02923741627071743, 0.20083014709842048, 0.7699324366308621, 0.0, 0.0]}], "centres": [{"n": "Kearny Mesa", "t": "Diversified", "kind": "major", "j": 108063, "j19": 107512, "j24": 108063}, {"n": "Downtown San Diego", "t": "Office & government", "kind": "cbd", "j": 75558, "j19": 76082, "j24": 75558}, {"n": "Mission Valley", "t": "Diversified", "kind": "major", "j": 58027, "j19": 52663, "j24": 58027}, {"n": "La Jolla Village & UCSD East Campus", "t": "Eds & meds", "kind": "centre", "j": 41822, "j19": 33412, "j24": 41822}, {"n": "Hillcrest", "t": "Medical", "kind": "centre", "j": 32890, "j19": 26639, "j24": 32890}, {"n": "Midway & Old Town", "t": "Diversified", "kind": "centre", "j": 16887, "j19": 16004, "j24": 16887}, {"n": "Carmel Valley Employment Center", "t": "Office", "kind": "centre", "j": 11714, "j19": 9252, "j24": 11714}, {"n": "UTC & Executive Drive", "t": "Office", "kind": "centre", "j": 10557, "j19": 9324, "j24": 10557}], "districts": [{"n": "Miramar Road & Carroll Canyon Industrial", "t": "Mixed industrial", "j": 49324}, {"n": "Palomar Airport Rd & Vista Business Park", "t": "Manufacturing", "j": 33575}, {"n": "Gillespie Field Industrial Area", "t": "Mixed industrial", "j": 33372}, {"n": "Carlsbad Research Center", "t": "Airport", "j": 26165}, {"n": "Poway Business Park", "t": "Manufacturing", "j": 23461}, {"n": "Barrio Logan Shipyards & National City", "t": "Manufacturing", "j": 22973}, {"n": "Rancho Bernardo Business Parks", "t": "Manufacturing", "j": 21358}, {"n": "West Escondido Commercial Area", "t": "Mixed employment", "j": 17940}, {"n": "Otay Mesa", "t": "Logistics", "j": 17113}, {"n": "San Marcos Boulevard & SR-78 Corridor", "t": "Mixed employment", "j": 12386}]};
+const VOTE=['R+30 or more','R+15 to 30','R+5 to 15','Within 5','D+5 to 15','D+15 to 30','D+30 or more'], VC=['#8f1d1d','#c8483e','#eaa199','#ddd7ca','#9cbfe0','#4f8ac2','#1d4f8f'];
+const RACE=['Hispanic','White','Black','Asian','Other & two or more'], RC=['#d9822b','#8aa4b8','#6b4c9a','#3a9e8f','#c9b26b'];
+const INC=['Under $25k','$25k–200k','$200k+'], IC=['#e3b23c','#c9d6cf','#2e6e5a'];
+const INCG=['Under $50k','$50–75k','$75–100k','$100–150k','$150–200k','$200k+'], IGC=['#f1e3b5','#e3c46d','#b9b56a','#6fa38a','#2e7a66','#0d4f43'];
+const pc=x=>x>=0.995?'100%':x>0&&x<0.005?'<1%':Math.round(100*x)+'%', esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let A=0, act=null;
+const mg=m=>(m>=0?'D+':'R+')+Math.abs(m).toFixed(0);
+function blk(key,title,by,labs,cols,sh,isNew,extra,note){
+  const idx=labs.map((_,i)=>i).filter(i=>sh[i]>0);
+  return `<div class="blk${isNew?' new':''}"><div class="h">${esc(title)} <span class="of">share of ${by}</span>${isNew?'<span class="tag">new</span>':''}</div>${extra||''}
+  <div class="bar" role="img" aria-label="${esc(title+': '+idx.map(i=>labs[i]+' '+pc(sh[i])).join(', '))}">${idx.map(i=>`<span style="width:${(100*sh[i]).toFixed(2)}%;background:${cols[i]}" title="${esc(labs[i])}: ${pc(sh[i])}"></span>`).join('')}</div>
+  <div class="leg">${idx.filter(i=>sh[i]>=0.01).map(i=>`<button type="button" data-k="${key}|${i}" aria-pressed="${act===key+'|'+i}"><span class="sw" style="background:${cols[i]}"></span>${esc(labs[i])} <span class="of">${pc(sh[i])}</span></button>`).join('')}</div>${note?`<p class="note">${note}</p>`:''}</div>`;
+}
+function render(){
+  const a=D.areas[A];
+  document.getElementById('pick').innerHTML=D.areas.map((x,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===A}">${esc(x.name)}</button>`).join('');
+  document.getElementById('mk').innerHTML=`<p class="note" style="margin-top:0">From its ${a.n} community areas. Existing blocks (neighbourhood type, settlement type, jobs-housing role, job momentum) stay above; shown here in brief.</p>
+  <div class="blk"><div class="h">Neighbourhood type <span class="of">share of residents · existing</span></div><div class="bar"><span style="width:38%;background:#7aa6c2"></span><span style="width:27%;background:#d7a14a"></span><span style="width:20%;background:#3f6fa0"></span><span style="width:15%;background:#9a6b4f"></span></div></div>`
+  + blk('vote','2024 presidential vote','residents',VOTE,VC,a.vote,true,`<div class="of">The area as a whole: about <b>${mg(a.margin)}</b> (residents-weighted)</div>`,'Graduated: each community area falls in one band by its own margin.')
+  + blk('race','Race and ethnicity','residents',RACE,RC,a.race,true,'','Composite: all residents of its community areas. A value only; race never enters points, scores or groupings.')
+  + blk('inc','Household income','households',INC,IC,a.inc,true,'','Composite: households in the area by income.')
+  + blk('incg','Community areas by median household income','residents',INCG,IGC,a.incg,true,'','Graduated: each community area falls in one band by its median household income.');
+  document.getElementById('st').textContent=act?`Map: community areas shaded by ${act.split('|')[0]==='vote'?'2024 margin':act.split('|')[0]==='race'?'share of '+RACE[+act.split('|')[1]]:'household income'}, showing only “${({vote:VOTE,race:RACE,inc:INC,incg:INCG})[act.split('|')[0]][+act.split('|')[1]]}”. Click it again to clear.`:'Map: no filter. Click a chip to shade and filter the community areas.';
+}
+const WT=['Office & government','Diversified','Medical','Eds & meds','Office','Industrial & logistics','Airport','Retail','University','Corporate campus'];
+let wf=null, wall=false, wcol='chg';
+function wrender(){
+  const C=D.centres, tot=C.reduce((s,c)=>s+c.j,0), byT={}; C.forEach(c=>byT[c.t]=(byT[c.t]||0)+c.j);
+  const ts=Object.keys(byT).sort((x,y)=>byT[y]-byT[x]), pal=['#1d4f8f','#7a8a96','#c2185b','#e07fb0','#3d7cc9','#8a6d1f','#2e7d32','#d6a21e','#b23a3a','#2aa198'];
+  const col=t=>pal[ts.indexOf(t)%pal.length];
+  const rows=C.filter(c=>!wf||c.t===wf), shown=wall?rows:rows.slice(0,10);
+  document.getElementById('wk').innerHTML=`<div class="blk new"><div class="h">Jobs in centres by type <span class="tag">new</span></div>
+   <div class="bar">${ts.map(t=>`<span style="width:${(100*byT[t]/tot).toFixed(2)}%;background:${col(t)}" title="${esc(t)}: ${pc(byT[t]/tot)}"></span>`).join('')}</div>
+   <div class="leg">${ts.map(t=>`<button type="button" data-wt="${esc(t)}" aria-pressed="${wf===t}"><span class="sw" style="background:${col(t)}"></span>${esc(t)} <span class="of">${pc(byT[t]/tot)}</span></button>`).join('')}</div>
+   <p class="note">Click a type to list and map only those centres; click again to clear.</p></div>
+   <div class="blk new"><label class="h" for="wc">Column</label> <select id="wc" style="font:inherit;min-height:36px;margin-left:6px"><option value="chg"${wcol==='chg'?' selected':''}>Job change 2019–24</option><option value="add"${wcol==='add'?' selected':''}>Jobs added</option></select> <span class="of">follows the map's "Colour by" in the real viewer</span></div>
+   <div class="scroll"><table><thead><tr><th>Name</th><th>Type</th><th class="n">Jobs 2024</th><th class="n">${wcol==='chg'?'Change':'Jobs added'}</th></tr></thead><tbody>${shown.map(c=>{const ch=c.j19?100*(c.j24/c.j19-1):null, ad=c.j24-c.j19;return `<tr><td>${esc(c.n)}</td><td class="of">${esc(c.t)}</td><td class="n">${c.j.toLocaleString()}</td><td class="n ${ (wcol==='chg'?ch:ad)>=0?'up':'down'}">${wcol==='chg'?(ch==null?'—':(ch>0?'+':'')+ch.toFixed(1)+'%'):(ad>0?'+':'')+ad.toLocaleString()}</td></tr>`}).join('')}</tbody></table></div>
+   ${rows.length>10?`<p><button type="button" class="chip" id="wall">${wall?'Show the largest 10':'Show all '+rows.length}</button></p>`:''}`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.a){A=+b.dataset.a;act=null;render();}
+  else if(b.dataset.k){act=act===b.dataset.k?null:b.dataset.k;render();}
+  else if(b.dataset.wt){wf=wf===b.dataset.wt?null:b.dataset.wt;wall=false;wrender();}
+  else if(b.id==='wall'){wall=!wall;wrender();}
+});
+document.addEventListener('change',e=>{if(e.target.id==='wc'){wcol=e.target.value;wrender();}});
+render(); wrender();
+}
+</script>

@@ -1226,3 +1226,32 @@ selected) to another tab in the info pane between Profile and Lists".
   click opens its profile. In links as `tb=areas`.
 
 Published as atlas v347 (57 data files) and v348 (60 data files, index.html, metro-view.js, registry, manifest), 2026-12-21.
+
+## Metro Viewer: vote, race and income in the make-up; the centres list reworked (2026-12-25)
+
+Owner's request: click again to de-select a make-up filter; political leaning by community area (graduated); race
+(composite); income (composite and graduated). Mocked up first (https://claude.ai/artifact/ExWJM5mjAMAsNy6ym9EuUe,
+`docs/mockups/makeup-proposals.html`); the owner chose income graduated only, and all four list changes proposed for
+business centres and employment districts.
+
+- **Click again to clear:** the active make-up chip is marked; a second click clears the filter and keeps the map
+  shaded by the whole typology. Race chips toggle the shade by that group's share and, clicked again, restore the
+  shade that was on before.
+- **2024 presidential vote** (graduated): residents by their community area's 2024 margin in seven bands (R+30 or more
+  to D+30 or more), with the area's own margin beside the title. A band shades and filters the community areas.
+- **Race and ethnicity** (composite): the area's residents by group (Hispanic, White, Black, Asian, other and two or
+  more), summed over its community areas from the ACS 2020–24 shares already in the atlas. A group shades the community
+  areas by its share. A value only: race never enters points, scores, indices or groupings.
+- **Community areas by median household income** (graduated): residents by their community area's median household
+  income in six bands (under $50k to $200k or more).
+- **Bands as a colour:** the two graduated sets are also in the map's Colour by menu ("Bands": 2024 presidential margin,
+  median household income), at every level, each area by its own value (`GK` in metro-view.js).
+- **Business centres and employment districts:** a bar of their jobs by type whose chips list and map only that type
+  (click again to clear; the map filter is the key's own `cf=`/`et=`); a line giving the share of the area's LODES 2024
+  jobs in the centres and in the districts listed; the last column follows the map's Colour by (jobs added, or the
+  sector share shown); hovering a row outlines it on the map and ⤢ frames it; the first ten rows, with "Show all".
+  The CSV download was already there.
+
+All from data the viewer already loads; no new files.
+
+Published as atlas v410 (index.html, metro-view.js, registry, manifest), 2026-12-25.
