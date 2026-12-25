@@ -42,7 +42,7 @@ def seq(a, b, theme):
     if theme == 'dark': a, b = hexs(ilab(b, BG, 0.45)), a
     return [hexs(ilab(a, b, i / (N - 1))) for i in range(N)]
 SEQ = {'size': ('#dbe8f8', '#104281'), 'good': ('#dcf1ea', '#00564c'), 'hard': ('#fde6d2', '#8a1c14'), 'ineq': ('#ebe4f4', '#46267a'),
-       'housing': ('#f5ebcf', '#6a4413'), 'people': ('#f6e2ee', '#6c1d59'), 'parks': ('#e3f1d8', '#2b5d1c'), 'inst': ('#e5e9ee', '#2e3c4c'),
+       'housing': ('#fbefcc', '#8a5800'), 'people': ('#f6e2ee', '#6c1d59'), 'parks': ('#e3f1d8', '#2b5d1c'), 'inst': ('#e5e9ee', '#2e3c4c'),
        'commute': ('#e2e6f6', '#24317a'), 'industry': ('#e1eef0', '#174a52'), 'relig': ('#f6e3d8', '#783216')}
 DIV = {'change BrBG (proposed)': ['#7a4a1c', '#b4834c', '#e3cfae', '#cfe6df', '#87c3b4', '#3a8f80', '#0f5a50'],
        'change PRGn': ['#6a2c7a', '#9a6aae', '#d2bfdc', '#e3ecd9', '#9dce95', '#4d9a4f', '#1c5e2b'],

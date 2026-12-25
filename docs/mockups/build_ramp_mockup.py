@@ -12,7 +12,7 @@ FAM = {
   'good':     ('Better when higher', '#dcf1ea', '#00564c', 'Income, education, work, health and mobility where more is better: deeper teal is better off.'),
   'hard':     ('Hardship', '#fde6d2', '#8a1c14', 'Poverty, low incomes, joblessness, uninsurance, rent burden and poor health: deeper red is more hardship.'),
   'ineq':     ('Inequality', '#ebe4f4', '#46267a', 'The Gini index of household income.'),
-  'housing':  ('Housing', '#f5ebcf', '#6a4413', 'Home values and home-ownership.'),
+  'housing':  ('Housing', '#fbefcc', '#8a5800', 'Home values and home-ownership.'),
   'people':   ('Ages and origin', '#f6e2ee', '#6c1d59', 'Shares of children, older residents and the foreign-born.'),
   'race':     ('Race and ethnicity', None, None, 'Each group in its own colour, the same as the make-up bar; fixed bands (1, 5, 10, 25, 50, 75%), as today.'),
   'settle':   ('Settlement shares', None, None, 'Each class in its settlement-type colour.'),

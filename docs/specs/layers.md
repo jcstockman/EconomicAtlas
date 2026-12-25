@@ -1271,7 +1271,7 @@ job momentum to higher atlas levels." Mock-up: `docs/mockups/indicator-ramps.htm
 - Fixed bands where a value has a natural middle: population change 2020-25 at zero (below −5%, −5 to −2, −2 to 0, 0 to
   2, 2 to 5, 5 to 10, 10% or more; purple loss, green gain); jobs per employed resident at one (0.35, 0.5, 0.8, 1.25, 2, 4;
   jobs-housing role colours).
-- Subject hues: housing (home value, owner share) brown; ages and foreign-born plum; parks green; institutional land
+- Subject hues: housing (home value, owner share) amber gold (brown at first; changed at the owner's request); ages and foreign-born plum; parks green; institutional land
   slate; getting to work indigo; industry shares dark cyan; Gini and turnout purple; religion sienna; weekly wage and GDP
   per job on the teal. Race shares in their make-up bar colours (fixed bands kept when comparisons are off); settlement
   shares in their settlement-type colours, darkened to at most L* 45 at the deep end.
@@ -1282,7 +1282,7 @@ job momentum to higher atlas levels." Mock-up: `docs/mockups/indicator-ramps.htm
   simulated protanopia, deuteranopia and tritanopia (Machado et al. 2009). Sequential ramps keep neighbouring classes at
   least 6.2 CIEDE2000 apart under every simulation. The proposed brown-teal (change) and orange-teal (outcomes B)
   diverging ramps fell to 17 between their ends (protanopia) and 5.9 between neighbours, so both use purple-green
-  (ends 35+, neighbours 12.8+). Same-hue pairs that look alike under colour-vision deficiency (housing and religion,
+  (ends 35+, neighbours 12.8+). Pairs that look alike under colour-vision deficiency (housing amber and parks green,
   teal and industry) are never on one map.
 
 **Local job momentum** (`regions/typologies/local_momentum.py`): the same LODES 8 tract jobs (2019 and 2024) summed into

@@ -551,7 +551,7 @@
   // indicator colour ramps (owner's request, 2026-12-25): the colour says what an indicator means (mock-up docs/mockups/indicator-ramps.html;
   // docs/mockups/ramp_a11y.py checks every ramp, light and dark, under simulated protanopia, deuteranopia and tritanopia). Counts, pillar
   // points and anything not listed keep the blue; the presidential margin keeps its red-blue bands.
-  const RF = { good: ['#dcf1ea', '#00564c'], hard: ['#fde6d2', '#8a1c14'], ineq: ['#ebe4f4', '#46267a'], housing: ['#f5ebcf', '#6a4413'], people: ['#f6e2ee', '#6c1d59'],
+  const RF = { good: ['#dcf1ea', '#00564c'], hard: ['#fde6d2', '#8a1c14'], ineq: ['#ebe4f4', '#46267a'], housing: ['#fbefcc', '#8a5800'], people: ['#f6e2ee', '#6c1d59'],
     parks: ['#e3f1d8', '#2b5d1c'], inst: ['#e5e9ee', '#2e3c4c'], commute: ['#e2e6f6', '#24317a'], industry: ['#e1eef0', '#174a52'], relig: ['#f6e3d8', '#783216'] };
   const GOOD = new Set(['median_hh_income', 'pc_personal_income', 'acs_income_per_resident', 'share_hh_inc_200k', 'share_bachelors', 'lf_participation', 'prime_age_employment', 'life_expectancy', 'upward_mobility']);
   const HARD = new Set(['poverty_rate', 'child_poverty_rate', 'share_income_transfers', 'share_hh_inc_under25k', 'unemployment_rate', 'share_uninsured', 'share_rent_burdened',
