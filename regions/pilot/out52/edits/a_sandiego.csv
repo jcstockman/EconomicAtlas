@@ -1,0 +1,180 @@
+flag,op,a,b,name,note
+SDG,new_sd,06073-02-07329-03;06073-02-07329-04;06073-02-07329-06;06073-02-07329-07;41740-SD003-06;41740-SD003-07;41740-SD003-08;41740-SD003-09;41740-SD003-10;41740-SD003-11,41740-D27,Chula Vista: Eastlake & Otay Ranch,San Diego review: P-SD-CVE
+SDG,new_sd,06073-08-07316-03;06073-08-07316-07;41740-SD005-04;41740-SD005-05;41740-SD005-06;41740-SD005-07;41740-SD007-01;41740-SD007-02;41740-SD007-03;41740-SD007-04,41740-D26,San Diego: North Park & Logan Heights,San Diego review: P-SD-NP
+SDG,move_c,41740-SD009-05,41740-SD026,,San Diego review
+SDG,move_c,41740-SD009-06,41740-SD026,,San Diego review
+SDG,move_c,41740-SD009-08,41740-SD026,,San Diego review
+SDG,move_c,41740-SD014-01,41740-SD037,,San Diego review
+SDG,move_c,41740-SD018-03,41740-SD020,,San Diego review
+SDG,move_c,41740-SD021-06,41740-SD037,,San Diego review
+SDG,rename,subdistrict,41740-SD018,Encinitas & Solana Beach,San Diego review
+SDG,rename,subdistrict,41740-SD020,San Diego: Rancho Bernardo & Scripps Ranch,San Diego review
+SDG,rename,subdistrict,41740-SD023,San Diego: La Jolla & Pacific Beach,San Diego review
+SDG,rename,subdistrict,41740-SD037,"Ramona, Alpine, Jamul & the Backcountry",San Diego review
+SDG,rename,subdistrict,41740-SD038,San Diego: Downtown & Uptown,San Diego review
+SDG,rename,subdistrict,41740-SD042,"Chula Vista: Downtown, Castle Park & Otay",San Diego review
+SDG,move_sd,41740-SD018,41740-D23,,San Diego review
+SDG,move_sd,41740-SD028,41740-D24,,San Diego review
+SDG,move_sd,NEWSD2,41740-D26,,San Diego review
+SDG,move_sd,NEWSD1,41740-D27,,San Diego review
+SDG,new_d,41740-SD034;41740-SD036;41740-SD037,,"Santee, Lakeside & the Backcountry",San Diego review: P-D-EC
+SDG,move_sd,41740-SD024,41740-D24,,San Diego review: into P-D-NSD (same sub-metro first)
+SDG,move_sd,41740-SD027,41740-D24,,San Diego review: into P-D-NSD (same sub-metro first)
+SDG,new_d,41740-SD020;41740-SD024;41740-SD027,,San Diego: Mira Mesa & Rancho Bernardo,San Diego review: P-D-NSD
+SDG,new_d,41740-SD001,,"Otay Mesa, San Ysidro & Imperial Beach",San Diego review: P-D-SB
+SDG,rename,district,41740-D22,San Diego: Coast & Clairemont,San Diego review
+SDG,rename,district,41740-D23,North County Coastal,San Diego review
+SDG,rename,district,41740-D24,North County Inland,San Diego review
+SDG,rename,district,41740-D25,"La Mesa, El Cajon & Spring Valley",San Diego review
+SDG,rename,district,41740-D27,Chula Vista & National City,San Diego review
+SDG,move_d,41740-D22,41740-S07,Northern San Diego,San Diego review
+SDG,move_d,41740-D25,41740-S09,East County,San Diego review
+SDG,move_d,41740-D27,41740-S08,South Bay,San Diego review
+SDG,move_d,NEWD1,41740-S09,,San Diego review
+SDG,move_d,NEWD2,41740-S07,,San Diego review
+SDG,move_d,NEWD3,41740-S08,,San Diego review
+SDG,rename,submetro,41740-S05,Central San Diego,San Diego review
+SDG,rename,community,06073-07-07326-10,Rancho Peñasquitos,San Diego naming pass
+SDG,rename,community,41740-SD020-03,Rancho Bernardo,San Diego naming pass
+SDG,rename,community,41740-SD008-02,La Jolla,San Diego naming pass
+SDG,rename,community,41740-SD008-04,La Jolla Colony,San Diego naming pass (check)
+SDG,rename,community,41740-SD008-05,UC San Diego & Torrey Pines Mesa,San Diego naming pass (check)
+SDG,rename,community,41740-SD008-06,Regents Park & Costa Verde,San Diego naming pass (check)
+SDG,rename,community,41740-SD008-07,University Towne Centre,San Diego naming pass (check)
+SDG,rename,community,41740-SD009-01,Bird Rock & Windansea,San Diego naming pass
+SDG,rename,community,41740-SD009-02,Pacific Beach (Crystal Pier),San Diego naming pass
+SDG,rename,community,41740-SD009-03,Pacific Beach (Crown Point),San Diego naming pass
+SDG,rename,community,41740-SD009-04,North Pacific Beach,San Diego naming pass
+SDG,rename,community,41740-SD009-05,Bay Ho,San Diego naming pass (check)
+SDG,rename,community,41740-SD009-06,Clairemont Mesa West,San Diego naming pass (check)
+SDG,rename,community,41740-SD009-08,North Clairemont,San Diego naming pass (check)
+SDG,rename,community,06073-03-07311-02,Torrey Hills & Carmel Valley,San Diego naming pass (check)
+SDG,rename,community,06073-03-07311-04,Park Village & Torrey Highlands,San Diego naming pass
+SDG,rename,community,06073-03-07312-01,Mira Mesa (Westview Parkway),San Diego naming pass (check)
+SDG,rename,community,41740-SD008-03,Del Mar Heights,San Diego naming pass
+SDG,rename,community,41740-SD010-01,Carmel Valley,San Diego naming pass
+SDG,rename,community,41740-SD010-02,Mira Mesa (Lopez Ridge),San Diego naming pass (check)
+SDG,rename,community,41740-SD010-03,Mira Mesa (Mira Mesa High),San Diego naming pass (check)
+SDG,rename,community,41740-SD010-04,Mira Mesa (Maddox Park),San Diego naming pass (check)
+SDG,rename,community,41740-SD010-06,Mira Mesa (Mira Mesa Boulevard),San Diego naming pass (check)
+SDG,rename,community,06073-03-07310-04,Point Loma Heights & Loma Portal,San Diego naming pass
+SDG,rename,community,06073-03-07310-05,Midway District & Old Town,San Diego naming pass
+SDG,rename,community,06073-03-07310-06,Sunset Cliffs & La Playa,San Diego naming pass
+SDG,rename,community,06073-09-07315-02,Bay Park,San Diego naming pass
+SDG,rename,community,41740-SD009-09,Clairemont Mesa East,San Diego naming pass (check)
+SDG,rename,community,41740-SD011-01,Birdland & Mission Village,San Diego naming pass (check)
+SDG,rename,community,41740-SD011-02,Serra Mesa & Kearny Mesa,San Diego naming pass
+SDG,rename,community,06073-03-07314-03,San Carlos,San Diego naming pass
+SDG,rename,community,41740-SD011-04,Tierrasanta,San Diego naming pass
+SDG,rename,community,41740-SD011-05,Allied Gardens & Grantville,San Diego naming pass (check)
+SDG,rename,community,41740-SD011-06,Allied Gardens (Navajo Road),San Diego naming pass (check)
+SDG,rename,community,41740-SD011-07,Tierrasanta (Mission Trails),San Diego naming pass
+SDG,rename,community,41740-SD011-08,Del Cerro,San Diego naming pass
+SDG,rename,community,06073-08-07316-03,North Park,San Diego naming pass
+SDG,rename,community,06073-08-07316-05,Little Italy & Marina,San Diego naming pass
+SDG,rename,community,41740-SD004-01,Mission Hills,San Diego naming pass
+SDG,rename,community,41740-SD004-02,East Village (Petco Park),San Diego naming pass
+SDG,rename,community,41740-SD004-03,Bankers Hill & Middletown,San Diego naming pass
+SDG,rename,community,41740-SD004-04,Gaslamp & Downtown Core,San Diego naming pass (check)
+SDG,rename,community,41740-SD005-02,Hillcrest,San Diego naming pass
+SDG,rename,community,41740-SD005-03,Cortez Hill & East Village,San Diego naming pass (check)
+SDG,rename,community,41740-SD005-04,Sherman Heights & Grant Hill,San Diego naming pass
+SDG,rename,community,41740-SD005-05,North Park (El Cajon Boulevard),San Diego naming pass
+SDG,rename,community,41740-SD005-06,University Heights,San Diego naming pass
+SDG,rename,community,41740-SD005-07,Barrio Logan,San Diego naming pass
+SDG,rename,community,41740-SD007-01,Logan Heights,San Diego naming pass
+SDG,rename,community,41740-SD007-02,Mountain View,San Diego naming pass
+SDG,rename,community,41740-SD007-03,Southcrest & Shelltown,San Diego naming pass
+SDG,rename,community,41740-SD007-04,Mount Hope,San Diego naming pass (check)
+SDG,rename,community,06073-05-07317-02,City Heights,San Diego naming pass
+SDG,rename,community,06073-05-07317-04,Fairmount Village & Azalea Park,San Diego naming pass (check)
+SDG,rename,community,41740-SD006-01,City Heights (Teralta Park),San Diego naming pass
+SDG,rename,community,41740-SD006-02,Colina Park,San Diego naming pass (check)
+SDG,rename,community,41740-SD006-03,El Cerrito & Rolando,San Diego naming pass (check)
+SDG,rename,community,41740-SD006-04,Redwood Village & Rolando Park,San Diego naming pass
+SDG,rename,community,41740-SD007-05,Oak Park & Webster,San Diego naming pass
+SDG,rename,community,06073-02-07327-02,Lincoln Park & Valencia Park,San Diego naming pass
+SDG,rename,community,06073-02-07327-03,Encanto & Emerald Hills,San Diego naming pass
+SDG,rename,community,41740-SD007-06,Paradise Hills,San Diego naming pass
+SDG,rename,community,41740-SD007-07,Skyline Hills,San Diego naming pass
+SDG,rename,community,41740-SD007-08,South Bay Terraces,San Diego naming pass (check)
+SDG,rename,community,41740-SD007-09,North Bay Terraces,San Diego naming pass (check)
+SDG,rename,community,41740-SD007-10,Jamacha & Lomita,San Diego naming pass (check)
+SDG,rename,community,06073-02-07322-02,Palm City & Otay Mesa West,San Diego naming pass (check)
+SDG,rename,community,06073-02-07322-05,Nestor (Southwest High School),San Diego naming pass (check)
+SDG,rename,community,41740-SD001-01,Egger Highlands,San Diego naming pass (check)
+SDG,rename,community,41740-SD001-02,Nestor & Tijuana River Valley,San Diego naming pass (check)
+SDG,rename,community,41740-SD001-03,San Ysidro (Smythe Avenue),San Diego naming pass (check)
+SDG,rename,community,41740-SD001-04,San Ysidro (Larsen Field),San Diego naming pass (check)
+SDG,rename,community,06073-06-07301-02,Mission San Luis Rey,San Diego naming pass
+SDG,rename,community,06073-06-07301-03,Oceanside (North River Road),San Diego naming pass (check)
+SDG,rename,community,06073-06-07301-04,Morro Hills,San Diego naming pass (check)
+SDG,rename,community,06073-06-07301-06,Downtown Oceanside & Eastside,San Diego naming pass (check)
+SDG,rename,community,06073-06-07301-07,South Oceanside & Fire Mountain,San Diego naming pass (check)
+SDG,rename,community,06073-06-07301-08,Rancho del Oro,San Diego naming pass
+SDG,rename,community,06073-06-07324-03,Ocean Hills & Tri-City,San Diego naming pass
+SDG,rename,community,41740-SD015-01,Guajome & Ivey Ranch,San Diego naming pass (check)
+SDG,rename,community,06073-06-07324-01,Carlsbad Village,San Diego naming pass
+SDG,rename,community,06073-06-07324-04,Carlsbad (Palomar Airport),San Diego naming pass (check)
+SDG,rename,community,41740-SD016-01,Bressi Ranch & Rancho Carrillo,San Diego naming pass (check)
+SDG,rename,community,41740-SD016-02,Aviara & La Costa,San Diego naming pass
+SDG,rename,community,06073-06-07323-02,Vista (Melrose Drive),San Diego naming pass (check)
+SDG,rename,community,06073-06-07323-03,Downtown Vista,San Diego naming pass
+SDG,rename,community,06073-06-07323-04,Vista (Brengle Terrace),San Diego naming pass (check)
+SDG,rename,community,41740-SD017-01,Shadowridge & Calavera Hills,San Diego naming pass (check)
+SDG,rename,community,06073-07-07326-02,Leucadia & Old Encinitas,San Diego naming pass
+SDG,rename,community,06073-07-07326-03,Cardiff-by-the-Sea,San Diego naming pass (check)
+SDG,rename,community,41740-SD018-02,Olivenhain,San Diego naming pass (check)
+SDG,rename,community,06073-01-07325-01,Lake San Marcos & Discovery Hills,San Diego naming pass
+SDG,rename,community,06073-01-07325-02,San Marcos (Palomar College),San Diego naming pass (check)
+SDG,rename,community,06073-01-07325-03,Twin Oaks Valley,San Diego naming pass
+SDG,rename,community,41740-SD019-01,San Elijo Hills & Old Creek Ranch,San Diego naming pass
+SDG,rename,community,41740-SD019-02,San Marcos (Cal State San Marcos),San Diego naming pass (check)
+SDG,rename,community,06073-01-07306-01,Downtown Escondido,San Diego naming pass
+SDG,rename,community,06073-01-07306-02,Escondido (El Norte Parkway),San Diego naming pass (check)
+SDG,rename,community,06073-01-07306-03,Escondido (East Valley Parkway),San Diego naming pass (check)
+SDG,rename,community,06073-01-07306-05,Old Escondido,San Diego naming pass (check)
+SDG,rename,community,06073-01-07306-06,Escondido (Kit Carson Park),San Diego naming pass (check)
+SDG,rename,community,41740-SD013-01,Escondido (Country Club),San Diego naming pass (check)
+SDG,rename,community,41740-SD013-02,Escondido (Palomar Medical Center),San Diego naming pass (check)
+SDG,rename,community,41740-SD013-04,Orange Glen,San Diego naming pass (check)
+SDG,rename,community,06073-07-07308-02,Poway (Lake Poway),San Diego naming pass (check)
+SDG,rename,community,06073-07-07308-05,Poway (Old Poway Park),San Diego naming pass (check)
+SDG,rename,community,41740-SD002-02,Downtown National City,San Diego naming pass
+SDG,rename,community,41740-SD002-03,National City (Kimball Park),San Diego naming pass (check)
+SDG,rename,community,41740-SD002-04,National City (Sweetwater River),San Diego naming pass (check)
+SDG,rename,community,41740-SD002-05,National City (El Toyon Park),San Diego naming pass (check)
+SDG,rename,community,06073-05-07314-02,La Mesa (Massachusetts Avenue),San Diego naming pass (check)
+SDG,rename,community,41740-SD002-07,Northmont,San Diego naming pass (check)
+SDG,rename,community,41740-SD002-08,La Mesa Village,San Diego naming pass
+SDG,rename,community,41740-SD002-10,Grossmont,San Diego naming pass
+SDG,rename,community,06073-05-07328-04,La Presa & Dictionary Hill,San Diego naming pass (check)
+SDG,rename,community,41740-SD002-12,Spring Valley,San Diego naming pass
+SDG,rename,community,41740-SD021-06,Rancho San Diego,San Diego naming pass
+SDG,rename,community,06073-05-07313-01,Carlton Oaks & Santee Town Center,San Diego naming pass (check)
+SDG,rename,community,06073-05-07313-02,Carlton Hills,San Diego naming pass (check)
+SDG,rename,community,41740-SD022-02,Santee (Santana High School),San Diego naming pass (check)
+SDG,rename,community,41740-SD021-01,Fletcher Hills,San Diego naming pass
+SDG,rename,community,41740-SD021-02,El Cajon (Lexington Avenue),San Diego naming pass (check)
+SDG,rename,community,41740-SD021-03,Downtown El Cajon,San Diego naming pass (check)
+SDG,rename,community,41740-SD021-04,El Cajon (Parkway Plaza),San Diego naming pass (check)
+SDG,rename,community,41740-SD021-05,El Cajon (East Main Street),San Diego naming pass (check)
+SDG,rename,community,41740-SD021-07,El Cajon (Granite Hills High School),San Diego naming pass (check)
+SDG,rename,community,06073-02-07329-03,Otay Ranch (Otay Ranch High School),San Diego naming pass (check)
+SDG,rename,community,06073-02-07329-04,Rolling Hills Ranch & San Miguel Ranch,San Diego naming pass (check)
+SDG,rename,community,06073-02-07329-06,Otay Ranch (Heritage Park),San Diego naming pass (check)
+SDG,rename,community,06073-02-07329-07,Otay Ranch Village 2 & Escaya,San Diego naming pass (check)
+SDG,rename,community,06073-02-07330-05,Castle Park,San Diego naming pass
+SDG,rename,community,06073-02-07330-06,Hilltop,San Diego naming pass (check)
+SDG,rename,community,06073-02-07330-07,Otay Town,San Diego naming pass (check)
+SDG,rename,community,41740-SD003-01,Chula Vista Bayfront,San Diego naming pass (check)
+SDG,rename,community,41740-SD003-02,Downtown Chula Vista,San Diego naming pass
+SDG,rename,community,41740-SD003-03,Chula Vista (Chula Vista High School),San Diego naming pass (check)
+SDG,rename,community,41740-SD003-04,Harborside,San Diego naming pass (check)
+SDG,rename,community,41740-SD003-05,Chula Vista (Kennedy Park),San Diego naming pass (check)
+SDG,rename,community,41740-SD003-06,Lynwood Hills,San Diego naming pass
+SDG,rename,community,41740-SD003-07,Sunbow,San Diego naming pass (check)
+SDG,rename,community,41740-SD003-08,Terra Nova,San Diego naming pass (check)
+SDG,rename,community,41740-SD003-09,Rancho del Rey,San Diego naming pass
+SDG,rename,community,41740-SD003-10,Eastlake Shores & Eastlake Hills,San Diego naming pass (check)
+SDG,rename,community,41740-SD003-11,Eastlake Greens & Windingwalk,San Diego naming pass (check)

@@ -466,6 +466,43 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.21 (2026-12-25): the San Diego review
+
+Source: the metro-by-metro review of San Diego (`regions/pilot/sdg_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/R82aWAGiVbiddBiCH1WXGs). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names". The first install failed the name check (district and sub-metro
+both "Northern San Diego") and its repair moved National City into the Chula Vista district (National City does not
+touch Otay Mesa, San Ysidro & Imperial Beach); it was removed before anything downstream, the district renamed and the
+South Bay split made explicit, and the owner kept two South Bay districts with the small southern one (161k, under
+the review checker's 200k, above the installer's 100k). Edits in `regions/pilot/out52/edits/a_sandiego.csv`
+(`sdg_review/to_edits.py`), checked and applied by `fix52.py` (179 edits, 0 errors, 1 new problem: that small district).
+
+**What changed**
+- **Sub-metros (5, was 2):** Central San Diego (501k: Downtown, Mid-City & Southeast), Northern San Diego (`41740-S07`,
+  827k), South Bay (`41740-S08`, 499k), East County (`41740-S09`, 531k) and North County (924k), in place of Central,
+  South Bay & East County (2.19M, vote spread 23.7) and North County (1.09M).
+- **Districts (9, was 6):** San Diego: Coast & Clairemont (377k) and San Diego: Mira Mesa & Rancho Bernardo (450k, with
+  Navajo & Tierrasanta, Scripps Ranch and Black Mountain Ranch from North County) in place of San Diego: Coast, Mira
+  Mesa & Clairemont (663k); North County Coastal (459k) and North County Inland (465k); La Mesa, El Cajon & Spring Valley
+  (290k) and Santee, Lakeside & the Backcountry (241k) in place of East County (531k, 21.3); Chula Vista & National City
+  (338k) and Otay Mesa, San Ysidro & Imperial Beach (161k, with Coronado). Average vote spread inside districts 12.5 to
+  10.5.
+- **Sub-districts:** Chula Vista as Downtown, Castle Park & Otay and Eastlake & Otay Ranch; Downtown, Uptown & North Park
+  as Downtown & Uptown and North Park & Logan Heights; Jamul and Rancho San Diego with the backcountry; Clairemont Mesa
+  with Linda Vista & Clairemont; Black Mountain Ranch with Rancho Bernardo & Scripps Ranch.
+- **Names:** all 144 compass-style or qualified community names replaced by two naming agents (the city of San Diego
+  and the rest of the county); 83 flagged for a local check (web pages were mostly blocked). Misplaced labels
+  corrected (the four downtown parts, Rancho del Rey for "Sunnyside", Rolling Hills Ranch for "Eastlake Greens").
+
+**Install** (`install52.sh`: `prep52.py`, `release30.py` with `GEO_VERSION=3.21 PILOT_OUT=out52r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 614 tracts changed piece; frozen as pieces release 3.21.
+Result: 137 sub-metros, 655 districts (652 outside Puerto Rico), 2,197 sub-districts, 13,681 community areas, 3,606
+atlas units (3,528 outside Puerto Rico: 2,973 counties whole and 171 counties as 555 pieces).
+
+**Downstream** as in 3.20 (`OLD_RELEASE=3.20 NEW_RELEASE=3.21`, old units in `regions/pilot/base320/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; map files changed only in San Diego, and no list places moved; all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v404-v409 (six parts, the viewer code last), 2026-12-25.
+
 ## Geography release 3.20 (2026-12-25): the Minneapolis-St. Paul review
 
 Source: the metro-by-metro review of Minneapolis-St. Paul (`regions/pilot/msp_review/`: diagnostics, draft builder,
