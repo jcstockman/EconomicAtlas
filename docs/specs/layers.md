@@ -1299,3 +1299,4 @@ map key's ⇄ button, after the swatches, reverses any one-way ramp (counts' blu
 viewer in the dark theme can have dark = high (or pale = high in the light theme). Default unchanged: deep = high in the
 light theme, bright = high in the dark one. Hidden for diverging, fixed-band and vote colours and outcomes option B. Kept in
 the browser (`localStorage` `mv-ramp-rev`), not in links.
+Published as atlas v412 (index.html, metro-view.js, registry, manifest), 2026-12-25.
