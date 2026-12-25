@@ -1253,3 +1253,5 @@ business centres and employment districts.
   The CSV download was already there.
 
 All from data the viewer already loads; no new files.
+
+Published as atlas v410 (index.html, metro-view.js, registry, manifest), 2026-12-25.
