@@ -466,6 +466,43 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.20 (2026-12-25): the Minneapolis-St. Paul review
+
+Source: the metro-by-metro review of Minneapolis-St. Paul (`regions/pilot/msp_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/KhVVWiM8Kha8uzLTbjSwvk). The owner asked for all six first-pass
+proposals to be drafted and saved the verdict "draft, all names", then reworked the suburbs around Minneapolis through
+eight layouts on the page (Golden Valley and Brooklyn Center "seem to have more in common with St. Louis Park than with
+Maple Grove") and chose layout H, with Plymouth kept whole: Maple Grove, Otsego & Lake Minnetonka has 259,899
+residents, 101 under the review's 260k target for a metro of this size; the installer's floor is 100k. Edits in
+`regions/pilot/out51/edits/a_minneapolis.csv` (`msp_review/to_edits.py`, `build.variant('outerbp2')`), checked and
+applied by `fix51.py` (122 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (5, was 2):** Minneapolis & Inner Ring (793k, vote spread 16.4), West Metro (`33460-S09`, 849k),
+  Anoka & the Northern Exurbs (`33460-S10`, 666k), St. Paul & Ramsey County (596k) and Dakota, Washington & St. Croix
+  (`33460-S11`, 886k), in place of Minneapolis & West Metro (2.36M, 37.7) and St. Paul & East Metro (1.43M, 25.4).
+- **Districts (11, was 10):** Brooklyn Park, St. Louis Park & Edina (357k, 8.4: Brooklyn Park, Brooklyn Center,
+  Crystal, New Hope, Robbinsdale, Golden Valley, St. Louis Park, Hopkins, Edina, Richfield); Bloomington, Eden Prairie
+  & Plymouth (286k, 4.1, with Minnetonka); Maple Grove, Otsego & Lake Minnetonka (260k, with St. Michael, Albertville &
+  Otsego from Wright County); Scott & Carver (303k), in place of Northwest Metro (456k, 23.9), Bloomington, Scott &
+  Carver (392k, 23.1) and Edina, Plymouth & Eden Prairie; Fridley & Columbia Heights with suburban Ramsey as
+  Roseville, Fridley & White Bear Lake (290k, was 235k). Average vote spread inside districts 15.9 to 12.7.
+- **Sub-districts:** Minneapolis in five (North, Northeast & University, Downtown, Phillips & Powderhorn, Southwest,
+  Longfellow & Nokomis) in place of two of 225k and 211k.
+- **Names:** 87 of 95 compass-style or qualified community names replaced by two naming agents, plus six official
+  names written with plain hyphens ("Hamline-Midway", "Summit-University", "Near North & Harrison"); 60 flagged for a
+  local check. Minneapolis's follow its neighbourhoods, St. Paul's its planning districts; misplaced labels corrected
+  (the merged "Downtown St. Paul & Frogtown" and "Union Park & Summit Hill" parts, Keewaydin and Northrop, the east side
+  of St. Cloud).
+
+**Install** (`install51.sh`: `prep51.py`, `release30.py` with `GEO_VERSION=3.20 PILOT_OUT=out51r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 296 tracts changed piece; Anoka County is now split into
+pieces (Fridley and Columbia Heights in the Ramsey sub-metro); frozen as pieces release 3.20. Result: 134 sub-metros,
+652 districts (649 outside Puerto Rico), 2,195 sub-districts, 13,681 community areas, 3,603 atlas units (3,525 outside
+Puerto Rico: 2,973 counties whole and 171 counties as 552 pieces).
+
+**Downstream** as in 3.19 (`OLD_RELEASE=3.19 NEW_RELEASE=3.20`, old units in `regions/pilot/base319/`).
+
 ## Geography release 3.19 (2026-12-24): the Seattle review
 
 Source: the metro-by-metro review of Seattle-Tacoma (`regions/pilot/sea_review/`: diagnostics, draft builder, naming
