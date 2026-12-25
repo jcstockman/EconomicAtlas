@@ -32,7 +32,7 @@ svg.m{width:100%;height:auto;display:block}
 </style>
 <header class="band"><div class="in">
 <h1>Colour that says what an indicator means</h1>
-<p>Today every Context and Outcomes indicator shades on the same blue, so poverty, income and parkland all look alike. The proposal gives each kind of measure its own ramp: teal where more is better, red for hardship, diverging ramps where a value has a natural middle, and the subject’s own colour elsewhere. Classes and scales stay as they are.</p>
+<p>Today every Context and Outcomes indicator shades on the same blue, so poverty, income and parkland all look alike. The proposal gives each kind of measure its own ramp: teal where more is better, red for hardship, diverging purple–green ramps where a value has a natural middle, and the subject’s own colour elsewhere. Classes and scales stay as they are.</p>
 </div></header>
 <section class="band"><div class="in">
 <h2>San Diego’s community areas, today and proposed</h2>
@@ -40,10 +40,10 @@ svg.m{width:100%;height:auto;display:block}
 <div class="grid" id="maps"></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in">
-<h2>One choice for outcomes</h2>
+<h2>Outcomes: both, with a toggle in the map key</h2>
 <div class="opt">
-<div><h3>A. Hue by direction (recommended)</h3><p>Better-when-higher measures run pale to deep teal; hardship measures run pale to deep red. Darker always means more, as in every other ramp, and the hue tells you whether more is good.</p></div>
-<div><h3>B. Above or below the national middle</h3><p>One diverging ramp for all outcomes: teal where an area is better off than the middle class nationally, orange where it is worse, neutral in the middle seventh. Reads as good or bad at a glance, but “this metro” scales recentre it on the metro.</p></div>
+<div><h3>A. Hue by direction (the default)</h3><p>Better-when-higher measures run pale to deep teal; hardship measures run pale to deep red. Darker always means more, as in every other ramp, and the hue tells you whether more is good.</p></div>
+<div><h3>B. Above or below the national middle</h3><p>One diverging ramp for all outcomes: green where an area is better off than the middle class nationally, purple where it is worse, neutral in the middle seventh. Reads as good or bad at a glance, but “this metro” scales recentre it on the metro.</p></div>
 </div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="in">
@@ -60,9 +60,9 @@ const dark = () => { const t = document.documentElement.dataset.theme; return t 
 const N = 7, BG = '#111417';
 const seqL = (a, b) => d3.quantize(d3.interpolateLab(a, b), N);
 const seqD = (a, b) => d3.quantize(d3.interpolateLab(d3.interpolateLab(b, BG)(0.45), a), N);
-const DIV = { change: { e: [-5, -2, 0, 2, 5, 10], c: ['#7a4a1c', '#b4834c', '#e3cfae', '#cfe6df', '#87c3b4', '#3a8f80', '#0f5a50'], l: ['below −5%', '−5 to −2', '−2 to 0', '0 to 2', '2 to 5', '5 to 10', '10% or more'] },
+const DIV = { change: { e: [-5, -2, 0, 2, 5, 10], c: ['#6a2c7a', '#9a6aae', '#d2bfdc', '#e3ecd9', '#9dce95', '#4d9a4f', '#1c5e2b'], l: ['below −5%', '−5 to −2', '−2 to 0', '0 to 2', '2 to 5', '5 to 10', '10% or more'] },
   jpr: { e: [0.35, 0.5, 0.8, 1.25, 2, 4], c: ['#5a1f0a', '#7b2d10', '#c46a2a', '#e9d9a8', '#7fb3c9', '#1f5f86', '#123e5c'], l: ['under 0.35', '0.35–0.5', '0.5–0.8', '0.8–1.25', '1.25–2', '2–4', '4 or more'] } };
-const OPTB = ['#8a3b12', '#c8733a', '#efc39a', '#e7e3d9', '#9fd0c4', '#3f9a8a', '#0b5a50'];
+const OPTB = ['#6a2c7a', '#9a6aae', '#d2bfdc', '#ecebe6', '#9dce95', '#4d9a4f', '#1c5e2b'];
 const BLUE = ['#b7d3f6', '#86b6ef', '#5598e7', '#2a78d6', '#1c5cab', '#104281'], blue = () => d3.quantize(d3.interpolateRgbBasis(dark() ? [...BLUE].reverse().map((c, i) => i < 2 ? d3.interpolateLab(c, BG)(0.3) : c) : BLUE), N + 2).slice(1, N + 1);
 const famRamp = k => { const f = D.fam[k]; return f[1] ? (dark() ? seqD(f[1], f[2]) : seqL(f[1], f[2])) : null; };
 // projection

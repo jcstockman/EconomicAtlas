@@ -29,7 +29,7 @@
   const COMM = { loading: new Map(), files: new Map(), feats: new Map(), byId: new Map(), byParent: new Map(), peers: new Map(), peerLoading: new Map(),
     all: null, allLoading: null, metroOf: new Map(), idsByMetro: new Map() };   // all: every area's values (communities/all.json), for scales over all metros
   let indLoading = null;
-  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', catSel: null, ctrSel: null, empSel: null, wview: 'type', polyHl: null, race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, scale: 'national', tab: 'profile', ls: { a: 'metros', t: 'hood', s: 'pop' }, cmp: [], wsort: { k: 'j', dir: -1 }, wOpen: false, ptHl: null };
+  const state = { cbsa: null, level: 'district', sel: null, shade: 'group', catSel: null, ctrSel: null, empSel: null, wview: 'type', polyHl: null, race: true, sort: null, lines: false, norm: { ind: 'none', pil: 'pop' }, oramp: 'dir', scale: 'national', tab: 'profile', ls: { a: 'metros', t: 'hood', s: 'pop' }, cmp: [], wsort: { k: 'j', dir: -1 }, wOpen: false, ptHl: null };
   // map detail (release 2.2; transport layers and classed institutions 2026-12-11): one main file per metro (data/places/layers/<cbsa>.json,
   // regions/atlas/build_map_layers.py) loaded when any layer is on; parks and the highway and rail lines come in bundles of
   // metros (land-<nn>.json, lines-<nn>.json) loaded when their layer is turned on
@@ -473,6 +473,7 @@
     if (state.norm.ind !== 'none') o.push('ni=' + state.norm.ind);
     if (state.norm.pil !== 'pop') o.push('np=' + state.norm.pil);
     if (state.peerSet && state.peerSet !== 'overall') o.push('ps=' + state.peerSet);
+    if (state.oramp === 'mid') o.push('or=mid');
     const dOn = DETAIL.filter(([k]) => detail[k]).map(([k]) => k);   // map detail layers in links (typologies release A), when not the default
     if (dOn.join(':') !== 'water:centres') o.push('d=' + (dOn.join(':') || 'none'));
     if (state.catSel != null && catShade()) o.push('c=' + state.catSel);   // a category picked in a categorical legend
@@ -547,7 +548,42 @@
   // resident (per 1,000 residents, or dollars per resident; pillars: intensity, the area's share of US points over its share
   // of US residents), per square mile (pillars: per 1,000 square miles), or as a share of its metro's total.
   const CLASSES = 7;
-  const ramp = () => { const ip = seq(); return d3.range(CLASSES).map(i => ip(0.1 + 0.9 * i / (CLASSES - 1))); };
+  // indicator colour ramps (owner's request, 2026-12-25): the colour says what an indicator means (mock-up docs/mockups/indicator-ramps.html;
+  // docs/mockups/ramp_a11y.py checks every ramp, light and dark, under simulated protanopia, deuteranopia and tritanopia). Counts, pillar
+  // points and anything not listed keep the blue; the presidential margin keeps its red-blue bands.
+  const RF = { good: ['#dcf1ea', '#00564c'], hard: ['#fde6d2', '#8a1c14'], ineq: ['#ebe4f4', '#46267a'], housing: ['#f5ebcf', '#6a4413'], people: ['#f6e2ee', '#6c1d59'],
+    parks: ['#e3f1d8', '#2b5d1c'], inst: ['#e5e9ee', '#2e3c4c'], commute: ['#e2e6f6', '#24317a'], industry: ['#e1eef0', '#174a52'], relig: ['#f6e3d8', '#783216'] };
+  const GOOD = new Set(['median_hh_income', 'pc_personal_income', 'acs_income_per_resident', 'share_hh_inc_200k', 'share_bachelors', 'lf_participation', 'prime_age_employment', 'life_expectancy', 'upward_mobility']);
+  const HARD = new Set(['poverty_rate', 'child_poverty_rate', 'share_income_transfers', 'share_hh_inc_under25k', 'unemployment_rate', 'share_uninsured', 'share_rent_burdened',
+    'places_obesity', 'places_diabetes', 'places_smoking', 'places_mental_distress', 'places_depression', 'places_poor_health']);
+  const RACE_HUE = { share_hispanic: '#d9822b', share_nh_white: '#8aa4b8', share_nh_black: '#6b4c9a', share_nh_asian: '#3a9e8f', share_nh_aian: '#c9b26b', share_nh_nhpi: '#c9b26b', share_nh_other: '#c9b26b', share_nh_two: '#c9b26b' };
+  const SETTLE_ST = { share_settle_urban: 1, share_settle_dense_suburb: 3, share_settle_suburb: 5, share_settle_exurb: 7, share_settle_small_town: 8, share_settle_rural: 9 };
+  const famOf = id => GOOD.has(id) || id === 'qcew_avg_weekly_wage' || id === 'gdp_per_job' ? 'good' : HARD.has(id) ? 'hard' : id === 'gini_income' || id === 'turnout_2024' ? 'ineq'
+    : id === 'median_home_value' || id === 'share_owner_occupied' ? 'housing' : ['share_under18', 'share_65plus', 'share_foreign_born'].includes(id) ? 'people'
+    : id === 'share_land_parks' ? 'parks' : id === 'share_land_institutional' ? 'inst' : ['share_no_vehicle', 'share_work_home', 'mean_commute_min'].includes(id) ? 'commute'
+    : id.startsWith('share_jobs_') ? 'industry' : id.startsWith('rel_') ? 'relig' : null;
+  // outcomes, option B: purple below the national middle, neutral in the middle seventh, green above (better off), whichever way the measure runs
+  const DIV7 = ['#6a2c7a', '#9a6aae', '#d2bfdc', '#ecebe6', '#9dce95', '#4d9a4f', '#1c5e2b'];
+  // fixed bands where a value has a natural middle: population change at zero (purple loss, green growth), jobs per employed resident at
+  // one, in the jobs-housing role colours (bedroom to employment centre)
+  const FIXED = {
+    pop_change_2020_25: { e: [-5, -2, 0, 2, 5, 10], c: ['#6a2c7a', '#9a6aae', '#d2bfdc', '#e3ecd9', '#9dce95', '#4d9a4f', '#1c5e2b'], l: ['below −5%', '−5 to −2%', '−2 to 0%', '0 to 2%', '2 to 5%', '5 to 10%', '10% or more'],
+      note: 'Fixed bands at zero, the same for every area and metro: purple for a loss of residents, green for a gain.' },
+    jobs_per_employed_resident: { e: [0.35, 0.5, 0.8, 1.25, 2, 4], c: ['#5a1f0a', '#7b2d10', '#c46a2a', '#e9d9a8', '#7fb3c9', '#1f5f86', '#123e5c'], l: ['under 0.35', '0.35–0.5', '0.5–0.8', '0.8–1.25', '1.25–2', '2–4', '4 or more'],
+      note: 'Fixed bands centred on one job per employed resident, the same for every area and metro, in the jobs-housing role colours: brown where residents far outnumber jobs (bedroom areas), blue where jobs do (employment centres).' } };
+  const darkUI = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  const seq7 = (a, b) => darkUI() ? d3.quantize(d3.interpolateLab(d3.interpolateLab(b, tok('--page') || '#0f0f0e')(0.45), a), CLASSES) : d3.quantize(d3.interpolateLab(a, b), CLASSES);
+  const hue7 = c => { const L = d3.lab(c); if (L.l > 45) L.l = 45; return seq7(d3.interpolateLab(c, '#fff')(0.85), L.formatHex()); };
+  const oFam = () => { const s = state.shade, id = s.slice(2); return s.startsWith('i:') && (GOOD.has(id) || HARD.has(id)) ? (GOOD.has(id) ? 'good' : 'hard') : null; };
+  function shadeRamp() {
+    const s = state.shade; if (!s.startsWith('i:') || !IND || shadeIsCount()) return null;
+    const id = s.slice(2), o = oFam();
+    if (o && state.oramp === 'mid') return o === 'good' ? DIV7 : [...DIV7].reverse();
+    if (RACE_HUE[id]) return hue7(RACE_HUE[id]);
+    if (SETTLE_ST[id] != null) return hue7(tok(ST_COL[SETTLE_ST[id]]));
+    const f = RF[famOf(id)]; return f ? seq7(f[0], f[1]) : null;
+  }
+  const ramp = () => { const r = shadeRamp(); if (r) return r; const ip = seq(); return d3.range(CLASSES).map(i => ip(0.1 + 0.9 * i / (CLASSES - 1))); };
   function classScale(refVals) {
     const q = d3.scaleQuantile().domain(refVals).range(ramp());
     return { q, refVals, th: [d3.min(refVals), ...q.quantiles(), d3.max(refVals)], c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
@@ -755,6 +791,12 @@
       sc = { q, th: [-100, ...VOTE_BANDS, 100], vote: true, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
       return { val, sc, ref: 'fixed bands', label, f, col, note, norm };
     }
+    const fx = state.shade.startsWith('i:') && norm === 'none' && FIXED[state.shade.slice(2)];
+    if (fx) {
+      const q = d3.scaleThreshold().domain(fx.e).range(fx.c);
+      sc = { q, th: [null, ...fx.e, null], lab: fx.l, span: `${fx.l[0]} to ${fx.l[CLASSES - 1]}`, fixedNote: fx.note, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
+      return { val, sc, ref: 'fixed bands', label, f, col, note, norm };
+    }
     if (fixedShade()) {   // comparisons off: fixed bands, the same for every area and metro, no quantiles
       const q = d3.scaleThreshold().domain(RACE_BANDS).range(ramp());
       sc = { q, th: [0, ...RACE_BANDS, 100], fixed: true, c: v => v == null || !isFinite(v) ? tok('--nodata') : q(v) };
@@ -911,10 +953,11 @@
         <div class="small">${esc(C.note)}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else if (sh) {
       const th = sh.sc.th;
-      els.legend.html(`<div class="lt">${esc(sh.label)}</div>
-        <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
-          <span class="pl-v">${sh.sc.vote ? 'R+30 or more to D+30 or more' : `${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}`}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
-        <div class="small">${sh.sc.vote ? `Fixed bands centred on an even result, the same for every area and metro: R+30 or more, R+15–30, R+5–15, within 5 points, D+5–15, D+15–30, D+30 or more (red: Republican lead; blue: Democratic lead). Margins are shares of all presidential votes; precinct results placed in census tracts.` : sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Compare by race and ethnicity is off (in the profile), so the shares are not ranked or placed against other areas.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
+      const of = oFam();
+      els.legend.html(`<div class="lt">${esc(sh.label)}</div>${of ? `<div class="small pl-oramp">Colours: <button type="button" class="lnk${state.oramp !== 'mid' ? ' on' : ''}" data-oramp="dir" aria-pressed="${state.oramp !== 'mid'}">by direction</button> · <button type="button" class="lnk${state.oramp === 'mid' ? ' on' : ''}" data-oramp="mid" aria-pressed="${state.oramp === 'mid'}">above or below the middle</button></div>` : ''}
+        <div class="row pl-ramp">${sh.sc.q.range().map((col, i) => `<span class="pl-sw" style="background:${col}" title="${esc(sh.sc.lab ? sh.sc.lab[i] : sh.f(th[i]) + ' to ' + sh.f(th[i + 1]))}"></span>`).join('')}
+          <span class="pl-v">${sh.sc.vote ? 'R+30 or more to D+30 or more' : sh.sc.span ? esc(sh.sc.span) : `${esc(sh.f(th[0]))} to ${esc(sh.f(th[CLASSES]))}`}</span><span><span class="pl-sw" style="background:var(--nodata)"></span> no value</span></div>
+        <div class="small">${of ? (state.oramp === 'mid' ? 'Green: better off than the middle seventh, purple: worse off, neutral: the middle seventh. ' : of === 'good' ? 'Deeper teal: better off. ' : 'Deeper red: more hardship. ') : ''}${sh.sc.fixedNote ? esc(sh.sc.fixedNote) + ' ' : ''}${sh.sc.fixedNote ? '' : sh.sc.vote ? `Fixed bands centred on an even result, the same for every area and metro: R+30 or more, R+15–30, R+5–15, within 5 points, D+5–15, D+15–30, D+30 or more (red: Republican lead; blue: Democratic lead). Margins are shares of all presidential votes; precinct results placed in census tracts.` : sh.sc.fixed ? `Fixed bands, the same for every area and every metro: ${RACE_BANDS.concat(100).map((b, i) => (i ? RACE_BANDS[i - 1] : 0) + '–' + b + '%').join(', ')} of residents. Compare by race and ethnicity is off (in the profile), so the shares are not ranked or placed against other areas.` : scaleNow() === 'metro' ? (sh.sc.metroQ ? `Rescaled to this metro: sevenths of ${sh.ref}.` : `Rescaled to this metro: seven equal steps from the lowest to the highest of ${sh.ref}.`) : scaleNow() === 'metros' || scaleNow() === 'size' ? `${scaleNow() === 'metros' ? 'All metros' : 'Similar size'}: sevenths of ${sh.ref} (no rural areas).` : `National classes: sevenths of ${sh.ref}.`} Hover a swatch for its range.${sh.note ? ' ' + sh.note : ''}${sh.pil ? (window.AtlasGeo.native[sh.pid] ? ' Built on atlas units: points placed in pieces and subareas from the pillar\u2019s own sites.' : ' Points in county pieces are keyed (estimated).') : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>`);
     } else {
       els.legend.html(`<div class="lt">${m.big ? 'Sub-Metros' : 'Districts'}</div><div class="row">${m.big ? `<span class="sw"><i class="ln" style="background:var(--ink)"></i>Sub-Metro boundary</span>` : ''}${lv === 'unit' ? `<span class="sw"><i class="ln" style="background:var(--ink-2);height:1.5px"></i>District boundary</span>` : ''}</div>
         <div class="small">Colour: ${m.big ? 'sub-metro' : 'district'}, matching the table.${lv !== 'unit' ? ' Numbers are the last digits of the area ID.' : ''}${dropped ? ' Inhabited offshore islands lie outside this frame.' : ''}</div>
@@ -960,6 +1003,7 @@
     // click to filter (typologies): a type in a categorical shade, a centre function, an employment-district type; again to clear
     els.legend.selectAll('[data-ci]').on('click', function () { const i = +this.dataset.ci; state.catSel = state.catSel === i ? null : i; redraw(); });
     els.legend.selectAll('[data-catall]').on('click', () => { state.catSel = null; redraw(); });
+    els.legend.selectAll('[data-oramp]').on('click', function () { state.oramp = this.dataset.oramp === 'mid' ? 'mid' : 'dir'; redraw(); hashNow(); });
     els.legend.selectAll('[data-cf]').on('click', function () { state.ctrSel = state.ctrSel === this.dataset.cf ? null : this.dataset.cf; redraw(); });
     els.legend.selectAll('[data-et]').on('click', function () { state.empSel = state.empSel === this.dataset.et ? null : this.dataset.et; redraw(); });
     els.legend.selectAll('select.pl-wvs').on('change', function () { state.wview = WV[this.value] ? this.value : 'type'; redraw(); });
@@ -1789,6 +1833,7 @@
       if (ok(o.ni)) state.norm.ind = o.ni;
       if (ok(o.np)) state.norm.pil = o.np;
       if (ok(o.ps)) state.peerSet = o.ps;
+      state.oramp = o.or === 'mid' ? 'mid' : 'dir';
       state.cmp = cmpFromHash(o.k);
       const lp = /^([a-z_]+)\.([a-z]+)\.(pop|jobs|name|i\d{1,2})$/.exec(o.ls || '');
       if (lp && LS_A.some(a => a[0] === lp[1]) && LS_T[lp[2]]) { state.ls = { a: lp[1], t: lp[2], s: lp[3] }; state.tab = 'lists'; } else state.tab = o.tb === 'areas' ? 'areas' : 'profile';

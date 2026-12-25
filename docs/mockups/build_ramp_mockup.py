@@ -23,7 +23,7 @@ FAM = {
   'wage':     ('Pay and productivity', '#dcf1ea', '#00564c', 'Weekly wage and output per job, on the “better when higher” teal.'),
   'turnout':  ('Turnout', '#ebe4f4', '#46267a', 'Turnout in 2024.'),
   'relig':    ('Religion', '#f6e3d8', '#783216', 'Adherents, each tradition and congregations per 10,000 residents.'),
-  'change':   ('Change', None, None, 'Diverging at zero, brown for loss and teal for growth, in fixed bands: below −5%, −5 to −2, −2 to 0, 0 to 2, 2 to 5, 5 to 10, 10% or more.'),
+  'change':   ('Change', None, None, 'Diverging at zero, purple for loss and green for growth (chosen over brown–teal after the accessibility check), in fixed bands: below −5%, −5 to −2, −2 to 0, 0 to 2, 2 to 5, 5 to 10, 10% or more.'),
   'jpr':      ('Jobs per employed resident', None, None, 'Diverging at 1, in the jobs-housing role colours: under 0.35, 0.35–0.5, 0.5–0.8, 0.8–1.25, 1.25–2, 2–4, 4 or more.'),
   'vote':     ('Presidential margin', None, None, 'Unchanged: red to blue, fixed bands centred on an even result.'),
 }

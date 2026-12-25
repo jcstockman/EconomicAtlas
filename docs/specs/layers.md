@@ -1255,3 +1255,39 @@ business centres and employment districts.
 All from data the viewer already loads; no new files.
 
 Published as atlas v410 (index.html, metro-view.js, registry, manifest), 2026-12-25.
+
+## Metro Viewer: indicator colour ramps; local job momentum at every level (2026-12-25)
+
+Owner's request: "For Context and Outcomes indicators in Metro Viewer, propose indicator-specific color ramps. Carry Local
+job momentum to higher atlas levels." Mock-up: `docs/mockups/indicator-ramps.html` (built by `build_ramp_mockup.py`).
+
+**Ramps** (`metro-view.js` `shadeRamp`, `FIXED`). The colour says what an indicator means; classes and scales are unchanged.
+- Outcomes, two options with a toggle in the map key ("by direction" / "above or below the middle", `or=mid` in the link):
+  - A, the default: better-when-higher measures (median and per capita income, income per resident, $200k+ households,
+    bachelor's degrees, labour-force participation, prime-age employment, life expectancy, upward mobility) pale to deep
+    teal; hardship measures (poverty, child poverty, transfer income, under-$25k households, unemployment, uninsured, rent
+    burden, the six CDC PLACES measures) pale to deep red.
+  - B: one purple-neutral-green ramp over the same seven classes, green better off, whichever way the measure runs.
+- Fixed bands where a value has a natural middle: population change 2020-25 at zero (below −5%, −5 to −2, −2 to 0, 0 to
+  2, 2 to 5, 5 to 10, 10% or more; purple loss, green gain); jobs per employed resident at one (0.35, 0.5, 0.8, 1.25, 2, 4;
+  jobs-housing role colours).
+- Subject hues: housing (home value, owner share) brown; ages and foreign-born plum; parks green; institutional land
+  slate; getting to work indigo; industry shares dark cyan; Gini and turnout purple; religion sienna; weekly wage and GDP
+  per job on the teal. Race shares in their make-up bar colours (fixed bands kept when comparisons are off); settlement
+  shares in their settlement-type colours, darkened to at most L* 45 at the deep end.
+- Unchanged: counts and their normalized forms, pillar points and the typologies keep their colours; the presidential
+  margin keeps its red-blue bands.
+- Dark theme: each sequential ramp runs from a dim version of its deep colour up to its pale one.
+- Accessibility (`docs/mockups/ramp_a11y.py`, report in `ramp_a11y.txt`): every ramp in light and dark, normal vision and
+  simulated protanopia, deuteranopia and tritanopia (Machado et al. 2009). Sequential ramps keep neighbouring classes at
+  least 6.2 CIEDE2000 apart under every simulation. The proposed brown-teal (change) and orange-teal (outcomes B)
+  diverging ramps fell to 17 between their ends (protanopia) and 5.9 between neighbours, so both use purple-green
+  (ends 35+, neighbours 12.8+). Same-hue pairs that look alike under colour-vision deficiency (housing and religion,
+  teal and industry) are never on one map.
+
+**Local job momentum** (`regions/typologies/local_momentum.py`): the same LODES 8 tract jobs (2019 and 2024) summed into
+every district (650), sub-metro (137), metro (111) and atlas unit (3,498, nationwide), graded against the covered metros'
++5.6%. Puerto Rico has no LODES file and Alaska no 2019 file. An area whose tracts end in different years (a metro reaching
+into Michigan, whose latest file is 2021) carries each tract to 2024 by the covered metros' change before summing.
+Community-area and sub-district results are unchanged byte for byte. `types.json` carries the new levels; the shade works
+at every level and the profile shows the grade; `check_typologies.py` checks the counts.
