@@ -183,6 +183,8 @@ VARIANTS = {   # the owner's question (2026-12-24): does North Hennepin belong w
     'ring': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23', 'P-D-SW']), 'P-S-SW': ('West Metro', ['D26', 'D25'])},
     # owner's last proposal (2026-12-24): Minnetonka, Eden Prairie and Bloomington out of the inner ring
     'outer': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
+    # owner's follow-up (2026-12-24): F with Brooklyn Park in the inner ring
+    'outerbp': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
 }
 
 DISTRICTS = {
@@ -192,6 +194,9 @@ DISTRICTS = {
     'outer': {'D23': ('Golden Valley, St. Louis Park & Edina', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Edina & Richfield')),
               'P-D-SW': ('Bloomington, Eden Prairie & Minnetonka', ('Bloomington', 'Eden Prairie', 'Minnetonka', 'Lake Minnetonka, Medina & Corcoran')),
               'D26': ('Brooklyn Park, Maple Grove & Plymouth', ('Brooklyn Park', 'Maple Grove', 'Plymouth'))},
+    'outerbp': {'D23': ('Brooklyn Park, St. Louis Park & Edina', ('Brooklyn Center, Crystal & Golden Valley', 'St. Louis Park & Hopkins', 'Edina & Richfield', 'Brooklyn Park')),
+                'P-D-SW': ('Bloomington, Eden Prairie & Minnetonka', ('Bloomington', 'Eden Prairie', 'Minnetonka')),
+                'D26': ('Maple Grove, Plymouth & Lake Minnetonka', ('Maple Grove', 'Plymouth', 'Lake Minnetonka, Medina & Corcoran'))},
 }
 
 def variant(v):
