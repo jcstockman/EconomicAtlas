@@ -503,6 +503,8 @@ Puerto Rico: 2,973 counties whole and 171 counties as 552 pieces).
 
 **Downstream** as in 3.19 (`OLD_RELEASE=3.19 NEW_RELEASE=3.20`, old units in `regions/pilot/base319/`).
 
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; map files changed only in Minneapolis-St. Paul, and the 13 list places that moved all stayed in Minneapolis (downtown firms and hospitals into Minneapolis: Downtown, Phillips & Powderhorn; the Mississippi recreation area's shares); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v398-v403 (six parts, the viewer code last), 2026-12-25.
+
 ## Geography release 3.19 (2026-12-24): the Seattle review
 
 Source: the metro-by-metro review of Seattle-Tacoma (`regions/pilot/sea_review/`: diagnostics, draft builder, naming
