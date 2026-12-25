@@ -5614,12 +5614,12 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 26900-SD020-01,26900,Linden Wood & Hill Valley,5492,13191,481,0.42,0.036,0.088,Bedroom,Low
 27003-01301-03,33460,Andover,6651,18772,1289,0.35,0.069,0.194,Bedroom,Moderate
 27003-01301-04,33460,Ham Lake,4344,8867,500,0.49,0.056,0.115,Bedroom,Moderate
-27003-01302-03,33460,North Coon Rapids,9715,16666,900,0.58,0.054,0.093,Residential,Moderate
-27003-01302-04,33460,South Coon Rapids,16425,18059,1296,0.91,0.072,0.079,Balanced,Moderate
+27003-01302-03,33460,Riverdale,9715,16666,900,0.58,0.054,0.093,Residential,Moderate
+27003-01302-04,33460,Coon Rapids (Coon Rapids Blvd),16425,18059,1296,0.91,0.072,0.079,Balanced,Moderate
 27003-01302-06,33460,Columbia Heights,5224,11499,487,0.45,0.042,0.093,Bedroom,Moderate
-27003-01303-01,33460,Northwest Blaine,3724,9918,407,0.38,0.041,0.109,Bedroom,Moderate
-27003-01303-02,33460,Northeast Blaine,3152,10104,267,0.31,0.026,0.085,Bedroom,Very low
-27003-01303-03,33460,Southwest Blaine,3866,11475,229,0.34,0.02,0.059,Bedroom,Very low
+27003-01303-01,33460,Blaine (Highway 65),3724,9918,407,0.38,0.041,0.109,Bedroom,Moderate
+27003-01303-02,33460,Blaine (Radisson Road),3152,10104,267,0.31,0.026,0.085,Bedroom,Very low
+27003-01303-03,33460,Blaine (Northtown),3866,11475,229,0.34,0.02,0.059,Bedroom,Very low
 27003-01303-05,33460,Lino Lakes & Centerville,5244,14260,777,0.37,0.054,0.148,Bedroom,Moderate
 27019-01,33460,Watertown,1576,6078,538,0.26,0.089,0.341,Bedroom,High
 27019-02,33460,Waconia,8322,7726,1633,1.08,0.211,0.196,Balanced,High
@@ -5629,53 +5629,53 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 27025-02,33460,North Branch,3980,6609,989,0.6,0.15,0.248,Residential,High
 27037-01701-01,33460,Mendota Heights,13169,5907,391,2.23,0.066,0.03,Employment centre,Moderate
 27037-01701-02,33460,West St. Paul,7981,10243,851,0.78,0.083,0.107,Residential,High
-27037-01701-03,33460,Northwest Eagan,18556,16048,1162,1.16,0.072,0.063,Balanced,Moderate
-27037-01701-04,33460,South Eagan,5133,10135,305,0.51,0.03,0.059,Residential,Low
-27037-01701-05,33460,East Eagan,24031,10681,886,2.25,0.083,0.037,Employment centre,High
+27037-01701-03,33460,Cedar Grove,18556,16048,1162,1.16,0.072,0.063,Balanced,Moderate
+27037-01701-04,33460,Blackhawk & Thomas Lake,5133,10135,305,0.51,0.03,0.059,Residential,Low
+27037-01701-05,33460,Eagan (Wescott Road),24031,10681,886,2.25,0.083,0.037,Employment centre,High
 27037-01702-01,33460,South St. Paul,6087,10635,711,0.57,0.067,0.117,Residential,Moderate
-27037-01702-02,33460,West Inver Grove Heights,3432,6562,147,0.52,0.022,0.043,Residential,Very low
-27037-01702-03,33460,East Inver Grove Heights,7767,11957,942,0.65,0.079,0.121,Residential,Moderate
+27037-01702-02,33460,Inver Grove Heights (Argenta Trail),3432,6562,147,0.52,0.022,0.043,Residential,Very low
+27037-01702-03,33460,Inver Grove Heights (Cahill Ave),7767,11957,942,0.65,0.079,0.121,Residential,Moderate
 27037-01702-05,33460,Hastings,8126,12157,2904,0.67,0.239,0.357,Residential,High
-27037-01703-01,33460,Northeast Burnsville,10921,9459,595,1.15,0.063,0.054,Balanced,Moderate
-27037-01703-02,33460,Southwest Burnsville,14050,11620,797,1.21,0.069,0.057,Balanced,Moderate
-27037-01703-03,33460,Central Burnsville,10771,10516,509,1.02,0.048,0.047,Balanced,Moderate
-27037-01703-04,33460,Southwest Apple Valley,3429,5782,243,0.59,0.042,0.071,Residential,Moderate
-27037-01703-05,33460,North Apple Valley,8780,14291,955,0.61,0.067,0.109,Residential,Moderate
-27037-01703-06,33460,Southeast Apple Valley,3923,7308,257,0.54,0.035,0.066,Residential,Low
-27037-01704-01,33460,West Lakeville,4340,8419,361,0.52,0.043,0.083,Residential,Moderate
-27037-01704-02,33460,Northeast Lakeville,2478,13132,272,0.19,0.021,0.11,Bedroom,Very low
-27037-01704-03,33460,South Lakeville,12871,18392,1894,0.7,0.103,0.147,Residential,High
+27037-01703-01,33460,Burnsville (Cliff Road),10921,9459,595,1.15,0.063,0.054,Balanced,Moderate
+27037-01703-02,33460,Burnsville (Crystal Lake),14050,11620,797,1.21,0.069,0.057,Balanced,Moderate
+27037-01703-03,33460,Burnsville (Heart of the City),10771,10516,509,1.02,0.048,0.047,Balanced,Moderate
+27037-01703-04,33460,Apple Valley (Hayes Park),3429,5782,243,0.59,0.042,0.071,Residential,Moderate
+27037-01703-05,33460,Apple Valley (Minnesota Zoo),8780,14291,955,0.61,0.067,0.109,Residential,Moderate
+27037-01703-06,33460,Apple Valley (Cobblestone Lake),3923,7308,257,0.54,0.035,0.066,Residential,Low
+27037-01704-01,33460,Lakeville (Kenwood Trail),4340,8419,361,0.52,0.043,0.083,Residential,Moderate
+27037-01704-02,33460,Lakeville (Cedar Ave),2478,13132,272,0.19,0.021,0.11,Bedroom,Very low
+27037-01704-03,33460,Downtown Lakeville & Lake Marion,12871,18392,1894,0.7,0.103,0.147,Residential,High
 27037-01704-04,33460,Farmington,5740,14386,1479,0.4,0.103,0.258,Bedroom,High
 27053-01-01601-02,33460,Champlin,6330,13132,647,0.48,0.049,0.102,Bedroom,Moderate
-27053-01-01602-01,33460,Southwest Maple Grove,1798,11053,201,0.16,0.018,0.112,Bedroom,Very low
-27053-01-01602-02,33460,West Maple Grove,12610,8424,456,1.5,0.054,0.036,Job-rich,Moderate
-27053-01-01602-03,33460,Northwest Plymouth,2185,8957,193,0.24,0.022,0.088,Bedroom,Very low
-27053-01-01602-04,33460,Northeast Plymouth,10022,11349,399,0.88,0.035,0.04,Balanced,Low
-27053-01-01602-05,33460,Southwest Plymouth,4857,8094,256,0.6,0.032,0.053,Residential,Low
-27053-01-01602-06,33460,Southeast Plymouth,39316,12480,1299,3.15,0.104,0.033,Employment centre,High
-27053-01-01603-01,33460,North Brooklyn Park,11610,12132,639,0.96,0.053,0.055,Balanced,Moderate
-27053-01-01603-03,33460,SW Brooklyn Park (South),12191,8398,366,1.45,0.044,0.03,Job-rich,Moderate
-27053-01-01603-04,33460,SW Brooklyn Park (North),7019,12765,581,0.55,0.046,0.083,Residential,Moderate
-27053-01-01603-05,33460,East Brooklyn Park,4447,12071,342,0.37,0.028,0.077,Bedroom,Very low
+27053-01-01602-01,33460,Maple Grove (Bass Lake Road),1798,11053,201,0.16,0.018,0.112,Bedroom,Very low
+27053-01-01602-02,33460,Maple Grove (Weaver Lake),12610,8424,456,1.5,0.054,0.036,Job-rich,Moderate
+27053-01-01602-03,33460,Plymouth (Wayzata High School),2185,8957,193,0.24,0.022,0.088,Bedroom,Very low
+27053-01-01602-04,33460,Plymouth (Schmidt Lake),10022,11349,399,0.88,0.035,0.04,Balanced,Low
+27053-01-01602-05,33460,Plymouth (Gleason Lake),4857,8094,256,0.6,0.032,0.053,Residential,Low
+27053-01-01602-06,33460,Plymouth (Parkers Lake),39316,12480,1299,3.15,0.104,0.033,Employment centre,High
+27053-01-01603-01,33460,Brooklyn Park (Edinburgh),11610,12132,639,0.96,0.053,0.055,Balanced,Moderate
+27053-01-01603-03,33460,Osseo & Brooklyn Park (Highway 169),12191,8398,366,1.45,0.044,0.03,Job-rich,Moderate
+27053-01-01603-04,33460,Brooklyn Park (Brooklyn Boulevard),7019,12765,581,0.55,0.046,0.083,Residential,Moderate
+27053-01-01603-05,33460,Brooklyn Park (Highway 252),4447,12071,342,0.37,0.028,0.077,Bedroom,Very low
 27053-01-01604-01,33460,New Hope,11599,11541,684,1.01,0.059,0.059,Balanced,Moderate
 27053-01-01604-02,33460,Crystal,4338,13065,406,0.33,0.031,0.094,Bedroom,Low
 27053-01-01604-03,33460,Robbinsdale,6732,7892,254,0.85,0.032,0.038,Balanced,Low
 27053-01-01604-04,33460,Brooklyn Center,14080,16915,990,0.83,0.059,0.07,Balanced,Moderate
 27053-01-01604-05,33460,Golden Valley,36674,11341,983,3.23,0.087,0.027,Employment centre,High
-27053-02-01607-01,33460,Northwest Richfield,6110,9068,359,0.67,0.04,0.059,Residential,Moderate
-27053-02-01607-02,33460,West Bloomington,16206,7221,371,2.24,0.051,0.023,Employment centre,Moderate
-27053-02-01607-03,33460,Northeast Bloomington,28389,10664,938,2.66,0.088,0.033,Employment centre,High
-27053-02-01607-04,33460,Southeast Richfield,12654,10382,462,1.22,0.045,0.037,Balanced,Moderate
+27053-02-01607-01,33460,Richfield (Veterans Park),6110,9068,359,0.67,0.04,0.059,Residential,Moderate
+27053-02-01607-02,33460,Normandale,16206,7221,371,2.24,0.051,0.023,Employment centre,Moderate
+27053-02-01607-03,33460,Oxboro,28389,10664,938,2.66,0.088,0.033,Employment centre,High
+27053-02-01607-04,33460,Richfield (Wood Lake),12654,10382,462,1.22,0.045,0.037,Balanced,Moderate
 27053-02-01607-05,33460,East Bloomington,35968,13581,1376,2.65,0.101,0.038,Employment centre,High
-27053-02-01607-06,33460,Southwest Bloomington,9303,13884,753,0.67,0.054,0.081,Residential,Moderate
+27053-02-01607-06,33460,Bloomington (Hyland),9303,13884,753,0.67,0.054,0.081,Residential,Moderate
 27053-02-01607-07,33460,Minneapolis-St. Paul Airport,22150,276,15,80.25,0.054,0.001,Employment centre,Moderate
-27053-02-01608-02,33460,Willard - Hay & Jordan,3936,9551,252,0.41,0.026,0.064,Bedroom,Very low
-27053-02-01608-03,33460,Near - North & Harrison,10524,4641,182,2.27,0.039,0.017,Employment centre,Low
+27053-02-01608-02,33460,Willard-Hay & Jordan,3936,9551,252,0.41,0.026,0.064,Bedroom,Very low
+27053-02-01608-03,33460,Near North & Harrison,10524,4641,182,2.27,0.039,0.017,Employment centre,Low
 27053-02-01608-05,33460,"Windom Park, Como & Audubon Park",26604,9884,598,2.69,0.061,0.022,Employment centre,Moderate
 27053-02-01609-01,33460,Downtown West & North Loop,133237,11565,3393,11.52,0.293,0.025,Employment centre,High
 27053-02-01609-02,33460,Marcy Holmes,9173,10366,423,0.88,0.041,0.046,Balanced,Moderate
 27053-02-01609-03,33460,Cedar Riverside & Elliot Park,29767,9302,690,3.2,0.074,0.023,Employment centre,Moderate
-27053-02-01609-04,33460,Prospect Park - East River Road,38576,4381,1123,8.81,0.256,0.029,Employment centre,High
+27053-02-01609-04,33460,Prospect Park-East River Road,38576,4381,1123,8.81,0.256,0.029,Employment centre,High
 27053-02-01610-01,33460,Lowry Hill & the Isles,5955,9172,300,0.65,0.033,0.05,Residential,Low
 27053-02-01610-02,33460,Linden Hills & King Field,4242,9371,309,0.45,0.033,0.073,Bedroom,Low
 27053-02-01610-03,33460,Fulton,1807,5681,133,0.32,0.023,0.074,Bedroom,Very low
@@ -5684,42 +5684,42 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 27053-02-01610-06,33460,"Hale, Diamond Lake & Page",1089,5804,136,0.19,0.023,0.125,Bedroom,Very low
 27053-02-01611-01,33460,Lowry Hill East & South Uptown,5996,10357,342,0.58,0.033,0.057,Residential,Low
 27053-02-01611-02,33460,Whittier,7484,9931,487,0.75,0.049,0.065,Residential,Moderate
-27053-02-01611-03,33460,Central Minneapolis & Lyndale,4632,9023,268,0.51,0.03,0.058,Residential,Low
+27053-02-01611-03,33460,Central & Lyndale,4632,9023,268,0.51,0.03,0.058,Residential,Low
 27053-02-01611-04,33460,Ventura Village & Phillips West,9366,3806,255,2.46,0.067,0.027,Employment centre,Moderate
 27053-02-01611-05,33460,Midtown Phillips & East Phillips,19163,3245,183,5.91,0.056,0.01,Employment centre,Moderate
 27053-02-01611-06,33460,Corcoran & Powderhorn Park,4297,11370,310,0.38,0.027,0.072,Bedroom,Very low
-27053-03-01605-01,33460,Northeast Minnetonka,17841,11263,656,1.58,0.058,0.037,Job-rich,Moderate
-27053-03-01605-02,33460,Southwest Minnetonka,35799,15582,1727,2.3,0.111,0.048,Employment centre,High
-27053-03-01605-03,33460,Southwest Eden Prairie,4363,7373,191,0.59,0.026,0.044,Residential,Very low
-27053-03-01605-04,33460,Central Eden Prairie,12934,15494,1127,0.83,0.073,0.087,Balanced,Moderate
-27053-03-01605-05,33460,Northeast Eden Prairie,54314,8873,1222,6.12,0.138,0.022,Employment centre,High
-27053-03-01606-01,33460,North St. Louis Park,21029,14354,638,1.47,0.044,0.03,Job-rich,Moderate
-27053-03-01606-02,33460,South St. Louis Park,20414,12665,1010,1.61,0.08,0.049,Job-rich,High
+27053-03-01605-01,33460,Minnetonka (Ridgedale),17841,11263,656,1.58,0.058,0.037,Job-rich,Moderate
+27053-03-01605-02,33460,Minnetonka (Glen Lake),35799,15582,1727,2.3,0.111,0.048,Employment centre,High
+27053-03-01605-03,33460,Eden Prairie (Flying Cloud),4363,7373,191,0.59,0.026,0.044,Residential,Very low
+27053-03-01605-04,33460,Eden Prairie (Staring Lake),12934,15494,1127,0.83,0.073,0.087,Balanced,Moderate
+27053-03-01605-05,33460,Eden Prairie (Town Center),54314,8873,1222,6.12,0.138,0.022,Employment centre,High
+27053-03-01606-01,33460,St. Louis Park (Cedar Lake Road),21029,14354,638,1.47,0.044,0.03,Job-rich,Moderate
+27053-03-01606-02,33460,St. Louis Park (Excelsior Boulevard),20414,12665,1010,1.61,0.08,0.049,Job-rich,High
 27053-03-01606-03,33460,Hopkins,12169,9646,704,1.26,0.073,0.058,Job-rich,Moderate
-27053-03-01606-04,33460,Southwest Edina,37794,14047,1142,2.69,0.081,0.03,Employment centre,High
-27053-03-01606-05,33460,Northeast Edina,8026,10863,655,0.74,0.06,0.082,Residential,Moderate
+27053-03-01606-04,33460,Edina (Southdale),37794,14047,1142,2.69,0.081,0.03,Employment centre,High
+27053-03-01606-05,33460,Edina (Grandview),8026,10863,655,0.74,0.06,0.082,Residential,Moderate
 27059-02,33460,Bradford,1514,9073,381,0.17,0.042,0.252,Bedroom,Moderate
 27095-01,33460,Princeton,10002,12060,4110,0.83,0.341,0.411,Balanced,High
 27123-01501-01,33460,Mounds View & Arden Hills,21824,10567,717,2.07,0.068,0.033,Employment centre,Moderate
 27123-01501-02,33460,Shoreview,12209,13366,825,0.91,0.062,0.068,Balanced,Moderate
 27123-01501-03,33460,White Bear Township & North Oaks,4180,6181,215,0.68,0.035,0.051,Residential,Low
 27123-01501-04,33460,New Brighton,12818,13037,814,0.98,0.062,0.064,Balanced,Moderate
-27123-01502-01,33460,Southwest Roseville,35692,16322,1723,2.19,0.106,0.048,Employment centre,High
-27123-01502-02,33460,East Roseville,4237,5661,80,0.75,0.014,0.019,Residential,Very low
+27123-01502-01,33460,Roseville & Falcon Heights,35692,16322,1723,2.19,0.106,0.048,Employment centre,High
+27123-01502-02,33460,Roseville (Central Park),4237,5661,80,0.75,0.014,0.019,Residential,Very low
 27123-01502-03,33460,Little Canada,7728,5193,226,1.49,0.044,0.029,Job-rich,Moderate
 27123-01502-05,33460,North St. Paul,4967,6752,345,0.74,0.051,0.069,Residential,Moderate
 27123-01503-01,33460,Como Park,8086,8559,287,0.94,0.034,0.035,Balanced,Low
 27123-01503-02,33460,North End,7502,9791,309,0.77,0.032,0.041,Residential,Low
 27123-01503-03,33460,Union Park & Saint Anthony Park,26210,9359,606,2.8,0.065,0.023,Employment centre,Moderate
-27123-01503-04,33460,Hamline - Midway,5853,6024,219,0.97,0.036,0.037,Balanced,Low
-27123-01504-01,33460,Macalester - Groveland,7763,9038,522,0.86,0.058,0.067,Balanced,Moderate
-27123-01504-03,33460,Summit - University,5877,5898,273,1.0,0.046,0.046,Balanced,Moderate
-27123-01504-04,33460,West Seventh - Fort Road,16562,7375,558,2.25,0.076,0.034,Employment centre,Moderate
+27123-01503-04,33460,Hamline-Midway,5853,6024,219,0.97,0.036,0.037,Balanced,Low
+27123-01504-01,33460,Macalester-Groveland,7763,9038,522,0.86,0.058,0.067,Balanced,Moderate
+27123-01504-03,33460,Summit-University,5877,5898,273,1.0,0.046,0.046,Balanced,Moderate
+27123-01504-04,33460,West Seventh-Fort Road,16562,7375,558,2.25,0.076,0.034,Employment centre,Moderate
 27123-01504-05,33460,West Side,8574,6948,264,1.23,0.038,0.031,Balanced,Low
 27123-01504-06,33460,Highland Park,6147,12207,479,0.5,0.039,0.078,Residential,Low
 27123-01505-03,33460,Dayton's Bluff,13283,6839,177,1.94,0.026,0.013,Job-rich,Very low
 27123-01505-04,33460,Battle Creek & Conway,4596,11762,406,0.39,0.035,0.088,Bedroom,Low
-27139-01,33460,Northwest Shakopee,9871,9248,1091,1.07,0.118,0.111,Balanced,High
+27139-01,33460,Downtown Shakopee,9871,9248,1091,1.07,0.118,0.111,Balanced,High
 27139-03,33460,Savage,9607,18497,1187,0.52,0.064,0.124,Residential,Moderate
 27139-04,33460,Prior Lake,8631,14806,1658,0.58,0.112,0.192,Residential,High
 27140-SD001-01,27140,Sloan (West),16021,7444,1214,2.15,0.163,0.076,Employment centre,High
@@ -5747,9 +5747,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 27141-04,33460,Elk River,11933,13815,2179,0.86,0.158,0.183,Balanced,High
 27163-01401-02,33460,Hugo,3125,9298,475,0.34,0.051,0.152,Bedroom,Moderate
 27163-01401-05,33460,Oakdale,12000,15508,1070,0.77,0.069,0.089,Residential,Moderate
-27163-01402-01,33460,West Woodbury,12912,7842,425,1.65,0.054,0.033,Job-rich,Moderate
-27163-01402-02,33460,Central Woodbury,9265,15669,881,0.59,0.056,0.095,Residential,Moderate
-27163-01402-03,33460,East Woodbury,3213,18437,525,0.17,0.028,0.163,Bedroom,Very low
+27163-01402-01,33460,Tamarack & Colby Lake,12912,7842,425,1.65,0.054,0.033,Job-rich,Moderate
+27163-01402-02,33460,Woodbury (Valley Creek),9265,15669,881,0.59,0.056,0.095,Residential,Moderate
+27163-01402-03,33460,Stonemill Farms,3213,18437,525,0.17,0.028,0.163,Bedroom,Very low
 27171-01,33460,Monticello,8336,9248,1854,0.9,0.2,0.222,Balanced,High
 27171-04,33460,Buffalo,7817,8296,1925,0.94,0.232,0.246,Balanced,High
 27260-SD001-01,27260,Crystal Springs,5641,8844,321,0.64,0.036,0.057,Residential,Low
@@ -7316,35 +7316,35 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 33340-SD016-05,33340,West Allis (East),13619,8758,410,1.56,0.047,0.03,Job-rich,Moderate
 33340-SD018-01,33340,Oak Creek (South),8793,8240,357,1.07,0.043,0.041,Balanced,Moderate
 33340-SD018-02,33340,Oak Creek (North),14701,11176,1017,1.32,0.091,0.069,Job-rich,High
-33460-SD002-01,33460,Union Park & Summit Hill (West),1047,3828,51,0.27,0.013,0.049,Bedroom,Very low
-33460-SD002-02,33460,Union Park & Summit Hill (East),3364,4719,90,0.71,0.019,0.027,Residential,Very low
-33460-SD002-03,33460,Downtown St. Paul & Frogtown (West),3638,4461,104,0.82,0.023,0.029,Balanced,Very low
-33460-SD002-04,33460,Downtown St. Paul & Frogtown (Central),5364,3578,111,1.5,0.031,0.021,Job-rich,Low
-33460-SD003-01,33460,Downtown St. Paul & Frogtown (East),47491,5633,791,8.43,0.14,0.017,Employment centre,High
-33460-SD003-02,33460,Payne - Phalen (North),702,4558,31,0.15,0.007,0.044,Bedroom,Very low
-33460-SD003-03,33460,Payne - Phalen (Central),3153,5184,143,0.61,0.028,0.045,Residential,Very low
-33460-SD003-04,33460,Payne - Phalen (South),9097,3767,128,2.41,0.034,0.014,Employment centre,Low
-33460-SD003-05,33460,Greater East Side (West),1629,4295,51,0.38,0.012,0.031,Bedroom,Very low
-33460-SD003-06,33460,Greater East Side (Northeast),1290,4968,54,0.26,0.011,0.042,Bedroom,Very low
-33460-SD003-07,33460,Greater East Side (Southeast),1753,4372,91,0.4,0.021,0.052,Bedroom,Very low
-33460-SD004-01,33460,Maplewood (Northwest),5647,7656,222,0.74,0.029,0.039,Residential,Very low
+33460-SD002-01,33460,Merriam Park,1047,3828,51,0.27,0.013,0.049,Bedroom,Very low
+33460-SD002-02,33460,Summit Hill & Cathedral Hill,3364,4719,90,0.71,0.019,0.027,Residential,Very low
+33460-SD002-03,33460,Frogtown (Victoria St),3638,4461,104,0.82,0.023,0.029,Balanced,Very low
+33460-SD002-04,33460,Frogtown (Western Ave),5364,3578,111,1.5,0.031,0.021,Job-rich,Low
+33460-SD003-01,33460,Downtown St. Paul,47491,5633,791,8.43,0.14,0.017,Employment centre,High
+33460-SD003-02,33460,Payne-Phalen (Lake Phalen),702,4558,31,0.15,0.007,0.044,Bedroom,Very low
+33460-SD003-03,33460,Payne-Phalen (Arcade Street),3153,5184,143,0.61,0.028,0.045,Residential,Very low
+33460-SD003-04,33460,Payne-Phalen (Railroad Island),9097,3767,128,2.41,0.034,0.014,Employment centre,Low
+33460-SD003-05,33460,Phalen Village & Prosperity Heights,1629,4295,51,0.38,0.012,0.031,Bedroom,Very low
+33460-SD003-06,33460,Hayden Heights & Hillcrest,1290,4968,54,0.26,0.011,0.042,Bedroom,Very low
+33460-SD003-07,33460,Hazel Park & Beaver Lake,1753,4372,91,0.4,0.021,0.052,Bedroom,Very low
+33460-SD004-01,33460,Maplewood (Gladstone),5647,7656,222,0.74,0.029,0.039,Residential,Very low
 33460-SD004-02,33460,Vadnais Heights,12541,8174,564,1.53,0.069,0.045,Job-rich,Moderate
-33460-SD004-03,33460,Maplewood (Northeast),9550,5996,234,1.59,0.039,0.025,Job-rich,Low
+33460-SD004-03,33460,Maplewood (Maplewood Mall),9550,5996,234,1.59,0.039,0.025,Job-rich,Low
 33460-SD004-04,33460,White Bear Lake,11524,12944,1193,0.89,0.092,0.104,Balanced,High
-33460-SD004-05,33460,Maplewood (Southeast),2674,6691,137,0.4,0.02,0.051,Bedroom,Very low
+33460-SD004-05,33460,Maplewood (Carver Lake),2674,6691,137,0.4,0.02,0.051,Bedroom,Very low
 33460-SD007-01,33460,Rosemount,8892,15162,1136,0.59,0.075,0.128,Residential,Moderate
 33460-SD007-02,33460,Ravenna Township,4856,8779,860,0.55,0.098,0.177,Residential,High
 33460-SD008-01,33460,St. Paul Park & Newport,2955,5255,266,0.56,0.051,0.09,Residential,Moderate
 33460-SD008-02,33460,Forest Lake,8054,10728,1576,0.75,0.147,0.196,Residential,High
-33460-SD008-03,33460,West Cottage Grove (Southeast),10737,14021,1758,0.77,0.125,0.164,Residential,High
-33460-SD008-04,33460,Far Northeast Cottage Grove,1107,9200,210,0.12,0.023,0.19,Bedroom,Very low
+33460-SD008-03,33460,Cottage Grove (Hamlet Park),10737,14021,1758,0.77,0.125,0.164,Residential,High
+33460-SD008-04,33460,Cottage Grove (Ravine Park),1107,9200,210,0.12,0.023,0.19,Bedroom,Very low
 33460-SD008-05,33460,"Mahtomedi, Grant & Scandia",4484,11142,830,0.4,0.074,0.185,Bedroom,Moderate
 33460-SD008-06,33460,Lake Elmo,3409,6954,267,0.49,0.038,0.078,Bedroom,Low
-33460-SD008-07,33460,Stillwater (Northwest),10081,11042,1797,0.91,0.163,0.178,Balanced,High
+33460-SD008-07,33460,Stillwater,10081,11042,1797,0.91,0.163,0.178,Balanced,High
 33460-SD008-08,33460,Bayport & Oak Park Heights,11482,4805,654,2.39,0.136,0.057,Employment centre,High
 33460-SD008-09,33460,Afton & West Lakeland,2470,6061,302,0.41,0.05,0.122,Bedroom,Moderate
-33460-SD009-01,33460,North Hudson & St. Joseph,3069,6229,375,0.49,0.06,0.122,Bedroom,Moderate
-33460-SD009-02,33460,South River Falls & Prescott,5030,7016,1526,0.72,0.218,0.303,Residential,High
+33460-SD009-01,33460,North Hudson & Town of Hudson,3069,6229,375,0.49,0.06,0.122,Bedroom,Moderate
+33460-SD009-02,33460,River Falls & Prescott,5030,7016,1526,0.72,0.218,0.303,Residential,High
 33460-SD009-03,33460,"Hudson, River Falls & Troy",4008,5110,475,0.78,0.093,0.119,Residential,High
 33460-SD009-04,33460,New Richmond & Somerset & Star Prairie,3657,11946,1245,0.31,0.104,0.34,Bedroom,High
 33460-SD009-05,33460,New Richmond & Somerset,6103,7718,1568,0.79,0.203,0.257,Residential,High
@@ -7372,40 +7372,40 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 33460-SD013-03,33460,Le Center,2381,4355,900,0.55,0.207,0.378,Residential,High
 33460-SD013-04,33460,Belle Plaine & Jordan & Southeast Shakopee,4057,7945,831,0.51,0.105,0.205,Residential,High
 33460-SD013-05,33460,Montgomery & New Prague,1268,2777,468,0.46,0.169,0.369,Bedroom,High
-33460-SD013-06,33460,Southeast Shakopee,12248,13403,1077,0.91,0.08,0.088,Balanced,High
+33460-SD013-06,33460,Shakopee (Southbridge),12248,13403,1077,0.91,0.08,0.088,Balanced,High
 33460-SD013-07,33460,Elko New Market & Belle Plaine & Jordan,4490,9468,889,0.47,0.094,0.198,Bedroom,High
 33460-SD013-08,33460,Credit River & Spring Lake Townships,983,4581,153,0.21,0.033,0.156,Bedroom,Low
 33460-SD014-01,33460,Dayton,1663,5618,119,0.3,0.021,0.072,Bedroom,Very low
-33460-SD014-02,33460,East Maple Grove (Northwest),8744,9920,494,0.88,0.05,0.056,Balanced,Moderate
-33460-SD014-03,33460,East Maple Grove (Southeast),17996,8992,630,2.0,0.07,0.035,Employment centre,Moderate
-33460-SD021-01,33460,St. Cloud (West),2937,6637,405,0.44,0.061,0.138,Bedroom,Moderate
+33460-SD014-02,33460,Maple Grove (Elm Creek),8744,9920,494,0.88,0.05,0.056,Balanced,Moderate
+33460-SD014-03,33460,Maple Grove (Arbor Lakes),17996,8992,630,2.0,0.07,0.035,Employment centre,Moderate
+33460-SD021-01,33460,East St. Cloud & Clear Lake,2937,6637,405,0.44,0.061,0.138,Bedroom,Moderate
 33460-SD021-02,33460,Becker,3166,5774,930,0.55,0.161,0.294,Residential,High
 33460-SD021-03,33460,Zimmerman,1173,5566,164,0.21,0.029,0.14,Bedroom,Very low
 33460-SD021-04,33460,Big Lake & Orrock Townships,2189,8851,373,0.25,0.042,0.17,Bedroom,Moderate
-33460-SD021-05,33460,Baldwin Township (East),3076,4861,426,0.63,0.088,0.138,Residential,High
+33460-SD021-05,33460,Baldwin Township,3076,4861,426,0.63,0.088,0.138,Residential,High
 33460-SD021-06,33460,Isanti,1916,4701,433,0.41,0.092,0.226,Bedroom,High
 33460-SD021-07,33460,Cambridge,7697,9081,2276,0.85,0.251,0.296,Balanced,High
 33460-SD022-01,33460,Fridley & Spring Lake Park,30328,15072,1331,2.01,0.088,0.044,Employment centre,High
-33460-SD022-02,33460,Southeast Blaine,18310,16162,1514,1.13,0.094,0.083,Balanced,High
+33460-SD022-02,33460,Spring Lake Park & Circle Pines,18310,16162,1514,1.13,0.094,0.083,Balanced,High
 33460-SD023-01,33460,Ramsey,7420,16276,1326,0.46,0.081,0.179,Bedroom,High
 33460-SD023-02,33460,St. Francis & Nowthen,2426,7454,590,0.33,0.079,0.243,Bedroom,Moderate
 33460-SD023-03,33460,Anoka,15902,9279,1202,1.71,0.13,0.076,Job-rich,High
 33460-SD023-04,33460,Oak Grove,962,4948,216,0.19,0.044,0.225,Bedroom,Moderate
 33460-SD023-05,33460,East Bethel,1545,6483,288,0.24,0.044,0.186,Bedroom,Moderate
 33460-SD023-06,33460,Linwood & Columbus,2301,5056,200,0.46,0.04,0.087,Bedroom,Moderate
-33460-SD023-07,33460,Fish Lake Township (Northwest),1313,3322,228,0.4,0.069,0.174,Bedroom,Moderate
-33460-SD023-08,33460,Wyoming (Southwest),3383,5391,357,0.63,0.066,0.106,Residential,Moderate
+33460-SD023-07,33460,Rush City & Fish Lake Township,1313,3322,228,0.4,0.069,0.174,Bedroom,Moderate
+33460-SD023-08,33460,Wyoming,3383,5391,357,0.63,0.066,0.106,Residential,Moderate
 33460-SD023-09,33460,Lindstrom & Chisago City,3525,5834,634,0.6,0.109,0.18,Residential,High
-33460-SD023-10,33460,Fish Lake Township (Southeast),1694,4710,255,0.36,0.054,0.151,Bedroom,Moderate
+33460-SD023-10,33460,Taylors Falls & Shafer,1694,4710,255,0.36,0.054,0.151,Bedroom,Moderate
 33460-SD023-11,33460,Chisago Lake Township,1359,5485,355,0.25,0.065,0.261,Bedroom,Moderate
-33460-SD024-01,33460,Camden (Southwest),959,4886,40,0.2,0.008,0.042,Bedroom,Very low
-33460-SD024-02,33460,Camden (North),2353,6057,84,0.39,0.014,0.036,Bedroom,Very low
-33460-SD024-03,33460,Camden (Southeast),1117,3934,35,0.28,0.009,0.031,Bedroom,Very low
-33460-SD025-01,33460,"Keewaydin, Minnehaha & Northrop (Northwest)",1410,5842,92,0.24,0.016,0.065,Bedroom,Very low
-33460-SD025-02,33460,"Keewaydin, Minnehaha & Northrop (Southeast)",1241,7946,163,0.16,0.021,0.131,Bedroom,Very low
-33460-SD025-03,33460,Longfellow (Southeast),7252,8622,294,0.84,0.034,0.041,Balanced,Low
-33460-SD026-01,33460,"Waite Park, Holland & Sheridan (West)",9138,12215,505,0.75,0.041,0.055,Residential,Moderate
-33460-SD026-02,33460,Longfellow (Northwest),9261,6522,346,1.42,0.053,0.037,Job-rich,Moderate
+33460-SD024-01,33460,Webber-Camden & Cleveland,959,4886,40,0.2,0.008,0.042,Bedroom,Very low
+33460-SD024-02,33460,Lind-Bohanon & Shingle Creek,2353,6057,84,0.39,0.014,0.036,Bedroom,Very low
+33460-SD024-03,33460,Folwell & McKinley,1117,3934,35,0.28,0.009,0.031,Bedroom,Very low
+33460-SD025-01,33460,Northrop & Ericsson,1410,5842,92,0.24,0.016,0.065,Bedroom,Very low
+33460-SD025-02,33460,Keewaydin & Minnehaha,1241,7946,163,0.16,0.021,0.131,Bedroom,Very low
+33460-SD025-03,33460,Howe & Hiawatha,7252,8622,294,0.84,0.034,0.041,Balanced,Low
+33460-SD026-01,33460,Waite Park & Holland,9138,12215,505,0.75,0.041,0.055,Residential,Moderate
+33460-SD026-02,33460,Seward & Cooper,9261,6522,346,1.42,0.053,0.037,Job-rich,Moderate
 33460-SD026-03,33460,St. Anthony,3283,2983,145,1.1,0.049,0.044,Balanced,Moderate
 33700-SD001-01,33700,Newman (Northwest),6958,2782,312,2.5,0.112,0.045,Employment centre,High
 33700-SD001-02,33700,Newman (Southeast),2320,5419,768,0.43,0.142,0.331,Bedroom,High
