@@ -1,4 +1,4 @@
-"""Turn the owner's Minneapolis-St. Paul verdict (2026-12-24/25: take the draft with layout H for the suburbs around Minneapolis, all proposed community names) into fix51.py
+"""Turn the owner's Minneapolis-St. Paul verdict (2026-12-24/25: take the draft with layout H for the suburbs around Minneapolis, Plymouth kept whole, all proposed community names) into fix51.py
 edits: pilot/out51/edits/a_minneapolis.csv.
 
 usage (from regions/): python3 pilot/sfo_review/to_edits.py

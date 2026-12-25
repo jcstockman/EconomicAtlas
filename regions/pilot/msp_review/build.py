@@ -185,7 +185,7 @@ VARIANTS = {   # the owner's question (2026-12-24): does North Hennepin belong w
     'outer': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
     # owner's follow-up (2026-12-24): F with Brooklyn Park in the inner ring
     'outerbp': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
-    # owner's follow-up (2026-12-25): G without a district under the floor
+    # owner's follow-up (2026-12-25): G with Plymouth beside Bloomington and Otsego beside Maple Grove (chosen as layout H)
     'outerbp2': {'S07': ('Minneapolis & Inner Ring', ['D22', 'D23']), 'P-S-SW': ('West Metro', ['D26', 'P-D-SW', 'D25'])},
 }
 
@@ -206,9 +206,8 @@ DISTRICTS = {
 
 def variant(v):
     sc = draft(); P = '33460-'
-    if v == 'outerbp2':   # Northwest Plymouth with Maple Grove, so both new districts clear the floor
-        move(sc, [c for c in comms(sd_by_name('Plymouth'), sc) if NAME[c] == 'Northwest Plymouth'], sd_by_name('Maple Grove'))
-        sc['sdn'][sd_by_name('Maple Grove')] = 'Maple Grove & Northwest Plymouth'
+    # layout H keeps Plymouth whole (owner, 2026-12-25): Maple Grove, Otsego & Lake Minnetonka is 259,899, 101 under the
+    # review's 260k target; the installer's floor is 100k
     if v in DISTRICTS:
         for d, (name, sds) in DISTRICTS[v].items():
             dk = d if d.startswith('P-') else P + d
