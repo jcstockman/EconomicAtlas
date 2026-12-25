@@ -67,8 +67,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 33100-S04,33100,"Miami-Fort Lauderdale-West Palm Beach, FL","Miami, Hialeah & North Dade",curated,kept,1628396,3,3,True,0.621
 33100-S05,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Broward,curated,kept,2013317,4,4,True,0.5965
 33100-S07,33100,"Miami-Fort Lauderdale-West Palm Beach, FL",Kendall & South Dade,curated,kept,1173633,3,3,True,0.3955
-33460-S07,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Minneapolis & West Metro,curated,kept,2362272,14,6,True,0.7698
-33460-S08,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",St. Paul & East Metro,curated,kept,1428023,6,4,True,0.5502
+33460-S07,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Minneapolis & Inner Ring,curated,3.20 geography review,793291,2,2,True,0.517
+33460-S08,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",St. Paul & Ramsey County,curated,3.20 geography review,595971,3,2,True,0.4022
+33460-S09,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",West Metro,curated,3.20 geography review,848978,6,3,True,0.4553
+33460-S10,33460,"Minneapolis-St. Paul-Bloomington, MN-WI",Anoka & the Northern Exurbs,curated,3.20 geography review,665655,6,2,True,0.3492
+33460-S11,33460,"Minneapolis-St. Paul-Bloomington, MN-WI","Dakota, Washington & St. Croix",curated,3.20 geography review,886400,4,2,True,0.3911
 35620-S19,35620,"New York-Newark-Jersey City, NY-NJ",Suffolk County,curated,kept,1546090,3,3,True,0.5788
 35620-S23,35620,"New York-Newark-Jersey City, NY-NJ",Essex & Union,curated,kept,1521125,5,4,True,0.4027
 35620-S24,35620,"New York-Newark-Jersey City, NY-NJ","Middlesex, Somerset & Hunterdon",curated,kept,1348719,4,3,True,0.4892
@@ -117,11 +120,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 41860-S06,41860,"San Francisco-Oakland-Fremont, CA",Contra Costa County,curated,kept,1022073,3,3,True,0.3479
 41860-S07,41860,"San Francisco-Oakland-Fremont, CA","Oakland, Berkeley & Alameda",curated,kept,685231,3,2,True,0.3648
 41860-S08,41860,"San Francisco-Oakland-Fremont, CA",Peninsula,curated,kept,743568,3,3,True,0.3821
-42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Snohomish County,curated,3.19 geography review,870656,2,2,True,0.431
-42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County,curated,3.19 geography review,957178,3,2,True,0.4857
-42660-S06,42660,"Seattle-Tacoma-Bellevue, WA",South King County,curated,3.19 geography review,815833,2,2,True,0.4005
+42660-S04,42660,"Seattle-Tacoma-Bellevue, WA",Snohomish County,curated,kept,870656,2,2,True,0.431
+42660-S05,42660,"Seattle-Tacoma-Bellevue, WA",Pierce County,curated,kept,957178,3,2,True,0.4857
+42660-S06,42660,"Seattle-Tacoma-Bellevue, WA",South King County,curated,kept,815833,2,2,True,0.4005
 42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,kept,847105,2,2,True,0.5875
-42660-S08,42660,"Seattle-Tacoma-Bellevue, WA",Eastside,curated,3.19 geography review,671111,2,2,True,0.4883
+42660-S08,42660,"Seattle-Tacoma-Bellevue, WA",Eastside,curated,kept,671111,2,2,True,0.4883
 45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough, Pasco & Hernando",curated,kept,2470332,7,6,True,0.6384
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081
 47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,kept,1146967,3,2,True,0.3034

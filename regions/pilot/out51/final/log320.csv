@@ -1,0 +1,123 @@
+flag,op,ids,note
+MSP,new_sd,NEWSD101,"Minneapolis: Downtown, Phillips & Powderhorn"
+MSP,new_sd,NEWSD102,Minneapolis: Longfellow & Nokomis
+MSP,new_sd,NEWSD103,Minneapolis: North
+MSP,rename,subdistrict 33460-SD034,Minneapolis: Southwest
+MSP,rename,subdistrict 33460-SD035,Minneapolis: Northeast & University
+MSP,move_sd,NEWSD101 33460-D22,Minneapolis review
+MSP,move_sd,NEWSD102 33460-D22,Minneapolis review
+MSP,move_sd,NEWSD103 33460-D22,Minneapolis review
+MSP,move_sd,33460-SD019 33460-D23,Minneapolis review
+MSP,move_sd,33460-SD048 33460-D23,Minneapolis review
+MSP,move_sd,33460-SD036 33460-D26,Minneapolis review
+MSP,move_sd,33460-SD037 33460-D26,Minneapolis review
+MSP,move_sd,33460-SD038 33460-D26,Minneapolis review
+MSP,move_sd,33460-SD043 33460-D29,Minneapolis review
+MSP,new_d,NEWD101,"Bloomington, Eden Prairie & Plymouth"
+MSP,rename,district 33460-D23,"Brooklyn Park, St. Louis Park & Edina"
+MSP,rename,district 33460-D25,Scott & Carver
+MSP,rename,district 33460-D26,"Maple Grove, Otsego & Lake Minnetonka"
+MSP,rename,district 33460-D28,"Wright, Sherburne, Isanti & Chisago"
+MSP,rename,district 33460-D29,"Roseville, Fridley & White Bear Lake"
+MSP,move_d,33460-D15 33460-S11,"Dakota, Washington & St. Croix"
+MSP,move_d,33460-D18 33460-S11,Minneapolis review
+MSP,move_d,33460-D24 33460-S10,Anoka & the Northern Exurbs
+MSP,move_d,33460-D25 33460-S09,West Metro
+MSP,move_d,33460-D26 33460-S09,Minneapolis review
+MSP,move_d,33460-D28 33460-S10,Minneapolis review
+MSP,move_d,NEWD101 33460-S09,Minneapolis review
+MSP,rename,submetro 33460-S07,Minneapolis & Inner Ring
+MSP,rename,submetro 33460-S08,St. Paul & Ramsey County
+MSP,rename,community 27037-01701-03,Cedar Grove
+MSP,rename,community 27037-01701-04,Blackhawk & Thomas Lake
+MSP,rename,community 27037-01701-05,Eagan (Wescott Road)
+MSP,rename,community 33460-SD009-01,North Hudson & Town of Hudson
+MSP,rename,community 33460-SD009-02,River Falls & Prescott
+MSP,rename,community 27139-01,Downtown Shakopee
+MSP,rename,community 33460-SD013-06,Shakopee (Southbridge)
+MSP,rename,community 27037-01703-01,Burnsville (Cliff Road)
+MSP,rename,community 27037-01703-02,Burnsville (Crystal Lake)
+MSP,rename,community 27037-01703-03,Burnsville (Heart of the City)
+MSP,rename,community 27037-01703-04,Apple Valley (Hayes Park)
+MSP,rename,community 27037-01703-05,Apple Valley (Minnesota Zoo)
+MSP,rename,community 27037-01703-06,Apple Valley (Cobblestone Lake)
+MSP,rename,community 27037-01704-01,Lakeville (Kenwood Trail)
+MSP,rename,community 27037-01704-02,Lakeville (Cedar Ave)
+MSP,rename,community 27037-01704-03,Downtown Lakeville & Lake Marion
+MSP,rename,community 27037-01702-02,Inver Grove Heights (Argenta Trail)
+MSP,rename,community 27037-01702-03,Inver Grove Heights (Cahill Ave)
+MSP,rename,community 33460-SD008-03,Cottage Grove (Hamlet Park)
+MSP,rename,community 33460-SD008-04,Cottage Grove (Ravine Park)
+MSP,rename,community 33460-SD008-07,Stillwater
+MSP,rename,community 27163-01402-01,Tamarack & Colby Lake
+MSP,rename,community 27163-01402-02,Woodbury (Valley Creek)
+MSP,rename,community 27163-01402-03,Stonemill Farms
+MSP,rename,community 27003-01302-03,Riverdale
+MSP,rename,community 27003-01302-04,Coon Rapids (Coon Rapids Blvd)
+MSP,rename,community 27003-01303-01,Blaine (Highway 65)
+MSP,rename,community 27003-01303-02,Blaine (Radisson Road)
+MSP,rename,community 27003-01303-03,Blaine (Northtown)
+MSP,rename,community 33460-SD022-02,Spring Lake Park & Circle Pines
+MSP,rename,community 33460-SD023-07,Rush City & Fish Lake Township
+MSP,rename,community 33460-SD023-08,Wyoming
+MSP,rename,community 33460-SD023-10,Taylors Falls & Shafer
+MSP,rename,community 27123-01504-04,West Seventh-Fort Road
+MSP,rename,community 33460-SD002-01,Merriam Park
+MSP,rename,community 33460-SD002-02,Summit Hill & Cathedral Hill
+MSP,rename,community 33460-SD002-03,Frogtown (Victoria St)
+MSP,rename,community 33460-SD002-04,Frogtown (Western Ave)
+MSP,rename,community 33460-SD003-01,Downtown St. Paul
+MSP,rename,community 33460-SD003-02,Payne-Phalen (Lake Phalen)
+MSP,rename,community 33460-SD003-03,Payne-Phalen (Arcade Street)
+MSP,rename,community 33460-SD003-04,Payne-Phalen (Railroad Island)
+MSP,rename,community 33460-SD003-05,Phalen Village & Prosperity Heights
+MSP,rename,community 33460-SD003-06,Hayden Heights & Hillcrest
+MSP,rename,community 33460-SD003-07,Hazel Park & Beaver Lake
+MSP,rename,community 33460-SD021-01,East St. Cloud & Clear Lake
+MSP,rename,community 33460-SD021-05,Baldwin Township
+MSP,rename,community 27123-01502-01,Roseville & Falcon Heights
+MSP,rename,community 27123-01502-02,Roseville (Central Park)
+MSP,rename,community 33460-SD004-01,Maplewood (Gladstone)
+MSP,rename,community 33460-SD004-03,Maplewood (Maplewood Mall)
+MSP,rename,community 33460-SD004-05,Maplewood (Carver Lake)
+MSP,rename,community 27053-02-01608-02,Willard-Hay & Jordan
+MSP,rename,community 27053-02-01608-03,Near North & Harrison
+MSP,rename,community 27053-02-01609-04,Prospect Park-East River Road
+MSP,rename,community 27123-01503-04,Hamline-Midway
+MSP,rename,community 27123-01504-01,Macalester-Groveland
+MSP,rename,community 27123-01504-03,Summit-University
+MSP,rename,community 27053-01-01602-03,Plymouth (Wayzata High School)
+MSP,rename,community 27053-01-01602-04,Plymouth (Schmidt Lake)
+MSP,rename,community 27053-01-01602-05,Plymouth (Gleason Lake)
+MSP,rename,community 27053-01-01602-06,Plymouth (Parkers Lake)
+MSP,rename,community 27053-02-01607-01,Richfield (Veterans Park)
+MSP,rename,community 27053-02-01607-04,Richfield (Wood Lake)
+MSP,rename,community 27053-03-01606-04,Edina (Southdale)
+MSP,rename,community 27053-03-01606-05,Edina (Grandview)
+MSP,rename,community 27053-02-01607-02,Normandale
+MSP,rename,community 27053-02-01607-03,Oxboro
+MSP,rename,community 27053-02-01607-06,Bloomington (Hyland)
+MSP,rename,community 27053-02-01611-03,Central & Lyndale
+MSP,rename,community 33460-SD025-01,Northrop & Ericsson
+MSP,rename,community 33460-SD025-02,Keewaydin & Minnehaha
+MSP,rename,community 33460-SD024-01,Webber-Camden & Cleveland
+MSP,rename,community 33460-SD024-02,Lind-Bohanon & Shingle Creek
+MSP,rename,community 33460-SD024-03,Folwell & McKinley
+MSP,rename,community 33460-SD025-03,Howe & Hiawatha
+MSP,rename,community 33460-SD026-01,Waite Park & Holland
+MSP,rename,community 33460-SD026-02,Seward & Cooper
+MSP,rename,community 27053-01-01602-01,Maple Grove (Bass Lake Road)
+MSP,rename,community 27053-01-01602-02,Maple Grove (Weaver Lake)
+MSP,rename,community 33460-SD014-02,Maple Grove (Elm Creek)
+MSP,rename,community 33460-SD014-03,Maple Grove (Arbor Lakes)
+MSP,rename,community 27053-01-01603-01,Brooklyn Park (Edinburgh)
+MSP,rename,community 27053-01-01603-03,Osseo & Brooklyn Park (Highway 169)
+MSP,rename,community 27053-01-01603-04,Brooklyn Park (Brooklyn Boulevard)
+MSP,rename,community 27053-01-01603-05,Brooklyn Park (Highway 252)
+MSP,rename,community 27053-03-01605-03,Eden Prairie (Flying Cloud)
+MSP,rename,community 27053-03-01605-04,Eden Prairie (Staring Lake)
+MSP,rename,community 27053-03-01605-05,Eden Prairie (Town Center)
+MSP,rename,community 27053-03-01605-01,Minnetonka (Ridgedale)
+MSP,rename,community 27053-03-01605-02,Minnetonka (Glen Lake)
+MSP,rename,community 27053-03-01606-01,St. Louis Park (Cedar Lake Road)
+MSP,rename,community 27053-03-01606-02,St. Louis Park (Excelsior Boulevard)

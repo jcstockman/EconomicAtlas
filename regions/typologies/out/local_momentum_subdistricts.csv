@@ -1173,8 +1173,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 33460-SD031,Cottage Grove & Afton,Strong growth,broad gains,14285,17269,20.9,15.3,Broad-based growth,Manufacturing,Education,,1396,173,111,28,-4,423,-128,-4,266,95,-27,277,327,51,2024
 33460-SD032,"Stillwater, Oakdale & Forest Lake",Growth,broad gains,48116,52635,9.4,3.8,Broad-based growth,Manufacturing,Retail,,1706,89,274,-61,-13,1176,68,101,-20,186,-75,429,398,261,2024
 33460-SD033,Woodbury,Lagging,led by Health care,25232,25341,0.4,-5.2,Lagging,Health care,Finance & real estate,,62,33,253,-220,-750,703,-89,82,-173,-26,-183,171,105,141,2024
-33460-SD034,Minneapolis: South & Southwest,Declining,losses in Finance & real estate,74844,71476,-4.5,-10.1,Shrinking (Finance & real estate),Health care,Finance & real estate,reporting move?,37,14,912,276,-5842,1829,-328,-1422,427,454,-1449,85,1662,-23,2024
-33460-SD035,"Minneapolis: North, Northeast & University",Declining,losses in Education,289618,286243,-1.2,-6.8,Shrinking (Education),Health care,Education,,-314,-47,422,289,504,4674,-6584,-2119,1860,-134,-443,310,-928,-865,2024
+33460-SD034,Minneapolis: Southwest,Declining,losses in Visitor,26546,24422,-8.0,-13.6,Shrinking (Visitor),Professional services,Visitor,,38,7,721,227,-260,-251,-309,-1075,-15,2,-972,-311,161,-87,2024
+33460-SD035,Minneapolis: Northeast & University,Lagging,led by Business services,85776,86528,0.9,-4.7,Lagging,Business services,Education,,-321,2,-1084,-445,520,2361,-5331,55,1493,187,526,-147,3053,-117,2024
 33460-SD036,"Lake Minnetonka, Medina & Corcoran",In step,broad gains,28756,30198,5.0,-0.6,In step,Logistics & wholesale,Professional services,,-140,-62,-202,375,92,114,-182,206,425,120,22,91,319,264,2024
 33460-SD037,"St. Michael, Albertville & Otsego",In step,led by Construction,11792,12494,6.0,0.4,In step,Construction,Education,,300,5,83,102,40,43,-1041,421,-12,31,-115,476,315,54,2024
 33460-SD038,Maple Grove,Growth,broad gains,55175,60756,10.1,4.5,Broad-based growth,Retail,Education,,1179,234,-137,-2,207,856,-1596,836,890,230,1767,239,653,225,2024
@@ -1197,6 +1197,9 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 33460-SD055,"Roseville, Falcon Heights & Little Canada",In step,led by Manufacturing,49354,51554,4.5,-1.1,In step,Manufacturing,Finance & real estate,,1196,125,5,-148,-814,643,-417,20,671,279,-356,841,76,79,2024
 33460-SD056,Maplewood & North St. Paul,Steep decline,losses in Business services,35943,22729,-36.8,-42.4,Shrinking (Business services),Health care,Business services,reporting move?,-606,-1,-41,-28,42,1081,-67,-141,192,-43,-234,137,-13554,49,2024
 33460-SD057,White Bear Lake & Vadnais Heights,In step,led by Health care,26429,28136,6.5,0.9,In step,Health care,Construction,,12,-1,272,43,148,935,-95,85,206,-95,286,-342,55,198,2024
+33460-SD058,Minneapolis: North,Strong growth,led by Information,17413,20480,17.6,12.0,Led by Information,Information,Retail,,167,5,461,1845,145,883,-590,-589,107,555,-596,242,515,-83,2024
+33460-SD059,"Minneapolis: Downtown, Phillips & Powderhorn",Declining,losses in Finance & real estate,215785,207396,-3.9,-9.5,Shrinking (Finance & real estate),Health care,Finance & real estate,,247,-47,1150,-1090,-5538,3463,-847,-1733,1042,-1610,-521,547,-2777,-675,2024
+33460-SD060,Minneapolis: Longfellow & Nokomis,Declining,losses in Manufacturing,18942,18893,-0.3,-5.9,Shrinking (Manufacturing),Government,Manufacturing,,-408,0,86,28,-205,47,165,-199,-340,1186,-329,64,-218,74,2024
 33700-SD004,Turlock,In step,led by Logistics & wholesale,27302,28131,3.0,-2.6,In step,Logistics & wholesale,Business services,,22,-316,-51,25,-43,255,334,226,429,-22,10,72,-326,214,2024
 33700-SD006,Modesto: Downtown & Northeast,In step,led by Health care,39595,42378,7.0,1.4,In step,Health care,Business services,,1026,-379,183,-5,-118,2921,253,29,47,167,153,-324,-1128,-42,2024
 33700-SD007,Ceres & Keyes,Growth,broad gains,23318,25758,10.5,4.9,Broad-based growth,Construction,Manufacturing,,-108,84,10,8,-14,447,230,55,368,308,36,763,145,108,2024
