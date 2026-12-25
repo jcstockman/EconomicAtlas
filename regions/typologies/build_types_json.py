@@ -3,7 +3,7 @@
   hood  neighbourhood type per community area (neighbourhood_types.py)
   jh    jobs-housing role and self-containment grade per community area, sub-district and district (jobs_housing.py):
         [role, grade, jobs per resident worker, share of resident workers working in the area, jobs, resident workers]
-  mom   local job momentum 2019-24 per community area and sub-district (local_momentum.py):
+  mom   local job momentum 2019-24 per community area, sub-district, district, sub-metro, metro and atlas unit (local_momentum.py):
         [grade, change %, points against the covered metros, driver, reporting-move flag (1/0), jobs 2019, jobs 2024]
 Indices point into each block's label lists. The settlement type is in indicators.json (build_indicators.py).
 usage: python3 build_types_json.py
@@ -40,7 +40,8 @@ def main():
         jh[lvl] = {r['id']: [ROLES.index(r['role']), SELF.index(r['self_grade']) if r['self_grade'] else None, num(r['jobs_per_worker'], 2),
                              num(r['self_containment']), int(r['jobs']), int(r['resident_workers'])] for r in rd(f) if int(r['resident_workers'] or 0) > 0}
     mom, ref = {}, None
-    for lvl, f in (('communities', 'local_momentum_communities.csv'), ('subareas', 'local_momentum_subdistricts.csv')):
+    for lvl, f in (('communities', 'local_momentum_communities.csv'), ('subareas', 'local_momentum_subdistricts.csv'), ('districts', 'local_momentum_districts.csv'),
+                   ('subregions', 'local_momentum_subregions.csv'), ('metros', 'local_momentum_metros.csv'), ('units', 'local_momentum_units.csv')):
         rows = rd(f)
         if lvl == 'communities':
             j0 = sum(int(r['jobs19']) for r in rows); j1 = sum(int(r['jobs24']) for r in rows); ref = round(100 * (j1 / j0 - 1), 2)
