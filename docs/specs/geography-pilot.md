@@ -505,7 +505,7 @@ atlas units (3,542 outside Puerto Rico: 2,968 counties whole and 176 counties as
 
 **Downstream** as in 3.23 (`OLD_RELEASE=3.23 NEW_RELEASE=3.24`, old units in `regions/pilot/base323/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Baltimore; four list places moved, all inside Baltimore into the new sub-districts (MedStar Harbor and Saint Agnes hospitals to Baltimore: Southwest & South, MedStar Union Memorial to Baltimore: North, Annapolis Lee Airport to Edgewater, Riva & South County); all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Baltimore; four list places moved, all inside Baltimore into the new sub-districts (MedStar Harbor and Saint Agnes hospitals to Baltimore: Southwest & South, MedStar Union Memorial to Baltimore: North, Annapolis Lee Airport to Edgewater, Riva & South County); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v427-v433 (seven parts, the viewer code last), 2026-12-26.
 
 ## Geography release 3.23 (2026-12-26): the Denver review
 
