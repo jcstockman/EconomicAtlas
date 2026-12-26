@@ -1,0 +1,145 @@
+flag,op,ids,note
+DEN,new_sd,NEWSD101,Brighton & Northeast Commerce City
+DEN,new_sd,NEWSD102,Elbert County & the Eastern Plains
+DEN,new_sd,NEWSD103,Thornton
+DEN,new_sd,NEWSD104,"Wheat Ridge, Golden & North Lakewood"
+DEN,move_c,19740-SD020-03 19740-SD022,Denver review
+DEN,rename,subdistrict 19740-SD020,Southeast Aurora
+DEN,rename,subdistrict 19740-SD024,"Evergreen, Conifer & the Mountains"
+DEN,rename,subdistrict 19740-SD026,Lakewood
+DEN,rename,subdistrict 19740-SD032,"Westminster, Federal Heights & Northglenn"
+DEN,rename,subdistrict 19740-SD033,"Commerce City, Welby & Berkley"
+DEN,move_sd,NEWSD104 19740-D13,Denver review
+DEN,new_d,NEWD101,Central Denver
+DEN,new_d,NEWD102,Centennial & Southeast Aurora
+DEN,new_d,NEWD103,Lakewood & the Foothills
+DEN,move_sd,NEWSD102 19740-D16,Denver review: into P-D-PCR (same sub-metro first)
+DEN,new_d,NEWD104,"Parker, Castle Rock & Elbert County"
+DEN,new_d,NEWD105,"Thornton, Commerce City & Brighton"
+DEN,rename,district 19740-D12,North & Central Aurora
+DEN,rename,district 19740-D13,"Arvada, Wheat Ridge & Golden"
+DEN,rename,district 19740-D14,South Denver
+DEN,rename,district 19740-D15,"Westminster, Broomfield & Northglenn"
+DEN,rename,district 19740-D16,"Littleton, Highlands Ranch & Lone Tree"
+DEN,rename,district 19740-D17,Northeast Denver
+DEN,move_d,19740-D12 19740-S05,Aurora & Southeast Metro
+DEN,move_d,19740-D13 19740-S04,West Metro
+DEN,move_d,19740-D15 19740-S03,North Metro
+DEN,move_d,NEWD102 19740-S05,Denver review
+DEN,move_d,NEWD103 19740-S04,Denver review
+DEN,move_d,NEWD105 19740-S03,Denver review
+DEN,rename,submetro 19740-S01,Denver
+DEN,rename,submetro 19740-S02,South Suburbs & Plains
+DEN,rename,community 19740-SD020-01,Copperleaf & Saddle Rock Ridge
+DEN,rename,community 19740-SD020-04,Elizabeth & Ponderosa Park
+DEN,rename,community 19740-SD020-05,North Elbert County
+DEN,rename,community 19740-SD020-06,Kiowa & Simla
+DEN,rename,community 19740-SD020-07,Byers & Deer Trail
+DEN,rename,community 08005-01602-03,Cherry Knolls & Foxridge
+DEN,rename,community 08005-01603-03,Smoky Hill
+DEN,rename,community 19740-SD011-05,Hampden Town Center
+DEN,rename,community 19740-SD019-01,Southglenn
+DEN,rename,community 19740-SD019-02,Willow Creek & Inverness
+DEN,rename,community 19740-SD019-03,Smoky Ridge & Piney Creek
+DEN,rename,community 19740-SD013-07,Conservatory & Traditions
+DEN,rename,community 19740-SD014-02,Dayton Triangle & Village East
+DEN,rename,community 19740-SD014-03,Heather Ridge & Utah Park
+DEN,rename,community 19740-SD014-04,Meadowood
+DEN,rename,community 19740-SD014-05,Aurora Highlands & Kingsborough
+DEN,rename,community 19740-SD014-06,Aurora Knolls-Hutchison Heights
+DEN,rename,community 19740-SD014-07,Summer Valley & Prides Crossing
+DEN,rename,community 19740-SD014-08,Summer Valley & Highpoint
+DEN,rename,community 19740-SD014-09,Seven Hills
+DEN,rename,community 19740-SD013-02,Del Mar Parkway & Sunny Vale
+DEN,rename,community 19740-SD013-04,Hoffman Heights & Del Mar Parkway
+DEN,rename,community 19740-SD013-05,Lyn Knoll & Highland Park East
+DEN,rename,community 08035-00901-03,The Meadows & Red Hawk
+DEN,rename,community 08035-00902-05,Terrain & Founders Village
+DEN,rename,community 19740-SD002-03,Metzler Ranch & Castle Pines Village
+DEN,rename,community 19740-SD002-04,Downtown Castle Rock & Plum Creek
+DEN,rename,community 19740-SD002-07,Crystal Valley & Castlewood Ranch
+DEN,rename,community 08005-01501-03,Downtown Littleton
+DEN,rename,community 19740-SD018-02,Greenwood Village
+DEN,rename,community 08035-00901-01,Southridge
+DEN,rename,community 19740-SD001-02,Highlands Ranch (Town Center)
+DEN,rename,community 19740-SD001-03,Northridge
+DEN,rename,community 19740-SD001-04,Eastridge & Acres Green
+DEN,rename,community 19740-SD002-06,Sierra Ridge & Stepping Stone
+DEN,rename,community 19740-SD002-08,Bradbury Ranch
+DEN,rename,community 19740-SD002-10,Downtown Parker & Clarke Farms
+DEN,rename,community 19740-SD002-11,Stroh Ranch
+DEN,rename,community 19740-SD002-13,Canterberry Crossing & Inspiration
+DEN,rename,community 19740-SD005-01,Ken Caryl
+DEN,rename,community 19740-SD005-02,Columbine
+DEN,rename,community 19740-SD020-03,Painted Prairie (Tower Road)
+DEN,rename,community 19740-SD013-06,Tower Triangle
+DEN,rename,community 19740-SD013-01,Northwest Aurora
+DEN,rename,community 19740-SD013-03,Fitzsimons/Anschutz
+DEN,rename,community 19740-SD003-01,Evergreen (Highway 73)
+DEN,rename,community 19740-SD003-02,Conifer
+DEN,rename,community 19740-SD004-01,Evergreen (Bergen Park)
+DEN,rename,community 19740-SD004-03,Applewood & West Pleasant View
+DEN,rename,community 08059-00601-01,Church Ranch & Downtown Westminster
+DEN,rename,community 08059-00601-02,Candelas & Leyden Rock
+DEN,rename,community 08059-00701-03,Arvada (Ralston Creek)
+DEN,rename,community 08059-00701-04,Olde Town Arvada
+DEN,rename,community 08059-00701-05,Arvada (Arvada Center)
+DEN,rename,community 19740-SD006-01,West Woods & Fairmount
+DEN,rename,community 19740-SD006-02,Standley Lake & Countryside
+DEN,rename,community 19740-SD006-03,Lake Arbor & Indian Tree
+DEN,rename,community 08059-00702-03,Eiber & Glennon Heights
+DEN,rename,community 08059-00703-02,Green Gables & Southern Gables
+DEN,rename,community 08059-00703-03,Lasley
+DEN,rename,community 08059-00703-05,Bear Creek & Academy Park
+DEN,rename,community 19740-SD003-04,Green Mountain
+DEN,rename,community 19740-SD003-05,Carmody & Kendrick Lake
+DEN,rename,community 19740-SD004-04,Morse Park
+DEN,rename,community 19740-SD004-05,Two Creeks & Edgewater
+DEN,rename,community 19740-SD015-01,Harvey Park (Sheridan Boulevard)
+DEN,rename,community 19740-SD015-02,Harvey Park (Loretto Heights)
+DEN,rename,community 19740-SD015-03,Athmar Park & Valverde
+DEN,rename,community 19740-SD015-04,Ruby Hill
+DEN,rename,community 19740-SD015-05,College View-South Platte & Overland
+DEN,rename,community 19740-SD017-01,Barnum & Barnum West
+DEN,rename,community 19740-SD011-03,Goldsmith
+DEN,rename,community 19740-SD011-04,Hampden
+DEN,rename,community 19740-SD011-06,Kennedy
+DEN,rename,community 08031-01702-05,Northeast Park Hill & Elyria-Swansea
+DEN,rename,community 08031-01702-06,North Park Hill & South Park Hill
+DEN,rename,community 19740-SD010-02,Cole & Clayton
+DEN,rename,community 19740-SD012-01,Central Park (29th Avenue)
+DEN,rename,community 19740-SD012-02,Central Park (Northfield)
+DEN,rename,community 19740-SD012-03,Central Park (Eastbridge)
+DEN,rename,community 19740-SD016-04,City Park West & Whittier
+DEN,rename,community 08031-01702-02,Gateway & Denver International Airport
+DEN,rename,community 19740-SD012-04,Montbello (Peoria Street)
+DEN,rename,community 19740-SD012-05,Montbello (Chambers Road)
+DEN,rename,community 19740-SD012-06,Parkfield
+DEN,rename,community 19740-SD012-07,Green Valley Ranch (40th Avenue)
+DEN,rename,community 19740-SD012-08,Green Valley Ranch (56th Avenue)
+DEN,rename,community 08014-01,Broomfield Heights
+DEN,rename,community 08014-02,Westlake
+DEN,rename,community 08014-03,Anthem & Broadlands
+DEN,rename,community 08014-04,Interlocken & Flatiron Crossing
+DEN,rename,community 08001-01101-01,Westminster (Orchard Town Center)
+DEN,rename,community 08001-01101-02,Hyland Hills & Legacy Ridge
+DEN,rename,community 08001-01202-01,Eastlake & Thorncreek
+DEN,rename,community 08001-01202-02,Todd Creek & Larkridge
+DEN,rename,community 08001-01202-03,Riverdale
+DEN,rename,community 08001-01202-05,Thornton (Carpenter Park)
+DEN,rename,community 08001-01202-07,Original Thornton
+DEN,rename,community 08001-01202-08,Thornton (Holly Street)
+DEN,rename,community 19740-SD008-01,Northglenn (Huron Street)
+DEN,rename,community 19740-SD008-02,Northglenn (Webster Lake)
+DEN,rename,community 19740-SD008-03,Northglenn (York Street)
+DEN,rename,community 08001-01201-02,Brighton Crossing
+DEN,rename,community 08001-01201-04,Reunion & Buffalo Run
+DEN,rename,community 19740-SD008-04,Rose Hill & Adams City
+DEN,rename,community 19740-SD008-05,Derby & Belle Creek
+DEN,rename,community 19740-SD009-01,Brighton (Prairie Center)
+DEN,rename,community 19740-SD009-02,Downtown Brighton
+DEN,rename,community 19740-SD016-01,Sloan Lake & West Highland
+DEN,rename,community 19740-SD016-02,Berkeley & West Highland
+DEN,rename,community 19740-SD016-03,Sunnyside
+DEN,rename,community 19740-SD010-01,Cherry Creek & Country Club
+DEN,rename,community 19740-SD010-03,Washington Park & Belcaro

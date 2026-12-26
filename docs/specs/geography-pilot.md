@@ -466,6 +466,47 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.23 (2026-12-26): the Denver review
+
+Source: the metro-by-metro review of Denver-Aurora-Centennial (`regions/pilot/den_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/LH1FM2qyjXmzY8AnPxsS9v). The owner asked for all six first-pass
+proposals to be drafted and saved the verdict "draft, all names" with the note "South Metro sub-metro rename"; asked for
+the name, the owner chose "South Suburbs & Plains". Drafting moved Tower Triangle (East), north of Aurora by the airport,
+to Tower Triangle (West), and South Table Mountain Park next to Golden, so neither is cut off. Edits in
+`regions/pilot/out54/edits/a_denver.csv` (`den_review/to_edits.py`), checked and applied by `fix54.py` (144 edits, 0
+errors, 1 new problem: Northeast Denver at 192k, under the review checker's 200k and above the installer's 100k, as the
+draft said).
+
+**What changed**
+- **Sub-metros (5, was 2):** Denver (748k, vote spread 14.8), North Metro (`19740-S03`, 555k), West Metro (`19740-S04`,
+  614k), Aurora & Southeast Metro (`19740-S05`, 587k) and South Suburbs & Plains (589k: Littleton, Englewood, Highlands
+  Ranch, Lone Tree, Parker, Castle Rock, Elbert County), in place of Denver, North & West Metro (1.93M, 23.9) and South
+  Metro Denver (1.16M, 21.2).
+- **Districts (11, was 6):** Central, Northeast and South Denver in place of two city districts (compactness 0.16 and
+  0.12); Westminster, Broomfield & Northglenn; Thornton, Commerce City & Brighton; Arvada, Wheat Ridge & Golden; Lakewood
+  & the Foothills; North & Central Aurora; Centennial & Southeast Aurora; Littleton, Highlands Ranch & Lone Tree; Parker,
+  Castle Rock & Elbert County, in place of four suburban districts of 529-628k. Average vote spread inside districts 15.8
+  to 11.3.
+- **Sub-districts (25, was 21):** Elbert County & the Eastern Plains (Elizabeth, Kiowa, Byers, Deer Trail, Manila) apart
+  from Southeast Aurora; Evergreen, Conifer & the Mountains with Golden moved to Wheat Ridge, Golden & North Lakewood;
+  Westminster, Federal Heights & Northglenn and Thornton; Commerce City, Welby & Berkley and Brighton & Northeast Commerce
+  City. Average vote spread inside sub-districts 9.5 to 7.5.
+- **Names:** 113 of the 116 compass-style or qualified community names replaced by two naming agents (Denver, Adams &
+  Jefferson; Arapahoe, Douglas & Elbert); 87 flagged for a local check. Aurora's names follow the city's official
+  neighbourhood file. One clash fixed by hand ("Painted Prairie (Tower Road)" beside Aurora's official Aurora
+  Highlands). Misplaced labels corrected: "Traditions & Tollgate Crossing (East)" (Byers & Deer Trail), the three
+  "Kiowa" areas, "East Littleton" (Downtown Littleton), "Far East Arapahoe" (Copperleaf & Saddle Rock Ridge), "North
+  Lakewood & Southeast Golden" (Applewood) and "Harvey Park & Harvey Park South (East)" (College View & Overland).
+
+**Install** (`install54.sh`: `prep54.py`, `release30.py` with `GEO_VERSION=3.23 PILOT_OUT=out54r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 654 tracts changed piece; frozen as pieces release 3.23.
+Result: 142 sub-metros, 663 districts (660 outside Puerto Rico), 2,206 sub-districts, 13,681 community areas, 3,617
+atlas units (3,539 outside Puerto Rico: 2,970 counties whole and 174 counties as 569 pieces).
+
+**Downstream** as in 3.22 (`OLD_RELEASE=3.22 NEW_RELEASE=3.23`, old units in `regions/pilot/base322/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (16 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Denver; two list places moved, both inside Denver into Wheat Ridge, Golden & North Lakewood (Intermountain Health Lutheran Hospital, the National Renewable Energy Laboratory); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v420-v426 (seven parts, the viewer code last), 2026-12-26.
+
 ## Geography release 3.22 (2026-12-25): the Tampa review
 
 Source: the metro-by-metro review of Tampa-St. Petersburg (`regions/pilot/tpa_review/`: diagnostics, draft builder,
