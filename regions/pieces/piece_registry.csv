@@ -319,22 +319,36 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06111-03,06111,06111005004,Oxnard & Port Hueneme,active,3.0,3.0: a district part of its county (geography release 3.0)
 06111-04,06111,06111007506,Simi Valley & Moorpark,active,3.1,3.1: a district part of its county (geography release 3.1)
 06111-05,06111,06111006400,Conejo Valley,active,3.1,3.1: a district part of its county (geography release 3.1)
-08001-01,08001,08001008538,Adams County,active,3.0,3.0: a district part of its county (geography release 3.0)
+08001-01,08001,08001008538,Adams County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.23: retired in the geography 3.23 re-cut
 08001-02,08001,08001008000,Aurora: City Center & Fitzsimons,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 08001-03,08001,08001008354,Southeast Aurora & Elbert County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
+08001-04,08001,08001008538,"Thornton, Commerce City & Brighton",active,3.23,3.23: a district part of its county (geography release 3.23)
+08001-05,08001,08001009316,"Westminster, Federal Heights & Northglenn",active,3.23,3.23: a district part of its county (geography release 3.23)
+08001-06,08001,08001008401,Elbert County & the Eastern Plains,active,3.23,3.23: a district part of its county (geography release 3.23)
 08005-01,08005,08005083100,Aurora: Four Square Mile & Heather Ridge,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08005-02,08005,08005085900,"Littleton, Englewood & Cherry Creek",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08005-03,08005,08005085100,"Castle Rock, Parker & Lone Tree",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08005-04,08005,08005006854,Glendale & Holly Hills,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19); 3.4: retired in the geography 3.4 re-cut
-08005-05,08005,08005085900,Aurora: Heather Ridge & Mission Viejo,active,3.1,3.1: a district part of its county (geography release 3.1); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match)
-08005-06,08005,08005085100,"Littleton, Englewood & Cherry Hills Village",active,3.1,3.1: a district part of its county (geography release 3.1)
-08005-07,08005,08005004952,"Denver: Capitol Hill, Congress Park & Lowry",active,3.4,3.4: a district part of its county (geography release 3.4)
+08005-05,08005,08005085900,Aurora: Heather Ridge & Mission Viejo,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match); 3.23: retired in the geography 3.23 re-cut
+08005-06,08005,08005085100,"Littleton, Englewood & Cherry Hills Village",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.23: retired in the geography 3.23 re-cut
+08005-07,08005,08005004952,"Denver: Capitol Hill, Congress Park & Lowry",retired,3.4,3.4: a district part of its county (geography release 3.4); 3.23: retired in the geography 3.23 re-cut
+08005-08,08005,08005083100,Aurora: Heather Ridge & Mission Viejo,active,3.23,3.23: a district part of its county (geography release 3.23)
+08005-09,08005,08005085900,Centennial & Southeast Aurora,active,3.23,3.23: a district part of its county (geography release 3.23)
+08005-10,08005,08005006601,"Littleton, Englewood & Cherry Hills Village",active,3.23,3.23: a district part of its county (geography release 3.23)
+08005-11,08005,08005007101,"Parker, Stonegate & Dove Valley",active,3.23,3.23: a district part of its county (geography release 3.23)
+08005-12,08005,08005004952,"Denver: Capitol Hill, Congress Park & Lowry",active,3.23,3.23: a district part of its county (geography release 3.23)
+08005-13,08005,08005015100,"Denver: Wash Park, University & Hampden",active,3.23,3.23: a district part of its county (geography release 3.23)
 08031-01,08031,08031008388,East Denver,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08031-02,08031,08031004602,Downtown & West Denver,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08031-03,08031,08031008388,"Denver: East, Southeast & Southwest",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
 08031-04,08031,08031001603,Central Denver,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
-08031-05,08031,08031004602,"Denver: Wash Park, Hampden & Harvey Park",active,3.4,3.4: a district part of its county (geography release 3.4)
-08031-06,08031,08031008388,"Denver: Downtown, Park Hill & Montbello",active,3.4,3.4: a district part of its county (geography release 3.4)
+08031-05,08031,08031004602,"Denver: Wash Park, Hampden & Harvey Park",retired,3.4,3.4: a district part of its county (geography release 3.4); 3.23: retired in the geography 3.23 re-cut
+08031-06,08031,08031008388,"Denver: Downtown, Park Hill & Montbello",retired,3.4,3.4: a district part of its county (geography release 3.4); 3.23: retired in the geography 3.23 re-cut
+08031-07,08031,08031001603,Central Denver,active,3.23,3.23: a district part of its county (geography release 3.23)
+08031-08,08031,08031004602,South Denver,active,3.23,3.23: a district part of its county (geography release 3.23)
+08031-09,08031,08031008388,Northeast Denver,active,3.23,3.23: a district part of its county (geography release 3.23)
+08035-01,08035,08035014410,Castle Rock & Castle Pines,active,3.23,3.23: a district part of its county (geography release 3.23)
+08035-02,08035,08035014130,Highlands Ranch & Lone Tree,active,3.23,3.23: a district part of its county (geography release 3.23)
 08041-01,08041,08041007603,El Paso & Teller,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08041-02,08041,08041005122,North Colorado Springs,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 08041-03,08041,08041006502,Central Colorado Springs,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -342,6 +356,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 08041-05,08041,08041005122,Colorado Springs: North & Northeast,active,3.1,3.1: a district part of its county (geography release 3.1)
 08041-06,08041,08041004603,Fountain & Southeast El Paso County,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
 08041-07,08041,08041007603,Black Forest & Falcon,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+08059-01,08059,08059060501,"Arvada, Wheat Ridge & Golden",active,3.23,3.23: a district part of its county (geography release 3.23)
+08059-02,08059,08059011724,Lakewood,active,3.23,3.23: a district part of its county (geography release 3.23)
 09110-01,09110,09003520400,"Hartford, West Hartford & Glastonbury",retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 09110-02,09110,09013881200,North & East of Hartford,retired,1.1,renamed in 1.3 (name review); 3.0: retired in the geography 3.0 re-cut
 09110-03,09110,09003400300,"New Britain, Southington & Berlin",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut

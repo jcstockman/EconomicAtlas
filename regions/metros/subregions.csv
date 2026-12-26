@@ -36,8 +36,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 19100-S19,19100,"Dallas-Fort Worth-Arlington, TX",South Dallas County,curated,kept,1036531,3,2,True,0.2224
 19100-S20,19100,"Dallas-Fort Worth-Arlington, TX",Mid-Cities,curated,kept,1006742,2,2,True,0.3306
 19100-S21,19100,"Dallas-Fort Worth-Arlington, TX","Johnson, Parker & Wise",curated,kept,486593,3,2,True,0.2673
-19740-S01,19740,"Denver-Aurora-Centennial, CO","Denver, North & West Metro",curated,kept,1934425,9,4,True,0.661
-19740-S02,19740,"Denver-Aurora-Centennial, CO",South Metro Denver,curated,kept,1157612,5,2,True,0.485
+19740-S01,19740,"Denver-Aurora-Centennial, CO",Denver,curated,3.23 geography review,747959,5,3,True,0.4759
+19740-S02,19740,"Denver-Aurora-Centennial, CO",South Suburbs & Plains,curated,3.23 geography review,588868,6,2,True,0.3255
+19740-S03,19740,"Denver-Aurora-Centennial, CO",North Metro,curated,3.23 geography review,554615,3,2,True,0.2832
+19740-S04,19740,"Denver-Aurora-Centennial, CO",West Metro,curated,3.23 geography review,613832,5,2,True,0.3303
+19740-S05,19740,"Denver-Aurora-Centennial, CO",Aurora & Southeast Metro,curated,3.23 geography review,586763,3,2,True,0.304
 19820-S07,19820,"Detroit-Warren-Dearborn, MI",Oakland & Livingston,curated,kept,1485652,5,4,True,0.5622
 19820-S08,19820,"Detroit-Warren-Dearborn, MI","North Macomb, St. Clair & Lapeer",curated,kept,560946,3,1,False,0.3088
 19820-S09,19820,"Detroit-Warren-Dearborn, MI",Western & Downriver Wayne,curated,kept,1030234,3,3,True,0.462
@@ -128,10 +131,10 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 42660-S06,42660,"Seattle-Tacoma-Bellevue, WA",South King County,curated,kept,815833,2,2,True,0.4005
 42660-S07,42660,"Seattle-Tacoma-Bellevue, WA",Seattle,curated,kept,847105,2,2,True,0.5875
 42660-S08,42660,"Seattle-Tacoma-Bellevue, WA",Eastside,curated,kept,671111,2,2,True,0.4883
-45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL",Pasco & Hernando,curated,3.22 geography review,913020,5,4,True,0.3258
+45300-S03,45300,"Tampa-St. Petersburg-Clearwater, FL",Pasco & Hernando,curated,kept,913020,5,4,True,0.3258
 45300-S05,45300,"Tampa-St. Petersburg-Clearwater, FL",Pinellas,curated,kept,948563,3,3,True,0.6081
-45300-S06,45300,"Tampa-St. Petersburg-Clearwater, FL",Tampa & North Hillsborough,curated,3.22 geography review,891995,3,3,True,0.5599
-45300-S07,45300,"Tampa-St. Petersburg-Clearwater, FL",South & East Hillsborough,curated,3.22 geography review,665317,2,2,True,0.236
+45300-S06,45300,"Tampa-St. Petersburg-Clearwater, FL",Tampa & North Hillsborough,curated,kept,891995,3,3,True,0.5599
+45300-S07,45300,"Tampa-St. Petersburg-Clearwater, FL",South & East Hillsborough,curated,kept,665317,2,2,True,0.236
 47900-S02,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Prince George's & Charles,curated,kept,1146967,3,2,True,0.3034
 47900-S03,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV",Montgomery & Frederick,curated,kept,1377465,3,3,True,0.529
 47900-S06,47900,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fairfax, Arlington & Alexandria",curated,kept,1614397,7,4,True,0.6021
