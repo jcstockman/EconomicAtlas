@@ -466,6 +466,45 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.24 (2026-12-26): the Baltimore review
+
+Source: the metro-by-metro review of Baltimore-Columbia-Towson (`regions/pilot/bal_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/RywfoXb4hR5DjdGsmZ8wdZ), the first full review of Baltimore (3.5
+only split its floors). The owner asked for all six first-pass proposals to be drafted and saved the verdict "draft,
+all names". Edits in `regions/pilot/out55/edits/a_baltimore.csv` (`bal_review/to_edits.py`), checked and applied by
+`fix55.py` (105 edits, 0 errors, 1 new problem: Carroll County as its own district, 169k by the checker's count, under
+the review checker's 200k and above the installer's 100k).
+
+**What changed**
+- **Sub-metros (5, was 3):** Baltimore City (570k), West & Central Baltimore County (`12580-S06`, 498k), Eastern
+  Baltimore County & Harford (616k), Anne Arundel & Queen Anne's (658k) and Howard & Carroll (`12580-S07`, 516k), in place
+  of Anne Arundel, Howard & Carroll (1.17M, vote spread 30.3) and Baltimore County & Harford (1.11M, 34.9).
+- **Districts (10, was 6):** Baltimore: West & North and Baltimore: Downtown & East in place of one city district
+  (570k); Howard County and Carroll County in place of Howard & Carroll (516k, 35.2); Glen Burnie, Odenton & Severn and
+  Annapolis, Severna Park & Queen Anne's in place of Anne Arundel & Queen Anne's (658k); Catonsville, Randallstown &
+  Pikesville and Towson, Timonium & Reisterstown in place of Baltimore County (498k). Average vote spread inside
+  districts 26.1 to 21.1; largest district 658k to 360k.
+- **Sub-districts (28, was 24):** Baltimore City as Downtown, Fells Point & Canton; Southwest & South; North; Northeast
+  & East; and Northwest (unchanged); Catonsville & Arbutus, with Woodlawn joining Randallstown & Milford Mill; Pikesville,
+  Owings Mills & Garrison and Reisterstown & Northern Baltimore County; Annapolis & Parole and Edgewater, Riva & South
+  County.
+- **Names:** 76 community names replaced: 73 of the 74 briefed compass-style or qualified names (two naming agents:
+  Baltimore City & County; Anne Arundel, Howard, Carroll & Harford) and three by hand from their findings ("Severna Park
+  & Odenton" is Crownsville & Herald Harbor; "Kingsville" is Jacksonville & Glen Arm, and the real Kingsville lies in
+  "Honeygo", now Honeygo & Kingsville); 29 flagged for a local check. The agents could reach the city's and county's
+  neighbourhood map services this time. Misplaced labels corrected: the "Downtown & Seton Hill" parts (Pigtown & Carroll
+  Park, Locust Point & Riverside; Seton Hill lies in none of them), the "Allendale, Irvington & S. Hilton" parts (Ten
+  Hills & Beechfield, Morrell Park & Violetville), "Marbeth Hill (Northwest)" (Silver Run & Union Bridge), "Shady Side &
+  Deale (West)" (Tracys Landing & Friendship) and "West Towson (West)" (Ruxton & Riderwood); Columbia's areas carry
+  their village names.
+
+**Install** (`install55.sh`: `prep55.py`, `release30.py` with `GEO_VERSION=3.24 PILOT_OUT=out55r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 456 tracts changed piece; frozen as pieces release 3.24.
+Result: 144 sub-metros, 667 districts (664 outside Puerto Rico), 2,210 sub-districts, 13,681 community areas, 3,620
+atlas units (3,542 outside Puerto Rico: 2,968 counties whole and 176 counties as 574 pieces).
+
+**Downstream** as in 3.23 (`OLD_RELEASE=3.23 NEW_RELEASE=3.24`, old units in `regions/pilot/base323/`).
+
 ## Geography release 3.23 (2026-12-26): the Denver review
 
 Source: the metro-by-metro review of Denver-Aurora-Centennial (`regions/pilot/den_review/`: diagnostics, draft builder,
