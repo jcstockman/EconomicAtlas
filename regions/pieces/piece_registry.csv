@@ -656,10 +656,14 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 22051-04,22051,22051025202,"Marrero, Westwego & Avondale",active,3.1,3.1: a district part of its county (geography release 3.1)
 22071-01,22071,22071012102,New Orleans,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 22071-02,22071,22071001750,"Chalmette, Meraux & Village de L'Est",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
+24003-01,24003,24003730102,"Severna Park, Pasadena & Arnold",active,3.24,3.24: a district part of its county (geography release 3.24)
+24003-02,24003,24003740305,"Glen Burnie, Odenton & Severn",active,3.24,3.24: a district part of its county (geography release 3.24)
 24005-01,24005,24005404202,Baltimore County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 24005-02,24005,24005411309,"Dundalk, Essex & Middle River",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-24005-03,24005,24005404202,Baltimore County,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+24005-03,24005,24005404202,Baltimore County,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.24: retired in the geography 3.24 re-cut
 24005-04,24005,24005411309,Eastern Baltimore County,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+24005-05,24005,24005404202,"Catonsville, Randallstown & Pikesville",active,3.24,3.24: a district part of its county (geography release 3.24)
+24005-06,24005,24005404501,"Towson, Timonium & Reisterstown",active,3.24,3.24: a district part of its county (geography release 3.24)
 24031-01,24031,24031700731,I-270 Corridor & Upcounty,retired,1.0,3.0: retired in the geography 3.0 re-cut
 24031-02,24031,24031703902,"Silver Spring, Wheaton & Aspen Hill",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 24031-03,24031,24031705800,Bethesda & Chevy Chase,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -674,6 +678,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 24033-05,24033,24033801311,"Suitland, Oxon Hill & Camp Springs",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 24033-06,24033,24033980000,Northern & Central Prince George's,active,3.1,3.1: a district part of its county (geography release 3.1)
 24033-07,24033,24033800701,Central & Southern Prince George's,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
+24510-01,24510,24510120202,Baltimore: West & North,active,3.24,3.24: a district part of its county (geography release 3.24)
+24510-02,24510,24510040100,Baltimore: Downtown & East,active,3.24,3.24: a district part of its county (geography release 3.24)
 25005-01,25005,25005632200,"Taunton, Attleboro & North Attleborough",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.3.1: renamed (naming review 2026-12-19)
 25005-02,25005,25005646101,"Fall River, Dartmouth & Westport",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 25009-01,25009,25009250800,Merrimack Valley & Cape Ann,active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)

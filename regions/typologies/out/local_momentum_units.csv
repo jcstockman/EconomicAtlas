@@ -1357,9 +1357,11 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 23029,Washington County,Declining,losses in Manufacturing,9380,9375,-0.1,-5.6,Shrinking (Manufacturing),Construction,Manufacturing,,-120,111,16,7,-34,-68,-2,-29,-5,43,-49,116,-2,11,2024
 23031,York County,Growth,broad gains,64719,70402,8.8,3.2,Broad-based growth,Construction,Other services,,286,578,926,198,137,735,245,230,-40,133,519,1034,749,-47,2024
 24001,Allegany County,Declining,losses in Manufacturing,27898,25922,-7.1,-12.7,Shrinking (Manufacturing),Logistics & wholesale,Manufacturing,,-1155,52,138,-22,-156,-522,-462,9,325,194,93,-112,-350,-8,2024
-24003,Anne Arundel County,In step,led by Professional services,270513,281725,4.1,-1.5,In step,Professional services,Education,reporting move?,3595,283,7338,186,-1256,6291,-11374,1214,4681,1871,-962,45,-686,-14,2024
-24005-03,Baltimore County,Declining,broad losses,286698,275727,-3.8,-9.4,Shrinking (broad),Health care,Finance & real estate,,-1707,316,950,-815,-4047,2653,-484,-924,-2651,728,-2122,-566,-2056,-246,2024
+24003-01,"Severna Park, Pasadena & Arnold",Declining,losses in Education,121952,120739,-1.0,-6.6,Shrinking (Education),Health care,Education,,-307,207,1678,285,-441,3656,-7026,1767,-1187,1821,-387,-273,-1016,10,2024
+24003-02,"Glen Burnie, Odenton & Severn",In step,broad gains,148561,160986,8.4,2.8,In step,Logistics & wholesale,Education,reporting move?,3902,76,5660,-99,-815,2635,-4348,-553,5868,50,-575,318,330,-24,2024
 24005-04,Eastern Baltimore County,Declining,losses in Education,111342,110963,-0.3,-5.9,Shrinking (Education),Logistics & wholesale,Education,reporting move?,-459,316,74,-958,473,1449,-3800,-700,5034,105,-118,-288,-1200,-307,2024
+24005-05,"Catonsville, Randallstown & Pikesville",Declining,losses in Finance & real estate,139361,137360,-1.4,-7.0,Shrinking (Finance & real estate),Health care,Finance & real estate,reporting move?,-222,121,1545,-639,-2658,3006,811,-340,-52,-831,-950,-520,-1481,209,2024
+24005-06,"Towson, Timonium & Reisterstown",Declining,broad losses,147337,138367,-6.1,-11.7,Shrinking (broad),Government,Logistics & wholesale,,-1485,195,-595,-176,-1389,-353,-1295,-584,-2599,1559,-1172,-46,-575,-455,2024
 24009,Calvert County,Declining,losses in Government,21637,20364,-5.9,-11.5,Shrinking (Government),Energy & resources,Government,,-258,329,-104,44,14,38,94,-363,-391,-920,240,-203,95,112,2024
 24011,Caroline County,Declining,losses in Manufacturing,9102,9000,-1.1,-6.7,Shrinking (Manufacturing),Construction,Manufacturing,,-329,-91,227,-36,-45,174,-153,20,-249,9,138,302,-7,-62,2024
 24013,Carroll County,Lagging,led by Health care,57878,58359,0.8,-4.8,Lagging,Health care,Visitor,,155,-2,-374,17,-28,411,10,-580,80,309,-373,324,389,143,2024
@@ -1382,7 +1384,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 24043,Washington County,Lagging,led by Logistics & wholesale,65625,66595,1.5,-4.1,Lagging,Logistics & wholesale,Finance & real estate,,664,100,39,-144,-792,-120,554,-470,838,-23,-245,185,-378,762,2024
 24045,Wicomico County,Declining,losses in Education,45225,44695,-1.2,-6.8,Shrinking (Education),Visitor,Education,,131,-285,-43,-76,2,208,-724,488,-21,1,-47,37,36,-237,2024
 24047,Worcester County,Lagging,led by Visitor,21639,21916,1.3,-4.3,Lagging,Visitor,Health care,,-38,75,96,-57,-61,-443,138,354,141,-250,295,-36,7,56,2024
-24510,Baltimore city,Lagging,led by Logistics & wholesale,348824,349882,0.3,-5.3,Lagging,Logistics & wholesale,Visitor,reporting move?,-267,-312,1617,-1798,-2326,667,-2348,-3749,4891,3569,-859,-1243,3404,-188,2024
+24510-01,Baltimore: West & North,Lagging,led by Health care,128937,131961,2.3,-3.2,Lagging,Health care,Logistics & wholesale,reporting move?,-304,37,715,-893,-1044,5682,752,-1271,-1282,1313,-826,-1218,1351,12,2024
+24510-02,Baltimore: Downtown & East,Declining,losses in Health care,219887,217921,-0.9,-6.5,Shrinking (Health care),Logistics & wholesale,Health care,reporting move?,37,-349,902,-905,-1282,-5015,-3100,-2478,6173,2256,-33,-25,2053,-200,2024
 25001,Barnstable County,Declining,losses in Health care,87856,87675,-0.2,-5.8,Shrinking (Health care),Construction,Health care,,-51,190,-452,-180,53,-2145,-302,552,597,62,-150,893,890,-138,2024
 25003,Berkshire County,Declining,broad losses,57804,55905,-3.3,-8.9,Shrinking (broad),Energy & resources,Visitor,,-515,277,43,35,-263,-613,-224,-614,110,0,-168,182,-164,15,2024
 25005-01,"Taunton, Attleboro & North Attleborough",Lagging,led by Education,114105,116195,1.8,-3.8,Lagging,Education,Manufacturing,,-912,308,-447,-287,-209,781,1314,486,-57,-19,-330,989,364,109,2024

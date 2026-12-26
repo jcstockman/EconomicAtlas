@@ -7,9 +7,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 12060-S17,12060,"Atlanta-Sandy Springs-Roswell, GA",North Fulton & Forsyth,curated,kept,777120,5,2,True,0.4091
 12420-S05,12420,"Austin-Round Rock-San Marcos, TX",Williamson & North Austin,curated,kept,1419760,7,4,True,0.4337
 12420-S06,12420,"Austin-Round Rock-San Marcos, TX",Central Austin & Hays,curated,kept,1201185,4,4,True,0.5851
-12580-S03,12580,"Baltimore-Columbia-Towson, MD",Baltimore County & Harford,curated,kept,1114096,3,3,True,0.4644
-12580-S04,12580,"Baltimore-Columbia-Towson, MD","Anne Arundel, Howard & Carroll",curated,kept,1173688,4,2,True,0.4652
-12580-S05,12580,"Baltimore-Columbia-Towson, MD",Baltimore City,curated,kept,569997,1,1,False,0.4372
+12580-S03,12580,"Baltimore-Columbia-Towson, MD",Eastern Baltimore County & Harford,curated,3.24 geography review,616061,2,2,True,0.3444
+12580-S04,12580,"Baltimore-Columbia-Towson, MD",Anne Arundel & Queen Anne's,curated,3.24 geography review,657828,3,2,True,0.3997
+12580-S05,12580,"Baltimore-Columbia-Towson, MD",Baltimore City,curated,kept,569997,2,2,True,0.4372
+12580-S06,12580,"Baltimore-Columbia-Towson, MD",West & Central Baltimore County,curated,3.24 geography review,498035,2,2,True,0.3266
+12580-S07,12580,"Baltimore-Columbia-Towson, MD",Howard & Carroll,curated,3.24 geography review,515860,2,2,True,0.3406
 14460-S03,14460,"Boston-Cambridge-Newton, MA-NH",Boston & Cambridge,curated,kept,1544024,6,4,True,0.6816
 14460-S04,14460,"Boston-Cambridge-Newton, MA-NH",Essex County,curated,kept,826653,2,2,True,0.4639
 14460-S05,14460,"Boston-Cambridge-Newton, MA-NH",Norfolk & Plymouth,curated,kept,1222084,3,2,True,0.4524
@@ -36,11 +38,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 19100-S19,19100,"Dallas-Fort Worth-Arlington, TX",South Dallas County,curated,kept,1036531,3,2,True,0.2224
 19100-S20,19100,"Dallas-Fort Worth-Arlington, TX",Mid-Cities,curated,kept,1006742,2,2,True,0.3306
 19100-S21,19100,"Dallas-Fort Worth-Arlington, TX","Johnson, Parker & Wise",curated,kept,486593,3,2,True,0.2673
-19740-S01,19740,"Denver-Aurora-Centennial, CO",Denver,curated,3.23 geography review,747959,5,3,True,0.4759
-19740-S02,19740,"Denver-Aurora-Centennial, CO",South Suburbs & Plains,curated,3.23 geography review,588868,6,2,True,0.3255
-19740-S03,19740,"Denver-Aurora-Centennial, CO",North Metro,curated,3.23 geography review,554615,3,2,True,0.2832
-19740-S04,19740,"Denver-Aurora-Centennial, CO",West Metro,curated,3.23 geography review,613832,5,2,True,0.3303
-19740-S05,19740,"Denver-Aurora-Centennial, CO",Aurora & Southeast Metro,curated,3.23 geography review,586763,3,2,True,0.304
+19740-S01,19740,"Denver-Aurora-Centennial, CO",Denver,curated,kept,747959,5,3,True,0.4759
+19740-S02,19740,"Denver-Aurora-Centennial, CO",South Suburbs & Plains,curated,kept,588868,6,2,True,0.3255
+19740-S03,19740,"Denver-Aurora-Centennial, CO",North Metro,curated,kept,554615,3,2,True,0.2832
+19740-S04,19740,"Denver-Aurora-Centennial, CO",West Metro,curated,kept,613832,5,2,True,0.3303
+19740-S05,19740,"Denver-Aurora-Centennial, CO",Aurora & Southeast Metro,curated,kept,586763,3,2,True,0.304
 19820-S07,19820,"Detroit-Warren-Dearborn, MI",Oakland & Livingston,curated,kept,1485652,5,4,True,0.5622
 19820-S08,19820,"Detroit-Warren-Dearborn, MI","North Macomb, St. Clair & Lapeer",curated,kept,560946,3,1,False,0.3088
 19820-S09,19820,"Detroit-Warren-Dearborn, MI",Western & Downriver Wayne,curated,kept,1030234,3,3,True,0.462
