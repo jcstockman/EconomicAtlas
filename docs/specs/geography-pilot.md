@@ -505,7 +505,7 @@ atlas units (3,539 outside Puerto Rico: 2,970 counties whole and 174 counties as
 
 **Downstream** as in 3.22 (`OLD_RELEASE=3.22 NEW_RELEASE=3.23`, old units in `regions/pilot/base322/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (16 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Denver; two list places moved, both inside Denver into Wheat Ridge, Golden & North Lakewood (Intermountain Health Lutheran Hospital, the National Renewable Energy Laboratory); all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (16 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Denver; two list places moved, both inside Denver into Wheat Ridge, Golden & North Lakewood (Intermountain Health Lutheran Hospital, the National Renewable Energy Laboratory); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v420-v426 (seven parts, the viewer code last), 2026-12-26.
 
 ## Geography release 3.22 (2026-12-25): the Tampa review
 
