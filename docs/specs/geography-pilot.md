@@ -466,6 +466,41 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.25 (2026-12-26): the Orlando review
+
+Source: the metro-by-metro review of Orlando-Kissimmee-Sanford (`regions/pilot/orl_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/4xwLxMVCe9v9L9mtuwGfr4). The owner asked for all six first-pass
+proposals to be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out56/edits/a_orlando.csv`
+(`orl_review/to_edits.py`), checked and applied by `fix56.py` (117 edits, 0 errors, 3 new problems: Apopka, Ocoee &
+Winter Garden at 199k, East Seminole at 189k and St. Cloud & East Osceola at 158k by the checker's count, under the
+review checker's 200k and above the installer's 100k, as drafted).
+
+**What changed**
+- **Sub-metros (5, was 3):** Orlando & West Orange (915k, vote spread 21.5), East & South Orange (`36740-S08`, 621k),
+  Osceola County (`36740-S09`, 473k), Seminole County (492k) and Lake County (456k), in place of Orange County (2.01M,
+  19.4, which also held Osceola).
+- **Districts (12, was 6):** Orange County in six (Downtown Orlando, Winter Park & Conway; West Orlando & Pine Hills;
+  Apopka, Ocoee & Winter Garden; Horizon West, Dr. Phillips & Hunters Creek; Lake Nona, Meadow Woods & Pine Castle; East
+  Orange & UCF) in place of three of 373-600k, including West Orange, Apopka & Winter Park, which paired Winter Park with
+  the far west side; Lake, Seminole and Osceola in two each. Average vote spread inside districts 15.8 to 11.4; largest
+  district 600k to 373k.
+- **Sub-districts (22, was 21):** Pine Hills apart from Apopka, Ocoee & Tangerine; Randal Park, 15 km from downtown,
+  moved to Meadow Woods, Lake Nona & Southchase.
+- **Names:** 97 community names replaced: 92 of the 94 briefed compass-style or qualified names (two naming agents:
+  Orange & Osceola; Seminole & Lake) and five by hand from their findings (`naming/names_manual.csv`: Rock Springs &
+  Errol Estate for "Mount Plymouth Lakes", Sorrento for "Mount Plymouth & South Tavares", Altoona & Paisley for "Lake
+  Kathryn", Windermere for "Ocoee, Bay Hill & Windermere", MetroWest); 77 flagged for a local check (page fetches were
+  blocked). Misplaced labels corrected: "Orlando (North)" (Winter Park Pines & Lakemont, outside Orlando), "Orlando
+  (South)" (Baldwin Park), the "Wadeview Park & Audubon Park" pair, downtown Kissimmee in "Southwest Kissimmee
+  (Southeast)", and the "Dalhousie Acres" areas (Umatilla, Grand Island).
+
+**Install** (`install56.sh`: `prep56.py`, `release30.py` with `GEO_VERSION=3.25 PILOT_OUT=out56r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 425 tracts changed piece; frozen as pieces release 3.25.
+Result: 146 sub-metros, 673 districts (670 outside Puerto Rico), 2,211 sub-districts, 13,681 community areas, 3,626
+atlas units (3,548 outside Puerto Rico: 2,966 counties whole and 178 counties as 582 pieces).
+
+**Downstream** as in 3.24 (`OLD_RELEASE=3.24 NEW_RELEASE=3.25`, old units in `regions/pilot/base324/`).
+
 ## Geography release 3.24 (2026-12-26): the Baltimore review
 
 Source: the metro-by-metro review of Baltimore-Columbia-Towson (`regions/pilot/bal_review/`: diagnostics, draft builder,
