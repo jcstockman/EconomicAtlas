@@ -168,7 +168,7 @@ def draft():
     sc['dn'][P + 'D16'] = 'Littleton, Highlands Ranch & Lone Tree'
     new_d(sc, 'P-D-PCR', 'Parker, Castle Rock & Elbert County', P + 'S02', [S('Parker, Stonegate & Dove Valley'), S('Castle Rock & Castle Pines'), 'P-SD-PL'])
     # (1) five sub-metros
-    sc['sn'][P + 'S01'] = 'Denver'; sc['sn'][P + 'S02'] = 'South Metro'
+    sc['sn'][P + 'S01'] = 'Denver'; sc['sn'][P + 'S02'] = 'South Suburbs & Plains'   # owner's verdict: rename South Metro
     sc['sn']['P-S-NM'] = 'North Metro'; sc['d2s'][P + 'D15'] = 'P-S-NM'
     sc['sn']['P-S-WM'] = 'West Metro'; sc['d2s'][P + 'D13'] = 'P-S-WM'
     sc['sn']['P-S-AUR'] = 'Aurora & Southeast Metro'; sc['d2s'][P + 'D12'] = 'P-S-AUR'
