@@ -501,6 +501,8 @@ atlas units (3,548 outside Puerto Rico: 2,966 counties whole and 178 counties as
 
 **Downstream** as in 3.24 (`OLD_RELEASE=3.24 NEW_RELEASE=3.25`, old units in `regions/pilot/base324/`).
 
+Checks: job, pay and GDP sum checks failed 0 (the first downstream run stopped on a dropped LODES 7 download before changing anything and was rerun); pillar totals unchanged (11 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Orlando, and no list places moved; all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.24 (2026-12-26): the Baltimore review
 
 Source: the metro-by-metro review of Baltimore-Columbia-Towson (`regions/pilot/bal_review/`: diagnostics, draft builder,
