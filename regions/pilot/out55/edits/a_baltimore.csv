@@ -1,0 +1,106 @@
+flag,op,a,b,name,note
+BAL,new_sd,24510-00802-01;24510-00802-02;24510-00802-03;24510-00802-04;24510-00802-05;24510-00802-06,12580-D09,Baltimore: North,Baltimore review: P-SD-NO
+BAL,new_sd,12580-SD013-03;12580-SD014-01;24005-00502-02,12580-D13,"Pikesville, Owings Mills & Garrison",Baltimore review: P-SD-PK
+BAL,new_sd,12580-SD003-01;12580-SD003-02;12580-SD003-03;12580-SD003-05;12580-SD003-06,12580-D06,"Edgewater, Riva & South County",Baltimore review: P-SD-SC
+BAL,new_sd,12580-SD010-01;12580-SD010-02;12580-SD010-03;24510-00805-02;24510-00805-04;24510-00805-05,12580-D09,Baltimore: Southwest & South,Baltimore review: P-SD-SW
+BAL,move_c,12580-SD011-03,12580-SD032,,Baltimore review
+BAL,move_c,12580-SD012-01,12580-SD032,,Baltimore review
+BAL,move_c,24005-00507-01,12580-SD034,,Baltimore review
+BAL,move_c,24005-00507-03,12580-SD034,,Baltimore review
+BAL,rename,subdistrict,12580-SD015,Catonsville & Arbutus,Baltimore review
+BAL,rename,subdistrict,12580-SD023,Annapolis & Parole,Baltimore review
+BAL,rename,subdistrict,12580-SD032,Baltimore: Northeast & East,Baltimore review
+BAL,rename,subdistrict,12580-SD033,Reisterstown & Northern Baltimore County,Baltimore review
+BAL,rename,subdistrict,12580-SD034,"Randallstown, Milford Mill & Woodlawn",Baltimore review
+BAL,move_sd,NEWSD3,12580-D06,,Baltimore review
+BAL,move_sd,NEWSD2,12580-D13,,Baltimore review
+BAL,new_d,12580-SD031;NEWSD1;NEWSD4,,Baltimore: West & North,Baltimore review: P-D-BWN
+BAL,new_d,12580-SD006,,Carroll County,Baltimore review: P-D-CAR
+BAL,new_d,12580-SD021;12580-SD022;12580-SD024,,"Glen Burnie, Odenton & Severn",Baltimore review: P-D-GOS
+BAL,new_d,12580-SD033;12580-SD035;12580-SD036,,"Towson, Timonium & Reisterstown",Baltimore review: P-D-TTR
+BAL,rename,district,12580-D06,"Annapolis, Severna Park & Queen Anne's",Baltimore review
+BAL,rename,district,12580-D07,Howard County,Baltimore review
+BAL,rename,district,12580-D09,Baltimore: Downtown & East,Baltimore review
+BAL,rename,district,12580-D13,"Catonsville, Randallstown & Pikesville",Baltimore review
+BAL,move_d,12580-D07,12580-S07,Howard & Carroll,Baltimore review
+BAL,move_d,12580-D13,12580-S06,West & Central Baltimore County,Baltimore review
+BAL,move_d,NEWD2,12580-S07,,Baltimore review
+BAL,move_d,NEWD4,12580-S06,,Baltimore review
+BAL,rename,submetro,12580-S03,Eastern Baltimore County & Harford,Baltimore review
+BAL,rename,submetro,12580-S04,Anne Arundel & Queen Anne's,Baltimore review
+BAL,rename,community,12580-SD006-03,Silver Run & Union Bridge,Baltimore naming pass
+BAL,rename,community,12580-SD006-04,Cranberry & Tannery,Baltimore naming pass (check)
+BAL,rename,community,12580-SD001-04,Odenton (Piney Orchard),Baltimore naming pass
+BAL,rename,community,24003-01201-04,Odenton (Seven Oaks),Baltimore naming pass
+BAL,rename,community,12580-SD001-02,Severn (Harmans),Baltimore naming pass (check)
+BAL,rename,community,12580-SD001-03,Severn (Reece Road),Baltimore naming pass (check)
+BAL,rename,community,24003-01204-02,Severn (Quarterfield Road),Baltimore naming pass (check)
+BAL,rename,community,12580-SD003-02,Tracys Landing & Friendship,Baltimore naming pass (check)
+BAL,rename,community,12580-SD003-04,Parole,Baltimore naming pass
+BAL,rename,community,12580-SD003-06,Shady Side & Deale,Baltimore naming pass
+BAL,rename,community,12580-SD004-02,Annapolis,Baltimore naming pass
+BAL,rename,community,24003-01205-02,Eastport,Baltimore naming pass
+BAL,rename,community,24003-01202-03,Point Pleasant,Baltimore naming pass
+BAL,rename,community,24003-01202-04,Glen Burnie & Marley,Baltimore naming pass
+BAL,rename,community,24003-01204-01,Southgate & Old Mill,Baltimore naming pass (check)
+BAL,rename,community,12580-SD002-03,Pasadena,Baltimore naming pass
+BAL,rename,community,12580-SD004-01,Severna Park,Baltimore naming pass
+BAL,rename,community,12580-SD004-03,Riviera Beach,Baltimore naming pass
+BAL,rename,community,12580-SD007-01,Lisbon & Woodbine,Baltimore naming pass
+BAL,rename,community,12580-SD007-02,Glenwood & Dayton,Baltimore naming pass
+BAL,rename,community,12580-SD007-03,West Friendship & Glenelg,Baltimore naming pass
+BAL,rename,community,12580-SD007-05,Waverly Woods & Marriottsville,Baltimore naming pass
+BAL,rename,community,12580-SD007-08,Savage,Baltimore naming pass
+BAL,rename,community,12580-SD008-01,Oakland Mills & Owen Brown,Baltimore naming pass
+BAL,rename,community,12580-SD008-02,Long Reach,Baltimore naming pass
+BAL,rename,community,24027-00902-01,Hickory Ridge & River Hill,Baltimore naming pass
+BAL,rename,community,24027-00902-04,Kings Contrivance & Guilford,Baltimore naming pass
+BAL,rename,community,24027-00903-05,North Laurel,Baltimore naming pass
+BAL,rename,community,12580-SD007-06,Centennial & Dorsey Hall,Baltimore naming pass
+BAL,rename,community,12580-SD007-07,Turf Valley & Chatham,Baltimore naming pass (check)
+BAL,rename,community,12580-SD007-09,Ellicott City & Dunloggin,Baltimore naming pass
+BAL,rename,community,12580-SD020-01,Bel Air South,Baltimore naming pass (check)
+BAL,rename,community,12580-SD020-02,Churchville & Creswell,Baltimore naming pass (check)
+BAL,rename,community,24025-00601-02,Jarrettsville & Forest Hill,Baltimore naming pass
+BAL,rename,community,24025-00602-02,Emmorton & Box Hill,Baltimore naming pass
+BAL,rename,community,12580-SD020-03,Riverside & Abingdon,Baltimore naming pass
+BAL,rename,community,12580-SD003-03,Crownsville & Herald Harbor,Baltimore naming pass (check)
+BAL,rename,community,24005-00507-01,Westview & Ingleside,Baltimore naming pass (check)
+BAL,rename,community,24005-00507-02,Catonsville (Edmondson Avenue),Baltimore naming pass (check)
+BAL,rename,community,24005-00507-03,Woodlawn,Baltimore naming pass
+BAL,rename,community,24005-00507-04,Catonsville (Frederick Road),Baltimore naming pass (check)
+BAL,rename,community,12580-SD010-01,Ten Hills & Beechfield,Baltimore naming pass
+BAL,rename,community,12580-SD010-02,Allendale & Irvington,Baltimore naming pass
+BAL,rename,community,12580-SD010-03,Morrell Park & Violetville,Baltimore naming pass
+BAL,rename,community,12580-SD010-04,Pigtown & Carroll Park,Baltimore naming pass
+BAL,rename,community,12580-SD011-01,Downtown & Inner Harbor,Baltimore naming pass
+BAL,rename,community,12580-SD011-02,Locust Point & Riverside,Baltimore naming pass
+BAL,rename,community,12580-SD011-03,Berea & Broadway East,Baltimore naming pass (check)
+BAL,rename,community,12580-SD012-01,Oliver & Johnston Square,Baltimore naming pass
+BAL,rename,community,12580-SD009-01,Pimlico & Central Park Heights,Baltimore naming pass
+BAL,rename,community,12580-SD009-02,Mondawmin & Southern Park Heights,Baltimore naming pass
+BAL,rename,community,12580-SD012-02,Orchard Ridge & Parkside,Baltimore naming pass (check)
+BAL,rename,community,12580-SD012-03,Cedonia & Frankford,Baltimore naming pass
+BAL,rename,community,12580-SD013-06,Hereford & Sparks,Baltimore naming pass (check)
+BAL,rename,community,12580-SD013-07,Parkton & Freeland,Baltimore naming pass (check)
+BAL,rename,community,24005-00502-02,Owings Mills,Baltimore naming pass
+BAL,rename,community,12580-SD013-02,Owings Mills New Town,Baltimore naming pass
+BAL,rename,community,12580-SD014-01,Pikesville,Baltimore naming pass
+BAL,rename,community,12580-SD016-04,Cockeysville,Baltimore naming pass
+BAL,rename,community,12580-SD016-02,Ruxton & Riderwood,Baltimore naming pass
+BAL,rename,community,12580-SD016-03,Rodgers Forge & Towson University,Baltimore naming pass
+BAL,rename,community,12580-SD016-05,Towson (County Courthouse),Baltimore naming pass (check)
+BAL,rename,community,24005-00504-01,Towson & Stoneleigh,Baltimore naming pass (check)
+BAL,rename,community,12580-SD016-07,Hillendale,Baltimore naming pass (check)
+BAL,rename,community,12580-SD016-08,Parkville (Perring Parkway),Baltimore naming pass (check)
+BAL,rename,community,12580-SD016-09,Parkville,Baltimore naming pass
+BAL,rename,community,12580-SD017-02,Rosedale,Baltimore naming pass
+BAL,rename,community,12580-SD018-03,Middle River (Martin State Airport),Baltimore naming pass
+BAL,rename,community,12580-SD018-01,Turner Station & St. Helena,Baltimore naming pass (check)
+BAL,rename,community,12580-SD018-02,Essex (Eastern Boulevard),Baltimore naming pass (check)
+BAL,rename,community,12580-SD018-04,Back River Neck,Baltimore naming pass (check)
+BAL,rename,community,24005-00506-03,Essex (Cox's Point Park),Baltimore naming pass (check)
+BAL,rename,community,24005-00506-04,Dundalk Village & Holabird,Baltimore naming pass (check)
+BAL,rename,community,24005-00506-05,Dundalk (North Point Boulevard),Baltimore naming pass (check)
+BAL,rename,community,12580-SD013-08,Jacksonville & Glen Arm,Baltimore naming pass (check)
+BAL,rename,community,12580-SD017-04,Honeygo & Kingsville,Baltimore naming pass (check)
