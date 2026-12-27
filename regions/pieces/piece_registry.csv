@@ -427,6 +427,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12057-13,12057,12057005000,Tampa,active,3.22,3.22: a district part of its county (geography release 3.22)
 12057-14,12057,12057013916,Riverview & the South Shore,active,3.22,3.22: a district part of its county (geography release 3.22)
 12057-15,12057,12057011019,"USF, Temple Terrace & New Tampa",active,3.22,3.22: a district part of its county (geography release 3.22)
+12069-01,12069,12069031309,South Lake County,active,3.25,3.25: a district part of its county (geography release 3.25)
+12069-02,12069,12069030203,North Lake County,active,3.25,3.25: a district part of its county (geography release 3.25)
 12071-01,12071,12071050311,"Fort Myers, Estero & Bonita Springs",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 12071-02,12071,12071040301,Lehigh Acres & North Fort Myers,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
 12071-03,12071,12071010404,Cape Coral,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
@@ -461,11 +463,18 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12095-05,12095,12095017506,"Apopka, Pine Hills & Winter Park",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12095-06,12095,12095016735,Orlando,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12095-07,12095,12095017111,West Orange & Tourist Corridor,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-12095-08,12095,12095017111,"West Orange, Apopka & Winter Park",active,3.1,3.1: a district part of its county (geography release 3.1)
-12095-09,12095,12095016802,"Orlando, Meadow Woods & Lake Nona",active,3.1,3.1: a district part of its county (geography release 3.1)
+12095-08,12095,12095017111,"West Orange, Apopka & Winter Park",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.25: retired in the geography 3.25 re-cut
+12095-09,12095,12095016802,"Orlando, Meadow Woods & Lake Nona",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.25: retired in the geography 3.25 re-cut
 12095-10,12095,12095016736,East Orange & Alafaya,active,3.1,3.1: a district part of its county (geography release 3.1)
-12097-01,12097,12097042800,Osceola County,active,3.0,3.0: a district part of its county (geography release 3.0)
+12095-11,12095,12095013507,"Downtown Orlando, Winter Park & Conway",active,3.25,3.25: a district part of its county (geography release 3.25)
+12095-12,12095,12095016802,"Lake Nona, Meadow Woods & Pine Castle",active,3.25,3.25: a district part of its county (geography release 3.25)
+12095-13,12095,12095014601,West Orlando & Pine Hills,active,3.25,3.25: a district part of its county (geography release 3.25)
+12095-14,12095,12095017111,"Horizon West, Dr. Phillips & Hunters Creek",active,3.25,3.25: a district part of its county (geography release 3.25)
+12095-15,12095,12095017506,"Apopka, Ocoee & Winter Garden",active,3.25,3.25: a district part of its county (geography release 3.25)
+12097-01,12097,12097042800,Osceola County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.25: retired in the geography 3.25 re-cut
 12097-02,12097,12097042201,Northwest Kissimmee,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
+12097-03,12097,12097042100,"Kissimmee, Poinciana & Celebration",active,3.25,3.25: a district part of its county (geography release 3.25)
+12097-04,12097,12097042800,St. Cloud & East Osceola,active,3.25,3.25: a district part of its county (geography release 3.25)
 12099-01,12099,12099005952,South County: Boca Raton & Boynton Beach,retired,1.0,3.0: retired in the geography 3.0 re-cut
 12099-02,12099,12099980100,"West Palm Beach, North County & Glades",retired,1.0,3.0: retired in the geography 3.0 re-cut
 12099-03,12099,12099007774,"Boca Raton, Delray Beach & Boynton Beach",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -498,6 +507,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 12115-03,12115,12115000802,Longboat Key (Sarasota County),active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 12115-04,12115,12115002716,"Venice, North Port & Englewood",active,3.1,3.1: a district part of its county (geography release 3.1)
 12115-05,12115,12115001702,"Sarasota, Bee Ridge & Fruitville",active,3.1,3.1: a district part of its county (geography release 3.1)
+12117-01,12117,12117020706,West Seminole,active,3.25,3.25: a district part of its county (geography release 3.25)
+12117-02,12117,12117021403,East Seminole,active,3.25,3.25: a district part of its county (geography release 3.25)
 12127-01,12127,12127090306,West & Southeast Volusia,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12127-02,12127,12127083207,"Daytona Beach, Port Orange & Ormond Beach",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 12127-03,12127,12127090204,"De Leon Springs, Glenwood & Ormond-by-the-Sea",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut

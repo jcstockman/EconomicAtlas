@@ -7,11 +7,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 12060-S17,12060,"Atlanta-Sandy Springs-Roswell, GA",North Fulton & Forsyth,curated,kept,777120,5,2,True,0.4091
 12420-S05,12420,"Austin-Round Rock-San Marcos, TX",Williamson & North Austin,curated,kept,1419760,7,4,True,0.4337
 12420-S06,12420,"Austin-Round Rock-San Marcos, TX",Central Austin & Hays,curated,kept,1201185,4,4,True,0.5851
-12580-S03,12580,"Baltimore-Columbia-Towson, MD",Eastern Baltimore County & Harford,curated,3.24 geography review,616061,2,2,True,0.3444
-12580-S04,12580,"Baltimore-Columbia-Towson, MD",Anne Arundel & Queen Anne's,curated,3.24 geography review,657828,3,2,True,0.3997
+12580-S03,12580,"Baltimore-Columbia-Towson, MD",Eastern Baltimore County & Harford,curated,kept,616061,2,2,True,0.3444
+12580-S04,12580,"Baltimore-Columbia-Towson, MD",Anne Arundel & Queen Anne's,curated,kept,657828,3,2,True,0.3997
 12580-S05,12580,"Baltimore-Columbia-Towson, MD",Baltimore City,curated,kept,569997,2,2,True,0.4372
-12580-S06,12580,"Baltimore-Columbia-Towson, MD",West & Central Baltimore County,curated,3.24 geography review,498035,2,2,True,0.3266
-12580-S07,12580,"Baltimore-Columbia-Towson, MD",Howard & Carroll,curated,3.24 geography review,515860,2,2,True,0.3406
+12580-S06,12580,"Baltimore-Columbia-Towson, MD",West & Central Baltimore County,curated,kept,498035,2,2,True,0.3266
+12580-S07,12580,"Baltimore-Columbia-Towson, MD",Howard & Carroll,curated,kept,515860,2,2,True,0.3406
 14460-S03,14460,"Boston-Cambridge-Newton, MA-NH",Boston & Cambridge,curated,kept,1544024,6,4,True,0.6816
 14460-S04,14460,"Boston-Cambridge-Newton, MA-NH",Essex County,curated,kept,826653,2,2,True,0.4639
 14460-S05,14460,"Boston-Cambridge-Newton, MA-NH",Norfolk & Plymouth,curated,kept,1222084,3,2,True,0.4524
@@ -91,9 +91,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 35620-S37,35620,"New York-Newark-Jersey City, NY-NJ","Passaic, Morris & Sussex",curated,kept,1203938,4,2,True,0.4353
 35620-S38,35620,"New York-Newark-Jersey City, NY-NJ",Staten Island,curated,kept,501290,1,1,False,0.2429
 35620-S39,35620,"New York-Newark-Jersey City, NY-NJ",Ocean County,curated,kept,673746,1,1,False,0.4474
-36740-S05,36740,"Orlando-Kissimmee-Sanford, FL",Orange County,curated,kept,2009720,5,4,True,0.6801
-36740-S06,36740,"Orlando-Kissimmee-Sanford, FL",Lake County,curated,kept,456068,1,1,False,0.311
-36740-S07,36740,"Orlando-Kissimmee-Sanford, FL",Seminole County,curated,kept,491884,1,1,False,0.3139
+36740-S05,36740,"Orlando-Kissimmee-Sanford, FL",Orlando & West Orange,curated,3.25 geography review,914998,4,4,True,0.4949
+36740-S06,36740,"Orlando-Kissimmee-Sanford, FL",Lake County,curated,kept,456068,2,2,True,0.311
+36740-S07,36740,"Orlando-Kissimmee-Sanford, FL",Seminole County,curated,kept,491884,2,2,True,0.3139
+36740-S08,36740,"Orlando-Kissimmee-Sanford, FL",East & South Orange,curated,3.25 geography review,621429,3,2,True,0.2732
+36740-S09,36740,"Orlando-Kissimmee-Sanford, FL",Osceola County,curated,3.25 geography review,473293,2,2,True,0.2121
 37980-S03,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",South Jersey,curated,kept,1396156,4,3,True,0.5661
 37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Montgomery & Bucks Counties,curated,kept,1525471,3,3,True,0.5607
 37980-S08,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Philadelphia,curated,kept,1574281,3,3,True,0.5818
