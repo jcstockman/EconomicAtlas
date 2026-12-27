@@ -138,31 +138,32 @@ function drawA() {
 }
 
 // ---------- B: flow regions ----------
-const HL = [['none','Regions only'],['remote','Remote anchors (17)'],['extra','New 500k+ CSA anchors (14)'],['det','Detached parts'],['close','Close calls (25%)']];
+const HL = [['none','Regions only'],['remote','Remote anchors (23)'],['extra','New 500k+ CSA anchors (14)'],['det','Detached parts (kept and moved)'],['close','Close calls (25%)']];
 let hl = 'remote';
 function initB() {
   $('hl').innerHTML = HL.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === hl}">${esc(l)}</button>`).join('');
   $('hl').onclick = e => { const b = e.target.closest('button'); if (!b) return; hl = b.dataset.k; [...$('hl').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.k === hl)); drawB(); };
   const rn = new Map(B.regions.map(r => [r.id, r.name]));
   const nm = id => esc((rn.get(id) || id || '').split(',')[0]);
-  const remT = B.remote.map(r => `<tr><td>${esc(r.name.split(',')[0])}</td><td class="n">${big(r.pop)}</td><td class="n">${r.units}</td><td>${esc((r.was || '').split(',')[0])}</td><td class="n">${r.km ?? ''}</td><td class="n">${r.link == null ? '' : r.link.toFixed(2) + '%'}</td></tr>`).join('');
+  const remT = B.remote.map(r => `<tr><td>${esc(r.name.split(',')[0])} <span class="tag">round ${r.round}</span></td><td class="n">${big(r.pop)}</td><td class="n">${r.units}</td><td>${esc((r.was || '').split(',')[0])}</td><td class="n">${r.km ?? ''}</td><td class="n">${r.link == null ? '' : r.link.toFixed(2) + '%'}</td></tr>`).join('');
   const leftT = B.left.map(r => `<tr><td>${esc(r.name.split(',')[0])}</td><td class="n">${big(r.pop)}</td><td>${esc(r.to.split(',')[0])}</td><td class="n">${r.km}</td><td class="n">${r.link.toFixed(2)}%</td></tr>`).join('');
   const detRow = d => `<tr><td>${esc(d.main.split(',')[0])}</td><td class="n">${d.counties.length}</td><td class="n">${big(d.pop)}</td><td>${nm(d.region)}</td><td>${esc(d.touch.map(t => t.split(',')[0]).join(', ') || '(none: island)')}</td><td>${esc(d.top.map(([n, v]) => n.split(',')[0] + ' ' + v.toFixed(2) + '%').join('; '))}</td></tr>`;
-  const detW = B.detached.filter(d => d.water).map(detRow).join(''), detL = B.detached.filter(d => !d.water).map(detRow).join('');
+  const detW = B.water_kept.filter(w => w.counties.length).map(w => `<li>${esc(w.link)}</li>`).join(''), detL = B.moves.map(m => `<tr><td>${esc(m.main.split(',')[0])}</td><td>${esc(m.from.split(',')[0])}</td><td>${esc(m.to.split(',')[0])}</td></tr>`).join('');
   const x14 = B.extra14.slice().sort((a, b) => b.pop - a.pop).map(r => `${esc(r.name.split(',')[0])} (${big(r.pop)})`).join(', ');
   const cl = B.close.slice(0, 30).map(c => `<tr><td>${esc(c.name.split(',')[0])}${c.kind === 'csa' ? ' <span class="tag">CSA</span>' : ''}</td><td class="n">${big(c.pop)}</td><td>${esc(c.to.split(',')[0])}</td><td>${esc(c.alt.split(',')[0])}</td><td class="n">${c.ratio.toFixed(2)}</td></tr>`).join('');
   const sizes = B.regions.slice().sort((a, b) => b.pop - a.pop);
   const TH = '<thead><tr><th>Main place</th><th class="n">Counties</th><th class="n">Residents</th><th>Now in</th><th>Touches</th><th>Linkage to the nearest anchors</th></tr></thead>';
-  $('panelB').innerHTML = `<div class="lbl">Draft 2 (2026-12-27)</div><h2>${B.regions.length} flow regions, every county of the lower 48</h2>
+  $('panelB').innerHTML = `<div class="lbl">Draft 3 (2026-12-27)</div><h2>${B.regions.length} flow regions, every county of the lower 48</h2>
     <p class="note">Anchors: each CSA that holds a covered metro (all its metros pinned), each covered metro in no CSA, and the additions below. Other CSAs join an anchor whole; other metros, micropolitan areas and rural counties join the anchor they are most strongly tied to by commuting, migration and patient travel (the Regions tool's network, distance-damped). Honolulu and San Juan stand alone outside the network.</p>
     <h3>Applied from your answers</h3><p class="note">San Diego merged into the Los Angeles region and Palm Bay–Melbourne into Orlando's. The 14 CSAs of 500k+ without a covered metro anchor their own regions: ${x14}.</p>
-    <div class="dec"><h3>1. Remote anchors, for review (17)</h3><p class="note">Rule tested: a metro of 150k+ that is linked under 1% to its anchor, or lies more than 300 km away, anchors a region (with its CSA where it has one). Residents more than 300 km from their anchor fall from ${big(B.far.base)} to ${big(B.far.now)}; Minneapolis–St. Paul's region falls from 163 units to ${sizes.find(r => r.name.startsWith('Minneapolis')).units}. Keep all, or drop any?</p>
-      <div class="scroll"><table><thead><tr><th>New anchor</th><th class="n">Region</th><th class="n">Units</th><th>Was in</th><th class="n">km</th><th class="n">Linkage</th></tr></thead><tbody>${remT}</tbody></table></div></div>
-    <div class="dec"><h3>2. Still remote after the rule (${B.left.length})</h3><p class="note">Metros and micropolitan areas of 80k+ still linked under 1% or more than 300 km away. Most are 100–200 km from their anchor; western Montana (Missoula, Kalispell, Helena) and Casper are the farthest. A second round at 100k+ would anchor some of them.</p>
-      <div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th class="n">km</th><th class="n">Linkage</th></tr></thead><tbody>${leftT}</tbody></table></div></div>
-    <div class="dec"><h3>3. Detached parts (${B.detached.length})</h3><p class="note"><b>Over water, linked by bridge, tunnel or ferry (proposed: keep):</b></p><div class="scroll"><table>${TH}<tbody>${detW}</tbody></table></div>
-      <p class="note" style="margin-top:8px"><b>Over land (proposed: join the touching region with the strongest flows):</b> all small, and all near-ties between two or three anchors.</p><div class="scroll"><table>${TH}<tbody>${detL}</tbody></table></div></div>
-    <div class="dec"><h3>4. Contested areas (${B.close.length})</h3><p class="note">The second anchor's linkage is within 25% of the first. The largest 30:</p><div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th>Next</th><th class="n">Ratio</th></tr></thead><tbody>${cl}</tbody></table></div></div>
+    <h3>Remote anchors (${B.remote.length})</h3><p class="note">Round 1: a metro of 150k+ linked under 1% to its anchor, or more than 300 km away, anchors a region (with its CSA where it has one). Round 2: the same at 100k+, repeated until none was left. Residents more than 300 km from their anchor fall from ${big(B.far.base)} to ${big(B.far.now)}.</p>
+      <div class="scroll"><table><thead><tr><th>Anchor</th><th class="n">Region</th><th class="n">Units</th><th>Was in</th><th class="n">km</th><th class="n">Linkage</th></tr></thead><tbody>${remT}</tbody></table></div>
+    <h3>Still remote (${B.left.length})</h3><p class="note">Areas of 80k+ still linked under 1% or more than 300 km away, all under 100k: they stay with the anchor they are most tied to.</p>
+      <div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th class="n">km</th><th class="n">Linkage</th></tr></thead><tbody>${leftT}</tbody></table></div>
+    <h3>Detached parts</h3><p class="note"><b>Kept, linked by bridge, tunnel or ferry:</b></p><ul class="note">${detW}</ul>
+      <p class="note"><b>Moved, cut off over land:</b> each joins the touching region with the strongest flows.</p><div class="scroll"><table><thead><tr><th>County</th><th>From</th><th>To</th></tr></thead><tbody>${detL}</tbody></table></div>
+    <div class="dec"><h3>Still open: two anchors smaller than a member</h3><p class="note">Two remote anchors took in a bigger CSA: Wausau–Stevens Point (285k) took Green Bay–Shawano (383k), and Valdosta (153k) took Tallahassee–Bainbridge (427k). Proposed: anchor and name these regions on the larger CSA (Green Bay; Tallahassee).</p></div>
+    <div class="dec"><h3>Still open: contested areas (${B.close.length})</h3><p class="note">The second anchor's linkage is within 25% of the first. The largest 30:</p><div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th>Next</th><th class="n">Ratio</th></tr></thead><tbody>${cl}</tbody></table></div></div>
     <h3>Region sizes</h3><div class="scroll"><table><thead><tr><th>Region</th><th class="n">Residents</th><th class="n">Units</th></tr></thead><tbody>${sizes.map(r => `<tr><td>${esc(r.name.split(',')[0])}</td><td class="n">${big(r.pop)}</td><td class="n">${r.units}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function drawB() {
@@ -178,7 +179,7 @@ function drawB() {
   if (hl === 'close') B.close.forEach(c => c.counties.forEach(f => flag.set(f, `Close call: ${esc(c.name)} joins ${esc(c.to.split(',')[0])}; ${esc(c.alt.split(',')[0])} within ${Math.round((c.ratio - 1) * 100)}%`)));
   if (hl === 'remote' || hl === 'extra') { const L = hl === 'remote' ? B.remote : B.extra14, ids = new Map(L.map(r => [r.id, r]));
     Object.entries(B.county).forEach(([f, r]) => { if (ids.has(r)) flag.set(f, (hl === 'remote' ? 'Remote anchor: ' : 'New anchor: ') + esc(ids.get(r).name.split(',')[0]) + ' (' + big(ids.get(r).pop) + ')'); }); }
-  if (hl === 'det') B.detached.forEach(d => d.counties.forEach(f => flag.set(f, `Detached part of ${esc((rn.get(d.region) || '').split(',')[0])}`)));
+  if (hl === 'det') { B.water_kept.forEach(w => w.counties.forEach(f => flag.set(f, 'Kept: ' + esc(w.link)))); B.moves.forEach(m => m.counties.forEach(f => flag.set(f, 'Moved over land: ' + esc(m.from.split(',')[0]) + ' to ' + esc(m.to.split(',')[0])))); }
   svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path)
     .attr('fill', d => col.get(B.county[String(d.id).padStart(5, '0')])).attr('fill-opacity', d => hl === 'none' || flag.has(String(d.id).padStart(5, '0')) ? 0.9 : 0.28)
     .on('mousemove', (e, d) => { const f = String(d.id).padStart(5, '0'); showTip(e, `<b>${esc(d.properties?.name || f)}</b><br>Region: ${esc(rn.get(B.county[f]))}${flag.has(f) ? '<br>' + flag.get(f) : ''}`); }).on('mouseleave', hideTip);

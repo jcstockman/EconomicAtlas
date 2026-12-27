@@ -37,7 +37,48 @@
   "26820",
   "39660",
   "20020",
-  "46660"
+  "46660",
+  "45500",
+  "48140",
+  "46180",
+  "33540",
+  "28060",
+  "37140"
  ],
- "note2": "Scenario R1 (for review): a CBSA of 150k+ linked under 1% to its anchor or more than 300 km away anchors a region (its CSA if it has one)."
+ "note2": "Remote anchors: round 1 at 150k+, then rounds at 100k+ until none left (owner, 2026-12-27: \"Second round at 100k+\").",
+ "rounds": [
+  {
+   "min_pop": 150000,
+   "added": [
+    "Shreveport-Bossier City, LA",
+    "Lubbock, TX",
+    "Roanoke, VA",
+    "Sioux Falls, SD-MN",
+    "Amarillo, TX",
+    "Evansville, IN",
+    "Fargo, ND-MN",
+    "Burlington-South Burlington, VT",
+    "Medford, OR",
+    "St. George, UT",
+    "Billings, MT",
+    "Midland, TX",
+    "Blacksburg-Christiansburg-Radford, VA",
+    "Idaho Falls, ID",
+    "Rapid City, SD",
+    "Dothan, AL",
+    "Valdosta, GA"
+   ]
+  },
+  {
+   "min_pop": 100000,
+   "added": [
+    "Texarkana, TX-AR",
+    "Wausau, WI",
+    "Tupelo, MS",
+    "Missoula, MT",
+    "Kalispell, MT",
+    "Paducah, KY-IL"
+   ]
+  }
+ ]
 }

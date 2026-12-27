@@ -21,3 +21,14 @@ of 500k+ without a covered metro anchor regions of their own (`config.json`: mer
 parts "for review": `config.json` also carries the tested remote-anchor rule (extra_cbsa; a metro of 150k+ linked under
 1% to its anchor or more than 300 km away anchors a region, with its CSA: 17 anchors; `config_r1.json` is the same).
 Residents more than 300 km from their anchor: 4.53M to 1.01M. 120 regions; 13 detached parts (7 over water).
+
+Draft 3 (owner, 2026-12-27: "Second round at 100k+; keep over water if connected by bridge or ferry; accept land rule"):
+- `rounds.py`: remote anchors, round 1 at 150k+ (17), then rounds at 100k+ until none left (one round, 6: Texarkana,
+  Wausau, Tupelo, Missoula, Kalispell, Paducah); recorded in `config.json` (rounds, extra_cbsa). 126 regions; residents
+  more than 300 km from their anchor 4.53M to 0.73M.
+- `water.json`: the bridge, tunnel and ferry links kept (Hampton Roads Peninsula, Virginia's and Maryland's Eastern
+  Shores, the eastern Upper Peninsula, Martha's Vineyard, Nantucket, the San Juan Islands).
+- `finalize.py`: parts cut off over land join the touching region with the strongest flows (6 moves: LaSalle LA,
+  Bleckley GA, Presque Isle MI, Coleman TX, Bourbon KS, Door WI); writes `final.json` (county and unit regions).
+- Still open: Wausau (285k) took Green Bay-Shawano (383k) and Valdosta (153k) took Tallahassee-Bainbridge (427k).
+Order: make_inputs.py, rounds.py (runs build_regions.js), contiguity.py, finalize.py, build_mockup_data.py.

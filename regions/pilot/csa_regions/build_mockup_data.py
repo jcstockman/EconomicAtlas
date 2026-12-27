@@ -4,6 +4,9 @@ warnings.filterwarnings('ignore')
 from shapely.geometry import shape, mapping
 OUT = sys.argv[1]
 I = json.load(open('pilot/csa_regions/inputs.json')); R = json.load(open('pilot/csa_regions/regions.json')); C = json.load(open('pilot/csa_regions/contiguity.json'))
+FIN = json.load(open('pilot/csa_regions/final.json'))
+for r in R['regions']:
+    us = [u for u, x in FIN['unit_region'].items() if x == r['id']]; r['units'] = len(us); r['pop'] = round(sum(R['unit'][u]['pop'] for u in us))
 pop = collections.Counter()
 for u in csv.DictReader(open('units/atlas_units.csv')): pop[u['county_fips']] += float(u['pop2025_est'] or 0)
 cov = set(I['covered']); S = list(csv.DictReader(open('metros/subregions.csv'))); D = list(csv.DictReader(open('metros/districts.csv')))
@@ -53,10 +56,11 @@ for r in R['regions']:
     key = r['id'][3:] if r['id'].startswith('csa') else r['id'][4:]
     mems = members[key] if r['id'].startswith('csa') else [key]
     if not any(m in CFG.get('extra_cbsa', []) for m in mems): continue
+    rnd = next((i + 1 for i, x in enumerate(CFG.get('rounds', [])) if I['cbsa_name'][[m for m in mems if m in CFG['extra_cbsa']][0]] in x['added']), None)
     lead = max(mems, key=lambda m: sum(pop[f] for f in county_of[m]))
     bu = BASE['unit'].get(lead) if BASE else None
     remote.append({'id': r['id'], 'name': r['name'], 'pop': r['pop'], 'units': r['units'], 'lead': I['cbsa_name'][lead], 'was': (BASE and {x['id']: x['name'] for x in BASE['regions']}.get(bu['r'])) or '',
-                   'km': bu['km'] if bu else None, 'link': round(math.exp(-bu['d']) * 100, 2) if bu else None})
+                   'km': bu['km'] if bu else None, 'link': round(math.exp(-bu['d']) * 100, 2) if bu else None, 'round': rnd})
 remote.sort(key=lambda x: -x['pop'])
 extra14 = [{'id': r['id'], 'name': r['name'], 'pop': r['pop'], 'units': r['units']} for r in R['regions'] if r['kind'] == 'csa-extra' and r['id'][3:] in CFG.get('extra_csa', [])]
 left = []
@@ -71,7 +75,7 @@ for d in C['detached']:
     touch = collections.Counter(C['county_region'][n] for c in d['counties'] for n in C['adj'].get(c, []) if C['county_region'].get(n) != d['region'])
     water = any(c in WATER for c in d['counties'])
     det.append({**d, 'main': U['name'], 'water': water, 'touch': [rname[t] for t, _ in touch.most_common(3)], 'top': [[rname[a], round(math.exp(-v) * 100, 2)] for a, v in U['top'][:3]]})
-json.dump({'regions': R['regions'], 'county': C['county_region'], 'close': close, 'ties': R['ties'], 'big': big, 'detached': det, 'remote': remote, 'extra14': extra14, 'left': left,
+json.dump({'regions': R['regions'], 'county': FIN['county_region'], 'close': close, 'ties': R['ties'], 'big': big, 'detached': det, 'moves': FIN['moves'], 'water_kept': FIN['water_kept'], 'remote': remote, 'extra14': extra14, 'left': left,
            'merged': [['San Diego-Chula Vista-Carlsbad, CA', 'Los Angeles-Long Beach, CA'], ['Palm Bay-Melbourne-Titusville, FL', 'Orlando-Lakeland-Deltona, FL']],
            'far': {'base': sum(u['pop'] for u in BASE['unit'].values() if u.get('km', 0) > 300) if BASE else None, 'now': sum(u['pop'] for u in R['unit'].values() if u['km'] > 300)}},
           open(f'{OUT}/regions_mock.json', 'w'), separators=(',', ':'))
