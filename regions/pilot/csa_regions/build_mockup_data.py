@@ -7,6 +7,7 @@ I = json.load(open('pilot/csa_regions/inputs.json')); R = json.load(open('pilot/
 FIN = json.load(open('pilot/csa_regions/final.json'))
 for r in R['regions']:
     us = [u for u, x in FIN['unit_region'].items() if x == r['id']]; r['units'] = len(us); r['pop'] = round(sum(R['unit'][u]['pop'] for u in us))
+R['regions'] = [r for r in R['regions'] if r['units']]   # regions merged away (owner decisions) drop out
 pop = collections.Counter()
 for u in csv.DictReader(open('units/atlas_units.csv')): pop[u['county_fips']] += float(u['pop2025_est'] or 0)
 cov = set(I['covered']); S = list(csv.DictReader(open('metros/subregions.csv'))); D = list(csv.DictReader(open('metros/districts.csv')))
@@ -50,6 +51,7 @@ import math, os
 BASE = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
 CFG = json.load(open('pilot/csa_regions/config.json'))
 rname = {r['id']: r['name'] for r in R['regions']}
+rname0 = {r['id']: r['name'] for r in json.load(open('pilot/csa_regions/regions.json'))['regions']}
 remote = []
 for r in R['regions']:
     if r['kind'] not in ('csa-extra', 'metro-extra'): continue
@@ -76,9 +78,9 @@ for d in C['detached']:
     us = {unit_of(c) for c in d['counties']}; main = max(us, key=lambda u: R['unit'][u]['pop']); U = R['unit'][main]
     touch = collections.Counter(C['county_region'][n] for c in d['counties'] for n in C['adj'].get(c, []) if C['county_region'].get(n) != d['region'])
     water = any(c in WATER for c in d['counties'])
-    det.append({**d, 'main': U['name'], 'water': water, 'touch': [rname[t] for t, _ in touch.most_common(3)], 'top': [[rname[a], round(math.exp(-v) * 100, 2)] for a, v in U['top'][:3]]})
+    det.append({**d, 'main': U['name'], 'water': water, 'touch': [rname0[t] for t, _ in touch.most_common(3)], 'top': [[rname0[a], round(math.exp(-v) * 100, 2)] for a, v in U['top'][:3]]})
 json.dump({'regions': R['regions'], 'county': FIN['county_region'], 'close': close, 'ties': R['ties'], 'big': big, 'detached': det, 'moves': FIN['moves'], 'water_kept': FIN['water_kept'], 'remote': remote, 'extra14': extra14, 'left': left,
            'merged': [['San Diego-Chula Vista-Carlsbad, CA', 'Los Angeles-Long Beach, CA'], ['Palm Bay-Melbourne-Titusville, FL', 'Orlando-Lakeland-Deltona, FL']], 'reanchor': [[I['cbsa_name'][a], I['cbsa_name'][b]] for a, b in CFG.get('reanchor', {}).items()],
-           'far': {'base': sum(u['pop'] for u in BASE['unit'].values() if u.get('km', 0) > 300) if BASE else None, 'now': sum(u['pop'] for u in R['unit'].values() if u['km'] > 300)}},
+           'merged_into': [[rname0.get(a, a), rname0.get(b, b)] for a, b in FIN.get('merged_into', {}).items()], 'far': {'base': sum(u['pop'] for u in BASE['unit'].values() if u.get('km', 0) > 300) if BASE else None, 'now': sum(u['pop'] for u in R['unit'].values() if u['km'] > 300)}},
           open(f'{OUT}/regions_mock.json', 'w'), separators=(',', ':'))
 print('csas', len(csas), 'close', len(close), 'big', len(big), 'detached', len(C['detached']))

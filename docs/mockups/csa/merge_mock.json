@@ -1,153 +1,5 @@
 [
 {
-"id": "csa330",
-"name": "Lansing-East Lansing-Owosso, MI",
-"kind": "csa-extra",
-"pop": 547403,
-"area": 5834,
-"pp": 0.262,
-"self": 0.643,
-"top": [
-{
-"id": "csa220",
-"name": "Detroit-Warren-Ann Arbor, MI",
-"tie": 0.31,
-"share": 0.655,
-"comm": 0.548,
-"mig": 0.259,
-"pat": 0.122,
-"pop": 6340214
-},
-{
-"id": "csa266",
-"name": "Grand Rapids-Wyoming, MI",
-"tie": 0.147,
-"share": 0.335,
-"comm": 0.225,
-"mig": 0.145,
-"pat": 0.07,
-"pop": 2657439
-}
-],
-"grade": "good"
-},
-{
-"id": "csa566",
-"name": "Youngstown-Warren-Salem, OH",
-"kind": "csa-extra",
-"pop": 523055,
-"area": 4131,
-"pp": 0.589,
-"self": 0.637,
-"top": [
-{
-"id": "csa184",
-"name": "Cleveland-Akron-Canton, OH",
-"tie": 0.225,
-"share": 0.655,
-"comm": 0.307,
-"mig": 0.236,
-"pat": 0.133,
-"pop": 4137640
-},
-{
-"id": "csa430",
-"name": "Pittsburgh-Weirton-Steubenville, PA-OH-WV",
-"tie": 0.092,
-"share": 0.264,
-"comm": 0.119,
-"mig": 0.11,
-"pat": 0.048,
-"pop": 3930879
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa29540",
-"name": "Lancaster, PA",
-"kind": "metro",
-"pop": 563159,
-"area": 2548,
-"pp": 0.475,
-"self": 0.641,
-"top": [
-{
-"id": "csa276",
-"name": "Harrisburg-York-Lebanon, PA",
-"tie": 0.219,
-"share": 0.528,
-"comm": 0.291,
-"mig": 0.254,
-"pat": 0.111,
-"pop": 1800078
-},
-{
-"id": "csa428",
-"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
-"tie": 0.191,
-"share": 0.394,
-"comm": 0.271,
-"mig": 0.251,
-"pat": 0.052,
-"pop": 7915396
-},
-{
-"id": "csa548",
-"name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
-"tie": 0.011,
-"share": 0.018,
-"comm": 0.018,
-"mig": 0.015,
-"pat": 0.0,
-"pop": 11411190
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa41100",
-"name": "St. George, UT",
-"kind": "metro-extra",
-"pop": 306285,
-"area": 73235,
-"pp": 0.29,
-"self": 0.806,
-"top": [
-{
-"id": "csa482",
-"name": "Salt Lake City-Provo-Orem, UT-ID",
-"tie": 0.191,
-"share": 0.546,
-"comm": 0.284,
-"mig": 0.263,
-"pat": 0.026,
-"pop": 3390603
-},
-{
-"id": "csa332",
-"name": "Las Vegas-Henderson, NV",
-"tie": 0.085,
-"share": 0.366,
-"comm": 0.048,
-"mig": 0.081,
-"pat": 0.126,
-"pop": 2718765
-},
-{
-"id": "csa429",
-"name": "Phoenix-Mesa, AZ",
-"tie": 0.02,
-"share": 0.07,
-"comm": 0.017,
-"mig": 0.027,
-"pat": 0.015,
-"pop": 6127968
-}
-],
-"grade": "good"
-},
-{
 "id": "csa521",
 "name": "Springfield-Amherst Town-Northampton, MA",
 "kind": "csa-extra",
@@ -206,7 +58,7 @@
 "comm": 0.239,
 "mig": 0.095,
 "pat": 0.194,
-"pop": 10641083
+"pop": 11576167
 },
 {
 "id": "csa340",
@@ -227,174 +79,6 @@
 "mig": 0.002,
 "pat": 0.031,
 "pop": 906954
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa28060",
-"name": "Kalispell, MT",
-"kind": "metro-extra",
-"pop": 204348,
-"area": 54310,
-"pp": 0.303,
-"self": 0.811,
-"top": [
-{
-"id": "cbsa33540",
-"name": "Missoula, MT",
-"tie": 0.155,
-"share": 0.776,
-"comm": 0.195,
-"mig": 0.087,
-"pat": 0.183,
-"pop": 440209
-},
-{
-"id": "cbsa13740",
-"name": "Billings, MT",
-"tie": 0.034,
-"share": 0.151,
-"comm": 0.077,
-"mig": 0.024,
-"pat": 0.0,
-"pop": 658555
-},
-{
-"id": "csa518",
-"name": "Spokane-Spokane Valley-Coeur d'Alene, WA-ID",
-"tie": 0.012,
-"share": 0.07,
-"comm": 0.014,
-"mig": 0.015,
-"pat": 0.007,
-"pop": 1679084
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa45780",
-"name": "Toledo, OH",
-"kind": "metro",
-"pop": 736195,
-"area": 8066,
-"pp": 0.208,
-"self": 0.746,
-"top": [
-{
-"id": "csa184",
-"name": "Cleveland-Akron-Canton, OH",
-"tie": 0.142,
-"share": 0.392,
-"comm": 0.179,
-"mig": 0.118,
-"pat": 0.128,
-"pop": 4137640
-},
-{
-"id": "csa220",
-"name": "Detroit-Warren-Ann Arbor, MI",
-"tie": 0.112,
-"share": 0.327,
-"comm": 0.095,
-"mig": 0.124,
-"pat": 0.118,
-"pop": 6340214
-},
-{
-"id": "csa212",
-"name": "Dayton-Springfield-Kettering, OH",
-"tie": 0.037,
-"share": 0.097,
-"comm": 0.061,
-"mig": 0.017,
-"pat": 0.033,
-"pop": 1359503
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa28660",
-"name": "Killeen-Temple, TX",
-"kind": "metro",
-"pop": 935084,
-"area": 32675,
-"pp": 0.182,
-"self": 0.571,
-"top": [
-{
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.137,
-"share": 0.383,
-"comm": 0.245,
-"mig": 0.089,
-"pat": 0.078,
-"pop": 10641083
-},
-{
-"id": "cbsa12420",
-"name": "Austin-Round Rock-San Marcos, TX",
-"tie": 0.132,
-"share": 0.389,
-"comm": 0.201,
-"mig": 0.117,
-"pat": 0.078,
-"pop": 2745501
-},
-{
-"id": "csa288",
-"name": "Houston-Pasadena, TX",
-"tie": 0.055,
-"share": 0.138,
-"comm": 0.105,
-"mig": 0.045,
-"pat": 0.016,
-"pop": 9323528
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa13980",
-"name": "Blacksburg-Christiansburg-Radford, VA",
-"kind": "metro-extra",
-"pop": 339609,
-"area": 10755,
-"pp": 0.165,
-"self": 0.657,
-"top": [
-{
-"id": "cbsa40220",
-"name": "Roanoke, VA",
-"tie": 0.137,
-"share": 0.343,
-"comm": 0.174,
-"mig": 0.036,
-"pat": 0.202,
-"pop": 813668
-},
-{
-"id": "csa170",
-"name": "Charleston-Huntington-Ashland, WV-OH-KY",
-"tie": 0.074,
-"share": 0.204,
-"comm": 0.101,
-"mig": 0.037,
-"pat": 0.083,
-"pop": 1489095
-},
-{
-"id": "csa304",
-"name": "Johnson City-Kingsport-Bristol, TN-VA",
-"tie": 0.066,
-"share": 0.183,
-"comm": 0.095,
-"mig": 0.034,
-"pat": 0.069,
-"pop": 769684
 }
 ],
 "grade": "good"
@@ -442,48 +126,6 @@
 "grade": "good"
 },
 {
-"id": "cbsa12540",
-"name": "Bakersfield-Delano, CA",
-"kind": "metro",
-"pop": 945226,
-"area": 47576,
-"pp": 0.224,
-"self": 0.674,
-"top": [
-{
-"id": "csa348",
-"name": "Los Angeles-Long Beach, CA",
-"tie": 0.121,
-"share": 0.396,
-"comm": 0.178,
-"mig": 0.175,
-"pat": 0.01,
-"pop": 12937456
-},
-{
-"id": "csa260",
-"name": "Fresno-Hanford-Corcoran, CA",
-"tie": 0.07,
-"share": 0.366,
-"comm": 0.103,
-"mig": 0.076,
-"pat": 0.032,
-"pop": 1842856
-},
-{
-"id": "csa332",
-"name": "Las Vegas-Henderson, NV",
-"tie": 0.011,
-"share": 0.041,
-"comm": 0.004,
-"mig": 0.028,
-"pat": 0.002,
-"pop": 2718765
-}
-],
-"grade": "good"
-},
-{
 "id": "csa120",
 "name": "Asheville-Waynesville-Brevard, NC",
 "kind": "csa-extra",
@@ -515,138 +157,12 @@
 {
 "id": "csa122",
 "name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
-"tie": 0.019,
-"share": 0.098,
-"comm": 0.023,
-"mig": 0.013,
-"pat": 0.02,
-"pop": 8319347
-}
-],
-"grade": "good"
-},
-{
-"id": "csa258",
-"name": "Fort Wayne-Huntington-Auburn, IN",
-"kind": "csa-extra",
-"pop": 732123,
-"area": 10712,
-"pp": 0.257,
-"self": 0.755,
-"top": [
-{
-"id": "csa294",
-"name": "Indianapolis-Carmel-Muncie, IN",
-"tie": 0.112,
-"share": 0.372,
-"comm": 0.179,
-"mig": 0.067,
-"pat": 0.09,
-"pop": 3899301
-},
-{
-"id": "csa515",
-"name": "South Bend-Elkhart-Mishawaka, IN-MI",
-"tie": 0.091,
-"share": 0.319,
-"comm": 0.1,
-"mig": 0.06,
-"pat": 0.114,
-"pop": 986602
-},
-{
-"id": "csa266",
-"name": "Grand Rapids-Wyoming, MI",
-"tie": 0.028,
-"share": 0.1,
-"comm": 0.024,
-"mig": 0.022,
-"pat": 0.037,
-"pop": 2657439
-}
-],
-"grade": "good"
-},
-{
-"id": "csa539",
-"name": "Tupelo-Corinth, MS",
-"kind": "csa-extra",
-"pop": 655378,
-"area": 31388,
-"pp": 0.111,
-"self": 0.746,
-"top": [
-{
-"id": "csa368",
-"name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
-"tie": 0.105,
-"share": 0.491,
-"comm": 0.126,
-"mig": 0.048,
-"pat": 0.141,
-"pop": 2119920
-},
-{
-"id": "csa298",
-"name": "Jackson-Vicksburg-Brookhaven, MS",
-"tie": 0.056,
-"share": 0.222,
-"comm": 0.119,
-"mig": 0.018,
-"pat": 0.032,
-"pop": 1293045
-},
-{
-"id": "csa142",
-"name": "Birmingham-Cullman-Talladega, AL",
-"tie": 0.032,
-"share": 0.154,
-"comm": 0.042,
-"mig": 0.017,
-"pat": 0.037,
-"pop": 1888425
-}
-],
-"grade": "good"
-},
-{
-"id": "cbsa33540",
-"name": "Missoula, MT",
-"kind": "metro-extra",
-"pop": 440209,
-"area": 75722,
-"pp": 0.101,
-"self": 0.85,
-"top": [
-{
-"id": "cbsa13740",
-"name": "Billings, MT",
-"tie": 0.098,
-"share": 0.54,
-"comm": 0.169,
-"mig": 0.069,
-"pat": 0.055,
-"pop": 658555
-},
-{
-"id": "cbsa28060",
-"name": "Kalispell, MT",
-"tie": 0.065,
-"share": 0.39,
-"comm": 0.079,
-"mig": 0.038,
-"pat": 0.077,
-"pop": 204348
-},
-{
-"id": "csa518",
-"name": "Spokane-Spokane Valley-Coeur d'Alene, WA-ID",
-"tie": 0.005,
-"share": 0.032,
-"comm": 0.005,
-"mig": 0.009,
-"pat": 0.0,
-"pop": 1679084
+"tie": 0.024,
+"share": 0.127,
+"comm": 0.026,
+"mig": 0.014,
+"pat": 0.031,
+"pop": 11040980
 }
 ],
 "grade": "good"
@@ -663,22 +179,22 @@
 {
 "id": "csa122",
 "name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
-"tie": 0.096,
-"share": 0.331,
-"comm": 0.214,
-"mig": 0.051,
+"tie": 0.1,
+"share": 0.341,
+"comm": 0.222,
+"mig": 0.053,
 "pat": 0.024,
-"pop": 8319347
+"pop": 11040980
 },
 {
 "id": "csa192",
 "name": "Columbia-Sumter-Orangeburg, SC",
-"tie": 0.058,
-"share": 0.263,
-"comm": 0.094,
-"mig": 0.054,
-"pat": 0.027,
-"pop": 1368684
+"tie": 0.073,
+"share": 0.332,
+"comm": 0.12,
+"mig": 0.062,
+"pat": 0.038,
+"pop": 2820454
 },
 {
 "id": "csa496",
@@ -689,48 +205,6 @@
 "mig": 0.019,
 "pat": 0.03,
 "pop": 1365977
-}
-],
-"grade": "good"
-},
-{
-"id": "csa515",
-"name": "South Bend-Elkhart-Mishawaka, IN-MI",
-"kind": "csa-extra",
-"pop": 986602,
-"area": 13336,
-"pp": 0.218,
-"self": 0.747,
-"top": [
-{
-"id": "csa266",
-"name": "Grand Rapids-Wyoming, MI",
-"tie": 0.093,
-"share": 0.344,
-"comm": 0.107,
-"mig": 0.081,
-"pat": 0.091,
-"pop": 2657439
-},
-{
-"id": "csa258",
-"name": "Fort Wayne-Huntington-Auburn, IN",
-"tie": 0.066,
-"share": 0.239,
-"comm": 0.078,
-"mig": 0.037,
-"pat": 0.082,
-"pop": 732123
-},
-{
-"id": "csa176",
-"name": "Chicago-Naperville, IL-IN-WI",
-"tie": 0.063,
-"share": 0.224,
-"comm": 0.086,
-"mig": 0.059,
-"pat": 0.043,
-"pop": 11615021
 }
 ],
 "grade": "good"
@@ -820,206 +294,6 @@
 "grade": "good"
 },
 {
-"id": "csa246",
-"name": "Fayetteville-Lumberton-Pinehurst, NC",
-"kind": "csa-extra",
-"pop": 1020832,
-"area": 24105,
-"pp": 0.177,
-"self": 0.584,
-"top": [
-{
-"id": "csa450",
-"name": "Raleigh-Durham-Cary, NC",
-"tie": 0.221,
-"share": 0.581,
-"comm": 0.335,
-"mig": 0.138,
-"pat": 0.191,
-"pop": 4224860
-},
-{
-"id": "csa172",
-"name": "Charlotte-Concord, NC-SC",
-"tie": 0.06,
-"share": 0.137,
-"comm": 0.126,
-"mig": 0.028,
-"pat": 0.028,
-"pop": 3713179
-},
-{
-"id": "csa192",
-"name": "Columbia-Sumter-Orangeburg, SC",
-"tie": 0.052,
-"share": 0.137,
-"comm": 0.056,
-"mig": 0.011,
-"pat": 0.089,
-"pop": 1368684
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa536",
-"name": "Tucson-Nogales, AZ",
-"kind": "csa",
-"pop": 1251037,
-"area": 43136,
-"pp": 0.364,
-"self": 0.756,
-"top": [
-{
-"id": "csa429",
-"name": "Phoenix-Mesa, AZ",
-"tie": 0.205,
-"share": 0.908,
-"comm": 0.347,
-"mig": 0.203,
-"pat": 0.064,
-"pop": 6127968
-},
-{
-"id": "csa238",
-"name": "El Paso-Las Cruces, TX-NM",
-"tie": 0.005,
-"share": 0.021,
-"comm": 0.002,
-"mig": 0.013,
-"pat": 0.001,
-"pop": 1396717
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa132",
-"name": "Baton Rouge-Hammond, LA",
-"kind": "csa",
-"pop": 1037627,
-"area": 15804,
-"pp": 0.164,
-"self": 0.777,
-"top": [
-{
-"id": "csa406",
-"name": "New Orleans-Metairie-Slidell, LA-MS",
-"tie": 0.194,
-"share": 0.652,
-"comm": 0.278,
-"mig": 0.201,
-"pat": 0.102,
-"pop": 2225549
-},
-{
-"id": "csa318",
-"name": "Lafayette-New Iberia-Opelousas, LA",
-"tie": 0.067,
-"share": 0.173,
-"comm": 0.138,
-"mig": 0.05,
-"pat": 0.011,
-"pop": 1200039
-},
-{
-"id": "csa298",
-"name": "Jackson-Vicksburg-Brookhaven, MS",
-"tie": 0.014,
-"share": 0.061,
-"comm": 0.021,
-"mig": 0.006,
-"pat": 0.016,
-"pop": 1293045
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa106",
-"name": "Allentown-Bethlehem-East Stroudsburg, PA-NJ",
-"kind": "csa",
-"pop": 1054794,
-"area": 5420,
-"pp": 0.288,
-"self": 0.617,
-"top": [
-{
-"id": "csa428",
-"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
-"tie": 0.193,
-"share": 0.451,
-"comm": 0.287,
-"mig": 0.151,
-"pat": 0.142,
-"pop": 7915396
-},
-{
-"id": "csa408",
-"name": "New York-Newark, NY-NJ-CT-PA",
-"tie": 0.182,
-"share": 0.389,
-"comm": 0.187,
-"mig": 0.292,
-"pat": 0.068,
-"pop": 22631025
-},
-{
-"id": "cbsa42540",
-"name": "Scranton--Wilkes-Barre, PA",
-"tie": 0.044,
-"share": 0.101,
-"comm": 0.066,
-"mig": 0.035,
-"pat": 0.03,
-"pop": 1177249
-}
-],
-"grade": "possible"
-},
-{
-"id": "cbsa17820",
-"name": "Colorado Springs, CO",
-"kind": "metro",
-"pop": 1147205,
-"area": 93570,
-"pp": 0.114,
-"self": 0.736,
-"top": [
-{
-"id": "csa216",
-"name": "Denver-Aurora-Greeley, CO",
-"tie": 0.176,
-"share": 0.89,
-"comm": 0.381,
-"mig": 0.119,
-"pat": 0.027,
-"pop": 5005568
-},
-{
-"id": "csa105",
-"name": "Albuquerque-Santa Fe-Los Alamos, NM",
-"tie": 0.007,
-"share": 0.096,
-"comm": 0.009,
-"mig": 0.006,
-"pat": 0.008,
-"pop": 1570547
-},
-{
-"id": "csa556",
-"name": "Wichita-Arkansas City-Winfield, KS",
-"tie": 0.001,
-"share": 0.011,
-"comm": 0.002,
-"mig": 0.0,
-"pat": 0.001,
-"pop": 1282538
-}
-],
-"grade": "possible"
-},
-{
 "id": "csa290",
 "name": "Huntsville-Decatur-Albertville, AL-TN",
 "kind": "csa",
@@ -1039,6 +313,16 @@
 "pop": 1888425
 },
 {
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"tie": 0.06,
+"share": 0.243,
+"comm": 0.084,
+"mig": 0.051,
+"pat": 0.044,
+"pop": 11040980
+},
+{
 "id": "csa400",
 "name": "Nashville-Davidson--Murfreesboro, TN",
 "tie": 0.032,
@@ -1047,58 +331,6 @@
 "mig": 0.03,
 "pat": 0.029,
 "pop": 3251121
-},
-{
-"id": "csa174",
-"name": "Chattanooga-Cleveland-Dalton, TN-GA-AL",
-"tie": 0.027,
-"share": 0.119,
-"comm": 0.028,
-"mig": 0.024,
-"pat": 0.029,
-"pop": 1154182
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa212",
-"name": "Dayton-Springfield-Kettering, OH",
-"kind": "csa",
-"pop": 1359503,
-"area": 13594,
-"pp": 0.192,
-"self": 0.727,
-"top": [
-{
-"id": "csa178",
-"name": "Cincinnati-Wilmington, OH-KY-IN",
-"tie": 0.128,
-"share": 0.457,
-"comm": 0.191,
-"mig": 0.123,
-"pat": 0.071,
-"pop": 2415882
-},
-{
-"id": "csa198",
-"name": "Columbus-Marion-Zanesville, OH",
-"tie": 0.092,
-"share": 0.316,
-"comm": 0.147,
-"mig": 0.084,
-"pat": 0.045,
-"pop": 3037660
-},
-{
-"id": "csa184",
-"name": "Cleveland-Akron-Canton, OH",
-"tie": 0.024,
-"share": 0.066,
-"comm": 0.058,
-"mig": 0.009,
-"pat": 0.005,
-"pop": 4137640
 }
 ],
 "grade": "possible"
@@ -1146,327 +378,85 @@
 "grade": "possible"
 },
 {
-"id": "csa412",
-"name": "North Port-Bradenton, FL",
-"kind": "csa",
-"pop": 1228380,
-"area": 8852,
-"pp": 0.164,
-"self": 0.627,
-"top": [
-{
-"id": "cbsa45300",
-"name": "Tampa-St. Petersburg-Clearwater, FL",
-"tie": 0.12,
-"share": 0.419,
-"comm": 0.23,
-"mig": 0.097,
-"pat": 0.033,
-"pop": 3418895
-},
-{
-"id": "csa422",
-"name": "Orlando-Lakeland-Deltona, FL",
-"tie": 0.064,
-"share": 0.151,
-"comm": 0.137,
-"mig": 0.051,
-"pat": 0.002,
-"pop": 6015475
-},
-{
-"id": "csa370",
-"name": "Miami-Port St. Lucie-Fort Lauderdale, FL",
-"tie": 0.059,
-"share": 0.171,
-"comm": 0.127,
-"mig": 0.041,
-"pat": 0.01,
-"pop": 7366728
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa192",
-"name": "Columbia-Sumter-Orangeburg, SC",
-"kind": "csa",
-"pop": 1368684,
-"area": 23720,
-"pp": 0.122,
-"self": 0.765,
-"top": [
-{
-"id": "cbsa16700",
-"name": "Charleston-North Charleston, SC",
-"tie": 0.117,
-"share": 0.408,
-"comm": 0.157,
-"mig": 0.078,
-"pat": 0.116,
-"pop": 1451770
-},
-{
-"id": "csa273",
-"name": "Greenville-Spartanburg-Anderson, SC",
-"tie": 0.06,
-"share": 0.161,
-"comm": 0.137,
-"mig": 0.038,
-"pat": 0.005,
-"pop": 1669237
-},
-{
-"id": "csa172",
-"name": "Charlotte-Concord, NC-SC",
-"tie": 0.041,
-"share": 0.129,
-"comm": 0.068,
-"mig": 0.046,
-"pat": 0.01,
-"pop": 3713179
-}
-],
-"grade": "possible"
-},
-{
-"id": "cbsa16700",
-"name": "Charleston-North Charleston, SC",
+"id": "cbsa42540",
+"name": "Scranton--Wilkes-Barre, PA",
 "kind": "metro",
-"pop": 1451770,
-"area": 17753,
-"pp": 0.137,
-"self": 0.81,
+"pop": 1177249,
+"area": 18670,
+"pp": 0.183,
+"self": 0.699,
 "top": [
 {
-"id": "csa192",
-"name": "Columbia-Sumter-Orangeburg, SC",
+"id": "csa428",
+"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
 "tie": 0.11,
-"share": 0.451,
-"comm": 0.153,
-"mig": 0.061,
-"pat": 0.114,
-"pop": 1368684
+"share": 0.301,
+"comm": 0.189,
+"mig": 0.093,
+"pat": 0.047,
+"pop": 8970190
 },
 {
-"id": "csa496",
-"name": "Savannah-Hinesville-Statesboro, GA",
-"tie": 0.023,
-"share": 0.096,
-"comm": 0.031,
-"mig": 0.015,
-"pat": 0.024,
-"pop": 1365977
-},
-{
-"id": "csa450",
-"name": "Raleigh-Durham-Cary, NC",
-"tie": 0.02,
-"share": 0.094,
-"comm": 0.01,
-"mig": 0.017,
-"pat": 0.033,
-"pop": 4224860
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa194",
-"name": "Columbus-Auburn-Opelika, GA-AL",
-"kind": "csa-extra",
-"pop": 1091531,
-"area": 30058,
-"pp": 0.101,
-"self": 0.707,
-"top": [
-{
-"id": "csa122",
-"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
-"tie": 0.108,
-"share": 0.395,
-"comm": 0.177,
-"mig": 0.075,
-"pat": 0.071,
-"pop": 8319347
-},
-{
-"id": "csa142",
-"name": "Birmingham-Cullman-Talladega, AL",
-"tie": 0.084,
-"share": 0.294,
-"comm": 0.146,
-"mig": 0.043,
-"pat": 0.062,
-"pop": 1888425
-},
-{
-"id": "csa222",
-"name": "Dothan-Enterprise-Ozark, AL",
-"tie": 0.034,
-"share": 0.12,
-"comm": 0.06,
-"mig": 0.013,
-"pat": 0.03,
-"pop": 475920
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa163",
-"name": "Cape Coral-Fort Myers-Naples, FL",
-"kind": "csa",
-"pop": 1354284,
-"area": 13378,
-"pp": 0.248,
-"self": 0.708,
-"top": [
-{
-"id": "csa370",
-"name": "Miami-Port St. Lucie-Fort Lauderdale, FL",
-"tie": 0.106,
-"share": 0.376,
-"comm": 0.191,
-"mig": 0.116,
-"pat": 0.011,
-"pop": 7366728
-},
-{
-"id": "csa412",
-"name": "North Port-Bradenton, FL",
-"tie": 0.054,
-"share": 0.304,
-"comm": 0.098,
-"mig": 0.041,
-"pat": 0.023,
-"pop": 1228380
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa538",
-"name": "Tulsa-Bartlesville-Muskogee, OK",
-"kind": "csa",
-"pop": 1457792,
-"area": 42669,
-"pp": 0.097,
-"self": 0.832,
-"top": [
-{
-"id": "csa416",
-"name": "Oklahoma City-Shawnee, OK",
-"tie": 0.092,
-"share": 0.495,
-"comm": 0.178,
-"mig": 0.079,
-"pat": 0.02,
-"pop": 2256275
-},
-{
-"id": "cbsa22220",
-"name": "Fayetteville-Springdale-Rogers, AR",
-"tie": 0.033,
-"share": 0.261,
-"comm": 0.04,
-"mig": 0.032,
-"pat": 0.026,
-"pop": 1177058
-},
-{
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.013,
-"share": 0.069,
-"comm": 0.016,
-"mig": 0.023,
-"pat": 0.0,
-"pop": 10641083
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa174",
-"name": "Chattanooga-Cleveland-Dalton, TN-GA-AL",
-"kind": "csa",
-"pop": 1154182,
-"area": 19237,
-"pp": 0.118,
-"self": 0.726,
-"top": [
-{
-"id": "csa122",
-"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
-"tie": 0.086,
-"share": 0.344,
-"comm": 0.136,
-"mig": 0.043,
-"pat": 0.08,
-"pop": 8319347
-},
-{
-"id": "csa315",
-"name": "Knoxville-Morristown-Sevierville, TN",
-"tie": 0.068,
-"share": 0.281,
-"comm": 0.102,
-"mig": 0.045,
-"pat": 0.057,
-"pop": 1402956
-},
-{
-"id": "csa400",
-"name": "Nashville-Davidson--Murfreesboro, TN",
-"tie": 0.054,
-"share": 0.178,
-"comm": 0.119,
-"mig": 0.03,
-"pat": 0.012,
-"pop": 3251121
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa336",
-"name": "Lexington-Fayette--Richmond--Frankfort, KY",
-"kind": "csa",
-"pop": 1442591,
-"area": 37179,
-"pp": 0.112,
-"self": 0.81,
-"top": [
-{
-"id": "csa350",
-"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
-"tie": 0.081,
-"share": 0.455,
-"comm": 0.183,
-"mig": 0.036,
-"pat": 0.025,
-"pop": 2032074
-},
-{
-"id": "csa170",
-"name": "Charleston-Huntington-Ashland, WV-OH-KY",
-"tie": 0.031,
+"id": "csa408",
+"name": "New York-Newark, NY-NJ-CT-PA",
+"tie": 0.079,
 "share": 0.242,
-"comm": 0.044,
-"mig": 0.011,
-"pat": 0.038,
-"pop": 1489095
+"comm": 0.078,
+"mig": 0.129,
+"pat": 0.031,
+"pop": 22631025
 },
 {
-"id": "csa178",
-"name": "Cincinnati-Wilmington, OH-KY-IN",
-"tie": 0.024,
-"share": 0.132,
-"comm": 0.057,
-"mig": 0.011,
-"pat": 0.005,
-"pop": 2415882
+"id": "csa276",
+"name": "Harrisburg-York-Lebanon, PA",
+"tie": 0.07,
+"share": 0.206,
+"comm": 0.118,
+"mig": 0.032,
+"pat": 0.059,
+"pop": 2363237
+}
+],
+"grade": "possible"
+},
+{
+"id": "csa318",
+"name": "Lafayette-New Iberia-Opelousas, LA",
+"kind": "csa-extra",
+"pop": 1200039,
+"area": 41921,
+"pp": 0.161,
+"self": 0.781,
+"top": [
+{
+"id": "csa406",
+"name": "New Orleans-Metairie-Slidell, LA-MS",
+"tie": 0.105,
+"share": 0.482,
+"comm": 0.235,
+"mig": 0.056,
+"pat": 0.024,
+"pop": 3263176
+},
+{
+"id": "csa508",
+"name": "Shreveport-Bossier City-Minden, LA",
+"tie": 0.034,
+"share": 0.206,
+"comm": 0.067,
+"mig": 0.016,
+"pat": 0.02,
+"pop": 906954
+},
+{
+"id": "csa288",
+"name": "Houston-Pasadena, TX",
+"tie": 0.03,
+"share": 0.184,
+"comm": 0.031,
+"mig": 0.052,
+"pat": 0.006,
+"pop": 9323528
 }
 ],
 "grade": "possible"
@@ -1483,116 +473,74 @@
 {
 "id": "csa406",
 "name": "New Orleans-Metairie-Slidell, LA-MS",
-"tie": 0.08,
-"share": 0.419,
-"comm": 0.112,
-"mig": 0.043,
-"pat": 0.086,
-"pop": 2225549
-},
-{
-"id": "csa539",
-"name": "Tupelo-Corinth, MS",
-"tie": 0.03,
-"share": 0.14,
-"comm": 0.061,
-"mig": 0.013,
-"pat": 0.017,
-"pop": 655378
+"tie": 0.091,
+"share": 0.47,
+"comm": 0.13,
+"mig": 0.047,
+"pat": 0.096,
+"pop": 3263176
 },
 {
 "id": "csa368",
 "name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
-"tie": 0.03,
-"share": 0.159,
-"comm": 0.052,
-"mig": 0.024,
-"pat": 0.014,
-"pop": 2119920
-}
-],
-"grade": "possible"
-},
-{
-"id": "cbsa42540",
-"name": "Scranton--Wilkes-Barre, PA",
-"kind": "metro",
-"pop": 1177249,
-"area": 18670,
-"pp": 0.183,
-"self": 0.699,
-"top": [
-{
-"id": "csa408",
-"name": "New York-Newark, NY-NJ-CT-PA",
-"tie": 0.079,
-"share": 0.242,
-"comm": 0.078,
-"mig": 0.129,
+"tie": 0.06,
+"share": 0.299,
+"comm": 0.113,
+"mig": 0.037,
 "pat": 0.031,
-"pop": 22631025
+"pop": 3165139
 },
 {
-"id": "csa428",
-"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
-"tie": 0.067,
-"share": 0.174,
-"comm": 0.125,
-"mig": 0.058,
-"pat": 0.019,
-"pop": 7915396
-},
-{
-"id": "csa276",
-"name": "Harrisburg-York-Lebanon, PA",
-"tie": 0.064,
-"share": 0.194,
-"comm": 0.106,
-"mig": 0.029,
-"pat": 0.059,
-"pop": 1800078
+"id": "csa508",
+"name": "Shreveport-Bossier City-Minden, LA",
+"tie": 0.018,
+"share": 0.1,
+"comm": 0.016,
+"mig": 0.011,
+"pat": 0.027,
+"pop": 906954
 }
 ],
 "grade": "possible"
 },
 {
-"id": "csa464",
-"name": "Rochester-Batavia-Seneca Falls, NY",
-"kind": "csa",
-"pop": 1400930,
-"area": 18095,
-"pp": 0.161,
-"self": 0.811,
+"id": "cbsa33540",
+"name": "Missoula, MT",
+"kind": "metro-extra",
+"pop": 644557,
+"area": 130027,
+"pp": 0.162,
+"self": 0.895,
 "top": [
 {
-"id": "csa160",
-"name": "Buffalo-Cheektowaga-Olean, NY",
-"tie": 0.078,
-"share": 0.389,
-"comm": 0.128,
-"mig": 0.082,
-"pat": 0.025,
-"pop": 1568527
+"id": "cbsa13740",
+"name": "Billings, MT",
+"tie": 0.079,
+"share": 0.856,
+"comm": 0.143,
+"mig": 0.055,
+"pat": 0.039,
+"pop": 658555
 },
 {
-"id": "csa532",
-"name": "Syracuse-Auburn, NY",
-"tie": 0.048,
-"share": 0.224,
-"comm": 0.089,
-"mig": 0.044,
-"pat": 0.012,
-"pop": 1451368
+"id": "csa518",
+"name": "Spokane-Spokane Valley-Coeur d'Alene, WA-ID",
+"tie": 0.007,
+"share": 0.085,
+"comm": 0.008,
+"mig": 0.011,
+"pat": 0.002,
+"pop": 1679084
 },
 {
-"id": "cbsa42540",
-"name": "Scranton--Wilkes-Barre, PA",
-"tie": 0.022,
-"share": 0.199,
-"comm": 0.021,
-"mig": 0.014,
-"pat": 0.032,
-"pop": 1177249
+"id": "csa292",
+"name": "Idaho Falls-Rexburg-Blackfoot, ID",
+"tie": 0.002,
+"share": 0.032,
+"comm": 0.001,
+"mig": 0.0,
+"pat": 0.004,
+"pop": 528253
 }
 ],
 "grade": "possible"
@@ -1617,6 +565,16 @@
 "pop": 1580335
 },
 {
+"id": "csa416",
+"name": "Oklahoma City-Shawnee, OK",
+"tie": 0.045,
+"share": 0.247,
+"comm": 0.062,
+"mig": 0.033,
+"pat": 0.039,
+"pop": 3714067
+},
+{
 "id": "cbsa44180",
 "name": "Springfield, MO",
 "tie": 0.041,
@@ -1625,142 +583,132 @@
 "mig": 0.035,
 "pat": 0.053,
 "pop": 1276148
-},
-{
-"id": "csa538",
-"name": "Tulsa-Bartlesville-Muskogee, OK",
-"tie": 0.041,
-"share": 0.232,
-"comm": 0.051,
-"mig": 0.033,
-"pat": 0.039,
-"pop": 1457792
 }
 ],
 "grade": "possible"
 },
 {
-"id": "csa222",
-"name": "Dothan-Enterprise-Ozark, AL",
+"id": "csa496",
+"name": "Savannah-Hinesville-Statesboro, GA",
 "kind": "csa-extra",
-"pop": 475920,
-"area": 24120,
-"pp": 0.146,
-"self": 0.67,
+"pop": 1365977,
+"area": 44251,
+"pp": 0.122,
+"self": 0.74,
 "top": [
 {
-"id": "csa194",
-"name": "Columbus-Auburn-Opelika, GA-AL",
-"tie": 0.073,
-"share": 0.29,
-"comm": 0.136,
-"mig": 0.026,
-"pat": 0.058,
-"pop": 1091531
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"tie": 0.074,
+"share": 0.324,
+"comm": 0.159,
+"mig": 0.038,
+"pat": 0.025,
+"pop": 11040980
 },
 {
-"id": "cbsa37860",
-"name": "Pensacola-Ferry Pass-Brent, FL",
-"tie": 0.068,
-"share": 0.345,
-"comm": 0.094,
-"mig": 0.051,
-"pat": 0.06,
-"pop": 1138785
+"id": "csa192",
+"name": "Columbia-Sumter-Orangeburg, SC",
+"tie": 0.035,
+"share": 0.183,
+"comm": 0.058,
+"mig": 0.018,
+"pat": 0.03,
+"pop": 2820454
+},
+{
+"id": "csa300",
+"name": "Jacksonville-Kingsland-Palatka, FL-GA",
+"tie": 0.034,
+"share": 0.189,
+"comm": 0.047,
+"mig": 0.016,
+"pat": 0.04,
+"pop": 2613076
+}
+],
+"grade": "possible"
+},
+{
+"id": "cbsa13740",
+"name": "Billings, MT",
+"kind": "metro-extra",
+"pop": 658555,
+"area": 324334,
+"pp": 0.121,
+"self": 0.871,
+"top": [
+{
+"id": "cbsa33540",
+"name": "Missoula, MT",
+"tie": 0.074,
+"share": 0.615,
+"comm": 0.128,
+"mig": 0.054,
+"pat": 0.041,
+"pop": 644557
+},
+{
+"id": "csa244",
+"name": "Fargo-Wahpeton, ND-MN",
+"tie": 0.025,
+"share": 0.191,
+"comm": 0.047,
+"mig": 0.007,
+"pat": 0.02,
+"pop": 1099410
+},
+{
+"id": "csa452",
+"name": "Rapid City-Spearfish, SD",
+"tie": 0.011,
+"share": 0.093,
+"comm": 0.02,
+"mig": 0.004,
+"pat": 0.011,
+"pop": 466993
+}
+],
+"grade": "possible"
 },
 {
 "id": "csa533",
 "name": "Tallahassee-Bainbridge, FL-GA",
-"tie": 0.035,
-"share": 0.161,
-"comm": 0.046,
-"mig": 0.015,
-"pat": 0.044,
-"pop": 1077093
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa424",
-"name": "Paducah-Mayfield, KY-IL",
 "kind": "csa-extra",
-"pop": 389841,
-"area": 19031,
-"pp": 0.117,
-"self": 0.692,
+"pop": 1077093,
+"area": 40676,
+"pp": 0.096,
+"self": 0.762,
 "top": [
 {
-"id": "csa400",
-"name": "Nashville-Davidson--Murfreesboro, TN",
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
 "tie": 0.073,
-"share": 0.325,
-"comm": 0.103,
-"mig": 0.025,
-"pat": 0.092,
-"pop": 3251121
+"share": 0.314,
+"comm": 0.138,
+"mig": 0.042,
+"pat": 0.04,
+"pop": 11040980
 },
 {
-"id": "csa368",
-"name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
-"tie": 0.065,
-"share": 0.288,
-"comm": 0.078,
-"mig": 0.021,
-"pat": 0.094,
-"pop": 2119920
+"id": "csa300",
+"name": "Jacksonville-Kingsland-Palatka, FL-GA",
+"tie": 0.044,
+"share": 0.209,
+"comm": 0.068,
+"mig": 0.033,
+"pat": 0.03,
+"pop": 2613076
 },
 {
-"id": "csa476",
-"name": "St. Louis-St. Charles-Farmington, MO-IL",
-"tie": 0.042,
-"share": 0.195,
-"comm": 0.055,
-"mig": 0.017,
-"pat": 0.054,
-"pop": 4934101
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa556",
-"name": "Wichita-Arkansas City-Winfield, KS",
-"kind": "csa",
-"pop": 1282538,
-"area": 144954,
-"pp": 0.066,
-"self": 0.866,
-"top": [
-{
-"id": "csa312",
-"name": "Kansas City-Overland Park-Kansas City, MO-KS",
-"tie": 0.071,
-"share": 0.584,
-"comm": 0.135,
-"mig": 0.052,
-"pat": 0.025,
-"pop": 3412234
-},
-{
-"id": "csa416",
-"name": "Oklahoma City-Shawnee, OK",
-"tie": 0.018,
-"share": 0.207,
-"comm": 0.017,
-"mig": 0.018,
-"pat": 0.02,
-"pop": 2256275
-},
-{
-"id": "csa538",
-"name": "Tulsa-Bartlesville-Muskogee, OK",
-"tie": 0.009,
-"share": 0.09,
-"comm": 0.013,
-"mig": 0.005,
-"pat": 0.008,
-"pop": 1457792
+"id": "cbsa37860",
+"name": "Pensacola-Ferry Pass-Brent, FL",
+"tie": 0.032,
+"share": 0.153,
+"comm": 0.049,
+"mig": 0.022,
+"pat": 0.024,
+"pop": 1138785
 }
 ],
 "grade": "possible"
@@ -1788,11 +736,11 @@
 "id": "csa312",
 "name": "Kansas City-Overland Park-Kansas City, MO-KS",
 "tie": 0.046,
-"share": 0.257,
-"comm": 0.09,
+"share": 0.259,
+"comm": 0.091,
 "mig": 0.024,
 "pat": 0.023,
-"pop": 3412234
+"pop": 4694772
 },
 {
 "id": "cbsa22220",
@@ -1803,48 +751,6 @@
 "mig": 0.028,
 "pat": 0.045,
 "pop": 1177058
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa496",
-"name": "Savannah-Hinesville-Statesboro, GA",
-"kind": "csa-extra",
-"pop": 1365977,
-"area": 44251,
-"pp": 0.122,
-"self": 0.74,
-"top": [
-{
-"id": "csa122",
-"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
-"tie": 0.07,
-"share": 0.303,
-"comm": 0.152,
-"mig": 0.034,
-"pat": 0.023,
-"pop": 8319347
-},
-{
-"id": "csa300",
-"name": "Jacksonville-Kingsland-Palatka, FL-GA",
-"tie": 0.034,
-"share": 0.189,
-"comm": 0.047,
-"mig": 0.016,
-"pat": 0.04,
-"pop": 2613076
-},
-{
-"id": "cbsa16700",
-"name": "Charleston-North Charleston, SC",
-"tie": 0.027,
-"share": 0.148,
-"comm": 0.037,
-"mig": 0.014,
-"pat": 0.03,
-"pop": 1451770
 }
 ],
 "grade": "possible"
@@ -1872,174 +778,6 @@
 "grade": "possible"
 },
 {
-"id": "cbsa13740",
-"name": "Billings, MT",
-"kind": "metro-extra",
-"pop": 658555,
-"area": 324334,
-"pp": 0.121,
-"self": 0.871,
-"top": [
-{
-"id": "cbsa33540",
-"name": "Missoula, MT",
-"tie": 0.065,
-"share": 0.553,
-"comm": 0.108,
-"mig": 0.047,
-"pat": 0.041,
-"pop": 440209
-},
-{
-"id": "csa244",
-"name": "Fargo-Wahpeton, ND-MN",
-"tie": 0.025,
-"share": 0.191,
-"comm": 0.047,
-"mig": 0.007,
-"pat": 0.02,
-"pop": 1099410
-},
-{
-"id": "csa452",
-"name": "Rapid City-Spearfish, SD",
-"tie": 0.011,
-"share": 0.093,
-"comm": 0.02,
-"mig": 0.004,
-"pat": 0.011,
-"pop": 466993
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa315",
-"name": "Knoxville-Morristown-Sevierville, TN",
-"kind": "csa",
-"pop": 1402956,
-"area": 20701,
-"pp": 0.138,
-"self": 0.816,
-"top": [
-{
-"id": "csa400",
-"name": "Nashville-Davidson--Murfreesboro, TN",
-"tie": 0.064,
-"share": 0.304,
-"comm": 0.133,
-"mig": 0.032,
-"pat": 0.026,
-"pop": 3251121
-},
-{
-"id": "csa174",
-"name": "Chattanooga-Cleveland-Dalton, TN-GA-AL",
-"tie": 0.056,
-"share": 0.334,
-"comm": 0.083,
-"mig": 0.037,
-"pat": 0.048,
-"pop": 1154182
-},
-{
-"id": "csa304",
-"name": "Johnson City-Kingsport-Bristol, TN-VA",
-"tie": 0.034,
-"share": 0.188,
-"comm": 0.059,
-"mig": 0.026,
-"pat": 0.018,
-"pop": 769684
-}
-],
-"grade": "possible"
-},
-{
-"id": "cbsa40220",
-"name": "Roanoke, VA",
-"kind": "metro-extra",
-"pop": 813668,
-"area": 19350,
-"pp": 0.196,
-"self": 0.769,
-"top": [
-{
-"id": "csa548",
-"name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
-"tie": 0.063,
-"share": 0.231,
-"comm": 0.133,
-"mig": 0.011,
-"pat": 0.046,
-"pop": 11411190
-},
-{
-"id": "cbsa13980",
-"name": "Blacksburg-Christiansburg-Radford, VA",
-"tie": 0.055,
-"share": 0.251,
-"comm": 0.066,
-"mig": 0.015,
-"pat": 0.083,
-"pop": 339609
-},
-{
-"id": "cbsa40060",
-"name": "Richmond, VA",
-"tie": 0.038,
-"share": 0.13,
-"comm": 0.09,
-"mig": 0.006,
-"pat": 0.019,
-"pop": 1619488
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa304",
-"name": "Johnson City-Kingsport-Bristol, TN-VA",
-"kind": "csa-extra",
-"pop": 769684,
-"area": 16707,
-"pp": 0.131,
-"self": 0.774,
-"top": [
-{
-"id": "csa315",
-"name": "Knoxville-Morristown-Sevierville, TN",
-"tie": 0.062,
-"share": 0.478,
-"comm": 0.114,
-"mig": 0.049,
-"pat": 0.024,
-"pop": 1402956
-},
-{
-"id": "cbsa13980",
-"name": "Blacksburg-Christiansburg-Radford, VA",
-"tie": 0.027,
-"share": 0.231,
-"comm": 0.041,
-"mig": 0.014,
-"pat": 0.025,
-"pop": 339609
-},
-{
-"id": "csa172",
-"name": "Charlotte-Concord, NC-SC",
-"tie": 0.007,
-"share": 0.05,
-"comm": 0.012,
-"mig": 0.003,
-"pat": 0.005,
-"pop": 3713179
-}
-],
-"grade": "possible"
-},
-{
 "id": "csa292",
 "name": "Idaho Falls-Rexburg-Blackfoot, ID",
 "kind": "csa-extra",
@@ -2062,11 +800,11 @@
 "id": "csa482",
 "name": "Salt Lake City-Provo-Orem, UT-ID",
 "tie": 0.058,
-"share": 0.402,
-"comm": 0.047,
-"mig": 0.073,
+"share": 0.406,
+"comm": 0.048,
+"mig": 0.074,
 "pat": 0.054,
-"pop": 3390603
+"pop": 3692568
 },
 {
 "id": "csa452",
@@ -2077,6 +815,48 @@
 "mig": 0.004,
 "pat": 0.044,
 "pop": 466993
+}
+],
+"grade": "possible"
+},
+{
+"id": "csa532",
+"name": "Syracuse-Auburn, NY",
+"kind": "csa",
+"pop": 1451368,
+"area": 34389,
+"pp": 0.142,
+"self": 0.795,
+"top": [
+{
+"id": "csa160",
+"name": "Buffalo-Cheektowaga-Olean, NY",
+"tie": 0.061,
+"share": 0.277,
+"comm": 0.128,
+"mig": 0.042,
+"pat": 0.014,
+"pop": 2969457
+},
+{
+"id": "csa408",
+"name": "New York-Newark, NY-NJ-CT-PA",
+"tie": 0.047,
+"share": 0.184,
+"comm": 0.105,
+"mig": 0.036,
+"pat": 0.0,
+"pop": 22631025
+},
+{
+"id": "csa104",
+"name": "Albany-Schenectady, NY",
+"tie": 0.042,
+"share": 0.232,
+"comm": 0.079,
+"mig": 0.02,
+"pat": 0.027,
+"pop": 1388539
 }
 ],
 "grade": "possible"
@@ -2104,11 +884,11 @@
 "id": "csa406",
 "name": "New Orleans-Metairie-Slidell, LA-MS",
 "tie": 0.051,
-"share": 0.264,
+"share": 0.265,
 "comm": 0.063,
 "mig": 0.054,
 "pat": 0.038,
-"pop": 2225549
+"pop": 3263176
 },
 {
 "id": "csa142",
@@ -2119,132 +899,6 @@
 "mig": 0.044,
 "pat": 0.008,
 "pop": 1888425
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa352",
-"name": "Lubbock-Plainview, TX",
-"kind": "csa-extra",
-"pop": 631912,
-"area": 75435,
-"pp": 0.145,
-"self": 0.75,
-"top": [
-{
-"id": "csa372",
-"name": "Midland-Odessa-Andrews, TX",
-"tie": 0.061,
-"share": 0.279,
-"comm": 0.083,
-"mig": 0.055,
-"pat": 0.044,
-"pop": 657112
-},
-{
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.06,
-"share": 0.253,
-"comm": 0.087,
-"mig": 0.069,
-"pat": 0.024,
-"pop": 10641083
-},
-{
-"id": "csa108",
-"name": "Amarillo-Borger, TX",
-"tie": 0.043,
-"share": 0.185,
-"comm": 0.077,
-"mig": 0.023,
-"pat": 0.03,
-"pop": 495101
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa372",
-"name": "Midland-Odessa-Andrews, TX",
-"kind": "csa-extra",
-"pop": 657112,
-"area": 118302,
-"pp": 0.117,
-"self": 0.781,
-"top": [
-{
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.057,
-"share": 0.276,
-"comm": 0.094,
-"mig": 0.06,
-"pat": 0.018,
-"pop": 10641083
-},
-{
-"id": "csa352",
-"name": "Lubbock-Plainview, TX",
-"tie": 0.056,
-"share": 0.302,
-"comm": 0.082,
-"mig": 0.04,
-"pat": 0.045,
-"pop": 631912
-},
-{
-"id": "csa484",
-"name": "San Antonio-New Braunfels-Kerrville, TX",
-"tie": 0.038,
-"share": 0.234,
-"comm": 0.042,
-"mig": 0.025,
-"pat": 0.048,
-"pop": 3191353
-}
-],
-"grade": "possible"
-},
-{
-"id": "csa108",
-"name": "Amarillo-Borger, TX",
-"kind": "csa-extra",
-"pop": 495101,
-"area": 94741,
-"pp": 0.1,
-"self": 0.824,
-"top": [
-{
-"id": "csa352",
-"name": "Lubbock-Plainview, TX",
-"tie": 0.056,
-"share": 0.518,
-"comm": 0.1,
-"mig": 0.03,
-"pat": 0.038,
-"pop": 631912
-},
-{
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.03,
-"share": 0.287,
-"comm": 0.045,
-"mig": 0.038,
-"pat": 0.006,
-"pop": 10641083
-},
-{
-"id": "csa556",
-"name": "Wichita-Arkansas City-Winfield, KS",
-"tie": 0.008,
-"share": 0.057,
-"comm": 0.019,
-"mig": 0.0,
-"pat": 0.004,
-"pop": 1282538
 }
 ],
 "grade": "possible"
@@ -2266,7 +920,7 @@
 "comm": 0.039,
 "mig": 0.091,
 "pat": 0.029,
-"pop": 10641083
+"pop": 11576167
 },
 {
 "id": "csa318",
@@ -2328,7 +982,7 @@
 "comm": 0.015,
 "mig": 0.009,
 "pat": 0.002,
-"pop": 3390603
+"pop": 3692568
 }
 ],
 "grade": "possible"
@@ -2355,12 +1009,12 @@
 {
 "id": "csa350",
 "name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
-"tie": 0.036,
-"share": 0.232,
-"comm": 0.075,
-"mig": 0.015,
+"tie": 0.039,
+"share": 0.248,
+"comm": 0.084,
+"mig": 0.016,
 "pat": 0.018,
-"pop": 2032074
+"pop": 3474665
 },
 {
 "id": "csa476",
@@ -2460,33 +1114,43 @@
 "grade": ""
 },
 {
-"id": "cbsa45300",
-"name": "Tampa-St. Petersburg-Clearwater, FL",
-"kind": "metro",
-"pop": 3418895,
-"area": 6907,
-"pp": 0.107,
-"self": 0.761,
+"id": "csa266",
+"name": "Grand Rapids-Wyoming, MI",
+"kind": "csa",
+"pop": 2657439,
+"area": 51960,
+"pp": 0.045,
+"self": 0.833,
 "top": [
 {
-"id": "csa422",
-"name": "Orlando-Lakeland-Deltona, FL",
-"tie": 0.14,
-"share": 0.538,
-"comm": 0.226,
-"mig": 0.149,
-"pat": 0.044,
-"pop": 6015475
+"id": "csa220",
+"name": "Detroit-Warren-Ann Arbor, MI",
+"tie": 0.136,
+"share": 0.695,
+"comm": 0.222,
+"mig": 0.102,
+"pat": 0.083,
+"pop": 7623812
 },
 {
-"id": "csa412",
-"name": "North Port-Bradenton, FL",
-"tie": 0.044,
-"share": 0.171,
-"comm": 0.07,
-"mig": 0.048,
-"pat": 0.014,
-"pop": 1228380
+"id": "csa258",
+"name": "Fort Wayne-Huntington-Auburn, IN",
+"tie": 0.045,
+"share": 0.26,
+"comm": 0.05,
+"mig": 0.04,
+"pat": 0.044,
+"pop": 1718725
+},
+{
+"id": "csa118",
+"name": "Appleton-Oshkosh-Neenah, WI",
+"tie": 0.002,
+"share": 0.01,
+"comm": 0.005,
+"mig": 0.001,
+"pat": 0.001,
+"pop": 1749972
 }
 ],
 "grade": ""
@@ -2523,12 +1187,96 @@
 {
 "id": "cbsa40220",
 "name": "Roanoke, VA",
-"tie": 0.018,
-"share": 0.077,
-"comm": 0.041,
-"mig": 0.003,
+"tie": 0.021,
+"share": 0.083,
+"comm": 0.046,
+"mig": 0.004,
 "pat": 0.011,
-"pop": 813668
+"pop": 1153277
+}
+],
+"grade": ""
+},
+{
+"id": "cbsa12420",
+"name": "Austin-Round Rock-San Marcos, TX",
+"kind": "metro",
+"pop": 2745501,
+"area": 20354,
+"pp": 0.143,
+"self": 0.762,
+"top": [
+{
+"id": "csa206",
+"name": "Dallas-Fort Worth, TX-OK",
+"tie": 0.128,
+"share": 0.371,
+"comm": 0.209,
+"mig": 0.137,
+"pat": 0.039,
+"pop": 11576167
+},
+{
+"id": "csa484",
+"name": "San Antonio-New Braunfels-Kerrville, TX",
+"tie": 0.098,
+"share": 0.361,
+"comm": 0.139,
+"mig": 0.087,
+"pat": 0.068,
+"pop": 3191353
+},
+{
+"id": "csa288",
+"name": "Houston-Pasadena, TX",
+"tie": 0.087,
+"share": 0.224,
+"comm": 0.148,
+"mig": 0.099,
+"pat": 0.013,
+"pop": 9323528
+}
+],
+"grade": ""
+},
+{
+"id": "csa268",
+"name": "Greensboro--Winston-Salem--High Point, NC",
+"kind": "csa",
+"pop": 1957797,
+"area": 20330,
+"pp": 0.117,
+"self": 0.711,
+"top": [
+{
+"id": "csa450",
+"name": "Raleigh-Durham-Cary, NC",
+"tie": 0.126,
+"share": 0.447,
+"comm": 0.219,
+"mig": 0.113,
+"pat": 0.046,
+"pop": 5245692
+},
+{
+"id": "csa172",
+"name": "Charlotte-Concord, NC-SC",
+"tie": 0.109,
+"share": 0.388,
+"comm": 0.202,
+"mig": 0.076,
+"pat": 0.048,
+"pop": 3713179
+},
+{
+"id": "cbsa40220",
+"name": "Roanoke, VA",
+"tie": 0.023,
+"share": 0.118,
+"comm": 0.025,
+"mig": 0.015,
+"pat": 0.029,
+"pop": 1153277
 }
 ],
 "grade": ""
@@ -2576,43 +1324,33 @@
 "grade": ""
 },
 {
-"id": "csa268",
-"name": "Greensboro--Winston-Salem--High Point, NC",
-"kind": "csa",
-"pop": 1957797,
-"area": 20330,
-"pp": 0.117,
-"self": 0.711,
+"id": "cbsa45300",
+"name": "Tampa-St. Petersburg-Clearwater, FL",
+"kind": "metro",
+"pop": 4647275,
+"area": 15759,
+"pp": 0.071,
+"self": 0.784,
 "top": [
 {
-"id": "csa450",
-"name": "Raleigh-Durham-Cary, NC",
-"tie": 0.114,
-"share": 0.411,
-"comm": 0.192,
-"mig": 0.105,
-"pat": 0.044,
-"pop": 4224860
+"id": "csa422",
+"name": "Orlando-Lakeland-Deltona, FL",
+"tie": 0.118,
+"share": 0.567,
+"comm": 0.205,
+"mig": 0.116,
+"pat": 0.032,
+"pop": 6015475
 },
 {
-"id": "csa172",
-"name": "Charlotte-Concord, NC-SC",
-"tie": 0.109,
-"share": 0.388,
-"comm": 0.202,
-"mig": 0.076,
-"pat": 0.048,
-"pop": 3713179
-},
-{
-"id": "cbsa40220",
-"name": "Roanoke, VA",
-"tie": 0.015,
-"share": 0.081,
-"comm": 0.015,
-"mig": 0.011,
-"pat": 0.02,
-"pop": 813668
+"id": "csa370",
+"name": "Miami-Port St. Lucie-Fort Lauderdale, FL",
+"tie": 0.082,
+"share": 0.333,
+"comm": 0.151,
+"mig": 0.082,
+"pat": 0.013,
+"pop": 8721012
 }
 ],
 "grade": ""
@@ -2660,127 +1398,43 @@
 "grade": ""
 },
 {
-"id": "csa260",
-"name": "Fresno-Hanford-Corcoran, CA",
+"id": "csa276",
+"name": "Harrisburg-York-Lebanon, PA",
 "kind": "csa",
-"pop": 1842856,
-"area": 37263,
-"pp": 0.186,
-"self": 0.782,
+"pop": 2363237,
+"area": 25019,
+"pp": 0.179,
+"self": 0.761,
 "top": [
 {
-"id": "csa488",
-"name": "San Jose-San Francisco-Oakland, CA",
-"tie": 0.106,
-"share": 0.506,
-"comm": 0.153,
-"mig": 0.138,
-"pat": 0.026,
-"pop": 10333235
+"id": "csa428",
+"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
+"tie": 0.109,
+"share": 0.371,
+"comm": 0.201,
+"mig": 0.106,
+"pat": 0.021,
+"pop": 8970190
 },
 {
-"id": "csa348",
-"name": "Los Angeles-Long Beach, CA",
-"tie": 0.064,
-"share": 0.193,
+"id": "csa548",
+"name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
+"tie": 0.059,
+"share": 0.256,
+"comm": 0.072,
+"mig": 0.067,
+"pat": 0.037,
+"pop": 11411190
+},
+{
+"id": "csa430",
+"name": "Pittsburgh-Weirton-Steubenville, PA-OH-WV",
+"tie": 0.042,
+"share": 0.154,
 "comm": 0.08,
-"mig": 0.113,
-"pat": 0.0,
-"pop": 12937456
-},
-{
-"id": "cbsa12540",
-"name": "Bakersfield-Delano, CA",
-"tie": 0.038,
-"share": 0.221,
-"comm": 0.05,
-"mig": 0.047,
-"pat": 0.015,
-"pop": 945226
-}
-],
-"grade": ""
-},
-{
-"id": "csa266",
-"name": "Grand Rapids-Wyoming, MI",
-"kind": "csa",
-"pop": 2657439,
-"area": 51960,
-"pp": 0.045,
-"self": 0.833,
-"top": [
-{
-"id": "csa220",
-"name": "Detroit-Warren-Ann Arbor, MI",
-"tie": 0.106,
-"share": 0.544,
-"comm": 0.176,
-"mig": 0.073,
-"pat": 0.07,
-"pop": 6340214
-},
-{
-"id": "csa515",
-"name": "South Bend-Elkhart-Mishawaka, IN-MI",
-"tie": 0.037,
-"share": 0.213,
-"comm": 0.043,
-"mig": 0.035,
-"pat": 0.034,
-"pop": 986602
-},
-{
-"id": "csa330",
-"name": "Lansing-East Lansing-Owosso, MI",
-"tie": 0.029,
-"share": 0.151,
-"comm": 0.045,
-"mig": 0.029,
-"pat": 0.014,
-"pop": 547403
-}
-],
-"grade": ""
-},
-{
-"id": "cbsa12420",
-"name": "Austin-Round Rock-San Marcos, TX",
-"kind": "metro",
-"pop": 2745501,
-"area": 20354,
-"pp": 0.143,
-"self": 0.762,
-"top": [
-{
-"id": "csa484",
-"name": "San Antonio-New Braunfels-Kerrville, TX",
-"tie": 0.098,
-"share": 0.361,
-"comm": 0.139,
-"mig": 0.087,
-"pat": 0.068,
-"pop": 3191353
-},
-{
-"id": "csa288",
-"name": "Houston-Pasadena, TX",
-"tie": 0.087,
-"share": 0.224,
-"comm": 0.148,
-"mig": 0.099,
-"pat": 0.013,
-"pop": 9323528
-},
-{
-"id": "cbsa28660",
-"name": "Killeen-Temple, TX",
-"tie": 0.05,
-"share": 0.196,
-"comm": 0.058,
-"mig": 0.054,
-"pat": 0.039,
-"pop": 935084
+"mig": 0.024,
+"pat": 0.02,
+"pop": 3930879
 }
 ],
 "grade": ""
@@ -2789,39 +1443,39 @@
 "id": "csa428",
 "name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
 "kind": "csa",
-"pop": 7915396,
-"area": 24243,
-"pp": 0.082,
-"self": 0.845,
+"pop": 8970190,
+"area": 29660,
+"pp": 0.075,
+"self": 0.852,
 "top": [
 {
 "id": "csa408",
 "name": "New York-Newark, NY-NJ-CT-PA",
-"tie": 0.095,
-"share": 0.392,
-"comm": 0.117,
-"mig": 0.154,
-"pat": 0.014,
+"tie": 0.108,
+"share": 0.541,
+"comm": 0.126,
+"mig": 0.176,
+"pat": 0.022,
 "pop": 22631025
 },
 {
-"id": "csa106",
-"name": "Allentown-Bethlehem-East Stroudsburg, PA-NJ",
-"tie": 0.03,
-"share": 0.215,
-"comm": 0.038,
-"mig": 0.029,
-"pat": 0.023,
-"pop": 1054794
+"id": "csa276",
+"name": "Harrisburg-York-Lebanon, PA",
+"tie": 0.031,
+"share": 0.156,
+"comm": 0.051,
+"mig": 0.037,
+"pat": 0.006,
+"pop": 2363237
 },
 {
 "id": "csa548",
 "name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
-"tie": 0.029,
-"share": 0.142,
-"comm": 0.028,
-"mig": 0.049,
-"pat": 0.009,
+"tie": 0.025,
+"share": 0.144,
+"comm": 0.025,
+"mig": 0.041,
+"pat": 0.008,
 "pop": 11411190
 }
 ],
@@ -2847,24 +1501,24 @@
 "pop": 1224189
 },
 {
-"id": "csa194",
-"name": "Columbus-Auburn-Opelika, GA-AL",
-"tie": 0.05,
-"share": 0.224,
-"comm": 0.076,
-"mig": 0.039,
-"pat": 0.034,
-"pop": 1091531
-},
-{
 "id": "csa122",
 "name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"tie": 0.081,
+"share": 0.365,
+"comm": 0.123,
+"mig": 0.069,
+"pat": 0.051,
+"pop": 11040980
+},
+{
+"id": "csa380",
+"name": "Mobile-Daphne-Fairhope, AL",
 "tie": 0.021,
-"share": 0.094,
-"comm": 0.027,
-"mig": 0.028,
-"pat": 0.009,
-"pop": 8319347
+"share": 0.085,
+"comm": 0.035,
+"mig": 0.024,
+"pat": 0.004,
+"pop": 796828
 }
 ],
 "grade": ""
@@ -2912,6 +1566,48 @@
 "grade": ""
 },
 {
+"id": "csa422",
+"name": "Orlando-Lakeland-Deltona, FL",
+"kind": "csa",
+"pop": 6015475,
+"area": 31053,
+"pp": 0.1,
+"self": 0.788,
+"top": [
+{
+"id": "cbsa45300",
+"name": "Tampa-St. Petersburg-Clearwater, FL",
+"tie": 0.088,
+"share": 0.397,
+"comm": 0.16,
+"mig": 0.079,
+"pat": 0.025,
+"pop": 4647275
+},
+{
+"id": "csa370",
+"name": "Miami-Port St. Lucie-Fort Lauderdale, FL",
+"tie": 0.079,
+"share": 0.33,
+"comm": 0.125,
+"mig": 0.098,
+"pat": 0.013,
+"pop": 8721012
+},
+{
+"id": "csa300",
+"name": "Jacksonville-Kingsland-Palatka, FL-GA",
+"tie": 0.045,
+"share": 0.247,
+"comm": 0.076,
+"mig": 0.038,
+"pat": 0.022,
+"pop": 2613076
+}
+],
+"grade": ""
+},
+{
 "id": "csa484",
 "name": "San Antonio-New Braunfels-Kerrville, TX",
 "kind": "csa",
@@ -2941,98 +1637,14 @@
 "pop": 9323528
 },
 {
-"id": "csa365",
-"name": "McAllen-Edinburg, TX",
-"tie": 0.025,
-"share": 0.109,
-"comm": 0.029,
-"mig": 0.034,
-"pat": 0.011,
-"pop": 1736762
-}
-],
-"grade": ""
-},
-{
-"id": "csa178",
-"name": "Cincinnati-Wilmington, OH-KY-IN",
-"kind": "csa",
-"pop": 2415882,
-"area": 15090,
-"pp": 0.146,
-"self": 0.816,
-"top": [
-{
-"id": "csa212",
-"name": "Dayton-Springfield-Kettering, OH",
-"tie": 0.085,
-"share": 0.445,
-"comm": 0.101,
-"mig": 0.105,
-"pat": 0.048,
-"pop": 1359503
-},
-{
-"id": "csa198",
-"name": "Columbus-Marion-Zanesville, OH",
-"tie": 0.043,
-"share": 0.159,
-"comm": 0.079,
-"mig": 0.045,
-"pat": 0.005,
-"pop": 3037660
-},
-{
-"id": "csa294",
-"name": "Indianapolis-Carmel-Muncie, IN",
-"tie": 0.02,
-"share": 0.101,
-"comm": 0.026,
-"mig": 0.024,
-"pat": 0.01,
-"pop": 3899301
-}
-],
-"grade": ""
-},
-{
-"id": "csa406",
-"name": "New Orleans-Metairie-Slidell, LA-MS",
-"kind": "csa",
-"pop": 2225549,
-"area": 36984,
-"pp": 0.04,
-"self": 0.826,
-"top": [
-{
-"id": "csa132",
-"name": "Baton Rouge-Hammond, LA",
-"tie": 0.082,
-"share": 0.396,
-"comm": 0.133,
-"mig": 0.075,
-"pat": 0.037,
-"pop": 1037627
-},
-{
-"id": "csa298",
-"name": "Jackson-Vicksburg-Brookhaven, MS",
-"tie": 0.047,
-"share": 0.271,
-"comm": 0.066,
-"mig": 0.023,
-"pat": 0.052,
-"pop": 1293045
-},
-{
-"id": "csa318",
-"name": "Lafayette-New Iberia-Opelousas, LA",
-"tie": 0.027,
-"share": 0.112,
-"comm": 0.057,
-"mig": 0.014,
-"pat": 0.008,
-"pop": 1200039
+"id": "csa206",
+"name": "Dallas-Fort Worth, TX-OK",
+"tie": 0.048,
+"share": 0.147,
+"comm": 0.08,
+"mig": 0.064,
+"pat": 0.0,
+"pop": 11576167
 }
 ],
 "grade": ""
@@ -3049,74 +1661,116 @@
 {
 "id": "csa184",
 "name": "Cleveland-Akron-Canton, OH",
-"tie": 0.08,
-"share": 0.351,
-"comm": 0.129,
-"mig": 0.076,
+"tie": 0.084,
+"share": 0.366,
+"comm": 0.137,
+"mig": 0.08,
 "pat": 0.035,
-"pop": 4137640
-},
-{
-"id": "csa212",
-"name": "Dayton-Springfield-Kettering, OH",
-"tie": 0.046,
-"share": 0.22,
-"comm": 0.065,
-"mig": 0.045,
-"pat": 0.028,
-"pop": 1359503
+"pop": 4660695
 },
 {
 "id": "csa178",
 "name": "Cincinnati-Wilmington, OH-KY-IN",
-"tie": 0.033,
-"share": 0.123,
-"comm": 0.066,
-"mig": 0.028,
-"pat": 0.005,
-"pop": 2415882
+"tie": 0.079,
+"share": 0.343,
+"comm": 0.131,
+"mig": 0.073,
+"pat": 0.033,
+"pop": 3775385
+},
+{
+"id": "csa170",
+"name": "Charleston-Huntington-Ashland, WV-OH-KY",
+"tie": 0.024,
+"share": 0.141,
+"comm": 0.03,
+"mig": 0.013,
+"pat": 0.03,
+"pop": 1489095
 }
 ],
 "grade": ""
 },
 {
-"id": "csa160",
-"name": "Buffalo-Cheektowaga-Olean, NY",
+"id": "csa260",
+"name": "Fresno-Hanford-Corcoran, CA",
 "kind": "csa",
-"pop": 1568527,
-"area": 26822,
-"pp": 0.143,
-"self": 0.842,
+"pop": 2788082,
+"area": 84837,
+"pp": 0.155,
+"self": 0.781,
 "top": [
 {
-"id": "csa464",
-"name": "Rochester-Batavia-Seneca Falls, NY",
-"tie": 0.077,
-"share": 0.365,
-"comm": 0.118,
-"mig": 0.088,
-"pat": 0.026,
-"pop": 1400930
+"id": "csa348",
+"name": "Los Angeles-Long Beach, CA",
+"tie": 0.084,
+"share": 0.344,
+"comm": 0.112,
+"mig": 0.137,
+"pat": 0.003,
+"pop": 12937456
 },
 {
-"id": "csa430",
-"name": "Pittsburgh-Weirton-Steubenville, PA-OH-WV",
-"tie": 0.03,
-"share": 0.215,
-"comm": 0.024,
-"mig": 0.019,
-"pat": 0.048,
-"pop": 3930879
+"id": "csa488",
+"name": "San Jose-San Francisco-Oakland, CA",
+"tie": 0.08,
+"share": 0.51,
+"comm": 0.12,
+"mig": 0.104,
+"pat": 0.018,
+"pop": 10333235
 },
 {
-"id": "csa276",
-"name": "Harrisburg-York-Lebanon, PA",
-"tie": 0.012,
-"share": 0.086,
-"comm": 0.01,
-"mig": 0.004,
-"pat": 0.02,
-"pop": 1800078
+"id": "csa332",
+"name": "Las Vegas-Henderson, NV",
+"tie": 0.007,
+"share": 0.03,
+"comm": 0.002,
+"mig": 0.017,
+"pat": 0.001,
+"pop": 2723085
+}
+],
+"grade": ""
+},
+{
+"id": "csa273",
+"name": "Greenville-Spartanburg-Anderson, SC",
+"kind": "csa",
+"pop": 1669237,
+"area": 16991,
+"pp": 0.138,
+"self": 0.82,
+"top": [
+{
+"id": "csa192",
+"name": "Columbia-Sumter-Orangeburg, SC",
+"tie": 0.082,
+"share": 0.393,
+"comm": 0.177,
+"mig": 0.062,
+"pat": 0.007,
+"pop": 2820454
+},
+{
+"id": "csa172",
+"name": "Charlotte-Concord, NC-SC",
+"tie": 0.038,
+"share": 0.253,
+"comm": 0.064,
+"mig": 0.04,
+"pat": 0.011,
+"pop": 3713179
+},
+{
+"id": "csa120",
+"name": "Asheville-Waynesville-Brevard, NC",
+"tie": 0.013,
+"share": 0.119,
+"comm": 0.014,
+"mig": 0.018,
+"pat": 0.008,
+"pop": 696857
 }
 ],
 "grade": ""
@@ -3164,6 +1818,48 @@
 "grade": ""
 },
 {
+"id": "csa258",
+"name": "Fort Wayne-Huntington-Auburn, IN",
+"kind": "csa-extra",
+"pop": 1718725,
+"area": 24048,
+"pp": 0.133,
+"self": 0.795,
+"top": [
+{
+"id": "csa294",
+"name": "Indianapolis-Carmel-Muncie, IN",
+"tie": 0.076,
+"share": 0.333,
+"comm": 0.135,
+"mig": 0.045,
+"pat": 0.047,
+"pop": 3899301
+},
+{
+"id": "csa266",
+"name": "Grand Rapids-Wyoming, MI",
+"tie": 0.066,
+"share": 0.337,
+"comm": 0.071,
+"mig": 0.058,
+"pat": 0.068,
+"pop": 2657439
+},
+{
+"id": "csa176",
+"name": "Chicago-Naperville, IL-IN-WI",
+"tie": 0.043,
+"share": 0.205,
+"comm": 0.061,
+"mig": 0.042,
+"pat": 0.026,
+"pop": 11615021
+}
+],
+"grade": ""
+},
+{
 "id": "csa376",
 "name": "Milwaukee-Racine-Waukesha, WI",
 "kind": "csa",
@@ -3206,85 +1902,43 @@
 "grade": ""
 },
 {
-"id": "csa422",
-"name": "Orlando-Lakeland-Deltona, FL",
+"id": "csa172",
+"name": "Charlotte-Concord, NC-SC",
 "kind": "csa",
-"pop": 6015475,
-"area": 31053,
-"pp": 0.1,
-"self": 0.788,
+"pop": 3713179,
+"area": 27330,
+"pp": 0.111,
+"self": 0.816,
 "top": [
 {
-"id": "cbsa45300",
-"name": "Tampa-St. Petersburg-Clearwater, FL",
-"tie": 0.075,
-"share": 0.355,
-"comm": 0.135,
-"mig": 0.067,
-"pat": 0.024,
-"pop": 3418895
-},
-{
-"id": "csa370",
-"name": "Miami-Port St. Lucie-Fort Lauderdale, FL",
-"tie": 0.069,
-"share": 0.297,
-"comm": 0.105,
-"mig": 0.087,
-"pat": 0.013,
-"pop": 7366728
-},
-{
-"id": "csa300",
-"name": "Jacksonville-Kingsland-Palatka, FL-GA",
-"tie": 0.045,
-"share": 0.247,
-"comm": 0.076,
-"mig": 0.038,
-"pat": 0.022,
-"pop": 2613076
-}
-],
-"grade": ""
-},
-{
-"id": "csa276",
-"name": "Harrisburg-York-Lebanon, PA",
-"kind": "csa",
-"pop": 1800078,
-"area": 22473,
-"pp": 0.199,
-"self": 0.706,
-"top": [
-{
-"id": "csa548",
-"name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
+"id": "csa450",
+"name": "Raleigh-Durham-Cary, NC",
 "tie": 0.072,
-"share": 0.245,
-"comm": 0.09,
-"mig": 0.081,
-"pat": 0.047,
-"pop": 11411190
+"share": 0.268,
+"comm": 0.148,
+"mig": 0.058,
+"pat": 0.011,
+"pop": 5245692
 },
 {
-"id": "csa428",
-"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
-"tie": 0.071,
-"share": 0.184,
-"comm": 0.139,
-"mig": 0.06,
-"pat": 0.013,
-"pop": 7915396
+"id": "csa268",
+"name": "Greensboro--Winston-Salem--High Point, NC",
+"tie": 0.059,
+"share": 0.289,
+"comm": 0.102,
+"mig": 0.046,
+"pat": 0.029,
+"pop": 1957797
 },
 {
-"id": "cbsa29540",
-"name": "Lancaster, PA",
-"tie": 0.063,
-"share": 0.196,
-"comm": 0.094,
-"mig": 0.066,
-"pat": 0.03,
-"pop": 563159
+"id": "csa192",
+"name": "Columbia-Sumter-Orangeburg, SC",
+"tie": 0.025,
+"share": 0.108,
+"comm": 0.034,
+"mig": 0.036,
+"pat": 0.006,
+"pop": 2820454
 }
 ],
 "grade": ""
@@ -3293,40 +1947,30 @@
 "id": "csa370",
 "name": "Miami-Port St. Lucie-Fort Lauderdale, FL",
 "kind": "csa",
-"pop": 7366728,
-"area": 27589,
-"pp": 0.056,
+"pop": 8721012,
+"area": 40963,
+"pp": 0.065,
 "self": 0.895,
 "top": [
 {
 "id": "csa422",
 "name": "Orlando-Lakeland-Deltona, FL",
-"tie": 0.07,
-"share": 0.531,
-"comm": 0.084,
-"mig": 0.112,
-"pat": 0.014,
+"tie": 0.064,
+"share": 0.523,
+"comm": 0.086,
+"mig": 0.096,
+"pat": 0.011,
 "pop": 6015475
 },
 {
-"id": "csa163",
-"name": "Cape Coral-Fort Myers-Naples, FL",
-"tie": 0.024,
-"share": 0.147,
-"comm": 0.032,
-"mig": 0.037,
-"pat": 0.002,
-"pop": 1354284
-},
-{
-"id": "csa412",
-"name": "North Port-Bradenton, FL",
-"tie": 0.011,
-"share": 0.088,
-"comm": 0.019,
-"mig": 0.012,
-"pat": 0.002,
-"pop": 1228380
+"id": "cbsa45300",
+"name": "Tampa-St. Petersburg-Clearwater, FL",
+"tie": 0.048,
+"share": 0.389,
+"comm": 0.081,
+"mig": 0.054,
+"pat": 0.009,
+"pop": 4647275
 }
 ],
 "grade": ""
@@ -3364,85 +2008,85 @@
 "grade": ""
 },
 {
-"id": "csa416",
-"name": "Oklahoma City-Shawnee, OK",
+"id": "csa178",
+"name": "Cincinnati-Wilmington, OH-KY-IN",
 "kind": "csa",
-"pop": 2256275,
-"area": 91761,
-"pp": 0.079,
-"self": 0.893,
+"pop": 3775385,
+"area": 28681,
+"pp": 0.095,
+"self": 0.851,
 "top": [
 {
-"id": "csa538",
-"name": "Tulsa-Bartlesville-Muskogee, OK",
-"tie": 0.06,
-"share": 0.458,
-"comm": 0.119,
-"mig": 0.046,
-"pat": 0.016,
-"pop": 1457792
+"id": "csa198",
+"name": "Columbus-Marion-Zanesville, OH",
+"tie": 0.062,
+"share": 0.429,
+"comm": 0.102,
+"mig": 0.063,
+"pat": 0.021,
+"pop": 3037660
 },
 {
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.036,
-"share": 0.362,
-"comm": 0.042,
-"mig": 0.044,
-"pat": 0.023,
-"pop": 10641083
+"id": "csa184",
+"name": "Cleveland-Akron-Canton, OH",
+"tie": 0.021,
+"share": 0.104,
+"comm": 0.05,
+"mig": 0.01,
+"pat": 0.002,
+"pop": 4660695
 },
 {
-"id": "csa556",
-"name": "Wichita-Arkansas City-Winfield, KS",
-"tie": 0.01,
-"share": 0.118,
-"comm": 0.011,
-"mig": 0.009,
-"pat": 0.01,
-"pop": 1282538
+"id": "csa350",
+"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
+"tie": 0.018,
+"share": 0.099,
+"comm": 0.04,
+"mig": 0.013,
+"pat": 0.002,
+"pop": 3474665
 }
 ],
 "grade": ""
 },
 {
-"id": "csa172",
-"name": "Charlotte-Concord, NC-SC",
+"id": "csa288",
+"name": "Houston-Pasadena, TX",
 "kind": "csa",
-"pop": 3713179,
-"area": 27330,
-"pp": 0.111,
-"self": 0.816,
+"pop": 9323528,
+"area": 82698,
+"pp": 0.059,
+"self": 0.879,
 "top": [
 {
-"id": "csa268",
-"name": "Greensboro--Winston-Salem--High Point, NC",
-"tie": 0.059,
-"share": 0.289,
-"comm": 0.102,
-"mig": 0.046,
-"pat": 0.029,
-"pop": 1957797
-},
-{
-"id": "csa120",
-"name": "Asheville-Waynesville-Brevard, NC",
-"tie": 0.024,
-"share": 0.152,
-"comm": 0.036,
-"mig": 0.014,
-"pat": 0.022,
-"pop": 696857
-},
-{
-"id": "csa273",
-"name": "Greenville-Spartanburg-Anderson, SC",
-"tie": 0.017,
-"share": 0.079,
-"comm": 0.026,
-"mig": 0.02,
+"id": "csa206",
+"name": "Dallas-Fort Worth, TX-OK",
+"tie": 0.062,
+"share": 0.375,
+"comm": 0.097,
+"mig": 0.083,
 "pat": 0.006,
-"pop": 1669237
+"pop": 11576167
+},
+{
+"id": "cbsa12420",
+"name": "Austin-Round Rock-San Marcos, TX",
+"tie": 0.033,
+"share": 0.191,
+"comm": 0.048,
+"mig": 0.048,
+"pat": 0.003,
+"pop": 2745501
+},
+{
+"id": "csa484",
+"name": "San Antonio-New Braunfels-Kerrville, TX",
+"tie": 0.022,
+"share": 0.161,
+"comm": 0.032,
+"mig": 0.031,
+"pat": 0.004,
+"pop": 3191353
 }
 ],
 "grade": ""
@@ -3464,7 +2108,7 @@
 "comm": 0.055,
 "mig": 0.026,
 "pat": 0.097,
-"pop": 2119920
+"pop": 3165139
 },
 {
 "id": "cbsa22220",
@@ -3509,6 +2153,16 @@
 "pop": 3317138
 },
 {
+"id": "csa260",
+"name": "Fresno-Hanford-Corcoran, CA",
+"tie": 0.017,
+"share": 0.183,
+"comm": 0.027,
+"mig": 0.02,
+"pat": 0.004,
+"pop": 2788082
+},
+{
 "id": "csa348",
 "name": "Los Angeles-Long Beach, CA",
 "tie": 0.016,
@@ -3517,184 +2171,6 @@
 "mig": 0.024,
 "pat": 0.001,
 "pop": 12937456
-},
-{
-"id": "csa260",
-"name": "Fresno-Hanford-Corcoran, CA",
-"tie": 0.015,
-"share": 0.164,
-"comm": 0.023,
-"mig": 0.016,
-"pat": 0.004,
-"pop": 1842856
-}
-],
-"grade": ""
-},
-{
-"id": "csa184",
-"name": "Cleveland-Akron-Canton, OH",
-"kind": "csa",
-"pop": 4137640,
-"area": 27427,
-"pp": 0.071,
-"self": 0.874,
-"top": [
-{
-"id": "csa198",
-"name": "Columbus-Marion-Zanesville, OH",
-"tie": 0.057,
-"share": 0.369,
-"comm": 0.092,
-"mig": 0.059,
-"pat": 0.02,
-"pop": 3037660
-},
-{
-"id": "csa566",
-"name": "Youngstown-Warren-Salem, OH",
-"tie": 0.028,
-"share": 0.219,
-"comm": 0.036,
-"mig": 0.029,
-"pat": 0.02,
-"pop": 523055
-},
-{
-"id": "cbsa45780",
-"name": "Toledo, OH",
-"tie": 0.025,
-"share": 0.206,
-"comm": 0.032,
-"mig": 0.022,
-"pat": 0.022,
-"pop": 736195
-}
-],
-"grade": ""
-},
-{
-"id": "csa450",
-"name": "Raleigh-Durham-Cary, NC",
-"kind": "csa",
-"pop": 4224860,
-"area": 44721,
-"pp": 0.057,
-"self": 0.828,
-"top": [
-{
-"id": "csa246",
-"name": "Fayetteville-Lumberton-Pinehurst, NC",
-"tie": 0.056,
-"share": 0.303,
-"comm": 0.071,
-"mig": 0.036,
-"pat": 0.06,
-"pop": 1020832
-},
-{
-"id": "csa268",
-"name": "Greensboro--Winston-Salem--High Point, NC",
-"tie": 0.05,
-"share": 0.233,
-"comm": 0.09,
-"mig": 0.036,
-"pat": 0.024,
-"pop": 1957797
-},
-{
-"id": "csa545",
-"name": "Virginia Beach-Chesapeake, VA-NC",
-"tie": 0.017,
-"share": 0.098,
-"comm": 0.02,
-"mig": 0.007,
-"pat": 0.025,
-"pop": 2064829
-}
-],
-"grade": ""
-},
-{
-"id": "csa288",
-"name": "Houston-Pasadena, TX",
-"kind": "csa",
-"pop": 9323528,
-"area": 82698,
-"pp": 0.059,
-"self": 0.879,
-"top": [
-{
-"id": "csa206",
-"name": "Dallas-Fort Worth, TX-OK",
-"tie": 0.055,
-"share": 0.319,
-"comm": 0.087,
-"mig": 0.073,
-"pat": 0.005,
-"pop": 10641083
-},
-{
-"id": "cbsa12420",
-"name": "Austin-Round Rock-San Marcos, TX",
-"tie": 0.033,
-"share": 0.191,
-"comm": 0.048,
-"mig": 0.048,
-"pat": 0.003,
-"pop": 2745501
-},
-{
-"id": "csa484",
-"name": "San Antonio-New Braunfels-Kerrville, TX",
-"tie": 0.022,
-"share": 0.161,
-"comm": 0.032,
-"mig": 0.031,
-"pat": 0.004,
-"pop": 3191353
-}
-],
-"grade": ""
-},
-{
-"id": "csa350",
-"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
-"kind": "csa",
-"pop": 2032074,
-"area": 32084,
-"pp": 0.115,
-"self": 0.832,
-"top": [
-{
-"id": "csa336",
-"name": "Lexington-Fayette--Richmond--Frankfort, KY",
-"tie": 0.055,
-"share": 0.29,
-"comm": 0.117,
-"mig": 0.031,
-"pat": 0.017,
-"pop": 1442591
-},
-{
-"id": "csa294",
-"name": "Indianapolis-Carmel-Muncie, IN",
-"tie": 0.032,
-"share": 0.224,
-"comm": 0.049,
-"mig": 0.021,
-"pat": 0.026,
-"pop": 3899301
-},
-{
-"id": "csa400",
-"name": "Nashville-Davidson--Murfreesboro, TN",
-"tie": 0.028,
-"share": 0.228,
-"comm": 0.026,
-"mig": 0.032,
-"pat": 0.027,
-"pop": 3251121
 }
 ],
 "grade": ""
@@ -3731,54 +2207,54 @@
 {
 "id": "csa450",
 "name": "Raleigh-Durham-Cary, NC",
-"tie": 0.034,
-"share": 0.304,
-"comm": 0.041,
-"mig": 0.017,
+"tie": 0.035,
+"share": 0.313,
+"comm": 0.043,
+"mig": 0.019,
 "pat": 0.044,
-"pop": 4224860
+"pop": 5245692
 }
 ],
 "grade": ""
 },
 {
-"id": "csa318",
-"name": "Lafayette-New Iberia-Opelousas, LA",
+"id": "csa352",
+"name": "Lubbock-Plainview, TX",
 "kind": "csa-extra",
-"pop": 1200039,
-"area": 41921,
-"pp": 0.161,
-"self": 0.781,
+"pop": 1784125,
+"area": 288463,
+"pp": 0.055,
+"self": 0.839,
 "top": [
 {
-"id": "csa132",
-"name": "Baton Rouge-Hammond, LA",
-"tie": 0.055,
-"share": 0.238,
-"comm": 0.126,
-"mig": 0.032,
-"pat": 0.008,
-"pop": 1037627
+"id": "csa206",
+"name": "Dallas-Fort Worth, TX-OK",
+"tie": 0.054,
+"share": 0.458,
+"comm": 0.082,
+"mig": 0.061,
+"pat": 0.018,
+"pop": 11576167
 },
 {
-"id": "csa406",
-"name": "New Orleans-Metairie-Slidell, LA-MS",
-"tie": 0.05,
-"share": 0.244,
-"comm": 0.109,
-"mig": 0.024,
-"pat": 0.016,
-"pop": 2225549
+"id": "csa238",
+"name": "El Paso-Las Cruces, TX-NM",
+"tie": 0.022,
+"share": 0.205,
+"comm": 0.033,
+"mig": 0.022,
+"pat": 0.012,
+"pop": 1396717
 },
 {
-"id": "csa508",
-"name": "Shreveport-Bossier City-Minden, LA",
-"tie": 0.034,
-"share": 0.206,
-"comm": 0.067,
-"mig": 0.016,
-"pat": 0.02,
-"pop": 906954
+"id": "csa484",
+"name": "San Antonio-New Braunfels-Kerrville, TX",
+"tie": 0.017,
+"share": 0.193,
+"comm": 0.019,
+"mig": 0.015,
+"pat": 0.017,
+"pop": 3191353
 }
 ],
 "grade": ""
@@ -3826,6 +2302,90 @@
 "grade": ""
 },
 {
+"id": "csa184",
+"name": "Cleveland-Akron-Canton, OH",
+"kind": "csa",
+"pop": 4660695,
+"area": 31558,
+"pp": 0.07,
+"self": 0.881,
+"top": [
+{
+"id": "csa198",
+"name": "Columbus-Marion-Zanesville, OH",
+"tie": 0.053,
+"share": 0.43,
+"comm": 0.088,
+"mig": 0.056,
+"pat": 0.017,
+"pop": 3037660
+},
+{
+"id": "csa220",
+"name": "Detroit-Warren-Ann Arbor, MI",
+"tie": 0.025,
+"share": 0.258,
+"comm": 0.033,
+"mig": 0.024,
+"pat": 0.019,
+"pop": 7623812
+},
+{
+"id": "csa430",
+"name": "Pittsburgh-Weirton-Steubenville, PA-OH-WV",
+"tie": 0.017,
+"share": 0.159,
+"comm": 0.022,
+"mig": 0.02,
+"pat": 0.009,
+"pop": 3930879
+}
+],
+"grade": ""
+},
+{
+"id": "cbsa40220",
+"name": "Roanoke, VA",
+"kind": "metro-extra",
+"pop": 1153277,
+"area": 30104,
+"pp": 0.129,
+"self": 0.786,
+"top": [
+{
+"id": "csa548",
+"name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
+"tie": 0.053,
+"share": 0.237,
+"comm": 0.11,
+"mig": 0.014,
+"pat": 0.034,
+"pop": 11411190
+},
+{
+"id": "csa268",
+"name": "Greensboro--Winston-Salem--High Point, NC",
+"tie": 0.038,
+"share": 0.251,
+"comm": 0.044,
+"mig": 0.03,
+"pat": 0.039,
+"pop": 1957797
+},
+{
+"id": "cbsa40060",
+"name": "Richmond, VA",
+"tie": 0.031,
+"share": 0.124,
+"comm": 0.073,
+"mig": 0.006,
+"pat": 0.014,
+"pop": 1619488
+}
+],
+"grade": ""
+},
+{
 "id": "csa170",
 "name": "Charleston-Huntington-Ashland, WV-OH-KY",
 "kind": "csa-extra",
@@ -3855,140 +2415,14 @@
 "pop": 3037660
 },
 {
-"id": "csa336",
-"name": "Lexington-Fayette--Richmond--Frankfort, KY",
-"tie": 0.028,
-"share": 0.158,
-"comm": 0.045,
+"id": "csa350",
+"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
+"tie": 0.031,
+"share": 0.17,
+"comm": 0.055,
 "mig": 0.013,
 "pat": 0.027,
-"pop": 1442591
-}
-],
-"grade": ""
-},
-{
-"id": "csa273",
-"name": "Greenville-Spartanburg-Anderson, SC",
-"kind": "csa",
-"pop": 1669237,
-"area": 16991,
-"pp": 0.138,
-"self": 0.82,
-"top": [
-{
-"id": "csa192",
-"name": "Columbia-Sumter-Orangeburg, SC",
-"tie": 0.05,
-"share": 0.24,
-"comm": 0.115,
-"mig": 0.032,
-"pat": 0.005,
-"pop": 1368684
-},
-{
-"id": "csa172",
-"name": "Charlotte-Concord, NC-SC",
-"tie": 0.038,
-"share": 0.253,
-"comm": 0.064,
-"mig": 0.04,
-"pat": 0.011,
-"pop": 3713179
-},
-{
-"id": "csa120",
-"name": "Asheville-Waynesville-Brevard, NC",
-"tie": 0.013,
-"share": 0.119,
-"comm": 0.014,
-"mig": 0.018,
-"pat": 0.008,
-"pop": 696857
-}
-],
-"grade": ""
-},
-{
-"id": "csa332",
-"name": "Las Vegas-Henderson, NV",
-"kind": "csa",
-"pop": 2718765,
-"area": 146913,
-"pp": 0.137,
-"self": 0.932,
-"top": [
-{
-"id": "csa348",
-"name": "Los Angeles-Long Beach, CA",
-"tie": 0.049,
-"share": 0.328,
-"comm": 0.019,
-"mig": 0.125,
-"pat": 0.003,
-"pop": 12937456
-},
-{
-"id": "csa429",
-"name": "Phoenix-Mesa, AZ",
-"tie": 0.027,
-"share": 0.324,
-"comm": 0.027,
-"mig": 0.045,
-"pat": 0.008,
-"pop": 6127968
-},
-{
-"id": "cbsa41100",
-"name": "St. George, UT",
-"tie": 0.01,
-"share": 0.197,
-"comm": 0.005,
-"mig": 0.013,
-"pat": 0.01,
-"pop": 306285
-}
-],
-"grade": ""
-},
-{
-"id": "csa368",
-"name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
-"kind": "csa",
-"pop": 2119920,
-"area": 56183,
-"pp": 0.074,
-"self": 0.848,
-"top": [
-{
-"id": "csa400",
-"name": "Nashville-Davidson--Murfreesboro, TN",
-"tie": 0.048,
-"share": 0.246,
-"comm": 0.086,
-"mig": 0.038,
-"pat": 0.019,
-"pop": 3251121
-},
-{
-"id": "csa340",
-"name": "Little Rock-North Little Rock, AR",
-"tie": 0.045,
-"share": 0.25,
-"comm": 0.038,
-"mig": 0.024,
-"pat": 0.075,
-"pop": 1580335
-},
-{
-"id": "csa539",
-"name": "Tupelo-Corinth, MS",
-"tie": 0.034,
-"share": 0.183,
-"comm": 0.037,
-"mig": 0.02,
-"pat": 0.045,
-"pop": 655378
+"pop": 3474665
 }
 ],
 "grade": ""
@@ -3997,124 +2431,250 @@
 "id": "csa220",
 "name": "Detroit-Warren-Ann Arbor, MI",
 "kind": "csa",
-"pop": 6340214,
-"area": 50534,
-"pp": 0.066,
-"self": 0.903,
+"pop": 7623812,
+"area": 64432,
+"pp": 0.054,
+"self": 0.916,
 "top": [
 {
 "id": "csa266",
 "name": "Grand Rapids-Wyoming, MI",
-"tie": 0.047,
-"share": 0.444,
-"comm": 0.075,
-"mig": 0.044,
+"tie": 0.049,
+"share": 0.536,
+"comm": 0.077,
+"mig": 0.049,
 "pat": 0.021,
 "pop": 2657439
 },
 {
-"id": "csa330",
-"name": "Lansing-East Lansing-Owosso, MI",
-"tie": 0.028,
-"share": 0.241,
-"comm": 0.047,
-"mig": 0.031,
-"pat": 0.007,
-"pop": 547403
+"id": "csa184",
+"name": "Cleveland-Akron-Canton, OH",
+"tie": 0.017,
+"share": 0.209,
+"comm": 0.022,
+"mig": 0.015,
+"pat": 0.012,
+"pop": 4660695
 },
 {
-"id": "cbsa45780",
-"name": "Toledo, OH",
-"tie": 0.014,
-"share": 0.176,
-"comm": 0.013,
-"mig": 0.016,
-"pat": 0.013,
-"pop": 736195
+"id": "csa178",
+"name": "Cincinnati-Wilmington, OH-KY-IN",
+"tie": 0.006,
+"share": 0.068,
+"comm": 0.011,
+"mig": 0.004,
+"pat": 0.003,
+"pop": 3775385
 }
 ],
 "grade": ""
 },
 {
-"id": "csa532",
-"name": "Syracuse-Auburn, NY",
+"id": "csa332",
+"name": "Las Vegas-Henderson, NV",
 "kind": "csa",
-"pop": 1451368,
-"area": 34389,
-"pp": 0.142,
-"self": 0.795,
+"pop": 2723085,
+"area": 174466,
+"pp": 0.182,
+"self": 0.933,
 "top": [
 {
-"id": "csa464",
-"name": "Rochester-Batavia-Seneca Falls, NY",
-"tie": 0.047,
-"share": 0.225,
-"comm": 0.093,
-"mig": 0.034,
-"pat": 0.014,
-"pop": 1400930
+"id": "csa348",
+"name": "Los Angeles-Long Beach, CA",
+"tie": 0.049,
+"share": 0.326,
+"comm": 0.019,
+"mig": 0.125,
+"pat": 0.003,
+"pop": 12937456
+},
+{
+"id": "csa429",
+"name": "Phoenix-Mesa, AZ",
+"tie": 0.029,
+"share": 0.338,
+"comm": 0.029,
+"mig": 0.052,
+"pat": 0.008,
+"pop": 7379005
+},
+{
+"id": "csa482",
+"name": "Salt Lake City-Provo-Orem, UT-ID",
+"tie": 0.018,
+"share": 0.262,
+"comm": 0.009,
+"mig": 0.032,
+"pat": 0.012,
+"pop": 3692568
+}
+],
+"grade": ""
 },
 {
 "id": "csa408",
 "name": "New York-Newark, NY-NJ-CT-PA",
-"tie": 0.047,
-"share": 0.184,
-"comm": 0.105,
-"mig": 0.036,
-"pat": 0.0,
-"pop": 22631025
+"kind": "csa",
+"pop": 22631025,
+"area": 37014,
+"pp": 0.044,
+"self": 0.947,
+"top": [
+{
+"id": "csa428",
+"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
+"tie": 0.049,
+"share": 0.426,
+"comm": 0.05,
+"mig": 0.087,
+"pat": 0.011,
+"pop": 8970190
+},
+{
+"id": "csa405",
+"name": "New Haven-Hartford-Waterbury, CT",
+"tie": 0.022,
+"share": 0.241,
+"comm": 0.023,
+"mig": 0.035,
+"pat": 0.009,
+"pop": 2710317
 },
 {
 "id": "csa104",
 "name": "Albany-Schenectady, NY",
-"tie": 0.042,
-"share": 0.232,
-"comm": 0.079,
-"mig": 0.02,
-"pat": 0.027,
+"tie": 0.009,
+"share": 0.083,
+"comm": 0.013,
+"mig": 0.012,
+"pat": 0.002,
 "pop": 1388539
 }
 ],
 "grade": ""
 },
 {
-"id": "csa533",
-"name": "Tallahassee-Bainbridge, FL-GA",
-"kind": "csa-extra",
-"pop": 1077093,
-"area": 40676,
-"pp": 0.096,
-"self": 0.762,
+"id": "csa450",
+"name": "Raleigh-Durham-Cary, NC",
+"kind": "csa",
+"pop": 5245692,
+"area": 68824,
+"pp": 0.065,
+"self": 0.844,
 "top": [
 {
-"id": "csa300",
-"name": "Jacksonville-Kingsland-Palatka, FL-GA",
-"tie": 0.044,
-"share": 0.209,
-"comm": 0.068,
+"id": "csa172",
+"name": "Charlotte-Concord, NC-SC",
+"tie": 0.049,
+"share": 0.258,
+"comm": 0.114,
+"mig": 0.027,
+"pat": 0.007,
+"pop": 3713179
+},
+{
+"id": "csa268",
+"name": "Greensboro--Winston-Salem--High Point, NC",
+"tie": 0.045,
+"share": 0.276,
+"comm": 0.084,
+"mig": 0.031,
+"pat": 0.019,
+"pop": 1957797
+},
+{
+"id": "csa192",
+"name": "Columbia-Sumter-Orangeburg, SC",
+"tie": 0.022,
+"share": 0.191,
+"comm": 0.018,
+"mig": 0.01,
+"pat": 0.037,
+"pop": 2820454
+}
+],
+"grade": ""
+},
+{
+"id": "csa192",
+"name": "Columbia-Sumter-Orangeburg, SC",
+"kind": "csa",
+"pop": 2820454,
+"area": 41472,
+"pp": 0.089,
+"self": 0.865,
+"top": [
+{
+"id": "csa273",
+"name": "Greenville-Spartanburg-Anderson, SC",
+"tie": 0.047,
+"share": 0.23,
+"comm": 0.105,
 "mig": 0.033,
-"pat": 0.03,
-"pop": 2613076
+"pat": 0.004,
+"pop": 1669237
 },
 {
-"id": "cbsa37860",
-"name": "Pensacola-Ferry Pass-Brent, FL",
-"tie": 0.032,
-"share": 0.153,
+"id": "csa450",
+"name": "Raleigh-Durham-Cary, NC",
+"tie": 0.037,
+"share": 0.311,
+"comm": 0.034,
+"mig": 0.023,
+"pat": 0.055,
+"pop": 5245692
+},
+{
+"id": "csa172",
+"name": "Charlotte-Concord, NC-SC",
+"tie": 0.031,
+"share": 0.173,
 "comm": 0.049,
-"mig": 0.022,
-"pat": 0.024,
-"pop": 1138785
+"mig": 0.038,
+"pat": 0.006,
+"pop": 3713179
+}
+],
+"grade": ""
 },
 {
-"id": "csa496",
-"name": "Savannah-Hinesville-Statesboro, GA",
-"tie": 0.024,
-"share": 0.119,
-"comm": 0.038,
-"mig": 0.006,
+"id": "csa315",
+"name": "Knoxville-Morristown-Sevierville, TN",
+"kind": "csa",
+"pop": 2172640,
+"area": 37406,
+"pp": 0.092,
+"self": 0.84,
+"top": [
+{
+"id": "csa400",
+"name": "Nashville-Davidson--Murfreesboro, TN",
+"tie": 0.046,
+"share": 0.323,
+"comm": 0.101,
+"mig": 0.022,
+"pat": 0.016,
+"pop": 3251121
+},
+{
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"tie": 0.04,
+"share": 0.359,
+"comm": 0.065,
+"mig": 0.029,
 "pat": 0.027,
-"pop": 1365977
+"pop": 11040980
+},
+{
+"id": "cbsa40220",
+"name": "Roanoke, VA",
+"tie": 0.011,
+"share": 0.102,
+"comm": 0.018,
+"mig": 0.005,
+"pat": 0.012,
+"pop": 1153277
 }
 ],
 "grade": ""
@@ -4123,124 +2683,166 @@
 "id": "csa206",
 "name": "Dallas-Fort Worth, TX-OK",
 "kind": "csa",
-"pop": 10641083,
-"area": 141424,
-"pp": 0.043,
-"self": 0.898,
+"pop": 11576167,
+"area": 174092,
+"pp": 0.042,
+"self": 0.892,
 "top": [
 {
 "id": "csa288",
 "name": "Houston-Pasadena, TX",
-"tie": 0.042,
-"share": 0.275,
-"comm": 0.07,
+"tie": 0.043,
+"share": 0.297,
+"comm": 0.073,
 "mig": 0.051,
-"pat": 0.004,
+"pat": 0.005,
 "pop": 9323528
 },
 {
-"id": "cbsa28660",
-"name": "Killeen-Temple, TX",
-"tie": 0.013,
-"share": 0.139,
-"comm": 0.018,
-"mig": 0.014,
+"id": "cbsa12420",
+"name": "Austin-Round Rock-San Marcos, TX",
+"tie": 0.033,
+"share": 0.252,
+"comm": 0.051,
+"mig": 0.04,
 "pat": 0.007,
-"pop": 935084
+"pop": 2745501
 },
 {
-"id": "csa416",
-"name": "Oklahoma City-Shawnee, OK",
-"tie": 0.008,
-"share": 0.093,
-"comm": 0.008,
-"mig": 0.011,
-"pat": 0.005,
-"pop": 2256275
+"id": "csa484",
+"name": "San Antonio-New Braunfels-Kerrville, TX",
+"tie": 0.013,
+"share": 0.077,
+"comm": 0.021,
+"mig": 0.018,
+"pat": 0.0,
+"pop": 3191353
 }
 ],
 "grade": ""
 },
 {
-"id": "csa429",
-"name": "Phoenix-Mesa, AZ",
+"id": "csa368",
+"name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
 "kind": "csa",
-"pop": 6127968,
-"area": 205599,
-"pp": 0.184,
-"self": 0.952,
+"pop": 3165139,
+"area": 106601,
+"pp": 0.04,
+"self": 0.844,
 "top": [
 {
-"id": "csa536",
-"name": "Tucson-Nogales, AZ",
+"id": "csa400",
+"name": "Nashville-Davidson--Murfreesboro, TN",
 "tie": 0.042,
-"share": 0.546,
-"comm": 0.061,
-"mig": 0.048,
-"pat": 0.016,
-"pop": 1251037
+"share": 0.296,
+"comm": 0.074,
+"mig": 0.027,
+"pat": 0.026,
+"pop": 3251121
 },
 {
-"id": "csa348",
-"name": "Los Angeles-Long Beach, CA",
-"tie": 0.027,
-"share": 0.189,
-"comm": 0.009,
-"mig": 0.07,
-"pat": 0.001,
-"pop": 12937456
+"id": "csa340",
+"name": "Little Rock-North Little Rock, AR",
+"tie": 0.03,
+"share": 0.238,
+"comm": 0.026,
+"mig": 0.014,
+"pat": 0.049,
+"pop": 1580335
 },
 {
-"id": "csa332",
-"name": "Las Vegas-Henderson, NV",
-"tie": 0.013,
-"share": 0.153,
-"comm": 0.013,
-"mig": 0.024,
-"pat": 0.004,
-"pop": 2718765
+"id": "csa298",
+"name": "Jackson-Vicksburg-Brookhaven, MS",
+"tie": 0.023,
+"share": 0.156,
+"comm": 0.044,
+"mig": 0.014,
+"pat": 0.012,
+"pop": 1293045
 }
 ],
 "grade": ""
 },
 {
-"id": "csa216",
-"name": "Denver-Aurora-Greeley, CO",
+"id": "csa400",
+"name": "Nashville-Davidson--Murfreesboro, TN",
 "kind": "csa",
-"pop": 5005568,
-"area": 222492,
-"pp": 0.065,
-"self": 0.949,
+"pop": 3251121,
+"area": 51074,
+"pp": 0.114,
+"self": 0.876,
 "top": [
 {
-"id": "cbsa17820",
-"name": "Colorado Springs, CO",
-"tie": 0.038,
-"share": 0.734,
+"id": "csa368",
+"name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
+"tie": 0.042,
+"share": 0.303,
 "comm": 0.07,
-"mig": 0.036,
-"pat": 0.007,
-"pop": 1147205
+"mig": 0.022,
+"pat": 0.033,
+"pop": 3165139
 },
 {
-"id": "csa105",
-"name": "Albuquerque-Santa Fe-Los Alamos, NM",
-"tie": 0.004,
-"share": 0.088,
-"comm": 0.005,
-"mig": 0.005,
-"pat": 0.001,
-"pop": 1570547
+"id": "csa315",
+"name": "Knoxville-Morristown-Sevierville, TN",
+"tie": 0.03,
+"share": 0.195,
+"comm": 0.062,
+"mig": 0.013,
+"pat": 0.015,
+"pop": 2172640
 },
 {
-"id": "csa452",
-"name": "Rapid City-Spearfish, SD",
-"tie": 0.003,
-"share": 0.08,
-"comm": 0.005,
-"mig": 0.002,
-"pat": 0.002,
-"pop": 466993
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"tie": 0.023,
+"share": 0.158,
+"comm": 0.044,
+"mig": 0.019,
+"pat": 0.005,
+"pop": 11040980
+}
+],
+"grade": ""
+},
+{
+"id": "csa406",
+"name": "New Orleans-Metairie-Slidell, LA-MS",
+"kind": "csa",
+"pop": 3263176,
+"area": 52786,
+"pp": 0.04,
+"self": 0.9,
+"top": [
+{
+"id": "csa318",
+"name": "Lafayette-New Iberia-Opelousas, LA",
+"tie": 0.039,
+"share": 0.267,
+"comm": 0.083,
+"mig": 0.024,
+"pat": 0.009,
+"pop": 1200039
+},
+{
+"id": "csa298",
+"name": "Jackson-Vicksburg-Brookhaven, MS",
+"tie": 0.038,
+"share": 0.374,
+"comm": 0.052,
+"mig": 0.019,
+"pat": 0.043,
+"pop": 1293045
+},
+{
+"id": "csa380",
+"name": "Mobile-Daphne-Fairhope, AL",
+"tie": 0.013,
+"share": 0.129,
+"comm": 0.015,
+"mig": 0.015,
+"pat": 0.01,
+"pop": 796828
 }
 ],
 "grade": ""
@@ -4288,48 +2890,6 @@
 "grade": ""
 },
 {
-"id": "csa408",
-"name": "New York-Newark, NY-NJ-CT-PA",
-"kind": "csa",
-"pop": 22631025,
-"area": 37014,
-"pp": 0.044,
-"self": 0.947,
-"top": [
-{
-"id": "csa428",
-"name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
-"tie": 0.037,
-"share": 0.299,
-"comm": 0.041,
-"mig": 0.064,
-"pat": 0.006,
-"pop": 7915396
-},
-{
-"id": "csa405",
-"name": "New Haven-Hartford-Waterbury, CT",
-"tie": 0.022,
-"share": 0.241,
-"comm": 0.023,
-"mig": 0.035,
-"pat": 0.009,
-"pop": 2710317
-},
-{
-"id": "csa106",
-"name": "Allentown-Bethlehem-East Stroudsburg, PA-NJ",
-"tie": 0.012,
-"share": 0.127,
-"comm": 0.009,
-"mig": 0.023,
-"pat": 0.005,
-"pop": 1054794
-}
-],
-"grade": ""
-},
-{
 "id": "cbsa37860",
 "name": "Pensacola-Ferry Pass-Brent, FL",
 "kind": "metro",
@@ -4349,14 +2909,14 @@
 "pop": 796828
 },
 {
-"id": "csa222",
-"name": "Dothan-Enterprise-Ozark, AL",
-"tie": 0.028,
-"share": 0.198,
-"comm": 0.039,
-"mig": 0.019,
-"pat": 0.025,
-"pop": 475920
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"tie": 0.037,
+"share": 0.252,
+"comm": 0.05,
+"mig": 0.034,
+"pat": 0.026,
+"pop": 11040980
 },
 {
 "id": "csa533",
@@ -4440,7 +3000,7 @@
 "comm": 0.039,
 "mig": 0.014,
 "pat": 0.012,
-"pop": 3412234
+"pop": 4694772
 },
 {
 "id": "cbsa44180",
@@ -4451,6 +3011,48 @@
 "mig": 0.011,
 "pat": 0.012,
 "pop": 1276148
+}
+],
+"grade": ""
+},
+{
+"id": "csa294",
+"name": "Indianapolis-Carmel-Muncie, IN",
+"kind": "csa",
+"pop": 3899301,
+"area": 52686,
+"pp": 0.065,
+"self": 0.9,
+"top": [
+{
+"id": "csa258",
+"name": "Fort Wayne-Huntington-Auburn, IN",
+"tie": 0.034,
+"share": 0.3,
+"comm": 0.059,
+"mig": 0.023,
+"pat": 0.021,
+"pop": 1718725
+},
+{
+"id": "csa176",
+"name": "Chicago-Naperville, IL-IN-WI",
+"tie": 0.026,
+"share": 0.224,
+"comm": 0.038,
+"mig": 0.033,
+"pat": 0.006,
+"pop": 11615021
+},
+{
+"id": "csa350",
+"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
+"tie": 0.017,
+"share": 0.173,
+"comm": 0.025,
+"mig": 0.009,
+"pat": 0.018,
+"pop": 3474665
 }
 ],
 "grade": ""
@@ -4510,11 +3112,11 @@
 "id": "csa216",
 "name": "Denver-Aurora-Greeley, CO",
 "tie": 0.029,
-"share": 0.273,
+"share": 0.282,
 "comm": 0.054,
-"mig": 0.018,
+"mig": 0.02,
 "pat": 0.014,
-"pop": 5005568
+"pop": 6152773
 },
 {
 "id": "csa292",
@@ -4530,43 +3132,43 @@
 "grade": ""
 },
 {
-"id": "csa312",
-"name": "Kansas City-Overland Park-Kansas City, MO-KS",
+"id": "csa160",
+"name": "Buffalo-Cheektowaga-Olean, NY",
 "kind": "csa",
-"pop": 3412234,
-"area": 99337,
-"pp": 0.053,
-"self": 0.903,
+"pop": 2969457,
+"area": 44911,
+"pp": 0.111,
+"self": 0.888,
 "top": [
 {
-"id": "csa476",
-"name": "St. Louis-St. Charles-Farmington, MO-IL",
-"tie": 0.032,
-"share": 0.413,
-"comm": 0.056,
-"mig": 0.018,
-"pat": 0.022,
-"pop": 4934101
+"id": "csa532",
+"name": "Syracuse-Auburn, NY",
+"tie": 0.031,
+"share": 0.223,
+"comm": 0.058,
+"mig": 0.028,
+"pat": 0.006,
+"pop": 1451368
 },
 {
-"id": "csa556",
-"name": "Wichita-Arkansas City-Winfield, KS",
-"tie": 0.026,
-"share": 0.297,
-"comm": 0.049,
-"mig": 0.02,
-"pat": 0.008,
-"pop": 1282538
+"id": "cbsa42540",
+"name": "Scranton--Wilkes-Barre, PA",
+"tie": 0.015,
+"share": 0.168,
+"comm": 0.016,
+"mig": 0.01,
+"pat": 0.02,
+"pop": 1177249
 },
 {
-"id": "cbsa44180",
-"name": "Springfield, MO",
-"tie": 0.016,
-"share": 0.21,
-"comm": 0.028,
-"mig": 0.012,
-"pat": 0.009,
-"pop": 1276148
+"id": "csa430",
+"name": "Pittsburgh-Weirton-Steubenville, PA-OH-WV",
+"tie": 0.015,
+"share": 0.18,
+"comm": 0.013,
+"mig": 0.009,
+"pat": 0.024,
+"pop": 3930879
 }
 ],
 "grade": ""
@@ -4581,6 +3183,16 @@
 "self": 0.874,
 "top": [
 {
+"id": "csa352",
+"name": "Lubbock-Plainview, TX",
+"tie": 0.031,
+"share": 0.461,
+"comm": 0.047,
+"mig": 0.033,
+"pat": 0.014,
+"pop": 1784125
+},
+{
 "id": "csa105",
 "name": "Albuquerque-Santa Fe-Los Alamos, NM",
 "tie": 0.031,
@@ -4591,66 +3203,14 @@
 "pop": 1570547
 },
 {
-"id": "csa352",
-"name": "Lubbock-Plainview, TX",
+"id": "csa429",
+"name": "Phoenix-Mesa, AZ",
 "tie": 0.016,
-"share": 0.306,
-"comm": 0.025,
-"mig": 0.011,
-"pat": 0.013,
-"pop": 631912
-},
-{
-"id": "csa372",
-"name": "Midland-Odessa-Andrews, TX",
-"tie": 0.014,
-"share": 0.148,
-"comm": 0.02,
-"mig": 0.021,
+"share": 0.176,
+"comm": 0.01,
+"mig": 0.038,
 "pat": 0.001,
-"pop": 657112
-}
-],
-"grade": ""
-},
-{
-"id": "csa400",
-"name": "Nashville-Davidson--Murfreesboro, TN",
-"kind": "csa",
-"pop": 3251121,
-"area": 51074,
-"pp": 0.114,
-"self": 0.876,
-"top": [
-{
-"id": "csa368",
-"name": "Memphis-Clarksdale-Forrest City, TN-MS-AR",
-"tie": 0.03,
-"share": 0.209,
-"comm": 0.056,
-"mig": 0.018,
-"pat": 0.016,
-"pop": 2119920
-},
-{
-"id": "csa315",
-"name": "Knoxville-Morristown-Sevierville, TN",
-"tie": 0.027,
-"share": 0.177,
-"comm": 0.054,
-"mig": 0.012,
-"pat": 0.014,
-"pop": 1402956
-},
-{
-"id": "csa174",
-"name": "Chattanooga-Cleveland-Dalton, TN-GA-AL",
-"tie": 0.018,
-"share": 0.114,
-"comm": 0.04,
-"mig": 0.009,
-"pat": 0.005,
-"pop": 1154182
+"pop": 7379005
 }
 ],
 "grade": ""
@@ -4677,22 +3237,64 @@
 {
 "id": "csa429",
 "name": "Phoenix-Mesa, AZ",
-"tie": 0.025,
-"share": 0.293,
-"comm": 0.012,
-"mig": 0.054,
+"tie": 0.027,
+"share": 0.31,
+"comm": 0.013,
+"mig": 0.06,
 "pat": 0.009,
-"pop": 6127968
+"pop": 7379005
 },
 {
 "id": "csa216",
 "name": "Denver-Aurora-Greeley, CO",
+"tie": 0.02,
+"share": 0.249,
+"comm": 0.024,
+"mig": 0.028,
+"pat": 0.008,
+"pop": 6152773
+}
+],
+"grade": ""
+},
+{
+"id": "csa416",
+"name": "Oklahoma City-Shawnee, OK",
+"kind": "csa",
+"pop": 3714067,
+"area": 134427,
+"pp": 0.053,
+"self": 0.94,
+"top": [
+{
+"id": "csa206",
+"name": "Dallas-Fort Worth, TX-OK",
+"tie": 0.028,
+"share": 0.435,
+"comm": 0.032,
+"mig": 0.039,
+"pat": 0.013,
+"pop": 11576167
+},
+{
+"id": "cbsa22220",
+"name": "Fayetteville-Springdale-Rogers, AR",
 "tie": 0.014,
-"share": 0.15,
+"share": 0.245,
+"comm": 0.019,
+"mig": 0.012,
+"pat": 0.012,
+"pop": 1177058
+},
+{
+"id": "csa312",
+"name": "Kansas City-Overland Park-Kansas City, MO-KS",
+"tie": 0.013,
+"share": 0.217,
 "comm": 0.018,
-"mig": 0.02,
-"pat": 0.003,
-"pop": 5005568
+"mig": 0.012,
+"pat": 0.009,
+"pop": 4694772
 }
 ],
 "grade": ""
@@ -4740,48 +3342,6 @@
 "grade": ""
 },
 {
-"id": "csa294",
-"name": "Indianapolis-Carmel-Muncie, IN",
-"kind": "csa",
-"pop": 3899301,
-"area": 52686,
-"pp": 0.065,
-"self": 0.9,
-"top": [
-{
-"id": "csa176",
-"name": "Chicago-Naperville, IL-IN-WI",
-"tie": 0.026,
-"share": 0.224,
-"comm": 0.038,
-"mig": 0.033,
-"pat": 0.006,
-"pop": 11615021
-},
-{
-"id": "csa258",
-"name": "Fort Wayne-Huntington-Auburn, IN",
-"tie": 0.021,
-"share": 0.198,
-"comm": 0.034,
-"mig": 0.013,
-"pat": 0.017,
-"pop": 732123
-},
-{
-"id": "csa350",
-"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
-"tie": 0.017,
-"share": 0.173,
-"comm": 0.025,
-"mig": 0.009,
-"pat": 0.018,
-"pop": 2032074
-}
-],
-"grade": ""
-},
-{
 "id": "csa430",
 "name": "Pittsburgh-Weirton-Steubenville, PA-OH-WV",
 "kind": "csa",
@@ -4793,12 +3353,22 @@
 {
 "id": "csa276",
 "name": "Harrisburg-York-Lebanon, PA",
-"tie": 0.025,
-"share": 0.166,
-"comm": 0.045,
-"mig": 0.02,
+"tie": 0.027,
+"share": 0.177,
+"comm": 0.048,
+"mig": 0.021,
 "pat": 0.011,
-"pop": 1800078
+"pop": 2363237
+},
+{
+"id": "csa184",
+"name": "Cleveland-Akron-Canton, OH",
+"tie": 0.022,
+"share": 0.152,
+"comm": 0.027,
+"mig": 0.028,
+"pat": 0.011,
+"pop": 4660695
 },
 {
 "id": "csa548",
@@ -4809,16 +3379,90 @@
 "mig": 0.023,
 "pat": 0.019,
 "pop": 11411190
+}
+],
+"grade": ""
 },
 {
-"id": "csa170",
-"name": "Charleston-Huntington-Ashland, WV-OH-KY",
-"tie": 0.02,
-"share": 0.17,
+"id": "csa429",
+"name": "Phoenix-Mesa, AZ",
+"kind": "csa",
+"pop": 7379005,
+"area": 248727,
+"pp": 0.172,
+"self": 0.975,
+"top": [
+{
+"id": "csa348",
+"name": "Los Angeles-Long Beach, CA",
+"tie": 0.024,
+"share": 0.345,
+"comm": 0.008,
+"mig": 0.062,
+"pat": 0.001,
+"pop": 12937456
+},
+{
+"id": "csa332",
+"name": "Las Vegas-Henderson, NV",
+"tie": 0.012,
+"share": 0.388,
+"comm": 0.011,
+"mig": 0.022,
+"pat": 0.003,
+"pop": 2723085
+},
+{
+"id": "csa105",
+"name": "Albuquerque-Santa Fe-Los Alamos, NM",
+"tie": 0.006,
+"share": 0.16,
+"comm": 0.003,
+"mig": 0.013,
+"pat": 0.002,
+"pop": 1570547
+}
+],
+"grade": ""
+},
+{
+"id": "csa312",
+"name": "Kansas City-Overland Park-Kansas City, MO-KS",
+"kind": "csa",
+"pop": 4694772,
+"area": 244289,
+"pp": 0.034,
+"self": 0.929,
+"top": [
+{
+"id": "csa476",
+"name": "St. Louis-St. Charles-Farmington, MO-IL",
+"tie": 0.023,
+"share": 0.451,
+"comm": 0.041,
+"mig": 0.013,
+"pat": 0.017,
+"pop": 4934101
+},
+{
+"id": "cbsa44180",
+"name": "Springfield, MO",
+"tie": 0.012,
+"share": 0.234,
 "comm": 0.021,
-"mig": 0.008,
-"pat": 0.031,
-"pop": 1489095
+"mig": 0.009,
+"pat": 0.006,
+"pop": 1276148
+},
+{
+"id": "csa416",
+"name": "Oklahoma City-Shawnee, OK",
+"tie": 0.01,
+"share": 0.219,
+"comm": 0.013,
+"mig": 0.01,
+"pat": 0.007,
+"pop": 3714067
 }
 ],
 "grade": ""
@@ -4866,6 +3510,48 @@
 "grade": ""
 },
 {
+"id": "csa350",
+"name": "Louisville/Jefferson County--Elizabethtown, KY-IN",
+"kind": "csa",
+"pop": 3474665,
+"area": 69261,
+"pp": 0.078,
+"self": 0.894,
+"top": [
+{
+"id": "csa178",
+"name": "Cincinnati-Wilmington, OH-KY-IN",
+"tie": 0.02,
+"share": 0.172,
+"comm": 0.047,
+"mig": 0.012,
+"pat": 0.002,
+"pop": 3775385
+},
+{
+"id": "csa294",
+"name": "Indianapolis-Carmel-Muncie, IN",
+"tie": 0.019,
+"share": 0.205,
+"comm": 0.03,
+"mig": 0.011,
+"pat": 0.016,
+"pop": 3899301
+},
+{
+"id": "csa400",
+"name": "Nashville-Davidson--Murfreesboro, TN",
+"tie": 0.017,
+"share": 0.216,
+"comm": 0.018,
+"mig": 0.018,
+"pat": 0.016,
+"pop": 3251121
+}
+],
+"grade": ""
+},
+{
 "id": "csa548",
 "name": "Washington-Baltimore-Arlington, DC-MD-VA-WV-PA",
 "kind": "csa",
@@ -4888,21 +3574,21 @@
 "id": "csa428",
 "name": "Philadelphia-Reading-Camden, PA-NJ-DE-MD",
 "tie": 0.018,
-"share": 0.181,
+"share": 0.182,
 "comm": 0.02,
 "mig": 0.024,
 "pat": 0.01,
-"pop": 7915396
+"pop": 8970190
 },
 {
 "id": "csa276",
 "name": "Harrisburg-York-Lebanon, PA",
-"tie": 0.013,
-"share": 0.151,
-"comm": 0.014,
-"mig": 0.013,
+"tie": 0.014,
+"share": 0.155,
+"comm": 0.015,
+"mig": 0.014,
 "pat": 0.013,
-"pop": 1800078
+"pop": 2363237
 }
 ],
 "grade": ""
@@ -4950,48 +3636,6 @@
 "grade": ""
 },
 {
-"id": "csa482",
-"name": "Salt Lake City-Provo-Orem, UT-ID",
-"kind": "csa",
-"pop": 3390603,
-"area": 287604,
-"pp": 0.094,
-"self": 0.965,
-"top": [
-{
-"id": "cbsa41100",
-"name": "St. George, UT",
-"tie": 0.019,
-"share": 0.348,
-"comm": 0.022,
-"mig": 0.03,
-"pat": 0.004,
-"pop": 306285
-},
-{
-"id": "csa292",
-"name": "Idaho Falls-Rexburg-Blackfoot, ID",
-"tie": 0.01,
-"share": 0.236,
-"comm": 0.007,
-"mig": 0.014,
-"pat": 0.01,
-"pop": 528253
-},
-{
-"id": "csa332",
-"name": "Las Vegas-Henderson, NV",
-"tie": 0.006,
-"share": 0.1,
-"comm": 0.004,
-"mig": 0.013,
-"pat": 0.001,
-"pop": 2718765
-}
-],
-"grade": ""
-},
-{
 "id": "csa148",
 "name": "Boston-Worcester-Providence, MA-RI-NH",
 "kind": "csa",
@@ -5034,43 +3678,43 @@
 "grade": ""
 },
 {
-"id": "csa122",
-"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"id": "csa482",
+"name": "Salt Lake City-Provo-Orem, UT-ID",
 "kind": "csa",
-"pop": 8319347,
-"area": 59156,
-"pp": 0.069,
-"self": 0.937,
+"pop": 3692568,
+"area": 333275,
+"pp": 0.11,
+"self": 0.974,
 "top": [
 {
-"id": "csa194",
-"name": "Columbus-Auburn-Opelika, GA-AL",
+"id": "csa332",
+"name": "Las Vegas-Henderson, NV",
 "tie": 0.015,
-"share": 0.191,
-"comm": 0.02,
-"mig": 0.013,
-"pat": 0.011,
-"pop": 1091531
+"share": 0.37,
+"comm": 0.007,
+"mig": 0.02,
+"pat": 0.017,
+"pop": 2723085
 },
 {
-"id": "csa174",
-"name": "Chattanooga-Cleveland-Dalton, TN-GA-AL",
-"tie": 0.013,
-"share": 0.192,
-"comm": 0.018,
-"mig": 0.007,
-"pat": 0.015,
-"pop": 1154182
+"id": "csa292",
+"name": "Idaho Falls-Rexburg-Blackfoot, ID",
+"tie": 0.009,
+"share": 0.236,
+"comm": 0.006,
+"mig": 0.012,
+"pat": 0.009,
+"pop": 528253
 },
 {
-"id": "csa496",
-"name": "Savannah-Hinesville-Statesboro, GA",
-"tie": 0.011,
-"share": 0.128,
-"comm": 0.021,
-"mig": 0.009,
-"pat": 0.004,
-"pop": 1365977
+"id": "csa147",
+"name": "Boise City-Mountain Home-Ontario, ID-OR",
+"tie": 0.005,
+"share": 0.129,
+"comm": 0.003,
+"mig": 0.006,
+"pat": 0.006,
+"pop": 1269919
 }
 ],
 "grade": ""
@@ -5085,6 +3729,26 @@
 "self": 0.785,
 "top": [
 {
+"id": "csa260",
+"name": "Fresno-Hanford-Corcoran, CA",
+"tie": 0.014,
+"share": 0.276,
+"comm": 0.02,
+"mig": 0.021,
+"pat": 0.001,
+"pop": 2788082
+},
+{
+"id": "csa429",
+"name": "Phoenix-Mesa, AZ",
+"tie": 0.013,
+"share": 0.206,
+"comm": 0.004,
+"mig": 0.035,
+"pat": 0.001,
+"pop": 7379005
+},
+{
 "id": "csa488",
 "name": "San Jose-San Francisco-Oakland, CA",
 "tie": 0.013,
@@ -5093,26 +3757,48 @@
 "mig": 0.019,
 "pat": 0.001,
 "pop": 10333235
+}
+],
+"grade": ""
 },
 {
-"id": "csa429",
-"name": "Phoenix-Mesa, AZ",
-"tie": 0.012,
-"share": 0.194,
-"comm": 0.004,
-"mig": 0.032,
-"pat": 0.001,
-"pop": 6127968
+"id": "csa122",
+"name": "Atlanta--Athens-Clarke County--Sandy Springs, GA-AL",
+"kind": "csa",
+"pop": 11040980,
+"area": 132563,
+"pp": 0.044,
+"self": 0.921,
+"top": [
+{
+"id": "csa142",
+"name": "Birmingham-Cullman-Talladega, AL",
+"tie": 0.013,
+"share": 0.178,
+"comm": 0.021,
+"mig": 0.009,
+"pat": 0.01,
+"pop": 1888425
 },
 {
-"id": "csa332",
-"name": "Las Vegas-Henderson, NV",
-"tie": 0.011,
-"share": 0.215,
-"comm": 0.004,
-"mig": 0.029,
-"pat": 0.001,
-"pop": 2718765
+"id": "csa496",
+"name": "Savannah-Hinesville-Statesboro, GA",
+"tie": 0.009,
+"share": 0.102,
+"comm": 0.017,
+"mig": 0.007,
+"pat": 0.003,
+"pop": 1365977
+},
+{
+"id": "csa315",
+"name": "Knoxville-Morristown-Sevierville, TN",
+"tie": 0.009,
+"share": 0.118,
+"comm": 0.012,
+"mig": 0.006,
+"pat": 0.007,
+"pop": 2172640
 }
 ],
 "grade": ""
@@ -5189,14 +3875,56 @@
 "pop": 1059942
 },
 {
+"id": "csa312",
+"name": "Kansas City-Overland Park-Kansas City, MO-KS",
+"tie": 0.003,
+"share": 0.13,
+"comm": 0.004,
+"mig": 0.0,
+"pat": 0.006,
+"pop": 4694772
+}
+],
+"grade": ""
+},
+{
 "id": "csa216",
 "name": "Denver-Aurora-Greeley, CO",
-"tie": 0.002,
-"share": 0.069,
+"kind": "csa",
+"pop": 6152773,
+"area": 316061,
+"pp": 0.054,
+"self": 0.975,
+"top": [
+{
+"id": "csa105",
+"name": "Albuquerque-Santa Fe-Los Alamos, NM",
+"tie": 0.004,
+"share": 0.461,
 "comm": 0.005,
+"mig": 0.005,
+"pat": 0.003,
+"pop": 1570547
+},
+{
+"id": "csa452",
+"name": "Rapid City-Spearfish, SD",
+"tie": 0.002,
+"share": 0.222,
+"comm": 0.004,
+"mig": 0.002,
+"pat": 0.001,
+"pop": 466993
+},
+{
+"id": "csa482",
+"name": "Salt Lake City-Provo-Orem, UT-ID",
+"tie": 0.001,
+"share": 0.155,
+"comm": 0.002,
 "mig": 0.001,
-"pat": 0.0,
-"pop": 5005568
+"pat": 0.001,
+"pop": 3692568
 }
 ],
 "grade": ""

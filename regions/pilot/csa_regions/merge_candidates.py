@@ -47,7 +47,8 @@ for c, ns in C['adj'].items():
     for n in ns:
         if CR.get(c) and CR.get(n) and CR[c] != CR[n]: touch[CR[c]].add(CR[n])
 rows = []
-for r in name:
+live_ids = set(UR.values())
+for r in [r for r in name if r in live_ids]:
     g = transform(T, unary_union(geo[r])) if geo[r] else None
     area = g.area / 1e6 if g else 0; pp = 4 * math.pi * g.area / g.length ** 2 if g and g.length else 0
     shares = {}

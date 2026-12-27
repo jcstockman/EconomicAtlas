@@ -13,6 +13,25 @@ for c in C['county_region']: uc[unit_of(c)].append(c)
 reg = {u: R['unit'][u]['r'] for u in uc}
 pop = {u: R['unit'][u]['pop'] for u in uc}
 name = {r['id']: r['name'] for r in R['regions']}
+# owner decisions (decisions_round1.json): whole-region merges into a touching neighbour, chains followed; parts of a
+# merged region in a named state go to the listed regions instead, by flow distance
+import os
+DEC = json.load(open('pilot/csa_regions/decisions_round1.json')) if os.path.exists('pilot/csa_regions/decisions_round1.json') else {'merge_regions': {}, 'split_to': {}}
+MR = DEC['merge_regions']
+def final_of(r):
+    seen = set()
+    while r in MR and r not in seen: seen.add(r); r = MR[r]
+    return r
+merged = []
+for u in list(reg):
+    r0 = reg[u]
+    if r0 in DEC.get('split_to', {}):
+        sp = DEC['split_to'][r0]
+        if any(c[:2] == sp['state'] for c in uc[u]):
+            d = {a: v for a, v in R['unit'][u]['top']}
+            reg[u] = min(sp['to'], key=lambda t: d.get(t, 99)); merged.append((u, r0, reg[u], 'split')); continue
+    r1 = final_of(r0)
+    if r1 != r0: reg[u] = r1
 moves = []
 for it in range(10):
     cr = {c: reg[unit_of(c)] for c in C['county_region']}
@@ -42,5 +61,6 @@ for it in range(10):
         moves.append({'counties': p, 'from': name[r], 'to': name[to], 'main': main['name'], 'how': 'flow' if to in d else 'touch'})
 cr = {c: reg[unit_of(c)] for c in C['county_region']}
 kept = [{'link': k, 'counties': [c for c in v if c in cr]} for k, v in W['links'].items()]
-json.dump({'county_region': cr, 'unit_region': reg, 'moves': moves, 'water_kept': kept}, open('pilot/csa_regions/final.json', 'w'))
+json.dump({'county_region': cr, 'unit_region': reg, 'moves': moves, 'water_kept': kept, 'merged_into': {k: final_of(k) for k in MR}, 'split': merged}, open('pilot/csa_regions/final.json', 'w'))
+print('regions after merges', len(set(reg.values())), '| split units', [(R['unit'][u]['name'], name[t]) for u, _, t, _ in merged])
 print('land moves', len(moves)); [print('  ', m['main'], '|', m['from'].split(',')[0], '->', m['to'].split(',')[0], m['how'], len(m['counties'])) for m in moves]

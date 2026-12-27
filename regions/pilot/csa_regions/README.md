@@ -46,3 +46,10 @@ neighbors (size, population, compactness)"):
 - The mock-up page now has a Merge candidates tab (decision per region: merge into one of its three closest neighbours,
   keep, unsure, with a note), decisions on the largest contested areas, CSA-level questions and a general note, saved in
   the page's db (collection `decisions`; Claude reads them with db_list).
+
+Round 1 of decisions (owner, 2026-12-27: "apply first round of decisions"; read from the page's db): 31 regions merged
+whole into a touching neighbour, chains followed (Dothan into Columbus GA into Atlanta); St. George's Nevada part (Lincoln
+County) to Las Vegas, per the owner's note (`decisions_round1.json`, applied in `finalize.py`). 95 regions. Kept: 26
+regions; Texarkana left undecided (stays). Contested areas: no decisions yet. CSA level: "build with changes", outer areas
+at county level, all 76 CSAs; the changes were not written down. Merge candidates recomputed on the merged map: 7 good,
+18 possible (most of those already marked keep).
