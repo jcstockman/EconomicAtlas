@@ -61,6 +61,10 @@ const ROUTES = [
   ['metro-35620', 'metro', /^metro-35620/, /New York/],
   ['metro-41620!s=i%3Apres_margin_2024&ps=politics', 'metro', /^metro-41620/, /Politics and religion/],
   ['metro-12420-community', 'metro', /^metro-12420-community/, /Austin/],
+  // Lists with the make-up typologies added 2026-12-27 (the 2024 vote, race and ethnicity, income), opened from a link
+  ['metro-12420!ls=dists_here.vote7.pop', 'metro', /ls=dists_here\.vote7/, /2024 presidential vote/],
+  ['metro-35620!ls=metros.race.i0', 'metro', /ls=metros\.race/, /Race and ethnicity/],
+  ['metro-41860!ls=subs.inc6.i5', 'metro', /ls=subs\.inc6/, /median household income/],
   ['metro-31540-district', 'metro', /^metro-31540-district/, /Business centres\s+\d+[\s\S]*Eds & meds/],   // typologies release A: centres typed by function
   ['metro-31540-district!d=water:centres:districts', 'metro', /^metro-31540-district!d=water:centres:districts/, /Employment districts\s+\d+[\s\S]*Business park/],   // employment districts, kept in the link
   ['metro-33340-community!s=g:hood', 'metro', /^metro-33340-community/, /Neighbourhood type[\s\S]*Postwar suburb/],   // typologies release B
