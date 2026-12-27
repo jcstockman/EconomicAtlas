@@ -71,3 +71,28 @@ pieces, typologies and make-up. Then the usual install and downstream runs.
    review page and naming pass (as in the metro reviews).
 2. Install as a geography release with the pseudo-CBSA; downstream; viewer toggle and CSA sub-metros; checks.
 3. The other 75 CSAs, in batches.
+
+## Adopted design (owner, 2026-12-27; not built yet)
+
+Context: the 76 CSAs hold 231 outer CBSAs (79 metro areas, 152 micro areas; 26.2M residents in 285 counties); 137 are
+under the 100k district floor, and only 39 span two or more counties.
+
+1. **Size classes.** Large metro (2.5M+): sub-metros, districts as today, sub-districts 50-300k, community areas.
+   Mid metro (500k-2.5M): districts as today, sub-districts 35-210k, community areas. Small metro (under 500k) and micro
+   area: two or more districts only from 240k, two or more sub-districts only from 70k; community areas always.
+2. **Whole-area flag.** A district or sub-district that is the whole area is drawn and profiled, but left out of its
+   level's ranks, national colour classes and most-similar lists; the existing districts keep their ranks and colours.
+3. **Ranks by class.** Metro-level ranks and the All metros scale compare within the area's class (large and mid
+   metros, today's 113; small metros; micro areas; CSAs). The picker's type filter follows the same classes; the "113
+   metro areas" lists stay the default.
+4. **Whole counties.** Small areas' districts follow county lines, so no new county pieces (pillar points, QCEW and BEA
+   need no new allocation); the work is tract-level (community areas, sub-districts, estimates, ACS and PLACES sums,
+   naming, map layers).
+5. **Rule-based builder** for small areas, run on all of them at once (or a few CSA batches), with review of flagged
+   cases only.
+6. **CSA sub-metros** by one rule: large members keep theirs; a covered metro under 2.5M is one; outer areas join one
+   by adjacency and commuting, or stand alone at about 350k+.
+7. **End state:** first every CBSA in the 76 CSAs, built so that every metro area nationally can follow.
+8. **Outlying counties** (in no CBSA): later, with flow regions or a surroundings view.
+
+Order (owner): finish more of the metro review pass first, since it may change the mid-size rules, then build.
