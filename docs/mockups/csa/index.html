@@ -1,0 +1,181 @@
+<title>CSA level and flow regions</title>
+<meta name="claude:search" content="A mock-up for a metro atlas: a combined statistical area (CSA) level in the Metro Viewer, with member metros and outer areas on a county map, and a draft of flow regions anchored on CSAs covering the lower 48, with close calls flagged for decision. Also called conurbations, combined areas, megaregion draft.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#14171a);--card:light-dark(#fff,#1d2125);--ink:light-dark(#1b1f23,#e9ecef);--mut:light-dark(#5d6670,#a3acb5);--line:light-dark(#d9ddd6,#33393f);--acc:light-dark(#0b5d4b,#5fd1b4);--warn:light-dark(#b4441c,#ff9a73);--out:light-dark(#e6e3da,#3a3e44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:24px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 8px} h3{font-size:15px;margin:16px 0 6px}
+.sub{color:var(--mut);max-width:78ch;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:40px;max-width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0}
+.lbl{font-size:12px;color:var(--mut);text-transform:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+svg{display:block;width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.chip.k{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}.tag{font-size:11px;border-radius:4px;padding:1px 6px;background:var(--out);white-space:nowrap}.tag.c{background:var(--acc);color:var(--bg)}
+.note{font-size:13px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:8px}.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+.dec{border-left:4px solid var(--warn);padding:2px 0 2px 10px;margin:14px 0}
+.dec h3{margin:0 0 4px}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;max-width:280px;box-shadow:0 2px 8px #0003}
+@media(max-width:600px){table{font-size:12px}}
+</style>
+<div class="band">
+  <h1>CSA level and flow regions</h1>
+  <p class="sub">Mock-up, not part of the atlas yet. <b>CSA level:</b> combined statistical areas as a level above the metro in the Metro Viewer, with member metros drilling down as today and outer member areas at county level. <b>Flow regions:</b> a draft that groups every county of the lower 48 around CSA anchors by commuting, migration and patient travel, with the close calls flagged for decision.</p>
+  <div class="tabs" role="tablist">
+    <button id="tA" aria-pressed="true">CSA level in the Metro Viewer</button>
+    <button id="tB" aria-pressed="false">Flow regions draft</button>
+  </div>
+  <p class="note" id="loading">Loading map data…</p>
+</div>
+
+<section class="band" id="pA">
+  <div class="bar">
+    <span class="lbl">Area</span>
+    <select id="csaSel" aria-label="Combined area"></select>
+    <span class="lbl">Level</span>
+    <span id="lvls" style="display:flex;flex-wrap:wrap;gap:6px"></span>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="mapA" role="img" aria-label="Map of the combined area's member metros"></svg>
+      <div class="leg" id="legA"></div></div>
+    <div class="card" id="panelA"></div>
+  </div>
+  <p class="note" style="margin-top:10px">In the picker, the 76 CSAs that hold a covered metro would sit in a new group, "Combined areas", above the metros. A metro's profile would name its CSA. The 17 covered metros in no CSA keep the metro as their top level.</p>
+</section>
+
+<section class="band" id="pB" hidden>
+  <div class="bar">
+    <span class="lbl">Highlight</span>
+    <span id="hl" style="display:flex;flex-wrap:wrap;gap:6px"></span>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="mapB" role="img" aria-label="Map of draft flow regions in the lower 48"></svg>
+      <div class="leg" id="legB"></div></div>
+    <div class="card" id="panelB" style="max-height:860px;overflow:auto"></div>
+  </div>
+</section>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const big = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1e3) + 'k';
+const PAL = ['#1f6fb2','#d1495b','#2a9d8f','#e9a03b','#6a4c93','#3d7a3c','#c2577f','#8a6d3b'];
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
+function hideTip() { tip.hidden = true; }
+let topo, A, B, counties, cFeat;
+const tabs = [['tA','pA'],['tB','pB']];
+tabs.forEach(([t, p]) => $(t).onclick = () => { tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-pressed', t2 === t); $(p2).hidden = t2 !== t; }); if (t === 'tB') drawB(); else drawA(); });
+
+Promise.all(['counties.json','csa_mock.json','regions_mock.json'].map(f => fetch(f).then(r => r.json()))).then(([t, a, b]) => {
+  topo = t; A = a; B = b; $('loading').hidden = true;
+  counties = topojson.feature(topo, topo.objects.counties).features;
+  cFeat = new Map(counties.map(f => [String(f.id).padStart(5, '0'), f]));
+  initA(); initB(); drawA();
+  const ro = new ResizeObserver(() => { if (!$('pA').hidden) drawA(); else drawB(); }); ro.observe($('mapA').parentNode);
+}).catch(e => { $('loading').textContent = 'Map data did not load: ' + e.message; });
+
+// ---------- A: CSA level ----------
+const LV = ['Metros','Sub-metros','Districts','Atlas units','Sub-districts','Community areas'];
+let csa = null, lv = 'Metros';
+function initA() {
+  $('csaSel').innerHTML = '<optgroup label="Combined areas (CSA), mock-up selection">' + A.csas.map((c, i) => `<option value="${i}">${esc(c.name)} · ${big(c.pop)}</option>`).join('') + '</optgroup>';
+  $('csaSel').onchange = () => { csa = A.csas[+$('csaSel').value]; drawA(); };
+  $('lvls').innerHTML = LV.map(l => `<button data-l="${esc(l)}" aria-pressed="${l === lv}">${esc(l)}</button>`).join('');
+  $('lvls').onclick = e => { const b = e.target.closest('button'); if (!b) return; lv = b.dataset.l; [...$('lvls').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.l === lv)); drawA(); };
+  csa = A.csas[0];
+}
+function drawA() {
+  if (!csa) return;
+  const svg = d3.select('#mapA'), W = $('mapA').clientWidth || 700, H = Math.round(W * 0.72);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).selectAll('*').remove();
+  const covIdx = new Map(); csa.members.filter(m => m.covered).forEach((m, i) => covIdx.set(m.cbsa, i));
+  const feats = []; csa.members.forEach(m => m.counties.forEach(f => { const g = cFeat.get(f); if (g) feats.push({ g, m }); }));
+  const fc = { type: 'FeatureCollection', features: feats.map(x => x.g) };
+  const proj = d3.geoMercator().fitExtent([[8, 8], [W - 8, H - 8]], fc), path = d3.geoPath(proj);
+  const defs = svg.append('defs'); defs.append('pattern').attr('id', 'hatch').attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+    .call(p => { p.append('rect').attr('width', 6).attr('height', 6).attr('fill', getComputedStyle(document.body).getPropertyValue('--out')); p.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 6).attr('stroke', '#9a9488').attr('stroke-width', 1.2); });
+  const showCounties = lv === 'Atlas units';
+  svg.append('g').selectAll('path').data(feats).join('path').attr('d', d => path(d.g))
+    .attr('fill', d => d.m.covered ? PAL[covIdx.get(d.m.cbsa) % PAL.length] : 'url(#hatch)').attr('fill-opacity', d => d.m.covered ? (lv === 'Metros' ? 0.85 : 0.55) : 1)
+    .attr('stroke', showCounties ? '#fff' : 'none').attr('stroke-width', 0.6)
+    .on('mousemove', (e, d) => showTip(e, `<b>${esc(d.m.name)}</b><br>${d.m.covered ? 'Covered metro: drills down to sub-metros, districts and community areas' : 'Outer member (' + esc(d.m.type) + 'politan): county level only'}`)).on('mouseleave', hideTip);
+  // member outlines
+  csa.members.forEach(m => { const gs = m.counties.map(f => cFeat.get(f)).filter(Boolean); if (!gs.length) return;
+    svg.append('path').attr('d', path(topojson.merge(topo, topo.objects.counties.geometries.filter(g => m.counties.includes(String(g.id).padStart(5, '0')))))).attr('fill', 'none').attr('stroke', getComputedStyle(document.body).getPropertyValue('--ink')).attr('stroke-width', 1.4); });
+  if (['Sub-metros','Districts','Sub-districts','Community areas'].includes(lv)) {
+    csa.members.filter(m => m.covered && m.inner).forEach(m => svg.append('g').selectAll('path').data(m.inner).join('path').attr('d', d => path(d.g)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 1.1)
+      .on('mousemove', (e, d) => showTip(e, `<b>${esc(d.n)}</b><br>${esc(m.inner_kind === 'sub-metros' ? 'Sub-metro' : 'District')} of ${esc(m.name)}`)).on('mouseleave', hideTip));
+  }
+  $('legA').innerHTML = csa.members.filter(m => m.covered).map(m => `<span><span class="sw" style="background:${PAL[covIdx.get(m.cbsa) % PAL.length]}"></span>${esc(m.name.split(',')[0])}</span>`).join('') + '<span><span class="sw" style="background:repeating-linear-gradient(45deg,#9a9488 0 1px,transparent 1px 4px)"></span>outer member areas (county level)</span>';
+  const cov = csa.members.filter(m => m.covered), out = csa.members.filter(m => !m.covered), cp = cov.reduce((s, m) => s + m.pop, 0), op = csa.pop - cp;
+  const lvNote = { 'Metros': 'Each member metro as one area: covered metros in colour, outer members hatched.', 'Sub-metros': 'Sub-metros inside covered metros (the 26 largest have them); outer members stay whole.', 'Districts': 'Districts inside covered metros; outer members stay whole.', 'Atlas units': 'Counties and county pieces everywhere, including outer members: indicators and pillar points work here.', 'Sub-districts': 'Sub-districts inside covered metros only.', 'Community areas': 'Community areas inside covered metros only; outer members show no detail.' }[lv];
+  $('panelA').innerHTML = `<div class="lbl">Combined statistical area</div><h2>${esc(csa.name)}</h2>
+    <div class="chips"><span class="chip k">${big(csa.pop)} residents</span><span class="chip">${cov.length} covered metro${cov.length > 1 ? 's' : ''}</span><span class="chip">${out.length} outer area${out.length === 1 ? '' : 's'} · ${big(op)}</span></div>
+    <p class="note">${esc(lvNote)}</p>
+    <h3>Member areas</h3><div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>In the atlas</th></tr></thead><tbody>
+    ${csa.members.map(m => `<tr><td>${esc(m.name)}</td><td class="n">${big(m.pop)}</td><td>${m.covered ? `<span class="tag c">covered</span> ${m.sub ? m.sub + ' sub-metros, ' : ''}${m.dist} districts` : `<span class="tag">county level</span>`}</td></tr>`).join('')}
+    </tbody></table></div>
+    <h3>Profile, Lists and make-up</h3><p class="note">Work at the CSA level as at the metro level: residents, jobs, indicators and pillar points summed or weighted over member areas; Lists compares CSAs with each other; make-up bars cover the covered members' community areas, with the outer areas' share shown apart.</p>`;
+}
+
+// ---------- B: flow regions ----------
+const HL = [['none','Regions only'],['close','Close calls (25%)'],['big','Big CSAs without a covered metro'],['det','Detached parts']];
+let hl = 'close';
+function initB() {
+  $('hl').innerHTML = HL.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === hl}">${esc(l)}</button>`).join('');
+  $('hl').onclick = e => { const b = e.target.closest('button'); if (!b) return; hl = b.dataset.k; [...$('hl').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.k === hl)); drawB(); };
+  const rn = new Map(B.regions.map(r => [r.id, r.name]));
+  const nm = id => esc((rn.get(id) || id || '').split(',')[0]);
+  const tied = B.ties.map(t => `<tr><td>${esc(t.from.split(',')[0])}</td><td>${esc(t.to.split(',')[0])}</td><td class="n">${t.linkage.toFixed(2)}</td></tr>`).join('');
+  const bigT = B.big.map(b => `<tr><td>${esc(b.name.split(',')[0])}</td><td class="n">${big(b.pop)}</td><td>${nm(b.to)}</td><td>${nm(b.alt)}</td><td class="n">${b.ratio.toFixed(2)}</td></tr>`).join('');
+  const cl = B.close.slice(0, 30).map(c => `<tr><td>${esc(c.name.split(',')[0])}${c.kind === 'csa' ? ' <span class="tag">CSA</span>' : ''}</td><td class="n">${big(c.pop)}</td><td>${esc(c.to.split(',')[0])}</td><td>${esc(c.alt.split(',')[0])}</td><td class="n">${c.ratio.toFixed(2)}</td></tr>`).join('');
+  const sizes = B.regions.slice().sort((a, b) => b.pop - a.pop);
+  $('panelB').innerHTML = `<div class="lbl">Draft</div><h2>${B.regions.length} flow regions, every county of the lower 48</h2>
+    <p class="note">Anchors: each CSA that holds a covered metro (all its metros pinned) and each covered metro in no CSA; Honolulu and San Juan stand alone outside the network. Other CSAs join an anchor whole; other metros, micropolitan areas and rural counties join the anchor they are most strongly tied to by commuting, migration and patient travel (the Regions tool's network, distance-damped).</p>
+    <div class="dec"><h3>1. Possible merges of anchors</h3><p class="note">Two covered metros in no CSA are tied to a neighbouring anchor almost as strongly as a CSA's own members. Merge them, or keep them apart?</p><div class="scroll"><table><thead><tr><th>Anchor</th><th>Tied to</th><th class="n">Linkage</th></tr></thead><tbody>${tied}</tbody></table></div></div>
+    <div class="dec"><h3>2. Big CSAs without a covered metro</h3><p class="note">${B.big.length} CSAs of 400k+ have no metro of 500k+, so they join an anchor whole. Should those of 500k+ (the first 14) anchor regions of their own? A ratio near 1 means the second anchor was almost as close.</p><div class="scroll"><table><thead><tr><th>CSA</th><th class="n">Residents</th><th>Joins</th><th>Next</th><th class="n">Ratio</th></tr></thead><tbody>${bigT}</tbody></table></div></div>
+    <div class="dec"><h3>3. Contested areas (${B.close.length})</h3><p class="note">The second anchor's linkage is within 25% of the first. The largest 30:</p><div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th>Next</th><th class="n">Ratio</th></tr></thead><tbody>${cl}</tbody></table></div></div>
+    <div class="dec"><h3>4. Detached parts</h3><p class="note">${B.detached.length} parts are cut off from their region. Over water, and kept: Maryland's Eastern Shore (Washington–Baltimore), the Hampton Roads Peninsula and Virginia's Eastern Shore, Martha's Vineyard, Nantucket, the San Juan Islands. Over land: Michigan's Upper Peninsula (Grand Rapids and Minneapolis), the Paducah area (Louisville) and a few rural counties. Proposed rule: a part cut off over land joins the touching region it has the strongest flows with.</p></div>
+    <div class="dec"><h3>5. Coverage</h3><p class="note">Covering every county gives rural anchors huge catchments: Minneapolis–St. Paul takes ${sizes.find(r => r.name.startsWith('Minneapolis')).units} metro and county units (${big(sizes.find(r => r.name.startsWith('Minneapolis')).pop)}), reaching the Dakotas; Omaha, Denver, Wichita and Des Moines also reach far. The alternative is to stop at a distance or flow threshold and leave the rest as "outside any region".</p></div>
+    <h3>Region sizes</h3><div class="scroll"><table><thead><tr><th>Region</th><th class="n">Residents</th><th class="n">Units</th></tr></thead><tbody>${sizes.map(r => `<tr><td>${esc(r.name.split(',')[0])}</td><td class="n">${big(r.pop)}</td><td class="n">${r.units}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function drawB() {
+  if (!B) return;
+  const svg = d3.select('#mapB'), W = $('mapB').clientWidth || 800, H = Math.round(W * 0.62);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).selectAll('*').remove();
+  const geoms = topo.objects.counties.geometries.filter(g => B.county[String(g.id).padStart(5, '0')]);
+  const fc = topojson.feature(topo, { type: 'GeometryCollection', geometries: geoms });
+  const proj = d3.geoAlbersUsa().fitExtent([[6, 6], [W - 6, H - 6]], fc), path = d3.geoPath(proj);
+  const ids = B.regions.map(r => r.id), col = new Map(ids.map((id, i) => [id, d3.interpolateRainbow((i * 0.618034) % 1)]));
+  const rn = new Map(B.regions.map(r => [r.id, r.name]));
+  const flag = new Map();
+  if (hl === 'close') B.close.forEach(c => c.counties.forEach(f => flag.set(f, `Close call: ${esc(c.name)} joins ${esc(c.to.split(',')[0])}; ${esc(c.alt.split(',')[0])} within ${Math.round((c.ratio - 1) * 100)}%`)));
+  if (hl === 'big') B.big.forEach(b => b.counties.forEach(f => flag.set(f, `${esc(b.name)} (${big(b.pop)}) joins ${esc((rn.get(b.to) || '').split(',')[0])}`)));
+  if (hl === 'det') B.detached.forEach(d => d.counties.forEach(f => flag.set(f, `Detached part of ${esc((rn.get(d.region) || '').split(',')[0])}`)));
+  svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path)
+    .attr('fill', d => col.get(B.county[String(d.id).padStart(5, '0')])).attr('fill-opacity', d => hl === 'none' || flag.has(String(d.id).padStart(5, '0')) ? 0.9 : 0.28)
+    .on('mousemove', (e, d) => { const f = String(d.id).padStart(5, '0'); showTip(e, `<b>${esc(d.properties?.name || f)}</b><br>Region: ${esc(rn.get(B.county[f]))}${flag.has(f) ? '<br>' + flag.get(f) : ''}`); }).on('mouseleave', hideTip);
+  svg.append('path').attr('d', path(topojson.mesh(topo, { type: 'GeometryCollection', geometries: geoms }, (a, b) => B.county[String(a.id).padStart(5, '0')] !== B.county[String(b.id).padStart(5, '0')]))).attr('fill', 'none').attr('stroke', getComputedStyle(document.body).getPropertyValue('--ink')).attr('stroke-width', 0.7);
+  $('legB').innerHTML = `<span>Colours tell regions apart; dark lines are region borders.</span><span>${hl === 'none' ? '' : 'Bright counties: ' + esc(HL.find(x => x[0] === hl)[1].toLowerCase()) + '.'}</span>`;
+}
+}
+</script>
