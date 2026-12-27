@@ -14,4 +14,4 @@ Owner (2026-12-27): "Start with CSAs integrated within Metro Viewer; for Region 
   Writes `regions.json`.
 - `contiguity.py`: county-level contiguity of the regions (`contiguity.json`): 18 detached parts in 12 regions.
 - `build_mockup_data.py OUT`: data for the mock-up page (`docs/mockups/csa/`: CSA view for 17 CSAs; flow regions with
-  flags). Page: https://claude.ai/artifact/ (see the session notes for the link).
+  flags). Page: https://claude.ai/artifact/A8Wo2mhhuPpUa6X1o2qa2p.
