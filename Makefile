@@ -78,6 +78,7 @@ types:                           ## typologies release B (after make atlas): job
 	  && $(PY) $(R)/typologies/build_types_json.py && $(PY) $(R)/typologies/build_makeup_json.py && $(PY) $(R)/typologies/check_typologies.py --cache $(CACHE) --types
 
 atlas: shapes                    ## indicator tables (measures.yaml) and their checks
+	$(PY) $(R)/metros/build_csas.py --cache $(CACHE)
 	cd $(R)/atlas && $(PY) build_indicators.py --cache $(CACHE) && $(PY) check_indicators.py --cache $(CACHE)
 
 shapes:                          ## light US shapes for the map (needs mapshaper: npm install mapshaper@0.6.102)

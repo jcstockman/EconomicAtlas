@@ -61,6 +61,10 @@ const ROUTES = [
   ['metro-35620', 'metro', /^metro-35620/, /New York/],
   ['metro-41620!s=i%3Apres_margin_2024&ps=politics', 'metro', /^metro-41620/, /Politics and religion/],
   ['metro-12420-community', 'metro', /^metro-12420-community/, /Austin/],
+  // Lists with the make-up typologies added 2026-12-27 (the 2024 vote, race and ethnicity, income), opened from a link
+  ['metro-12420!ls=dists_here.vote7.pop', 'metro', /ls=dists_here\.vote7/, /2024 presidential vote/],
+  ['metro-35620!ls=metros.race.i0', 'metro', /ls=metros\.race/, /Race and ethnicity/],
+  ['metro-41860!ls=subs.inc6.i5', 'metro', /ls=subs\.inc6/, /median household income/],
   ['metro-31540-district', 'metro', /^metro-31540-district/, /Business centres\s+\d+[\s\S]*Eds & meds/],   // typologies release A: centres typed by function
   ['metro-31540-district!d=water:centres:districts', 'metro', /^metro-31540-district!d=water:centres:districts/, /Employment districts\s+\d+[\s\S]*Business park/],   // employment districts, kept in the link
   ['metro-33340-community!s=g:hood', 'metro', /^metro-33340-community/, /Neighbourhood type[\s\S]*Postwar suburb/],   // typologies release B
@@ -73,6 +77,9 @@ const ROUTES = [
   ['metro-31540-district!d=water:centres:districts&et=Business%20park', 'metro', /&et=Business%20park/, /Employment districts[\s\S]*Business park/],
   ['metro-12420-district!k=d.12420-D17~m.18140', 'metro', /k=d\.12420-D17~m\.18140/, /Comparison[\s\S]*Georgetown, Cedar Park & Leander[\s\S]*Columbus/i],   // comparison kept in the link
   ['metro-18140-district', 'metro', /^metro-18140-district/, /Business centres and employment districts[\s\S]*gained jobs 2019–24/],   // centres list with job change
+  ['metro-C408', 'metro', /^metro-C408-metro/, /Member areas[\s\S]*Trenton-Princeton[\s\S]*Mercer County/],   // CSA level (2026-12-27): members, outer areas as units
+  ['metro-C176-unit-unit-17091', 'metro', /^metro-C176-unit-unit-17091/, /Chicago-Naperville[\s\S]*Kankakee County/],   // an outer member area of a CSA
+  ['metro-16980', 'metro', /^metro-16980/, /Part of the Chicago-Naperville combined statistical area/],
   ['base-county-48113!m=mg', 'pillar', /^base-county-48113/, /Job momentum 2019–25\s*(Surging|Strong growth|Growth|In step|Lagging|Declining|Steep decline)/],
   // old links: retired and split views
   ['innovation-cbsa', 'pillar', /^tech/, /Technology/],

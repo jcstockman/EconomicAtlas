@@ -845,6 +845,15 @@ def main():
                          "work_inside": s["work_inside"]}, smem[k]) for k, s in sorted(S.items())],
         "metros": [({"cbsa": c, "name": ctitle[c], "units": len(ms)}, ms) for c, ms in sorted(cmem.items())],
     }
+    # combined statistical areas holding a covered metro (2026-12-27, the Metro Viewer's CSA level): every atlas unit of
+    # every member CBSA, covered or not (regions/metros/csa_counties.csv, from build_csas.py)
+    csp = os.path.join(M, "csa_counties.csv")
+    if os.path.exists(csp):
+        csm, csn = collections.defaultdict(list), {}
+        for r in csv.DictReader(open(csp)):
+            csn[r["csa"]] = r["csa_name"]
+            csm[r["csa"]] += [x for x in r["unit_ids"].split(";") if x and x in units]
+        levels["csas"] = [({"csa": c, "name": csn[c], "units": len(ms)}, sorted(set(ms))) for c, ms in sorted(csm.items())]
     ctys = collections.defaultdict(list)
     for k, u in units.items():
         if u["unit_type"] == "piece":
@@ -893,7 +902,7 @@ def main():
           "with_pieces": {lvl: sorted(head[list(head)[0]] for head, ms in rows if any(m not in units or units[m]["unit_type"] == "piece" for m in ms))
                           for lvl, rows in levels.items() if lvl not in ("units", "subareas", "communities")}}
     keycol = {"units": "unit_id", "districts": "district_id", "subregions": "subregion_id", "metros": "cbsa", "counties": "county_fips",
-              "subareas": "subarea_id"}
+              "subareas": "subarea_id", **({"csas": "csa"} if "csas" in levels else {})}
     for lvl, kc in keycol.items():
         js["levels"][lvl] = {r[kc]: vals(r) for r in csv.DictReader(open(os.path.join(HERE, f"indicators_{lvl}.csv")))}
         for r in js["levels"][lvl].values():
