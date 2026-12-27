@@ -2211,8 +2211,11 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 37113,Macon County,Strong growth,broad gains,11070,13421,21.2,15.6,Broad-based growth,Business services,Logistics & wholesale,,-46,41,189,-18,44,82,-37,417,-57,98,189,572,801,76,2024
 37115,Madison County,Strong growth,broad gains,3740,4435,18.6,13.0,Broad-based growth,Construction,Education,,33,14,108,17,13,65,-35,22,68,97,46,217,6,24,2024
 37117,Martin County,Declining,losses in Education,6662,6521,-2.1,-7.7,Shrinking (Education),Manufacturing,Education,,115,-14,35,25,-7,-91,-143,15,-52,95,-36,-29,-44,-10,2024
-37119-09,"Huntersville, University City & Steele Creek",Growth,broad gains,362742,397069,9.5,3.9,Broad-based growth,Logistics & wholesale,Business services,,-2302,-52,3260,1718,4712,4810,3100,1810,13796,180,660,3665,-2388,1358,2024
-37119-10,"Charlotte: Uptown, South & East",Growth,broad gains,386295,434694,12.5,6.9,Broad-based growth,Finance & real estate,Business services,,4080,475,8332,971,23154,4134,-6,4334,2560,3338,182,806,-5059,1098,2024
+37119-11,Uptown & East Charlotte,Growth,led by Finance & real estate,244860,275382,12.5,6.9,Led by Finance & real estate,Finance & real estate,Business services,,1787,490,3333,795,17973,1699,-16,3989,709,3080,855,168,-5224,884,2024
+37119-12,"South Charlotte, Matthews & Mint Hill",Growth,broad gains,141435,159312,12.6,7.0,Broad-based growth,Finance & real estate,Retail,,2293,-15,4999,176,5181,2435,10,345,1851,258,-673,638,165,214,2024
+37119-13,North Charlotte & University City,In step,broad gains,139003,144219,3.8,-1.8,In step,Finance & real estate,Information,,-375,580,1274,-379,1338,693,168,783,-191,25,771,562,-138,105,2024
+37119-14,West Charlotte & Steele Creek,Growth,led by Logistics & wholesale,174540,194297,11.3,5.7,Led by Logistics & wholesale,Logistics & wholesale,Business services,,-1787,-34,1064,1083,2159,2652,2361,370,12254,-38,-1343,2439,-2297,874,2024
+37119-15,"Huntersville, Cornelius & Davidson",Strong growth,broad gains,49199,58553,19.0,13.4,Broad-based growth,Logistics & wholesale,Energy & resources,,-140,-598,922,1014,1215,1465,571,657,1733,193,1232,664,47,379,2024
 37121,Mitchell County,Strong growth,broad gains,4279,4952,15.7,10.1,Broad-based growth,Health care,Logistics & wholesale,,-27,85,5,0,-19,193,-21,124,-92,145,70,-18,46,182,2024
 37123,Montgomery County,In step,led by Business services,8829,9200,4.2,-1.4,In step,Business services,Manufacturing,,-262,70,83,17,-94,-166,-45,213,-43,294,-119,92,354,-23,2024
 37125,Moore County,Strong growth,broad gains,37593,43586,15.9,10.3,Broad-based growth,Business services,Health care,reporting move?,92,-125,1013,100,236,-643,375,714,248,508,234,356,2964,-79,2024
@@ -2651,7 +2654,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 45051,Horry County,Strong growth,broad gains,129737,147431,13.6,8.0,Broad-based growth,Health care,Education,,445,171,1580,-86,1374,3918,-105,2128,1285,853,2091,1716,1799,525,2024
 45053,Jasper County,In step,led by Education,9679,10285,6.3,0.7,In step,Education,Health care,,-26,-24,246,19,79,-887,422,70,21,51,208,-38,376,89,2024
 45055,Kershaw County,In step,led by Retail,16960,17545,3.4,-2.1,In step,Retail,Manufacturing,,-947,60,189,-2,91,242,-10,185,15,-62,693,141,-171,161,2024
-45057,Lancaster County,Strong growth,broad gains,26854,31077,15.7,10.1,Broad-based growth,Health care,Business services,,-489,478,-641,200,754,1756,652,333,566,53,959,178,-834,258,2024
+45057-01,Lancaster,Strong growth,broad gains,14913,17309,16.1,10.5,Broad-based growth,Health care,Business services,,-25,473,106,-8,302,1163,41,-78,343,52,168,-66,-108,33,2024
+45057-02,"Fort Mill, Tega Cay & Indian Land",Strong growth,broad gains,11941,13768,15.3,9.7,Broad-based growth,Retail,Professional services,,-464,5,-747,208,452,593,611,411,223,1,791,244,-726,225,2024
 45059,Laurens County,Steep decline,broad losses,22105,19559,-11.5,-17.1,Shrinking (broad),Construction,Government,,-529,-46,-155,-2,61,-40,-465,48,-420,-561,-66,68,-451,12,2024
 45061,Lee County,Declining,losses in Government,3927,3754,-4.4,-10.0,Shrinking (Government),Retail,Government,,35,-10,24,2,-14,44,-49,-79,-16,-128,96,26,-42,-62,2024
 45063,Lexington County,Growth,broad gains,133324,148434,11.3,5.7,Broad-based growth,Logistics & wholesale,Energy & resources,,397,-1504,2000,130,674,1794,780,749,3201,490,22,1489,2268,2620,2024
@@ -2669,7 +2673,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 45085,Sumter County,Lagging,led by Construction,36201,36346,0.4,-5.2,Lagging,Construction,Manufacturing,,-600,14,411,-63,88,524,-424,-186,106,-19,-103,590,-55,-138,2024
 45087,Union County,Steep decline,losses in Business services,8485,7234,-14.7,-20.3,Shrinking (Business services),Government,Business services,,-462,-36,18,-10,-45,-8,24,3,-179,149,-1,33,-719,-18,2024
 45089,Williamsburg County,Steep decline,losses in Business services,8791,7409,-15.7,-21.3,Shrinking (Business services),Government,Business services,,-462,-10,26,-26,-10,-28,-57,-56,-16,207,9,-81,-765,-113,2024
-45091,York County,Growth,broad gains,102886,113324,10.1,4.5,Broad-based growth,Health care,Business services,,-831,308,2447,105,-32,2528,581,2485,2174,1,1290,600,-1826,608,2024
+45091-01,"Fort Mill, Tega Cay & Indian Land & Rock Hill",In step,broad gains,79551,85522,7.5,1.9,In step,Professional services,Business services,,-923,146,2210,17,-160,2054,294,2134,1180,38,783,332,-2267,133,2024
+45091-02,"York, Clover, Lake Wylie & Chester",Strong growth,broad gains,23335,27802,19.1,13.5,Broad-based growth,Logistics & wholesale,Government,,92,162,237,88,128,474,287,351,994,-37,507,268,441,475,2024
 46003,Aurora County,Too few jobs,,904,738,,,Too few jobs,,,,,,,,,,,,,,,,,,
 46005,Beadle County,Declining,broad losses,8631,8411,-2.5,-8.1,Shrinking (broad),Retail,Health care,,-53,49,-13,-42,-71,-93,-9,24,-13,-34,94,7,-80,14,2024
 46007,Bennett County,Too few jobs,,852,805,,,Too few jobs,,,,,,,,,,,,,,,,,,

@@ -466,6 +466,43 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.27 (2026-12-27): the Charlotte review
+
+Source: the metro-by-metro review of Charlotte-Concord-Gastonia, NC-SC (`regions/pilot/clt_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/Ttg1Uaky9Qq7gHdvYG8cC5). The owner asked for all six
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out58/edits/a_charlotte.csv` (`clt_review/to_edits.py`), checked and applied by `fix58.py` (154 edits,
+0 errors, 2 new problems: Rowan County at 151k and Huntersville, Cornelius & Davidson at 123k by the checker's count,
+under the review checker's 200k and above the installer's 100k, as drafted).
+
+**What changed**
+- **Sub-metros (4, was 3):** Gaston, Lincoln & Iredell (`16740-S10`, 557k, vote spread 19.2) and Cabarrus, Rowan & Union
+  (694k, 21.8), in place of Cabarrus, Iredell, Gaston & Union (1.25M, compactness 0.18), a ring round Mecklenburg on the
+  North Carolina side; Charlotte & Mecklenburg (1.23M) and York & Lancaster (454k) unchanged in extent.
+- **Districts (12, was 7):** Mecklenburg in five (Uptown & East Charlotte 305k; South Charlotte, Matthews & Mint Hill
+  302k; North Charlotte & University City 267k; West Charlotte & Steele Creek 235k; Huntersville, Cornelius & Davidson
+  124k) in place of two of 608k and 626k; York & Lancaster in two (Rock Hill, Fort Mill & Indian Land; York, Chester &
+  Lancaster) in place of one; Iredell County apart from Rowan County. Average vote spread inside districts 20.4 to 14.7;
+  largest district 626k to 345k.
+- **Sub-districts (27, was 24):** Croft (Highland Creek), South Middle (North) and Cedar Brook moved to the Mecklenburg
+  sub-districts they sit in; West Gaston apart from Mount Holly, Belmont & Dallas; Salisbury & Spencer apart from South
+  Rowan; Indian Trail & Stallings apart from Wingate, Unionville & Anson County; Indian Land joined to Fort Mill & Tega
+  Cay. Average vote spread 12.6 to 10.9.
+- **Names:** 124 community names replaced, of 126 briefed (three naming agents: Mecklenburg; the other North Carolina
+  counties; the South Carolina counties): Charlotte's planning-ring labels ("South Middle (Northwest, Southwest)" and the
+  like) replaced with neighbourhood names, compass suffixes, doubled lists and crossroads names (Reepsville, Goodsonville,
+  Olin, Roughedge) replaced with towns; 84 flagged for a local check (Rock Hill has no official neighbourhood map; several
+  Iredell and Union lines are low confidence).
+
+**Install** (`install58.sh`: `prep58.py`, `release30.py` with `GEO_VERSION=3.27 PILOT_OUT=out58r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 382 tracts changed piece; frozen as pieces release 3.27.
+Result: 148 sub-metros, 681 districts (678 outside Puerto Rico), 2,217 sub-districts, 13,681 community areas, 3,634
+atlas units (3,556 outside Puerto Rico: 2,962 counties whole and 182 counties as 594 pieces).
+
+**Downstream** as in 3.26 (`OLD_RELEASE=3.26 NEW_RELEASE=3.27`, old units in `regions/pilot/base326/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (9 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Charlotte (130 areas); list places moved only into Charlotte's new or changed sub-districts (Novant Health Rowan Medical Center, the Salisbury research foundation, Rowan County Airport and the Buck and Rowan power plants to Salisbury & Spencer; Charlotte-Monroe Executive Airport to Indian Trail & Stallings; Sterling Capital Management to South Side & Pineville; MUSC Health Lancaster Medical Center placed in Lancaster); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v448-v454 (seven parts, the viewer code last), 2026-12-27.
+
 ## Geography release 3.26 (2026-12-27): the St. Louis review
 
 Source: the metro-by-metro review of St. Louis, MO-IL (`regions/pilot/stl_review/`: diagnostics, draft builder, naming
