@@ -43,6 +43,36 @@ for x in R['close']:
 blocks = sorted(R['blocks'], key=lambda b: -b['pop'])
 big = [{'name': b['name'], 'pop': b['pop'], 'to': b['to'], 'alt': b['second'], 'ratio': round(2.718281828 ** b['margin'], 2),
         'counties': [f for cb in members[b['csa']] for f in county_of[cb]]} for b in blocks if b['pop'] >= 400000]
-json.dump({'regions': R['regions'], 'county': C['county_region'], 'close': close, 'ties': R['ties'], 'big': big, 'detached': C['detached']},
+import math, os
+BASE = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
+CFG = json.load(open('pilot/csa_regions/config.json'))
+rname = {r['id']: r['name'] for r in R['regions']}
+remote = []
+for r in R['regions']:
+    if r['kind'] not in ('csa-extra', 'metro-extra'): continue
+    key = r['id'][3:] if r['id'].startswith('csa') else r['id'][4:]
+    mems = members[key] if r['id'].startswith('csa') else [key]
+    if not any(m in CFG.get('extra_cbsa', []) for m in mems): continue
+    lead = max(mems, key=lambda m: sum(pop[f] for f in county_of[m]))
+    bu = BASE['unit'].get(lead) if BASE else None
+    remote.append({'id': r['id'], 'name': r['name'], 'pop': r['pop'], 'units': r['units'], 'lead': I['cbsa_name'][lead], 'was': (BASE and {x['id']: x['name'] for x in BASE['regions']}.get(bu['r'])) or '',
+                   'km': bu['km'] if bu else None, 'link': round(math.exp(-bu['d']) * 100, 2) if bu else None})
+remote.sort(key=lambda x: -x['pop'])
+extra14 = [{'id': r['id'], 'name': r['name'], 'pop': r['pop'], 'units': r['units']} for r in R['regions'] if r['kind'] == 'csa-extra' and r['id'][3:] in CFG.get('extra_csa', [])]
+left = []
+for code, u in sorted(R['unit'].items(), key=lambda x: -x[1]['pop']):
+    if u['how'] == 'anchor' or code.startswith('c') or u['pop'] < 80000: continue
+    if math.exp(-u['d']) < 0.01 or u['km'] > 300: left.append({'name': u['name'], 'pop': u['pop'], 'to': rname[u['r']], 'km': u['km'], 'link': round(math.exp(-u['d']) * 100, 2)})
+WATER = {'51001', '51131', '25007', '25019', '53055', '24011', '24035', '24029', '24019', '24045', '24039', '24041', '24047', '51073', '51700', '51650', '51735', '51095', '51830', '51199', '51115', '51119', '26003', '26033', '26097', '26153', '26041', '26103', '26109', '26043', '26071', '26095'}
+unit_of = lambda c: I['county_cbsa'].get(c) or 'c' + c
+det = []
+for d in C['detached']:
+    us = {unit_of(c) for c in d['counties']}; main = max(us, key=lambda u: R['unit'][u]['pop']); U = R['unit'][main]
+    touch = collections.Counter(C['county_region'][n] for c in d['counties'] for n in C['adj'].get(c, []) if C['county_region'].get(n) != d['region'])
+    water = any(c in WATER for c in d['counties'])
+    det.append({**d, 'main': U['name'], 'water': water, 'touch': [rname[t] for t, _ in touch.most_common(3)], 'top': [[rname[a], round(math.exp(-v) * 100, 2)] for a, v in U['top'][:3]]})
+json.dump({'regions': R['regions'], 'county': C['county_region'], 'close': close, 'ties': R['ties'], 'big': big, 'detached': det, 'remote': remote, 'extra14': extra14, 'left': left,
+           'merged': [['San Diego-Chula Vista-Carlsbad, CA', 'Los Angeles-Long Beach, CA'], ['Palm Bay-Melbourne-Titusville, FL', 'Orlando-Lakeland-Deltona, FL']],
+           'far': {'base': sum(u['pop'] for u in BASE['unit'].values() if u.get('km', 0) > 300) if BASE else None, 'now': sum(u['pop'] for u in R['unit'].values() if u['km'] > 300)}},
           open(f'{OUT}/regions_mock.json', 'w'), separators=(',', ':'))
 print('csas', len(csas), 'close', len(close), 'big', len(big), 'detached', len(C['detached']))

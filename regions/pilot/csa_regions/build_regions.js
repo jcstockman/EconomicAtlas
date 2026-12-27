@@ -17,6 +17,14 @@ for (const [cb, c] of Object.entries(I.cbsa_csa)) if (idx.has(cb)) (csaMembers[c
 const anchors = [];   // {id, name, kind, members:[codes], covered:[codes]}
 for (const [c, m] of Object.entries(csaMembers)) { const cv = m.filter(x => cov.has(x)); if (cv.length) anchors.push({ id: 'csa' + c, name: I.csa_name[c], kind: 'csa', members: m, covered: cv }); }
 for (const cb of cov) if (!I.cbsa_csa[cb] && idx.has(cb)) anchors.push({ id: 'cbsa' + cb, name: I.cbsa_name[cb], kind: 'metro', members: [cb], covered: [cb] });
+// owner decisions (config.json): merges into a CSA anchor, extra CSA and CBSA anchors
+const CFG = fs.existsSync(path.join(__dirname, 'config.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'))) : { merge: {}, extra_csa: [], extra_cbsa: [] };
+for (const [cb, c] of Object.entries(CFG.merge || {})) { const k = anchors.findIndex(a => a.id === 'cbsa' + cb), t = anchors.find(a => a.id === 'csa' + c);
+  if (k >= 0 && t) { t.members.push(cb); t.covered.push(cb); anchors.splice(k, 1); } }
+for (const c of CFG.extra_csa || []) if (csaMembers[c] && !anchors.some(a => a.id === 'csa' + c)) anchors.push({ id: 'csa' + c, name: I.csa_name[c], kind: 'csa-extra', members: csaMembers[c], covered: [] });
+for (const cb of CFG.extra_cbsa || []) if (idx.has(cb) && !anchors.some(a => a.members.includes(cb))) { const c = I.cbsa_csa[cb];
+  if (c && csaMembers[c]) anchors.push({ id: 'csa' + c, name: I.csa_name[c], kind: 'csa-extra', members: csaMembers[c], covered: [] });
+  else anchors.push({ id: 'cbsa' + cb, name: I.cbsa_name[cb], kind: 'metro-extra', members: [cb], covered: [] }); }
 const LN = Math.log(1.25), CAP = RE.CAP;
 const D = anchors.map(a => { const d = new Float64Array(E.n).fill(Infinity); for (const m of a.members) { const x = E.dist(idx.get(m)); for (let i = 0; i < E.n; i++) if (x[i] < d[i]) d[i] = x[i]; } return d; });
 const lab = new Int32Array(E.n).fill(-1), margin = new Float64Array(E.n).fill(NaN), second = new Int32Array(E.n).fill(-1), how = Array(E.n).fill('');
@@ -46,11 +54,11 @@ for (let i = 0; i < E.n; i++) if (how[i] === 'flow' && margin[i] < LN) close.pus
 close.sort((a, b) => b.pop - a.pop);
 // anchors strongly tied to another anchor (possible merges): an anchor's main member's distance to the other anchor's set
 const ties = [];
-anchors.forEach((a, k) => { const main = a.covered.map(x => idx.get(x)).sort((x, y) => pop[y] - pop[x])[0];
+anchors.forEach((a, k) => { const main = (a.covered.length ? a.covered : a.members).map(x => idx.get(x)).sort((x, y) => pop[y] - pop[x])[0];
   anchors.forEach((b, j) => { if (j === k) return; const d = D[j][main]; if (d < Math.log(4)) ties.push({ from: a.name, to: b.name, linkage: Math.exp(-d) }); }); });
 ties.sort((a, b) => b.linkage - a.linkage);
 const regions = anchors.map((a, k) => { const m = []; let P = 0, n = 0; for (let i = 0; i < E.n; i++) if (lab[i] === k) { P += pop[i]; n++; } return { id: a.id, name: a.name, kind: a.kind, covered: a.covered, anchor_members: a.members.length, units: n, pop: Math.round(P) }; });
-const unit = {}; for (let i = 0; i < E.n; i++) unit[code[i]] = { r: anchors[lab[i]].id, how: how[i], m: isNaN(margin[i]) ? null : +margin[i].toFixed(3), alt: second[i] >= 0 ? anchors[second[i]].id : null };
+const unit = {}; for (let i = 0; i < E.n; i++) unit[code[i]] = { r: anchors[lab[i]].id, how: how[i], m: isNaN(margin[i]) ? null : +margin[i].toFixed(3), alt: second[i] >= 0 ? anchors[second[i]].id : null, d: +Math.min(D[lab[i]][i], CAP).toFixed(3), top: D.map((d, k) => [k, d[i]]).sort((x, y) => x[1] - y[1]).slice(0, 4).map(([k, v]) => [anchors[k].id, +Math.min(v, CAP).toFixed(2)]), km: Math.round(geo(i, lab[i])), name: net.units[i][1], pop: pop[i] };
 fs.writeFileSync(path.join(__dirname, 'regions.json'), JSON.stringify({ built: '2026-12-27', note: 'CSA-anchored flow regions on the CBSA-level flow network (lower 48 and DC).', regions, unit, close, ties, blocks: blocks.map(b => ({ ...b, to: anchors[b.to].id, second: b.second >= 0 ? anchors[b.second].id : null })) }));
 console.log('anchors', anchors.length, 'units', E.n, 'blocks', blocks.length, 'close calls', close.length, 'ties', ties.length);
 console.log('by how', Object.entries(how.reduce((m, h) => (m[h] = (m[h] || 0) + 1, m), {})));
