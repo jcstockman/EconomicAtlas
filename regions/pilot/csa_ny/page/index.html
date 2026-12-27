@@ -1,0 +1,195 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New York CSA outer areas review</title>
+<meta name="claude:search" content="A review board for the New York combined statistical area: four outer areas (Trenton-Princeton, Kingston, Monticello, Hemlock Farms) drafted as metro and micro areas of their own, with districts, sub-districts, community areas and CSA-wide sub-metros on a map, and a shared review sheet. Also called a boundary review or regional geography draft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a boundary review a planner would mark up
+   IDEA survey map with a legend panel and a comment sheet
+   PICTURE the metro map itself at the chosen level, parent lines drawn over it
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown #a8551b, ink #13242e, route magenta #d6127e
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: title row with level tabs; map 62% left, legend/detail panel right; review table below. phone: title, tabs, map, panel, table */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#16262e);--ink:light-dark(#13242e,#e6eef1);--mute:light-dark(#55656d,#9fb1b8);--line:light-dark(#a8551b,#e0965c);--hot:light-dark(#d6127e,#ff5cb0);--ok:light-dark(#1d7a4f,#5fd39a);--panel:light-dark(#ffffff,#10212a);--rule:light-dark(#d9d5c4,#2a3d46);--fillA:light-dark(#efe6cf,#22343c);--fillB:light-dark(#e3eed8,#1d3333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.sub{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.btn{font:600 15px Overpass,sans-serif;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);padding:9px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.tabs .n{font-weight:400;opacity:.75;margin-left:4px}
+.grid{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:16px;align-items:stretch}
+.fig{position:relative;min-height:620px;background:var(--sea);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+path.a{stroke:var(--ink);stroke-opacity:.45;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+path.a:hover{fill:color-mix(in srgb,var(--hot) 30%,var(--land))}
+path.a.sel{fill:color-mix(in srgb,var(--hot) 45%,var(--land));stroke:var(--hot);stroke-width:2.5;stroke-opacity:1}
+path.par{fill:none;stroke:var(--line);stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
+path.flag{stroke-dasharray:3 2}
+svg text{font:600 12px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;pointer-events:none;text-anchor:middle}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--ink);border-radius:4px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;font:800 20px Overpass;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+.key{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.key i{display:inline-block;width:18px;height:0;border-top:2.2px solid var(--line);vertical-align:middle;margin-right:6px}
+.key i.d{border-top:2px dashed var(--ink)}.key i.h{border:0;width:12px;height:12px;background:color-mix(in srgb,var(--hot) 45%,var(--land));border:2px solid var(--hot)}
+.panel{background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:720px;overflow:auto}
+.panel h2{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0}
+.lvl{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px}
+.facts div{border-top:1.5px solid var(--rule);padding-top:4px}
+.facts b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mute)}
+.chain button,.kids button{font:inherit;background:none;border:0;padding:2px 0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;text-align:left}
+.kids{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:2px 16px;font-size:15px}
+.kids li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:3px 0}
+.kids small{color:var(--mute);white-space:nowrap}
+ul{margin:0;padding-left:18px}
+.flags li{color:var(--hot);font-weight:600}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.status button[aria-pressed=true].ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.status button[aria-pressed=true].ch{background:var(--hot);border-color:var(--hot);color:#fff}
+textarea{width:100%;min-height:90px;font:16px/1.4 Overpass,sans-serif;padding:8px;border:1.5px solid var(--ink);border-radius:6px;background:var(--land);color:var(--ink)}
+.save{font-size:13px;color:var(--mute)}
+.muted{color:var(--mute);font-size:14px}
+h3{font-size:20px;margin:0 0 8px}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1.5px solid var(--ink);border-radius:8px;padding:16px}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);cursor:pointer;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--hot) 10%,transparent)}
+.tag{display:inline-block;font-size:12px;border-radius:3px;padding:0 5px;margin:1px 3px 1px 0;border:1px solid var(--hot);color:var(--hot);white-space:nowrap}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);border-radius:6px;width:100%;margin-bottom:8px;background:var(--land);color:var(--ink)}
+@media(max-width:900px){.grid,.bottom{grid-template-columns:minmax(0,1fr)}.fig{min-height:480px}.panel{max-height:none}}
+@media(max-width:600px){.fig{min-height:400px}table{font-size:13px}th,td{padding:6px 4px}}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid var(--ink)}
+path.ctx{fill:color-mix(in srgb,var(--land) 70%,var(--sea));stroke:var(--mute);stroke-opacity:.6;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
+path.ctx:hover{fill:color-mix(in srgb,var(--hot) 15%,var(--land))}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<div class="band"><div class="wrap">
+  <div class="top"><div><h1>New York CSA: outer areas</h1>
+    <p class="sub">Draft, not in the atlas yet. The CSA's four outer members become areas of their own: <b>Trenton-Princeton</b> and <b>Kingston</b> (metro areas), <b>Monticello</b> and <b>Hemlock Farms</b> (micro areas), each with districts, sub-districts and community areas. The CSA-wide sub-metros group them with the covered metros. Grey: today's New York, Bridgeport and Poughkeepsie districts, for context.</p></div>
+    <div class="tabs" role="group" aria-label="Level">
+      <button type="button" data-l="sm" aria-pressed="false">CSA sub-metros</button><button type="button" data-l="district" aria-pressed="true">Districts</button><button type="button" data-l="subdistrict" aria-pressed="false">Sub-districts</button><button type="button" data-l="community" aria-pressed="false">Community areas</button></div></div>
+  <div class="grid">
+    <div class="fig" id="fig"><svg id="map" role="img" aria-label="Map of the New York CSA draft"></svg><div class="tip" id="tip" hidden></div>
+      <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">⟲</button></div>
+      <div class="key" id="key"></div></div>
+    <div class="panel" id="panel"><h2>Pick an area</h2><p class="muted">Click a coloured area on the map or a row below.</p></div>
+  </div>
+  <div class="bottom">
+    <div class="card"><h3>Areas at this level</h3><div class="scroll"><table id="list"></table></div></div>
+    <div class="card"><h3>Your verdict</h3><div id="verdict"></div><h3 style="margin-top:16px">Review sheet</h3><div class="scroll"><table id="sheet"></table></div></div>
+  </div>
+</div></div>
+<script>
+{
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const k = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1e3) + 'k';
+const COL = { '45940': '#d6127e', '28740': '#1f6fb2', '33910': '#1d7a4f', '25770': '#e08a00' };
+const NEWC = ['#d6127e', '#1f6fb2', '#e08a00', '#1d7a4f'];
+const SMC = ['#9ec5e8', '#f2b8c6', '#b9dfb0', '#f6d28f', '#c9b8e8', '#a8dadc', '#f4a7a0', '#d7c49e', '#bcd4a8', '#e3b5d6', '#a9c4d8', '#e8c9a0', '#c3d9e8'];
+let D = null, lv = 'district', sel = null, notes = {}, verdict = {}, db = null, W = 600, H = 600, svg, g, zoom, path;
+const LV = { sm: 'CSA sub-metro', district: 'District', subdistrict: 'Sub-district', community: 'Community area' };
+const feats = () => lv === 'sm' ? D.csa_sm : D.new[lv];
+const byId = id => [...D.csa_sm, ...D.new.district, ...D.new.subdistrict, ...D.new.community, ...D.context].find(f => f.properties.id === id);
+const cname = c => (D.cbsas.find(x => x.cbsa === c) || {}).title || '';
+function setup() {
+  const b = document.getElementById('fig'); W = b.clientWidth; H = b.clientHeight;
+  svg = d3.select('#map').attr('viewBox', `0 0 ${W} ${H}`); svg.selectAll('*').remove(); g = svg.append('g');
+  const all = { type: 'FeatureCollection', features: [...D.context, ...D.new.district] };
+  path = d3.geoPath(d3.geoMercator().fitExtent([[16, 16], [W - 64, H - 16]], all));
+  zoom = d3.zoom().scaleExtent([1, 20]).on('zoom', e => g.attr('transform', e.transform)); svg.call(zoom); draw();
+}
+function fill(f) {
+  if (lv === 'sm') return f.properties.new ? NEWC[D.csa_sm.filter(x => x.properties.new).indexOf(f) % NEWC.length] : SMC[D.csa_sm.indexOf(f) % SMC.length];
+  return COL[f.properties.cbsa];
+}
+function draw() {
+  if (!g) return; g.selectAll('*').remove();
+  const tip = document.getElementById('tip'), fig = document.getElementById('fig');
+  const show = (e, f) => { const p = f.properties, r = fig.getBoundingClientRect(); tip.hidden = false; tip.innerHTML = `<b>${esc(p.name)}</b> · ${k(p.pop)}`; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; };
+  if (lv !== 'sm') g.selectAll('path.ctx').data(D.context).join('path').attr('class', 'ctx').attr('d', path).on('mousemove', show).on('mouseleave', () => { document.getElementById('tip').hidden = true; });
+  g.selectAll('path.a').data(feats()).join('path').attr('class', f => 'a' + (sel === f.properties.id ? ' sel' : '')).attr('d', path).attr('fill', fill).attr('fill-opacity', lv === 'sm' ? 1 : .8)
+    .on('mousemove', show).on('mouseleave', () => { tip.hidden = true; }).on('click', (e, f) => pick(f.properties.id));
+  if (lv === 'subdistrict' || lv === 'community') g.selectAll('path.par').data(lv === 'community' ? D.new.subdistrict : D.new.district).join('path').attr('class', 'par').attr('d', path);
+  const lab = lv === 'community' ? [] : feats().filter(f => lv !== 'sm' || f.properties.new);
+  g.selectAll('text').data(lab).join('text').attr('transform', f => `translate(${path.centroid(f)})`).text(f => f.properties.name);
+  document.getElementById('key').innerHTML = lv === 'sm' ? D.csa_sm.filter(x => x.properties.new).map((x, i) => `<span><span class="sw" style="background:${NEWC[i]}"></span>${esc(x.properties.name)}</span>`).join('') + '<span>pastel: New York\u2019s sub-metros as today</span>'
+    : D.cbsas.map(c => `<span><span class="sw" style="background:${COL[c.cbsa]}"></span>${esc(c.title)} (${c.kind})</span>`).join('');
+}
+function pick(id, zoomTo) { sel = id; draw(); panel(); list(); }
+function panel() {
+  const f = sel && byId(sel); const P = document.getElementById('panel');
+  if (!f) { P.innerHTML = `<h2>${D.title}</h2><p class="muted">Click an area on the map or a row below.</p><table><thead><tr><th>New area</th><th>Kind</th><th class="n">Residents</th></tr></thead><tbody>${D.cbsas.map(c => `<tr><td><span class="sw" style="background:${COL[c.cbsa]}"></span>${esc(c.title)}</td><td>${c.kind}</td><td class="n">${k(c.pop)}</td></tr>`).join('')}</tbody></table>`; return; }
+  const p = f.properties, n = notes[nk(p.id)] || {};
+  const kids = lv === 'district' ? D.new.subdistrict.filter(x => x.properties.parent === p.id) : lv === 'subdistrict' ? D.new.community.filter(x => x.properties.parent === p.id) : [];
+  P.innerHTML = `<div class="lvl">${LV[lv]}${p.cbsa ? ' · ' + esc(cname(p.cbsa)) : ''}</div><h2>${esc(p.name)}</h2>
+    <div class="facts"><div><b>${k(p.pop)}</b><span>residents 2025</span></div>${p.jobs != null ? `<div><b>${k(p.jobs)}</b><span>jobs (LODES 2024)</span></div>` : ''}</div>
+    ${p.towns ? `<p class="muted">Towns: ${esc(p.towns.split(';').join(', '))}</p>` : ''}${p.members ? `<p class="muted">Groups: ${esc(p.members.map(m => cname(m) || m).join(', '))}</p>` : ''}
+    ${kids.length ? `<ul class="kids">${kids.map(x => `<li><button type="button" data-goto="${lv === 'district' ? 'subdistrict' : 'community'}|${esc(x.properties.id)}">${esc(x.properties.name)}</button><small>${k(x.properties.pop)}</small></li>`).join('')}</ul>` : ''}
+    <div class="status"><button type="button" class="btn ok" data-st="ok" aria-pressed="${n.status === 'ok'}">Looks right</button><button type="button" class="btn ch" data-st="change" aria-pressed="${n.status === 'change'}">Needs a change</button></div>
+    <label for="note" class="muted">Note (a better name, a town that belongs elsewhere…)</label><textarea id="note">${esc(n.text || '')}</textarea>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn" id="savebtn">Save note</button><span class="save" id="saved"></span></div>`;
+}
+function list() {
+  const fs = feats().slice().sort((a, b) => (a.properties.cbsa || '').localeCompare(b.properties.cbsa || '') || a.properties.id.localeCompare(b.properties.id));
+  document.getElementById('list').innerHTML = `<thead><tr><th>${LV[lv]}</th><th>${lv === 'sm' ? 'Kind' : 'In'}</th><th class="n">Residents</th></tr></thead><tbody>${fs.map(f => { const p = f.properties; return `<tr class="row" data-id="${esc(p.id)}"${sel === p.id ? ' style="font-weight:700"' : ''}><td>${esc(p.name)}</td><td class="muted">${lv === 'sm' ? (p.new ? 'new or regrouped' : 'as today') : esc(cname(p.cbsa))}</td><td class="n">${k(p.pop)}</td></tr>`; }).join('')}</tbody>`;
+}
+const nk = id => 'a_' + id.replace(/[^A-Za-z0-9_-]/g, '_');
+function verdictBox() {
+  const v = verdict, opt = (name, val, lab) => `<label><input type="radio" name="${name}" value="${val}"${v[name] === val ? ' checked' : ''}> ${lab}</label>`;
+  document.getElementById('verdict').innerHTML = `<fieldset><legend>Outer areas as their own metro and micro areas</legend>${opt('areas', 'draft', 'Take the draft')}${opt('areas', 'changes', 'Take it with the changes noted')}${opt('areas', 'rework', 'Rework')}</fieldset>
+    <fieldset><legend>CSA sub-metros</legend>${opt('sm', 'draft', 'Take the draft')}${opt('sm', 'changes', 'With changes')}</fieldset>
+    <label for="vnote" class="muted" style="display:block">Anything else</label><textarea id="vnote">${esc(v.text || '')}</textarea>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" class="btn" id="vsave">Save verdict</button><span class="save" id="vsaved"></span></div>`;
+}
+function sheet() {
+  const ids = Object.keys(notes).filter(x => notes[x] && (notes[x].status || notes[x].text));
+  document.getElementById('sheet').innerHTML = ids.length ? `<thead><tr><th>Area</th><th>Mark</th><th>Note</th></tr></thead><tbody>${ids.map(x => { const n = notes[x]; return `<tr><td>${esc(n.name)}<div class="muted">${esc(LV[n.level] || '')}</div></td><td>${n.status === 'ok' ? '<span class="tag ok">looks right</span>' : n.status === 'change' ? '<span class="tag">needs change</span>' : ''}</td><td>${esc(n.text || '')}</td></tr>`; }).join('')}</tbody>` : '<tbody><tr><td class="muted">No notes yet.</td></tr></tbody>';
+}
+async function put(key, doc) {
+  if (!db) return 'Kept in this tab only: open the page on claude.ai to save.';
+  try { await db.doc('notes/' + key).set(doc); return 'Saved'; } catch (e) { return 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
+}
+async function save(patch) {
+  if (!sel) return; const f = byId(sel), key = nk(sel);
+  const cur = Object.assign({}, notes[key] || {}, patch, { area: sel, level: lv, name: f.properties.name, updated: new Date().toISOString() });
+  notes[key] = cur; sheet(); const r = await put(key, cur); const s = document.getElementById('saved'); if (s) s.textContent = r;
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-l],[data-id],[data-goto],[data-st],#savebtn,#vsave,#zin,#zout,#zreset'); if (!t) return;
+  if (t.dataset.l) { lv = t.dataset.l; sel = null; document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lv))); draw(); panel(); list(); }
+  else if (t.dataset.goto) { const [l, id] = t.dataset.goto.split('|'); lv = l; document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lv))); pick(id); }
+  else if (t.dataset.st) { const n = notes[nk(sel)] || {}; await save({ status: n.status === t.dataset.st ? '' : t.dataset.st, text: document.getElementById('note').value }); panel(); }
+  else if (t.id === 'savebtn') save({ text: document.getElementById('note').value });
+  else if (t.id === 'vsave') { const f = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || ''; verdict = { areas: f('areas'), sm: f('sm'), text: document.getElementById('vnote').value, name: 'Verdict', updated: new Date().toISOString() }; document.getElementById('vsaved').textContent = await put('verdict', verdict); }
+  else if (t.id === 'zin') svg.transition().call(zoom.scaleBy, 1.6);
+  else if (t.id === 'zout') svg.transition().call(zoom.scaleBy, 1 / 1.6);
+  else if (t.id === 'zreset') svg.transition().call(zoom.transform, d3.zoomIdentity);
+  else if (t.dataset.id) pick(t.dataset.id);
+});
+fetch('csa_ny.json').then(r => r.json()).then(d => {
+  D = d; setup(); panel(); list(); verdictBox(); sheet();
+  new ResizeObserver(() => { const b = document.getElementById('fig'); if (Math.abs(b.clientWidth - W) > 4 || Math.abs(b.clientHeight - H) > 4) setup(); }).observe(document.getElementById('fig'));
+}).catch(() => { document.getElementById('panel').innerHTML = '<h2>Map data did not load</h2><p class="muted">Reload the page to try again.</p>'; });
+(async () => {
+  try {
+    db = window.claude ? await window.claude.use('db') : null; if (!db) return;
+    db.collection('notes').onSnapshot(snap => { const m = {}; snap.docs.forEach(x => { m[x.id] = Object.assign({}, x.data()); }); verdict = m.verdict || verdict; delete m.verdict; notes = m; if (D) { sheet(); verdictBox(); if (sel) panel(); } }, () => { });
+  } catch (e) { db = null; }
+})();
+}
+</script>

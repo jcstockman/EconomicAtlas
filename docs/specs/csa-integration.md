@@ -17,7 +17,31 @@ Rough sizes by the existing rules: Mercer about 20 community areas, 3 sub-distri
 Sullivan and Pike about 4 and 3 community areas, one sub-district each, together one district (each alone is under
 the 100k district floor).
 
-## Data model (proposed)
+## Owner's revision (2026-12-27, later the same day)
+
+"Most of the outlying CSA counties are parts of other CBSAs. For these, add as distinct metro areas. As the list in the
+metro viewer will eventually get long, add a type filter (MSA/CSA/micro) to the menu. For those not included in any
+CBSA, add to map views but only include in statistics if 'include outlying counties' option selected."
+
+Every county of a CSA belongs to one of its member CBSAs (OMB builds CSAs from whole CBSAs), so in CSAs every outer
+county becomes part of a metro or micro area of its own, under its real CBSA code. The "outlying counties" switch
+applies only to counties in no CBSA, which no CSA holds; it is kept for later (flow regions or rural surroundings).
+
+New York CSA draft (`regions/pilot/csa_ny/`, review page https://claude.ai/artifact/1g5wTdrQoaiaibAdkZ1oxv):
+
+| CBSA | Kind | County | Residents | Districts | Sub-districts | Community areas |
+|---|---|---|---|---|---|---|
+| 45940 Trenton-Princeton, NJ | metro area | Mercer | 399k | 2 | 4 | 14 |
+| 28740 Kingston, NY | metro area | Ulster | 183k | 1 | 2 | 10 |
+| 33910 Monticello, NY | micro area | Sullivan | 81k | 1 (under the 100k floor) | 1 | 5 |
+| 25770 Hemlock Farms, PA | micro area | Pike | 63k | 1 (under the 100k floor) | 1 | 3 |
+
+Commuting (LODES 2024, resident workers): Mercer 41% to the New York metro, 13% Philadelphia; Ulster 25% New York, 23%
+Poughkeepsie-Newburgh; Sullivan 24% / 19%; Pike 16% / 9%. Draft CSA sub-metros: New York's 14 as they are, with Pike in
+"Passaic, Morris, Sussex & Pike"; Trenton-Princeton; Mid-Hudson & Catskills (Poughkeepsie-Newburgh, Kingston,
+Monticello); Fairfield County (Bridgeport-Stamford).
+
+## Data model (first proposal, superseded by the revision above)
 
 - The outer counties' tracts go into the geography table under a **pseudo-CBSA per CSA** (`99` + the CSA code padded to
   three digits: New York CSA 408 -> `99408`, titled "New York CSA: outer areas"), as Puerto Rico's rest is `72999`. IDs
