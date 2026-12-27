@@ -1,5 +1,5 @@
 <title>CSA level and flow regions</title>
-<meta name="claude:search" content="A mock-up for a metro atlas: a combined statistical area (CSA) level in the Metro Viewer, with member metros and outer areas on a county map, and a draft of flow regions anchored on CSAs covering the lower 48, with close calls flagged for decision. Also called conurbations, combined areas, megaregion draft.">
+<meta name="claude:search" content="A mock-up for a metro atlas: a combined statistical area (CSA) level in the Metro Viewer, a draft of flow regions anchored on CSAs across the lower 48 with close calls flagged, a ranked list of regions that could merge into a neighbour (size, area, compactness, flow ties), and a saved decision sheet. Also called conurbations, combined areas, megaregion draft, review board.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#14171a);--card:light-dark(#fff,#1d2125);--ink:light-dark(#1b1f23,#e9ecef);--mut:light-dark(#5d6670,#a3acb5);--line:light-dark(#d9ddd6,#33393f);--acc:light-dark(#0b5d4b,#5fd1b4);--warn:light-dark(#b4441c,#ff9a73);--out:light-dark(#e6e3da,#3a3e44)}
@@ -38,6 +38,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 6px;b
   <div class="tabs" role="tablist">
     <button id="tA" aria-pressed="true">CSA level in the Metro Viewer</button>
     <button id="tB" aria-pressed="false">Flow regions draft</button>
+    <button id="tC" aria-pressed="false">Merge candidates</button>
+    <button id="tD" aria-pressed="false">Your decisions <span id="ndec"></span></button>
   </div>
   <p class="note" id="loading">Loading map data…</p>
 </div>
@@ -68,6 +70,26 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:5px 6px;b
     <div class="card" id="panelB" style="max-height:860px;overflow:auto"></div>
   </div>
 </section>
+<section class="band" id="pC" hidden>
+  <p class="sub" style="margin-bottom:12px">Regions that could join a touching neighbour. <b>Tie</b>: the share of a region's own commuting, migration and patient travel that runs to that neighbour (mean of the three). <b>Good</b>: under 1M residents with a tie of 8%+. <b>Possible</b>: under 1.5M with 6%+, or under 1M with 4%+ and a loose shape (compactness under 0.15). Pick a decision on any row; it is saved for you.</p>
+  <div class="bar"><span class="lbl">Show</span><span id="cshow" style="display:flex;flex-wrap:wrap;gap:6px"></span></div>
+  <div style="display:grid;gap:16px">
+    <div class="card" style="max-width:900px"><svg id="mapC" role="img" aria-label="Map of merge candidates"></svg><div class="leg" id="legC"></div></div>
+    <div class="card" id="panelC"></div>
+  </div>
+</section>
+<section class="band" id="pD" hidden>
+  <div class="card" style="max-width:1000px">
+    <h2>Your decisions</h2>
+    <p class="note" id="dbstate">Decisions save to this page for you, and Claude reads them from here.</p>
+    <h3>CSA level in the Metro Viewer</h3>
+    <div id="csaDec"></div>
+    <h3>Anything else</h3>
+    <textarea id="gnote" rows="4" style="width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></textarea>
+    <div class="bar"><button id="gsave">Save note</button><span class="note" id="gsaved"></span></div>
+    <h3>Saved decisions</h3><div class="scroll"><table id="dtable"></table></div>
+  </div>
+</section>
 <div class="tip" id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -81,16 +103,16 @@ const PAL = ['#1f6fb2','#d1495b','#2a9d8f','#e9a03b','#6a4c93','#3d7a3c','#c2577
 const tip = $('tip');
 function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - 290) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
 function hideTip() { tip.hidden = true; }
-let topo, A, B, counties, cFeat;
-const tabs = [['tA','pA'],['tB','pB']];
-tabs.forEach(([t, p]) => $(t).onclick = () => { tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-pressed', t2 === t); $(p2).hidden = t2 !== t; }); if (t === 'tB') drawB(); else drawA(); });
+let topo, A, B, M, counties, cFeat;
+const tabs = [['tA','pA'],['tB','pB'],['tC','pC'],['tD','pD']];
+tabs.forEach(([t, p]) => $(t).onclick = () => { tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-pressed', t2 === t); $(p2).hidden = t2 !== t; }); if (t === 'tB') drawB(); else if (t === 'tC') drawC(); else if (t === 'tD') drawD(); else drawA(); });
 
-Promise.all(['counties.json','csa_mock.json','regions_mock.json'].map(f => fetch(f).then(r => r.json()))).then(([t, a, b]) => {
-  topo = t; A = a; B = b; $('loading').hidden = true;
+Promise.all(['counties.json','csa_mock.json','regions_mock.json','merge_mock.json'].map(f => fetch(f).then(r => r.json()))).then(([t, a, b, m]) => {
+  topo = t; A = a; B = b; M = m; $('loading').hidden = true;
   counties = topojson.feature(topo, topo.objects.counties).features;
   cFeat = new Map(counties.map(f => [String(f.id).padStart(5, '0'), f]));
-  initA(); initB(); drawA();
-  const ro = new ResizeObserver(() => { if (!$('pA').hidden) drawA(); else drawB(); }); ro.observe($('mapA').parentNode);
+  initA(); initB(); initC(); drawA(); connectDb();
+  const ro = new ResizeObserver(() => { if (!$('pA').hidden) drawA(); else if (!$('pB').hidden) drawB(); else if (!$('pC').hidden) drawC(); }); ro.observe(document.body);
 }).catch(e => { $('loading').textContent = 'Map data did not load: ' + e.message; });
 
 // ---------- A: CSA level ----------
@@ -150,7 +172,7 @@ function initB() {
   const detRow = d => `<tr><td>${esc(d.main.split(',')[0])}</td><td class="n">${d.counties.length}</td><td class="n">${big(d.pop)}</td><td>${nm(d.region)}</td><td>${esc(d.touch.map(t => t.split(',')[0]).join(', ') || '(none: island)')}</td><td>${esc(d.top.map(([n, v]) => n.split(',')[0] + ' ' + v.toFixed(2) + '%').join('; '))}</td></tr>`;
   const detW = B.water_kept.filter(w => w.counties.length).map(w => `<li>${esc(w.link)}</li>`).join(''), detL = B.moves.map(m => `<tr><td>${esc(m.main.split(',')[0])}</td><td>${esc(m.from.split(',')[0])}</td><td>${esc(m.to.split(',')[0])}</td></tr>`).join('');
   const x14 = B.extra14.slice().sort((a, b) => b.pop - a.pop).map(r => `${esc(r.name.split(',')[0])} (${big(r.pop)})`).join(', ');
-  const cl = B.close.slice(0, 30).map(c => `<tr><td>${esc(c.name.split(',')[0])}${c.kind === 'csa' ? ' <span class="tag">CSA</span>' : ''}</td><td class="n">${big(c.pop)}</td><td>${esc(c.to.split(',')[0])}</td><td>${esc(c.alt.split(',')[0])}</td><td class="n">${c.ratio.toFixed(2)}</td></tr>`).join('');
+  const cl = B.close.slice(0, 30).map(c => `<tr><td>${esc(c.name.split(',')[0])}${c.kind === 'csa' ? ' <span class="tag">CSA</span>' : ''}</td><td class="n">${big(c.pop)}</td><td>${esc(c.to.split(',')[0])}</td><td>${esc(c.alt.split(',')[0])}</td><td class="n">${c.ratio.toFixed(2)}</td><td>${decSel('contested:' + (c.code || c.name), c.name, 'Contested area', [['keep', 'Keep in ' + c.to.split(',')[0]], ['switch', 'Move to ' + c.alt.split(',')[0]], ['unsure', 'Unsure']])}</td></tr>`).join('');
   const sizes = B.regions.slice().sort((a, b) => b.pop - a.pop);
   const TH = '<thead><tr><th>Main place</th><th class="n">Counties</th><th class="n">Residents</th><th>Now in</th><th>Touches</th><th>Linkage to the nearest anchors</th></tr></thead>';
   $('panelB').innerHTML = `<div class="lbl">Draft 4 (2026-12-27)</div><h2>${B.regions.length} flow regions, every county of the lower 48</h2>
@@ -163,7 +185,7 @@ function initB() {
     <h3>Detached parts</h3><p class="note"><b>Kept, linked by bridge, tunnel or ferry:</b></p><ul class="note">${detW}</ul>
       <p class="note"><b>Moved, cut off over land:</b> each joins the touching region with the strongest flows.</p><div class="scroll"><table><thead><tr><th>County</th><th>From</th><th>To</th></tr></thead><tbody>${detL}</tbody></table></div>
     <h3>Re-anchored</h3><p class="note">A remote anchor smaller than a CSA it took in hands the region to that CSA, repeated until none is left: Valdosta to Tallahassee–Bainbridge; Wausau to Green Bay, then Green Bay to Appleton–Oshkosh–Neenah (424k), which is larger. Green Bay and Wausau now sit in the Appleton–Oshkosh region; its name is for the naming pass.</p>
-    <div class="dec"><h3>Still open: contested areas (${B.close.length})</h3><p class="note">The second anchor's linkage is within 25% of the first. The largest 30:</p><div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th>Next</th><th class="n">Ratio</th></tr></thead><tbody>${cl}</tbody></table></div></div>
+    <div class="dec"><h3>Still open: contested areas (${B.close.length})</h3><p class="note">The second anchor's linkage is within 25% of the first. The largest 30:</p><div class="scroll"><table><thead><tr><th>Area</th><th class="n">Residents</th><th>Joins</th><th>Next</th><th class="n">Ratio</th><th>Decision</th></tr></thead><tbody>${cl}</tbody></table></div></div>
     <h3>Region sizes</h3><div class="scroll"><table><thead><tr><th>Region</th><th class="n">Residents</th><th class="n">Units</th></tr></thead><tbody>${sizes.map(r => `<tr><td>${esc(r.name.split(',')[0])}</td><td class="n">${big(r.pop)}</td><td class="n">${r.units}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function drawB() {
@@ -185,6 +207,80 @@ function drawB() {
     .on('mousemove', (e, d) => { const f = String(d.id).padStart(5, '0'); showTip(e, `<b>${esc(d.properties?.name || f)}</b><br>Region: ${esc(rn.get(B.county[f]))}${flag.has(f) ? '<br>' + flag.get(f) : ''}`); }).on('mouseleave', hideTip);
   svg.append('path').attr('d', path(topojson.mesh(topo, { type: 'GeometryCollection', geometries: geoms }, (a, b) => B.county[String(a.id).padStart(5, '0')] !== B.county[String(b.id).padStart(5, '0')]))).attr('fill', 'none').attr('stroke', getComputedStyle(document.body).getPropertyValue('--ink')).attr('stroke-width', 0.7);
   $('legB').innerHTML = `<span>Colours tell regions apart; dark lines are region borders.</span><span>${hl === 'none' ? '' : 'Bright counties: ' + esc(HL.find(x => x[0] === hl)[1].toLowerCase()) + '.'}</span>`;
+}
+
+// ---------- decisions (db) ----------
+let db = null, decs = {}, cSel = null, cShow = 'cand';
+const did = id => String(id).replace(/[^A-Za-z0-9_~:-]/g, '_').slice(0, 120);
+function decSel(id, name, kind, opts) {
+  const v = (decs[did(id)] || {}).choice || '';
+  return `<select data-dec="${esc(id)}" data-name="${esc(name)}" data-kind="${esc(kind)}" aria-label="Decision for ${esc(name)}" style="font-size:14px;min-height:36px;padding:4px"><option value="">—</option>${opts.map(([k, l]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+}
+async function saveDec(id, patch) {
+  const k = did(id), doc = Object.assign({}, decs[k] || {}, patch, { updated: new Date().toISOString() });
+  decs[k] = doc; refreshDec();
+  if (!db) return 'Kept in this tab only: open the page on claude.ai to save.';
+  try { await db.doc('decisions/' + k).set(doc); return 'Saved'; } catch (e) { return 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
+}
+function refreshDec() {
+  document.querySelectorAll('select[data-dec]').forEach(el => { const v = (decs[did(el.dataset.dec)] || {}).choice || ''; if (el !== document.activeElement) el.value = v; });
+  document.querySelectorAll('input[data-decnote]').forEach(el => { if (el !== document.activeElement) el.value = (decs[did(el.dataset.decnote)] || {}).note || ''; });
+  const n = Object.values(decs).filter(d => d.choice || d.note).length; $('ndec').textContent = n ? '(' + n + ')' : '';
+  if (!$('pD').hidden) drawD();
+}
+document.addEventListener('change', async e => {
+  const el = e.target;
+  if (el.matches('select[data-dec]')) { const lab = el.selectedOptions[0] ? el.selectedOptions[0].textContent : ''; const r = await saveDec(el.dataset.dec, { item: el.dataset.dec, name: el.dataset.name, kind: el.dataset.kind, choice: el.value, label: el.value ? lab : '' }); el.title = r; }
+  if (el.matches('input[data-decnote]')) { const r = await saveDec(el.dataset.decnote, { item: el.dataset.decnote, name: el.dataset.name, kind: el.dataset.kind, note: el.value }); el.title = r; }
+});
+function connectDb() {
+  (async () => {
+    try {
+      db = window.claude ? await window.claude.use('db') : null;
+      if (!db) { $('dbstate').textContent = 'Open this page on claude.ai to save decisions; here they are kept in this tab only.'; return; }
+      db.collection('decisions').onSnapshot(snap => { const m = {}; snap.docs.forEach(x => { m[x.id] = Object.assign({}, x.data()); }); decs = m; refreshDec(); if (decs.general && $('gnote') !== document.activeElement) $('gnote').value = decs.general.note || ''; }, () => { });
+    } catch (e) { db = null; }
+  })();
+}
+$('gsave').onclick = async () => { $('gsaved').textContent = await saveDec('general', { item: 'general', name: 'General note', kind: 'Note', note: $('gnote').value }); };
+function drawD() {
+  const csaQ = [['csa:approach', 'CSA level: approach', [['build', 'Build as mocked up'], ['change', 'Build with changes (note below)'], ['wait', 'Not yet']]],
+    ['csa:outer', 'CSA level: outer member areas', [['county', 'Show at county level, as mocked up'], ['omit', 'Leave them out'], ['unsure', 'Unsure']]],
+    ['csa:single', 'CSA level: CSAs with one covered metro', [['all', 'Show all 76 CSAs'], ['multi', 'Only the 12 with two or more covered metros'], ['unsure', 'Unsure']]]];
+  $('csaDec').innerHTML = csaQ.map(([id, nm, o]) => `<div class="bar"><span style="min-width:16em">${esc(nm.replace('CSA level: ', '').replace(/^./, c => c.toUpperCase()))}</span>${decSel(id, nm, 'CSA level', o)}</div>`).join('');
+  const rows = Object.entries(decs).filter(([k, d]) => k !== 'general' && (d.choice || d.note)).sort((a, b) => (b[1].updated || '').localeCompare(a[1].updated || ''));
+  $('dtable').innerHTML = rows.length ? '<thead><tr><th>Item</th><th>Kind</th><th>Decision</th><th>Note</th></tr></thead><tbody>' + rows.map(([k, d]) => `<tr><td>${esc(d.name || k)}</td><td>${esc(d.kind || '')}</td><td>${esc(d.label || d.choice || '')}</td><td>${esc(d.note || '')}</td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="note">No decisions yet. Pick one on the Merge candidates tab, in the contested areas, or above.</td></tr></tbody>';
+}
+// ---------- C: merge candidates ----------
+function initC() {
+  const S = [['cand', 'Good and possible (' + M.filter(x => x.grade === 'good' || x.grade === 'possible').length + ')'], ['good', 'Good only (' + M.filter(x => x.grade === 'good').length + ')'], ['all', 'All regions (' + M.length + ')']];
+  $('cshow').innerHTML = S.map(([k, l]) => `<button data-c="${k}" aria-pressed="${k === cShow}">${esc(l)}</button>`).join('');
+  $('cshow').onclick = e => { const b = e.target.closest('button'); if (!b) return; cShow = b.dataset.c; [...$('cshow').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cShow)); listC(); drawC(); };
+  listC();
+}
+function listC() {
+  const L = M.filter(x => cShow === 'all' || x.grade === 'good' || (cShow === 'cand' && x.grade === 'possible'));
+  const K = { 'csa': 'CSA with a covered metro', 'metro': 'covered metro', 'csa-extra': 'CSA of 500k+', 'metro-extra': 'remote anchor' };
+  $('panelC').innerHTML = `<h2>${L.length} region${L.length === 1 ? '' : 's'}</h2><div class="scroll"><table><thead><tr><th>Region</th><th class="n">Residents</th><th class="n">Area km²</th><th class="n">Compact</th><th class="n">Self</th><th>Tied most to</th><th class="n">Tie</th><th>Decision</th></tr></thead><tbody>${L.map(x => {
+    const t = x.top[0] || {}, opts = x.top.map(n => ['merge:' + n.id, 'Merge into ' + n.name.split(',')[0]]).concat([['keep', 'Keep separate'], ['unsure', 'Unsure']]);
+    return `<tr data-cid="${esc(x.id)}" style="cursor:pointer${cSel === x.id ? ';background:var(--out)' : ''}"><td><b>${esc(x.name.split(',')[0])}</b> ${x.grade ? `<span class="tag${x.grade === 'good' ? ' c' : ''}">${esc(x.grade)}</span>` : ''}<div class="note">${esc(K[x.kind] || x.kind)}${x.top[1] ? ' · next: ' + esc(x.top[1].name.split(',')[0]) + ' ' + (x.top[1].tie * 100).toFixed(1) + '%' : ''}</div></td><td class="n">${big(x.pop)}</td><td class="n">${x.area.toLocaleString()}</td><td class="n">${x.pp.toFixed(2)}</td><td class="n">${x.self == null ? '' : Math.round(x.self * 100) + '%'}</td><td>${esc((t.name || '').split(',')[0])}<div class="note">commuting ${(t.comm * 100 || 0).toFixed(1)}%, moves ${(t.mig * 100 || 0).toFixed(1)}%, patients ${(t.pat * 100 || 0).toFixed(1)}%</div></td><td class="n">${t.tie != null ? (t.tie * 100).toFixed(1) + '%' : ''}</td><td>${decSel('merge:' + x.id, x.name, 'Merge candidate', opts)}<input data-decnote="merge:${esc(x.id)}" data-name="${esc(x.name)}" data-kind="Merge candidate" placeholder="Note" aria-label="Note for ${esc(x.name)}" style="display:block;margin-top:4px;width:100%;font:inherit;font-size:14px;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)" value="${esc((decs[did('merge:' + x.id)] || {}).note || '')}"></td></tr>`; }).join('')}</tbody></table></div>
+    <p class="note">Self: residents who work in their own region (commuting self-containment). Compact: 1 is a circle. Area includes water-linked parts.</p>`;
+  $('panelC').querySelectorAll('tr[data-cid]').forEach(tr => tr.addEventListener('click', e => { if (e.target.closest('select,input')) return; cSel = cSel === tr.dataset.cid ? null : tr.dataset.cid; listC(); drawC(); }));
+}
+function drawC() {
+  if (!M || $('pC').hidden) return;
+  const svg = d3.select('#mapC'), W = $('mapC').clientWidth || 800, H = Math.round(W * 0.62);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).selectAll('*').remove();
+  const geoms = topo.objects.counties.geometries.filter(g => B.county[String(g.id).padStart(5, '0')]);
+  const fc = topojson.feature(topo, { type: 'GeometryCollection', geometries: geoms });
+  const proj = d3.geoAlbersUsa().fitExtent([[6, 6], [W - 6, H - 6]], fc), path = d3.geoPath(proj);
+  const G = new Map(M.map(x => [x.id, x])), sel = cSel ? G.get(cSel) : null, tgt = sel && sel.top[0] ? sel.top[0].id : null;
+  const col = id => { const x = G.get(id); if (sel) return id === cSel ? '#d1495b' : id === tgt ? '#1f6fb2' : '#d8d4c9'; return x && x.grade === 'good' ? '#d1495b' : x && x.grade === 'possible' ? '#e9a03b' : '#d8d4c9'; };
+  svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path).attr('fill', d => col(B.county[String(d.id).padStart(5, '0')]))
+    .on('mousemove', (e, d) => { const r = G.get(B.county[String(d.id).padStart(5, '0')]); if (r) showTip(e, `<b>${esc(r.name)}</b><br>${big(r.pop)}${r.grade ? ' · ' + esc(r.grade) + ' candidate' : ''}${r.top[0] ? '<br>Tied most to ' + esc(r.top[0].name.split(',')[0]) + ' (' + (r.top[0].tie * 100).toFixed(1) + '%)' : ''}`); }).on('mouseleave', hideTip)
+    .on('click', (e, d) => { const r = B.county[String(d.id).padStart(5, '0')]; cSel = cSel === r ? null : r; listC(); drawC(); const row = $('panelC').querySelector(`tr[data-cid="${CSS.escape(r)}"]`); if (row) row.scrollIntoView({ block: 'nearest' }); });
+  svg.append('path').attr('d', path(topojson.mesh(topo, { type: 'GeometryCollection', geometries: geoms }, (a, b) => B.county[String(a.id).padStart(5, '0')] !== B.county[String(b.id).padStart(5, '0')]))).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 0.8);
+  $('legC').innerHTML = sel ? `<span><span class="sw" style="background:#d1495b"></span>${esc(sel.name.split(',')[0])}</span><span><span class="sw" style="background:#1f6fb2"></span>${esc((sel.top[0] || {}).name || '')}</span><span>Click it again to clear.</span>` : '<span><span class="sw" style="background:#d1495b"></span>good candidate</span><span><span class="sw" style="background:#e9a03b"></span>possible</span><span>Click a region or a row to see its strongest neighbour.</span>';
 }
 }
 </script>

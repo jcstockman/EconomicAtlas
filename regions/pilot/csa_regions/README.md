@@ -36,3 +36,13 @@ Draft 4 (owner, 2026-12-27: "Re-anchor both"): a remote anchor smaller than a CS
 repeated until none is left (`rounds.py`, `config.json` reanchor): Valdosta to Tallahassee; Wausau to Green Bay, then Green
 Bay to Appleton (Appleton-Oshkosh-Neenah, 424k, is larger than Green Bay-Shawano, 383k). 126 regions; residents more than
 300 km from their anchor 0.66M; 4 land moves (LaSalle LA, Coleman TX, Presque Isle MI, Bourbon KS).
+
+Merge candidates and decisions (owner, 2026-12-27: "Add decision feedback ... identify good candidates for merger into
+neighbors (size, population, compactness)"):
+- `merge_candidates.py`: per region residents, area, compactness (Polsby-Popper), commuting self-containment, and the tie
+  to each touching region (share of the region's own commuting, migration and patient travel running there, mean of the
+  three). Good: under 1M with a tie of 8%+ (20); possible: under 1.5M with 6%+, or under 1M with 4%+ and compactness
+  under 0.15 (38). Writes `merge_candidates.json` (copied to `docs/mockups/csa/merge_mock.json`).
+- The mock-up page now has a Merge candidates tab (decision per region: merge into one of its three closest neighbours,
+  keep, unsure, with a note), decisions on the largest contested areas, CSA-level questions and a general note, saved in
+  the page's db (collection `decisions`; Claude reads them with db_list).
