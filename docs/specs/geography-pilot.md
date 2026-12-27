@@ -505,7 +505,7 @@ atlas units (3,551 outside Puerto Rico: 2,964 counties whole and 180 counties as
 
 **Downstream** as in 3.25 (`OLD_RELEASE=3.25 NEW_RELEASE=3.26`, old units in `regions/pilot/base325/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in St. Louis (82 areas); list places moved only into St. Louis's new sub-districts (Barnes-Jewish, St. Louis Children's and SLU hospitals, Stifel, Wells Fargo Advisors, Stupp Bros and the Gateway Arch to Downtown, Central West End & Shaw; Ulysses S. Grant NHS and a port share to Affton, Lemay & Mehlville; Mercy Hospital Jefferson and a port share in Festus, Hillsboro & De Soto); all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (8 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in St. Louis (82 areas); list places moved only into St. Louis's new sub-districts (Barnes-Jewish, St. Louis Children's and SLU hospitals, Stifel, Wells Fargo Advisors, Stupp Bros and the Gateway Arch to Downtown, Central West End & Shaw; Ulysses S. Grant NHS and a port share to Affton, Lemay & Mehlville; Mercy Hospital Jefferson and a port share in Festus, Hillsboro & De Soto); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v441-v447 (seven parts, the viewer code last), 2026-12-27.
 
 ## Geography release 3.25 (2026-12-26): the Orlando review
 
