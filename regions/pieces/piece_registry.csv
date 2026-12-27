@@ -605,6 +605,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 17097-02,17097,17097860906,"Lake Zurich, Wauconda & Barrington",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 17097-03,17097,17097860906,"Waukegan, Gurnee & Round Lake",active,3.1,3.1: a district part of its county (geography release 3.1)
 17097-04,17097,17097864402,"Mundelein, Highland Park & Buffalo Grove",active,3.1,3.1: a district part of its county (geography release 3.1)
+17163-01,17163,17163503322,Belleville & East St. Louis,active,3.26,3.26: a district part of its county (geography release 3.26)
+17163-02,17163,17163503404,"O'Fallon, Shiloh & Mascoutah",active,3.26,3.26: a district part of its county (geography release 3.26)
 17197-01,17197,17197883505,"Bolingbrook, Plainfield & New Lenox",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 17197-02,17197,17197881108,Joliet & Shorewood,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 17197-03,17197,17197880323,Naperville,active,3.0,3.0: a district part of its county (geography release 3.0)
@@ -793,12 +795,18 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 29095-02,29095,29095014300,Kansas City: Blue Hills & Hickman Mills,active,3.0,3.0: a district part of its county (geography release 3.0)
 29165-01,29165,29165030401,Parkville & Platte City,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.4: retired in the geography 3.4 re-cut
 29165-02,29165,29165030207,Kansas City: Shoal Creek & The Coves,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.4: retired in the geography 3.4 re-cut
+29183-01,29183,29183311312,"St. Charles, St. Peters & Harvester",active,3.26,3.26: a district part of its county (geography release 3.26)
+29183-02,29183,29183312096,O'Fallon & Lake St. Louis & Wentzville,active,3.26,3.26: a district part of its county (geography release 3.26)
 29189-01,29189,29189210912,North County: Ferguson & Florissant,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 29189-02,29189,29189217702,West & South St. Louis County,retired,1.1,named in 1.1 (threshold lowered to 0.95M); 3.0: re-cut at the 3.0 district lines (kept ID: 90% match); 3.1: retired in the geography 3.1 re-cut
 29189-03,29189,29189216300,Central & Northwest St. Louis County,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
-29189-04,29189,29189216300,North & Mid-County,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
-29189-05,29189,29189221503,West County,active,3.1,3.1: a district part of its county (geography release 3.1)
-29189-06,29189,29189220601,South County,active,3.1,3.1: a district part of its county (geography release 3.1)
+29189-04,29189,29189216300,North & Mid-County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.26: retired in the geography 3.26 re-cut
+29189-05,29189,29189221503,West County,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.26: retired in the geography 3.26 re-cut
+29189-06,29189,29189220601,South County,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.26: retired in the geography 3.26 re-cut
+29189-07,29189,29189210912,North County,active,3.26,3.26: a district part of its county (geography release 3.26)
+29189-08,29189,29189221503,West County,active,3.26,3.26: a district part of its county (geography release 3.26)
+29189-09,29189,29189217600,Central County,active,3.26,3.26: a district part of its county (geography release 3.26)
+29189-10,29189,29189220601,South County,active,3.26,3.26: a district part of its county (geography release 3.26)
 31055-01,31055,31055003000,Omaha,active,3.0,3.0: a district part of its county (geography release 3.0)
 31055-02,31055,31055007318,Elkhorn & Northwest Douglas County,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.3.1: renamed (naming review 2026-12-19)
 31055-03,31055,31055007459,Ralston,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)

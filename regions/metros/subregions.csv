@@ -91,11 +91,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 35620-S37,35620,"New York-Newark-Jersey City, NY-NJ","Passaic, Morris & Sussex",curated,kept,1203938,4,2,True,0.4353
 35620-S38,35620,"New York-Newark-Jersey City, NY-NJ",Staten Island,curated,kept,501290,1,1,False,0.2429
 35620-S39,35620,"New York-Newark-Jersey City, NY-NJ",Ocean County,curated,kept,673746,1,1,False,0.4474
-36740-S05,36740,"Orlando-Kissimmee-Sanford, FL",Orlando & West Orange,curated,3.25 geography review,914998,4,4,True,0.4949
+36740-S05,36740,"Orlando-Kissimmee-Sanford, FL",Orlando & West Orange,curated,kept,914998,4,4,True,0.4949
 36740-S06,36740,"Orlando-Kissimmee-Sanford, FL",Lake County,curated,kept,456068,2,2,True,0.311
 36740-S07,36740,"Orlando-Kissimmee-Sanford, FL",Seminole County,curated,kept,491884,2,2,True,0.3139
-36740-S08,36740,"Orlando-Kissimmee-Sanford, FL",East & South Orange,curated,3.25 geography review,621429,3,2,True,0.2732
-36740-S09,36740,"Orlando-Kissimmee-Sanford, FL",Osceola County,curated,3.25 geography review,473293,2,2,True,0.2121
+36740-S08,36740,"Orlando-Kissimmee-Sanford, FL",East & South Orange,curated,kept,621429,3,2,True,0.2732
+36740-S09,36740,"Orlando-Kissimmee-Sanford, FL",Osceola County,curated,kept,473293,2,2,True,0.2121
 37980-S03,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",South Jersey,curated,kept,1396156,4,3,True,0.5661
 37980-S07,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Montgomery & Bucks Counties,curated,kept,1525471,3,3,True,0.5607
 37980-S08,37980,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",Philadelphia,curated,kept,1574281,3,3,True,0.5818
@@ -114,10 +114,11 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 40140-S11,40140,"Riverside-San Bernardino-Ontario, CA",Coachella Valley,curated,kept,483034,1,1,False,0.6068
 40140-S12,40140,"Riverside-San Bernardino-Ontario, CA",East Valley,curated,kept,560037,2,2,True,0.3639
 40140-S13,40140,"Riverside-San Bernardino-Ontario, CA",High Desert & Mountains,curated,kept,642982,1,1,False,0.2974
-41180-S04,41180,"St. Louis, MO-IL",St. Charles & Jefferson,curated,kept,873413,5,2,True,0.4025
-41180-S06,41180,"St. Louis, MO-IL",West & South County,curated,kept,544737,2,2,True,0.4235
-41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,8,2,True,0.5654
-41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,kept,724318,2,2,True,0.6166
+41180-S04,41180,"St. Louis, MO-IL","St. Charles, Lincoln & Warren",curated,3.26 geography review,532191,4,2,True,0.4044
+41180-S06,41180,"St. Louis, MO-IL",Central & West County,curated,3.26 geography review,451729,2,2,True,0.4402
+41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,9,3,True,0.5654
+41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,kept,654341,2,2,True,0.5394
+41180-S09,41180,"St. Louis, MO-IL","South County, Jefferson & Franklin",curated,3.26 geography review,504207,3,2,True,0.3481
 41700-S04,41700,"San Antonio-New Braunfels, TX",North San Antonio & New Braunfels,curated,kept,1524119,11,4,True,0.4373
 41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1289021,3,3,True,0.5287
 41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA",Central San Diego,curated,kept,500725,1,1,False,0.2277
