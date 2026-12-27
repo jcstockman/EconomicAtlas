@@ -1203,15 +1203,20 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48029-08,48029,48029172002,Outer Bexar County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48029-09,48029,48029131615,"Kirby, Windcrest & Eastern Bexar County",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.2: retired in the geography 3.2 re-cut
 48029-10,48029,48029182101,Timberwood Park & Northern Bexar County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-48029-11,48029,48029182101,San Antonio: North & Northeast Side,active,3.1,3.1: a district part of its county (geography release 3.1)
-48029-12,48029,48029131401,"Downtown, Alamo Heights & Southside",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
+48029-11,48029,48029182101,San Antonio: North & Northeast Side,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.28: retired in the geography 3.28 re-cut
+48029-12,48029,48029131401,"Downtown, Alamo Heights & Southside",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.28: retired in the geography 3.28 re-cut
 48029-13,48029,48029171927,San Antonio: Northwest & Far West Side,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
 48029-14,48029,48029151200,"Southwest San Antonio, Atascosa & Wilson",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
 48029-15,48029,48029172002,Alamo Ranch & Southwest Bexar,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
-48029-16,48029,48029151200,Southwest San Antonio & Lackland,active,3.2,3.2: a district part of its county (geography release 3.2)
+48029-16,48029,48029151200,Southwest San Antonio & Lackland,retired,3.2,3.2: a district part of its county (geography release 3.2); 3.28: retired in the geography 3.28 re-cut
 48029-17,48029,48029131615,"Kirby, Windcrest & Eastern Bexar County",active,3.2,3.2: a district part of its county (geography release 3.2)
 48029-18,48029,48029181729,"Northwest San Antonio, Alamo Ranch & Helotes",active,3.4,3.4: a district part of its county (geography release 3.4)
-48029-19,48029,48029172002,Macdona & Southwest Bexar County,active,3.4,3.4: a district part of its county (geography release 3.4)
+48029-19,48029,48029172002,Macdona & Southwest Bexar County,retired,3.4,3.4: a district part of its county (geography release 3.4); 3.28: retired in the geography 3.28 re-cut
+48029-20,48029,48029191807,San Antonio: North Side & Alamo Heights,active,3.28,3.28: a district part of its county (geography release 3.28)
+48029-21,48029,48029131401,"San Antonio: Downtown, Westside & Southeast",active,3.28,3.28: a district part of its county (geography release 3.28)
+48029-22,48029,48029172002,"Southwest Side, Lackland & Macdona",active,3.28,3.28: a district part of its county (geography release 3.28)
+48029-23,48029,48029182101,Timberwood Park & Northern Bexar County,active,3.28,3.28: a district part of its county (geography release 3.28)
+48029-24,48029,48029152201,Atascosa County & Sandy Oaks,active,3.28,3.28: a district part of its county (geography release 3.28)
 48085-01,48085,48085031611,South Collin: Plano & Allen,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48085-02,48085,48085030545,North Collin: McKinney & Celina,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48085-03,48085,48085030511,East Frisco,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -1223,6 +1228,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48085-09,48085,48085031813,Richardson,active,3.8,3.8: a district part of its county (geography release 3.8)
 48091-01,48091,48091310904,"Canyon Lake, Boerne & Garden Ridge",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 48091-02,48091,48091310502,New Braunfels,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
+48091-03,48091,48091310703,"Canyon Lake, Bulverde & Garden Ridge",active,3.28,3.28: a district part of its county (geography release 3.28)
+48091-04,48091,48091310904,New Braunfels,active,3.28,3.28: a district part of its county (geography release 3.28)
 48113-01,48113,48113010704,Southern Dallas & Best Southwest,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48113-02,48113,48113017819,"Mesquite, Southeast Dallas & Seagoville",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48113-03,48113,48113013102,North Dallas & Downtown,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
@@ -1260,9 +1267,9 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 48157-06,48157,48157674507,Sugar Land & Missouri City,active,3.1,3.1: a district part of its county (geography release 3.1)
 48167-01,48167,48167723300,"League City, Galveston & Texas City",active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
 48167-02,48167,48167723900,Bolivar Peninsula,active,3.0,3.0: a district part of its county (geography release 3.0); 3.3.1: renamed (naming review 2026-12-19)
-48187-01,48187,48187210713,Seguin & McQueeney & Schertz & Cibolo,active,3.1,3.1: a district part of its county (geography release 3.1); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match)
+48187-01,48187,48187210713,Seguin & McQueeney & Schertz & Cibolo,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match); 3.28: retired in the geography 3.28 re-cut
 48187-02,48187,48187210611,New Braunfels,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
-48187-03,48187,48187210509,New Braunfels,active,3.4,3.4: a district part of its county (geography release 3.4)
+48187-03,48187,48187210509,New Braunfels,retired,3.4,3.4: a district part of its county (geography release 3.4); 3.28: retired in the geography 3.28 re-cut
 48201-01,48201,48201322701,"Pasadena, Southeast Houston & Bay Area",active,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: re-cut at the 3.0 district lines (kept ID: 90% match)
 48201-02,48201,48201541302,Far Northwest Harris: Cypress & Hockley,retired,1.0,renamed in 1.3 (name review); 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 48201-03,48201,48201223001,"Northeast Harris: Humble, Kingwood & Aldine",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
