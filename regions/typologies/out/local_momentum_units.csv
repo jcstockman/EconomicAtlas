@@ -829,7 +829,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 17157,Randolph County,Declining,broad losses,12102,11048,-8.7,-14.3,Shrinking (broad),Construction,Health care,,-345,20,-4,-19,51,-396,5,66,-73,-277,-26,80,-168,32,2024
 17159,Richland County,Declining,losses in Manufacturing,6006,5762,-4.1,-9.7,Shrinking (Manufacturing),Logistics & wholesale,Manufacturing,,-221,8,-24,-6,18,-113,-75,41,98,29,2,-2,-44,45,2024
 17161,Rock Island County,Declining,losses in Business services,70948,65755,-7.3,-12.9,Shrinking (Business services),Logistics & wholesale,Business services,reporting move?,-578,1,-771,-38,-363,-86,-236,-194,2625,-192,-843,-178,-4080,-260,2024
-17163,St. Clair County,Lagging,led by Business services,90427,91433,1.1,-4.5,Lagging,Business services,Manufacturing,,-529,92,329,-141,-382,-472,21,-89,652,550,-459,648,958,-172,2024
+17163-01,Belleville & East St. Louis,Declining,losses in Retail,60643,58793,-3.1,-8.6,Shrinking (Retail),Logistics & wholesale,Retail,,-411,33,-87,-276,-805,-437,200,-650,892,442,-938,497,-214,-96,2024
+17163-02,"O'Fallon, Shiloh & Mascoutah",Growth,broad gains,29784,32640,9.6,4.0,Broad-based growth,Business services,Logistics & wholesale,,-118,59,416,135,423,-35,-179,561,-240,108,479,151,1172,-76,2024
 17165,Saline County,Lagging,led by Education,8032,8084,0.6,-4.9,Lagging,Education,Energy & resources,,-74,-262,14,12,117,-166,248,-157,27,169,-74,164,49,-15,2024
 17167,Sangamon County,In step,led by Government,125360,132183,5.4,-0.2,In step,Government,Finance & real estate,,333,-93,416,615,-706,1447,-514,-530,269,4969,-64,116,736,-171,2024
 17169,Schuyler County,In step,led by Government,1482,1532,3.4,-2.2,In step,Government,Energy & resources,,-29,-53,-2,-3,12,-25,6,30,-18,101,-9,62,-10,-12,2024
@@ -1780,13 +1781,15 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 29177,Ray County,In step,led by Manufacturing,4168,4353,4.4,-1.2,In step,Manufacturing,Health care,,101,28,45,0,4,-182,46,51,-55,13,12,22,10,90,2024
 29179,Reynolds County,Declining,losses in Logistics & wholesale,1807,1744,-3.5,-9.1,Shrinking (Logistics & wholesale),Manufacturing,Logistics & wholesale,,38,-23,1,0,7,-27,19,19,-63,-14,-18,34,-36,0,2024
 29181,Ripley County,In step,broad gains,2639,2790,5.7,0.1,In step,Health care,Retail,,21,6,-1,8,5,53,11,50,13,15,-50,23,-1,-2,2024
-29183,St. Charles County,Growth,broad gains,155225,168721,8.7,3.1,Broad-based growth,Logistics & wholesale,Education,,565,85,-69,2274,27,1686,-997,1677,4678,549,1494,1185,43,299,2024
+29183-01,"St. Charles, St. Peters & Harvester",In step,led by Logistics & wholesale,87308,90859,4.1,-1.5,In step,Logistics & wholesale,Education,,792,27,69,-7,-780,701,-2759,486,4379,304,393,486,-482,-58,2024
+29183-02,O'Fallon & Lake St. Louis & Wentzville,Strong growth,broad gains,67917,77862,14.6,9.0,Broad-based growth,Information,Manufacturing,,-227,58,-138,2281,807,985,1762,1191,299,245,1101,699,525,357,2024
 29185,St. Clair County,Lagging,led by Health care,1639,1676,2.3,-3.3,Lagging,Health care,Business services,,-3,3,22,-11,6,88,11,30,-8,-1,-40,-11,-60,11,2024
 29186,Ste. Genevieve County,Lagging,led by Government,6073,6141,1.1,-4.5,Lagging,Government,Manufacturing,,-190,30,58,-32,12,-5,17,-41,33,70,51,-1,6,60,2024
 29187,St. Francois County,Declining,losses in Manufacturing,23990,23322,-2.8,-8.4,Shrinking (Manufacturing),Health care,Manufacturing,,-610,-19,-73,21,-114,672,-116,82,-108,-422,263,142,-458,72,2024
-29189-04,North & Mid-County,In step,broad gains,305184,320732,5.1,-0.5,In step,Education,Visitor,,5984,610,-265,-186,5663,182,6476,-3454,2825,-760,-2404,712,774,-609,2024
-29189-05,West County,Declining,losses in Health care,214874,210648,-2.0,-7.6,Shrinking (Health care),Professional services,Health care,,-966,95,1728,-498,-782,-4004,-1257,-642,1188,-317,-1143,1652,667,53,2024
-29189-06,South County,Lagging,led by Health care,128156,131296,2.5,-3.1,Lagging,Health care,Business services,,-486,406,684,-144,97,3268,1317,-1187,-407,72,-574,1470,-1283,-93,2024
+29189-07,North County,Lagging,led by Manufacturing,231664,237174,2.4,-3.2,Lagging,Manufacturing,Visitor,,5790,537,-1539,-128,916,878,-225,-3242,3178,-564,-747,354,828,-526,2024
+29189-08,West County,Declining,losses in Health care,140957,140759,-0.1,-5.7,Shrinking (Health care),Construction,Health care,,-895,162,1549,-370,680,-3332,502,-542,974,-130,-286,1627,-258,121,2024
+29189-09,Central County,Lagging,led by Education,199229,203338,2.1,-3.5,Lagging,Education,Retail,reporting move?,109,355,1529,-110,3297,-2168,5134,-335,-538,-349,-2599,-92,14,-138,2024
+29189-10,South County,In step,led by Health care,76364,81405,6.6,1.0,In step,Health care,Visitor,,-472,57,608,-220,85,4068,1125,-1164,-8,38,-489,1945,-426,-106,2024
 29195,Saline County,Declining,losses in Health care,9364,9241,-1.3,-6.9,Shrinking (Health care),Retail,Health care,,-49,109,3,-48,31,-178,-125,74,46,5,141,9,-123,-18,2024
 29197,Schuyler County,Too few jobs,,657,809,,,Too few jobs,,,,,,,,,,,,,,,,,,
 29199,Scotland County,Growth,led by Logistics & wholesale,1117,1255,12.4,6.8,Led by Logistics & wholesale,Logistics & wholesale,Visitor,,15,0,14,0,6,1,-4,-25,80,29,-9,21,-2,12,2024
