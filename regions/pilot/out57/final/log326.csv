@@ -1,0 +1,105 @@
+flag,op,ids,note
+ORL,new_sd,NEWSD101,"Affton, Lemay & Mehlville"
+ORL,new_sd,NEWSD102,"St. Louis: Downtown, Central West End & Shaw"
+ORL,new_sd,NEWSD103,"Festus, Hillsboro & De Soto"
+ORL,move_c,17119-11902-05 41180-SD027,St. Louis review
+ORL,move_c,41180-SD010-01 41180-SD031,St. Louis review
+ORL,move_c,41180-SD010-04 41180-SD031,St. Louis review
+ORL,move_c,41180-SD010-05 41180-SD031,St. Louis review
+ORL,move_c,41180-SD013-04 41180-SD027,St. Louis review
+ORL,move_c,41180-SD013-05 41180-SD027,St. Louis review
+ORL,move_c,41180-SD013-06 41180-SD027,St. Louis review
+ORL,rename,subdistrict 41180-SD015,"Arnold, Imperial & High Ridge"
+ORL,rename,subdistrict 41180-SD018,St. Louis: North Side
+ORL,rename,subdistrict 41180-SD026,"Edwardsville, Glen Carbon & Collinsville"
+ORL,rename,subdistrict 41180-SD027,"Highland, Clinton & Bond Counties"
+ORL,rename,subdistrict 41180-SD031,"Maryland Heights, Bridgeton & Overland"
+ORL,rename,subdistrict 41180-SD032,"Ferguson, Jennings & Normandy"
+ORL,rename,subdistrict 41180-SD038,"Kirkwood, Webster Groves & Maplewood"
+ORL,rename,subdistrict 41180-SD039,"Oakville, Sappington & Concord"
+ORL,move_sd,NEWSD102 41180-D13,St. Louis review
+ORL,move_sd,NEWSD103 41180-D18,St. Louis review
+ORL,move_sd,NEWSD101 41180-D22,St. Louis review
+ORL,new_d,NEWD101,Belleville & East St. Louis
+ORL,move_sd,41180-SD037 41180-D20,St. Louis review: into P-D-CC (same sub-metro first)
+ORL,move_sd,41180-SD038 41180-D20,St. Louis review: into P-D-CC (same sub-metro first)
+ORL,new_d,NEWD102,Central County
+ORL,new_d,NEWD103,"St. Charles, St. Peters & Harvester"
+ORL,rename,district 41180-D14,"O'Fallon, Wentzville, Lincoln & Warren"
+ORL,rename,district 41180-D19,"O'Fallon, Mascoutah & Monroe County"
+ORL,rename,district 41180-D20,North County
+ORL,move_d,41180-D18 41180-S09,"South County, Jefferson & Franklin"
+ORL,move_d,41180-D22 41180-S09,St. Louis review
+ORL,move_d,NEWD102 41180-S06,St. Louis review
+ORL,rename,submetro 41180-S04,"St. Charles, Lincoln & Warren"
+ORL,rename,submetro 41180-S06,Central & West County
+ORL,rename,community 41180-SD008-01,Glendale & Rock Hill
+ORL,rename,community 41180-SD008-02,Webster Groves
+ORL,rename,community 29219-02,Marthasville & Innsbrook
+ORL,rename,community 41180-SD002-04,Troy
+ORL,rename,community 41180-SD002-05,Moscow Mills & Old Monroe
+ORL,rename,community 29183-01801-04,St. Charles (McNair Park)
+ORL,rename,community 29183-01803-02,St. Charles (Zumbehl Road)
+ORL,rename,community 29183-01803-03,St. Charles (New Town)
+ORL,rename,community 29183-01803-04,St. Charles (Lindenwood University)
+ORL,rename,community 29071-01,New Haven
+ORL,rename,community 41180-SD014-04,Gray Summit & Robertsville
+ORL,rename,community 41180-SD014-05,Pacific & Villa Ridge
+ORL,rename,community 29099-02102-01,Cedar Hill & LaBarque Creek
+ORL,rename,community 29099-02102-03,Hillsboro
+ORL,rename,community 41180-SD015-01,De Soto
+ORL,rename,community 41180-SD015-02,Murphy & High Ridge
+ORL,rename,community 41180-SD015-03,Victoria
+ORL,rename,community 41180-SD015-04,House Springs
+ORL,rename,community 41180-SD015-05,Meramec Heights
+ORL,rename,community 41180-SD015-06,Arnold (Hwy 141)
+ORL,rename,community 41180-SD015-10,Olympian Village & Plattin
+ORL,rename,community 29183-01802-01,Wentzville
+ORL,rename,community 29183-01802-03,Wentzville & Foristell
+ORL,rename,community 41180-SD003-02,Josephville & Flint Hill
+ORL,rename,community 41180-SD003-01,New Melle & Augusta
+ORL,rename,community 29183-01802-05,O'Fallon (Fort Zumwalt Park)
+ORL,rename,community 41180-SD004-01,WingHaven
+ORL,rename,community 41180-SD004-02,O'Fallon (Hwy K)
+ORL,rename,community 41180-SD004-03,O'Fallon & St. Paul
+ORL,rename,community 41180-SD004-05,St. Peters (Mid Rivers Mall)
+ORL,rename,community 41180-SD004-06,St. Peters (Mexico Road)
+ORL,rename,community 17013-01,Calhoun County
+ORL,rename,community 17083-02,Grafton & Elsah
+ORL,rename,community 41180-SD013-07,Virden & Girard
+ORL,rename,community 41180-SD013-02,Holiday Shores & Fosterburg
+ORL,rename,community 41180-SD013-05,Hamel & Worden
+ORL,rename,community 41180-SD013-06,St. Jacob
+ORL,rename,community 41180-SD013-08,New Baden & Trenton
+ORL,rename,community 41180-SD013-10,Hoffman & St. Rose
+ORL,rename,community 41180-SD016-05,Centreville & Signal Hill
+ORL,rename,community 17163-16301-08,Belleville (Carlyle Avenue)
+ORL,rename,community 41180-SD016-07,Belleville
+ORL,rename,community 17163-16301-04,O'Fallon (St. Clair County)
+ORL,rename,community 41180-SD016-12,O'Fallon & Lebanon
+ORL,rename,community 41180-SD016-01,Valmeyer & Hecker
+ORL,rename,community 41180-SD016-03,Waterloo
+ORL,rename,community 29510-02001-05,Central West End & Forest Park Southeast
+ORL,rename,community 41180-SD001-02,JeffVanderLou & Greater Ville
+ORL,rename,community 41180-SD001-03,Old North St. Louis & Hyde Park
+ORL,rename,community 29189-03-01902-04,Creve Coeur (Fee Fee Road)
+ORL,rename,community 41180-SD010-04,Breckenridge Hills
+ORL,rename,community 41180-SD010-05,Overland
+ORL,rename,community 41180-SD011-05,Black Jack & Castle Point
+ORL,rename,community 29189-03-01902-01,Florissant (Koch Park)
+ORL,rename,community 41180-SD011-01,Florissant (Old Town)
+ORL,rename,community 29189-02-01904-01,Chesterfield (Clarkson Road)
+ORL,rename,community 41180-SD006-04,Chesterfield (Faust Park)
+ORL,rename,community 41180-SD006-05,Valley Park & Winchester
+ORL,rename,community 41180-SD006-07,Town and Country
+ORL,rename,community 41180-SD006-09,Des Peres & Town and Country
+ORL,rename,community 29189-02-01907-01,Frontenac
+ORL,rename,community 41180-SD009-01,Creve Coeur
+ORL,rename,community 41180-SD007-01,Kirkwood
+ORL,rename,community 41180-SD008-03,Concord (Grant's Farm)
+ORL,rename,community 41180-SD008-05,Shrewsbury & Maplewood
+ORL,rename,community 29189-02-01908-02,Tesson Ferry
+ORL,rename,community 41180-SD007-02,Sappington & Sunset Hills
+ORL,rename,community 41180-SD007-04,Concord
+ORL,rename,community 41180-SD007-05,Mehlville
+ORL,rename,community 41180-SD007-06,Oakville
