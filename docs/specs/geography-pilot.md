@@ -466,6 +466,45 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.26 (2026-12-27): the St. Louis review
+
+Source: the metro-by-metro review of St. Louis, MO-IL (`regions/pilot/stl_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/SpJtgM7BMpNAZTSoHpfdvh). The owner asked for all six first-pass proposals
+to be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out57/edits/a_stlouis.csv`
+(`stl_review/to_edits.py`), checked and applied by `fix57.py` (104 edits, 0 errors, 3 new problems: O'Fallon, Mascoutah
+& Monroe County at 130k, Belleville & East St. Louis at 144k and South County at 163k by the checker's count, under the
+review checker's 200k and above the installer's 100k, as drafted).
+
+**What changed**
+- **Sub-metros (5, was 4):** St. Louis City & North County (654k, vote spread 20.6), Central & West County (452k, 25.7),
+  South County, Jefferson & Franklin (`41180-S09`, 504k, 20.3), St. Charles, Lincoln & Warren (532k, 17.8) and Metro
+  East (672k, unchanged), in place of St. Charles & Jefferson (873k, compactness 0.29), which joined two counties on
+  opposite sides of St. Louis County, linked only through Franklin.
+- **Districts (11, was 8):** St. Louis County in four (North County 376k, Central County 222k, West County 229k, South
+  County 163k) in place of North County & University City, West County and South County; St. Charles in two (St.
+  Charles, St. Peters & Harvester; O'Fallon, Wentzville, Lincoln & Warren); St. Clair & Monroe (286k, 31.0) in two
+  (Belleville & East St. Louis; O'Fallon, Mascoutah & Monroe County). Average vote spread inside districts 19.1 to 16.4.
+- **Sub-districts (31, was 28):** St. Louis City in three (North Side; Downtown, Central West End & Shaw; South City);
+  Ferguson, Jennings & Normandy apart from Maryland Heights, Bridgeton & Overland (St. Ann and Overland moved); Jefferson
+  County in two (Arnold, Imperial & High Ridge; Festus, Hillsboro & De Soto); Highland, Troy and Marine with Clinton &
+  Bond; South County in two (Affton, Lemay & Mehlville; Oakville, Sappington & Concord). Average vote spread 10.7 to 8.4;
+  largest sub-district 233k to 143k.
+- **Names:** 70 community names replaced: 68 of the 77 briefed compass-style, doubled or small-village names (two naming
+  agents: St. Louis City & County; the outer Missouri counties and Illinois) and two by hand from the first agent's
+  census-block check (`naming/names_manual.csv`: Glendale & Rock Hill for "Maplewood & Rock Hill", Webster Groves for
+  "Webster Groves & Glendale"); 47 flagged for a local check. Misplaced labels corrected: Lincoln County's "Troy" (Moscow
+  Mills & Old Monroe; Troy was in "Troy (North)"), "Jarvis" (Hillsboro), "Victoria (West)" (De Soto), "Concord &
+  Sappington" (Concord), "Northeast Chesterfield & West Creve Coeur" (all Chesterfield), "Jeff Vanderlou & Greater Ville
+  (East)" (Old North St. Louis & Hyde Park). Left open: "Fenton" holds little of Fenton city; Winfield may lie in "Troy"
+  rather than "Winfield & Elsberry"; Centreville (now part of Cahokia Heights) drafted as "Centreville & Signal Hill".
+
+**Install** (`install57.sh`: `prep57.py`, `release30.py` with `GEO_VERSION=3.26 PILOT_OUT=out57r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 389 tracts changed piece; frozen as pieces release 3.26.
+Result: 147 sub-metros, 676 districts (673 outside Puerto Rico), 2,214 sub-districts, 13,681 community areas, 3,629
+atlas units (3,551 outside Puerto Rico: 2,964 counties whole and 180 counties as 587 pieces).
+
+**Downstream** as in 3.25 (`OLD_RELEASE=3.25 NEW_RELEASE=3.26`, old units in `regions/pilot/base325/`).
+
 ## Geography release 3.25 (2026-12-26): the Orlando review
 
 Source: the metro-by-metro review of Orlando-Kissimmee-Sanford (`regions/pilot/orl_review/`: diagnostics, draft builder,
