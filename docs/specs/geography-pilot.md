@@ -501,7 +501,7 @@ atlas units (3,556 outside Puerto Rico: 2,962 counties whole and 182 counties as
 
 **Downstream** as in 3.26 (`OLD_RELEASE=3.26 NEW_RELEASE=3.27`, old units in `regions/pilot/base326/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (9 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Charlotte (130 areas); list places moved only into Charlotte's new or changed sub-districts (Novant Health Rowan Medical Center, the Salisbury research foundation, Rowan County Airport and the Buck and Rowan power plants to Salisbury & Spencer; Charlotte-Monroe Executive Airport to Indian Trail & Stallings; Sterling Capital Management to South Side & Pineville; MUSC Health Lancaster Medical Center placed in Lancaster); all 33 app checks and all 72 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (9 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Charlotte (130 areas); list places moved only into Charlotte's new or changed sub-districts (Novant Health Rowan Medical Center, the Salisbury research foundation, Rowan County Airport and the Buck and Rowan power plants to Salisbury & Spencer; Charlotte-Monroe Executive Airport to Indian Trail & Stallings; Sterling Capital Management to South Side & Pineville; MUSC Health Lancaster Medical Center placed in Lancaster); all 33 app checks and all 72 page tests at 1440 and 390 px passed. Published as atlas v448-v454 (seven parts, the viewer code last), 2026-12-27.
 
 ## Geography release 3.26 (2026-12-27): the St. Louis review
 
