@@ -30,5 +30,9 @@ Draft 3 (owner, 2026-12-27: "Second round at 100k+; keep over water if connected
   Shores, the eastern Upper Peninsula, Martha's Vineyard, Nantucket, the San Juan Islands).
 - `finalize.py`: parts cut off over land join the touching region with the strongest flows (6 moves: LaSalle LA,
   Bleckley GA, Presque Isle MI, Coleman TX, Bourbon KS, Door WI); writes `final.json` (county and unit regions).
-- Still open: Wausau (285k) took Green Bay-Shawano (383k) and Valdosta (153k) took Tallahassee-Bainbridge (427k).
 Order: make_inputs.py, rounds.py (runs build_regions.js), contiguity.py, finalize.py, build_mockup_data.py.
+
+Draft 4 (owner, 2026-12-27: "Re-anchor both"): a remote anchor smaller than a CSA it took in hands the region to that CSA,
+repeated until none is left (`rounds.py`, `config.json` reanchor): Valdosta to Tallahassee; Wausau to Green Bay, then Green
+Bay to Appleton (Appleton-Oshkosh-Neenah, 424k, is larger than Green Bay-Shawano, 383k). 126 regions; residents more than
+300 km from their anchor 0.66M; 4 land moves (LaSalle LA, Coleman TX, Presque Isle MI, Bourbon KS).

@@ -56,7 +56,9 @@ for r in R['regions']:
     key = r['id'][3:] if r['id'].startswith('csa') else r['id'][4:]
     mems = members[key] if r['id'].startswith('csa') else [key]
     if not any(m in CFG.get('extra_cbsa', []) for m in mems): continue
-    rnd = next((i + 1 for i, x in enumerate(CFG.get('rounds', [])) if I['cbsa_name'][[m for m in mems if m in CFG['extra_cbsa']][0]] in x['added']), None)
+    ex = [m for m in mems if m in CFG['extra_cbsa']][0]; inv = {v: k for k, v in CFG.get('reanchor', {}).items()}; names = {I['cbsa_name'][ex]}
+    while ex in inv: ex = inv[ex]; names.add(I['cbsa_name'][ex])
+    rnd = next((i + 1 for i, x in enumerate(CFG.get('rounds', [])) if names & set(x['added'])), None)
     lead = max(mems, key=lambda m: sum(pop[f] for f in county_of[m]))
     bu = BASE['unit'].get(lead) if BASE else None
     remote.append({'id': r['id'], 'name': r['name'], 'pop': r['pop'], 'units': r['units'], 'lead': I['cbsa_name'][lead], 'was': (BASE and {x['id']: x['name'] for x in BASE['regions']}.get(bu['r'])) or '',
@@ -76,7 +78,7 @@ for d in C['detached']:
     water = any(c in WATER for c in d['counties'])
     det.append({**d, 'main': U['name'], 'water': water, 'touch': [rname[t] for t, _ in touch.most_common(3)], 'top': [[rname[a], round(math.exp(-v) * 100, 2)] for a, v in U['top'][:3]]})
 json.dump({'regions': R['regions'], 'county': FIN['county_region'], 'close': close, 'ties': R['ties'], 'big': big, 'detached': det, 'moves': FIN['moves'], 'water_kept': FIN['water_kept'], 'remote': remote, 'extra14': extra14, 'left': left,
-           'merged': [['San Diego-Chula Vista-Carlsbad, CA', 'Los Angeles-Long Beach, CA'], ['Palm Bay-Melbourne-Titusville, FL', 'Orlando-Lakeland-Deltona, FL']],
+           'merged': [['San Diego-Chula Vista-Carlsbad, CA', 'Los Angeles-Long Beach, CA'], ['Palm Bay-Melbourne-Titusville, FL', 'Orlando-Lakeland-Deltona, FL']], 'reanchor': [[I['cbsa_name'][a], I['cbsa_name'][b]] for a, b in CFG.get('reanchor', {}).items()],
            'far': {'base': sum(u['pop'] for u in BASE['unit'].values() if u.get('km', 0) > 300) if BASE else None, 'now': sum(u['pop'] for u in R['unit'].values() if u['km'] > 300)}},
           open(f'{OUT}/regions_mock.json', 'w'), separators=(',', ':'))
 print('csas', len(csas), 'close', len(close), 'big', len(big), 'detached', len(C['detached']))

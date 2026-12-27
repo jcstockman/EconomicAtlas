@@ -37,15 +37,15 @@
   "26820",
   "39660",
   "20020",
-  "46660",
+  "45220",
   "45500",
-  "48140",
+  "11540",
   "46180",
   "33540",
   "28060",
   "37140"
  ],
- "note2": "Remote anchors: round 1 at 150k+, then rounds at 100k+ until none left (owner, 2026-12-27: \"Second round at 100k+\").",
+ "note2": "Remote anchors: round 1 at 150k+, then rounds at 100k+ until none left (owner, 2026-12-27: \"Second round at 100k+\"); Wausau re-anchored on Green Bay and Valdosta on Tallahassee (\"Re-anchor both\").",
  "rounds": [
   {
    "min_pop": 150000,
@@ -66,19 +66,24 @@
     "Idaho Falls, ID",
     "Rapid City, SD",
     "Dothan, AL",
-    "Valdosta, GA"
+    "Tallahassee, FL"
    ]
   },
   {
    "min_pop": 100000,
    "added": [
     "Texarkana, TX-AR",
-    "Wausau, WI",
+    "Green Bay, WI",
     "Tupelo, MS",
     "Missoula, MT",
     "Kalispell, MT",
     "Paducah, KY-IL"
    ]
   }
- ]
+ ],
+ "reanchor": {
+  "48140": "24580",
+  "46660": "45220",
+  "24580": "11540"
+ }
 }
