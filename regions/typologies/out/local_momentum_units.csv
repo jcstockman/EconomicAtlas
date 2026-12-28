@@ -2856,12 +2856,13 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 48025,Bee County,Declining,losses in Health care,7680,7329,-4.6,-10.2,Shrinking (Health care),Construction,Health care,,-7,-41,6,-19,-17,-365,-97,69,-156,23,4,212,70,-33,2024
 48027-01,Temple & Belton,Strong growth,broad gains,74892,86704,15.8,10.2,Broad-based growth,Health care,Manufacturing,,33,279,1088,147,525,3251,666,828,1390,386,1217,656,1116,230,2024
 48027-02,Killeen,In step,broad gains,32535,34459,5.9,0.3,In step,Business services,Education,,9,13,500,-36,171,366,-1049,788,81,-41,364,30,872,-144,2024
-48029-11,San Antonio: North & Northeast Side,Growth,broad gains,262704,289763,10.3,4.7,Broad-based growth,Construction,Energy & resources,,1674,-610,4381,1838,5091,531,229,882,2266,454,3181,6474,-299,967,2024
-48029-12,"Downtown, Alamo Heights & Southside",In step,broad gains,301931,318803,5.6,-0.0,In step,Manufacturing,Business services,reporting move?,3762,5,1928,-1467,2698,1274,3070,746,2106,1872,2093,818,-1513,-520,2024
-48029-16,Southwest San Antonio & Lackland,In step,broad gains,58716,62360,6.2,0.6,In step,Manufacturing,Health care,reporting move?,1777,6,1708,554,464,-2176,-60,459,312,-120,-104,-16,834,6,2024
 48029-17,"Kirby, Windcrest & Eastern Bexar County",In step,led by Logistics & wholesale,67877,72763,7.2,1.6,In step,Logistics & wholesale,Information,,6,-401,1196,-2481,163,68,1451,-142,2674,234,629,1301,-47,235,2024
 48029-18,"Northwest San Antonio, Alamo Ranch & Helotes",Strong growth,led by Health care,177971,209562,17.8,12.2,Led by Health care,Health care,Professional services,,305,-312,-1003,-201,145,17571,10035,2280,290,-24,-413,881,1142,895,2024
-48029-19,Macdona & Southwest Bexar County,Surging,broad gains,13308,19483,46.4,40.8,Broad-based growth,Finance & real estate,Information,,56,-21,213,-1856,2872,109,578,672,1795,-36,720,269,395,409,2024
+48029-20,San Antonio: North Side & Alamo Heights,Growth,broad gains,303078,330588,9.1,3.5,Broad-based growth,Construction,Energy & resources,,1482,-395,5553,1595,4287,1405,347,160,1886,807,3384,6930,-354,423,2024
+48029-21,"San Antonio: Downtown, Westside & Southeast",In step,broad gains,247932,261501,5.5,-0.1,In step,Manufacturing,Information,reporting move?,3831,711,836,-1311,2374,199,2785,431,2116,1498,1384,358,-1301,-342,2024
+48029-22,"Southwest Side, Lackland & Macdona",Strong growth,broad gains,72024,81843,13.6,8.0,Broad-based growth,Finance & real estate,Health care,,1833,-15,1921,-1302,3336,-2067,518,1131,2107,-156,616,253,1229,415,2024
+48029-23,Timberwood Park & Northern Bexar County,Surging,broad gains,10119,13208,30.5,24.9,Broad-based growth,Finance & real estate,Business services,,103,-14,-84,82,1119,157,-14,1020,201,17,310,-83,-108,383,2024
+48029-24,Atascosa County & Sandy Oaks,Declining,losses in Energy & resources,3506,3269,-6.8,-12.4,Shrinking (Energy & resources),Retail,Energy & resources,,20,-907,4,5,9,44,181,17,169,4,196,87,-49,-17,2024
 48031,Blanco County,Strong growth,broad gains,3652,4193,14.8,9.2,Broad-based growth,Manufacturing,Construction,,217,31,12,18,48,-40,38,178,-49,3,20,-75,113,27,2024
 48033,Borden County,Too few jobs,,155,200,,,Too few jobs,,,,,,,,,,,,,,,,,,
 48035,Bosque County,In step,led by Construction,3441,3719,8.1,2.5,In step,Construction,Manufacturing,,-43,-13,14,14,49,-13,-7,45,20,-4,38,174,-2,6,2024
@@ -2894,7 +2895,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 48085-09,Richardson,Surging,led by Finance & real estate,39321,54403,38.4,32.8,Led by Finance & real estate,Finance & real estate,Other services,,432,0,1140,80,8399,688,2345,347,1102,2,15,508,32,-8,2024
 48087,Collingsworth County,Too few jobs,,687,671,,,Too few jobs,,,,,,,,,,,,,,,,,,
 48089,Colorado County,Strong growth,broad gains,6936,8059,16.2,10.6,Broad-based growth,Visitor,Manufacturing,,-214,75,-42,-2,18,69,54,425,134,422,190,61,-70,3,2024
-48091,Comal County,Surging,broad gains,60964,77641,27.4,21.8,Broad-based growth,Logistics & wholesale,Information,,436,488,1349,13,874,1353,1017,2733,3512,311,1587,1582,1126,296,2024
+48091-03,"Canyon Lake, Bulverde & Garden Ridge",Surging,broad gains,19114,27899,46.0,40.4,Broad-based growth,Logistics & wholesale,Other services,,455,64,645,78,511,748,172,722,2264,40,791,1001,1409,-115,2024
+48091-04,New Braunfels,Strong growth,broad gains,41850,49742,18.9,13.3,Broad-based growth,Visitor,Business services,,-19,424,704,-65,363,605,845,2011,1248,271,796,581,-283,411,2024
 48093,Comanche County,Growth,broad gains,3721,4222,13.5,7.9,Broad-based growth,Health care,Finance & real estate,,13,5,3,19,-59,158,66,16,156,9,19,50,65,-19,2024
 48095,Concho County,Too few jobs,,544,722,,,Too few jobs,,,,,,,,,,,,,,,,,,
 48097,Cooke County,Declining,losses in Manufacturing,14800,14587,-1.4,-7.0,Shrinking (Manufacturing),Health care,Manufacturing,,-413,-381,-6,19,115,287,42,47,-146,-57,-87,254,82,31,2024
@@ -2951,8 +2953,7 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 48181,Grayson County,In step,broad gains,46630,50198,7.7,2.1,In step,Manufacturing,Finance & real estate,,908,5,376,203,-761,-387,859,295,220,72,368,680,693,37,2024
 48183,Gregg County,In step,broad gains,73432,75792,3.2,-2.4,In step,Retail,Energy & resources,,-528,-1132,92,4,543,461,-36,816,525,9,1134,601,-39,-90,2024
 48185,Grimes County,Growth,broad gains,5962,6599,10.7,5.1,Broad-based growth,Visitor,Energy & resources,,-49,-182,38,2,-107,56,28,263,255,-25,118,190,34,16,2024
-48187-01,Seguin & McQueeney & Schertz & Cibolo,Strong growth,broad gains,40247,49885,23.9,18.4,Broad-based growth,Manufacturing,Information,,2489,1155,344,-39,429,78,150,860,524,179,1519,1255,583,112,2024
-48187-03,New Braunfels,Strong growth,led by Construction,1005,1222,21.6,16.0,Led by Construction,Construction,Education,,18,5,36,0,-47,-5,-48,19,-18,0,20,198,8,31,2024
+48187,Guadalupe County,Strong growth,broad gains,41252,51107,23.9,18.3,Broad-based growth,Manufacturing,Information,,2507,1160,380,-39,382,73,102,879,506,179,1539,1453,591,143,2024
 48189,Hale County,Declining,broad losses,11495,10364,-9.8,-15.4,Shrinking (broad),Professional services,Education,,25,-168,84,8,25,-23,-350,-281,-100,-116,60,-293,-17,15,2024
 48191,Hall County,Too few jobs,,552,557,,,Too few jobs,,,,,,,,,,,,,,,,,,
 48193,Hamilton County,Strong growth,led by Health care,2483,2835,14.2,8.6,Led by Health care,Health care,Business services,,-10,96,10,3,24,209,36,30,-9,-29,-19,50,-34,-5,2024
