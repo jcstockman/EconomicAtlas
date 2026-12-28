@@ -504,7 +504,7 @@ atlas units (3,557 outside Puerto Rico: 2,962 counties whole and 182 counties as
 **Downstream** as in 3.27 (`OLD_RELEASE=3.27 NEW_RELEASE=3.28`, old units in `regions/pilot/base327/`; the CSA files
 rebuilt too).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (15 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in San Antonio (112 areas); list places moved only into San Antonio's new or changed sub-districts (San Antonio Refinery to Near North & North Central; Port San Antonio's airport (SKF) and the Center for Nuclear Waste Regulatory Analyses to Lackland, Port San Antonio & Far West); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (15 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in San Antonio (112 areas); list places moved only into San Antonio's new or changed sub-districts (San Antonio Refinery to Near North & North Central; Port San Antonio's airport (SKF) and the Center for Nuclear Waste Regulatory Analyses to Lackland, Port San Antonio & Far West); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v458-v464 (seven parts, the viewer code last), 2026-12-28.
 
 ## Geography release 3.27 (2026-12-27): the Charlotte review
 
