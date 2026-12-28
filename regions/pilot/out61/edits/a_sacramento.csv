@@ -1,0 +1,146 @@
+flag,op,a,b,name,note
+ORL,new_sd,06017-10;40900-SD007-07;40900-SD007-08,40900-D27,South Lake Tahoe,Sacramento review: P-SD-SLT
+ORL,move_c,40900-SD023-01,40900-SD037,,Sacramento review
+ORL,move_c,40900-SD023-02,40900-SD037,,Sacramento review
+ORL,move_c,40900-SD023-03,40900-SD037,,Sacramento review
+ORL,rename,subdistrict,40900-SD007,"Placerville, Diamond Springs & Pollock Pines",Sacramento review
+ORL,rename,subdistrict,40900-SD037,"Florin, Parkway & Lemon Hill",Sacramento review
+ORL,move_sd,NEWSD1,40900-D27,,Sacramento review
+ORL,new_d,40900-SD001;40900-SD002;40900-SD003;40900-SD010,,"Folsom, Citrus Heights & Orangevale",Sacramento review: P-D-FO
+ORL,new_d,40900-SD029;40900-SD037;40900-SD038,,"Rancho Cordova, Vineyard & Florin",Sacramento review: P-D-RC
+ORL,new_d,40900-SD031;40900-SD033,,"Sacramento: East, Oak Park & South",Sacramento review: P-D-SS
+ORL,rename,district,40900-D22,"Arden-Arcade, North Highlands & Antelope",Sacramento review
+ORL,rename,district,40900-D23,"Sacramento: Downtown, Natomas & North",Sacramento review
+ORL,rename,district,40900-D24,Elk Grove & Galt,Sacramento review
+ORL,move_d,40900-D22,40900-S02,Sacramento County Suburbs,Sacramento review
+ORL,move_d,40900-D23,40900-S01,Sacramento & Yolo County,Sacramento review
+ORL,move_d,40900-D24,40900-S02,,Sacramento review
+ORL,move_d,40900-D25,40900-S03,Placer & El Dorado Counties,Sacramento review
+ORL,move_d,40900-D26,40900-S01,,Sacramento review
+ORL,move_d,40900-D27,40900-S03,,Sacramento review
+ORL,move_d,NEWD1,40900-S02,,Sacramento review
+ORL,move_d,NEWD2,40900-S02,,Sacramento review
+ORL,move_d,NEWD3,40900-S01,,Sacramento review
+ORL,rename,community,06017-04,El Dorado Hills (Serrano),Sacramento naming pass (check)
+ORL,rename,community,06017-09,El Dorado Hills (Latrobe Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD007-01,Cool & Pilot Hill,Sacramento naming pass
+ORL,rename,community,40900-SD007-02,Rescue & Coloma,Sacramento naming pass (check)
+ORL,rename,community,40900-SD007-03,Shingle Springs,Sacramento naming pass (check)
+ORL,rename,community,40900-SD007-04,Georgetown & Garden Valley,Sacramento naming pass
+ORL,rename,community,40900-SD007-05,Pollock Pines & Camino,Sacramento naming pass
+ORL,rename,community,40900-SD007-06,Pleasant Valley & Somerset,Sacramento naming pass (check)
+ORL,rename,community,40900-SD007-08,South Lake Tahoe,Sacramento naming pass
+ORL,rename,community,06113-11302-01,Broderick & Bryte,Sacramento naming pass (check)
+ORL,rename,community,06113-11302-06,Southport,Sacramento naming pass
+ORL,rename,community,06061-06102-02,Twelve Bridges,Sacramento naming pass
+ORL,rename,community,40900-SD016-02,Downtown Lincoln,Sacramento naming pass (check)
+ORL,rename,community,40900-SD016-03,Lincoln Crossing,Sacramento naming pass
+ORL,rename,community,40900-SD016-04,Sun City Lincoln Hills,Sacramento naming pass
+ORL,rename,community,06061-06101-03,Woodcreek Oaks,Sacramento naming pass (check)
+ORL,rename,community,06061-06101-05,Roseville (Sunrise Avenue),Sacramento naming pass (check)
+ORL,rename,community,06061-06101-06,Roseville (Maidu Park),Sacramento naming pass (check)
+ORL,rename,community,40900-SD016-01,Sierra Vista & Creekview,Sacramento naming pass (check)
+ORL,rename,community,40900-SD017-01,Westpark & Fiddyment Farm,Sacramento naming pass
+ORL,rename,community,40900-SD017-02,Sun City Roseville & Crocker Ranch,Sacramento naming pass (check)
+ORL,rename,community,40900-SD017-03,Diamond Oaks,Sacramento naming pass (check)
+ORL,rename,community,40900-SD017-04,Downtown Roseville & Cirby Side,Sacramento naming pass (check)
+ORL,rename,community,40900-SD017-05,Roseville (Washington Boulevard),Sacramento naming pass (check)
+ORL,rename,community,06061-06102-03,Stanford Ranch & Whitney Ranch,Sacramento naming pass
+ORL,rename,community,06061-06102-04,Whitney Oaks & Clover Valley,Sacramento naming pass (check)
+ORL,rename,community,06061-06102-05,Downtown Rocklin & Sierra College,Sacramento naming pass (check)
+ORL,rename,community,06061-06103-08,Tahoe City,Sacramento naming pass (check)
+ORL,rename,community,06113-11302-04,Downtown Davis,Sacramento naming pass (check)
+ORL,rename,community,40900-SD013-01,North Davis & West Village,Sacramento naming pass (check)
+ORL,rename,community,40900-SD013-03,Mace Ranch & South Davis,Sacramento naming pass (check)
+ORL,rename,community,40900-SD012-03,Woodland (West Main Street),Sacramento naming pass (check)
+ORL,rename,community,40900-SD012-04,Downtown Woodland,Sacramento naming pass (check)
+ORL,rename,community,40900-SD012-05,Woodland (Fairgrounds),Sacramento naming pass (check)
+ORL,rename,community,40900-SD012-06,Woodland (Gibson Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD012-07,Spring Lake,Sacramento naming pass (check)
+ORL,rename,community,06067-02-06701-03,Citrus Heights (Old Auburn Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD001-01,Citrus Heights (Arcade Creek),Sacramento naming pass (check)
+ORL,rename,community,40900-SD001-02,Citrus Heights (Antelope Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD001-03,Citrus Heights (Rusch Park),Sacramento naming pass (check)
+ORL,rename,community,40900-SD001-04,Citrus Heights (San Juan Avenue),Sacramento naming pass (check)
+ORL,rename,community,40900-SD001-05,Citrus Heights (Sunrise Mall),Sacramento naming pass
+ORL,rename,community,40900-SD001-06,Citrus Heights (Sunrise Boulevard),Sacramento naming pass (check)
+ORL,rename,community,06067-03-06712-01,Orangevale (Hazel Avenue),Sacramento naming pass
+ORL,rename,community,40900-SD002-01,Fair Oaks,Sacramento naming pass
+ORL,rename,community,40900-SD002-02,Orangevale (Kenneth Avenue),Sacramento naming pass (check)
+ORL,rename,community,06067-03-06712-02,American River Canyon,Sacramento naming pass (check)
+ORL,rename,community,06067-03-06712-03,Briggs Ranch,Sacramento naming pass (check)
+ORL,rename,community,06067-03-06712-05,Natoma Station & Folsom Ranch,Sacramento naming pass (check)
+ORL,rename,community,06067-03-06712-06,Empire Ranch & Broadstone,Sacramento naming pass (check)
+ORL,rename,community,40900-SD008-01,Arden-Arcade (Howe Avenue),Sacramento naming pass (check)
+ORL,rename,community,40900-SD008-02,Arden-Arcade (Fulton Avenue),Sacramento naming pass (check)
+ORL,rename,community,40900-SD008-03,Sierra Oaks,Sacramento naming pass (check)
+ORL,rename,community,40900-SD008-04,Del Paso Manor,Sacramento naming pass (check)
+ORL,rename,community,40900-SD008-05,Arden Park & Wilhaggin,Sacramento naming pass (check)
+ORL,rename,community,40900-SD008-07,Arden-Arcade (Del Paso Country Club),Sacramento naming pass (check)
+ORL,rename,community,06067-02-06703-04,Carmichael (Arden Way),Sacramento naming pass (check)
+ORL,rename,community,06067-02-06703-05,Carmichael (Ancil Hoffman Park),Sacramento naming pass (check)
+ORL,rename,community,40900-SD010-01,Carmichael (Manzanita Avenue),Sacramento naming pass (check)
+ORL,rename,community,06067-01-06715-01,Laguna,Sacramento naming pass (check)
+ORL,rename,community,06067-01-06715-02,Laguna West & East Franklin,Sacramento naming pass (check)
+ORL,rename,community,06067-01-06715-03,Laguna Ridge,Sacramento naming pass
+ORL,rename,community,06067-01-06715-04,Elk Grove (Elk Grove Boulevard),Sacramento naming pass (check)
+ORL,rename,community,06067-01-06716-02,Elk Grove (Elk Grove-Florin Road),Sacramento naming pass (check)
+ORL,rename,community,06067-01-06716-04,Old Town Elk Grove & Fallbrook,Sacramento naming pass (check)
+ORL,rename,community,40900-SD024-01,Sheldon & East Elk Grove,Sacramento naming pass (check)
+ORL,rename,community,06067-02-06706-02,Antelope (Walerga Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-02,Antelope (Elverta Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-07,Antelope (Roseville Road),Sacramento naming pass (check)
+ORL,rename,community,06067-02-06704-01,North Highlands (Elkhorn Boulevard),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-03,North Highlands (Watt Avenue),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-04,Foothill Farms (Antelope Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-05,Foothill Farms (Diablo Drive),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-06,North Highlands (Madison Avenue),Sacramento naming pass (check)
+ORL,rename,community,40900-SD009-08,Foothill Farms (Auburn Boulevard),Sacramento naming pass (check)
+ORL,rename,community,40900-SD011-01,Rancho Cordova (Bradshaw Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD011-02,Rancho Cordova (Hagan Park),Sacramento naming pass (check)
+ORL,rename,community,40900-SD011-03,Rancho Cordova (Coloma Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD011-04,Rancho Cordova (Zinfandel),Sacramento naming pass (check)
+ORL,rename,community,40900-SD011-05,Gold River & Anatolia,Sacramento naming pass
+ORL,rename,community,06067-02-06705-01,North Natomas (Del Paso Road),Sacramento naming pass (check)
+ORL,rename,community,06067-02-06705-02,Westlake,Sacramento naming pass (check)
+ORL,rename,community,06067-02-06705-03,Natomas Park,Sacramento naming pass (check)
+ORL,rename,community,06067-02-06705-04,Regency Park & Gateway Park,Sacramento naming pass (check)
+ORL,rename,community,06067-02-06705-05,South Natomas (Garden Highway),Sacramento naming pass (check)
+ORL,rename,community,40900-SD020-01,South Natomas (Truxel Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD022-01,Gardenland & Woodlake,Sacramento naming pass (check)
+ORL,rename,community,40900-SD022-03,Northgate,Sacramento naming pass (check)
+ORL,rename,community,06067-01-06709-02,Greenhaven,Sacramento naming pass (check)
+ORL,rename,community,06067-01-06709-03,South Land Park,Sacramento naming pass (check)
+ORL,rename,community,06067-01-06709-06,Valley Hi (Cosumnes River College),Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-01,Pocket (Riverside Boulevard),Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-02,Pocket (Garcia Bend),Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-03,Meadowview (Pannell Community Center),Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-04,Golf Course Terrace,Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-05,Meadowview (Mack Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-06,South Sacramento (Franklin Boulevard),Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-07,North Laguna,Sacramento naming pass (check)
+ORL,rename,community,40900-SD025-08,Valley Hi (Center Parkway),Sacramento naming pass (check)
+ORL,rename,community,40900-SD021-01,Land Park,Sacramento naming pass
+ORL,rename,community,40900-SD021-02,Downtown,Sacramento naming pass
+ORL,rename,community,40900-SD021-03,Southside Park & Newton Booth,Sacramento naming pass (check)
+ORL,rename,community,40900-SD022-02,Midtown & River District,Sacramento naming pass (check)
+ORL,rename,community,40900-SD026-01,Hollywood Park & Little Pocket,Sacramento naming pass (check)
+ORL,rename,community,40900-SD026-02,Curtis Park,Sacramento naming pass
+ORL,rename,community,40900-SD021-04,East Sacramento,Sacramento naming pass
+ORL,rename,community,40900-SD021-05,River Park & Campus Commons,Sacramento naming pass (check)
+ORL,rename,community,40900-SD021-06,College Greens,Sacramento naming pass (check)
+ORL,rename,community,40900-SD026-04,Oak Park,Sacramento naming pass
+ORL,rename,community,40900-SD026-05,Tahoe Park & Elmhurst,Sacramento naming pass (check)
+ORL,rename,community,40900-SD026-06,Fruitridge Manor & Avondale,Sacramento naming pass (check)
+ORL,rename,community,06067-02-06706-05,Del Paso Heights & Robla,Sacramento naming pass
+ORL,rename,community,40900-SD022-04,Noralto,Sacramento naming pass (check)
+ORL,rename,community,40900-SD022-05,Hagginwood,Sacramento naming pass (check)
+ORL,rename,community,40900-SD022-06,Swanston & Old North Sacramento,Sacramento naming pass (check)
+ORL,rename,community,40900-SD023-01,Fruitridge Pocket,Sacramento naming pass
+ORL,rename,community,40900-SD023-04,Florin (Stockton Boulevard),Sacramento naming pass
+ORL,rename,community,40900-SD023-05,Florin (65th Street Expressway),Sacramento naming pass (check)
+ORL,rename,community,40900-SD023-06,Florin (Power Inn Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD023-07,Florin (Florin-Perkins Road),Sacramento naming pass (check)
+ORL,rename,community,06067-01-06716-03,Vineyard (Gerber Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD015-02,Vineyard (Elk Grove-Florin Road),Sacramento naming pass (check)
+ORL,rename,community,40900-SD015-03,Vineyard (Florin Road),Sacramento naming pass (check)
