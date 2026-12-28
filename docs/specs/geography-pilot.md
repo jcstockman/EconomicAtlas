@@ -502,7 +502,7 @@ sub-metros, 689 districts (686 outside Puerto Rico), 2,222 sub-districts, 13,681
 
 **Downstream** as in 3.31 (`OLD_RELEASE=3.31 NEW_RELEASE=3.32`, old units in `regions/pilot/base331/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Austin (115 areas; 90 renamed); list places moved only within Austin (Dimensional Fund Advisors to Steiner Ranch & West Lake Hills); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Austin (115 areas; 90 renamed); list places moved only within Austin (Dimensional Fund Advisors to Steiner Ranch & West Lake Hills); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v486-v492 (seven parts, the viewer code last), 2026-12-28.
 
 ## Geography release 3.31 (2026-12-28): the Pittsburgh review
 
