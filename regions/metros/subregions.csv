@@ -106,9 +106,10 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 38060-S11,38060,"Phoenix-Mesa-Chandler, AZ",East Valley & Pinal County,curated,kept,1774732,4,4,True,0.4435
 38060-S12,38060,"Phoenix-Mesa-Chandler, AZ",West Valley,curated,kept,1233332,2,2,True,0.2949
 38060-S13,38060,"Phoenix-Mesa-Chandler, AZ","Central, West & South Phoenix and Tempe",curated,kept,1071069,2,2,True,0.5182
-38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,curated,kept,786630,2,2,True,0.6257
-38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington & Clackamas Counties,curated,kept,1210864,6,2,True,0.6008
-38900-S03,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clark County & Vancouver,curated,kept,544788,2,1,False,0.5202
+38900-S01,38900,"Portland-Vancouver-Hillsboro, OR-WA",Portland,curated,kept,786631,3,3,True,0.6257
+38900-S02,38900,"Portland-Vancouver-Hillsboro, OR-WA",Washington County & Yamhill,curated,3.29 geography review,781198,5,2,True,0.5525
+38900-S03,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clark County & Vancouver,curated,kept,544788,3,2,True,0.5202
+38900-S04,38900,"Portland-Vancouver-Hillsboro, OR-WA",Clackamas County,curated,3.29 geography review,429665,2,1,False,0.3506
 40140-S07,40140,"Riverside-San Bernardino-Ontario, CA",West Valley,curated,kept,1021072,2,2,True,0.3204
 40140-S08,40140,"Riverside-San Bernardino-Ontario, CA",Western Riverside,curated,kept,1083037,3,3,True,0.34
 40140-S10,40140,"Riverside-San Bernardino-Ontario, CA",Southwest Riverside & San Jacinto Valley,curated,kept,978845,3,3,True,0.3204
@@ -120,9 +121,9 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,9,3,True,0.5654
 41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,kept,654341,2,2,True,0.5394
 41180-S09,41180,"St. Louis, MO-IL","South County, Jefferson & Franklin",curated,kept,504207,3,2,True,0.3481
-41700-S04,41700,"San Antonio-New Braunfels, TX",North & West San Antonio,curated,3.28 geography review,1220811,3,3,True,0.5119
-41700-S05,41700,"San Antonio-New Braunfels, TX",Central San Antonio & the South,curated,3.28 geography review,1035219,7,3,True,0.3897
-41700-S06,41700,"San Antonio-New Braunfels, TX",Northeast & Hill Country,curated,3.28 geography review,557110,5,2,True,0.2982
+41700-S04,41700,"San Antonio-New Braunfels, TX",North & West San Antonio,curated,kept,1220811,3,3,True,0.5119
+41700-S05,41700,"San Antonio-New Braunfels, TX",Central San Antonio & the South,curated,kept,1035219,7,3,True,0.3897
+41700-S06,41700,"San Antonio-New Braunfels, TX",Northeast & Hill Country,curated,kept,557110,5,2,True,0.2982
 41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA",Central San Diego,curated,kept,500725,1,1,False,0.2277
 41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,924461,2,2,True,0.4699
 41740-S07,41740,"San Diego-Chula Vista-Carlsbad, CA",Northern San Diego,curated,kept,826856,2,2,True,0.5118
