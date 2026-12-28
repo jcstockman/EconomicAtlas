@@ -37,15 +37,15 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 12260-D05,12260,"Augusta-Richmond County, GA-SC",,Augusta & Burke,curated,kept,230967,2,True,0.4928,False,South Augusta & Waynesboro; Augusta: Downtown & West Augusta,2,0
 12260-D06,12260,"Augusta-Richmond County, GA-SC",,Aiken & North Augusta,curated,kept,211323,2,True,0.5177,False,"Aiken, New Ellenton & Graniteville; North Augusta & Belvedere",2,0
 12260-D07,12260,"Augusta-Richmond County, GA-SC",,Columbia County & Thomson,curated,kept,198941,3,True,0.2956,False,"Grovetown, Harlem & Thomson; Martinez & Evans",2,0
-12420-D16,12420,"Austin-Round Rock-San Marcos, TX",12420-S07,"Lake Travis, Oak Hill & West Lake Hills",curated,3.32 geography review,295117,1,True,0.2016,False,"Lakeway, Bee Cave & Lago Vista; Steiner Ranch & West Lake Hills; Oak Hill, Manchaca & Shady Hollow",3,0
+12420-D16,12420,"Austin-Round Rock-San Marcos, TX",12420-S07,"Lake Travis, Oak Hill & West Lake Hills",curated,kept,295117,1,True,0.2016,False,"Lakeway, Bee Cave & Lago Vista; Steiner Ranch & West Lake Hills; Oak Hill, Manchaca & Shady Hollow",3,0
 12420-D17,12420,"Austin-Round Rock-San Marcos, TX",12420-S05,"Georgetown, Cedar Park & Leander",curated,kept,499882,1,True,0.2193,False,"Hutto & Taylor; Liberty Hill & Santa Rita Ranch; Georgetown; Cedar Park; Leander; Sun City, Berry Creek & Jarrell",6,0
-12420-D18,12420,"Austin-Round Rock-San Marcos, TX",12420-S08,"Pflugerville, Manor & Del Valle",curated,3.32 geography review,288163,2,True,0.1261,False,"Manor & Northeast Travis; Pflugerville & Wells Branch; Elroy, Del Valle & Hornsby Bend",3,0
+12420-D18,12420,"Austin-Round Rock-San Marcos, TX",12420-S08,"Pflugerville, Manor & Del Valle",curated,kept,288163,2,True,0.1261,False,"Manor & Northeast Travis; Pflugerville & Wells Branch; Elroy, Del Valle & Hornsby Bend",3,0
 12420-D19,12420,"Austin-Round Rock-San Marcos, TX",12420-S07,Hays County,curated,kept,304390,1,True,0.2317,False,Kyle & Buda; Dripping Springs & Wimberley; San Marcos,3,0
-12420-D20,12420,"Austin-Round Rock-San Marcos, TX",12420-S06,North & Northwest Austin,curated,3.32 geography review,229597,1,True,0.2006,False,Austin: North Lamar & North Burnet; West Austin,2,0
+12420-D20,12420,"Austin-Round Rock-San Marcos, TX",12420-S06,North & Northwest Austin,curated,kept,229597,1,True,0.2006,False,Austin: North Lamar & North Burnet; West Austin,2,0
 12420-D21,12420,"Austin-Round Rock-San Marcos, TX",12420-S05,Round Rock & Far North Austin,curated,kept,249838,1,True,0.1694,False,Round Rock; Austin: Far North Austin & Pond Springs,2,0
-12420-D22,12420,"Austin-Round Rock-San Marcos, TX",12420-S06,Central & East Austin,curated,3.32 geography review,256314,1,True,0.3891,False,"Austin: East Austin, Mueller & Springdale; Austin: Downtown, UT & Rosedale; Austin: Hyde Park & Crestview",3,0
-12420-D23,12420,"Austin-Round Rock-San Marcos, TX",12420-S06,South Austin & Montopolis,curated,3.32 geography review,323586,1,True,0.2176,False,"Austin: South Austin & Barton Hills; Austin: Riverside, Montopolis & Onion Creek",2,0
-12420-D24,12420,"Austin-Round Rock-San Marcos, TX",12420-S08,Bastrop & Caldwell Counties,curated,3.32 geography review,174058,2,True,0.1803,True,"Bastrop, Lockhart & Luling",1,0
+12420-D22,12420,"Austin-Round Rock-San Marcos, TX",12420-S06,Central & East Austin,curated,kept,256314,1,True,0.3891,False,"Austin: East Austin, Mueller & Springdale; Austin: Downtown, UT & Rosedale; Austin: Hyde Park & Crestview",3,0
+12420-D23,12420,"Austin-Round Rock-San Marcos, TX",12420-S06,South Austin & Montopolis,curated,kept,323586,1,True,0.2176,False,"Austin: South Austin & Barton Hills; Austin: Riverside, Montopolis & Onion Creek",2,0
+12420-D24,12420,"Austin-Round Rock-San Marcos, TX",12420-S08,Bastrop & Caldwell Counties,curated,kept,174058,2,True,0.1803,True,"Bastrop, Lockhart & Luling",1,0
 12540-D07,12540,"Bakersfield-Delano, CA",,"Bakersfield: Downtown, Westside & Oildale",curated,kept,322058,1,True,0.3983,False,"Bakersfield: Downtown, Westside & Rosedale; Bakersfield: Southwest & Old River; Oildale",3,0
 12540-D08,12540,"Bakersfield-Delano, CA",,"East Bakersfield, East Niles & Arvin",curated,kept,312889,1,True,0.3429,False,"East Niles, Hillcrest & Potomac Park; Bakersfield: Southeast & Wible Orchard; Bakersfield: East & Northeast; Arvin, Lamont & Weedpatch; Bakersfield: Mayfair & La Cresta",5,0
 12540-D09,12540,"Bakersfield-Delano, CA",,"Delano, Wasco & Shafter",curated,kept,160179,1,True,0.3905,False,"Delano, Wasco & McFarland; Shafter, Taft & Lost Hills",2,0
@@ -292,13 +292,13 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 29540-D05,29540,"Lancaster, PA",,Lancaster & the Southern End,curated,kept,191033,1,True,0.3311,False,"Millersville, Quarryville & Strasburg; Lampeter & Lancaster Township; Lancaster",3,0
 29540-D06,29540,"Lancaster, PA",,Northeast Lancaster County,curated,kept,136878,1,True,0.4015,False,"Ephrata, New Holland & Cocalico",1,0
 29820-D20,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Enterprise & South Paradise,curated,kept,279877,1,True,0.1577,False,West & Central Enterprise; East Enterprise & Mountain's Edge; South Paradise,3,0
-29820-D21,29820,"Las Vegas-Henderson-North Las Vegas, NV",,"Las Vegas: Downtown, Charleston & Summerlin",curated,kept,466283,1,True,0.2634,False,Las Vegas: Summerlin & Lone Mountain; Las Vegas: Charleston & Twin Lakes; Las Vegas: Downtown & East Las Vegas,3,0
+29820-D21,29820,"Las Vegas-Henderson-North Las Vegas, NV",,"Las Vegas: Downtown, Charleston & Rancho",curated,3.33 geography review,365992,1,True,0.2351,False,"Las Vegas: Charleston & Twin Lakes; Las Vegas: Downtown & East Las Vegas; Rancho, Lone Mountain & Twin Lakes",3,0
 29820-D22,29820,"Las Vegas-Henderson-North Las Vegas, NV",,"Henderson, Boulder City & Rural Clark",curated,kept,428078,1,True,0.2762,False,"Henderson: East & Lake Las Vegas; Central Henderson & Boulder City; Henderson: Northeast; Mesquite, Laughlin & Moapa Valley",4,0
 29820-D23,29820,"Las Vegas-Henderson-North Las Vegas, NV",,North Las Vegas,curated,kept,296079,1,True,0.1259,False,North Las Vegas: North; North Las Vegas: South,2,0
-29820-D24,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Sunrise Manor & Whitney,curated,kept,268068,1,True,0.0839,False,Sunrise Manor: Central & Nellis; Sunrise Manor: South; Whitney,3,0
+29820-D24,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Sunrise Manor & Whitney,curated,kept,268069,1,True,0.0839,False,Sunrise Manor: Central & Nellis; Sunrise Manor: South; Whitney,3,0
 29820-D25,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Spring Valley,curated,kept,262963,1,True,0.1502,False,West Spring Valley & Summerlin South; East Spring Valley,2,0
-29820-D26,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Northwest Las Vegas,curated,kept,225675,1,True,0.1089,False,Las Vegas: Centennial Hills & Rancho,1,0
-29820-D27,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Paradise & Winchester,curated,kept,180203,1,True,0.4006,False,East Paradise; Northwest Paradise & Winchester; Winchester,3,0
+29820-D26,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Summerlin & Centennial Hills,curated,3.33 geography review,325965,1,True,0.1351,False,Las Vegas: Summerlin & Lone Mountain; Centennial Hills & Tule Springs,2,0
+29820-D27,29820,"Las Vegas-Henderson-North Las Vegas, NV",,Paradise & Winchester,curated,kept,180203,1,True,0.4006,False,East Paradise; The Strip & Winchester,2,0
 30460-D04,30460,"Lexington-Fayette, KY",,Lexington-Fayette,curated,kept,329751,1,True,0.659,False,Lexington: Downtown & Southwest; Lexington: South Side; Lexington: East & Northeast,3,0
 30460-D05,30460,"Lexington-Fayette, KY",,"Georgetown, Winchester & Paris",curated,kept,120393,3,True,0.3739,False,Georgetown & Scott County; Winchester & Paris,2,0
 30460-D06,30460,"Lexington-Fayette, KY",,Nicholasville & Versailles,curated,kept,85030,2,True,0.2841,True,"Nicholasville, Versailles & Wilmore",1,0
