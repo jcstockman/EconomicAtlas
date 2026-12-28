@@ -503,7 +503,7 @@ sub-metros, 688 districts (685 outside Puerto Rico), 2,220 sub-districts, 13,681
 
 **Downstream** as in 3.30 (`OLD_RELEASE=3.30 NEW_RELEASE=3.31`, old units in `regions/pilot/base330/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Pittsburgh (all 158 areas, which now carry a sub-metro; 31 renamed); list places moved only within Pittsburgh (Butler County Airport to Butler, Middlesex & Buffalo; the Port of Pittsburgh's share from the dissolved McKees Rocks sub-district to Ross, Shaler & Bellevue); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Pittsburgh (all 158 areas, which now carry a sub-metro; 31 renamed); list places moved only within Pittsburgh (Butler County Airport to Butler, Middlesex & Buffalo; the Port of Pittsburgh's share from the dissolved McKees Rocks sub-district to Ross, Shaler & Bellevue); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v479-v485 (seven parts, the viewer code last), 2026-12-28.
 
 ## Geography release 3.30 (2026-12-28): the Sacramento review, the first mid-size metro with sub-metros
 
