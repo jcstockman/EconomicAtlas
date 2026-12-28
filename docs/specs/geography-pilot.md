@@ -502,7 +502,7 @@ sub-metros, 688 districts (685 outside Puerto Rico), 2,221 sub-districts, 13,681
 
 **Downstream** as in 3.29 (`OLD_RELEASE=3.29 NEW_RELEASE=3.30`, old units in `regions/pilot/base329/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Sacramento (all 152 areas, which now carry a sub-metro; 123 renamed); list places moved only into Sacramento's new sub-districts (Lake Tahoe Airport to South Lake Tahoe); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Sacramento (all 152 areas, which now carry a sub-metro; 123 renamed); list places moved only into Sacramento's new sub-districts (Lake Tahoe Airport to South Lake Tahoe); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v472-v478 (seven parts, the viewer code last), 2026-12-28.
 
 ## Geography release 3.29 (2026-12-28): the Portland review
 
