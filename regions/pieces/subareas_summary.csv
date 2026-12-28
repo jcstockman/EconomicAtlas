@@ -1604,11 +1604,11 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 38060-SD061,04013-32,04013,Phoenix: Paradise Valley Village,,subdistrict,,133330,138218,70432,0,38060-D34,04013-32
 38060-SD062,04013-30,04013,Phoenix: South Mountain,,subdistrict,,133870,138777,73745,0,38060-D39,04013-30
 38060-SD063,04013-34,04013,"Anthem, New River & North Gateway",,subdistrict,,77579,80691,17896,0,38060-D41,04013-34
-38300-SD003,42129-01,42129,"Murrysville, New Kensington & Lower Burrell",,subdistrict,,89975,88252,27674,0,38300-D19,42129-01
+38300-SD003,42129-01,42129,"Murrysville, Vandergrift & Salem",,subdistrict,,61275,60405,20418,0,38300-D19,42129-01
 38300-SD004,42005,42005,"Kittanning, East Franklin & Manor",,subdistrict,,65558,63698,16147,0,38300-D21,42005
-38300-SD012,42073,42073,"New Castle, Neshannock & Shenango",,subdistrict,,86070,83911,26810,0,38300-D21,42073
-38300-SD025,42003-08,42003,"West Deer, Richland & Harrison",,subdistrict,,104183,101177,55204,0,38300-D20,42003-08
-38300-SD026,42003-08,42003,"Penn Hills, Monroeville & Plum",,subdistrict,,99970,97054,39111,0,38300-D20,42003-08
+38300-SD012,42073,42073,"New Castle, Neshannock & Shenango",,subdistrict,,86070,83911,26810,0,38300-D26,42073
+38300-SD025,42003-15,42003,"Fox Chapel, Harrison & New Kensington",,subdistrict,,132883,129024,62460,0,38300-D20,42003-15;42129-03
+38300-SD026,42003-16,42003,Monroeville & Plum,,subdistrict,,58911,56798,30603,0,38300-D23,42003-16
 38300-SD027,42003-05,42003,"Pittsburgh: Downtown, North & South Sides",,subdistrict,,147664,149464,170437,0,38300-D17,42003-05
 38300-SD028,42003-05,42003,Pittsburgh: Oakland & Squirrel Hill,,subdistrict,,158701,160873,133327,0,38300-D17,42003-05
 38300-SD029,42051,42051,"Uniontown, Masontown & South Union",,subdistrict,,43496,41500,14972,0,38300-D19,42051
@@ -1616,23 +1616,22 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 38300-SD031,42051,42051,"Connellsville, Dunbar & North Union",,subdistrict,,85308,81521,22399,0,38300-D19,42051
 38300-SD032,42129-01,42129,"Greensburg, Hempfield & North Huntingdon",,subdistrict,,107453,106044,53001,0,38300-D19,42129-01
 38300-SD033,42129-01,42129,"Jeannette, Penn Township & Trafford",,subdistrict,,38647,38164,9523,0,38300-D19,42129-01
-38300-SD034,42003-08,42003,"McCandless, Allison Park & Pine",,subdistrict,,114221,111469,58004,0,38300-D20,42003-08
-38300-SD035,42003-08,42003,"Ross, Shaler & West View",,subdistrict,,69865,68192,23247,0,38300-D20,42003-08
-38300-SD036,42019,42019,"Adams, Zelienople & Slippery Rock",,subdistrict,,108553,112535,39706,0,38300-D21,42019
-38300-SD037,42019,42019,Cranberry Township,,subdistrict,,33093,34588,28756,0,38300-D21,42019
-38300-SD038,42019,42019,"Butler, Middlesex & Buffalo",,subdistrict,,52117,53046,21834,0,38300-D21,42019
+38300-SD034,42003-15,42003,"McCandless, Allison Park & Pine",,subdistrict,,114221,111469,58004,0,38300-D20,42003-15
+38300-SD035,42003-15,42003,"Ross, Shaler & Bellevue",,subdistrict,,88489,85912,29846,0,38300-D20,42003-15
+38300-SD036,42019,42019,Slippery Rock & Chicora,,subdistrict,,44482,46285,10091,0,38300-D21,42019
+38300-SD037,42019,42019,"Cranberry, Adams & Zelienople",,subdistrict,,75532,78229,45847,0,38300-D21,42019
+38300-SD038,42019,42019,"Butler, Middlesex & Buffalo",,subdistrict,,73749,75655,34358,0,38300-D21,42019
 38300-SD039,42125,42125,"Canonsburg, Cecil & Chartiers",,subdistrict,,83129,84222,36821,0,38300-D22,42125
 38300-SD040,42125,42125,"Washington, North & South Strabane",,subdistrict,,40342,41068,26767,0,38300-D22,42125
 38300-SD041,42125,42125,"Peters Township, McMurray & Monongahela",,subdistrict,,37845,38348,11920,0,38300-D22,42125
 38300-SD042,42125,42125,"Charleroi, Monessen & Donora",,subdistrict,,68175,66942,21162,0,38300-D22,42125;42129-02
-38300-SD043,42003-09,42003,"Jefferson Hills, Clairton & Elizabeth",,subdistrict,,73219,71177,20185,0,38300-D23,42003-09
-38300-SD044,42003-09,42003,"McKeesport, West Mifflin & Munhall",,subdistrict,,76697,73399,36611,0,38300-D23,42003-09
-38300-SD045,42003-09,42003,"Wilkinsburg, Swissvale & Forest Hills",,subdistrict,,64546,61692,20735,0,38300-D23,42003-09
-38300-SD046,42003-13,42003,"Moon, Robinson & North Fayette",,subdistrict,,73389,71716,75932,0,38300-D26,42003-13
-38300-SD047,42003-13,42003,"McKees Rocks, Bellevue & Avalon",,subdistrict,,39671,38171,14636,0,38300-D26,42003-13
-38300-SD048,42003-12,42003,"Upper St. Clair, South Fayette & Bridgeville",,subdistrict,,54545,53291,25529,0,38300-D25,42003-12
-38300-SD049,42003-12,42003,"Mount Lebanon, Scott & Carnegie",,subdistrict,,83440,80852,35225,0,38300-D25,42003-12
-38300-SD050,42003-12,42003,"Bethel Park, Baldwin & Whitehall",,subdistrict,,90467,86508,28240,0,38300-D25,42003-12
+38300-SD043,42003-16,42003,"Jefferson Hills, Clairton & Elizabeth",,subdistrict,,59492,57719,18309,0,38300-D23,42003-16
+38300-SD044,42003-16,42003,"McKeesport, West Mifflin & Munhall",,subdistrict,,76697,73399,36611,0,38300-D23,42003-16
+38300-SD045,42003-16,42003,"Wilkinsburg, Penn Hills & Swissvale",,subdistrict,,105605,101947,29243,0,38300-D23,42003-16
+38300-SD046,42003-14,42003,"Moon, Robinson & McKees Rocks",,subdistrict,,94436,92168,83969,0,38300-D25,42003-14
+38300-SD048,42003-14,42003,"Upper St. Clair, South Fayette & Bridgeville",,subdistrict,,54545,53291,25529,0,38300-D25,42003-14
+38300-SD049,42003-14,42003,"Mount Lebanon, Scott & Carnegie",,subdistrict,,83440,80852,35225,0,38300-D25,42003-14
+38300-SD050,42003-14,42003,"Bethel Park, Baldwin & Whitehall",,subdistrict,,104194,99966,30116,0,38300-D25,42003-14
 38300-SD051,42007,42007,"Aliquippa, Ambridge & Beaver",,subdistrict,,114614,113026,36221,0,38300-D26,42007
 38300-SD052,42007,42007,"Beaver Falls, Chippewa & New Sewickley",,subdistrict,,53601,53006,14675,0,38300-D26,42007
 38860-SD002,23005,23005,Portland,,subdistrict,,67296,68778,79054,0,38860-D02,23005

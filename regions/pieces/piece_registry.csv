@@ -1113,12 +1113,15 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 42003-05,42003,42003141400,Pittsburgh,active,3.0,3.0: a district part of its county (geography release 3.0)
 42003-06,42003,42003526101,"Penn Hills, Monroeville & Allegheny Valley",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 42003-07,42003,42003491101,"Baldwin, West Mifflin & McKeesport",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-42003-08,42003,42003409001,"North Hills, Allegheny Valley & Penn Hills",active,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match)
-42003-09,42003,42003491101,Mon Valley & Wilkinsburg,active,3.1,3.1: a district part of its county (geography release 3.1)
+42003-08,42003,42003409001,"North Hills, Allegheny Valley & Penn Hills",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: re-cut at the 3.2 district lines (kept ID: 90% match); 3.31: retired in the geography 3.31 re-cut
+42003-09,42003,42003491101,Mon Valley & Wilkinsburg,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.31: retired in the geography 3.31 re-cut
 42003-10,42003,42003456003,"Moon, McKees Rocks & Upper St. Clair",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
 42003-11,42003,42003477300,South Hills,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-42003-12,42003,42003456003,South Hills,active,3.2,3.2: a district part of its county (geography release 3.2)
-42003-13,42003,42003451300,"Moon, Robinson & North Fayette",active,3.2,3.2: a district part of its county (geography release 3.2)
+42003-12,42003,42003456003,South Hills,retired,3.2,3.2: a district part of its county (geography release 3.2); 3.31: retired in the geography 3.31 re-cut
+42003-13,42003,42003451300,"Moon, Robinson & North Fayette",retired,3.2,3.2: a district part of its county (geography release 3.2); 3.31: retired in the geography 3.31 re-cut
+42003-14,42003,42003456003,South & West Hills,active,3.31,3.31: a district part of its county (geography release 3.31)
+42003-15,42003,42003409001,North Hills & Allegheny Valley,active,3.31,3.31: a district part of its county (geography release 3.31)
+42003-16,42003,42003491101,Mon Valley & Eastern Suburbs,active,3.31,3.31: a district part of its county (geography release 3.31)
 42071-01,42071,42071012601,"Ephrata, Lititz & Hempfield",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 42071-02,42071,42071014000,Lancaster City & Southern End,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 42071-03,42071,42071010502,Northwest Lancaster County,active,3.1,3.1: a district part of its county (geography release 3.1)
@@ -1146,8 +1149,9 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 42101-06,42101,42101019100,Philadelphia: North & Northwest,active,3.1,3.1: a district part of its county (geography release 3.1)
 42101-07,42101,42101009000,"Philadelphia: Center City, West & South",active,3.1,3.1: a district part of its county (geography release 3.1)
 42101-08,42101,42101035500,Philadelphia: Northeast,active,3.1,3.1: a district part of its county (geography release 3.1)
-42129-01,42129,42129802304,"Greensburg, Hempfield & North Huntingdon",active,3.2,3.2: a district part of its county (geography release 3.2)
+42129-01,42129,42129802304,"Greensburg, Hempfield & North Huntingdon",active,3.2,3.2: a district part of its county (geography release 3.2); 3.31: re-cut at the 3.31 district lines (kept ID: 90% match)
 42129-02,42129,42129805903,Rostraver & Monessen,active,3.2,3.2: a district part of its county (geography release 3.2); 3.3.1: renamed (naming review 2026-12-19)
+42129-03,42129,42129801100,"Fox Chapel, Harrison & New Kensington",active,3.31,3.31: a district part of its county (geography release 3.31)
 44005-01,44005,44005040400,"Newport, Portsmouth & Middletown",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 44005-02,44005,44005041300,Kent & South County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 44007-01,44007,44007002400,Providence,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
