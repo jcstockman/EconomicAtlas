@@ -2523,9 +2523,10 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 41047,Marion County,In step,led by Health care,164310,172398,4.9,-0.7,In step,Health care,Other services,,-869,509,947,376,690,9537,1314,196,1044,884,-218,775,-2347,-4750,2024
 41049,Morrow County,Strong growth,broad gains,5454,6252,14.6,9.0,Broad-based growth,Information,Energy & resources,,152,-136,40,371,-8,-33,29,41,-15,16,61,205,76,-1,2024
 41051-03,Southwest Hills (Multnomah County),Too few jobs,,296,287,,,Too few jobs,,,,,,,,,,,,,,,,,,
-41051-04,"Gresham, East & North Portland",Lagging,led by Health care,217121,220107,1.4,-4.2,Lagging,Health care,Manufacturing,,-4248,142,1510,755,-17,4390,961,-2173,2604,-16,-495,164,783,-1374,2024
-41051-05,Portland: Westside & Southeast,Declining,broad losses,314023,294684,-6.2,-11.8,Shrinking (broad),Health care,Business services,,-2059,224,314,-1090,-4858,2352,-2584,-4382,676,313,-3049,1594,-5003,-1787,2024
 41051-06,Lake Oswego (Multnomah County),In step,led by Education,2182,2363,8.3,2.7,In step,Education,Business services,,0,0,10,19,14,-15,115,-5,5,0,1,9,-23,51,2024
+41051-07,East Portland & Gresham,Lagging,led by Logistics & wholesale,135435,138936,2.6,-3.0,Lagging,Logistics & wholesale,Manufacturing,,-1600,139,174,399,-404,2765,1730,-1404,3213,184,-229,-87,22,-1401,2024
+41051-08,"Portland: Downtown, North & Inner Northeast",Declining,broad losses,260462,243626,-6.5,-12.1,Shrinking (broad),Health care,Visitor,,-3229,87,-1275,-912,-3245,3066,-2626,-4798,-113,169,-1933,1303,-2232,-1098,2024
+41051-09,Portland: Southeast & Central Northeast,Declining,losses in Business services,135247,132229,-2.2,-7.8,Shrinking (Business services),Professional services,Business services,,-1478,140,2925,178,-1226,911,-727,-353,180,-56,-1382,542,-2010,-662,2024
 41053,Polk County,Growth,led by Education,19564,21400,9.4,3.8,Led by Education,Education,Manufacturing,,-666,-197,215,19,102,965,1032,224,-115,337,142,107,-98,-231,2024
 41055,Sherman County,Too few jobs,,738,807,,,Too few jobs,,,,,,,,,,,,,,,,,,
 41057,Tillamook County,Declining,losses in Visitor,9730,9633,-1.0,-6.6,Shrinking (Visitor),Education,Visitor,,-15,-46,-3,33,5,-115,139,-176,31,83,84,-7,-10,-100,2024
@@ -2533,7 +2534,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 41061,Union County,Declining,losses in Education,10454,9794,-6.3,-11.9,Shrinking (Education),Energy & resources,Education,,-100,102,69,2,63,88,-659,-56,54,-160,16,29,43,-151,2024
 41063,Wallowa County,Growth,broad gains,2667,2920,9.5,3.9,Broad-based growth,Finance & real estate,Health care,,1,-28,1,20,87,-37,29,23,6,27,52,46,13,13,2024
 41065,Wasco County,Lagging,led by Energy & resources,10027,10137,1.1,-4.5,Lagging,Energy & resources,Other services,,-153,158,27,129,-46,158,11,-39,62,31,-20,27,-1,-234,2024
-41067,Washington County,In step,broad gains,313542,325289,3.7,-1.8,In step,Health care,Education,,323,26,1590,-223,-261,3773,-959,-621,3749,647,1584,1527,1151,-559,2024
+41067-03,"Beaverton, Tigard, Tualatin & Bethany",In step,led by Business services,219383,227725,3.8,-1.8,In step,Business services,Manufacturing,,-1532,-122,859,-273,-369,2908,-657,-306,1439,172,1400,1081,4373,-631,2024
+41067-04,Hillsboro,In step,led by Logistics & wholesale,94159,97564,3.6,-2.0,In step,Logistics & wholesale,Business services,,1855,148,731,50,108,865,-302,-315,2310,475,184,446,-3222,72,2024
 41069,Wheeler County,Too few jobs,,338,378,,,Too few jobs,,,,,,,,,,,,,,,,,,
 41071,Yamhill County,In step,broad gains,36539,39254,7.4,1.8,In step,Health care,Other services,,-361,222,351,103,73,1326,439,86,138,138,301,44,233,-378,2024
 42001,Adams County,Declining,losses in Health care,32376,32069,-0.9,-6.5,Shrinking (Health care),Business services,Health care,,-261,14,141,89,111,-548,151,-60,-129,139,6,-45,181,-96,2024
@@ -3329,7 +3331,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 53005,Benton County,Growth,broad gains,88749,98300,10.8,5.2,Broad-based growth,Health care,Energy & resources,,293,-683,2111,-34,27,3641,559,143,636,461,355,657,1325,60,2024
 53007,Chelan County,In step,broad gains,40401,42023,4.0,-1.6,In step,Construction,Energy & resources,,125,-704,114,-73,133,379,-5,359,-95,506,-204,802,193,92,2024
 53009,Clallam County,Growth,broad gains,21940,23923,9.0,3.4,Broad-based growth,Government,Energy & resources,,-12,-20,138,-12,-6,428,63,130,60,739,22,89,289,75,2024
-53011,Clark County,Growth,broad gains,162390,182426,12.3,6.7,Broad-based growth,Health care,Retail,,274,79,2625,226,1525,7237,1240,983,1883,-40,-261,2951,1131,183,2024
+53011-01,"Vancouver, Camas & Washougal",Growth,broad gains,105887,115566,9.1,3.5,Broad-based growth,Health care,Retail,,-105,83,1495,-200,994,4472,964,710,340,5,-496,747,733,-63,2024
+53011-02,"Hazel Dell, Battle Ground & Skamania",Strong growth,broad gains,56503,66860,18.3,12.7,Broad-based growth,Health care,Government,,379,-4,1130,426,531,2765,276,273,1543,-45,235,2204,398,246,2024
 53013,Columbia County,Lagging,led by Health care,1208,1237,2.4,-3.2,Lagging,Health care,Manufacturing,,-54,0,-6,-2,4,107,-12,10,10,6,14,-31,-2,-15,2024
 53015,Cowlitz County,In step,broad gains,38442,40378,5.0,-0.6,In step,Logistics & wholesale,Visitor,,80,-165,391,-26,-42,333,190,-363,721,234,176,513,-136,30,2024
 53017,Douglas County,Growth,broad gains,10674,11665,9.3,3.7,Broad-based growth,Energy & resources,Logistics & wholesale,,209,301,-12,73,-41,165,19,135,-77,-3,-47,146,119,4,2024
