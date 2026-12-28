@@ -94,7 +94,7 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
 <div class="band"><div class="wrap">
   <div class="top">
     <div><h1>Sacramento boundaries</h1>
-      <p class="sub">Geography release 3.29 for the Sacramento metro (2.48M, no sub-metros), beside a <b>draft</b> of all six proposals: Folsom moved into an eastern district, the northeast suburbs split, Sacramento city in two districts, South Lake Tahoe apart from Placerville, Florin and Parkway joined, and the naming pass. Tinted areas are new or changed. Community areas show the proposed names.</p></div>
+      <p class="sub">Geography release 3.29 for the Sacramento metro (2.48M, no sub-metros today), beside a <b>draft</b> of all six proposals plus three new sub-metros: Folsom moved into an eastern district, the northeast suburbs split, Sacramento city in two districts, South Lake Tahoe apart from Placerville, Florin and Parkway joined, and the naming pass. Tinted areas are new or changed. Community areas show the proposed names.</p></div>
     <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
   </div>
   <div class="ctl">
@@ -248,10 +248,11 @@ function cmp() {
     </tbody></table><p class="muted">Spreads are the population-weighted standard deviation across a unit's community areas, averaged over units by residents: the 2024 presidential margin in points, and median household income on a log scale. Lower means more alike inside. Compactness runs from 0 (sprawling) to 1 (round). Bold marks the best.</p>`;
   const ch = k => Object.entries(D.scen[k].s).sort((a, b) => b[1].pop - a[1].pop).map(([, x]) => `<tr><td>${esc(x.name)}</td><td class="n">${big(x.pop)}</td><td>${x.same ? '' : 'changed'}</td></tr>`).join('');
   document.getElementById('cmpsi').innerHTML = `<ul class="muted" style="display:grid;gap:6px;padding-left:18px">
-    <li><b>Folsom east:</b> Folsom, Citrus Heights &amp; Orangevale (322k, vote spread 10.2, with Fair Oaks and Carmichael) and Elk Grove &amp; Galt (248k), in place of Elk Grove, Folsom &amp; Florin (477k, compactness 0.18, in two parts). Sacramento has no sub-metros (2.48M, under 2.5M).</li>
+    <li><b>Folsom east:</b> Folsom, Citrus Heights &amp; Orangevale (322k, vote spread 10.2, with Fair Oaks and Carmichael) and Elk Grove &amp; Galt (248k), in place of Elk Grove, Folsom &amp; Florin (477k, compactness 0.18, in two parts).</li>
     <li><b>Northeast suburbs split:</b> Arden-Arcade, North Highlands &amp; Antelope (254k) and Rancho Cordova, Vineyard &amp; Florin (267k, with Rosemont, Parkway and Lemon Hill; Vineyard is the only link between Florin and Rancho Cordova), in place of Arden-Arcade, Rancho Cordova &amp; Carmichael (614k).</li>
     <li><b>Sacramento city in two:</b> Downtown, Natomas &amp; North (266k) and East, Oak Park &amp; South (262k), in place of one district of 528k (compactness 0.20). Nine districts in place of six; largest 614k to 442k (Placer County, unchanged).</li>
     <li><b>Sub-districts:</b> South Lake Tahoe (30k, under the usual 35k: the basin sits across the Sierra) apart from Placerville, Diamond Springs &amp; Pollock Pines (97k), in place of one with a vote spread of 24.1; Florin, Parkway &amp; Lemon Hill (92k) in place of Florin (53k) and Parkway, Lemon Hill &amp; Fruitridge (39k).</li>
+    <li><b>Sub-metros (new rule, 2026-12-28):</b> metros of 1.5–2.5M get sub-metros where they divide naturally, each 350k+ with two or more districts. Sacramento &amp; Yolo County (752k: the city's two districts and Yolo across the river), Sacramento County Suburbs (1.09M: Arden-Arcade, Rancho Cordova, Folsom and Elk Grove) and Placer &amp; El Dorado Counties (634k).</li>
     <li><b>Names:</b> the community areas with compass-style or slashed names, from the naming pass.</li></ul>
     <div class="scroll"><table><thead><tr><th>Draft sub-metro</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:' + si)}</tbody></table></div>`;
 }

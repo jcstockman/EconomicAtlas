@@ -1,7 +1,7 @@
 """Checks on the built subregions and districts (docs/specs/subregions-districts.md); exits non-zero on any failure.
 
   coverage    every atlas unit in a covered CBSA (COVER+, OMB 2023, Vintage 2025) is in the crosswalk exactly once, no other unit is
-  nesting     each district lies in one CBSA and (in CBSAs of 2.5M+) one subregion; subregions only in CBSAs of 2.5M+
+  nesting     each district lies in one CBSA and (in CBSAs of 2.5M+, or 1.5-2.5M given sub-metros) one subregion; subregions only there
   sizes       subregions 0.6-3.5M (natural sub-metros of subregion_plan.csv, release 2.1: two or more districts, PLAN_LO-PLAN_HI
               0.5-4.5M); districts in the district view 0.35-1.5M (0.25M+ where drawn from community areas; 0.2M+ for a part standing alone,
               size_exception=True), and none of 0.95M+ (those are redrawn)
@@ -36,6 +36,10 @@ PLAN_LO, PLAN_HI = 450_000, 4_500_000   # natural sub-metros (release 2.1): a so
 # named exceptions (owner): sub-metros allowed under PLAN_LO with one district. 38900-S04 Clackamas County (430k), owner's
 # choice of 2026-12-28 in the Portland review (geography release 3.29): a county sub-metro 4% under the soft floor
 SM_EXCEPT = {"38900-S04"}
+# mid-size metros (owner, 2026-12-28): a covered metro of MID_LO-2.5M may have sub-metros where it divides naturally (a state line,
+# water, or county sectors around a core county), added metro by metro in its review; each of MID_PLAN_LO+ residents with two or
+# more districts (a part set off by a state line or water may have one district: a named exception in SM_EXCEPT)
+MID_LO, MID_PLAN_LO = 1_500_000, 350_000
 # 3.5 separation rule (owner, 2026-12-20): a part of a sub-metro across a state line, or on an island linked only by bridges
 # and ferries, stands as its own sub-metro at 450,000+ residents, with one district if need be (floor 500k -> 450k)
 
@@ -64,6 +68,8 @@ def main():
             cunits[cbsa_of[u["county_fips"]]].add(k)
     cpop = {c: sum(upop[k] for k in ks) for c, ks in cunits.items()}
     covered = {c for c in cunits if cpop[c] >= bm.COVER}; big = {c for c in covered if cpop[c] >= bm.BIG}
+    mid = {r["cbsa"] for r in S if r["cbsa"] in covered and MID_LO <= cpop[r["cbsa"]] < bm.BIG}   # mid-size metros given sub-metros
+    big |= mid
     fails = collections.defaultdict(list)
     V3 = bool(D) and "subdistricts" in D[0]   # geography release 3.0 (regions/pieces/release30.py)
     notes = []
@@ -144,10 +150,13 @@ def main():
     sview = {}
     for r in S:
         s_, p_ = r["subregion_id"], spop[r["subregion_id"]]
+        lo_ = MID_PLAN_LO if r["cbsa"] in mid else PLAN_LO
         if r["cbsa"] in plan:   # natural sub-metros (release 2.1)
-            if V3 and nsd[s_] < 2 and (PLAN_LO <= p_ <= PLAN_HI or s_ in SM_EXCEPT):   # 3.0: too small for two districts of the metro's floor
+            if r["cbsa"] in mid and (nsd[s_] < 2 and s_ not in SM_EXCEPT or not lo_ <= p_ <= PLAN_HI):
+                fails["sizes"].append(f"{s_} {p_:,}, {nsd[s_]} districts (mid-size metro)")
+            elif V3 and nsd[s_] < 2 and (lo_ <= p_ <= PLAN_HI or s_ in SM_EXCEPT):   # 3.0: too small for two districts of the metro's floor
                 notes.append(f"sizes: sub-metro {s_} ({r['name']}, {p_:,}) has one district")
-            elif nsd[s_] < 2 or not PLAN_LO <= p_ <= PLAN_HI:
+            elif nsd[s_] < 2 or not lo_ <= p_ <= PLAN_HI:
                 fails["sizes"].append(f"{s_} {p_:,}, {nsd[s_]} districts")
             sview[s_] = nsd[s_] >= 2
         else:
@@ -292,7 +301,7 @@ def main():
         print(f"{'FAIL' if fails[n] else 'ok  '} {n}" + (f": {len(fails[n])} - {fails[n][:3]}" if fails[n] else ""))
     for m in notes:
         print("note", m)
-    print(f"CBSAs {len(covered)} ({len(big)} of 2.5M+; {len(ccb)} drawn from {len(xc):,} community areas), units {len(ids)} "
+    print(f"CBSAs {len(covered)} ({len(big) - len(mid)} of 2.5M+, {len(mid)} mid-size with sub-metros; {len(ccb)} drawn from {len(xc):,} community areas), units {len(ids)} "
           f"({sum(r.get('split') == 'True' for r in xw)} split; {nsub_rows} subarea rows), districts {len(D)} "
           f"({sum(r['district_view'] == 'True' for r in D)} in the view), subregions {len(S)}")
     sys.exit(1 if any(fails.values()) else 0)

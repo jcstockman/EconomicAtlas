@@ -110,7 +110,7 @@ def levels(sc):
 def unit_info(u, base_members):
     cs = u['cs']; g = ugeom(cs)
     return {'name': u['name'], 'parent': u['parent'], 'pop': round(sum(POP[c] for c in cs)), 'n': len(cs),
-            'pp': round(pp(g), 3), 'parts': len(getattr(g, 'geoms', [g])),
+            'pp': round(pp(g), 3), 'parts': sum(1 for x in getattr(g, 'geoms', [g]) if x.area > 1e-6),
             'vote_sd': None if spread(cs, 'pres_margin_2024') is None else round(spread(cs, 'pres_margin_2024'), 1),
             'inc_sd': None if spread(cs, 'median_hh_income', True) is None else round(spread(cs, 'median_hh_income', True), 3),
             'same': tuple(sorted(cs)) in base_members}
@@ -155,6 +155,13 @@ def draft():
     # (3) Sacramento city in two
     sc['dn'][P + 'D23'] = 'Sacramento: Downtown, Natomas & North'
     new_d(sc, 'P-D-SS', 'Sacramento: East, Oak Park & South', '', [S('Sacramento: Oak Park & East Sacramento'), S('Sacramento: South Sacramento & Pocket')])
+    # (7) sub-metros (owner, 2026-12-28: mid-size metros of 1.5-2.5M get sub-metros where they divide naturally, 350k+ with two or
+    # more districts): the city with Yolo County across the river; Sacramento County's suburbs; Placer and El Dorado Counties
+    for k, nm, ds in (('P-S-SY', 'Sacramento & Yolo County', (P + 'D23', 'P-D-SS', P + 'D26')),
+                      ('P-S-SU', 'Sacramento County Suburbs', (P + 'D22', 'P-D-RC', 'P-D-FO', P + 'D24')),
+                      ('P-S-PE', 'Placer & El Dorado Counties', (P + 'D25', P + 'D27'))):
+        sc['sn'][k] = nm
+        for d in ds: sc['d2s'][d] = k
     cleanup(sc)
     return sc
 
