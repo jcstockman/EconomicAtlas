@@ -466,6 +466,44 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.32 (2026-12-28): the Austin review
+
+Source: the metro-by-metro review of Austin-Round Rock-San Marcos, TX (`regions/pilot/aus_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/FA9iXqm8xWiUraEbpN7PYf). The owner asked for all six
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out63/edits/a_austin.csv` (`aus_review/to_edits.py`), checked and applied by `fix63.py` (117 edits, 0
+errors). The first check found Georgetown & Jarrell in two pieces at tract level (Sun City, Berry Creek and Sonterra touch
+the rest of Georgetown only at a point), so they became their own sub-district, and a name over 44 characters was shortened;
+two small-size notes remain: Bastrop & Caldwell Counties (174k residents, 158k by the review checker's measure, under its
+200k, above the installer's 100k) and Sun City, Berry Creek & Jarrell (55k residents, 49k by the installer's measure, under
+the usual 50k).
+
+**What changed**
+- **Sub-metros (4, was 2), by sector:** Austin (`12420-S06`, 809k: Central & East Austin, North & Northwest Austin, South
+  Austin & Montopolis), Williamson County (`12420-S05`, 750k), West Travis & Hays (`12420-S07`, 600k) and Eastern Travis,
+  Bastrop & Caldwell (`12420-S08`, 462k), in place of Williamson & North Austin (1.42M, vote spread 29.6, holding Bastrop and
+  Caldwell) and Central Austin & Hays (1.20M).
+- **Districts (9, was 8):** Pflugerville, Manor & Del Valle (288k, vote spread 7.4) and Bastrop & Caldwell Counties
+  (`12420-D24`, 174k), in place of Pflugerville, Manor & Bastrop (408k, 26.1); Central & East Austin (256k, with East Austin
+  and Mueller), North & Northwest Austin (230k, with Jollyville and Northwest Hills), South Austin & Montopolis (324k) and
+  Lake Travis, Oak Hill & West Lake Hills (295k). Average vote spread inside districts 16.3 to 12.7.
+- **Sub-districts (25, was 23):** Georgetown, Santa Rita Ranch & Jarrell (263k) in three: Georgetown (81k), Sun City,
+  Berry Creek & Jarrell (55k) and Liberty Hill & Santa Rita Ranch (93k), with the Hutto edge to Hutto & Taylor (112k); West
+  Lake Hills and Lost Creek join Steiner Ranch & West Lake Hills (97k), leaving Oak Hill, Manchaca & Shady Hollow (86k).
+- **Names:** 90 community names replaced, of 98 briefed (two naming agents: Travis County; Williamson, Hays, Bastrop and
+  Caldwell): Georgetown's parts after their places (Downtown Georgetown, Sun City, Wolf Ranch, Teravista, Berry Creek &
+  Serenada), Southwest Austin as Circle C Ranch, Cherry Creek and Texas Oaks & Buckingham Estates; 59 flagged for a local
+  check (the large rural areas are least certain).
+
+**Install** (`install63.sh`: `prep63.py`, `release30.py` with `GEO_VERSION=3.32 PILOT_OUT=out63r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 290 tracts changed piece; frozen as pieces release 3.32. Result: 158
+sub-metros, 689 districts (686 outside Puerto Rico), 2,222 sub-districts, 13,681 community areas, 3,641 atlas units
+(3,563 outside Puerto Rico: 2,960 counties whole and 184 counties as 603 pieces).
+
+**Downstream** as in 3.31 (`OLD_RELEASE=3.31 NEW_RELEASE=3.32`, old units in `regions/pilot/base331/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Austin (115 areas; 90 renamed); list places moved only within Austin (Dimensional Fund Advisors to Steiner Ranch & West Lake Hills); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.31 (2026-12-28): the Pittsburgh review
 
 Source: the metro-by-metro review of Pittsburgh, PA (`regions/pilot/pit_review/`: diagnostics, draft builder, naming pass,
