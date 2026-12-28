@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.33 (2026-12-28): the Las Vegas review
+
+Source: the metro-by-metro review of Las Vegas-Henderson-North Las Vegas, NV (`regions/pilot/lvs_review/`: diagnostics,
+draft builder, naming pass, review page https://claude.ai/artifact/TvFze4ThtFiBQdSCNWQ1NZ). Las Vegas is one county and
+keeps no sub-metros under the mid-size rule. The owner asked for all four first-pass proposals to be drafted; the verdict
+"draft, all names" was saved on the Austin review page by mistake and confirmed. Edits in
+`regions/pilot/out64/edits/a_lasvegas.csv` (`lvs_review/to_edits.py`), checked and applied by `fix64.py` (143 edits, 0
+errors, 0 new problems).
+
+**What changed**
+- **Districts (8):** Las Vegas: Downtown, Charleston & Rancho (366k) and Summerlin & Centennial Hills (326k, vote spread
+  9.4), in place of Las Vegas: Downtown, Charleston & Summerlin (466k, 17.0) and Northwest Las Vegas (226k, one
+  sub-district). Largest district 466k to 428k (Henderson, Boulder City & Rural Clark, unchanged).
+- **Sub-districts (21):** Centennial Hills & Tule Springs (148k) and Rancho, Lone Mountain & Twin Lakes (77k), in place of
+  Centennial Hills & Rancho (226k, over the 210k cap for metros under 2.5M); The Strip & Winchester (62k), in place of
+  Northwest Paradise & Winchester (31k) and Winchester (30k), both under the 35k minimum.
+- **Names:** 135 community names replaced, of 137 briefed (three naming agents: Las Vegas city and Summerlin; North Las
+  Vegas and the east valley; Henderson, Paradise and the south valley): Summerlin's villages (Desert Shores, Sun City
+  Summerlin, The Pueblo, Peccole Ranch, Skye Canyon), North Las Vegas's planned communities (Aliante, Eldorado, Craig
+  Ranch, Palmer Ranch), Henderson's planning areas (Green Valley, Anthem, Inspirada); 98 flagged for a local check (Sunrise
+  Manor, Paradise, Spring Valley and Enterprise rest on road or landmark qualifiers). Two names outside the brief look
+  misplaced and were left as they are: "Downtown Henderson" sits on Seven Hills, and "Lake Las Vegas" appears to cover
+  Cadence.
+
+**Install** (`install64.sh`: `prep64.py`, `release30.py` with `GEO_VERSION=3.33 PILOT_OUT=out64r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 157 tracts changed piece; frozen as pieces release 3.33. Result unchanged in
+count: 158 sub-metros, 689 districts (686 outside Puerto Rico), 2,222 sub-districts, 13,681 community areas, 3,641 atlas
+units.
+
+**Downstream** as in 3.32 (`OLD_RELEASE=3.32 NEW_RELEASE=3.33`, old units in `regions/pilot/base332/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; community-area parents and names changed only in Las Vegas (50 areas changed parent; 135 renamed); list places moved only within Las Vegas (MountainView Hospital to Rancho, Lone Mountain & Twin Lakes; Sunrise Hospital to The Strip & Winchester); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v493-v499 (seven parts, the viewer code last), 2026-12-28.
+
 ## Geography release 3.32 (2026-12-28): the Austin review
 
 Source: the metro-by-metro review of Austin-Round Rock-San Marcos, TX (`regions/pilot/aus_review/`: diagnostics, draft
