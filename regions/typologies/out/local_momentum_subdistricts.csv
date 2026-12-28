@@ -92,20 +92,20 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 12260-SD007,Augusta: Downtown & West Augusta,Declining,broad losses,74797,69635,-6.9,-12.5,Shrinking (broad),Health care,Professional services,,-31,39,-2145,63,32,1914,-335,-1213,-606,-962,-774,-226,-1251,333,2024
 12260-SD008,North Augusta & Belvedere,Growth,broad gains,13661,15165,11.0,5.4,Broad-based growth,Visitor,Professional services,,378,91,-147,-34,208,48,43,452,2,207,-4,71,110,79,2024
 12260-SD009,"Aiken, New Ellenton & Graniteville",Strong growth,broad gains,51220,59589,16.3,10.7,Broad-based growth,Construction,Logistics & wholesale,reporting move?,766,107,1584,47,-28,590,-191,157,-262,136,506,2562,1975,420,2024
-12420-SD002,"Georgetown, Santa Rita Ranch & Jarrell",Surging,broad gains,46490,65613,41.1,35.5,Broad-based growth,Visitor,Energy & resources,,925,6,2095,364,1011,2436,1933,2601,1022,738,1586,2485,1445,476,2024
+12420-SD002,Georgetown,Surging,broad gains,27132,35331,30.2,24.6,Broad-based growth,Health care,Energy & resources,,527,-163,1031,102,141,1553,237,1301,384,612,769,1117,427,161,2024
 12420-SD003,Round Rock,Strong growth,broad gains,76227,92943,21.9,16.3,Broad-based growth,Finance & real estate,Education,,220,8,2297,108,5457,1212,-119,2637,775,288,456,695,2399,283,2024
 12420-SD005,"Bastrop, Lockhart & Luling",Strong growth,broad gains,25983,31211,20.1,14.5,Broad-based growth,Construction,Information,,295,56,371,-276,101,-119,1099,1079,88,275,942,1140,28,149,2024
 12420-SD012,San Marcos,Growth,broad gains,40175,44264,10.2,4.6,Broad-based growth,Business services,Education,,-116,-104,94,-211,216,544,-265,449,1629,215,72,63,1681,-178,2024
 12420-SD016,"Lakeway, Bee Cave & Lago Vista",Surging,broad gains,23886,31281,31.0,25.4,Broad-based growth,Professional services,Energy & resources,,550,-27,1465,497,779,1165,403,558,487,127,162,177,775,277,2024
-12420-SD017,"Steiner Ranch, Hudson Bend & Barton Creek",Growth,led by Professional services,22628,25342,12.0,6.4,Led by Professional services,Professional services,Information,,306,-329,1572,-541,764,29,166,34,162,2,139,-96,534,-28,2024
-12420-SD018,"Oak Hill, Manchaca & West Lake Hills",Strong growth,broad gains,64055,74696,16.6,11.0,Broad-based growth,Professional services,Education,,-41,102,4402,245,1163,85,-345,510,796,-284,340,1458,2287,-77,2024
+12420-SD017,Steiner Ranch & West Lake Hills,Growth,broad gains,59509,65032,9.3,3.7,Broad-based growth,Professional services,Other services,,234,-315,2558,-8,1312,-315,6,528,363,-274,10,488,1304,-368,2024
+12420-SD018,"Oak Hill, Manchaca & Shady Hollow",Surging,broad gains,27174,35006,28.8,23.2,Broad-based growth,Professional services,Information,,31,88,3416,-288,615,429,-185,16,595,-8,469,874,1517,263,2024
 12420-SD019,Austin: South Austin & Barton Hills,Strong growth,broad gains,90124,104160,15.6,10.0,Broad-based growth,Logistics & wholesale,Education,,352,325,2291,1213,1311,1487,-113,160,2775,827,138,1454,1071,745,2024
 12420-SD020,West Austin,Growth,broad gains,34186,38670,13.1,7.5,Broad-based growth,Business services,Visitor,,-46,430,610,406,805,277,312,-393,-229,16,-210,410,1848,248,2024
 12420-SD021,"Austin: Riverside, Montopolis & Onion Creek",Surging,broad gains,61330,79482,29.6,24.0,Broad-based growth,Professional services,Finance & real estate,,448,82,6650,2325,-295,561,174,2079,1989,1028,418,675,1506,512,2024
 12420-SD022,"Elroy, Del Valle & Hornsby Bend",Strong growth,led by Construction,11711,14374,22.7,17.1,Led by Construction,Construction,Government,,403,-49,383,17,103,-50,396,10,872,-1854,12,1442,872,106,2024
 12420-SD023,Leander,Surging,broad gains,13582,19765,45.5,39.9,Broad-based growth,Education,Energy & resources,,148,-4,867,64,261,475,1231,468,489,138,752,792,271,231,2024
 12420-SD024,Cedar Park,Surging,broad gains,22777,30285,33.0,27.4,Broad-based growth,Construction,Finance & real estate,,625,21,1267,-112,-120,1356,100,747,221,-58,946,1785,490,240,2024
-12420-SD025,Hutto & Taylor,Surging,broad gains,10651,14232,33.6,28.0,Broad-based growth,Construction,Manufacturing,,-193,347,122,65,133,346,77,252,340,86,372,1331,161,142,2024
+12420-SD025,Hutto & Taylor,Surging,broad gains,14153,20485,44.7,39.1,Broad-based growth,Construction,Government,,106,347,219,147,303,526,119,444,504,77,808,2206,212,314,2024
 12420-SD026,Pflugerville & Wells Branch,Strong growth,broad gains,32557,39482,21.3,15.7,Broad-based growth,Logistics & wholesale,Finance & real estate,,152,52,802,890,-353,472,603,836,2815,145,-284,510,-99,384,2024
 12420-SD027,Manor & Northeast Travis,Surging,led by Manufacturing,21573,30348,40.7,35.1,Led by Manufacturing,Manufacturing,Health care,,5092,-1,320,114,168,-123,-58,150,49,31,373,1322,1308,30,2024
 12420-SD028,Kyle & Buda,Surging,broad gains,15050,25441,69.0,63.4,Broad-based growth,Logistics & wholesale,Energy & resources,,472,2,643,117,362,674,1738,919,1825,141,1477,841,471,709,2024
@@ -115,6 +115,8 @@ id,name,grade,driver,jobs19,jobs24,change,vs_covered,type,top_gain,top_loss,flag
 12420-SD032,"Austin: Downtown, UT & Rosedale",Strong growth,broad gains,213418,259244,21.5,15.9,Broad-based growth,Professional services,Retail,,380,284,11044,4136,3807,6678,2104,2774,857,8868,-2169,814,5328,921,2024
 12420-SD033,Dripping Springs & Wimberley,Surging,broad gains,15046,21318,41.7,36.1,Broad-based growth,Professional services,Energy & resources,,416,73,852,160,171,107,756,825,177,90,510,750,732,653,2024
 12420-SD034,Austin: Hyde Park & Crestview,In step,led by Professional services,73851,76716,3.9,-1.7,In step,Professional services,Retail,,48,68,2303,428,-425,1317,146,-319,1068,-41,-1552,780,-1172,216,2024
+12420-SD035,Liberty Hill & Santa Rita Ranch,Surging,broad gains,10430,16982,62.8,57.2,Broad-based growth,Visitor,Manufacturing,,33,101,883,129,352,421,1103,1105,474,95,430,489,875,62,2024
+12420-SD036,"Sun City, Berry Creek & Jarrell",Surging,broad gains,5426,7047,29.9,24.3,Broad-based growth,Education,Retail,,66,68,84,51,348,282,551,3,0,40,-49,4,92,81,2024
 12540-SD006,"East Niles, Hillcrest & Potomac Park",Lagging,led by Health care,17025,17173,0.9,-4.7,Lagging,Health care,Construction,,47,-186,-26,5,30,416,-94,299,98,12,-151,-207,-40,-55,2024
 12540-SD011,"Delano, Wasco & McFarland",Steep decline,losses in Energy & resources,33090,29400,-11.2,-16.7,Shrinking (Energy & resources),Education,Energy & resources,,-81,-4709,584,-10,-21,137,761,23,-297,142,63,-46,-325,89,2024
 12540-SD015,"Bakersfield: Downtown, Westside & Rosedale",In step,led by Health care,70042,73624,5.1,-0.5,In step,Health care,Energy & resources,,-187,-2113,6,46,713,2151,1423,739,160,109,663,31,-260,101,2024
