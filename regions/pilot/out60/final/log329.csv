@@ -1,0 +1,93 @@
+flag,op,ids,note
+ORL,new_sd,NEWSD101,Portland: Central Northeast
+ORL,new_sd,NEWSD102,"Oregon City, Wilsonville & Canby"
+ORL,rename,subdistrict 38900-SD023,Lake Oswego & West Linn
+ORL,rename,subdistrict 38900-SD037,Portland: Inner Southeast & Lents
+ORL,move_sd,NEWSD102 38900-D04,Portland review
+ORL,move_sd,38900-SD033 38900-D11,Portland review
+ORL,new_d,NEWD101,"Hillsboro, Forest Grove, Yamhill & Columbia"
+ORL,new_d,NEWD102,"Hazel Dell, Battle Ground & Skamania"
+ORL,new_d,NEWD103,Portland: Southeast & Central Northeast
+ORL,rename,district 38900-D03,"Vancouver, Camas & Washougal"
+ORL,rename,district 38900-D09,"Beaverton, Tigard, Tualatin & Bethany"
+ORL,rename,district 38900-D10,East Portland & Gresham
+ORL,rename,district 38900-D11,"Portland: Downtown, North & Inner Northeast"
+ORL,move_d,38900-D04 38900-S04,Clackamas County
+ORL,rename,submetro 38900-S02,Washington County & Yamhill
+ORL,rename,community 38900-SD014-01,Willamina
+ORL,rename,community 38900-SD014-02,Sheridan & Amity
+ORL,rename,community 38900-SD014-03,Yamhill & Carlton
+ORL,rename,community 41071-04,McMinnville (Three Mile Lane)
+ORL,rename,community 41071-05,McMinnville (Linfield)
+ORL,rename,community 38900-SD016-01,Orenco
+ORL,rename,community 41067-06722-01,Hillsboro (Glencoe)
+ORL,rename,community 41067-06722-04,Tanasbourne & Amberglen
+ORL,rename,community 41067-06722-05,Hillsboro (Shute Park)
+ORL,rename,community 41067-06722-06,Reedville & Witch Hazel
+ORL,rename,community 38900-SD015-02,Rainier & Clatskanie
+ORL,rename,community 38900-SD005-03,Oregon City (Molalla Avenue)
+ORL,rename,community 38900-SD005-06,Oregon City (Park Place)
+ORL,rename,community 38900-SD023-01,Lake Oswego (Mountain Park)
+ORL,rename,community 41005-00504-01,Lake Oswego & Stafford
+ORL,rename,community 41005-00504-02,Lake Oswego (Downtown)
+ORL,rename,community 41005-00504-04,Wilsonville
+ORL,rename,community 38900-SD005-04,Oatfield
+ORL,rename,community 38900-SD006-02,Clackamas & Carver
+ORL,rename,community 38900-SD015-01,Banks & Gaston
+ORL,rename,community 38900-SD012-01,Aloha (209th Avenue)
+ORL,rename,community 38900-SD012-02,Quatama & Willow Creek
+ORL,rename,community 38900-SD012-03,Aloha (Farmington Road)
+ORL,rename,community 38900-SD012-04,Aloha (185th Avenue)
+ORL,rename,community 38900-SD012-07,Aloha (170th Avenue)
+ORL,rename,community 41067-06723-04,Cooper Mountain
+ORL,rename,community 38900-SD013-02,Sherwood
+ORL,rename,community 38900-SD012-05,Five Oaks & Triple Creek
+ORL,rename,community 38900-SD012-08,Greenway & Neighbors Southwest
+ORL,rename,community 38900-SD012-10,Central Beaverton
+ORL,rename,community 38900-SD012-11,Denney Whitford & Garden Home
+ORL,rename,community 38900-SD012-13,Forest Heights
+ORL,rename,community 41067-06723-05,Sexton Mountain & Murrayhill
+ORL,rename,community 41067-06720-01,Tigard (Summerlake)
+ORL,rename,community 41067-06720-02,Tigard (Washington Square)
+ORL,rename,community 41067-06720-04,King City & Tigard
+ORL,rename,community 38900-SD017-01,Linnton & Sauvie Island
+ORL,rename,community 38900-SD017-03,Arbor Lodge & Kenton
+ORL,rename,community 38900-SD017-04,Overlook
+ORL,rename,community 38900-SD017-05,Piedmont
+ORL,rename,community 38900-SD009-01,Montavilla & Madison South
+ORL,rename,community 38900-SD009-02,Hazelwood (Gateway)
+ORL,rename,community 38900-SD009-04,Parkrose Heights & Argay Terrace
+ORL,rename,community 38900-SD009-05,Mill Park
+ORL,rename,community 38900-SD009-07,Glenfair
+ORL,rename,community 38900-SD010-01,Fairview & Columbia Corridor
+ORL,rename,community 38900-SD010-02,Rockwood
+ORL,rename,community 41051-05116-04,Downtown Gresham
+ORL,rename,community 41051-05116-05,Powell Valley & Gresham Butte
+ORL,rename,community 41051-05116-06,Gresham (Mt. Hood Community College)
+ORL,rename,community 38900-SD018-02,Southwest Hills & Bridlemile
+ORL,rename,community 38900-SD018-03,Arnold Creek & Collins View
+ORL,rename,community 41051-05114-02,Northwest District & Goose Hollow
+ORL,rename,community 38900-SD008-01,Buckman (Hawthorne)
+ORL,rename,community 38900-SD008-02,Sunnyside & Richmond
+ORL,rename,community 38900-SD008-03,Creston-Kenilworth & South Tabor
+ORL,rename,community 38900-SD008-04,Mt. Tabor & North Tabor
+ORL,rename,community 38900-SD018-04,Kerns & Buckman
+ORL,rename,community 38900-SD018-05,Hosford-Abernethy & Brooklyn
+ORL,rename,community 38900-SD002-01,Lincoln & West Minnehaha
+ORL,rename,community 38900-SD002-02,Downtown Vancouver
+ORL,rename,community 38900-SD002-03,Ellsworth Springs & Vancouver Heights
+ORL,rename,community 38900-SD002-04,Burnt Bridge Creek
+ORL,rename,community 38900-SD002-05,Cascade Park
+ORL,rename,community 53011-21102-03,Fisher's Landing
+ORL,rename,community 53011-21103-02,Hudson's Bay & Fourth Plain Village
+ORL,rename,community 53011-21103-03,Burton Evergreen & Ogden
+ORL,rename,community 53011-21103-04,North Image & Kevanna Park
+ORL,rename,community 53011-21103-06,Marrion & Fircrest
+ORL,rename,community 53011-21104-07,Walnut Grove
+ORL,rename,community 38900-SD001-05,Hockinson & Meadow Glade
+ORL,rename,community 38900-SD003-02,Duluth & Dollars Corner
+ORL,rename,community 38900-SD003-06,North Bonneville & Skamania
+ORL,rename,community 38900-SD003-07,Carson & Stevenson
+ORL,rename,community 38900-SD001-04,Five Corners
+ORL,rename,community 38900-SD003-03,Mill Plain
+ORL,rename,community 38900-SD003-05,Fern Prairie & Washougal River
