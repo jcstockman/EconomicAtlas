@@ -129,6 +129,17 @@ Owner request: sub-metros that reflect natural subdivisions (New York's boroughs
   - Portland: Portland & Vancouver (1.34M, 2); Washington & Clackamas Counties (1.20M, 2)
 - **Mismatches flagged by the review** (districts that straddle a natural line; districts were not changed): Los Angeles's central district and the Westside are one district each, so they pair with the Eastside and the South Bay; the northeast San Fernando Valley sits in the Santa Clarita district; Pacific Palisades and Brentwood sit in the West Valley district; Chicago's D36 and D34 take in near west suburbs (Melrose Park, Cicero, Berwyn); Seattle keeps the city whole at the cost of splitting South King County; Atlanta's D27 rings the east and south. Low-confidence groupings worth the owner's eye: Orlando's Seminole, Lake & Osceola (three counties joined through Lake), Dallas-Fort Worth's Outer Counties (Ellis and Parker with Kaufman and Rockwall), and Charlotte's three smaller sub-metros.
 
+## Mid-size metros (owner, 2026-12-28): sub-metros from 1.5M where a metro divides naturally
+
+Sub-metros were only drawn in the covered metros of 2.5M+. From 2026-12-28 a covered metro of **1.5-2.5M** gets them too, where it
+divides naturally into 2-4 contiguous parts: a state line or water (Providence and Bristol County MA, Kansas City's Kansas side,
+Hampton Roads' Peninsula, Northern Kentucky) or county sectors around a core county. Metros where one county holds about 75%+ of
+residents (Las Vegas, San Jose, Raleigh) keep none. Each sub-metro has **350k+** residents and **two or more districts**; a part set
+off by a state line or water may have one district, as a named exception (`SM_EXCEPT`). They are added metro by metro in the
+geography reviews, first Sacramento (draft: Sacramento & Yolo County 752k, Sacramento County Suburbs 1.09M, Placer & El Dorado
+Counties 634k). `regions/metros/check_metros.py` treats a metro of 1.5-2.5M with sub-metros as it does a 2.5M+ one (`MID_LO`,
+`MID_PLAN_LO`); the Metro Viewer shows sub-metros wherever a metro has them.
+
 ## Build and outputs (same machinery as pieces)
 
 - `regions/metros/build_metros.py`: districts, then subregions, from atlas units, LODES county-to-county and piece-to-piece commuting, OMB 2023 delineations and Vintage 2025 populations; contiguity on land; compactness term; job centres stay whole (they already sit inside pieces).

@@ -466,6 +466,44 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.30 (2026-12-28): the Sacramento review, the first mid-size metro with sub-metros
+
+Source: the metro-by-metro review of Sacramento-Roseville-Folsom, CA (`regions/pilot/sac_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/433reJebF7e78sG3HzCX6d). The owner asked for all six
+first-pass proposals to be drafted, then adopted sub-metros for mid-size metros (1.5-2.5M where a metro divides
+naturally; 350k+ with two or more districts; `docs/specs/subregions-districts.md`), added to the draft as a seventh change,
+and saved the verdict "draft, all names". Edits in `regions/pilot/out61/edits/a_sacramento.csv` (`sac_review/to_edits.py`),
+checked and applied by `fix61.py` (145 edits, 0 errors, 1 new problem: South Lake Tahoe, a sub-district of 30k under the
+usual 35k, as drafted: the basin sits across the Sierra). `check_metros.py` now treats a metro of 1.5-2.5M with sub-metros
+as it does a 2.5M+ one (`MID_LO`, `MID_PLAN_LO`).
+
+**What changed**
+- **Sub-metros (3, was none):** Sacramento & Yolo County (`40900-S01`, 752k: the city's two districts and Yolo County across
+  the river), Sacramento County Suburbs (`40900-S02`, 1.09M: Arden-Arcade, Rancho Cordova, Folsom and Elk Grove) and Placer &
+  El Dorado Counties (`40900-S03`, 634k).
+- **Districts (9, was 6):** Folsom, Citrus Heights & Orangevale (322k, with Fair Oaks and Carmichael) and Elk Grove & Galt
+  (248k), in place of Elk Grove, Folsom & Florin (477k, compactness 0.18, in two parts); Arden-Arcade, North Highlands &
+  Antelope (254k) and Rancho Cordova, Vineyard & Florin (267k), in place of Arden-Arcade, Rancho Cordova & Carmichael
+  (614k); Sacramento: Downtown, Natomas & North (266k) and Sacramento: East, Oak Park & South (262k), in place of one city
+  district of 528k (compactness 0.20). Largest district 614k to 442k (Placer County, unchanged).
+- **Sub-districts (27):** South Lake Tahoe (30k) apart from Placerville, Diamond Springs & Pollock Pines (97k), in place of
+  one with a vote spread of 24.1; Florin, Parkway & Lemon Hill (92k) in place of Florin (53k) and Parkway, Lemon Hill &
+  Fruitridge (39k).
+- **Names:** 123 community names replaced, of 125 briefed (two naming agents: Sacramento County; Placer, El Dorado and
+  Yolo): Roseville, Rocklin and Lincoln after their planned communities (Westpark & Fiddyment Farm, Stanford Ranch &
+  Whitney Ranch, Sun City Lincoln Hills), the "Auburn Lake Trails" areas as Cool & Pilot Hill and Georgetown & Garden
+  Valley; 100 flagged for a local check (road placeholders in Natomas, the South Area, Citrus Heights, Antelope, North
+  Highlands and Carmichael are weakest).
+
+**Install** (`install61.sh`: `prep61.py`, `release30.py` with `GEO_VERSION=3.30 PILOT_OUT=out61r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 363 tracts changed piece; frozen as pieces release 3.30. Result: 153
+sub-metros, 688 districts (685 outside Puerto Rico), 2,221 sub-districts, 13,681 community areas, 3,641 atlas units
+(3,563 outside Puerto Rico: 2,960 counties whole and 184 counties as 603 pieces).
+
+**Downstream** as in 3.29 (`OLD_RELEASE=3.29 NEW_RELEASE=3.30`, old units in `regions/pilot/base329/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Sacramento (all 152 areas, which now carry a sub-metro; 123 renamed); list places moved only into Sacramento's new sub-districts (Lake Tahoe Airport to South Lake Tahoe); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v472-v478 (seven parts, the viewer code last), 2026-12-28.
+
 ## Geography release 3.29 (2026-12-28): the Portland review
 
 Source: the metro-by-metro review of Portland-Vancouver-Hillsboro, OR-WA (`regions/pilot/pdx_review/`: diagnostics,

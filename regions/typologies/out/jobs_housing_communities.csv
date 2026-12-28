@@ -313,10 +313,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 06013-02-01309-04,41860,Downtown Brentwood,10527,14387,1461,0.73,0.102,0.139,Residential,High
 06013-02-01309-06,41860,Discovery Bay,1369,7020,376,0.2,0.054,0.275,Bedroom,Moderate
 06017-03,40900,Placerville,10263,7421,1447,1.38,0.195,0.141,Job-rich,High
-06017-04,40900,North El Dorado Hills,5393,13887,1096,0.39,0.079,0.203,Bedroom,Moderate
+06017-04,40900,El Dorado Hills (Serrano),5393,13887,1096,0.39,0.079,0.203,Bedroom,Moderate
 06017-05,40900,Cameron Park,1801,8782,360,0.21,0.041,0.2,Bedroom,Moderate
 06017-07,40900,Diamond Springs,5096,5129,643,0.99,0.125,0.126,Balanced,High
-06017-09,40900,South El Dorado Hills,10751,4597,464,2.34,0.101,0.043,Employment centre,High
+06017-09,40900,El Dorado Hills (Latrobe Road),10751,4597,464,2.34,0.101,0.043,Employment centre,High
 06017-10,40900,Eldorado NF & Desolation Wilderness,799,650,34,1.23,0.052,0.043,Balanced,Moderate
 06019-01-01901-02,23420,Kerman,7775,7599,1333,1.02,0.175,0.171,Balanced,High
 06019-01-01901-05,23420,Selma,9191,11077,1658,0.83,0.15,0.18,Balanced,High
@@ -697,20 +697,20 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 06059-07-05909-03,31080,Anaheim (Western High),3881,10495,286,0.37,0.027,0.074,Bedroom,Very low
 06059-07-05909-06,31080,Downtown Anaheim,7864,11839,446,0.66,0.038,0.057,Residential,Low
 06059-07-05909-07,31080,Disneyland Resort,38658,150,10,257.72,0.067,0.0,Employment centre,Moderate
-06061-06101-03,40900,West Roseville,1451,4421,106,0.33,0.024,0.073,Bedroom,Very low
-06061-06101-05,40900,Southeast Roseville,15708,11383,706,1.38,0.062,0.045,Job-rich,Moderate
-06061-06101-06,40900,East Roseville,35647,7693,874,4.63,0.114,0.025,Employment centre,High
-06061-06102-02,40900,Southeast Lincoln,1029,2384,80,0.43,0.034,0.078,Bedroom,Low
-06061-06102-03,40900,Northwest Rocklin,9691,9491,635,1.02,0.067,0.066,Balanced,Moderate
-06061-06102-04,40900,North Rocklin,2138,7760,304,0.28,0.039,0.142,Bedroom,Low
-06061-06102-05,40900,Southeast Rocklin,12662,14030,976,0.9,0.07,0.077,Balanced,Moderate
+06061-06101-03,40900,Woodcreek Oaks,1451,4421,106,0.33,0.024,0.073,Bedroom,Very low
+06061-06101-05,40900,Roseville (Sunrise Avenue),15708,11383,706,1.38,0.062,0.045,Job-rich,Moderate
+06061-06101-06,40900,Roseville (Maidu Park),35647,7693,874,4.63,0.114,0.025,Employment centre,High
+06061-06102-02,40900,Twelve Bridges,1029,2384,80,0.43,0.034,0.078,Bedroom,Low
+06061-06102-03,40900,Stanford Ranch & Whitney Ranch,9691,9491,635,1.02,0.067,0.066,Balanced,Moderate
+06061-06102-04,40900,Whitney Oaks & Clover Valley,2138,7760,304,0.28,0.039,0.142,Bedroom,Low
+06061-06102-05,40900,Downtown Rocklin & Sierra College,12662,14030,976,0.9,0.07,0.077,Balanced,Moderate
 06061-06102-06,40900,Loomis,8769,7515,651,1.17,0.087,0.074,Balanced,High
 06061-06103-03,40900,Meadow Vista,1102,5366,258,0.21,0.048,0.234,Bedroom,Moderate
 06061-06103-04,40900,North Auburn,14990,8873,1602,1.69,0.181,0.107,Job-rich,High
 06061-06103-05,40900,Gold Hill,2995,7858,518,0.38,0.066,0.173,Bedroom,Moderate
 06061-06103-06,40900,Auburn,5695,4959,552,1.15,0.111,0.097,Balanced,High
 06061-06103-07,40900,Granite Bay,6330,9732,649,0.65,0.067,0.103,Residential,Moderate
-06061-06103-08,40900,Tahoe National Forest (Tahoe City),2205,1026,261,2.15,0.254,0.118,Employment centre,High
+06061-06103-08,40900,Tahoe City,2205,1026,261,2.15,0.254,0.118,Employment centre,High
 06065-01-06511-01,40140,Downtown Riverside,26080,8553,623,3.05,0.073,0.024,Employment centre,Moderate
 06065-01-06511-02,40140,La Sierra Acres,11230,14653,704,0.77,0.048,0.063,Residential,Moderate
 06065-01-06511-03,40140,Arlanza,5341,13370,500,0.4,0.037,0.094,Bedroom,Low
@@ -768,35 +768,35 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 06065-05-06518-05,40140,Moreno Valley (Eucalyptus Avenue),637,4959,167,0.13,0.034,0.262,Bedroom,Low
 06065-06-06516-01,40140,Alberhill & Country Club Heights,10562,14488,1123,0.73,0.078,0.106,Residential,Moderate
 06065-06-06516-02,40140,Downtown Lake Elsinore & Tuscany Hills,4582,12732,559,0.36,0.044,0.122,Bedroom,Moderate
-06067-01-06709-02,40900,Pocket (Northeast),2943,8883,237,0.33,0.027,0.081,Bedroom,Very low
-06067-01-06709-03,40900,South Area (Northwest),3630,9316,405,0.39,0.043,0.112,Bedroom,Moderate
-06067-01-06709-06,40900,South Area (Southeast),2095,4132,139,0.51,0.034,0.066,Residential,Low
+06067-01-06709-02,40900,Greenhaven,2943,8883,237,0.33,0.027,0.081,Bedroom,Very low
+06067-01-06709-03,40900,South Land Park,3630,9316,405,0.39,0.043,0.112,Bedroom,Moderate
+06067-01-06709-06,40900,Valley Hi (Cosumnes River College),2095,4132,139,0.51,0.034,0.066,Residential,Low
 06067-01-06713-03,40900,La Riviera,6990,5093,169,1.37,0.033,0.024,Job-rich,Low
 06067-01-06713-04,40900,Rosemont,6588,11934,308,0.55,0.026,0.047,Residential,Very low
-06067-01-06715-01,40900,Northwest Elk Grove,11536,13230,674,0.87,0.051,0.058,Balanced,Moderate
-06067-01-06715-02,40900,West Elk Grove,5289,13587,559,0.39,0.041,0.106,Bedroom,Moderate
-06067-01-06715-03,40900,Southwest Elk Grove,4154,15642,542,0.27,0.035,0.13,Bedroom,Low
-06067-01-06715-04,40900,South Elk Grove,4387,7791,298,0.56,0.038,0.068,Residential,Low
-06067-01-06716-02,40900,Northeast Elk Grove,5387,12427,552,0.43,0.044,0.102,Bedroom,Moderate
-06067-01-06716-03,40900,Southwest Vineyard,2276,9166,316,0.25,0.034,0.139,Bedroom,Low
-06067-01-06716-04,40900,East Elk Grove: Fallbrook,11731,9663,953,1.21,0.099,0.081,Balanced,High
+06067-01-06715-01,40900,Laguna,11536,13230,674,0.87,0.051,0.058,Balanced,Moderate
+06067-01-06715-02,40900,Laguna West & East Franklin,5289,13587,559,0.39,0.041,0.106,Bedroom,Moderate
+06067-01-06715-03,40900,Laguna Ridge,4154,15642,542,0.27,0.035,0.13,Bedroom,Low
+06067-01-06715-04,40900,Elk Grove (Elk Grove Boulevard),4387,7791,298,0.56,0.038,0.068,Residential,Low
+06067-01-06716-02,40900,Elk Grove (Elk Grove-Florin Road),5387,12427,552,0.43,0.044,0.102,Bedroom,Moderate
+06067-01-06716-03,40900,Vineyard (Gerber Road),2276,9166,316,0.25,0.034,0.139,Bedroom,Low
+06067-01-06716-04,40900,Old Town Elk Grove & Fallbrook,11731,9663,953,1.21,0.099,0.081,Balanced,High
 06067-01-06717-04,40900,Galt,6652,14571,1936,0.46,0.133,0.291,Bedroom,High
-06067-02-06701-03,40900,Northeast Citrus Heights,2363,9277,267,0.25,0.029,0.113,Bedroom,Very low
-06067-02-06703-04,40900,Southwest Carmichael (South),2618,5378,126,0.49,0.023,0.048,Bedroom,Very low
-06067-02-06703-05,40900,Southwest Carmichael (North),6184,8323,391,0.74,0.047,0.063,Residential,Moderate
-06067-02-06704-01,40900,North Highlands (North),3046,8118,279,0.38,0.034,0.092,Bedroom,Low
-06067-02-06705-01,40900,North Natomas (North),1208,8436,250,0.14,0.03,0.207,Bedroom,Low
-06067-02-06705-02,40900,North Natomas (Southwest),1885,8638,275,0.22,0.032,0.146,Bedroom,Low
-06067-02-06705-03,40900,North Natomas (South),8368,7119,362,1.18,0.051,0.043,Balanced,Moderate
-06067-02-06705-04,40900,North Natomas (Northeast),18073,7989,617,2.26,0.077,0.034,Employment centre,Moderate
-06067-02-06705-05,40900,South Natomas (Southwest),14349,8562,336,1.68,0.039,0.023,Job-rich,Low
-06067-02-06706-02,40900,Southwest Antelope,1524,6070,227,0.25,0.037,0.149,Bedroom,Low
-06067-02-06706-05,40900,North Sacramento (North),8543,9972,640,0.86,0.064,0.075,Balanced,Moderate
-06067-03-06712-01,40900,East Orangevale,5327,12825,660,0.42,0.051,0.124,Bedroom,Moderate
-06067-03-06712-02,40900,Northwest Folsom,1306,4327,146,0.3,0.034,0.112,Bedroom,Low
-06067-03-06712-03,40900,North Folsom,9650,9670,613,1.0,0.063,0.064,Balanced,Moderate
-06067-03-06712-05,40900,Southwest Folsom,28026,13527,2220,2.07,0.164,0.079,Employment centre,High
-06067-03-06712-06,40900,East Folsom,2586,9501,296,0.27,0.031,0.114,Bedroom,Low
+06067-02-06701-03,40900,Citrus Heights (Old Auburn Road),2363,9277,267,0.25,0.029,0.113,Bedroom,Very low
+06067-02-06703-04,40900,Carmichael (Arden Way),2618,5378,126,0.49,0.023,0.048,Bedroom,Very low
+06067-02-06703-05,40900,Carmichael (Ancil Hoffman Park),6184,8323,391,0.74,0.047,0.063,Residential,Moderate
+06067-02-06704-01,40900,North Highlands (Elkhorn Boulevard),3046,8118,279,0.38,0.034,0.092,Bedroom,Low
+06067-02-06705-01,40900,North Natomas (Del Paso Road),1208,8436,250,0.14,0.03,0.207,Bedroom,Low
+06067-02-06705-02,40900,Westlake,1885,8638,275,0.22,0.032,0.146,Bedroom,Low
+06067-02-06705-03,40900,Natomas Park,8368,7119,362,1.18,0.051,0.043,Balanced,Moderate
+06067-02-06705-04,40900,Regency Park & Gateway Park,18073,7989,617,2.26,0.077,0.034,Employment centre,Moderate
+06067-02-06705-05,40900,South Natomas (Garden Highway),14349,8562,336,1.68,0.039,0.023,Job-rich,Low
+06067-02-06706-02,40900,Antelope (Walerga Road),1524,6070,227,0.25,0.037,0.149,Bedroom,Low
+06067-02-06706-05,40900,Del Paso Heights & Robla,8543,9972,640,0.86,0.064,0.075,Balanced,Moderate
+06067-03-06712-01,40900,Orangevale (Hazel Avenue),5327,12825,660,0.42,0.051,0.124,Bedroom,Moderate
+06067-03-06712-02,40900,American River Canyon,1306,4327,146,0.3,0.034,0.112,Bedroom,Low
+06067-03-06712-03,40900,Briggs Ranch,9650,9670,613,1.0,0.063,0.064,Balanced,Moderate
+06067-03-06712-05,40900,Natoma Station & Folsom Ranch,28026,13527,2220,2.07,0.164,0.079,Employment centre,High
+06067-03-06712-06,40900,Empire Ranch & Broadstone,2586,9501,296,0.27,0.031,0.114,Bedroom,Low
 06067-03-06712-07,40900,Folsom Prison & CSP Sacramento,2675,1191,14,2.25,0.012,0.005,Employment centre,Very low
 06069-01,41940,Cottage Corners,8312,7850,1207,1.06,0.154,0.145,Balanced,High
 06069-02,41940,Central Hollister,3869,12145,1162,0.32,0.096,0.3,Bedroom,High
@@ -1088,10 +1088,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 06111-11109-01,37100,West Camarillo,9409,12520,991,0.75,0.079,0.105,Residential,Moderate
 06111-11109-04,37100,East Camarillo,11801,10637,685,1.11,0.064,0.058,Balanced,Moderate
 06111-11109-06,37100,San Nicolas Island (Navy),0,443,0,0.0,0.0,,Bedroom,Very low
-06113-11302-01,40900,West Sacramento (North),30884,13405,1857,2.3,0.139,0.06,Employment centre,High
+06113-11302-01,40900,Broderick & Bryte,30884,13405,1857,2.3,0.139,0.06,Employment centre,High
 06113-11302-02,40900,West Davis,1343,5021,141,0.27,0.028,0.105,Bedroom,Very low
-06113-11302-04,40900,Southeast Davis,10554,7028,964,1.5,0.137,0.091,Job-rich,High
-06113-11302-06,40900,West Sacramento (South),6478,12859,600,0.5,0.047,0.093,Residential,Moderate
+06113-11302-04,40900,Downtown Davis,10554,7028,964,1.5,0.137,0.091,Job-rich,High
+06113-11302-06,40900,Southport,6478,12859,600,0.5,0.047,0.093,Residential,Moderate
 08001-01101-01,19740,Westminster (Orchard Town Center),10012,7584,317,1.32,0.042,0.032,Job-rich,Moderate
 08001-01101-02,19740,Hyland Hills & Legacy Ridge,7102,15083,589,0.47,0.039,0.083,Bedroom,Low
 08001-01101-04,19740,South Westminster,10443,14671,627,0.71,0.043,0.06,Residential,Moderate
@@ -10671,104 +10671,104 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 40380-SD010-07,40380,Sodus,2300,3845,841,0.6,0.219,0.366,Residential,High
 40380-SD010-08,40380,Galen & Clyde,1200,2536,315,0.47,0.124,0.263,Bedroom,High
 40380-SD010-09,40380,"Wolcott, Rose & Huron",2542,4380,1163,0.58,0.266,0.458,Residential,High
-40900-SD001-01,40900,South Citrus Heights (West),1661,4090,79,0.41,0.019,0.048,Bedroom,Very low
-40900-SD001-02,40900,Northwest Citrus Heights (West),2102,5701,133,0.37,0.023,0.063,Bedroom,Very low
-40900-SD001-03,40900,Northwest Citrus Heights (Central),2455,3966,90,0.62,0.023,0.037,Residential,Very low
-40900-SD001-04,40900,South Citrus Heights (Southwest),1377,3685,79,0.37,0.021,0.057,Bedroom,Very low
-40900-SD001-05,40900,South Citrus Heights (East),5473,6430,196,0.85,0.03,0.036,Balanced,Low
-40900-SD001-06,40900,Northwest Citrus Heights (East),3072,5243,167,0.59,0.032,0.054,Residential,Low
-40900-SD002-01,40900,West Fair Oaks & East Fair Oaks,6522,14458,666,0.45,0.046,0.102,Bedroom,Moderate
-40900-SD002-02,40900,West Orangevale,609,4707,87,0.13,0.018,0.143,Bedroom,Very low
+40900-SD001-01,40900,Citrus Heights (Arcade Creek),1661,4090,79,0.41,0.019,0.048,Bedroom,Very low
+40900-SD001-02,40900,Citrus Heights (Antelope Road),2102,5701,133,0.37,0.023,0.063,Bedroom,Very low
+40900-SD001-03,40900,Citrus Heights (Rusch Park),2455,3966,90,0.62,0.023,0.037,Residential,Very low
+40900-SD001-04,40900,Citrus Heights (San Juan Avenue),1377,3685,79,0.37,0.021,0.057,Bedroom,Very low
+40900-SD001-05,40900,Citrus Heights (Sunrise Mall),5473,6430,196,0.85,0.03,0.036,Balanced,Low
+40900-SD001-06,40900,Citrus Heights (Sunrise Boulevard),3072,5243,167,0.59,0.032,0.054,Residential,Low
+40900-SD002-01,40900,Fair Oaks,6522,14458,666,0.45,0.046,0.102,Bedroom,Moderate
+40900-SD002-02,40900,Orangevale (Kenneth Avenue),609,4707,87,0.13,0.018,0.143,Bedroom,Very low
 40900-SD006-01,40900,Weimar,8176,9579,1308,0.85,0.137,0.16,Balanced,High
 40900-SD006-02,40900,Kings Beach,2398,3492,546,0.69,0.156,0.228,Residential,High
-40900-SD007-01,40900,Auburn Lake Trails (West),526,2135,146,0.25,0.068,0.278,Bedroom,Moderate
-40900-SD007-02,40900,Rescue (North),3331,5298,340,0.63,0.064,0.102,Residential,Moderate
-40900-SD007-03,40900,Rescue (South),5344,6333,559,0.84,0.088,0.105,Balanced,High
-40900-SD007-04,40900,Auburn Lake Trails (East),1120,4091,490,0.27,0.12,0.438,Bedroom,High
-40900-SD007-05,40900,Pollock Pines (North),1563,4544,375,0.34,0.083,0.24,Bedroom,High
-40900-SD007-06,40900,Pollock Pines (South),1336,5538,438,0.24,0.079,0.328,Bedroom,Moderate
+40900-SD007-01,40900,Cool & Pilot Hill,526,2135,146,0.25,0.068,0.278,Bedroom,Moderate
+40900-SD007-02,40900,Rescue & Coloma,3331,5298,340,0.63,0.064,0.102,Residential,Moderate
+40900-SD007-03,40900,Shingle Springs,5344,6333,559,0.84,0.088,0.105,Balanced,High
+40900-SD007-04,40900,Georgetown & Garden Valley,1120,4091,490,0.27,0.12,0.438,Bedroom,High
+40900-SD007-05,40900,Pollock Pines & Camino,1563,4544,375,0.34,0.083,0.24,Bedroom,High
+40900-SD007-06,40900,Pleasant Valley & Somerset,1336,5538,438,0.24,0.079,0.328,Bedroom,Moderate
 40900-SD007-07,40900,Meyers & Christmas Valley,969,4182,306,0.23,0.073,0.316,Bedroom,Moderate
-40900-SD007-08,40900,South Lake Tahoe (North),10259,11775,4507,0.87,0.383,0.439,Balanced,High
-40900-SD008-01,40900,Arden Arcade (South): Arden Town (Northwest),10913,4447,186,2.45,0.042,0.017,Employment centre,Moderate
-40900-SD008-02,40900,Arden Arcade (South): Arden Town (East),7169,4057,152,1.77,0.037,0.021,Job-rich,Low
-40900-SD008-03,40900,Arden Arcade (South): Arden Town (Southeast),4916,5827,197,0.84,0.034,0.04,Balanced,Low
-40900-SD008-04,40900,Arden Arcade (North),15381,9241,467,1.66,0.051,0.03,Job-rich,Moderate
-40900-SD008-05,40900,Arden Arcade (South),6621,7872,357,0.84,0.045,0.054,Balanced,Moderate
+40900-SD007-08,40900,South Lake Tahoe,10259,11775,4507,0.87,0.383,0.439,Balanced,High
+40900-SD008-01,40900,Arden-Arcade (Howe Avenue),10913,4447,186,2.45,0.042,0.017,Employment centre,Moderate
+40900-SD008-02,40900,Arden-Arcade (Fulton Avenue),7169,4057,152,1.77,0.037,0.021,Job-rich,Low
+40900-SD008-03,40900,Sierra Oaks,4916,5827,197,0.84,0.034,0.04,Balanced,Low
+40900-SD008-04,40900,Del Paso Manor,15381,9241,467,1.66,0.051,0.03,Job-rich,Moderate
+40900-SD008-05,40900,Arden Park & Wilhaggin,6621,7872,357,0.84,0.045,0.054,Balanced,Moderate
 40900-SD008-06,40900,Arden Arcade & North Highlands,10938,8581,434,1.27,0.051,0.04,Job-rich,Moderate
-40900-SD008-07,40900,Arden Arcade (Northeast),3615,5637,152,0.64,0.027,0.042,Residential,Very low
+40900-SD008-07,40900,Arden-Arcade (Del Paso Country Club),3615,5637,152,0.64,0.027,0.042,Residential,Very low
 40900-SD009-01,40900,Rio Linda & Elverta,2882,7827,508,0.37,0.065,0.176,Bedroom,Moderate
-40900-SD009-02,40900,Central Antelope (West),11953,10637,506,1.12,0.048,0.042,Balanced,Moderate
-40900-SD009-03,40900,North Highlands (West),11945,4905,299,2.44,0.061,0.025,Employment centre,Moderate
-40900-SD009-04,40900,Foothill Farms (Northwest),1016,4268,109,0.24,0.026,0.107,Bedroom,Very low
-40900-SD009-05,40900,Foothill Farms (Southwest),1435,5718,147,0.25,0.026,0.102,Bedroom,Very low
-40900-SD009-06,40900,North Highlands (East),4401,5141,176,0.86,0.034,0.04,Balanced,Low
-40900-SD009-07,40900,Central Antelope (East),1710,9721,331,0.18,0.034,0.194,Bedroom,Low
-40900-SD009-08,40900,Foothill Farms (Northeast),3762,4903,155,0.77,0.032,0.041,Residential,Low
-40900-SD010-01,40900,Northeast Carmichael,10145,18366,813,0.55,0.044,0.08,Residential,Moderate
-40900-SD011-01,40900,West Rancho Cordova (Southwest),9474,7717,332,1.23,0.043,0.035,Balanced,Moderate
-40900-SD011-02,40900,West Rancho Cordova (North),4305,6565,217,0.66,0.033,0.05,Residential,Low
-40900-SD011-03,40900,North Rancho Cordova,4751,9994,526,0.48,0.053,0.111,Bedroom,Moderate
-40900-SD011-04,40900,West Rancho Cordova (East),25244,6133,523,4.12,0.085,0.021,Employment centre,High
-40900-SD011-05,40900,Southeast Rancho Cordova,24086,13450,905,1.79,0.067,0.038,Job-rich,Moderate
+40900-SD009-02,40900,Antelope (Elverta Road),11953,10637,506,1.12,0.048,0.042,Balanced,Moderate
+40900-SD009-03,40900,North Highlands (Watt Avenue),11945,4905,299,2.44,0.061,0.025,Employment centre,Moderate
+40900-SD009-04,40900,Foothill Farms (Antelope Road),1016,4268,109,0.24,0.026,0.107,Bedroom,Very low
+40900-SD009-05,40900,Foothill Farms (Diablo Drive),1435,5718,147,0.25,0.026,0.102,Bedroom,Very low
+40900-SD009-06,40900,North Highlands (Madison Avenue),4401,5141,176,0.86,0.034,0.04,Balanced,Low
+40900-SD009-07,40900,Antelope (Roseville Road),1710,9721,331,0.18,0.034,0.194,Bedroom,Low
+40900-SD009-08,40900,Foothill Farms (Auburn Boulevard),3762,4903,155,0.77,0.032,0.041,Residential,Low
+40900-SD010-01,40900,Carmichael (Manzanita Avenue),10145,18366,813,0.55,0.044,0.08,Residential,Moderate
+40900-SD011-01,40900,Rancho Cordova (Bradshaw Road),9474,7717,332,1.23,0.043,0.035,Balanced,Moderate
+40900-SD011-02,40900,Rancho Cordova (Hagan Park),4305,6565,217,0.66,0.033,0.05,Residential,Low
+40900-SD011-03,40900,Rancho Cordova (Coloma Road),4751,9994,526,0.48,0.053,0.111,Bedroom,Moderate
+40900-SD011-04,40900,Rancho Cordova (Zinfandel),25244,6133,523,4.12,0.085,0.021,Employment centre,High
+40900-SD011-05,40900,Gold River & Anatolia,24086,13450,905,1.79,0.067,0.038,Job-rich,Moderate
 40900-SD012-01,40900,Esparto,3798,2214,491,1.72,0.222,0.129,Job-rich,High
 40900-SD012-02,40900,Winters & Monument Hills,4348,7150,1198,0.61,0.168,0.276,Residential,High
-40900-SD012-03,40900,Northwest Woodland (West),4416,5712,454,0.77,0.079,0.103,Residential,Moderate
-40900-SD012-04,40900,Northwest Woodland (North),6922,4410,496,1.57,0.112,0.072,Job-rich,High
-40900-SD012-05,40900,Northwest Woodland (Southeast),3718,5271,307,0.71,0.058,0.083,Residential,Moderate
-40900-SD012-06,40900,Southeast Woodland (West),1597,7662,257,0.21,0.034,0.161,Bedroom,Low
-40900-SD012-07,40900,Southeast Woodland (East),9000,6981,514,1.29,0.074,0.057,Job-rich,Moderate
-40900-SD013-01,40900,Northwest Davis,18526,5493,824,3.37,0.15,0.044,Employment centre,High
+40900-SD012-03,40900,Woodland (West Main Street),4416,5712,454,0.77,0.079,0.103,Residential,Moderate
+40900-SD012-04,40900,Downtown Woodland,6922,4410,496,1.57,0.112,0.072,Job-rich,High
+40900-SD012-05,40900,Woodland (Fairgrounds),3718,5271,307,0.71,0.058,0.083,Residential,Moderate
+40900-SD012-06,40900,Woodland (Gibson Road),1597,7662,257,0.21,0.034,0.161,Bedroom,Low
+40900-SD012-07,40900,Spring Lake,9000,6981,514,1.29,0.074,0.057,Job-rich,Moderate
+40900-SD013-01,40900,North Davis & West Village,18526,5493,824,3.37,0.15,0.044,Employment centre,High
 40900-SD013-02,40900,University of California-Davis,4308,5451,279,0.79,0.051,0.065,Residential,Moderate
-40900-SD013-03,40900,Far East Davis,2006,5540,203,0.36,0.037,0.101,Bedroom,Low
+40900-SD013-03,40900,Mace Ranch & South Davis,2006,5540,203,0.36,0.037,0.101,Bedroom,Low
 40900-SD015-01,40900,Walnut Grove & the Delta,2086,3346,364,0.62,0.109,0.174,Residential,High
-40900-SD015-02,40900,Vineyard (Northwest),1184,5598,190,0.21,0.034,0.16,Bedroom,Low
-40900-SD015-03,40900,Vineyard (Northeast),18351,8506,482,2.16,0.057,0.026,Employment centre,Moderate
+40900-SD015-02,40900,Vineyard (Elk Grove-Florin Road),1184,5598,190,0.21,0.034,0.16,Bedroom,Low
+40900-SD015-03,40900,Vineyard (Florin Road),18351,8506,482,2.16,0.057,0.026,Employment centre,Moderate
 40900-SD015-04,40900,Wilton,1276,4985,285,0.26,0.057,0.223,Bedroom,Moderate
 40900-SD015-05,40900,Rancho Murieta & Mather,10052,6152,432,1.63,0.07,0.043,Job-rich,Moderate
-40900-SD016-01,40900,West Roseville: Placer One (Northwest),5526,12921,418,0.43,0.032,0.076,Bedroom,Low
-40900-SD016-02,40900,Central Lincoln (Northwest),2910,7745,249,0.38,0.032,0.086,Bedroom,Low
-40900-SD016-03,40900,Central Lincoln (Southeast),4647,7167,326,0.65,0.045,0.07,Residential,Moderate
-40900-SD016-04,40900,Central Lincoln (Northeast),3190,4852,335,0.66,0.069,0.105,Residential,Moderate
-40900-SD017-01,40900,West Roseville: Placer One (Southeast),1087,6475,181,0.17,0.028,0.167,Bedroom,Very low
-40900-SD017-02,40900,North Roseville (West),3292,6639,189,0.5,0.028,0.057,Bedroom,Very low
-40900-SD017-03,40900,South Roseville (Northwest),1311,7497,174,0.17,0.023,0.133,Bedroom,Very low
-40900-SD017-04,40900,South Roseville (Southeast),14999,8485,513,1.77,0.06,0.034,Job-rich,Moderate
-40900-SD017-05,40900,North Roseville (East),21030,8683,590,2.42,0.068,0.028,Employment centre,Moderate
-40900-SD020-01,40900,South Natomas (Northwest),880,4434,82,0.2,0.018,0.093,Bedroom,Very low
-40900-SD021-01,40900,Land Park (North),6110,5191,164,1.18,0.032,0.027,Balanced,Low
-40900-SD021-02,40900,Central City (West),96315,6306,1321,15.27,0.209,0.014,Employment centre,High
-40900-SD021-03,40900,Central City (South),21413,6709,401,3.19,0.06,0.019,Employment centre,Moderate
-40900-SD021-04,40900,East Sacramento (West),8078,4893,190,1.65,0.039,0.024,Job-rich,Low
-40900-SD021-05,40900,East Sacramento & Arden Arcade,23011,7731,350,2.98,0.045,0.015,Employment centre,Moderate
-40900-SD021-06,40900,East Sacramento (East),11362,5392,248,2.11,0.046,0.022,Employment centre,Moderate
-40900-SD022-01,40900,South Natomas (South),6076,5515,138,1.1,0.025,0.023,Balanced,Very low
-40900-SD022-02,40900,Central City (Northeast),24633,6760,469,3.64,0.069,0.019,Employment centre,Moderate
-40900-SD022-03,40900,South Natomas (East),4949,5647,208,0.88,0.037,0.042,Balanced,Low
-40900-SD022-04,40900,North Sacramento (West),2376,5124,224,0.46,0.044,0.094,Bedroom,Moderate
-40900-SD022-05,40900,North Sacramento (Northeast),2014,4889,176,0.41,0.036,0.087,Bedroom,Low
-40900-SD022-06,40900,North Sacramento (Southeast),3330,5303,158,0.63,0.03,0.047,Residential,Low
-40900-SD023-01,40900,Fruitridge/Broadway (Northwest),1420,3613,115,0.39,0.032,0.081,Bedroom,Low
+40900-SD016-01,40900,Sierra Vista & Creekview,5526,12921,418,0.43,0.032,0.076,Bedroom,Low
+40900-SD016-02,40900,Downtown Lincoln,2910,7745,249,0.38,0.032,0.086,Bedroom,Low
+40900-SD016-03,40900,Lincoln Crossing,4647,7167,326,0.65,0.045,0.07,Residential,Moderate
+40900-SD016-04,40900,Sun City Lincoln Hills,3190,4852,335,0.66,0.069,0.105,Residential,Moderate
+40900-SD017-01,40900,Westpark & Fiddyment Farm,1087,6475,181,0.17,0.028,0.167,Bedroom,Very low
+40900-SD017-02,40900,Sun City Roseville & Crocker Ranch,3292,6639,189,0.5,0.028,0.057,Bedroom,Very low
+40900-SD017-03,40900,Diamond Oaks,1311,7497,174,0.17,0.023,0.133,Bedroom,Very low
+40900-SD017-04,40900,Downtown Roseville & Cirby Side,14999,8485,513,1.77,0.06,0.034,Job-rich,Moderate
+40900-SD017-05,40900,Roseville (Washington Boulevard),21030,8683,590,2.42,0.068,0.028,Employment centre,Moderate
+40900-SD020-01,40900,South Natomas (Truxel Road),880,4434,82,0.2,0.018,0.093,Bedroom,Very low
+40900-SD021-01,40900,Land Park,6110,5191,164,1.18,0.032,0.027,Balanced,Low
+40900-SD021-02,40900,Downtown,96315,6306,1321,15.27,0.209,0.014,Employment centre,High
+40900-SD021-03,40900,Southside Park & Newton Booth,21413,6709,401,3.19,0.06,0.019,Employment centre,Moderate
+40900-SD021-04,40900,East Sacramento,8078,4893,190,1.65,0.039,0.024,Job-rich,Low
+40900-SD021-05,40900,River Park & Campus Commons,23011,7731,350,2.98,0.045,0.015,Employment centre,Moderate
+40900-SD021-06,40900,College Greens,11362,5392,248,2.11,0.046,0.022,Employment centre,Moderate
+40900-SD022-01,40900,Gardenland & Woodlake,6076,5515,138,1.1,0.025,0.023,Balanced,Very low
+40900-SD022-02,40900,Midtown & River District,24633,6760,469,3.64,0.069,0.019,Employment centre,Moderate
+40900-SD022-03,40900,Northgate,4949,5647,208,0.88,0.037,0.042,Balanced,Low
+40900-SD022-04,40900,Noralto,2376,5124,224,0.46,0.044,0.094,Bedroom,Moderate
+40900-SD022-05,40900,Hagginwood,2014,4889,176,0.41,0.036,0.087,Bedroom,Low
+40900-SD022-06,40900,Swanston & Old North Sacramento,3330,5303,158,0.63,0.03,0.047,Residential,Low
+40900-SD023-01,40900,Fruitridge Pocket,1420,3613,115,0.39,0.032,0.081,Bedroom,Low
 40900-SD023-02,40900,Lemon Hill,2666,5459,176,0.49,0.032,0.066,Bedroom,Low
 40900-SD023-03,40900,Parkway,4176,7049,231,0.59,0.033,0.055,Residential,Low
-40900-SD023-04,40900,Florin (Northwest),2935,5341,215,0.55,0.04,0.073,Residential,Moderate
-40900-SD023-05,40900,Florin (Central),2396,5248,205,0.46,0.039,0.086,Bedroom,Low
-40900-SD023-06,40900,Florin (Southwest),3803,8831,361,0.43,0.041,0.095,Bedroom,Moderate
-40900-SD023-07,40900,Florin (East),5103,4206,250,1.21,0.059,0.049,Balanced,Moderate
-40900-SD024-01,40900,East Elk Grove & Vineyard,4678,13399,535,0.35,0.04,0.114,Bedroom,Moderate
-40900-SD025-01,40900,Pocket (Northwest),1091,5646,153,0.19,0.027,0.14,Bedroom,Very low
-40900-SD025-02,40900,Pocket (Southeast),4333,6671,239,0.65,0.036,0.055,Residential,Low
-40900-SD025-03,40900,"South Area (Northwest, South)",1083,4178,147,0.26,0.035,0.136,Bedroom,Low
-40900-SD025-04,40900,"South Area (Northwest, East)",1130,4436,162,0.25,0.037,0.143,Bedroom,Low
-40900-SD025-05,40900,"South Area (Central, Southwest)",2034,4554,149,0.45,0.033,0.073,Bedroom,Low
-40900-SD025-06,40900,"South Area (Central, Northeast)",1254,5063,134,0.25,0.026,0.107,Bedroom,Very low
-40900-SD025-07,40900,"South Area (Southeast, Southwest)",919,5553,208,0.17,0.037,0.226,Bedroom,Low
-40900-SD025-08,40900,"South Area (Southeast, North)",11124,5284,249,2.11,0.047,0.022,Employment centre,Moderate
-40900-SD026-01,40900,Land Park (Southwest),4148,5121,154,0.81,0.03,0.037,Balanced,Low
-40900-SD026-02,40900,Land Park (East),4893,5658,230,0.86,0.041,0.047,Balanced,Moderate
+40900-SD023-04,40900,Florin (Stockton Boulevard),2935,5341,215,0.55,0.04,0.073,Residential,Moderate
+40900-SD023-05,40900,Florin (65th Street Expressway),2396,5248,205,0.46,0.039,0.086,Bedroom,Low
+40900-SD023-06,40900,Florin (Power Inn Road),3803,8831,361,0.43,0.041,0.095,Bedroom,Moderate
+40900-SD023-07,40900,Florin (Florin-Perkins Road),5103,4206,250,1.21,0.059,0.049,Balanced,Moderate
+40900-SD024-01,40900,Sheldon & East Elk Grove,4678,13399,535,0.35,0.04,0.114,Bedroom,Moderate
+40900-SD025-01,40900,Pocket (Riverside Boulevard),1091,5646,153,0.19,0.027,0.14,Bedroom,Very low
+40900-SD025-02,40900,Pocket (Garcia Bend),4333,6671,239,0.65,0.036,0.055,Residential,Low
+40900-SD025-03,40900,Meadowview (Pannell Community Center),1083,4178,147,0.26,0.035,0.136,Bedroom,Low
+40900-SD025-04,40900,Golf Course Terrace,1130,4436,162,0.25,0.037,0.143,Bedroom,Low
+40900-SD025-05,40900,Meadowview (Mack Road),2034,4554,149,0.45,0.033,0.073,Bedroom,Low
+40900-SD025-06,40900,South Sacramento (Franklin Boulevard),1254,5063,134,0.25,0.026,0.107,Bedroom,Very low
+40900-SD025-07,40900,North Laguna,919,5553,208,0.17,0.037,0.226,Bedroom,Low
+40900-SD025-08,40900,Valley Hi (Center Parkway),11124,5284,249,2.11,0.047,0.022,Employment centre,Moderate
+40900-SD026-01,40900,Hollywood Park & Little Pocket,4148,5121,154,0.81,0.03,0.037,Balanced,Low
+40900-SD026-02,40900,Curtis Park,4893,5658,230,0.86,0.041,0.047,Balanced,Moderate
 40900-SD026-03,40900,Fruitridge/Broadway & South Area,1485,3322,110,0.45,0.033,0.074,Bedroom,Low
-40900-SD026-04,40900,Oak Park (West),2633,5464,170,0.48,0.031,0.065,Bedroom,Low
-40900-SD026-05,40900,Oak Park (East),33689,9373,730,3.59,0.078,0.022,Employment centre,Moderate
-40900-SD026-06,40900,Fruitridge/Broadway (Southeast),3841,12184,712,0.32,0.058,0.185,Bedroom,Moderate
+40900-SD026-04,40900,Oak Park,2633,5464,170,0.48,0.031,0.065,Bedroom,Low
+40900-SD026-05,40900,Tahoe Park & Elmhurst,33689,9373,730,3.59,0.078,0.022,Employment centre,Moderate
+40900-SD026-06,40900,Fruitridge Manor & Avondale,3841,12184,712,0.32,0.058,0.185,Bedroom,Moderate
 41005-00502-01,38900,Oak Grove,3455,6968,253,0.5,0.036,0.073,Bedroom,Low
 41005-00503-01,38900,Sandy,3386,7183,739,0.47,0.103,0.218,Bedroom,High
 41005-00503-03,38900,Canby,7988,9767,1559,0.82,0.16,0.195,Balanced,High
