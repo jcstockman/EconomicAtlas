@@ -156,8 +156,8 @@ def draft():
     sc['sd2d'][mo] = P + 'D25'; sc['dn'][P + 'D25'] = 'South & West Hills'
     # (owner) Jefferson Hills and South Park with the South Hills (Bethel Park, Baldwin & Whitehall)
     jh, bp = S('Jefferson Hills, Clairton & Elizabeth'), S('Bethel Park, Baldwin & Whitehall')
-    move(sc, nm(jh, 'Jefferson Hills & Pleasant Hills') + nm(jh, 'South Park Township'), bp)
-    sc['sdn'][bp] = 'Bethel Park, Baldwin & Jefferson Hills'; sc['sdn'][jh] = 'Clairton, Glassport & Elizabeth'
+    # (verdict, 2026-12-28) only South Park moves; Jefferson Hills stays with Clairton in the Mon Valley district
+    move(sc, nm(jh, 'South Park Township'), bp)
     # (4, revised) the eastern district: the Mon Valley with Wilkinsburg, Penn Hills, Monroeville and Plum; Pittsburgh alone
     sc['sd2d'][wk] = P + 'D23'; sc['sd2d'][pm] = P + 'D23'; sc['dn'][P + 'D23'] = 'Mon Valley & Eastern Suburbs'
     # (owner's question) New Kensington & Arnold and Lower Burrell (Westmoreland) with the Allegheny Valley across the river
@@ -165,6 +165,12 @@ def draft():
     move(sc, nm(mv, 'New Kensington & Arnold') + nm(mv, 'Lower Burrell'), av)
     sc['sdn'][av] = 'Fox Chapel, Harrison & New Kensington'; sc['sdn'][mv] = 'Murrysville, Vandergrift & Salem'
     sc['dn'][P + 'D20'] = 'North Hills & Allegheny Valley'
+    # (verdict, 2026-12-28) Butler County: Adams, Connoquenessing and Jackson & Zelienople with Cranberry; Penn & Meridian
+    # and Homeacre-Lyndora with Butler
+    ad, cr, bu = S('Adams, Zelienople & Slippery Rock'), S('Cranberry Township'), S('Butler, Middlesex & Buffalo')
+    move(sc, nm(ad, 'Adams Township & Seven Fields') + nm(ad, 'Connoquenessing & Forward') + nm(ad, 'Jackson Township & Zelienople'), cr)
+    move(sc, nm(ad, 'Penn Township & Meridian') + nm(ad, 'Homeacre-Lyndora'), bu)
+    sc['sdn'][cr] = 'Cranberry, Adams & Zelienople'; sc['sdn'][ad] = 'Slippery Rock & Chicora'
     # (1) sub-metros (mid-size rule, 2026-12-28): county sectors around Allegheny County
     for k, n, ds in (('P-S-AL', 'Allegheny County & New Kensington', ('D17', 'D20', 'D23', 'D25')),
                      ('P-S-NO', 'Butler, Beaver, Lawrence & Armstrong', ('D21', 'D26')),
