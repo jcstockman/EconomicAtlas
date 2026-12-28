@@ -466,6 +466,43 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.29 (2026-12-28): the Portland review
+
+Source: the metro-by-metro review of Portland-Vancouver-Hillsboro, OR-WA (`regions/pilot/pdx_review/`: diagnostics,
+draft builder, naming pass, review page https://claude.ai/artifact/LWPSbAmBAmZvDVe6z8mjVL). The owner asked for all six
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out60/edits/a_portland.csv` (`pdx_review/to_edits.py`), checked and applied by `fix60.py` (92 edits, 0
+errors, 0 new problems). The install's `check_metros.py` failed one size check, Clackamas County as a sub-metro of 430k
+with one district under the 450k floor; the owner chose to allow it as a named exception (`SM_EXCEPT` in
+`check_metros.py`), after which every check passed.
+
+**What changed**
+- **Sub-metros (4, was 3), by county:** Portland (787k), Washington County & Yamhill (781k), Clackamas County
+  (`38900-S04`, 430k, one district, the named exception) and Clark County & Vancouver (545k), in place of Washington &
+  Clackamas Counties (1.21M, compactness 0.23).
+- **Districts (8, was 5):** Portland in three: Downtown, North & Inner Northeast (254k, vote spread 5.8), Southeast &
+  Central Northeast (`38900-D14`, 232k) and East Portland & Gresham (301k), in place of Westside & Southeast (362k) and
+  Gresham, East & North Portland (425k, 28.3, compactness 0.20); Washington County in two: Beaverton, Tigard, Tualatin &
+  Bethany (445k) and Hillsboro, Forest Grove, Yamhill & Columbia (`38900-D12`, 336k), in place of Washington & Yamhill
+  Counties (781k, 23.2); Clark County in two: Vancouver, Camas & Washougal (271k) and Hazel Dell, Battle Ground & Skamania
+  (`38900-D13`, 274k), in place of Clark, Skamania & Columbia (545k, whose name claimed Columbia County). Average vote
+  spread inside districts 21.8 to 16.4; largest district 781k to 445k.
+- **Sub-districts (24, was 22):** Portland: Inner Southeast & Lents (140k) apart from Central Northeast (91k:
+  Irvington, Laurelhurst, Roseway, North Tabor); Lake Oswego & West Linn (82k) apart from Oregon City, Wilsonville & Canby
+  (88k), in place of one of 170k (vote spread 19.9).
+- **Names:** 77 community names replaced, of 81 briefed (two naming agents: the Oregon counties; Clark and Skamania
+  counties): Portland's parts after its neighbourhood associations (Kerns & Buckman, Hosford-Abernethy & Brooklyn,
+  Montavilla & Madison South, Arbor Lodge & Kenton), names that pointed to the wrong place corrected ("Southwest
+  Hillsboro" to Hillsboro (Glencoe), "Hockinson (West)" to Duluth & Dollars Corner, "Carson (West)" to North Bonneville &
+  Skamania); 55 flagged for a local check (Aloha's road qualifiers and the east Vancouver names are weakest).
+
+**Install** (`install60.sh`: `prep60.py`, `release30.py` with `GEO_VERSION=3.29 PILOT_OUT=out60r`, release, units,
+pops, `check_metros.py`; the repair moved nothing). 444 tracts changed piece; frozen as pieces release 3.29. Result: 150
+sub-metros, 685 districts (682 outside Puerto Rico), 2,221 sub-districts, 13,681 community areas, 3,638 atlas units
+(3,560 outside Puerto Rico: 2,960 counties whole and 184 counties as 600 pieces).
+
+**Downstream** as in 3.28 (`OLD_RELEASE=3.28 NEW_RELEASE=3.29`, old units in `regions/pilot/base328/`).
+
 ## Geography release 3.28 (2026-12-28): the San Antonio review
 
 Source: the metro-by-metro review of San Antonio-New Braunfels, TX (`regions/pilot/sat_review/`: diagnostics, draft
