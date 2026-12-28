@@ -143,13 +143,16 @@ def draft():
     # (5) the west: West Lake Hills and Lost Creek with Steiner Ranch & Barton Creek
     oh, st = S('Oak Hill, Manchaca & West Lake Hills'), S('Steiner Ranch, Hudson Bend & Barton Creek')
     move(sc, nm(oh, 'West Lake Hills', 'Austin: Lost Creek & River Hills (East)'), st)
-    sc['sdn'][st] = 'Steiner Ranch, Barton Creek & West Lake Hills'; sc['sdn'][oh] = 'Oak Hill, Manchaca & Shady Hollow'
+    sc['sdn'][st] = 'Steiner Ranch & West Lake Hills'; sc['sdn'][oh] = 'Oak Hill, Manchaca & Shady Hollow'
     # (4) Georgetown, Santa Rita Ranch & Jarrell in three
     gt, ht = S('Georgetown, Santa Rita Ranch & Jarrell'), S('Hutto & Taylor')
     new_sd(sc, 'P-SD-LH', 'Liberty Hill & Santa Rita Ranch', sc['sd2d'][gt],
            nm(gt, 'Jinks Branch (West)', 'Far Northwest Williamson & Georgetown', 'Far Northeast Cedar Park & Central Leander', 'Santa Rita Ranch'))
     move(sc, nm(gt, 'Hutto (Northwest)', 'Far East Williamson'), ht)
-    sc['sdn'][gt] = 'Georgetown & Jarrell'
+    # (installer check, 2026-12-28) Sun City, Berry Creek and Sonterra touch the rest of Georgetown only at a point: their own
+    # sub-district (55k)
+    new_sd(sc, 'P-SD-SC', 'Sun City, Berry Creek & Jarrell', sc['sd2d'][gt], nm(gt, 'Northwest Georgetown (West)', 'Northwest Georgetown (East)', 'Sonterra (Northwest)'))
+    sc['sdn'][gt] = 'Georgetown'
     # (2) Pflugerville, Manor & Bastrop split; Elroy, Del Valle & Hornsby Bend with Bastrop and Caldwell
     # (Del Valle, D+36 to D+47, sits with Pflugerville and Manor rather than with rural Bastrop and Caldwell)
     sc['sd2d'][S('Elroy, Del Valle & Hornsby Bend')] = P + 'D18'; sc['dn'][P + 'D18'] = 'Pflugerville, Manor & Del Valle'
