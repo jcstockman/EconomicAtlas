@@ -503,7 +503,7 @@ sub-metros, 685 districts (682 outside Puerto Rico), 2,221 sub-districts, 13,681
 
 **Downstream** as in 3.28 (`OLD_RELEASE=3.28 NEW_RELEASE=3.29`, old units in `regions/pilot/base328/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (11 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Portland (81 areas); list places moved only into Portland's new or changed sub-districts (Providence Portland Medical Center to Central Northeast); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (11 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Portland (81 areas); list places moved only into Portland's new or changed sub-districts (Providence Portland Medical Center to Central Northeast); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v465-v471 (seven parts, the viewer code last), 2026-12-28.
 
 ## Geography release 3.28 (2026-12-28): the San Antonio review
 
