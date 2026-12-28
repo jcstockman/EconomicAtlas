@@ -33,6 +33,9 @@ HERE = bm.HERE
 
 
 PLAN_LO, PLAN_HI = 450_000, 4_500_000   # natural sub-metros (release 2.1): a soft range; two or more districts is the rule
+# named exceptions (owner): sub-metros allowed under PLAN_LO with one district. 38900-S04 Clackamas County (430k), owner's
+# choice of 2026-12-28 in the Portland review (geography release 3.29): a county sub-metro 4% under the soft floor
+SM_EXCEPT = {"38900-S04"}
 # 3.5 separation rule (owner, 2026-12-20): a part of a sub-metro across a state line, or on an island linked only by bridges
 # and ferries, stands as its own sub-metro at 450,000+ residents, with one district if need be (floor 500k -> 450k)
 
@@ -142,7 +145,7 @@ def main():
     for r in S:
         s_, p_ = r["subregion_id"], spop[r["subregion_id"]]
         if r["cbsa"] in plan:   # natural sub-metros (release 2.1)
-            if V3 and nsd[s_] < 2 and PLAN_LO <= p_ <= PLAN_HI:   # 3.0: too small for two districts of the metro's floor
+            if V3 and nsd[s_] < 2 and (PLAN_LO <= p_ <= PLAN_HI or s_ in SM_EXCEPT):   # 3.0: too small for two districts of the metro's floor
                 notes.append(f"sizes: sub-metro {s_} ({r['name']}, {p_:,}) has one district")
             elif nsd[s_] < 2 or not PLAN_LO <= p_ <= PLAN_HI:
                 fails["sizes"].append(f"{s_} {p_:,}, {nsd[s_]} districts")
