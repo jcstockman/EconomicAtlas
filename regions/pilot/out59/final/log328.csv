@@ -1,0 +1,138 @@
+flag,op,ids,note
+ORL,new_sd,NEWSD101,"Lackland, Port San Antonio & Far West"
+ORL,new_sd,NEWSD102,San Antonio: Near North & North Central
+ORL,move_c,48029-04-05907-06 41700-SD028,San Antonio review
+ORL,rename,subdistrict 41700-SD025,"San Antonio: Downtown, Eastside & Westside"
+ORL,rename,subdistrict 41700-SD026,San Antonio: Southeast & Brooks
+ORL,rename,subdistrict 41700-SD028,Atascosa County & Sandy Oaks
+ORL,rename,subdistrict 41700-SD029,San Antonio: Westside & Southwest Side
+ORL,move_sd,41700-SD027 41700-D19,San Antonio review
+ORL,move_sd,NEWSD102 41700-D20,San Antonio review
+ORL,move_sd,41700-SD036 41700-D21,San Antonio review
+ORL,move_sd,NEWSD101 41700-D21,San Antonio review
+ORL,move_sd,41700-SD014 41700-D25,San Antonio review
+ORL,move_sd,41700-SD031 41700-D26,San Antonio review
+ORL,new_d,NEWD101,"New Braunfels, Seguin & Schertz"
+ORL,rename,district 41700-D19,San Antonio: North Side & Alamo Heights
+ORL,rename,district 41700-D20,"San Antonio: Downtown, Westside & Southeast"
+ORL,rename,district 41700-D21,"Southwest Side, Lackland & Macdona"
+ORL,rename,district 41700-D22,"Kirby, Converse & Universal City"
+ORL,rename,district 41700-D25,"Boerne, Bulverde & Timberwood Park"
+ORL,rename,district 41700-D26,"Medina, Atascosa & Wilson"
+ORL,move_d,41700-D23 41700-S04,San Antonio review
+ORL,move_d,41700-D25 41700-S06,Northeast & Hill Country
+ORL,move_d,41700-D26 41700-S05,San Antonio review
+ORL,move_d,NEWD101 41700-S06,San Antonio review
+ORL,rename,submetro 41700-S04,North & West San Antonio
+ORL,rename,submetro 41700-S05,Central San Antonio & the South
+ORL,rename,community 41700-SD009-01,Camelot
+ORL,rename,community 41700-SD009-04,Northampton
+ORL,rename,community 48029-03-05913-04,Woodlake
+ORL,rename,community 41700-SD010-01,Universal City & Selma
+ORL,rename,community 41700-SD010-02,Converse
+ORL,rename,community 41700-SD014-01,Cibolo Canyons & Indian Springs
+ORL,rename,community 48029-03-05915-02,Timberwood Park
+ORL,rename,community 48029-03-05915-05,Canyon Springs
+ORL,rename,community 41700-SD017-01,Sonterra
+ORL,rename,community 48029-03-05915-03,The Dominion
+ORL,rename,community 48029-03-05915-04,Stone Oak
+ORL,rename,community 48029-03-05915-06,Encino Park
+ORL,rename,community 41700-SD016-01,Shavano Park
+ORL,rename,community 41700-SD016-02,Castle Hills Forest & Oak Meadow
+ORL,rename,community 41700-SD018-01,Harmony Hills
+ORL,rename,community 41700-SD018-02,Hill Country Village & Hidden Forest
+ORL,rename,community 48029-03-05911-02,Deerfield & Churchill Estates
+ORL,rename,community 48029-03-05911-03,Colonies North
+ORL,rename,community 48029-03-05911-06,Oak Hills
+ORL,rename,community 41700-SD017-02,Thousand Oaks
+ORL,rename,community 41700-SD017-03,Northern Hills
+ORL,rename,community 41700-SD018-03,McAllister Park
+ORL,rename,community 41700-SD018-04,MacArthur Park
+ORL,rename,community 41700-SD018-05,Longhorn (Toyota Field)
+ORL,rename,community 41700-SD018-06,Comanche Lookout
+ORL,rename,community 48029-03-05912-01,Gold Canyon
+ORL,rename,community 48029-03-05912-02,Rolling Oaks
+ORL,rename,community 48029-03-05913-01,El Dorado & Woodstone
+ORL,rename,community 41700-SD007-05,Castle Hills & Dellview
+ORL,rename,community 41700-SD008-03,Shearer Hills & Ridgeview
+ORL,rename,community 48029-02-05902-04,Olmos Park & Lincoln Heights
+ORL,rename,community 41700-SD008-04,Terrell Heights & Wilshire Village
+ORL,rename,community 41700-SD008-05,East Terrell Hills & Fratt
+ORL,rename,community 48029-02-05902-01,Oak Park-Northwood
+ORL,rename,community 41700-SD005-01,Guilbeau Park
+ORL,rename,community 41700-SD005-02,Leon Valley
+ORL,rename,community 48029-01-05909-03,Great Northwest
+ORL,rename,community 41700-SD006-01,Cross Mountain (Kyle Seale Parkway)
+ORL,rename,community 41700-SD006-02,Cross Mountain (Loop 1604)
+ORL,rename,community 41700-SD006-03,Northwest Side (Brandeis High)
+ORL,rename,community 41700-SD006-04,Leon Springs
+ORL,rename,community 41700-SD006-05,Northwest Side (Marshall High)
+ORL,rename,community 41700-SD006-06,Alamo Farmsteads
+ORL,rename,community 41700-SD007-02,South Texas Medical Center
+ORL,rename,community 48029-01-05909-01,Braun Station
+ORL,rename,community 48029-01-05910-03,UTSA & La Cantera
+ORL,rename,community 48029-01-05914-04,Kallison Ranch
+ORL,rename,community 41700-SD019-01,Stillwater Ranch & Bridgewood
+ORL,rename,community 41700-SD019-02,Wildhorse
+ORL,rename,community 48029-01-05914-05,Alamo Ranch (Loop 1604)
+ORL,rename,community 41700-SD009-02,Kirby (Binz-Engleman Road)
+ORL,rename,community 41700-SD002-03,Woodlawn Lake & Beacon Hill
+ORL,rename,community 41700-SD007-03,Inspiration Hills & Jefferson
+ORL,rename,community 41700-SD007-04,Los Angeles Heights
+ORL,rename,community 41700-SD008-01,Monticello Park & Deco District
+ORL,rename,community 41700-SD008-02,Olmos Park Terrace
+ORL,rename,community 48029-02-05901-01,Prospect Hill
+ORL,rename,community 48029-02-05901-03,Las Palmas
+ORL,rename,community 48029-02-05901-04,Avenida Guadalupe
+ORL,rename,community 41700-SD003-02,Mission San José & Harlandale
+ORL,rename,community 41700-SD003-03,Mission Concepción
+ORL,rename,community 41700-SD004-01,Highland Hills
+ORL,rename,community 41700-SD004-02,Pecan Valley
+ORL,rename,community 41700-SD004-03,Brooks
+ORL,rename,community 41700-SD004-04,Pecan Valley Heights
+ORL,rename,community 41700-SD004-05,Dellcrest
+ORL,rename,community 41700-SD004-06,Foster Meadows
+ORL,rename,community 41700-SD020-01,Southside (Texas A&M-San Antonio)
+ORL,rename,community 41700-SD001-01,Valley Hi (Medina Annex)
+ORL,rename,community 41700-SD001-02,JBSA-Lackland
+ORL,rename,community 41700-SD001-03,Valley Hi
+ORL,rename,community 41700-SD001-04,Lackland Terrace
+ORL,rename,community 41700-SD001-05,Pearsall Park
+ORL,rename,community 41700-SD002-01,Loma Park
+ORL,rename,community 41700-SD002-02,Greater Gardendale
+ORL,rename,community 41700-SD003-01,Southside (McCollum High School)
+ORL,rename,community 48029-02-05905-01,Thunderbird Hills & Culebra Park
+ORL,rename,community 48029-02-05905-03,Westwood Village
+ORL,rename,community 48029-02-05905-05,Port San Antonio & Kelly Field
+ORL,rename,community 48029-02-05906-01,Palm Heights
+ORL,rename,community 48029-02-05906-02,Indian Creek
+ORL,rename,community 48029-02-05906-05,South Park
+ORL,rename,community 48029-01-05908-01,Heritage & Park Place
+ORL,rename,community 48029-01-05908-02,Westover Hills (SeaWorld)
+ORL,rename,community 48029-01-05908-03,Westover Hills
+ORL,rename,community 48029-01-05908-06,Potranco (Military Drive)
+ORL,rename,community 48029-01-05908-04,Potranco (Loop 1604)
+ORL,rename,community 48029-01-05908-05,Rainbow Hills
+ORL,rename,community 48029-04-05907-01,Westpointe & Redbird Ranch
+ORL,rename,community 48029-01-05914-08,Villages of Westcreek
+ORL,rename,community 41700-SD011-01,New Braunfels (Solms Road)
+ORL,rename,community 41700-SD011-02,New Braunfels (Lake Dunlap)
+ORL,rename,community 41700-SD011-03,Gruene & Creekside
+ORL,rename,community 41700-SD015-07,Mayfair & Hunter
+ORL,rename,community 48091-05,New Braunfels (Landa Park)
+ORL,rename,community 41700-SD013-08,Leming & Campbellton
+ORL,rename,community 41700-SD013-09,La Vernia
+ORL,rename,community 41700-SD013-10,Poth
+ORL,rename,community 41700-SD013-11,Floresville (FM 775)
+ORL,rename,community 41700-SD013-12,Floresville
+ORL,rename,community 41700-SD013-13,Stockdale & Sutherland Springs
+ORL,rename,community 41700-SD012-01,Cibolo (Cibolo Valley Drive)
+ORL,rename,community 41700-SD012-02,Schertz & Cibolo (FM 1103)
+ORL,rename,community 41700-SD012-03,Cibolo (Main Street)
+ORL,rename,community 48187-03,Selma & Schertz
+ORL,rename,community 41700-SD012-05,Seguin
+ORL,rename,community 41700-SD015-03,Canyon Lake (Smithson Valley)
+ORL,rename,community 41700-SD015-05,Canyon Lake (FM 306)
+ORL,rename,community 41700-SD015-06,Startzville & Sattler
+ORL,rename,community 41700-SD013-02,Quihi & La Coste
+ORL,rename,community 41700-SD013-04,Castroville & Rio Medina

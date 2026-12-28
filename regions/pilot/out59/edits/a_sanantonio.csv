@@ -1,0 +1,138 @@
+flag,op,a,b,name,note
+ORL,new_sd,41700-SD001-01;41700-SD001-02;41700-SD001-03;41700-SD001-05;48029-02-05905-03;48029-02-05905-05;48029-02-05906-02,41700-D21,"Lackland, Port San Antonio & Far West",San Antonio review: P-SD-LK
+ORL,new_sd,41700-SD002-03;41700-SD007-03;41700-SD007-04;41700-SD007-05;41700-SD008-01;41700-SD008-02;41700-SD008-03;48029-02-05902-04,41700-D20,San Antonio: Near North & North Central,San Antonio review: P-SD-NN
+ORL,move_c,48029-04-05907-06,41700-SD028,,San Antonio review
+ORL,rename,subdistrict,41700-SD025,"San Antonio: Downtown, Eastside & Westside",San Antonio review
+ORL,rename,subdistrict,41700-SD026,San Antonio: Southeast & Brooks,San Antonio review
+ORL,rename,subdistrict,41700-SD028,Atascosa County & Sandy Oaks,San Antonio review
+ORL,rename,subdistrict,41700-SD029,San Antonio: Westside & Southwest Side,San Antonio review
+ORL,move_sd,41700-SD027,41700-D19,,San Antonio review
+ORL,move_sd,NEWSD2,41700-D20,,San Antonio review
+ORL,move_sd,41700-SD036,41700-D21,,San Antonio review
+ORL,move_sd,NEWSD1,41700-D21,,San Antonio review
+ORL,move_sd,41700-SD014,41700-D25,,San Antonio review
+ORL,move_sd,41700-SD031,41700-D26,,San Antonio review
+ORL,new_d,41700-SD011;41700-SD032;41700-SD033,,"New Braunfels, Seguin & Schertz",San Antonio review: P-D-NB
+ORL,rename,district,41700-D19,San Antonio: North Side & Alamo Heights,San Antonio review
+ORL,rename,district,41700-D20,"San Antonio: Downtown, Westside & Southeast",San Antonio review
+ORL,rename,district,41700-D21,"Southwest Side, Lackland & Macdona",San Antonio review
+ORL,rename,district,41700-D22,"Kirby, Converse & Universal City",San Antonio review
+ORL,rename,district,41700-D25,"Boerne, Bulverde & Timberwood Park",San Antonio review
+ORL,rename,district,41700-D26,"Medina, Atascosa & Wilson",San Antonio review
+ORL,move_d,41700-D23,41700-S04,,San Antonio review
+ORL,move_d,41700-D25,41700-S06,Northeast & Hill Country,San Antonio review
+ORL,move_d,41700-D26,41700-S05,,San Antonio review
+ORL,move_d,NEWD1,41700-S06,,San Antonio review
+ORL,rename,submetro,41700-S04,North & West San Antonio,San Antonio review
+ORL,rename,submetro,41700-S05,Central San Antonio & the South,San Antonio review
+ORL,rename,community,41700-SD009-01,Camelot,San Antonio naming pass
+ORL,rename,community,41700-SD009-04,Northampton,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05913-04,Woodlake,San Antonio naming pass
+ORL,rename,community,41700-SD010-01,Universal City & Selma,San Antonio naming pass
+ORL,rename,community,41700-SD010-02,Converse,San Antonio naming pass
+ORL,rename,community,41700-SD014-01,Cibolo Canyons & Indian Springs,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05915-02,Timberwood Park,San Antonio naming pass
+ORL,rename,community,48029-03-05915-05,Canyon Springs,San Antonio naming pass (check)
+ORL,rename,community,41700-SD017-01,Sonterra,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05915-03,The Dominion,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05915-04,Stone Oak,San Antonio naming pass
+ORL,rename,community,48029-03-05915-06,Encino Park,San Antonio naming pass (check)
+ORL,rename,community,41700-SD016-01,Shavano Park,San Antonio naming pass (check)
+ORL,rename,community,41700-SD016-02,Castle Hills Forest & Oak Meadow,San Antonio naming pass (check)
+ORL,rename,community,41700-SD018-01,Harmony Hills,San Antonio naming pass
+ORL,rename,community,41700-SD018-02,Hill Country Village & Hidden Forest,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05911-02,Deerfield & Churchill Estates,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05911-03,Colonies North,San Antonio naming pass
+ORL,rename,community,48029-03-05911-06,Oak Hills,San Antonio naming pass
+ORL,rename,community,41700-SD017-02,Thousand Oaks,San Antonio naming pass (check)
+ORL,rename,community,41700-SD017-03,Northern Hills,San Antonio naming pass
+ORL,rename,community,41700-SD018-03,McAllister Park,San Antonio naming pass
+ORL,rename,community,41700-SD018-04,MacArthur Park,San Antonio naming pass (check)
+ORL,rename,community,41700-SD018-05,Longhorn (Toyota Field),San Antonio naming pass (check)
+ORL,rename,community,41700-SD018-06,Comanche Lookout,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05912-01,Gold Canyon,San Antonio naming pass (check)
+ORL,rename,community,48029-03-05912-02,Rolling Oaks,San Antonio naming pass
+ORL,rename,community,48029-03-05913-01,El Dorado & Woodstone,San Antonio naming pass (check)
+ORL,rename,community,41700-SD007-05,Castle Hills & Dellview,San Antonio naming pass (check)
+ORL,rename,community,41700-SD008-03,Shearer Hills & Ridgeview,San Antonio naming pass
+ORL,rename,community,48029-02-05902-04,Olmos Park & Lincoln Heights,San Antonio naming pass (check)
+ORL,rename,community,41700-SD008-04,Terrell Heights & Wilshire Village,San Antonio naming pass (check)
+ORL,rename,community,41700-SD008-05,East Terrell Hills & Fratt,San Antonio naming pass (check)
+ORL,rename,community,48029-02-05902-01,Oak Park-Northwood,San Antonio naming pass
+ORL,rename,community,41700-SD005-01,Guilbeau Park,San Antonio naming pass (check)
+ORL,rename,community,41700-SD005-02,Leon Valley,San Antonio naming pass
+ORL,rename,community,48029-01-05909-03,Great Northwest,San Antonio naming pass
+ORL,rename,community,41700-SD006-01,Cross Mountain (Kyle Seale Parkway),San Antonio naming pass (check)
+ORL,rename,community,41700-SD006-02,Cross Mountain (Loop 1604),San Antonio naming pass (check)
+ORL,rename,community,41700-SD006-03,Northwest Side (Brandeis High),San Antonio naming pass (check)
+ORL,rename,community,41700-SD006-04,Leon Springs,San Antonio naming pass (check)
+ORL,rename,community,41700-SD006-05,Northwest Side (Marshall High),San Antonio naming pass (check)
+ORL,rename,community,41700-SD006-06,Alamo Farmsteads,San Antonio naming pass (check)
+ORL,rename,community,41700-SD007-02,South Texas Medical Center,San Antonio naming pass
+ORL,rename,community,48029-01-05909-01,Braun Station,San Antonio naming pass
+ORL,rename,community,48029-01-05910-03,UTSA & La Cantera,San Antonio naming pass
+ORL,rename,community,48029-01-05914-04,Kallison Ranch,San Antonio naming pass (check)
+ORL,rename,community,41700-SD019-01,Stillwater Ranch & Bridgewood,San Antonio naming pass
+ORL,rename,community,41700-SD019-02,Wildhorse,San Antonio naming pass (check)
+ORL,rename,community,48029-01-05914-05,Alamo Ranch (Loop 1604),San Antonio naming pass
+ORL,rename,community,41700-SD009-02,Kirby (Binz-Engleman Road),San Antonio naming pass (check)
+ORL,rename,community,41700-SD002-03,Woodlawn Lake & Beacon Hill,San Antonio naming pass
+ORL,rename,community,41700-SD007-03,Inspiration Hills & Jefferson,San Antonio naming pass (check)
+ORL,rename,community,41700-SD007-04,Los Angeles Heights,San Antonio naming pass (check)
+ORL,rename,community,41700-SD008-01,Monticello Park & Deco District,San Antonio naming pass
+ORL,rename,community,41700-SD008-02,Olmos Park Terrace,San Antonio naming pass (check)
+ORL,rename,community,48029-02-05901-01,Prospect Hill,San Antonio naming pass
+ORL,rename,community,48029-02-05901-03,Las Palmas,San Antonio naming pass
+ORL,rename,community,48029-02-05901-04,Avenida Guadalupe,San Antonio naming pass
+ORL,rename,community,41700-SD003-02,Mission San José & Harlandale,San Antonio naming pass
+ORL,rename,community,41700-SD003-03,Mission Concepción,San Antonio naming pass (check)
+ORL,rename,community,41700-SD004-01,Highland Hills,San Antonio naming pass (check)
+ORL,rename,community,41700-SD004-02,Pecan Valley,San Antonio naming pass (check)
+ORL,rename,community,41700-SD004-03,Brooks,San Antonio naming pass
+ORL,rename,community,41700-SD004-04,Pecan Valley Heights,San Antonio naming pass (check)
+ORL,rename,community,41700-SD004-05,Dellcrest,San Antonio naming pass (check)
+ORL,rename,community,41700-SD004-06,Foster Meadows,San Antonio naming pass (check)
+ORL,rename,community,41700-SD020-01,Southside (Texas A&M-San Antonio),San Antonio naming pass (check)
+ORL,rename,community,41700-SD001-01,Valley Hi (Medina Annex),San Antonio naming pass (check)
+ORL,rename,community,41700-SD001-02,JBSA-Lackland,San Antonio naming pass
+ORL,rename,community,41700-SD001-03,Valley Hi,San Antonio naming pass
+ORL,rename,community,41700-SD001-04,Lackland Terrace,San Antonio naming pass (check)
+ORL,rename,community,41700-SD001-05,Pearsall Park,San Antonio naming pass
+ORL,rename,community,41700-SD002-01,Loma Park,San Antonio naming pass (check)
+ORL,rename,community,41700-SD002-02,Greater Gardendale,San Antonio naming pass (check)
+ORL,rename,community,41700-SD003-01,Southside (McCollum High School),San Antonio naming pass (check)
+ORL,rename,community,48029-02-05905-01,Thunderbird Hills & Culebra Park,San Antonio naming pass (check)
+ORL,rename,community,48029-02-05905-03,Westwood Village,San Antonio naming pass (check)
+ORL,rename,community,48029-02-05905-05,Port San Antonio & Kelly Field,San Antonio naming pass
+ORL,rename,community,48029-02-05906-01,Palm Heights,San Antonio naming pass
+ORL,rename,community,48029-02-05906-02,Indian Creek,San Antonio naming pass (check)
+ORL,rename,community,48029-02-05906-05,South Park,San Antonio naming pass (check)
+ORL,rename,community,48029-01-05908-01,Heritage & Park Place,San Antonio naming pass (check)
+ORL,rename,community,48029-01-05908-02,Westover Hills (SeaWorld),San Antonio naming pass (check)
+ORL,rename,community,48029-01-05908-03,Westover Hills,San Antonio naming pass (check)
+ORL,rename,community,48029-01-05908-06,Potranco (Military Drive),San Antonio naming pass (check)
+ORL,rename,community,48029-01-05908-04,Potranco (Loop 1604),San Antonio naming pass (check)
+ORL,rename,community,48029-01-05908-05,Rainbow Hills,San Antonio naming pass (check)
+ORL,rename,community,48029-04-05907-01,Westpointe & Redbird Ranch,San Antonio naming pass (check)
+ORL,rename,community,48029-01-05914-08,Villages of Westcreek,San Antonio naming pass (check)
+ORL,rename,community,41700-SD011-01,New Braunfels (Solms Road),San Antonio naming pass (check)
+ORL,rename,community,41700-SD011-02,New Braunfels (Lake Dunlap),San Antonio naming pass (check)
+ORL,rename,community,41700-SD011-03,Gruene & Creekside,San Antonio naming pass (check)
+ORL,rename,community,41700-SD015-07,Mayfair & Hunter,San Antonio naming pass (check)
+ORL,rename,community,48091-05,New Braunfels (Landa Park),San Antonio naming pass
+ORL,rename,community,41700-SD013-08,Leming & Campbellton,San Antonio naming pass (check)
+ORL,rename,community,41700-SD013-09,La Vernia,San Antonio naming pass (check)
+ORL,rename,community,41700-SD013-10,Poth,San Antonio naming pass (check)
+ORL,rename,community,41700-SD013-11,Floresville (FM 775),San Antonio naming pass (check)
+ORL,rename,community,41700-SD013-12,Floresville,San Antonio naming pass
+ORL,rename,community,41700-SD013-13,Stockdale & Sutherland Springs,San Antonio naming pass
+ORL,rename,community,41700-SD012-01,Cibolo (Cibolo Valley Drive),San Antonio naming pass (check)
+ORL,rename,community,41700-SD012-02,Schertz & Cibolo (FM 1103),San Antonio naming pass (check)
+ORL,rename,community,41700-SD012-03,Cibolo (Main Street),San Antonio naming pass (check)
+ORL,rename,community,48187-03,Selma & Schertz,San Antonio naming pass
+ORL,rename,community,41700-SD012-05,Seguin,San Antonio naming pass
+ORL,rename,community,41700-SD015-03,Canyon Lake (Smithson Valley),San Antonio naming pass (check)
+ORL,rename,community,41700-SD015-05,Canyon Lake (FM 306),San Antonio naming pass (check)
+ORL,rename,community,41700-SD015-06,Startzville & Sattler,San Antonio naming pass
+ORL,rename,community,41700-SD013-02,Quihi & La Coste,San Antonio naming pass (check)
+ORL,rename,community,41700-SD013-04,Castroville & Rio Medina,San Antonio naming pass (check)

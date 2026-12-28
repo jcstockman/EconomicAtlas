@@ -17,10 +17,10 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 14460-S05,14460,"Boston-Cambridge-Newton, MA-NH",Norfolk & Plymouth,curated,kept,1222084,3,2,True,0.4524
 14460-S06,14460,"Boston-Cambridge-Newton, MA-NH",Lowell & MetroWest,curated,kept,982340,2,2,True,0.4405
 14460-S07,14460,"Boston-Cambridge-Newton, MA-NH",Southeast New Hampshire,curated,kept,459120,2,1,False,0.538
-16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Rowan & Union",curated,3.27 geography review,694253,4,3,True,0.3516
+16740-S07,16740,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus, Rowan & Union",curated,kept,694253,4,3,True,0.3516
 16740-S08,16740,"Charlotte-Concord-Gastonia, NC-SC",York & Lancaster,curated,kept,454184,5,2,True,0.4633
 16740-S09,16740,"Charlotte-Concord-Gastonia, NC-SC",Charlotte & Mecklenburg,curated,kept,1233383,5,5,True,0.6806
-16740-S10,16740,"Charlotte-Concord-Gastonia, NC-SC","Gaston, Lincoln & Iredell",curated,3.27 geography review,557010,3,2,True,0.3719
+16740-S10,16740,"Charlotte-Concord-Gastonia, NC-SC","Gaston, Lincoln & Iredell",curated,kept,557010,3,2,True,0.3719
 16980-S16,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago: South & Southwest Sides,curated,kept,1106255,2,2,True,0.2111
 16980-S17,16980,"Chicago-Naperville-Elgin, IL-IN",Chicago: Loop & North Side,curated,kept,1285025,4,4,True,0.594
 16980-S18,16980,"Chicago-Naperville-Elgin, IL-IN",Inner West Suburbs,curated,kept,991471,3,2,True,0.4211
@@ -120,8 +120,9 @@ subregion_id,cbsa,cbsa_title,name,name_source,auto_name,pop2025,units,districts,
 41180-S07,41180,"St. Louis, MO-IL",Metro East,curated,kept,671953,9,3,True,0.5654
 41180-S08,41180,"St. Louis, MO-IL",St. Louis City & North County,curated,kept,654341,2,2,True,0.5394
 41180-S09,41180,"St. Louis, MO-IL","South County, Jefferson & Franklin",curated,kept,504207,3,2,True,0.3481
-41700-S04,41700,"San Antonio-New Braunfels, TX",North San Antonio & New Braunfels,curated,kept,1524119,11,4,True,0.4373
-41700-S05,41700,"San Antonio-New Braunfels, TX",Central & West San Antonio,curated,kept,1289021,3,3,True,0.5287
+41700-S04,41700,"San Antonio-New Braunfels, TX",North & West San Antonio,curated,3.28 geography review,1220811,3,3,True,0.5119
+41700-S05,41700,"San Antonio-New Braunfels, TX",Central San Antonio & the South,curated,3.28 geography review,1035219,7,3,True,0.3897
+41700-S06,41700,"San Antonio-New Braunfels, TX",Northeast & Hill Country,curated,3.28 geography review,557110,5,2,True,0.2982
 41740-S05,41740,"San Diego-Chula Vista-Carlsbad, CA",Central San Diego,curated,kept,500725,1,1,False,0.2277
 41740-S06,41740,"San Diego-Chula Vista-Carlsbad, CA",North County,curated,kept,924461,2,2,True,0.4699
 41740-S07,41740,"San Diego-Chula Vista-Carlsbad, CA",Northern San Diego,curated,kept,826856,2,2,True,0.5118

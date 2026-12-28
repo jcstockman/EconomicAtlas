@@ -466,6 +466,46 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.28 (2026-12-28): the San Antonio review
+
+Source: the metro-by-metro review of San Antonio-New Braunfels, TX (`regions/pilot/sat_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/WwRw8atM44uSgRXfp4B1nm). The owner asked for all six
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out59/edits/a_sanantonio.csv` (`sat_review/to_edits.py`), checked and applied by `fix59.py` (137 edits,
+0 errors, 1 new problem: Medina, Atascosa & Wilson just under the review checker's 200k by residents plus a third of
+jobs, 214k residents, above the installer's 100k, as drafted).
+
+**What changed**
+- **Sub-metros (3, was 2):** Central San Antonio & the South (1.04M: Downtown, Westside & Southeast; Southwest Side,
+  Lackland & Macdona; Medina, Atascosa & Wilson), North & West San Antonio (1.22M) and Northeast & Hill Country
+  (`41700-S06`, 557k), in place of North San Antonio & New Braunfels (1.52M, compactness 0.21, vote spread 26.0), which
+  held the southwest ring, and Central & West San Antonio (1.29M). The rural south stays with the city's south side
+  (with the northeast it would ring the city).
+- **Districts (8, was 7):** Northeast Bexar, Guadalupe & Wilson (474k, vote spread 27.1) split into Kirby, Converse &
+  Universal City (243k) and New Braunfels, Seguin & Schertz (`41700-D27`, 293k); Southwest Bexar, Medina & Atascosa
+  (27.5) re-cut: Macdona and southwest Bexar to Southwest Side, Lackland & Macdona (399k), Medina, Atascosa & Wilson
+  (214k, with Sandy Oaks) rural; Alamo Heights & Fort Sam Houston to San Antonio: North Side & Alamo Heights (489k);
+  Timberwood Park and far north Bexar to Boerne, Bulverde & Timberwood Park (264k). Average vote spread inside districts
+  16.4 to 13.5; largest district 535k to 489k.
+- **Sub-districts (24, was 22):** Downtown, Eastside & Westside (125k) apart from Near North & North Central (138k);
+  Westside & Southwest Side (160k) apart from Lackland, Port San Antonio & Far West (105k); Sandy Oaks to Atascosa County
+  & Sandy Oaks. Largest sub-district 265k to 188k.
+- **Names:** 111 community names replaced, of 113 briefed (three naming agents: north Bexar, south Bexar, the outer
+  counties): planning-area labels and compass suffixes replaced with neighbourhoods (Prospect Hill, Woodlawn Lake &
+  Beacon Hill, Oak Park-Northwood, Camelot, Longhorn (Toyota Field)) and towns (La Vernia, Castroville & Rio Medina);
+  "Grass Pond Colony", a historic settlement, dropped from Wilson County's names; 72 flagged for a local check (the
+  Southeast Side, the Far West and Potranco pockets and the Cibolo split are weakest).
+
+**Install** (`install59.sh`: `prep59.py`, `release30.py` with `GEO_VERSION=3.28 PILOT_OUT=out59r`, release, units,
+pops, `check_metros.py`, all ok; the repair moved nothing). 339 tracts changed piece; frozen as pieces release 3.28.
+Result: 149 sub-metros, 682 districts (679 outside Puerto Rico), 2,219 sub-districts, 13,681 community areas, 3,635
+atlas units (3,557 outside Puerto Rico: 2,962 counties whole and 182 counties as 595 pieces).
+
+**Downstream** as in 3.27 (`OLD_RELEASE=3.27 NEW_RELEASE=3.28`, old units in `regions/pilot/base327/`; the CSA files
+rebuilt too).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (15 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in San Antonio (112 areas); list places moved only into San Antonio's new or changed sub-districts (San Antonio Refinery to Near North & North Central; Port San Antonio's airport (SKF) and the Center for Nuclear Waste Regulatory Analyses to Lackland, Port San Antonio & Far West); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v458-v464 (seven parts, the viewer code last), 2026-12-28.
+
 ## Geography release 3.27 (2026-12-27): the Charlotte review
 
 Source: the metro-by-metro review of Charlotte-Concord-Gastonia, NC-SC (`regions/pilot/clt_review/`: diagnostics, draft
