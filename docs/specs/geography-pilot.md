@@ -497,7 +497,7 @@ units.
 
 **Downstream** as in 3.32 (`OLD_RELEASE=3.32 NEW_RELEASE=3.33`, old units in `regions/pilot/base332/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; community-area parents and names changed only in Las Vegas (50 areas changed parent; 135 renamed); list places moved only within Las Vegas (MountainView Hospital to Rancho, Lone Mountain & Twin Lakes; Sunrise Hospital to The Strip & Winchester); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; community-area parents and names changed only in Las Vegas (50 areas changed parent; 135 renamed); list places moved only within Las Vegas (MountainView Hospital to Rancho, Lone Mountain & Twin Lakes; Sunrise Hospital to The Strip & Winchester); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v493-v499 (seven parts, the viewer code last), 2026-12-28.
 
 ## Geography release 3.32 (2026-12-28): the Austin review
 
