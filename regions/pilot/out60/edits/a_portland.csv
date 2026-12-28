@@ -1,0 +1,93 @@
+flag,op,a,b,name,note
+ORL,new_sd,38900-SD008-04;38900-SD018-04;41051-05105-01;41051-05105-02;41051-05105-03,38900-D11,Portland: Central Northeast,Portland review: P-SD-CNE
+ORL,new_sd,38900-SD005-03;38900-SD005-06;41005-00503-03;41005-00504-04,38900-D04,"Oregon City, Wilsonville & Canby",Portland review: P-SD-OC
+ORL,rename,subdistrict,38900-SD023,Lake Oswego & West Linn,Portland review
+ORL,rename,subdistrict,38900-SD037,Portland: Inner Southeast & Lents,Portland review
+ORL,move_sd,NEWSD2,38900-D04,,Portland review
+ORL,move_sd,38900-SD033,38900-D11,,Portland review
+ORL,new_d,38900-SD014;38900-SD016;38900-SD019;38900-SD027,,"Hillsboro, Forest Grove, Yamhill & Columbia",Portland review: P-D-HB
+ORL,new_d,38900-SD020;38900-SD021,,"Hazel Dell, Battle Ground & Skamania",Portland review: P-D-NC
+ORL,new_d,38900-SD037;NEWSD1,,Portland: Southeast & Central Northeast,Portland review: P-D-SE
+ORL,rename,district,38900-D03,"Vancouver, Camas & Washougal",Portland review
+ORL,rename,district,38900-D09,"Beaverton, Tigard, Tualatin & Bethany",Portland review
+ORL,rename,district,38900-D10,East Portland & Gresham,Portland review
+ORL,rename,district,38900-D11,"Portland: Downtown, North & Inner Northeast",Portland review
+ORL,move_d,38900-D04,38900-S04,Clackamas County,Portland review
+ORL,rename,submetro,38900-S02,Washington County & Yamhill,Portland review
+ORL,rename,community,38900-SD014-01,Willamina,Portland naming pass (check)
+ORL,rename,community,38900-SD014-02,Sheridan & Amity,Portland naming pass (check)
+ORL,rename,community,38900-SD014-03,Yamhill & Carlton,Portland naming pass (check)
+ORL,rename,community,41071-04,McMinnville (Three Mile Lane),Portland naming pass (check)
+ORL,rename,community,41071-05,McMinnville (Linfield),Portland naming pass (check)
+ORL,rename,community,38900-SD016-01,Orenco,Portland naming pass (check)
+ORL,rename,community,41067-06722-01,Hillsboro (Glencoe),Portland naming pass (check)
+ORL,rename,community,41067-06722-04,Tanasbourne & Amberglen,Portland naming pass
+ORL,rename,community,41067-06722-05,Hillsboro (Shute Park),Portland naming pass (check)
+ORL,rename,community,41067-06722-06,Reedville & Witch Hazel,Portland naming pass (check)
+ORL,rename,community,38900-SD015-02,Rainier & Clatskanie,Portland naming pass
+ORL,rename,community,38900-SD005-03,Oregon City (Molalla Avenue),Portland naming pass (check)
+ORL,rename,community,38900-SD005-06,Oregon City (Park Place),Portland naming pass (check)
+ORL,rename,community,38900-SD023-01,Lake Oswego (Mountain Park),Portland naming pass (check)
+ORL,rename,community,41005-00504-01,Lake Oswego & Stafford,Portland naming pass (check)
+ORL,rename,community,41005-00504-02,Lake Oswego (Downtown),Portland naming pass (check)
+ORL,rename,community,41005-00504-04,Wilsonville,Portland naming pass
+ORL,rename,community,38900-SD005-04,Oatfield,Portland naming pass
+ORL,rename,community,38900-SD006-02,Clackamas & Carver,Portland naming pass (check)
+ORL,rename,community,38900-SD015-01,Banks & Gaston,Portland naming pass (check)
+ORL,rename,community,38900-SD012-01,Aloha (209th Avenue),Portland naming pass (check)
+ORL,rename,community,38900-SD012-02,Quatama & Willow Creek,Portland naming pass (check)
+ORL,rename,community,38900-SD012-03,Aloha (Farmington Road),Portland naming pass (check)
+ORL,rename,community,38900-SD012-04,Aloha (185th Avenue),Portland naming pass (check)
+ORL,rename,community,38900-SD012-07,Aloha (170th Avenue),Portland naming pass (check)
+ORL,rename,community,41067-06723-04,Cooper Mountain,Portland naming pass
+ORL,rename,community,38900-SD013-02,Sherwood,Portland naming pass
+ORL,rename,community,38900-SD012-05,Five Oaks & Triple Creek,Portland naming pass (check)
+ORL,rename,community,38900-SD012-08,Greenway & Neighbors Southwest,Portland naming pass (check)
+ORL,rename,community,38900-SD012-10,Central Beaverton,Portland naming pass (check)
+ORL,rename,community,38900-SD012-11,Denney Whitford & Garden Home,Portland naming pass (check)
+ORL,rename,community,38900-SD012-13,Forest Heights,Portland naming pass (check)
+ORL,rename,community,41067-06723-05,Sexton Mountain & Murrayhill,Portland naming pass
+ORL,rename,community,41067-06720-01,Tigard (Summerlake),Portland naming pass (check)
+ORL,rename,community,41067-06720-02,Tigard (Washington Square),Portland naming pass
+ORL,rename,community,41067-06720-04,King City & Tigard,Portland naming pass (check)
+ORL,rename,community,38900-SD017-01,Linnton & Sauvie Island,Portland naming pass (check)
+ORL,rename,community,38900-SD017-03,Arbor Lodge & Kenton,Portland naming pass (check)
+ORL,rename,community,38900-SD017-04,Overlook,Portland naming pass
+ORL,rename,community,38900-SD017-05,Piedmont,Portland naming pass (check)
+ORL,rename,community,38900-SD009-01,Montavilla & Madison South,Portland naming pass (check)
+ORL,rename,community,38900-SD009-02,Hazelwood (Gateway),Portland naming pass
+ORL,rename,community,38900-SD009-04,Parkrose Heights & Argay Terrace,Portland naming pass (check)
+ORL,rename,community,38900-SD009-05,Mill Park,Portland naming pass (check)
+ORL,rename,community,38900-SD009-07,Glenfair,Portland naming pass
+ORL,rename,community,38900-SD010-01,Fairview & Columbia Corridor,Portland naming pass (check)
+ORL,rename,community,38900-SD010-02,Rockwood,Portland naming pass (check)
+ORL,rename,community,41051-05116-04,Downtown Gresham,Portland naming pass (check)
+ORL,rename,community,41051-05116-05,Powell Valley & Gresham Butte,Portland naming pass (check)
+ORL,rename,community,41051-05116-06,Gresham (Mt. Hood Community College),Portland naming pass (check)
+ORL,rename,community,38900-SD018-02,Southwest Hills & Bridlemile,Portland naming pass
+ORL,rename,community,38900-SD018-03,Arnold Creek & Collins View,Portland naming pass
+ORL,rename,community,41051-05114-02,Northwest District & Goose Hollow,Portland naming pass
+ORL,rename,community,38900-SD008-01,Buckman (Hawthorne),Portland naming pass
+ORL,rename,community,38900-SD008-02,Sunnyside & Richmond,Portland naming pass (check)
+ORL,rename,community,38900-SD008-03,Creston-Kenilworth & South Tabor,Portland naming pass (check)
+ORL,rename,community,38900-SD008-04,Mt. Tabor & North Tabor,Portland naming pass (check)
+ORL,rename,community,38900-SD018-04,Kerns & Buckman,Portland naming pass
+ORL,rename,community,38900-SD018-05,Hosford-Abernethy & Brooklyn,Portland naming pass
+ORL,rename,community,38900-SD002-01,Lincoln & West Minnehaha,Portland naming pass (check)
+ORL,rename,community,38900-SD002-02,Downtown Vancouver,Portland naming pass (check)
+ORL,rename,community,38900-SD002-03,Ellsworth Springs & Vancouver Heights,Portland naming pass (check)
+ORL,rename,community,38900-SD002-04,Burnt Bridge Creek,Portland naming pass (check)
+ORL,rename,community,38900-SD002-05,Cascade Park,Portland naming pass
+ORL,rename,community,53011-21102-03,Fisher's Landing,Portland naming pass
+ORL,rename,community,53011-21103-02,Hudson's Bay & Fourth Plain Village,Portland naming pass (check)
+ORL,rename,community,53011-21103-03,Burton Evergreen & Ogden,Portland naming pass (check)
+ORL,rename,community,53011-21103-04,North Image & Kevanna Park,Portland naming pass (check)
+ORL,rename,community,53011-21103-06,Marrion & Fircrest,Portland naming pass (check)
+ORL,rename,community,53011-21104-07,Walnut Grove,Portland naming pass (check)
+ORL,rename,community,38900-SD001-05,Hockinson & Meadow Glade,Portland naming pass
+ORL,rename,community,38900-SD003-02,Duluth & Dollars Corner,Portland naming pass (check)
+ORL,rename,community,38900-SD003-06,North Bonneville & Skamania,Portland naming pass (check)
+ORL,rename,community,38900-SD003-07,Carson & Stevenson,Portland naming pass
+ORL,rename,community,38900-SD001-04,Five Corners,Portland naming pass
+ORL,rename,community,38900-SD003-03,Mill Plain,Portland naming pass (check)
+ORL,rename,community,38900-SD003-05,Fern Prairie & Washougal River,Portland naming pass (check)
