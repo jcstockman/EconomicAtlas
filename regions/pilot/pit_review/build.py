@@ -139,25 +139,37 @@ def byname(sd, sc, *names):
 
 def draft():
     sc = json.loads(json.dumps(BASE)); S = sd_by_name; P = '38300-'
-    # (5) Plum into the Allegheny Valley sub-district
-    pm, av = S('Penn Hills, Monroeville & Plum'), S('West Deer, Richland & Harrison')
-    move(sc, pick(pm, r'^Plum$', sc=sc), av)
-    sc['sdn'][pm] = 'Penn Hills & Monroeville'; sc['sdn'][av] = 'Allegheny Valley, Richland & Plum'
+    nm = lambda sd, n: [c for c in comms(sd, BASE) if NAME[c] == n]
+    pm, av, wk = S('Penn Hills, Monroeville & Plum'), S('West Deer, Richland & Harrison'), S('Wilkinsburg, Swissvale & Forest Hills')
+    # (5, revised by the owner 2026-12-28: "Plum is awkward" in the North Hills) Penn Hills with Wilkinsburg, Swissvale and
+    # Turtle Creek; Monroeville and Plum together; both in the eastern district
+    move(sc, pick(pm, r'Penn Hills', sc=sc), wk)
+    sc['sdn'][wk] = 'Wilkinsburg, Penn Hills & Swissvale'; sc['sdn'][pm] = 'Monroeville & Plum'
     # (2) the northern districts by county: Lawrence with Beaver, Armstrong stays with Butler
     sc['sd2d'][S('New Castle, Neshannock & Shenango')] = P + 'D26'
     sc['dn'][P + 'D26'] = 'Beaver & Lawrence Counties'; sc['dn'][P + 'D21'] = 'Butler & Armstrong Counties'
-    # (3) Allegheny's west into Allegheny districts
-    sc['sd2d'][S('Moon, Robinson & North Fayette')] = P + 'D25'; sc['dn'][P + 'D25'] = 'South & West Hills'
-    sc['sd2d'][S('McKees Rocks, Bellevue & Avalon')] = P + 'D20'
-    # (4) the Mon Valley re-cut
-    sc['sd2d'][S('Wilkinsburg, Swissvale & Forest Hills')] = P + 'D17'; sc['dn'][P + 'D17'] = 'Pittsburgh & Wilkinsburg'
-    sc['sd2d'][pm] = P + 'D23'; sc['dn'][P + 'D23'] = 'Mon Valley, Penn Hills & Monroeville'
+    # (3, revised) Allegheny's west: Moon, Robinson & North Fayette and Stowe & McKees Rocks with the South Hills;
+    # Bellevue & Avalon with Ross, Shaler & West View in the North Hills
+    mo, mk, rs = S('Moon, Robinson & North Fayette'), S('McKees Rocks, Bellevue & Avalon'), S('Ross, Shaler & West View')
+    move(sc, nm(mk, 'Stowe Township & McKees Rocks'), mo); sc['sdn'][mo] = 'Moon, Robinson & McKees Rocks'
+    move(sc, nm(mk, 'Bellevue & Avalon'), rs); sc['sdn'][rs] = 'Ross, Shaler & Bellevue'
+    sc['sd2d'][mo] = P + 'D25'; sc['dn'][P + 'D25'] = 'South & West Hills'
+    # (owner) Jefferson Hills and South Park with the South Hills (Bethel Park, Baldwin & Whitehall)
+    jh, bp = S('Jefferson Hills, Clairton & Elizabeth'), S('Bethel Park, Baldwin & Whitehall')
+    move(sc, nm(jh, 'Jefferson Hills & Pleasant Hills') + nm(jh, 'South Park Township'), bp)
+    sc['sdn'][bp] = 'Bethel Park, Baldwin & Jefferson Hills'; sc['sdn'][jh] = 'Clairton, Glassport & Elizabeth'
+    # (4, revised) the eastern district: the Mon Valley with Wilkinsburg, Penn Hills, Monroeville and Plum; Pittsburgh alone
+    sc['sd2d'][wk] = P + 'D23'; sc['sd2d'][pm] = P + 'D23'; sc['dn'][P + 'D23'] = 'Mon Valley & Eastern Suburbs'
+    # (owner's question) New Kensington & Arnold and Lower Burrell (Westmoreland) with the Allegheny Valley across the river
+    mv = S('Murrysville, New Kensington & Lower Burrell')
+    move(sc, nm(mv, 'New Kensington & Arnold') + nm(mv, 'Lower Burrell'), av)
+    sc['sdn'][av] = 'Fox Chapel, Harrison & New Kensington'; sc['sdn'][mv] = 'Murrysville, Vandergrift & Salem'
     sc['dn'][P + 'D20'] = 'North Hills & Allegheny Valley'
     # (1) sub-metros (mid-size rule, 2026-12-28): county sectors around Allegheny County
-    for k, nm, ds in (('P-S-AL', 'Allegheny County', ('D17', 'D20', 'D23', 'D25')),
-                      ('P-S-NO', 'Butler, Beaver, Lawrence & Armstrong', ('D21', 'D26')),
-                      ('P-S-SE', 'Westmoreland, Washington & Fayette', ('D19', 'D22'))):
-        sc['sn'][k] = nm
+    for k, n, ds in (('P-S-AL', 'Allegheny County & New Kensington', ('D17', 'D20', 'D23', 'D25')),
+                     ('P-S-NO', 'Butler, Beaver, Lawrence & Armstrong', ('D21', 'D26')),
+                     ('P-S-SE', 'Westmoreland, Washington & Fayette', ('D19', 'D22'))):
+        sc['sn'][k] = n
         for d in ds: sc['d2s'][P + d] = k
     cleanup(sc)
     return sc
