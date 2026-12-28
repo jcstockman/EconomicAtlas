@@ -466,6 +466,45 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.31 (2026-12-28): the Pittsburgh review
+
+Source: the metro-by-metro review of Pittsburgh, PA (`regions/pilot/pit_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/UP1E74cq5372hxpAo1LvSi). The owner asked for all six first-pass proposals to be
+drafted, then sent notes (Wilkinsburg to a Mon Valley & Eastern Suburbs district; Jefferson Hills, South Park and McKees
+Rocks to South & West Hills; Plum out of the North Hills; New Kensington and Lower Burrell to the Allegheny Valley?), which
+gave a revised draft, and saved the verdict "draft, all names" with three more moves: Adams, Connoquenessing and Jackson &
+Zelienople to Cranberry; Penn & Meridian and Homeacre-Lyndora to Butler; Jefferson Hills back with Clairton. Edits in
+`regions/pilot/out62/edits/a_pittsburgh.csv` (`pit_review/to_edits.py`), checked and applied by `fix62.py` (67 edits, 0
+errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule):** Allegheny County & New Kensington (`38300-S01`, 1.25M: Pittsburgh,
+  North Hills & Allegheny Valley, Mon Valley & Eastern Suburbs, South & West Hills; it holds 28k of Westmoreland County,
+  New Kensington & Arnold and Lower Burrell, across the river from the Allegheny Valley), Butler, Beaver, Lawrence &
+  Armstrong (`38300-S02`, 514k) and Westmoreland, Washington & Fayette (`38300-S03`, 655k).
+- **Districts (8):** Beaver & Lawrence Counties (250k) and Butler & Armstrong Counties (264k), in place of Beaver County,
+  Moon & McKees Rocks (276k, crossing into Allegheny) and Butler, Lawrence & Armstrong (348k); Mon Valley & Eastern Suburbs
+  (290k: McKeesport; Jefferson Hills, Clairton & Elizabeth; Wilkinsburg, Penn Hills & Swissvale; Monroeville & Plum), in
+  place of Mon Valley & Wilkinsburg (206k); South & West Hills (326k, with Moon, Robinson & McKees Rocks and South Park);
+  North Hills & Allegheny Valley (326k, with Bellevue & Avalon and New Kensington); Westmoreland & Fayette 425k.
+- **Sub-districts (30, was 31):** McKees Rocks, Bellevue & Avalon dissolved (Stowe & McKees Rocks to Moon, Robinson &
+  McKees Rocks; Bellevue & Avalon to Ross, Shaler & Bellevue); Penn Hills with Wilkinsburg, Swissvale & Turtle Creek
+  (102k), Monroeville & Plum (57k); Fox Chapel, Harrison & New Kensington (129k), Murrysville, Vandergrift & Salem (60k);
+  Butler County: Cranberry, Adams & Zelienople (78k), Butler, Middlesex & Buffalo (76k), Slippery Rock & Chicora (46k).
+- **Names:** 31 community names replaced, of 42 briefed (two naming agents: Allegheny County; the outer counties):
+  "Highland Park (West)" to Lawrenceville & Strip District, Penn Hills (Rosedale) and Penn Hills (Lincoln Park),
+  "Neshannock Township & New Castle (West)" to Neshannock & New Wilmington, "West Sunbury (Southeast)" to Chicora &
+  Karns City; 12 flagged for a local check.
+
+**Install** (`install62.sh`: `prep62.py`, `release30.py` with `GEO_VERSION=3.31 PILOT_OUT=out62r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 278 tracts changed piece; frozen as pieces release 3.31. Result: 156
+sub-metros, 688 districts (685 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,641 atlas units
+(3,563 outside Puerto Rico: 2,960 counties whole and 184 counties as 603 pieces).
+
+**Downstream** as in 3.30 (`OLD_RELEASE=3.30 NEW_RELEASE=3.31`, old units in `regions/pilot/base330/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; community-area shapes, parents and names changed only in Pittsburgh (all 158 areas, which now carry a sub-metro; 31 renamed); list places moved only within Pittsburgh (Butler County Airport to Butler, Middlesex & Buffalo; the Port of Pittsburgh's share from the dissolved McKees Rocks sub-district to Ross, Shaler & Bellevue); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v479-v485 (seven parts, the viewer code last), 2026-12-28.
+
 ## Geography release 3.30 (2026-12-28): the Sacramento review, the first mid-size metro with sub-metros
 
 Source: the metro-by-metro review of Sacramento-Roseville-Folsom, CA (`regions/pilot/sac_review/`: diagnostics, draft
