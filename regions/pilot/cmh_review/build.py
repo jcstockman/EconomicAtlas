@@ -4,7 +4,7 @@ Owner's answer to the first pass (2026-12-29): "Draft all six": (1) three sub-me
 Franklin County; Delaware, Union, Madison & Morrow; Licking, Fairfield & Southern Counties); (2) Reynoldsburg and Canal
 Winchester & Groveport back in Franklin County districts; (3) the core Columbus district split (Downtown, Linden & Near
 East; East & South Sides, with Whitehall, Reynoldsburg and Groveport); (4) the northern district split (Delaware & Morrow Counties;
-Marysville, London & Plain City), rural Delaware with Delaware and Morrow County its own sub-district; (5) the Licking district
+Marysville, London & Plain City), rural Delaware with Delaware and Morrow County its own sub-district (with Galena & Harlem Township, after the fix check); (5) the Licking district
 Licking County only; (6) the naming pass. Columbus (2.24M) had no sub-metros."""
 import csv, json, math, re, sys, collections, warnings
 warnings.filterwarnings('ignore')
@@ -141,7 +141,8 @@ def draft():
     sc = json.loads(json.dumps(BASE)); S = sd_by_name; P = '18140-'
     # (2) Reynoldsburg its own sub-district; Canal Winchester & Groveport with the South Side
     rey = S('Reynoldsburg, Pataskala & Johnstown')
-    new_sd(sc, 'P-SD-RB', 'Reynoldsburg', P + 'D14', byname(rey, sc, 'Reynoldsburg (North)', 'Reynoldsburg (South)'))
+    new_sd(sc, 'P-SD-RB', 'Reynoldsburg & Brice', P + 'D14', byname(rey, sc, 'Reynoldsburg (North)', 'Reynoldsburg (South)')
+           + byname(S('Columbus: East Side, Whitehall & Bexley'), sc, 'Eastland/Brice'))   # (verdict) with Eastland/Brice: 35k+ by the installer's measure
     sc['sdn'][rey] = 'Pataskala, Johnstown & Granville'
     ss = S('Columbus: South Side')
     move(sc, comms(S('Canal Winchester, Groveport & Obetz'), sc), ss)
@@ -151,8 +152,8 @@ def draft():
     new_d(sc, 'P-D-EA', 'Columbus: East & South Sides', '', [S('Columbus: East Side, Whitehall & Bexley'), 'P-SD-RB', ss])
     # (4) the northern district in two; rural Delaware with Delaware, Morrow County its own sub-district
     mg = S('Mount Gilead & Rural Delaware County'); de = S('Delaware')
-    move(sc, [c for c in comms(mg, sc) if cty(c) == '39041'], de)
-    sc['sdn'][de] = 'Delaware & Rural Delaware County'; sc['sdn'][mg] = 'Mount Gilead & Morrow County'
+    move(sc, [c for c in comms(mg, sc) if cty(c) == '39041' and NAME[c] != 'Paget (East)'], de)   # (verdict) Galena & Harlem stays with Morrow: 35k+
+    sc['sdn'][de] = 'Delaware & Rural Delaware County'; sc['sdn'][mg] = 'Morrow County & Galena'
     sc['dn'][P + 'D15'] = 'Delaware & Morrow Counties'   # Morrow does not touch Union, so it stays with Delaware
     new_d(sc, 'P-D-UM', 'Marysville, London & Plain City', '', [S('Marysville & Jerome'), S('London, West Jefferson & Plain City')])
     # (5) Licking County on its own
