@@ -495,7 +495,7 @@ sub-metros, 691 districts (688 outside Puerto Rico), 2,220 sub-districts, 13,681
 
 **Downstream** as in 3.33 (`OLD_RELEASE=3.33 NEW_RELEASE=3.34`, old units in `regions/pilot/base333/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; community-area parents and names changed only in Cincinnati (all 130 areas, which now carry a sub-metro; 32 renamed); list places moved only within Cincinnati (CVG airport and the East Bend plant with Hebron into Florence, Burlington & Hebron); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; community-area parents and names changed only in Cincinnati (all 130 areas, which now carry a sub-metro; 32 renamed); list places moved only within Cincinnati (CVG airport and the East Bend plant with Hebron into Florence, Burlington & Hebron); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v500-v506 (seven parts, the viewer code last), 2026-12-29.
 
 ## Geography release 3.33 (2026-12-28): the Las Vegas review
 
