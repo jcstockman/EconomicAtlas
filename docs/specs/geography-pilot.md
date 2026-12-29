@@ -466,6 +466,37 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.34 (2026-12-29): the Cincinnati review
+
+Source: the metro-by-metro review of Cincinnati, OH-KY-IN (`regions/pilot/cin_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/EbrwcbFx7fdkf9MeeL7ear). The owner asked for all five first-pass proposals to
+be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out65/edits/a_cincinnati.csv`
+(`cin_review/to_edits.py`), checked and applied by `fix65.py` (52 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule):** Cincinnati, Clermont & Dearborn (`17140-S01`, 1.18M: Hamilton County,
+  Clermont and Brown, Dearborn County IN), Butler & Warren Counties (`17140-S02`, 657k) and Northern Kentucky
+  (`17140-S03`, 475k).
+- **Districts (9, was 7):** Covington, Newport & Campbell County (271k) and Boone County & Rural Northern Kentucky (204k),
+  in place of Northern Kentucky (475k, vote spread 22.1); Northern Hamilton County (191k: Forest Park, Reading,
+  Sharonville) and Eastern Hamilton County (238k: Anderson, Indian Hill, Blue Ash, with Hyde Park, Norwood and Madisonville
+  from the city district), in place of Blue Ash, Forest Park & Anderson (328k, compactness 0.19); Cincinnati 346k to 245k.
+  Largest district 475k to 400k (Butler County, unchanged).
+- **Sub-districts (28, was 30):** Reading, Sharonville & Springdale (81k) and Florence, Burlington & Hebron (106k), in place
+  of Sharonville & Springdale (30k) and Hebron & Francisville (34k), both under the 35k minimum.
+- **Names:** 32 community names replaced, of 35 briefed (one naming agent): names that pointed to the wrong place
+  corrected ("South Lebanon" to Hamilton Township (Maineville), "Lebanon (East)" to Turtlecreek Township, "Union (East)" to
+  Richwood, "Montgomery (East)" to Symmes Township); 24 flagged for a local check.
+
+**Install** (`install65.sh`: `prep65.py`, `release30.py` with `GEO_VERSION=3.34 PILOT_OUT=out65r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 190 tracts changed piece; frozen as pieces release 3.34. Result: 161
+sub-metros, 691 districts (688 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,642 atlas units
+(3,564 outside Puerto Rico: 2,960 counties whole and 184 counties as 604 pieces).
+
+**Downstream** as in 3.33 (`OLD_RELEASE=3.33 NEW_RELEASE=3.34`, old units in `regions/pilot/base333/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; community-area parents and names changed only in Cincinnati (all 130 areas, which now carry a sub-metro; 32 renamed); list places moved only within Cincinnati (CVG airport and the East Bend plant with Hebron into Florence, Burlington & Hebron); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.33 (2026-12-28): the Las Vegas review
 
 Source: the metro-by-metro review of Las Vegas-Henderson-North Las Vegas, NV (`regions/pilot/lvs_review/`: diagnostics,
