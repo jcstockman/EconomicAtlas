@@ -393,7 +393,7 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 16980-SD137,17031-33,17031,Chicago: Bridgeport & Back of the Yards,,subdistrict,,91305,90808,27287,0,16980-D66,17031-33
 16980-SD138,17097-03,17097,"Antioch, Fox Lake & Lake Villa",,subdistrict,,88753,89655,14761,0,16980-D67,17097-03
 16980-SD139,17031-41,17031,Chicago: Rogers Park,,subdistrict,,55628,55325,12673,0,16980-D86,17031-41
-17140-SD006,21015,21015,"Florence, Burlington & Oakbrook",,subdistrict,,67470,72018,29838,0,17140-D07,21015
+17140-SD006,21015,21015,"Florence, Burlington & Hebron",,subdistrict,,98942,105701,88956,0,17140-D18,21015
 17140-SD009,39025,39025,Milford & Mount Repose,,subdistrict,,103137,107073,35342,0,17140-D10,39025
 17140-SD021,18029,18029,"Bright, Greendale & Lawrenceburg",,subdistrict,,79404,80889,21384,0,17140-D15,18029;18047;18115
 17140-SD023,39017,39017,"Oxford, Trenton & Seven Mile",,subdistrict,,79211,81322,18052,0,17140-D06,39017
@@ -401,9 +401,8 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 17140-SD025,39017,39017,Fairfield,,subdistrict,,51117,51134,29063,0,17140-D06,39017
 17140-SD026,39017,39017,"West Chester, Liberty & Monroe",,subdistrict,,152893,158359,89763,0,17140-D06,39017
 17140-SD027,39017,39017,Middletown,,subdistrict,,48189,49188,12455,0,17140-D06,39017
-17140-SD028,21081,21081,"Williamstown, Warsaw & Brooksville",,subdistrict,,56675,58332,11443,0,17140-D07,21081;21191;21077;21023
-17140-SD029,21015,21015,Hebron & Francisville,,subdistrict,,31472,33683,59118,0,17140-D07,21015
-17140-SD030,21015,21015,Walton & Union,,subdistrict,,37026,39615,21136,0,17140-D07,21015
+17140-SD028,21081,21081,"Williamstown, Warsaw & Brooksville",,subdistrict,,56675,58332,11443,0,17140-D18,21081;21191;21077;21023
+17140-SD030,21015,21015,Walton & Union,,subdistrict,,37026,39615,21136,0,17140-D18,21015
 17140-SD031,21117,21117,"Covington, Erlanger & Elsmere",,subdistrict,,127354,131088,63860,0,17140-D07,21117
 17140-SD032,21117,21117,Independence & Ryland Heights,,subdistrict,,41710,44691,6801,0,17140-D07,21117
 17140-SD033,21037,21037,"Newport, Fort Thomas & Bellevue",,subdistrict,,41662,41944,16122,0,17140-D07,21037
@@ -413,16 +412,15 @@ subarea_id,piece_id,county_fips,name,puma_geoid,kind,puma_share,pop2020,pop2025_
 17140-SD037,39165,39165,"Mason, Deerfield & Landen",,subdistrict,,108235,115676,53680,0,17140-D11,39165
 17140-SD038,39165,39165,"Springboro, Franklin & Carlisle",,subdistrict,,63254,65846,28699,0,17140-D11,39165
 17140-SD039,39165,39165,Lebanon & Waynesville,,subdistrict,,70848,75659,22596,0,17140-D11,39165
-17140-SD040,39061-03,39061,"Cincinnati: Westwood, Price Hill & Mt. Airy",,subdistrict,,112884,114563,20008,0,17140-D12,39061-03
-17140-SD041,39061-03,39061,"Cincinnati: Downtown, Clifton & Avondale",,subdistrict,,129076,130871,189757,0,17140-D12,39061-03
-17140-SD042,39061-03,39061,"Hyde Park, Norwood & Madisonville",,subdistrict,,99126,100924,65385,0,17140-D12,39061-03
+17140-SD040,39061-10,39061,"Cincinnati: Westwood, Price Hill & Mt. Airy",,subdistrict,,112884,114563,20008,0,17140-D12,39061-10
+17140-SD041,39061-10,39061,"Cincinnati: Downtown, Clifton & Avondale",,subdistrict,,129076,130871,189757,0,17140-D12,39061-10
+17140-SD042,39061-11,39061,"Hyde Park, Norwood & Madisonville",,subdistrict,,99126,100924,65385,0,17140-D17,39061-11
 17140-SD043,39061-09,39061,"Delhi, Harrison & Mack",,subdistrict,,109093,110793,24434,0,17140-D15,39061-09
 17140-SD044,39061-09,39061,"Bridgetown, Cheviot & White Oak",,subdistrict,,52791,52840,14253,0,17140-D15,39061-09
-17140-SD045,39061-08,39061,"Forest Park, Groesbeck & North College Hill",,subdistrict,,110213,110120,35007,0,17140-D16,39061-08
-17140-SD046,39061-08,39061,Sharonville & Springdale,,subdistrict,,30303,30308,58698,0,17140-D16,39061-08
-17140-SD047,39061-08,39061,"Reading, Wyoming & Deer Park",,subdistrict,,50533,50550,15438,0,17140-D16,39061-08
-17140-SD048,39061-08,39061,"Anderson, Indian Hill & Madeira",,subdistrict,,79689,80042,41872,0,17140-D16,39061-08
-17140-SD049,39061-08,39061,"Blue Ash, Montgomery & Loveland",,subdistrict,,56931,57407,72141,0,17140-D16,39061-08
+17140-SD045,39061-12,39061,"Forest Park, Groesbeck & North College Hill",,subdistrict,,110213,110120,35007,0,17140-D16,39061-12
+17140-SD047,39061-12,39061,"Reading, Sharonville & Springdale",,subdistrict,,80836,80858,74136,0,17140-D16,39061-12
+17140-SD048,39061-11,39061,"Anderson, Indian Hill & Madeira",,subdistrict,,79689,80042,41872,0,17140-D17,39061-11
+17140-SD049,39061-11,39061,"Blue Ash, Montgomery & Loveland",,subdistrict,,56931,57407,72141,0,17140-D17,39061-11
 17410-SD001,39093,39093,Lorain,,subdistrict,,67136,67513,15411,0,17410-D11,39093
 17410-SD003,39093,39093,"North Ridgeville, Avon Lake & Avon",,subdistrict,,102545,108116,37500,0,17410-D11,39093
 17410-SD005,39085,39085,"Willoughby, Eastlake & Willowick",,subdistrict,,87521,87388,34789,0,17410-D17,39085
