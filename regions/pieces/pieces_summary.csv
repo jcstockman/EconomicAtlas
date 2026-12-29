@@ -262,8 +262,8 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 19049-03,19049,"Dallas, Iowa",West Des Moines,West Des Moines,district_part,24805,27578
 19153-04,19153,"Polk, Iowa",Des Moines: East & South Sides,Des Moines: East & South Sides / Des Moines: Downtown & Northwest / West Des Moines,district_part,299977,305586
 19153-05,19153,"Polk, Iowa","Ankeny, Urbandale & Johnston","Ankeny & Bondurant / Johnston, Grimes & Polk City / Urbandale, Clive & Windsor Heights",district_part,192424,210960
-20091-05,20091,"Johnson, Kansas","Overland Park, Olathe & Lenexa","Olathe / North Overland Park, Mission & Merriam / Leawood & South Overland Park",district_part,542350,566887
-20091-06,20091,"Johnson, Kansas",Shawnee,Shawnee,district_part,67513,70019
+20091-07,20091,"Johnson, Kansas","Olathe, Shawnee & Lenexa",Olathe / Shawnee / Lenexa,district_part,312919,332887
+20091-08,20091,"Johnson, Kansas","Overland Park, Leawood & Prairie Village","North Overland Park, Mission & Merriam / Leawood & South Overland Park / Overland Park: Downtown & West",district_part,296944,304019
 20173-01,20173,"Sedgwick, Kansas",Wichita,Wichita: West Wichita / Wichita: Downtown & South Wichita / Wichita: Central & Northeast,district_part,380333,384311
 20173-03,20173,"Sedgwick, Kansas","Bel Aire, Valley Center & Maize","Newton, Bel Aire & Valley Center",district_part,81299,89238
 20173-04,20173,"Sedgwick, Kansas","Derby, Haysville & Mulvane","Derby, Mulvane & Wellington",district_part,62192,64884
@@ -330,8 +330,9 @@ piece_id,county_fips,county,piece_name,piece_components,method,pop2020,pop2025_e
 29077-01,29077,"Greene, Missouri",Springfield City,"Springfield: Downtown, North & West Side / Springfield: South Side & Galloway",district_part,162224,163188
 29077-04,29077,"Greene, Missouri",Republic & Battlefield,Republic & Battlefield,district_part,72097,78128
 29077-05,29077,"Greene, Missouri",Willard & West Springfield,"Willard & West Springfield / Strafford, Rogersville & Marshfield",district_part,64594,67971
-29095-01,29095,"Jackson, Missouri",Eastern Jackson County,"Independence & Raytown / Lee's Summit & Grandview / Blue Springs, Grain Valley & Oak Grove",district_part,403345,414923
 29095-02,29095,"Jackson, Missouri",Kansas City: Blue Hills & Hickman Mills,Kansas City: Blue Hills & Hickman Mills / Kansas City: Downtown & Plaza / Kansas City: Waldo & Country Club,district_part,313859,318071
+29095-03,29095,"Jackson, Missouri",Independence & Raytown & Blue Springs,"Independence & Raytown / Blue Springs / Oak Grove, Grain Valley & Odessa",district_part,263101,267212
+29095-04,29095,"Jackson, Missouri",Lee's Summit & Grandview,Lee's Summit & Grandview,district_part,140244,147711
 29183-01,29183,"St. Charles, Missouri","St. Charles, St. Peters & Harvester",St. Charles / Weldon Spring & Harvester / St. Peters,district_part,213878,220079
 29183-02,29183,"St. Charles, Missouri",O'Fallon & Lake St. Louis & Wentzville,O'Fallon & Lake St. Louis / Wentzville,district_part,191384,206420
 29189-07,29189,"St. Louis, Missouri",North County,"Ferguson, Jennings & Normandy / Maryland Heights, Bridgeton & Overland / Florissant, Hazelwood & Old Jamestown",district_part,383861,376197
