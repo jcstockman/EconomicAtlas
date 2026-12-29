@@ -506,7 +506,7 @@ sub-metros, 695 districts (692 outside Puerto Rico), 2,220 sub-districts, 13,681
 first ran without the dated adviser feed (`IAPD_FEED`) and stopped at the list places; its remaining steps were run again
 with it.
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; community-area parents changed only in Columbus (5 areas moved; all 123 now carry a sub-metro; 71 renamed); list places moved only within Columbus (Rickenbacker airport, LCK, into South Side, Groveport & Canal Winchester); all 33 app checks and all 78 page tests at 1440 and 390 px passed. The Metro Viewer's comparison note for districts outside Puerto Rico read 670 since release 3.25; it now reads 692.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; community-area parents changed only in Columbus (5 areas moved; all 123 now carry a sub-metro; 71 renamed); list places moved only within Columbus (Rickenbacker airport, LCK, into South Side, Groveport & Canal Winchester); all 33 app checks and all 78 page tests at 1440 and 390 px passed. The Metro Viewer's comparison note for districts outside Puerto Rico read 670 since release 3.25; it now reads 692. Published as atlas v514-v520 (seven parts, the viewer code last), 2026-12-29.
 
 ## Geography release 3.35 (2026-12-29): the Kansas City review
 
