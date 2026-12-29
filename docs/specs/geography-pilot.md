@@ -466,6 +466,37 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.37 (2026-12-29): the Indianapolis review
+
+Source: the metro-by-metro review of Indianapolis-Carmel-Greenwood, IN (`regions/pilot/ind_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/QK3AKog3iMeoQmWZ5YXEQ5). The owner asked for all four
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out68/edits/a_indianapolis.csv` (`ind_review/to_edits.py`), checked and applied by `fix68.py` (61 edits,
+0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule, Marion County holding 45%):** Indianapolis & Marion County (`26900-S01`,
+  992k, five districts), Hamilton, Madison & Hancock (`26900-S02`, 628k, with Tipton) and Hendricks, Boone, Johnson &
+  Morgan (`26900-S03`, 585k, with Shelby and Brown; it wraps the west and south of Marion County, linked through Morgan).
+- **Districts (9, was 8):** Carmel, Fishers & Westfield (294k, vote spread 7.8) and Noblesville, Anderson & Greenfield
+  (334k, 15.8: Noblesville and Cicero, Anderson, Elwood and Hancock County), in place of Hamilton & Madison (537k);
+  Indianapolis: Far Eastside & Lawrence (212k, 18.2), all in Marion County, in place of East Indianapolis & Hancock County
+  (303k, 36.6). Largest district 537k to 334k. Sub-districts unchanged.
+- **Names:** 49 community names replaced, of 55 briefed (one naming agent): hamlet names (Gem, Wilbur, Candleglo Village,
+  Idlewold, Mount Pleasant) give way to the towns residents know (Mt. Comfort, New Palestine, Edinburgh & Trafalgar and
+  others); "Bargersville (North)" is Center Grove; the two "West" Lawrence areas lie in the Indianapolis balance (Devington;
+  Lawrence Township (Skiles Test)); 43 flagged for a local check.
+
+**Install** (`install68.sh`: `prep68.py`, `release30.py` with `GEO_VERSION=3.37 PILOT_OUT=out68r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 57 tracts changed piece; frozen as pieces release 3.37. Result: 170
+sub-metros, 696 districts (693 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,643 atlas units
+(3,565 outside Puerto Rico: 2,959 counties whole and 185 counties as 606 pieces).
+
+**Downstream** as in 3.36 (`OLD_RELEASE=3.36 NEW_RELEASE=3.37`, old units in `regions/pilot/base336/`), both parts with
+the dated adviser feed.
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (only districts and sub-metros moved; all 108 Indianapolis areas now carry a sub-metro; 49 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v521-v527 (seven parts, the viewer code last), 2026-12-29.
+
 ## Geography release 3.36 (2026-12-29): the Columbus review
 
 Source: the metro-by-metro review of Columbus, OH (`regions/pilot/cmh_review/`: diagnostics, draft builder, naming pass,
