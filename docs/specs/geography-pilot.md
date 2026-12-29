@@ -495,7 +495,7 @@ sub-metros, 696 districts (693 outside Puerto Rico), 2,220 sub-districts, 13,681
 **Downstream** as in 3.36 (`OLD_RELEASE=3.36 NEW_RELEASE=3.37`, old units in `regions/pilot/base336/`), both parts with
 the dated adviser feed.
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (only districts and sub-metros moved; all 108 Indianapolis areas now carry a sub-metro; 49 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (only districts and sub-metros moved; all 108 Indianapolis areas now carry a sub-metro; 49 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v521-v527 (seven parts, the viewer code last), 2026-12-29.
 
 ## Geography release 3.36 (2026-12-29): the Columbus review
 
