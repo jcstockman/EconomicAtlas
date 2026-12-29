@@ -648,8 +648,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 20091-02,20091,20091053302,South Overland Park & Leawood,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 20091-03,20091,20091052805,"Overland Park, Olathe & Lenexa",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
 20091-04,20091,20091053801,"Gardner, Spring Hill & Miami County",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
-20091-05,20091,20091053801,"Overland Park, Olathe & Lenexa",active,3.4,3.4: a district part of its county (geography release 3.4)
-20091-06,20091,20091052613,Shawnee,active,3.4,3.4: a district part of its county (geography release 3.4)
+20091-05,20091,20091053801,"Overland Park, Olathe & Lenexa",retired,3.4,3.4: a district part of its county (geography release 3.4); 3.35: retired in the geography 3.35 re-cut
+20091-06,20091,20091052613,Shawnee,retired,3.4,3.4: a district part of its county (geography release 3.4); 3.35: retired in the geography 3.35 re-cut
+20091-07,20091,20091053801,"Olathe, Shawnee & Lenexa",active,3.35,3.35: a district part of its county (geography release 3.35)
+20091-08,20091,20091053302,"Overland Park, Leawood & Prairie Village",active,3.35,3.35: a district part of its county (geography release 3.35)
 20173-01,20173,20173010301,Wichita,active,3.0,3.0: a district part of its county (geography release 3.0)
 20173-02,20173,20173010302,"Derby, Haysville & Mulvane",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 20173-03,20173,20173010302,"Bel Aire, Valley Center & Maize",active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
@@ -797,8 +799,10 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 29077-03,29077,29077004700,Strafford & East Springfield,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19); 3.4: retired in the geography 3.4 re-cut
 29077-04,29077,29077004802,Republic & Battlefield,active,3.4,3.4: a district part of its county (geography release 3.4)
 29077-05,29077,29077005002,Willard & West Springfield,active,3.4,3.4: a district part of its county (geography release 3.4)
-29095-01,29095,29095013904,Eastern Jackson County,active,3.0,3.0: a district part of its county (geography release 3.0)
+29095-01,29095,29095013904,Eastern Jackson County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.35: retired in the geography 3.35 re-cut
 29095-02,29095,29095014300,Kansas City: Blue Hills & Hickman Mills,active,3.0,3.0: a district part of its county (geography release 3.0)
+29095-03,29095,29095014121,Independence & Raytown & Blue Springs,active,3.35,3.35: a district part of its county (geography release 3.35)
+29095-04,29095,29095013904,Lee's Summit & Grandview,active,3.35,3.35: a district part of its county (geography release 3.35)
 29165-01,29165,29165030401,Parkville & Platte City,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.4: retired in the geography 3.4 re-cut
 29165-02,29165,29165030207,Kansas City: Shoal Creek & The Coves,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.4: retired in the geography 3.4 re-cut
 29183-01,29183,29183311312,"St. Charles, St. Peters & Harvester",active,3.26,3.26: a district part of its county (geography release 3.26)

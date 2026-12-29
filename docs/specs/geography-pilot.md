@@ -466,6 +466,34 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.35 (2026-12-29): the Kansas City review
+
+Source: the metro-by-metro review of Kansas City, MO-KS (`regions/pilot/kc_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/DhBShQVcoBS6dZoKhiEyo9). The owner asked for all five first-pass proposals to
+be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out66/edits/a_kansascity.csv`
+(`kc_review/to_edits.py`), checked and applied by `fix66.py` (72 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule):** Kansas Side (`28140-S01`, 938k: Johnson, Wyandotte, Leavenworth and Miami
+  counties), Kansas City & the Northland (`28140-S02`, 752k) and Eastern Jackson & Cass (`28140-S03`, 581k).
+- **Districts (7, was 5):** Overland Park, Leawood & Prairie Village (304k, vote spread 14.1) and Olathe, Lenexa & Shawnee
+  (379k, with Gardner and Miami County), in place of Overland Park, Olathe & Lenexa (613k, 21.3); Independence, Raytown &
+  Blue Springs (301k) and Lee's Summit & Cass County (280k), in place of Eastern Jackson & Cass Counties (581k, compactness
+  0.25); Kansas City, Kansas & Leavenworth (255k, vote spread 30.9, up from 27.7 without Shawnee). Largest district 613k to
+  434k (the Northland, unchanged).
+- **Names:** 60 community names replaced, of 63 briefed (one naming agent): KCK's "Downtown Kansas City (North)" and
+  "(Central)" lie south of the Kansas River (Armourdale; Rosedale & Argentine) and "North KCK" holds downtown KCK (Downtown
+  KCK & Strawberry Hill); "East Shawnee: Lake Quivira (Southwest)" is Lenexa City Center; 43 flagged for a local check.
+
+**Install** (`install66.sh`: `prep66.py`, `release30.py` with `GEO_VERSION=3.35 PILOT_OUT=out66r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 263 tracts changed piece; frozen as pieces release 3.35. Result: 164
+sub-metros, 693 districts (690 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,643 atlas units
+(3,565 outside Puerto Rico: 2,960 counties whole and 184 counties as 605 pieces).
+
+**Downstream** as in 3.34 (`OLD_RELEASE=3.34 NEW_RELEASE=3.35`, old units in `regions/pilot/base334/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; community-area parents and names changed only in Kansas City (all 132 areas, which now carry a sub-metro; 60 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v507-v513 (seven parts, the viewer code last), 2026-12-29.
+
 ## Geography release 3.34 (2026-12-29): the Cincinnati review
 
 Source: the metro-by-metro review of Cincinnati, OH-KY-IN (`regions/pilot/cin_review/`: diagnostics, draft builder, naming
