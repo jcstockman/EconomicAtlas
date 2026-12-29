@@ -466,6 +466,48 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.36 (2026-12-29): the Columbus review
+
+Source: the metro-by-metro review of Columbus, OH (`regions/pilot/cmh_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/2BPUSzzThRNBMVL6NLdYNs). The owner asked for all six first-pass proposals to be
+drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out67/edits/a_columbus.csv`
+(`cmh_review/to_edits.py`), checked and applied by `fix67.py` (92 edits, 0 errors). The first check found two new
+sub-districts under the 35k floor by the installer's measure (Reynoldsburg 33k; Morrow County 33k), so Eastland/Brice joins
+Reynoldsburg (Reynoldsburg & Brice) and Galena & Harlem Township stays with Morrow (Morrow County & Galena). One problem
+remains and was accepted with the draft: Marysville, London & Plain City (Union and Madison counties) is 120k, under the
+160k district band and above the 100k floor.
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule, Franklin County holding 61%):** Columbus & Franklin County (`18140-S01`,
+  1.40M, five districts), Delaware, Union, Madison & Morrow (`18140-S02`, 372k) and Licking, Fairfield & Southern Counties
+  (`18140-S03`, 468k: Licking, Fairfield, Pickaway, Hocking and Perry; the five county names exceed the 44-character limit).
+- **Districts (9, was 7):** Columbus: Downtown, Linden & Near East (219k, compactness 0.30) and Columbus: East & South Sides
+  (332k, with Whitehall, Bexley, Reynoldsburg and Groveport; 0.48), in place of Columbus: Downtown, East & South Sides
+  (481k, 0.25): the South Side sits with the East Side because both districts come out more compact; Delaware & Morrow
+  Counties (252k) and Marysville, London & Plain City (120k), in place of Delaware, Union & Madison (372k): Morrow does not
+  touch Union; Licking County (186k) without Reynoldsburg; Lancaster, Circleville & Hocking (282k) without Canal Winchester
+  & Groveport. Largest district 481k to 332k.
+- **Sub-districts:** Reynoldsburg & Brice (new); South Side, Groveport & Canal Winchester (Canal Winchester & Groveport,
+  under the 35k floor, joins the South Side; vote spread 34.5, the metro's widest); Delaware & Rural Delaware County;
+  Morrow County & Galena; Pataskala, Johnstown & Granville.
+- **Names:** 71 community names replaced, of 76 briefed (two naming agents: Franklin County; outer counties): mechanical
+  base names stood for larger areas ("Parrott Village" is Richwood, Milford Center & Unionville Center, and Raymond & Allen
+  Township; "Darbyville" is Williamsport & New Holland and Commercial Point; "Dumontville" is Lithopolis & Bloom Township,
+  Carroll & Greenfield Township, and Bremen & Pleasantville); Columbus neighbourhood names replace compass labels (Old North
+  Columbus, Short North & Victorian Village, Fifth by Northwest, Forest Park, Sharon Woods, Worthington Hills); 60 flagged
+  for a local check.
+
+**Install** (`install67.sh`: `prep67.py`, `release30.py` with `GEO_VERSION=3.36 PILOT_OUT=out67r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 150 tracts changed piece; frozen as pieces release 3.36. Result: 167
+sub-metros, 695 districts (692 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,642 atlas units
+(3,564 outside Puerto Rico: 2,960 counties whole and 184 counties as 604 pieces).
+
+**Downstream** as in 3.35 (`OLD_RELEASE=3.35 NEW_RELEASE=3.36`, old units in `regions/pilot/base335/`). The second part
+first ran without the dated adviser feed (`IAPD_FEED`) and stopped at the list places; its remaining steps were run again
+with it.
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; community-area parents changed only in Columbus (5 areas moved; all 123 now carry a sub-metro; 71 renamed); list places moved only within Columbus (Rickenbacker airport, LCK, into South Side, Groveport & Canal Winchester); all 33 app checks and all 78 page tests at 1440 and 390 px passed. The Metro Viewer's comparison note for districts outside Puerto Rico read 670 since release 3.25; it now reads 692.
+
 ## Geography release 3.35 (2026-12-29): the Kansas City review
 
 Source: the metro-by-metro review of Kansas City, MO-KS (`regions/pilot/kc_review/`: diagnostics, draft builder, naming
