@@ -494,7 +494,7 @@ counties as 609 pieces).
 
 **Downstream** as in 3.39 (`OLD_RELEASE=3.39 NEW_RELEASE=3.40`, old units in `regions/pilot/base339/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (73 San Jose areas renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (73 San Jose areas renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v539-v545 (seven parts, the viewer code last), 2026-12-30.
 
 ## Geography release 3.39 (2026-12-30): the Cleveland review
 
