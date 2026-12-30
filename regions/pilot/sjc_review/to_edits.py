@@ -1,4 +1,4 @@
-"""Turn the owner's San Jose verdict (2026-12-29: take the draft with three sub-metros, all proposed community names) into fix71.py
+"""Turn the owner's San Jose verdict (2026-12-30: take the draft, all proposed community names) into fix71.py
 edits: pilot/out71/edits/a_sanjose.csv.
 
 usage (from regions/): python3 pilot/sjc_review/to_edits.py
