@@ -466,6 +466,37 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.42 (2026-12-30): the Jacksonville review
+
+Source: the metro-by-metro review of Jacksonville, FL (`regions/pilot/jax_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/EFHyqfi765DFYDSWhAza5d). The owner asked for all four first-pass proposals
+to be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out73/edits/a_jacksonville.csv`
+(`jax_review/to_edits.py`), checked and applied by `fix73.py` (55 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (2, was none; the mid-size rule, county sectors):** Jacksonville, Nassau & Baker (`27260-S01`, 1.20M, four
+  districts; Duval County holds 60% of the metro) and St. Johns & Clay (`27260-S02`, 586k, two districts), which meet
+  across the St. Johns River. Nassau and Baker are too small for a sub-metro of their own.
+- **Districts (6, was 5):** Southside, Mandarin & Baymeadows (310k, vote spread 11.3) and Arlington, Sandalwood & the
+  Beaches (278k, 10.8), in place of Southside, Arlington & the Beaches (588k, 11.1). Nassau, Baker & North Jacksonville
+  (189k, 27.3 from 31.0) takes Oceanway & The Cape; Jacksonville: Downtown & Westside comes to 422k.
+- **Sub-districts (16, was 17):** the scattered West Jacksonville & Baker County (83k, vote spread 37.7) is dissolved:
+  Baker County joins Nassau County (Nassau & Baker Counties, 137k); West Jacksonville joins Crystal Springs & Normandy;
+  Highlands and Biscayne Terrace join Downtown (Jacksonville: Downtown & Highlands, 168k); Oceanway and The Cape form
+  Jacksonville: Oceanway & The Cape (53k).
+- **Names:** 32 community names replaced, of 37 briefed (one naming agent); 25 flagged for a local check (the Northside
+  areas, the Fruit Cove and Blacks Ford pieces in St. Johns, rural Baker and Nassau); "St. Augustine Shores & St.
+  Augustine South" cut to St. Augustine Shores for length.
+
+**Install** (`install73.sh`: `prep73.py`, `release30.py` with `GEO_VERSION=3.42 PILOT_OUT=out73r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 130 tracts changed piece; frozen as pieces release 3.42. Result: 180
+sub-metros, 702 districts (699 outside Puerto Rico), 2,219 sub-districts, 13,681 community areas, 3,647 atlas units
+(3,569 outside Puerto Rico: 2,957 counties whole and 187 counties as 612 pieces).
+
+**Downstream** as in 3.41 (`OLD_RELEASE=3.41 NEW_RELEASE=3.42`, old units in `regions/pilot/base341/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Jacksonville metro's counties (9 community areas changed parent, 32 renamed, all 102 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.41 (2026-12-30): the Virginia Beach review
 
 Source: the metro-by-metro review of Virginia Beach-Chesapeake-Norfolk, VA-NC (`regions/pilot/vab_review/`: diagnostics,
