@@ -831,23 +831,22 @@ subdistrict_id,name,cbsa,subregion_id,district_id,district_view,pop2025,units,co
 27140-SD006,Madison & Ridgeland,27140,,27140-D06,True,55426,28089,2
 27140-SD007,"Canton, Yazoo City & Holmes County",27140,,27140-D06,True,99284,28051;28089;28163,7
 27140-SD008,"Pelahatchie, Morton & Forest",27140,,27140-D05,True,54917,28121;28123,4
-27260-SD011,West Jacksonville & Baker County,27260,,27260-D19,True,82969,12003;12031-10,7
-27260-SD012,"Middleburg, Green Cove Springs & Asbury Lake",27260,,27260-D18,True,102176,12019,8
-27260-SD013,"Oakleaf Plantation, Lakeside & Fleming Island",27260,,27260-D18,True,137417,12019,6
-27260-SD014,Nassau County,27260,,27260-D19,True,106879,12089,9
-27260-SD019,Jacksonville: Crystal Springs & Normandy,27260,,27260-D15,True,44763,12031-09,3
-27260-SD020,Jacksonville: Westside & Riverside,27260,,27260-D15,True,189205,12031-09,11
-27260-SD021,Jacksonville: Downtown & Springfield,27260,,27260-D15,True,129154,12031-09,6
-27260-SD022,Jacksonville: Highlands & Oceanway,27260,,27260-D15,True,58339,12031-09,4
-27260-SD023,Jacksonville: San Jose & Mandarin,27260,,27260-D16,True,141595,12031-07,9
-27260-SD024,Jacksonville: Southside & Baymeadows,27260,,27260-D16,True,168848,12031-07,7
-27260-SD025,Jacksonville: Arlington & Regency,27260,,27260-D16,True,125010,12031-07,7
-27260-SD026,Jacksonville: East Arlington & Sandalwood,27260,,27260-D16,True,108562,12031-07,5
-27260-SD027,Jacksonville Beach & Atlantic Beach,27260,,27260-D16,True,44255,12031-07,2
-27260-SD028,Fruit Cove,27260,,27260-D17,True,40634,12109,3
-27260-SD029,World Golf Village & St. Johns,27260,,27260-D17,True,86872,12109,5
-27260-SD030,Ponte Vedra & Nocatee,27260,,27260-D17,True,66877,12109,2
-27260-SD031,Greater St. Augustine,27260,,27260-D17,True,151945,12109,8
+27260-SD012,"Middleburg, Green Cove Springs & Asbury Lake",27260,27260-S02,27260-D18,True,102176,12019,8
+27260-SD013,"Oakleaf Plantation, Lakeside & Fleming Island",27260,27260-S02,27260-D18,True,137417,12019,6
+27260-SD014,Nassau & Baker Counties,27260,27260-S01,27260-D19,True,136616,12003;12089,12
+27260-SD019,Jacksonville: Crystal Springs & Normandy,27260,27260-S01,27260-D15,True,64502,12031-09,4
+27260-SD020,Jacksonville: Westside & Riverside,27260,27260-S01,27260-D15,True,189205,12031-09,11
+27260-SD021,Jacksonville: Downtown & Highlands,27260,27260-S01,27260-D15,True,168407,12031-09,9
+27260-SD022,Jacksonville: Oceanway & The Cape,27260,27260-S01,27260-D19,True,52579,12031-13,4
+27260-SD023,Jacksonville: San Jose & Mandarin,27260,27260-S01,27260-D16,True,141595,12031-11,9
+27260-SD024,Jacksonville: Southside & Baymeadows,27260,27260-S01,27260-D16,True,168848,12031-11,7
+27260-SD025,Jacksonville: Arlington & Regency,27260,27260-S01,27260-D20,True,125010,12031-12,7
+27260-SD026,Jacksonville: East Arlington & Sandalwood,27260,27260-S01,27260-D20,True,108562,12031-12,5
+27260-SD027,Jacksonville Beach & Atlantic Beach,27260,27260-S01,27260-D20,True,44255,12031-12,2
+27260-SD028,Fruit Cove,27260,27260-S02,27260-D17,True,40634,12109,3
+27260-SD029,World Golf Village & St. Johns,27260,27260-S02,27260-D17,True,86872,12109,5
+27260-SD030,Ponte Vedra & Nocatee,27260,27260-S02,27260-D17,True,66877,12109,2
+27260-SD031,Greater St. Augustine,27260,27260-S02,27260-D17,True,151945,12109,8
 28140-SD007,Shawnee,28140,28140-S01,28140-D18,True,70019,20091-07,4
 28140-SD008,Lenexa,28140,28140-S01,28140-D18,True,62980,20091-07,7
 28140-SD011,"Leavenworth, Lansing & Tonganoxie",28140,28140-S01,28140-D15,True,84590,20103,5
