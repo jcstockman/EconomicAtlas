@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.38 (2026-12-30): the Nashville review
+
+Source: the metro-by-metro review of Nashville-Davidson--Murfreesboro--Franklin, TN (`regions/pilot/bna_review/`:
+diagnostics, draft builder, naming pass, review page https://claude.ai/artifact/BbrqWByQYoGKR9tebeYw8q). The owner asked
+for all five first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out69/edits/a_nashville.csv` (`bna_review/to_edits.py`), checked and applied by `fix69.py` (93 edits,
+0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule, Davidson County holding 34%):** Nashville & Davidson County (`34980-S01`,
+  735k, two districts), Rutherford, Wilson, Sumner & Robertson (`34980-S02`, 945k, three districts, with Cannon, Macon,
+  Smith and Trousdale; it curves from north of Nashville round the east to the southeast) and Williamson, Maury, Dickson &
+  Cheatham (`34980-S03`, 518k, with Hickman; it curves from the west round the south).
+- **Districts (7, was 5):** Central Nashville, Bellevue & Madison (390k, vote spread 19.9) without Cheatham County (was
+  433k, 30.6); Sumner & Robertson Counties (307k) and Lebanon, Mount Juliet & Carthage (236k: Wilson County with Lafayette,
+  Carthage and Hartsville), in place of Sumner, Wilson & Robertson (543k); Brentwood, Franklin & Spring Hill (246k,
+  Williamson County, 10.2) and Columbia, Dickson & Cheatham (272k, 9.8), in place of Williamson, Maury & Dickson (475k).
+  Largest district 543k to 402k (Rutherford County, unchanged). Sub-districts unchanged.
+- **Names:** 82 community names replaced, of 84 briefed (two naming agents: Davidson County; outer counties): the two
+  South Nashville names were swapped (Woodbine; Glencliff); Antioch's areas take Antioch, Priest Lake, Antioch (Bell Road)
+  and Antioch (Hobson Pike); crossroads names (Crescent, Two Hills, Neapolis, Greenwood, Williams, South Tunnel,
+  Fairfield) give way to CDPs and towns; outer areas were placed from their outlines where the brief's points were off; 53
+  flagged for a local check.
+
+**Install** (`install69.sh`: `prep69.py`, `release30.py` with `GEO_VERSION=3.38 PILOT_OUT=out69r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 46 tracts changed piece; frozen as pieces release 3.38. Result: 173
+sub-metros, 698 districts (695 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,644 atlas units
+(3,566 outside Puerto Rico: 2,958 counties whole and 186 counties as 608 pieces).
+
+**Downstream** as in 3.37 (`OLD_RELEASE=3.37 NEW_RELEASE=3.38`, old units in `regions/pilot/base337/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (only districts and sub-metros moved; all 117 Nashville areas now carry a sub-metro; 82 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v528-v534 (seven parts, the viewer code last), 2026-12-30.
+
 ## Geography release 3.37 (2026-12-29): the Indianapolis review
 
 Source: the metro-by-metro review of Indianapolis-Carmel-Greenwood, IN (`regions/pilot/ind_review/`: diagnostics, draft
