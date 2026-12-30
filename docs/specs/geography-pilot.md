@@ -466,6 +466,37 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.41 (2026-12-30): the Virginia Beach review
+
+Source: the metro-by-metro review of Virginia Beach-Chesapeake-Norfolk, VA-NC (`regions/pilot/vab_review/`: diagnostics,
+draft builder, naming pass, review page https://claude.ai/artifact/Wiwgj1CN2VBEvGA7p4Zw1k). The owner asked for all four
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out72/edits/a_virginiabeach.csv` (`vab_review/to_edits.py`), checked and applied by `fix72.py` (56 edits,
+0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (2, was none; the mid-size rule, divided by the water):** Hampton Roads Southside (`47260-S01`, 1.24M, four
+  districts: Norfolk, Virginia Beach, Chesapeake, Portsmouth, Suffolk, Isle of Wight and Surry, and Currituck, Camden and
+  Gates in North Carolina) and Hampton Roads Peninsula (`47260-S02`, 553k, two districts: Newport News, Hampton, Poquoson,
+  York, Williamsburg, James City, Gloucester and Mathews). Hampton & Poquoson already had two detached pieces.
+- **Districts (6, was 5):** Portsmouth & North Chesapeake (284k, vote spread 17.9) and Suffolk, Great Bridge & Currituck
+  (275k, 28.9: Suffolk, Grassfield, Great Bridge, Isle of Wight and Surry, and the North Carolina counties), in place of
+  Chesapeake, Portsmouth & Suffolk (505k, 26.0); Virginia Beach (454k, the city alone; compactness 0.47 from 0.11) without
+  the North Carolina counties. Largest district 508k to 454k. Sub-districts unchanged.
+- **Names:** 47 community names replaced, of 48 briefed (one naming agent): old qualifiers that pointed elsewhere were
+  corrected (Shea Terrace holds Olde Towne and Park View; Ashley Woods is Greenbrier; Yadkin is Bowers Hill; "Far
+  Northwest Chesapeake" is Western Branch; north and northeast Chesapeake are South Norfolk and Indian River); Prentis
+  Park spelled as the city does; Hampton areas use the city's neighbourhood districts; 31 flagged for a local check.
+
+**Install** (`install72.sh`: `prep72.py`, `release30.py` with `GEO_VERSION=3.41 PILOT_OUT=out72r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 61 tracts changed piece; frozen as pieces release 3.41. Result: 178
+sub-metros, 701 districts (698 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,646 atlas units
+(3,568 outside Puerto Rico: 2,957 counties whole and 187 counties as 611 pieces).
+
+**Downstream** as in 3.40 (`OLD_RELEASE=3.40 NEW_RELEASE=3.41`, old units in `regions/pilot/base340/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (all 92 Hampton Roads areas now carry a sub-metro; 47 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.40 (2026-12-30): the San Jose review
 
 Source: the metro-by-metro review of San Jose-Sunnyvale-Santa Clara, CA (`regions/pilot/sjc_review/`: diagnostics, draft
