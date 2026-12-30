@@ -497,7 +497,7 @@ sub-metros, 698 districts (695 outside Puerto Rico), 2,220 sub-districts, 13,681
 
 **Downstream** as in 3.37 (`OLD_RELEASE=3.37 NEW_RELEASE=3.38`, old units in `regions/pilot/base337/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (only districts and sub-metros moved; all 117 Nashville areas now carry a sub-metro; 82 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (only districts and sub-metros moved; all 117 Nashville areas now carry a sub-metro; 82 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v528-v534 (seven parts, the viewer code last), 2026-12-30.
 
 ## Geography release 3.37 (2026-12-29): the Indianapolis review
 
