@@ -495,7 +495,7 @@ sub-metros, 702 districts (699 outside Puerto Rico), 2,219 sub-districts, 13,681
 
 **Downstream** as in 3.41 (`OLD_RELEASE=3.41 NEW_RELEASE=3.42`, old units in `regions/pilot/base341/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Jacksonville metro's counties (9 community areas changed parent, 32 renamed, all 102 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Jacksonville metro's counties (9 community areas changed parent, 32 renamed, all 102 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v553-v559 (seven parts, the viewer code last), 2026-12-30.
 
 ## Geography release 3.41 (2026-12-30): the Virginia Beach review
 
