@@ -1523,11 +1523,11 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12011-04-01109-03,33100,Emerald Hills,5474,5765,333,0.95,0.058,0.061,Balanced,Moderate
 12011-04-01110-02,33100,Davie (Pine Island Road),5223,5506,179,0.95,0.033,0.034,Balanced,Low
 12011-04-01110-03,33100,Davie (Nova Southeastern University),14036,4608,176,3.05,0.038,0.013,Employment centre,Low
-12019-01901-01,27260,West Oakleaf Plantation,2638,7924,119,0.33,0.015,0.045,Bedroom,Very low
+12019-01901-01,27260,Oakleaf Plantation (Eagle Landing),2638,7924,119,0.33,0.015,0.045,Bedroom,Very low
 12019-01901-05,27260,Pass Station,3650,5447,315,0.67,0.058,0.086,Residential,Moderate
 12019-01901-06,27260,Loch Lommond,2359,5806,568,0.41,0.098,0.241,Bedroom,High
 12019-01901-07,27260,Camp Blanding,147,228,10,0.64,0.044,0.068,Residential,Moderate
-12019-01902-02,27260,East Oakleaf Plantation,2615,9283,170,0.28,0.018,0.065,Bedroom,Very low
+12019-01902-02,27260,Oakleaf Plantation (Branan Field Road),2615,9283,170,0.28,0.018,0.065,Bedroom,Very low
 12031-01-03104-01,27260,Charter Point & Woodmere,578,5105,51,0.11,0.01,0.088,Bedroom,Very low
 12031-01-03104-02,27260,Arlington & Alderman Park,2606,5343,110,0.49,0.021,0.042,Bedroom,Very low
 12031-01-03104-03,27260,Beacon Hills & Fara Ways Forest,1607,7165,157,0.22,0.022,0.098,Bedroom,Very low
@@ -1541,8 +1541,8 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12031-01-03105-05,27260,Golden Glades/The Woods,5329,12759,423,0.42,0.033,0.079,Bedroom,Low
 12031-01-03106-01,27260,Tiger Hole & Englewood,59603,15576,2063,3.83,0.132,0.035,Employment centre,High
 12031-01-03106-02,27260,Beach Haven & Isle of Palms,2902,5061,128,0.57,0.025,0.044,Residential,Very low
-12031-01-03106-04,27260,Southeast Jacksonville,34470,19481,1505,1.77,0.077,0.044,Job-rich,Moderate
-12031-01-03106-05,27260,Jacksonville (East),16887,9136,735,1.85,0.08,0.044,Job-rich,High
+12031-01-03106-04,27260,Southside (Pablo Creek),34470,19481,1505,1.77,0.077,0.044,Job-rich,Moderate
+12031-01-03106-05,27260,Intracoastal West,16887,9136,735,1.85,0.08,0.044,Job-rich,High
 12031-01-03106-06,27260,Baymeadows & Deercreek,27026,12777,794,2.12,0.062,0.029,Employment centre,Moderate
 12031-01-03106-07,27260,Bayard,2281,426,5,5.35,0.012,0.002,Employment centre,Very low
 12031-01-03107-01,27260,Miramar & South Riverside,3960,4902,286,0.81,0.058,0.072,Balanced,Moderate
@@ -1553,7 +1553,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 12031-01-03107-06,27260,Mandarin & Julington Creek,12562,10879,704,1.15,0.065,0.056,Balanced,Moderate
 12031-01-03107-07,27260,Loretto & Southwood,4131,5846,151,0.71,0.026,0.037,Residential,Very low
 12031-01-03107-08,27260,Greenland & Del Rio,1546,6802,208,0.23,0.031,0.135,Bedroom,Low
-12031-01-03107-09,27260,Greenland (South),2250,6538,122,0.34,0.019,0.054,Bedroom,Very low
+12031-01-03107-09,27260,Bartram Park,2250,6538,122,0.34,0.019,0.054,Bedroom,Very low
 12031-02-03101-06,27260,Jacksonville Farms,2588,6694,127,0.39,0.019,0.049,Bedroom,Very low
 12031-02-03101-07,27260,Chimney Lakes & Settlers Landing,4659,15091,349,0.31,0.023,0.075,Bedroom,Very low
 12031-02-03102-02,27260,Panama Park & Royal Terrace,3130,8855,208,0.35,0.023,0.066,Bedroom,Very low
@@ -5755,44 +5755,44 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 27260-SD001-01,27260,Crystal Springs,5641,8844,321,0.64,0.036,0.057,Residential,Low
 27260-SD003-01,27260,Grand Park & Magnolia Gardens,5377,7325,200,0.73,0.027,0.037,Residential,Very low
 27260-SD004-01,27260,Lincoln Hills & Sherwood Forest,6872,11661,222,0.59,0.019,0.032,Residential,Very low
-27260-SD004-02,27260,Highlands & Turtle Creek (Central),4405,11594,258,0.38,0.022,0.059,Bedroom,Very low
-27260-SD004-03,27260,Highlands & Turtle Creek (East),8751,1692,73,5.17,0.043,0.008,Employment centre,Moderate
-27260-SD004-04,27260,Oceanway & Duval (Southeast),2706,5830,111,0.46,0.019,0.041,Bedroom,Very low
-27260-SD004-05,27260,"The Cape, Pecan & Pumpkin Hill (Northwest)",1663,8103,212,0.21,0.026,0.127,Bedroom,Very low
+27260-SD004-02,27260,Highlands,4405,11594,258,0.38,0.022,0.059,Bedroom,Very low
+27260-SD004-03,27260,Turtle Creek,8751,1692,73,5.17,0.043,0.008,Employment centre,Moderate
+27260-SD004-04,27260,Oceanway,2706,5830,111,0.46,0.019,0.041,Bedroom,Very low
+27260-SD004-05,27260,The Cape & Pecan Park,1663,8103,212,0.21,0.026,0.127,Bedroom,Very low
 27260-SD005-01,27260,Ortega Hills & Ortega Forest,3071,7177,232,0.43,0.032,0.076,Bedroom,Low
-27260-SD009-01,27260,Windy Hill & Deerwood (Northwest),25524,8937,747,2.86,0.084,0.029,Employment centre,High
-27260-SD009-02,27260,Windy Hill & Deerwood (Southeast),35378,8108,778,4.36,0.096,0.022,Employment centre,High
+27260-SD009-01,27260,Windy Hill,25524,8937,747,2.86,0.084,0.029,Employment centre,High
+27260-SD009-02,27260,Deerwood,35378,8108,778,4.36,0.096,0.022,Employment centre,High
 27260-SD010-01,27260,Mayport,1904,5190,140,0.37,0.027,0.074,Bedroom,Very low
-27260-SD011-01,27260,Macclenny (West),1000,4904,345,0.2,0.07,0.345,Bedroom,Moderate
-27260-SD011-02,27260,Macclenny (Southeast),3155,3077,531,1.03,0.173,0.168,Balanced,High
-27260-SD011-03,27260,Macclenny (East),2779,3010,371,0.92,0.123,0.134,Balanced,High
-27260-SD011-04,27260,West Jacksonville,22910,9830,840,2.33,0.085,0.037,Employment centre,High
+27260-SD011-01,27260,Sanderson,1000,4904,345,0.2,0.07,0.345,Bedroom,Moderate
+27260-SD011-02,27260,Glen St. Mary,3155,3077,531,1.03,0.173,0.168,Balanced,High
+27260-SD011-03,27260,Macclenny,2779,3010,371,0.92,0.123,0.134,Balanced,High
+27260-SD011-04,27260,Baldwin & Whitehouse,22910,9830,840,2.33,0.085,0.037,Employment centre,High
 27260-SD011-05,27260,Biscayne Terrace & Forest Trails,1814,5515,101,0.33,0.018,0.056,Bedroom,Very low
-27260-SD011-06,27260,Oceanway & Duval (Northwest),27282,4052,386,6.73,0.095,0.014,Employment centre,High
-27260-SD011-07,27260,"The Cape, Pecan & Pumpkin Hill (Southeast)",10101,7182,414,1.41,0.058,0.041,Job-rich,Moderate
+27260-SD011-06,27260,Duval (Airport Road),27282,4052,386,6.73,0.095,0.014,Employment centre,High
+27260-SD011-07,27260,New Berlin & Black Hammock Island,10101,7182,414,1.41,0.058,0.041,Job-rich,Moderate
 27260-SD012-01,27260,Hugh,2397,7817,268,0.31,0.034,0.112,Bedroom,Low
 27260-SD012-02,27260,Middleburg,1841,7048,319,0.26,0.045,0.173,Bedroom,Moderate
-27260-SD012-03,27260,Green Cove Springs & Asbury Lake (Northwest),3051,9234,322,0.33,0.035,0.106,Bedroom,Low
+27260-SD012-03,27260,Doctors Inlet,3051,9234,322,0.33,0.035,0.106,Bedroom,Low
 27260-SD012-04,27260,Asbury Lake,836,5236,81,0.16,0.015,0.097,Bedroom,Very low
 27260-SD012-05,27260,Green Cove Springs,5363,4390,652,1.22,0.149,0.122,Balanced,High
-27260-SD013-01,27260,Lakeside (Southwest),4118,8569,331,0.48,0.039,0.08,Bedroom,Low
+27260-SD013-01,27260,Lakeside (County Road 220),4118,8569,331,0.48,0.039,0.08,Bedroom,Low
 27260-SD013-02,27260,Orange Park & Lakeside,11930,11481,737,1.04,0.064,0.062,Balanced,Moderate
 27260-SD013-03,27260,Bellair-Meadowbrook Terrace,11095,8618,541,1.29,0.063,0.049,Job-rich,Moderate
 27260-SD013-04,27260,Fleming Island,10175,13748,1131,0.74,0.082,0.111,Residential,High
-27260-SD014-01,27260,Dyal (Southwest),492,3519,90,0.14,0.026,0.183,Bedroom,Very low
-27260-SD014-02,27260,Dyal (North),1220,3082,228,0.4,0.074,0.187,Bedroom,Moderate
+27260-SD014-01,27260,Bryceville,492,3519,90,0.14,0.026,0.183,Bedroom,Very low
+27260-SD014-02,27260,Kings Ferry & Boulogne,1220,3082,228,0.4,0.074,0.187,Bedroom,Moderate
 27260-SD014-03,27260,Hilliard,1407,4530,210,0.31,0.046,0.149,Bedroom,Moderate
 27260-SD014-04,27260,Callahan & Nassau Village-Ratliff,1478,3972,199,0.37,0.05,0.135,Bedroom,Moderate
-27260-SD014-05,27260,Yulee (West),715,3380,82,0.21,0.024,0.115,Bedroom,Very low
-27260-SD014-06,27260,Yulee (East),6634,8278,756,0.8,0.091,0.114,Balanced,High
-27260-SD014-07,27260,Fernandina Beach (South),6981,3413,734,2.05,0.215,0.105,Employment centre,High
-27260-SD014-08,27260,Fernandina Beach (North),6693,5378,1438,1.24,0.267,0.215,Balanced,High
-27260-SD015-01,27260,Fruit Cove (Northwest),2406,3841,177,0.63,0.046,0.074,Residential,Moderate
-27260-SD015-02,27260,Fruit Cove (South),1437,6510,184,0.22,0.028,0.128,Bedroom,Very low
-27260-SD015-03,27260,Fruit Cove (Northeast),1722,4460,109,0.39,0.024,0.063,Bedroom,Very low
-27260-SD015-04,27260,Blacks Ford (North),1415,5745,155,0.25,0.027,0.11,Bedroom,Very low
-27260-SD015-05,27260,Blacks Ford (South),2012,5766,200,0.35,0.035,0.099,Bedroom,Low
-27260-SD015-06,27260,Blacks Ford (Central),4255,5263,177,0.81,0.034,0.042,Balanced,Low
+27260-SD014-05,27260,Yulee (Lofton Creek),715,3380,82,0.21,0.024,0.115,Bedroom,Very low
+27260-SD014-06,27260,Yulee,6634,8278,756,0.8,0.091,0.114,Balanced,High
+27260-SD014-07,27260,Amelia Island,6981,3413,734,2.05,0.215,0.105,Employment centre,High
+27260-SD014-08,27260,Fernandina Beach,6693,5378,1438,1.24,0.267,0.215,Balanced,High
+27260-SD015-01,27260,Fruit Cove (State Road 13),2406,3841,177,0.63,0.046,0.074,Residential,Moderate
+27260-SD015-02,27260,Fruit Cove (Greenbriar Road),1437,6510,184,0.22,0.028,0.128,Bedroom,Very low
+27260-SD015-03,27260,Fruit Cove (Race Track Road),1722,4460,109,0.39,0.024,0.063,Bedroom,Very low
+27260-SD015-04,27260,Julington Creek Plantation,1415,5745,155,0.25,0.027,0.11,Bedroom,Very low
+27260-SD015-05,27260,Shearwater & Cimarrone,2012,5766,200,0.35,0.035,0.099,Bedroom,Low
+27260-SD015-06,27260,Durbin Crossing & Aberdeen,4255,5263,177,0.81,0.034,0.042,Balanced,Low
 27260-SD015-07,27260,World Golf Village,5455,10250,686,0.53,0.067,0.126,Residential,Moderate
 27260-SD016-01,27260,Atlantic Beach & Neptune Beach,8505,9801,1077,0.87,0.11,0.127,Balanced,High
 27260-SD016-02,27260,Jacksonville Beach,16552,11335,1587,1.46,0.14,0.096,Job-rich,High
@@ -5803,7 +5803,7 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 27260-SD017-04,27260,St. Augustine South,8337,9279,712,0.9,0.077,0.085,Balanced,Moderate
 27260-SD017-05,27260,Vilano Beach,2421,3679,290,0.66,0.079,0.12,Residential,Moderate
 27260-SD018-01,27260,St. Augustine,14555,5625,1583,2.59,0.281,0.109,Employment centre,High
-27260-SD018-02,27260,St. Augustine Shores & St. Augustine South,6280,6127,572,1.02,0.093,0.091,Balanced,High
+27260-SD018-02,27260,St. Augustine Shores,6280,6127,572,1.02,0.093,0.091,Balanced,High
 27260-SD018-03,27260,St. Augustine Beach & Butler Beach,4051,4360,531,0.93,0.122,0.131,Balanced,High
 28009-01,32820,Ashland,947,3405,383,0.28,0.112,0.404,Bedroom,High
 28029-01,27140,Crystal Springs,5849,11799,2643,0.5,0.224,0.452,Bedroom,High
