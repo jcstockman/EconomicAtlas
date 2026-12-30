@@ -493,7 +493,7 @@ areas, 3,644 atlas units (3,566 outside Puerto Rico: 2,958 counties whole and 18
 
 **Downstream** as in 3.38 (`OLD_RELEASE=3.38 NEW_RELEASE=3.39`, old units in `regions/pilot/base338/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (no re-cut units); indicator checks passed; no community area changed parent (all 120 Cleveland areas now carry a sub-metro; 32 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (no re-cut units); indicator checks passed; no community area changed parent (all 120 Cleveland areas now carry a sub-metro; 32 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v535-v538 (four parts, the viewer code last), 2026-12-30.
 
 ## Geography release 3.38 (2026-12-30): the Nashville review
 
