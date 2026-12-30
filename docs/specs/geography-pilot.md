@@ -466,6 +466,36 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.40 (2026-12-30): the San Jose review
+
+Source: the metro-by-metro review of San Jose-Sunnyvale-Santa Clara, CA (`regions/pilot/sjc_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/BmLcojRHsA1Q7VFMSYV46L). The owner asked for both
+first-pass proposals to be drafted; the review page's saved verdict did not reach its store, so the owner gave the
+verdict in the session: "Draft, all names". Edits in `regions/pilot/out71/edits/a_sanjose.csv` (`sjc_review/to_edits.py`),
+checked and applied by `fix71.py` (75 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros:** none, as before: Santa Clara County holds about 97% (the mid-size rule's single-county case).
+- **Districts (7, was 6):** San Jose: Downtown, Berryessa & Milpitas (315k, vote spread 14.2: Downtown and Japantown,
+  Berryessa and North San Jose, and Milpitas) and East San Jose (274k, 7.2: Alum Rock and Mayfair, Tully and Yerba
+  Buena), in place of San Jose: Downtown, East Side & Milpitas (589k). Largest district 589k to 403k (South San Jose &
+  Willow Glen, unchanged). Sub-districts unchanged.
+- **Names:** 73 community names replaced, of 74 briefed (two naming agents: San Jose's sub-districts; the rest of the
+  valley): Cambrian's pieces became Cambrian Park, Cambrian (Leigh High) and Cambrian (Branham Lane); split neighbourhoods
+  take road or park qualifiers (Willow Glen, Santa Teresa, Berryessa, Sunnyvale); the bayfront area is Shoreline &
+  Alviso; "Old Quarry", given as an example in the naming instructions, could not be confirmed and was not used; 61
+  flagged for a local check (neighbourhood maps could not be opened from the session).
+
+**Install** (`install71.sh`: `prep71.py`, `release30.py` with `GEO_VERSION=3.40 PILOT_OUT=out71r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 125 tracts changed piece; frozen as pieces release 3.40 (release numbers
+compare as whole numbers, so 3.40 follows 3.39). Result: 176 sub-metros, 700 districts (697 outside Puerto Rico), 2,220
+sub-districts, 13,681 community areas, 3,645 atlas units (3,567 outside Puerto Rico: 2,958 counties whole and 186
+counties as 609 pieces).
+
+**Downstream** as in 3.39 (`OLD_RELEASE=3.39 NEW_RELEASE=3.40`, old units in `regions/pilot/base339/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (73 San Jose areas renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.39 (2026-12-30): the Cleveland review
 
 Source: the metro-by-metro review of Cleveland, OH (`regions/pilot/cle_review/`: diagnostics, draft builder, naming pass,
