@@ -495,7 +495,7 @@ sub-metros, 701 districts (698 outside Puerto Rico), 2,220 sub-districts, 13,681
 
 **Downstream** as in 3.40 (`OLD_RELEASE=3.40 NEW_RELEASE=3.41`, old units in `regions/pilot/base340/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (all 92 Hampton Roads areas now carry a sub-metro; 47 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; no community area changed parent (all 92 Hampton Roads areas now carry a sub-metro; 47 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v546-v552 (seven parts, the viewer code last), 2026-12-30.
 
 ## Geography release 3.40 (2026-12-30): the San Jose review
 
