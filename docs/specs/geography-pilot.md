@@ -466,6 +466,35 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.39 (2026-12-30): the Cleveland review
+
+Source: the metro-by-metro review of Cleveland, OH (`regions/pilot/cle_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/TEbK42PSsJ12yKMeDdXfkR). The owner asked for all three first-pass proposals to be
+drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out70/edits/a_cleveland.csv`
+(`cle_review/to_edits.py`), checked and applied by `fix70.py` (42 edits, 0 errors, 0 new problems; two notes for
+unpeopled Lake Erie tracts).
+
+**What changed**
+- **Sub-metros (3, was none; the mid-size rule, Cuyahoga County holding 57%):** Cleveland & Cuyahoga County (`17410-S01`,
+  1.23M, four districts), Lake, Geauga & Ashtabula (`17410-S02`, 425k) and Lorain & Medina (`17410-S03`, 508k). Every
+  district already kept to county lines.
+- **Districts (8, was 7):** Lake County (232k, vote spread 10.5) and Geauga & Ashtabula Counties (192k, 16.1), in place of
+  Lake, Geauga & Ashtabula (425k). Largest district 425k to 373k (Euclid, the Heights & Solon, unchanged). Sub-districts
+  unchanged. The City of Cleveland district (365k, compactness 0.13) stays whole on the city line.
+- **Names:** 32 community names replaced, of 40 briefed (one naming agent): the four Ashtabula County areas were placed on
+  the township grid (Roaming Shores & Windsor, Andover & Orwell, Saybrook & Austinburg, Kingsville & Pierpont; low
+  confidence); Brooklyn Centre & Old Brooklyn and Old Brooklyn (Metroparks Zoo); Downtown Lakewood, Lakewood (Birdtown)
+  and Lakewood (Clifton Park); 32 flagged for a local check.
+
+**Install** (`install70.sh`: `prep70.py`, `release30.py` with `GEO_VERSION=3.39 PILOT_OUT=out70r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). No tract changed piece (the split follows county lines); frozen as pieces
+release 3.39. Result: 176 sub-metros, 699 districts (696 outside Puerto Rico), 2,220 sub-districts, 13,681 community
+areas, 3,644 atlas units (3,566 outside Puerto Rico: 2,958 counties whole and 186 counties as 608 pieces).
+
+**Downstream** as in 3.38 (`OLD_RELEASE=3.38 NEW_RELEASE=3.39`, old units in `regions/pilot/base338/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (no re-cut units); indicator checks passed; no community area changed parent (all 120 Cleveland areas now carry a sub-metro; 32 renamed); no list place moved; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v535-v538 (four parts, the viewer code last), 2026-12-30.
+
 ## Geography release 3.38 (2026-12-30): the Nashville review
 
 Source: the metro-by-metro review of Nashville-Davidson--Murfreesboro--Franklin, TN (`regions/pilot/bna_review/`:
