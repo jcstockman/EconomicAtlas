@@ -495,7 +495,7 @@ sub-metros, 707 districts (704 outside Puerto Rico), 2,220 sub-districts, 13,681
 
 **Downstream** as in 3.44 (`OLD_RELEASE=3.44 NEW_RELEASE=3.45`, old units in `regions/pilot/base344/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; every change falls in the Oklahoma City metro (5 community areas changed parent; 59 renamed; all 84 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; every change falls in the Oklahoma City metro (5 community areas changed parent; 59 renamed; all 84 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v574-v580 (seven parts, the viewer code last), 2026-12-31.
 
 ## Geography release 3.44 (2026-12-31): the Milwaukee review
 
