@@ -1,0 +1,116 @@
+<title>San Juan boundaries review</title>
+<meta name="claude:search" content="A review board for the San Juan, Puerto Rico metro's atlas districts: today's three districts of whole municipios beside a draft of five, with a map that switches between them, a table of residents and compactness, and a place to save a verdict and notes, like a planning commission's boundary map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1316);--ink:light-dark(#111,#e9edf0);--mute:light-dark(#555,#a8b0b6);--rule:light-dark(#dde2e6,#2a3238);--card:light-dark(#f6f8f9,#161c20);--acc:#1240e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px}
+.sub{color:var(--mute);max-width:70ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:17px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.seg button{font:inherit;border:0;background:transparent;color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+svg{width:100%;height:auto;display:block}
+.tip{font-size:14px;color:var(--mute);min-height:1.5em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.muted{color:var(--mute);font-size:14px}
+fieldset{border:1px solid var(--rule);border-radius:6px;padding:8px 12px;margin:0 0 10px}
+legend{font-weight:700;font-size:14px}
+label.r{display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0;min-height:32px}
+textarea{width:100%;font:16px/1.4 inherit;min-height:90px;border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:6px;padding:10px 18px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ul.ch{display:grid;gap:6px;padding-left:18px;margin:0}
+</style>
+<div class="band">
+  <h1>San Juan boundaries</h1>
+  <p class="sub">Geography release 3.46 for the San Juan-Bayamón-Caguas metro (2.02M), beside a <b>draft</b> of five districts in place of three. Puerto Rico's districts are groups of whole municipios; it has no sub-districts or community areas, as job and vote data don't cover the island.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="seg" role="group" aria-label="Scenario"><button type="button" id="b-today" aria-pressed="false">Today (3)</button><button type="button" id="b-draft" aria-pressed="true">Draft (5)</button></div>
+      <svg id="map" role="img" aria-label="Map of the San Juan metro's municipios coloured by district"></svg>
+      <div class="tip" id="tip">Hover or tap a municipio.</div>
+    </div>
+    <div class="card">
+      <h3>What the draft changes</h3>
+      <ul class="ch muted">
+        <li><b>San Juan, Guaynabo &amp; Cataño</b> (440k): the capital and its two neighbours on the bay, out of a district of 917k that ran from Toa Baja to Ceiba.</li>
+        <li><b>Carolina &amp; the Northeast</b> (382k): Carolina, Trujillo Alto, Loíza, Canóvanas, Río Grande, Luquillo, Fajardo and Ceiba.</li>
+        <li><b>Bayamón &amp; the Toas</b> (383k): Bayamón with Toa Baja, Toa Alta, Dorado and Naranjito.</li>
+        <li><b>North Coast &amp; Central Mountains</b> (309k): Vega Baja to Orocovis and Ciales, 11 municipios.</li>
+        <li><b>Caguas, Cayey &amp; Humacao</b> (510k): as today, plus Aguas Buenas, which borders Caguas.</li>
+      </ul>
+      <p class="muted">Parts above one in Carolina &amp; the Northeast and Bayamón &amp; the Toas are offshore islets. Sub-metros are not part of this proposal.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3 id="tbl-h">Districts</h3>
+    <div class="scroll"><table><thead><tr><th>District</th><th class="n">Residents</th><th class="n">Municipios</th><th class="n">Compactness</th><th class="n">Parts</th><th>Members</th></tr></thead><tbody id="tbl"></tbody></table></div>
+    <p class="muted">Compactness runs from 0 (sprawling) to 1 (round). Residents are 2025 estimates.</p>
+  </div>
+  <div class="card" style="margin-top:24px">
+    <h3>Your verdict</h3>
+    <fieldset><legend>Districts</legend><label class="r"><input type="radio" name="bk" value="draft" id="v-bk-d"> Take the draft</label><label class="r"><input type="radio" name="bk" value="today" id="v-bk-t"> Keep today</label></fieldset>
+    <fieldset><legend>Names</legend><label class="r"><input type="radio" name="names" value="all" id="v-n-a"> Draft names</label><label class="r"><input type="radio" name="names" value="none" id="v-n-n"> Change them (say how below)</label></fieldset>
+    <label for="vnote" class="muted">Notes</label>
+    <textarea id="vnote"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button type="button" class="btn" id="vsave">Save verdict</button><span class="muted" id="vsaved"></span></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const COL = ['#1f5fbf', '#e09a1a', '#2f9e6e', '#c5487a', '#7a5cc4'];
+let D = null, scen = 'draft', db = null, verdict = {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const big = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : Math.round(n / 1e3) + 'k';
+const svg = d3.select('#map');
+function colours() { const ids = Object.keys(D[scen]).sort((a, b) => D[scen][b].pop - D[scen][a].pop); const m = {}; ids.forEach((d, i) => m[d] = COL[i % COL.length]); return m; }
+function draw() {
+  const w = svg.node().clientWidth || 600, h = Math.round(w * 0.62);
+  svg.attr('viewBox', `0 0 ${w} ${h}`);
+  const fc = { type: 'FeatureCollection', features: D.features };
+  const proj = d3.geoMercator().fitSize([w, h], fc), path = d3.geoPath(proj), cm = colours(), key = scen === 'draft' ? 'd' : 't';
+  svg.selectAll('path').data(D.features).join('path').attr('d', path).attr('fill', f => cm[f.properties[key]])
+    .attr('stroke', getComputedStyle(document.body).backgroundColor).attr('stroke-width', 0.8)
+    .on('mouseenter click', (e, f) => { const p = f.properties; document.getElementById('tip').textContent = `${p.n}: ${big(p.pop)} · ${D[scen][p[key]].name}`; });
+  const tb = Object.entries(D[scen]).sort((a, b) => b[1].pop - a[1].pop);
+  document.getElementById('tbl-h').textContent = scen === 'draft' ? 'Draft districts' : "Today's districts";
+  document.getElementById('tbl').innerHTML = tb.map(([d, x]) => `<tr><td><span class="sw" style="background:${cm[d]}"></span>${esc(x.name)}</td><td class="n">${big(x.pop)}</td><td class="n">${x.n}</td><td class="n">${x.pp.toFixed(2)}</td><td class="n">${x.parts}</td><td class="muted">${x.members.map(esc).join(', ')}</td></tr>`).join('');
+  document.getElementById('b-today').setAttribute('aria-pressed', scen === 'today');
+  document.getElementById('b-draft').setAttribute('aria-pressed', scen === 'draft');
+}
+function showVerdict() {
+  const set = (id, on) => { const el = document.getElementById(id); if (el) el.checked = !!on; };
+  set('v-bk-d', verdict.bk === 'draft'); set('v-bk-t', verdict.bk === 'today'); set('v-n-a', verdict.names === 'all'); set('v-n-n', verdict.names === 'none');
+  const t = document.getElementById('vnote'); if (document.activeElement !== t) t.value = verdict.text || '';
+}
+document.getElementById('b-today').onclick = () => { scen = 'today'; draw(); };
+document.getElementById('b-draft').onclick = () => { scen = 'draft'; draw(); };
+document.getElementById('vsave').onclick = async () => {
+  const f = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || '';
+  verdict = { name: 'Verdict', bk: f('bk'), names: f('names'), text: document.getElementById('vnote').value, scenario: 'overall', level: '', si: '', updated: new Date().toISOString() };
+  const out = document.getElementById('vsaved');
+  if (!db) { out.textContent = 'Not saved: saving is not available here'; return; }
+  try { await db.doc('notes/verdict').set(verdict); out.textContent = 'Saved'; } catch (e) { out.textContent = 'Not saved: ' + (e && e.code === 'not_granted' ? 'you can view but not edit this page' : 'try again'); }
+};
+const ro = new ResizeObserver(() => { if (D) draw(); }); ro.observe(document.getElementById('map'));
+fetch('sju_review.json').then(r => r.json()).then(d => { D = d; draw(); });
+(async () => {
+  try {
+    db = window.claude ? await window.claude.use('db') : null; if (!db) return;
+    db.collection('notes').onSnapshot(snap => { snap.docs.forEach(x => { if (x.id === 'verdict') verdict = Object.assign({}, x.data()); }); showVerdict(); });
+  } catch (e) { db = null; }
+})();
+}
+</script>
