@@ -466,6 +466,38 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.47 (2026-12-31): the San Juan review
+
+Source: the review of San Juan-Bayamón-Caguas, PR (`regions/pilot/sju_review/`: district diagnostics, draft builder,
+review page https://claude.ai/artifact/6M4jAziu1vdc9bPtgFKsTy). Puerto Rico has no sub-districts or community areas (job
+data, vote data and the pillars do not cover it), so the owner chose to review districts and names only. The owner asked
+for the proposal to be drafted; the review page's verdict did not reach its store, so the owner gave it in the session:
+"Draft, draft names".
+
+**What changed**
+- **Districts (5, was 3), whole municipios:** San Juan, Guaynabo & Cataño (440k, 82% of resident workers work inside);
+  Carolina & the Northeast (`41980-D04`, 382k: Carolina, Trujillo Alto, Loíza, Canóvanas, Río Grande, Luquillo, Fajardo,
+  Ceiba); Bayamón & the Toas (383k: Bayamón, Toa Baja, Toa Alta, Dorado, Naranjito); North Coast & Central Mountains
+  (`41980-D05`, 309k: Vega Baja to Orocovis and Ciales, 11 municipios); Caguas, Cayey & Humacao (510k, plus Aguas Buenas),
+  in place of San Juan, Carolina & the Northeast (917k, compactness 0.13), Bayamón, North Coast & Central Mountains (620k)
+  and Caguas, Cayey & Humacao (487k). No sub-metros.
+
+**New step** (`regions/pilot/pr_districts.py`): Puerto Rico's districts are groups of whole municipios built by
+`metros/build_metros.py` and left unchanged by `release30.py`, so the tract-level edits (`fixNN.py`) cannot change them.
+The step rewrites one Puerto Rico area's rows in `crosswalk_unit_metro.csv`, `districts.csv` (work inside from the ACS
+2016-2020 county-to-county flows, as `build_metros.py` computes it), `districts.geojson`, `metro_units.geojson`,
+`metro_registry.csv` and `metro_names.csv` from the reviewed groups.
+
+**Install** (`install78.sh`: no tract edits, the other metros reinstall from `out77r`; `release30.py` with
+`GEO_VERSION=3.47`, its names pass, `pr_districts.py`, release, units, pops, `check_metros.py`). 0 tracts changed piece;
+frozen as pieces release 3.47. Result: 186 sub-metros, 710 districts (703 outside Puerto Rico), 2,220 sub-districts,
+13,681 community areas, 3,652 atlas units. The atlas text "districts outside Puerto Rico" had counted the two districts of
+Puerto Rico outside San Juan as outside Puerto Rico (705 in 3.46 should have read 703); it now reads 703.
+
+**Downstream** as in 3.46 (`OLD_RELEASE=3.46 NEW_RELEASE=3.47`, old units in `regions/pilot/base346/`).
+
+Checks: job, pay and GDP sum checks failed 0; no atlas unit re-cut; indicator checks passed; only San Juan's 21 municipios changed district, no community area changed; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.46 (2026-12-31): the Raleigh review
 
 Source: the metro-by-metro review of Raleigh-Cary, NC (`regions/pilot/rdu_review/`: diagnostics, draft builder, naming
