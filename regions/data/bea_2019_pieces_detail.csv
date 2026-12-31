@@ -81904,387 +81904,113 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 55025-07,55025,55025,CAEMP25N,2000,Government and government enterprises,2019,5202.0,published
 55025-07,55025,55025,CAEMP25N,10,Total employment (number of jobs),2019,50512.2,published
 55025-07,55025,55025,CAEMP25N,20,Wage and salary employment,2019,35591.3,published
-55079-03,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,1276.6,published
-55079-03,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,2697.2,published
-55079-03,55079,55079,CAGDP2,10,Utilities,2019,588386.4,published
-55079-03,55079,55079,CAGDP2,11,Construction,2019,813301.1,published
-55079-03,55079,55079,CAGDP2,12,Manufacturing,2019,3816779.2,published
-55079-03,55079,55079,CAGDP2,34,Wholesale trade,2019,1568397.5,published
-55079-03,55079,55079,CAGDP2,35,Retail trade,2019,1007513.2,published
-55079-03,55079,55079,CAGDP2,36,Transportation and warehousing,2019,1138796.3,published
-55079-03,55079,55079,CAGDP2,45,Information,2019,980022.0,published
-55079-03,55079,55079,CAGDP2,51,Finance and insurance,2019,5161677.4,published
-55079-03,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,3917343.7,published
-55079-03,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,2793421.7,published
-55079-03,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,1943077.9,published
-55079-03,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,1076141.7,published
-55079-03,55079,55079,CAGDP2,69,Educational services,2019,1120478.4,published
-55079-03,55079,55079,CAGDP2,70,Health care and social assistance,2019,3604375.8,published
-55079-03,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,553664.0,published
-55079-03,55079,55079,CAGDP2,79,Accommodation and food services,2019,935541.9,published
-55079-03,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,857101.8,published
-55079-03,55079,55079,CAGDP2,83,Government and government enterprises,2019,4681051.6,published
-55079-03,55079,55079,CAGDP2,2,Private industries,2019,31879992.7,published
-55079-03,55079,55079,CAGDP2,1,All industry total,2019,36561044.3,published
-55079-03,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,1276.6,published
-55079-03,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,2514.2,published
-55079-03,55079,55079,CAGDP9,10,Utilities,2019,554535.2,published
-55079-03,55079,55079,CAGDP9,11,Construction,2019,752987.0,published
-55079-03,55079,55079,CAGDP9,12,Manufacturing,2019,3692575.1,published
-55079-03,55079,55079,CAGDP9,34,Wholesale trade,2019,1449115.7,published
-55079-03,55079,55079,CAGDP9,35,Retail trade,2019,988687.0,published
-55079-03,55079,55079,CAGDP9,36,Transportation and warehousing,2019,1068406.4,published
-55079-03,55079,55079,CAGDP9,45,Information,2019,1011562.0,published
-55079-03,55079,55079,CAGDP9,51,Finance and insurance,2019,4826999.8,published
-55079-03,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,3713797.8,published
-55079-03,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,2742968.3,published
-55079-03,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,2019969.5,published
-55079-03,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,1043067.7,published
-55079-03,55079,55079,CAGDP9,69,Educational services,2019,1066177.5,published
-55079-03,55079,55079,CAGDP9,70,Health care and social assistance,2019,3480649.4,published
-55079-03,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,534077.5,published
-55079-03,55079,55079,CAGDP9,79,Accommodation and food services,2019,872929.2,published
-55079-03,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,805377.3,published
-55079-03,55079,55079,CAGDP9,83,Government and government enterprises,2019,4447736.8,published
-55079-03,55079,55079,CAGDP9,2,Private industries,2019,30606448.0,published
-55079-03,55079,55079,CAGDP9,1,All industry total,2019,35052742.5,published
-55079-03,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,1130.8,published
-55079-03,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,1249.3,published
-55079-03,55079,55079,CAINC5N,300,Utilities,2019,159363.6,published
-55079-03,55079,55079,CAINC5N,400,Construction,2019,723726.6,published
-55079-03,55079,55079,CAINC5N,500,Manufacturing,2019,2446878.0,published
-55079-03,55079,55079,CAINC5N,600,Wholesale trade,2019,1024811.2,published
-55079-03,55079,55079,CAINC5N,700,Retail trade,2019,618534.8,published
-55079-03,55079,55079,CAINC5N,800,Transportation and warehousing,2019,711171.9,published
-55079-03,55079,55079,CAINC5N,900,Information,2019,392264.4,published
-55079-03,55079,55079,CAINC5N,1000,Finance and insurance,2019,2694851.0,published
-55079-03,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,462171.5,published
-55079-03,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,2367060.8,published
-55079-03,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,1698237.0,published
-55079-03,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,925297.4,published
-55079-03,55079,55079,CAINC5N,1500,Educational services,2019,922417.6,published
-55079-03,55079,55079,CAINC5N,1600,Health care and social assistance,2019,3205865.5,published
-55079-03,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,442190.6,published
-55079-03,55079,55079,CAINC5N,1800,Accommodation and food services,2019,628568.8,published
-55079-03,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,776835.2,published
-55079-03,55079,55079,CAINC5N,2001,Federal civilian,2019,875707.5,published
-55079-03,55079,55079,CAINC5N,2002,Military,2019,61961.0,published
-55079-03,55079,55079,CAINC5N,2011,State government,2019,596271.9,published
-55079-03,55079,55079,CAINC5N,2012,Local government,2019,2246698.6,published
-55079-03,55079,55079,CAINC5N,81,Farm earnings,2019,991.6,published
-55079-03,55079,55079,CAINC5N,50,Wages and salaries,2019,16996632.8,published
-55079-03,55079,55079,CAINC5N,60,Supplements to wages and salaries,2019,4186507.6,published
-55079-03,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,1812617.2,published
-55079-03,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,20202626.0,published
-55079-03,55079,55079,CAINC5N,2010,State and local,2019,2842970.5,published
-55079-03,55079,55079,CAINC5N,2000,Government and government enterprises,2019,3780639.1,published
-55079-03,55079,55079,CAINC5N,35,Earnings by place of work,2019,23984256.6,published
-55079-03,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,13849551.3,published
-55079-03,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,2807816.4,published
-55079-03,55079,55079,CAINC4,36,Less: Contributions for government social insurance 5/,2019,2647939.9,published
-55079-03,55079,55079,CAINC4,50,Wages and salaries,2019,16996632.8,published
-55079-03,55079,55079,CAINC4,60,Supplements to wages and salaries,2019,4186507.6,published
-55079-03,55079,55079,CAINC4,70,Proprietors' income 9/,2019,1812617.2,published
-55079-03,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,6239815.7,published
-55079-03,55079,55079,CAINC4,35,Earnings by place of work,2019,23984256.6,published
-55079-03,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,22897183.3,published
-55079-03,55079,55079,CAINC4,20,Population (persons) 3/,2019,572102.1,published
-55079-03,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,-7486765.5,published
-55079-03,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,40022.9,published
-55079-03,55079,55079,CAINC35,2110,Social Security benefits,2019,1291682.6,published
-55079-03,55079,55079,CAINC35,2120,Excluding Social Security benefits 1/,2019,13991.5,published
-55079-03,55079,55079,CAINC35,2210,Medicare benefits,2019,1025544.9,published
-55079-03,55079,55079,CAINC35,2220,Public assistance medical care benefits 2/,2019,2248420.7,published
-55079-03,55079,55079,CAINC35,2230,Military medical insurance benefits 3/,2019,4395.6,published
-55079-03,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,277669.0,published
-55079-03,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,189281.1,published
-55079-03,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,231958.8,published
-55079-03,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,410804.0,published
-55079-03,55079,55079,CAINC35,2400,Unemployment insurance compensation,2019,54168.8,published
-55079-03,55079,55079,CAINC35,2500,Veterans' benefits,2019,109661.1,published
-55079-03,55079,55079,CAINC35,2600,Education and training assistance 5/,2019,135504.5,published
-55079-03,55079,55079,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,103819.9,published
-55079-03,55079,55079,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,85630.5,published
-55079-03,55079,55079,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,56842.5,published
-55079-03,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,1305674.1,published
-55079-03,55079,55079,CAINC35,2200,Medical benefits,2019,3278361.2,published
-55079-03,55079,55079,CAINC35,2300,Income maintenance benefits,2019,1109712.9,published
-55079-03,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,6096902.5,published
-55079-03,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,6239375.5,published
-55079-03,55079,55079,CAEMP25N,100,"Forestry, fishing, and related activities",2019,79.3,published
-55079-03,55079,55079,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,58.5,published
-55079-03,55079,55079,CAEMP25N,300,Utilities,2019,1050.3,published
-55079-03,55079,55079,CAEMP25N,400,Construction,2019,8761.3,published
-55079-03,55079,55079,CAEMP25N,500,Manufacturing,2019,27352.1,published
-55079-03,55079,55079,CAEMP25N,600,Wholesale trade,2019,10742.9,published
-55079-03,55079,55079,CAEMP25N,700,Retail trade,2019,17113.3,published
-55079-03,55079,55079,CAEMP25N,800,Transportation and warehousing,2019,16127.1,published
-55079-03,55079,55079,CAEMP25N,900,Information,2019,4096.7,published
-55079-03,55079,55079,CAEMP25N,1000,Finance and insurance,2019,24454.2,published
-55079-03,55079,55079,CAEMP25N,1100,Real estate and rental and leasing,2019,13833.6,published
-55079-03,55079,55079,CAEMP25N,1200,"Professional, scientific, and technical services",2019,22036.6,published
-55079-03,55079,55079,CAEMP25N,1300,Management of companies and enterprises,2019,12348.7,published
-55079-03,55079,55079,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,24047.3,published
-55079-03,55079,55079,CAEMP25N,1500,Educational services,2019,13734.0,published
-55079-03,55079,55079,CAEMP25N,1600,Health care and social assistance,2019,52221.1,published
-55079-03,55079,55079,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,9994.0,published
-55079-03,55079,55079,CAEMP25N,1800,Accommodation and food services,2019,24480.4,published
-55079-03,55079,55079,CAEMP25N,1900,Other services (except government and government enterprises),2019,18200.4,published
-55079-03,55079,55079,CAEMP25N,2001,Federal civilian,2019,8069.7,published
-55079-03,55079,55079,CAEMP25N,2002,Military,2019,1384.6,published
-55079-03,55079,55079,CAEMP25N,2011,State government,2019,8757.3,published
-55079-03,55079,55079,CAEMP25N,2012,Local government,2019,28155.5,published
-55079-03,55079,55079,CAEMP25N,70,Farm employment,2019,60.2,published
-55079-03,55079,55079,CAEMP25N,40,Proprietors employment,2019,49673.1,published
-55079-03,55079,55079,CAEMP25N,90,Private nonfarm employment,2019,300732.0,published
-55079-03,55079,55079,CAEMP25N,2010,State and local,2019,36912.8,published
-55079-03,55079,55079,CAEMP25N,2000,Government and government enterprises,2019,46367.1,published
-55079-03,55079,55079,CAEMP25N,10,Total employment (number of jobs),2019,347159.2,published
-55079-03,55079,55079,CAEMP25N,20,Wage and salary employment,2019,297486.1,published
-55079-05,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,527.5,published
-55079-05,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
-55079-05,55079,55079,CAGDP2,10,Utilities,2019,0.0,published
-55079-05,55079,55079,CAGDP2,11,Construction,2019,78590.1,published
-55079-05,55079,55079,CAGDP2,12,Manufacturing,2019,345322.9,published
-55079-05,55079,55079,CAGDP2,34,Wholesale trade,2019,236072.9,published
-55079-05,55079,55079,CAGDP2,35,Retail trade,2019,245399.1,published
-55079-05,55079,55079,CAGDP2,36,Transportation and warehousing,2019,20553.3,published
-55079-05,55079,55079,CAGDP2,45,Information,2019,861130.2,published
-55079-05,55079,55079,CAGDP2,51,Finance and insurance,2019,179910.8,published
-55079-05,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,682025.2,published
-55079-05,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,392180.3,published
-55079-05,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,448524.4,published
-55079-05,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,68683.1,published
-55079-05,55079,55079,CAGDP2,69,Educational services,2019,77575.7,published
-55079-05,55079,55079,CAGDP2,70,Health care and social assistance,2019,412719.2,published
-55079-05,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,80471.8,published
-55079-05,55079,55079,CAGDP2,79,Accommodation and food services,2019,111339.0,published
-55079-05,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,145194.3,published
-55079-05,55079,55079,CAGDP2,83,Government and government enterprises,2019,299718.8,published
-55079-05,55079,55079,CAGDP2,2,Private industries,2019,4386219.8,published
-55079-05,55079,55079,CAGDP2,1,All industry total,2019,4685938.6,published
-55079-05,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,527.5,published
-55079-05,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
-55079-05,55079,55079,CAGDP9,10,Utilities,2019,0.0,published
-55079-05,55079,55079,CAGDP9,11,Construction,2019,72761.9,published
-55079-05,55079,55079,CAGDP9,12,Manufacturing,2019,334085.6,published
-55079-05,55079,55079,CAGDP9,34,Wholesale trade,2019,218118.8,published
-55079-05,55079,55079,CAGDP9,35,Retail trade,2019,240813.6,published
-55079-05,55079,55079,CAGDP9,36,Transportation and warehousing,2019,19282.9,published
-55079-05,55079,55079,CAGDP9,45,Information,2019,888843.9,published
-55079-05,55079,55079,CAGDP9,51,Finance and insurance,2019,168245.6,published
-55079-05,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,646587.1,published
-55079-05,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,385097.0,published
-55079-05,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,466273.4,published
-55079-05,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,66572.2,published
-55079-05,55079,55079,CAGDP9,69,Educational services,2019,73816.2,published
-55079-05,55079,55079,CAGDP9,70,Health care and social assistance,2019,398551.9,published
-55079-05,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,77625.0,published
-55079-05,55079,55079,CAGDP9,79,Accommodation and food services,2019,103887.4,published
-55079-05,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,136432.1,published
-55079-05,55079,55079,CAGDP9,83,Government and government enterprises,2019,284780.1,published
-55079-05,55079,55079,CAGDP9,2,Private industries,2019,4294543.9,published
-55079-05,55079,55079,CAGDP9,1,All industry total,2019,4579340.9,published
-55079-05,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,467.2,published
-55079-05,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
-55079-05,55079,55079,CAINC5N,300,Utilities,2019,0.0,published
-55079-05,55079,55079,CAINC5N,400,Construction,2019,69934.4,published
-55079-05,55079,55079,CAINC5N,500,Manufacturing,2019,221381.2,published
-55079-05,55079,55079,CAINC5N,600,Wholesale trade,2019,154253.1,published
-55079-05,55079,55079,CAINC5N,700,Retail trade,2019,150656.0,published
-55079-05,55079,55079,CAINC5N,800,Transportation and warehousing,2019,12835.4,published
-55079-05,55079,55079,CAINC5N,900,Information,2019,344676.7,published
-55079-05,55079,55079,CAINC5N,1000,Finance and insurance,2019,93929.3,published
-55079-05,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,52606.7,published
-55079-05,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,332321.7,published
-55079-05,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,392007.3,published
-55079-05,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,59055.7,published
-55079-05,55079,55079,CAINC5N,1500,Educational services,2019,63863.1,published
-55079-05,55079,55079,CAINC5N,1600,Health care and social assistance,2019,367087.7,published
-55079-05,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,64269.8,published
-55079-05,55079,55079,CAINC5N,1800,Accommodation and food services,2019,74806.0,published
-55079-05,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,131597.0,published
-55079-05,55079,55079,CAINC5N,2001,Federal civilian,2019,12638.9,published
-55079-05,55079,55079,CAINC5N,2002,Military,2019,11617.7,published
-55079-05,55079,55079,CAINC5N,2011,State government,2019,51978.1,published
-55079-05,55079,55079,CAINC5N,2012,Local government,2019,165832.4,published
-55079-05,55079,55079,CAINC5N,81,Farm earnings,2019,409.7,published
-55079-05,55079,55079,CAINC5N,50,Wages and salaries,2019,2007294.9,published
-55079-05,55079,55079,CAINC5N,60,Supplements to wages and salaries,2019,494424.7,published
-55079-05,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,447034.0,published
-55079-05,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,2585748.5,published
-55079-05,55079,55079,CAINC5N,2010,State and local,2019,217810.5,published
-55079-05,55079,55079,CAINC5N,2000,Government and government enterprises,2019,242067.1,published
-55079-05,55079,55079,CAINC5N,35,Earnings by place of work,2019,2828225.2,published
-55079-05,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,3438410.4,published
-55079-05,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,1831944.7,published
-55079-05,55079,55079,CAINC4,36,Less: Contributions for government social insurance 5/,2019,312720.5,published
-55079-05,55079,55079,CAINC4,50,Wages and salaries,2019,2007294.9,published
-55079-05,55079,55079,CAINC4,60,Supplements to wages and salaries,2019,494424.7,published
-55079-05,55079,55079,CAINC4,70,Proprietors' income 9/,2019,447034.0,published
-55079-05,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,693518.8,published
-55079-05,55079,55079,CAINC4,35,Earnings by place of work,2019,2828225.2,published
-55079-05,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,5963874.0,published
-55079-05,55079,55079,CAINC4,20,Population (persons) 3/,2019,69227.6,published
-55079-05,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,922905.7,published
-55079-05,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,86148.8,published
-55079-05,55079,55079,CAINC35,2110,Social Security benefits,2019,276091.6,published
-55079-05,55079,55079,CAINC35,2120,Excluding Social Security benefits 1/,2019,2797.0,published
-55079-05,55079,55079,CAINC35,2210,Medicare benefits,2019,205015.4,published
-55079-05,55079,55079,CAINC35,2220,Public assistance medical care benefits 2/,2019,81578.5,published
-55079-05,55079,55079,CAINC35,2230,Military medical insurance benefits 3/,2019,625.0,published
-55079-05,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,15824.7,published
-55079-05,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,10787.4,published
-55079-05,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,13219.6,published
-55079-05,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,23412.2,published
-55079-05,55079,55079,CAINC35,2400,Unemployment insurance compensation,2019,3405.5,published
-55079-05,55079,55079,CAINC35,2500,Veterans' benefits,2019,15592.2,published
-55079-05,55079,55079,CAINC35,2600,Education and training assistance 5/,2019,16013.9,published
-55079-05,55079,55079,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,12269.4,published
-55079-05,55079,55079,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,10119.8,published
-55079-05,55079,55079,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,6717.6,published
-55079-05,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,278888.7,published
-55079-05,55079,55079,CAINC35,2200,Medical benefits,2019,287218.9,published
-55079-05,55079,55079,CAINC35,2300,Income maintenance benefits,2019,63243.9,published
-55079-05,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,676632.5,published
-55079-05,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,693469.9,published
-55079-05,55079,55079,CAEMP25N,100,"Forestry, fishing, and related activities",2019,34.0,published
-55079-05,55079,55079,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
-55079-05,55079,55079,CAEMP25N,300,Utilities,2019,0.0,published
-55079-05,55079,55079,CAEMP25N,400,Construction,2019,878.1,published
-55079-05,55079,55079,CAEMP25N,500,Manufacturing,2019,2566.7,published
-55079-05,55079,55079,CAEMP25N,600,Wholesale trade,2019,1677.1,published
-55079-05,55079,55079,CAEMP25N,700,Retail trade,2019,4323.2,published
-55079-05,55079,55079,CAEMP25N,800,Transportation and warehousing,2019,301.9,published
-55079-05,55079,55079,CAEMP25N,900,Information,2019,3733.6,published
-55079-05,55079,55079,CAEMP25N,1000,Finance and insurance,2019,884.0,published
-55079-05,55079,55079,CAEMP25N,1100,Real estate and rental and leasing,2019,1633.1,published
-55079-05,55079,55079,CAEMP25N,1200,"Professional, scientific, and technical services",2019,3208.8,published
-55079-05,55079,55079,CAEMP25N,1300,Management of companies and enterprises,2019,2956.5,published
-55079-05,55079,55079,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,1591.8,published
-55079-05,55079,55079,CAEMP25N,1500,Educational services,2019,986.2,published
-55079-05,55079,55079,CAEMP25N,1600,Health care and social assistance,2019,6201.9,published
-55079-05,55079,55079,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,1506.6,published
-55079-05,55079,55079,CAEMP25N,1800,Accommodation and food services,2019,3021.7,published
-55079-05,55079,55079,CAEMP25N,1900,Other services (except government and government enterprises),2019,3197.8,published
-55079-05,55079,55079,CAEMP25N,2001,Federal civilian,2019,116.5,published
-55079-05,55079,55079,CAEMP25N,2002,Military,2019,259.6,published
-55079-05,55079,55079,CAEMP25N,2011,State government,2019,763.4,published
-55079-05,55079,55079,CAEMP25N,2012,Local government,2019,2078.2,published
-55079-05,55079,55079,CAEMP25N,70,Farm employment,2019,25.8,published
-55079-05,55079,55079,CAEMP25N,40,Proprietors employment,2019,9632.1,published
-55079-05,55079,55079,CAEMP25N,90,Private nonfarm employment,2019,38703.1,published
-55079-05,55079,55079,CAEMP25N,2010,State and local,2019,2841.6,published
-55079-05,55079,55079,CAEMP25N,2000,Government and government enterprises,2019,3217.7,published
-55079-05,55079,55079,CAEMP25N,10,Total employment (number of jobs),2019,41946.6,published
-55079-05,55079,55079,CAEMP25N,20,Wage and salary employment,2019,32314.5,published
-55079-07,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,488.9,published
-55079-07,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,3729.8,published
-55079-07,55079,55079,CAGDP2,10,Utilities,2019,371005.6,published
-55079-07,55079,55079,CAGDP2,11,Construction,2019,605353.8,published
-55079-07,55079,55079,CAGDP2,12,Manufacturing,2019,3039113.9,published
-55079-07,55079,55079,CAGDP2,34,Wholesale trade,2019,902906.5,published
-55079-07,55079,55079,CAGDP2,35,Retail trade,2019,1476110.7,published
-55079-07,55079,55079,CAGDP2,36,Transportation and warehousing,2019,780070.4,published
-55079-07,55079,55079,CAGDP2,45,Information,2019,545236.7,published
-55079-07,55079,55079,CAGDP2,51,Finance and insurance,2019,1389214.8,published
-55079-07,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,2282823.1,published
-55079-07,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,1052355.9,published
-55079-07,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,525709.7,published
-55079-07,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,865892.2,published
-55079-07,55079,55079,CAGDP2,69,Educational services,2019,976686.8,published
-55079-07,55079,55079,CAGDP2,70,Health care and social assistance,2019,2964812.0,published
-55079-07,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,194189.2,published
-55079-07,55079,55079,CAGDP2,79,Accommodation and food services,2019,576999.1,published
-55079-07,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,475629.9,published
+55079-07,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,481.3,published
+55079-07,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,3778.3,published
+55079-07,55079,55079,CAGDP2,10,Utilities,2019,370156.2,published
+55079-07,55079,55079,CAGDP2,11,Construction,2019,612252.7,published
+55079-07,55079,55079,CAGDP2,12,Manufacturing,2019,3083768.3,published
+55079-07,55079,55079,CAGDP2,34,Wholesale trade,2019,914061.3,published
+55079-07,55079,55079,CAGDP2,35,Retail trade,2019,1479154.4,published
+55079-07,55079,55079,CAGDP2,36,Transportation and warehousing,2019,800489.5,published
+55079-07,55079,55079,CAGDP2,45,Information,2019,523968.8,published
+55079-07,55079,55079,CAGDP2,51,Finance and insurance,2019,1352961.3,published
+55079-07,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,2270435.1,published
+55079-07,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,1027737.3,published
+55079-07,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,518698.9,published
+55079-07,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,870900.3,published
+55079-07,55079,55079,CAGDP2,69,Educational services,2019,986622.3,published
+55079-07,55079,55079,CAGDP2,70,Health care and social assistance,2019,2989553.9,published
+55079-07,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,190744.7,published
+55079-07,55079,55079,CAGDP2,79,Accommodation and food services,2019,574073.7,published
+55079-07,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,473229.7,published
 55079-07,55079,55079,CAGDP2,83,Government and government enterprises,2019,1316159.6,published
-55079-07,55079,55079,CAGDP2,2,Private industries,2019,19028328.5,published
-55079-07,55079,55079,CAGDP2,1,All industry total,2019,20344488.1,published
-55079-07,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,488.9,published
-55079-07,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,3476.8,published
-55079-07,55079,55079,CAGDP9,10,Utilities,2019,349660.8,published
-55079-07,55079,55079,CAGDP9,11,Construction,2019,560461.1,published
-55079-07,55079,55079,CAGDP9,12,Manufacturing,2019,2940216.3,published
-55079-07,55079,55079,CAGDP9,34,Wholesale trade,2019,834237.5,published
-55079-07,55079,55079,CAGDP9,35,Retail trade,2019,1448528.4,published
-55079-07,55079,55079,CAGDP9,36,Transportation and warehousing,2019,731853.7,published
-55079-07,55079,55079,CAGDP9,45,Information,2019,562784.1,published
-55079-07,55079,55079,CAGDP9,51,Finance and insurance,2019,1299139.6,published
-55079-07,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,2164207.2,published
-55079-07,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,1033348.8,published
-55079-07,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,546513.1,published
-55079-07,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,839280.0,published
-55079-07,55079,55079,CAGDP9,69,Educational services,2019,929354.3,published
-55079-07,55079,55079,CAGDP9,70,Health care and social assistance,2019,2863039.7,published
-55079-07,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,187319.5,published
-55079-07,55079,55079,CAGDP9,79,Accommodation and food services,2019,538382.4,published
-55079-07,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,446926.6,published
+55079-07,55079,55079,CAGDP2,2,Private industries,2019,19043067.5,published
+55079-07,55079,55079,CAGDP2,1,All industry total,2019,20359227.1,published
+55079-07,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,481.3,published
+55079-07,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,3522.0,published
+55079-07,55079,55079,CAGDP9,10,Utilities,2019,348860.3,published
+55079-07,55079,55079,CAGDP9,11,Construction,2019,566848.4,published
+55079-07,55079,55079,CAGDP9,12,Manufacturing,2019,2983417.6,published
+55079-07,55079,55079,CAGDP9,34,Wholesale trade,2019,844543.9,published
+55079-07,55079,55079,CAGDP9,35,Retail trade,2019,1451515.2,published
+55079-07,55079,55079,CAGDP9,36,Transportation and warehousing,2019,751010.7,published
+55079-07,55079,55079,CAGDP9,45,Information,2019,540831.6,published
+55079-07,55079,55079,CAGDP9,51,Finance and insurance,2019,1265236.7,published
+55079-07,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,2152462.9,published
+55079-07,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,1009174.8,published
+55079-07,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,539224.9,published
+55079-07,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,844134.3,published
+55079-07,55079,55079,CAGDP9,69,Educational services,2019,938808.3,published
+55079-07,55079,55079,CAGDP9,70,Health care and social assistance,2019,2886932.3,published
+55079-07,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,183996.8,published
+55079-07,55079,55079,CAGDP9,79,Accommodation and food services,2019,535652.8,published
+55079-07,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,444671.2,published
 55079-07,55079,55079,CAGDP9,83,Government and government enterprises,2019,1250559.1,published
-55079-07,55079,55079,CAGDP9,2,Private industries,2019,18266551.1,published
-55079-07,55079,55079,CAGDP9,1,All industry total,2019,19517156.6,published
-55079-07,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,433.0,published
-55079-07,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,1727.7,published
-55079-07,55079,55079,CAINC5N,300,Utilities,2019,100486.4,published
-55079-07,55079,55079,CAINC5N,400,Construction,2019,538682.0,published
-55079-07,55079,55079,CAINC5N,500,Manufacturing,2019,1948328.8,published
-55079-07,55079,55079,CAINC5N,600,Wholesale trade,2019,589970.8,published
-55079-07,55079,55079,CAINC5N,700,Retail trade,2019,906217.3,published
-55079-07,55079,55079,CAINC5N,800,Transportation and warehousing,2019,487149.6,published
-55079-07,55079,55079,CAINC5N,900,Information,2019,218236.9,published
-55079-07,55079,55079,CAINC5N,1000,Finance and insurance,2019,725292.7,published
-55079-07,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,175382.8,published
-55079-07,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,891734.5,published
-55079-07,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,459466.7,published
-55079-07,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,744518.9,published
-55079-07,55079,55079,CAINC5N,1500,Educational services,2019,804043.3,published
-55079-07,55079,55079,CAINC5N,1600,Health care and social assistance,2019,2637013.7,published
-55079-07,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,155091.6,published
-55079-07,55079,55079,CAINC5N,1800,Accommodation and food services,2019,387672.2,published
-55079-07,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,431087.8,published
+55079-07,55079,55079,CAGDP9,2,Private industries,2019,18278650.0,published
+55079-07,55079,55079,CAGDP9,1,All industry total,2019,19529256.1,published
+55079-07,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,426.3,published
+55079-07,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,1750.1,published
+55079-07,55079,55079,CAINC5N,300,Utilities,2019,100256.3,published
+55079-07,55079,55079,CAINC5N,400,Construction,2019,544821.1,published
+55079-07,55079,55079,CAINC5N,500,Manufacturing,2019,1976956.1,published
+55079-07,55079,55079,CAINC5N,600,Wholesale trade,2019,597259.4,published
+55079-07,55079,55079,CAINC5N,700,Retail trade,2019,908085.8,published
+55079-07,55079,55079,CAINC5N,800,Transportation and warehousing,2019,499901.3,published
+55079-07,55079,55079,CAINC5N,900,Information,2019,209724.2,published
+55079-07,55079,55079,CAINC5N,1000,Finance and insurance,2019,706365.2,published
+55079-07,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,173040.6,published
+55079-07,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,870873.4,published
+55079-07,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,453339.4,published
+55079-07,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,748825.0,published
+55079-07,55079,55079,CAINC5N,1500,Educational services,2019,812222.5,published
+55079-07,55079,55079,CAINC5N,1600,Health care and social assistance,2019,2659020.1,published
+55079-07,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,152340.6,published
+55079-07,55079,55079,CAINC5N,1800,Accommodation and food services,2019,385706.7,published
+55079-07,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,428912.3,published
 55079-07,55079,55079,CAINC5N,2001,Federal civilian,2019,144530.6,published
 55079-07,55079,55079,CAINC5N,2002,Military,2019,47245.3,published
 55079-07,55079,55079,CAINC5N,2011,State government,2019,195162.0,published
 55079-07,55079,55079,CAINC5N,2012,Local government,2019,676055.0,published
-55079-07,55079,55079,CAINC5N,81,Farm earnings,2019,379.7,published
+55079-07,55079,55079,CAINC5N,81,Farm earnings,2019,373.8,published
 55079-07,55079,55079,CAINC5N,50,Wages and salaries,2019,10587073.3,published
 55079-07,55079,55079,CAINC5N,60,Supplements to wages and salaries,2019,2607743.7,published
-55079-07,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,939062.8,published
-55079-07,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,12202536.6,published
+55079-07,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,922913.0,published
+55079-07,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,12229826.4,published
 55079-07,55079,55079,CAINC5N,2010,State and local,2019,871217.0,published
 55079-07,55079,55079,CAINC5N,2000,Government and government enterprises,2019,1062992.9,published
-55079-07,55079,55079,CAINC5N,35,Earnings by place of work,2019,13265909.2,published
-55079-07,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,10464207.3,published
-55079-07,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,2709631.9,published
+55079-07,55079,55079,CAINC5N,35,Earnings by place of work,2019,13293193.1,published
+55079-07,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,10456673.3,published
+55079-07,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,2638894.4,published
 55079-07,55079,55079,CAINC4,36,Less: Contributions for government social insurance 5/,2019,1649381.6,published
 55079-07,55079,55079,CAINC4,50,Wages and salaries,2019,10587073.3,published
 55079-07,55079,55079,CAINC4,60,Supplements to wages and salaries,2019,2607743.7,published
-55079-07,55079,55079,CAINC4,70,Proprietors' income 9/,2019,939062.8,published
-55079-07,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,3046343.5,published
-55079-07,55079,55079,CAINC4,35,Earnings by place of work,2019,13265909.2,published
-55079-07,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,16220182.7,published
+55079-07,55079,55079,CAINC4,70,Proprietors' income 9/,2019,922913.0,published
+55079-07,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,3046832.7,published
+55079-07,55079,55079,CAINC4,35,Earnings by place of work,2019,13293193.1,published
+55079-07,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,16142400.4,published
 55079-07,55079,55079,CAINC4,20,Population (persons) 3/,2019,299571.3,published
-55079-07,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,-1152320.3,published
-55079-07,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,54144.6,published
-55079-07,55079,55079,CAINC35,2110,Social Security benefits,2019,1116715.7,published
+55079-07,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,-1187138.2,published
+55079-07,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,53885.0,published
+55079-07,55079,55079,CAINC35,2110,Social Security benefits,2019,1116591.6,published
 55079-07,55079,55079,CAINC35,2120,Excluding Social Security benefits 1/,2019,11338.4,published
 55079-07,55079,55079,CAINC35,2210,Medicare benefits,2019,831080.7,published
 55079-07,55079,55079,CAINC35,2220,Public assistance medical care benefits 2/,2019,466741.8,published
 55079-07,55079,55079,CAINC35,2230,Military medical insurance benefits 3/,2019,3775.5,published
-55079-07,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,78178.3,published
-55079-07,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,53292.5,published
-55079-07,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,65308.5,published
-55079-07,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,115662.8,published
+55079-07,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,78331.8,published
+55079-07,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,53397.1,published
+55079-07,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,65436.7,published
+55079-07,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,115889.8,published
 55079-07,55079,55079,CAINC35,2400,Unemployment insurance compensation,2019,13311.7,published
 55079-07,55079,55079,CAINC35,2500,Veterans' benefits,2019,94190.7,published
 55079-07,55079,55079,CAINC35,2600,Education and training assistance 5/,2019,69751.6,published
 55079-07,55079,55079,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,53441.7,published
 55079-07,55079,55079,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,44078.7,published
 55079-07,55079,55079,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,29259.9,published
-55079-07,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,1128054.2,published
+55079-07,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,1127930.1,published
 55079-07,55079,55079,CAINC35,2200,Medical benefits,2019,1301597.9,published
-55079-07,55079,55079,CAINC35,2300,Income maintenance benefits,2019,312442.2,published
-55079-07,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2972790.0,published
-55079-07,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,3046128.6,published
+55079-07,55079,55079,CAINC35,2300,Income maintenance benefits,2019,313055.5,published
+55079-07,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2973279.2,published
+55079-07,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,3046617.8,published
 55079-07,55079,55079,CAEMP25N,100,"Forestry, fishing, and related activities",2019,31.7,published
 55079-07,55079,55079,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,84.5,published
 55079-07,55079,55079,CAEMP25N,300,Utilities,2019,691.7,published
@@ -82315,6 +82041,417 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 55079-07,55079,55079,CAEMP25N,2000,Government and government enterprises,2019,13726.2,published
 55079-07,55079,55079,CAEMP25N,10,Total employment (number of jobs),2019,222773.2,published
 55079-07,55079,55079,CAEMP25N,20,Wage and salary employment,2019,195238.4,published
+55079-08,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,33.9,published
+55079-08,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,573.6,published
+55079-08,55079,55079,CAGDP2,10,Utilities,2019,87713.0,published
+55079-08,55079,55079,CAGDP2,11,Construction,2019,278748.4,published
+55079-08,55079,55079,CAGDP2,12,Manufacturing,2019,1731706.5,published
+55079-08,55079,55079,CAGDP2,34,Wholesale trade,2019,852283.1,published
+55079-08,55079,55079,CAGDP2,35,Retail trade,2019,289169.8,published
+55079-08,55079,55079,CAGDP2,36,Transportation and warehousing,2019,182222.5,published
+55079-08,55079,55079,CAGDP2,45,Information,2019,147837.2,published
+55079-08,55079,55079,CAGDP2,51,Finance and insurance,2019,481757.3,published
+55079-08,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,1143132.1,published
+55079-08,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,304255.9,published
+55079-08,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,175945.7,published
+55079-08,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,244570.0,published
+55079-08,55079,55079,CAGDP2,69,Educational services,2019,268521.2,published
+55079-08,55079,55079,CAGDP2,70,Health care and social assistance,2019,1165080.3,published
+55079-08,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,33097.7,published
+55079-08,55079,55079,CAGDP2,79,Accommodation and food services,2019,152517.0,published
+55079-08,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,238215.1,published
+55079-08,55079,55079,CAGDP2,83,Government and government enterprises,2019,556657.7,published
+55079-08,55079,55079,CAGDP2,2,Private industries,2019,7777380.2,published
+55079-08,55079,55079,CAGDP2,1,All industry total,2019,8334037.8,published
+55079-08,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,33.9,published
+55079-08,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,534.7,published
+55079-08,55079,55079,CAGDP9,10,Utilities,2019,82666.7,published
+55079-08,55079,55079,CAGDP9,11,Construction,2019,258076.6,published
+55079-08,55079,55079,CAGDP9,12,Manufacturing,2019,1675354.0,published
+55079-08,55079,55079,CAGDP9,34,Wholesale trade,2019,787464.1,published
+55079-08,55079,55079,CAGDP9,35,Retail trade,2019,283766.5,published
+55079-08,55079,55079,CAGDP9,36,Transportation and warehousing,2019,170959.2,published
+55079-08,55079,55079,CAGDP9,45,Information,2019,152595.1,published
+55079-08,55079,55079,CAGDP9,51,Finance and insurance,2019,450520.6,published
+55079-08,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,1083734.7,published
+55079-08,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,298760.6,published
+55079-08,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,182908.2,published
+55079-08,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,237053.4,published
+55079-08,55079,55079,CAGDP9,69,Educational services,2019,255508.0,published
+55079-08,55079,55079,CAGDP9,70,Health care and social assistance,2019,1125087.0,published
+55079-08,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,31926.8,published
+55079-08,55079,55079,CAGDP9,79,Accommodation and food services,2019,142309.5,published
+55079-08,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,223839.3,published
+55079-08,55079,55079,CAGDP9,83,Government and government enterprises,2019,528912.5,published
+55079-08,55079,55079,CAGDP9,2,Private industries,2019,7437940.9,published
+55079-08,55079,55079,CAGDP9,1,All industry total,2019,7966859.6,published
+55079-08,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,30.1,published
+55079-08,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,265.7,published
+55079-08,55079,55079,CAINC5N,300,Utilities,2019,23757.0,published
+55079-08,55079,55079,CAINC5N,400,Construction,2019,248047.9,published
+55079-08,55079,55079,CAINC5N,500,Manufacturing,2019,1110170.2,published
+55079-08,55079,55079,CAINC5N,600,Wholesale trade,2019,556892.7,published
+55079-08,55079,55079,CAINC5N,700,Retail trade,2019,177527.8,published
+55079-08,55079,55079,CAINC5N,800,Transportation and warehousing,2019,113796.9,published
+55079-08,55079,55079,CAINC5N,900,Information,2019,59173.4,published
+55079-08,55079,55079,CAINC5N,1000,Finance and insurance,2019,251519.8,published
+55079-08,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,76849.5,published
+55079-08,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,257817.3,published
+55079-08,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,153775.3,published
+55079-08,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,210288.3,published
+55079-08,55079,55079,CAINC5N,1500,Educational services,2019,221056.2,published
+55079-08,55079,55079,CAINC5N,1600,Health care and social assistance,2019,1036265.7,published
+55079-08,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,26433.9,published
+55079-08,55079,55079,CAINC5N,1800,Accommodation and food services,2019,102472.6,published
+55079-08,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,215906.5,published
+55079-08,55079,55079,CAINC5N,2001,Federal civilian,2019,7773.8,published
+55079-08,55079,55079,CAINC5N,2002,Military,2019,14457.6,published
+55079-08,55079,55079,CAINC5N,2011,State government,2019,119339.3,published
+55079-08,55079,55079,CAINC5N,2012,Local government,2019,308012.4,published
+55079-08,55079,55079,CAINC5N,81,Farm earnings,2019,26.4,published
+55079-08,55079,55079,CAINC5N,50,Wages and salaries,2019,3924433.3,published
+55079-08,55079,55079,CAINC5N,60,Supplements to wages and salaries,2019,966642.6,published
+55079-08,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,702516.7,published
+55079-08,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,4842046.8,published
+55079-08,55079,55079,CAINC5N,2010,State and local,2019,427351.7,published
+55079-08,55079,55079,CAINC5N,2000,Government and government enterprises,2019,449583.1,published
+55079-08,55079,55079,CAINC5N,35,Earnings by place of work,2019,5291656.2,published
+55079-08,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,5044052.9,published
+55079-08,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,899648.4,published
+55079-08,55079,55079,CAINC4,36,Less: Contributions for government social insurance 5/,2019,611395.4,published
+55079-08,55079,55079,CAINC4,50,Wages and salaries,2019,3924433.3,published
+55079-08,55079,55079,CAINC4,60,Supplements to wages and salaries,2019,966642.6,published
+55079-08,55079,55079,CAINC4,70,Proprietors' income 9/,2019,702516.7,published
+55079-08,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,2714834.3,published
+55079-08,55079,55079,CAINC4,35,Earnings by place of work,2019,5291656.2,published
+55079-08,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,8658535.6,published
+55079-08,55079,55079,CAINC4,20,Population (persons) 3/,2019,225583.3,published
+55079-08,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,363792.1,published
+55079-08,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,38382.9,published
+55079-08,55079,55079,CAINC35,2110,Social Security benefits,2019,560420.2,published
+55079-08,55079,55079,CAINC35,2120,Excluding Social Security benefits 1/,2019,5870.8,published
+55079-08,55079,55079,CAINC35,2210,Medicare benefits,2019,430318.0,published
+55079-08,55079,55079,CAINC35,2220,Public assistance medical care benefits 2/,2019,989834.8,published
+55079-08,55079,55079,CAINC35,2230,Military medical insurance benefits 3/,2019,1834.8,published
+55079-08,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,125736.6,published
+55079-08,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,85712.0,published
+55079-08,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,105037.7,published
+55079-08,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,186024.0,published
+55079-08,55079,55079,CAINC35,2400,Unemployment insurance compensation,2019,24161.6,published
+55079-08,55079,55079,CAINC35,2500,Veterans' benefits,2019,45773.9,published
+55079-08,55079,55079,CAINC35,2600,Education and training assistance 5/,2019,54627.5,published
+55079-08,55079,55079,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,41854.1,published
+55079-08,55079,55079,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,34521.2,published
+55079-08,55079,55079,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,22915.5,published
+55079-08,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,566291.0,published
+55079-08,55079,55079,CAINC35,2200,Medical benefits,2019,1421987.5,published
+55079-08,55079,55079,CAINC35,2300,Income maintenance benefits,2019,502510.4,published
+55079-08,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2657206.0,published
+55079-08,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,2714642.8,published
+55079-08,55079,55079,CAEMP25N,100,"Forestry, fishing, and related activities",2019,2.3,published
+55079-08,55079,55079,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,13.0,published
+55079-08,55079,55079,CAEMP25N,300,Utilities,2019,166.1,published
+55079-08,55079,55079,CAEMP25N,400,Construction,2019,3142.5,published
+55079-08,55079,55079,CAEMP25N,500,Manufacturing,2019,12945.0,published
+55079-08,55079,55079,CAEMP25N,600,Wholesale trade,2019,6103.6,published
+55079-08,55079,55079,CAEMP25N,700,Retail trade,2019,5188.1,published
+55079-08,55079,55079,CAEMP25N,800,Transportation and warehousing,2019,2661.7,published
+55079-08,55079,55079,CAEMP25N,900,Information,2019,680.7,published
+55079-08,55079,55079,CAEMP25N,1000,Finance and insurance,2019,2480.5,published
+55079-08,55079,55079,CAEMP25N,1100,Real estate and rental and leasing,2019,2467.6,published
+55079-08,55079,55079,CAEMP25N,1200,"Professional, scientific, and technical services",2019,2601.3,published
+55079-08,55079,55079,CAEMP25N,1300,Management of companies and enterprises,2019,1199.5,published
+55079-08,55079,55079,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,5751.3,published
+55079-08,55079,55079,CAEMP25N,1500,Educational services,2019,3448.6,published
+55079-08,55079,55079,CAEMP25N,1600,Health care and social assistance,2019,17718.6,published
+55079-08,55079,55079,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,643.8,published
+55079-08,55079,55079,CAEMP25N,1800,Accommodation and food services,2019,4245.7,published
+55079-08,55079,55079,CAEMP25N,1900,Other services (except government and government enterprises),2019,5381.3,published
+55079-08,55079,55079,CAEMP25N,2001,Federal civilian,2019,71.6,published
+55079-08,55079,55079,CAEMP25N,2002,Military,2019,323.1,published
+55079-08,55079,55079,CAEMP25N,2011,State government,2019,1752.7,published
+55079-08,55079,55079,CAEMP25N,2012,Local government,2019,3860.0,published
+55079-08,55079,55079,CAEMP25N,70,Farm employment,2019,1.7,published
+55079-08,55079,55079,CAEMP25N,40,Proprietors employment,2019,19344.7,published
+55079-08,55079,55079,CAEMP25N,90,Private nonfarm employment,2019,76841.2,published
+55079-08,55079,55079,CAEMP25N,2010,State and local,2019,5612.7,published
+55079-08,55079,55079,CAEMP25N,2000,Government and government enterprises,2019,6007.4,published
+55079-08,55079,55079,CAEMP25N,10,Total employment (number of jobs),2019,82850.3,published
+55079-08,55079,55079,CAEMP25N,20,Wage and salary employment,2019,63505.7,published
+55079-09,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,1164.5,published
+55079-09,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,635.1,published
+55079-09,55079,55079,CAGDP2,10,Utilities,2019,351157.8,published
+55079-09,55079,55079,CAGDP2,11,Construction,2019,296362.8,published
+55079-09,55079,55079,CAGDP2,12,Manufacturing,2019,1136123.9,published
+55079-09,55079,55079,CAGDP2,34,Wholesale trade,2019,595119.7,published
+55079-09,55079,55079,CAGDP2,35,Retail trade,2019,551499.1,published
+55079-09,55079,55079,CAGDP2,36,Transportation and warehousing,2019,111017.5,published
+55079-09,55079,55079,CAGDP2,45,Information,2019,1668267.8,published
+55079-09,55079,55079,CAGDP2,51,Finance and insurance,2019,4709491.3,published
+55079-09,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,2430790.2,published
+55079-09,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,2648411.2,published
+55079-09,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,1559140.1,published
+55079-09,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,494678.1,published
+55079-09,55079,55079,CAGDP2,69,Educational services,2019,411974.0,published
+55079-09,55079,55079,CAGDP2,70,Health care and social assistance,2019,1501658.9,published
+55079-09,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,472774.1,published
+55079-09,55079,55079,CAGDP2,79,Accommodation and food services,2019,627525.2,published
+55079-09,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,585753.8,published
+55079-09,55079,55079,CAGDP2,83,Government and government enterprises,2019,2710925.8,published
+55079-09,55079,55079,CAGDP2,2,Private industries,2019,20153544.4,published
+55079-09,55079,55079,CAGDP2,1,All industry total,2019,22864470.2,published
+55079-09,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,1164.5,published
+55079-09,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,592.0,published
+55079-09,55079,55079,CAGDP9,10,Utilities,2019,330954.9,published
+55079-09,55079,55079,CAGDP9,11,Construction,2019,274384.7,published
+55079-09,55079,55079,CAGDP9,12,Manufacturing,2019,1099152.6,published
+55079-09,55079,55079,CAGDP9,34,Wholesale trade,2019,549858.9,published
+55079-09,55079,55079,CAGDP9,35,Retail trade,2019,541193.9,published
+55079-09,55079,55079,CAGDP9,36,Transportation and warehousing,2019,104155.4,published
+55079-09,55079,55079,CAGDP9,45,Information,2019,1721957.5,published
+55079-09,55079,55079,CAGDP9,51,Finance and insurance,2019,4404133.0,published
+55079-09,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,2304485.9,published
+55079-09,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,2600576.9,published
+55079-09,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,1620838.4,published
+55079-09,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,479474.8,published
+55079-09,55079,55079,CAGDP9,69,Educational services,2019,392008.7,published
+55079-09,55079,55079,CAGDP9,70,Health care and social assistance,2019,1450111.8,published
+55079-09,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,456049.1,published
+55079-09,55079,55079,CAGDP9,79,Accommodation and food services,2019,585526.9,published
+55079-09,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,550404.7,published
+55079-09,55079,55079,CAGDP9,83,Government and government enterprises,2019,2575806.8,published
+55079-09,55079,55079,CAGDP9,2,Private industries,2019,19453534.1,published
+55079-09,55079,55079,CAGDP9,1,All industry total,2019,22028586.5,published
+55079-09,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,1031.5,published
+55079-09,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,294.2,published
+55079-09,55079,55079,CAINC5N,300,Utilities,2019,95110.6,published
+55079-09,55079,55079,CAINC5N,400,Construction,2019,263722.3,published
+55079-09,55079,55079,CAINC5N,500,Manufacturing,2019,728351.4,published
+55079-09,55079,55079,CAINC5N,600,Wholesale trade,2019,388858.9,published
+55079-09,55079,55079,CAINC5N,700,Retail trade,2019,338577.6,published
+55079-09,55079,55079,CAINC5N,800,Transportation and warehousing,2019,69329.8,published
+55079-09,55079,55079,CAINC5N,900,Information,2019,667742.2,published
+55079-09,55079,55079,CAINC5N,1000,Finance and insurance,2019,2458770.0,published
+55079-09,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,362763.5,published
+55079-09,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,2244183.3,published
+55079-09,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,1362677.9,published
+55079-09,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,425338.4,published
+55079-09,55079,55079,CAINC5N,1500,Educational services,2019,339151.6,published
+55079-09,55079,55079,CAINC5N,1600,Health care and social assistance,2019,1335631.1,published
+55079-09,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,377586.9,published
+55079-09,55079,55079,CAINC5N,1800,Accommodation and food services,2019,421619.5,published
+55079-09,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,530898.7,published
+55079-09,55079,55079,CAINC5N,2001,Federal civilian,2019,125286.3,published
+55079-09,55079,55079,CAINC5N,2002,Military,2019,39758.3,published
+55079-09,55079,55079,CAINC5N,2011,State government,2019,420870.6,published
+55079-09,55079,55079,CAINC5N,2012,Local government,2019,1603556.9,published
+55079-09,55079,55079,CAINC5N,81,Farm earnings,2019,904.5,published
+55079-09,55079,55079,CAINC5N,50,Wages and salaries,2019,9891870.4,published
+55079-09,55079,55079,CAINC5N,60,Supplements to wages and salaries,2019,2436505.6,published
+55079-09,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,988228.8,published
+55079-09,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,12411639.3,published
+55079-09,55079,55079,CAINC5N,2010,State and local,2019,2024427.6,published
+55079-09,55079,55079,CAINC5N,2000,Government and government enterprises,2019,2189472.1,published
+55079-09,55079,55079,CAINC5N,35,Earnings by place of work,2019,14602015.9,published
+55079-09,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,7428095.3,published
+55079-09,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,3045963.0,published
+55079-09,55079,55079,CAINC4,36,Less: Contributions for government social insurance 5/,2019,1541074.5,published
+55079-09,55079,55079,CAINC4,50,Wages and salaries,2019,9891870.4,published
+55079-09,55079,55079,CAINC4,60,Supplements to wages and salaries,2019,2436505.6,published
+55079-09,55079,55079,CAINC4,70,Proprietors' income 9/,2019,988228.8,published
+55079-09,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,2116166.2,published
+55079-09,55079,55079,CAINC4,35,Earnings by place of work,2019,14602015.9,published
+55079-09,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,12590224.5,published
+55079-09,55079,55079,CAINC4,20,Population (persons) 3/,2019,216785.3,published
+55079-09,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,-5632846.1,published
+55079-09,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,58076.9,published
+55079-09,55079,55079,CAINC35,2110,Social Security benefits,2019,549821.8,published
+55079-09,55079,55079,CAINC35,2120,Excluding Social Security benefits 1/,2019,5804.9,published
+55079-09,55079,55079,CAINC35,2210,Medicare benefits,2019,425487.7,published
+55079-09,55079,55079,CAINC35,2220,Public assistance medical care benefits 2/,2019,593810.8,published
+55079-09,55079,55079,CAINC35,2230,Military medical insurance benefits 3/,2019,1615.4,published
+55079-09,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,85190.5,published
+55079-09,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,58072.6,published
+55079-09,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,71166.4,published
+55079-09,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,126037.2,published
+55079-09,55079,55079,CAINC35,2400,Unemployment insurance compensation,2019,20697.1,published
+55079-09,55079,55079,CAINC35,2500,Veterans' benefits,2019,40301.9,published
+55079-09,55079,55079,CAINC35,2600,Education and training assistance 5/,2019,48981.6,published
+55079-09,55079,55079,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,37528.4,published
+55079-09,55079,55079,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,30953.4,published
+55079-09,55079,55079,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,20547.2,published
+55079-09,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,555626.8,published
+55079-09,55079,55079,CAINC35,2200,Medical benefits,2019,1020913.9,published
+55079-09,55079,55079,CAINC35,2300,Income maintenance benefits,2019,340466.7,published
+55079-09,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2064516.4,published
+55079-09,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,2116016.9,published
+55079-09,55079,55079,CAEMP25N,100,"Forestry, fishing, and related activities",2019,70.2,published
+55079-09,55079,55079,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,13.0,published
+55079-09,55079,55079,CAEMP25N,300,Utilities,2019,600.6,published
+55079-09,55079,55079,CAEMP25N,400,Construction,2019,3017.6,published
+55079-09,55079,55079,CAEMP25N,500,Manufacturing,2019,7670.5,published
+55079-09,55079,55079,CAEMP25N,600,Wholesale trade,2019,3849.3,published
+55079-09,55079,55079,CAEMP25N,700,Retail trade,2019,8936.6,published
+55079-09,55079,55079,CAEMP25N,800,Transportation and warehousing,2019,1464.6,published
+55079-09,55079,55079,CAEMP25N,900,Information,2019,6937.2,published
+55079-09,55079,55079,CAEMP25N,1000,Finance and insurance,2019,21900.9,published
+55079-09,55079,55079,CAEMP25N,1100,Real estate and rental and leasing,2019,10520.4,published
+55079-09,55079,55079,CAEMP25N,1200,"Professional, scientific, and technical services",2019,20451.0,published
+55079-09,55079,55079,CAEMP25N,1300,Management of companies and enterprises,2019,9600.4,published
+55079-09,55079,55079,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,10506.4,published
+55079-09,55079,55079,CAEMP25N,1500,Educational services,2019,4778.7,published
+55079-09,55079,55079,CAEMP25N,1600,Health care and social assistance,2019,20626.2,published
+55079-09,55079,55079,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,8305.4,published
+55079-09,55079,55079,CAEMP25N,1800,Accommodation and food services,2019,15777.4,published
+55079-09,55079,55079,CAEMP25N,1900,Other services (except government and government enterprises),2019,11951.0,published
+55079-09,55079,55079,CAEMP25N,2001,Federal civilian,2019,1154.5,published
+55079-09,55079,55079,CAEMP25N,2002,Military,2019,888.5,published
+55079-09,55079,55079,CAEMP25N,2011,State government,2019,6181.2,published
+55079-09,55079,55079,CAEMP25N,2012,Local government,2019,20095.7,published
+55079-09,55079,55079,CAEMP25N,70,Farm employment,2019,53.3,published
+55079-09,55079,55079,CAEMP25N,40,Proprietors employment,2019,21716.3,published
+55079-09,55079,55079,CAEMP25N,90,Private nonfarm employment,2019,166977.5,published
+55079-09,55079,55079,CAEMP25N,2010,State and local,2019,26276.9,published
+55079-09,55079,55079,CAEMP25N,2000,Government and government enterprises,2019,28319.9,published
+55079-09,55079,55079,CAEMP25N,10,Total employment (number of jobs),2019,195350.7,published
+55079-09,55079,55079,CAEMP25N,20,Wage and salary employment,2019,173634.4,published
+55079-10,55079,55079,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,613.2,published
+55079-10,55079,55079,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,1439.9,published
+55079-10,55079,55079,CAGDP2,10,Utilities,2019,150364.9,published
+55079-10,55079,55079,CAGDP2,11,Construction,2019,309881.0,published
+55079-10,55079,55079,CAGDP2,12,Manufacturing,2019,1249617.3,published
+55079-10,55079,55079,CAGDP2,34,Wholesale trade,2019,345912.9,published
+55079-10,55079,55079,CAGDP2,35,Retail trade,2019,409199.7,published
+55079-10,55079,55079,CAGDP2,36,Transportation and warehousing,2019,845690.4,published
+55079-10,55079,55079,CAGDP2,45,Information,2019,46315.2,published
+55079-10,55079,55079,CAGDP2,51,Finance and insurance,2019,186593.1,published
+55079-10,55079,55079,CAGDP2,56,Real estate and rental and leasing,2019,1037834.6,published
+55079-10,55079,55079,CAGDP2,60,"Professional, scientific, and technical services",2019,257553.6,published
+55079-10,55079,55079,CAGDP2,64,Management of companies and enterprises,2019,663527.3,published
+55079-10,55079,55079,CAGDP2,65,Administrative and support and waste management and remediation services,2019,400568.5,published
+55079-10,55079,55079,CAGDP2,69,Educational services,2019,507623.6,published
+55079-10,55079,55079,CAGDP2,70,Health care and social assistance,2019,1325613.9,published
+55079-10,55079,55079,CAGDP2,76,"Arts, entertainment, and recreation",2019,131708.5,published
+55079-10,55079,55079,CAGDP2,79,Accommodation and food services,2019,269764.1,published
+55079-10,55079,55079,CAGDP2,82,Other services (except government and government enterprises),2019,180727.4,published
+55079-10,55079,55079,CAGDP2,83,Government and government enterprises,2019,1713186.9,published
+55079-10,55079,55079,CAGDP2,2,Private industries,2019,8320548.9,published
+55079-10,55079,55079,CAGDP2,1,All industry total,2019,10033735.8,published
+55079-10,55079,55079,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,613.2,published
+55079-10,55079,55079,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,1342.3,published
+55079-10,55079,55079,CAGDP9,10,Utilities,2019,141714.0,published
+55079-10,55079,55079,CAGDP9,11,Construction,2019,286900.4,published
+55079-10,55079,55079,CAGDP9,12,Manufacturing,2019,1208952.8,published
+55079-10,55079,55079,CAGDP9,34,Wholesale trade,2019,319605.1,published
+55079-10,55079,55079,CAGDP9,35,Retail trade,2019,401553.4,published
+55079-10,55079,55079,CAGDP9,36,Transportation and warehousing,2019,793417.7,published
+55079-10,55079,55079,CAGDP9,45,Information,2019,47805.8,published
+55079-10,55079,55079,CAGDP9,51,Finance and insurance,2019,174494.6,published
+55079-10,55079,55079,CAGDP9,56,Real estate and rental and leasing,2019,983908.5,published
+55079-10,55079,55079,CAGDP9,60,"Professional, scientific, and technical services",2019,252901.8,published
+55079-10,55079,55079,CAGDP9,64,Management of companies and enterprises,2019,689784.5,published
+55079-10,55079,55079,CAGDP9,65,Administrative and support and waste management and remediation services,2019,388257.5,published
+55079-10,55079,55079,CAGDP9,69,Educational services,2019,483022.9,published
+55079-10,55079,55079,CAGDP9,70,Health care and social assistance,2019,1280109.9,published
+55079-10,55079,55079,CAGDP9,76,"Arts, entertainment, and recreation",2019,127049.2,published
+55079-10,55079,55079,CAGDP9,79,Accommodation and food services,2019,251709.7,published
+55079-10,55079,55079,CAGDP9,82,Other services (except government and government enterprises),2019,169820.9,published
+55079-10,55079,55079,CAGDP9,83,Government and government enterprises,2019,1627797.5,published
+55079-10,55079,55079,CAGDP9,2,Private industries,2019,7997418.0,published
+55079-10,55079,55079,CAGDP9,1,All industry total,2019,9624537.8,published
+55079-10,55079,55079,CAINC5N,100,"Forestry, fishing, and related activities",2019,543.1,published
+55079-10,55079,55079,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,667.0,published
+55079-10,55079,55079,CAINC5N,300,Utilities,2019,40726.1,published
+55079-10,55079,55079,CAINC5N,400,Construction,2019,275751.7,published
+55079-10,55079,55079,CAINC5N,500,Manufacturing,2019,801110.3,published
+55079-10,55079,55079,CAINC5N,600,Wholesale trade,2019,226024.0,published
+55079-10,55079,55079,CAINC5N,700,Retail trade,2019,251216.8,published
+55079-10,55079,55079,CAINC5N,800,Transportation and warehousing,2019,528129.0,published
+55079-10,55079,55079,CAINC5N,900,Information,2019,18538.2,published
+55079-10,55079,55079,CAINC5N,1000,Finance and insurance,2019,97418.1,published
+55079-10,55079,55079,CAINC5N,1100,Real estate and rental and leasing,2019,77507.4,published
+55079-10,55079,55079,CAINC5N,1200,"Professional, scientific, and technical services",2019,218243.1,published
+55079-10,55079,55079,CAINC5N,1300,Management of companies and enterprises,2019,579918.4,published
+55079-10,55079,55079,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,344420.2,published
+55079-10,55079,55079,CAINC5N,1500,Educational services,2019,417893.7,published
+55079-10,55079,55079,CAINC5N,1600,Health care and social assistance,2019,1179050.1,published
+55079-10,55079,55079,CAINC5N,1700,"Arts, entertainment, and recreation",2019,105190.7,published
+55079-10,55079,55079,CAINC5N,1800,Accommodation and food services,2019,181248.2,published
+55079-10,55079,55079,CAINC5N,1900,Other services (except government and government enterprises),2019,163802.5,published
+55079-10,55079,55079,CAINC5N,2001,Federal civilian,2019,755286.3,published
+55079-10,55079,55079,CAINC5N,2002,Military,2019,19362.8,published
+55079-10,55079,55079,CAINC5N,2011,State government,2019,108040.1,published
+55079-10,55079,55079,CAINC5N,2012,Local government,2019,500961.6,published
+55079-10,55079,55079,CAINC5N,81,Farm earnings,2019,476.3,published
+55079-10,55079,55079,CAINC5N,50,Wages and salaries,2019,5187624.0,published
+55079-10,55079,55079,CAINC5N,60,Supplements to wages and salaries,2019,1277784.1,published
+55079-10,55079,55079,CAINC5N,70,Proprietors' income 7/,2019,585055.5,published
+55079-10,55079,55079,CAINC5N,90,Private nonfarm earnings,2019,5507398.6,published
+55079-10,55079,55079,CAINC5N,2010,State and local,2019,609001.8,published
+55079-10,55079,55079,CAINC5N,2000,Government and government enterprises,2019,1383650.9,published
+55079-10,55079,55079,CAINC5N,35,Earnings by place of work,2019,6891525.8,published
+55079-10,55079,55079,CAINC4,45,Equals: Net earnings by place of residence,2019,4823347.5,published
+55079-10,55079,55079,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,764887.2,published
+55079-10,55079,55079,CAINC4,36,Less: Contributions for government social insurance 5/,2019,808190.5,published
+55079-10,55079,55079,CAINC4,50,Wages and salaries,2019,5187624.0,published
+55079-10,55079,55079,CAINC4,60,Supplements to wages and salaries,2019,1277784.1,published
+55079-10,55079,55079,CAINC4,70,Proprietors' income 9/,2019,585055.5,published
+55079-10,55079,55079,CAINC4,47,Plus: Personal current transfer receipts,2019,2101844.8,published
+55079-10,55079,55079,CAINC4,35,Earnings by place of work,2019,6891525.8,published
+55079-10,55079,55079,CAINC4,10,Personal income (thousands of dollars),2019,7690079.5,published
+55079-10,55079,55079,CAINC4,20,Population (persons) 3/,2019,198961.2,published
+55079-10,55079,55079,CAINC4,42,Plus: Adjustment for residence 6/,2019,-1259987.8,published
+55079-10,55079,55079,CAINC4,30,Per capita personal income (dollars) 4/,2019,38651.2,published
+55079-10,55079,55079,CAINC35,2110,Social Security benefits,2019,457656.3,published
+55079-10,55079,55079,CAINC35,2120,Excluding Social Security benefits 1/,2019,5112.8,published
+55079-10,55079,55079,CAINC35,2210,Medicare benefits,2019,374754.6,published
+55079-10,55079,55079,CAINC35,2220,Public assistance medical care benefits 2/,2019,746353.7,published
+55079-10,55079,55079,CAINC35,2230,Military medical insurance benefits 3/,2019,1570.4,published
+55079-10,55079,55079,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,82413.1,published
+55079-10,55079,55079,CAINC35,2320,Earned Income Tax Credit (EITC),2019,56179.3,published
+55079-10,55079,55079,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,68846.1,published
+55079-10,55079,55079,CAINC35,2340,Other income maintenance benefits 4/,2019,121928.0,published
+55079-10,55079,55079,CAINC35,2400,Unemployment insurance compensation,2019,12715.6,published
+55079-10,55079,55079,CAINC35,2500,Veterans' benefits,2019,39177.5,published
+55079-10,55079,55079,CAINC35,2600,Education and training assistance 5/,2019,47909.3,published
+55079-10,55079,55079,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,36706.8,published
+55079-10,55079,55079,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,30275.7,published
+55079-10,55079,55079,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,20097.4,published
+55079-10,55079,55079,CAINC35,2100,Retirement and disability insurance benefits,2019,462769.1,published
+55079-10,55079,55079,CAINC35,2200,Medical benefits,2019,1122678.7,published
+55079-10,55079,55079,CAINC35,2300,Income maintenance benefits,2019,329366.4,published
+55079-10,55079,55079,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2051323.5,published
+55079-10,55079,55079,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,2101696.6,published
+55079-10,55079,55079,CAEMP25N,100,"Forestry, fishing, and related activities",2019,40.8,published
+55079-10,55079,55079,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,32.5,published
+55079-10,55079,55079,CAEMP25N,300,Utilities,2019,283.6,published
+55079-10,55079,55079,CAEMP25N,400,Construction,2019,3479.3,published
+55079-10,55079,55079,CAEMP25N,500,Manufacturing,2019,9303.3,published
+55079-10,55079,55079,CAEMP25N,600,Wholesale trade,2019,2467.2,published
+55079-10,55079,55079,CAEMP25N,700,Retail trade,2019,7311.8,published
+55079-10,55079,55079,CAEMP25N,800,Transportation and warehousing,2019,12302.7,published
+55079-10,55079,55079,CAEMP25N,900,Information,2019,212.4,published
+55079-10,55079,55079,CAEMP25N,1000,Finance and insurance,2019,956.8,published
+55079-10,55079,55079,CAEMP25N,1100,Real estate and rental and leasing,2019,2478.6,published
+55079-10,55079,55079,CAEMP25N,1200,"Professional, scientific, and technical services",2019,2193.1,published
+55079-10,55079,55079,CAEMP25N,1300,Management of companies and enterprises,2019,4505.3,published
+55079-10,55079,55079,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,9381.4,published
+55079-10,55079,55079,CAEMP25N,1500,Educational services,2019,6492.9,published
+55079-10,55079,55079,CAEMP25N,1600,Health care and social assistance,2019,20078.2,published
+55079-10,55079,55079,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,2551.4,published
+55079-10,55079,55079,CAEMP25N,1800,Accommodation and food services,2019,7479.1,published
+55079-10,55079,55079,CAEMP25N,1900,Other services (except government and government enterprises),2019,4066.0,published
+55079-10,55079,55079,CAEMP25N,2001,Federal civilian,2019,6960.0,published
+55079-10,55079,55079,CAEMP25N,2002,Military,2019,432.7,published
+55079-10,55079,55079,CAEMP25N,2011,State government,2019,1586.8,published
+55079-10,55079,55079,CAEMP25N,2012,Local government,2019,6278.0,published
+55079-10,55079,55079,CAEMP25N,70,Farm employment,2019,30.9,published
+55079-10,55079,55079,CAEMP25N,40,Proprietors employment,2019,18244.3,published
+55079-10,55079,55079,CAEMP25N,90,Private nonfarm employment,2019,95616.4,published
+55079-10,55079,55079,CAEMP25N,2010,State and local,2019,7864.8,published
+55079-10,55079,55079,CAEMP25N,2000,Government and government enterprises,2019,15257.5,published
+55079-10,55079,55079,CAEMP25N,10,Total employment (number of jobs),2019,110904.8,published
+55079-10,55079,55079,CAEMP25N,20,Wage and salary employment,2019,92660.5,published
 51059-05,51059,51919,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,26439.3,published
 51059-05,51059,51919,CAGDP2,10,Utilities,2019,353819.3,published
 51059-05,51059,51919,CAGDP2,11,Construction,2019,1438730.3,published
