@@ -496,7 +496,7 @@ Puerto Rico outside San Juan as outside Puerto Rico (705 in 3.46 should have rea
 
 **Downstream** as in 3.46 (`OLD_RELEASE=3.46 NEW_RELEASE=3.47`, old units in `regions/pilot/base346/`).
 
-Checks: job, pay and GDP sum checks failed 0; no atlas unit re-cut; indicator checks passed; only San Juan's 21 municipios changed district, no community area changed; all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; no atlas unit re-cut; indicator checks passed; only San Juan's 21 municipios changed district, no community area changed; all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v588-v590 (three parts, the viewer code last), 2026-12-31.
 
 ## Geography release 3.46 (2026-12-31): the Raleigh review
 
