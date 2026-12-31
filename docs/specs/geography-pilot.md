@@ -466,6 +466,33 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.46 (2026-12-31): the Raleigh review
+
+Source: the metro-by-metro review of Raleigh-Cary, NC (`regions/pilot/rdu_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/FvrUvDMKiR29zF2YfDNYFH). The owner asked for both first-pass proposals to
+be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out77/edits/a_raleigh.csv`
+(`rdu_review/to_edits.py`), checked and applied by `fix77.py` (59 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros:** none, as before: Wake County holds 79% (the mid-size rule's single-county case).
+- **Districts (6, was 5):** the Raleigh district (509k, vote spread 16.0) in two: Raleigh: North & Northwest (261k, 8.9)
+  and Raleigh: Downtown, South & Garner (300k, 16.9: West Raleigh & Mordecai, the Southeast, South & East, and Garner);
+  Apex, Holly Springs & Fuquay-Varina comes to 267k without Garner. Sub-districts unchanged (the Smithfield, Selma,
+  Benson & Willow Spring sub-district was tested in two splits; neither lowered its vote spread).
+- **Names:** 57 community names replaced, of 59 briefed (one naming agent): names that pointed elsewhere corrected (the
+  Buffaloe Road area, not Winter Park; Youngsville, the Falls Lake side and Bunn for the Franklin County "Mays
+  Crossroads" areas; Auburn; Hopkins & Riley Hill); western Johnston takes McGee's Crossroads, Willow Spring and the
+  Cleveland community; Archer Lodge and Flowers Plantation; 49 flagged for a local check.
+
+**Install** (`install77.sh`: `prep77.py`, `release30.py` with `GEO_VERSION=3.46 PILOT_OUT=out77r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 152 tracts changed piece; frozen as pieces release 3.46. Result: 186
+sub-metros, 708 districts (705 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,652 atlas units
+(3,574 outside Puerto Rico: 2,957 counties whole and 187 counties as 617 pieces).
+
+**Downstream** as in 3.45 (`OLD_RELEASE=3.45 NEW_RELEASE=3.46`, old units in `regions/pilot/base345/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; every change falls in the Raleigh metro (no community area changed parent; 57 renamed); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.45 (2026-12-31): the Oklahoma City review
 
 Source: the metro-by-metro review of Oklahoma City, OK (`regions/pilot/okc_review/`: diagnostics, draft builder, naming
