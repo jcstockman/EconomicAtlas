@@ -493,7 +493,7 @@ sub-metros, 706 districts (703 outside Puerto Rico), 2,219 sub-districts, 13,681
 
 **Downstream** as in 3.43 (`OLD_RELEASE=3.43 NEW_RELEASE=3.44`, old units in `regions/pilot/base343/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; every change falls in the Milwaukee metro (no community area changed parent; 36 renamed; all 99 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; every change falls in the Milwaukee metro (no community area changed parent; 36 renamed; all 99 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v567-v573 (seven parts, the viewer code last), 2026-12-31.
 
 ## Geography release 3.43 (2026-12-31): the Providence review
 
