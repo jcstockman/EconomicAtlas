@@ -466,6 +466,37 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.45 (2026-12-31): the Oklahoma City review
+
+Source: the metro-by-metro review of Oklahoma City, OK (`regions/pilot/okc_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/SFArQjAkUfx95iA6VsqbDn). The owner asked for all four first-pass proposals
+to be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out76/edits/a_oklahomacity.csv`
+(`okc_review/to_edits.py`), checked and applied by `fix76.py` (71 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (2, was none; the mid-size rule, county sectors):** Oklahoma County, Logan & Lincoln (`36420-S01`, 913k,
+  three districts; Oklahoma County holds 54% of the metro) and Cleveland, Canadian, Grady & McClain (`36420-S02`, 600k,
+  two districts).
+- **Districts (5, was 4):** the Oklahoma City district (564k, vote spread 23.5) in two: Oklahoma City: West & Northwest
+  (287k, 16.8: Bethany, Warr Acres, the Northwest and Wheatland) and Oklahoma City: Central, North & Southeast (277k,
+  24.0).
+- **Sub-districts (18, was 17):** Spencer & Nicoma Park moves to Midwest City & Del City (98k), so Choctaw, Harrah & Jones
+  (53k) goes from vote spread 37.3 to 5.4; Norman & Noble (170k, 28.5) splits into Norman (102k, 12.5) and East Norman &
+  Noble (53k), and far southeast Oklahoma City joins Oklahoma City: South & Far Southeast (83k).
+- **Names:** all 59 briefed community names replaced (one naming agent): both "Newalla" areas corrected (the west one is
+  Oklahoma City (Sooner Road)); Logan County's "Lakeview" and Lincoln County's "Payson" areas take their towns (Crescent &
+  Cashion, Waterloo, Langston & Coyle; Meeker, Wellston & Carney, Prague); compass names in Oklahoma City become
+  neighbourhoods, lakes and roads; 42 flagged for a local check.
+
+**Install** (`install76.sh`: `prep76.py`, `release30.py` with `GEO_VERSION=3.45 PILOT_OUT=out76r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 187 tracts changed piece; frozen as pieces release 3.45. Result: 186
+sub-metros, 707 districts (704 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,651 atlas units
+(3,573 outside Puerto Rico: 2,957 counties whole and 187 counties as 616 pieces).
+
+**Downstream** as in 3.44 (`OLD_RELEASE=3.44 NEW_RELEASE=3.45`, old units in `regions/pilot/base344/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (2 re-cut units); indicator checks passed; every change falls in the Oklahoma City metro (5 community areas changed parent; 59 renamed; all 84 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v574-v580 (seven parts, the viewer code last), 2026-12-31.
+
 ## Geography release 3.44 (2026-12-31): the Milwaukee review
 
 Source: the metro-by-metro review of Milwaukee-Waukesha, WI (`regions/pilot/mke_review/`: diagnostics, draft builder,
