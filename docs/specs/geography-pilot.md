@@ -491,7 +491,7 @@ sub-metros, 708 districts (705 outside Puerto Rico), 2,220 sub-districts, 13,681
 
 **Downstream** as in 3.45 (`OLD_RELEASE=3.45 NEW_RELEASE=3.46`, old units in `regions/pilot/base345/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; every change falls in the Raleigh metro (no community area changed parent; 57 renamed); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; every change falls in the Raleigh metro (no community area changed parent; 57 renamed); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v581-v587 (seven parts, the viewer code last), 2026-12-31.
 
 ## Geography release 3.45 (2026-12-31): the Oklahoma City review
 
