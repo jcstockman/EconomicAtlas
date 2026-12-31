@@ -466,6 +466,35 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.44 (2026-12-31): the Milwaukee review
+
+Source: the metro-by-metro review of Milwaukee-Waukesha, WI (`regions/pilot/mke_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/BtfVW5XG11gs3QAQ9d6XM4). The owner asked for all four first-pass
+proposals to be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out75/edits/a_milwaukee.csv`
+(`mke_review/to_edits.py`), checked and applied by `fix75.py` (46 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (2, was none; the mid-size rule, county sectors):** Milwaukee County (`33340-S01`, 924k, four districts;
+  59% of the metro) and Waukesha, Ozaukee & Washington (`33340-S02`, 651k, two districts).
+- **Districts (6, was 4):** the City of Milwaukee district (562k, vote spread 23.0) in three: Milwaukee: North & Northwest
+  Side (222k, 15.2), Milwaukee: East Side & North Shore (213k, 16.6: the East Side, Riverwest and Midtown with
+  Shorewood, Whitefish Bay, Fox Point, Glendale and Brown Deer) and Milwaukee: South Side (195k, 17.9). Washington &
+  Ozaukee Counties (234k, 17.3) without the North Shore, in place of Washington, Ozaukee & North Shore (302k, 35.2).
+  Sub-districts unchanged.
+- **Names:** 36 community names replaced, of 43 briefed (one naming agent): four Milwaukee names that pointed to the wrong
+  neighbourhood corrected (Downtown & Third Ward; Havenwoods and Thurston Woods; Sherman Park and Lincoln Creek split at
+  Capitol Dr; Clarke Square and Muskego Way split at Greenfield Ave); West Allis areas take parks and landmarks; 23
+  flagged for a local check.
+
+**Install** (`install75.sh`: `prep75.py`, `release30.py` with `GEO_VERSION=3.44 PILOT_OUT=out75r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 227 tracts changed piece; frozen as pieces release 3.44. Result: 184
+sub-metros, 706 districts (703 outside Puerto Rico), 2,219 sub-districts, 13,681 community areas, 3,650 atlas units
+(3,572 outside Puerto Rico: 2,957 counties whole and 187 counties as 615 pieces).
+
+**Downstream** as in 3.43 (`OLD_RELEASE=3.43 NEW_RELEASE=3.44`, old units in `regions/pilot/base343/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (3 re-cut units); indicator checks passed; every change falls in the Milwaukee metro (no community area changed parent; 36 renamed; all 99 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v567-v573 (seven parts, the viewer code last), 2026-12-31.
+
 ## Geography release 3.43 (2026-12-31): the Providence review
 
 Source: the metro-by-metro review of Providence-Warwick, RI-MA (`regions/pilot/pvd_review/`: diagnostics, draft builder,
