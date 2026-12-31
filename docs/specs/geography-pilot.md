@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.43 (2026-12-31): the Providence review
+
+Source: the metro-by-metro review of Providence-Warwick, RI-MA (`regions/pilot/pvd_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/L6p9yqJuNfYt3LuEMrezU6). The owner asked for all four first-pass
+proposals to be drafted and saved the verdict "draft, all names". Edits in `regions/pilot/out74/edits/a_providence.csv`
+(`pvd_review/to_edits.py`), checked and applied by `fix74.py` (61 edits, 0 errors, 2 new problems, both expected: the
+water-bound East Bay, Newport & East Providence district in pieces, as the Newport district was; Johnston, North
+Providence & the Northwest at 143k, under the fix check's 160k district minimum and above the installer's 100k floor).
+
+**What changed**
+- **Sub-metros (2, was none; the mid-size rule, split by the state line):** Rhode Island (`39300-S01`, 1.11M, five
+  districts: the whole state) and Southeastern Massachusetts (`39300-S02`, 594k, two districts: Bristol County).
+- **Districts (7, was 5):** the two cross-border districts are redrawn by the state line: Attleboro, Taunton & Seekonk
+  (289k, vote spread 10.5, one piece) and Fall River, New Bedford & Dartmouth (304k, 10.1) in Massachusetts; East Bay,
+  Newport & East Providence (181k, 11.1) and Providence & Cranston (280k) in Rhode Island, in place of SouthCoast & Newport
+  (388k, 15.3, compactness 0.11) and Attleboro, Taunton & East Bay (339k, 13.3). Northern Rhode Island is split into
+  Pawtucket, Lincoln, Cumberland & Woonsocket (206k, 14.7) and Johnston, North Providence & the Northwest (144k, 11.8), in
+  place of Pawtucket, Woonsocket & Smithfield (350k, 19.2). Sub-districts unchanged.
+- **Names:** 48 community names replaced, of 54 briefed (one naming agent): Providence's East Side takes official
+  neighbourhoods; city compass names become villages and neighbourhoods (Knightsville, Edgewood, Pawtuxet & Lakewood,
+  Oakland Beach & Conimicut, Darlington, Riverside, Flint, Highlands, Maplewood, Far North End); repeated neighbourhood
+  names carry a qualifier (West End (Buttonwood Park), South End (Kennedy Park), North End (Lund's Corner)); 30 flagged
+  for a local check.
+
+**Install** (`install74.sh`: `prep74.py`, `release30.py` with `GEO_VERSION=3.43 PILOT_OUT=out74r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 145 tracts changed piece; frozen as pieces release 3.43. Result: 182
+sub-metros, 704 districts (701 outside Puerto Rico), 2,219 sub-districts, 13,681 community areas, 3,649 atlas units
+(3,571 outside Puerto Rico: 2,957 counties whole and 187 counties as 614 pieces).
+
+**Downstream** as in 3.42 (`OLD_RELEASE=3.42 NEW_RELEASE=3.43`, old units in `regions/pilot/base342/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Providence metro (no community area changed parent; 48 renamed; all 100 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v560-v566 (seven parts, the viewer code last), 2026-12-31.
+
 ## Geography release 3.42 (2026-12-30): the Jacksonville review
 
 Source: the metro-by-metro review of Jacksonville, FL (`regions/pilot/jax_review/`: diagnostics, draft builder, naming
