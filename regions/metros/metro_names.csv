@@ -678,11 +678,11 @@ id,level,name,confidence,note
 39340-D05,district,"Lehi, American Fork & Eagle Mountain",high,3.1: 3.1 review
 39340-D06,district,"Spanish Fork, Springville & Payson",high,3.1: 3.1 review
 39580-D10,district,"Wake Forest, Knightdale & Franklin County",high,3.1: 3.1 review
-39580-D12,district,Raleigh: North & Northwest,high,3.46: 3.46 geography review
+39580-D12,district,Raleigh: North & Northwest,high,3.47: 3.46 geography review
 39580-D13,district,"Apex, Holly Springs & Fuquay-Varina",high,3.1: 3.1 review
 39580-D14,district,Johnston County,high,3.1: 3.1 review
 39580-D15,district,Cary & Morrisville,high,3.1: 3.1 review
-39580-D16,district,"Raleigh: Downtown, South & Garner",high,3.46: 3.46 geography review
+39580-D16,district,"Raleigh: Downtown, South & Garner",high,3.47: 3.46 geography review
 39900-D04,district,"Reno, Incline Village & Lyon County",high,3.1: 3.1 review
 39900-D05,district,"Sparks, Sun Valley & North Valleys",high,3.1: 3.1 review
 40060-D12,district,Chesterfield & Tri-Cities,high,3.1: 3.1 review
@@ -793,9 +793,6 @@ id,level,name,confidence,note
 41940-D20,district,"Palo Alto, Mountain View & Los Altos",high,3.1: 3.1 review
 41940-D21,district,"West San Jose, Cupertino & Los Gatos",high,3.2: 3.2 fix
 41940-D22,district,East San Jose,high,3.40: 3.40 geography review
-41980-D01,district,"San Juan, Carolina & the Northeast",high,"'the Northeast' as in the NWS Northeast zone and the Corredor Ecológico del Noreste (Fajardo, Luquillo, Ceiba, Río Grande); 'Región Este' would overlap D03. Review"
-41980-D02,district,"Bayamón, North Coast & Central Mountains",high,North Coast = Costa Norte (Porta Atlántico); Central Mountains = Discover Puerto Rico's name for the Cordillera Central towns. Review
-41980-D03,district,"Caguas, Cayey & Humacao",high,"Caguas valley, Cayey mountains and Humacao on the east coast; Valle del Turabo covers only part. Review; Naguabo joined by pin (boundary review)"
 42540-D02,district,Luzerne & Wyoming,high,3.1: 3.1 review
 42540-D03,district,Lackawanna County,high,3.1: 3.1 review
 42660-D18,district,"Everett, Lynnwood & Edmonds",high,3.1: 3.1 review
@@ -893,3 +890,8 @@ id,level,name,confidence,note
 49340-D06,district,Shrewsbury & Westborough,high,3.1: 3.1 review
 72999-D01,district,"Mayagüez, Aguadilla & Arecibo",high,"West (Mayagüez, Aguadilla) and North (Arecibo) as locals and the Health Department divide them; Porta del Sol leaves out Arecibo and the mountains. Review"
 72999-D02,district,"Ponce, Guayama, Vieques & Culebra",high,"The south (Ponce, Guayama hub of the southeast) with Vieques and Culebra, named as the fixed local pair; the islands sit here because their neighbours Ceiba and Fajardo are in the San Juan metro (pinned to Patillas). Review"
+41980-D01,district,"San Juan, Guaynabo & Cataño",high,"The capital and its two neighbours on San Juan Bay (San Juan review, 3.47)"
+41980-D02,district,Bayamón & the Toas,high,"Bayamón with Toa Baja and Toa Alta ('the Toas'), Dorado and Naranjito (San Juan review, 3.47)"
+41980-D03,district,"Caguas, Cayey & Humacao",high,"Caguas valley, Cayey mountains and Humacao on the east coast; Aguas Buenas joins from the San Juan district (San Juan review, 3.47)"
+41980-D04,district,Carolina & the Northeast,high,"Carolina and the northeast coast to Fajardo and Ceiba (San Juan review, 3.47)"
+41980-D05,district,North Coast & Central Mountains,high,"North Coast = Costa Norte; Central Mountains = the Cordillera Central towns (San Juan review, 3.47)"
