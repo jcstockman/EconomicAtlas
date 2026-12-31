@@ -1472,8 +1472,11 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 55025-07,55025,55025013202,"Sun Prairie, DeForest & Windsor",active,3.4,3.4: a district part of its county (geography release 3.4)
 55079-01,55079,55079000600,"North Side, Wauwatosa & North Shore",retired,1.3,named in 1.3; 3.0: retired in the geography 3.0 re-cut
 55079-02,55079,55079150100,"South Side, West Allis & South Suburbs",retired,1.3,named in 1.3; renamed 1.3.1 (was South Side & South Suburbs): local review; 3.0: retired in the geography 3.0 re-cut
-55079-03,55079,55079021700,City of Milwaukee,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match)
+55079-03,55079,55079021700,City of Milwaukee,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.4: re-cut at the 3.4 district lines (kept ID: 90% match); 3.44: retired in the geography 3.44 re-cut
 55079-04,55079,55079150100,"Wauwatosa, West Allis & South Suburbs",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-55079-05,55079,55079060200,"Glendale, Whitefish Bay & Shorewood",active,3.0,3.0: a district part of its county (geography release 3.0)
+55079-05,55079,55079060200,"Glendale, Whitefish Bay & Shorewood",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.44: retired in the geography 3.44 re-cut
 55079-06,55079,55079150100,"West Allis, Greenfield & Oak Creek",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.4: retired in the geography 3.4 re-cut
 55079-07,55079,55079150100,"West Allis, Wauwatosa & Oak Creek",active,3.4,3.4: a district part of its county (geography release 3.4)
+55079-08,55079,55079000600,Milwaukee: North & Northwest Side,active,3.44,3.44: a district part of its county (geography release 3.44)
+55079-09,55079,55079060200,Milwaukee: East Side & North Shore,active,3.44,3.44: a district part of its county (geography release 3.44)
+55079-10,55079,55079021700,Milwaukee: South Side,active,3.44,3.44: a district part of its county (geography release 3.44)
