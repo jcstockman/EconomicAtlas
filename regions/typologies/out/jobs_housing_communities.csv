@@ -4869,24 +4869,24 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 24860-SD007-02,24860,Hickory Tavern (North),1431,5030,146,0.28,0.029,0.102,Bedroom,Very low
 24860-SD007-03,24860,Hickory Tavern & Laurens,3572,9393,864,0.38,0.092,0.242,Bedroom,High
 24860-SD007-04,24860,Laurens,5701,6593,768,0.86,0.116,0.135,Balanced,High
-25005-01001-01,39300,North Attleborough Town,12060,16199,1985,0.74,0.123,0.165,Residential,High
-25005-01001-02,39300,Central Attleboro,12427,15044,1224,0.83,0.081,0.098,Balanced,High
-25005-01001-03,39300,East Attleboro,6263,9422,741,0.66,0.079,0.118,Residential,Moderate
+25005-01001-01,39300,North Attleborough,12060,16199,1985,0.74,0.123,0.165,Residential,High
+25005-01001-02,39300,South Attleboro & West Attleboro,12427,15044,1224,0.83,0.081,0.098,Balanced,High
+25005-01001-03,39300,Downtown Attleboro & Dodgeville,6263,9422,741,0.66,0.079,0.118,Residential,Moderate
 25005-01001-04,39300,Seekonk,8165,9037,722,0.9,0.08,0.088,Balanced,High
 25005-01001-05,39300,Rehoboth,2112,7267,525,0.29,0.072,0.249,Bedroom,Moderate
 25005-01001-06,39300,Swansea & Ocean Grove,5462,9376,970,0.58,0.103,0.178,Residential,High
 25005-01002-01,39300,Easton & Stonehill College,11006,12422,1431,0.89,0.115,0.13,Balanced,High
-25005-01002-02,39300,Mansfield & Mansfield Center,13035,12023,1290,1.08,0.107,0.099,Balanced,High
-25005-01002-03,39300,Norton & Norton Center,6613,9927,788,0.67,0.079,0.119,Residential,Moderate
-25005-01002-04,39300,Raynham & Raynham Center,10025,8418,730,1.19,0.087,0.073,Balanced,High
-25005-01002-06,39300,Central Taunton,7454,8596,549,0.87,0.064,0.074,Balanced,Moderate
+25005-01002-02,39300,Mansfield,13035,12023,1290,1.08,0.107,0.099,Balanced,High
+25005-01002-03,39300,Norton,6613,9927,788,0.67,0.079,0.119,Residential,Moderate
+25005-01002-04,39300,Raynham,10025,8418,730,1.19,0.087,0.073,Balanced,High
+25005-01002-06,39300,Downtown Taunton & Whittenton,7454,8596,549,0.87,0.064,0.074,Balanced,Moderate
 25005-01003-01,39300,Somerset,5182,8897,1035,0.58,0.116,0.2,Residential,High
-25005-01003-03,39300,Southwest Fall River,5984,10609,751,0.56,0.071,0.126,Residential,Moderate
-25005-01003-04,39300,South Fall River,6518,7037,450,0.93,0.064,0.069,Balanced,Moderate
-25005-01004-01,39300,Far North New Bedford,9960,11706,1281,0.85,0.109,0.129,Balanced,High
-25005-01004-03,39300,Central New Bedford,6053,11461,735,0.53,0.064,0.121,Residential,Moderate
+25005-01003-03,39300,South End (Kennedy Park),5984,10609,751,0.56,0.071,0.126,Residential,Moderate
+25005-01003-04,39300,Maplewood,6518,7037,450,0.93,0.064,0.069,Balanced,Moderate
+25005-01004-01,39300,Far North End,9960,11706,1281,0.85,0.109,0.129,Balanced,High
+25005-01004-03,39300,West End (Buttonwood Park),6053,11461,735,0.53,0.064,0.121,Residential,Moderate
 25005-01004-05,39300,Fairhaven,8486,7884,1106,1.08,0.14,0.13,Balanced,High
-25005-01004-07,39300,Southeast New Bedford,4634,10981,752,0.42,0.068,0.162,Bedroom,Moderate
+25005-01004-07,39300,South End,4634,10981,752,0.42,0.068,0.162,Bedroom,Moderate
 25005-01004-08,39300,UMass Dartmouth,1501,1319,26,1.14,0.02,0.017,Balanced,Very low
 25009-00701-01,14460,West Haverhill & Golden Hill,7864,16133,853,0.49,0.053,0.108,Bedroom,Moderate
 25009-00701-02,14460,Downtown Haverhill,6711,12915,1197,0.52,0.093,0.178,Residential,High
@@ -10252,48 +10252,48 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 39173-05,45780,Bowling Green,14462,11843,3750,1.22,0.317,0.259,Balanced,High
 39173-06,45780,North Baltimore,4380,7975,905,0.55,0.113,0.207,Residential,High
 39173-07,45780,Wayne,5946,5057,625,1.18,0.124,0.105,Balanced,High
-39300-SD001-01,39300,"Mount Hope, Wayland & Blackstone (Northwest)",11231,5391,374,2.08,0.069,0.033,Employment centre,Moderate
-39300-SD001-02,39300,"Mount Hope, Wayland & Blackstone (Southeast)",6704,5805,355,1.15,0.061,0.053,Balanced,Moderate
-39300-SD002-01,39300,South Pawtucket (West),6285,6909,358,0.91,0.052,0.057,Balanced,Moderate
-39300-SD002-02,39300,South Pawtucket (East),5563,6417,307,0.87,0.048,0.055,Balanced,Moderate
-39300-SD002-03,39300,East Providence (Northwest),18231,14310,2011,1.27,0.141,0.11,Job-rich,High
-39300-SD002-04,39300,Northeast Pawtucket (Northwest),2012,7455,193,0.27,0.026,0.096,Bedroom,Very low
-39300-SD002-05,39300,Northeast Pawtucket (Southeast),2633,6402,222,0.41,0.035,0.084,Bedroom,Low
+39300-SD001-01,39300,Mount Hope & Summit,11231,5391,374,2.08,0.069,0.033,Employment centre,Moderate
+39300-SD001-02,39300,Wayland & Blackstone,6704,5805,355,1.15,0.061,0.053,Balanced,Moderate
+39300-SD002-01,39300,Downtown Pawtucket & Woodlawn,6285,6909,358,0.91,0.052,0.057,Balanced,Moderate
+39300-SD002-02,39300,Quality Hill & Pleasant View,5563,6417,307,0.87,0.048,0.055,Balanced,Moderate
+39300-SD002-03,39300,Rumford & Watchemoket,18231,14310,2011,1.27,0.141,0.11,Job-rich,High
+39300-SD002-04,39300,Pine Crest,2012,7455,193,0.27,0.026,0.096,Bedroom,Very low
+39300-SD002-05,39300,Darlington,2633,6402,222,0.41,0.035,0.084,Bedroom,Low
 39300-SD003-01,39300,Newport,12719,9573,3247,1.33,0.339,0.255,Job-rich,High
-39300-SD004-01,39300,Central Fall River (West),2288,4898,176,0.47,0.036,0.077,Bedroom,Low
-39300-SD004-02,39300,Northeast Fall River & Central Fall River,12878,8331,1115,1.55,0.134,0.087,Job-rich,High
-39300-SD004-03,39300,Central Fall River (East),1025,4789,95,0.21,0.02,0.093,Bedroom,Very low
-39300-SD004-04,39300,Northeast Fall River,10658,7108,596,1.5,0.084,0.056,Job-rich,High
+39300-SD004-01,39300,Downtown Fall River,2288,4898,176,0.47,0.036,0.077,Bedroom,Low
+39300-SD004-02,39300,Highlands,12878,8331,1115,1.55,0.134,0.087,Job-rich,High
+39300-SD004-03,39300,Flint,1025,4789,95,0.21,0.02,0.093,Bedroom,Very low
+39300-SD004-04,39300,Steep Brook,10658,7108,596,1.5,0.084,0.056,Job-rich,High
 39300-SD004-05,39300,Westport,4346,7989,1138,0.54,0.142,0.262,Residential,High
 39300-SD004-08,39300,Dartmouth,15680,14124,2308,1.11,0.163,0.147,Balanced,High
-39300-SD005-01,39300,Downtown New Bedford (South),7246,4744,458,1.53,0.097,0.063,Job-rich,High
-39300-SD005-02,39300,Downtown New Bedford (North),6343,8387,862,0.76,0.103,0.136,Residential,High
+39300-SD005-01,39300,Downtown New Bedford & Acushnet Heights,7246,4744,458,1.53,0.097,0.063,Job-rich,High
+39300-SD005-02,39300,North End (Lund's Corner),6343,8387,862,0.76,0.103,0.136,Residential,High
 39300-SD005-03,39300,Acushnet,1785,5483,413,0.33,0.075,0.231,Bedroom,Moderate
 39300-SD006-01,39300,Glocester & Foster,2336,8163,779,0.29,0.095,0.333,Bedroom,High
 39300-SD006-02,39300,Burrillville & Pascoag,3632,8648,1228,0.42,0.142,0.338,Bedroom,High
 39300-SD006-03,39300,Scituate,1632,6083,413,0.27,0.068,0.253,Bedroom,Moderate
-39300-SD006-04,39300,North Providence (West),2350,6589,206,0.36,0.031,0.088,Bedroom,Low
-39300-SD006-05,39300,North Providence (Central),2451,6428,213,0.38,0.033,0.087,Bedroom,Low
-39300-SD006-06,39300,North Providence (East),2940,5891,203,0.5,0.034,0.069,Bedroom,Low
-39300-SD007-01,39300,Woonsocket (West),1184,6318,190,0.19,0.03,0.16,Bedroom,Low
-39300-SD007-02,39300,Woonsocket (East),4803,6791,477,0.71,0.07,0.099,Residential,Moderate
+39300-SD006-04,39300,Centredale,2350,6589,206,0.36,0.031,0.088,Bedroom,Low
+39300-SD006-05,39300,Fruit Hill,2451,6428,213,0.38,0.033,0.087,Bedroom,Low
+39300-SD006-06,39300,Marieville,2940,5891,203,0.5,0.034,0.069,Bedroom,Low
+39300-SD007-01,39300,Fairmount & North End,1184,6318,190,0.19,0.03,0.16,Bedroom,Low
+39300-SD007-02,39300,Social & Bernon,4803,6791,477,0.71,0.07,0.099,Residential,Moderate
 39300-SD007-03,39300,Woonsocket & Cumberland Hill,10009,10335,979,0.97,0.095,0.098,Balanced,High
 39300-SD007-04,39300,Cumberland,6445,9537,622,0.68,0.065,0.097,Residential,Moderate
-39300-SD008-01,39300,North Cranston (West),2455,5381,128,0.46,0.024,0.052,Bedroom,Very low
-39300-SD008-02,39300,North Cranston (Northeast),4894,6452,217,0.76,0.034,0.044,Residential,Low
-39300-SD008-03,39300,North Cranston (Southeast),4025,6061,211,0.66,0.035,0.052,Residential,Low
-39300-SD008-04,39300,East Cranston (West),3914,7162,275,0.55,0.038,0.07,Residential,Low
-39300-SD008-05,39300,East Cranston (East),3362,6169,231,0.54,0.037,0.069,Residential,Low
+39300-SD008-01,39300,Meshanticut,2455,5381,128,0.46,0.024,0.052,Bedroom,Very low
+39300-SD008-02,39300,Arlington & Thornton,4894,6452,217,0.76,0.034,0.044,Residential,Low
+39300-SD008-03,39300,Knightsville,4025,6061,211,0.66,0.035,0.052,Residential,Low
+39300-SD008-04,39300,Eden Park & Auburn,3914,7162,275,0.55,0.038,0.07,Residential,Low
+39300-SD008-05,39300,Edgewood,3362,6169,231,0.54,0.037,0.069,Residential,Low
 39300-SD010-01,39300,Dighton & Berkley,2803,8235,626,0.34,0.076,0.223,Bedroom,Moderate
 39300-SD010-02,39300,Freetown,4183,4428,497,0.94,0.112,0.119,Balanced,High
-39300-SD012-01,39300,Southwest Taunton,3301,9638,442,0.34,0.046,0.134,Bedroom,Moderate
-39300-SD012-02,39300,Southeast Taunton,15469,14048,1133,1.1,0.081,0.073,Balanced,High
+39300-SD012-01,39300,Westville & Oakland,3301,9638,442,0.34,0.046,0.134,Bedroom,Moderate
+39300-SD012-02,39300,East Taunton & North Taunton,15469,14048,1133,1.1,0.081,0.073,Balanced,High
 39300-SD013-01,39300,Westerly,6486,7966,1910,0.81,0.24,0.294,Balanced,High
 39300-SD013-02,39300,Hopkinton,1498,4340,346,0.35,0.08,0.231,Bedroom,High
 39300-SD013-03,39300,Charlestown & Westerly,4122,7406,1181,0.56,0.159,0.287,Residential,High
 39300-SD013-04,39300,Richmond,2430,4386,423,0.55,0.096,0.174,Residential,High
 39300-SD013-05,39300,Kingston & Exeter,4678,3816,258,1.23,0.068,0.055,Balanced,Moderate
-39300-SD015-01,39300,South Kingstown (West),4449,7388,852,0.6,0.115,0.192,Residential,High
+39300-SD015-01,39300,West Kingston & Matunuck,4449,7388,852,0.6,0.115,0.192,Residential,High
 39300-SD015-02,39300,Narragansett & Wakefield,10799,9736,2671,1.11,0.274,0.247,Balanced,High
 39300-SD015-03,39300,North Kingstown,23039,13357,2495,1.72,0.187,0.108,Job-rich,High
 39300-SD015-04,39300,Jamestown,1288,2311,409,0.56,0.177,0.318,Residential,High
@@ -11737,13 +11737,13 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 44001-01,39300,Barrington,3547,7403,859,0.48,0.116,0.242,Bedroom,High
 44001-02,39300,Warren,3967,5402,683,0.73,0.126,0.172,Residential,High
 44001-03,39300,Bristol,7789,9456,2102,0.82,0.222,0.27,Balanced,High
-44003-01,39300,Northeast Warwick,3785,8674,300,0.44,0.035,0.079,Bedroom,Low
-44003-02,39300,Southwest Coventry,6035,10831,1016,0.56,0.094,0.168,Residential,High
-44003-03,39300,East Coventry,5250,12258,823,0.43,0.067,0.157,Bedroom,Moderate
+44003-01,39300,Pawtuxet & Lakewood,3785,8674,300,0.44,0.035,0.079,Bedroom,Low
+44003-02,39300,West Greenwich & Coventry Centre,6035,10831,1016,0.56,0.094,0.168,Residential,High
+44003-03,39300,Washington & Anthony,5250,12258,823,0.43,0.067,0.157,Bedroom,Moderate
 44003-04,39300,West Warwick,8313,16573,1302,0.5,0.079,0.157,Residential,Moderate
-44003-05,39300,Southwest Warwick,14541,8932,714,1.63,0.08,0.049,Job-rich,High
-44003-06,39300,Northwest Warwick,24965,9571,1142,2.61,0.119,0.046,Employment centre,High
-44003-07,39300,East Warwick,5427,16757,1317,0.32,0.079,0.243,Bedroom,Moderate
+44003-05,39300,Apponaug & Cowesett,14541,8932,714,1.63,0.08,0.049,Job-rich,High
+44003-06,39300,Hillsgrove & Pontiac,24965,9571,1142,2.61,0.119,0.046,Employment centre,High
+44003-07,39300,Oakland Beach & Conimicut,5427,16757,1317,0.32,0.079,0.243,Bedroom,Moderate
 44003-08,39300,East Greenwich,9530,7966,933,1.2,0.117,0.098,Balanced,High
 44003-09,39300,T. F. Green Airport,1243,65,1,19.12,0.015,0.001,Employment centre,Very low
 44005-01,39300,Portsmouth,6243,8294,1417,0.75,0.171,0.227,Residential,High
@@ -11765,11 +11765,11 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 44007-00105-07,39300,Lincoln,16051,11627,1321,1.38,0.114,0.082,Job-rich,High
 44007-00105-08,39300,Valley Falls,1711,5367,179,0.32,0.033,0.105,Bedroom,Low
 44007-00106-01,39300,Central Falls,3514,8348,628,0.42,0.075,0.179,Bedroom,Moderate
-44007-00106-03,39300,Southwest Pawtucket,4598,9315,381,0.49,0.041,0.083,Bedroom,Moderate
-44007-00106-06,39300,East Providence (South),5565,9144,474,0.61,0.052,0.085,Residential,Moderate
+44007-00106-03,39300,Oak Hill & Fairlawn,4598,9315,381,0.49,0.041,0.083,Bedroom,Moderate
+44007-00106-06,39300,Riverside,5565,9144,474,0.61,0.052,0.085,Residential,Moderate
 44007-00107-01,39300,Johnston,19209,16227,2003,1.18,0.123,0.104,Balanced,High
-44007-00107-04,39300,West Cranston,4695,7281,302,0.64,0.041,0.064,Residential,Moderate
-44007-00107-05,39300,South Cranston,14325,5297,394,2.7,0.074,0.028,Employment centre,Moderate
+44007-00107-04,39300,Western Cranston,4695,7281,302,0.64,0.041,0.064,Residential,Moderate
+44007-00107-05,39300,Garden City & Oaklawn,14325,5297,394,2.7,0.074,0.028,Employment centre,Moderate
 44060-SD001-01,44060,Colville (South),4363,2417,1033,1.81,0.427,0.237,Job-rich,High
 44060-SD001-02,44060,Colville (North),1697,5368,894,0.32,0.167,0.527,Bedroom,High
 44060-SD001-03,44060,Chewelah,1807,3674,776,0.49,0.211,0.429,Bedroom,High
