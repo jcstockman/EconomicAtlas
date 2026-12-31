@@ -497,7 +497,7 @@ sub-metros, 704 districts (701 outside Puerto Rico), 2,219 sub-districts, 13,681
 
 **Downstream** as in 3.42 (`OLD_RELEASE=3.42 NEW_RELEASE=3.43`, old units in `regions/pilot/base342/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Providence metro (no community area changed parent; 48 renamed; all 100 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Providence metro (no community area changed parent; 48 renamed; all 100 areas now carry a sub-metro); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v560-v566 (seven parts, the viewer code last), 2026-12-31.
 
 ## Geography release 3.42 (2026-12-30): the Jacksonville review
 
