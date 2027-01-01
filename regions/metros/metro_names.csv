@@ -441,9 +441,13 @@ id,level,name,confidence,note
 32580-D07,district,Edinburg & Mid-Valley,high,3.1: 3.1 review
 32580-D08,district,"McAllen, Mission & La Joya",high,3.1: 3.1 review
 32580-D09,district,Pharr & South Hidalgo County,high,3.1: 3.1 review
-32820-D13,district,"East Shelby, Tipton & Fayette",high,3.1: 3.1 review
-32820-D14,district,Memphis Core & West Memphis,high,3.2: 3.2 fix
-32820-D15,district,"DeSoto, Tate & Tunica",high,3.2: 3.2 fix
+32820-D13,district,"Cordova, Germantown, Collierville & Lakeland",high,3.48: 3.48 geography review
+32820-D14,district,"Downtown, Whitehaven, Frayser & West Memphis",high,3.48: 3.48 geography review
+32820-D15,district,"DeSoto, Tate, Tunica, Marshall & Benton",high,3.48: 3.48 geography review
+32820-D16,district,"East Memphis, University & Hickory Hill",high,3.48: 3.48 geography review
+32820-D17,district,"Bartlett, Millington, Tipton & Fayette",high,3.48: 3.48 geography review
+32820-S01,subregion,Memphis & West Tennessee,high,3.48: 3.48 geography review
+32820-S02,subregion,North Mississippi,high,3.48: 3.48 geography review
 33100-D31,district,"Miami, Miami Beach & Key Biscayne",high,3.13: 3.13 geography review
 33100-D32,district,"Kendall, the Hammocks & Kendale Lakes",high,3.13: 3.13 geography review
 33100-D33,district,"Davie, Weston, Pembroke Pines & Miramar",high,3.13: 3.13 geography review
@@ -793,6 +797,11 @@ id,level,name,confidence,note
 41940-D20,district,"Palo Alto, Mountain View & Los Altos",high,3.1: 3.1 review
 41940-D21,district,"West San Jose, Cupertino & Los Gatos",high,3.2: 3.2 fix
 41940-D22,district,East San Jose,high,3.40: 3.40 geography review
+41980-D01,district,"San Juan, Guaynabo & Cataño",high,"The capital and its two neighbours on San Juan Bay (San Juan review, 3.47)"
+41980-D02,district,Bayamón & the Toas,high,"Bayamón with Toa Baja and Toa Alta ('the Toas'), Dorado and Naranjito (San Juan review, 3.47)"
+41980-D03,district,"Caguas, Cayey & Humacao",high,"Caguas valley, Cayey mountains and Humacao on the east coast; Aguas Buenas joins from the San Juan district (San Juan review, 3.47)"
+41980-D04,district,Carolina & the Northeast,high,"Carolina and the northeast coast to Fajardo and Ceiba (San Juan review, 3.47)"
+41980-D05,district,North Coast & Central Mountains,high,"North Coast = Costa Norte; Central Mountains = the Cordillera Central towns (San Juan review, 3.47)"
 42540-D02,district,Luzerne & Wyoming,high,3.1: 3.1 review
 42540-D03,district,Lackawanna County,high,3.1: 3.1 review
 42660-D18,district,"Everett, Lynnwood & Edmonds",high,3.1: 3.1 review
@@ -890,8 +899,3 @@ id,level,name,confidence,note
 49340-D06,district,Shrewsbury & Westborough,high,3.1: 3.1 review
 72999-D01,district,"Mayagüez, Aguadilla & Arecibo",high,"West (Mayagüez, Aguadilla) and North (Arecibo) as locals and the Health Department divide them; Porta del Sol leaves out Arecibo and the mountains. Review"
 72999-D02,district,"Ponce, Guayama, Vieques & Culebra",high,"The south (Ponce, Guayama hub of the southeast) with Vieques and Culebra, named as the fixed local pair; the islands sit here because their neighbours Ceiba and Fajardo are in the San Juan metro (pinned to Patillas). Review"
-41980-D01,district,"San Juan, Guaynabo & Cataño",high,"The capital and its two neighbours on San Juan Bay (San Juan review, 3.47)"
-41980-D02,district,Bayamón & the Toas,high,"Bayamón with Toa Baja and Toa Alta ('the Toas'), Dorado and Naranjito (San Juan review, 3.47)"
-41980-D03,district,"Caguas, Cayey & Humacao",high,"Caguas valley, Cayey mountains and Humacao on the east coast; Aguas Buenas joins from the San Juan district (San Juan review, 3.47)"
-41980-D04,district,Carolina & the Northeast,high,"Carolina and the northeast coast to Fajardo and Ceiba (San Juan review, 3.47)"
-41980-D05,district,North Coast & Central Mountains,high,"North Coast = Costa Norte; Central Mountains = the Cordillera Central towns (San Juan review, 3.47)"

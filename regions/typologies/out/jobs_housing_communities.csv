@@ -5808,9 +5808,9 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 28009-01,32820,Ashland,947,3405,383,0.28,0.112,0.404,Bedroom,High
 28029-01,27140,Crystal Springs,5849,11799,2643,0.5,0.224,0.452,Bedroom,High
 28033-01,32820,Horn Lake,4546,13563,530,0.34,0.039,0.117,Bedroom,Low
-28033-02,32820,Northwest Southaven,20219,12682,1837,1.59,0.145,0.091,Job-rich,High
-28033-04,32820,West Olive Branch,10125,9202,633,1.1,0.069,0.063,Balanced,Moderate
-28033-05,32820,East Olive Branch,12012,10650,928,1.13,0.087,0.077,Balanced,High
+28033-02,32820,Southaven (Greenbrook),20219,12682,1837,1.59,0.145,0.091,Job-rich,High
+28033-04,32820,Olive Branch (Hacks Cross),10125,9202,633,1.1,0.069,0.063,Balanced,Moderate
+28033-05,32820,Olive Branch (Old Towne),12012,10650,928,1.13,0.087,0.077,Balanced,High
 28049-01101-03,27140,West Jackson,6187,8159,305,0.76,0.037,0.049,Residential,Low
 28049-01101-07,27140,Southwest Jackson,35350,9684,1806,3.65,0.186,0.051,Employment centre,High
 28051-01,27140,Durant,2939,5723,1186,0.51,0.207,0.404,Residential,High
@@ -6984,50 +6984,50 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 32580-SD009-01,32580,South Weslaco,12064,9217,1911,1.31,0.207,0.158,Job-rich,High
 32580-SD009-02,32580,North Weslaco & Muniz Colonia,10704,11058,817,0.97,0.074,0.076,Balanced,Moderate
 32580-SD009-03,32580,Progreso,1232,3955,172,0.31,0.043,0.14,Bedroom,Moderate
-32820-SD002-01,32820,Southeast Southaven,6959,14521,768,0.48,0.053,0.11,Bedroom,Moderate
+32820-SD002-01,32820,Southaven (Snowden Grove),6959,14521,768,0.48,0.053,0.11,Bedroom,Moderate
 32820-SD003-01,32820,Lynchburg & West DeSoto,1652,7630,186,0.22,0.024,0.113,Bedroom,Very low
-32820-SD003-02,32820,Hernando (East),9459,10697,1950,0.88,0.182,0.206,Balanced,High
-32820-SD003-03,32820,Lewisburg (West),878,5656,128,0.16,0.023,0.146,Bedroom,Very low
-32820-SD003-04,32820,Lewisburg (Southeast),1265,7052,156,0.18,0.022,0.123,Bedroom,Very low
-32820-SD003-05,32820,Lewisburg (Northeast),12892,3680,266,3.5,0.072,0.021,Employment centre,Moderate
-32820-SD003-06,32820,Holly Springs (East),2332,6464,456,0.36,0.071,0.196,Bedroom,Moderate
+32820-SD003-02,32820,Hernando,9459,10697,1950,0.88,0.182,0.206,Balanced,High
+32820-SD003-03,32820,Pleasant Hill,878,5656,128,0.16,0.023,0.146,Bedroom,Very low
+32820-SD003-04,32820,Lewisburg,1265,7052,156,0.18,0.022,0.123,Bedroom,Very low
+32820-SD003-05,32820,Center Hill,12892,3680,266,3.5,0.072,0.021,Employment centre,Moderate
+32820-SD003-06,32820,Potts Camp & Waterford,2332,6464,456,0.36,0.071,0.196,Bedroom,Moderate
 32820-SD003-07,32820,Holly Springs,10211,8967,1639,1.14,0.183,0.161,Balanced,High
-32820-SD004-01,32820,Jackson (East),3798,5671,164,0.67,0.029,0.043,Residential,Very low
-32820-SD004-02,32820,Cordova (Northwest),9599,5188,171,1.85,0.033,0.018,Job-rich,Low
-32820-SD004-03,32820,"Cordova (Northwest, Southeast)",672,3851,12,0.17,0.003,0.018,Bedroom,Very low
-32820-SD004-04,32820,Cordova (Southeast),7732,10790,355,0.72,0.033,0.046,Residential,Low
-32820-SD005-01,32820,Southeast Memphis (Southeast),1374,6503,51,0.21,0.008,0.037,Bedroom,Very low
+32820-SD004-01,32820,Berclair,3798,5671,164,0.67,0.029,0.043,Residential,Very low
+32820-SD004-02,32820,Sycamore View,9599,5188,171,1.85,0.033,0.018,Job-rich,Low
+32820-SD004-03,32820,Cordova (Macon Road),672,3851,12,0.17,0.003,0.018,Bedroom,Very low
+32820-SD004-04,32820,Cordova (Walnut Grove),7732,10790,355,0.72,0.033,0.046,Residential,Low
+32820-SD005-01,32820,Hickory Hill (Riverdale),1374,6503,51,0.21,0.008,0.037,Bedroom,Very low
 32820-SD006-01,32820,Cordova,17849,6528,459,2.73,0.07,0.026,Employment centre,Moderate
-32820-SD006-02,32820,Cordova (Central),9102,19180,640,0.47,0.033,0.07,Bedroom,Low
+32820-SD006-02,32820,Cordova (Germantown Parkway),9102,19180,640,0.47,0.033,0.07,Bedroom,Low
 32820-SD007-01,32820,Earle,3107,3853,400,0.81,0.104,0.129,Balanced,High
-32820-SD007-02,32820,Marion (East),4385,6806,934,0.64,0.137,0.213,Residential,High
-32820-SD008-01,32820,Central Bartlett,10304,10153,509,1.01,0.05,0.049,Balanced,Moderate
-32820-SD008-02,32820,Northeast Bartlett,6185,11661,295,0.53,0.025,0.048,Residential,Very low
-32820-SD009-01,32820,Millington (West),1889,5729,165,0.33,0.029,0.087,Bedroom,Very low
-32820-SD009-02,32820,Millington (East),5636,4025,381,1.4,0.095,0.068,Job-rich,High
+32820-SD007-02,32820,Marion,4385,6806,934,0.64,0.137,0.213,Residential,High
+32820-SD008-01,32820,Bartlett (Ellendale),10304,10153,509,1.01,0.05,0.049,Balanced,Moderate
+32820-SD008-02,32820,Bartlett (Brunswick),6185,11661,295,0.53,0.025,0.048,Residential,Very low
+32820-SD009-01,32820,Shelby Forest,1889,5729,165,0.33,0.029,0.087,Bedroom,Very low
+32820-SD009-02,32820,Millington,5636,4025,381,1.4,0.095,0.068,Job-rich,High
 32820-SD009-03,32820,Lakeland,3695,7598,383,0.49,0.05,0.104,Bedroom,Moderate
-32820-SD009-04,32820,Northeast Memphis,2566,9896,182,0.26,0.018,0.071,Bedroom,Very low
+32820-SD009-04,32820,Eads & Fisherville,2566,9896,182,0.26,0.018,0.071,Bedroom,Very low
 32820-SD010-01,32820,Covington & Atoka,1350,7916,320,0.17,0.04,0.237,Bedroom,Moderate
 32820-SD010-02,32820,Atoka,1571,4930,190,0.32,0.039,0.121,Bedroom,Low
-32820-SD010-03,32820,Covington (Northwest),6496,9083,1492,0.72,0.164,0.23,Residential,High
-32820-SD010-04,32820,Covington (Southeast),2417,5412,369,0.45,0.068,0.153,Bedroom,Moderate
+32820-SD010-03,32820,Covington,6496,9083,1492,0.72,0.164,0.23,Residential,High
+32820-SD010-04,32820,Brighton & Mason,2417,5412,369,0.45,0.068,0.153,Bedroom,Moderate
 32820-SD010-05,32820,Somerville,3053,6114,452,0.5,0.074,0.148,Bedroom,Moderate
-32820-SD010-06,32820,Oakland (East),1001,5834,148,0.17,0.025,0.148,Bedroom,Very low
+32820-SD010-06,32820,Oakland,1001,5834,148,0.17,0.025,0.148,Bedroom,Very low
 32820-SD010-07,32820,Piperton,5538,9452,927,0.59,0.098,0.167,Residential,High
-32820-SD011-01,32820,Westwood (West),145,1799,5,0.08,0.003,0.034,Bedroom,Very low
-32820-SD011-02,32820,Westwood (Central),2914,14085,150,0.21,0.011,0.051,Bedroom,Very low
-32820-SD011-03,32820,Whitehaven (North),19127,8346,574,2.29,0.069,0.03,Employment centre,Moderate
-32820-SD011-04,32820,Whitehaven (South),2846,8668,96,0.33,0.011,0.034,Bedroom,Very low
-32820-SD011-05,32820,South Memphis (Southeast),2632,5876,77,0.45,0.013,0.029,Bedroom,Very low
-32820-SD011-06,32820,Parkway Village: Oakville (Southwest),792,1678,3,0.47,0.002,0.004,Bedroom,Very low
-32820-SD011-07,32820,Parkway Village: Oakville (Central),14238,8962,412,1.59,0.046,0.029,Job-rich,Moderate
-32820-SD012-01,32820,Far Southeast Shelby,44247,22171,2062,2.0,0.093,0.047,Job-rich,High
-32820-SD012-02,32820,Germantown (Northwest),11356,7002,570,1.62,0.081,0.05,Job-rich,High
-32820-SD012-03,32820,Germantown (Southeast),13230,6597,414,2.01,0.063,0.031,Employment centre,Moderate
-32820-SD012-04,32820,Germantown (East),867,5301,88,0.16,0.017,0.101,Bedroom,Very low
-32820-SD013-01,32820,Jackson (West),3657,6080,113,0.6,0.019,0.031,Residential,Very low
-32820-SD014-01,32820,South Memphis (West),7854,5440,268,1.44,0.049,0.034,Job-rich,Moderate
-32820-SD014-02,32820,South Memphis (Northeast),3650,5879,109,0.62,0.019,0.03,Residential,Very low
+32820-SD011-01,32820,Boxtown & T.O. Fuller,145,1799,5,0.08,0.003,0.034,Bedroom,Very low
+32820-SD011-02,32820,Westwood,2914,14085,150,0.21,0.011,0.051,Bedroom,Very low
+32820-SD011-03,32820,Whitehaven (Graceland),19127,8346,574,2.29,0.069,0.03,Employment centre,Moderate
+32820-SD011-04,32820,Whitehaven (Southland Mall),2846,8668,96,0.33,0.011,0.034,Bedroom,Very low
+32820-SD011-05,32820,Alcy-Ball,2632,5876,77,0.45,0.013,0.029,Bedroom,Very low
+32820-SD011-06,32820,Oakhaven (Tchulahoma Road),792,1678,3,0.47,0.002,0.004,Bedroom,Very low
+32820-SD011-07,32820,Oakhaven & Capleville,14238,8962,412,1.59,0.046,0.029,Job-rich,Moderate
+32820-SD012-01,32820,Hickory Hill (Shelby Drive),44247,22171,2062,2.0,0.093,0.047,Job-rich,High
+32820-SD012-02,32820,Germantown (Farmington),11356,7002,570,1.62,0.081,0.05,Job-rich,High
+32820-SD012-03,32820,Germantown (Poplar Pike),13230,6597,414,2.01,0.063,0.031,Employment centre,Moderate
+32820-SD012-04,32820,Germantown (Forest Hill),867,5301,88,0.16,0.017,0.101,Bedroom,Very low
+32820-SD013-01,32820,Nutbush & Highland Heights,3657,6080,113,0.6,0.019,0.031,Residential,Very low
+32820-SD014-01,32820,South Memphis & Riverside,7854,5440,268,1.44,0.049,0.034,Job-rich,Moderate
+32820-SD014-02,32820,Soulsville,3650,5879,109,0.62,0.019,0.03,Residential,Very low
 33015-00701-02,14460,Londonderry (Musquash),9401,8258,627,1.14,0.076,0.067,Balanced,Moderate
 33015-00701-04,14460,Londonderry,7649,6920,576,1.11,0.083,0.075,Balanced,High
 33015-00701-05,14460,Windham,5170,7696,786,0.67,0.102,0.152,Residential,High
@@ -12236,26 +12236,26 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 47149-02002-03,34980,Smyrna (Stewarts Creek),5933,11939,254,0.5,0.021,0.043,Bedroom,Very low
 47149-02003-04,34980,Murfreesboro (Shelbyville Pike),9880,6594,416,1.5,0.063,0.042,Job-rich,Moderate
 47153-01,16860,Dunlap,3705,6549,1507,0.57,0.23,0.407,Residential,High
-47157-01-02501-01,32820,Core City (West),64759,10366,2880,6.25,0.278,0.044,Employment centre,High
+47157-01-02501-01,32820,Downtown & Medical District,64759,10366,2880,6.25,0.278,0.044,Employment centre,High
 47157-01-02501-02,32820,North Memphis,8070,13985,456,0.58,0.033,0.057,Residential,Low
-47157-01-02501-03,32820,Core City (East),14434,13560,1423,1.06,0.105,0.099,Balanced,High
-47157-01-02502-02,32820,University (Northeast),8321,8213,341,1.01,0.042,0.041,Balanced,Moderate
+47157-01-02501-03,32820,Midtown,14434,13560,1423,1.06,0.105,0.099,Balanced,High
+47157-01-02502-02,32820,High Point Terrace & White Station,8321,8213,341,1.01,0.042,0.041,Balanced,Moderate
 47157-01-02502-03,32820,Lamar,1874,5420,65,0.35,0.012,0.035,Bedroom,Very low
-47157-01-02502-04,32820,University (Northwest),11199,8445,601,1.33,0.071,0.054,Job-rich,Moderate
-47157-01-02502-05,32820,University (South),5090,7421,135,0.69,0.018,0.027,Residential,Very low
-47157-01-02502-06,32820,East Memphis: Brookfield,16402,9009,646,1.82,0.072,0.039,Job-rich,Moderate
-47157-01-02503-01,32820,Raleigh (Northwest),10400,13452,746,0.77,0.055,0.072,Residential,Moderate
+47157-01-02502-04,32820,University District & Binghampton,11199,8445,601,1.33,0.071,0.054,Job-rich,Moderate
+47157-01-02502-05,32820,Sherwood Forest,5090,7421,135,0.69,0.018,0.027,Residential,Very low
+47157-01-02502-06,32820,East Memphis (Poplar Corridor),16402,9009,646,1.82,0.072,0.039,Job-rich,Moderate
+47157-01-02503-01,32820,Raleigh (Austin Peay),10400,13452,746,0.77,0.055,0.072,Residential,Moderate
 47157-01-02503-02,32820,Frayser,3325,14253,229,0.23,0.016,0.069,Bedroom,Very low
-47157-01-02503-03,32820,Raleigh (Southeast),9063,7406,229,1.22,0.031,0.025,Balanced,Low
-47157-01-02503-04,32820,Southwest Bartlett,7220,8952,485,0.81,0.054,0.067,Balanced,Moderate
+47157-01-02503-03,32820,Raleigh (Stage Road),9063,7406,229,1.22,0.031,0.025,Balanced,Low
+47157-01-02503-04,32820,Bartlett (Old Town),7220,8952,485,0.81,0.054,0.067,Balanced,Moderate
 47157-01-02505-05,32820,Shelby Farms Park,1538,224,1,6.87,0.004,0.001,Employment centre,Very low
-47157-01-02506-02,32820,Southwest Collierville,15191,7532,740,2.02,0.098,0.049,Employment centre,High
-47157-01-02506-03,32820,North Collierville,5716,8576,332,0.67,0.039,0.058,Residential,Low
-47157-01-02506-04,32820,East Collierville,8832,8713,1015,1.01,0.116,0.115,Balanced,High
-47157-01-02507-01,32820,East Memphis: Greenlawn,45295,14421,1740,3.14,0.121,0.038,Employment centre,High
+47157-01-02506-02,32820,Collierville (Schilling Farms),15191,7532,740,2.02,0.098,0.049,Employment centre,High
+47157-01-02506-03,32820,Collierville (Wolf River),5716,8576,332,0.67,0.039,0.058,Residential,Low
+47157-01-02506-04,32820,Collierville (Town Square),8832,8713,1015,1.01,0.116,0.115,Balanced,High
+47157-01-02507-01,32820,East Memphis (Kirby Parkway),45295,14421,1740,3.14,0.121,0.038,Employment centre,High
 47157-01-02507-02,32820,Parkway Village,4878,9364,168,0.52,0.018,0.034,Residential,Very low
-47157-01-02507-03,32820,Southeast Memphis (North),2168,4526,95,0.48,0.021,0.044,Bedroom,Very low
-47157-01-02507-04,32820,Southeast Memphis (Central),10209,9987,385,1.02,0.039,0.038,Balanced,Low
+47157-01-02507-03,32820,Fox Meadows,2168,4526,95,0.48,0.021,0.044,Bedroom,Very low
+47157-01-02507-04,32820,Hickory Hill (Hickory Ridge Mall),10209,9987,385,1.02,0.039,0.038,Balanced,Low
 47157-01-02508-04,32820,Memphis Airport & FedEx Hub,27292,141,59,193.56,0.418,0.002,Employment centre,High
 47157-01-02508-05,32820,Presidents Island Port & Industrial,2640,46,1,57.39,0.022,0.0,Employment centre,Very low
 47157-01-02508-06,32820,Ensley Bottoms & Mississippi Riverlands,1085,51,1,21.27,0.02,0.001,Employment centre,Very low

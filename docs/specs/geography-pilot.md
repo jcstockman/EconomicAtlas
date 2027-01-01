@@ -466,6 +466,37 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.48 (2027-01-01): the Memphis review
+
+Source: the metro-by-metro review of Memphis, TN-MS-AR (`regions/pilot/mem_review/`: diagnostics, draft builder, naming
+pass, review page https://claude.ai/artifact/K7RpGSr5HFPi5KdbQBSgdG). Memphis is one of four covered metros under 1.5M
+given sub-metros (owner, 2027-01-01; `docs/specs/subregions-districts.md`, "Metros under 1.5M"). The owner asked for all
+four first-pass proposals to be drafted, asked for better district compactness and chose option B of an exhaustive search,
+then saved the verdict "draft, all names". Edits in `regions/pilot/out79/edits/a_memphis.csv` (`mem_review/to_edits.py`),
+checked and applied by `fix79.py` (64 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Sub-metros (2, was none):** by the state line. Memphis & West Tennessee (1.06M, with West Memphis, Arkansas, which
+  faces the city across the river bridges) and North Mississippi (278k, one district), a named state-line exception under
+  the 350k floor (`SM_EXCEPT` and `MID_NAMED` in `regions/metros/check_metros.py`).
+- **Districts (5, was 3):** Marshall & Benton Counties join the Mississippi district, now DeSoto, Tate, Tunica, Marshall &
+  Benton. The Tennessee side in four (option B): Downtown, Whitehaven, Frayser & West Memphis; East Memphis, University &
+  Hickory Hill; Cordova, Germantown, Collierville & Lakeland; Bartlett, Millington, Tipton & Fayette. District
+  compactness 0.28 to 0.32, vote spread 27.0 to 25.6. Sub-districts unchanged.
+- **Names:** 53 community names replaced, of 55 briefed (one naming agent): single-town areas drop compass labels
+  (Millington, Oakland, Marion, Hernando); split areas take landmarks (Whitehaven (Graceland), Collierville (Town Square));
+  official parts become recognised neighbourhoods (Midtown; Downtown & Medical District; Berclair; Soulsville); 38
+  flagged for a local check.
+
+**Install** (`install79.sh`: `prep79.py`, `release30.py` with `GEO_VERSION=3.48 PILOT_OUT=out79r`, release, units, pops,
+`check_metros.py`; San Juan's five districts from 3.47 kept). 249 tracts changed piece; frozen as pieces release 3.48.
+Result: 188 sub-metros, 712 districts (705 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,654
+atlas units (3,576 outside Puerto Rico: 2,957 counties whole and 187 counties as 619 pieces).
+
+**Downstream** as in 3.47 (`OLD_RELEASE=3.47 NEW_RELEASE=3.48`, old units in `regions/pilot/base347/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Memphis metro (no community area changed parent; 53 renamed); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v591-v597 (seven parts, the viewer code last), 2027-01-01.
+
 ## Geography release 3.47 (2026-12-31): the San Juan review
 
 Source: the review of San Juan-Bayamón-Caguas, PR (`regions/pilot/sju_review/`: district diagnostics, draft builder,

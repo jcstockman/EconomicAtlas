@@ -140,6 +140,23 @@ geography reviews, first Sacramento (draft: Sacramento & Yolo County 752k, Sacra
 Counties 634k). `regions/metros/check_metros.py` treats a metro of 1.5-2.5M with sub-metros as it does a 2.5M+ one (`MID_LO`,
 `MID_PLAN_LO`); the Metro Viewer shows sub-metros wherever a metro has them.
 
+## Metros under 1.5M (owner, 2027-01-01): four named metros get sub-metros
+
+A screen of the 69 covered metros under 1.5M against the mid-size test (a natural division into parts of 350k+, each with two or
+more districts) found about ten that could qualify: four where today's districts already fit (Little Rock, Albany, North
+Port-Sarasota, Baton Rouge), six that would need district redraws (Charleston SC, Birmingham, Allentown, Greenville SC, Tulsa,
+Richmond) and near misses with a part under 350k (Louisville, Memphis, Bridgeport, Boise, Grand Rapids). Ranked by what the split
+shows that the metro average hides (2024 presidential margin and median household income of each part), the owner chose four:
+
+- **Little Rock** (30780): Pulaski County (405k, D+28, $67k) / Faulkner, Saline, Lonoke and the rest (373k, R+41, $73k); districts fit.
+- **Baton Rouge** (12940): East Baton Rouge (456k, D+18, $67k) / Livingston, Ascension and the rest (433k, R+41, $80k); one district crosses the river.
+- **Birmingham** (13820): Jefferson County (666k, D+16) / Shelby, St. Clair and the rest (532k, R+57); needs a fourth district.
+- **Memphis** (32820): Tennessee (1.02M, D+26) / DeSoto and the Arkansas side (324k, R+15): the state line, a named exception under the 350k floor.
+
+Left out as low value: Sarasota-Bradenton and Allentown (two halves near twins), Albany (would part Troy from Albany), Louisville
+(Southern Indiana is already its own district), Bridgeport; Charleston, Tulsa, Boise and Greenville were medium value. They are added
+in each metro's review; `check_metros.py` checks them as mid-size metros (`MID_NAMED`).
+
 ## Build and outputs (same machinery as pieces)
 
 - `regions/metros/build_metros.py`: districts, then subregions, from atlas units, LODES county-to-county and piece-to-piece commuting, OMB 2023 delineations and Vintage 2025 populations; contiguity on land; compactness term; job centres stay whole (they already sit inside pieces).

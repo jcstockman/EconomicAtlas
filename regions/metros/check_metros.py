@@ -35,11 +35,17 @@ HERE = bm.HERE
 PLAN_LO, PLAN_HI = 450_000, 4_500_000   # natural sub-metros (release 2.1): a soft range; two or more districts is the rule
 # named exceptions (owner): sub-metros allowed under PLAN_LO with one district. 38900-S04 Clackamas County (430k), owner's
 # choice of 2026-12-28 in the Portland review (geography release 3.29): a county sub-metro 4% under the soft floor
-SM_EXCEPT = {"38900-S04"}
+# 32820-S02 North Mississippi (278k, one district), owner's choice of 2027-01-01 in the Memphis review (geography release 3.48):
+# the Mississippi side of the Memphis state line, a named state-line exception under MID_PLAN_LO
+SM_EXCEPT = {"38900-S04", "32820-S02"}
 # mid-size metros (owner, 2026-12-28): a covered metro of MID_LO-2.5M may have sub-metros where it divides naturally (a state line,
 # water, or county sectors around a core county), added metro by metro in its review; each of MID_PLAN_LO+ residents with two or
 # more districts (a part set off by a state line or water may have one district: a named exception in SM_EXCEPT)
 MID_LO, MID_PLAN_LO = 1_500_000, 350_000
+# named metros under MID_LO given sub-metros (owner, 2027-01-01, after the screen of the 69 covered metros under 1.5M): Little
+# Rock, Baton Rouge, Birmingham and Memphis, where the split shows the sharpest contrast (core county vs suburban ring; for
+# Memphis the Tennessee / Mississippi-Arkansas state line, a named state-line exception under MID_PLAN_LO); checked as mid-size
+MID_NAMED = {"30780", "12940", "13820", "32820"}
 # 3.5 separation rule (owner, 2026-12-20): a part of a sub-metro across a state line, or on an island linked only by bridges
 # and ferries, stands as its own sub-metro at 450,000+ residents, with one district if need be (floor 500k -> 450k)
 
@@ -68,7 +74,7 @@ def main():
             cunits[cbsa_of[u["county_fips"]]].add(k)
     cpop = {c: sum(upop[k] for k in ks) for c, ks in cunits.items()}
     covered = {c for c in cunits if cpop[c] >= bm.COVER}; big = {c for c in covered if cpop[c] >= bm.BIG}
-    mid = {r["cbsa"] for r in S if r["cbsa"] in covered and MID_LO <= cpop[r["cbsa"]] < bm.BIG}   # mid-size metros given sub-metros
+    mid = {r["cbsa"] for r in S if r["cbsa"] in covered and (MID_LO <= cpop[r["cbsa"]] < bm.BIG or r["cbsa"] in MID_NAMED)}   # mid-size metros given sub-metros
     big |= mid
     fails = collections.defaultdict(list)
     V3 = bool(D) and "subdistricts" in D[0]   # geography release 3.0 (regions/pieces/release30.py)
@@ -152,7 +158,7 @@ def main():
         s_, p_ = r["subregion_id"], spop[r["subregion_id"]]
         lo_ = MID_PLAN_LO if r["cbsa"] in mid else PLAN_LO
         if r["cbsa"] in plan:   # natural sub-metros (release 2.1)
-            if r["cbsa"] in mid and (nsd[s_] < 2 and s_ not in SM_EXCEPT or not lo_ <= p_ <= PLAN_HI):
+            if r["cbsa"] in mid and (nsd[s_] < 2 and s_ not in SM_EXCEPT or not (lo_ <= p_ or s_ in SM_EXCEPT) or p_ > PLAN_HI):
                 fails["sizes"].append(f"{s_} {p_:,}, {nsd[s_]} districts (mid-size metro)")
             elif V3 and nsd[s_] < 2 and (lo_ <= p_ <= PLAN_HI or s_ in SM_EXCEPT):   # 3.0: too small for two districts of the metro's floor
                 notes.append(f"sizes: sub-metro {s_} ({r['name']}, {p_:,}) has one district")
