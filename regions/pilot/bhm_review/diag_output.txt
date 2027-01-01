@@ -1,0 +1,131 @@
+13820            Whole metro (no sub-metros)                    1198k pp 0.25 pt 1 | D  -16 sd 53.2 | inc $  79k sd 0.39 | BA  34% own  72% | jobs/res 0.43
+  13820-D06        Birmingham, Hoover & Bessemer                   462k pp 0.20 pt 3 | D  +28 sd 47.5 | inc $  77k sd 0.51 | BA  41% own  62% | jobs/res 0.66
+    13820-SD017      Bessemer, Fairfield & McCalla                    61k pp 0.31 pt 1 | D  +55 sd 36.2 | inc $  53k sd 0.32 | BA  20% own  67% | jobs/res 0.47
+    13820-SD007      Birmingham                                      178k pp 0.19 pt 2 | D  +71 sd 19.9 | inc $  47k sd 0.32 | BA  30% own  48% | jobs/res 0.83
+    13820-SD018      Hoover                                           91k pp 0.16 pt 1 | D   -8 sd 16.7 | inc $ 104k sd 0.30 | BA  58% own  64% | jobs/res 0.57
+    13820-SD016      Hueytown & Pleasant Grove                        47k pp 0.29 pt 1 | D  -17 sd 35.3 | inc $  69k sd 0.04 | BA  17% own  83% | jobs/res 0.15
+    13820-SD008      Vestavia Hills, Homewood & Mountain Brook        86k pp 0.18 pt 1 | D  -20 sd 16.6 | inc $ 130k sd 0.25 | BA  71% own  73% | jobs/res 0.82
+  13820-D05        North Jefferson, St. Clair & Walker             427k pp 0.17 pt 1 | D  -42 sd 42.7 | inc $  72k sd 0.21 | BA  23% own  77% | jobs/res 0.27
+    13820-SD013      Blount County                                    60k pp 0.37 pt 1 | D  -81 sd  4.3 | inc $  66k sd 0.16 | BA  16% own  81% | jobs/res 0.15
+    13820-SD012      Gardendale, Forestdale & Adamsville              77k pp 0.38 pt 1 | D  -26 sd 45.6 | inc $  75k sd 0.07 | BA  25% own  79% | jobs/res 0.21
+    13820-SD015      Pell City, Moody & Springville                   98k pp 0.35 pt 1 | D  -64 sd  8.4 | inc $  79k sd 0.15 | BA  22% own  83% | jobs/res 0.23
+    13820-SD014      Trussville, Center Point & Irondale             127k pp 0.19 pt 2 | D   -0 sd 36.9 | inc $  75k sd 0.29 | BA  29% own  71% | jobs/res 0.38
+    13820-SD001      Walker County                                    65k pp 0.46 pt 1 | D  -72 sd  8.9 | inc $  57k sd 0.05 | BA  17% own  76% | jobs/res 0.29
+  13820-D07        Shelby, Chilton & Bibb                          309k pp 0.39 pt 1 | D  -47 sd 17.8 | inc $  92k sd 0.28 | BA  39% own  81% | jobs/res 0.32
+    13820-SD019      Alabaster & Montevallo                           48k pp 0.25 pt 1 | D  -32 sd  1.3 | inc $  87k sd 0.17 | BA  36% own  85% | jobs/res 0.29
+    13820-SD021      Calera, Columbiana & Chelsea                     69k pp 0.31 pt 1 | D  -48 sd 21.2 | inc $  89k sd 0.15 | BA  32% own  84% | jobs/res 0.22
+    13820-SD009      Chilton & Bibb                                   70k pp 0.41 pt 2 | D  -70 sd  7.1 | inc $  61k sd 0.12 | BA  15% own  78% | jobs/res 0.21
+    13820-SD020      South Hoover, Pelham & Helena                   121k pp 0.23 pt 1 | D  -39 sd  8.9 | inc $ 113k sd 0.18 | BA  59% own  80% | jobs/res 0.46
+
+community areas 72 compass-suffix names 13 special 2
+sizes: sd [47, 48, 60, 61, 65, 69, 70, 77] ... [91, 98, 121, 127, 178]
+
+# community detail (2027-01-01)
+== 13820-D05 North Jefferson, St. Clair & Walker
+  -- 13820-SD001 Walker County
+     01127-01     Carbon Hill                             20.4k D -81 $  54k 33.892,-87.490 | []
+     820-SD001-01 Jasper (East)                           17.5k D -59 $  60k 33.834,-87.288 | []
+     820-SD001-03 Dora & Jasper                           11.3k D -79 $  60k 33.823,-87.012 | ['Blount County', 'Gardendale, Forest']
+     820-SD001-02 Cordova & Dora                          16.1k D -68 $  55k 33.661,-87.241 | ['Gardendale, Forest', 'Hueytown & Pleasan']
+  -- 13820-SD012 Gardendale, Forestdale & Adamsville
+     820-SD002-05 Kimberly & Morris                       10.8k D -71 $  77k 33.787,-86.787 | ['Blount County', 'Trussville, Center']
+     820-SD002-01 Partridge Crossroads                    10.1k D -82 $  82k 33.741,-86.975 | ['Blount County', 'Hueytown & Pleasan', 'Walker County']
+     820-SD002-02 Adamsville                              14.2k D -36 $  72k 33.669,-86.914 | ['Hueytown & Pleasan']
+     820-SD002-04 Gardendale                              18.7k D -44 $  80k 33.679,-86.799 | ['Trussville, Center']
+     820-SD002-03 Forestdale & Fultondale                 22.8k D +40 $  68k 33.606,-86.868 | ['Birmingham', 'Hueytown & Pleasan', 'Trussville, Center']
+  -- 13820-SD013 Blount County
+     01009-01     Liberty                                 14.4k D -84 $  60k 34.123,-86.466 | []
+     820-SD004-02 Oneonta (North)                          6.0k D -78 $  75k 33.960,-86.553 | []
+     820-SD004-06 Oneonta (East)                           8.7k D -71 $  55k 33.961,-86.419 | ['Pell City, Moody &']
+     820-SD004-01 Oneonta (West)                           6.5k D -85 $  59k 33.942,-86.667 | ['Trussville, Center']
+     01009-02     Smoke Rise                              13.7k D -82 $  84k 33.907,-86.808 | ['Gardendale, Forest', 'Trussville, Center', 'Walker County']
+     820-SD004-03 Oneonta (South)                         10.8k D -82 $  61k 33.855,-86.477 | ['Pell City, Moody &', 'Trussville, Center']
+  -- 13820-SD014 Trussville, Center Point & Irondale
+     820-SD002-06 Tarrant                                 22.1k D  -9 $  60k 33.699,-86.740 | ['Birmingham', 'Blount County', 'Gardendale, Forest']
+     073-01402-01 Clay & Pinson                           12.4k D  -1 $  79k 33.709,-86.608 | ['Blount County', 'Pell City, Moody &']
+     073-01402-05 Echo Hills                              12.9k D -12 $  82k 33.667,-86.597 | ['Birmingham', 'Pell City, Moody &']
+     820-SD002-07 Center Point (Northwest)                19.1k D +61 $  55k 33.652,-86.689 | ['Birmingham']
+     820-SD003-02 Grayson Valley                          10.9k D +52 $  43k 33.631,-86.662 | ['Birmingham']
+     073-01402-06 Trussville                              24.0k D -46 $ 113k 33.629,-86.586 | ['Birmingham', 'Pell City, Moody &']
+     820-SD003-01 Irondale                                15.1k D  +7 $  80k 33.542,-86.671 | ['Birmingham', 'Vestavia Hills, Ho']
+     073-01404-01 Leeds                                   10.6k D -38 $  71k 33.527,-86.578 | ['Calera, Columbiana', 'Pell City, Moody &', 'South Hoover, Pelh', 'Vestavia Hills, Ho']
+  -- 13820-SD015 Pell City, Moody & Springville
+     01115-01     Ashville                                16.9k D -77 $  61k 33.812,-86.213 | ['Blount County']
+     820-SD004-05 Springville                             17.3k D -69 $  94k 33.767,-86.455 | ['Blount County', 'Trussville, Center']
+     820-SD004-04 Margaret (South)                        12.8k D -52 $  88k 33.643,-86.515 | ['Trussville, Center']
+     01115-03     Moody                                   17.5k D -54 $  86k 33.609,-86.472 | ['Trussville, Center']
+     820-SD004-07 Chulavista                              13.9k D -67 $  74k 33.600,-86.381 | ['Calera, Columbiana', 'Trussville, Center']
+     820-SD004-08 Pell City                               19.9k D -64 $  73k 33.500,-86.333 | ['Calera, Columbiana']
+== 13820-D06 Birmingham, Hoover & Bessemer
+  -- 13820-SD007 Birmingham
+     820-SD007-03 Roebuck & Huffman & Birmingham          28.1k D +69 $  58k 33.606,-86.702 | ['Trussville, Center']
+     820-SD007-02 South East Lake & Kingston              25.9k D +79 $  31k 33.555,-86.757 | ['Gardendale, Forest', 'Trussville, Center']
+     073-01403-02 North Pratt & North Birmingham          12.6k D +89 $  36k 33.543,-86.848 | ['Gardendale, Forest', 'Hueytown & Pleasan']
+     073-01403-08 Crestline & Crestwood South             11.3k D +26 $  93k 33.524,-86.738 | ['Trussville, Center', 'Vestavia Hills, Ho']
+     073-01403-07 Red Mountain                            11.1k D +50 $  63k 33.512,-86.779 | ['Vestavia Hills, Ho']
+     073-01403-05 Central City & North Titusville         17.1k D +84 $  38k 33.506,-86.833 | []
+     073-01403-04 Central Park & Ensley Highlands         26.6k D +87 $  40k 33.486,-86.941 | ['Bessemer, Fairfiel', 'Hueytown & Pleasan']
+     073-01403-10 West End Manor & East Brownville        21.1k D +91 $  31k 33.468,-86.867 | ['Bessemer, Fairfiel', 'Hoover']
+     820-SD007-01 Southside                               23.9k D +43 $  54k 33.455,-86.854 | ['Hoover', 'Vestavia Hills, Ho']
+  -- 13820-SD008 Vestavia Hills, Homewood & Mountain Brook
+     073-01404-02 Mountain Brook                          19.8k D -27 $ 181k 33.498,-86.760 | ['Birmingham', 'Trussville, Center']
+     820-SD008-01 Homewood                                27.2k D  +4 $  92k 33.459,-86.812 | ['Birmingham', 'Hoover']
+     820-SD008-02 Southwest Vestavia Hills                38.6k D -34 $ 130k 33.459,-86.729 | ['Hoover', 'South Hoover, Pelh', 'Trussville, Center']
+  -- 13820-SD016 Hueytown & Pleasant Grove
+     073-01401-01 Hopkins                                 20.8k D -57 $  72k 33.474,-87.173 | ['Bessemer, Fairfiel', 'Birmingham', 'Gardendale, Forest', 'Walker County']
+     820-SD005-02 Hueytown & Pleasant Grove               25.8k D +14 $  67k 33.453,-86.994 | ['Bessemer, Fairfiel', 'Birmingham']
+  -- 13820-SD017 Bessemer, Fairfield & McCalla
+     820-SD005-04 Fairfield                               20.9k D +88 $  46k 33.459,-86.926 | ['Birmingham', 'Hoover']
+     820-SD005-03 Bessemer                                21.7k D +69 $  37k 33.396,-86.956 | ['Birmingham', 'Hoover', 'Hueytown & Pleasan']
+     820-SD005-01 McCalla                                 18.2k D  +1 $  81k 33.324,-87.004 | ['Alabaster & Montev', 'Chilton & Bibb', 'Hoover', 'Hueytown & Pleasan']
+  -- 13820-SD018 Hoover
+     073-01404-07 Northeast Hoover                        18.7k D -10 $  73k 33.413,-86.755 | ['South Hoover, Pelh', 'Vestavia Hills, Ho']
+     073-01404-06 North Hoover                            18.0k D -21 $ 119k 33.405,-86.833 | ['Vestavia Hills, Ho']
+     820-SD006-02 Southwest Hoover                        22.5k D -16 $ 116k 33.391,-86.864 | ['Birmingham', 'South Hoover, Pelh', 'Vestavia Hills, Ho']
+     073-01404-09 East Hoover                             11.5k D +35 $  56k 33.373,-86.799 | ['South Hoover, Pelh']
+     820-SD006-01 West Hoover                             20.7k D  -8 $ 133k 33.347,-86.911 | ['Alabaster & Montev', 'Bessemer, Fairfiel', 'Birmingham', 'South Hoover, Pelh']
+== 13820-D07 Shelby, Chilton & Bibb
+  -- 13820-SD009 Chilton & Bibb
+     01007-01     Brent                                   22.3k D -64 $  52k 33.036,-87.097 | ['Alabaster & Montev', 'Bessemer, Fairfiel']
+     820-SD009-01 Collins Chapel (Northwest)              10.0k D -73 $  60k 32.992,-86.786 | ['Alabaster & Montev', 'Calera, Columbiana']
+     820-SD009-05 Collins Chapel (East)                    7.0k D -83 $  75k 32.934,-86.587 | ['Calera, Columbiana']
+     820-SD009-02 Collins Chapel (South)                   9.7k D -74 $  71k 32.903,-86.726 | []
+     820-SD009-04 Clanton (Northeast)                      9.0k D -59 $  58k 32.837,-86.626 | []
+     820-SD009-03 Clanton (Southwest)                     12.1k D -74 $  61k 32.780,-86.714 | []
+  -- 13820-SD019 Alabaster & Montevallo
+     820-SD010-03 North Alabaster                         33.9k D -33 $  96k 33.215,-86.832 | ['Calera, Columbiana', 'South Hoover, Pelh']
+     820-SD010-01 Montevallo                              14.2k D -30 $  66k 33.180,-86.945 | ['Bessemer, Fairfiel', 'Calera, Columbiana', 'Chilton & Bibb', 'Hoover', 'South Hoover, Pelh']
+  -- 13820-SD020 South Hoover, Pelham & Helena
+     117-01501-09 Lake Purdy                               0.0k D  +0 $   0k 33.454,-86.655 | ['Trussville, Center', 'Vestavia Hills, Ho']
+     117-01501-01 Brook Highland                          18.3k D -29 $  83k 33.417,-86.708 | ['Hoover', 'Vestavia Hills, Ho']
+     820-SD011-04 South Hoover & Shoal Creek              10.7k D -54 $ 132k 33.409,-86.612 | ['Calera, Columbiana', 'Trussville, Center']
+     820-SD011-02 Meadowbrook & Eagle Point               10.5k D -50 $ 142k 33.390,-86.708 | []
+     820-SD011-03 Highland Lakes & Meadowbrook & Eagle P  17.4k D -50 $ 133k 33.378,-86.742 | []
+     820-SD011-01 South Hoover                            19.6k D -40 $ 122k 33.351,-86.808 | ['Alabaster & Montev', 'Hoover']
+     117-01501-08 Oak Mountain State Park                  0.0k D  +0 $   0k 33.343,-86.722 | []
+     820-SD010-02 East Helena                             20.1k D -36 $ 113k 33.282,-86.847 | ['Alabaster & Montev']
+     820-SD010-04 Northwest Pelham                        24.8k D -31 $  92k 33.280,-86.721 | ['Alabaster & Montev', 'Calera, Columbiana']
+  -- 13820-SD021 Calera, Columbiana & Chelsea
+     820-SD011-07 Harpersville                             8.3k D -57 $  64k 33.400,-86.448 | ['Pell City, Moody &', 'South Hoover, Pelh', 'Trussville, Center']
+     820-SD011-05 Chelsea (East)                          17.2k D -57 $ 108k 33.353,-86.594 | ['South Hoover, Pelh']
+     820-SD011-06 Columbiana                              18.4k D -71 $  86k 33.177,-86.587 | ['Chilton & Bibb', 'South Hoover, Pelh']
+     820-SD010-05 Calera                                  25.1k D -21 $  87k 33.144,-86.744 | ['Alabaster & Montev', 'Chilton & Bibb', 'South Hoover, Pelh']
+
+# tested groupings
+districts
+Birmingham & Bessemer                          238k pp 0.16 pt 2 D +67 sd 26.0 inc sd 0.32
+Over the Mountain & Hoover                     177k pp 0.16 pt 1 D -14 sd 17.8 inc sd 0.30
+Trussville, Gardendale & Hueytown              250k pp 0.20 pt 2 D -11 sd 41.2 inc sd 0.21
+Walker, Blount & St. Clair                     224k pp 0.17 pt 1 D -71 sd 10.3 inc sd 0.19
+North Shelby                                   170k pp 0.24 pt 1 D -37 sd  8.2 inc sd 0.21
+Calera, Columbiana, Chilton & Bibb             139k pp 0.25 pt 1 D -59 sd 19.2 inc sd 0.24
+sub-districts
+Birmingham NE                                   89k pp 0.22 pt 2 D +67 sd 19.0 inc sd 0.38
+Birmingham W/S                                  89k pp 0.25 pt 1 D +76 sd 19.9 inc sd 0.20
+Trussville, Clay & Leeds                        60k pp 0.25 pt 2 D -28 sd 18.8 inc sd 0.19
+Center Point, Tarrant & Irondale                67k pp 0.11 pt 2 D +24 sd 30.8 inc sd 0.20
+parts
+SD007 [(253.926, ['North Pratt & North Birmingham', 'Central Park & Ensley Highlands', 'Central City & North Titusville']), (0.0, ['South East Lake & Kingston', 'Roebuck & Huffman & Birmingham'])]
+NE [(145.673, ['Roebuck & Huffman & Birmingham', 'South East Lake & Kingston', 'North Pratt & North Birmingham']), (0.0, ['Roebuck & Huffman & Birmingham', 'South East Lake & Kingston'])]
+SD014 [(594.081, ['Clay & Pinson', 'Echo Hills', 'Trussville']), (0.0, ['Clay & Pinson', 'Echo Hills'])]
+TGH [(2077.438, ['Clay & Pinson', 'Echo Hills', 'Trussville']), (0.0, ['Clay & Pinson', 'Echo Hills'])]
