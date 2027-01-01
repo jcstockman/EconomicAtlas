@@ -495,7 +495,7 @@ atlas units (3,576 outside Puerto Rico: 2,957 counties whole and 187 counties as
 
 **Downstream** as in 3.47 (`OLD_RELEASE=3.47 NEW_RELEASE=3.48`, old units in `regions/pilot/base347/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Memphis metro (no community area changed parent; 53 renamed); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Memphis metro (no community area changed parent; 53 renamed); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v591-v597 (seven parts, the viewer code last), 2027-01-01.
 
 ## Geography release 3.47 (2026-12-31): the San Juan review
 
