@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.52 (2027-01-01): the Salt Lake City review
+
+Source: the metro-by-metro review of Salt Lake City-Murray, UT (`regions/pilot/slc_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/QESQmhpJCsqxavxE9TiD7s). Districts, sub-districts and names only (no
+sub-metros, owner 2027-01-01). The owner asked for all four first-pass proposals to be drafted and saved the verdict "draft,
+all names". Edits in `regions/pilot/out83/edits/a_saltlakecity.csv` (`slc_review/to_edits.py`), checked and applied by
+`fix83.py` (72 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Districts (6, was 4):** West Valley, West Jordan & Tooele (480k) in two: West Valley, Kearns & Taylorsville (234k, vote
+  spread 6.4) and West Jordan, Magna & Tooele (246k, 17.3). Salt Lake City, Millcreek & Murray (395k) in two: Salt Lake City
+  (212k) and Millcreek, Murray & Holladay (183k, with South Salt Lake).
+- **Sub-districts (16, was 13; 54k-112k, was 37k-178k):** West Valley City & Kearns into West Valley City (94k) and Kearns &
+  West Valley City (West) (84k); West Jordan & Magna into West Jordan (91k, with the South Valley airport) and Magna &
+  Oquirrh (67k); Herriman, Riverton & Bluffdale into Herriman (77k) and Riverton & Bluffdale (54k); Sandy & Cottonwood
+  Heights, Draper and Midvale regrouped into Midvale & North Sandy (65k), Sandy & Draper (72k) and Cottonwood Heights & East
+  Sandy (79k).
+- **Names:** 55 community names replaced, of 59 briefed (one naming agent), 43 flagged for a local check (the split
+  west-side suburbs were placed from search summaries and coordinates): wrong names fixed (East Central & University, East
+  Liberty Park, Midvale, Grantsville); the downtown split runs east-west (Capitol Hill & Gateway; Downtown & Ballpark); West
+  Valley City takes its old community names (Granger, Hunter, Redwood & Chesterfield); "East Millcreek, East Bench &
+  Yalecrest" is East Millcreek & Olympus Cove (its shape also takes in the Salt Lake City foothills; a re-cut is left for
+  later).
+
+**Install** (`install83.sh`: `prep83.py`, `release30.py` with `GEO_VERSION=3.52 PILOT_OUT=out83r`, release, units, pops,
+`check_metros.py`). 173 tracts changed piece; frozen as pieces release 3.52. Result: 188 sub-metros, 720 districts (713
+outside Puerto Rico), 2,226 sub-districts, 13,681 community areas, 3,659 atlas units (3,581 outside Puerto Rico: 2,956
+counties whole and 188 counties as 625 pieces).
+
+**Downstream** as in 3.51 (`OLD_RELEASE=3.51 NEW_RELEASE=3.52`, old units in `regions/pilot/base351/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Salt Lake City metro (55 renamed, 14 community areas in new or regrouped sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.51 (2027-01-01): the Richmond review
 
 Source: the metro-by-metro review of Richmond, VA (`regions/pilot/ric_review/`: diagnostics, draft builder, naming pass,
