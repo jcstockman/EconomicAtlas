@@ -79293,387 +79293,113 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 49011-02,49011,49011,CAEMP25N,2000,Government and government enterprises,2022,17899.9,published
 49011-02,49011,49011,CAEMP25N,10,Total employment (number of jobs),2022,104491.2,published
 49011-02,49011,49011,CAEMP25N,20,Wage and salary employment,2022,74967.9,published
-49035-04,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,4138.4,published
-49035-04,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,596342.9,published
-49035-04,49035,49035,CAGDP2,10,Utilities,2024,328387.1,published
-49035-04,49035,49035,CAGDP2,11,Construction,2024,3289483.7,published
-49035-04,49035,49035,CAGDP2,12,Manufacturing,2024,5782205.2,published
-49035-04,49035,49035,CAGDP2,34,Wholesale trade,2024,4472073.6,published
-49035-04,49035,49035,CAGDP2,35,Retail trade,2024,2525259.4,published
-49035-04,49035,49035,CAGDP2,36,Transportation and warehousing,2024,3019997.2,published
-49035-04,49035,49035,CAGDP2,45,Information,2024,1009291.6,published
-49035-04,49035,49035,CAGDP2,51,Finance and insurance,2024,4238511.6,published
-49035-04,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,4473979.3,published
-49035-04,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,2264918.5,published
-49035-04,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,509582.3,published
-49035-04,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1133824.6,published
-49035-04,49035,49035,CAGDP2,69,Educational services,2024,268926.2,published
-49035-04,49035,49035,CAGDP2,70,Health care and social assistance,2024,1180320.3,published
-49035-04,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,129044.2,published
-49035-04,49035,49035,CAGDP2,79,Accommodation and food services,2024,730612.5,published
-49035-04,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,776966.9,published
-49035-04,49035,49035,CAGDP2,83,Government and government enterprises,2024,2676906.7,published
-49035-04,49035,49035,CAGDP2,2,Private industries,2024,36733865.9,published
-49035-04,49035,49035,CAGDP2,1,All industry total,2024,39410772.6,published
-49035-04,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,3669.9,published
-49035-04,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,416312.5,published
-49035-04,49035,49035,CAGDP9,10,Utilities,2024,257654.8,published
-49035-04,49035,49035,CAGDP9,11,Construction,2024,2171363.6,published
-49035-04,49035,49035,CAGDP9,12,Manufacturing,2024,4631940.4,published
-49035-04,49035,49035,CAGDP9,34,Wholesale trade,2024,3047795.9,published
-49035-04,49035,49035,CAGDP9,35,Retail trade,2024,2024943.5,published
-49035-04,49035,49035,CAGDP9,36,Transportation and warehousing,2024,2313733.5,published
-49035-04,49035,49035,CAGDP9,45,Information,2024,1078309.1,published
-49035-04,49035,49035,CAGDP9,51,Finance and insurance,2024,2838063.2,published
-49035-04,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,3564645.6,published
-49035-04,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,2185632.5,published
-49035-04,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,411948.2,published
-49035-04,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,923689.9,published
-49035-04,49035,49035,CAGDP9,69,Educational services,2024,222113.4,published
-49035-04,49035,49035,CAGDP9,70,Health care and social assistance,2024,995945.1,published
-49035-04,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,99989.7,published
-49035-04,49035,49035,CAGDP9,79,Accommodation and food services,2024,505340.9,published
-49035-04,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,507911.2,published
-49035-04,49035,49035,CAGDP9,83,Government and government enterprises,2024,2100941.6,published
-49035-04,49035,49035,CAGDP9,2,Private industries,2024,27826414.3,published
-49035-04,49035,49035,CAGDP9,1,All industry total,2024,29923369.8,published
-49035-04,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,3188.3,published
-49035-04,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,476613.0,published
-49035-04,49035,49035,CAINC5N,300,Utilities,2024,298979.8,published
-49035-04,49035,49035,CAINC5N,400,Construction,2024,2551882.9,published
-49035-04,49035,49035,CAINC5N,500,Manufacturing,2024,3076563.5,published
-49035-04,49035,49035,CAINC5N,600,Wholesale trade,2024,2191765.6,published
-49035-04,49035,49035,CAINC5N,700,Retail trade,2024,1285271.5,published
-49035-04,49035,49035,CAINC5N,800,Transportation and warehousing,2024,1926030.8,published
-49035-04,49035,49035,CAINC5N,900,Information,2024,469553.8,published
-49035-04,49035,49035,CAINC5N,1000,Finance and insurance,2024,1143890.0,published
-49035-04,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,466485.8,published
-49035-04,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,1901193.6,published
-49035-04,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,467383.7,published
-49035-04,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,935325.8,published
-49035-04,49035,49035,CAINC5N,1500,Educational services,2024,236612.3,published
-49035-04,49035,49035,CAINC5N,1600,Health care and social assistance,2024,1043994.3,published
-49035-04,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,92439.3,published
-49035-04,49035,49035,CAINC5N,1800,Accommodation and food services,2024,471835.1,published
-49035-04,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,702876.6,published
-49035-04,49035,49035,CAINC5N,2001,Federal civilian,2024,322448.8,published
-49035-04,49035,49035,CAINC5N,2002,Military,2024,111946.0,published
-49035-04,49035,49035,CAINC5N,2011,State government,2024,1138507.0,published
-49035-04,49035,49035,CAINC5N,2012,Local government,2024,658201.4,published
-49035-04,49035,49035,CAINC5N,81,Farm earnings,2024,2010.2,published
-49035-04,49035,49035,CAINC5N,50,Wages and salaries,2024,16450470.2,published
-49035-04,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,3344234.8,published
-49035-04,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,1795565.1,published
-49035-04,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,19741885.6,published
-49035-04,49035,49035,CAINC5N,2010,State and local,2024,1796708.4,published
-49035-04,49035,49035,CAINC5N,2000,Government and government enterprises,2024,2231103.1,published
-49035-04,49035,49035,CAINC5N,35,Earnings by place of work,2024,21974998.9,published
-49035-04,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,15393595.1,published
-49035-04,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2237454.4,published
-49035-04,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,2435914.3,published
-49035-04,49035,49035,CAINC4,50,Wages and salaries,2024,16450470.2,published
-49035-04,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,3344234.8,published
-49035-04,49035,49035,CAINC4,70,Proprietors' income 9/,2024,1795565.1,published
-49035-04,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,3468175.4,published
-49035-04,49035,49035,CAINC4,35,Earnings by place of work,2024,21974998.9,published
-49035-04,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,21099225.0,published
-49035-04,49035,49035,CAINC4,20,Population (persons) 3/,2024,391277.3,published
-49035-04,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-4145489.5,published
-49035-04,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,53924.0,published
-49035-04,49035,49035,CAINC35,2110,Social Security benefits,2022,797117.7,published
-49035-04,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,16378.7,published
-49035-04,49035,49035,CAINC35,2210,Medicare benefits,2022,543163.2,published
-49035-04,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,797877.3,published
-49035-04,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,11392.5,published
-49035-04,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,31609.8,published
-49035-04,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,60720.9,published
-49035-04,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,69703.7,published
-49035-04,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,195865.3,published
-49035-04,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,17909.4,published
-49035-04,49035,49035,CAINC35,2500,Veterans' benefits,2022,94879.8,published
-49035-04,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,160278.8,published
-49035-04,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,131500.3,published
-49035-04,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,97628.7,published
-49035-04,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,78568.1,published
-49035-04,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,813496.4,published
-49035-04,49035,49035,CAINC35,2200,Medical benefits,2022,1352433.1,published
-49035-04,49035,49035,CAINC35,2300,Income maintenance benefits,2022,357899.6,published
-49035-04,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,2928397.4,published
-49035-04,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3104594.2,published
-49035-04,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,103.8,published
-49035-04,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,1347.5,published
-49035-04,49035,49035,CAEMP25N,300,Utilities,2022,324.8,published
-49035-04,49035,49035,CAEMP25N,400,Construction,2022,22838.5,published
-49035-04,49035,49035,CAEMP25N,500,Manufacturing,2022,30584.3,published
-49035-04,49035,49035,CAEMP25N,600,Wholesale trade,2022,17362.9,published
-49035-04,49035,49035,CAEMP25N,700,Retail trade,2022,23097.8,published
-49035-04,49035,49035,CAEMP25N,800,Transportation and warehousing,2022,27410.4,published
-49035-04,49035,49035,CAEMP25N,900,Information,2022,3257.4,published
-49035-04,49035,49035,CAEMP25N,1000,Finance and insurance,2022,15786.3,published
-49035-04,49035,49035,CAEMP25N,1100,Real estate and rental and leasing,2022,10478.3,published
-49035-04,49035,49035,CAEMP25N,1200,"Professional, scientific, and technical services",2022,16119.7,published
-49035-04,49035,49035,CAEMP25N,1300,Management of companies and enterprises,2022,4257.5,published
-49035-04,49035,49035,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,14875.2,published
-49035-04,49035,49035,CAEMP25N,1500,Educational services,2022,5302.4,published
-49035-04,49035,49035,CAEMP25N,1600,Health care and social assistance,2022,12796.0,published
-49035-04,49035,49035,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,2220.7,published
-49035-04,49035,49035,CAEMP25N,1800,Accommodation and food services,2022,12071.6,published
-49035-04,49035,49035,CAEMP25N,1900,Other services (except government and government enterprises),2022,10679.9,published
-49035-04,49035,49035,CAEMP25N,2001,Federal civilian,2022,2126.4,published
-49035-04,49035,49035,CAEMP25N,2002,Military,2022,2162.0,published
-49035-04,49035,49035,CAEMP25N,2011,State government,2022,9199.3,published
-49035-04,49035,49035,CAEMP25N,2012,Local government,2022,7822.6,published
-49035-04,49035,49035,CAEMP25N,70,Farm employment,2022,166.2,published
-49035-04,49035,49035,CAEMP25N,40,Proprietors employment,2022,63769.2,published
-49035-04,49035,49035,CAEMP25N,90,Private nonfarm employment,2022,230915.0,published
-49035-04,49035,49035,CAEMP25N,2010,State and local,2022,17021.9,published
-49035-04,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,21310.4,published
-49035-04,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,252391.6,published
-49035-04,49035,49035,CAEMP25N,20,Wage and salary employment,2022,188622.4,published
-49035-06,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,9121.0,published
-49035-06,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,142964.7,published
-49035-06,49035,49035,CAGDP2,10,Utilities,2024,1271561.4,published
-49035-06,49035,49035,CAGDP2,11,Construction,2024,3181671.3,published
-49035-06,49035,49035,CAGDP2,12,Manufacturing,2024,4027896.1,published
-49035-06,49035,49035,CAGDP2,34,Wholesale trade,2024,3537251.4,published
-49035-06,49035,49035,CAGDP2,35,Retail trade,2024,4108155.4,published
-49035-06,49035,49035,CAGDP2,36,Transportation and warehousing,2024,2988253.9,published
-49035-06,49035,49035,CAGDP2,45,Information,2024,3158984.6,published
-49035-06,49035,49035,CAGDP2,51,Finance and insurance,2024,9359386.0,published
-49035-06,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,8108962.9,published
-49035-06,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,7085289.4,published
-49035-06,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,1333464.4,published
-49035-06,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,2065426.3,published
-49035-06,49035,49035,CAGDP2,69,Educational services,2024,795122.8,published
-49035-06,49035,49035,CAGDP2,70,Health care and social assistance,2024,4417888.1,published
-49035-06,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,548446.1,published
-49035-06,49035,49035,CAGDP2,79,Accommodation and food services,2024,1791576.1,published
-49035-06,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,1486880.8,published
-49035-06,49035,49035,CAGDP2,83,Government and government enterprises,2024,10240183.6,published
-49035-06,49035,49035,CAGDP2,2,Private industries,2024,59418303.1,published
-49035-06,49035,49035,CAGDP2,1,All industry total,2024,69658486.7,published
-49035-06,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,8088.5,published
-49035-06,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,99805.0,published
-49035-06,49035,49035,CAGDP9,10,Utilities,2024,997675.8,published
-49035-06,49035,49035,CAGDP9,11,Construction,2024,2100197.4,published
-49035-06,49035,49035,CAGDP9,12,Manufacturing,2024,3226619.2,published
-49035-06,49035,49035,CAGDP9,34,Wholesale trade,2024,2410698.3,published
-49035-06,49035,49035,CAGDP9,35,Retail trade,2024,3294228.9,published
-49035-06,49035,49035,CAGDP9,36,Transportation and warehousing,2024,2289413.8,published
-49035-06,49035,49035,CAGDP9,45,Information,2024,3375002.6,published
-49035-06,49035,49035,CAGDP9,51,Finance and insurance,2024,6266947.4,published
-49035-06,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,6460820.9,published
-49035-06,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,6837261.0,published
-49035-06,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,1077977.5,published
-49035-06,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1682635.3,published
-49035-06,49035,49035,CAGDP9,69,Educational services,2024,656713.3,published
-49035-06,49035,49035,CAGDP9,70,Health care and social assistance,2024,3727779.6,published
-49035-06,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,424962.6,published
-49035-06,49035,49035,CAGDP9,79,Accommodation and food services,2024,1239175.0,published
-49035-06,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,971989.2,published
-49035-06,49035,49035,CAGDP9,83,Government and government enterprises,2024,8036898.5,published
-49035-06,49035,49035,CAGDP9,2,Private industries,2024,46521733.5,published
-49035-06,49035,49035,CAGDP9,1,All industry total,2024,54495442.2,published
-49035-06,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,7027.0,published
-49035-06,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,114261.2,published
-49035-06,49035,49035,CAINC5N,300,Utilities,2024,1157692.1,published
-49035-06,49035,49035,CAINC5N,400,Construction,2024,2468245.2,published
-49035-06,49035,49035,CAINC5N,500,Manufacturing,2024,2143140.5,published
-49035-06,49035,49035,CAINC5N,600,Wholesale trade,2024,1733608.7,published
-49035-06,49035,49035,CAINC5N,700,Retail trade,2024,2090912.1,published
-49035-06,49035,49035,CAINC5N,800,Transportation and warehousing,2024,1905786.3,published
-49035-06,49035,49035,CAINC5N,900,Information,2024,1469657.7,published
-49035-06,49035,49035,CAINC5N,1000,Finance and insurance,2024,2525912.2,published
-49035-06,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,1429148.5,published
-49035-06,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,5947457.5,published
-49035-06,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,1223040.1,published
-49035-06,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1703831.9,published
-49035-06,49035,49035,CAINC5N,1500,Educational services,2024,699581.6,published
-49035-06,49035,49035,CAINC5N,1600,Health care and social assistance,2024,3907625.5,published
-49035-06,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,392872.8,published
-49035-06,49035,49035,CAINC5N,1800,Accommodation and food services,2024,1157013.5,published
-49035-06,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,1345094.2,published
-49035-06,49035,49035,CAINC5N,2001,Federal civilian,2024,1134047.6,published
-49035-06,49035,49035,CAINC5N,2002,Military,2024,63585.3,published
-49035-06,49035,49035,CAINC5N,2011,State government,2024,4791793.8,published
-49035-06,49035,49035,CAINC5N,2012,Local government,2024,2545389.0,published
-49035-06,49035,49035,CAINC5N,81,Farm earnings,2024,4430.5,published
-49035-06,49035,49035,CAINC5N,50,Wages and salaries,2024,31594002.2,published
-49035-06,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,6422780.6,published
-49035-06,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,3684367.4,published
-49035-06,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,33421908.2,published
-49035-06,49035,49035,CAINC5N,2010,State and local,2024,7337182.8,published
-49035-06,49035,49035,CAINC5N,2000,Government and government enterprises,2024,8534815.8,published
-49035-06,49035,49035,CAINC5N,35,Earnings by place of work,2024,41961154.5,published
-49035-06,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,21260712.2,published
-49035-06,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,10703668.3,published
-49035-06,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,4678302.8,published
-49035-06,49035,49035,CAINC4,50,Wages and salaries,2024,31594002.2,published
-49035-06,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,6422780.6,published
-49035-06,49035,49035,CAINC4,70,Proprietors' income 9/,2024,3684367.4,published
-49035-06,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,3961769.0,published
-49035-06,49035,49035,CAINC4,35,Earnings by place of work,2024,41961154.5,published
-49035-06,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,35926149.5,published
-49035-06,49035,49035,CAINC4,20,Population (persons) 3/,2024,394112.3,published
-49035-06,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-16022139.5,published
-49035-06,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,91157.1,published
-49035-06,49035,49035,CAINC35,2110,Social Security benefits,2022,1117444.2,published
-49035-06,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,22652.5,published
-49035-06,49035,49035,CAINC35,2210,Medicare benefits,2022,751219.0,published
-49035-06,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,652591.5,published
-49035-06,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,14098.8,published
-49035-06,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,35737.0,published
-49035-06,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,68649.1,published
-49035-06,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,78804.8,published
-49035-06,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,221439.3,published
-49035-06,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,18104.8,published
-49035-06,49035,49035,CAINC35,2500,Veterans' benefits,2022,117418.0,published
-49035-06,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,153534.2,published
-49035-06,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,125966.8,published
-49035-06,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,93520.5,published
-49035-06,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,75262.0,published
-49035-06,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,1140096.7,published
-49035-06,49035,49035,CAINC35,2200,Medical benefits,2022,1417909.3,published
-49035-06,49035,49035,CAINC35,2300,Income maintenance benefits,2022,404630.4,published
-49035-06,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,3377660.1,published
-49035-06,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3546442.6,published
-49035-06,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,224.0,published
-49035-06,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,316.4,published
-49035-06,49035,49035,CAEMP25N,300,Utilities,2022,1231.9,published
-49035-06,49035,49035,CAEMP25N,400,Construction,2022,21637.8,published
-49035-06,49035,49035,CAEMP25N,500,Manufacturing,2022,20868.9,published
-49035-06,49035,49035,CAEMP25N,600,Wholesale trade,2022,13452.3,published
-49035-06,49035,49035,CAEMP25N,700,Retail trade,2022,36807.0,published
-49035-06,49035,49035,CAEMP25N,800,Transportation and warehousing,2022,26567.1,published
-49035-06,49035,49035,CAEMP25N,900,Information,2022,9986.7,published
-49035-06,49035,49035,CAEMP25N,1000,Finance and insurance,2022,34145.3,published
-49035-06,49035,49035,CAEMP25N,1100,Real estate and rental and leasing,2022,31444.8,published
-49035-06,49035,49035,CAEMP25N,1200,"Professional, scientific, and technical services",2022,49394.7,published
-49035-06,49035,49035,CAEMP25N,1300,Management of companies and enterprises,2022,10913.0,published
-49035-06,49035,49035,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,26542.7,published
-49035-06,49035,49035,CAEMP25N,1500,Educational services,2022,15356.4,published
-49035-06,49035,49035,CAEMP25N,1600,Health care and social assistance,2022,46914.5,published
-49035-06,49035,49035,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,9244.9,published
-49035-06,49035,49035,CAEMP25N,1800,Accommodation and food services,2022,28995.6,published
-49035-06,49035,49035,CAEMP25N,1900,Other services (except government and government enterprises),2022,20019.8,published
-49035-06,49035,49035,CAEMP25N,2001,Federal civilian,2022,7478.5,published
-49035-06,49035,49035,CAEMP25N,2002,Military,2022,1228.0,published
-49035-06,49035,49035,CAEMP25N,2011,State government,2022,38718.5,published
-49035-06,49035,49035,CAEMP25N,2012,Local government,2022,30251.5,published
-49035-06,49035,49035,CAEMP25N,70,Farm employment,2022,358.8,published
-49035-06,49035,49035,CAEMP25N,40,Proprietors employment,2022,73495.3,published
-49035-06,49035,49035,CAEMP25N,90,Private nonfarm employment,2022,404063.7,published
-49035-06,49035,49035,CAEMP25N,2010,State and local,2022,68970.0,published
-49035-06,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,77676.6,published
-49035-06,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,482099.0,published
-49035-06,49035,49035,CAEMP25N,20,Wage and salary employment,2022,408603.7,published
-49035-07,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,3051.5,published
-49035-07,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,200095.3,published
-49035-07,49035,49035,CAGDP2,10,Utilities,2024,157082.3,published
-49035-07,49035,49035,CAGDP2,11,Construction,2024,1739391.1,published
-49035-07,49035,49035,CAGDP2,12,Manufacturing,2024,1169384.8,published
-49035-07,49035,49035,CAGDP2,34,Wholesale trade,2024,1817334.3,published
-49035-07,49035,49035,CAGDP2,35,Retail trade,2024,2662402.4,published
-49035-07,49035,49035,CAGDP2,36,Transportation and warehousing,2024,319016.7,published
-49035-07,49035,49035,CAGDP2,45,Information,2024,3428628.2,published
-49035-07,49035,49035,CAGDP2,51,Finance and insurance,2024,9524816.2,published
-49035-07,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,4497893.6,published
-49035-07,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,3217939.8,published
-49035-07,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,546994.2,published
-49035-07,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1264264.2,published
-49035-07,49035,49035,CAGDP2,69,Educational services,2024,339983.5,published
-49035-07,49035,49035,CAGDP2,70,Health care and social assistance,2024,1234376.5,published
-49035-07,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,338583.6,published
-49035-07,49035,49035,CAGDP2,79,Accommodation and food services,2024,666107.5,published
-49035-07,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,621749.8,published
+49035-07,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,3047.9,published
+49035-07,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,201197.4,published
+49035-07,49035,49035,CAGDP2,10,Utilities,2024,153035.7,published
+49035-07,49035,49035,CAGDP2,11,Construction,2024,1758016.2,published
+49035-07,49035,49035,CAGDP2,12,Manufacturing,2024,1171449.7,published
+49035-07,49035,49035,CAGDP2,34,Wholesale trade,2024,1823841.0,published
+49035-07,49035,49035,CAGDP2,35,Retail trade,2024,2682903.9,published
+49035-07,49035,49035,CAGDP2,36,Transportation and warehousing,2024,315121.8,published
+49035-07,49035,49035,CAGDP2,45,Information,2024,3412798.9,published
+49035-07,49035,49035,CAGDP2,51,Finance and insurance,2024,9511022.1,published
+49035-07,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,4519363.2,published
+49035-07,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,3207907.4,published
+49035-07,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,539278.9,published
+49035-07,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1266187.2,published
+49035-07,49035,49035,CAGDP2,69,Educational services,2024,343969.4,published
+49035-07,49035,49035,CAGDP2,70,Health care and social assistance,2024,1251180.7,published
+49035-07,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,339359.0,published
+49035-07,49035,49035,CAGDP2,79,Accommodation and food services,2024,666253.0,published
+49035-07,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,624704.3,published
 49035-07,49035,49035,CAGDP2,83,Government and government enterprises,2024,1299037.4,published
-49035-07,49035,49035,CAGDP2,2,Private industries,2024,33749095.9,published
-49035-07,49035,49035,CAGDP2,1,All industry total,2024,35048133.2,published
-49035-07,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,2706.1,published
-49035-07,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,139688.4,published
-49035-07,49035,49035,CAGDP9,10,Utilities,2024,123247.9,published
-49035-07,49035,49035,CAGDP9,11,Construction,2024,1148159.1,published
-49035-07,49035,49035,CAGDP9,12,Manufacturing,2024,936756.9,published
-49035-07,49035,49035,CAGDP9,34,Wholesale trade,2024,1238544.9,published
-49035-07,49035,49035,CAGDP9,35,Retail trade,2024,2134915.1,published
-49035-07,49035,49035,CAGDP9,36,Transportation and warehousing,2024,244410.7,published
-49035-07,49035,49035,CAGDP9,45,Information,2024,3663085.0,published
-49035-07,49035,49035,CAGDP9,51,Finance and insurance,2024,6377717.7,published
-49035-07,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,3583699.4,published
-49035-07,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,3105292.3,published
-49035-07,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,442192.1,published
-49035-07,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1029954.7,published
-49035-07,49035,49035,CAGDP9,69,Educational services,2024,280801.6,published
-49035-07,49035,49035,CAGDP9,70,Health care and social assistance,2024,1041557.3,published
-49035-07,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,262351.0,published
-49035-07,49035,49035,CAGDP9,79,Accommodation and food services,2024,460724.9,published
-49035-07,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,406444.2,published
+49035-07,49035,49035,CAGDP2,2,Private industries,2024,33790638.0,published
+49035-07,49035,49035,CAGDP2,1,All industry total,2024,35089675.3,published
+49035-07,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,2702.8,published
+49035-07,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,140457.7,published
+49035-07,49035,49035,CAGDP9,10,Utilities,2024,120072.9,published
+49035-07,49035,49035,CAGDP9,11,Construction,2024,1160453.3,published
+49035-07,49035,49035,CAGDP9,12,Manufacturing,2024,938411.0,published
+49035-07,49035,49035,CAGDP9,34,Wholesale trade,2024,1242979.3,published
+49035-07,49035,49035,CAGDP9,35,Retail trade,2024,2151354.8,published
+49035-07,49035,49035,CAGDP9,36,Transportation and warehousing,2024,241426.7,published
+49035-07,49035,49035,CAGDP9,45,Information,2024,3646173.2,published
+49035-07,49035,49035,CAGDP9,51,Finance and insurance,2024,6368481.3,published
+49035-07,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,3600805.3,published
+49035-07,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,3095611.0,published
+49035-07,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,435955.0,published
+49035-07,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1031521.3,published
+49035-07,49035,49035,CAGDP9,69,Educational services,2024,284093.6,published
+49035-07,49035,49035,CAGDP9,70,Health care and social assistance,2024,1055736.6,published
+49035-07,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,262951.8,published
+49035-07,49035,49035,CAGDP9,79,Accommodation and food services,2024,460825.6,published
+49035-07,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,408375.6,published
 49035-07,49035,49035,CAGDP9,83,Government and government enterprises,2024,1019535.6,published
-49035-07,49035,49035,CAGDP9,2,Private industries,2024,26268630.8,published
-49035-07,49035,49035,CAGDP9,1,All industry total,2024,27296444.5,published
-49035-07,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,2350.9,published
-49035-07,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,159921.4,published
-49035-07,49035,49035,CAINC5N,300,Utilities,2024,143015.5,published
-49035-07,49035,49035,CAINC5N,400,Construction,2024,1349367.5,published
-49035-07,49035,49035,CAINC5N,500,Manufacturing,2024,622199.7,published
-49035-07,49035,49035,CAINC5N,600,Wholesale trade,2024,890676.5,published
-49035-07,49035,49035,CAINC5N,700,Retail trade,2024,1355072.7,published
-49035-07,49035,49035,CAINC5N,800,Transportation and warehousing,2024,203455.8,published
-49035-07,49035,49035,CAINC5N,900,Information,2024,1595104.2,published
-49035-07,49035,49035,CAINC5N,1000,Finance and insurance,2024,2570558.5,published
-49035-07,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,703297.1,published
-49035-07,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,2701168.5,published
-49035-07,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,501697.5,published
-49035-07,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1042929.3,published
-49035-07,49035,49035,CAINC5N,1500,Educational services,2024,299131.4,published
-49035-07,49035,49035,CAINC5N,1600,Health care and social assistance,2024,1091807.0,published
-49035-07,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,242540.3,published
-49035-07,49035,49035,CAINC5N,1800,Accommodation and food services,2024,430177.3,published
-49035-07,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,562460.7,published
+49035-07,49035,49035,CAGDP9,2,Private industries,2024,26294423.5,published
+49035-07,49035,49035,CAGDP9,1,All industry total,2024,27322257.8,published
+49035-07,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,2348.1,published
+49035-07,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,160802.2,published
+49035-07,49035,49035,CAINC5N,300,Utilities,2024,139331.3,published
+49035-07,49035,49035,CAINC5N,400,Construction,2024,1363816.3,published
+49035-07,49035,49035,CAINC5N,500,Manufacturing,2024,623298.4,published
+49035-07,49035,49035,CAINC5N,600,Wholesale trade,2024,893865.4,published
+49035-07,49035,49035,CAINC5N,700,Retail trade,2024,1365507.3,published
+49035-07,49035,49035,CAINC5N,800,Transportation and warehousing,2024,200971.8,published
+49035-07,49035,49035,CAINC5N,900,Information,2024,1587739.9,published
+49035-07,49035,49035,CAINC5N,1000,Finance and insurance,2024,2566835.7,published
+49035-07,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,705362.4,published
+49035-07,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,2692747.1,published
+49035-07,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,494621.1,published
+49035-07,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1044515.7,published
+49035-07,49035,49035,CAINC5N,1500,Educational services,2024,302638.4,published
+49035-07,49035,49035,CAINC5N,1600,Health care and social assistance,2024,1106670.3,published
+49035-07,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,243095.8,published
+49035-07,49035,49035,CAINC5N,1800,Accommodation and food services,2024,430271.2,published
+49035-07,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,565133.5,published
 49035-07,49035,49035,CAINC5N,2001,Federal civilian,2024,160577.2,published
 49035-07,49035,49035,CAINC5N,2002,Military,2024,18806.9,published
 49035-07,49035,49035,CAINC5N,2011,State government,2024,557969.6,published
 49035-07,49035,49035,CAINC5N,2012,Local government,2024,345346.1,published
-49035-07,49035,49035,CAINC5N,81,Farm earnings,2024,1482.3,published
+49035-07,49035,49035,CAINC5N,81,Farm earnings,2024,1480.5,published
 49035-07,49035,49035,CAINC5N,50,Wages and salaries,2024,12756657.0,published
 49035-07,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,2593315.3,published
-49035-07,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,2357653.2,published
-49035-07,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,16466931.9,published
+49035-07,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,2358177.9,published
+49035-07,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,16489572.1,published
 49035-07,49035,49035,CAINC5N,2010,State and local,2024,903315.7,published
 49035-07,49035,49035,CAINC5N,2000,Government and government enterprises,2024,1082699.8,published
-49035-07,49035,49035,CAINC5N,35,Earnings by place of work,2024,17551114.0,published
-49035-07,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,12410843.8,published
-49035-07,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,5568730.5,published
+49035-07,49035,49035,CAINC5N,35,Earnings by place of work,2024,17573752.3,published
+49035-07,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,12411013.9,published
+49035-07,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,5558025.3,published
 49035-07,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1888950.4,published
 49035-07,49035,49035,CAINC4,50,Wages and salaries,2024,12756657.0,published
 49035-07,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,2593315.3,published
-49035-07,49035,49035,CAINC4,70,Proprietors' income 9/,2024,2357653.2,published
-49035-07,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,2153063.2,published
-49035-07,49035,49035,CAINC4,35,Earnings by place of work,2024,17551114.0,published
-49035-07,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,20132637.5,published
-49035-07,49035,49035,CAINC4,20,Population (persons) 3/,2024,216079.5,published
-49035-07,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-3251319.7,published
-49035-07,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,93172.3,published
-49035-07,49035,49035,CAINC35,2110,Social Security benefits,2022,691422.7,published
+49035-07,49035,49035,CAINC4,70,Proprietors' income 9/,2024,2358177.9,published
+49035-07,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,2153892.3,published
+49035-07,49035,49035,CAINC4,35,Earnings by place of work,2024,17573752.3,published
+49035-07,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,20122931.5,published
+49035-07,49035,49035,CAINC4,20,Population (persons) 3/,2024,216080.5,published
+49035-07,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-3273788.0,published
+49035-07,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,93127.0,published
+49035-07,49035,49035,CAINC35,2110,Social Security benefits,2022,691632.1,published
 49035-07,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,12984.8,published
 49035-07,49035,49035,CAINC35,2210,Medicare benefits,2022,430610.1,published
 49035-07,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,287057.0,published
 49035-07,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,7684.0,published
-49035-07,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,14865.0,published
-49035-07,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,28555.0,published
-49035-07,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,32779.3,published
-49035-07,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,92108.8,published
+49035-07,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,14912.1,published
+49035-07,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,28645.4,published
+49035-07,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,32883.1,published
+49035-07,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,92400.4,published
 49035-07,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,6933.2,published
 49035-07,49035,49035,CAINC35,2500,Veterans' benefits,2022,63994.6,published
 49035-07,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,88485.1,published
 49035-07,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,72597.4,published
 49035-07,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,53897.9,published
 49035-07,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,43375.1,published
-49035-07,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,704407.5,published
+49035-07,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,704616.8,published
 49035-07,49035,49035,CAINC35,2200,Medical benefits,2022,725351.1,published
-49035-07,49035,49035,CAINC35,2300,Income maintenance benefits,2022,168308.1,published
-49035-07,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1830076.9,published
-49035-07,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1927349.9,published
+49035-07,49035,49035,CAINC35,2300,Income maintenance benefits,2022,168840.9,published
+49035-07,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1830819.1,published
+49035-07,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1928092.1,published
 49035-07,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,76.6,published
 49035-07,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,452.7,published
 49035-07,49035,49035,CAEMP25N,300,Utilities,2022,155.6,published
@@ -79704,113 +79430,113 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 49035-07,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,10035.0,published
 49035-07,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,215534.2,published
 49035-07,49035,49035,CAEMP25N,20,Wage and salary employment,2022,169473.1,published
-49035-08,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,2841.1,published
-49035-08,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,820160.0,published
-49035-08,49035,49035,CAGDP2,10,Utilities,2024,34154.2,published
-49035-08,49035,49035,CAGDP2,11,Construction,2024,1035113.9,published
-49035-08,49035,49035,CAGDP2,12,Manufacturing,2024,1006949.9,published
-49035-08,49035,49035,CAGDP2,34,Wholesale trade,2024,267900.7,published
-49035-08,49035,49035,CAGDP2,35,Retail trade,2024,762289.9,published
-49035-08,49035,49035,CAGDP2,36,Transportation and warehousing,2024,169288.2,published
-49035-08,49035,49035,CAGDP2,45,Information,2024,632458.5,published
-49035-08,49035,49035,CAGDP2,51,Finance and insurance,2024,1895995.2,published
-49035-08,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,2849795.3,published
-49035-08,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,1211650.3,published
-49035-08,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,133358.1,published
-49035-08,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,284229.0,published
-49035-08,49035,49035,CAGDP2,69,Educational services,2024,224525.5,published
-49035-08,49035,49035,CAGDP2,70,Health care and social assistance,2024,578167.1,published
-49035-08,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,75306.0,published
-49035-08,49035,49035,CAGDP2,79,Accommodation and food services,2024,326036.9,published
-49035-08,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,294383.4,published
+49035-08,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,2837.7,published
+49035-08,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,824677.3,published
+49035-08,49035,49035,CAGDP2,10,Utilities,2024,33274.3,published
+49035-08,49035,49035,CAGDP2,11,Construction,2024,1046197.7,published
+49035-08,49035,49035,CAGDP2,12,Manufacturing,2024,1008728.0,published
+49035-08,49035,49035,CAGDP2,34,Wholesale trade,2024,268859.9,published
+49035-08,49035,49035,CAGDP2,35,Retail trade,2024,768159.8,published
+49035-08,49035,49035,CAGDP2,36,Transportation and warehousing,2024,167221.4,published
+49035-08,49035,49035,CAGDP2,45,Information,2024,629538.6,published
+49035-08,49035,49035,CAGDP2,51,Finance and insurance,2024,1893249.3,published
+49035-08,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,2865451.6,published
+49035-08,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,1207872.8,published
+49035-08,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,131477.1,published
+49035-08,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,284661.3,published
+49035-08,49035,49035,CAGDP2,69,Educational services,2024,227157.8,published
+49035-08,49035,49035,CAGDP2,70,Health care and social assistance,2024,586038.0,published
+49035-08,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,75478.5,published
+49035-08,49035,49035,CAGDP2,79,Accommodation and food services,2024,326108.1,published
+49035-08,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,295782.3,published
 49035-08,49035,49035,CAGDP2,83,Government and government enterprises,2024,802711.3,published
-49035-08,49035,49035,CAGDP2,2,Private industries,2024,12604603.1,published
-49035-08,49035,49035,CAGDP2,1,All industry total,2024,13407314.5,published
-49035-08,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,2519.5,published
-49035-08,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,572561.2,published
-49035-08,49035,49035,CAGDP9,10,Utilities,2024,26797.6,published
-49035-08,49035,49035,CAGDP9,11,Construction,2024,683270.9,published
-49035-08,49035,49035,CAGDP9,12,Manufacturing,2024,806635.5,published
-49035-08,49035,49035,CAGDP9,34,Wholesale trade,2024,182579.0,published
-49035-08,49035,49035,CAGDP9,35,Retail trade,2024,611261.5,published
-49035-08,49035,49035,CAGDP9,36,Transportation and warehousing,2024,129698.1,published
-49035-08,49035,49035,CAGDP9,45,Information,2024,675707.3,published
-49035-08,49035,49035,CAGDP9,51,Finance and insurance,2024,1269538.6,published
-49035-08,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,2270576.0,published
-49035-08,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,1169235.1,published
-49035-08,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,107807.2,published
-49035-08,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,231552.0,published
-49035-08,49035,49035,CAGDP9,69,Educational services,2024,185441.7,published
-49035-08,49035,49035,CAGDP9,70,Health care and social assistance,2024,487852.9,published
-49035-08,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,58350.8,published
-49035-08,49035,49035,CAGDP9,79,Accommodation and food services,2024,225509.1,published
-49035-08,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,192441.4,published
+49035-08,49035,49035,CAGDP2,2,Private industries,2024,12642771.5,published
+49035-08,49035,49035,CAGDP2,1,All industry total,2024,13445482.8,published
+49035-08,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,2516.5,published
+49035-08,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,575714.7,published
+49035-08,49035,49035,CAGDP9,10,Utilities,2024,26107.3,published
+49035-08,49035,49035,CAGDP9,11,Construction,2024,690587.3,published
+49035-08,49035,49035,CAGDP9,12,Manufacturing,2024,808059.8,published
+49035-08,49035,49035,CAGDP9,34,Wholesale trade,2024,183232.7,published
+49035-08,49035,49035,CAGDP9,35,Retail trade,2024,615968.5,published
+49035-08,49035,49035,CAGDP9,36,Transportation and warehousing,2024,128114.6,published
+49035-08,49035,49035,CAGDP9,45,Information,2024,672587.7,published
+49035-08,49035,49035,CAGDP9,51,Finance and insurance,2024,1267700.0,published
+49035-08,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,2283050.3,published
+49035-08,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,1165589.9,published
+49035-08,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,106286.5,published
+49035-08,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,231904.2,published
+49035-08,49035,49035,CAGDP9,69,Educational services,2024,187615.8,published
+49035-08,49035,49035,CAGDP9,70,Health care and social assistance,2024,494494.3,published
+49035-08,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,58484.4,published
+49035-08,49035,49035,CAGDP9,79,Accommodation and food services,2024,225558.4,published
+49035-08,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,193355.9,published
 49035-08,49035,49035,CAGDP9,83,Government and government enterprises,2024,629999.4,published
-49035-08,49035,49035,CAGDP9,2,Private industries,2024,9757977.4,published
-49035-08,49035,49035,CAGDP9,1,All industry total,2024,10387912.5,published
-49035-08,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,2188.8,published
-49035-08,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,655493.4,published
-49035-08,49035,49035,CAINC5N,300,Utilities,2024,31095.6,published
-49035-08,49035,49035,CAINC5N,400,Construction,2024,803010.3,published
-49035-08,49035,49035,CAINC5N,500,Manufacturing,2024,535772.3,published
-49035-08,49035,49035,CAINC5N,600,Wholesale trade,2024,131298.3,published
-49035-08,49035,49035,CAINC5N,700,Retail trade,2024,387979.7,published
-49035-08,49035,49035,CAINC5N,800,Transportation and warehousing,2024,107965.1,published
-49035-08,49035,49035,CAINC5N,900,Information,2024,294239.3,published
-49035-08,49035,49035,CAINC5N,1000,Finance and insurance,2024,511691.4,published
-49035-08,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,216275.6,published
-49035-08,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,1017070.5,published
-49035-08,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,122314.7,published
-49035-08,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,234469.0,published
-49035-08,49035,49035,CAINC5N,1500,Educational services,2024,197546.7,published
-49035-08,49035,49035,CAINC5N,1600,Health care and social assistance,2024,511389.3,published
-49035-08,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,53944.6,published
-49035-08,49035,49035,CAINC5N,1800,Accommodation and food services,2024,210557.1,published
-49035-08,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,266311.5,published
+49035-08,49035,49035,CAGDP9,2,Private industries,2024,9785204.1,published
+49035-08,49035,49035,CAGDP9,1,All industry total,2024,10415161.1,published
+49035-08,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,2186.2,published
+49035-08,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,659103.7,published
+49035-08,49035,49035,CAINC5N,300,Utilities,2024,30294.6,published
+49035-08,49035,49035,CAINC5N,400,Construction,2024,811608.8,published
+49035-08,49035,49035,CAINC5N,500,Manufacturing,2024,536718.3,published
+49035-08,49035,49035,CAINC5N,600,Wholesale trade,2024,131768.4,published
+49035-08,49035,49035,CAINC5N,700,Retail trade,2024,390967.3,published
+49035-08,49035,49035,CAINC5N,800,Transportation and warehousing,2024,106647.0,published
+49035-08,49035,49035,CAINC5N,900,Information,2024,292880.9,published
+49035-08,49035,49035,CAINC5N,1000,Finance and insurance,2024,510950.3,published
+49035-08,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,216910.8,published
+49035-08,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,1013899.6,published
+49035-08,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,120589.4,published
+49035-08,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,234825.6,published
+49035-08,49035,49035,CAINC5N,1500,Educational services,2024,199862.8,published
+49035-08,49035,49035,CAINC5N,1600,Health care and social assistance,2024,518351.1,published
+49035-08,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,54068.1,published
+49035-08,49035,49035,CAINC5N,1800,Accommodation and food services,2024,210603.1,published
+49035-08,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,267576.9,published
 49035-08,49035,49035,CAINC5N,2001,Federal civilian,2024,76443.4,published
 49035-08,49035,49035,CAINC5N,2002,Military,2024,31568.8,published
 49035-08,49035,49035,CAINC5N,2011,State government,2024,339681.6,published
 49035-08,49035,49035,CAINC5N,2012,Local government,2024,221336.6,published
-49035-08,49035,49035,CAINC5N,81,Farm earnings,2024,1380.1,published
+49035-08,49035,49035,CAINC5N,81,Farm earnings,2024,1378.4,published
 49035-08,49035,49035,CAINC5N,50,Wages and salaries,2024,4897627.6,published
 49035-08,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,995644.3,published
-49035-08,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,1555973.4,published
-49035-08,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,6290613.3,published
+49035-08,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,1556319.7,published
+49035-08,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,6309813.0,published
 49035-08,49035,49035,CAINC5N,2010,State and local,2024,561018.2,published
 49035-08,49035,49035,CAINC5N,2000,Government and government enterprises,2024,669030.3,published
-49035-08,49035,49035,CAINC5N,35,Earnings by place of work,2024,6961023.6,published
-49035-08,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,10913771.8,published
-49035-08,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2435291.7,published
+49035-08,49035,49035,CAINC5N,35,Earnings by place of work,2024,6980221.7,published
+49035-08,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,10913921.4,published
+49035-08,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2430610.2,published
 49035-08,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,725219.5,published
 49035-08,49035,49035,CAINC4,50,Wages and salaries,2024,4897627.6,published
 49035-08,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,995644.3,published
-49035-08,49035,49035,CAINC4,70,Proprietors' income 9/,2024,1555973.4,published
-49035-08,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,1443881.4,published
-49035-08,49035,49035,CAINC4,35,Earnings by place of work,2024,6961023.6,published
-49035-08,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,14792945.0,published
+49035-08,49035,49035,CAINC4,70,Proprietors' income 9/,2024,1556319.7,published
+49035-08,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,1444430.3,published
+49035-08,49035,49035,CAINC4,35,Earnings by place of work,2024,6980221.7,published
+49035-08,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,14788961.9,published
 49035-08,49035,49035,CAINC4,20,Population (persons) 3/,2024,215984.8,published
-49035-08,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,4677967.6,published
-49035-08,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,68490.7,published
-49035-08,49035,49035,CAINC35,2110,Social Security benefits,2022,431689.4,published
+49035-08,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,4658919.1,published
+49035-08,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,68472.2,published
+49035-08,49035,49035,CAINC35,2110,Social Security benefits,2022,431820.2,published
 49035-08,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,8094.0,published
 49035-08,49035,49035,CAINC35,2210,Medicare benefits,2022,268419.7,published
 49035-08,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,174682.1,published
 49035-08,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,5252.7,published
-49035-08,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,10061.2,published
-49035-08,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,19327.0,published
-49035-08,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,22186.2,published
-49035-08,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,62342.6,published
+49035-08,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,10093.0,published
+49035-08,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,19388.2,published
+49035-08,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,22256.4,published
+49035-08,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,62540.0,published
 49035-08,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,6592.7,published
 49035-08,49035,49035,CAINC35,2500,Veterans' benefits,2022,43745.6,published
 49035-08,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,82239.9,published
 49035-08,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,67473.5,published
 49035-08,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,50093.8,published
 49035-08,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,40313.7,published
-49035-08,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,439783.5,published
+49035-08,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,439914.2,published
 49035-08,49035,49035,CAINC35,2200,Medical benefits,2022,448354.5,published
-49035-08,49035,49035,CAINC35,2300,Income maintenance benefits,2022,113917.0,published
-49035-08,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1202106.7,published
-49035-08,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1292514.2,published
+49035-08,49035,49035,CAINC35,2300,Income maintenance benefits,2022,114277.7,published
+49035-08,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1202598.0,published
+49035-08,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1293005.6,published
 49035-08,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,77.6,published
 49035-08,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,2018.3,published
 49035-08,49035,49035,CAEMP25N,300,Utilities,2022,36.8,published
@@ -79841,6 +79567,554 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 49035-08,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,6489.0,published
 49035-08,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,85975.2,published
 49035-08,49035,49035,CAEMP25N,20,Wage and salary employment,2022,47888.8,published
+49035-09,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,2225.4,published
+49035-09,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,298931.1,published
+49035-09,49035,49035,CAGDP2,10,Utilities,2024,312075.1,published
+49035-09,49035,49035,CAGDP2,11,Construction,2024,2218165.4,published
+49035-09,49035,49035,CAGDP2,12,Manufacturing,2024,3991848.6,published
+49035-09,49035,49035,CAGDP2,34,Wholesale trade,2024,3593409.0,published
+49035-09,49035,49035,CAGDP2,35,Retail trade,2024,1737772.2,published
+49035-09,49035,49035,CAGDP2,36,Transportation and warehousing,2024,2087917.4,published
+49035-09,49035,49035,CAGDP2,45,Information,2024,684841.3,published
+49035-09,49035,49035,CAGDP2,51,Finance and insurance,2024,3625377.3,published
+49035-09,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,2536662.0,published
+49035-09,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,1852829.8,published
+49035-09,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,340768.9,published
+49035-09,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,866411.6,published
+49035-09,49035,49035,CAGDP2,69,Educational services,2024,182858.8,published
+49035-09,49035,49035,CAGDP2,70,Health care and social assistance,2024,714494.2,published
+49035-09,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,98933.4,published
+49035-09,49035,49035,CAGDP2,79,Accommodation and food services,2024,505382.0,published
+49035-09,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,591575.3,published
+49035-09,49035,49035,CAGDP2,83,Government and government enterprises,2024,1798512.8,published
+49035-09,49035,49035,CAGDP2,2,Private industries,2024,26242479.0,published
+49035-09,49035,49035,CAGDP2,1,All industry total,2024,28040991.7,published
+49035-09,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,1973.5,published
+49035-09,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,208686.5,published
+49035-09,49035,49035,CAGDP9,10,Utilities,2024,244856.3,published
+49035-09,49035,49035,CAGDP9,11,Construction,2024,1464194.4,published
+49035-09,49035,49035,CAGDP9,12,Manufacturing,2024,3197742.7,published
+49035-09,49035,49035,CAGDP9,34,Wholesale trade,2024,2448970.6,published
+49035-09,49035,49035,CAGDP9,35,Retail trade,2024,1393476.8,published
+49035-09,49035,49035,CAGDP9,36,Transportation and warehousing,2024,1599632.1,published
+49035-09,49035,49035,CAGDP9,45,Information,2024,731672.2,published
+49035-09,49035,49035,CAGDP9,51,Finance and insurance,2024,2427514.9,published
+49035-09,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,2021086.9,published
+49035-09,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,1787969.5,published
+49035-09,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,275478.9,published
+49035-09,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,705837.3,published
+49035-09,49035,49035,CAGDP9,69,Educational services,2024,151028.0,published
+49035-09,49035,49035,CAGDP9,70,Health care and social assistance,2024,602884.6,published
+49035-09,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,76658.4,published
+49035-09,49035,49035,CAGDP9,79,Accommodation and food services,2024,349556.3,published
+49035-09,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,386718.8,published
+49035-09,49035,49035,CAGDP9,83,Government and government enterprises,2024,1411543.5,published
+49035-09,49035,49035,CAGDP9,2,Private industries,2024,19809273.8,published
+49035-09,49035,49035,CAGDP9,1,All industry total,2024,21219030.2,published
+49035-09,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,1714.5,published
+49035-09,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,238913.6,published
+49035-09,49035,49035,CAINC5N,300,Utilities,2024,284128.6,published
+49035-09,49035,49035,CAINC5N,400,Construction,2024,1720786.2,published
+49035-09,49035,49035,CAINC5N,500,Manufacturing,2024,2123960.5,published
+49035-09,49035,49035,CAINC5N,600,Wholesale trade,2024,1761131.6,published
+49035-09,49035,49035,CAINC5N,700,Retail trade,2024,884467.2,published
+49035-09,49035,49035,CAINC5N,800,Transportation and warehousing,2024,1331588.4,published
+49035-09,49035,49035,CAINC5N,900,Information,2024,318609.4,published
+49035-09,49035,49035,CAINC5N,1000,Finance and insurance,2024,978417.2,published
+49035-09,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,382329.9,published
+49035-09,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,1555282.5,published
+49035-09,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,312549.8,published
+49035-09,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,714728.9,published
+49035-09,49035,49035,CAINC5N,1500,Educational services,2024,160886.6,published
+49035-09,49035,49035,CAINC5N,1600,Health care and social assistance,2024,631970.7,published
+49035-09,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,70869.7,published
+49035-09,49035,49035,CAINC5N,1800,Accommodation and food services,2024,326379.5,published
+49035-09,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,535163.7,published
+49035-09,49035,49035,CAINC5N,2001,Federal civilian,2024,146518.6,published
+49035-09,49035,49035,CAINC5N,2002,Military,2024,76794.9,published
+49035-09,49035,49035,CAINC5N,2011,State government,2024,840812.5,published
+49035-09,49035,49035,CAINC5N,2012,Local government,2024,434868.1,published
+49035-09,49035,49035,CAINC5N,81,Farm earnings,2024,1081.0,published
+49035-09,49035,49035,CAINC5N,50,Wages and salaries,2024,11718423.1,published
+49035-09,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,2382251.6,published
+49035-09,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,1081585.0,published
+49035-09,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,14333878.6,published
+49035-09,49035,49035,CAINC5N,2010,State and local,2024,1275680.6,published
+49035-09,49035,49035,CAINC5N,2000,Government and government enterprises,2024,1498994.1,published
+49035-09,49035,49035,CAINC5N,35,Earnings by place of work,2024,15833953.7,published
+49035-09,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,8528251.6,published
+49035-09,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,1220811.4,published
+49035-09,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1735213.3,published
+49035-09,49035,49035,CAINC4,50,Wages and salaries,2024,11718423.1,published
+49035-09,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,2382251.6,published
+49035-09,49035,49035,CAINC4,70,Proprietors' income 9/,2024,1081585.0,published
+49035-09,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,2212106.8,published
+49035-09,49035,49035,CAINC4,35,Earnings by place of work,2024,15833953.7,published
+49035-09,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,11961169.8,published
+49035-09,49035,49035,CAINC4,20,Population (persons) 3/,2024,233459.1,published
+49035-09,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-5570488.8,published
+49035-09,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,51234.5,published
+49035-09,49035,49035,CAINC35,2110,Social Security benefits,2022,487329.7,published
+49035-09,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,9909.2,published
+49035-09,49035,49035,CAINC35,2210,Medicare benefits,2022,328615.4,published
+49035-09,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,543299.6,published
+49035-09,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,6552.2,published
+49035-09,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,22680.0,published
+49035-09,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,43567.1,published
+49035-09,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,50012.3,published
+49035-09,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,140533.1,published
+49035-09,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,11568.2,published
+49035-09,49035,49035,CAINC35,2500,Veterans' benefits,2022,54568.0,published
+49035-09,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,96435.6,published
+49035-09,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,79120.3,published
+49035-09,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,58740.7,published
+49035-09,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,47272.4,published
+49035-09,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,497238.9,published
+49035-09,49035,49035,CAINC35,2200,Medical benefits,2022,878467.1,published
+49035-09,49035,49035,CAINC35,2300,Income maintenance benefits,2022,256792.5,published
+49035-09,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1874190.7,published
+49035-09,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1980203.8,published
+49035-09,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,54.3,published
+49035-09,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,653.0,published
+49035-09,49035,49035,CAEMP25N,300,Utilities,2022,308.0,published
+49035-09,49035,49035,CAEMP25N,400,Construction,2022,14811.9,published
+49035-09,49035,49035,CAEMP25N,500,Manufacturing,2022,20488.7,published
+49035-09,49035,49035,CAEMP25N,600,Wholesale trade,2022,13513.6,published
+49035-09,49035,49035,CAEMP25N,700,Retail trade,2022,15333.0,published
+49035-09,49035,49035,CAEMP25N,800,Transportation and warehousing,2022,18649.1,published
+49035-09,49035,49035,CAEMP25N,900,Information,2022,2158.5,published
+49035-09,49035,49035,CAEMP25N,1000,Finance and insurance,2022,13144.7,published
+49035-09,49035,49035,CAEMP25N,1100,Real estate and rental and leasing,2022,8323.8,published
+49035-09,49035,49035,CAEMP25N,1200,"Professional, scientific, and technical services",2022,12858.7,published
+49035-09,49035,49035,CAEMP25N,1300,Management of companies and enterprises,2022,2807.2,published
+49035-09,49035,49035,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,11032.7,published
+49035-09,49035,49035,CAEMP25N,1500,Educational services,2022,3464.1,published
+49035-09,49035,49035,CAEMP25N,1600,Health care and social assistance,2022,7428.5,published
+49035-09,49035,49035,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,1651.2,published
+49035-09,49035,49035,CAEMP25N,1800,Accommodation and food services,2022,8115.3,published
+49035-09,49035,49035,CAEMP25N,1900,Other services (except government and government enterprises),2022,7867.2,published
+49035-09,49035,49035,CAEMP25N,2001,Federal civilian,2022,966.2,published
+49035-09,49035,49035,CAEMP25N,2002,Military,2022,1483.2,published
+49035-09,49035,49035,CAEMP25N,2011,State government,2022,6793.9,published
+49035-09,49035,49035,CAEMP25N,2012,Local government,2022,5168.3,published
+49035-09,49035,49035,CAEMP25N,70,Farm employment,2022,87.0,published
+49035-09,49035,49035,CAEMP25N,40,Proprietors employment,2022,39048.2,published
+49035-09,49035,49035,CAEMP25N,90,Private nonfarm employment,2022,162663.5,published
+49035-09,49035,49035,CAEMP25N,2010,State and local,2022,11962.2,published
+49035-09,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,14411.6,published
+49035-09,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,177162.1,published
+49035-09,49035,49035,CAEMP25N,20,Wage and salary employment,2022,138113.9,published
+49035-10,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,7106.1,published
+49035-10,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,117640.8,published
+49035-10,49035,49035,CAGDP2,10,Utilities,2024,1228119.3,published
+49035-10,49035,49035,CAGDP2,11,Construction,2024,1358373.9,published
+49035-10,49035,49035,CAGDP2,12,Manufacturing,2024,2673497.1,published
+49035-10,49035,49035,CAGDP2,34,Wholesale trade,2024,1717868.7,published
+49035-10,49035,49035,CAGDP2,35,Retail trade,2024,2136228.1,published
+49035-10,49035,49035,CAGDP2,36,Transportation and warehousing,2024,2836921.1,published
+49035-10,49035,49035,CAGDP2,45,Information,2024,2555141.2,published
+49035-10,49035,49035,CAGDP2,51,Finance and insurance,2024,6207940.8,published
+49035-10,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,4342016.1,published
+49035-10,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,5039945.2,published
+49035-10,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,1266663.5,published
+49035-10,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1293125.6,published
+49035-10,49035,49035,CAGDP2,69,Educational services,2024,371964.5,published
+49035-10,49035,49035,CAGDP2,70,Health care and social assistance,2024,2192676.1,published
+49035-10,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,345511.4,published
+49035-10,49035,49035,CAGDP2,79,Accommodation and food services,2024,1232666.3,published
+49035-10,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,841640.1,published
+49035-10,49035,49035,CAGDP2,83,Government and government enterprises,2024,8824861.0,published
+49035-10,49035,49035,CAGDP2,2,Private industries,2024,37765046.2,published
+49035-10,49035,49035,CAGDP2,1,All industry total,2024,46589907.3,published
+49035-10,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,6301.7,published
+49035-10,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,82126.1,published
+49035-10,49035,49035,CAGDP9,10,Utilities,2024,963590.8,published
+49035-10,49035,49035,CAGDP9,11,Construction,2024,896652.4,published
+49035-10,49035,49035,CAGDP9,12,Manufacturing,2024,2141653.3,published
+49035-10,49035,49035,CAGDP9,34,Wholesale trade,2024,1170757.3,published
+49035-10,49035,49035,CAGDP9,35,Retail trade,2024,1712988.9,published
+49035-10,49035,49035,CAGDP9,36,Transportation and warehousing,2024,2173472.0,published
+49035-10,49035,49035,CAGDP9,45,Information,2024,2729867.1,published
+49035-10,49035,49035,CAGDP9,51,Finance and insurance,2024,4156772.5,published
+49035-10,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,3459503.9,published
+49035-10,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,4863516.4,published
+49035-10,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,1023975.4,published
+49035-10,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1053467.2,published
+49035-10,49035,49035,CAGDP9,69,Educational services,2024,307215.5,published
+49035-10,49035,49035,CAGDP9,70,Health care and social assistance,2024,1850163.1,published
+49035-10,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,267719.0,published
+49035-10,49035,49035,CAGDP9,79,Accommodation and food services,2024,852595.2,published
+49035-10,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,550188.7,published
+49035-10,49035,49035,CAGDP9,83,Government and government enterprises,2024,6926097.7,published
+49035-10,49035,49035,CAGDP9,2,Private industries,2024,29860555.2,published
+49035-10,49035,49035,CAGDP9,1,All industry total,2024,36724011.5,published
+49035-10,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,5474.7,published
+49035-10,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,94021.6,published
+49035-10,49035,49035,CAINC5N,300,Utilities,2024,1118140.2,published
+49035-10,49035,49035,CAINC5N,400,Construction,2024,1053785.8,published
+49035-10,49035,49035,CAINC5N,500,Manufacturing,2024,1422499.4,published
+49035-10,49035,49035,CAINC5N,600,Wholesale trade,2024,841928.3,published
+49035-10,49035,49035,CAINC5N,700,Retail trade,2024,1087267.8,published
+49035-10,49035,49035,CAINC5N,800,Transportation and warehousing,2024,1809272.4,published
+49035-10,49035,49035,CAINC5N,900,Information,2024,1188731.0,published
+49035-10,49035,49035,CAINC5N,1000,Finance and insurance,2024,1675399.8,published
+49035-10,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,855555.0,published
+49035-10,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,4230576.6,published
+49035-10,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,1161770.9,published
+49035-10,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1066738.0,published
+49035-10,49035,49035,CAINC5N,1500,Educational services,2024,327269.6,published
+49035-10,49035,49035,CAINC5N,1600,Health care and social assistance,2024,1939423.7,published
+49035-10,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,247503.0,published
+49035-10,49035,49035,CAINC5N,1800,Accommodation and food services,2024,796065.3,published
+49035-10,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,761382.7,published
+49035-10,49035,49035,CAINC5N,2001,Federal civilian,2024,983402.2,published
+49035-10,49035,49035,CAINC5N,2002,Military,2024,34927.1,published
+49035-10,49035,49035,CAINC5N,2011,State government,2024,4124808.1,published
+49035-10,49035,49035,CAINC5N,2012,Local government,2024,2212059.0,published
+49035-10,49035,49035,CAINC5N,81,Farm earnings,2024,3451.8,published
+49035-10,49035,49035,CAINC5N,50,Wages and salaries,2024,21626714.7,published
+49035-10,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,4396519.4,published
+49035-10,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,1633590.4,published
+49035-10,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,21682805.7,published
+49035-10,49035,49035,CAINC5N,2010,State and local,2024,6336867.2,published
+49035-10,49035,49035,CAINC5N,2000,Government and government enterprises,2024,7355196.5,published
+49035-10,49035,49035,CAINC5N,35,Earnings by place of work,2024,29041454.0,published
+49035-10,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,11071040.5,published
+49035-10,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,4326055.9,published
+49035-10,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,3202390.1,published
+49035-10,49035,49035,CAINC4,50,Wages and salaries,2024,21626714.7,published
+49035-10,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,4396519.4,published
+49035-10,49035,49035,CAINC4,70,Proprietors' income 9/,2024,1633590.4,published
+49035-10,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,2009793.8,published
+49035-10,49035,49035,CAINC4,35,Earnings by place of work,2024,29041454.0,published
+49035-10,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,17406890.2,published
+49035-10,49035,49035,CAINC4,20,Population (persons) 3/,2024,211332.0,published
+49035-10,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-14768023.4,published
+49035-10,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,82367.5,published
+49035-10,49035,49035,CAINC35,2110,Social Security benefits,2022,517514.8,published
+49035-10,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,10378.9,published
+49035-10,49035,49035,CAINC35,2210,Medicare benefits,2022,344193.6,published
+49035-10,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,392479.8,published
+49035-10,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,7243.8,published
+49035-10,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,19320.4,published
+49035-10,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,37113.6,published
+49035-10,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,42604.0,published
+49035-10,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,119716.1,published
+49035-10,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,10405.5,published
+49035-10,49035,49035,CAINC35,2500,Veterans' benefits,2022,60328.2,published
+49035-10,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,81445.4,published
+49035-10,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,66821.6,published
+49035-10,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,49609.9,published
+49035-10,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,39924.3,published
+49035-10,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,527893.7,published
+49035-10,49035,49035,CAINC35,2200,Medical benefits,2022,743917.2,published
+49035-10,49035,49035,CAINC35,2300,Income maintenance benefits,2022,218754.1,published
+49035-10,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1709565.8,published
+49035-10,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1799100.0,published
+49035-10,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,168.7,published
+49035-10,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,250.1,published
+49035-10,49035,49035,CAEMP25N,300,Utilities,2022,1179.3,published
+49035-10,49035,49035,CAEMP25N,400,Construction,2022,8826.3,published
+49035-10,49035,49035,CAEMP25N,500,Manufacturing,2022,13352.5,published
+49035-10,49035,49035,CAEMP25N,600,Wholesale trade,2022,6286.3,published
+49035-10,49035,49035,CAEMP25N,700,Retail trade,2022,18341.2,published
+49035-10,49035,49035,CAEMP25N,800,Transportation and warehousing,2022,24656.7,published
+49035-10,49035,49035,CAEMP25N,900,Information,2022,7836.6,published
+49035-10,49035,49035,CAEMP25N,1000,Finance and insurance,2022,21902.2,published
+49035-10,49035,49035,CAEMP25N,1100,Real estate and rental and leasing,2022,18124.8,published
+49035-10,49035,49035,CAEMP25N,1200,"Professional, scientific, and technical services",2022,34035.5,published
+49035-10,49035,49035,CAEMP25N,1300,Management of companies and enterprises,2022,10153.6,published
+49035-10,49035,49035,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,16023.0,published
+49035-10,49035,49035,CAEMP25N,1500,Educational services,2022,6856.8,published
+49035-10,49035,49035,CAEMP25N,1600,Health care and social assistance,2022,22183.1,published
+49035-10,49035,49035,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,5611.3,published
+49035-10,49035,49035,CAEMP25N,1800,Accommodation and food services,2022,19260.8,published
+49035-10,49035,49035,CAEMP25N,1900,Other services (except government and government enterprises),2022,10891.3,published
+49035-10,49035,49035,CAEMP25N,2001,Federal civilian,2022,6485.1,published
+49035-10,49035,49035,CAEMP25N,2002,Military,2022,674.6,published
+49035-10,49035,49035,CAEMP25N,2011,State government,2022,33329.1,published
+49035-10,49035,49035,CAEMP25N,2012,Local government,2022,26289.9,published
+49035-10,49035,49035,CAEMP25N,70,Farm employment,2022,270.3,published
+49035-10,49035,49035,CAEMP25N,40,Proprietors employment,2022,36708.2,published
+49035-10,49035,49035,CAEMP25N,90,Private nonfarm employment,2022,245940.1,published
+49035-10,49035,49035,CAEMP25N,2010,State and local,2022,59619.1,published
+49035-10,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,66778.7,published
+49035-10,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,312989.1,published
+49035-10,49035,49035,CAEMP25N,20,Wage and salary employment,2022,276280.9,published
+49035-11,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,2092.1,published
+49035-11,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,28059.9,published
+49035-11,49035,49035,CAGDP2,10,Utilities,2024,49186.0,published
+49035-11,49035,49035,CAGDP2,11,Construction,2024,1771999.3,published
+49035-11,49035,49035,CAGDP2,12,Manufacturing,2024,1352543.4,published
+49035-11,49035,49035,CAGDP2,34,Wholesale trade,2024,1759922.7,published
+49035-11,49035,49035,CAGDP2,35,Retail trade,2024,1932913.7,published
+49035-11,49035,49035,CAGDP2,36,Transportation and warehousing,2024,197533.5,published
+49035-11,49035,49035,CAGDP2,45,Information,2024,630049.0,published
+49035-11,49035,49035,CAGDP2,51,Finance and insurance,2024,3118701.4,published
+49035-11,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,3776099.4,published
+49035-11,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,2044022.1,published
+49035-11,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,85138.2,published
+49035-11,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,762999.8,published
+49035-11,49035,49035,CAGDP2,69,Educational services,2024,414381.8,published
+49035-11,49035,49035,CAGDP2,70,Health care and social assistance,2024,2196974.1,published
+49035-11,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,201074.1,published
+49035-11,49035,49035,CAGDP2,79,Accommodation and food services,2024,559911.7,published
+49035-11,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,633974.6,published
+49035-11,49035,49035,CAGDP2,83,Government and government enterprises,2024,1415322.6,published
+49035-11,49035,49035,CAGDP2,2,Private industries,2024,21517577.1,published
+49035-11,49035,49035,CAGDP2,1,All industry total,2024,22932899.7,published
+49035-11,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,1855.3,published
+49035-11,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,19588.9,published
+49035-11,49035,49035,CAGDP9,10,Utilities,2024,38591.7,published
+49035-11,49035,49035,CAGDP9,11,Construction,2024,1169683.5,published
+49035-11,49035,49035,CAGDP9,12,Manufacturing,2024,1083479.5,published
+49035-11,49035,49035,CAGDP9,34,Wholesale trade,2024,1199417.9,published
+49035-11,49035,49035,CAGDP9,35,Retail trade,2024,1549956.0,published
+49035-11,49035,49035,CAGDP9,36,Transportation and warehousing,2024,151337.9,published
+49035-11,49035,49035,CAGDP9,45,Information,2024,673133.0,published
+49035-11,49035,49035,CAGDP9,51,Finance and insurance,2024,2088250.0,published
+49035-11,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,3008609.4,published
+49035-11,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,1972468.9,published
+49035-11,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,68826.1,published
+49035-11,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,621591.0,published
+49035-11,49035,49035,CAGDP9,69,Educational services,2024,342249.1,published
+49035-11,49035,49035,CAGDP9,70,Health care and social assistance,2024,1853789.7,published
+49035-11,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,155802.0,published
+49035-11,49035,49035,CAGDP9,79,Accommodation and food services,2024,387272.8,published
+49035-11,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,414435.7,published
+49035-11,49035,49035,CAGDP9,83,Government and government enterprises,2024,1110800.8,published
+49035-11,49035,49035,CAGDP9,2,Private industries,2024,16577182.4,published
+49035-11,49035,49035,CAGDP9,1,All industry total,2024,17687367.7,published
+49035-11,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,1611.8,published
+49035-11,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,22426.2,published
+49035-11,49035,49035,CAINC5N,300,Utilities,2024,44781.4,published
+49035-11,49035,49035,CAINC5N,400,Construction,2024,1374664.0,published
+49035-11,49035,49035,CAINC5N,500,Manufacturing,2024,719653.8,published
+49035-11,49035,49035,CAINC5N,600,Wholesale trade,2024,862539.0,published
+49035-11,49035,49035,CAINC5N,700,Retail trade,2024,983787.6,published
+49035-11,49035,49035,CAINC5N,800,Transportation and warehousing,2024,125978.8,published
+49035-11,49035,49035,CAINC5N,900,Information,2024,293118.3,published
+49035-11,49035,49035,CAINC5N,1000,Finance and insurance,2024,841675.5,published
+49035-11,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,565069.6,published
+49035-11,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,1715771.1,published
+49035-11,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,78087.9,published
+49035-11,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,629421.3,published
+49035-11,49035,49035,CAINC5N,1500,Educational services,2024,364590.1,published
+49035-11,49035,49035,CAINC5N,1600,Health care and social assistance,2024,1943225.4,published
+49035-11,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,144037.1,published
+49035-11,49035,49035,CAINC5N,1800,Accommodation and food services,2024,361595.3,published
+49035-11,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,573519.8,published
+49035-11,49035,49035,CAINC5N,2001,Federal civilian,2024,150645.4,published
+49035-11,49035,49035,CAINC5N,2002,Military,2024,28658.2,published
+49035-11,49035,49035,CAINC5N,2011,State government,2024,666985.7,published
+49035-11,49035,49035,CAINC5N,2012,Local government,2024,333329.9,published
+49035-11,49035,49035,CAINC5N,81,Farm earnings,2024,1016.2,published
+49035-11,49035,49035,CAINC5N,50,Wages and salaries,2024,9967287.5,published
+49035-11,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,2026261.2,published
+49035-11,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,2049797.2,published
+49035-11,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,11645553.9,published
+49035-11,49035,49035,CAINC5N,2010,State and local,2024,1000315.6,published
+49035-11,49035,49035,CAINC5N,2000,Government and government enterprises,2024,1179619.2,published
+49035-11,49035,49035,CAINC5N,35,Earnings by place of work,2024,12826189.4,published
+49035-11,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,10189237.4,published
+49035-11,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,6399049.0,published
+49035-11,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1475912.7,published
+49035-11,49035,49035,CAINC4,50,Wages and salaries,2024,9967287.5,published
+49035-11,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,2026261.2,published
+49035-11,49035,49035,CAINC4,70,Proprietors' income 9/,2024,2049797.2,published
+49035-11,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,1950656.2,published
+49035-11,49035,49035,CAINC4,35,Earnings by place of work,2024,12826189.4,published
+49035-11,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,18538942.6,published
+49035-11,49035,49035,CAINC4,20,Population (persons) 3/,2024,182779.2,published
+49035-11,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,-1161039.3,published
+49035-11,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,101428.1,published
+49035-11,49035,49035,CAINC35,2110,Social Security benefits,2022,599347.9,published
+49035-11,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,12273.6,published
+49035-11,49035,49035,CAINC35,2210,Medicare benefits,2022,407025.4,published
+49035-11,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,260111.7,published
+49035-11,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,6855.0,published
+49035-11,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,16363.7,published
+49035-11,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,31433.9,published
+49035-11,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,36084.1,published
+49035-11,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,101395.2,published
+49035-11,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,7699.2,published
+49035-11,49035,49035,CAINC35,2500,Veterans' benefits,2022,57089.8,published
+49035-11,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,72088.9,published
+49035-11,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,59145.1,published
+49035-11,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,43910.7,published
+49035-11,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,35337.7,published
+49035-11,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,611621.5,published
+49035-11,49035,49035,CAINC35,2200,Medical benefits,2022,673992.1,published
+49035-11,49035,49035,CAINC35,2300,Income maintenance benefits,2022,185276.9,published
+49035-11,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1666913.5,published
+49035-11,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1746161.9,published
+49035-11,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,55.3,published
+49035-11,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,66.4,published
+49035-11,49035,49035,CAEMP25N,300,Utilities,2022,52.6,published
+49035-11,49035,49035,CAEMP25N,400,Construction,2022,12811.5,published
+49035-11,49035,49035,CAEMP25N,500,Manufacturing,2022,7516.4,published
+49035-11,49035,49035,CAEMP25N,600,Wholesale trade,2022,7166.0,published
+49035-11,49035,49035,CAEMP25N,700,Retail trade,2022,18465.8,published
+49035-11,49035,49035,CAEMP25N,800,Transportation and warehousing,2022,1910.3,published
+49035-11,49035,49035,CAEMP25N,900,Information,2022,2150.1,published
+49035-11,49035,49035,CAEMP25N,1000,Finance and insurance,2022,12243.1,published
+49035-11,49035,49035,CAEMP25N,1100,Real estate and rental and leasing,2022,13320.0,published
+49035-11,49035,49035,CAEMP25N,1200,"Professional, scientific, and technical services",2022,15359.2,published
+49035-11,49035,49035,CAEMP25N,1300,Management of companies and enterprises,2022,759.4,published
+49035-11,49035,49035,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,10519.7,published
+49035-11,49035,49035,CAEMP25N,1500,Educational services,2022,8499.6,published
+49035-11,49035,49035,CAEMP25N,1600,Health care and social assistance,2022,24731.4,published
+49035-11,49035,49035,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,3633.6,published
+49035-11,49035,49035,CAEMP25N,1800,Accommodation and food services,2022,9734.8,published
+49035-11,49035,49035,CAEMP25N,1900,Other services (except government and government enterprises),2022,9128.5,published
+49035-11,49035,49035,CAEMP25N,2001,Federal civilian,2022,993.4,published
+49035-11,49035,49035,CAEMP25N,2002,Military,2022,553.5,published
+49035-11,49035,49035,CAEMP25N,2011,State government,2022,5389.4,published
+49035-11,49035,49035,CAEMP25N,2012,Local government,2022,3961.6,published
+49035-11,49035,49035,CAEMP25N,70,Farm employment,2022,88.5,published
+49035-11,49035,49035,CAEMP25N,40,Proprietors employment,2022,36787.2,published
+49035-11,49035,49035,CAEMP25N,90,Private nonfarm employment,2022,158123.5,published
+49035-11,49035,49035,CAEMP25N,2010,State and local,2022,9350.9,published
+49035-11,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,10897.8,published
+49035-11,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,169109.9,published
+49035-11,49035,49035,CAEMP25N,20,Wage and salary employment,2022,132322.8,published
+49035-12,49035,49035,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,1842.7,published
+49035-12,49035,49035,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,289056.5,published
+49035-12,49035,49035,CAGDP2,10,Utilities,2024,15494.5,published
+49035-12,49035,49035,CAGDP2,11,Construction,2024,1092907.5,published
+49035-12,49035,49035,CAGDP2,12,Manufacturing,2024,1788369.3,published
+49035-12,49035,49035,CAGDP2,34,Wholesale trade,2024,930658.8,published
+49035-12,49035,49035,CAGDP2,35,Retail trade,2024,800129.3,published
+49035-12,49035,49035,CAGDP2,36,Transportation and warehousing,2024,891840.7,published
+49035-12,49035,49035,CAGDP2,45,Information,2024,316994.0,published
+49035-12,49035,49035,CAGDP2,51,Finance and insurance,2024,662418.1,published
+49035-12,49035,49035,CAGDP2,56,Real estate and rental and leasing,2024,1891038.7,published
+49035-12,49035,49035,CAGDP2,60,"Professional, scientific, and technical services",2024,427220.7,published
+49035-12,49035,49035,CAGDP2,64,Management of companies and enterprises,2024,160072.4,published
+49035-12,49035,49035,CAGDP2,65,Administrative and support and waste management and remediation services,2024,274358.5,published
+49035-12,49035,49035,CAGDP2,69,Educational services,2024,88225.7,published
+49035-12,49035,49035,CAGDP2,70,Health care and social assistance,2024,469388.8,published
+49035-12,49035,49035,CAGDP2,76,"Arts, entertainment, and recreation",2024,31023.6,published
+49035-12,49035,49035,CAGDP2,79,Accommodation and food services,2024,224011.9,published
+49035-12,49035,49035,CAGDP2,82,Other services (except government and government enterprises),2024,192304.4,published
+49035-12,49035,49035,CAGDP2,83,Government and government enterprises,2024,878393.9,published
+49035-12,49035,49035,CAGDP2,2,Private industries,2024,10547356.2,published
+49035-12,49035,49035,CAGDP2,1,All industry total,2024,11425750.2,published
+49035-12,49035,49035,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,1634.1,published
+49035-12,49035,49035,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,201793.0,published
+49035-12,49035,49035,CAGDP9,10,Utilities,2024,12157.1,published
+49035-12,49035,49035,CAGDP9,11,Construction,2024,721420.1,published
+49035-12,49035,49035,CAGDP9,12,Manufacturing,2024,1432605.7,published
+49035-12,49035,49035,CAGDP9,34,Wholesale trade,2024,634260.1,published
+49035-12,49035,49035,CAGDP9,35,Retail trade,2024,641604.1,published
+49035-12,49035,49035,CAGDP9,36,Transportation and warehousing,2024,683272.7,published
+49035-12,49035,49035,CAGDP9,45,Information,2024,338670.7,published
+49035-12,49035,49035,CAGDP9,51,Finance and insurance,2024,443548.2,published
+49035-12,49035,49035,CAGDP9,56,Real estate and rental and leasing,2024,1506686.2,published
+49035-12,49035,49035,CAGDP9,60,"Professional, scientific, and technical services",2024,412265.4,published
+49035-12,49035,49035,CAGDP9,64,Management of companies and enterprises,2024,129403.1,published
+49035-12,49035,49035,CAGDP9,65,Administrative and support and waste management and remediation services,2024,223510.9,published
+49035-12,49035,49035,CAGDP9,69,Educational services,2024,72868.0,published
+49035-12,49035,49035,CAGDP9,70,Health care and social assistance,2024,396066.6,published
+49035-12,49035,49035,CAGDP9,76,"Arts, entertainment, and recreation",2024,24038.6,published
+49035-12,49035,49035,CAGDP9,79,Accommodation and food services,2024,154941.8,published
+49035-12,49035,49035,CAGDP9,82,Other services (except government and government enterprises),2024,125711.3,published
+49035-12,49035,49035,CAGDP9,83,Government and government enterprises,2024,689398.1,published
+49035-12,49035,49035,CAGDP9,2,Private industries,2024,8048117.0,published
+49035-12,49035,49035,CAGDP9,1,All industry total,2024,8735340.9,published
+49035-12,49035,49035,CAINC5N,100,"Forestry, fishing, and related activities",2024,1419.7,published
+49035-12,49035,49035,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,231021.6,published
+49035-12,49035,49035,CAINC5N,300,Utilities,2024,14107.0,published
+49035-12,49035,49035,CAINC5N,400,Construction,2024,847844.9,published
+49035-12,49035,49035,CAINC5N,500,Manufacturing,2024,951545.5,published
+49035-12,49035,49035,CAINC5N,600,Wholesale trade,2024,456116.3,published
+49035-12,49035,49035,CAINC5N,700,Retail trade,2024,407238.8,published
+49035-12,49035,49035,CAINC5N,800,Transportation and warehousing,2024,568779.6,published
+49035-12,49035,49035,CAINC5N,900,Information,2024,147475.4,published
+49035-12,49035,49035,CAINC5N,1000,Finance and insurance,2024,178773.5,published
+49035-12,49035,49035,CAINC5N,1100,Real estate and rental and leasing,2024,89979.3,published
+49035-12,49035,49035,CAINC5N,1200,"Professional, scientific, and technical services",2024,358613.0,published
+49035-12,49035,49035,CAINC5N,1300,Management of companies and enterprises,2024,146816.8,published
+49035-12,49035,49035,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,226326.6,published
+49035-12,49035,49035,CAINC5N,1500,Educational services,2024,77624.6,published
+49035-12,49035,49035,CAINC5N,1600,Health care and social assistance,2024,415174.8,published
+49035-12,49035,49035,CAINC5N,1700,"Arts, entertainment, and recreation",2024,22223.4,published
+49035-12,49035,49035,CAINC5N,1800,Accommodation and food services,2024,144668.6,published
+49035-12,49035,49035,CAINC5N,1900,Other services (except government and government enterprises),2024,173966.5,published
+49035-12,49035,49035,CAINC5N,2001,Federal civilian,2024,175930.2,published
+49035-12,49035,49035,CAINC5N,2002,Military,2024,35151.0,published
+49035-12,49035,49035,CAINC5N,2011,State government,2024,297694.5,published
+49035-12,49035,49035,CAINC5N,2012,Local government,2024,223333.2,published
+49035-12,49035,49035,CAINC5N,81,Farm earnings,2024,895.1,published
+49035-12,49035,49035,CAINC5N,50,Wages and salaries,2024,4732047.1,published
+49035-12,49035,49035,CAINC5N,60,Supplements to wages and salaries,2024,961983.2,published
+49035-12,49035,49035,CAINC5N,70,Proprietors' income 7/,2024,714088.8,published
+49035-12,49035,49035,CAINC5N,90,Private nonfarm earnings,2024,5459715.8,published
+49035-12,49035,49035,CAINC5N,2010,State and local,2024,521027.8,published
+49035-12,49035,49035,CAINC5N,2000,Government and government enterprises,2024,732109.0,published
+49035-12,49035,49035,CAINC5N,35,Earnings by place of work,2024,6192719.9,published
+49035-12,49035,49035,CAINC4,45,Equals: Net earnings by place of residence,2024,6865458.2,published
+49035-12,49035,49035,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,1010593.2,published
+49035-12,49035,49035,CAINC4,36,Less: Contributions for government social insurance 5/,2024,700701.0,published
+49035-12,49035,49035,CAINC4,50,Wages and salaries,2024,4732047.1,published
+49035-12,49035,49035,CAINC4,60,Supplements to wages and salaries,2024,961983.2,published
+49035-12,49035,49035,CAINC4,70,Proprietors' income 9/,2024,714088.8,published
+49035-12,49035,49035,CAINC4,47,Plus: Personal current transfer receipts,2024,1256009.6,published
+49035-12,49035,49035,CAINC4,35,Earnings by place of work,2024,6192719.9,published
+49035-12,49035,49035,CAINC4,10,Personal income (thousands of dollars),2024,9132061.0,published
+49035-12,49035,49035,CAINC4,20,Population (persons) 3/,2024,157818.2,published
+49035-12,49035,49035,CAINC4,42,Plus: Adjustment for residence 6/,2024,1373439.3,published
+49035-12,49035,49035,CAINC4,30,Per capita personal income (dollars) 4/,2024,57864.4,published
+49035-12,49035,49035,CAINC35,2110,Social Security benefits,2022,310029.3,published
+49035-12,49035,49035,CAINC35,2120,Excluding Social Security benefits 1/,2022,6469.5,published
+49035-12,49035,49035,CAINC35,2210,Medicare benefits,2022,214547.9,published
+49035-12,49035,49035,CAINC35,2220,Public assistance medical care benefits 2/,2022,254577.7,published
+49035-12,49035,49035,CAINC35,2230,Military medical insurance benefits 3/,2022,4840.4,published
+49035-12,49035,49035,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,8903.8,published
+49035-12,49035,49035,CAINC35,2320,Earned Income Tax Credit (EITC),2022,17103.8,published
+49035-12,49035,49035,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,19634.1,published
+49035-12,49035,49035,CAINC35,2340,Other income maintenance benefits 4/,2022,55171.2,published
+49035-12,49035,49035,CAINC35,2400,Unemployment insurance compensation,2022,6341.2,published
+49035-12,49035,49035,CAINC35,2500,Veterans' benefits,2022,40311.8,published
+49035-12,49035,49035,CAINC35,2600,Education and training assistance 5/,2022,63843.2,published
+49035-12,49035,49035,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,52380.0,published
+49035-12,49035,49035,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,38888.1,published
+49035-12,49035,49035,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,31295.7,published
+49035-12,49035,49035,CAINC35,2100,Retirement and disability insurance benefits,2022,316498.8,published
+49035-12,49035,49035,CAINC35,2200,Medical benefits,2022,473966.0,published
+49035-12,49035,49035,CAINC35,2300,Income maintenance benefits,2022,100812.9,published
+49035-12,49035,49035,CAINC35,2000,Current transfer receipts of individuals from governments,2022,1054153.9,published
+49035-12,49035,49035,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,1124337.7,published
+49035-12,49035,49035,CAEMP25N,100,"Forestry, fishing, and related activities",2022,49.5,published
+49035-12,49035,49035,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,694.5,published
+49035-12,49035,49035,CAEMP25N,300,Utilities,2022,16.8,published
+49035-12,49035,49035,CAEMP25N,400,Construction,2022,8026.6,published
+49035-12,49035,49035,CAEMP25N,500,Manufacturing,2022,10095.6,published
+49035-12,49035,49035,CAEMP25N,600,Wholesale trade,2022,3849.4,published
+49035-12,49035,49035,CAEMP25N,700,Retail trade,2022,7764.8,published
+49035-12,49035,49035,CAEMP25N,800,Transportation and warehousing,2022,8761.3,published
+49035-12,49035,49035,CAEMP25N,900,Information,2022,1098.9,published
+49035-12,49035,49035,CAEMP25N,1000,Finance and insurance,2022,2641.6,published
+49035-12,49035,49035,CAEMP25N,1100,Real estate and rental and leasing,2022,2154.6,published
+49035-12,49035,49035,CAEMP25N,1200,"Professional, scientific, and technical services",2022,3261.0,published
+49035-12,49035,49035,CAEMP25N,1300,Management of companies and enterprises,2022,1450.3,published
+49035-12,49035,49035,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,3842.5,published
+49035-12,49035,49035,CAEMP25N,1500,Educational services,2022,1838.3,published
+49035-12,49035,49035,CAEMP25N,1600,Health care and social assistance,2022,5367.5,published
+49035-12,49035,49035,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,569.5,published
+49035-12,49035,49035,CAEMP25N,1800,Accommodation and food services,2022,3956.3,published
+49035-12,49035,49035,CAEMP25N,1900,Other services (except government and government enterprises),2022,2812.8,published
+49035-12,49035,49035,CAEMP25N,2001,Federal civilian,2022,1160.2,published
+49035-12,49035,49035,CAEMP25N,2002,Military,2022,678.9,published
+49035-12,49035,49035,CAEMP25N,2011,State government,2022,2405.4,published
+49035-12,49035,49035,CAEMP25N,2012,Local government,2022,2654.3,published
+49035-12,49035,49035,CAEMP25N,70,Farm employment,2022,79.2,published
+49035-12,49035,49035,CAEMP25N,40,Proprietors employment,2022,24721.0,published
+49035-12,49035,49035,CAEMP25N,90,Private nonfarm employment,2022,68251.5,published
+49035-12,49035,49035,CAEMP25N,2010,State and local,2022,5059.7,published
+49035-12,49035,49035,CAEMP25N,2000,Government and government enterprises,2022,6898.8,published
+49035-12,49035,49035,CAEMP25N,10,Total employment (number of jobs),2022,75229.5,published
+49035-12,49035,49035,CAEMP25N,20,Wage and salary employment,2022,50508.5,published
 49049-03,49049,49049,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,848.1,published
 49049-03,49049,49049,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,5845.5,published
 49049-03,49049,49049,CAGDP2,10,Utilities,2024,55190.6,published
