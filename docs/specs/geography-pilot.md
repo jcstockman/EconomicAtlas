@@ -497,7 +497,7 @@ counties whole and 188 counties as 625 pieces).
 
 **Downstream** as in 3.51 (`OLD_RELEASE=3.51 NEW_RELEASE=3.52`, old units in `regions/pilot/base351/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Salt Lake City metro (55 renamed, 14 community areas in new or regrouped sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Salt Lake City metro (55 renamed, 14 community areas in new or regrouped sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v616-v622 (seven parts, the viewer code last), 2027-01-01.
 
 ## Geography release 3.51 (2027-01-01): the Richmond review
 
