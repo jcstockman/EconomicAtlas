@@ -203,30 +203,30 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 05007-00102-05,22220,Southeast Rogers,4739,8999,460,0.53,0.051,0.097,Residential,Moderate
 05035-02,32820,West Memphis,8620,11172,2811,0.77,0.252,0.326,Residential,High
 05045-01,30780,Greenbrier,5147,12960,1883,0.4,0.145,0.366,Bedroom,High
-05045-02,30780,Northwest Conway,7637,12655,1476,0.6,0.117,0.193,Residential,High
+05045-02,30780,Conway (Centennial Valley),7637,12655,1476,0.6,0.117,0.193,Residential,High
 05045-05,30780,Vilonia,4014,14064,1278,0.29,0.091,0.318,Bedroom,High
 05053-01,30780,Sheridan,4462,7742,1945,0.58,0.251,0.436,Residential,High
 05085-01,30780,Cabot,9736,12698,2343,0.77,0.185,0.241,Residential,High
 05087-01,22220,Huntsville,3495,5827,1610,0.6,0.276,0.461,Residential,High
 05105-01,30780,Perryville,1041,3699,529,0.28,0.143,0.508,Bedroom,High
-05119-01501-05,30780,North Little Rock (Northwest),10786,10133,571,1.06,0.056,0.053,Balanced,Moderate
-05119-01501-06,30780,North Little Rock (Northeast),8055,8603,537,0.94,0.062,0.067,Balanced,Moderate
+05119-01501-05,30780,Levy & Amboy,10786,10133,571,1.06,0.056,0.053,Balanced,Moderate
+05119-01501-06,30780,Park Hill & Lakewood,8055,8603,537,0.94,0.062,0.067,Balanced,Moderate
 05119-01501-09,30780,Burns Park,58,48,0,1.21,0.0,0.0,Balanced,Very low
 05119-01501-10,30780,Little Rock Air Force Base,761,445,3,1.71,0.007,0.004,Job-rich,Very low
-05119-01502-01,30780,Far West Little Rock,8219,6967,579,1.18,0.083,0.07,Balanced,High
-05119-01502-02,30780,West Little Rock: Pebble Beach Park,10568,9909,900,1.07,0.091,0.085,Balanced,High
-05119-01502-03,30780,West Little Rock: Douglas Corner,18240,8558,702,2.13,0.082,0.038,Employment centre,High
-05119-01502-04,30780,West Little Rock: Breckenridge,23842,13759,1400,1.73,0.102,0.059,Job-rich,High
-05119-01502-05,30780,Northwest Little Rock,3624,5863,391,0.62,0.067,0.108,Residential,Moderate
-05119-01502-07,30780,Central Little Rock,44330,10785,2907,4.11,0.27,0.066,Employment centre,High
+05119-01502-01,30780,Chenal Valley & Pinnacle,8219,6967,579,1.18,0.083,0.07,Balanced,High
+05119-01502-02,30780,Pleasant Valley & Pleasant Ridge,10568,9909,900,1.07,0.091,0.085,Balanced,High
+05119-01502-03,30780,Rock Creek & Kanis,18240,8558,702,2.13,0.082,0.038,Employment centre,High
+05119-01502-04,30780,Breckenridge & Walnut Valley,23842,13759,1400,1.73,0.102,0.059,Job-rich,High
+05119-01502-05,30780,The Heights & Riverdale,3624,5863,391,0.62,0.067,0.108,Residential,Moderate
+05119-01502-07,30780,Downtown & Hillcrest,44330,10785,2907,4.11,0.27,0.066,Employment centre,High
 05119-01502-11,30780,UAMS & War Memorial Park,21553,129,48,167.08,0.372,0.002,Employment centre,High
 05119-01502-12,30780,Clinton National Airport,7049,383,24,18.4,0.063,0.003,Employment centre,Moderate
 05125-01,30780,Congo,3315,10044,542,0.33,0.054,0.163,Bedroom,Moderate
-05125-02,30780,Central Benton,4367,12797,715,0.34,0.056,0.164,Bedroom,Moderate
+05125-02,30780,Benton & Salem,4367,12797,715,0.34,0.056,0.164,Bedroom,Moderate
 05125-03,30780,Bryant,10516,10064,1144,1.04,0.114,0.109,Balanced,High
 05125-04,30780,Shannon Hills,523,4500,106,0.12,0.024,0.203,Bedroom,Very low
 05125-05,30780,Hot Springs Village,2522,7713,673,0.33,0.087,0.267,Bedroom,High
-05125-06,30780,South Benton,7536,4690,623,1.61,0.133,0.083,Job-rich,High
+05125-06,30780,Benton (Downtown),7536,4690,623,1.61,0.133,0.083,Job-rich,High
 05143-00201-01,22220,Central Springdale,13020,9248,1570,1.41,0.17,0.121,Job-rich,High
 05143-00201-02,22220,East Springdale,12455,5017,697,2.48,0.139,0.056,Employment centre,High
 05143-00201-04,22220,Southeast Springdale,9194,10661,596,0.86,0.056,0.065,Balanced,Moderate
@@ -6236,24 +6236,24 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 30460-SD004-03,30460,Wilmore,2101,3780,713,0.56,0.189,0.339,Residential,High
 30460-SD004-04,30460,Catnip,7528,6965,735,1.08,0.106,0.098,Balanced,High
 30780-SD001-01,30780,Alexander,524,3973,66,0.13,0.017,0.126,Bedroom,Very low
-30780-SD001-03,30780,East End (East),965,4665,273,0.21,0.059,0.283,Bedroom,Moderate
-30780-SD002-01,30780,Central Conway,17241,9498,1962,1.82,0.207,0.114,Job-rich,High
-30780-SD003-01,30780,Southeast Conway,13091,8318,1209,1.57,0.145,0.092,Job-rich,High
-30780-SD004-01,30780,Little Rock,3146,7376,372,0.43,0.05,0.118,Bedroom,Moderate
+30780-SD001-03,30780,East End,965,4665,273,0.21,0.059,0.283,Bedroom,Moderate
+30780-SD002-01,30780,Conway (Downtown & UCA),17241,9498,1962,1.82,0.207,0.114,Job-rich,High
+30780-SD003-01,30780,Conway (Central Baptist College),13091,8318,1209,1.57,0.145,0.092,Job-rich,High
+30780-SD004-01,30780,Roland & Ferndale,3146,7376,372,0.43,0.05,0.118,Bedroom,Moderate
 30780-SD004-02,30780,Maumelle,7415,10896,1002,0.68,0.092,0.135,Residential,High
 30780-SD004-04,30780,Gibson & North Pulaski,1789,4605,224,0.39,0.049,0.125,Bedroom,Moderate
 30780-SD004-05,30780,Landmark,13036,5643,650,2.31,0.115,0.05,Employment centre,High
-30780-SD004-06,30780,North Little Rock (West),12159,7632,742,1.59,0.097,0.061,Job-rich,High
+30780-SD004-06,30780,Argenta & Rose City,12159,7632,742,1.59,0.097,0.061,Job-rich,High
 30780-SD004-07,30780,Sherwood,8112,14665,1039,0.55,0.071,0.128,Residential,Moderate
-30780-SD004-08,30780,Jacksonville (North),692,3470,124,0.2,0.036,0.179,Bedroom,Low
-30780-SD004-09,30780,North Little Rock (East),18971,4321,403,4.39,0.093,0.021,Employment centre,High
-30780-SD004-10,30780,Jacksonville (South),7220,11904,1349,0.61,0.113,0.187,Residential,High
+30780-SD004-08,30780,Macon & Bayou Meto,692,3470,124,0.2,0.036,0.179,Bedroom,Low
+30780-SD004-09,30780,McAlmont & Galloway,18971,4321,403,4.39,0.093,0.021,Employment centre,High
+30780-SD004-10,30780,Jacksonville,7220,11904,1349,0.61,0.113,0.187,Residential,High
 30780-SD005-01,30780,Ward,681,3968,135,0.17,0.034,0.198,Bedroom,Low
 30780-SD005-02,30780,"Lonoke, Carlisle & England",5658,15593,2510,0.36,0.161,0.444,Bedroom,High
-30780-SD006-01,30780,South Little Rock: Rusty Pines,13916,12544,942,1.11,0.075,0.068,Balanced,Moderate
-30780-SD007-01,30780,Downtown Little Rock (West),12232,6554,504,1.87,0.077,0.041,Job-rich,Moderate
-30780-SD007-02,30780,South Little Rock: Base Line,8343,4585,293,1.82,0.064,0.035,Job-rich,Moderate
-30780-SD007-03,30780,Downtown Little Rock (East),12989,7397,515,1.76,0.07,0.04,Job-rich,Moderate
+30780-SD006-01,30780,Geyer Springs & Otter Creek,13916,12544,942,1.11,0.075,0.068,Balanced,Moderate
+30780-SD007-01,30780,John Barrow & Boyle Park,12232,6554,504,1.87,0.077,0.041,Job-rich,Moderate
+30780-SD007-02,30780,Wakefield & Baseline,8343,4585,293,1.82,0.064,0.035,Job-rich,Moderate
+30780-SD007-03,30780,Central High & Oak Forest,12989,7397,515,1.76,0.07,0.04,Job-rich,Moderate
 31055-00901-04,36540,Far West Omaha (North),6458,14325,601,0.45,0.042,0.093,Bedroom,Moderate
 31055-00901-05,36540,West Omaha (North),2574,8237,150,0.31,0.018,0.058,Bedroom,Very low
 31055-00901-06,36540,Northwest Omaha (West),7939,11195,472,0.71,0.042,0.059,Residential,Moderate
