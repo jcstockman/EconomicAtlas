@@ -1,0 +1,91 @@
+30780            Whole metro (no sub-metros)                     778k pp 0.34 pt 1 | D   -5 sd 43.4 | inc $  70k sd 0.31 | BA  33% own  65% | jobs/res 0.46
+  30780-D07        Benton, Bryant & Hot Springs Village            162k pp 0.26 pt 1 | D  -43 sd 15.2 | inc $  78k sd 0.16 | BA  28% own  79% | jobs/res 0.21
+    30780-SD009      Benton, Bryant & Sheridan                       111k pp 0.46 pt 1 | D  -40 sd 17.1 | inc $  75k sd 0.12 | BA  26% own  76% | jobs/res 0.25
+    30780-SD008      Hot Springs Village & Perryville                 51k pp 0.24 pt 1 | D  -51 sd  4.1 | inc $  84k sd 0.20 | BA  30% own  85% | jobs/res 0.13
+  30780-D09        Conway, Cabot & Vilonia                         211k pp 0.24 pt 1 | D  -39 sd 23.2 | inc $  70k sd 0.13 | BA  31% own  67% | jobs/res 0.29
+    30780-SD005      Cabot, Ward & Lonoke                             77k pp 0.46 pt 1 | D  -54 sd  3.4 | inc $  73k sd 0.06 | BA  22% own  75% | jobs/res 0.21
+    30780-SD002      Conway                                           74k pp 0.43 pt 1 | D   -8 sd  7.9 | inc $  64k sd 0.17 | BA  42% own  46% | jobs/res 0.50
+    30780-SD015      Vilonia & Greenbrier                             60k pp 0.29 pt 1 | D  -57 sd  4.2 | inc $  72k sd 0.02 | BA  27% own  83% | jobs/res 0.15
+  30780-D10        Little Rock                                     217k pp 0.36 pt 1 | D  +42 sd 29.6 | inc $  70k sd 0.41 | BA  44% own  55% | jobs/res 0.80
+    30780-SD012      Little Rock: Downtown, Central & South          122k pp 0.24 pt 1 | D  +63 sd 14.1 | inc $  56k sd 0.36 | BA  33% own  51% | jobs/res 1.06
+    30780-SD011      Little Rock: West                                95k pp 0.29 pt 1 | D  +14 sd 20.4 | inc $  88k sd 0.30 | BA  56% own  61% | jobs/res 0.48
+  30780-D08        North Little Rock, Sherwood & Jacksonville      188k pp 0.31 pt 1 | D  +12 sd 25.7 | inc $  64k sd 0.35 | BA  30% own  61% | jobs/res 0.47
+    30780-SD014      Jacksonville & Maumelle                          73k pp 0.30 pt 1 | D   -6 sd 20.6 | inc $  68k sd 0.31 | BA  30% own  65% | jobs/res 0.24
+    30780-SD013      North Little Rock & Sherwood                    115k pp 0.24 pt 1 | D  +22 sd 22.4 | inc $  62k sd 0.37 | BA  29% own  58% | jobs/res 0.62
+
+community areas 43 compass-suffix names 9 special 4
+sizes: sd [51, 60, 73, 74, 77, 95, 111, 115] ... [77, 95, 111, 115, 122]
+
+# community detail (2027-01-01)
+== 30780-D07 Benton, Bryant & Hot Springs Village
+  -- 30780-SD008 Hot Springs Village & Perryville
+     05105-01     Perryville                              10.3k D -58 $  57k 34.943,-92.881 | ['Conway', 'Little Rock: West', 'Vilonia & Greenbri']
+     05125-01     Congo                                   20.3k D -46 $  97k 34.727,-92.657 | ['Benton, Bryant & S', 'Little Rock: Downt', 'Little Rock: West']
+     05125-05     Hot Springs Village                     20.5k D -51 $  85k 34.634,-92.821 | ['Benton, Bryant & S']
+  -- 30780-SD009 Benton, Bryant & Sheridan
+     05125-03     Bryant                                  23.7k D -22 $  81k 34.614,-92.497 | ['Hot Springs Villag', 'Little Rock: Downt']
+     05125-04     Shannon Hills                           10.7k D -16 $  71k 34.590,-92.394 | ['Little Rock: Downt', 'North Little Rock ']
+     05125-02     Central Benton                          27.8k D -39 $  81k 34.590,-92.570 | ['Hot Springs Villag']
+     780-SD001-03 East End (East)                         10.9k D -57 $  77k 34.539,-92.326 | ['North Little Rock ']
+     05125-06     South Benton                            11.3k D -39 $  54k 34.519,-92.540 | ['Hot Springs Villag']
+     780-SD001-01 Alexander                                8.1k D -44 $  72k 34.541,-92.456 | ['Little Rock: Downt']
+     05053-01     Sheridan                                18.8k D -69 $  71k 34.292,-92.442 | ['Hot Springs Villag', 'North Little Rock ']
+== 30780-D08 North Little Rock, Sherwood & Jacksonville
+  -- 30780-SD013 North Little Rock & Sherwood
+     780-SD004-07 Sherwood                                30.7k D  -5 $  84k 34.843,-92.210 | ['Jacksonville & Mau']
+     119-01501-05 North Little Rock (Northwest)           22.6k D +28 $  51k 34.812,-92.286 | ['Jacksonville & Mau', 'Little Rock: West']
+     119-01501-06 North Little Rock (Northeast)           18.5k D  +7 $  80k 34.809,-92.248 | ['Jacksonville & Mau']
+     119-01501-09 Burns Park                               0.0k D  +0 $   0k 34.795,-92.313 | ['Jacksonville & Mau', 'Little Rock: West']
+     780-SD004-06 North Little Rock (West)                18.1k D +61 $  29k 34.761,-92.235 | ['Little Rock: Downt', 'Little Rock: West']
+     780-SD004-09 North Little Rock (East)                 9.3k D +37 $  60k 34.667,-92.128 | ['Cabot, Ward & Lono', 'Jacksonville & Mau', 'Little Rock: Downt']
+     780-SD004-05 Landmark                                15.4k D +30 $  55k 34.610,-92.251 | ['Benton, Bryant & S', 'Little Rock: Downt']
+  -- 30780-SD014 Jacksonville & Maumelle
+     780-SD004-08 Jacksonville (North)                     8.7k D -47 $  48k 34.959,-92.151 | ['Cabot, Ward & Lono', 'Vilonia & Greenbri']
+     119-01501-10 Little Rock Air Force Base               3.1k D  -9 $  64k 34.906,-92.139 | []
+     780-SD004-04 Gibson & North Pulaski                  10.1k D -27 $  71k 34.873,-92.305 | ['North Little Rock ', 'Vilonia & Greenbri']
+     780-SD004-02 Maumelle                                22.2k D  -5 $  97k 34.876,-92.407 | ['Little Rock: West', 'North Little Rock ', 'Vilonia & Greenbri']
+     780-SD004-10 Jacksonville (South)                    29.2k D +13 $  50k 34.867,-92.136 | ['Cabot, Ward & Lono', 'North Little Rock ']
+== 30780-D09 Conway, Cabot & Vilonia
+  -- 30780-SD002 Conway
+     05045-02     Northwest Conway                        29.8k D -12 $  72k 35.101,-92.500 | ['Hot Springs Villag', 'Vilonia & Greenbri']
+     780-SD002-01 Central Conway                          26.6k D  +2 $  50k 35.068,-92.494 | ['Vilonia & Greenbri']
+     780-SD003-01 Southeast Conway                        17.2k D -17 $  70k 35.055,-92.437 | ['Vilonia & Greenbri']
+  -- 30780-SD005 Cabot, Ward & Lonoke
+     780-SD005-01 Ward                                     9.7k D -63 $  70k 35.029,-91.934 | ['Jacksonville & Mau', 'Vilonia & Greenbri']
+     05085-01     Cabot                                   31.0k D -53 $  79k 34.970,-92.033 | ['Jacksonville & Mau']
+     780-SD005-02 Lonoke, Carlisle & England              35.9k D -52 $  70k 34.746,-91.889 | ['Jacksonville & Mau', 'North Little Rock ']
+  -- 30780-SD015 Vilonia & Greenbrier
+     05045-01     Greenbrier                              28.7k D -61 $  74k 35.234,-92.315 | ['Conway']
+     05045-05     Vilonia                                 31.8k D -53 $  71k 35.002,-92.339 | ['Cabot, Ward & Lono', 'Conway', 'Hot Springs Villag', 'Jacksonville & Mau', 'Little Rock: West']
+== 30780-D10 Little Rock
+  -- 30780-SD011 Little Rock: West
+     780-SD004-01 Little Rock                             15.5k D -14 $  80k 34.811,-92.589 | ['Hot Springs Villag', 'Little Rock: Downt', 'Vilonia & Greenbri']
+     119-01502-01 Far West Little Rock                    15.3k D  -6 $ 121k 34.809,-92.451 | ['Jacksonville & Mau', 'North Little Rock ', 'Vilonia & Greenbri']
+     119-01502-02 West Little Rock: Pebble Beach Park     21.8k D  +9 $ 106k 34.780,-92.425 | ['Little Rock: Downt']
+     119-01502-05 Northwest Little Rock                   12.5k D +27 $ 106k 34.779,-92.339 | ['Little Rock: Downt', 'North Little Rock ']
+     119-01502-04 West Little Rock: Breckenridge          30.1k D +38 $  56k 34.760,-92.400 | ['Little Rock: Downt']
+  -- 30780-SD012 Little Rock: Downtown, Central & South
+     119-01502-07 Central Little Rock                     23.2k D +59 $  77k 34.750,-92.292 | ['Little Rock: West', 'North Little Rock ']
+     119-01502-11 UAMS & War Memorial Park                 0.6k D +54 $   7k 34.748,-92.329 | ['Little Rock: West']
+     119-01502-12 Clinton National Airport                 0.5k D +60 $  42k 34.732,-92.221 | ['North Little Rock ']
+     780-SD007-03 Downtown Little Rock (East)             19.2k D +82 $  36k 34.726,-92.314 | ['Little Rock: West', 'North Little Rock ']
+     780-SD007-01 Downtown Little Rock (West)             15.9k D +73 $  38k 34.724,-92.369 | ['Little Rock: West']
+     119-01502-03 West Little Rock: Douglas Corner        17.3k D +34 $  93k 34.720,-92.404 | ['Little Rock: West']
+     780-SD007-02 South Little Rock: Base Line            13.9k D +69 $  37k 34.681,-92.329 | ['North Little Rock ']
+     780-SD006-01 South Little Rock: Rusty Pines          30.9k D +63 $  48k 34.672,-92.379 | ['Benton, Bryant & S', 'Hot Springs Villag', 'Little Rock: West', 'North Little Rock ']
+D07-D09 touch: True
+
+# tested groupings
+Jacksonville, Sherwood & North Pulaski          82k pp 0.42 pt 1 D  -6 sd 19.5 inc sd 0.25
+North Little Rock & Maumelle                    81k pp 0.22 pt 1 D +22 sd 24.5 inc sd 0.46
+  D08 north shore                              163k pp 0.41 pt 1 D  +8 sd 26.1 inc sd 0.37
+Downtown & Central LR                           76k pp 0.25 pt 1 D +62 sd 17.5 inc sd 0.41
+South LR, Landmark & SE Pulaski                 70k pp 0.32 pt 1 D +53 sd 15.6 inc sd 0.16
+  alt: airport with downtown                    70k pp 0.32 pt 1 D +53 sd 15.6 inc sd 0.16
+  D10 new                                      241k pp 0.26 pt 1 D +41 sd 28.2 inc sd 0.39
+Pulaski sub-metro                              405k pp 0.33 pt 1 D +28 sd 31.6 inc sd 0.39
+Outer sub-metro                                373k pp 0.14 pt 1 D -41 sd 20.2 inc sd 0.15
+A2 Jacksonville, Sherwood & NLR NE              90k pp 0.33 pt 1 D  -1 sd 17.2 inc sd 0.26
+B2 Maumelle, Gibson & NLR W/NW                  73k pp 0.31 pt 1 D +19 sd 30.6 inc sd 0.46
+A3 Jacksonville, Sherwood, Gibson, NLR NE      100k pp 0.43 pt 1 D  -3 sd 18.2 inc sd 0.24
+B3 Maumelle & NLR W/NW                          63k pp 0.23 pt 1 D +26 sd 26.3 inc sd 0.49

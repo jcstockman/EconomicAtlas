@@ -466,6 +466,34 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.49 (2027-01-01): the Little Rock review (names only)
+
+Source: the metro-by-metro review of Little Rock-North Little Rock-Conway, AR (`regions/pilot/lrk_review/`: diagnostics,
+draft builder, naming pass, review page https://claude.ai/artifact/L1RVQZMqQfAHNLypqyptnx). Little Rock was one of four
+named metros under 1.5M given sub-metros. The draft had two sub-metros (Little Rock & Pulaski County 405k; Saline,
+Faulkner & Lonoke 373k), Landmark to the Little Rock district, Little Rock's downtown and south sub-district in two and
+the north shore regrouped. The owner saved "keep today, all names" and, asked, confirmed it: Little Rock keeps today's
+boundaries and no sub-metros, and leaves `MID_NAMED` in `regions/metros/check_metros.py` (spec note in
+`docs/specs/subregions-districts.md`). Edits in `regions/pilot/out80/edits/a_littlerock.csv` (`lrk_review/to_edits.py`,
+names only), checked and applied by `fix80.py` (23 edits, 0 errors, 0 new problems).
+
+**What changed**
+- **Names only:** 23 community names replaced, of 23 briefed (one naming agent), 15 flagged for a local check. The
+  "Downtown Little Rock (West/East)" areas are John Barrow & Boyle Park and Central High & Oak Forest, and the real downtown,
+  in "Central Little Rock", is Downtown & Hillcrest; obscure map points replaced (Pebble Beach Park, Douglas Corner, Rusty
+  Pines); the rural area called just "Little Rock" is Roland & Ferndale, Far West Little Rock is Chenal Valley & Pinnacle;
+  "North Little Rock (East)", mostly on the north bank, is McAlmont & Galloway; "Jacksonville (South)", the whole city, is
+  Jacksonville; downtown Benton is Benton (Downtown).
+- Sub-metros, districts, sub-districts and community-area boundaries unchanged.
+
+**Install** (`install80.sh`: `prep80.py`, `release30.py` with `GEO_VERSION=3.49 PILOT_OUT=out80r`, release, units, pops,
+`check_metros.py`). 0 tracts changed piece; frozen as pieces release 3.49. Result as in 3.48: 188 sub-metros, 712
+districts (705 outside Puerto Rico), 2,220 sub-districts, 13,681 community areas, 3,654 atlas units.
+
+**Downstream** as in 3.48 (`OLD_RELEASE=3.48 NEW_RELEASE=3.49`, old units in `regions/pilot/base348/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (0 re-cut units); indicator checks passed; every name change falls in the Little Rock metro (23 renamed, no boundary changed); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v598-v601 (four parts, the viewer code last), 2027-01-01.
+
 ## Geography release 3.48 (2027-01-01): the Memphis review
 
 Source: the metro-by-metro review of Memphis, TN-MS-AR (`regions/pilot/mem_review/`: diagnostics, draft builder, naming
