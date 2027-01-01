@@ -499,7 +499,7 @@ counties whole and 189 counties as 630 pieces).
 restarted during the second downstream step; its half-written outputs were reset to the last commit and the step re-run in
 full.
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every change falls in the Birmingham metro (38 renamed, 4 community areas in a new sub-district); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every change falls in the Birmingham metro (38 renamed, 4 community areas in a new sub-district); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v630-v636 (seven parts, the viewer code last), 2027-01-01.
 
 ## Geography release 3.53 (2027-01-01): the Fresno review
 
