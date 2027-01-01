@@ -222,10 +222,12 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 21340-D07,21340,"El Paso, TX",,Lower Valley & Horizon City,curated,kept,181882,2,True,0.2009,False,"Horizon City, Fabens & Tornillo; Socorro, San Elizario & Sparks",2,0
 22220-D02,22220,"Fayetteville-Springdale-Rogers, AR",,Benton County,curated,kept,328687,1,True,0.6412,False,"Siloam Springs, Centerton & Lowell; Rogers; Bella Vista; Bentonville",4,0
 22220-D03,22220,"Fayetteville-Springdale-Rogers, AR",,"Fayetteville, Springdale & Madison County",curated,kept,293490,3,True,0.6172,False,"Fayetteville; Springdale & Tontitown; Prairie Grove, Farmington & Huntsville",3,0
-23420-D09,23420,"Fresno, CA",,"Southeast Fresno, Clovis & Sanger",curated,kept,466593,1,True,0.3221,False,"Fresno: Roosevelt & McLane; Clovis; Sanger, Reedley & Orange Cove; Fresno: Hoover & McLane",4,0
-23420-D10,23420,"Fresno, CA",,Central & North Fresno,curated,kept,368887,1,True,0.4467,False,"Fresno: Downtown, Fresno High & West; Fresno: Woodward Park & Hoover; Fresno: Bullard & Highway City",3,0
-23420-D11,23420,"Fresno, CA",,"Kerman, Coalinga & Selma",curated,kept,199976,1,True,0.3341,False,"Kerman, Coalinga & Mendota; Selma, Kingsburg, Parlier & Fowler",2,0
+23420-D09,23420,"Fresno, CA",,"Clovis, Sanger & Reedley",curated,3.53 geography review,236958,1,True,0.2417,False,"Clovis; Sanger, Reedley & Orange Cove",2,0
+23420-D10,23420,"Fresno, CA",,North Fresno,curated,3.53 geography review,203786,1,True,0.2844,False,Fresno: Woodward Park & Hoover; Fresno: Bullard & Highway City,2,0
+23420-D11,23420,"Fresno, CA",,"Kerman, Coalinga & Selma",curated,kept,189943,1,True,0.3394,False,"Kerman, Coalinga & Mendota; Selma, Kingsburg, Parlier & Fowler",2,0
 23420-D12,23420,"Fresno, CA",,Madera County,curated,kept,167927,1,True,0.3977,False,"Madera & Chowchilla; Oakhurst, Coarsegold & Parksdale",2,0
+23420-D13,23420,"Fresno, CA",,Southeast Fresno,curated,3.53 geography review,229635,1,True,0.2023,False,Fresno: Roosevelt & Downtown East; Fresno: McLane & Sunnyside; Fresno: Hoover & McLane,3,0
+23420-D14,23420,"Fresno, CA",,Downtown & West Fresno,curated,3.53 geography review,175134,1,True,0.2596,False,"Fresno: Fresno High, Roeding & Downtown; West Fresno: Pratton & Bullard",2,0
 24340-D06,24340,"Grand Rapids-Wyoming-Kentwood, MI",,Ottawa County,curated,kept,334304,2,True,0.4523,False,"Jenison, Allendale & Hudsonville; Walker, Grand Haven & Spring Lake; Holland & Park Township",3,0
 24340-D08,24340,"Grand Rapids-Wyoming-Kentwood, MI",,"Grand Rapids, Wyoming & Kentwood",curated,kept,448677,1,True,0.5767,False,Grand Rapids; Wyoming & Grandville; Forest Hills & East Grand Rapids; Kentwood; Cutlerville & Byron Center,5,0
 24340-D09,24340,"Grand Rapids-Wyoming-Kentwood, MI",,"Outer Kent, Ionia & Montcalm",curated,kept,400664,4,True,0.3387,False,"Plainfield, Rockford & Cannon; Montcalm County; Ionia County; Barry County; Gaines, Caledonia & Cascade; Sparta, Comstock Park & Cedar Springs",6,0
@@ -597,12 +599,12 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 41180-D23,41180,"St. Louis, MO-IL",41180-S06,Central County,curated,kept,222445,1,True,0.3038,False,"Kirkwood, Webster Groves & Maplewood; University City, Clayton & Richmond Heights; Creve Coeur, Ladue & Olivette",3,0
 41180-D24,41180,"St. Louis, MO-IL",41180-S04,"St. Charles, St. Peters & Harvester",curated,kept,220079,1,True,0.2201,False,St. Charles; Weldon Spring & Harvester; St. Peters,3,0
 41180-D25,41180,"St. Louis, MO-IL",41180-S07,Belleville & East St. Louis,curated,kept,147949,1,True,0.2993,True,"Belleville, Swansea & Fairview Heights; East St. Louis, Cahokia & Caseyville",2,0
-41620-D06,41620,"Salt Lake City-Murray, UT",,"West Jordan, Magna & Tooele",curated,3.52 geography review,245728,2,True,0.186,False,West Jordan; Tooele County; Magna & Oquirrh,3,0
-41620-D07,41620,"Salt Lake City-Murray, UT",,Salt Lake City,curated,3.52 geography review,211933,1,True,0.4364,False,Salt Lake City: Downtown & West Side; Salt Lake City: Sugar House & Avenues,2,0
+41620-D06,41620,"Salt Lake City-Murray, UT",,"West Jordan, Magna & Tooele",curated,kept,245728,2,True,0.186,False,West Jordan; Tooele County; Magna & Oquirrh,3,0
+41620-D07,41620,"Salt Lake City-Murray, UT",,Salt Lake City,curated,kept,211933,1,True,0.4364,False,Salt Lake City: Downtown & West Side; Salt Lake City: Sugar House & Avenues,2,0
 41620-D08,41620,"Salt Lake City-Murray, UT",,"South Jordan, Herriman & Riverton",curated,kept,216599,1,True,0.1575,False,South Jordan; Herriman; Riverton & Bluffdale,3,0
 41620-D09,41620,"Salt Lake City-Murray, UT",,"Sandy, Draper & Midvale",curated,kept,216695,1,True,0.2645,False,Cottonwood Heights & East Sandy; Sandy & Draper; Midvale & North Sandy,3,0
-41620-D10,41620,"Salt Lake City-Murray, UT",,"West Valley, Kearns & Taylorsville",curated,3.52 geography review,234123,1,True,0.2386,False,West Valley City; Kearns & West Valley City (West); Taylorsville,3,0
-41620-D11,41620,"Salt Lake City-Murray, UT",,"Millcreek, Murray & Holladay",curated,3.52 geography review,183299,1,True,0.2099,False,Millcreek & South Salt Lake; Murray & Holladay,2,0
+41620-D10,41620,"Salt Lake City-Murray, UT",,"West Valley, Kearns & Taylorsville",curated,kept,234123,1,True,0.2386,False,West Valley City; Kearns & West Valley City (West); Taylorsville,3,0
+41620-D11,41620,"Salt Lake City-Murray, UT",,"Millcreek, Murray & Holladay",curated,kept,183299,1,True,0.2099,False,Millcreek & South Salt Lake; Murray & Holladay,2,0
 41700-D19,41700,"San Antonio-New Braunfels, TX",41700-S04,San Antonio: North Side & Alamo Heights,curated,kept,488933,1,True,0.3324,False,San Antonio: Northeast Side; San Antonio: Far North Side; San Antonio: Stone Oak; Alamo Heights & Fort Sam Houston,4,0
 41700-D20,41700,"San Antonio-New Braunfels, TX",41700-S05,"San Antonio: Downtown, Westside & Southeast",curated,kept,422543,1,True,0.3162,False,"San Antonio: Southeast & Brooks; San Antonio: Near North & North Central; San Antonio: Downtown, Eastside & Westside",3,0
 41700-D21,41700,"San Antonio-New Braunfels, TX",41700-S05,"Southwest Side, Lackland & Macdona",curated,kept,398756,1,True,0.125,False,"San Antonio: Westside & Southwest Side; Macdona & Southwest Bexar County; Lackland, Port San Antonio & Far West",3,0
