@@ -554,13 +554,13 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 39580-D16,39580,"Raleigh-Cary, NC",,"Raleigh: Downtown, South & Garner",curated,kept,300127,1,True,0.2913,False,"Raleigh: Southeast, South & East; Raleigh: West Raleigh & Mordecai; Garner",3,0
 39900-D04,39900,"Reno, NV",,"Reno, Incline Village & Lyon County",curated,kept,395120,3,True,0.6574,False,"Reno: West & Northwest; Reno: Downtown, Midtown & Airport; Lyon & Storey Counties; Reno: South Reno & Southeast; Incline Village & Washoe Valley",5,0
 39900-D05,39900,"Reno, NV",,"Sparks, Sun Valley & North Valleys",curated,kept,183614,1,True,0.277,False,"Sparks & Sun Valley; Lemmon Valley, Stead & Cold Springs",2,0
-40060-D12,40060,"Richmond, VA",,Tri-Cities,curated,3.51 geography review,209927,8,True,0.3677,False,"Petersburg, Colonial Heights & Dinwiddie; Chester, Hopewell & Enon; Prince George, Fort Lee & Sussex",3,0
-40060-D13,40060,"Richmond, VA",,City of Richmond,curated,3.51 geography review,237257,1,True,0.352,False,Richmond: East End & South Side; Richmond: The Fan & Northside,2,0
-40060-D14,40060,"Richmond, VA",,Western Henrico,curated,3.51 geography review,208727,1,True,0.2855,False,"Lakeside, Laurel & Dumbarton; Tuckahoe & Gayton; Short Pump, Wyndham & Innsbrook",3,0
-40060-D15,40060,"Richmond, VA",,"Hanover, New Kent, Goochland & Powhatan",curated,3.51 geography review,246215,7,True,0.2692,False,"Powhatan, Goochland & Amelia; Ashland & Atlee; Mechanicsville; West Point & New Kent",4,0
-40060-D16,40060,"Richmond, VA",,North Chesterfield,curated,3.51 geography review,197804,1,True,0.1671,False,"Meadowbrook, Manchester & Bellwood; Midlothian, Bon Air & Robious",2,0
-40060-D17,40060,"Richmond, VA",,Southwest Chesterfield,curated,3.51 geography review,155360,1,True,0.1586,True,"Brandermill, Otterdale & Swift Creek; Afton, Greenbriar & Ettrick",2,0
-40060-D18,40060,"Richmond, VA",,Eastern & Northern Henrico,curated,3.51 geography review,134048,1,True,0.1638,True,Highland Springs & Sandston; Glen Allen & Chamberlayne,2,0
+40060-D12,40060,"Richmond, VA",,Tri-Cities,curated,kept,209927,8,True,0.3677,False,"Petersburg, Colonial Heights & Dinwiddie; Chester, Hopewell & Enon; Prince George, Fort Lee & Sussex",3,0
+40060-D13,40060,"Richmond, VA",,City of Richmond,curated,kept,237257,1,True,0.352,False,Richmond: East End & South Side; Richmond: The Fan & Northside,2,0
+40060-D14,40060,"Richmond, VA",,Western Henrico,curated,kept,208727,1,True,0.2855,False,"Lakeside, Laurel & Dumbarton; Tuckahoe & Gayton; Short Pump, Wyndham & Innsbrook",3,0
+40060-D15,40060,"Richmond, VA",,"Hanover, New Kent, Goochland & Powhatan",curated,kept,246215,7,True,0.2692,False,"Powhatan, Goochland & Amelia; Ashland & Atlee; Mechanicsville; West Point & New Kent",4,0
+40060-D16,40060,"Richmond, VA",,North Chesterfield,curated,kept,197804,1,True,0.1671,False,"Meadowbrook, Manchester & Bellwood; Midlothian, Bon Air & Robious",2,0
+40060-D17,40060,"Richmond, VA",,Southwest Chesterfield,curated,kept,155360,1,True,0.1586,True,"Brandermill, Otterdale & Swift Creek; Afton, Greenbriar & Ettrick",2,0
+40060-D18,40060,"Richmond, VA",,Eastern & Northern Henrico,curated,kept,134048,1,True,0.1638,True,Highland Springs & Sandston; Glen Allen & Chamberlayne,2,0
 40140-D29,40140,"Riverside-San Bernardino-Ontario, CA",40140-S08,"Corona, Jurupa Valley & Eastvale",curated,kept,430217,1,True,0.1848,False,Corona; Eastvale & Norco; Jurupa Valley,3,0
 40140-D30,40140,"Riverside-San Bernardino-Ontario, CA",40140-S08,City of Riverside,curated,kept,320331,1,True,0.2322,False,"Riverside: La Sierra, Arlanza & Downtown; Riverside: Orangecrest & Mission Grove; Riverside: Central & East",3,0
 40140-D31,40140,"Riverside-San Bernardino-Ontario, CA",40140-S07,"Ontario, Rancho Cucamonga & Chino",curated,kept,671689,1,True,0.2802,False,Rancho Cucamonga; Chino & Chino Hills; Ontario; Upland & Montclair,4,0
@@ -597,10 +597,12 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 41180-D23,41180,"St. Louis, MO-IL",41180-S06,Central County,curated,kept,222445,1,True,0.3038,False,"Kirkwood, Webster Groves & Maplewood; University City, Clayton & Richmond Heights; Creve Coeur, Ladue & Olivette",3,0
 41180-D24,41180,"St. Louis, MO-IL",41180-S04,"St. Charles, St. Peters & Harvester",curated,kept,220079,1,True,0.2201,False,St. Charles; Weldon Spring & Harvester; St. Peters,3,0
 41180-D25,41180,"St. Louis, MO-IL",41180-S07,Belleville & East St. Louis,curated,kept,147949,1,True,0.2993,True,"Belleville, Swansea & Fairview Heights; East St. Louis, Cahokia & Caseyville",2,0
-41620-D06,41620,"Salt Lake City-Murray, UT",,"West Valley, West Jordan & Tooele",curated,kept,479851,2,True,0.3381,False,West Valley City & Kearns; West Jordan & Magna; Tooele County; Taylorsville,4,0
-41620-D07,41620,"Salt Lake City-Murray, UT",,"Salt Lake City, Millcreek & Murray",curated,kept,395233,1,True,0.5347,False,Salt Lake City: Downtown & West Side; Millcreek & South Salt Lake; Salt Lake City: Sugar House & Avenues; Murray & Holladay,4,0
-41620-D08,41620,"Salt Lake City-Murray, UT",,"South Jordan, Herriman & Riverton",curated,kept,216599,1,True,0.1575,False,"Herriman, Riverton & Bluffdale; South Jordan",2,0
-41620-D09,41620,"Salt Lake City-Murray, UT",,"Sandy, Draper & Midvale",curated,kept,216694,1,True,0.2645,False,Sandy & Cottonwood Heights; Draper; Midvale,3,0
+41620-D06,41620,"Salt Lake City-Murray, UT",,"West Jordan, Magna & Tooele",curated,3.52 geography review,245728,2,True,0.186,False,West Jordan; Tooele County; Magna & Oquirrh,3,0
+41620-D07,41620,"Salt Lake City-Murray, UT",,Salt Lake City,curated,3.52 geography review,211933,1,True,0.4364,False,Salt Lake City: Downtown & West Side; Salt Lake City: Sugar House & Avenues,2,0
+41620-D08,41620,"Salt Lake City-Murray, UT",,"South Jordan, Herriman & Riverton",curated,kept,216599,1,True,0.1575,False,South Jordan; Herriman; Riverton & Bluffdale,3,0
+41620-D09,41620,"Salt Lake City-Murray, UT",,"Sandy, Draper & Midvale",curated,kept,216695,1,True,0.2645,False,Cottonwood Heights & East Sandy; Sandy & Draper; Midvale & North Sandy,3,0
+41620-D10,41620,"Salt Lake City-Murray, UT",,"West Valley, Kearns & Taylorsville",curated,3.52 geography review,234123,1,True,0.2386,False,West Valley City; Kearns & West Valley City (West); Taylorsville,3,0
+41620-D11,41620,"Salt Lake City-Murray, UT",,"Millcreek, Murray & Holladay",curated,3.52 geography review,183299,1,True,0.2099,False,Millcreek & South Salt Lake; Murray & Holladay,2,0
 41700-D19,41700,"San Antonio-New Braunfels, TX",41700-S04,San Antonio: North Side & Alamo Heights,curated,kept,488933,1,True,0.3324,False,San Antonio: Northeast Side; San Antonio: Far North Side; San Antonio: Stone Oak; Alamo Heights & Fort Sam Houston,4,0
 41700-D20,41700,"San Antonio-New Braunfels, TX",41700-S05,"San Antonio: Downtown, Westside & Southeast",curated,kept,422543,1,True,0.3162,False,"San Antonio: Southeast & Brooks; San Antonio: Near North & North Central; San Antonio: Downtown, Eastside & Westside",3,0
 41700-D21,41700,"San Antonio-New Braunfels, TX",41700-S05,"Southwest Side, Lackland & Macdona",curated,kept,398756,1,True,0.125,False,"San Antonio: Westside & Southwest Side; Macdona & Southwest Bexar County; Lackland, Port San Antonio & Far West",3,0

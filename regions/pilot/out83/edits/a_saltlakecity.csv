@@ -1,0 +1,73 @@
+flag,op,a,b,name,note
+ORL,new_sd,41620-SD008-01;41620-SD008-02;41620-SD008-03;41620-SD008-04;41620-SD008-05;49035-01-35014-03,41620-D06,Kearns & West Valley City (West),Salt Lake City review: P-SD-KE
+ORL,new_sd,41620-SD007-01;41620-SD007-02;41620-SD007-03,41620-D06,Magna & Oquirrh,Salt Lake City review: P-SD-MA
+ORL,new_sd,41620-SD005-01;41620-SD005-02;49035-02-35017-06,41620-D08,Riverton & Bluffdale,Salt Lake City review: P-SD-RB
+ORL,move_c,41620-SD006-02,41620-SD022,,Salt Lake City review
+ORL,move_c,49035-02-35009-02,41620-SD023,,Salt Lake City review
+ORL,rename,subdistrict,41620-SD014,West Jordan,Salt Lake City review
+ORL,rename,subdistrict,41620-SD015,West Valley City,Salt Lake City review
+ORL,rename,subdistrict,41620-SD021,Herriman,Salt Lake City review
+ORL,rename,subdistrict,41620-SD022,Midvale & North Sandy,Salt Lake City review
+ORL,rename,subdistrict,41620-SD023,Sandy & Draper,Salt Lake City review
+ORL,rename,subdistrict,41620-SD024,Cottonwood Heights & East Sandy,Salt Lake City review
+ORL,move_sd,NEWSD2,41620-D06,,Salt Lake City review
+ORL,move_sd,NEWSD3,41620-D08,,Salt Lake City review
+ORL,new_d,41620-SD013;41620-SD018,,"Millcreek, Murray & Holladay",Salt Lake City review: P-D-MM
+ORL,new_d,41620-SD015;41620-SD016;NEWSD1,,"West Valley, Kearns & Taylorsville",Salt Lake City review: P-D-WV
+ORL,rename,district,41620-D06,"West Jordan, Magna & Tooele",Salt Lake City review
+ORL,rename,district,41620-D07,Salt Lake City,Salt Lake City review
+ORL,rename,community,41620-SD013-01,Canyon Rim,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD013-02,East Millcreek & Olympus Cove,Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35015-02,Millcreek (Meadowbrook),Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35015-03,Millcreek (Millcreek Common),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD009-01,Capitol Hill & Gateway,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD010-01,Downtown & Ballpark,Salt Lake City naming pass
+ORL,rename,community,49035-01-35015-05,Murray (Fashion Place),Salt Lake City naming pass
+ORL,rename,community,49035-01-35015-06,Murray (Murray Park),Salt Lake City naming pass
+ORL,rename,community,49035-01-35015-07,Murray (Wheeler Farm),Salt Lake City naming pass
+ORL,rename,community,41620-SD010-03,East Central & University,Salt Lake City naming pass
+ORL,rename,community,41620-SD011-01,East Liberty Park,Salt Lake City naming pass
+ORL,rename,community,41620-SD011-02,Sugar House,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD011-03,Sugar House (Westminster),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD006-01,Midvale,Salt Lake City naming pass
+ORL,rename,community,41620-SD005-03,Draper (Lone Peak Parkway),Salt Lake City naming pass (check)
+ORL,rename,community,49035-02-35009-04,Draper (Corner Canyon),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD006-02,Historic Sandy & White City,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD006-03,Sandy (Dimple Dell),Salt Lake City naming pass
+ORL,rename,community,49035-03-35008-03,Sandy (Willow Creek),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD004-01,Daybreak (SoDa Row),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD004-02,Daybreak (Oquirrh Lake),Salt Lake City naming pass
+ORL,rename,community,41620-SD004-03,South Jordan (The District),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD004-04,South Jordan (Glenmoor),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD004-05,South Jordan (Towne Center),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD007-01,Magna (3500 South),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD007-02,Magna (Main Street),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD007-03,West Jordan (Copper Hills),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD007-05,West Jordan (Jordan Landing),Salt Lake City naming pass (check)
+ORL,rename,community,49035-03-35016-02,West Jordan (Bangerter Highway),Salt Lake City naming pass (check)
+ORL,rename,community,49035-03-35016-03,West Jordan (City Hall),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-01,Woodhaven & Oquirrh,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-02,West Hunter,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-03,Kearns (6200 South),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-04,Hunter (Hunter High),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-05,Hunter,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-06,West Granger,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD008-07,East Granger,Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35013-02,West Valley City (Lake Park),Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35013-03,Hunter (4700 South),Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35013-05,Granger,Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35013-06,Redwood & Chesterfield,Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35014-03,Kearns (Olympic Oval),Salt Lake City naming pass
+ORL,rename,community,41620-SD007-04,Bennion,Salt Lake City naming pass (check)
+ORL,rename,community,49035-01-35014-05,Taylorsville,Salt Lake City naming pass
+ORL,rename,community,41620-SD001-02,Grantsville,Salt Lake City naming pass
+ORL,rename,community,49045-03,Tooele (Overlake),Salt Lake City naming pass (check)
+ORL,rename,community,49045-04,Downtown Tooele,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD003-01,Herriman (Butterfield Canyon),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD003-02,Herriman (Rose Canyon),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD003-03,Herriman (Herriman High),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD003-04,Herriman (Towne Center),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD003-05,Herriman (Blackridge),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD003-06,Rosecrest,Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD005-01,Riverton (Riverton Hospital),Salt Lake City naming pass (check)
+ORL,rename,community,41620-SD005-02,Riverton (Riverton City Park),Salt Lake City naming pass (check)

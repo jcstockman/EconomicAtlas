@@ -1407,11 +1407,15 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 49035-01,49035,49035113311,"Salt Lake City, West Valley & Millcreek",retired,1.0,renamed 1.3.1 (was Salt Lake City & West Valley): local review; 3.0: retired in the geography 3.0 re-cut
 49035-02,49035,49035113012,"South Valley: South Jordan, Herriman & Draper",retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 49035-03,49035,49035114303,"West Jordan, North Sandy & Cottonwood Heights",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
-49035-04,49035,49035114303,"West Valley, West Jordan & Taylorsville",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
+49035-04,49035,49035114303,"West Valley, West Jordan & Taylorsville",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.52: retired in the geography 3.52 re-cut
 49035-05,49035,49035112827,Sandy & Midvale,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-49035-06,49035,49035104200,"Salt Lake City, Millcreek & Murray",active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
+49035-06,49035,49035104200,"Salt Lake City, Millcreek & Murray",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.52: retired in the geography 3.52 re-cut
 49035-07,49035,49035112402,"Sandy, Draper & Midvale",active,3.1,3.1: a district part of its county (geography release 3.1)
 49035-08,49035,49035112827,"Herriman, Riverton & Bluffdale & South Jordan",active,3.1,3.1: a district part of its county (geography release 3.1)
+49035-09,49035,49035113509,"West Valley, Kearns & Taylorsville",active,3.52,3.52: a district part of its county (geography release 3.52)
+49035-10,49035,49035104200,Salt Lake City,active,3.52,3.52: a district part of its county (geography release 3.52)
+49035-11,49035,49035111400,"Millcreek, Murray & Holladay",active,3.52,3.52: a district part of its county (geography release 3.52)
+49035-12,49035,49035114303,West Jordan & Magna & Oquirrh,active,3.52,3.52: a district part of its county (geography release 3.52)
 49049-01,49049,49049010120,"Spanish Fork, Springville & Eagle Mountain",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 49049-02,49049,49049010212,North Utah County,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 49049-03,49049,49049001802,Provo & Orem,active,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match)
