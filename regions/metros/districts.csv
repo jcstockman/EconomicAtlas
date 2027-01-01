@@ -66,9 +66,12 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 12940-D08,12940,"Baton Rouge, LA",,Ascension & Iberville,curated,kept,184404,3,True,0.3315,False,"Prairieville, Gonzales & St. Amant; Plaquemine, St. Gabriel & Pierre Part",2,0
 12940-D09,12940,"Baton Rouge, LA",,Denham Springs & Walker,curated,kept,165794,2,True,0.1896,False,Livingston Parish,1,0
 12940-D10,12940,"Baton Rouge, LA",,"Port Allen, Zachary & St. Francisville",curated,kept,126481,5,True,0.3103,False,"Zachary, Baker & the Felicianas; Port Allen, New Roads & Addis",2,0
-13820-D05,13820,"Birmingham, AL",,"North Jefferson, St. Clair & Walker",curated,kept,427256,4,True,0.3179,False,"Trussville, Center Point & Irondale; Pell City, Moody & Springville; Gardendale, Forestdale & Adamsville; Walker County; Blount County",5,0
-13820-D06,13820,"Birmingham, AL",,"Birmingham, Hoover & Bessemer",curated,kept,461988,1,True,0.6482,False,"Birmingham; Hoover; Vestavia Hills, Homewood & Mountain Brook; Bessemer, Fairfield & McCalla; Hueytown & Pleasant Grove",5,0
-13820-D07,13820,"Birmingham, AL",,"Shelby, Chilton & Bibb",curated,kept,308522,3,True,0.3495,False,"South Hoover, Pelham & Helena; Chilton & Bibb; Calera, Columbiana & Chelsea; Alabaster & Montevallo",4,0
+13820-D05,13820,"Birmingham, AL",,"Trussville, Gardendale & Hueytown",curated,3.54 geography review,250333,1,True,0.2127,False,"Trussville, Center Point & Irondale; Gardendale, Forestdale & Adamsville; Hueytown & Pleasant Grove",3,0
+13820-D06,13820,"Birmingham, AL",,Birmingham & Bessemer,curated,3.54 geography review,238434,1,True,0.4331,False,"Birmingham: East Lake & North Birmingham; Birmingham: Ensley, West End & Southside; Bessemer, Fairfield & McCalla",3,0
+13820-D07,13820,"Birmingham, AL",,North Shelby,curated,3.54 geography review,169515,1,True,0.2579,False,"South Hoover, Pelham & Helena; Alabaster & Montevallo",2,0
+13820-D08,13820,"Birmingham, AL",,"Walker, Blount & St. Clair",curated,3.54 geography review,223502,3,True,0.2614,False,"Pell City, Moody & Springville; Walker County; Blount County",3,0
+13820-D09,13820,"Birmingham, AL",,Over the Mountain & Hoover,curated,3.54 geography review,176975,1,True,0.3321,False,"Hoover; Vestavia Hills, Homewood & Mountain Brook",2,0
+13820-D10,13820,"Birmingham, AL",,"Calera, Columbiana, Chilton & Bibb",curated,3.54 geography review,139007,3,True,0.2327,True,"Chilton & Bibb; Calera, Columbiana & Chelsea",2,0
 14260-D04,14260,"Boise City, ID",,"Meridian, Eagle & Kuna",curated,kept,316497,2,True,0.3619,False,"Meridian; Eagle, Emmett & Star; Kuna & South Boise",3,0
 14260-D05,14260,"Boise City, ID",,Boise & Garden City,curated,kept,259962,2,True,0.6138,False,"Boise: Downtown, North End & Southeast; West Boise & Garden City",2,0
 14260-D06,14260,"Boise City, ID",,Caldwell & Middleton,curated,kept,144386,2,True,0.2971,False,"Caldwell, Middleton & Homedale",1,0
@@ -222,12 +225,12 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 21340-D07,21340,"El Paso, TX",,Lower Valley & Horizon City,curated,kept,181882,2,True,0.2009,False,"Horizon City, Fabens & Tornillo; Socorro, San Elizario & Sparks",2,0
 22220-D02,22220,"Fayetteville-Springdale-Rogers, AR",,Benton County,curated,kept,328687,1,True,0.6412,False,"Siloam Springs, Centerton & Lowell; Rogers; Bella Vista; Bentonville",4,0
 22220-D03,22220,"Fayetteville-Springdale-Rogers, AR",,"Fayetteville, Springdale & Madison County",curated,kept,293490,3,True,0.6172,False,"Fayetteville; Springdale & Tontitown; Prairie Grove, Farmington & Huntsville",3,0
-23420-D09,23420,"Fresno, CA",,"Clovis, Sanger & Reedley",curated,3.53 geography review,236958,1,True,0.2417,False,"Clovis; Sanger, Reedley & Orange Cove",2,0
-23420-D10,23420,"Fresno, CA",,North Fresno,curated,3.53 geography review,203786,1,True,0.2844,False,Fresno: Woodward Park & Hoover; Fresno: Bullard & Highway City,2,0
+23420-D09,23420,"Fresno, CA",,"Clovis, Sanger & Reedley",curated,kept,236958,1,True,0.2417,False,"Clovis; Sanger, Reedley & Orange Cove",2,0
+23420-D10,23420,"Fresno, CA",,North Fresno,curated,kept,203786,1,True,0.2844,False,Fresno: Woodward Park & Hoover; Fresno: Bullard & Highway City,2,0
 23420-D11,23420,"Fresno, CA",,"Kerman, Coalinga & Selma",curated,kept,189943,1,True,0.3394,False,"Kerman, Coalinga & Mendota; Selma, Kingsburg, Parlier & Fowler",2,0
 23420-D12,23420,"Fresno, CA",,Madera County,curated,kept,167927,1,True,0.3977,False,"Madera & Chowchilla; Oakhurst, Coarsegold & Parksdale",2,0
-23420-D13,23420,"Fresno, CA",,Southeast Fresno,curated,3.53 geography review,229635,1,True,0.2023,False,Fresno: Roosevelt & Downtown East; Fresno: McLane & Sunnyside; Fresno: Hoover & McLane,3,0
-23420-D14,23420,"Fresno, CA",,Downtown & West Fresno,curated,3.53 geography review,175134,1,True,0.2596,False,"Fresno: Fresno High, Roeding & Downtown; West Fresno: Pratton & Bullard",2,0
+23420-D13,23420,"Fresno, CA",,Southeast Fresno,curated,kept,229635,1,True,0.2023,False,Fresno: Roosevelt & Downtown East; Fresno: McLane & Sunnyside; Fresno: Hoover & McLane,3,0
+23420-D14,23420,"Fresno, CA",,Downtown & West Fresno,curated,kept,175134,1,True,0.2596,False,"Fresno: Fresno High, Roeding & Downtown; West Fresno: Pratton & Bullard",2,0
 24340-D06,24340,"Grand Rapids-Wyoming-Kentwood, MI",,Ottawa County,curated,kept,334304,2,True,0.4523,False,"Jenison, Allendale & Hudsonville; Walker, Grand Haven & Spring Lake; Holland & Park Township",3,0
 24340-D08,24340,"Grand Rapids-Wyoming-Kentwood, MI",,"Grand Rapids, Wyoming & Kentwood",curated,kept,448677,1,True,0.5767,False,Grand Rapids; Wyoming & Grandville; Forest Hills & East Grand Rapids; Kentwood; Cutlerville & Byron Center,5,0
 24340-D09,24340,"Grand Rapids-Wyoming-Kentwood, MI",,"Outer Kent, Ionia & Montcalm",curated,kept,400664,4,True,0.3387,False,"Plainfield, Rockford & Cannon; Montcalm County; Ionia County; Barry County; Gaines, Caledonia & Cascade; Sparta, Comstock Park & Cedar Springs",6,0
