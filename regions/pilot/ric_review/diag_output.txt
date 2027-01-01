@@ -1,0 +1,150 @@
+40060            Whole metro (no sub-metros)                    1389k pp 0.28 pt 1 | D  +17 sd 36.2 | inc $  95k sd 0.35 | BA  41% own  68% | jobs/res 0.48
+  40060-D12        Chesterfield & Tri-Cities                       563k pp 0.27 pt 1 | D   +9 sd 24.6 | inc $  97k sd 0.32 | BA  37% own  72% | jobs/res 0.37
+    40060-SD015      Brandermill, Swift Creek & Ettrick              155k pp 0.35 pt 1 | D   -1 sd  9.6 | inc $ 121k sd 0.21 | BA  46% own  84% | jobs/res 0.23
+    40060-SD018      Chester, Hopewell & Enon                         67k pp 0.14 pt 1 | D   +6 sd  5.7 | inc $  86k sd 0.29 | BA  28% own  68% | jobs/res 0.64
+    40060-SD017      Meadowbrook, Manchester & Bellwood              120k pp 0.31 pt 1 | D  +28 sd 12.3 | inc $  81k sd 0.21 | BA  31% own  68% | jobs/res 0.29
+    40060-SD016      Midlothian, Bon Air & Robious                    78k pp 0.50 pt 1 | D  +11 sd  8.9 | inc $ 125k sd 0.24 | BA  61% own  78% | jobs/res 0.54
+    40060-SD002      Petersburg, Colonial Heights & Dinwiddie         81k pp 0.41 pt 2 | D  +14 sd 49.1 | inc $  68k sd 0.22 | BA  24% own  60% | jobs/res 0.38
+    40060-SD004      Prince George, Fort Lee & Sussex                 61k pp 0.24 pt 1 | D   -6 sd 21.3 | inc $  80k sd 0.13 | BA  22% own  65% | jobs/res 0.34
+  40060-D13        Richmond, Eastern Henrico & Mechanicsville      420k pp 0.24 pt 1 | D  +37 sd 45.6 | inc $  79k sd 0.35 | BA  39% own  60% | jobs/res 0.55
+    40060-SD021      Highland Springs & Sandston                      71k pp 0.42 pt 1 | D  +45 sd 14.6 | inc $  73k sd 0.26 | BA  27% own  69% | jobs/res 0.35
+    40060-SD022      Mechanicsville                                   57k pp 0.28 pt 1 | D  -34 sd  7.7 | inc $ 108k sd 0.15 | BA  36% own  81% | jobs/res 0.44
+    40060-SD019      Richmond: East End & South Side                 130k pp 0.27 pt 1 | D  +71 sd 10.0 | inc $  58k sd 0.23 | BA  33% own  44% | jobs/res 0.39
+    40060-SD020      Richmond: The Fan & Northside                   107k pp 0.37 pt 1 | D  +65 sd 18.4 | inc $  82k sd 0.35 | BA  61% own  46% | jobs/res 1.10
+    40060-SD023      West Point & New Kent                            54k pp 0.25 pt 1 | D  -34 sd  5.2 | inc $ 103k sd 0.22 | BA  30% own  89% | jobs/res 0.22
+  40060-D14        Western Henrico, Hanover & Goochland            406k pp 0.23 pt 1 | D   +8 sd 30.2 | inc $ 108k sd 0.33 | BA  49% own  72% | jobs/res 0.57
+    40060-SD024      Ashland & Atlee                                  59k pp 0.42 pt 1 | D  -18 sd  7.6 | inc $ 119k sd 0.24 | BA  50% own  84% | jobs/res 0.55
+    40060-SD027      Glen Allen & Chamberlayne                        63k pp 0.29 pt 1 | D  +51 sd 21.6 | inc $  77k sd 0.12 | BA  35% own  69% | jobs/res 0.43
+    40060-SD026      Lakeside, Laurel & Dumbarton                     76k pp 0.43 pt 1 | D  +25 sd  8.7 | inc $  76k sd 0.15 | BA  42% own  52% | jobs/res 0.95
+    40060-SD009      Powhatan, Goochland & Amelia                     75k pp 0.33 pt 1 | D  -34 sd 12.8 | inc $ 108k sd 0.21 | BA  36% own  88% | jobs/res 0.40
+    40060-SD005      Short Pump, Wyndham & Innsbrook                  64k pp 0.31 pt 1 | D  +16 sd  0.7 | inc $ 159k sd 0.21 | BA  75% own  69% | jobs/res 0.83
+    40060-SD025      Tuckahoe & Gayton                                69k pp 0.36 pt 1 | D  +13 sd  3.0 | inc $ 116k sd 0.32 | BA  59% own  69% | jobs/res 0.23
+
+community areas 83 compass-suffix names 19 special 4
+sizes: sd [54, 57, 59, 61, 63, 64, 67, 69] ... [81, 107, 120, 130, 155]
+
+# community detail (2027-01-01)
+== 40060-D12 Chesterfield & Tri-Cities
+  -- 40060-SD002 Petersburg, Colonial Heights & Dinwiddie
+     51570-01     Colonial Heights                        18.7k D -32 $  76k 37.265,-77.398 | ['Brandermill, Swift', 'Chester, Hopewell ']
+     51730-01     Petersburg                              33.7k D +73 $  51k 37.205,-77.391 | ['Brandermill, Swift', 'Chester, Hopewell ', 'Prince George, For']
+     060-SD002-02 Burgess (Southeast)                     11.0k D -24 $  75k 37.082,-77.545 | ['Prince George, For']
+     060-SD002-01 Burgess (Northwest)                     17.9k D -22 $  86k 37.072,-77.779 | ['Brandermill, Swift', 'Powhatan, Goochlan', 'Prince George, For']
+     51053-02     Fort Pickett                             0.0k D  +0 $   0k 37.051,-77.871 | []
+  -- 40060-SD004 Prince George, Fort Lee & Sussex
+     51036-01     Roaches Corner                           6.6k D +11 $  75k 37.363,-77.079 | ['Chester, Hopewell ', 'Highland Springs &', 'West Point & New K']
+     060-SD004-01 Prince George (North)                   11.9k D  -9 $  89k 37.258,-77.274 | ['Chester, Hopewell ']
+     51149-01     Fort Lee                                15.2k D +16 $  72k 37.265,-77.351 | ['Chester, Hopewell ', 'Petersburg, Coloni']
+     060-SD004-02 Prince George (South)                   16.9k D -38 $  92k 37.146,-77.256 | ['Petersburg, Coloni']
+     51183-02     Sussex I State Prison                    0.7k D -44 $   0k 37.046,-77.201 | []
+     51183-01     Waverly                                 10.1k D  +6 $  65k 36.913,-77.284 | ['Petersburg, Coloni']
+  -- 40060-SD015 Brandermill, Swift Creek & Ettrick
+     041-04103-01 Brandermill & Woodlake                  18.4k D  +8 $ 129k 37.433,-77.660 | ['Meadowbrook, Manch', 'Midlothian, Bon Ai']
+     060-SD010-01 Otterdale (Northwest)                   21.1k D  -2 $ 185k 37.431,-77.749 | ['Midlothian, Bon Ai', 'Powhatan, Goochlan']
+     041-04103-03 Swift Creek Farms                       23.4k D  -4 $ 115k 37.396,-77.635 | ['Meadowbrook, Manch']
+     060-SD001-01 Otterdale (Southeast)                   15.8k D  +3 $ 138k 37.393,-77.700 | []
+     060-SD001-04 Afton                                   20.9k D +13 $  89k 37.384,-77.485 | ['Chester, Hopewell ', 'Meadowbrook, Manch']
+     041-04103-05 Greenbriar                              19.5k D  +4 $ 106k 37.324,-77.468 | ['Chester, Hopewell ', 'Petersburg, Coloni']
+     060-SD001-03 Nash Grove & Ettrick                    36.2k D -16 $ 105k 37.314,-77.653 | ['Meadowbrook, Manch', 'Petersburg, Coloni', 'Powhatan, Goochlan']
+  -- 40060-SD016 Midlothian, Bon Air & Robious
+     041-04101-01 Robious                                 16.2k D  +3 $ 192k 37.535,-77.636 | ['Powhatan, Goochlan', 'Richmond: East End', 'Tuckahoe & Gayton']
+     060-SD010-05 Bon Air                                 20.1k D +26 $ 104k 37.519,-77.575 | ['Meadowbrook, Manch', 'Richmond: East End']
+     060-SD010-02 Midlothian & Bon Air (West)             10.4k D  +4 $ 107k 37.527,-77.686 | ['Brandermill, Swift', 'Powhatan, Goochlan']
+     060-SD010-04 Midlothian & Bon Air (East)             12.2k D +11 $ 110k 37.489,-77.611 | ['Meadowbrook, Manch']
+     060-SD001-02 Midlothian                              19.4k D  +7 $ 110k 37.486,-77.664 | ['Brandermill, Swift', 'Meadowbrook, Manch']
+  -- 40060-SD017 Meadowbrook, Manchester & Bellwood
+     060-SD010-07 Manchester                              18.3k D +30 $  81k 37.490,-77.543 | ['Midlothian, Bon Ai', 'Richmond: East End']
+     060-SD010-03 Falling Creek Farms (Northwest)         17.6k D  +9 $ 100k 37.454,-77.613 | ['Brandermill, Swift', 'Midlothian, Bon Ai']
+     041-04101-04 Jessup Farm Acres                       23.9k D +44 $  70k 37.448,-77.524 | ['Richmond: East End']
+     060-SD003-01 Northeast Meadowbrook                   22.8k D +38 $  85k 37.427,-77.475 | ['Brandermill, Swift', 'Richmond: East End']
+     060-SD010-06 Falling Creek Farms (Southeast)         22.6k D +21 $  94k 37.425,-77.573 | ['Brandermill, Swift']
+     060-SD003-02 Bellwood & Bensley                      14.4k D +16 $  50k 37.408,-77.440 | ['Brandermill, Swift', 'Chester, Hopewell ', 'Highland Springs &', 'Richmond: East End']
+  -- 40060-SD018 Chester, Hopewell & Enon
+     060-SD003-03 Enon                                    19.7k D  +4 $ 110k 37.334,-77.335 | ['Highland Springs &', 'Meadowbrook, Manch', 'Petersburg, Coloni', 'Prince George, For']
+     041-04102-04 Chester                                 24.3k D  +0 $  96k 37.336,-77.433 | ['Brandermill, Swift', 'Meadowbrook, Manch', 'Petersburg, Coloni']
+     51670-02     Hopewell Industrial Riverfront           0.0k D +70 $   0k 37.294,-77.267 | ['Prince George, For']
+     51670-01     Hopewell                                23.3k D +14 $  56k 37.288,-77.309 | ['Prince George, For']
+== 40060-D13 Richmond, Eastern Henrico & Mechanicsville
+  -- 40060-SD019 Richmond: East End & South Side
+     760-76001-02 Huguenot                                13.7k D +43 $  94k 37.544,-77.551 | ['Midlothian, Bon Ai', 'Richmond: The Fan ', 'Tuckahoe & Gayton']
+     760-76002-01 Shockoe Bottom, Fulton & Mosby          32.3k D +78 $  51k 37.532,-77.408 | ['Glen Allen & Chamb', 'Highland Springs &', 'Richmond: The Fan ']
+     760-76002-04 Cedarhurst & Old Town Manchester        24.4k D +71 $  66k 37.521,-77.479 | ['Meadowbrook, Manch', 'Midlothian, Bon Ai', 'Richmond: The Fan ']
+     760-76002-06 Bellemeade & Swansboro West             10.8k D +78 $  46k 37.510,-77.462 | ['Highland Springs &', 'Richmond: The Fan ']
+     760-76002-02 Elkhardt, Jahnke & Hioaks               11.4k D +75 $  51k 37.499,-77.517 | ['Meadowbrook, Manch']
+     760-76002-03 Southwood & South Garden                12.0k D +73 $  38k 37.489,-77.488 | []
+     760-76002-05 Jeff Davis, Walmsley & Westover         25.4k D +73 $  60k 37.484,-77.450 | ['Highland Springs &', 'Meadowbrook, Manch']
+  -- 40060-SD020 Richmond: The Fan & Northside
+     760-76001-01 Bellevue & Ginter Park                  18.3k D +70 $  74k 37.584,-77.456 | ['Glen Allen & Chamb', 'Lakeside, Laurel &']
+     760-76001-03 Far West                                19.6k D +27 $ 144k 37.564,-77.506 | ['Lakeside, Laurel &', 'Richmond: East End', 'Tuckahoe & Gayton']
+     760-76001-08 North Highland Park                     11.3k D +83 $  47k 37.565,-77.424 | ['Glen Allen & Chamb', 'Richmond: East End']
+     760-76001-04 The Museum District                     12.5k D +68 $  79k 37.564,-77.469 | ['Lakeside, Laurel &']
+     760-76001-05 The Fan                                 15.4k D +69 $  82k 37.557,-77.467 | []
+     760-76001-07 Monroe Ward & Virginia Union            16.2k D +77 $  51k 37.550,-77.443 | ['Richmond: East End']
+     760-76001-06 VCU, Randolph & Byrd Park               14.1k D +76 $  74k 37.542,-77.470 | ['Richmond: East End']
+  -- 40060-SD021 Highland Springs & Sandston
+     060-SD008-05 Highland Springs                        19.9k D +48 $  59k 37.546,-77.306 | ['Glen Allen & Chamb', 'Mechanicsville', 'West Point & New K']
+     060-SD008-03 Montrose & Sandston                     25.7k D +60 $  56k 37.516,-77.365 | ['Glen Allen & Chamb', 'Richmond: East End']
+     087-08701-08 Richmond International Airport           0.0k D  +0 $   0k 37.507,-77.323 | []
+     060-SD008-04 Williamson Farms                        25.8k D +26 $ 100k 37.439,-77.316 | ['Chester, Hopewell ', 'Meadowbrook, Manch', 'Prince George, For', 'Richmond: East End', 'West Point & New K']
+  -- 40060-SD022 Mechanicsville
+     085-08501-02 Locust Green                            12.7k D -48 $ 118k 37.668,-77.244 | ['Ashland & Atlee', 'Highland Springs &', 'West Point & New K']
+     085-08501-01 Northeast Mechanicsville                25.2k D -31 $ 119k 37.616,-77.319 | ['Ashland & Atlee', 'Glen Allen & Chamb', 'Highland Springs &']
+     085-08501-03 Southwest Mechanicsville                19.3k D -29 $  86k 37.598,-77.360 | ['Glen Allen & Chamb', 'Highland Springs &']
+  -- 40060-SD023 West Point & New Kent
+     51097-01     Mantapike                                6.7k D -26 $  68k 37.701,-76.857 | []
+     51101-01     West Point                              19.6k D -41 $  87k 37.714,-77.118 | ['Mechanicsville']
+     060-SD008-06 Carps Corner (West)                     15.5k D -32 $ 115k 37.528,-77.114 | ['Highland Springs &', 'Mechanicsville', 'Prince George, For']
+     060-SD008-07 Carps Corner (East)                     12.5k D -32 $ 130k 37.482,-76.896 | ['Prince George, For']
+== 40060-D14 Western Henrico, Hanover & Goochland
+  -- 40060-SD005 Short Pump, Wyndham & Innsbrook
+     060-SD005-01 Wyndham                                 14.4k D +14 $ 228k 37.685,-77.620 | ['Ashland & Atlee', 'Powhatan, Goochlan']
+     060-SD005-02 Innsbrook & Wyndham                     20.5k D +16 $ 147k 37.666,-77.577 | ['Ashland & Atlee', 'Glen Allen & Chamb', 'Lakeside, Laurel &', 'Tuckahoe & Gayton']
+     087-08702-02 Short Pump                              28.9k D +16 $ 132k 37.653,-77.624 | ['Powhatan, Goochlan', 'Tuckahoe & Gayton']
+  -- 40060-SD009 Powhatan, Goochland & Amelia
+     060-SD009-01 Fair Woods (West)                       13.6k D -22 $  95k 37.764,-78.023 | []
+     060-SD009-05 Fair Woods (East)                       15.6k D -16 $ 146k 37.662,-77.756 | ['Ashland & Atlee', 'Midlothian, Bon Ai', 'Short Pump, Wyndha', 'Tuckahoe & Gayton']
+     060-SD009-04 Plain View (East)                        8.9k D -38 $ 115k 37.599,-77.784 | ['Brandermill, Swift', 'Midlothian, Bon Ai', 'Tuckahoe & Gayton']
+     060-SD009-02 Plain View (West)                       12.9k D -43 $  99k 37.554,-78.024 | []
+     060-SD009-03 Plain View (Southeast)                  10.8k D -50 $ 112k 37.485,-77.863 | ['Brandermill, Swift', 'Midlothian, Bon Ai']
+     51007-01     Otterburn                               13.6k D -44 $  76k 37.346,-78.043 | ['Brandermill, Swift', 'Petersburg, Coloni']
+  -- 40060-SD024 Ashland & Atlee
+     060-SD011-02 Ashland                                 18.4k D -18 $  85k 37.861,-77.534 | []
+     060-SD011-01 Lanes Corner (West)                     10.7k D -32 $ 121k 37.778,-77.684 | ['Powhatan, Goochlan', 'Short Pump, Wyndha']
+     060-SD011-03 Lanes Corner (Southeast)                13.1k D -19 $ 118k 37.744,-77.409 | ['Glen Allen & Chamb', 'Mechanicsville', 'Short Pump, Wyndha']
+     085-14501-02 Atlee Ridge                             17.1k D  -9 $ 155k 37.672,-77.411 | ['Glen Allen & Chamb', 'Mechanicsville']
+  -- 40060-SD025 Tuckahoe & Gayton
+     087-08702-06 Gayton                                  21.6k D +16 $ 120k 37.623,-77.608 | ['Lakeside, Laurel &', 'Short Pump, Wyndha']
+     060-SD006-01 Northeast Tuckahoe                      15.8k D +15 $  72k 37.614,-77.565 | ['Lakeside, Laurel &', 'Short Pump, Wyndha']
+     087-08702-05 West Tuckahoe                           11.9k D +14 $  86k 37.604,-77.616 | ['Powhatan, Goochlan', 'Short Pump, Wyndha']
+     087-08702-07 Southeast Tuckahoe                      19.4k D  +9 $ 166k 37.580,-77.580 | ['Lakeside, Laurel &', 'Midlothian, Bon Ai', 'Powhatan, Goochlan', 'Richmond: East End', 'Richmond: The Fan ']
+  -- 40060-SD026 Lakeside, Laurel & Dumbarton
+     060-SD006-03 Innsbrook & Laurel & Dumbarton          16.2k D  +9 $  96k 37.655,-77.542 | ['Glen Allen & Chamb', 'Short Pump, Wyndha']
+     060-SD007-01 Laurel & Dumbarton                      14.7k D +28 $  69k 37.631,-77.510 | ['Glen Allen & Chamb']
+     060-SD006-02 Northeast Tuckahoe & Laurel & Dumbarto  12.7k D +32 $  64k 37.625,-77.542 | ['Short Pump, Wyndha', 'Tuckahoe & Gayton']
+     060-SD007-03 Lakeside & Laurel & Dumbarton           19.6k D +33 $  67k 37.599,-77.487 | ['Glen Allen & Chamb', 'Richmond: The Fan ']
+     087-08702-09 Crestview                               13.0k D +25 $  82k 37.595,-77.513 | ['Richmond: The Fan ', 'Tuckahoe & Gayton']
+  -- 40060-SD027 Glen Allen & Chamberlayne
+     060-SD007-02 Glen Allen                              19.4k D +20 $  91k 37.666,-77.508 | ['Ashland & Atlee', 'Lakeside, Laurel &', 'Short Pump, Wyndha']
+     060-SD008-01 Chamberlayne                            21.4k D +57 $  68k 37.626,-77.459 | ['Lakeside, Laurel &', 'Richmond: The Fan ']
+     060-SD008-02 East Highland Park                      21.9k D +72 $  72k 37.617,-77.422 | ['Ashland & Atlee', 'Highland Springs &', 'Mechanicsville', 'Richmond: East End', 'Richmond: The Fan ']
+
+# tested groupings
+D Tri-Cities                                   210k pp 0.25 pt 1 D  +6 sd 33.9 inc sd 0.25
+D North Chesterfield                           198k pp 0.35 pt 1 D +21 sd 13.7 inc sd 0.30
+D SW Chesterfield                              155k pp 0.35 pt 1 D  -1 sd  9.6 inc sd 0.21
+D City of Richmond                             237k pp 0.30 pt 1 D +68 sd 14.8 inc sd 0.33
+D East Henrico, Mechanicsville, New Kent       183k pp 0.29 pt 1 D  -3 sd 39.7 inc sd 0.29
+D Western Henrico                              271k pp 0.28 pt 1 D +26 sd 18.4 inc sd 0.37
+D Hanover W, Goochland, Powhatan               135k pp 0.22 pt 1 D -27 sd 13.4 inc sd 0.23
+alt B
+D Hanover, Goochland, Powhatan                 192k pp 0.17 pt 1 D -29 sd 12.4 inc sd 0.21
+D East Henrico & New Kent                      126k pp 0.19 pt 1 D +11 sd 40.6 inc sd 0.30
+SD splits
+SD Brandermill, Otterdale & Swift Creek         79k pp 0.43 pt 1 D  +1 sd  4.5 inc sd 0.18
+SD Afton, Greenbriar & Ettrick                  77k pp 0.32 pt 1 D  -3 sd 12.6 inc sd 0.07
+SD Chester, Colonial Heights & Hopewell         86k pp 0.15 pt 1 D  -2 sd 16.7 inc sd 0.26
+SD Petersburg & Dinwiddie                       63k pp 0.52 pt 2 D +28 sd 47.7 inc sd 0.24
+alt C
+D Eastern & Northern Henrico                   134k pp 0.24 pt 1 D +47 sd 18.5 inc sd 0.21
+D Western Henrico (no Glen Allen)              209k pp 0.30 pt 1 D +18 sd  7.7 inc sd 0.38
+D Hanover, New Kent, Goochland & Powhatan      246k pp 0.15 pt 1 D -30 sd 11.4 inc sd 0.21
