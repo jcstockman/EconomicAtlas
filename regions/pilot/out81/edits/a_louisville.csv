@@ -1,0 +1,69 @@
+flag,op,a,b,name,note
+ORL,new_sd,21111-01706-02;21111-01706-03;21111-01706-06;21111-01706-07;31140-SD010-03;31140-SD014-02,31140-D11,Pleasure Ridge Park & Valley Station,Louisville review: P-SD-DX
+ORL,new_sd,21111-01705-02;31140-SD014-03;31140-SD014-04;31140-SD015-04,31140-D11,Okolona & Fern Creek,Louisville review: P-SD-OK
+ORL,rename,subdistrict,31140-SD019,Louisville: Shively & Iroquois Park,Louisville review
+ORL,rename,subdistrict,31140-SD020,Jeffersontown & Buechel,Louisville review
+ORL,move_sd,NEWSD1,31140-D11,,Louisville review
+ORL,new_d,31140-SD001;31140-SD002;31140-SD017,,"Corydon, Salem, Charlestown & Meade County",Louisville review: P-D-IN
+ORL,new_d,31140-SD020;NEWSD2,,"Jeffersontown, Okolona & Fern Creek",Louisville review: P-D-JT
+ORL,rename,district,31140-D06,New Albany & Jeffersonville,Louisville review
+ORL,rename,district,31140-D11,South End & Shively,Louisville review
+ORL,rename,community,21111-01706-03,Pleasure Ridge Park,Louisville naming pass
+ORL,rename,community,21111-01706-06,Valley Station,Louisville naming pass
+ORL,rename,community,31140-SD010-02,Beechmont & Iroquois Park,Louisville naming pass
+ORL,rename,community,31140-SD010-03,Iroquois & Kenwood Hill,Louisville naming pass (check)
+ORL,rename,community,31140-SD013-01,St. Dennis & Rubbertown,Louisville naming pass (check)
+ORL,rename,community,31140-SD014-01,Parkwood,Louisville naming pass (check)
+ORL,rename,community,31140-SD014-02,Auburndale,Louisville naming pass (check)
+ORL,rename,community,21111-01705-02,Highview,Louisville naming pass (check)
+ORL,rename,community,31140-SD014-03,Okolona & Newburg,Louisville naming pass (check)
+ORL,rename,community,31140-SD014-04,Okolona (Blue Lick Road),Louisville naming pass (check)
+ORL,rename,community,31140-SD015-01,Fern Creek (Fegenbush Lane),Louisville naming pass (check)
+ORL,rename,community,31140-SD015-02,Buechel,Louisville naming pass
+ORL,rename,community,31140-SD015-03,Hikes Point & Klondike,Louisville naming pass
+ORL,rename,community,31140-SD015-04,McNeely Lake,Louisville naming pass (check)
+ORL,rename,community,31140-SD015-05,Fern Creek,Louisville naming pass
+ORL,rename,community,31140-SD012-01,Hurstbourne,Louisville naming pass
+ORL,rename,community,31140-SD011-04,Indian Hills & Graymoor-Devondale,Louisville naming pass (check)
+ORL,rename,community,31140-SD016-01,Prospect & Norton Commons,Louisville naming pass
+ORL,rename,community,31140-SD016-02,Springhurst,Louisville naming pass
+ORL,rename,community,31140-SD016-04,Worthington Hills,Louisville naming pass (check)
+ORL,rename,community,21111-01704-06,Fisherville & Floyds Fork,Louisville naming pass (check)
+ORL,rename,community,31140-SD012-03,Anchorage & Middletown,Louisville naming pass (check)
+ORL,rename,community,31140-SD016-03,Jeffersontown (Blackacre),Louisville naming pass (check)
+ORL,rename,community,31140-SD016-05,Lake Forest & Eastwood,Louisville naming pass
+ORL,rename,community,21111-01701-02,Shawnee & Portland,Louisville naming pass (check)
+ORL,rename,community,31140-SD009-02,Algonquin & Chickasaw,Louisville naming pass (check)
+ORL,rename,community,31140-SD010-01,Taylor Berry & Wyandotte,Louisville naming pass
+ORL,rename,community,21111-01702-02,Highlands,Louisville naming pass
+ORL,rename,community,31140-SD010-04,Germantown & Audubon Park,Louisville naming pass (check)
+ORL,rename,community,31140-SD011-01,Crescent Hill & Clifton,Louisville naming pass
+ORL,rename,community,31140-SD011-02,Bon Air & Bashford Manor,Louisville naming pass
+ORL,rename,community,31140-SD001-01,Flaherty & Ekron,Louisville naming pass (check)
+ORL,rename,community,31140-SD001-02,Brandenburg & Doe Valley,Louisville naming pass
+ORL,rename,community,31140-SD001-03,Muldraugh & Fort Knox,Louisville naming pass (check)
+ORL,rename,community,31140-SD002-01,Salem,Louisville naming pass
+ORL,rename,community,31140-SD002-02,Palmyra,Louisville naming pass
+ORL,rename,community,31140-SD002-03,New Salisbury,Louisville naming pass (check)
+ORL,rename,community,31140-SD002-06,Pekin,Louisville naming pass
+ORL,rename,community,18043-03,New Albany (Downtown),Louisville naming pass
+ORL,rename,community,31140-SD003-01,Georgetown & Greenville,Louisville naming pass
+ORL,rename,community,31140-SD003-02,Edwardsville,Louisville naming pass (check)
+ORL,rename,community,31140-SD003-03,Floyds Knobs,Louisville naming pass
+ORL,rename,community,31140-SD003-04,New Albany (IU Southeast),Louisville naming pass
+ORL,rename,community,31140-SD003-05,New Albany (Charlestown Road),Louisville naming pass (check)
+ORL,rename,community,31140-SD005-01,Brooks & Pioneer Village,Louisville naming pass
+ORL,rename,community,31140-SD005-02,Shepherdsville,Louisville naming pass
+ORL,rename,community,31140-SD005-04,Lebanon Junction & Clermont,Louisville naming pass (check)
+ORL,rename,community,31140-SD005-05,Mount Washington,Louisville naming pass
+ORL,rename,community,31140-SD006-01,Goshen & Westport,Louisville naming pass
+ORL,rename,community,31140-SD006-02,Pewee Valley & Crestwood,Louisville naming pass (check)
+ORL,rename,community,31140-SD006-04,La Grange (Ballardsville),Louisville naming pass (check)
+ORL,rename,community,31140-SD007-01,Cox's Creek & New Haven,Louisville naming pass (check)
+ORL,rename,community,31140-SD007-02,Bloomfield & Chaplin,Louisville naming pass (check)
+ORL,rename,community,31140-SD008-02,Finchville & Waddy,Louisville naming pass (check)
+ORL,rename,community,31140-SD004-03,Charlestown,Louisville naming pass
+ORL,rename,community,31140-SD004-04,Henryville & New Washington,Louisville naming pass
+ORL,rename,community,18019-06,Jeffersonville (Downtown),Louisville naming pass (check)
+ORL,rename,community,18019-07,Oak Park,Louisville naming pass
+ORL,rename,community,31140-SD004-02,Jeffersonville & Sellersburg,Louisville naming pass (check)

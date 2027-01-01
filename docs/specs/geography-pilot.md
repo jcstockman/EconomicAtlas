@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.50 (2027-01-01): the Louisville review
+
+Source: the metro-by-metro review of Louisville/Jefferson County, KY-IN (`regions/pilot/lou_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/FiWN6fhArrTtEsbUtLoycA). The first review after the owner
+skipped sub-metros for the remaining metros (districts, sub-districts and names only). The owner asked for all four
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out81/edits/a_louisville.csv` (`lou_review/to_edits.py`), checked and applied by `fix81.py` (68 edits, 0
+errors; the one new flag is the outer Indiana district under the 160k guide, as drafted).
+
+**What changed**
+- **Sub-metros:** none, as before.
+- **Districts (8, was 6):** South End, Okolona & Jeffersontown (373k) in two: South End & Shively (176k) and
+  Jeffersontown, Okolona & Fern Creek (197k). Southern Indiana (312k, which held Meade County, Kentucky, joined only across
+  the Ohio) in two: New Albany & Jeffersonville (164k, R+8) and Corydon, Salem, Charlestown & Meade County (148k, R+49, a
+  little under the 160k guide).
+- **Sub-districts (18, was 16):** the South End (176k) into Louisville: Shively & Iroquois Park (59k) and Pleasure Ridge
+  Park & Valley Station (117k; an even north-south split leaves two Iroquois Park areas cut off); Jeffersontown, Okolona &
+  Fern Creek (197k) into Jeffersontown & Buechel (106k) and Okolona & Fern Creek (91k).
+- **Names:** 59 community names replaced, of 61 briefed (one naming agent; the two Fort Knox areas kept), 30 flagged for a
+  local check: Louisville Metro planning-district labels replaced by neighbourhoods (South-Central Dixie -> Pleasure Ridge
+  Park and Valley Station; Northwest Core -> Shawnee & Portland; Southeast Core (Northeast) -> Highlands); the "Iroquois
+  Park" areas mostly surround the park (Beechmont & Iroquois Park, Iroquois & Kenwood Hill, Auburndale, Parkwood); crossroads
+  placeholders replaced (Buck Grove, Mott Station, Galena, Nazareth, Hooper); split cities qualified in parentheses.
+
+**Install** (`install81.sh`: `prep81.py`, `release30.py` with `GEO_VERSION=3.50 PILOT_OUT=out81r`, release, units, pops,
+`check_metros.py`; the repair moved nothing). 119 tracts changed piece; frozen as pieces release 3.50. Result: 188
+sub-metros, 714 districts (707 outside Puerto Rico), 2,222 sub-districts, 13,681 community areas, 3,656 atlas units
+(3,578 outside Puerto Rico: 2,956 counties whole and 188 counties as 622 pieces).
+
+**Downstream** as in 3.49 (`OLD_RELEASE=3.49 NEW_RELEASE=3.50`, old units in `regions/pilot/base349/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Louisville metro (59 renamed, 10 community areas in new sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v602-v608 (seven parts, the viewer code last), 2027-01-01.
+
 ## Geography release 3.49 (2027-01-01): the Little Rock review (names only)
 
 Source: the metro-by-metro review of Little Rock-North Little Rock-Conway, AR (`regions/pilot/lrk_review/`: diagnostics,

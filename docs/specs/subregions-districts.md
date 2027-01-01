@@ -149,6 +149,8 @@ Richmond) and near misses with a part under 350k (Louisville, Memphis, Bridgepor
 shows that the metro average hides (2024 presidential margin and median household income of each part), the owner chose four:
 
 - **Little Rock** (30780): Pulaski County (405k, D+28, $67k) / Faulkner, Saline, Lonoke and the rest (373k, R+41, $73k); districts fit. After its review the owner kept today's boundaries (2027-01-01): Little Rock keeps no sub-metros and leaves `MID_NAMED`.
+
+Later the same day the owner skipped sub-metros for the remaining reviews (Baton Rouge and Birmingham included): those reviews cover districts, sub-districts and names only. Memphis, already installed (release 3.48), is the one metro under 1.5M with sub-metros; `MID_NAMED` holds only 32820.
 - **Baton Rouge** (12940): East Baton Rouge (456k, D+18, $67k) / Livingston, Ascension and the rest (433k, R+41, $80k); one district crosses the river.
 - **Birmingham** (13820): Jefferson County (666k, D+16) / Shelby, St. Clair and the rest (532k, R+57); needs a fourth district.
 - **Memphis** (32820): Tennessee (1.02M, D+26) / DeSoto and the Arkansas side (324k, R+15): the state line, a named exception under the 350k floor.

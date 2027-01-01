@@ -3715,10 +3715,10 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 18011-04,26900,Zionsville,9027,12277,1345,0.74,0.11,0.149,Residential,High
 18013-01,26900,Brown County,3685,6422,1380,0.57,0.215,0.374,Residential,High
 18019-05,31140,Clarksville,14317,10273,1281,1.39,0.125,0.089,Job-rich,High
-18019-06,31140,Southwest Jeffersonville,12349,10707,1189,1.15,0.111,0.096,Balanced,High
-18019-07,31140,Southeast Jeffersonville,2475,6036,131,0.41,0.022,0.053,Bedroom,Very low
+18019-06,31140,Jeffersonville (Downtown),12349,10707,1189,1.15,0.111,0.096,Balanced,High
+18019-07,31140,Oak Park,2475,6036,131,0.41,0.022,0.053,Bedroom,Very low
 18029-02,17140,Mount Sinai,1675,6487,577,0.26,0.089,0.344,Bedroom,High
-18043-03,31140,South New Albany,12513,7558,952,1.66,0.126,0.076,Job-rich,High
+18043-03,31140,New Albany (Downtown),12513,7558,952,1.66,0.126,0.076,Job-rich,High
 18057-01801-02,26900,Westfield (Grand Park),3495,14826,604,0.24,0.041,0.173,Bedroom,Moderate
 18057-01901-01,26900,Carmel (Hazel Dell),5705,15081,780,0.38,0.052,0.137,Bedroom,Moderate
 18057-01901-02,26900,Carmel (West Clay),21107,16088,1253,1.31,0.078,0.059,Job-rich,Moderate
@@ -4467,15 +4467,15 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 21067-01903-04,30460,South Lexington: East Hickman,3321,12580,446,0.26,0.035,0.134,Bedroom,Low
 21077-01,17140,Warsaw,2654,3732,670,0.71,0.18,0.252,Residential,High
 21103-01,31140,Eminence,2811,7553,1135,0.37,0.15,0.404,Bedroom,High
-21111-01701-02,31140,Northwest Core,6756,11000,555,0.61,0.05,0.082,Residential,Moderate
+21111-01701-02,31140,Shawnee & Portland,6756,11000,555,0.61,0.05,0.082,Residential,Moderate
 21111-01701-03,31140,Downtown Louisville,69226,5124,1138,13.51,0.222,0.016,Employment centre,High
 21111-01701-05,31140,University,18027,9258,1077,1.95,0.116,0.06,Job-rich,High
-21111-01702-02,31140,Southeast Core (Northeast),11468,13986,1240,0.82,0.089,0.108,Balanced,High
-21111-01704-06,31140,South Floyd's Fork,3526,8330,308,0.42,0.037,0.087,Bedroom,Low
-21111-01705-02,31140,Central Preston (Southeast),5200,13489,321,0.39,0.024,0.062,Bedroom,Very low
+21111-01702-02,31140,Highlands,11468,13986,1240,0.82,0.089,0.108,Balanced,High
+21111-01704-06,31140,Fisherville & Floyds Fork,3526,8330,308,0.42,0.037,0.087,Bedroom,Low
+21111-01705-02,31140,Highview,5200,13489,321,0.39,0.024,0.062,Bedroom,Very low
 21111-01706-02,31140,Riverport,12105,5620,498,2.15,0.089,0.041,Employment centre,High
-21111-01706-03,31140,South-Central Dixie (North),6511,15745,550,0.41,0.035,0.084,Bedroom,Low
-21111-01706-06,31140,South-Central Dixie (South),5041,11431,433,0.44,0.038,0.086,Bedroom,Low
+21111-01706-03,31140,Pleasure Ridge Park,6511,15745,550,0.41,0.035,0.084,Bedroom,Low
+21111-01706-06,31140,Valley Station,5041,11431,433,0.44,0.038,0.086,Bedroom,Low
 21111-01706-07,31140,Jefferson Forest & Airport,10482,10556,585,0.99,0.055,0.056,Balanced,Moderate
 21111-01706-08,31140,Louisville Airport & UPS Worldport,30756,48,0,640.75,0.0,0.0,Employment centre,Very low
 21113-02,30460,Nicholasville,10168,14449,2583,0.7,0.179,0.254,Residential,High
@@ -6790,68 +6790,68 @@ id,cbsa,name,jobs,resident_workers,live_and_work,jobs_per_worker,self_containmen
 31080-SD085-02,31080,Pelanconi,5005,7060,737,0.71,0.104,0.147,Residential,High
 31080-SD085-03,31080,Glendale (Civic Center),18146,7648,833,2.37,0.109,0.046,Employment centre,High
 31080-SD085-04,31080,Citrus Grove,4098,6468,548,0.63,0.085,0.134,Residential,High
-31140-SD001-01,31140,Buck Grove (Central),1522,8194,518,0.19,0.063,0.34,Bedroom,Moderate
-31140-SD001-02,31140,Buck Grove (North),3814,3797,749,1.0,0.197,0.196,Balanced,High
-31140-SD001-03,31140,Buck Grove (East),768,791,25,0.97,0.032,0.033,Balanced,Low
-31140-SD002-01,31140,Salem (Northwest),4818,7222,2171,0.67,0.301,0.451,Residential,High
-31140-SD002-02,31140,Mott Station (North),590,2612,114,0.23,0.044,0.193,Bedroom,Moderate
-31140-SD002-03,31140,Mott Station (South),1175,3643,311,0.32,0.085,0.265,Bedroom,High
+31140-SD001-01,31140,Flaherty & Ekron,1522,8194,518,0.19,0.063,0.34,Bedroom,Moderate
+31140-SD001-02,31140,Brandenburg & Doe Valley,3814,3797,749,1.0,0.197,0.196,Balanced,High
+31140-SD001-03,31140,Muldraugh & Fort Knox,768,791,25,0.97,0.032,0.033,Balanced,Low
+31140-SD002-01,31140,Salem,4818,7222,2171,0.67,0.301,0.451,Residential,High
+31140-SD002-02,31140,Palmyra,590,2612,114,0.23,0.044,0.193,Bedroom,Moderate
+31140-SD002-03,31140,New Salisbury,1175,3643,311,0.32,0.085,0.265,Bedroom,High
 31140-SD002-04,31140,Corydon,4338,6913,870,0.63,0.126,0.201,Residential,High
 31140-SD002-05,31140,Mott Station & Corydon,3955,5340,743,0.74,0.139,0.188,Residential,High
-31140-SD002-06,31140,Salem (Southeast),646,4796,256,0.13,0.053,0.396,Bedroom,Moderate
-31140-SD003-01,31140,Galena (West),1113,5600,243,0.2,0.043,0.218,Bedroom,Moderate
-31140-SD003-02,31140,Galena (South),2709,6132,352,0.44,0.057,0.13,Bedroom,Moderate
-31140-SD003-03,31140,Galena (Northeast),1057,3677,199,0.29,0.054,0.188,Bedroom,Moderate
-31140-SD003-04,31140,North New Albany (Southwest),12298,12460,1444,0.99,0.116,0.117,Balanced,High
-31140-SD003-05,31140,North New Albany (Northeast),3090,5195,268,0.59,0.052,0.087,Residential,Moderate
+31140-SD002-06,31140,Pekin,646,4796,256,0.13,0.053,0.396,Bedroom,Moderate
+31140-SD003-01,31140,Georgetown & Greenville,1113,5600,243,0.2,0.043,0.218,Bedroom,Moderate
+31140-SD003-02,31140,Edwardsville,2709,6132,352,0.44,0.057,0.13,Bedroom,Moderate
+31140-SD003-03,31140,Floyds Knobs,1057,3677,199,0.29,0.054,0.188,Bedroom,Moderate
+31140-SD003-04,31140,New Albany (IU Southeast),12298,12460,1444,0.99,0.116,0.117,Balanced,High
+31140-SD003-05,31140,New Albany (Charlestown Road),3090,5195,268,0.59,0.052,0.087,Residential,Moderate
 31140-SD004-01,31140,Slatecut,4949,14943,1028,0.33,0.069,0.208,Bedroom,Moderate
-31140-SD004-02,31140,North Jeffersonville,20409,13556,1766,1.51,0.13,0.087,Job-rich,High
-31140-SD004-03,31140,Charlestown (South),2042,4418,321,0.46,0.073,0.157,Bedroom,Moderate
-31140-SD004-04,31140,Charlestown (North),903,4368,237,0.21,0.054,0.262,Bedroom,Moderate
-31140-SD005-01,31140,North Shepherdsville & Hillview,5388,7097,327,0.76,0.046,0.061,Residential,Moderate
-31140-SD005-02,31140,Shepherdsville (Northwest),5873,8234,765,0.71,0.093,0.13,Residential,High
+31140-SD004-02,31140,Jeffersonville & Sellersburg,20409,13556,1766,1.51,0.13,0.087,Job-rich,High
+31140-SD004-03,31140,Charlestown,2042,4418,321,0.46,0.073,0.157,Bedroom,Moderate
+31140-SD004-04,31140,Henryville & New Washington,903,4368,237,0.21,0.054,0.262,Bedroom,Moderate
+31140-SD005-01,31140,Brooks & Pioneer Village,5388,7097,327,0.76,0.046,0.061,Residential,Moderate
+31140-SD005-02,31140,Shepherdsville,5873,8234,765,0.71,0.093,0.13,Residential,High
 31140-SD005-03,31140,Hillview & Mount Washington,2336,10211,278,0.23,0.027,0.119,Bedroom,Very low
-31140-SD005-04,31140,Shepherdsville (Southeast),11927,5278,521,2.26,0.099,0.044,Employment centre,High
-31140-SD005-05,31140,Mount Washington (East),4555,13341,819,0.34,0.061,0.18,Bedroom,Moderate
-31140-SD006-01,31140,Brownsboro (Northwest),2399,7019,415,0.34,0.059,0.173,Bedroom,Moderate
-31140-SD006-02,31140,Brownsboro (Southeast),1733,7159,280,0.24,0.039,0.162,Bedroom,Low
+31140-SD005-04,31140,Lebanon Junction & Clermont,11927,5278,521,2.26,0.099,0.044,Employment centre,High
+31140-SD005-05,31140,Mount Washington,4555,13341,819,0.34,0.061,0.18,Bedroom,Moderate
+31140-SD006-01,31140,Goshen & Westport,2399,7019,415,0.34,0.059,0.173,Bedroom,Moderate
+31140-SD006-02,31140,Pewee Valley & Crestwood,1733,7159,280,0.24,0.039,0.162,Bedroom,Low
 31140-SD006-03,31140,Buckner & Crestwood,5203,6170,730,0.84,0.118,0.14,Balanced,High
-31140-SD006-04,31140,Ballardsville & Buckner & Crestwood,5449,7886,578,0.69,0.073,0.106,Residential,Moderate
+31140-SD006-04,31140,La Grange (Ballardsville),5449,7886,578,0.69,0.073,0.106,Residential,Moderate
 31140-SD006-05,31140,La Grange,4075,4412,467,0.92,0.106,0.115,Balanced,High
-31140-SD007-01,31140,Nazareth (West),1205,7735,390,0.16,0.05,0.324,Bedroom,Moderate
-31140-SD007-02,31140,Nazareth (East),2743,6443,572,0.43,0.089,0.209,Bedroom,High
+31140-SD007-01,31140,Cox's Creek & New Haven,1205,7735,390,0.16,0.05,0.324,Bedroom,Moderate
+31140-SD007-02,31140,Bloomfield & Chaplin,2743,6443,572,0.43,0.089,0.209,Bedroom,High
 31140-SD008-01,31140,Simpsonville,4061,7177,543,0.57,0.076,0.134,Residential,Moderate
-31140-SD008-02,31140,Hooper (East),3728,7885,474,0.47,0.06,0.127,Bedroom,Moderate
+31140-SD008-02,31140,Finchville & Waddy,3728,7885,474,0.47,0.06,0.127,Bedroom,Moderate
 31140-SD009-01,31140,Shively,4192,5985,151,0.7,0.025,0.036,Residential,Very low
-31140-SD009-02,31140,West Core,10236,10998,601,0.93,0.055,0.059,Balanced,Moderate
-31140-SD010-01,31140,Southwest Core (East),3901,8760,253,0.45,0.029,0.065,Bedroom,Very low
-31140-SD010-02,31140,Iroquois Park (North),6524,9362,306,0.7,0.033,0.047,Residential,Low
-31140-SD010-03,31140,Iroquois Park (Northeast),8541,6180,303,1.38,0.049,0.035,Job-rich,Moderate
-31140-SD010-04,31140,Southeast Core (Southwest),19370,12470,793,1.55,0.064,0.041,Job-rich,Moderate
-31140-SD011-01,31140,Northeast Core & East Core,14298,13189,1113,1.08,0.084,0.078,Balanced,High
-31140-SD011-02,31140,Central Bardstown: Dravo,8241,12275,429,0.67,0.035,0.052,Residential,Low
+31140-SD009-02,31140,Algonquin & Chickasaw,10236,10998,601,0.93,0.055,0.059,Balanced,Moderate
+31140-SD010-01,31140,Taylor Berry & Wyandotte,3901,8760,253,0.45,0.029,0.065,Bedroom,Very low
+31140-SD010-02,31140,Beechmont & Iroquois Park,6524,9362,306,0.7,0.033,0.047,Residential,Low
+31140-SD010-03,31140,Iroquois & Kenwood Hill,8541,6180,303,1.38,0.049,0.035,Job-rich,Moderate
+31140-SD010-04,31140,Germantown & Audubon Park,19370,12470,793,1.55,0.064,0.041,Job-rich,Moderate
+31140-SD011-01,31140,Crescent Hill & Clifton,14298,13189,1113,1.08,0.084,0.078,Balanced,High
+31140-SD011-02,31140,Bon Air & Bashford Manor,8241,12275,429,0.67,0.035,0.052,Residential,Low
 31140-SD011-03,31140,St. Matthews & Windy Hills,28871,12286,1353,2.35,0.11,0.047,Employment centre,High
-31140-SD011-04,31140,East Metro & East Core,6370,10638,482,0.6,0.045,0.076,Residential,Moderate
+31140-SD011-04,31140,Indian Hills & Graymoor-Devondale,6370,10638,482,0.6,0.045,0.076,Residential,Moderate
 31140-SD011-06,31140,Lyndon,3936,5787,201,0.68,0.035,0.051,Residential,Low
-31140-SD012-01,31140,Central Taylorsville & East Metro,25974,7162,597,3.63,0.083,0.023,Employment centre,High
+31140-SD012-01,31140,Hurstbourne,25974,7162,597,3.63,0.083,0.023,Employment centre,High
 31140-SD012-02,31140,Jeffersontown,17573,15928,1044,1.1,0.066,0.059,Balanced,Moderate
-31140-SD012-03,31140,East Metro (Southeast),16656,5393,422,3.09,0.078,0.025,Employment centre,Moderate
+31140-SD012-03,31140,Anchorage & Middletown,16656,5393,422,3.09,0.078,0.025,Employment centre,Moderate
 31140-SD012-04,31140,Middletown & Douglass Hills,4650,5715,216,0.81,0.038,0.046,Balanced,Low
-31140-SD013-01,31140,Southwest Core & West Core,6146,6919,187,0.89,0.027,0.03,Balanced,Very low
-31140-SD014-01,31140,Iroquois Park (West),998,4762,77,0.21,0.016,0.077,Bedroom,Very low
-31140-SD014-02,31140,Iroquois Park (Southeast),2810,4628,85,0.61,0.018,0.03,Residential,Very low
-31140-SD014-03,31140,Central Preston (Northwest),12721,12392,524,1.03,0.042,0.041,Balanced,Moderate
-31140-SD014-04,31140,McNeely Lake (West),5822,8689,258,0.67,0.03,0.044,Residential,Low
-31140-SD015-01,31140,Central Bardstown: Petersburg,30272,15120,1985,2.0,0.131,0.066,Employment centre,High
-31140-SD015-02,31140,Central Bardstown: Dravo (Northwest),7261,7996,269,0.91,0.034,0.037,Balanced,Low
-31140-SD015-03,31140,Central Taylorsville (West),2447,5535,126,0.44,0.023,0.051,Bedroom,Very low
-31140-SD015-04,31140,McNeely Lake (East),1972,10036,198,0.2,0.02,0.1,Bedroom,Very low
-31140-SD015-05,31140,Central Bardstown: Dravo (Southeast),1484,5783,96,0.26,0.017,0.065,Bedroom,Very low
-31140-SD016-01,31140,Northeast Metro,2686,6694,399,0.4,0.06,0.149,Bedroom,Moderate
-31140-SD016-02,31140,East Metro (North),10049,6953,403,1.45,0.058,0.04,Job-rich,Moderate
-31140-SD016-03,31140,Central Taylorsville,28945,6249,684,4.63,0.109,0.024,Employment centre,High
-31140-SD016-04,31140,North Floyd's Fork (Northwest),17428,12089,1010,1.44,0.084,0.058,Job-rich,High
-31140-SD016-05,31140,North Floyd's Fork (Southeast),4479,9534,497,0.47,0.052,0.111,Bedroom,Moderate
+31140-SD013-01,31140,St. Dennis & Rubbertown,6146,6919,187,0.89,0.027,0.03,Balanced,Very low
+31140-SD014-01,31140,Parkwood,998,4762,77,0.21,0.016,0.077,Bedroom,Very low
+31140-SD014-02,31140,Auburndale,2810,4628,85,0.61,0.018,0.03,Residential,Very low
+31140-SD014-03,31140,Okolona & Newburg,12721,12392,524,1.03,0.042,0.041,Balanced,Moderate
+31140-SD014-04,31140,Okolona (Blue Lick Road),5822,8689,258,0.67,0.03,0.044,Residential,Low
+31140-SD015-01,31140,Fern Creek (Fegenbush Lane),30272,15120,1985,2.0,0.131,0.066,Employment centre,High
+31140-SD015-02,31140,Buechel,7261,7996,269,0.91,0.034,0.037,Balanced,Low
+31140-SD015-03,31140,Hikes Point & Klondike,2447,5535,126,0.44,0.023,0.051,Bedroom,Very low
+31140-SD015-04,31140,McNeely Lake,1972,10036,198,0.2,0.02,0.1,Bedroom,Very low
+31140-SD015-05,31140,Fern Creek,1484,5783,96,0.26,0.017,0.065,Bedroom,Very low
+31140-SD016-01,31140,Prospect & Norton Commons,2686,6694,399,0.4,0.06,0.149,Bedroom,Moderate
+31140-SD016-02,31140,Springhurst,10049,6953,403,1.45,0.058,0.04,Job-rich,Moderate
+31140-SD016-03,31140,Jeffersontown (Blackacre),28945,6249,684,4.63,0.109,0.024,Employment centre,High
+31140-SD016-04,31140,Worthington Hills,17428,12089,1010,1.44,0.084,0.058,Job-rich,High
+31140-SD016-05,31140,Lake Forest & Eastwood,4479,9534,497,0.47,0.052,0.111,Bedroom,Moderate
 31153-01,36540,Far West Sarpy,6958,14022,732,0.5,0.052,0.105,Bedroom,Moderate
 31153-02,36540,Chalco,3945,6684,200,0.59,0.03,0.051,Residential,Low
 31153-03,36540,La Vista,5689,11194,434,0.51,0.039,0.076,Residential,Low
