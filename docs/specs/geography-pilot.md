@@ -466,6 +466,36 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.53 (2027-01-01): the Fresno review
+
+Source: the metro-by-metro review of Fresno, CA (`regions/pilot/fat_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/XPTqNGMczMRx9ak3f3j9Yv). Districts, sub-districts and names only (no sub-metros,
+owner 2027-01-01). The owner asked for all four first-pass proposals to be drafted and saved the verdict "draft, all names".
+Edits in `regions/pilot/out84/edits/a_fresno.csv` (`fat_review/to_edits.py`), checked and applied by `fix84.py` (61 edits, 0
+errors, 0 new problems).
+
+**What changed**
+- **Districts (6, was 4):** Southeast Fresno, Clovis & Sanger (467k, vote spread 23.7) in two: Clovis, Sanger & Reedley
+  (237k, R+19, 15.6) and Southeast Fresno (230k, D+18, 14.0). Central & North Fresno (369k) in two: North Fresno (204k) and
+  Downtown & West Fresno (175k), which takes the southwest Fresno area (10k) from the Kerman district (now 190k).
+- **Sub-districts (13, was 11):** Roosevelt & McLane (170k) into Fresno: McLane & Sunnyside (82k) and Fresno: Roosevelt &
+  Downtown East (88k); Downtown, Fresno High & West (165k) into West Fresno: Pratton & Bullard (70k) and Fresno: Fresno High,
+  Roeding & Downtown (105k, with the southwest Fresno area).
+- **Names:** 52 community names replaced, of 52 briefed (one naming agent, plus the Fowler swap by hand), 44 flagged for a
+  local check (fresno.gov and Wikipedia were blocked): the existing "Fowler" area holds Malaga, Easton and Washington Colony
+  (now Malaga & Easton) and Fowler city's area becomes Fowler; "Pratton", "Melvin" and "Storey" replaced (West Area, Old
+  Town Clovis, Parksdale & Madera Ranchos); misplaced labels fixed (Fresno State & El Dorado Park, Pinedale & River Park,
+  Highway City); garbled multi-compass names replaced, many by planning-area labels with a school, park or street in brackets.
+
+**Install** (`install84.sh`: `prep84.py`, `release30.py` with `GEO_VERSION=3.53 PILOT_OUT=out84r`, release, units, pops,
+`check_metros.py`). 184 tracts changed piece; frozen as pieces release 3.53. Result: 188 sub-metros, 722 districts (715
+outside Puerto Rico), 2,228 sub-districts, 13,681 community areas, 3,661 atlas units (3,583 outside Puerto Rico: 2,956
+counties whole and 188 counties as 627 pieces).
+
+**Downstream** as in 3.52 (`OLD_RELEASE=3.52 NEW_RELEASE=3.53`, old units in `regions/pilot/base352/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every change falls in the Fresno metro (52 renamed, 10 community areas in new or regrouped sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.52 (2027-01-01): the Salt Lake City review
 
 Source: the metro-by-metro review of Salt Lake City-Murray, UT (`regions/pilot/slc_review/`: diagnostics, draft builder,
