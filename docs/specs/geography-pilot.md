@@ -497,7 +497,7 @@ sub-metros, 714 districts (707 outside Puerto Rico), 2,222 sub-districts, 13,681
 
 **Downstream** as in 3.49 (`OLD_RELEASE=3.49 NEW_RELEASE=3.50`, old units in `regions/pilot/base349/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Louisville metro (59 renamed, 10 community areas in new sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (4 re-cut units); indicator checks passed; every change falls in the Louisville metro (59 renamed, 10 community areas in new sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v602-v608 (seven parts, the viewer code last), 2027-01-01.
 
 ## Geography release 3.49 (2027-01-01): the Little Rock review (names only)
 
