@@ -494,7 +494,7 @@ counties whole and 188 counties as 627 pieces).
 
 **Downstream** as in 3.52 (`OLD_RELEASE=3.52 NEW_RELEASE=3.53`, old units in `regions/pilot/base352/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every change falls in the Fresno metro (52 renamed, 10 community areas in new or regrouped sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every change falls in the Fresno metro (52 renamed, 10 community areas in new or regrouped sub-districts); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v623-v629 (seven parts, the viewer code last), 2027-01-01.
 
 ## Geography release 3.52 (2027-01-01): the Salt Lake City review
 
