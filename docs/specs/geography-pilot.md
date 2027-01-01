@@ -466,6 +466,41 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.54 (2027-01-01): the Birmingham review
+
+Source: the metro-by-metro review of Birmingham, AL (`regions/pilot/bhm_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/YXiCmVm1jTqRJkshjQH9Pc). Districts, sub-districts and names only (no sub-metros,
+owner 2027-01-01; Birmingham had been named for sub-metros and was dropped before its review). The owner asked for all four
+first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out85/edits/a_birmingham.csv` (`bhm_review/to_edits.py`), checked and applied by `fix85.py` (48 edits, 0
+errors; the one new flag is the Calera, Columbiana, Chilton & Bibb district under the 160k guide, as drafted).
+
+**What changed**
+- **Districts (6, was 3):** Birmingham, Hoover & Bessemer (462k, in three pieces, vote spread 47.5) regrouped into
+  Birmingham & Bessemer (238k, D+67, 26.0) and Over the Mountain & Hoover (177k, 17.8), with Hueytown & Pleasant Grove to the
+  north side; North Jefferson, St. Clair & Walker (427k) into Trussville, Gardendale & Hueytown (250k, 41.2) and Walker,
+  Blount & St. Clair (224k, R+71, 10.3); Shelby, Chilton & Bibb (309k) into North Shelby (170k) and Calera, Columbiana,
+  Chilton & Bibb (139k).
+- **Sub-districts (15, was 14):** the Birmingham city sub-district (178k) into Birmingham: East Lake & North Birmingham
+  (89k) and Birmingham: Ensley, West End & Southside (89k). (Splitting Trussville, Center Point & Irondale was tested; both
+  halves came out in two pieces.)
+- **Names:** 38 community names replaced, of 38 briefed (one naming agent, plus Meadowbrook by hand: "Meadowbrook & Eagle
+  Point" holds none of Eagle Point), 18 flagged for a local check: places split in name but whole in fact take the plain
+  city name (Center Point, Vestavia Hills, Jasper, Pelham, Alabaster, Helena, Chelsea, Clanton, Oneonta); areas named for
+  places they don't contain renamed; Hoover's areas take local names (Bluff Park, Ross Bridge, Riverchase, Greystone);
+  Birmingham areas take the city's community names.
+
+**Install** (`install85.sh`: `prep85.py`, `release30.py` with `GEO_VERSION=3.54 PILOT_OUT=out85r`, release, units, pops,
+`check_metros.py`). 244 tracts changed piece; frozen as pieces release 3.54. Result: 188 sub-metros, 725 districts (718
+outside Puerto Rico), 2,229 sub-districts, 13,681 community areas, 3,663 atlas units (3,585 outside Puerto Rico: 2,955
+counties whole and 189 counties as 630 pieces).
+
+**Downstream** as in 3.53 (`OLD_RELEASE=3.53 NEW_RELEASE=3.54`, old units in `regions/pilot/base353/`). The container
+restarted during the second downstream step; its half-written outputs were reset to the last commit and the step re-run in
+full.
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every change falls in the Birmingham metro (38 renamed, 4 community areas in a new sub-district); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v630-v636 (seven parts, the viewer code last), 2027-01-01.
+
 ## Geography release 3.53 (2027-01-01): the Fresno review
 
 Source: the metro-by-metro review of Fresno, CA (`regions/pilot/fat_review/`: diagnostics, draft builder, naming pass,
