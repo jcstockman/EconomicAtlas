@@ -494,7 +494,7 @@ counties whole and 188 counties as 623 pieces).
 
 **Downstream** as in 3.50 (`OLD_RELEASE=3.50 NEW_RELEASE=3.51`, old units in `regions/pilot/base350/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; every change falls in the Richmond metro (42 renamed, 3 community areas in a new sub-district); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; every change falls in the Richmond metro (42 renamed, 3 community areas in a new sub-district); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v609-v615 (seven parts, the viewer code last), 2027-01-01.
 
 ## Geography release 3.50 (2027-01-01): the Louisville review
 
