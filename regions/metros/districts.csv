@@ -347,14 +347,14 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 31080-D97,31080,"Los Angeles-Long Beach-Anaheim, CA",31080-S22,"Downtown, Boyle Heights & East LA",curated,kept,432758,1,True,0.2339,False,Los Angeles: Downtown & Boyle Heights; Montebello & Pico Rivera; East Los Angeles & Commerce,3,0
 31080-D98,31080,"Los Angeles-Long Beach-Anaheim, CA",31080-S18,Antelope Valley,curated,kept,407632,1,True,0.3312,False,"Palmdale, Acton & Sun Village; Lancaster",2,0
 31080-D99,31080,"Los Angeles-Long Beach-Anaheim, CA",31080-S26,Hollywood & Mid-City,curated,kept,387578,1,True,0.178,False,Los Angeles: Mid-Wilshire & Mid-City; Hollywood & West Hollywood,2,0
-31140-D06,31140,"Louisville/Jefferson County, KY-IN",,New Albany & Jeffersonville,curated,3.50 geography review,164375,2,True,0.4294,False,New Albany & Galena; Jeffersonville & Clarksville,2,0
-31140-D11,31140,"Louisville/Jefferson County, KY-IN",,South End & Shively,curated,3.50 geography review,176196,1,True,0.2597,False,Pleasure Ridge Park & Valley Station; Louisville: Shively & Iroquois Park,2,0
+31140-D06,31140,"Louisville/Jefferson County, KY-IN",,New Albany & Jeffersonville,curated,kept,164375,2,True,0.4294,False,New Albany & Galena; Jeffersonville & Clarksville,2,0
+31140-D11,31140,"Louisville/Jefferson County, KY-IN",,South End & Shively,curated,kept,176196,1,True,0.2597,False,Pleasure Ridge Park & Valley Station; Louisville: Shively & Iroquois Park,2,0
 31140-D12,31140,"Louisville/Jefferson County, KY-IN",,Central Louisville,curated,kept,222372,1,True,0.3645,False,Louisville: Downtown & West End; Louisville: Highlands & Southeast,2,0
 31140-D13,31140,"Louisville/Jefferson County, KY-IN",,"Bullitt, Nelson & Spencer",curated,kept,156488,3,True,0.2717,True,"Mount Washington, Shepherdsville & Hillview; Bardstown & Spencer County",2,0
 31140-D14,31140,"Louisville/Jefferson County, KY-IN",,Oldham & Shelby,curated,kept,138676,3,True,0.2627,True,"La Grange, Buckner & Crestwood; Shelbyville, Simpsonville & Eminence",2,0
 31140-D15,31140,"Louisville/Jefferson County, KY-IN",,"East End, St. Matthews & Middletown",curated,kept,199911,1,True,0.3342,False,"Louisville: East End & Prospect; Floyds Fork & Middletown; St. Matthews, Lyndon & Hurstbourne",3,0
-31140-D16,31140,"Louisville/Jefferson County, KY-IN",,"Jeffersontown, Okolona & Fern Creek",curated,3.50 geography review,196743,1,True,0.2158,False,Jeffersontown & Buechel; Okolona & Fern Creek,2,0
-31140-D17,31140,"Louisville/Jefferson County, KY-IN",,"Corydon, Salem, Charlestown & Meade County",curated,3.50 geography review,147748,4,True,0.2273,True,Corydon & Salem; Charlestown & North Clark County; Meade County,3,0
+31140-D16,31140,"Louisville/Jefferson County, KY-IN",,"Jeffersontown, Okolona & Fern Creek",curated,kept,196743,1,True,0.2158,False,Jeffersontown & Buechel; Okolona & Fern Creek,2,0
+31140-D17,31140,"Louisville/Jefferson County, KY-IN",,"Corydon, Salem, Charlestown & Meade County",curated,kept,147748,4,True,0.2273,True,Corydon & Salem; Charlestown & North Clark County; Meade County,3,0
 31540-D04,31540,"Madison, WI",,"Sun Prairie, Stoughton & Columbia County",curated,kept,188633,2,True,0.2576,False,"Sun Prairie, DeForest & Windsor; Stoughton, McFarland & Cottage Grove; Columbia County",3,0
 31540-D05,31540,"Madison, WI",,"Fitchburg, Middleton & Verona",curated,kept,220261,3,True,0.3754,False,"Fitchburg, Verona & Oregon; Middleton, Cross Plains & Waunakee; Monroe, Dodgeville & Brodhead",3,0
 31540-D06,31540,"Madison, WI",,Madison,curated,kept,300791,1,True,0.62,False,Madison: East & North Side; Madison: Downtown & South Madison; Madison: West Side,3,0
@@ -554,9 +554,13 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 39580-D16,39580,"Raleigh-Cary, NC",,"Raleigh: Downtown, South & Garner",curated,kept,300127,1,True,0.2913,False,"Raleigh: Southeast, South & East; Raleigh: West Raleigh & Mordecai; Garner",3,0
 39900-D04,39900,"Reno, NV",,"Reno, Incline Village & Lyon County",curated,kept,395120,3,True,0.6574,False,"Reno: West & Northwest; Reno: Downtown, Midtown & Airport; Lyon & Storey Counties; Reno: South Reno & Southeast; Incline Village & Washoe Valley",5,0
 39900-D05,39900,"Reno, NV",,"Sparks, Sun Valley & North Valleys",curated,kept,183614,1,True,0.277,False,"Sparks & Sun Valley; Lemmon Valley, Stead & Cold Springs",2,0
-40060-D12,40060,"Richmond, VA",,Chesterfield & Tri-Cities,curated,kept,563091,8,True,0.4065,False,"Brandermill, Swift Creek & Ettrick; Meadowbrook, Manchester & Bellwood; Petersburg, Colonial Heights & Dinwiddie; Midlothian, Bon Air & Robious; Chester, Hopewell & Enon; Prince George, Fort Lee & Sussex",6,0
-40060-D13,40060,"Richmond, VA",,"Richmond, Eastern Henrico & Mechanicsville",curated,kept,420197,6,True,0.4029,False,Richmond: East End & South Side; Richmond: The Fan & Northside; Highland Springs & Sandston; Mechanicsville; West Point & New Kent,5,0
-40060-D14,40060,"Richmond, VA",,"Western Henrico, Hanover & Goochland",curated,kept,406050,5,True,0.404,False,"Lakeside, Laurel & Dumbarton; Powhatan, Goochland & Amelia; Tuckahoe & Gayton; Short Pump, Wyndham & Innsbrook; Glen Allen & Chamberlayne; Ashland & Atlee",6,0
+40060-D12,40060,"Richmond, VA",,Tri-Cities,curated,3.51 geography review,209927,8,True,0.3677,False,"Petersburg, Colonial Heights & Dinwiddie; Chester, Hopewell & Enon; Prince George, Fort Lee & Sussex",3,0
+40060-D13,40060,"Richmond, VA",,City of Richmond,curated,3.51 geography review,237257,1,True,0.352,False,Richmond: East End & South Side; Richmond: The Fan & Northside,2,0
+40060-D14,40060,"Richmond, VA",,Western Henrico,curated,3.51 geography review,208727,1,True,0.2855,False,"Lakeside, Laurel & Dumbarton; Tuckahoe & Gayton; Short Pump, Wyndham & Innsbrook",3,0
+40060-D15,40060,"Richmond, VA",,"Hanover, New Kent, Goochland & Powhatan",curated,3.51 geography review,246215,7,True,0.2692,False,"Powhatan, Goochland & Amelia; Ashland & Atlee; Mechanicsville; West Point & New Kent",4,0
+40060-D16,40060,"Richmond, VA",,North Chesterfield,curated,3.51 geography review,197804,1,True,0.1671,False,"Meadowbrook, Manchester & Bellwood; Midlothian, Bon Air & Robious",2,0
+40060-D17,40060,"Richmond, VA",,Southwest Chesterfield,curated,3.51 geography review,155360,1,True,0.1586,True,"Brandermill, Otterdale & Swift Creek; Afton, Greenbriar & Ettrick",2,0
+40060-D18,40060,"Richmond, VA",,Eastern & Northern Henrico,curated,3.51 geography review,134048,1,True,0.1638,True,Highland Springs & Sandston; Glen Allen & Chamberlayne,2,0
 40140-D29,40140,"Riverside-San Bernardino-Ontario, CA",40140-S08,"Corona, Jurupa Valley & Eastvale",curated,kept,430217,1,True,0.1848,False,Corona; Eastvale & Norco; Jurupa Valley,3,0
 40140-D30,40140,"Riverside-San Bernardino-Ontario, CA",40140-S08,City of Riverside,curated,kept,320331,1,True,0.2322,False,"Riverside: La Sierra, Arlanza & Downtown; Riverside: Orangecrest & Mission Grove; Riverside: Central & East",3,0
 40140-D31,40140,"Riverside-San Bernardino-Ontario, CA",40140-S07,"Ontario, Rancho Cucamonga & Chino",curated,kept,671689,1,True,0.2802,False,Rancho Cucamonga; Chino & Chino Hills; Ontario; Upland & Montclair,4,0

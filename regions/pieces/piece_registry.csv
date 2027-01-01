@@ -1419,6 +1419,9 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 49049-05,49049,49049002901,"Spanish Fork, Springville & Payson",active,3.1,3.1: a district part of its county (geography release 3.1)
 51041-01,51041,51041101009,"Midlothian, Brandermill & Swift Creek",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 51041-02,51041,51041101003,"Bon Air, Manchester & Falling Creek",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
+51041-03,51041,51041100928,North Chesterfield,active,3.51,3.51: a district part of its county (geography release 3.51)
+51041-04,51041,51041101003,Southwest Chesterfield,active,3.51,3.51: a district part of its county (geography release 3.51)
+51041-05,51041,51041100409,"Chester, Hopewell & Enon",active,3.51,3.51: a district part of its county (geography release 3.51)
 51059-01,51059,51059430700,South & East County: Annandale & Springfield,retired,1.0,renamed 1.3.1 (was Eastern Fairfax: Annandale & Springfield): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 51059-02,51059,51059481600,North & West County: Reston & Tysons,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 51059-03,51059,51059421400,South & East Fairfax,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -1426,10 +1429,12 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 51059-05,51059,51059421400,"Springfield, Lorton & Kingstowne",active,3.1,3.1: a district part of its county (geography release 3.1)
 51059-06,51059,51059491501,"Fairfax City, Centreville & Burke",active,3.1,3.1: a district part of its county (geography release 3.1)
 51059-07,51059,51059470900,Reston & Herndon & McLean & Great Falls,active,3.1,3.1: a district part of its county (geography release 3.1)
-51085-01,51085,51085320803,Ashland & Atlee,active,3.1,3.1: a district part of its county (geography release 3.1)
-51085-02,51085,51085321300,Mechanicsville,active,3.1,3.1: a district part of its county (geography release 3.1)
-51087-01,51087,51087200147,"Lakeside, Laurel & Dumbarton",active,3.1,3.1: a district part of its county (geography release 3.1)
-51087-02,51087,51087201503,Highland Springs & Sandston,active,3.1,3.1: a district part of its county (geography release 3.1)
+51085-01,51085,51085320803,Ashland & Atlee,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.51: retired in the geography 3.51 re-cut
+51085-02,51085,51085321300,Mechanicsville,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.51: retired in the geography 3.51 re-cut
+51087-01,51087,51087200147,"Lakeside, Laurel & Dumbarton",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.51: retired in the geography 3.51 re-cut
+51087-02,51087,51087201503,Highland Springs & Sandston,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.51: retired in the geography 3.51 re-cut
+51087-03,51087,51087200147,Western Henrico,active,3.51,3.51: a district part of its county (geography release 3.51)
+51087-04,51087,51087200416,Eastern & Northern Henrico,active,3.51,3.51: a district part of its county (geography release 3.51)
 51153-01,51153,51153901900,"Manassas, Gainesville & Linton Hall",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 51153-02,51153,51153901212,"Dale City, Montclair & Dumfries",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 51153-03,51153,51153901900,"Dale City, Lake Ridge & Montclair",active,3.10,3.10: a district part of its county (geography release 3.10)
