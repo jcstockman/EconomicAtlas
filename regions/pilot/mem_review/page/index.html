@@ -94,7 +94,7 @@ input[type=search]{font:16px Overpass;padding:8px;border:1.5px solid var(--ink);
 <div class="band"><div class="wrap">
   <div class="top">
     <div><h1>Memphis boundaries</h1>
-      <p class="sub">Geography release 3.47 for the Memphis metro (1.34M, no sub-metros today), beside a <b>draft</b> of all four proposals: two sub-metros split by the state line, Marshall &amp; Benton Counties to the Mississippi district, the Tennessee side in four districts, and the naming pass. Tinted areas are new or changed. Community areas show the proposed names.</p></div>
+      <p class="sub">Geography release 3.47 for the Memphis metro (1.34M, no sub-metros today), beside a <b>draft</b> of all four proposals: two sub-metros split by the state line, Marshall &amp; Benton Counties to the Mississippi district, the Tennessee side in four districts (option B, the more compact layout), and the naming pass. Tinted areas are new or changed. Community areas show the proposed names.</p></div>
     <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
   </div>
   <div class="ctl">
@@ -250,7 +250,7 @@ function cmp() {
   document.getElementById('cmpsi').innerHTML = `<ul class="muted" style="display:grid;gap:6px;padding-left:18px">
     <li><b>Sub-metros (named state-line case under 1.5M):</b> Memphis &amp; West Tennessee (1.06M, four districts: Shelby, Tipton and Fayette counties with West Memphis, Arkansas, which faces downtown across the river bridges) and North Mississippi (278k, one district: DeSoto, Tate, Tunica, Marshall and Benton), a named exception under the 350k floor.</li>
     <li><b>Marshall &amp; Benton Counties to Mississippi:</b> they leave the East Shelby district; the Mississippi district becomes DeSoto, Tate, Tunica, Marshall &amp; Benton (278k, vote spread 22.5).</li>
-    <li><b>Tennessee side in four districts:</b> Memphis: North, Downtown &amp; West Memphis (345k, D+50); Memphis: South &amp; East (270k, D+66: Whitehaven, East Memphis, Hickory Hill); Bartlett, Millington &amp; Tipton County (214k, R+26); Germantown, Collierville, Cordova &amp; Fayette (234k, R+8), in place of Memphis Core &amp; West Memphis (574k) and East Shelby, Tipton &amp; Fayette (532k, vote spread 35.4). Five districts in place of three; sub-districts unchanged.</li>
+    <li><b>Tennessee side in four districts</b> (option B of a search of about 10,000 groupings, better than the first draft on compactness, 0.28 to 0.32, and vote spread, 27.0 to 25.6): Downtown, Whitehaven, Frayser &amp; West Memphis (353k, D+66, the river side); East Memphis, University &amp; Hickory Hill (262k, D+45); Cordova, Germantown, Collierville &amp; Lakeland (238k, R+5); Bartlett, Millington, Tipton &amp; Fayette (211k, R+31), in place of Memphis Core &amp; West Memphis (574k) and East Shelby, Tipton &amp; Fayette (532k, vote spread 35.4). Five districts in place of three; sub-districts unchanged.</li>
     <li><b>Names:</b> the community areas with compass-style or slashed names, from the naming pass.</li></ul>
     <div class="scroll"><table><thead><tr><th>Draft sub-metro</th><th class="n">Residents</th><th></th></tr></thead><tbody>${ch('draft:' + si)}</tbody></table></div>`;
 }

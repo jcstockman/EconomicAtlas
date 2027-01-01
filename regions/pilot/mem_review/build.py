@@ -3,8 +3,8 @@
 Owner's answers (2027-01-01): Memphis is one of four metros under 1.5M given sub-metros, with its Mississippi side a named
 state-line exception under the 350k floor; "Draft all four": (1) two sub-metros by the state line (Memphis & West Tennessee,
 with West Memphis AR; North Mississippi); (2) Marshall & Benton Counties to the Mississippi district; (3) the Tennessee side
-in four districts (Memphis: North, Downtown & West Memphis; Memphis: South & East; Bartlett, Millington & Tipton County;
-Germantown, Collierville, Cordova & Fayette); (4) the naming pass. Memphis (1.34M) had no sub-metros."""
+in four districts, option B of the compactness search (Downtown, Whitehaven, Frayser & West Memphis; East Memphis,
+University & Hickory Hill; Cordova, Germantown, Collierville & Lakeland; Bartlett, Millington, Tipton & Fayette); (4) the naming pass. Memphis (1.34M) had no sub-metros."""
 import csv, json, math, re, sys, collections, warnings
 warnings.filterwarnings('ignore')
 from shapely.geometry import shape, mapping
@@ -141,13 +141,18 @@ def draft():
     # (2) Marshall & Benton Counties to the Mississippi district
     sc['sd2d'][S('Marshall & Benton Counties')] = P + 'D15'
     sc['dn'][P + 'D15'] = 'DeSoto, Tate, Tunica, Marshall & Benton'
-    # (3) the Tennessee side in four districts
-    sc['dn'][P + 'D14'] = 'Memphis: North, Downtown & West Memphis'
-    new_d(sc, 'P-D-MS', 'Memphis: South & East', '', [S('Memphis: Whitehaven & Westwood'),
-          S('Memphis: East Memphis & Parkway Village'), S('Memphis: Hickory Hill & Southwind')])
-    sc['dn'][P + 'D13'] = 'Germantown, Collierville, Cordova & Fayette'
-    new_d(sc, 'P-D-BT', 'Bartlett, Millington & Tipton County', '', [S('Bartlett'), S('Millington'), S('Covington & Atoka'),
-          S('Lakeland, Arlington & Northeast Memphis')])
+    # (3) the Tennessee side in four districts (option B of the compactness search, owner 2027-01-01: of the ~10,000 ways to
+    # group the 15 Tennessee-side sub-districts into four connected districts of 200-370k, with West Memphis kept with
+    # Downtown, the one that beats the first draft on both compactness, 0.28 -> 0.32, and vote spread, 27.0 -> 25.6)
+    sc['dn'][P + 'D14'] = 'Downtown, Whitehaven, Frayser & West Memphis'
+    sc['sd2d'][S('Memphis: Whitehaven & Westwood')] = P + 'D14'
+    sc['sd2d'][S('Memphis: University, Jackson & Lamar')] = 'P-D-MS'
+    new_d(sc, 'P-D-MS', 'East Memphis, University & Hickory Hill', '', [S('Memphis: East Memphis & Parkway Village'),
+          S('Memphis: University, Jackson & Lamar'), S('Memphis: Hickory Hill & Southwind')])
+    sc['dn'][P + 'D13'] = 'Cordova, Germantown, Collierville & Lakeland'
+    sc['sd2d'][S('Lakeland, Arlington & Northeast Memphis')] = P + 'D13'
+    new_d(sc, 'P-D-BT', 'Bartlett, Millington, Tipton & Fayette', '', [S('Bartlett'), S('Millington'), S('Covington & Atoka'),
+          S('Oakland, Somerville & Piperton')])
     # (1) sub-metros by the state line
     for k, n, ds in (('P-S-TN', 'Memphis & West Tennessee', ('D13', 'D14', 'P-D-MS', 'P-D-BT')),
                      ('P-S-MS', 'North Mississippi', ('D15',))):
