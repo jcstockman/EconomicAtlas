@@ -4109,417 +4109,691 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 06013-14,06013,06013,CAEMP25N,2000,Government and government enterprises,2019,4725.2,published
 06013-14,06013,06013,CAEMP25N,10,Total employment (number of jobs),2019,85859.1,published
 06013-14,06013,06013,CAEMP25N,20,Wage and salary employment,2019,67342.0,published
-06019-06,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,1073980.1,published
-06019-06,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,108747.5,published
-06019-06,06019,06019,CAGDP2,10,Utilities,2019,477882.0,published
-06019-06,06019,06019,CAGDP2,11,Construction,2019,1056536.9,published
-06019-06,06019,06019,CAGDP2,12,Manufacturing,2019,1061751.6,published
-06019-06,06019,06019,CAGDP2,34,Wholesale trade,2019,844340.8,published
-06019-06,06019,06019,CAGDP2,35,Retail trade,2019,1316330.9,published
-06019-06,06019,06019,CAGDP2,36,Transportation and warehousing,2019,480922.5,published
-06019-06,06019,06019,CAGDP2,51,Finance and insurance,2019,288823.1,published
-06019-06,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,2107775.0,published
-06019-06,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,407598.5,published
-06019-06,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,38623.1,published
-06019-06,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,411817.3,published
-06019-06,06019,06019,CAGDP2,69,Educational services,2019,123481.6,published
-06019-06,06019,06019,CAGDP2,70,Health care and social assistance,2019,1619217.9,published
-06019-06,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,85214.2,published
-06019-06,06019,06019,CAGDP2,79,Accommodation and food services,2019,479801.4,published
-06019-06,06019,06019,CAGDP2,45,Information,2019,160094.0,withheld (residual share)
-06019-06,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,701791.2,withheld (residual share)
-06019-06,06019,06019,CAGDP2,83,Government and government enterprises,2019,2589709.0,published
-06019-06,06019,06019,CAGDP2,2,Private industries,2019,12844729.4,published
-06019-06,06019,06019,CAGDP2,1,All industry total,2019,15434438.4,published
-06019-06,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,1102564.6,published
-06019-06,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,114369.8,published
-06019-06,06019,06019,CAGDP9,10,Utilities,2019,450388.4,published
-06019-06,06019,06019,CAGDP9,11,Construction,2019,978184.3,published
-06019-06,06019,06019,CAGDP9,12,Manufacturing,2019,1042950.7,published
-06019-06,06019,06019,CAGDP9,34,Wholesale trade,2019,780125.9,published
-06019-06,06019,06019,CAGDP9,35,Retail trade,2019,1291734.1,published
-06019-06,06019,06019,CAGDP9,36,Transportation and warehousing,2019,443358.9,published
-06019-06,06019,06019,CAGDP9,51,Finance and insurance,2019,269079.4,published
-06019-06,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,1998302.3,published
-06019-06,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,397342.2,published
-06019-06,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,40151.5,published
-06019-06,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,396730.5,published
-06019-06,06019,06019,CAGDP9,69,Educational services,2019,117497.1,published
-06019-06,06019,06019,CAGDP9,70,Health care and social assistance,2019,1567733.8,published
-06019-06,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,80435.6,published
-06019-06,06019,06019,CAGDP9,79,Accommodation and food services,2019,447870.6,published
-06019-06,06019,06019,CAGDP9,45,Information,2019,158847.1,withheld (residual share)
-06019-06,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,696325.4,withheld (residual share)
-06019-06,06019,06019,CAGDP9,83,Government and government enterprises,2019,2460502.9,published
-06019-06,06019,06019,CAGDP9,2,Private industries,2019,12373992.1,published
-06019-06,06019,06019,CAGDP9,1,All industry total,2019,14833735.2,published
-06019-06,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,338302.5,published
-06019-06,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,26749.2,published
-06019-06,06019,06019,CAINC5N,300,Utilities,2019,147565.5,published
-06019-06,06019,06019,CAINC5N,400,Construction,2019,870422.1,published
-06019-06,06019,06019,CAINC5N,500,Manufacturing,2019,622456.6,published
-06019-06,06019,06019,CAINC5N,600,Wholesale trade,2019,384399.2,published
-06019-06,06019,06019,CAINC5N,700,Retail trade,2019,732121.6,published
-06019-06,06019,06019,CAINC5N,800,Transportation and warehousing,2019,389820.2,published
-06019-06,06019,06019,CAINC5N,1000,Finance and insurance,2019,181079.1,published
-06019-06,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,191235.5,published
-06019-06,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,334443.3,published
-06019-06,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,34217.5,published
-06019-06,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,346336.8,published
-06019-06,06019,06019,CAINC5N,1500,Educational services,2019,106800.9,published
-06019-06,06019,06019,CAINC5N,1600,Health care and social assistance,2019,1423717.0,published
-06019-06,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,63910.2,published
-06019-06,06019,06019,CAINC5N,1800,Accommodation and food services,2019,333990.0,published
-06019-06,06019,06019,CAINC5N,900,Information,2019,104776.5,withheld (residual share)
-06019-06,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,459300.6,withheld (residual share)
-06019-06,06019,06019,CAINC5N,2001,Federal civilian,2019,394756.2,published
-06019-06,06019,06019,CAINC5N,2002,Military,2019,27682.6,published
-06019-06,06019,06019,CAINC5N,2011,State government,2019,335442.0,published
-06019-06,06019,06019,CAINC5N,2012,Local government,2019,1376351.7,published
-06019-06,06019,06019,CAINC5N,81,Farm earnings,2019,361511.8,published
-06019-06,06019,06019,CAINC5N,50,Wages and salaries,2019,6477721.2,published
-06019-06,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,1830897.7,published
-06019-06,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,1960739.2,published
-06019-06,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,7091644.4,published
-06019-06,06019,06019,CAINC5N,2010,State and local,2019,1711793.8,published
-06019-06,06019,06019,CAINC5N,2000,Government and government enterprises,2019,2134232.6,published
-06019-06,06019,06019,CAINC5N,35,Earnings by place of work,2019,9587388.8,published
-06019-06,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,11660443.2,published
-06019-06,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,1994386.7,published
-06019-06,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,1022905.4,published
-06019-06,06019,06019,CAINC4,50,Wages and salaries,2019,6477721.2,published
-06019-06,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,1830897.7,published
-06019-06,06019,06019,CAINC4,70,Proprietors' income 9/,2019,1960739.2,published
-06019-06,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,4624982.4,published
-06019-06,06019,06019,CAINC4,35,Earnings by place of work,2019,9587388.8,published
-06019-06,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,18279812.4,published
-06019-06,06019,06019,CAINC4,20,Population (persons) 3/,2019,452835.2,published
-06019-06,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,3095959.9,published
-06019-06,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,40367.5,published
-06019-06,06019,06019,CAINC35,2110,Social Security benefits,2019,875743.2,published
-06019-06,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,103744.4,published
-06019-06,06019,06019,CAINC35,2210,Medicare benefits,2019,761824.7,published
-06019-06,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,1595648.2,published
-06019-06,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,7473.0,published
-06019-06,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,167213.6,published
-06019-06,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,149895.7,published
-06019-06,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,148803.2,published
-06019-06,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,249453.0,published
-06019-06,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,104065.0,published
-06019-06,06019,06019,CAINC35,2500,Veterans' benefits,2019,140426.9,published
-06019-06,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,147363.6,published
-06019-06,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,67498.9,published
-06019-06,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,67143.6,published
-06019-06,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,44571.1,published
-06019-06,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,979487.6,published
-06019-06,06019,06019,CAINC35,2200,Medical benefits,2019,2364945.9,published
-06019-06,06019,06019,CAINC35,2300,Income maintenance benefits,2019,715365.5,published
-06019-06,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,4519153.4,published
-06019-06,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,4630868.0,published
-06019-06,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,7894.9,published
-06019-06,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,264.1,published
-06019-06,06019,06019,CAEMP25N,300,Utilities,2019,802.5,published
-06019-06,06019,06019,CAEMP25N,400,Construction,2019,11630.9,published
-06019-06,06019,06019,CAEMP25N,500,Manufacturing,2019,10082.3,published
-06019-06,06019,06019,CAEMP25N,600,Wholesale trade,2019,5195.9,published
-06019-06,06019,06019,CAEMP25N,700,Retail trade,2019,18967.8,published
-06019-06,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,8011.5,published
-06019-06,06019,06019,CAEMP25N,1000,Finance and insurance,2019,3730.4,published
-06019-06,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,4738.4,published
-06019-06,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,5825.5,published
-06019-06,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,328.0,published
-06019-06,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,9532.5,published
-06019-06,06019,06019,CAEMP25N,1500,Educational services,2019,3666.7,published
-06019-06,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,26042.3,published
-06019-06,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,2940.4,published
-06019-06,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,12529.1,published
-06019-06,06019,06019,CAEMP25N,900,Information,2019,2337.5,withheld (residual share)
-06019-06,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,10246.7,withheld (residual share)
-06019-06,06019,06019,CAEMP25N,2001,Federal civilian,2019,4090.6,published
-06019-06,06019,06019,CAEMP25N,2002,Military,2019,688.5,published
-06019-06,06019,06019,CAEMP25N,2011,State government,2019,3575.7,published
-06019-06,06019,06019,CAEMP25N,2012,Local government,2019,16663.2,published
-06019-06,06019,06019,CAEMP25N,70,Farm employment,2019,4499.5,published
-06019-06,06019,06019,CAEMP25N,40,Proprietors employment,2019,42816.4,published
-06019-06,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,144767.3,published
-06019-06,06019,06019,CAEMP25N,2010,State and local,2019,20238.8,published
-06019-06,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,25018.0,published
-06019-06,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,174284.7,published
-06019-06,06019,06019,CAEMP25N,20,Wage and salary employment,2019,131468.3,published
-06019-07,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,532483.2,published
-06019-07,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,62086.8,published
-06019-07,06019,06019,CAGDP2,10,Utilities,2019,669892.8,published
-06019-07,06019,06019,CAGDP2,11,Construction,2019,829662.9,published
-06019-07,06019,06019,CAGDP2,12,Manufacturing,2019,661185.9,published
-06019-07,06019,06019,CAGDP2,34,Wholesale trade,2019,764709.6,published
-06019-07,06019,06019,CAGDP2,35,Retail trade,2019,1559520.6,published
-06019-07,06019,06019,CAGDP2,36,Transportation and warehousing,2019,425966.0,published
-06019-07,06019,06019,CAGDP2,51,Finance and insurance,2019,1271629.1,published
-06019-07,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,2593218.5,published
-06019-07,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,1011823.4,published
-06019-07,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,259583.6,published
-06019-07,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,678377.5,published
-06019-07,06019,06019,CAGDP2,69,Educational services,2019,89362.7,published
-06019-07,06019,06019,CAGDP2,70,Health care and social assistance,2019,2912905.9,published
-06019-07,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,109014.1,published
-06019-07,06019,06019,CAGDP2,79,Accommodation and food services,2019,731267.8,published
-06019-07,06019,06019,CAGDP2,45,Information,2019,207225.8,withheld (residual share)
-06019-07,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,1130349.4,withheld (residual share)
-06019-07,06019,06019,CAGDP2,83,Government and government enterprises,2019,4043540.0,published
-06019-07,06019,06019,CAGDP2,2,Private industries,2019,16500265.5,published
-06019-07,06019,06019,CAGDP2,1,All industry total,2019,20543805.5,published
-06019-07,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,546655.5,published
-06019-07,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,65296.7,published
-06019-07,06019,06019,CAGDP9,10,Utilities,2019,631352.5,published
-06019-07,06019,06019,CAGDP9,11,Construction,2019,768135.2,published
-06019-07,06019,06019,CAGDP9,12,Manufacturing,2019,649478.0,published
-06019-07,06019,06019,CAGDP9,34,Wholesale trade,2019,706550.9,published
-06019-07,06019,06019,CAGDP9,35,Retail trade,2019,1530379.5,published
-06019-07,06019,06019,CAGDP9,36,Transportation and warehousing,2019,392695.0,published
-06019-07,06019,06019,CAGDP9,51,Finance and insurance,2019,1184701.3,published
-06019-07,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,2458533.1,published
-06019-07,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,986363.3,published
-06019-07,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,269855.8,published
-06019-07,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,653525.4,published
-06019-07,06019,06019,CAGDP9,69,Educational services,2019,85031.7,published
-06019-07,06019,06019,CAGDP9,70,Health care and social assistance,2019,2820288.2,published
-06019-07,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,102900.9,published
-06019-07,06019,06019,CAGDP9,79,Accommodation and food services,2019,682601.9,published
-06019-07,06019,06019,CAGDP9,45,Information,2019,205611.8,withheld (residual share)
-06019-07,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,1121545.8,withheld (residual share)
-06019-07,06019,06019,CAGDP9,83,Government and government enterprises,2019,3841799.2,published
-06019-07,06019,06019,CAGDP9,2,Private industries,2019,15861502.6,published
-06019-07,06019,06019,CAGDP9,1,All industry total,2019,19702292.5,published
-06019-07,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,167731.6,published
-06019-07,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,15271.8,published
-06019-07,06019,06019,CAINC5N,300,Utilities,2019,206856.7,published
-06019-07,06019,06019,CAINC5N,400,Construction,2019,683513.2,published
-06019-07,06019,06019,CAINC5N,500,Manufacturing,2019,387623.2,published
-06019-07,06019,06019,CAINC5N,600,Wholesale trade,2019,348145.9,published
-06019-07,06019,06019,CAINC5N,700,Retail trade,2019,867379.7,published
-06019-07,06019,06019,CAINC5N,800,Transportation and warehousing,2019,345274.3,published
-06019-07,06019,06019,CAINC5N,1000,Finance and insurance,2019,797254.1,published
-06019-07,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,449843.0,published
-06019-07,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,830222.9,published
-06019-07,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,229973.7,published
-06019-07,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,570512.9,published
-06019-07,06019,06019,CAINC5N,1500,Educational services,2019,77291.0,published
-06019-07,06019,06019,CAINC5N,1600,Health care and social assistance,2019,2561208.0,published
-06019-07,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,81760.0,published
-06019-07,06019,06019,CAINC5N,1800,Accommodation and food services,2019,509035.8,published
-06019-07,06019,06019,CAINC5N,900,Information,2019,135622.9,withheld (residual share)
-06019-07,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,739778.7,withheld (residual share)
-06019-07,06019,06019,CAINC5N,2001,Federal civilian,2019,518850.9,published
-06019-07,06019,06019,CAINC5N,2002,Military,2019,25947.3,published
-06019-07,06019,06019,CAINC5N,2011,State government,2019,692614.5,published
-06019-07,06019,06019,CAINC5N,2012,Local government,2019,2094951.9,published
-06019-07,06019,06019,CAINC5N,81,Farm earnings,2019,179238.9,published
-06019-07,06019,06019,CAINC5N,50,Wages and salaries,2019,9103893.8,published
-06019-07,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,2573173.1,published
-06019-07,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,1858335.4,published
-06019-07,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,10004299.4,published
-06019-07,06019,06019,CAINC5N,2010,State and local,2019,2787566.5,published
-06019-07,06019,06019,CAINC5N,2000,Government and government enterprises,2019,3332364.6,published
-06019-07,06019,06019,CAINC5N,35,Earnings by place of work,2019,13515903.0,published
-06019-07,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,10937870.8,published
-06019-07,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,3256482.5,published
-06019-07,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,1437607.8,published
-06019-07,06019,06019,CAINC4,50,Wages and salaries,2019,9103893.8,published
-06019-07,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,2573173.1,published
-06019-07,06019,06019,CAINC4,70,Proprietors' income 9/,2019,1858335.4,published
-06019-07,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,3904086.2,published
-06019-07,06019,06019,CAINC4,35,Earnings by place of work,2019,13515903.0,published
-06019-07,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,18098439.6,published
-06019-07,06019,06019,CAINC4,20,Population (persons) 3/,2019,358010.2,published
-06019-07,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,-1140424.4,published
-06019-07,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,50552.9,published
-06019-07,06019,06019,CAINC35,2110,Social Security benefits,2019,869945.2,published
-06019-07,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,97939.9,published
-06019-07,06019,06019,CAINC35,2210,Medicare benefits,2019,719200.7,published
-06019-07,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,1201904.9,published
-06019-07,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,6399.9,published
-06019-07,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,127980.9,published
-06019-07,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,114726.3,published
-06019-07,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,113890.1,published
-06019-07,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,190924.8,published
-06019-07,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,82857.0,published
-06019-07,06019,06019,CAINC35,2500,Veterans' benefits,2019,120262.6,published
-06019-07,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,118685.2,published
-06019-07,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,54363.0,published
-06019-07,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,54076.8,published
-06019-07,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,35897.1,published
-06019-07,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,967885.1,published
-06019-07,06019,06019,CAINC35,2200,Medical benefits,2019,1927505.5,published
-06019-07,06019,06019,CAINC35,2300,Income maintenance benefits,2019,547522.1,published
-06019-07,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,3819080.6,published
-06019-07,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,3909054.4,published
-06019-07,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,3652.3,published
-06019-07,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,140.7,published
-06019-07,06019,06019,CAEMP25N,300,Utilities,2019,1049.6,published
-06019-07,06019,06019,CAEMP25N,400,Construction,2019,8522.0,published
-06019-07,06019,06019,CAEMP25N,500,Manufacturing,2019,5858.3,published
-06019-07,06019,06019,CAEMP25N,600,Wholesale trade,2019,4390.9,published
-06019-07,06019,06019,CAEMP25N,700,Retail trade,2019,20967.9,published
-06019-07,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,6621.0,published
-06019-07,06019,06019,CAEMP25N,1000,Finance and insurance,2019,15324.7,published
-06019-07,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,10400.0,published
-06019-07,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,13493.3,published
-06019-07,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,2057.0,published
-06019-07,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,14651.6,published
-06019-07,06019,06019,CAEMP25N,1500,Educational services,2019,2476.0,published
-06019-07,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,43713.1,published
-06019-07,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,3509.8,published
-06019-07,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,17817.5,published
-06019-07,06019,06019,CAEMP25N,900,Information,2019,2823.1,withheld (residual share)
-06019-07,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,15399.2,withheld (residual share)
-06019-07,06019,06019,CAEMP25N,2001,Federal civilian,2019,5376.6,published
-06019-07,06019,06019,CAEMP25N,2002,Military,2019,645.4,published
-06019-07,06019,06019,CAEMP25N,2011,State government,2019,7382.9,published
-06019-07,06019,06019,CAEMP25N,2012,Local government,2019,25363.1,published
-06019-07,06019,06019,CAEMP25N,70,Farm employment,2019,2081.5,published
-06019-07,06019,06019,CAEMP25N,40,Proprietors employment,2019,38165.0,published
-06019-07,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,192868.0,published
-06019-07,06019,06019,CAEMP25N,2010,State and local,2019,32746.0,published
-06019-07,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,38767.9,published
-06019-07,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,233717.5,published
-06019-07,06019,06019,CAEMP25N,20,Wage and salary employment,2019,195552.5,published
-06019-08,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,2816187.7,published
-06019-08,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,42203.7,published
-06019-08,06019,06019,CAGDP2,10,Utilities,2019,306197.2,published
-06019-08,06019,06019,CAGDP2,11,Construction,2019,429164.2,published
-06019-08,06019,06019,CAGDP2,12,Manufacturing,2019,1327872.5,published
-06019-08,06019,06019,CAGDP2,34,Wholesale trade,2019,1285774.7,published
-06019-08,06019,06019,CAGDP2,35,Retail trade,2019,508840.5,published
-06019-08,06019,06019,CAGDP2,36,Transportation and warehousing,2019,836957.5,published
-06019-08,06019,06019,CAGDP2,51,Finance and insurance,2019,114417.8,published
-06019-08,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,759563.5,published
-06019-08,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,74067.2,published
-06019-08,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,34098.4,published
-06019-08,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,234862.2,published
-06019-08,06019,06019,CAGDP2,69,Educational services,2019,6859.7,published
-06019-08,06019,06019,CAGDP2,70,Health care and social assistance,2019,398113.3,published
-06019-08,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,6351.7,published
-06019-08,06019,06019,CAGDP2,79,Accommodation and food services,2019,177629.8,published
-06019-08,06019,06019,CAGDP2,45,Information,2019,21307.6,withheld (residual share)
-06019-08,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,187948.0,withheld (residual share)
-06019-08,06019,06019,CAGDP2,83,Government and government enterprises,2019,1369717.9,published
-06019-08,06019,06019,CAGDP2,2,Private industries,2019,9568417.1,published
-06019-08,06019,06019,CAGDP2,1,All industry total,2019,10938135.1,published
-06019-08,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,2891141.9,published
-06019-08,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,44385.6,published
-06019-08,06019,06019,CAGDP9,10,Utilities,2019,288581.0,published
-06019-08,06019,06019,CAGDP9,11,Construction,2019,397337.5,published
-06019-08,06019,06019,CAGDP9,12,Manufacturing,2019,1304359.3,published
-06019-08,06019,06019,CAGDP9,34,Wholesale trade,2019,1187987.2,published
-06019-08,06019,06019,CAGDP9,35,Retail trade,2019,499332.3,published
-06019-08,06019,06019,CAGDP9,36,Transportation and warehousing,2019,771585.0,published
-06019-08,06019,06019,CAGDP9,51,Finance and insurance,2019,106596.3,published
-06019-08,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,720113.6,published
-06019-08,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,72203.5,published
-06019-08,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,35447.7,published
-06019-08,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,226258.1,published
-06019-08,06019,06019,CAGDP9,69,Educational services,2019,6527.3,published
-06019-08,06019,06019,CAGDP9,70,Health care and social assistance,2019,385455.0,published
-06019-08,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,5995.5,published
-06019-08,06019,06019,CAGDP9,79,Accommodation and food services,2019,165808.6,published
-06019-08,06019,06019,CAGDP9,45,Information,2019,21141.7,withheld (residual share)
-06019-08,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,186484.2,withheld (residual share)
-06019-08,06019,06019,CAGDP9,83,Government and government enterprises,2019,1301379.8,published
-06019-08,06019,06019,CAGDP9,2,Private industries,2019,9316741.3,published
-06019-08,06019,06019,CAGDP9,1,All industry total,2019,10617577.3,published
-06019-08,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,887095.9,published
-06019-08,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,10381.0,published
-06019-08,06019,06019,CAINC5N,300,Utilities,2019,94550.8,published
-06019-08,06019,06019,CAINC5N,400,Construction,2019,353564.6,published
-06019-08,06019,06019,CAINC5N,500,Manufacturing,2019,778471.2,published
-06019-08,06019,06019,CAINC5N,600,Wholesale trade,2019,585368.9,published
-06019-08,06019,06019,CAINC5N,700,Retail trade,2019,283008.7,published
-06019-08,06019,06019,CAINC5N,800,Transportation and warehousing,2019,678410.6,published
-06019-08,06019,06019,CAINC5N,1000,Finance and insurance,2019,71734.8,published
-06019-08,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,95557.5,published
-06019-08,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,60773.7,published
-06019-08,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,30208.9,published
-06019-08,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,197518.2,published
-06019-08,06019,06019,CAINC5N,1500,Educational services,2019,5933.1,published
-06019-08,06019,06019,CAINC5N,1600,Health care and social assistance,2019,350046.0,published
-06019-08,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,4763.8,published
-06019-08,06019,06019,CAINC5N,1800,Accommodation and food services,2019,123648.2,published
-06019-08,06019,06019,CAINC5N,900,Information,2019,13945.2,withheld (residual share)
-06019-08,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,123006.1,withheld (residual share)
+06019-08,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,2814705.0,published
+06019-08,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,43607.4,published
+06019-08,06019,06019,CAGDP2,10,Utilities,2019,295625.6,published
+06019-08,06019,06019,CAGDP2,11,Construction,2019,387114.0,published
+06019-08,06019,06019,CAGDP2,12,Manufacturing,2019,1124899.7,published
+06019-08,06019,06019,CAGDP2,34,Wholesale trade,2019,1245421.5,published
+06019-08,06019,06019,CAGDP2,35,Retail trade,2019,509989.8,published
+06019-08,06019,06019,CAGDP2,36,Transportation and warehousing,2019,792551.0,published
+06019-08,06019,06019,CAGDP2,51,Finance and insurance,2019,118317.9,published
+06019-08,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,727965.0,published
+06019-08,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,75369.3,published
+06019-08,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,34687.6,published
+06019-08,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,227314.3,published
+06019-08,06019,06019,CAGDP2,69,Educational services,2019,6731.5,published
+06019-08,06019,06019,CAGDP2,70,Health care and social assistance,2019,374379.2,published
+06019-08,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,6028.0,published
+06019-08,06019,06019,CAGDP2,79,Accommodation and food services,2019,179558.9,published
+06019-08,06019,06019,CAGDP2,45,Information,2019,21111.0,withheld (residual share)
+06019-08,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,175293.8,withheld (residual share)
+06019-08,06019,06019,CAGDP2,83,Government and government enterprises,2019,1321198.7,published
+06019-08,06019,06019,CAGDP2,2,Private industries,2019,9160670.4,published
+06019-08,06019,06019,CAGDP2,1,All industry total,2019,10481869.0,published
+06019-08,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,2889619.7,published
+06019-08,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,45861.9,published
+06019-08,06019,06019,CAGDP9,10,Utilities,2019,278617.6,published
+06019-08,06019,06019,CAGDP9,11,Construction,2019,358405.7,published
+06019-08,06019,06019,CAGDP9,12,Manufacturing,2019,1104980.7,published
+06019-08,06019,06019,CAGDP9,34,Wholesale trade,2019,1150703.0,published
+06019-08,06019,06019,CAGDP9,35,Retail trade,2019,500460.1,published
+06019-08,06019,06019,CAGDP9,36,Transportation and warehousing,2019,730647.0,published
+06019-08,06019,06019,CAGDP9,51,Finance and insurance,2019,110229.7,published
+06019-08,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,690156.3,published
+06019-08,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,73472.9,published
+06019-08,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,36060.3,published
+06019-08,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,218986.7,published
+06019-08,06019,06019,CAGDP9,69,Educational services,2019,6405.2,published
+06019-08,06019,06019,CAGDP9,70,Health care and social assistance,2019,362475.6,published
+06019-08,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,5689.9,published
+06019-08,06019,06019,CAGDP9,79,Accommodation and food services,2019,167609.2,published
+06019-08,06019,06019,CAGDP9,45,Information,2019,20946.5,withheld (residual share)
+06019-08,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,173928.6,withheld (residual share)
+06019-08,06019,06019,CAGDP9,83,Government and government enterprises,2019,1255281.3,published
+06019-08,06019,06019,CAGDP9,2,Private industries,2019,8925256.8,published
+06019-08,06019,06019,CAGDP9,1,All industry total,2019,10180016.6,published
+06019-08,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,886628.8,published
+06019-08,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,10726.3,published
+06019-08,06019,06019,CAINC5N,300,Utilities,2019,91286.4,published
+06019-08,06019,06019,CAINC5N,400,Construction,2019,318921.7,published
+06019-08,06019,06019,CAINC5N,500,Manufacturing,2019,659477.5,published
+06019-08,06019,06019,CAINC5N,600,Wholesale trade,2019,566997.4,published
+06019-08,06019,06019,CAINC5N,700,Retail trade,2019,283647.9,published
+06019-08,06019,06019,CAINC5N,800,Transportation and warehousing,2019,642416.1,published
+06019-08,06019,06019,CAINC5N,1000,Finance and insurance,2019,74180.0,published
+06019-08,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,96739.9,published
+06019-08,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,61842.2,published
+06019-08,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,30730.9,published
+06019-08,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,191170.5,published
+06019-08,06019,06019,CAINC5N,1500,Educational services,2019,5822.1,published
+06019-08,06019,06019,CAINC5N,1600,Health care and social assistance,2019,329177.5,published
+06019-08,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,4520.9,published
+06019-08,06019,06019,CAINC5N,1800,Accommodation and food services,2019,124991.0,published
+06019-08,06019,06019,CAINC5N,900,Information,2019,13816.5,withheld (residual share)
+06019-08,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,114724.4,withheld (residual share)
 06019-08,06019,06019,CAINC5N,2001,Federal civilian,2019,69848.9,published
-06019-08,06019,06019,CAINC5N,2002,Military,2019,9131.1,published
-06019-08,06019,06019,CAINC5N,2011,State government,2019,219653.4,published
-06019-08,06019,06019,CAINC5N,2012,Local government,2019,830179.3,published
-06019-08,06019,06019,CAINC5N,81,Farm earnings,2019,947955.3,published
-06019-08,06019,06019,CAINC5N,50,Wages and salaries,2019,4367336.0,published
-06019-08,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,1234407.2,published
-06019-08,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,521543.4,published
-06019-08,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,4747987.1,published
-06019-08,06019,06019,CAINC5N,2010,State and local,2019,1049832.8,published
-06019-08,06019,06019,CAINC5N,2000,Government and government enterprises,2019,1128812.8,published
-06019-08,06019,06019,CAINC5N,35,Earnings by place of work,2019,6824755.2,published
-06019-08,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,3783116.0,published
-06019-08,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,764519.7,published
-06019-08,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,689651.8,published
-06019-08,06019,06019,CAINC4,50,Wages and salaries,2019,4367336.0,published
-06019-08,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,1234407.2,published
-06019-08,06019,06019,CAINC4,70,Proprietors' income 9/,2019,521543.4,published
-06019-08,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,1960754.4,published
-06019-08,06019,06019,CAINC4,35,Earnings by place of work,2019,6824755.2,published
-06019-08,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,6508390.1,published
-06019-08,06019,06019,CAINC4,20,Population (persons) 3/,2019,194079.6,published
-06019-08,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,-2351987.5,published
-06019-08,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,33534.6,published
-06019-08,06019,06019,CAINC35,2110,Social Security benefits,2019,340236.5,published
-06019-08,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,43408.7,published
-06019-08,06019,06019,CAINC35,2210,Medicare benefits,2019,318762.6,published
-06019-08,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,822804.9,published
-06019-08,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,2071.1,published
-06019-08,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,48543.5,published
-06019-08,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,43516.0,published
-06019-08,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,43198.8,published
-06019-08,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,72418.2,published
-06019-08,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,48369.0,published
-06019-08,06019,06019,CAINC35,2500,Veterans' benefits,2019,38918.5,published
-06019-08,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,63625.2,published
-06019-08,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,29143.1,published
-06019-08,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,28989.7,published
-06019-08,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,19243.8,published
-06019-08,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,383645.3,published
-06019-08,06019,06019,CAINC35,2200,Medical benefits,2019,1143638.6,published
-06019-08,06019,06019,CAINC35,2300,Income maintenance benefits,2019,207676.5,published
-06019-08,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,1915016.1,published
-06019-08,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,1963249.6,published
-06019-08,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,19442.8,published
+06019-08,06019,06019,CAINC5N,2002,Military,2019,4255.7,published
+06019-08,06019,06019,CAINC5N,2011,State government,2019,211687.8,published
+06019-08,06019,06019,CAINC5N,2012,Local government,2019,803034.7,published
+06019-08,06019,06019,CAINC5N,81,Farm earnings,2019,947456.2,published
+06019-08,06019,06019,CAINC5N,50,Wages and salaries,2019,4190599.3,published
+06019-08,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,1184453.3,published
+06019-08,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,471838.2,published
+06019-08,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,4507818.1,published
+06019-08,06019,06019,CAINC5N,2010,State and local,2019,1014722.5,published
+06019-08,06019,06019,CAINC5N,2000,Government and government enterprises,2019,1088827.1,published
+06019-08,06019,06019,CAINC5N,35,Earnings by place of work,2019,6544101.4,published
+06019-08,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,3583625.6,published
+06019-08,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,751779.3,published
+06019-08,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,661743.0,published
+06019-08,06019,06019,CAINC4,50,Wages and salaries,2019,4190599.3,published
+06019-08,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,1184453.3,published
+06019-08,06019,06019,CAINC4,70,Proprietors' income 9/,2019,471838.2,published
+06019-08,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,1830880.7,published
+06019-08,06019,06019,CAINC4,35,Earnings by place of work,2019,6544101.4,published
+06019-08,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,6166285.6,published
+06019-08,06019,06019,CAINC4,20,Population (persons) 3/,2019,184342.4,published
+06019-08,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,-2298732.8,published
+06019-08,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,33450.2,published
+06019-08,06019,06019,CAINC35,2110,Social Security benefits,2019,317629.5,published
+06019-08,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,40236.2,published
+06019-08,06019,06019,CAINC35,2210,Medicare benefits,2019,295465.9,published
+06019-08,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,777048.1,published
+06019-08,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,1823.5,published
+06019-08,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,43967.5,published
+06019-08,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,39413.9,published
+06019-08,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,39126.6,published
+06019-08,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,65591.7,published
+06019-08,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,45472.6,published
+06019-08,06019,06019,CAINC35,2500,Veterans' benefits,2019,34266.6,published
+06019-08,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,60090.5,published
+06019-08,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,27524.1,published
+06019-08,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,27379.2,published
+06019-08,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,18174.8,published
+06019-08,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,357865.7,published
+06019-08,06019,06019,CAINC35,2200,Medical benefits,2019,1074337.6,published
+06019-08,06019,06019,CAINC35,2300,Income maintenance benefits,2019,188099.7,published
+06019-08,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,1787656.7,published
+06019-08,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,1833210.6,published
+06019-08,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,19320.7,published
 06019-08,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,96.3,published
-06019-08,06019,06019,CAEMP25N,300,Utilities,2019,482.9,published
-06019-08,06019,06019,CAEMP25N,400,Construction,2019,4437.1,published
-06019-08,06019,06019,CAEMP25N,500,Manufacturing,2019,11842.5,published
-06019-08,06019,06019,CAEMP25N,600,Wholesale trade,2019,7431.2,published
-06019-08,06019,06019,CAEMP25N,700,Retail trade,2019,6886.3,published
-06019-08,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,13094.5,published
-06019-08,06019,06019,CAEMP25N,1000,Finance and insurance,2019,1387.9,published
-06019-08,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,2223.7,published
+06019-08,06019,06019,CAEMP25N,300,Utilities,2019,478.6,published
+06019-08,06019,06019,CAEMP25N,400,Construction,2019,4045.0,published
+06019-08,06019,06019,CAEMP25N,500,Manufacturing,2019,10204.8,published
+06019-08,06019,06019,CAEMP25N,600,Wholesale trade,2019,7284.1,published
+06019-08,06019,06019,CAEMP25N,700,Retail trade,2019,6798.7,published
+06019-08,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,12536.4,published
+06019-08,06019,06019,CAEMP25N,1000,Finance and insurance,2019,1385.2,published
+06019-08,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,2216.5,published
 06019-08,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,994.2,published
 06019-08,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,272.0,published
-06019-08,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,5105.8,published
-06019-08,06019,06019,CAEMP25N,1500,Educational services,2019,191.3,published
-06019-08,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,6013.5,published
-06019-08,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,205.8,published
-06019-08,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,4356.4,published
+06019-08,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,4914.2,published
+06019-08,06019,06019,CAEMP25N,1500,Educational services,2019,187.6,published
+06019-08,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,5674.9,published
+06019-08,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,190.8,published
+06019-08,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,4332.1,published
 06019-08,06019,06019,CAEMP25N,900,Information,2019,292.2,withheld (residual share)
-06019-08,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,2577.3,withheld (residual share)
+06019-08,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,2426.2,withheld (residual share)
 06019-08,06019,06019,CAEMP25N,2001,Federal civilian,2019,723.8,published
-06019-08,06019,06019,CAEMP25N,2002,Military,2019,227.1,published
-06019-08,06019,06019,CAEMP25N,2011,State government,2019,2341.4,published
-06019-08,06019,06019,CAEMP25N,2012,Local government,2019,10050.8,published
-06019-08,06019,06019,CAEMP25N,70,Farm employment,2019,11081.0,published
-06019-08,06019,06019,CAEMP25N,40,Proprietors employment,2019,15261.6,published
-06019-08,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,87333.7,published
-06019-08,06019,06019,CAEMP25N,2010,State and local,2019,12392.2,published
-06019-08,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,13343.1,published
-06019-08,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,111757.8,published
-06019-08,06019,06019,CAEMP25N,20,Wage and salary employment,2019,96496.2,published
+06019-08,06019,06019,CAEMP25N,2002,Military,2019,105.8,published
+06019-08,06019,06019,CAEMP25N,2011,State government,2019,2256.5,published
+06019-08,06019,06019,CAEMP25N,2012,Local government,2019,9722.1,published
+06019-08,06019,06019,CAEMP25N,70,Farm employment,2019,11011.3,published
+06019-08,06019,06019,CAEMP25N,40,Proprietors employment,2019,13365.7,published
+06019-08,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,83650.5,published
+06019-08,06019,06019,CAEMP25N,2010,State and local,2019,11978.6,published
+06019-08,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,12808.3,published
+06019-08,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,107470.1,published
+06019-08,06019,06019,CAEMP25N,20,Wage and salary employment,2019,94104.4,published
+06019-09,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,927902.9,published
+06019-09,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,107781.4,published
+06019-09,06019,06019,CAGDP2,10,Utilities,2019,225227.5,published
+06019-09,06019,06019,CAGDP2,11,Construction,2019,370845.3,published
+06019-09,06019,06019,CAGDP2,12,Manufacturing,2019,403951.2,published
+06019-09,06019,06019,CAGDP2,34,Wholesale trade,2019,198901.7,published
+06019-09,06019,06019,CAGDP2,35,Retail trade,2019,670487.4,published
+06019-09,06019,06019,CAGDP2,36,Transportation and warehousing,2019,151791.6,published
+06019-09,06019,06019,CAGDP2,51,Finance and insurance,2019,156190.7,published
+06019-09,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,1200896.6,published
+06019-09,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,218064.5,published
+06019-09,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,8413.2,published
+06019-09,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,187311.5,published
+06019-09,06019,06019,CAGDP2,69,Educational services,2019,44946.5,published
+06019-09,06019,06019,CAGDP2,70,Health care and social assistance,2019,682013.9,published
+06019-09,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,60803.9,published
+06019-09,06019,06019,CAGDP2,79,Accommodation and food services,2019,294945.2,published
+06019-09,06019,06019,CAGDP2,45,Information,2019,26363.4,withheld (residual share)
+06019-09,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,220612.8,withheld (residual share)
+06019-09,06019,06019,CAGDP2,83,Government and government enterprises,2019,1623442.8,published
+06019-09,06019,06019,CAGDP2,2,Private industries,2019,6157451.1,published
+06019-09,06019,06019,CAGDP2,1,All industry total,2019,7780893.8,published
+06019-09,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,952599.5,published
+06019-09,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,113353.6,published
+06019-09,06019,06019,CAGDP9,10,Utilities,2019,212269.7,published
+06019-09,06019,06019,CAGDP9,11,Construction,2019,343343.4,published
+06019-09,06019,06019,CAGDP9,12,Manufacturing,2019,396798.3,published
+06019-09,06019,06019,CAGDP9,34,Wholesale trade,2019,183774.5,published
+06019-09,06019,06019,CAGDP9,35,Retail trade,2019,657958.7,published
+06019-09,06019,06019,CAGDP9,36,Transportation and warehousing,2019,139935.6,published
+06019-09,06019,06019,CAGDP9,51,Finance and insurance,2019,145513.6,published
+06019-09,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,1138524.9,published
+06019-09,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,212577.5,published
+06019-09,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,8746.2,published
+06019-09,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,180449.4,published
+06019-09,06019,06019,CAGDP9,69,Educational services,2019,42768.1,published
+06019-09,06019,06019,CAGDP9,70,Health care and social assistance,2019,660328.9,published
+06019-09,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,57394.2,published
+06019-09,06019,06019,CAGDP9,79,Accommodation and food services,2019,275316.6,published
+06019-09,06019,06019,CAGDP9,45,Information,2019,26158.0,withheld (residual share)
+06019-09,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,218894.5,withheld (residual share)
+06019-09,06019,06019,CAGDP9,83,Government and government enterprises,2019,1542445.8,published
+06019-09,06019,06019,CAGDP9,2,Private industries,2019,5966705.3,published
+06019-09,06019,06019,CAGDP9,1,All industry total,2019,7508766.4,published
+06019-09,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,292288.4,published
+06019-09,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,26511.5,published
+06019-09,06019,06019,CAINC5N,300,Utilities,2019,69548.2,published
+06019-09,06019,06019,CAINC5N,400,Construction,2019,305518.9,published
+06019-09,06019,06019,CAINC5N,500,Manufacturing,2019,236818.2,published
+06019-09,06019,06019,CAINC5N,600,Wholesale trade,2019,90553.1,published
+06019-09,06019,06019,CAINC5N,700,Retail trade,2019,372914.0,published
+06019-09,06019,06019,CAINC5N,800,Transportation and warehousing,2019,123037.3,published
+06019-09,06019,06019,CAINC5N,1000,Finance and insurance,2019,97924.5,published
+06019-09,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,93083.0,published
+06019-09,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,178926.6,published
+06019-09,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,7453.6,published
+06019-09,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,157528.3,published
+06019-09,06019,06019,CAINC5N,1500,Educational services,2019,38874.8,published
+06019-09,06019,06019,CAINC5N,1600,Health care and social assistance,2019,599669.1,published
+06019-09,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,45602.6,published
+06019-09,06019,06019,CAINC5N,1800,Accommodation and food services,2019,205311.5,published
+06019-09,06019,06019,CAINC5N,900,Information,2019,17254.0,withheld (residual share)
+06019-09,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,144384.2,withheld (residual share)
+06019-09,06019,06019,CAINC5N,2001,Federal civilian,2019,155331.1,published
+06019-09,06019,06019,CAINC5N,2002,Military,2019,17435.9,published
+06019-09,06019,06019,CAINC5N,2011,State government,2019,232179.6,published
+06019-09,06019,06019,CAINC5N,2012,Local government,2019,932966.1,published
+06019-09,06019,06019,CAINC5N,81,Farm earnings,2019,312340.9,published
+06019-09,06019,06019,CAINC5N,50,Wages and salaries,2019,3142439.8,published
+06019-09,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,888196.0,published
+06019-09,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,1376267.2,published
+06019-09,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,3103201.7,published
+06019-09,06019,06019,CAINC5N,2010,State and local,2019,1165145.6,published
+06019-09,06019,06019,CAINC5N,2000,Government and government enterprises,2019,1337912.6,published
+06019-09,06019,06019,CAINC5N,35,Earnings by place of work,2019,4753455.2,published
+06019-09,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,6991862.2,published
+06019-09,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,1618342.9,published
+06019-09,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,496226.8,published
+06019-09,06019,06019,CAINC4,50,Wages and salaries,2019,3142439.8,published
+06019-09,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,888196.0,published
+06019-09,06019,06019,CAINC4,70,Proprietors' income 9/,2019,1376267.2,published
+06019-09,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,2227864.2,published
+06019-09,06019,06019,CAINC4,35,Earnings by place of work,2019,4753455.2,published
+06019-09,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,10838069.3,published
+06019-09,06019,06019,CAINC4,20,Population (persons) 3/,2019,229971.2,published
+06019-09,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,2734633.8,published
+06019-09,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,47127.9,published
+06019-09,06019,06019,CAINC35,2110,Social Security benefits,2019,563462.5,published
+06019-09,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,60290.9,published
+06019-09,06019,06019,CAINC35,2210,Medicare benefits,2019,442733.5,published
+06019-09,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,620443.2,published
+06019-09,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,4581.3,published
+06019-09,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,56921.8,published
+06019-09,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,51026.6,published
+06019-09,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,50654.6,published
+06019-09,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,84917.2,published
+06019-09,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,44499.5,published
+06019-09,06019,06019,CAINC35,2500,Veterans' benefits,2019,86087.6,published
+06019-09,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,74490.5,published
+06019-09,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,34119.9,published
+06019-09,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,33940.2,published
+06019-09,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,22530.1,published
+06019-09,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,623753.4,published
+06019-09,06019,06019,CAINC35,2200,Medical benefits,2019,1067757.9,published
+06019-09,06019,06019,CAINC35,2300,Income maintenance benefits,2019,243520.2,published
+06019-09,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2174229.0,published
+06019-09,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,2230699.3,published
+06019-09,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,7070.1,published
+06019-09,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,264.1,published
+06019-09,06019,06019,CAEMP25N,300,Utilities,2019,404.8,published
+06019-09,06019,06019,CAEMP25N,400,Construction,2019,4301.4,published
+06019-09,06019,06019,CAEMP25N,500,Manufacturing,2019,4067.8,published
+06019-09,06019,06019,CAEMP25N,600,Wholesale trade,2019,1291.3,published
+06019-09,06019,06019,CAEMP25N,700,Retail trade,2019,9921.8,published
+06019-09,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,2665.2,published
+06019-09,06019,06019,CAEMP25N,1000,Finance and insurance,2019,2029.8,published
+06019-09,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,2367.4,published
+06019-09,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,3193.0,published
+06019-09,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,73.2,published
+06019-09,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,4495.0,published
+06019-09,06019,06019,CAEMP25N,1500,Educational services,2019,1390.7,published
+06019-09,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,11475.7,published
+06019-09,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,2136.5,published
+06019-09,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,7898.9,published
+06019-09,06019,06019,CAEMP25N,900,Information,2019,405.0,withheld (residual share)
+06019-09,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,3389.4,withheld (residual share)
+06019-09,06019,06019,CAEMP25N,2001,Federal civilian,2019,1609.6,published
+06019-09,06019,06019,CAEMP25N,2002,Military,2019,433.7,published
+06019-09,06019,06019,CAEMP25N,2011,State government,2019,2474.9,published
+06019-09,06019,06019,CAEMP25N,2012,Local government,2019,11295.2,published
+06019-09,06019,06019,CAEMP25N,70,Farm employment,2019,4029.4,published
+06019-09,06019,06019,CAEMP25N,40,Proprietors employment,2019,22480.8,published
+06019-09,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,68841.0,published
+06019-09,06019,06019,CAEMP25N,2010,State and local,2019,13770.1,published
+06019-09,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,15813.4,published
+06019-09,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,88683.8,published
+06019-09,06019,06019,CAEMP25N,20,Wage and salary employment,2019,66203.1,published
+06019-10,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,117798.2,published
+06019-10,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
+06019-10,06019,06019,CAGDP2,10,Utilities,2019,240814.1,published
+06019-10,06019,06019,CAGDP2,11,Construction,2019,687709.4,published
+06019-10,06019,06019,CAGDP2,12,Manufacturing,2019,650013.6,published
+06019-10,06019,06019,CAGDP2,34,Wholesale trade,2019,654529.5,published
+06019-10,06019,06019,CAGDP2,35,Retail trade,2019,665282.4,published
+06019-10,06019,06019,CAGDP2,36,Transportation and warehousing,2019,331371.2,published
+06019-10,06019,06019,CAGDP2,51,Finance and insurance,2019,142417.2,published
+06019-10,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,912004.2,published
+06019-10,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,195656.7,published
+06019-10,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,31859.5,published
+06019-10,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,228455.3,published
+06019-10,06019,06019,CAGDP2,69,Educational services,2019,80058.6,published
+06019-10,06019,06019,CAGDP2,70,Health care and social assistance,2019,942152.4,published
+06019-10,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,24896.2,published
+06019-10,06019,06019,CAGDP2,79,Accommodation and food services,2019,188159.1,published
+06019-10,06019,06019,CAGDP2,45,Information,2019,136889.6,withheld (residual share)
+06019-10,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,485751.1,withheld (residual share)
+06019-10,06019,06019,CAGDP2,83,Government and government enterprises,2019,966266.3,published
+06019-10,06019,06019,CAGDP2,2,Private industries,2019,6715818.2,published
+06019-10,06019,06019,CAGDP2,1,All industry total,2019,7682084.4,published
+06019-10,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,120933.4,published
+06019-10,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
+06019-10,06019,06019,CAGDP9,10,Utilities,2019,226959.6,published
+06019-10,06019,06019,CAGDP9,11,Construction,2019,636708.9,published
+06019-10,06019,06019,CAGDP9,12,Manufacturing,2019,638503.6,published
+06019-10,06019,06019,CAGDP9,34,Wholesale trade,2019,604750.4,published
+06019-10,06019,06019,CAGDP9,35,Retail trade,2019,652851.0,published
+06019-10,06019,06019,CAGDP9,36,Transportation and warehousing,2019,305488.7,published
+06019-10,06019,06019,CAGDP9,51,Finance and insurance,2019,132681.6,published
+06019-10,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,864636.9,published
+06019-10,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,190733.5,published
+06019-10,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,33120.3,published
+06019-10,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,220085.9,published
+06019-10,06019,06019,CAGDP9,69,Educational services,2019,76178.5,published
+06019-10,06019,06019,CAGDP9,70,Health care and social assistance,2019,912196.1,published
+06019-10,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,23500.1,published
+06019-10,06019,06019,CAGDP9,79,Accommodation and food services,2019,175637.1,published
+06019-10,06019,06019,CAGDP9,45,Information,2019,135823.4,withheld (residual share)
+06019-10,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,481967.9,withheld (residual share)
+06019-10,06019,06019,CAGDP9,83,Government and government enterprises,2019,918057.2,published
+06019-10,06019,06019,CAGDP9,2,Private industries,2019,6432756.9,published
+06019-10,06019,06019,CAGDP9,1,All industry total,2019,7350437.5,published
+06019-10,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,37106.3,published
+06019-10,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
+06019-10,06019,06019,CAINC5N,300,Utilities,2019,74361.2,published
+06019-10,06019,06019,CAINC5N,400,Construction,2019,566565.6,published
+06019-10,06019,06019,CAINC5N,500,Manufacturing,2019,381073.4,published
+06019-10,06019,06019,CAINC5N,600,Wholesale trade,2019,297984.7,published
+06019-10,06019,06019,CAINC5N,700,Retail trade,2019,370019.1,published
+06019-10,06019,06019,CAINC5N,800,Transportation and warehousing,2019,268598.7,published
+06019-10,06019,06019,CAINC5N,1000,Finance and insurance,2019,89289.2,published
+06019-10,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,101455.6,published
+06019-10,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,160540.6,published
+06019-10,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,28225.4,published
+06019-10,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,192130.0,published
+06019-10,06019,06019,CAINC5N,1500,Educational services,2019,69243.7,published
+06019-10,06019,06019,CAINC5N,1600,Health care and social assistance,2019,828399.0,published
+06019-10,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,18672.0,published
+06019-10,06019,06019,CAINC5N,1800,Accommodation and food services,2019,130977.6,published
+06019-10,06019,06019,CAINC5N,900,Information,2019,89590.0,withheld (residual share)
+06019-10,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,317909.0,withheld (residual share)
+06019-10,06019,06019,CAINC5N,2001,Federal civilian,2019,239425.1,published
+06019-10,06019,06019,CAINC5N,2002,Military,2019,10246.7,published
+06019-10,06019,06019,CAINC5N,2011,State government,2019,103262.4,published
+06019-10,06019,06019,CAINC5N,2012,Local government,2019,443385.7,published
+06019-10,06019,06019,CAINC5N,81,Farm earnings,2019,39652.0,published
+06019-10,06019,06019,CAINC5N,50,Wages and salaries,2019,3335281.3,published
+06019-10,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,942701.7,published
+06019-10,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,571776.3,published
+06019-10,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,4022141.1,published
+06019-10,06019,06019,CAINC5N,2010,State and local,2019,546648.1,published
+06019-10,06019,06019,CAINC5N,2000,Government and government enterprises,2019,796319.9,published
+06019-10,06019,06019,CAINC5N,35,Earnings by place of work,2019,4858113.0,published
+06019-10,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,4663231.4,published
+06019-10,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,376130.0,published
+06019-10,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,526678.6,published
+06019-10,06019,06019,CAINC4,50,Wages and salaries,2019,3335281.3,published
+06019-10,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,942701.7,published
+06019-10,06019,06019,CAINC4,70,Proprietors' income 9/,2019,571776.3,published
+06019-10,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,2396961.0,published
+06019-10,06019,06019,CAINC4,35,Earnings by place of work,2019,4858113.0,published
+06019-10,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,7436322.4,published
+06019-10,06019,06019,CAINC4,20,Population (persons) 3/,2019,222864.1,published
+06019-10,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,331797.0,published
+06019-10,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,33367.1,published
+06019-10,06019,06019,CAINC35,2110,Social Security benefits,2019,312280.8,published
+06019-10,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,43453.5,published
+06019-10,06019,06019,CAINC35,2210,Medicare benefits,2019,319091.2,published
+06019-10,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,975205.1,published
+06019-10,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,2891.7,published
+06019-10,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,110255.0,published
+06019-10,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,98836.2,published
+06019-10,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,98115.8,published
+06019-10,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,164480.9,published
+06019-10,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,59565.5,published
+06019-10,06019,06019,CAINC35,2500,Veterans' benefits,2019,54339.3,published
+06019-10,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,72873.1,published
+06019-10,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,33379.1,published
+06019-10,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,33203.3,published
+06019-10,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,22040.9,published
+06019-10,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,355734.2,published
+06019-10,06019,06019,CAINC35,2200,Medical benefits,2019,1297187.9,published
+06019-10,06019,06019,CAINC35,2300,Income maintenance benefits,2019,471687.9,published
+06019-10,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2344767.0,published
+06019-10,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,2400011.3,published
+06019-10,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,824.7,published
+06019-10,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,0.0,published
+06019-10,06019,06019,CAEMP25N,300,Utilities,2019,397.7,published
+06019-10,06019,06019,CAEMP25N,400,Construction,2019,7329.5,published
+06019-10,06019,06019,CAEMP25N,500,Manufacturing,2019,6014.5,published
+06019-10,06019,06019,CAEMP25N,600,Wholesale trade,2019,3904.6,published
+06019-10,06019,06019,CAEMP25N,700,Retail trade,2019,9046.0,published
+06019-10,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,5346.3,published
+06019-10,06019,06019,CAEMP25N,1000,Finance and insurance,2019,1700.6,published
+06019-10,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,2371.0,published
+06019-10,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,2632.5,published
+06019-10,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,254.8,published
+06019-10,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,5037.5,published
+06019-10,06019,06019,CAEMP25N,1500,Educational services,2019,2276.1,published
+06019-10,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,14566.6,published
+06019-10,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,803.8,published
+06019-10,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,4630.2,published
+06019-10,06019,06019,CAEMP25N,900,Information,2019,1932.5,withheld (residual share)
+06019-10,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,6857.3,withheld (residual share)
+06019-10,06019,06019,CAEMP25N,2001,Federal civilian,2019,2481.0,published
+06019-10,06019,06019,CAEMP25N,2002,Military,2019,254.9,published
+06019-10,06019,06019,CAEMP25N,2011,State government,2019,1100.7,published
+06019-10,06019,06019,CAEMP25N,2012,Local government,2019,5368.0,published
+06019-10,06019,06019,CAEMP25N,70,Farm employment,2019,470.0,published
+06019-10,06019,06019,CAEMP25N,40,Proprietors employment,2019,20335.6,published
+06019-10,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,75926.3,published
+06019-10,06019,06019,CAEMP25N,2010,State and local,2019,6468.7,published
+06019-10,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,9204.6,published
+06019-10,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,85600.9,published
+06019-10,06019,06019,CAEMP25N,20,Wage and salary employment,2019,65265.3,published
+06019-11,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,216928.7,published
+06019-11,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,50815.7,published
+06019-11,06019,06019,CAGDP2,10,Utilities,2019,61461.7,published
+06019-11,06019,06019,CAGDP2,11,Construction,2019,355394.1,published
+06019-11,06019,06019,CAGDP2,12,Manufacturing,2019,128454.9,published
+06019-11,06019,06019,CAGDP2,34,Wholesale trade,2019,286937.3,published
+06019-11,06019,06019,CAGDP2,35,Retail trade,2019,1177836.9,published
+06019-11,06019,06019,CAGDP2,36,Transportation and warehousing,2019,149376.0,published
+06019-11,06019,06019,CAGDP2,51,Finance and insurance,2019,1105599.1,published
+06019-11,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,1756290.8,published
+06019-11,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,706453.4,published
+06019-11,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,183069.4,published
+06019-11,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,417234.8,published
+06019-11,06019,06019,CAGDP2,69,Educational services,2019,56943.9,published
+06019-11,06019,06019,CAGDP2,70,Health care and social assistance,2019,1436761.7,published
+06019-11,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,80441.7,published
+06019-11,06019,06019,CAGDP2,79,Accommodation and food services,2019,511495.2,published
+06019-11,06019,06019,CAGDP2,45,Information,2019,109037.8,withheld (residual share)
+06019-11,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,521755.0,withheld (residual share)
+06019-11,06019,06019,CAGDP2,83,Government and government enterprises,2019,1065368.5,published
+06019-11,06019,06019,CAGDP2,2,Private industries,2019,9312287.9,published
+06019-11,06019,06019,CAGDP2,1,All industry total,2019,10377656.4,published
+06019-11,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,222702.3,published
+06019-11,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,53442.8,published
+06019-11,06019,06019,CAGDP9,10,Utilities,2019,57925.7,published
+06019-11,06019,06019,CAGDP9,11,Construction,2019,329038.2,published
+06019-11,06019,06019,CAGDP9,12,Manufacturing,2019,126180.3,published
+06019-11,06019,06019,CAGDP9,34,Wholesale trade,2019,265114.7,published
+06019-11,06019,06019,CAGDP9,35,Retail trade,2019,1155827.9,published
+06019-11,06019,06019,CAGDP9,36,Transportation and warehousing,2019,137708.7,published
+06019-11,06019,06019,CAGDP9,51,Finance and insurance,2019,1030021.1,published
+06019-11,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,1665073.3,published
+06019-11,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,688677.2,published
+06019-11,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,190313.8,published
+06019-11,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,401949.5,published
+06019-11,06019,06019,CAGDP9,69,Educational services,2019,54184.1,published
+06019-11,06019,06019,CAGDP9,70,Health care and social assistance,2019,1391078.9,published
+06019-11,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,75930.7,published
+06019-11,06019,06019,CAGDP9,79,Accommodation and food services,2019,477455.2,published
+06019-11,06019,06019,CAGDP9,45,Information,2019,108188.6,withheld (residual share)
+06019-11,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,517691.4,withheld (residual share)
+06019-11,06019,06019,CAGDP9,83,Government and government enterprises,2019,1012215.0,published
+06019-11,06019,06019,CAGDP9,2,Private industries,2019,8948504.5,published
+06019-11,06019,06019,CAGDP9,1,All industry total,2019,9960209.2,published
+06019-11,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,68332.3,published
+06019-11,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,12499.4,published
+06019-11,06019,06019,CAINC5N,300,Utilities,2019,18978.8,published
+06019-11,06019,06019,CAINC5N,400,Construction,2019,292789.5,published
+06019-11,06019,06019,CAINC5N,500,Manufacturing,2019,75307.2,published
+06019-11,06019,06019,CAINC5N,600,Wholesale trade,2019,130632.6,published
+06019-11,06019,06019,CAINC5N,700,Retail trade,2019,655093.5,published
+06019-11,06019,06019,CAINC5N,800,Transportation and warehousing,2019,121079.3,published
+06019-11,06019,06019,CAINC5N,1000,Finance and insurance,2019,693160.8,published
+06019-11,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,318425.7,published
+06019-11,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,579660.2,published
+06019-11,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,162187.2,published
+06019-11,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,350892.9,published
+06019-11,06019,06019,CAINC5N,1500,Educational services,2019,49251.6,published
+06019-11,06019,06019,CAINC5N,1600,Health care and social assistance,2019,1263290.2,published
+06019-11,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,60330.9,published
+06019-11,06019,06019,CAINC5N,1800,Accommodation and food services,2019,356052.1,published
+06019-11,06019,06019,CAINC5N,900,Information,2019,71361.9,withheld (residual share)
+06019-11,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,341472.5,withheld (residual share)
+06019-11,06019,06019,CAINC5N,2001,Federal civilian,2019,2865.2,published
+06019-11,06019,06019,CAINC5N,2002,Military,2019,15039.5,published
+06019-11,06019,06019,CAINC5N,2011,State government,2019,193962.2,published
+06019-11,06019,06019,CAINC5N,2012,Local government,2019,666125.2,published
+06019-11,06019,06019,CAINC5N,81,Farm earnings,2019,73020.2,published
+06019-11,06019,06019,CAINC5N,50,Wages and salaries,2019,4609954.8,published
+06019-11,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,1302982.2,published
+06019-11,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,1413515.6,published
+06019-11,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,5620798.7,published
+06019-11,06019,06019,CAINC5N,2010,State and local,2019,860087.4,published
+06019-11,06019,06019,CAINC5N,2000,Government and government enterprises,2019,877992.1,published
+06019-11,06019,06019,CAINC5N,35,Earnings by place of work,2019,6571811.1,published
+06019-11,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,7716532.8,published
+06019-11,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,2675704.1,published
+06019-11,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,727964.0,published
+06019-11,06019,06019,CAINC4,50,Wages and salaries,2019,4609954.8,published
+06019-11,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,1302982.2,published
+06019-11,06019,06019,CAINC4,70,Proprietors' income 9/,2019,1413515.6,published
+06019-11,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,2099437.0,published
+06019-11,06019,06019,CAINC4,35,Earnings by place of work,2019,6571811.1,published
+06019-11,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,12491674.0,published
+06019-11,06019,06019,CAINC4,20,Population (persons) 3/,2019,197777.3,published
+06019-11,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,1872685.8,published
+06019-11,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,63160.3,published
+06019-11,06019,06019,CAINC35,2110,Social Security benefits,2019,611208.1,published
+06019-11,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,64292.9,published
+06019-11,06019,06019,CAINC35,2210,Medicare benefits,2019,472121.3,published
+06019-11,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,457402.5,published
+06019-11,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,4114.9,published
+06019-11,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,54111.1,published
+06019-11,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,48506.9,published
+06019-11,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,48153.4,published
+06019-11,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,80724.1,published
+06019-11,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,35982.0,published
+06019-11,06019,06019,CAINC35,2500,Veterans' benefits,2019,77324.1,published
+06019-11,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,66858.6,published
+06019-11,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,30624.1,published
+06019-11,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,30462.9,published
+06019-11,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,20221.8,published
+06019-11,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,675501.1,published
+06019-11,06019,06019,CAINC35,2200,Medical benefits,2019,933638.7,published
+06019-11,06019,06019,CAINC35,2300,Income maintenance benefits,2019,231495.4,published
+06019-11,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,2051424.0,published
+06019-11,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,2102108.7,published
+06019-11,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,1572.7,published
+06019-11,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,118.5,published
+06019-11,06019,06019,CAEMP25N,300,Utilities,2019,105.1,published
+06019-11,06019,06019,CAEMP25N,400,Construction,2019,3922.2,published
+06019-11,06019,06019,CAEMP25N,500,Manufacturing,2019,1230.8,published
+06019-11,06019,06019,CAEMP25N,600,Wholesale trade,2019,1772.5,published
+06019-11,06019,06019,CAEMP25N,700,Retail trade,2019,16584.0,published
+06019-11,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,2495.6,published
+06019-11,06019,06019,CAEMP25N,1000,Finance and insurance,2019,13670.7,published
+06019-11,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,7705.7,published
+06019-11,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,9842.5,published
+06019-11,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,1516.0,published
+06019-11,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,9526.8,published
+06019-11,06019,06019,CAEMP25N,1500,Educational services,2019,1676.4,published
+06019-11,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,23002.4,published
+06019-11,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,2689.4,published
+06019-11,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,13033.8,published
+06019-11,06019,06019,CAEMP25N,900,Information,2019,1593.9,withheld (residual share)
+06019-11,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,7627.1,withheld (residual share)
+06019-11,06019,06019,CAEMP25N,2001,Federal civilian,2019,29.7,published
+06019-11,06019,06019,CAEMP25N,2002,Military,2019,374.1,published
+06019-11,06019,06019,CAEMP25N,2011,State government,2019,2067.5,published
+06019-11,06019,06019,CAEMP25N,2012,Local government,2019,8064.6,published
+06019-11,06019,06019,CAEMP25N,70,Farm employment,2019,896.3,published
+06019-11,06019,06019,CAEMP25N,40,Proprietors employment,2019,24997.9,published
+06019-11,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,119686.1,published
+06019-11,06019,06019,CAEMP25N,2010,State and local,2019,10132.2,published
+06019-11,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,10535.9,published
+06019-11,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,131118.3,published
+06019-11,06019,06019,CAEMP25N,20,Wage and salary employment,2019,106120.4,published
+06019-12,06019,06019,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,345316.3,published
+06019-12,06019,06019,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,10833.5,published
+06019-12,06019,06019,CAGDP2,10,Utilities,2019,630843.1,published
+06019-12,06019,06019,CAGDP2,11,Construction,2019,514301.3,published
+06019-12,06019,06019,CAGDP2,12,Manufacturing,2019,743490.5,published
+06019-12,06019,06019,CAGDP2,34,Wholesale trade,2019,509035.1,published
+06019-12,06019,06019,CAGDP2,35,Retail trade,2019,361095.6,published
+06019-12,06019,06019,CAGDP2,36,Transportation and warehousing,2019,318756.2,published
+06019-12,06019,06019,CAGDP2,51,Finance and insurance,2019,152345.1,published
+06019-12,06019,06019,CAGDP2,56,Real estate and rental and leasing,2019,863400.4,published
+06019-12,06019,06019,CAGDP2,60,"Professional, scientific, and technical services",2019,297945.1,published
+06019-12,06019,06019,CAGDP2,64,Management of companies and enterprises,2019,74275.3,published
+06019-12,06019,06019,CAGDP2,65,Administrative and support and waste management and remediation services,2019,264741.2,published
+06019-12,06019,06019,CAGDP2,69,Educational services,2019,31023.6,published
+06019-12,06019,06019,CAGDP2,70,Health care and social assistance,2019,1494929.8,published
+06019-12,06019,06019,CAGDP2,76,"Arts, entertainment, and recreation",2019,28410.2,published
+06019-12,06019,06019,CAGDP2,79,Accommodation and food services,2019,214540.7,published
+06019-12,06019,06019,CAGDP2,45,Information,2019,95609.8,withheld (residual share)
+06019-12,06019,06019,CAGDP2,82,Other services (except government and government enterprises),2019,616291.7,withheld (residual share)
+06019-12,06019,06019,CAGDP2,83,Government and government enterprises,2019,3026690.8,published
+06019-12,06019,06019,CAGDP2,2,Private industries,2019,7567184.5,published
+06019-12,06019,06019,CAGDP2,1,All industry total,2019,10593875.3,published
+06019-12,06019,06019,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2019,354507.0,published
+06019-12,06019,06019,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2019,11393.6,published
+06019-12,06019,06019,CAGDP9,10,Utilities,2019,594549.4,published
+06019-12,06019,06019,CAGDP9,11,Construction,2019,476160.8,published
+06019-12,06019,06019,CAGDP9,12,Manufacturing,2019,730325.2,published
+06019-12,06019,06019,CAGDP9,34,Wholesale trade,2019,470321.3,published
+06019-12,06019,06019,CAGDP9,35,Retail trade,2019,354348.2,published
+06019-12,06019,06019,CAGDP9,36,Transportation and warehousing,2019,293859.0,published
+06019-12,06019,06019,CAGDP9,51,Finance and insurance,2019,141930.9,published
+06019-12,06019,06019,CAGDP9,56,Real estate and rental and leasing,2019,818557.5,published
+06019-12,06019,06019,CAGDP9,60,"Professional, scientific, and technical services",2019,290448.0,published
+06019-12,06019,06019,CAGDP9,64,Management of companies and enterprises,2019,77214.5,published
+06019-12,06019,06019,CAGDP9,65,Administrative and support and waste management and remediation services,2019,255042.5,published
+06019-12,06019,06019,CAGDP9,69,Educational services,2019,29520.0,published
+06019-12,06019,06019,CAGDP9,70,Health care and social assistance,2019,1447397.5,published
+06019-12,06019,06019,CAGDP9,76,"Arts, entertainment, and recreation",2019,26817.1,published
+06019-12,06019,06019,CAGDP9,79,Accommodation and food services,2019,200263.0,published
+06019-12,06019,06019,CAGDP9,45,Information,2019,94865.2,withheld (residual share)
+06019-12,06019,06019,CAGDP9,82,Other services (except government and government enterprises),2019,611491.8,withheld (residual share)
+06019-12,06019,06019,CAGDP9,83,Government and government enterprises,2019,2875682.8,published
+06019-12,06019,06019,CAGDP9,2,Private industries,2019,7279012.6,published
+06019-12,06019,06019,CAGDP9,1,All industry total,2019,10154175.2,published
+06019-12,06019,06019,CAINC5N,100,"Forestry, fishing, and related activities",2019,108774.2,published
+06019-12,06019,06019,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2019,2664.8,published
+06019-12,06019,06019,CAINC5N,300,Utilities,2019,194798.5,published
+06019-12,06019,06019,CAINC5N,400,Construction,2019,423704.3,published
+06019-12,06019,06019,CAINC5N,500,Manufacturing,2019,435874.7,published
+06019-12,06019,06019,CAINC5N,600,Wholesale trade,2019,231746.1,published
+06019-12,06019,06019,CAINC5N,700,Retail trade,2019,200835.4,published
+06019-12,06019,06019,CAINC5N,800,Transportation and warehousing,2019,258373.4,published
+06019-12,06019,06019,CAINC5N,1000,Finance and insurance,2019,95513.5,published
+06019-12,06019,06019,CAINC5N,1100,Real estate and rental and leasing,2019,126931.9,published
+06019-12,06019,06019,CAINC5N,1200,"Professional, scientific, and technical services",2019,244470.4,published
+06019-12,06019,06019,CAINC5N,1300,Management of companies and enterprises,2019,65802.9,published
+06019-12,06019,06019,CAINC5N,1400,Administrative and support and waste management and remediation services,2019,222646.3,published
+06019-12,06019,06019,CAINC5N,1500,Educational services,2019,26832.7,published
+06019-12,06019,06019,CAINC5N,1600,Health care and social assistance,2019,1314435.2,published
+06019-12,06019,06019,CAINC5N,1700,"Arts, entertainment, and recreation",2019,21307.5,published
+06019-12,06019,06019,CAINC5N,1800,Accommodation and food services,2019,149341.9,published
+06019-12,06019,06019,CAINC5N,900,Information,2019,62573.7,withheld (residual share)
+06019-12,06019,06019,CAINC5N,1900,Other services (except government and government enterprises),2019,403343.8,withheld (residual share)
+06019-12,06019,06019,CAINC5N,2001,Federal civilian,2019,515985.6,published
+06019-12,06019,06019,CAINC5N,2002,Military,2019,15783.2,published
+06019-12,06019,06019,CAINC5N,2011,State government,2019,506618.0,published
+06019-12,06019,06019,CAINC5N,2012,Local government,2019,1455971.4,published
+06019-12,06019,06019,CAINC5N,81,Farm earnings,2019,116236.7,published
+06019-12,06019,06019,CAINC5N,50,Wages and salaries,2019,4670675.8,published
+06019-12,06019,06019,CAINC5N,60,Supplements to wages and salaries,2019,1320144.7,published
+06019-12,06019,06019,CAINC5N,70,Proprietors' income 7/,2019,507220.7,published
+06019-12,06019,06019,CAINC5N,90,Private nonfarm earnings,2019,4589971.3,published
+06019-12,06019,06019,CAINC5N,2010,State and local,2019,1962589.4,published
+06019-12,06019,06019,CAINC5N,2000,Government and government enterprises,2019,2494358.2,published
+06019-12,06019,06019,CAINC5N,35,Earnings by place of work,2019,7200566.3,published
+06019-12,06019,06019,CAINC4,45,Equals: Net earnings by place of residence,2019,3426178.0,published
+06019-12,06019,06019,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,593432.6,published
+06019-12,06019,06019,CAINC4,36,Less: Contributions for government social insurance 5/,2019,737552.5,published
+06019-12,06019,06019,CAINC4,50,Wages and salaries,2019,4670675.8,published
+06019-12,06019,06019,CAINC4,60,Supplements to wages and salaries,2019,1320144.7,published
+06019-12,06019,06019,CAINC4,70,Proprietors' income 9/,2019,507220.7,published
+06019-12,06019,06019,CAINC4,47,Plus: Personal current transfer receipts,2019,1934680.1,published
+06019-12,06019,06019,CAINC4,35,Earnings by place of work,2019,7200566.3,published
+06019-12,06019,06019,CAINC4,10,Personal income (thousands of dollars),2019,5954290.6,published
+06019-12,06019,06019,CAINC4,20,Population (persons) 3/,2019,169970.1,published
+06019-12,06019,06019,CAINC4,42,Plus: Adjustment for residence 6/,2019,-3036835.8,published
+06019-12,06019,06019,CAINC4,30,Per capita personal income (dollars) 4/,2019,35031.4,published
+06019-12,06019,06019,CAINC35,2110,Social Security benefits,2019,281344.1,published
+06019-12,06019,06019,CAINC35,2120,Excluding Social Security benefits 1/,2019,36819.5,published
+06019-12,06019,06019,CAINC35,2210,Medicare benefits,2019,270376.1,published
+06019-12,06019,06019,CAINC35,2220,Public assistance medical care benefits 2/,2019,790259.2,published
+06019-12,06019,06019,CAINC35,2230,Military medical insurance benefits 3/,2019,2532.6,published
+06019-12,06019,06019,CAINC35,2310,Supplemental Security Income (SSI) benefits,2019,78482.6,published
+06019-12,06019,06019,CAINC35,2320,Earned Income Tax Credit (EITC),2019,70354.4,published
+06019-12,06019,06019,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2019,69841.6,published
+06019-12,06019,06019,CAINC35,2340,Other income maintenance benefits 4/,2019,117082.1,published
+06019-12,06019,06019,CAINC35,2400,Unemployment insurance compensation,2019,49771.4,published
+06019-12,06019,06019,CAINC35,2500,Veterans' benefits,2019,47590.4,published
+06019-12,06019,06019,CAINC35,2600,Education and training assistance 5/,2019,55361.3,published
+06019-12,06019,06019,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2019,25357.9,published
+06019-12,06019,06019,CAINC35,3000,Current transfer receipts of nonprofit institutions,2019,25224.4,published
+06019-12,06019,06019,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2019,16744.4,published
+06019-12,06019,06019,CAINC35,2100,Retirement and disability insurance benefits,2019,318163.6,published
+06019-12,06019,06019,CAINC35,2200,Medical benefits,2019,1063167.9,published
+06019-12,06019,06019,CAINC35,2300,Income maintenance benefits,2019,335760.8,published
+06019-12,06019,06019,CAINC35,2000,Current transfer receipts of individuals from governments,2019,1895173.3,published
+06019-12,06019,06019,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,1937142.1,published
+06019-12,06019,06019,CAEMP25N,100,"Forestry, fishing, and related activities",2019,2201.8,published
+06019-12,06019,06019,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2019,22.2,published
+06019-12,06019,06019,CAEMP25N,300,Utilities,2019,948.8,published
+06019-12,06019,06019,CAEMP25N,400,Construction,2019,4991.9,published
+06019-12,06019,06019,CAEMP25N,500,Manufacturing,2019,6265.2,published
+06019-12,06019,06019,CAEMP25N,600,Wholesale trade,2019,2765.5,published
+06019-12,06019,06019,CAEMP25N,700,Retail trade,2019,4471.5,published
+06019-12,06019,06019,CAEMP25N,800,Transportation and warehousing,2019,4683.5,published
+06019-12,06019,06019,CAEMP25N,1000,Finance and insurance,2019,1656.7,published
+06019-12,06019,06019,CAEMP25N,1100,Real estate and rental and leasing,2019,2701.5,published
+06019-12,06019,06019,CAEMP25N,1200,"Professional, scientific, and technical services",2019,3650.8,published
+06019-12,06019,06019,CAEMP25N,1300,Management of companies and enterprises,2019,541.0,published
+06019-12,06019,06019,CAEMP25N,1400,Administrative and support and waste management and remediation services,2019,5316.4,published
+06019-12,06019,06019,CAEMP25N,1500,Educational services,2019,803.2,published
+06019-12,06019,06019,CAEMP25N,1600,Health care and social assistance,2019,21049.3,published
+06019-12,06019,06019,CAEMP25N,1700,"Arts, entertainment, and recreation",2019,835.4,published
+06019-12,06019,06019,CAEMP25N,1800,Accommodation and food services,2019,4808.0,published
+06019-12,06019,06019,CAEMP25N,900,Information,2019,1229.2,withheld (residual share)
+06019-12,06019,06019,CAEMP25N,1900,Other services (except government and government enterprises),2019,7923.3,withheld (residual share)
+06019-12,06019,06019,CAEMP25N,2001,Federal civilian,2019,5346.9,published
+06019-12,06019,06019,CAEMP25N,2002,Military,2019,392.6,published
+06019-12,06019,06019,CAEMP25N,2011,State government,2019,5400.3,published
+06019-12,06019,06019,CAEMP25N,2012,Local government,2019,17627.1,published
+06019-12,06019,06019,CAEMP25N,70,Farm employment,2019,1254.8,published
+06019-12,06019,06019,CAEMP25N,40,Proprietors employment,2019,15063.0,published
+06019-12,06019,06019,CAEMP25N,90,Private nonfarm employment,2019,76865.2,published
+06019-12,06019,06019,CAEMP25N,2010,State and local,2019,23027.4,published
+06019-12,06019,06019,CAEMP25N,2000,Government and government enterprises,2019,28766.8,published
+06019-12,06019,06019,CAEMP25N,10,Total employment (number of jobs),2019,106886.8,published
+06019-12,06019,06019,CAEMP25N,20,Wage and salary employment,2019,91823.8,published
 06029-10,06029,06029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2019,44079.6,published
 06029-10,06029,06029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2019,756765.1,published
 06029-10,06029,06029,CAGDP2,10,Utilities,2019,1784307.7,published

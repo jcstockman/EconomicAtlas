@@ -1,0 +1,129 @@
+23420            Whole metro (no sub-metros)                    1203k pp 0.42 pt 1 | D   -1 sd 22.4 | inc $  78k sd 0.37 | BA  23% own  57% | jobs/res 0.40
+  23420-D10        Central & North Fresno                          369k pp 0.25 pt 1 | D  +10 sd 19.0 | inc $  81k sd 0.43 | BA  30% own  53% | jobs/res 0.51
+    23420-SD017      Fresno: Bullard & Highway City                   87k pp 0.38 pt 1 | D   -2 sd  8.4 | inc $ 106k sd 0.19 | BA  38% own  66% | jobs/res 0.35
+    23420-SD018      Fresno: Downtown, Fresno High & West            165k pp 0.28 pt 1 | D  +27 sd 13.4 | inc $  56k sd 0.35 | BA  16% own  46% | jobs/res 0.53
+    23420-SD019      Fresno: Woodward Park & Hoover                  117k pp 0.44 pt 1 | D   -5 sd 10.0 | inc $  97k sd 0.29 | BA  43% own  54% | jobs/res 0.62
+  23420-D11        Kerman, Coalinga & Selma                        200k pp 0.31 pt 1 | D   -8 sd 18.8 | inc $  65k sd 0.19 | BA  13% own  54% | jobs/res 0.46
+    23420-SD001      Kerman, Coalinga & Mendota                      113k pp 0.34 pt 1 | D   -7 sd 19.0 | inc $  60k sd 0.16 | BA  10% own  48% | jobs/res 0.36
+    23420-SD020      Selma, Kingsburg, Parlier & Fowler               87k pp 0.31 pt 1 | D  -10 sd 18.5 | inc $  72k sd 0.19 | BA  16% own  61% | jobs/res 0.60
+  23420-D12        Madera County                                   168k pp 0.31 pt 1 | D  -16 sd 16.7 | inc $  77k sd 0.28 | BA  17% own  66% | jobs/res 0.35
+    23420-SD022      Madera & Chowchilla                             103k pp 0.31 pt 1 | D   -7 sd 16.1 | inc $  66k sd 0.26 | BA  12% own  56% | jobs/res 0.35
+    23420-SD021      Oakhurst, Coarsegold & Parksdale                 65k pp 0.21 pt 1 | D  -29 sd  2.2 | inc $  93k sd 0.09 | BA  27% own  81% | jobs/res 0.34
+  23420-D09        Southeast Fresno, Clovis & Sanger               467k pp 0.35 pt 1 | D   -1 sd 23.7 | inc $  81k sd 0.39 | BA  23% own  58% | jobs/res 0.31
+    23420-SD004      Clovis                                          132k pp 0.58 pt 1 | D  -21 sd  8.2 | inc $ 109k sd 0.33 | BA  37% own  67% | jobs/res 0.32
+    23420-SD014      Fresno: Hoover & McLane                          59k pp 0.62 pt 1 | D  +17 sd  3.9 | inc $  53k sd 0.12 | BA  14% own  38% | jobs/res 0.34
+    23420-SD015      Fresno: Roosevelt & McLane                      170k pp 0.50 pt 1 | D  +18 sd 16.1 | inc $  70k sd 0.39 | BA  17% own  54% | jobs/res 0.31
+    23420-SD016      Sanger, Reedley & Orange Cove                   105k pp 0.40 pt 2 | D  -17 sd 21.4 | inc $  77k sd 0.19 | BA  20% own  65% | jobs/res 0.30
+
+community areas 74 compass-suffix names 40 special 0
+sizes: sd [59, 65, 87, 87, 103, 105, 113, 117] ... [113, 117, 132, 165, 170]
+
+# community detail (2027-01-01)
+== 23420-D09 Southeast Fresno, Clovis & Sanger
+  -- 23420-SD004 Clovis
+     -01-01906-02 North Clovis                            21.7k D -27 $ 146k 36.858,-119.683 | ['Fresno: Woodward P', 'Sanger, Reedley & ']
+     -01-01906-01 Central Clovis                          34.2k D -24 $ 116k 36.808,-119.673 | ['Fresno: Roosevelt ', 'Fresno: Woodward P', 'Selma, Kingsburg, ']
+     420-SD004-01 Southeast Clovis                        31.4k D -26 $ 136k 36.823,-119.637 | ['Fresno: Roosevelt ', 'Sanger, Reedley & ', 'Selma, Kingsburg, ']
+     -01-01906-04 Southwest Clovis: Melvin                29.8k D -16 $  67k 36.817,-119.705 | ['Fresno: Hoover & M', 'Fresno: Roosevelt ', 'Fresno: Woodward P']
+     -01-01906-03 Southwest Clovis                        14.6k D  +0 $  62k 36.805,-119.716 | ['Fresno: Hoover & M', 'Fresno: Roosevelt ']
+  -- 23420-SD014 Fresno: Hoover & McLane
+     -01-01903-02 Hoover (South)                          21.1k D +14 $  56k 36.801,-119.757 | ['Clovis', 'Fresno: Roosevelt ', 'Fresno: Woodward P']
+     420-SD011-06 McLane (West, Northeast, Northwest)     16.4k D +15 $  56k 36.783,-119.754 | ['Clovis', 'Fresno: Roosevelt ']
+     420-SD011-03 McLane (West, Southwest, Northwest)     12.2k D +23 $  42k 36.773,-119.779 | ['Fresno: Downtown, ', 'Fresno: Roosevelt ', 'Fresno: Woodward P']
+     420-SD011-08 McLane (West, Northeast, Southeast)      4.7k D +17 $  55k 36.775,-119.743 | ['Fresno: Roosevelt ']
+     420-SD011-05 McLane (West, Southwest, Southeast)      4.9k D +22 $  54k 36.769,-119.764 | ['Fresno: Downtown, ', 'Fresno: Roosevelt ']
+  -- 23420-SD015 Fresno: Roosevelt & McLane
+     -01-01903-03 McLane (East)                           20.2k D -11 $  98k 36.772,-119.698 | ['Clovis', 'Fresno: Hoover & M', 'Selma, Kingsburg, ']
+     420-SD013-01 Roosevelt & McLane (West, Southwest)    17.6k D +20 $  55k 36.762,-119.718 | ['Fresno: Hoover & M']
+     420-SD012-04 Roosevelt (East, Northwest)             15.6k D +29 $  42k 36.758,-119.754 | ['Fresno: Downtown, ', 'Fresno: Hoover & M']
+     420-SD012-05 Downtown Fresno (Northeast)             13.6k D +30 $  58k 36.747,-119.745 | ['Fresno: Downtown, ']
+     420-SD013-03 Roosevelt (Northeast) & Sunnyside       21.8k D  +2 $  83k 36.730,-119.700 | ['Selma, Kingsburg, ']
+     420-SD012-06 Downtown Fresno (Southeast)             11.3k D +39 $  45k 36.740,-119.745 | []
+     420-SD012-03 Downtown Fresno (West, East)            11.6k D +39 $  50k 36.729,-119.775 | ['Fresno: Downtown, ']
+     -01-01905-02 Roosevelt (West)                        17.1k D +31 $  35k 36.736,-119.727 | []
+     -01-01905-05 Roosevelt (East)                        22.4k D  +7 $ 122k 36.719,-119.682 | ['Selma, Kingsburg, ']
+     -01-01905-04 Roosevelt (Southwest)                   19.0k D +28 $  69k 36.711,-119.744 | ['Fresno: Downtown, ', 'Selma, Kingsburg, ']
+  -- 23420-SD016 Sanger, Reedley & Orange Cove
+     -02-01907-01 Yokuts Valley & Auberry                 18.8k D -49 $  89k 37.122,-119.018 | ['Oakhurst, Coarsego']
+     420-SD010-01 Edmiston                                17.5k D -41 $  98k 36.803,-119.556 | ['Clovis', 'Fresno: Woodward P', 'Oakhurst, Coarsego', 'Selma, Kingsburg, ']
+     -02-01907-03 Sanger                                  28.7k D  +4 $  77k 36.711,-119.551 | []
+     -02-01907-06 Orange Cove                             10.8k D  +4 $  50k 36.613,-119.341 | []
+     -02-01907-05 Reedley                                 29.4k D  -9 $  68k 36.632,-119.417 | ['Selma, Kingsburg, ']
+== 23420-D10 Central & North Fresno
+  -- 23420-SD017 Fresno: Bullard & Highway City
+     420-SD006-02 Bullard (West, East)                    12.1k D -14 $ 108k 36.841,-119.874 | ['Oakhurst, Coarsego']
+     420-SD008-01 Bullard (East, West)                    14.2k D -11 $ 121k 36.841,-119.841 | ['Fresno: Woodward P', 'Oakhurst, Coarsego']
+     -01-01902-02 Bullard (West)                          20.2k D  +4 $  90k 36.836,-119.890 | ['Oakhurst, Coarsego']
+     -01-01902-07 West Fresno: Highway City               12.0k D  -7 $ 142k 36.825,-119.922 | ['Fresno: Downtown, ', 'Kerman, Coalinga &', 'Oakhurst, Coarsego']
+     -01-01902-08 Bullard (Southwest)                     16.7k D  +9 $  81k 36.816,-119.866 | ['Fresno: Downtown, ']
+     420-SD011-01 Old Fig Garden                          12.1k D  +2 $ 117k 36.801,-119.808 | ['Fresno: Downtown, ', 'Fresno: Woodward P']
+  -- 23420-SD018 Fresno: Downtown, Fresno High & West
+     420-SD006-03 Bullard                                 16.6k D +16 $  65k 36.787,-119.849 | ['Fresno: Bullard & ']
+     420-SD006-01 West Fresno: Pratton (North)            11.2k D +11 $  78k 36.795,-119.880 | ['Fresno: Bullard & ', 'Kerman, Coalinga &']
+     420-SD006-04 Fresno High-Roeding (Northwest)         14.1k D +21 $  55k 36.789,-119.828 | ['Fresno: Bullard & ']
+     420-SD007-02 West Fresno: Pratton (East)             13.8k D +10 $  60k 36.782,-119.864 | ['Kerman, Coalinga &']
+     420-SD007-06 Fresno High-Roeding (Southeast)         14.5k D +37 $  66k 36.779,-119.798 | ['Fresno: Bullard & ', 'Fresno: Hoover & M', 'Fresno: Woodward P']
+     420-SD007-04 Fresno High-Roeding (West)              20.1k D +28 $  54k 36.768,-119.825 | []
+     420-SD007-01 West Fresno: Pratton (Southwest)        14.2k D  +7 $  97k 36.759,-119.880 | ['Kerman, Coalinga &']
+     420-SD012-01 Fresno High-Roeding (East)              12.4k D +35 $  59k 36.758,-119.790 | ['Fresno: Hoover & M', 'Fresno: Roosevelt ']
+     420-SD007-03 Downtown Fresno & Southwest Fresno (No  10.7k D +33 $  38k 36.748,-119.826 | ['Kerman, Coalinga &']
+     420-SD012-02 Downtown Fresno (West)                  13.8k D +36 $  29k 36.738,-119.788 | ['Fresno: Roosevelt ']
+     420-SD007-05 Downtown Fresno & Southwest Fresno (So  23.6k D +48 $  33k 36.714,-119.796 | ['Fresno: Roosevelt ', 'Kerman, Coalinga &', 'Selma, Kingsburg, ']
+  -- 23420-SD019 Fresno: Woodward Park & Hoover
+     -01-01902-01 Woodward Park (North)                   23.4k D -18 $ 137k 36.902,-119.757 | ['Clovis', 'Oakhurst, Coarsego', 'Sanger, Reedley & ']
+     420-SD008-02 Woodward Park (West)                    17.8k D -11 $ 121k 36.869,-119.763 | []
+     420-SD008-03 Woodward Park (East)                    11.9k D  -9 $ 112k 36.856,-119.739 | ['Clovis', 'Sanger, Reedley & ']
+     -01-01902-04 Bullard (East)                          16.4k D  -1 $  73k 36.850,-119.800 | ['Fresno: Bullard & ', 'Oakhurst, Coarsego']
+     -01-01902-05 Woodward Park (Southwest)               10.6k D  -8 $  82k 36.844,-119.766 | []
+     420-SD011-04 Hoover (West)                           12.4k D  +4 $  82k 36.830,-119.768 | []
+     420-SD011-07 Hoover (East)                           11.0k D  -1 $  63k 36.824,-119.742 | ['Clovis', 'Fresno: Hoover & M']
+     420-SD011-02 Hoover & Bullard                        13.0k D +15 $  64k 36.801,-119.790 | ['Fresno: Bullard & ', 'Fresno: Downtown, ', 'Fresno: Hoover & M']
+== 23420-D11 Kerman, Coalinga & Selma
+  -- 23420-SD001 Kerman, Coalinga & Mendota
+     420-SD001-01 Firebaugh                               10.2k D  +9 $  48k 36.866,-120.608 | ['Oakhurst, Coarsego']
+     -01-01901-02 Kerman                                  18.3k D -12 $  60k 36.742,-120.060 | []
+     420-SD001-07 West Fresno: Pratton & Southwest Fresn  10.0k D  -3 $  71k 36.734,-119.889 | ['Fresno: Bullard & ', 'Fresno: Downtown, ', 'Selma, Kingsburg, ']
+     420-SD001-06 San Joaquin (East)                      17.9k D -27 $  60k 36.666,-120.041 | ['Fresno: Bullard & ', 'Oakhurst, Coarsego', 'Selma, Kingsburg, ']
+     420-SD001-02 Mendota                                 14.4k D  +6 $  52k 36.649,-120.596 | ['Oakhurst, Coarsego']
+     420-SD001-04 San Joaquin (West)                       6.4k D +25 $  45k 36.610,-120.263 | []
+     420-SD001-08 Riverdale & Laton                        8.8k D -36 $  71k 36.445,-119.831 | ['Selma, Kingsburg, ']
+     420-SD001-05 Huron                                    8.3k D +30 $  50k 36.237,-120.085 | []
+     420-SD001-03 Coalinga                                18.1k D -19 $  73k 36.176,-120.431 | []
+  -- 23420-SD020 Selma, Kingsburg, Parlier & Fowler
+     420-SD005-01 Southeast Fresno & Fowler               12.9k D -18 $  99k 36.689,-119.637 | ['Clovis', 'Fresno: Roosevelt ', 'Sanger, Reedley & ']
+     420-SD005-02 Parlier                                 16.2k D +20 $  58k 36.596,-119.523 | ['Sanger, Reedley & ']
+     420-SD001-09 Fowler                                  17.1k D -17 $  77k 36.595,-119.710 | ['Fresno: Downtown, ', 'Fresno: Roosevelt ', 'Kerman, Coalinga &']
+     -01-01901-05 Selma                                   26.7k D  -4 $  60k 36.569,-119.611 | ['Sanger, Reedley & ']
+     -02-01907-07 Kingsburg                               14.4k D -39 $  79k 36.524,-119.553 | ['Kerman, Coalinga &']
+== 23420-D12 Madera County
+  -- 23420-SD021 Oakhurst, Coarsegold & Parksdale
+     420-SD003-05 Oakhurst & North Fork                    9.5k D -29 $  90k 37.351,-119.432 | ['Sanger, Reedley & ']
+     420-SD003-03 Fine Gold & Storey                      17.9k D -28 $  84k 37.377,-119.673 | ['Madera & Chowchill']
+     420-SD003-04 Coarsegold & Yosemite Lakes             10.9k D -32 $  91k 37.205,-119.709 | []
+     420-SD003-02 Storey (East)                           15.8k D -31 $ 106k 36.954,-119.916 | ['Madera & Chowchill']
+     420-SD003-01 Storey (West)                           10.7k D -26 $  94k 36.942,-120.366 | ['Fresno: Bullard & ', 'Fresno: Woodward P', 'Kerman, Coalinga &', 'Madera & Chowchill', 'Sanger, Reedley & ']
+  -- 23420-SD022 Madera & Chowchilla
+     06039-02     Chowchilla                              21.8k D -31 $  70k 37.102,-120.236 | ['Oakhurst, Coarsego']
+     06039-03     Madera Acres                            11.6k D -11 $  76k 37.035,-120.110 | ['Oakhurst, Coarsego']
+     06039-05     Northeast Madera                        26.4k D +13 $  41k 36.967,-120.054 | ['Oakhurst, Coarsego']
+     06039-04     West Madera                             22.5k D -14 $  80k 36.976,-120.167 | ['Oakhurst, Coarsego']
+     420-SD002-01 Southeast Madera                        21.0k D  +2 $  73k 36.943,-120.056 | ['Oakhurst, Coarsego']
+
+# tested groupings
+districts
+Clovis, Sanger & Reedley                       237k pp 0.40 pt 1 D -19 sd 15.6 inc sd 0.32
+Southeast Fresno                               230k pp 0.49 pt 1 D +18 sd 14.0 inc sd 0.35
+Downtown & West Fresno                         175k pp 0.48 pt 1 D +25 sd 14.7 inc sd 0.35
+North Fresno                                   204k pp 0.32 pt 1 D  -4 sd  9.5 inc sd 0.26
+sub-districts
+McLane & Sunnyside                              82k pp 0.46 pt 1 D  +4 sd 10.6 inc sd 0.28
+Roosevelt & Downtown east                       88k pp 0.54 pt 1 D +32 sd  4.0 inc sd 0.23
+['West Fresno: Pratton & Southwest Fresno']
+--
+West Fresno: Pratton & Bullard (+SW Fresno piece)    80k pp 0.40 pt 2 D +11 sd  7.2 inc sd 0.19
+Fresno High, Roeding & Downtown west            95k pp 0.33 pt 1 D +37 sd  7.2 inc sd 0.31
+Kerman/Coalinga minus Fresno piece             102k pp 0.35 pt 1 D  -7 sd 19.8 inc sd 0.16
+==
+Pratton & Bullard (5)                           70k pp 0.36 pt 1 D +13 sd  5.3 inc sd 0.20
+Fresno High, Roeding & Downtown west + SW piece   105k pp 0.30 pt 1 D +33 sd 13.5 inc sd 0.32
+[133.914, 0.0]

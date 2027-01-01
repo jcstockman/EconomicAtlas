@@ -92,9 +92,13 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 06019-03,06019,06019005912,"Clovis & Kerman, Coalinga & Mendota",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 06019-04,06019,06019004212,North & West Fresno,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 06019-05,06019,06019005805,Central & East Fresno,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
-06019-06,06019,06019005912,"Southeast Fresno, Clovis & Sanger",active,3.1,3.1: a district part of its county (geography release 3.1)
-06019-07,06019,06019004212,Central & North Fresno,active,3.1,3.1: a district part of its county (geography release 3.1)
-06019-08,06019,06019007003,"Kerman, Coalinga & Selma",active,3.1,3.1: a district part of its county (geography release 3.1)
+06019-06,06019,06019005912,"Southeast Fresno, Clovis & Sanger",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.53: retired in the geography 3.53 re-cut
+06019-07,06019,06019004212,Central & North Fresno,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.53: retired in the geography 3.53 re-cut
+06019-08,06019,06019007003,"Kerman, Coalinga & Selma",active,3.1,3.1: a district part of its county (geography release 3.1); 3.53: re-cut at the 3.53 district lines (kept ID: 90% match)
+06019-09,06019,06019005912,"Clovis, Sanger & Reedley",active,3.53,3.53: a district part of its county (geography release 3.53)
+06019-10,06019,06019005805,Southeast Fresno,active,3.53,3.53: a district part of its county (geography release 3.53)
+06019-11,06019,06019004212,North Fresno,active,3.53,3.53: a district part of its county (geography release 3.53)
+06019-12,06019,06019003811,Downtown & West Fresno,active,3.53,3.53: a district part of its county (geography release 3.53)
 06029-01,06029,06029003208,"Southeast Bakersfield, Oildale & East Kern",retired,1.3,named in 1.3; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06029-02,06029,06029002820,"Bakersfield, Delano & Wasco",retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 06029-03,06029,06029003208,Bakersfield,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
