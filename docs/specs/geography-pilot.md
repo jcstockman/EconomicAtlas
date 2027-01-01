@@ -466,6 +466,36 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.51 (2027-01-01): the Richmond review
+
+Source: the metro-by-metro review of Richmond, VA (`regions/pilot/ric_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/SXa67mfQ4FLEVm3TWWZWe7). Districts, sub-districts and names only (no sub-metros, owner
+2027-01-01). The owner asked for all four first-pass proposals to be drafted and saved the verdict "draft, all names". Edits
+in `regions/pilot/out82/edits/a_richmond.csv` (`ric_review/to_edits.py`), checked and applied by `fix82.py` (51 edits, 0
+errors; the two new flags are the two districts under the 160k guide, as drafted).
+
+**What changed**
+- **Districts (7, was 3):** Chesterfield & Tri-Cities (563k) in three: Tri-Cities (210k), North Chesterfield (198k) and
+  Southwest Chesterfield (155k). Richmond, Eastern Henrico & Mechanicsville (420k, vote spread 45.6) and Western Henrico,
+  Hanover & Goochland (406k, 30.2) regrouped into four: City of Richmond (237k, 14.8), Eastern & Northern Henrico (134k,
+  18.5), Western Henrico (209k, 7.7) and Hanover, New Kent, Goochland & Powhatan (246k, 11.4).
+- **Sub-districts (18, was 17):** Brandermill, Swift Creek & Ettrick (155k) into Brandermill, Otterdale & Swift Creek (79k)
+  and Afton, Greenbriar & Ettrick (77k).
+- **Names:** 42 community names replaced, of 43 briefed (one naming agent, plus Fort Lee and Fort Pickett added by hand as
+  Fort Gregg-Adams and Fort Barfoot), 14 flagged for a local check: "Far West" (a planning district) is Near West End;
+  crossroads placeholders replaced (Burgess, Otterdale, Carps Corner, Plain View, Lanes Corner); whole-county areas take the
+  county or county seat (King William & West Point, Charles City, Amelia Court House); the Mechanicsville parts are Cold
+  Harbor and Rural Point.
+
+**Install** (`install82.sh`: `prep82.py`, `release30.py` with `GEO_VERSION=3.51 PILOT_OUT=out82r`, release, units, pops,
+`check_metros.py`). 185 tracts changed piece; frozen as pieces release 3.51. Result: 188 sub-metros, 718 districts (711
+outside Puerto Rico), 2,223 sub-districts, 13,681 community areas, 3,657 atlas units (3,579 outside Puerto Rico: 2,956
+counties whole and 188 counties as 623 pieces).
+
+**Downstream** as in 3.50 (`OLD_RELEASE=3.50 NEW_RELEASE=3.51`, old units in `regions/pilot/base350/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (6 re-cut units); indicator checks passed; every change falls in the Richmond metro (42 renamed, 3 community areas in a new sub-district); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.50 (2027-01-01): the Louisville review
 
 Source: the metro-by-metro review of Louisville/Jefferson County, KY-IN (`regions/pilot/lou_review/`: diagnostics, draft
