@@ -500,7 +500,7 @@ counties whole and 190 counties as 634 pieces).
 
 **Downstream** as in 3.55 (`OLD_RELEASE=3.55 NEW_RELEASE=3.56`, old units in `regions/pilot/base355/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every geography change falls in the Hartford metro (29 renamed, 9 community areas in new sub-districts; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every geography change falls in the Hartford metro (29 renamed, 9 community areas in new sub-districts; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v644-v650 (seven parts, the viewer code last), 2027-01-02.
 
 ## Geography release 3.55 (2027-01-01): the Grand Rapids review
 
