@@ -466,6 +466,40 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.58 (2027-01-02): the Tucson review
+
+Source: the metro-by-metro review of Tucson, AZ (`regions/pilot/tus_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/BqHBHLxo77yNBgYYhLsQjh). Districts, sub-districts and names only (no sub-metros,
+owner 2027-01-01). The owner asked for all three first-pass proposals to be drafted and saved the verdict "draft, all
+names". Edits in `regions/pilot/out89/edits/a_tucson.csv` (`tus_review/to_edits.py`), checked and applied by `fix89.py` (57
+edits, 0 errors; the two new flags are the Drexel Heights, Three Points & Ajo and Oro Valley & Catalina Foothills districts
+under the 160k guide, as drafted).
+
+**What changed**
+- **Districts (6, was 3):** Tucson (590k), Oro Valley, Marana & Catalina Foothills (297k) and Sahuarita, Drexel Heights &
+  Three Points (188k) redrawn as Tucson: Central, North & South Side (278k, D+46), East Tucson (220k, D+21; the least
+  compact), Vail, Sahuarita & Green Valley (165k, R+5, with Civano and Rincon Valley), Drexel Heights, Three Points & Ajo
+  (114k), Marana, Casas Adobes & Flowing Wells (171k) and Oro Valley & Catalina Foothills (126k, with Tanque Verde).
+  (Marana with Oro Valley and Casas Adobes with the Foothills was tested; it left a district in two pieces.)
+- **Sub-districts (14, was 12):** Tucson: East Side & Far East (155k) into Tucson: East Side (95k) and Tucson: Far East
+  (60k); Tucson: South Side & Downtown (145k) into Tucson: Downtown & South Side (77k) and Tucson: Midvale Park & Sunnyside
+  (68k, named after the naming pass). Both splits are long and thin on the city grid.
+- **Names:** 46 community names replaced, of 48 briefed (one naming agent; one changed by hand: "Kolb Road (Voyager RV
+  Resort)" named a business and became Kolb Road (Interstate 10)), 35 flagged for a local check. Strong matches to
+  published boundaries (Amphi & Keeling, Sunnyside & Elvira, Garden District, University & West University); former CDPs
+  for south-side pieces (Drexel-Alvernon, Littletown); Vail and Corona de Tucson now once each; outer areas take planned
+  communities (Continental Ranch, Dove Mountain, Rancho Sahuarita, Quail Creek, Rancho Vistoso); the far east and
+  southeast side names are the weakest.
+
+**Install** (`install89.sh`: `prep89.py`, `release30.py` with `GEO_VERSION=3.58 PILOT_OUT=out89r`, release, units, pops,
+`check_metros.py`). 270 tracts changed piece; frozen as pieces release 3.58. Result: 188 sub-metros, 735 districts (728
+outside Puerto Rico), 2,236 sub-districts, 13,681 community areas, 3,671 atlas units (3,593 outside Puerto Rico: 2,954
+counties whole and 190 counties as 639 pieces).
+
+**Downstream** as in 3.57 (`OLD_RELEASE=3.57 NEW_RELEASE=3.58`, old units in `regions/pilot/base357/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed; every geography change falls in the Tucson metro (46 renamed, 6 community areas in new sub-districts; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.57 (2027-01-02): the Buffalo review
 
 Source: the metro-by-metro review of Buffalo-Cheektowaga, NY (`regions/pilot/buf_review/`: diagnostics, draft builder,
