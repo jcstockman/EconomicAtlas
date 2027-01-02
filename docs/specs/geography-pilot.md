@@ -466,6 +466,41 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.55 (2027-01-01): the Grand Rapids review
+
+Source: the metro-by-metro review of Grand Rapids-Wyoming-Kentwood, MI (`regions/pilot/grr_review/`: diagnostics, draft
+builder, naming pass, review page https://claude.ai/artifact/WAPhE8pwoZuC9qnWcs9wTk). Districts, sub-districts and names
+only (no sub-metros, owner 2027-01-01). The owner asked for all four first-pass proposals to be drafted and saved the
+verdict "draft, all names". Edits in `regions/pilot/out86/edits/a_grandrapids.csv` (`grr_review/to_edits.py`), checked and
+applied by `fix86.py` (40 edits, 0 errors; the two new flags are the Lakeshore and East Ottawa districts under the 160k
+guide, as drafted).
+
+**What changed**
+- **Districts (6, was 3):** Grand Rapids, Wyoming & Kentwood (449k), Outer Kent, Ionia & Montcalm (401k, with Barry County
+  unnamed) and Ottawa County (334k) redrawn as Grand Rapids (199k, D+42, the city), South Kent (244k: Wyoming, Grandville,
+  Kentwood, Cutlerville, Byron, Gaines, Caledonia, Cascade), North & East Kent (233k: Plainfield, Rockford, Cannon, Sparta,
+  Comstock Park, Walker, Forest Hills, East Grand Rapids), Barry, Ionia & Montcalm (200k, R+36), Lakeshore (159k: Holland,
+  Park, Grand Haven, Spring Lake) and East Ottawa (149k, R+35: Allendale, Georgetown, Jenison, Hudsonville, Coopersville).
+- **Sub-districts (16, was 14):** the Grand Rapids city sub-district (199k) into Grand Rapids: North End & West Side (102k)
+  and Grand Rapids: South & East Side (96k); Walker (Kent County) out of the long Walker, Grand Haven & Spring Lake
+  sub-district into Walker, Comstock Park & Sparta (80k); Allendale & Northeast Ottawa (58k, new, with Coopersville and
+  Tallmadge); Grand Haven & Spring Lake (63k); Georgetown, Jenison & Hudsonville (91k).
+- **Names:** 26 community names replaced, of 32 briefed (one naming agent), 17 flagged for a local check. Several rural
+  names pointed at the wrong places and now name the towns they hold (Stanton & Sheridan, Lakeview & Six Lakes, Edmore &
+  Crystal, Carson City, Delton & Prairieville); organisation names replaced (Millbrook & Ridgemoor; Southeast Community &
+  Black Hills); Wyoming's and Kentwood's compass parts take local area, school-district and street names (Godfrey-Lee &
+  Wyoming Park, Rogers Heights & Godwin Heights, Burlingame Heights, Kentwood (Kelloggsville)). Open: Portland city is split
+  about in half between two Ionia areas (Portland & Lyons; Lake Odessa & Danby Township).
+
+**Install** (`install86.sh`: `prep86.py`, `release30.py` with `GEO_VERSION=3.55 PILOT_OUT=out86r`, release, units, pops,
+`check_metros.py`). 210 tracts changed piece; frozen as pieces release 3.55. Result: 188 sub-metros, 728 districts (721
+outside Puerto Rico), 2,231 sub-districts, 13,681 community areas, 3,664 atlas units (3,586 outside Puerto Rico: 2,954
+counties whole and 190 counties as 632 pieces).
+
+**Downstream** as in 3.54 (`OLD_RELEASE=3.54 NEW_RELEASE=3.55`, old units in `regions/pilot/base354/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every geography change falls in the Grand Rapids metro (26 renamed, 10 community areas in new sub-districts; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v637-v643 (seven parts, the viewer code last), 2027-01-02.
+
 ## Geography release 3.54 (2027-01-01): the Birmingham review
 
 Source: the metro-by-metro review of Birmingham, AL (`regions/pilot/bhm_review/`: diagnostics, draft builder, naming pass,

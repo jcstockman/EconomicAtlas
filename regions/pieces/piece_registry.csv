@@ -749,9 +749,12 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 26081-01,26081,26081004400,"Grand Rapids, Wyoming & Kentwood",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: re-cut at the 3.1 district lines (kept ID: 90% match); 3.2: retired in the geography 3.2 re-cut
 26081-02,26081,26081010602,"Walker, Plainfield & Grandville",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26081-03,26081,26081010602,"Plainfield, Rockford & Cannon",retired,3.1,3.1: a district part of its county (geography release 3.1); 3.2: retired in the geography 3.2 re-cut
-26081-04,26081,26081011701,Walker,active,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19)
-26081-05,26081,26081011801,"Grand Rapids, Wyoming & Kentwood",active,3.2,3.2: a district part of its county (geography release 3.2)
-26081-06,26081,26081010602,"Plainfield, Rockford & Cannon",active,3.2,3.2: a district part of its county (geography release 3.2)
+26081-04,26081,26081011701,Walker,retired,3.1,3.1: a district part of its county (geography release 3.1); 3.3.1: renamed (naming review 2026-12-19); 3.55: retired in the geography 3.55 re-cut
+26081-05,26081,26081011801,"Grand Rapids, Wyoming & Kentwood",retired,3.2,3.2: a district part of its county (geography release 3.2); 3.55: retired in the geography 3.55 re-cut
+26081-06,26081,26081010602,"Plainfield, Rockford & Cannon",retired,3.2,3.2: a district part of its county (geography release 3.2); 3.55: retired in the geography 3.55 re-cut
+26081-07,26081,26081014805,South Kent,active,3.55,3.55: a district part of its county (geography release 3.55)
+26081-08,26081,26081010602,North & East Kent,active,3.55,3.55: a district part of its county (geography release 3.55)
+26081-09,26081,26081004400,Grand Rapids,active,3.55,3.55: a district part of its county (geography release 3.55)
 26099-01,26099,26099224001,"Sterling Heights, Clinton & Macomb Township",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26099-02,26099,26099268000,South Macomb,retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
 26099-03,26099,26099215500,"Chesterfield, Washington & New Baltimore",retired,3.0,3.0: a district part of its county (geography release 3.0); 3.1: retired in the geography 3.1 re-cut
@@ -771,6 +774,8 @@ piece_id,county_fips,anchor_tract,piece_name,status,since_version,note
 26125-10,26125,26125138302,"White Lake, Lyon & Highland",active,3.1,3.1: a district part of its county (geography release 3.1)
 26125-11,26125,26125128900,"Troy, Rochester, Pontiac & Orion",active,3.18,3.18: a district part of its county (geography release 3.18)
 26125-12,26125,26125181200,"Southfield, Royal Oak & Birmingham",active,3.18,3.18: a district part of its county (geography release 3.18)
+26139-01,26139,26139023102,Lakeshore,active,3.55,3.55: a district part of its county (geography release 3.55)
+26139-02,26139,26139023001,East Ottawa,active,3.55,3.55: a district part of its county (geography release 3.55)
 26163-01,26163,26163570800,Western Wayne & Downriver,retired,1.0,2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 26163-02,26163,26163553800,Detroit & the Grosse Pointes,retired,1.0,renamed 1.3.1 (was Detroit & Grosse Pointes): local review; 2.0: re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
 26163-03,26163,26163545800,Northwest Detroit,retired,2.0,2.0: a district part of a unit re-cut at the 1.9.1 district lines; 3.0: retired in the geography 3.0 re-cut
