@@ -585,10 +585,11 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 40140-D38,40140,"Riverside-San Bernardino-Ontario, CA",40140-S12,San Bernardino & Highland,curated,kept,296739,1,True,0.2121,False,San Bernardino; Highland,2,0
 40140-D39,40140,"Riverside-San Bernardino-Ontario, CA",40140-S10,"Lake Elsinore, Wildomar & Mead Valley",curated,kept,212607,1,True,0.1083,False,"Lake Elsinore, Wildomar & Lakeland Village; Mead Valley, Woodcrest & Good Hope",2,0
 40140-D40,40140,"Riverside-San Bernardino-Ontario, CA",40140-S10,"Hemet, San Jacinto, Menifee & the Pass",curated,kept,455448,1,True,0.2165,False,"Hemet & San Jacinto; Beaumont, Banning & Calimesa; Menifee",3,0
-40380-D11,40380,"Rochester, NY",,Eastern Monroe & Livingston,curated,kept,376253,2,True,0.4171,False,"Pittsford, Henrietta & Mendon; Webster & Penfield; Geneseo, Livonia & Avon; Perinton, Fairport & East Rochester; Irondequoit; Brighton",6,0
+40380-D11,40380,"Rochester, NY",,"Pittsford, Perinton & Livingston",curated,3.60 geography review,204174,2,True,0.3514,False,"Pittsford, Henrietta & Mendon; Geneseo, Livonia & Avon; Perinton, Fairport & East Rochester",3,0
 40380-D12,40380,"Rochester, NY",,Western Monroe & Orleans,curated,kept,269610,2,True,0.3223,False,"Greece; Chili, Gates & Ogden; Brockport, Hilton & Hamlin; Orleans County",4,0
 40380-D13,40380,"Rochester, NY",,City of Rochester,curated,kept,205906,1,True,0.4012,False,"Rochester: East Side & South Wedge; Rochester: Downtown, Maplewood & 19th Ward",2,0
 40380-D14,40380,"Rochester, NY",,Ontario & Wayne Counties,curated,kept,204380,2,True,0.4433,False,"Canandaigua, Victor & Geneva; Wayne County",2,0
+40380-D15,40380,"Rochester, NY",,"Brighton, Irondequoit, Webster & Penfield",curated,3.60 geography review,172079,1,True,0.2172,False,Webster & Penfield; Irondequoit; Brighton,3,0
 40900-D22,40900,"Sacramento-Roseville-Folsom, CA",40900-S02,"Arden-Arcade, North Highlands & Antelope",curated,kept,253658,1,True,0.1602,False,"Arden-Arcade; North Highlands & Foothill Farms; Antelope, Rio Linda & Elverta",3,0
 40900-D23,40900,"Sacramento-Roseville-Folsom, CA",40900-S01,"Sacramento: Downtown, Natomas & North",curated,kept,265833,1,True,0.3056,False,"Sacramento: Natomas; Sacramento: Downtown, Midtown & Land Park; North Sacramento",3,0
 40900-D24,40900,"Sacramento-Roseville-Folsom, CA",40900-S02,Elk Grove & Galt,curated,kept,247981,1,True,0.1745,False,"Elk Grove; Galt, Wilton & Rancho Murieta",2,0
@@ -696,10 +697,10 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 46060-D14,46060,"Tucson, AZ",,East Tucson,curated,kept,220139,1,True,0.2491,False,Tucson: East Side; Tucson: Northeast Side; Tucson: Far East,3,0
 46060-D15,46060,"Tucson, AZ",,"Marana, Casas Adobes & Flowing Wells",curated,kept,170659,1,True,0.2101,False,Casas Adobes & Flowing Wells; Marana,2,0
 46060-D16,46060,"Tucson, AZ",,"Vail, Sahuarita & Green Valley",curated,kept,164630,1,True,0.2325,False,"Tucson: Southeast, Civano & Rincon Valley; Sahuarita & Green Valley",2,0
-46140-D09,46140,"Tulsa, OK",,Tulsa,curated,3.59 geography review,409411,2,True,0.6056,False,"Tulsa: Downtown, Midtown & Brookside; Tulsa: Southeast & Woodland Hills; North Tulsa; East Tulsa: Eastland & Longview; East Tulsa: Southroads & Briarglen",5,0
-46140-D10,46140,"Tulsa, OK",,"Broken Arrow, Coweta & Wagoner",curated,3.59 geography review,197936,2,True,0.2383,False,"Broken Arrow: South & West; Coweta, Wagoner & East Broken Arrow",2,0
+46140-D09,46140,"Tulsa, OK",,Tulsa,curated,kept,409411,2,True,0.6056,False,"Tulsa: Downtown, Midtown & Brookside; Tulsa: Southeast & Woodland Hills; North Tulsa; East Tulsa: Eastland & Longview; East Tulsa: Southroads & Briarglen",5,0
+46140-D10,46140,"Tulsa, OK",,"Broken Arrow, Coweta & Wagoner",curated,kept,197936,2,True,0.2383,False,"Broken Arrow: South & West; Coweta, Wagoner & East Broken Arrow",2,0
 46140-D11,46140,"Tulsa, OK",,"Owasso, Claremore & Skiatook",curated,kept,229752,4,True,0.2997,False,"Owasso & Collinsville; Claremore, Catoosa & Verdigris; Skiatook, Pawhuska & Cleveland",3,0
-46140-D12,46140,"Tulsa, OK",,"Sand Springs, Sapulpa, Jenks & Okmulgee",curated,3.59 geography review,232174,3,True,0.2832,False,"Bixby, Jenks & Glenpool; Sapulpa, Drumright & Mannford; Okmulgee County; Sand Springs",4,0
+46140-D12,46140,"Tulsa, OK",,"Sand Springs, Sapulpa, Jenks & Okmulgee",curated,kept,232174,3,True,0.2832,False,"Bixby, Jenks & Glenpool; Sapulpa, Drumright & Mannford; Okmulgee County; Sand Springs",4,0
 46520-D08,46520,"Urban Honolulu, HI",,"Leeward, Central & North Oahu",curated,kept,324878,1,True,0.2575,False,"Kapolei, Makakilo & Waianae Coast; Wahiawa, Schofield & Wheeler; Ewa Gentry, Ewa Beach & Ocean Pointe; North Shore & Koolauloa; Mililani & Royal Kunia",5,0
 46520-D09,46520,"Urban Honolulu, HI",,"Honolulu: Downtown, Kalihi & Moanalua",curated,kept,204728,1,True,0.5257,False,"Honolulu: Downtown, Kalihi & Nuuanu; Moanalua, Aliamanu & Hickam",2,0
 46520-D10,46520,"Urban Honolulu, HI",,Honolulu: Waikiki & Manoa,curated,kept,169222,1,True,0.4029,False,"Honolulu: Waikiki, Manoa & Kaimuki",1,0
