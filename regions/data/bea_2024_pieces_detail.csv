@@ -53183,280 +53183,554 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 36005-09,36005,36005,CAEMP25N,2000,Government and government enterprises,2022,18092.0,published
 36005-09,36005,36005,CAEMP25N,10,Total employment (number of jobs),2022,125673.2,published
 36005-09,36005,36005,CAEMP25N,20,Wage and salary employment,2022,80477.3,published
-36029-07,36029,36029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,7744.9,published
-36029-07,36029,36029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,34849.2,published
-36029-07,36029,36029,CAGDP2,10,Utilities,2024,59039.2,published
-36029-07,36029,36029,CAGDP2,11,Construction,2024,1692475.6,published
-36029-07,36029,36029,CAGDP2,12,Manufacturing,2024,3822972.9,published
-36029-07,36029,36029,CAGDP2,34,Wholesale trade,2024,2941622.3,published
-36029-07,36029,36029,CAGDP2,35,Retail trade,2024,3448375.3,published
-36029-07,36029,36029,CAGDP2,36,Transportation and warehousing,2024,1650362.7,published
-36029-07,36029,36029,CAGDP2,45,Information,2024,1062152.4,published
-36029-07,36029,36029,CAGDP2,51,Finance and insurance,2024,6374194.6,published
-36029-07,36029,36029,CAGDP2,56,Real estate and rental and leasing,2024,6283509.7,published
-36029-07,36029,36029,CAGDP2,60,"Professional, scientific, and technical services",2024,2078164.4,published
-36029-07,36029,36029,CAGDP2,64,Management of companies and enterprises,2024,1152655.6,published
-36029-07,36029,36029,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1678066.8,published
-36029-07,36029,36029,CAGDP2,69,Educational services,2024,403419.3,published
-36029-07,36029,36029,CAGDP2,70,Health care and social assistance,2024,3395966.4,published
-36029-07,36029,36029,CAGDP2,76,"Arts, entertainment, and recreation",2024,607794.7,published
-36029-07,36029,36029,CAGDP2,79,Accommodation and food services,2024,1553986.7,published
-36029-07,36029,36029,CAGDP2,82,Other services (except government and government enterprises),2024,915666.1,published
-36029-07,36029,36029,CAGDP2,83,Government and government enterprises,2024,6020201.4,published
-36029-07,36029,36029,CAGDP2,2,Private industries,2024,39163019.4,published
-36029-07,36029,36029,CAGDP2,1,All industry total,2024,45183220.8,published
-36029-07,36029,36029,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,5630.6,published
-36029-07,36029,36029,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,26789.5,published
-36029-07,36029,36029,CAGDP9,10,Utilities,2024,46322.6,published
-36029-07,36029,36029,CAGDP9,11,Construction,2024,1117190.7,published
-36029-07,36029,36029,CAGDP9,12,Manufacturing,2024,2952528.6,published
-36029-07,36029,36029,CAGDP9,34,Wholesale trade,2024,2004766.6,published
-36029-07,36029,36029,CAGDP9,35,Retail trade,2024,2765167.5,published
-36029-07,36029,36029,CAGDP9,36,Transportation and warehousing,2024,1262006.7,published
-36029-07,36029,36029,CAGDP9,45,Information,2024,1140257.5,published
-36029-07,36029,36029,CAGDP9,51,Finance and insurance,2024,4543120.5,published
-36029-07,36029,36029,CAGDP9,56,Real estate and rental and leasing,2024,4936329.5,published
-36029-07,36029,36029,CAGDP9,60,"Professional, scientific, and technical services",2024,1863400.1,published
-36029-07,36029,36029,CAGDP9,64,Management of companies and enterprises,2024,931811.1,published
-36029-07,36029,36029,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1362849.7,published
-36029-07,36029,36029,CAGDP9,69,Educational services,2024,333195.0,published
-36029-07,36029,36029,CAGDP9,70,Health care and social assistance,2024,2854848.4,published
-36029-07,36029,36029,CAGDP9,76,"Arts, entertainment, and recreation",2024,476123.0,published
-36029-07,36029,36029,CAGDP9,79,Accommodation and food services,2024,1052486.2,published
-36029-07,36029,36029,CAGDP9,82,Other services (except government and government enterprises),2024,598580.8,published
-36029-07,36029,36029,CAGDP9,83,Government and government enterprises,2024,4722590.3,published
-36029-07,36029,36029,CAGDP9,2,Private industries,2024,30165979.4,published
-36029-07,36029,36029,CAGDP9,1,All industry total,2024,34882987.7,published
-36029-07,36029,36029,CAINC5N,100,"Forestry, fishing, and related activities",2024,5378.0,published
-36029-07,36029,36029,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,30290.9,published
-36029-07,36029,36029,CAINC5N,300,Utilities,2024,50308.9,published
-36029-07,36029,36029,CAINC5N,400,Construction,2024,1221534.1,published
-36029-07,36029,36029,CAINC5N,500,Manufacturing,2024,2392235.8,published
-36029-07,36029,36029,CAINC5N,600,Wholesale trade,2024,1461530.3,published
-36029-07,36029,36029,CAINC5N,700,Retail trade,2024,1968747.2,published
-36029-07,36029,36029,CAINC5N,800,Transportation and warehousing,2024,1172752.2,published
-36029-07,36029,36029,CAINC5N,900,Information,2024,319654.8,published
-36029-07,36029,36029,CAINC5N,1000,Finance and insurance,2024,2149343.4,published
-36029-07,36029,36029,CAINC5N,1100,Real estate and rental and leasing,2024,436650.0,published
-36029-07,36029,36029,CAINC5N,1200,"Professional, scientific, and technical services",2024,1684701.8,published
-36029-07,36029,36029,CAINC5N,1300,Management of companies and enterprises,2024,1022521.5,published
-36029-07,36029,36029,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1397255.2,published
-36029-07,36029,36029,CAINC5N,1500,Educational services,2024,324592.0,published
-36029-07,36029,36029,CAINC5N,1600,Health care and social assistance,2024,3085069.5,published
-36029-07,36029,36029,CAINC5N,1700,"Arts, entertainment, and recreation",2024,423202.2,published
-36029-07,36029,36029,CAINC5N,1800,Accommodation and food services,2024,1003143.1,published
-36029-07,36029,36029,CAINC5N,1900,Other services (except government and government enterprises),2024,841996.4,published
-36029-07,36029,36029,CAINC5N,2001,Federal civilian,2024,495164.4,published
-36029-07,36029,36029,CAINC5N,2002,Military,2024,34301.7,published
-36029-07,36029,36029,CAINC5N,2011,State government,2024,1773389.6,published
-36029-07,36029,36029,CAINC5N,2012,Local government,2024,2963151.9,published
-36029-07,36029,36029,CAINC5N,81,Farm earnings,2024,33635.5,published
-36029-07,36029,36029,CAINC5N,50,Wages and salaries,2024,19352112.4,published
-36029-07,36029,36029,CAINC5N,60,Supplements to wages and salaries,2024,5157728.4,published
-36029-07,36029,36029,CAINC5N,70,Proprietors' income 7/,2024,2705278.1,published
-36029-07,36029,36029,CAINC5N,90,Private nonfarm earnings,2024,20990907.3,published
-36029-07,36029,36029,CAINC5N,2010,State and local,2024,4736541.5,published
-36029-07,36029,36029,CAINC5N,2000,Government and government enterprises,2024,5266007.6,published
-36029-07,36029,36029,CAINC5N,35,Earnings by place of work,2024,26290550.4,published
-36029-07,36029,36029,CAINC4,45,Equals: Net earnings by place of residence,2024,25107085.5,published
-36029-07,36029,36029,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,6318738.9,published
-36029-07,36029,36029,CAINC4,36,Less: Contributions for government social insurance 5/,2024,3137679.9,published
-36029-07,36029,36029,CAINC4,50,Wages and salaries,2024,19352112.4,published
-36029-07,36029,36029,CAINC4,60,Supplements to wages and salaries,2024,5157728.4,published
-36029-07,36029,36029,CAINC4,70,Proprietors' income 9/,2024,2705278.1,published
-36029-07,36029,36029,CAINC4,47,Plus: Personal current transfer receipts,2024,7817098.8,published
-36029-07,36029,36029,CAINC4,35,Earnings by place of work,2024,26290550.4,published
-36029-07,36029,36029,CAINC4,10,Personal income (thousands of dollars),2024,39242923.2,published
-36029-07,36029,36029,CAINC4,20,Population (persons) 3/,2024,565437.6,published
-36029-07,36029,36029,CAINC4,42,Plus: Adjustment for residence 6/,2024,1954215.0,published
-36029-07,36029,36029,CAINC4,30,Per capita personal income (dollars) 4/,2024,69402.7,published
-36029-07,36029,36029,CAINC35,2110,Social Security benefits,2022,2781206.5,published
-36029-07,36029,36029,CAINC35,2120,Excluding Social Security benefits 1/,2022,81373.1,published
-36029-07,36029,36029,CAINC35,2210,Medicare benefits,2022,1731308.6,published
-36029-07,36029,36029,CAINC35,2220,Public assistance medical care benefits 2/,2022,1139672.4,published
-36029-07,36029,36029,CAINC35,2230,Military medical insurance benefits 3/,2022,9735.4,published
-36029-07,36029,36029,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,99420.3,published
-36029-07,36029,36029,CAINC35,2320,Earned Income Tax Credit (EITC),2022,81672.1,published
-36029-07,36029,36029,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,214662.9,published
-36029-07,36029,36029,CAINC35,2340,Other income maintenance benefits 4/,2022,295704.0,published
-36029-07,36029,36029,CAINC35,2400,Unemployment insurance compensation,2022,35850.1,published
-36029-07,36029,36029,CAINC35,2500,Veterans' benefits,2022,242847.3,published
-36029-07,36029,36029,CAINC35,2600,Education and training assistance 5/,2022,129519.8,published
-36029-07,36029,36029,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,60560.5,published
-36029-07,36029,36029,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,156027.4,published
-36029-07,36029,36029,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,111280.0,published
-36029-07,36029,36029,CAINC35,2100,Retirement and disability insurance benefits,2022,2862579.6,published
-36029-07,36029,36029,CAINC35,2200,Medical benefits,2022,2880716.4,published
-36029-07,36029,36029,CAINC35,2300,Income maintenance benefits,2022,691459.4,published
-36029-07,36029,36029,CAINC35,2000,Current transfer receipts of individuals from governments,2022,6903533.0,published
-36029-07,36029,36029,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,7170840.4,published
-36029-07,36029,36029,CAEMP25N,100,"Forestry, fishing, and related activities",2022,357.4,published
-36029-07,36029,36029,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,297.1,published
-36029-07,36029,36029,CAEMP25N,300,Utilities,2022,224.9,published
-36029-07,36029,36029,CAEMP25N,400,Construction,2022,14765.8,published
-36029-07,36029,36029,CAEMP25N,500,Manufacturing,2022,24589.8,published
-36029-07,36029,36029,CAEMP25N,600,Wholesale trade,2022,11978.1,published
-36029-07,36029,36029,CAEMP25N,700,Retail trade,2022,43190.0,published
-36029-07,36029,36029,CAEMP25N,800,Transportation and warehousing,2022,19939.6,published
-36029-07,36029,36029,CAEMP25N,900,Information,2022,4141.9,published
-36029-07,36029,36029,CAEMP25N,1000,Finance and insurance,2022,29125.8,published
-36029-07,36029,36029,CAEMP25N,1100,Real estate and rental and leasing,2022,14842.9,published
-36029-07,36029,36029,CAEMP25N,1200,"Professional, scientific, and technical services",2022,18526.0,published
-36029-07,36029,36029,CAEMP25N,1300,Management of companies and enterprises,2022,8642.6,published
-36029-07,36029,36029,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,22863.2,published
-36029-07,36029,36029,CAEMP25N,1500,Educational services,2022,7838.9,published
-36029-07,36029,36029,CAEMP25N,1600,Health care and social assistance,2022,39181.0,published
-36029-07,36029,36029,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,6391.1,published
-36029-07,36029,36029,CAEMP25N,1800,Accommodation and food services,2022,27515.8,published
-36029-07,36029,36029,CAEMP25N,1900,Other services (except government and government enterprises),2022,17778.8,published
-36029-07,36029,36029,CAEMP25N,2001,Federal civilian,2022,3313.3,published
-36029-07,36029,36029,CAEMP25N,2002,Military,2022,597.2,published
-36029-07,36029,36029,CAEMP25N,2011,State government,2022,9615.7,published
-36029-07,36029,36029,CAEMP25N,2012,Local government,2022,25633.0,published
-36029-07,36029,36029,CAEMP25N,70,Farm employment,2022,1554.1,published
-36029-07,36029,36029,CAEMP25N,40,Proprietors employment,2022,69692.6,published
-36029-07,36029,36029,CAEMP25N,90,Private nonfarm employment,2022,312190.9,published
-36029-07,36029,36029,CAEMP25N,2010,State and local,2022,35248.7,published
-36029-07,36029,36029,CAEMP25N,2000,Government and government enterprises,2022,39159.2,published
-36029-07,36029,36029,CAEMP25N,10,Total employment (number of jobs),2022,352904.1,published
-36029-07,36029,36029,CAEMP25N,20,Wage and salary employment,2022,283211.5,published
-36029-08,36029,36029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,321.1,published
-36029-08,36029,36029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,20111.8,published
-36029-08,36029,36029,CAGDP2,10,Utilities,2024,214368.8,published
-36029-08,36029,36029,CAGDP2,11,Construction,2024,1082954.4,published
-36029-08,36029,36029,CAGDP2,12,Manufacturing,2024,3618014.1,published
-36029-08,36029,36029,CAGDP2,34,Wholesale trade,2024,2226828.7,published
-36029-08,36029,36029,CAGDP2,35,Retail trade,2024,1150191.7,published
-36029-08,36029,36029,CAGDP2,36,Transportation and warehousing,2024,1103633.3,published
-36029-08,36029,36029,CAGDP2,45,Information,2024,843695.6,published
-36029-08,36029,36029,CAGDP2,51,Finance and insurance,2024,3793853.4,published
-36029-08,36029,36029,CAGDP2,56,Real estate and rental and leasing,2024,4147283.3,published
-36029-08,36029,36029,CAGDP2,60,"Professional, scientific, and technical services",2024,2375662.6,published
-36029-08,36029,36029,CAGDP2,64,Management of companies and enterprises,2024,683288.4,published
-36029-08,36029,36029,CAGDP2,65,Administrative and support and waste management and remediation services,2024,867750.2,published
-36029-08,36029,36029,CAGDP2,69,Educational services,2024,491298.7,published
-36029-08,36029,36029,CAGDP2,70,Health care and social assistance,2024,3064025.6,published
-36029-08,36029,36029,CAGDP2,76,"Arts, entertainment, and recreation",2024,597047.3,published
-36029-08,36029,36029,CAGDP2,79,Accommodation and food services,2024,850572.3,published
-36029-08,36029,36029,CAGDP2,82,Other services (except government and government enterprises),2024,569366.9,published
-36029-08,36029,36029,CAGDP2,83,Government and government enterprises,2024,5279048.6,published
-36029-08,36029,36029,CAGDP2,2,Private industries,2024,27700268.6,published
-36029-08,36029,36029,CAGDP2,1,All industry total,2024,32979317.2,published
-36029-08,36029,36029,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,233.4,published
-36029-08,36029,36029,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,15460.5,published
-36029-08,36029,36029,CAGDP9,10,Utilities,2024,168195.4,published
-36029-08,36029,36029,CAGDP9,11,Construction,2024,714850.3,published
-36029-08,36029,36029,CAGDP9,12,Manufacturing,2024,2794236.4,published
-36029-08,36029,36029,CAGDP9,34,Wholesale trade,2024,1517622.4,published
-36029-08,36029,36029,CAGDP9,35,Retail trade,2024,922310.5,published
-36029-08,36029,36029,CAGDP9,36,Transportation and warehousing,2024,843931.3,published
-36029-08,36029,36029,CAGDP9,45,Information,2024,905736.5,published
-36029-08,36029,36029,CAGDP9,51,Finance and insurance,2024,2704017.5,published
-36029-08,36029,36029,CAGDP9,56,Real estate and rental and leasing,2024,3258108.5,published
-36029-08,36029,36029,CAGDP9,60,"Professional, scientific, and technical services",2024,2130153.9,published
-36029-08,36029,36029,CAGDP9,64,Management of companies and enterprises,2024,552372.9,published
-36029-08,36029,36029,CAGDP9,65,Administrative and support and waste management and remediation services,2024,704747.3,published
-36029-08,36029,36029,CAGDP9,69,Educational services,2024,405777.0,published
-36029-08,36029,36029,CAGDP9,70,Health care and social assistance,2024,2575799.6,published
-36029-08,36029,36029,CAGDP9,76,"Arts, entertainment, and recreation",2024,467704.0,published
-36029-08,36029,36029,CAGDP9,79,Accommodation and food services,2024,576076.8,published
-36029-08,36029,36029,CAGDP9,82,Other services (except government and government enterprises),2024,372201.2,published
-36029-08,36029,36029,CAGDP9,83,Government and government enterprises,2024,4141187.7,published
-36029-08,36029,36029,CAGDP9,2,Private industries,2024,21552782.6,published
-36029-08,36029,36029,CAGDP9,1,All industry total,2024,25687505.3,published
-36029-08,36029,36029,CAINC5N,100,"Forestry, fishing, and related activities",2024,223.0,published
-36029-08,36029,36029,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,17481.1,published
-36029-08,36029,36029,CAINC5N,300,Utilities,2024,182669.1,published
-36029-08,36029,36029,CAINC5N,400,Construction,2024,781615.9,published
-36029-08,36029,36029,CAINC5N,500,Manufacturing,2024,2263982.2,published
-36029-08,36029,36029,CAINC5N,600,Wholesale trade,2024,1106388.7,published
-36029-08,36029,36029,CAINC5N,700,Retail trade,2024,656667.8,published
-36029-08,36029,36029,CAINC5N,800,Transportation and warehousing,2024,784244.8,published
-36029-08,36029,36029,CAINC5N,900,Information,2024,253910.2,published
-36029-08,36029,36029,CAINC5N,1000,Finance and insurance,2024,1279266.6,published
-36029-08,36029,36029,CAINC5N,1100,Real estate and rental and leasing,2024,387363.0,published
-36029-08,36029,36029,CAINC5N,1200,"Professional, scientific, and technical services",2024,1925874.2,published
-36029-08,36029,36029,CAINC5N,1300,Management of companies and enterprises,2024,606145.5,published
-36029-08,36029,36029,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,722538.8,published
-36029-08,36029,36029,CAINC5N,1500,Educational services,2024,395300.0,published
-36029-08,36029,36029,CAINC5N,1600,Health care and social assistance,2024,2783517.5,published
-36029-08,36029,36029,CAINC5N,1700,"Arts, entertainment, and recreation",2024,415718.8,published
-36029-08,36029,36029,CAINC5N,1800,Accommodation and food services,2024,549068.9,published
-36029-08,36029,36029,CAINC5N,1900,Other services (except government and government enterprises),2024,523558.6,published
-36029-08,36029,36029,CAINC5N,2001,Federal civilian,2024,825368.6,published
-36029-08,36029,36029,CAINC5N,2002,Military,2024,57538.3,published
-36029-08,36029,36029,CAINC5N,2011,State government,2024,1653443.4,published
-36029-08,36029,36029,CAINC5N,2012,Local government,2024,2081354.1,published
-36029-08,36029,36029,CAINC5N,81,Farm earnings,2024,1394.5,published
-36029-08,36029,36029,CAINC5N,50,Wages and salaries,2024,13922835.6,published
-36029-08,36029,36029,CAINC5N,60,Supplements to wages and salaries,2024,3710716.6,published
-36029-08,36029,36029,CAINC5N,70,Proprietors' income 7/,2024,1696512.9,published
-36029-08,36029,36029,CAINC5N,90,Private nonfarm earnings,2024,15635534.7,published
-36029-08,36029,36029,CAINC5N,2010,State and local,2024,3734797.5,published
-36029-08,36029,36029,CAINC5N,2000,Government and government enterprises,2024,4617704.4,published
-36029-08,36029,36029,CAINC5N,35,Earnings by place of work,2024,20254633.6,published
-36029-08,36029,36029,CAINC4,45,Equals: Net earnings by place of residence,2024,13199951.5,published
-36029-08,36029,36029,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,3567684.1,published
-36029-08,36029,36029,CAINC4,36,Less: Contributions for government social insurance 5/,2024,2257397.1,published
-36029-08,36029,36029,CAINC4,50,Wages and salaries,2024,13922835.6,published
-36029-08,36029,36029,CAINC4,60,Supplements to wages and salaries,2024,3710716.6,published
-36029-08,36029,36029,CAINC4,70,Proprietors' income 9/,2024,1696512.9,published
-36029-08,36029,36029,CAINC4,47,Plus: Personal current transfer receipts,2024,5721298.2,published
-36029-08,36029,36029,CAINC4,35,Earnings by place of work,2024,20254633.6,published
-36029-08,36029,36029,CAINC4,10,Personal income (thousands of dollars),2024,22488933.8,published
-36029-08,36029,36029,CAINC4,20,Population (persons) 3/,2024,382345.4,published
-36029-08,36029,36029,CAINC4,42,Plus: Adjustment for residence 6/,2024,-4797285.0,published
-36029-08,36029,36029,CAINC4,30,Per capita personal income (dollars) 4/,2024,58818.4,published
-36029-08,36029,36029,CAINC35,2110,Social Security benefits,2022,1311716.5,published
-36029-08,36029,36029,CAINC35,2120,Excluding Social Security benefits 1/,2022,41142.9,published
-36029-08,36029,36029,CAINC35,2210,Medicare benefits,2022,875364.4,published
-36029-08,36029,36029,CAINC35,2220,Public assistance medical care benefits 2/,2022,1644226.6,published
-36029-08,36029,36029,CAINC35,2230,Military medical insurance benefits 3/,2022,5782.6,published
-36029-08,36029,36029,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,126053.7,published
-36029-08,36029,36029,CAINC35,2320,Earned Income Tax Credit (EITC),2022,103550.9,published
-36029-08,36029,36029,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,272168.1,published
-36029-08,36029,36029,CAINC35,2340,Other income maintenance benefits 4/,2022,374919.0,published
-36029-08,36029,36029,CAINC35,2400,Unemployment insurance compensation,2022,37505.9,published
-36029-08,36029,36029,CAINC35,2500,Veterans' benefits,2022,144243.7,published
-36029-08,36029,36029,CAINC35,2600,Education and training assistance 5/,2022,88245.2,published
-36029-08,36029,36029,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,41261.5,published
-36029-08,36029,36029,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,106305.6,published
-36029-08,36029,36029,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,75818.0,published
-36029-08,36029,36029,CAINC35,2100,Retirement and disability insurance benefits,2022,1352859.4,published
-36029-08,36029,36029,CAINC35,2200,Medical benefits,2022,2525373.6,published
-36029-08,36029,36029,CAINC35,2300,Income maintenance benefits,2022,876691.6,published
-36029-08,36029,36029,CAINC35,2000,Current transfer receipts of individuals from governments,2022,5066181.0,published
-36029-08,36029,36029,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,5248304.6,published
-36029-08,36029,36029,CAEMP25N,100,"Forestry, fishing, and related activities",2022,13.6,published
-36029-08,36029,36029,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,156.9,published
-36029-08,36029,36029,CAEMP25N,300,Utilities,2022,747.1,published
-36029-08,36029,36029,CAEMP25N,400,Construction,2022,8644.2,published
-36029-08,36029,36029,CAEMP25N,500,Manufacturing,2022,21291.2,published
-36029-08,36029,36029,CAEMP25N,600,Wholesale trade,2022,8295.9,published
-36029-08,36029,36029,CAEMP25N,700,Retail trade,2022,13180.0,published
-36029-08,36029,36029,CAEMP25N,800,Transportation and warehousing,2022,12199.4,published
-36029-08,36029,36029,CAEMP25N,900,Information,2022,3010.1,published
-36029-08,36029,36029,CAEMP25N,1000,Finance and insurance,2022,15860.2,published
-36029-08,36029,36029,CAEMP25N,1100,Real estate and rental and leasing,2022,12047.1,published
-36029-08,36029,36029,CAEMP25N,1200,"Professional, scientific, and technical services",2022,19376.0,published
-36029-08,36029,36029,CAEMP25N,1300,Management of companies and enterprises,2022,4687.4,published
-36029-08,36029,36029,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,10816.8,published
-36029-08,36029,36029,CAEMP25N,1500,Educational services,2022,8734.1,published
-36029-08,36029,36029,CAEMP25N,1600,Health care and social assistance,2022,32343.0,published
-36029-08,36029,36029,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,5743.9,published
-36029-08,36029,36029,CAEMP25N,1800,Accommodation and food services,2022,13779.2,published
-36029-08,36029,36029,CAEMP25N,1900,Other services (except government and government enterprises),2022,10114.2,published
-36029-08,36029,36029,CAEMP25N,2001,Federal civilian,2022,5522.7,published
-36029-08,36029,36029,CAEMP25N,2002,Military,2022,1001.8,published
-36029-08,36029,36029,CAEMP25N,2011,State government,2022,8965.3,published
-36029-08,36029,36029,CAEMP25N,2012,Local government,2022,18005.0,published
-36029-08,36029,36029,CAEMP25N,70,Farm employment,2022,58.9,published
-36029-08,36029,36029,CAEMP25N,40,Proprietors employment,2022,43370.4,published
-36029-08,36029,36029,CAEMP25N,90,Private nonfarm employment,2022,201040.1,published
-36029-08,36029,36029,CAEMP25N,2010,State and local,2022,26970.3,published
-36029-08,36029,36029,CAEMP25N,2000,Government and government enterprises,2022,33494.8,published
-36029-08,36029,36029,CAEMP25N,10,Total employment (number of jobs),2022,234593.9,published
-36029-08,36029,36029,CAEMP25N,20,Wage and salary employment,2022,191223.5,published
+36029-09,36029,36029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,270.5,published
+36029-09,36029,36029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,17193.1,published
+36029-09,36029,36029,CAGDP2,10,Utilities,2024,191481.5,published
+36029-09,36029,36029,CAGDP2,11,Construction,2024,557371.7,published
+36029-09,36029,36029,CAGDP2,12,Manufacturing,2024,2025384.0,published
+36029-09,36029,36029,CAGDP2,34,Wholesale trade,2024,1731165.0,published
+36029-09,36029,36029,CAGDP2,35,Retail trade,2024,847683.8,published
+36029-09,36029,36029,CAGDP2,36,Transportation and warehousing,2024,602766.2,published
+36029-09,36029,36029,CAGDP2,45,Information,2024,780078.9,published
+36029-09,36029,36029,CAGDP2,51,Finance and insurance,2024,3304276.9,published
+36029-09,36029,36029,CAGDP2,56,Real estate and rental and leasing,2024,3095859.4,published
+36029-09,36029,36029,CAGDP2,60,"Professional, scientific, and technical services",2024,2189821.4,published
+36029-09,36029,36029,CAGDP2,64,Management of companies and enterprises,2024,628293.4,published
+36029-09,36029,36029,CAGDP2,65,Administrative and support and waste management and remediation services,2024,611281.2,published
+36029-09,36029,36029,CAGDP2,69,Educational services,2024,422787.1,published
+36029-09,36029,36029,CAGDP2,70,Health care and social assistance,2024,2603593.6,published
+36029-09,36029,36029,CAGDP2,76,"Arts, entertainment, and recreation",2024,539034.8,published
+36029-09,36029,36029,CAGDP2,79,Accommodation and food services,2024,657679.5,published
+36029-09,36029,36029,CAGDP2,82,Other services (except government and government enterprises),2024,413513.0,published
+36029-09,36029,36029,CAGDP2,83,Government and government enterprises,2024,4588811.2,published
+36029-09,36029,36029,CAGDP2,2,Private industries,2024,21219535.2,published
+36029-09,36029,36029,CAGDP2,1,All industry total,2024,25808346.4,published
+36029-09,36029,36029,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,196.7,published
+36029-09,36029,36029,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,13216.8,published
+36029-09,36029,36029,CAGDP9,10,Utilities,2024,150237.8,published
+36029-09,36029,36029,CAGDP9,11,Construction,2024,367917.0,published
+36029-09,36029,36029,CAGDP9,12,Manufacturing,2024,1564228.8,published
+36029-09,36029,36029,CAGDP9,34,Wholesale trade,2024,1179819.0,published
+36029-09,36029,36029,CAGDP9,35,Retail trade,2024,679736.9,published
+36029-09,36029,36029,CAGDP9,36,Transportation and warehousing,2024,460926.0,published
+36029-09,36029,36029,CAGDP9,45,Information,2024,837441.8,published
+36029-09,36029,36029,CAGDP9,51,Finance and insurance,2024,2355078.5,published
+36029-09,36029,36029,CAGDP9,56,Real estate and rental and leasing,2024,2432109.2,published
+36029-09,36029,36029,CAGDP9,60,"Professional, scientific, and technical services",2024,1963518.1,published
+36029-09,36029,36029,CAGDP9,64,Management of companies and enterprises,2024,507914.7,published
+36029-09,36029,36029,CAGDP9,65,Administrative and support and waste management and remediation services,2024,496454.8,published
+36029-09,36029,36029,CAGDP9,69,Educational services,2024,349191.4,published
+36029-09,36029,36029,CAGDP9,70,Health care and social assistance,2024,2188733.4,published
+36029-09,36029,36029,CAGDP9,76,"Arts, entertainment, and recreation",2024,422259.2,published
+36029-09,36029,36029,CAGDP9,79,Accommodation and food services,2024,445434.0,published
+36029-09,36029,36029,CAGDP9,82,Other services (except government and government enterprises),2024,270317.9,published
+36029-09,36029,36029,CAGDP9,83,Government and government enterprises,2024,3599726.0,published
+36029-09,36029,36029,CAGDP9,2,Private industries,2024,16625525.9,published
+36029-09,36029,36029,CAGDP9,1,All industry total,2024,20218956.2,published
+36029-09,36029,36029,CAINC5N,100,"Forestry, fishing, and related activities",2024,187.8,published
+36029-09,36029,36029,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,14944.2,published
+36029-09,36029,36029,CAINC5N,300,Utilities,2024,163166.3,published
+36029-09,36029,36029,CAINC5N,400,Construction,2024,402279.7,published
+36029-09,36029,36029,CAINC5N,500,Manufacturing,2024,1267389.6,published
+36029-09,36029,36029,CAINC5N,600,Wholesale trade,2024,860120.7,published
+36029-09,36029,36029,CAINC5N,700,Retail trade,2024,483959.9,published
+36029-09,36029,36029,CAINC5N,800,Transportation and warehousing,2024,428327.3,published
+36029-09,36029,36029,CAINC5N,900,Information,2024,234764.8,published
+36029-09,36029,36029,CAINC5N,1000,Finance and insurance,2024,1114184.1,published
+36029-09,36029,36029,CAINC5N,1100,Real estate and rental and leasing,2024,318787.5,published
+36029-09,36029,36029,CAINC5N,1200,"Professional, scientific, and technical services",2024,1775218.6,published
+36029-09,36029,36029,CAINC5N,1300,Management of companies and enterprises,2024,557359.4,published
+36029-09,36029,36029,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,508988.0,published
+36029-09,36029,36029,CAINC5N,1500,Educational services,2024,340175.4,published
+36029-09,36029,36029,CAINC5N,1600,Health care and social assistance,2024,2365237.5,published
+36029-09,36029,36029,CAINC5N,1700,"Arts, entertainment, and recreation",2024,375325.2,published
+36029-09,36029,36029,CAINC5N,1800,Accommodation and food services,2024,424551.0,published
+36029-09,36029,36029,CAINC5N,1900,Other services (except government and government enterprises),2024,380243.9,published
+36029-09,36029,36029,CAINC5N,2001,Federal civilian,2024,761460.6,published
+36029-09,36029,36029,CAINC5N,2002,Military,2024,23679.2,published
+36029-09,36029,36029,CAINC5N,2011,State government,2024,1489852.3,published
+36029-09,36029,36029,CAINC5N,2012,Local government,2024,1738945.7,published
+36029-09,36029,36029,CAINC5N,81,Farm earnings,2024,1174.8,published
+36029-09,36029,36029,CAINC5N,50,Wages and salaries,2024,10855937.5,published
+36029-09,36029,36029,CAINC5N,60,Supplements to wages and salaries,2024,2893326.4,published
+36029-09,36029,36029,CAINC5N,70,Proprietors' income 7/,2024,1049920.6,published
+36029-09,36029,36029,CAINC5N,90,Private nonfarm earnings,2024,12015210.8,published
+36029-09,36029,36029,CAINC5N,2010,State and local,2024,3228798.1,published
+36029-09,36029,36029,CAINC5N,2000,Government and government enterprises,2024,4013937.9,published
+36029-09,36029,36029,CAINC5N,35,Earnings by place of work,2024,16030323.5,published
+36029-09,36029,36029,CAINC4,45,Equals: Net earnings by place of residence,2024,8296742.3,published
+36029-09,36029,36029,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2532390.3,published
+36029-09,36029,36029,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1760141.6,published
+36029-09,36029,36029,CAINC4,50,Wages and salaries,2024,10855937.5,published
+36029-09,36029,36029,CAINC4,60,Supplements to wages and salaries,2024,2893326.4,published
+36029-09,36029,36029,CAINC4,70,Proprietors' income 9/,2024,1049920.6,published
+36029-09,36029,36029,CAINC4,47,Plus: Personal current transfer receipts,2024,4184123.1,published
+36029-09,36029,36029,CAINC4,35,Earnings by place of work,2024,16030323.5,published
+36029-09,36029,36029,CAINC4,10,Personal income (thousands of dollars),2024,15013255.7,published
+36029-09,36029,36029,CAINC4,20,Population (persons) 3/,2024,275151.5,published
+36029-09,36029,36029,CAINC4,42,Plus: Adjustment for residence 6/,2024,-5973439.6,published
+36029-09,36029,36029,CAINC4,30,Per capita personal income (dollars) 4/,2024,54563.6,published
+36029-09,36029,36029,CAINC35,2110,Social Security benefits,2022,812280.6,published
+36029-09,36029,36029,CAINC35,2120,Excluding Social Security benefits 1/,2022,26246.6,published
+36029-09,36029,36029,CAINC35,2210,Medicare benefits,2022,558426.6,published
+36029-09,36029,36029,CAINC35,2220,Public assistance medical care benefits 2/,2022,1389105.2,published
+36029-09,36029,36029,CAINC35,2230,Military medical insurance benefits 3/,2022,3811.8,published
+36029-09,36029,36029,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,100537.3,published
+36029-09,36029,36029,CAINC35,2320,Earned Income Tax Credit (EITC),2022,82589.6,published
+36029-09,36029,36029,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,217074.5,published
+36029-09,36029,36029,CAINC35,2340,Other income maintenance benefits 4/,2022,299026.1,published
+36029-09,36029,36029,CAINC35,2400,Unemployment insurance compensation,2022,30064.0,published
+36029-09,36029,36029,CAINC35,2500,Veterans' benefits,2022,95084.5,published
+36029-09,36029,36029,CAINC35,2600,Education and training assistance 5/,2022,63420.7,published
+36029-09,36029,36029,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,29654.1,published
+36029-09,36029,36029,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,76400.4,published
+36029-09,36029,36029,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,54489.4,published
+36029-09,36029,36029,CAINC35,2100,Retirement and disability insurance benefits,2022,838527.2,published
+36029-09,36029,36029,CAINC35,2200,Medical benefits,2022,1951343.6,published
+36029-09,36029,36029,CAINC35,2300,Income maintenance benefits,2022,699227.5,published
+36029-09,36029,36029,CAINC35,2000,Current transfer receipts of individuals from governments,2022,3707321.7,published
+36029-09,36029,36029,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3838211.5,published
+36029-09,36029,36029,CAEMP25N,100,"Forestry, fishing, and related activities",2022,11.1,published
+36029-09,36029,36029,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,130.7,published
+36029-09,36029,36029,CAEMP25N,300,Utilities,2022,659.4,published
+36029-09,36029,36029,CAEMP25N,400,Construction,2022,4334.5,published
+36029-09,36029,36029,CAEMP25N,500,Manufacturing,2022,11616.3,published
+36029-09,36029,36029,CAEMP25N,600,Wholesale trade,2022,6336.2,published
+36029-09,36029,36029,CAEMP25N,700,Retail trade,2022,9585.6,published
+36029-09,36029,36029,CAEMP25N,800,Transportation and warehousing,2022,6484.7,published
+36029-09,36029,36029,CAEMP25N,900,Information,2022,2773.1,published
+36029-09,36029,36029,CAEMP25N,1000,Finance and insurance,2022,13903.2,published
+36029-09,36029,36029,CAEMP25N,1100,Real estate and rental and leasing,2022,9797.2,published
+36029-09,36029,36029,CAEMP25N,1200,"Professional, scientific, and technical services",2022,17793.8,published
+36029-09,36029,36029,CAEMP25N,1300,Management of companies and enterprises,2022,4285.0,published
+36029-09,36029,36029,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,7616.3,published
+36029-09,36029,36029,CAEMP25N,1500,Educational services,2022,7457.1,published
+36029-09,36029,36029,CAEMP25N,1600,Health care and social assistance,2022,27357.0,published
+36029-09,36029,36029,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,5135.0,published
+36029-09,36029,36029,CAEMP25N,1800,Accommodation and food services,2022,10519.7,published
+36029-09,36029,36029,CAEMP25N,1900,Other services (except government and government enterprises),2022,7228.2,published
+36029-09,36029,36029,CAEMP25N,2001,Federal civilian,2022,5095.1,published
+36029-09,36029,36029,CAEMP25N,2002,Military,2022,412.3,published
+36029-09,36029,36029,CAEMP25N,2011,State government,2022,8078.3,published
+36029-09,36029,36029,CAEMP25N,2012,Local government,2022,15042.9,published
+36029-09,36029,36029,CAEMP25N,70,Farm employment,2022,48.2,published
+36029-09,36029,36029,CAEMP25N,40,Proprietors employment,2022,29388.0,published
+36029-09,36029,36029,CAEMP25N,90,Private nonfarm employment,2022,153024.0,published
+36029-09,36029,36029,CAEMP25N,2010,State and local,2022,23121.2,published
+36029-09,36029,36029,CAEMP25N,2000,Government and government enterprises,2022,28628.6,published
+36029-09,36029,36029,CAEMP25N,10,Total employment (number of jobs),2022,181700.8,published
+36029-09,36029,36029,CAEMP25N,20,Wage and salary employment,2022,152312.9,published
+36029-10,36029,36029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,4871.3,published
+36029-10,36029,36029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,6102.0,published
+36029-10,36029,36029,CAGDP2,10,Utilities,2024,22425.5,published
+36029-10,36029,36029,CAGDP2,11,Construction,2024,762334.9,published
+36029-10,36029,36029,CAGDP2,12,Manufacturing,2024,2008771.6,published
+36029-10,36029,36029,CAGDP2,34,Wholesale trade,2024,779974.1,published
+36029-10,36029,36029,CAGDP2,35,Retail trade,2024,1256826.4,published
+36029-10,36029,36029,CAGDP2,36,Transportation and warehousing,2024,284907.8,published
+36029-10,36029,36029,CAGDP2,45,Information,2024,241131.3,published
+36029-10,36029,36029,CAGDP2,51,Finance and insurance,2024,805588.7,published
+36029-10,36029,36029,CAGDP2,56,Real estate and rental and leasing,2024,2470011.8,published
+36029-10,36029,36029,CAGDP2,60,"Professional, scientific, and technical services",2024,459762.8,published
+36029-10,36029,36029,CAGDP2,64,Management of companies and enterprises,2024,364448.6,published
+36029-10,36029,36029,CAGDP2,65,Administrative and support and waste management and remediation services,2024,268324.3,published
+36029-10,36029,36029,CAGDP2,69,Educational services,2024,147437.0,published
+36029-10,36029,36029,CAGDP2,70,Health care and social assistance,2024,866208.1,published
+36029-10,36029,36029,CAGDP2,76,"Arts, entertainment, and recreation",2024,301561.6,published
+36029-10,36029,36029,CAGDP2,79,Accommodation and food services,2024,531114.2,published
+36029-10,36029,36029,CAGDP2,82,Other services (except government and government enterprises),2024,355201.9,published
+36029-10,36029,36029,CAGDP2,83,Government and government enterprises,2024,2105679.0,published
+36029-10,36029,36029,CAGDP2,2,Private industries,2024,11937004.1,published
+36029-10,36029,36029,CAGDP2,1,All industry total,2024,14042683.1,published
+36029-10,36029,36029,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,3541.5,published
+36029-10,36029,36029,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,4690.8,published
+36029-10,36029,36029,CAGDP9,10,Utilities,2024,17595.3,published
+36029-10,36029,36029,CAGDP9,11,Construction,2024,503211.6,published
+36029-10,36029,36029,CAGDP9,12,Manufacturing,2024,1551398.8,published
+36029-10,36029,36029,CAGDP9,34,Wholesale trade,2024,531565.9,published
+36029-10,36029,36029,CAGDP9,35,Retail trade,2024,1007818.3,published
+36029-10,36029,36029,CAGDP9,36,Transportation and warehousing,2024,217864.6,published
+36029-10,36029,36029,CAGDP9,45,Information,2024,258862.8,published
+36029-10,36029,36029,CAGDP9,51,Finance and insurance,2024,574172.4,published
+36029-10,36029,36029,CAGDP9,56,Real estate and rental and leasing,2024,1940442.9,published
+36029-10,36029,36029,CAGDP9,60,"Professional, scientific, and technical services",2024,412249.4,published
+36029-10,36029,36029,CAGDP9,64,Management of companies and enterprises,2024,294621.6,published
+36029-10,36029,36029,CAGDP9,65,Administrative and support and waste management and remediation services,2024,217920.9,published
+36029-10,36029,36029,CAGDP9,69,Educational services,2024,121772.2,published
+36029-10,36029,36029,CAGDP9,70,Health care and social assistance,2024,728185.3,published
+36029-10,36029,36029,CAGDP9,76,"Arts, entertainment, and recreation",2024,236231.8,published
+36029-10,36029,36029,CAGDP9,79,Accommodation and food services,2024,359713.7,published
+36029-10,36029,36029,CAGDP9,82,Other services (except government and government enterprises),2024,232199.3,published
+36029-10,36029,36029,CAGDP9,83,Government and government enterprises,2024,1651815.0,published
+36029-10,36029,36029,CAGDP9,2,Private industries,2024,9181362.8,published
+36029-10,36029,36029,CAGDP9,1,All industry total,2024,10830786.4,published
+36029-10,36029,36029,CAINC5N,100,"Forestry, fishing, and related activities",2024,3382.6,published
+36029-10,36029,36029,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,5303.8,published
+36029-10,36029,36029,CAINC5N,300,Utilities,2024,19109.4,published
+36029-10,36029,36029,CAINC5N,400,Construction,2024,550210.6,published
+36029-10,36029,36029,CAINC5N,500,Manufacturing,2024,1256994.3,published
+36029-10,36029,36029,CAINC5N,600,Wholesale trade,2024,387526.2,published
+36029-10,36029,36029,CAINC5N,700,Retail trade,2024,717547.7,published
+36029-10,36029,36029,CAINC5N,800,Transportation and warehousing,2024,202456.3,published
+36029-10,36029,36029,CAINC5N,900,Information,2024,72568.5,published
+36029-10,36029,36029,CAINC5N,1000,Finance and insurance,2024,271640.1,published
+36029-10,36029,36029,CAINC5N,1100,Real estate and rental and leasing,2024,124767.5,published
+36029-10,36029,36029,CAINC5N,1200,"Professional, scientific, and technical services",2024,372715.1,published
+36029-10,36029,36029,CAINC5N,1300,Management of companies and enterprises,2024,323302.6,published
+36029-10,36029,36029,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,223422.3,published
+36029-10,36029,36029,CAINC5N,1500,Educational services,2024,118628.1,published
+36029-10,36029,36029,CAINC5N,1600,Health care and social assistance,2024,786907.7,published
+36029-10,36029,36029,CAINC5N,1700,"Arts, entertainment, and recreation",2024,209974.7,published
+36029-10,36029,36029,CAINC5N,1800,Accommodation and food services,2024,342849.5,published
+36029-10,36029,36029,CAINC5N,1900,Other services (except government and government enterprises),2024,326624.2,published
+36029-10,36029,36029,CAINC5N,2001,Federal civilian,2024,170281.2,published
+36029-10,36029,36029,CAINC5N,2002,Military,2024,10179.9,published
+36029-10,36029,36029,CAINC5N,2011,State government,2024,600460.3,published
+36029-10,36029,36029,CAINC5N,2012,Local government,2024,1060964.1,published
+36029-10,36029,36029,CAINC5N,81,Farm earnings,2024,21155.8,published
+36029-10,36029,36029,CAINC5N,50,Wages and salaries,2024,6087482.9,published
+36029-10,36029,36029,CAINC5N,60,Supplements to wages and salaries,2024,1622437.0,published
+36029-10,36029,36029,CAINC5N,70,Proprietors' income 7/,2024,1030277.5,published
+36029-10,36029,36029,CAINC5N,90,Private nonfarm earnings,2024,6315931.2,published
+36029-10,36029,36029,CAINC5N,2010,State and local,2024,1661424.4,published
+36029-10,36029,36029,CAINC5N,2000,Government and government enterprises,2024,1841885.5,published
+36029-10,36029,36029,CAINC5N,35,Earnings by place of work,2024,8178972.5,published
+36029-10,36029,36029,CAINC4,45,Equals: Net earnings by place of residence,2024,10943960.7,published
+36029-10,36029,36029,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2570884.5,published
+36029-10,36029,36029,CAINC4,36,Less: Contributions for government social insurance 5/,2024,987002.0,published
+36029-10,36029,36029,CAINC4,50,Wages and salaries,2024,6087482.9,published
+36029-10,36029,36029,CAINC4,60,Supplements to wages and salaries,2024,1622437.0,published
+36029-10,36029,36029,CAINC4,70,Proprietors' income 9/,2024,1030277.5,published
+36029-10,36029,36029,CAINC4,47,Plus: Personal current transfer receipts,2024,3538710.9,published
+36029-10,36029,36029,CAINC4,35,Earnings by place of work,2024,8178972.5,published
+36029-10,36029,36029,CAINC4,10,Personal income (thousands of dollars),2024,17053556.1,published
+36029-10,36029,36029,CAINC4,20,Population (persons) 3/,2024,249382.2,published
+36029-10,36029,36029,CAINC4,42,Plus: Adjustment for residence 6/,2024,3751990.2,published
+36029-10,36029,36029,CAINC4,30,Per capita personal income (dollars) 4/,2024,68383.2,published
+36029-10,36029,36029,CAINC35,2110,Social Security benefits,2022,1254753.8,published
+36029-10,36029,36029,CAINC35,2120,Excluding Social Security benefits 1/,2022,36200.2,published
+36029-10,36029,36029,CAINC35,2210,Medicare benefits,2022,770201.9,published
+36029-10,36029,36029,CAINC35,2220,Public assistance medical care benefits 2/,2022,514421.2,published
+36029-10,36029,36029,CAINC35,2230,Military medical insurance benefits 3/,2022,4704.7,published
+36029-10,36029,36029,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,47229.3,published
+36029-10,36029,36029,CAINC35,2320,Earned Income Tax Credit (EITC),2022,38798.0,published
+36029-10,36029,36029,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,101974.8,published
+36029-10,36029,36029,CAINC35,2340,Other income maintenance benefits 4/,2022,140473.1,published
+36029-10,36029,36029,CAINC35,2400,Unemployment insurance compensation,2022,18556.8,published
+36029-10,36029,36029,CAINC35,2500,Veterans' benefits,2022,117356.7,published
+36029-10,36029,36029,CAINC35,2600,Education and training assistance 5/,2022,57055.6,published
+36029-10,36029,36029,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,26677.9,published
+36029-10,36029,36029,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,68732.6,published
+36029-10,36029,36029,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,49020.7,published
+36029-10,36029,36029,CAINC35,2100,Retirement and disability insurance benefits,2022,1290953.9,published
+36029-10,36029,36029,CAINC35,2200,Medical benefits,2022,1289327.7,published
+36029-10,36029,36029,CAINC35,2300,Income maintenance benefits,2022,328475.1,published
+36029-10,36029,36029,CAINC35,2000,Current transfer receipts of individuals from governments,2022,3128403.8,published
+36029-10,36029,36029,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,3246157.1,published
+36029-10,36029,36029,CAEMP25N,100,"Forestry, fishing, and related activities",2022,225.1,published
+36029-10,36029,36029,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,52.3,published
+36029-10,36029,36029,CAEMP25N,300,Utilities,2022,87.0,published
+36029-10,36029,36029,CAEMP25N,400,Construction,2022,6681.7,published
+36029-10,36029,36029,CAEMP25N,500,Manufacturing,2022,12984.7,published
+36029-10,36029,36029,CAEMP25N,600,Wholesale trade,2022,3217.5,published
+36029-10,36029,36029,CAEMP25N,700,Retail trade,2022,16017.8,published
+36029-10,36029,36029,CAEMP25N,800,Transportation and warehousing,2022,3454.6,published
+36029-10,36029,36029,CAEMP25N,900,Information,2022,966.1,published
+36029-10,36029,36029,CAEMP25N,1000,Finance and insurance,2022,3820.3,published
+36029-10,36029,36029,CAEMP25N,1100,Real estate and rental and leasing,2022,4321.6,published
+36029-10,36029,36029,CAEMP25N,1200,"Professional, scientific, and technical services",2022,4210.5,published
+36029-10,36029,36029,CAEMP25N,1300,Management of companies and enterprises,2022,2801.3,published
+36029-10,36029,36029,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,3767.9,published
+36029-10,36029,36029,CAEMP25N,1500,Educational services,2022,2930.9,published
+36029-10,36029,36029,CAEMP25N,1600,Health care and social assistance,2022,10258.0,published
+36029-10,36029,36029,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,3237.7,published
+36029-10,36029,36029,CAEMP25N,1800,Accommodation and food services,2022,9574.6,published
+36029-10,36029,36029,CAEMP25N,1900,Other services (except government and government enterprises),2022,6997.8,published
+36029-10,36029,36029,CAEMP25N,2001,Federal civilian,2022,1139.4,published
+36029-10,36029,36029,CAEMP25N,2002,Military,2022,177.2,published
+36029-10,36029,36029,CAEMP25N,2011,State government,2022,3255.8,published
+36029-10,36029,36029,CAEMP25N,2012,Local government,2022,9178.0,published
+36029-10,36029,36029,CAEMP25N,70,Farm employment,2022,978.9,published
+36029-10,36029,36029,CAEMP25N,40,Proprietors employment,2022,30479.0,published
+36029-10,36029,36029,CAEMP25N,90,Private nonfarm employment,2022,95607.5,published
+36029-10,36029,36029,CAEMP25N,2010,State and local,2022,12433.8,published
+36029-10,36029,36029,CAEMP25N,2000,Government and government enterprises,2022,13750.4,published
+36029-10,36029,36029,CAEMP25N,10,Total employment (number of jobs),2022,110336.8,published
+36029-10,36029,36029,CAEMP25N,20,Wage and salary employment,2022,79857.7,published
+36029-11,36029,36029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,360.9,published
+36029-11,36029,36029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,3260.1,published
+36029-11,36029,36029,CAGDP2,10,Utilities,2024,24537.9,published
+36029-11,36029,36029,CAGDP2,11,Construction,2024,715538.7,published
+36029-11,36029,36029,CAGDP2,12,Manufacturing,2024,1921427.3,published
+36029-11,36029,36029,CAGDP2,34,Wholesale trade,2024,1055282.4,published
+36029-11,36029,36029,CAGDP2,35,Retail trade,2024,1348755.0,published
+36029-11,36029,36029,CAGDP2,36,Transportation and warehousing,2024,660132.6,published
+36029-11,36029,36029,CAGDP2,45,Information,2024,542821.7,published
+36029-11,36029,36029,CAGDP2,51,Finance and insurance,2024,4922221.0,published
+36029-11,36029,36029,CAGDP2,56,Real estate and rental and leasing,2024,2671326.1,published
+36029-11,36029,36029,CAGDP2,60,"Professional, scientific, and technical services",2024,1125465.1,published
+36029-11,36029,36029,CAGDP2,64,Management of companies and enterprises,2024,511551.9,published
+36029-11,36029,36029,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1259603.0,published
+36029-11,36029,36029,CAGDP2,69,Educational services,2024,217794.2,published
+36029-11,36029,36029,CAGDP2,70,Health care and social assistance,2024,2059972.1,published
+36029-11,36029,36029,CAGDP2,76,"Arts, entertainment, and recreation",2024,227745.9,published
+36029-11,36029,36029,CAGDP2,79,Accommodation and food services,2024,668426.5,published
+36029-11,36029,36029,CAGDP2,82,Other services (except government and government enterprises),2024,381943.5,published
+36029-11,36029,36029,CAGDP2,83,Government and government enterprises,2024,2415888.0,published
+36029-11,36029,36029,CAGDP2,2,Private industries,2024,20318166.3,published
+36029-11,36029,36029,CAGDP2,1,All industry total,2024,22734054.3,published
+36029-11,36029,36029,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,262.4,published
+36029-11,36029,36029,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,2506.2,published
+36029-11,36029,36029,CAGDP9,10,Utilities,2024,19252.6,published
+36029-11,36029,36029,CAGDP9,11,Construction,2024,472321.9,published
+36029-11,36029,36029,CAGDP9,12,Manufacturing,2024,1483941.7,published
+36029-11,36029,36029,CAGDP9,34,Wholesale trade,2024,719193.3,published
+36029-11,36029,36029,CAGDP9,35,Retail trade,2024,1081533.5,published
+36029-11,36029,36029,CAGDP9,36,Transportation and warehousing,2024,504793.2,published
+36029-11,36029,36029,CAGDP9,45,Information,2024,582738.0,published
+36029-11,36029,36029,CAGDP9,51,Finance and insurance,2024,3508246.1,published
+36029-11,36029,36029,CAGDP9,56,Real estate and rental and leasing,2024,2098595.6,published
+36029-11,36029,36029,CAGDP9,60,"Professional, scientific, and technical services",2024,1009155.9,published
+36029-11,36029,36029,CAGDP9,64,Management of companies and enterprises,2024,413540.5,published
+36029-11,36029,36029,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1022992.4,published
+36029-11,36029,36029,CAGDP9,69,Educational services,2024,179882.2,published
+36029-11,36029,36029,CAGDP9,70,Health care and social assistance,2024,1731733.3,published
+36029-11,36029,36029,CAGDP9,76,"Arts, entertainment, and recreation",2024,178407.4,published
+36029-11,36029,36029,CAGDP9,79,Accommodation and food services,2024,452712.8,published
+36029-11,36029,36029,CAGDP9,82,Other services (except government and government enterprises),2024,249680.5,published
+36029-11,36029,36029,CAGDP9,83,Government and government enterprises,2024,1895160.7,published
+36029-11,36029,36029,CAGDP9,2,Private industries,2024,15655737.0,published
+36029-11,36029,36029,CAGDP9,1,All industry total,2024,17549795.5,published
+36029-11,36029,36029,CAINC5N,100,"Forestry, fishing, and related activities",2024,250.6,published
+36029-11,36029,36029,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,2833.7,published
+36029-11,36029,36029,CAINC5N,300,Utilities,2024,20909.4,published
+36029-11,36029,36029,CAINC5N,400,Construction,2024,516435.8,published
+36029-11,36029,36029,CAINC5N,500,Manufacturing,2024,1202338.4,published
+36029-11,36029,36029,CAINC5N,600,Wholesale trade,2024,524311.8,published
+36029-11,36029,36029,CAINC5N,700,Retail trade,2024,770031.5,published
+36029-11,36029,36029,CAINC5N,800,Transportation and warehousing,2024,469092.0,published
+36029-11,36029,36029,CAINC5N,900,Information,2024,163362.2,published
+36029-11,36029,36029,CAINC5N,1000,Finance and insurance,2024,1659745.9,published
+36029-11,36029,36029,CAINC5N,1100,Real estate and rental and leasing,2024,199263.3,published
+36029-11,36029,36029,CAINC5N,1200,"Professional, scientific, and technical services",2024,912378.8,published
+36029-11,36029,36029,CAINC5N,1300,Management of companies and enterprises,2024,453798.0,published
+36029-11,36029,36029,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1048818.1,published
+36029-11,36029,36029,CAINC5N,1500,Educational services,2024,175237.7,published
+36029-11,36029,36029,CAINC5N,1600,Health care and social assistance,2024,1871384.0,published
+36029-11,36029,36029,CAINC5N,1700,"Arts, entertainment, and recreation",2024,158577.5,published
+36029-11,36029,36029,CAINC5N,1800,Accommodation and food services,2024,431488.5,published
+36029-11,36029,36029,CAINC5N,1900,Other services (except government and government enterprises),2024,351214.3,published
+36029-11,36029,36029,CAINC5N,2001,Federal civilian,2024,106141.7,published
+36029-11,36029,36029,CAINC5N,2002,Military,2024,48022.4,published
+36029-11,36029,36029,CAINC5N,2011,State government,2024,695378.7,published
+36029-11,36029,36029,CAINC5N,2012,Local government,2024,1263689.7,published
+36029-11,36029,36029,CAINC5N,81,Farm earnings,2024,1567.6,published
+36029-11,36029,36029,CAINC5N,50,Wages and salaries,2024,9617345.6,published
+36029-11,36029,36029,CAINC5N,60,Supplements to wages and salaries,2024,2563216.6,published
+36029-11,36029,36029,CAINC5N,70,Proprietors' income 7/,2024,1568431.6,published
+36029-11,36029,36029,CAINC5N,90,Private nonfarm earnings,2024,10931471.4,published
+36029-11,36029,36029,CAINC5N,2010,State and local,2024,1959068.3,published
+36029-11,36029,36029,CAINC5N,2000,Government and government enterprises,2024,2113232.4,published
+36029-11,36029,36029,CAINC5N,35,Earnings by place of work,2024,13046271.4,published
+36029-11,36029,36029,CAINC4,45,Equals: Net earnings by place of residence,2024,10838705.6,published
+36029-11,36029,36029,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,3072255.2,published
+36029-11,36029,36029,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1559320.8,published
+36029-11,36029,36029,CAINC4,50,Wages and salaries,2024,9617345.6,published
+36029-11,36029,36029,CAINC4,60,Supplements to wages and salaries,2024,2563216.6,published
+36029-11,36029,36029,CAINC4,70,Proprietors' income 9/,2024,1568431.6,published
+36029-11,36029,36029,CAINC4,47,Plus: Personal current transfer receipts,2024,3129497.8,published
+36029-11,36029,36029,CAINC4,35,Earnings by place of work,2024,13046271.4,published
+36029-11,36029,36029,CAINC4,10,Personal income (thousands of dollars),2024,17040458.5,published
+36029-11,36029,36029,CAINC4,20,Population (persons) 3/,2024,233636.9,published
+36029-11,36029,36029,CAINC4,42,Plus: Adjustment for residence 6/,2024,-648244.9,published
+36029-11,36029,36029,CAINC4,30,Per capita personal income (dollars) 4/,2024,72935.7,published
+36029-11,36029,36029,CAINC35,2110,Social Security benefits,2022,1095840.9,published
+36029-11,36029,36029,CAINC35,2120,Excluding Social Security benefits 1/,2022,32827.1,published
+36029-11,36029,36029,CAINC35,2210,Medicare benefits,2022,698434.8,published
+36029-11,36029,36029,CAINC35,2220,Public assistance medical care benefits 2/,2022,476406.7,published
+36029-11,36029,36029,CAINC35,2230,Military medical insurance benefits 3/,2022,3692.2,published
+36029-11,36029,36029,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,38496.5,published
+36029-11,36029,36029,CAINC35,2320,Earned Income Tax Credit (EITC),2022,31624.2,published
+36029-11,36029,36029,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,83119.4,published
+36029-11,36029,36029,CAINC35,2340,Other income maintenance benefits 4/,2022,114499.3,published
+36029-11,36029,36029,CAINC35,2400,Unemployment insurance compensation,2022,13950.8,published
+36029-11,36029,36029,CAINC35,2500,Veterans' benefits,2022,92100.0,published
+36029-11,36029,36029,CAINC35,2600,Education and training assistance 5/,2022,53741.3,published
+36029-11,36029,36029,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,25128.2,published
+36029-11,36029,36029,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,64740.1,published
+36029-11,36029,36029,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,46173.1,published
+36029-11,36029,36029,CAINC35,2100,Retirement and disability insurance benefits,2022,1128668.0,published
+36029-11,36029,36029,CAINC35,2200,Medical benefits,2022,1178533.7,published
+36029-11,36029,36029,CAINC35,2300,Income maintenance benefits,2022,267739.4,published
+36029-11,36029,36029,CAINC35,2000,Current transfer receipts of individuals from governments,2022,2759861.4,published
+36029-11,36029,36029,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,2870774.6,published
+36029-11,36029,36029,CAEMP25N,100,"Forestry, fishing, and related activities",2022,15.6,published
+36029-11,36029,36029,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,26.1,published
+36029-11,36029,36029,CAEMP25N,300,Utilities,2022,89.1,published
+36029-11,36029,36029,CAEMP25N,400,Construction,2022,5869.2,published
+36029-11,36029,36029,CAEMP25N,500,Manufacturing,2022,11623.4,published
+36029-11,36029,36029,CAEMP25N,600,Wholesale trade,2022,4073.9,published
+36029-11,36029,36029,CAEMP25N,700,Retail trade,2022,16086.7,published
+36029-11,36029,36029,CAEMP25N,800,Transportation and warehousing,2022,7490.7,published
+36029-11,36029,36029,CAEMP25N,900,Information,2022,2035.4,published
+36029-11,36029,36029,CAEMP25N,1000,Finance and insurance,2022,21844.8,published
+36029-11,36029,36029,CAEMP25N,1100,Real estate and rental and leasing,2022,6459.2,published
+36029-11,36029,36029,CAEMP25N,1200,"Professional, scientific, and technical services",2022,9645.9,published
+36029-11,36029,36029,CAEMP25N,1300,Management of companies and enterprises,2022,3679.8,published
+36029-11,36029,36029,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,16553.3,published
+36029-11,36029,36029,CAEMP25N,1500,Educational services,2022,4051.8,published
+36029-11,36029,36029,CAEMP25N,1600,Health care and social assistance,2022,22830.0,published
+36029-11,36029,36029,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,2288.3,published
+36029-11,36029,36029,CAEMP25N,1800,Accommodation and food services,2022,11277.0,published
+36029-11,36029,36029,CAEMP25N,1900,Other services (except government and government enterprises),2022,7041.9,published
+36029-11,36029,36029,CAEMP25N,2001,Federal civilian,2022,710.2,published
+36029-11,36029,36029,CAEMP25N,2002,Military,2022,836.1,published
+36029-11,36029,36029,CAEMP25N,2011,State government,2022,3770.5,published
+36029-11,36029,36029,CAEMP25N,2012,Local government,2022,10931.7,published
+36029-11,36029,36029,CAEMP25N,70,Farm employment,2022,67.9,published
+36029-11,36029,36029,CAEMP25N,40,Proprietors employment,2022,30224.1,published
+36029-11,36029,36029,CAEMP25N,90,Private nonfarm employment,2022,152982.1,published
+36029-11,36029,36029,CAEMP25N,2010,State and local,2022,14702.2,published
+36029-11,36029,36029,CAEMP25N,2000,Government and government enterprises,2022,16248.5,published
+36029-11,36029,36029,CAEMP25N,10,Total employment (number of jobs),2022,169298.4,published
+36029-11,36029,36029,CAEMP25N,20,Wage and salary employment,2022,139074.4,published
+36029-12,36029,36029,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,2563.2,published
+36029-12,36029,36029,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,28405.8,published
+36029-12,36029,36029,CAGDP2,10,Utilities,2024,34963.1,published
+36029-12,36029,36029,CAGDP2,11,Construction,2024,740184.7,published
+36029-12,36029,36029,CAGDP2,12,Manufacturing,2024,1485404.1,published
+36029-12,36029,36029,CAGDP2,34,Wholesale trade,2024,1602029.4,published
+36029-12,36029,36029,CAGDP2,35,Retail trade,2024,1145301.8,published
+36029-12,36029,36029,CAGDP2,36,Transportation and warehousing,2024,1206189.4,published
+36029-12,36029,36029,CAGDP2,45,Information,2024,341816.1,published
+36029-12,36029,36029,CAGDP2,51,Finance and insurance,2024,1135961.3,published
+36029-12,36029,36029,CAGDP2,56,Real estate and rental and leasing,2024,2193595.8,published
+36029-12,36029,36029,CAGDP2,60,"Professional, scientific, and technical services",2024,678777.8,published
+36029-12,36029,36029,CAGDP2,64,Management of companies and enterprises,2024,331650.1,published
+36029-12,36029,36029,CAGDP2,65,Administrative and support and waste management and remediation services,2024,406608.4,published
+36029-12,36029,36029,CAGDP2,69,Educational services,2024,106699.7,published
+36029-12,36029,36029,CAGDP2,70,Health care and social assistance,2024,930218.2,published
+36029-12,36029,36029,CAGDP2,76,"Arts, entertainment, and recreation",2024,136499.8,published
+36029-12,36029,36029,CAGDP2,79,Accommodation and food services,2024,547338.9,published
+36029-12,36029,36029,CAGDP2,82,Other services (except government and government enterprises),2024,334374.6,published
+36029-12,36029,36029,CAGDP2,83,Government and government enterprises,2024,2188871.8,published
+36029-12,36029,36029,CAGDP2,2,Private industries,2024,13388582.4,published
+36029-12,36029,36029,CAGDP2,1,All industry total,2024,15577454.3,published
+36029-12,36029,36029,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,1863.5,published
+36029-12,36029,36029,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,21836.3,published
+36029-12,36029,36029,CAGDP9,10,Utilities,2024,27432.3,published
+36029-12,36029,36029,CAGDP9,11,Construction,2024,488590.5,published
+36029-12,36029,36029,CAGDP9,12,Manufacturing,2024,1147195.7,published
+36029-12,36029,36029,CAGDP9,34,Wholesale trade,2024,1091810.8,published
+36029-12,36029,36029,CAGDP9,35,Retail trade,2024,918389.4,published
+36029-12,36029,36029,CAGDP9,36,Transportation and warehousing,2024,922354.3,published
+36029-12,36029,36029,CAGDP9,45,Information,2024,366951.4,published
+36029-12,36029,36029,CAGDP9,51,Finance and insurance,2024,809641.0,published
+36029-12,36029,36029,CAGDP9,56,Real estate and rental and leasing,2024,1723290.3,published
+36029-12,36029,36029,CAGDP9,60,"Professional, scientific, and technical services",2024,608630.7,published
+36029-12,36029,36029,CAGDP9,64,Management of companies and enterprises,2024,268107.2,published
+36029-12,36029,36029,CAGDP9,65,Administrative and support and waste management and remediation services,2024,330228.9,published
+36029-12,36029,36029,CAGDP9,69,Educational services,2024,88126.2,published
+36029-12,36029,36029,CAGDP9,70,Health care and social assistance,2024,781996.0,published
+36029-12,36029,36029,CAGDP9,76,"Arts, entertainment, and recreation",2024,106928.7,published
+36029-12,36029,36029,CAGDP9,79,Accommodation and food services,2024,370702.4,published
+36029-12,36029,36029,CAGDP9,82,Other services (except government and government enterprises),2024,218584.2,published
+36029-12,36029,36029,CAGDP9,83,Government and government enterprises,2024,1717076.3,published
+36029-12,36029,36029,CAGDP9,2,Private industries,2024,10256136.3,published
+36029-12,36029,36029,CAGDP9,1,All industry total,2024,11970954.9,published
+36029-12,36029,36029,CAINC5N,100,"Forestry, fishing, and related activities",2024,1779.9,published
+36029-12,36029,36029,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,24690.2,published
+36029-12,36029,36029,CAINC5N,300,Utilities,2024,29793.0,published
+36029-12,36029,36029,CAINC5N,400,Construction,2024,534223.9,published
+36029-12,36029,36029,CAINC5N,500,Manufacturing,2024,929495.7,published
+36029-12,36029,36029,CAINC5N,600,Wholesale trade,2024,795960.3,published
+36029-12,36029,36029,CAINC5N,700,Retail trade,2024,653876.0,published
+36029-12,36029,36029,CAINC5N,800,Transportation and warehousing,2024,857121.4,published
+36029-12,36029,36029,CAINC5N,900,Information,2024,102869.6,published
+36029-12,36029,36029,CAINC5N,1000,Finance and insurance,2024,383039.9,published
+36029-12,36029,36029,CAINC5N,1100,Real estate and rental and leasing,2024,181194.8,published
+36029-12,36029,36029,CAINC5N,1200,"Professional, scientific, and technical services",2024,550263.6,published
+36029-12,36029,36029,CAINC5N,1300,Management of companies and enterprises,2024,294207.0,published
+36029-12,36029,36029,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,338565.6,published
+36029-12,36029,36029,CAINC5N,1500,Educational services,2024,85850.8,published
+36029-12,36029,36029,CAINC5N,1600,Health care and social assistance,2024,845057.8,published
+36029-12,36029,36029,CAINC5N,1700,"Arts, entertainment, and recreation",2024,95043.6,published
+36029-12,36029,36029,CAINC5N,1800,Accommodation and food services,2024,353323.0,published
+36029-12,36029,36029,CAINC5N,1900,Other services (except government and government enterprises),2024,307472.5,published
+36029-12,36029,36029,CAINC5N,2001,Federal civilian,2024,282649.5,published
+36029-12,36029,36029,CAINC5N,2002,Military,2024,9958.6,published
+36029-12,36029,36029,CAINC5N,2011,State government,2024,641141.7,published
+36029-12,36029,36029,CAINC5N,2012,Local government,2024,980906.5,published
+36029-12,36029,36029,CAINC5N,81,Farm earnings,2024,11131.9,published
+36029-12,36029,36029,CAINC5N,50,Wages and salaries,2024,6714182.0,published
+36029-12,36029,36029,CAINC5N,60,Supplements to wages and salaries,2024,1789465.0,published
+36029-12,36029,36029,CAINC5N,70,Proprietors' income 7/,2024,753161.3,published
+36029-12,36029,36029,CAINC5N,90,Private nonfarm earnings,2024,7363828.6,published
+36029-12,36029,36029,CAINC5N,2010,State and local,2024,1622048.1,published
+36029-12,36029,36029,CAINC5N,2000,Government and government enterprises,2024,1914656.2,published
+36029-12,36029,36029,CAINC5N,35,Earnings by place of work,2024,9289616.7,published
+36029-12,36029,36029,CAINC4,45,Equals: Net earnings by place of residence,2024,8227628.4,published
+36029-12,36029,36029,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,1710893.0,published
+36029-12,36029,36029,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1088612.6,published
+36029-12,36029,36029,CAINC4,50,Wages and salaries,2024,6714182.0,published
+36029-12,36029,36029,CAINC4,60,Supplements to wages and salaries,2024,1789465.0,published
+36029-12,36029,36029,CAINC4,70,Proprietors' income 9/,2024,753161.3,published
+36029-12,36029,36029,CAINC4,47,Plus: Personal current transfer receipts,2024,2686065.3,published
+36029-12,36029,36029,CAINC4,35,Earnings by place of work,2024,9289616.7,published
+36029-12,36029,36029,CAINC4,10,Personal income (thousands of dollars),2024,12624586.7,published
+36029-12,36029,36029,CAINC4,20,Population (persons) 3/,2024,189612.5,published
+36029-12,36029,36029,CAINC4,42,Plus: Adjustment for residence 6/,2024,26624.4,published
+36029-12,36029,36029,CAINC4,30,Per capita personal income (dollars) 4/,2024,66581.0,published
+36029-12,36029,36029,CAINC35,2110,Social Security benefits,2022,930047.7,published
+36029-12,36029,36029,CAINC35,2120,Excluding Social Security benefits 1/,2022,27242.2,published
+36029-12,36029,36029,CAINC35,2210,Medicare benefits,2022,579609.8,published
+36029-12,36029,36029,CAINC35,2220,Public assistance medical care benefits 2/,2022,403965.8,published
+36029-12,36029,36029,CAINC35,2230,Military medical insurance benefits 3/,2022,3309.3,published
+36029-12,36029,36029,CAINC35,2310,Supplemental Security Income (SSI) benefits,2022,39211.0,published
+36029-12,36029,36029,CAINC35,2320,Earned Income Tax Credit (EITC),2022,32211.2,published
+36029-12,36029,36029,CAINC35,2330,Supplemental Nutrition Assistance Program (SNAP),2022,84662.3,published
+36029-12,36029,36029,CAINC35,2340,Other income maintenance benefits 4/,2022,116624.6,published
+36029-12,36029,36029,CAINC35,2400,Unemployment insurance compensation,2022,10784.4,published
+36029-12,36029,36029,CAINC35,2500,Veterans' benefits,2022,82549.7,published
+36029-12,36029,36029,CAINC35,2600,Education and training assistance 5/,2022,43547.4,published
+36029-12,36029,36029,CAINC35,2700,Other transfer receipts of individuals from governments 6/,2022,20361.8,published
+36029-12,36029,36029,CAINC35,3000,Current transfer receipts of nonprofit institutions,2022,52459.9,published
+36029-12,36029,36029,CAINC35,4000,Current transfer receipts of individuals from businesses 7/,2022,37414.8,published
+36029-12,36029,36029,CAINC35,2100,Retirement and disability insurance benefits,2022,957289.9,published
+36029-12,36029,36029,CAINC35,2200,Medical benefits,2022,986884.9,published
+36029-12,36029,36029,CAINC35,2300,Income maintenance benefits,2022,272709.0,published
+36029-12,36029,36029,CAINC35,2000,Current transfer receipts of individuals from governments,2022,2374127.1,published
+36029-12,36029,36029,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,2464001.8,published
+36029-12,36029,36029,CAEMP25N,100,"Forestry, fishing, and related activities",2022,119.1,published
+36029-12,36029,36029,CAEMP25N,200,"Mining, quarrying, and oil and gas extraction",2022,244.8,published
+36029-12,36029,36029,CAEMP25N,300,Utilities,2022,136.5,published
+36029-12,36029,36029,CAEMP25N,400,Construction,2022,6524.7,published
+36029-12,36029,36029,CAEMP25N,500,Manufacturing,2022,9656.6,published
+36029-12,36029,36029,CAEMP25N,600,Wholesale trade,2022,6646.4,published
+36029-12,36029,36029,CAEMP25N,700,Retail trade,2022,14680.0,published
+36029-12,36029,36029,CAEMP25N,800,Transportation and warehousing,2022,14709.0,published
+36029-12,36029,36029,CAEMP25N,900,Information,2022,1377.4,published
+36029-12,36029,36029,CAEMP25N,1000,Finance and insurance,2022,5417.8,published
+36029-12,36029,36029,CAEMP25N,1100,Real estate and rental and leasing,2022,6312.0,published
+36029-12,36029,36029,CAEMP25N,1200,"Professional, scientific, and technical services",2022,6251.9,published
+36029-12,36029,36029,CAEMP25N,1300,Management of companies and enterprises,2022,2563.8,published
+36029-12,36029,36029,CAEMP25N,1400,Administrative and support and waste management and remediation services,2022,5742.5,published
+36029-12,36029,36029,CAEMP25N,1500,Educational services,2022,2133.2,published
+36029-12,36029,36029,CAEMP25N,1600,Health care and social assistance,2022,11079.1,published
+36029-12,36029,36029,CAEMP25N,1700,"Arts, entertainment, and recreation",2022,1473.9,published
+36029-12,36029,36029,CAEMP25N,1800,Accommodation and food services,2022,9923.6,published
+36029-12,36029,36029,CAEMP25N,1900,Other services (except government and government enterprises),2022,6625.2,published
+36029-12,36029,36029,CAEMP25N,2001,Federal civilian,2022,1891.3,published
+36029-12,36029,36029,CAEMP25N,2002,Military,2022,173.4,published
+36029-12,36029,36029,CAEMP25N,2011,State government,2022,3476.4,published
+36029-12,36029,36029,CAEMP25N,2012,Local government,2022,8485.4,published
+36029-12,36029,36029,CAEMP25N,70,Farm employment,2022,518.0,published
+36029-12,36029,36029,CAEMP25N,40,Proprietors employment,2022,22971.9,published
+36029-12,36029,36029,CAEMP25N,90,Private nonfarm employment,2022,111617.4,published
+36029-12,36029,36029,CAEMP25N,2010,State and local,2022,11961.8,published
+36029-12,36029,36029,CAEMP25N,2000,Government and government enterprises,2022,14026.5,published
+36029-12,36029,36029,CAEMP25N,10,Total employment (number of jobs),2022,126162.0,published
+36029-12,36029,36029,CAEMP25N,20,Wage and salary employment,2022,103190.0,published
 36047-15,36047,36047,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,121.2,published
 36047-15,36047,36047,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,18999.1,published
 36047-15,36047,36047,CAGDP2,10,Utilities,2024,5239.4,published
