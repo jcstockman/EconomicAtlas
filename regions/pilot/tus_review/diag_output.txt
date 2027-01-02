@@ -1,0 +1,122 @@
+46060            Whole metro (no sub-metros)                    1075k pp 0.56 pt 1 | D  +19 sd 22.7 | inc $  76k sd 0.37 | BA  36% own  66% | jobs/res 0.36
+  46060-D13        Oro Valley, Marana & Catalina Foothills         297k pp 0.38 pt 2 | D   +5 sd 13.0 | inc $  99k sd 0.27 | BA  50% own  76% | jobs/res 0.26
+    46060-SD021      Casas Adobes & Flowing Wells                     94k pp 0.29 pt 1 | D   +7 sd  7.0 | inc $  76k sd 0.30 | BA  37% own  66% | jobs/res 0.38
+    46060-SD020      Catalina Foothills & Tanque Verde                71k pp 0.30 pt 1 | D  +20 sd 12.8 | inc $ 116k sd 0.08 | BA  68% own  78% | jobs/res 0.22
+    46060-SD002      Marana                                           77k pp 0.37 pt 1 | D   -8 sd  5.5 | inc $ 108k sd 0.10 | BA  47% own  84% | jobs/res 0.19
+    46060-SD022      Oro Valley & Catalina                            56k pp 0.38 pt 1 | D   -0 sd  0.4 | inc $ 102k sd 0.17 | BA  54% own  79% | jobs/res 0.22
+  46060-D12        Sahuarita, Drexel Heights & Three Points        188k pp 0.48 pt 1 | D   +8 sd 19.5 | inc $  80k sd 0.29 | BA  29% own  84% | jobs/res 0.13
+    46060-SD018      Drexel Heights & Valencia West                   70k pp 0.30 pt 1 | D  +21 sd  4.0 | inc $  87k sd 0.24 | BA  28% own  88% | jobs/res 0.08
+    46060-SD019      Sahuarita & Green Valley                         73k pp 0.40 pt 1 | D   -4 sd  9.1 | inc $  89k sd 0.24 | BA  40% own  83% | jobs/res 0.14
+    46060-SD017      Three Points, Picture Rocks & Ajo                44k pp 0.44 pt 1 | D   +6 sd 30.4 | inc $  55k sd 0.10 | BA  14% own  80% | jobs/res 0.18
+  46060-D11        Tucson                                          590k pp 0.34 pt 2 | D  +29 sd 22.4 | inc $  63k sd 0.34 | BA  31% own  56% | jobs/res 0.48
+    46060-SD016      Tucson: East Side & Far East                    155k pp 0.28 pt 1 | D  +12 sd  7.2 | inc $  66k sd 0.26 | BA  30% own  60% | jobs/res 0.20
+    46060-SD012      Tucson: North & Central                         134k pp 0.44 pt 1 | D  +49 sd  9.2 | inc $  45k sd 0.22 | BA  38% own  37% | jobs/res 0.54
+    46060-SD015      Tucson: Northeast Side                           65k pp 0.22 pt 1 | D  +41 sd  3.5 | inc $  57k sd 0.17 | BA  40% own  47% | jobs/res 0.78
+    46060-SD013      Tucson: South Side & Downtown                   145k pp 0.41 pt 2 | D  +44 sd  8.5 | inc $  54k sd 0.12 | BA  18% own  55% | jobs/res 0.61
+    46060-SD014      Tucson: Southeast, Civano & Rincon Valley        91k pp 0.33 pt 1 | D   -6 sd 16.7 | inc $ 107k sd 0.24 | BA  38% own  86% | jobs/res 0.48
+
+community areas 60 compass-suffix names 27 special 3
+sizes: sd [44, 56, 65, 70, 71, 73, 77, 91] ... [91, 94, 134, 145, 155]
+
+== community detail
+== 46060-D11 Tucson
+  -- 46060-SD012 Tucson: North & Central
+     -01-01907-04 North Tucson: Kleindale                 33.5k D +47 $  43k 32.274,-110.944 | ['Casas Adobes & Flo', 'Tucson: Northeast ']
+     -01-01907-02 North Tucson: Amphitheater              21.4k D +33 $  33k 32.257,-110.975 | ['Casas Adobes & Flo']
+     -02-01902-05 Northwest Tucson                        17.9k D +45 $  45k 32.245,-110.996 | ['Casas Adobes & Flo', 'Drexel Heights & V', 'Tucson: South Side']
+     -01-01907-05 Northeast Tucson (West)                 19.1k D +61 $  53k 32.249,-110.928 | ['Tucson: Northeast ', 'Tucson: South Side']
+     060-SD010-01 West Tucson                             14.7k D +44 $  72k 32.243,-111.024 | ['Drexel Heights & V', 'Tucson: South Side']
+     -01-01907-03 Central Tucson                          26.9k D +59 $  39k 32.240,-110.956 | ['Tucson: South Side']
+  -- 46060-SD013 Tucson: South Side & Downtown
+     -01-01909-01 East Tucson (West)                      15.6k D +52 $  65k 32.212,-110.928 | ['Tucson: East Side ', 'Tucson: North & Ce', 'Tucson: Northeast ', 'Tucson: Southeast,']
+     -01-01908-01 Downtown Tucson                         20.9k D +58 $  52k 32.199,-110.958 | ['Tucson: East Side ', 'Tucson: North & Ce', 'Tucson: Southeast,']
+     -02-01902-07 Southwest Tucson (North)                10.1k D +41 $  46k 32.193,-111.000 | ['Drexel Heights & V', 'Tucson: North & Ce']
+     -01-01908-03 Tucson (South)                          33.4k D +44 $  52k 32.185,-110.973 | ['Tucson: North & Ce', 'Tucson: Southeast,']
+     -02-01901-04 Southwest Tucson (South)                20.6k D +34 $  65k 32.149,-111.003 | ['Drexel Heights & V', 'Three Points, Pict']
+     060-SD005-03 Southeast Tucson (Northwest, West)       6.8k D +23 $  48k 32.141,-110.918 | ['Tucson: Southeast,']
+     060-SD007-01 Tucson (South): Emery Park              37.5k D +42 $  50k 32.140,-110.960 | ['Three Points, Pict']
+     -01-01908-05 Tucson International Airport             0.0k D  +0 $   0k 32.112,-110.926 | ['Three Points, Pict', 'Tucson: Southeast,']
+  -- 46060-SD014 Tucson: Southeast, Civano & Rincon Valley
+     -01-01909-07 Davis-Monthan Air Force Base             0.0k D -21 $   0k 32.157,-110.837 | ['Tucson: East Side ', 'Tucson: South Side']
+     060-SD005-07 Corona de Tucson & Vail                  9.7k D -18 $ 118k 32.161,-110.592 | ['Catalina Foothills', 'Tucson: East Side ']
+     060-SD007-02 Southeast Tucson (Northwest, East)       2.8k D +21 $  62k 32.146,-110.901 | ['Tucson: South Side']
+     -01-01909-06 Far Southeast Tucson: Civano            22.4k D  -1 $ 109k 32.089,-110.795 | ['Tucson: East Side ']
+     060-SD009-01 Southeast Tucson (Southeast)            19.5k D +14 $  84k 32.127,-110.884 | ['Sahuarita & Green ', 'Three Points, Pict', 'Tucson: South Side']
+     060-SD005-05 Rincon Valley & Vail                    14.2k D -12 $ 133k 32.101,-110.732 | ['Tucson: East Side ']
+     060-SD009-02 Corona de Tucson & Vail (Northwest)      2.6k D  +5 $  45k 32.097,-110.835 | []
+     -01-01905-07 Arizona State Prison & USP Tucson        6.8k D  -9 $   0k 32.081,-110.866 | ['Sahuarita & Green ']
+     060-SD005-06 Corona de Tucson & Vail (East)          13.5k D -35 $ 126k 31.909,-110.556 | ['Sahuarita & Green ']
+  -- 46060-SD015 Tucson: Northeast Side
+     060-SD011-02 Northeast Tucson (East)                 26.1k D +39 $  59k 32.261,-110.888 | ['Casas Adobes & Flo', 'Catalina Foothills', 'Tucson: East Side ', 'Tucson: North & Ce']
+     060-SD011-01 East Tucson (Northwest)                 18.4k D +47 $  44k 32.239,-110.896 | ['Tucson: North & Ce', 'Tucson: South Side']
+     060-SD008-01 East Tucson (Southeast)                 20.4k D +40 $  67k 32.218,-110.875 | ['Tucson: East Side ', 'Tucson: South Side']
+  -- 46060-SD016 Tucson: East Side & Far East
+     060-SD008-02 East Tucson (Northeast)                 23.5k D +15 $  86k 32.250,-110.809 | ['Catalina Foothills', 'Tucson: Northeast ']
+     -01-01906-03 Kingston Knolls                         19.3k D +20 $  47k 32.227,-110.837 | ['Catalina Foothills', 'Tucson: Northeast ']
+     -01-01904-05 Far East Tucson (North)                 13.1k D  +5 $  92k 32.221,-110.764 | ['Catalina Foothills', 'Tucson: Southeast,']
+     -01-01906-05 East Tucson (East)                      13.1k D +13 $  56k 32.221,-110.814 | []
+     -01-01909-02 East Tucson (Southwest)                 12.9k D +26 $  41k 32.203,-110.895 | ['Tucson: Northeast ', 'Tucson: South Side', 'Tucson: Southeast,']
+     -01-01909-04 East Tucson: Craycroft                  29.7k D +15 $  61k 32.196,-110.840 | ['Tucson: Northeast ']
+     -01-01909-05 Far East Tucson (South)                 23.7k D  +1 $  84k 32.190,-110.773 | ['Tucson: Southeast,']
+     -01-01909-03 East Tucson: Vandenberg Village         20.0k D  +7 $  54k 32.180,-110.840 | ['Tucson: Southeast,']
+== 46060-D12 Sahuarita, Drexel Heights & Three Points
+  -- 46060-SD017 Three Points, Picture Rocks & Ajo
+     060-SD001-02 Picture Rocks & Avra Valley             16.6k D -29 $  60k 32.363,-111.307 | ['Drexel Heights & V', 'Marana']
+     060-SD001-01 Sells & Ajo                              9.8k D +49 $  46k 32.006,-112.388 | ['Drexel Heights & V']
+     060-SD005-01 Three Points                            17.8k D +16 $  54k 31.816,-111.366 | ['Drexel Heights & V', 'Sahuarita & Green ', 'Tucson: South Side', 'Tucson: Southeast,']
+  -- 46060-SD018 Drexel Heights & Valencia West
+     060-SD003-02 Tucson Mountains                        10.6k D +17 $ 135k 32.279,-111.129 | ['Casas Adobes & Flo', 'Marana', 'Three Points, Pict', 'Tucson: North & Ce']
+     060-SD003-01 West Tucson & Far Northwest Tucson Est  16.3k D +20 $  69k 32.198,-111.094 | ['Three Points, Pict', 'Tucson: North & Ce', 'Tucson: South Side']
+     -02-01901-03 Drexel Heights                          26.2k D +27 $  71k 32.138,-111.046 | ['Three Points, Pict', 'Tucson: South Side']
+     -02-01901-02 Valencia West                           17.0k D +18 $  99k 32.139,-111.113 | ['Three Points, Pict']
+  -- 46060-SD019 Sahuarita & Green Valley
+     -01-01905-04 North Sahuarita                         28.7k D -10 $ 102k 31.939,-111.011 | ['Three Points, Pict']
+     060-SD005-04 Summit                                  10.6k D -17 $ 102k 31.901,-110.775 | ['Three Points, Pict', 'Tucson: Southeast,']
+     060-SD005-02 North Green Valley & Green Valley       22.8k D  +8 $  61k 31.814,-111.074 | ['Three Points, Pict']
+     -01-01905-06 South Sahuarita                         11.1k D  -1 $ 102k 31.842,-110.910 | []
+== 46060-D13 Oro Valley, Marana & Catalina Foothills
+  -- 46060-SD002 Marana
+     060-SD002-02 Northwest Marana                        21.7k D -14 $ 119k 32.452,-111.149 | ['Oro Valley & Catal', 'Three Points, Pict']
+     060-SD002-01 South Marana (Northwest)                14.3k D -11 $  94k 32.408,-111.188 | ['Three Points, Pict']
+     060-SD002-04 South Marana (East)                     14.8k D  -5 $ 114k 32.391,-111.104 | ['Casas Adobes & Flo']
+     060-SD002-05 Northwest Casas Adobes: Tortolita (Nor  12.6k D  -7 $  96k 32.377,-111.064 | ['Casas Adobes & Flo', 'Oro Valley & Catal']
+     060-SD002-03 South Marana (Southeast)                13.3k D  +2 $ 109k 32.349,-111.105 | ['Casas Adobes & Flo', 'Drexel Heights & V', 'Three Points, Pict']
+  -- 46060-SD020 Catalina Foothills & Tanque Verde
+     060-SD006-01 Tanque Verde                            17.8k D  -1 $ 112k 32.376,-110.622 | ['Oro Valley & Catal', 'Tucson: East Side ', 'Tucson: Southeast,']
+     060-SD004-04 Northwest Catalina Foothills (West)     18.2k D +32 $ 131k 32.314,-110.927 | ['Casas Adobes & Flo', 'Oro Valley & Catal', 'Tucson: Northeast ']
+     060-SD004-05 Northwest Catalina Foothills (East)     17.0k D +26 $ 115k 32.305,-110.868 | ['Oro Valley & Catal', 'Tucson: Northeast ']
+     060-SD004-06 Southeast Catalina Foothills            17.7k D +25 $ 104k 32.278,-110.822 | ['Oro Valley & Catal', 'Tucson: East Side ', 'Tucson: Northeast ']
+  -- 46060-SD021 Casas Adobes & Flowing Wells
+     060-SD004-01 Northwest Casas Adobes: Tortolita (Sou  22.9k D  +2 $  91k 32.366,-111.031 | ['Marana', 'Oro Valley & Catal']
+     060-SD004-02 Casas Adobes (North)                    32.0k D  +3 $  78k 32.339,-111.008 | ['Catalina Foothills', 'Drexel Heights & V', 'Marana', 'Oro Valley & Catal']
+     060-SD004-03 Southeast Casas Adobes                  21.9k D +20 $  86k 32.337,-110.995 | ['Catalina Foothills', 'Oro Valley & Catal', 'Tucson: North & Ce', 'Tucson: Northeast ']
+     -01-01907-01 Flowing Wells                           17.1k D  +7 $  39k 32.295,-111.013 | ['Drexel Heights & V', 'Tucson: North & Ce', 'Tucson: Northeast ']
+  -- 46060-SD022 Oro Valley & Catalina
+     -01-01903-01 Northwest Oro Valley                    18.3k D  -1 $ 129k 32.452,-110.996 | ['Marana']
+     -01-01903-02 Northeast Oro Valley                    37.4k D  +0 $  89k 32.411,-110.861 | ['Casas Adobes & Flo', 'Catalina Foothills', 'Marana']
+
+== draft groupings
+districts A (six)
+Tucson: Central, North & South Side            278k pp 0.36 pt 2 D +46 sd  9.1 inc sd 0.20
+Tucson: East Side                              220k pp 0.24 pt 2 D +21 sd 14.7 inc sd 0.25
+Vail, Sahuarita & Green Valley                 165k pp 0.41 pt 1 D  -5 sd 13.8 inc sd 0.26
+Drexel Heights, Three Points & Ajo             114k pp 0.51 pt 1 D +16 sd 20.6 inc sd 0.29
+Marana, Casas Adobes & Flowing Wells           171k pp 0.27 pt 1 D  +1 sd  9.9 inc sd 0.30
+Oro Valley & Catalina Foothills                126k pp 0.40 pt 1 D +11 sd 14.0 inc sd 0.15
+alt B: Marana & Oro Valley; Casas Adobes & Foothills
+Marana & Oro Valley                            132k pp 0.28 pt 1 D  -5 sd  5.6 inc sd 0.14
+Casas Adobes & Catalina Foothills              165k pp 0.23 pt 2 D +13 sd 11.8 inc sd 0.33
+sub-districts
+Far East                                        60k pp 0.21 pt 1 D  +7 sd  6.1 inc sd 0.03
+East Side rest                                  95k pp 0.24 pt 1 D +16 sd  5.9 inc sd 0.14
+Southwest                                       68k pp 0.34 pt 2 D +40 sd  3.9 inc sd 0.13
+Downtown & South                                77k pp 0.26 pt 1 D +47 sd  9.6 inc sd 0.10
+parts
+SD013 [(121.387, ['Downtown Tucson', 'Tucson (South)', 'Tucson International Airport']), (0.0, ['Southwest Tucson (South)', 'Tucson (South): Emery Park'])]
+D11 [(2165.001, ['North Tucson: Amphitheater', 'Central Tucson', 'North Tucson: Kleindale']), (0.0, ['Southwest Tucson (South)', 'Tucson (South): Emery Park'])]
+D13 [(1697.235, ['South Marana (Northwest)', 'Northwest Marana', 'South Marana (Southeast)']), (0.0, ['Flowing Wells', 'Southeast Casas Adobes'])]
+SW [(36.471, ['Southwest Tucson (North)', 'Southwest Tucson (South)', 'Tucson (South): Emery Park']), (0.0, ['Southwest Tucson (South)', 'Tucson (South): Emery Park'])]
+DS [(84.919, ['Downtown Tucson', 'Tucson (South)', 'Tucson International Airport'])]
+VSG [(2923.693, ['Arizona State Prison & USP Tucson', 'Far Southeast Tucson: Civano', 'Davis-Monthan Air Force Base'])]
+DTA [(17769.161, ['Valencia West', 'Drexel Heights', 'West Tucson & Far Northwest Tucson Estates'])]
+OVCF [(1244.121, ['Northwest Oro Valley', 'Northeast Oro Valley', 'Northwest Catalina Foothills (West)'])]

@@ -91,11 +91,11 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 14860-D09,14860,"Bridgeport-Stamford-Danbury, CT",,Greenwich & Stamford,curated,kept,205239,1,True,0.4203,False,Stamford; Greenwich,2,0
 14860-D10,14860,"Bridgeport-Stamford-Danbury, CT",,Greater Danbury,curated,kept,204469,1,True,0.4185,False,"Newtown, New Milford & Bethel; Danbury",2,0
 14860-D11,14860,"Bridgeport-Stamford-Danbury, CT",,Bridgeport & Stratford,curated,kept,201854,1,True,0.2591,False,Bridgeport; Stratford,2,0
-15380-D10,15380,"Buffalo-Cheektowaga, NY",,Southtowns,curated,3.57 geography review,249108,1,True,0.3672,False,"Hamburg & Orchard Park; West Seneca & Lackawanna; Evans, Eden & Springville; East Aurora, Elma & Marilla",4,0
-15380-D11,15380,"Buffalo-Cheektowaga, NY",,Buffalo,curated,3.57 geography review,274849,1,True,0.4099,False,"Buffalo: West Side, Elmwood & North Park; Buffalo: East Side; Buffalo: Downtown & South Buffalo",3,0
+15380-D10,15380,"Buffalo-Cheektowaga, NY",,Southtowns,curated,kept,249108,1,True,0.3672,False,"Hamburg & Orchard Park; West Seneca & Lackawanna; Evans, Eden & Springville; East Aurora, Elma & Marilla",4,0
+15380-D11,15380,"Buffalo-Cheektowaga, NY",,Buffalo,curated,kept,274849,1,True,0.4099,False,"Buffalo: West Side, Elmwood & North Park; Buffalo: East Side; Buffalo: Downtown & South Buffalo",3,0
 15380-D12,15380,"Buffalo-Cheektowaga, NY",,Niagara County,curated,kept,208912,1,True,0.415,False,"Lockport, Lewiston & Newfane; Niagara Falls; North Tonawanda & Wheatfield",3,0
-15380-D13,15380,"Buffalo-Cheektowaga, NY",,"Amherst, Tonawanda & Grand Island",curated,3.57 geography review,233380,1,True,0.3594,False,"Amherst & Eggertsville; Tonawanda, Kenmore & Grand Island",2,0
-15380-D14,15380,"Buffalo-Cheektowaga, NY",,"Cheektowaga, Lancaster & Clarence",curated,3.57 geography review,189404,1,True,0.2987,False,"Cheektowaga & Depew; Lancaster, Clarence & Alden",2,0
+15380-D13,15380,"Buffalo-Cheektowaga, NY",,"Amherst, Tonawanda & Grand Island",curated,kept,233380,1,True,0.3594,False,"Amherst & Eggertsville; Tonawanda, Kenmore & Grand Island",2,0
+15380-D14,15380,"Buffalo-Cheektowaga, NY",,"Cheektowaga, Lancaster & Clarence",curated,kept,189404,1,True,0.2987,False,"Cheektowaga & Depew; Lancaster, Clarence & Alden",2,0
 15980-D02,15980,"Cape Coral-Fort Myers, FL",,"Fort Myers, Estero & Bonita Springs",curated,kept,380557,1,True,0.4684,False,"Fort Myers Beach, Iona & Sanibel; Fort Myers; Bonita Springs; Estero & San Carlos Park; McGregor, Cypress Lake & Whiskey Creek; Renaissance & FGCU",6,0
 15980-D03,15980,"Cape Coral-Fort Myers, FL",,Lehigh Acres & North Fort Myers,curated,kept,240384,1,True,0.1431,False,Lehigh Acres; North Fort Myers,2,0
 15980-D04,15980,"Cape Coral-Fort Myers, FL",,Cape Coral,curated,kept,254666,1,True,0.2366,False,North Cape Coral & Pine Island; Cape Coral: South Cape,2,0
@@ -690,9 +690,12 @@ district_id,cbsa,cbsa_title,subregion_id,name,name_source,auto_name,pop2025,unit
 45780-D03,45780,"Toledo, OH",,Toledo,curated,kept,290079,1,True,0.467,False,West Toledo; Central Toledo & Oregon,2,0
 45780-D04,45780,"Toledo, OH",,"Sylvania, Maumee & Fulton County",curated,kept,175121,2,True,0.3529,False,"Sylvania, Maumee & Monclova; Fulton County",2,0
 45780-D05,45780,"Toledo, OH",,Wood County,curated,kept,134176,1,True,0.3733,False,"Bowling Green, Perrysburg & Rossford",1,0
-46060-D11,46060,"Tucson, AZ",,Tucson,curated,kept,589993,1,True,0.614,False,"Tucson: East Side & Far East; Tucson: South Side & Downtown; Tucson: North & Central; Tucson: Southeast, Civano & Rincon Valley; Tucson: Northeast Side",5,0
-46060-D12,46060,"Tucson, AZ",,"Sahuarita, Drexel Heights & Three Points",curated,kept,187592,1,True,0.1467,False,"Sahuarita & Green Valley; Drexel Heights & Valencia West; Three Points, Picture Rocks & Ajo",3,0
-46060-D13,46060,"Tucson, AZ",,"Oro Valley, Marana & Catalina Foothills",curated,kept,297100,1,True,0.2661,False,Casas Adobes & Flowing Wells; Marana; Catalina Foothills & Tanque Verde; Oro Valley & Catalina,4,0
+46060-D11,46060,"Tucson, AZ",,"Tucson: Central, North & South Side",curated,3.58 geography review,278398,1,True,0.3848,False,Tucson: North & Central; Tucson: Downtown & South Side; Tucson: Midvale Park & Sunnyside,3,0
+46060-D12,46060,"Tucson, AZ",,"Drexel Heights, Three Points & Ajo",curated,3.58 geography review,114418,1,True,0.1023,True,"Drexel Heights & Valencia West; Three Points, Picture Rocks & Ajo",2,0
+46060-D13,46060,"Tucson, AZ",,Oro Valley & Catalina Foothills,curated,3.58 geography review,126441,1,True,0.139,True,Catalina Foothills & Tanque Verde; Oro Valley & Catalina,2,0
+46060-D14,46060,"Tucson, AZ",,East Tucson,curated,3.58 geography review,220139,1,True,0.2491,False,Tucson: East Side; Tucson: Northeast Side; Tucson: Far East,3,0
+46060-D15,46060,"Tucson, AZ",,"Marana, Casas Adobes & Flowing Wells",curated,3.58 geography review,170659,1,True,0.2101,False,Casas Adobes & Flowing Wells; Marana,2,0
+46060-D16,46060,"Tucson, AZ",,"Vail, Sahuarita & Green Valley",curated,3.58 geography review,164630,1,True,0.2325,False,"Tucson: Southeast, Civano & Rincon Valley; Sahuarita & Green Valley",2,0
 46140-D09,46140,"Tulsa, OK",,"Tulsa, Sand Springs & Sapulpa",curated,kept,521117,3,True,0.6349,False,"East Tulsa; Tulsa: Downtown, Midtown & Brookside; Tulsa: Southeast & Woodland Hills; Sapulpa, Drumright & Mannford; North Tulsa; Sand Springs",6,0
 46140-D10,46140,"Tulsa, OK",,"Broken Arrow, Bixby & Okmulgee",curated,kept,318403,3,True,0.2891,False,"Broken Arrow: South & West; Coweta, Wagoner & East Broken Arrow; Bixby, Jenks & Glenpool; Okmulgee County",4,0
 46140-D11,46140,"Tulsa, OK",,"Owasso, Claremore & Skiatook",curated,kept,229753,4,True,0.2997,False,"Owasso & Collinsville; Claremore, Catoosa & Verdigris; Skiatook, Pawhuska & Cleveland",3,0
