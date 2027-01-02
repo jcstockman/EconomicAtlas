@@ -1,0 +1,46 @@
+flag,op,a,b,name,note
+ORL,new_sd,15380-SD008-02;15380-SD008-04;15380-SD008-05;15380-SD008-06;15380-SD008-07;36029-02-01205-03;36029-02-01205-07,15380-D11,Buffalo: East Side,Buffalo review: P-SD-ES
+ORL,rename,subdistrict,15380-SD017,Buffalo: Downtown & South Buffalo,Buffalo review
+ORL,move_sd,NEWSD1,15380-D11,,Buffalo review
+ORL,new_d,15380-SD002;15380-SD004,,"Amherst, Tonawanda & Grand Island",Buffalo review: P-D-AT
+ORL,new_d,15380-SD005;15380-SD006,,"Cheektowaga, Lancaster & Clarence",Buffalo review: P-D-CL
+ORL,rename,district,15380-D10,Southtowns,Buffalo review
+ORL,rename,district,15380-D11,Buffalo,Buffalo review
+ORL,rename,community,15380-SD002-02,Sheridan Parkside & Grandyle Village,Buffalo naming pass (check)
+ORL,rename,community,36029-03-01201-04,Brighton & Green Acres,Buffalo naming pass (check)
+ORL,rename,community,36029-03-01201-06,Lincoln Park & Kenilworth,Buffalo naming pass (check)
+ORL,rename,community,15380-SD008-01,North Park,Buffalo naming pass
+ORL,rename,community,15380-SD008-03,Central Park,Buffalo naming pass (check)
+ORL,rename,community,15380-SD008-02,Hamlin Park & Fillmore-Leroy,Buffalo naming pass
+ORL,rename,community,15380-SD008-04,University Heights,Buffalo naming pass (check)
+ORL,rename,community,15380-SD008-05,Genesee-Moselle,Buffalo naming pass (check)
+ORL,rename,community,15380-SD008-06,Kenfield & Schiller Park,Buffalo naming pass (check)
+ORL,rename,community,15380-SD008-07,Kensington-Bailey,Buffalo naming pass
+ORL,rename,community,15380-SD009-01,Downtown & Larkinville,Buffalo naming pass (check)
+ORL,rename,community,15380-SD009-02,Fruit Belt & Broadway-Fillmore,Buffalo naming pass
+ORL,rename,community,15380-SD009-03,Seneca-Babcock & Hopkins-Tifft,Buffalo naming pass (check)
+ORL,rename,community,15380-SD009-04,Lovejoy,Buffalo naming pass (check)
+ORL,rename,community,15380-SD009-05,Seneca-Cazenovia,Buffalo naming pass
+ORL,rename,community,15380-SD002-01,Grand Island,Buffalo naming pass
+ORL,rename,community,15380-SD004-01,UB North Campus & Sweet Home,Buffalo naming pass (check)
+ORL,rename,community,15380-SD004-02,Snyder,Buffalo naming pass
+ORL,rename,community,15380-SD004-03,Williamsville (Maple Road),Buffalo naming pass (check)
+ORL,rename,community,15380-SD004-04,Williamsville (Eastern Hills),Buffalo naming pass (check)
+ORL,rename,community,36029-01-01202-01,Getzville & East Amherst,Buffalo naming pass
+ORL,rename,community,15380-SD005-01,Maryvale & Williamsville,Buffalo naming pass (check)
+ORL,rename,community,36029-01-01204-01,Cleveland Hill,Buffalo naming pass
+ORL,rename,community,36029-01-01204-03,Pine Hill & Sloan,Buffalo naming pass (check)
+ORL,rename,community,36029-01-01204-04,Bellevue & Doyle,Buffalo naming pass (check)
+ORL,rename,community,15380-SD006-01,Town of Lancaster,Buffalo naming pass (check)
+ORL,rename,community,36029-01-01204-05,Ebenezer & Gardenville,Buffalo naming pass
+ORL,rename,community,36029-01-01204-06,West Seneca,Buffalo naming pass (check)
+ORL,rename,community,15380-SD010-01,Angola & Derby,Buffalo naming pass (check)
+ORL,rename,community,15380-SD010-03,Springville & Lake Erie Beach,Buffalo naming pass
+ORL,rename,community,15380-SD010-04,Woodlawn & Big Tree,Buffalo naming pass (check)
+ORL,rename,community,36029-02-01207-03,Wanakah & Lake View,Buffalo naming pass
+ORL,rename,community,15380-SD012-03,East Aurora,Buffalo naming pass
+ORL,rename,community,15380-SD001-01,Highland Avenue & Town of Niagara,Buffalo naming pass (check)
+ORL,rename,community,15380-SD001-03,LaSalle,Buffalo naming pass
+ORL,rename,community,36063-01101-02,Hyde Park,Buffalo naming pass (check)
+ORL,rename,community,15380-SD001-02,Lewiston,Buffalo naming pass
+ORL,rename,community,15380-SD001-04,Cambria & Wilson,Buffalo naming pass (check)
