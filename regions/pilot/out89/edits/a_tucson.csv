@@ -1,0 +1,58 @@
+flag,op,a,b,name,note
+ORL,new_sd,04019-01-01904-05;04019-01-01909-05;46060-SD008-02,46060-D11,Tucson: Far East,Tucson review: P-SD-FE
+ORL,new_sd,04019-02-01901-04;04019-02-01902-07;46060-SD007-01,46060-D11,Tucson: Midvale Park & Sunnyside,Tucson review: P-SD-SW
+ORL,rename,subdistrict,46060-SD013,Tucson: Downtown & South Side,Tucson review
+ORL,rename,subdistrict,46060-SD016,Tucson: East Side,Tucson review
+ORL,move_sd,NEWSD2,46060-D11,,Tucson review
+ORL,new_d,46060-SD015;46060-SD016;NEWSD1,,East Tucson,Tucson review: P-D-ET
+ORL,new_d,46060-SD002;46060-SD021,,"Marana, Casas Adobes & Flowing Wells",Tucson review: P-D-MC
+ORL,new_d,46060-SD014;46060-SD019,,"Vail, Sahuarita & Green Valley",Tucson review: P-D-VS
+ORL,rename,district,46060-D11,"Tucson: Central, North & South Side",Tucson review
+ORL,rename,district,46060-D12,"Drexel Heights, Three Points & Ajo",Tucson review
+ORL,rename,district,46060-D13,Oro Valley & Catalina Foothills,Tucson review
+ORL,rename,community,04019-01-01907-02,Amphi & Keeling,Tucson naming pass
+ORL,rename,community,04019-01-01907-03,University & West University,Tucson naming pass
+ORL,rename,community,04019-01-01907-04,Richland Heights & Limberlost,Tucson naming pass (check)
+ORL,rename,community,04019-01-01907-05,Sam Hughes & Blenman-Elm,Tucson naming pass (check)
+ORL,rename,community,04019-02-01902-05,El Rio & Barrio Hollywood,Tucson naming pass (check)
+ORL,rename,community,46060-SD010-01,Tucson (Pima College West),Tucson naming pass (check)
+ORL,rename,community,04019-01-01908-03,South Park & Pueblo Gardens,Tucson naming pass (check)
+ORL,rename,community,04019-01-01909-01,Reid Park & El Encanto,Tucson naming pass (check)
+ORL,rename,community,04019-02-01901-04,Midvale Park,Tucson naming pass
+ORL,rename,community,04019-02-01902-07,Kennedy Park,Tucson naming pass (check)
+ORL,rename,community,46060-SD005-03,Drexel-Alvernon,Tucson naming pass
+ORL,rename,community,46060-SD007-01,Sunnyside & Elvira,Tucson naming pass
+ORL,rename,community,04019-01-01909-06,Rita Ranch & Civano,Tucson naming pass
+ORL,rename,community,46060-SD005-05,Rincon Valley,Tucson naming pass (check)
+ORL,rename,community,46060-SD005-06,Corona de Tucson,Tucson naming pass (check)
+ORL,rename,community,46060-SD005-07,Vail,Tucson naming pass (check)
+ORL,rename,community,46060-SD007-02,Drexel-Alvernon (Swan Road),Tucson naming pass (check)
+ORL,rename,community,46060-SD009-01,Littletown,Tucson naming pass (check)
+ORL,rename,community,46060-SD009-02,Kolb Road (Interstate 10),Tucson naming pass (check)
+ORL,rename,community,46060-SD008-01,Sewell & Harold Bell Wright,Tucson naming pass (check)
+ORL,rename,community,46060-SD011-01,Garden District,Tucson naming pass
+ORL,rename,community,46060-SD011-02,Fort Lowell,Tucson naming pass (check)
+ORL,rename,community,04019-01-01904-05,Houghton East,Tucson naming pass (check)
+ORL,rename,community,04019-01-01906-05,Pantano,Tucson naming pass (check)
+ORL,rename,community,04019-01-01909-02,Myers,Tucson naming pass (check)
+ORL,rename,community,04019-01-01909-03,Vandenberg Village & Poinciana,Tucson naming pass (check)
+ORL,rename,community,04019-01-01909-04,Wilmot & Lakeside Park,Tucson naming pass (check)
+ORL,rename,community,04019-01-01909-05,Old Spanish Trail,Tucson naming pass (check)
+ORL,rename,community,46060-SD008-02,Bear Canyon,Tucson naming pass (check)
+ORL,rename,community,46060-SD002-01,Gladden Farms,Tucson naming pass (check)
+ORL,rename,community,46060-SD002-02,Dove Mountain & Tortolita,Tucson naming pass (check)
+ORL,rename,community,46060-SD002-03,Continental Ranch,Tucson naming pass
+ORL,rename,community,46060-SD002-04,Continental Reserve,Tucson naming pass (check)
+ORL,rename,community,46060-SD002-05,Cortaro,Tucson naming pass (check)
+ORL,rename,community,46060-SD003-01,Tucson Estates & Starr Pass,Tucson naming pass (check)
+ORL,rename,community,04019-01-01905-04,Rancho Sahuarita,Tucson naming pass (check)
+ORL,rename,community,04019-01-01905-06,Quail Creek,Tucson naming pass
+ORL,rename,community,46060-SD005-02,Green Valley,Tucson naming pass
+ORL,rename,community,46060-SD004-04,Catalina Foothills (Skyline),Tucson naming pass (check)
+ORL,rename,community,46060-SD004-05,La Paloma & Ventana Canyon,Tucson naming pass (check)
+ORL,rename,community,46060-SD004-06,Sabino Canyon,Tucson naming pass (check)
+ORL,rename,community,46060-SD004-01,Casas Adobes (Thornydale),Tucson naming pass (check)
+ORL,rename,community,46060-SD004-02,Casas Adobes (Tucson National),Tucson naming pass (check)
+ORL,rename,community,46060-SD004-03,Casas Adobes,Tucson naming pass
+ORL,rename,community,04019-01-01903-01,Rancho Vistoso & La Cholla Airpark,Tucson naming pass (check)
+ORL,rename,community,04019-01-01903-02,Oro Valley & Catalina,Tucson naming pass (check)
