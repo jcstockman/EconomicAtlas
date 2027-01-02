@@ -1,9 +1,10 @@
 """Tulsa metro review (2027-01-02): today's geography (release 3.58) and the draft, with metrics.
 
 Owner's answers (2027-01-01): the remaining reviews skip sub-metros (districts, sub-districts and names only); "Draft all
-three" (2027-01-02): (1) six districts in place of three (North Tulsa, Downtown & Midtown; East & South Tulsa; Sand
-Springs, Sapulpa & Creek County; Broken Arrow, Bixby & Jenks; Coweta, Wagoner & Okmulgee; Owasso, Claremore & Skiatook
-unchanged); (2) the East Tulsa sub-district (144k) in two; (3) the naming pass."""
+three" (2027-01-02): (1) six districts in place of three; (2) the East Tulsa sub-district (144k) in two; (3) the naming
+pass. Verdict (2027-01-02): draft, all names, with the note "Keep Tulsa as a single district and consider recutting
+suburban into one fewer"; layout chosen: four districts (Tulsa; Sand Springs, Sapulpa, Jenks & Okmulgee; Broken Arrow,
+Coweta & Wagoner; Owasso, Claremore & Skiatook unchanged)."""
 import csv, json, math, re, sys, collections, warnings
 warnings.filterwarnings('ignore')
 from shapely.geometry import shape, mapping
@@ -141,12 +142,12 @@ def draft():
     # (2) East Tulsa in two
     split_sd(sc, et, 'P-SD-EN', 'East Tulsa: Eastland & Longview', byname(et, sc, 'Longview & Metcalfe-Magic Circle',
              'Mayo, Turner Park & Fair', 'Eastland & Cooper & East Woods', 'Stone Ridge'), 'East Tulsa: Southroads & Briarglen')
-    # (1) six districts
-    sc['dn'][P + 'D09'] = 'North Tulsa, Downtown & Midtown'
-    new_d(sc, 'P-D-ES', 'East & South Tulsa', '', [et, 'P-SD-EN', S('Tulsa: Southeast & Woodland Hills')])
-    new_d(sc, 'P-D-SS', 'Sand Springs, Sapulpa & Creek County', '', [S('Sand Springs'), S('Sapulpa, Drumright & Mannford')])
-    sc['dn'][P + 'D10'] = 'Broken Arrow, Bixby & Jenks'
-    new_d(sc, 'P-D-CW', 'Coweta, Wagoner & Okmulgee', '', [S('Coweta, Wagoner & East Broken Arrow'), S('Okmulgee County')])
+    # (1) districts, per the owner's verdict note (2027-01-02): "Keep Tulsa as a single district and consider recutting
+    # suburban into one fewer"; layout "Okmulgee west" chosen: the city of Tulsa one district, three suburban districts
+    sc['dn'][P + 'D09'] = 'Tulsa'
+    new_d(sc, 'P-D-SW', 'Sand Springs, Sapulpa, Jenks & Okmulgee', '', [S('Sand Springs'), S('Sapulpa, Drumright & Mannford'),
+          S('Bixby, Jenks & Glenpool'), S('Okmulgee County')])
+    sc['dn'][P + 'D10'] = 'Broken Arrow, Coweta & Wagoner'
     cleanup(sc)
     return sc
 
