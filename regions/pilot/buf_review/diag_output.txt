@@ -1,0 +1,133 @@
+15380            Whole metro (no sub-metros)                    1156k pp 0.44 pt 1 | D  +10 sd 30.8 | inc $  76k sd 0.34 | BA  36% own  67% | jobs/res 0.46
+  15380-D10        Amherst, Cheektowaga & Southtowns               565k pp 0.36 pt 1 | D   -2 sd 18.1 | inc $  89k sd 0.25 | BA  41% own  75% | jobs/res 0.49
+    15380-SD004      Amherst & Eggertsville                          126k pp 0.44 pt 1 | D  +21 sd  8.2 | inc $  94k sd 0.24 | BA  57% own  69% | jobs/res 0.71
+    15380-SD005      Cheektowaga & Depew                             108k pp 0.37 pt 1 | D   +3 sd 13.7 | inc $  70k sd 0.07 | BA  30% own  72% | jobs/res 0.55
+    15380-SD015      East Aurora, Elma & Marilla                      37k pp 0.59 pt 1 | D  -17 sd 20.0 | inc $ 101k sd 0.13 | BA  42% own  87% | jobs/res 0.43
+    15380-SD013      Evans, Eden & Springville                        57k pp 0.44 pt 1 | D  -26 sd  5.0 | inc $  81k sd 0.15 | BA  28% own  83% | jobs/res 0.22
+    15380-SD014      Hamburg & Orchard Park                           88k pp 0.49 pt 1 | D   -4 sd  6.1 | inc $  99k sd 0.17 | BA  45% own  76% | jobs/res 0.42
+    15380-SD006      Lancaster, Clarence & Alden                      81k pp 0.37 pt 1 | D  -18 sd  8.9 | inc $ 111k sd 0.25 | BA  46% own  83% | jobs/res 0.49
+    15380-SD011      West Seneca & Lackawanna                         67k pp 0.36 pt 1 | D   -5 sd  3.3 | inc $  73k sd 0.20 | BA  30% own  70% | jobs/res 0.35
+  15380-D11        Buffalo, Kenmore & Tonawanda                    382k pp 0.43 pt 4 | D  +40 sd 28.6 | inc $  60k sd 0.34 | BA  33% own  52% | jobs/res 0.49
+    15380-SD017      Buffalo: East Side & South Buffalo              155k pp 0.45 pt 3 | D  +53 sd 28.6 | inc $  46k sd 0.24 | BA  20% own  48% | jobs/res 0.63
+    15380-SD016      Buffalo: West Side, Elmwood & North Park        119k pp 0.45 pt 1 | D  +52 sd 14.0 | inc $  59k sd 0.29 | BA  43% own  38% | jobs/res 0.39
+    15380-SD002      Tonawanda, Kenmore & Grand Island               107k pp 0.55 pt 3 | D  +10 sd 14.4 | inc $  81k sd 0.19 | BA  40% own  74% | jobs/res 0.40
+  15380-D12        Niagara County                                  209k pp 0.47 pt 1 | D  -12 sd 17.2 | inc $  72k sd 0.24 | BA  28% own  72% | jobs/res 0.33
+    15380-SD019      Lockport, Lewiston & Newfane                    105k pp 0.45 pt 1 | D  -22 sd 14.6 | inc $  80k sd 0.14 | BA  30% own  77% | jobs/res 0.30
+    15380-SD018      Niagara Falls                                    55k pp 0.71 pt 1 | D   +7 sd 12.1 | inc $  52k sd 0.15 | BA  22% own  61% | jobs/res 0.44
+    15380-SD020      North Tonawanda & Wheatfield                     48k pp 0.70 pt 1 | D  -13 sd  6.6 | inc $  77k sd 0.14 | BA  30% own  72% | jobs/res 0.27
+
+community areas 71 compass-suffix names 17 special 5
+sizes: sd [37, 48, 55, 57, 67, 81, 88, 105] ... [107, 108, 119, 126, 155]
+
+== community detail
+== 15380-D10 Amherst, Cheektowaga & Southtowns
+  -- 15380-SD004 Amherst & Eggertsville
+     -01-01202-01 North Amherst                           32.8k D +11 $ 117k 43.042,-78.763 | ['Lancaster, Clarenc', 'Lockport, Lewiston', 'North Tonawanda & ', 'Tonawanda, Kenmore']
+     380-SD004-01 West Amherst & Southwest Amherst        19.9k D +23 $  57k 43.008,-78.794 | ['Tonawanda, Kenmore']
+     380-SD004-03 Southeast Amherst (Northwest)           16.4k D +19 $ 107k 43.010,-78.753 | ['Lancaster, Clarenc']
+     380-SD004-02 Southwest Amherst                       18.9k D +27 $  86k 42.980,-78.784 | ['Cheektowaga & Depe', 'Tonawanda, Kenmore']
+     380-SD004-04 Southeast Amherst (Southeast)           18.7k D +17 $  97k 42.971,-78.718 | ['Cheektowaga & Depe', 'Lancaster, Clarenc']
+     -01-01202-05 Eggertsville                            19.5k D +35 $  84k 42.970,-78.804 | ['Buffalo: East Side', 'Buffalo: West Side', 'Cheektowaga & Depe', 'Tonawanda, Kenmore']
+  -- 15380-SD005 Cheektowaga & Depew
+     380-SD005-01 Northeast Cheektowaga                   19.3k D  +7 $  74k 42.941,-78.732 | ['Amherst & Eggertsv', 'Lancaster, Clarenc']
+     -01-01204-01 Northwest Cheektowaga: Cleveland Hill   11.1k D +36 $  71k 42.938,-78.783 | ['Amherst & Eggertsv', 'Buffalo: East Side']
+     -01-01204-03 Northwest Cheektowaga: Walden           20.9k D +11 $  61k 42.911,-78.765 | ['Buffalo: East Side']
+     380-SD005-02 Depew & Lancaster Village               24.7k D -10 $  71k 42.907,-78.693 | ['Lancaster, Clarenc']
+     -01-01204-04 South Cheektowaga                       32.1k D  -5 $  72k 42.879,-78.748 | ['Buffalo: East Side', 'East Aurora, Elma ', 'Lancaster, Clarenc', 'West Seneca & Lack']
+  -- 15380-SD006 Lancaster, Clarence & Alden
+     -01-01203-06 Tonawanda Seneca Reservation (Erie)      0.0k D  +0 $   0k 43.074,-78.478 | ['Lockport, Lewiston']
+     -01-01203-01 Clarence                                23.5k D -11 $ 151k 43.050,-78.637 | ['Amherst & Eggertsv', 'Lockport, Lewiston']
+     380-SD006-02 Newstead & Harris Hill                  18.1k D -19 $  78k 43.022,-78.520 | ['Amherst & Eggertsv', 'Lockport, Lewiston']
+     -01-01203-07 Wende Correctional Facility              1.2k D -45 $   0k 42.930,-78.552 | []
+     380-SD006-01 Lancaster & Harris Hill                 29.5k D -15 $ 108k 42.903,-78.618 | ['Amherst & Eggertsv', 'Cheektowaga & Depe', 'East Aurora, Elma ', 'West Seneca & Lack']
+     380-SD006-03 Alden                                    9.1k D -41 $  87k 42.916,-78.521 | ['East Aurora, Elma ']
+  -- 15380-SD011 West Seneca & Lackawanna
+     -01-01204-06 West Seneca (East)                      13.7k D  -7 $  90k 42.842,-78.714 | ['Cheektowaga & Depe', 'East Aurora, Elma ', 'Hamburg & Orchard ', 'Lancaster, Clarenc']
+     -01-01204-05 West Seneca (West)                      31.7k D  -7 $  78k 42.837,-78.756 | ['Buffalo: East Side', 'Cheektowaga & Depe', 'Hamburg & Orchard ']
+     380-SD011-01 Lackawanna                              22.0k D  -0 $  54k 42.811,-78.830 | ['Buffalo: East Side', 'Hamburg & Orchard ']
+  -- 15380-SD013 Evans, Eden & Springville
+     380-SD010-01 Evans & Lake Erie Beach                 11.6k D -18 $  77k 42.655,-79.003 | ['Hamburg & Orchard ']
+     380-SD012-01 Boston                                  13.7k D -30 $  90k 42.571,-78.544 | ['East Aurora, Elma ', 'Hamburg & Orchard ']
+     380-SD010-02 Eden & North Collins                    11.0k D -31 $  98k 42.622,-78.878 | ['Hamburg & Orchard ']
+     380-SD010-03 Springville, Concord & Lake Erie Beach  18.6k D -24 $  68k 42.542,-78.705 | []
+     -02-01207-10 Collins Correctional Facility            1.6k D -45 $  65k 42.488,-78.932 | []
+  -- 15380-SD014 Hamburg & Orchard Park
+     380-SD010-04 Northeast Hamburg                       20.5k D  -7 $  73k 42.776,-78.829 | ['West Seneca & Lack']
+     -02-01207-04 Orchard Park                            29.8k D  -4 $ 113k 42.757,-78.747 | ['East Aurora, Elma ', 'Evans, Eden & Spri', 'West Seneca & Lack']
+     -02-01207-03 Southwest Hamburg                       27.5k D  -8 $  99k 42.735,-78.893 | ['Evans, Eden & Spri']
+     -02-01207-06 Hamburg                                 10.3k D +12 $ 107k 42.723,-78.830 | []
+  -- 15380-SD015 East Aurora, Elma & Marilla
+     380-SD012-02 Elma                                    11.7k D -29 $ 115k 42.822,-78.637 | ['Cheektowaga & Depe', 'Hamburg & Orchard ', 'Lancaster, Clarenc', 'West Seneca & Lack']
+     380-SD012-03 Aurora & East Aurora                    13.8k D  +8 $ 103k 42.739,-78.638 | ['Evans, Eden & Spri', 'Hamburg & Orchard ']
+     380-SD012-04 Marilla, Holland & Wales                11.4k D -37 $  84k 42.745,-78.521 | ['Evans, Eden & Spri', 'Lancaster, Clarenc']
+== 15380-D11 Buffalo, Kenmore & Tonawanda
+  -- 15380-SD002 Tonawanda, Kenmore & Grand Island
+     380-SD002-01 Grand Island & Grandyle Village         15.9k D -11 $ 112k 43.021,-78.955 | ['Niagara Falls', 'North Tonawanda & ']
+     -03-01201-03 Tonawanda                               14.9k D  -1 $  58k 43.010,-78.884 | ['North Tonawanda & ']
+     -03-01201-04 Northeast Tonawanda Town                19.4k D  +7 $  88k 43.007,-78.838 | ['Amherst & Eggertsv', 'North Tonawanda & ']
+     380-SD002-02 West Tonawanda Town                     16.4k D  +3 $  71k 42.979,-78.928 | ['Buffalo: West Side']
+     -03-01201-06 South Tonawanda Town                    25.7k D +21 $  79k 42.977,-78.847 | ['Amherst & Eggertsv', 'Buffalo: West Side']
+     -03-01201-05 Kenmore                                 14.8k D +35 $  80k 42.964,-78.871 | ['Buffalo: West Side']
+  -- 15380-SD016 Buffalo: West Side, Elmwood & North Park
+     -02-01206-01 Riverside & West Hertel                 17.2k D +25 $  44k 42.951,-78.896 | ['Tonawanda, Kenmore']
+     380-SD008-01 North Park & Central Park (West)        13.0k D +50 $  66k 42.951,-78.866 | ['Tonawanda, Kenmore']
+     380-SD008-03 North Park & Central Park (East)        12.6k D +59 $  81k 42.950,-78.842 | ['Amherst & Eggertsv', 'Buffalo: East Side', 'Tonawanda, Kenmore']
+     -02-01206-02 Upper West Side & Grant-Amherst         18.7k D +42 $  37k 42.930,-78.892 | ['Tonawanda, Kenmore']
+     -02-01206-03 Elmwood Bidwell & Parkside              23.1k D +65 $  81k 42.930,-78.860 | ['Buffalo: East Side']
+     -02-01206-06 Elmwood Bryant & Allentown              15.3k D +68 $  58k 42.904,-78.875 | ['Buffalo: East Side']
+     -02-01206-05 West Side & Lower West Side             19.4k D +51 $  47k 42.896,-78.892 | ['Buffalo: East Side']
+  -- 15380-SD017 Buffalo: East Side & South Buffalo
+     -02-01205-07 UB South Campus                          1.0k D +69 $  42k 42.956,-78.812 | ['Amherst & Eggertsv', 'Buffalo: West Side']
+     380-SD008-07 Kensington-Bailey (East)                10.7k D +78 $  52k 42.938,-78.806 | ['Amherst & Eggertsv', 'Cheektowaga & Depe']
+     380-SD008-04 Kensington-Bailey (Central)             12.2k D +78 $  43k 42.945,-78.821 | ['Buffalo: West Side']
+     380-SD008-02 Kensington-Bailey (Southwest)           11.2k D +81 $  48k 42.927,-78.845 | ['Buffalo: West Side']
+     380-SD008-06 Schiller Park & Genesee-Moselle (North  13.5k D +78 $  35k 42.921,-78.818 | ['Cheektowaga & Depe']
+     -02-01205-03 Masten Park & Delavan Grider            18.0k D +80 $  37k 42.919,-78.834 | ['Buffalo: West Side']
+     380-SD008-05 Schiller Park & Genesee-Moselle (South  13.0k D +61 $  39k 42.908,-78.812 | ['Cheektowaga & Depe']
+     380-SD009-02 Broadway Fillmore (Northeast)            9.3k D +70 $  30k 42.897,-78.846 | ['Buffalo: West Side']
+     380-SD009-04 Seneca-Cazenovia & Lovejoy (North)      10.7k D +12 $  43k 42.887,-78.808 | ['Cheektowaga & Depe', 'West Seneca & Lack']
+     380-SD009-01 Broadway Fillmore (Southwest)           11.2k D +57 $  44k 42.875,-78.861 | ['Buffalo: West Side']
+     380-SD009-03 Broadway Fillmore                       17.2k D +25 $  42k 42.861,-78.836 | ['West Seneca & Lack']
+     380-SD009-05 Seneca-Cazenovia & Lovejoy (South)      12.6k D  +9 $  55k 42.853,-78.806 | ['Cheektowaga & Depe', 'West Seneca & Lack']
+     -02-01205-05 South Park                              14.9k D +16 $  78k 42.845,-78.816 | ['West Seneca & Lack']
+== 15380-D12 Niagara County
+  -- 15380-SD018 Niagara Falls
+     380-SD001-01 Niagara Falls (North) & Town of Niagar  24.0k D  +6 $  45k 43.102,-78.970 | ['Lockport, Lewiston', 'North Tonawanda & ']
+     380-SD001-03 East Niagara Falls                      17.8k D  -7 $  64k 43.093,-78.951 | ['North Tonawanda & ', 'Tonawanda, Kenmore']
+     063-01101-02 West Niagara Falls (Southeast)          13.3k D +26 $  49k 43.090,-79.018 | ['Tonawanda, Kenmore']
+  -- 15380-SD019 Lockport, Lewiston & Newfane
+     380-SD003-03 Newfane                                 17.1k D -40 $  78k 43.295,-78.610 | []
+     380-SD001-04 Cambria, Wilson & Porter                17.9k D -33 $  91k 43.230,-78.905 | ['North Tonawanda & ']
+     380-SD001-02 Lewiston & Porter                       16.8k D -14 $  75k 43.179,-78.969 | ['Niagara Falls', 'North Tonawanda & ']
+     063-01102-04 Lockport                                20.3k D  +0 $  63k 43.169,-78.693 | []
+     380-SD003-02 Town of Lockport                        16.2k D -14 $  95k 43.150,-78.649 | ['Amherst & Eggertsv', 'Lancaster, Clarenc']
+     380-SD003-04 Royalton                                 5.9k D -44 $  96k 43.149,-78.542 | ['Lancaster, Clarenc']
+     380-SD003-01 Pendleton & South Lockport              11.2k D -24 $  77k 43.099,-78.760 | ['Amherst & Eggertsv', 'Lancaster, Clarenc', 'North Tonawanda & ']
+     063-01102-06 Tonawanda Seneca Reservation (Niagara)   0.0k D  +0 $   0k 43.090,-78.478 | ['Lancaster, Clarenc']
+  -- 15380-SD020 North Tonawanda & Wheatfield
+     063-01101-04 Wheatfield                              18.5k D -22 $  92k 43.095,-78.883 | ['Amherst & Eggertsv', 'Lockport, Lewiston', 'Niagara Falls', 'Tonawanda, Kenmore']
+     063-01101-05 North Tonawanda                         29.8k D  -8 $  68k 43.047,-78.866 | ['Amherst & Eggertsv', 'Tonawanda, Kenmore']
+
+== draft groupings
+districts
+Buffalo                                        275k pp 0.58 pt 3 D +52 sd 23.4 inc sd 0.29
+Amherst, Tonawanda & Grand Island              233k pp 0.34 pt 2 D +16 sd 12.7 inc sd 0.22
+Cheektowaga, Lancaster & Clarence              189k pp 0.35 pt 1 D  -6 sd 15.8 inc sd 0.28
+Southtowns                                     249k pp 0.51 pt 1 D -11 sd 12.8 inc sd 0.22
+Niagara County                                 209k pp 0.47 pt 1 D -12 sd 17.2 inc sd 0.24
+alt: Southtowns in two
+West Seneca, Lackawanna, Hamburg & OP          155k pp 0.48 pt 1 D  -4 sd  5.0 inc sd 0.24
+East Aurora, Evans & Springville                94k pp 0.42 pt 1 D -22 sd 13.9 inc sd 0.18
+sub-districts
+Buffalo East Side                               80k pp 0.46 pt 2 D +76 sd  6.8 inc sd 0.14
+Buffalo South & Broadway-Fillmore               76k pp 0.57 pt 2 D +29 sd 21.6 inc sd 0.29
+Amherst north                                   69k pp 0.60 pt 2 D +16 sd  5.6 inc sd 0.31
+Amherst south & Eggertsville                    57k pp 0.29 pt 1 D +26 sd  7.5 inc sd 0.06
+parts
+SD017 [(78.33, ['Kensington-Bailey (Southwest)', 'Kensington-Bailey (Central)', 'Schiller Park & Genesee-Moselle (South)']), (0.0, ['Broadway Fillmore', 'South Park']), (0.0, ['Schiller Park & Genesee-Moselle (South)', 'Schiller Park & Genesee-Moselle (North)'])]
+SD002 [(164.901, ['Grand Island & Grandyle Village', 'West Tonawanda Town', 'Tonawanda']), (0.0, ['West Tonawanda Town', 'Kenmore']), (0.0, ['Northeast Tonawanda Town', 'South Tonawanda Town'])]
+D11 [(284.542, ['North Park & Central Park (West)', 'North Park & Central Park (East)', 'Riverside & West Hertel']), (0.0, ['Broadway Fillmore', 'South Park']), (0.0, ['Schiller Park & Genesee-Moselle (South)', 'Schiller Park & Genesee-Moselle (North)']), (0.0, ['Northeast Tonawanda Town', 'South Tonawanda Town'])]
+ES [(26.913, ['UB South Campus', 'Kensington-Bailey (East)', 'Kensington-Bailey (Central)']), (0.0, ['Schiller Park & Genesee-Moselle (North)', 'Schiller Park & Genesee-Moselle (South)'])]
+SB [(51.423, ['Broadway Fillmore (Southwest)', 'Broadway Fillmore (Northeast)', 'Broadway Fillmore']), (0.0, ['Broadway Fillmore', 'South Park'])]
+ATG [(314.619, ['West Amherst & Southwest Amherst', 'Southwest Amherst', 'Southeast Amherst (Northwest)']), (0.0, ['West Tonawanda Town', 'Kenmore'])]
+South [(1968.732, ['Lackawanna', 'West Seneca (West)', 'West Seneca (East)'])]
