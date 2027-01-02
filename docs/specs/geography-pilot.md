@@ -497,7 +497,7 @@ counties whole and 190 counties as 640 pieces).
 
 **Downstream** as in 3.58 (`OLD_RELEASE=3.58 NEW_RELEASE=3.59`, old units in `regions/pilot/base358/`).
 
-Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed; every geography change falls in the Tulsa metro (29 renamed, 4 community areas in a new sub-district; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed; every geography change falls in the Tulsa metro (29 renamed, 4 community areas in a new sub-district; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v665-v671 (seven parts, the viewer code last), 2027-01-02.
 
 ## Geography release 3.58 (2027-01-02): the Tucson review
 
