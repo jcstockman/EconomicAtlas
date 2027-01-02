@@ -466,6 +466,42 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.56 (2027-01-02): the Hartford review
+
+Source: the metro-by-metro review of Hartford-West Hartford-East Hartford, CT (`regions/pilot/hfd_review/`: diagnostics,
+draft builder, naming pass, review page https://claude.ai/artifact/CjvrwXaeJhK1cD4XeyvCbS). Districts, sub-districts and
+names only (no sub-metros, owner 2027-01-01). Connecticut counts 2024 votes by town, so areas within one town share a
+margin. The owner asked for all four first-pass proposals to be drafted and saved the verdict "draft, all names". Edits in
+`regions/pilot/out87/edits/a_hartford.csv` (`hfd_review/to_edits.py`), checked and applied by `fix87.py` (45 edits, 0
+errors; the one new flag is the Vernon, Tolland & Storrs district under the 160k guide, as drafted, and a note on an
+empty island tract, repaired by the installer).
+
+**What changed**
+- **Districts (6, was 4):** Hartford, New Britain & Manchester (510k, vote spread 23.9) and West Hartford, Farmington
+  Valley & Enfield (299k) redrawn as Hartford, West Hartford & Windsor (239k, D+59, with Bloomfield), New Britain,
+  Wethersfield & Southington (239k, D+9), East Hartford, Manchester & Glastonbury (176k, with South Windsor) and Farmington
+  Valley & Enfield (182k, the least compact, wrapping round Windsor); Vernon, Tolland & Storrs (158k) loses South Windsor;
+  Lower Connecticut River Valley (177k) unchanged. (Hartford with East Hartford across the river was tested; it left two
+  districts in two pieces.)
+- **Sub-districts (18, was 16):** the Hartford city sub-district (122k) into Hartford: North End & Downtown (56k) and
+  Hartford: South End & Frog Hollow (65k); South Windsor to Manchester & South Windsor (88k), leaving Vernon, Tolland &
+  Ellington (90k); Lower Connecticut River & Shoreline (105k) into Clinton, Old Saybrook & Old Lyme (63k) and Haddam, East
+  Hampton & Durham (42k).
+- **Names:** 29 community names replaced, of 36 briefed (one naming agent), 18 flagged for a local check. Whole-town areas
+  take the town's plain name (Avon, Bloomfield, Manchester); the crossed Granby and Simsbury names corrected (Granby & East
+  Granby, Simsbury & North Granby, Weatogue); West Hartford's parts take Bishops Corner, Elmwood and Corbins Corner (the
+  Center is split between two); New Britain's five parts all flagged; the airport pieces are Bradley International Airport
+  and Bradley Air National Guard Base.
+
+**Install** (`install87.sh`: `prep87.py`, `release30.py` with `GEO_VERSION=3.56 PILOT_OUT=out87r`, release, units, pops,
+`check_metros.py`). 249 tracts changed piece; frozen as pieces release 3.56. Result: 188 sub-metros, 730 districts (723
+outside Puerto Rico), 2,233 sub-districts, 13,681 community areas, 3,666 atlas units (3,588 outside Puerto Rico: 2,954
+counties whole and 190 counties as 634 pieces).
+
+**Downstream** as in 3.55 (`OLD_RELEASE=3.55 NEW_RELEASE=3.56`, old units in `regions/pilot/base355/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged (5 re-cut units); indicator checks passed; every geography change falls in the Hartford metro (29 renamed, 9 community areas in new sub-districts; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.55 (2027-01-01): the Grand Rapids review
 
 Source: the metro-by-metro review of Grand Rapids-Wyoming-Kentwood, MI (`regions/pilot/grr_review/`: diagnostics, draft
