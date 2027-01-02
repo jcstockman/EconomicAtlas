@@ -19453,297 +19453,491 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 08059-02,08059,08059,CAEMP25N,2000,Government and government enterprises,2022,11922.0,published
 08059-02,08059,08059,CAEMP25N,10,Total employment (number of jobs),2022,146010.5,published
 08059-02,08059,08059,CAEMP25N,20,Wage and salary employment,2022,89301.3,published
-09110-07,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,10322.4,published
-09110-07,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,7830.6,published
-09110-07,09110,09110,CAGDP2,10,Utilities,2024,197254.3,published
-09110-07,09110,09110,CAGDP2,11,Construction,2024,1940074.1,published
-09110-07,09110,09110,CAGDP2,12,Manufacturing,2024,6503578.3,published
-09110-07,09110,09110,CAGDP2,34,Wholesale trade,2024,3231254.3,published
-09110-07,09110,09110,CAGDP2,35,Retail trade,2024,3148209.9,published
-09110-07,09110,09110,CAGDP2,36,Transportation and warehousing,2024,1087995.3,published
-09110-07,09110,09110,CAGDP2,45,Information,2024,1806843.9,published
-09110-07,09110,09110,CAGDP2,51,Finance and insurance,2024,16558589.6,published
-09110-07,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,6419193.6,published
-09110-07,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,5837989.2,published
-09110-07,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,1839630.5,published
-09110-07,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1777385.3,published
-09110-07,09110,09110,CAGDP2,69,Educational services,2024,609136.1,published
-09110-07,09110,09110,CAGDP2,70,Health care and social assistance,2024,6371170.1,published
-09110-07,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,423581.0,published
-09110-07,09110,09110,CAGDP2,79,Accommodation and food services,2024,1379620.5,published
-09110-07,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,1415491.6,published
-09110-07,09110,09110,CAGDP2,83,Government and government enterprises,2024,6236404.3,published
-09110-07,09110,09110,CAGDP2,2,Private industries,2024,60565152.3,published
-09110-07,09110,09110,CAGDP2,1,All industry total,2024,66801556.6,published
-09110-07,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,8035.0,published
-09110-07,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,5234.0,published
-09110-07,09110,09110,CAGDP9,10,Utilities,2024,202594.9,published
-09110-07,09110,09110,CAGDP9,11,Construction,2024,1890314.3,published
-09110-07,09110,09110,CAGDP9,12,Manufacturing,2024,5395520.0,published
-09110-07,09110,09110,CAGDP9,34,Wholesale trade,2024,3124444.7,published
-09110-07,09110,09110,CAGDP9,35,Retail trade,2024,3370735.7,published
-09110-07,09110,09110,CAGDP9,36,Transportation and warehousing,2024,815247.3,published
-09110-07,09110,09110,CAGDP9,45,Information,2024,1907481.7,published
-09110-07,09110,09110,CAGDP9,51,Finance and insurance,2024,12999653.1,published
-09110-07,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,5056355.7,published
-09110-07,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,5398880.0,published
-09110-07,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,1655043.0,published
-09110-07,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,1426506.5,published
-09110-07,09110,09110,CAGDP9,69,Educational services,2024,592460.6,published
-09110-07,09110,09110,CAGDP9,70,Health care and social assistance,2024,5307517.9,published
-09110-07,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,319593.6,published
-09110-07,09110,09110,CAGDP9,79,Accommodation and food services,2024,940908.8,published
-09110-07,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,1312602.0,published
-09110-07,09110,09110,CAGDP9,83,Government and government enterprises,2024,4891846.9,published
-09110-07,09110,09110,CAGDP9,2,Private industries,2024,48732183.6,published
-09110-07,09110,09110,CAGDP9,1,All industry total,2024,53647820.5,published
-09110-07,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,6401.3,published
-09110-07,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,6007.0,published
-09110-07,09110,09110,CAINC5N,300,Utilities,2024,149947.5,published
-09110-07,09110,09110,CAINC5N,400,Construction,2024,2090244.2,published
-09110-07,09110,09110,CAINC5N,500,Manufacturing,2024,3503793.9,published
-09110-07,09110,09110,CAINC5N,600,Wholesale trade,2024,1547837.2,published
-09110-07,09110,09110,CAINC5N,700,Retail trade,2024,1736074.8,published
-09110-07,09110,09110,CAINC5N,800,Transportation and warehousing,2024,837368.1,published
-09110-07,09110,09110,CAINC5N,900,Information,2024,641957.9,published
-09110-07,09110,09110,CAINC5N,1000,Finance and insurance,2024,6426207.4,published
-09110-07,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,636446.8,published
-09110-07,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,5013325.7,published
-09110-07,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,1635262.9,published
-09110-07,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,1431292.9,published
-09110-07,09110,09110,CAINC5N,1500,Educational services,2024,515020.7,published
-09110-07,09110,09110,CAINC5N,1600,Health care and social assistance,2024,5569368.5,published
-09110-07,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,267600.2,published
-09110-07,09110,09110,CAINC5N,1800,Accommodation and food services,2024,942801.5,published
-09110-07,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,1351253.6,published
-09110-07,09110,09110,CAINC5N,2001,Federal civilian,2024,431779.3,published
-09110-07,09110,09110,CAINC5N,2002,Military,2024,38021.6,published
-09110-07,09110,09110,CAINC5N,2011,State government,2024,2701198.9,published
-09110-07,09110,09110,CAINC5N,2012,Local government,2024,2051915.2,published
-09110-07,09110,09110,CAINC5N,81,Farm earnings,2024,17136.8,published
-09110-07,09110,09110,CAINC5N,50,Wages and salaries,2024,27738688.9,published
-09110-07,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,5928615.0,published
-09110-07,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,4055406.9,published
-09110-07,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,34308212.1,published
-09110-07,09110,09110,CAINC5N,2010,State and local,2024,4753114.0,published
-09110-07,09110,09110,CAINC5N,2000,Government and government enterprises,2024,5222914.9,published
-09110-07,09110,09110,CAINC5N,35,Earnings by place of work,2024,39548263.8,published
-09110-07,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,24534602.4,published
-09110-07,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,4513681.2,published
-09110-07,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,3890976.8,published
-09110-07,09110,09110,CAINC4,50,Wages and salaries,2024,27738688.9,published
-09110-07,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,5928615.0,published
-09110-07,09110,09110,CAINC4,70,Proprietors' income 9/,2024,4055406.9,published
-09110-07,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,7468431.1,published
-09110-07,09110,09110,CAINC4,35,Earnings by place of work,2024,39548263.8,published
-09110-07,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,36516714.7,published
-09110-07,09110,09110,CAINC4,20,Population (persons) 3/,2024,507130.2,published
-09110-07,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,-11122684.5,published
-09110-07,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,72006.6,published
-09110-07,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
-09110-07,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
-09110-07,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
-09110-07,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
-09110-07,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
-09110-07,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
-09110-07,09110,09110,CAEMP25N,2010,State and local,2022,0,published
-09110-07,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
-09110-07,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
-09110-07,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
-09110-08,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,13308.1,published
-09110-08,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,4976.7,published
-09110-08,09110,09110,CAGDP2,10,Utilities,2024,52653.1,published
-09110-08,09110,09110,CAGDP2,11,Construction,2024,1014799.7,published
-09110-08,09110,09110,CAGDP2,12,Manufacturing,2024,5032747.3,published
-09110-08,09110,09110,CAGDP2,34,Wholesale trade,2024,1982806.3,published
-09110-08,09110,09110,CAGDP2,35,Retail trade,2024,1666819.1,published
-09110-08,09110,09110,CAGDP2,36,Transportation and warehousing,2024,1769182.7,published
-09110-08,09110,09110,CAGDP2,45,Information,2024,1225203.7,published
-09110-08,09110,09110,CAGDP2,51,Finance and insurance,2024,9157251.7,published
-09110-08,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,4363830.6,published
-09110-08,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,2171815.2,published
-09110-08,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,1054622.6,published
-09110-08,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,778527.1,published
-09110-08,09110,09110,CAGDP2,69,Educational services,2024,486262.7,published
-09110-08,09110,09110,CAGDP2,70,Health care and social assistance,2024,2573150.9,published
-09110-08,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,214891.8,published
-09110-08,09110,09110,CAGDP2,79,Accommodation and food services,2024,911070.8,published
-09110-08,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,774731.0,published
-09110-08,09110,09110,CAGDP2,83,Government and government enterprises,2024,3019114.6,published
-09110-08,09110,09110,CAGDP2,2,Private industries,2024,35248652.2,published
-09110-08,09110,09110,CAGDP2,1,All industry total,2024,38267766.7,published
-09110-08,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,10359.1,published
-09110-08,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,3326.4,published
-09110-08,09110,09110,CAGDP9,10,Utilities,2024,54078.7,published
-09110-08,09110,09110,CAGDP9,11,Construction,2024,988771.7,published
-09110-08,09110,09110,CAGDP9,12,Manufacturing,2024,4175284.4,published
-09110-08,09110,09110,CAGDP9,34,Wholesale trade,2024,1917264.3,published
-09110-08,09110,09110,CAGDP9,35,Retail trade,2024,1784635.4,published
-09110-08,09110,09110,CAGDP9,36,Transportation and warehousing,2024,1325668.8,published
-09110-08,09110,09110,CAGDP9,45,Information,2024,1293445.3,published
-09110-08,09110,09110,CAGDP9,51,Finance and insurance,2024,7189084.2,published
-09110-08,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,3437360.1,published
-09110-08,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,2008460.3,published
-09110-08,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,948802.4,published
-09110-08,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,624835.8,published
-09110-08,09110,09110,CAGDP9,69,Educational services,2024,472951.0,published
-09110-08,09110,09110,CAGDP9,70,Health care and social assistance,2024,2143569.3,published
-09110-08,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,162136.7,published
-09110-08,09110,09110,CAGDP9,79,Accommodation and food services,2024,621355.3,published
-09110-08,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,718417.2,published
-09110-08,09110,09110,CAGDP9,83,Government and government enterprises,2024,2368199.0,published
-09110-08,09110,09110,CAGDP9,2,Private industries,2024,28148709.2,published
-09110-08,09110,09110,CAGDP9,1,All industry total,2024,30554669.5,published
-09110-08,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,8252.8,published
-09110-08,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,3817.7,published
-09110-08,09110,09110,CAINC5N,300,Utilities,2024,40025.5,published
-09110-08,09110,09110,CAINC5N,400,Construction,2024,1093349.6,published
-09110-08,09110,09110,CAINC5N,500,Manufacturing,2024,2711385.8,published
-09110-08,09110,09110,CAINC5N,600,Wholesale trade,2024,949804.9,published
-09110-08,09110,09110,CAINC5N,700,Retail trade,2024,919164.5,published
-09110-08,09110,09110,CAINC5N,800,Transportation and warehousing,2024,1361639.3,published
-09110-08,09110,09110,CAINC5N,900,Information,2024,435305.5,published
-09110-08,09110,09110,CAINC5N,1000,Finance and insurance,2024,3553829.2,published
-09110-08,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,371824.1,published
-09110-08,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,1865028.6,published
-09110-08,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,937462.9,published
-09110-08,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,626932.3,published
-09110-08,09110,09110,CAINC5N,1500,Educational services,2024,411132.0,published
-09110-08,09110,09110,CAINC5N,1600,Health care and social assistance,2024,2249324.0,published
-09110-08,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,135759.3,published
-09110-08,09110,09110,CAINC5N,1800,Accommodation and food services,2024,622605.2,published
-09110-08,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,739572.1,published
-09110-08,09110,09110,CAINC5N,2001,Federal civilian,2024,240740.1,published
-09110-08,09110,09110,CAINC5N,2002,Military,2024,44853.6,published
-09110-08,09110,09110,CAINC5N,2011,State government,2024,1208343.5,published
-09110-08,09110,09110,CAINC5N,2012,Local government,2024,1034535.6,published
-09110-08,09110,09110,CAINC5N,81,Farm earnings,2024,22040.7,published
-09110-08,09110,09110,CAINC5N,50,Wages and salaries,2024,15409082.3,published
-09110-08,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,3293397.0,published
-09110-08,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,3808524.2,published
-09110-08,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,19036215.3,published
-09110-08,09110,09110,CAINC5N,2010,State and local,2024,2242879.1,published
-09110-08,09110,09110,CAINC5N,2000,Government and government enterprises,2024,2528472.8,published
-09110-08,09110,09110,CAINC5N,35,Earnings by place of work,2024,21586728.8,published
-09110-08,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,20334887.0,published
-09110-08,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,6331942.3,published
-09110-08,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,2161471.4,published
-09110-08,09110,09110,CAINC4,50,Wages and salaries,2024,15409082.3,published
-09110-08,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,3293397.0,published
-09110-08,09110,09110,CAINC4,70,Proprietors' income 9/,2024,3808524.2,published
-09110-08,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,4045441.4,published
-09110-08,09110,09110,CAINC4,35,Earnings by place of work,2024,21586728.8,published
-09110-08,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,30712270.6,published
-09110-08,09110,09110,CAINC4,20,Population (persons) 3/,2024,297404.5,published
-09110-08,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,909629.5,published
-09110-08,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,103267.7,published
-09110-08,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
-09110-08,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
-09110-08,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
-09110-08,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
-09110-08,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
-09110-08,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
-09110-08,09110,09110,CAEMP25N,2010,State and local,2022,0,published
-09110-08,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
-09110-08,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
-09110-08,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
-09110-09,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,9989.5,published
-09110-09,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,13531.7,published
-09110-09,09110,09110,CAGDP2,10,Utilities,2024,37116.6,published
-09110-09,09110,09110,CAGDP2,11,Construction,2024,507645.3,published
-09110-09,09110,09110,CAGDP2,12,Manufacturing,2024,1112480.4,published
-09110-09,09110,09110,CAGDP2,34,Wholesale trade,2024,701201.4,published
-09110-09,09110,09110,CAGDP2,35,Retail trade,2024,597227.0,published
-09110-09,09110,09110,CAGDP2,36,Transportation and warehousing,2024,303010.0,published
-09110-09,09110,09110,CAGDP2,45,Information,2024,292248.3,published
-09110-09,09110,09110,CAGDP2,51,Finance and insurance,2024,653031.7,published
-09110-09,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,1937077.8,published
-09110-09,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,436781.6,published
-09110-09,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,21240.9,published
-09110-09,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,151534.6,published
-09110-09,09110,09110,CAGDP2,69,Educational services,2024,68010.2,published
-09110-09,09110,09110,CAGDP2,70,Health care and social assistance,2024,659130.0,published
-09110-09,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,72728.2,published
-09110-09,09110,09110,CAGDP2,79,Accommodation and food services,2024,329819.7,published
-09110-09,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,280577.4,published
-09110-09,09110,09110,CAGDP2,83,Government and government enterprises,2024,2385118.2,published
-09110-09,09110,09110,CAGDP2,2,Private industries,2024,8184382.5,published
-09110-09,09110,09110,CAGDP2,1,All industry total,2024,10569500.7,published
-09110-09,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,7775.9,published
-09110-09,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,9044.6,published
-09110-09,09110,09110,CAGDP9,10,Utilities,2024,38121.5,published
-09110-09,09110,09110,CAGDP9,11,Construction,2024,494625.0,published
-09110-09,09110,09110,CAGDP9,12,Manufacturing,2024,922939.6,published
-09110-09,09110,09110,CAGDP9,34,Wholesale trade,2024,678023.1,published
-09110-09,09110,09110,CAGDP9,35,Retail trade,2024,639440.9,published
-09110-09,09110,09110,CAGDP9,36,Transportation and warehousing,2024,227048.8,published
-09110-09,09110,09110,CAGDP9,45,Information,2024,308526.0,published
-09110-09,09110,09110,CAGDP9,51,Finance and insurance,2024,512675.7,published
-09110-09,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,1525823.2,published
-09110-09,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,403928.8,published
-09110-09,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,19109.6,published
-09110-09,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,121619.7,published
-09110-09,09110,09110,CAGDP9,69,Educational services,2024,66148.4,published
-09110-09,09110,09110,CAGDP9,70,Health care and social assistance,2024,549089.8,published
-09110-09,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,54873.7,published
-09110-09,09110,09110,CAGDP9,79,Accommodation and food services,2024,224938.9,published
-09110-09,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,260182.7,published
-09110-09,09110,09110,CAGDP9,83,Government and government enterprises,2024,1870891.1,published
-09110-09,09110,09110,CAGDP9,2,Private industries,2024,6654684.2,published
-09110-09,09110,09110,CAGDP9,1,All industry total,2024,8465661.0,published
-09110-09,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,6194.9,published
-09110-09,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,10380.3,published
-09110-09,09110,09110,CAINC5N,300,Utilities,2024,28215.0,published
-09110-09,09110,09110,CAINC5N,400,Construction,2024,546939.2,published
-09110-09,09110,09110,CAINC5N,500,Manufacturing,2024,599347.3,published
-09110-09,09110,09110,CAINC5N,600,Wholesale trade,2024,335889.9,published
-09110-09,09110,09110,CAINC5N,700,Retail trade,2024,329339.8,published
-09110-09,09110,09110,CAINC5N,800,Transportation and warehousing,2024,233209.5,published
-09110-09,09110,09110,CAINC5N,900,Information,2024,103833.6,published
-09110-09,09110,09110,CAINC5N,1000,Finance and insurance,2024,253434.5,published
-09110-09,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,94751.1,published
-09110-09,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,375082.7,published
-09110-09,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,18881.2,published
-09110-09,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,122027.8,published
-09110-09,09110,09110,CAINC5N,1500,Educational services,2024,57502.2,published
-09110-09,09110,09110,CAINC5N,1600,Health care and social assistance,2024,576179.5,published
-09110-09,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,45946.5,published
-09110-09,09110,09110,CAINC5N,1800,Accommodation and food services,2024,225391.3,published
-09110-09,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,267844.2,published
-09110-09,09110,09110,CAINC5N,2001,Federal civilian,2024,109347.6,published
-09110-09,09110,09110,CAINC5N,2002,Military,2024,11782.7,published
-09110-09,09110,09110,CAINC5N,2011,State government,2024,1150903.6,published
-09110-09,09110,09110,CAINC5N,2012,Local government,2024,725474.3,published
-09110-09,09110,09110,CAINC5N,81,Farm earnings,2024,16544.5,published
-09110-09,09110,09110,CAINC5N,50,Wages and salaries,2024,4474551.8,published
-09110-09,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,956350.0,published
-09110-09,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,1714819.8,published
-09110-09,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,4230390.6,published
-09110-09,09110,09110,CAINC5N,2010,State and local,2024,1876377.9,published
-09110-09,09110,09110,CAINC5N,2000,Government and government enterprises,2024,1997508.3,published
-09110-09,09110,09110,CAINC5N,35,Earnings by place of work,2024,6244443.4,published
-09110-09,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,10518883.6,published
-09110-09,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2646130.5,published
-09110-09,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,627656.8,published
-09110-09,09110,09110,CAINC4,50,Wages and salaries,2024,4474551.8,published
-09110-09,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,956350.0,published
-09110-09,09110,09110,CAINC4,70,Proprietors' income 9/,2024,1714819.8,published
-09110-09,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,2334861.5,published
-09110-09,09110,09110,CAINC4,35,Earnings by place of work,2024,6244443.4,published
-09110-09,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,15499875.7,published
-09110-09,09110,09110,CAINC4,20,Population (persons) 3/,2024,184659.4,published
-09110-09,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,4902097.0,published
-09110-09,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,83937.7,published
-09110-09,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
-09110-09,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
-09110-09,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
-09110-09,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
-09110-09,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
-09110-09,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
-09110-09,09110,09110,CAEMP25N,2010,State and local,2022,0,published
-09110-09,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
-09110-09,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
-09110-09,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
+09110-10,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,8525.9,published
+09110-10,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,0.0,published
+09110-10,09110,09110,CAGDP2,10,Utilities,2024,60414.3,published
+09110-10,09110,09110,CAGDP2,11,Construction,2024,1079868.5,published
+09110-10,09110,09110,CAGDP2,12,Manufacturing,2024,2674269.6,published
+09110-10,09110,09110,CAGDP2,34,Wholesale trade,2024,1297977.8,published
+09110-10,09110,09110,CAGDP2,35,Retail trade,2024,1519362.5,published
+09110-10,09110,09110,CAGDP2,36,Transportation and warehousing,2024,409401.4,published
+09110-10,09110,09110,CAGDP2,45,Information,2024,795242.0,published
+09110-10,09110,09110,CAGDP2,51,Finance and insurance,2024,1521927.7,published
+09110-10,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,2612447.7,published
+09110-10,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,1365922.1,published
+09110-10,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,784648.2,published
+09110-10,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,557190.3,published
+09110-10,09110,09110,CAGDP2,69,Educational services,2024,123407.7,published
+09110-10,09110,09110,CAGDP2,70,Health care and social assistance,2024,1897158.8,published
+09110-10,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,145259.6,published
+09110-10,09110,09110,CAGDP2,79,Accommodation and food services,2024,645117.5,published
+09110-10,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,530888.8,published
+09110-10,09110,09110,CAGDP2,83,Government and government enterprises,2024,2451711.6,published
+09110-10,09110,09110,CAGDP2,2,Private industries,2024,18029030.8,published
+09110-10,09110,09110,CAGDP2,1,All industry total,2024,20480742.4,published
+09110-10,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,6636.6,published
+09110-10,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,0.0,published
+09110-10,09110,09110,CAGDP9,10,Utilities,2024,62050.0,published
+09110-10,09110,09110,CAGDP9,11,Construction,2024,1052171.6,published
+09110-10,09110,09110,CAGDP9,12,Manufacturing,2024,2218636.3,published
+09110-10,09110,09110,CAGDP9,34,Wholesale trade,2024,1255073.0,published
+09110-10,09110,09110,CAGDP9,35,Retail trade,2024,1626756.0,published
+09110-10,09110,09110,CAGDP9,36,Transportation and warehousing,2024,306769.2,published
+09110-10,09110,09110,CAGDP9,45,Information,2024,839535.5,published
+09110-10,09110,09110,CAGDP9,51,Finance and insurance,2024,1194819.9,published
+09110-10,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,2057807.5,published
+09110-10,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,1263183.2,published
+09110-10,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,705917.0,published
+09110-10,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,447193.7,published
+09110-10,09110,09110,CAGDP9,69,Educational services,2024,120029.4,published
+09110-10,09110,09110,CAGDP9,70,Health care and social assistance,2024,1580432.5,published
+09110-10,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,109598.9,published
+09110-10,09110,09110,CAGDP9,79,Accommodation and food services,2024,439973.7,published
+09110-10,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,492299.5,published
+09110-10,09110,09110,CAGDP9,83,Government and government enterprises,2024,1923127.1,published
+09110-10,09110,09110,CAGDP9,2,Private industries,2024,14864728.2,published
+09110-10,09110,09110,CAGDP9,1,All industry total,2024,16772481.6,published
+09110-10,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,5287.2,published
+09110-10,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,0.0,published
+09110-10,09110,09110,CAINC5N,300,Utilities,2024,45925.3,published
+09110-10,09110,09110,CAINC5N,400,Construction,2024,1163455.0,published
+09110-10,09110,09110,CAINC5N,500,Manufacturing,2024,1440759.1,published
+09110-10,09110,09110,CAINC5N,600,Wholesale trade,2024,621758.0,published
+09110-10,09110,09110,CAINC5N,700,Retail trade,2024,837849.8,published
+09110-10,09110,09110,CAINC5N,800,Transportation and warehousing,2024,315093.0,published
+09110-10,09110,09110,CAINC5N,900,Information,2024,282543.4,published
+09110-10,09110,09110,CAINC5N,1000,Finance and insurance,2024,590643.5,published
+09110-10,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,164577.6,published
+09110-10,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,1172974.5,published
+09110-10,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,697480.3,published
+09110-10,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,448694.2,published
+09110-10,09110,09110,CAINC5N,1500,Educational services,2024,104340.5,published
+09110-10,09110,09110,CAINC5N,1600,Health care and social assistance,2024,1658404.4,published
+09110-10,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,91768.7,published
+09110-10,09110,09110,CAINC5N,1800,Accommodation and food services,2024,440858.7,published
+09110-10,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,506796.0,published
+09110-10,09110,09110,CAINC5N,2001,Federal civilian,2024,143249.3,published
+09110-10,09110,09110,CAINC5N,2002,Military,2024,15248.3,published
+09110-10,09110,09110,CAINC5N,2011,State government,2024,1027644.0,published
+09110-10,09110,09110,CAINC5N,2012,Local government,2024,867137.9,published
+09110-10,09110,09110,CAINC5N,81,Farm earnings,2024,14160.3,published
+09110-10,09110,09110,CAINC5N,50,Wages and salaries,2024,9515797.8,published
+09110-10,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,2033820.0,published
+09110-10,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,2313873.1,published
+09110-10,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,10589209.1,published
+09110-10,09110,09110,CAINC5N,2010,State and local,2024,1894781.9,published
+09110-10,09110,09110,CAINC5N,2000,Government and government enterprises,2024,2053279.5,published
+09110-10,09110,09110,CAINC5N,35,Earnings by place of work,2024,12656648.9,published
+09110-10,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,12534252.9,published
+09110-10,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2477143.8,published
+09110-10,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1334805.3,published
+09110-10,09110,09110,CAINC4,50,Wages and salaries,2024,9515797.8,published
+09110-10,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,2033820.0,published
+09110-10,09110,09110,CAINC4,70,Proprietors' income 9/,2024,2313873.1,published
+09110-10,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,3527091.1,published
+09110-10,09110,09110,CAINC4,35,Earnings by place of work,2024,12656648.9,published
+09110-10,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,18538487.7,published
+09110-10,09110,09110,CAINC4,20,Population (persons) 3/,2024,238171.2,published
+09110-10,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,1212409.2,published
+09110-10,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,77836.8,published
+09110-10,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
+09110-10,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
+09110-10,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
+09110-10,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
+09110-10,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
+09110-10,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
+09110-10,09110,09110,CAEMP25N,2010,State and local,2022,0,published
+09110-10,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
+09110-10,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
+09110-10,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
+09110-11,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,668.2,published
+09110-11,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,0.0,published
+09110-11,09110,09110,CAGDP2,10,Utilities,2024,146418.9,published
+09110-11,09110,09110,CAGDP2,11,Construction,2024,638521.5,published
+09110-11,09110,09110,CAGDP2,12,Manufacturing,2024,3532848.1,published
+09110-11,09110,09110,CAGDP2,34,Wholesale trade,2024,1544784.3,published
+09110-11,09110,09110,CAGDP2,35,Retail trade,2024,1198182.7,published
+09110-11,09110,09110,CAGDP2,36,Transportation and warehousing,2024,1650868.9,published
+09110-11,09110,09110,CAGDP2,45,Information,2024,1057576.1,published
+09110-11,09110,09110,CAGDP2,51,Finance and insurance,2024,18555564.9,published
+09110-11,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,3917399.7,published
+09110-11,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,4013724.8,published
+09110-11,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,1193720.1,published
+09110-11,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,1048855.4,published
+09110-11,09110,09110,CAGDP2,69,Educational services,2024,682692.3,published
+09110-11,09110,09110,CAGDP2,70,Health care and social assistance,2024,4498925.8,published
+09110-11,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,290105.8,published
+09110-11,09110,09110,CAGDP2,79,Accommodation and food services,2024,682419.0,published
+09110-11,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,819668.4,published
+09110-11,09110,09110,CAGDP2,83,Government and government enterprises,2024,3679798.5,published
+09110-11,09110,09110,CAGDP2,2,Private industries,2024,45472946.3,published
+09110-11,09110,09110,CAGDP2,1,All industry total,2024,49152744.8,published
+09110-11,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,520.1,published
+09110-11,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,0.0,published
+09110-11,09110,09110,CAGDP9,10,Utilities,2024,150383.1,published
+09110-11,09110,09110,CAGDP9,11,Construction,2024,622144.5,published
+09110-11,09110,09110,CAGDP9,12,Manufacturing,2024,2930933.1,published
+09110-11,09110,09110,CAGDP9,34,Wholesale trade,2024,1493721.2,published
+09110-11,09110,09110,CAGDP9,35,Retail trade,2024,1282874.2,published
+09110-11,09110,09110,CAGDP9,36,Transportation and warehousing,2024,1237015.0,published
+09110-11,09110,09110,CAGDP9,45,Information,2024,1116481.1,published
+09110-11,09110,09110,CAGDP9,51,Finance and insurance,2024,14567418.7,published
+09110-11,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,3085709.4,published
+09110-11,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,3711829.2,published
+09110-11,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,1073942.9,published
+09110-11,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,841797.8,published
+09110-11,09110,09110,CAGDP9,69,Educational services,2024,664003.2,published
+09110-11,09110,09110,CAGDP9,70,Health care and social assistance,2024,3747840.5,published
+09110-11,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,218886.0,published
+09110-11,09110,09110,CAGDP9,79,Accommodation and food services,2024,465413.5,published
+09110-11,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,760088.2,published
+09110-11,09110,09110,CAGDP9,83,Government and government enterprises,2024,2886440.7,published
+09110-11,09110,09110,CAGDP9,2,Private industries,2024,35771138.3,published
+09110-11,09110,09110,CAGDP9,1,All industry total,2024,38712026.8,published
+09110-11,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,414.4,published
+09110-11,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,0.0,published
+09110-11,09110,09110,CAINC5N,300,Utilities,2024,111303.8,published
+09110-11,09110,09110,CAINC5N,400,Construction,2024,687945.8,published
+09110-11,09110,09110,CAINC5N,500,Manufacturing,2024,1903317.1,published
+09110-11,09110,09110,CAINC5N,600,Wholesale trade,2024,739983.4,published
+09110-11,09110,09110,CAINC5N,700,Retail trade,2024,660735.7,published
+09110-11,09110,09110,CAINC5N,800,Transportation and warehousing,2024,1270579.9,published
+09110-11,09110,09110,CAINC5N,900,Information,2024,375748.7,published
+09110-11,09110,09110,CAINC5N,1000,Finance and insurance,2024,7201211.7,published
+09110-11,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,538263.9,published
+09110-11,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,3446753.5,published
+09110-11,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,1061107.8,published
+09110-11,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,844622.3,published
+09110-11,09110,09110,CAINC5N,1500,Educational services,2024,577212.1,published
+09110-11,09110,09110,CAINC5N,1600,Health care and social assistance,2024,3932743.2,published
+09110-11,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,183276.3,published
+09110-11,09110,09110,CAINC5N,1800,Accommodation and food services,2024,466349.7,published
+09110-11,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,782470.2,published
+09110-11,09110,09110,CAINC5N,2001,Federal civilian,2024,258023.7,published
+09110-11,09110,09110,CAINC5N,2002,Military,2024,25050.7,published
+09110-11,09110,09110,CAINC5N,2011,State government,2024,1531354.0,published
+09110-11,09110,09110,CAINC5N,2012,Local government,2024,1267359.4,published
+09110-11,09110,09110,CAINC5N,81,Farm earnings,2024,1106.7,published
+09110-11,09110,09110,CAINC5N,50,Wages and salaries,2024,18942863.0,published
+09110-11,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,4048675.2,published
+09110-11,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,2266523.1,published
+09110-11,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,24784039.4,published
+09110-11,09110,09110,CAINC5N,2010,State and local,2024,2798713.3,published
+09110-11,09110,09110,CAINC5N,2000,Government and government enterprises,2024,3081787.8,published
+09110-11,09110,09110,CAINC5N,35,Earnings by place of work,2024,27866933.9,published
+09110-11,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,11702642.7,published
+09110-11,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,3192460.4,published
+09110-11,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,2657163.8,published
+09110-11,09110,09110,CAINC4,50,Wages and salaries,2024,18942863.0,published
+09110-11,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,4048675.2,published
+09110-11,09110,09110,CAINC4,70,Proprietors' income 9/,2024,2266523.1,published
+09110-11,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,3616144.5,published
+09110-11,09110,09110,CAINC4,35,Earnings by place of work,2024,27866933.9,published
+09110-11,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,18511247.6,published
+09110-11,09110,09110,CAINC4,20,Population (persons) 3/,2024,237710.4,published
+09110-11,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,-13507127.3,published
+09110-11,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,77873.1,published
+09110-11,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
+09110-11,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
+09110-11,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
+09110-11,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
+09110-11,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
+09110-11,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
+09110-11,09110,09110,CAEMP25N,2010,State and local,2022,0,published
+09110-11,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
+09110-11,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
+09110-11,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
+09110-12,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,12903.7,published
+09110-12,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,5048.0,published
+09110-12,09110,09110,CAGDP2,10,Utilities,2024,38076.5,published
+09110-12,09110,09110,CAGDP2,11,Construction,2024,682735.5,published
+09110-12,09110,09110,CAGDP2,12,Manufacturing,2024,1988913.9,published
+09110-12,09110,09110,CAGDP2,34,Wholesale trade,2024,1168977.4,published
+09110-12,09110,09110,CAGDP2,35,Retail trade,2024,1007348.3,published
+09110-12,09110,09110,CAGDP2,36,Transportation and warehousing,2024,549975.7,published
+09110-12,09110,09110,CAGDP2,45,Information,2024,755229.9,published
+09110-12,09110,09110,CAGDP2,51,Finance and insurance,2024,3756938.7,published
+09110-12,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,2501793.9,published
+09110-12,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,1096064.8,published
+09110-12,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,641112.5,published
+09110-12,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,485933.6,published
+09110-12,09110,09110,CAGDP2,69,Educational services,2024,165834.2,published
+09110-12,09110,09110,CAGDP2,70,Health care and social assistance,2024,1311258.8,published
+09110-12,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,123203.0,published
+09110-12,09110,09110,CAGDP2,79,Accommodation and food services,2024,548677.7,published
+09110-12,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,479785.4,published
+09110-12,09110,09110,CAGDP2,83,Government and government enterprises,2024,2154046.5,published
+09110-12,09110,09110,CAGDP2,2,Private industries,2024,17319812.0,published
+09110-12,09110,09110,CAGDP2,1,All industry total,2024,19473858.5,published
+09110-12,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,10044.3,published
+09110-12,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,3374.1,published
+09110-12,09110,09110,CAGDP9,10,Utilities,2024,39107.4,published
+09110-12,09110,09110,CAGDP9,11,Construction,2024,665224.4,published
+09110-12,09110,09110,CAGDP9,12,Manufacturing,2024,1650049.3,published
+09110-12,09110,09110,CAGDP9,34,Wholesale trade,2024,1130336.6,published
+09110-12,09110,09110,CAGDP9,35,Retail trade,2024,1078551.0,published
+09110-12,09110,09110,CAGDP9,36,Transportation and warehousing,2024,412103.1,published
+09110-12,09110,09110,CAGDP9,45,Information,2024,797294.8,published
+09110-12,09110,09110,CAGDP9,51,Finance and insurance,2024,2949460.2,published
+09110-12,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,1970646.3,published
+09110-12,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,1013623.4,published
+09110-12,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,576783.6,published
+09110-12,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,390004.1,published
+09110-12,09110,09110,CAGDP9,69,Educational services,2024,161294.4,published
+09110-12,09110,09110,CAGDP9,70,Health care and social assistance,2024,1092347.1,published
+09110-12,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,92957.2,published
+09110-12,09110,09110,CAGDP9,79,Accommodation and food services,2024,374201.2,published
+09110-12,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,444910.6,published
+09110-12,09110,09110,CAGDP9,83,Government and government enterprises,2024,1689638.0,published
+09110-12,09110,09110,CAGDP9,2,Private industries,2024,13991839.1,published
+09110-12,09110,09110,CAGDP9,1,All industry total,2024,15673336.8,published
+09110-12,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,8002.1,published
+09110-12,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,3872.4,published
+09110-12,09110,09110,CAINC5N,300,Utilities,2024,28944.8,published
+09110-12,09110,09110,CAINC5N,400,Construction,2024,735582.1,published
+09110-12,09110,09110,CAINC5N,500,Manufacturing,2024,1071524.7,published
+09110-12,09110,09110,CAINC5N,600,Wholesale trade,2024,559964.2,published
+09110-12,09110,09110,CAINC5N,700,Retail trade,2024,555500.5,published
+09110-12,09110,09110,CAINC5N,800,Transportation and warehousing,2024,423285.1,published
+09110-12,09110,09110,CAINC5N,900,Information,2024,268327.4,published
+09110-12,09110,09110,CAINC5N,1000,Finance and insurance,2024,1458026.8,published
+09110-12,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,181821.8,published
+09110-12,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,941236.8,published
+09110-12,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,569890.2,published
+09110-12,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,391312.6,published
+09110-12,09110,09110,CAINC5N,1500,Educational services,2024,140211.8,published
+09110-12,09110,09110,CAINC5N,1600,Health care and social assistance,2024,1146238.9,published
+09110-12,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,77834.3,published
+09110-12,09110,09110,CAINC5N,1800,Accommodation and food services,2024,374954.0,published
+09110-12,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,458011.7,published
+09110-12,09110,09110,CAINC5N,2001,Federal civilian,2024,193259.0,published
+09110-12,09110,09110,CAINC5N,2002,Military,2024,28120.2,published
+09110-12,09110,09110,CAINC5N,2011,State government,2024,940072.5,published
+09110-12,09110,09110,CAINC5N,2012,Local government,2024,642536.8,published
+09110-12,09110,09110,CAINC5N,81,Farm earnings,2024,21371.5,published
+09110-12,09110,09110,CAINC5N,50,Wages and salaries,2024,7925484.2,published
+09110-12,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,1693920.9,published
+09110-12,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,2272201.5,published
+09110-12,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,9394542.1,published
+09110-12,09110,09110,CAINC5N,2010,State and local,2024,1582609.3,published
+09110-12,09110,09110,CAINC5N,2000,Government and government enterprises,2024,1803988.5,published
+09110-12,09110,09110,CAINC5N,35,Earnings by place of work,2024,11219902.1,published
+09110-12,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,12531359.6,published
+09110-12,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,3791095.2,published
+09110-12,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1111727.9,published
+09110-12,09110,09110,CAINC4,50,Wages and salaries,2024,7925484.2,published
+09110-12,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,1693920.9,published
+09110-12,09110,09110,CAINC4,70,Proprietors' income 9/,2024,2272201.5,published
+09110-12,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,2382028.0,published
+09110-12,09110,09110,CAINC4,35,Earnings by place of work,2024,11219902.1,published
+09110-12,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,18704482.8,published
+09110-12,09110,09110,CAINC4,20,Population (persons) 3/,2024,180647.3,published
+09110-12,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,2423185.4,published
+09110-12,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,103541.4,published
+09110-12,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
+09110-12,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
+09110-12,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
+09110-12,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
+09110-12,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
+09110-12,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
+09110-12,09110,09110,CAEMP25N,2010,State and local,2022,0,published
+09110-12,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
+09110-12,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
+09110-12,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
+09110-13,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,1985.7,published
+09110-13,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,8669.8,published
+09110-13,09110,09110,CAGDP2,10,Utilities,2024,8113.6,published
+09110-13,09110,09110,CAGDP2,11,Construction,2024,740549.6,published
+09110-13,09110,09110,CAGDP2,12,Manufacturing,2024,3804012.0,published
+09110-13,09110,09110,CAGDP2,34,Wholesale trade,2024,1644162.3,published
+09110-13,09110,09110,CAGDP2,35,Retail trade,2024,1245483.3,published
+09110-13,09110,09110,CAGDP2,36,Transportation and warehousing,2024,459585.7,published
+09110-13,09110,09110,CAGDP2,45,Information,2024,532502.1,published
+09110-13,09110,09110,CAGDP2,51,Finance and insurance,2024,2061937.5,published
+09110-13,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,2085888.1,published
+09110-13,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,1675957.4,published
+09110-13,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,277782.7,published
+09110-13,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,533070.6,published
+09110-13,09110,09110,CAGDP2,69,Educational services,2024,142675.7,published
+09110-13,09110,09110,CAGDP2,70,Health care and social assistance,2024,1373091.8,published
+09110-13,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,99518.6,published
+09110-13,09110,09110,CAGDP2,79,Accommodation and food services,2024,477632.3,published
+09110-13,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,454524.2,published
+09110-13,09110,09110,CAGDP2,83,Government and government enterprises,2024,1137513.0,published
+09110-13,09110,09110,CAGDP2,2,Private industries,2024,17627143.5,published
+09110-13,09110,09110,CAGDP2,1,All industry total,2024,18764656.5,published
+09110-13,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,1545.6,published
+09110-13,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,5794.9,published
+09110-13,09110,09110,CAGDP9,10,Utilities,2024,8333.3,published
+09110-13,09110,09110,CAGDP9,11,Construction,2024,721555.7,published
+09110-13,09110,09110,CAGDP9,12,Manufacturing,2024,3155896.9,published
+09110-13,09110,09110,CAGDP9,34,Wholesale trade,2024,1589814.2,published
+09110-13,09110,09110,CAGDP9,35,Retail trade,2024,1333518.2,published
+09110-13,09110,09110,CAGDP9,36,Transportation and warehousing,2024,344372.8,published
+09110-13,09110,09110,CAGDP9,45,Information,2024,562161.4,published
+09110-13,09110,09110,CAGDP9,51,Finance and insurance,2024,1618765.4,published
+09110-13,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,1643040.1,published
+09110-13,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,1549898.9,published
+09110-13,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,249910.1,published
+09110-13,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,427835.6,published
+09110-13,09110,09110,CAGDP9,69,Educational services,2024,138769.9,published
+09110-13,09110,09110,CAGDP9,70,Health care and social assistance,2024,1143857.3,published
+09110-13,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,75087.2,published
+09110-13,09110,09110,CAGDP9,79,Accommodation and food services,2024,325747.9,published
+09110-13,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,421485.6,published
+09110-13,09110,09110,CAGDP9,83,Government and government enterprises,2024,892267.3,published
+09110-13,09110,09110,CAGDP9,2,Private industries,2024,14429972.6,published
+09110-13,09110,09110,CAGDP9,1,All industry total,2024,15358492.7,published
+09110-13,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,1231.4,published
+09110-13,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,6650.7,published
+09110-13,09110,09110,CAINC5N,300,Utilities,2024,6167.8,published
+09110-13,09110,09110,CAINC5N,400,Construction,2024,797871.3,published
+09110-13,09110,09110,CAINC5N,500,Manufacturing,2024,2049406.3,published
+09110-13,09110,09110,CAINC5N,600,Wholesale trade,2024,787587.5,published
+09110-13,09110,09110,CAINC5N,700,Retail trade,2024,686819.6,published
+09110-13,09110,09110,CAINC5N,800,Transportation and warehousing,2024,353716.9,published
+09110-13,09110,09110,CAINC5N,900,Information,2024,189193.9,published
+09110-13,09110,09110,CAINC5N,1000,Finance and insurance,2024,800215.4,published
+09110-13,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,148776.4,published
+09110-13,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,1439214.8,published
+09110-13,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,246923.3,published
+09110-13,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,429271.1,published
+09110-13,09110,09110,CAINC5N,1500,Educational services,2024,120631.4,published
+09110-13,09110,09110,CAINC5N,1600,Health care and social assistance,2024,1200290.4,published
+09110-13,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,62871.6,published
+09110-13,09110,09110,CAINC5N,1800,Accommodation and food services,2024,326403.2,published
+09110-13,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,433896.9,published
+09110-13,09110,09110,CAINC5N,2001,Federal civilian,2024,77987.3,published
+09110-13,09110,09110,CAINC5N,2002,Military,2024,18416.7,published
+09110-13,09110,09110,CAINC5N,2011,State government,2024,486025.9,published
+09110-13,09110,09110,CAINC5N,2012,Local government,2024,370223.8,published
+09110-13,09110,09110,CAINC5N,81,Farm earnings,2024,3288.7,published
+09110-13,09110,09110,CAINC5N,50,Wages and salaries,2024,8016154.6,published
+09110-13,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,1713299.9,published
+09110-13,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,1369622.1,published
+09110-13,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,10087139.9,published
+09110-13,09110,09110,CAINC5N,2010,State and local,2024,856249.7,published
+09110-13,09110,09110,CAINC5N,2000,Government and government enterprises,2024,952653.7,published
+09110-13,09110,09110,CAINC5N,35,Earnings by place of work,2024,11043082.3,published
+09110-13,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,10138593.5,published
+09110-13,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,2053089.0,published
+09110-13,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,1124446.5,published
+09110-13,09110,09110,CAINC4,50,Wages and salaries,2024,8016154.6,published
+09110-13,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,1713299.9,published
+09110-13,09110,09110,CAINC4,70,Proprietors' income 9/,2024,1369622.1,published
+09110-13,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,2294695.3,published
+09110-13,09110,09110,CAINC4,35,Earnings by place of work,2024,11043082.3,published
+09110-13,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,14486377.8,published
+09110-13,09110,09110,CAINC4,20,Population (persons) 3/,2024,175308.9,published
+09110-13,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,219957.7,published
+09110-13,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,82633.5,published
+09110-13,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
+09110-13,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
+09110-13,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
+09110-13,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
+09110-13,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
+09110-13,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
+09110-13,09110,09110,CAEMP25N,2010,State and local,2022,0,published
+09110-13,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
+09110-13,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
+09110-13,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
+09110-14,09110,09110,CAGDP2,3,"Agriculture, forestry, fishing and hunting",2024,9536.6,published
+09110-14,09110,09110,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,12621.3,published
+09110-14,09110,09110,CAGDP2,10,Utilities,2024,34000.6,published
+09110-14,09110,09110,CAGDP2,11,Construction,2024,320844.0,published
+09110-14,09110,09110,CAGDP2,12,Manufacturing,2024,648762.4,published
+09110-14,09110,09110,CAGDP2,34,Wholesale trade,2024,259360.2,published
+09110-14,09110,09110,CAGDP2,35,Retail trade,2024,441879.1,published
+09110-14,09110,09110,CAGDP2,36,Transportation and warehousing,2024,90356.2,published
+09110-14,09110,09110,CAGDP2,45,Information,2024,183746.0,published
+09110-14,09110,09110,CAGDP2,51,Finance and insurance,2024,472504.1,published
+09110-14,09110,09110,CAGDP2,56,Real estate and rental and leasing,2024,1602572.6,published
+09110-14,09110,09110,CAGDP2,60,"Professional, scientific, and technical services",2024,294916.8,published
+09110-14,09110,09110,CAGDP2,64,Management of companies and enterprises,2024,18230.6,published
+09110-14,09110,09110,CAGDP2,65,Administrative and support and waste management and remediation services,2024,82397.1,published
+09110-14,09110,09110,CAGDP2,69,Educational services,2024,48799.0,published
+09110-14,09110,09110,CAGDP2,70,Health care and social assistance,2024,523015.8,published
+09110-14,09110,09110,CAGDP2,76,"Arts, entertainment, and recreation",2024,53114.0,published
+09110-14,09110,09110,CAGDP2,79,Accommodation and food services,2024,266664.5,published
+09110-14,09110,09110,CAGDP2,82,Other services (except government and government enterprises),2024,185933.2,published
+09110-14,09110,09110,CAGDP2,83,Government and government enterprises,2024,2217567.4,published
+09110-14,09110,09110,CAGDP2,2,Private industries,2024,5549254.3,published
+09110-14,09110,09110,CAGDP2,1,All industry total,2024,7766821.8,published
+09110-14,09110,09110,CAGDP9,3,"Agriculture, forestry, fishing and hunting",2024,7423.3,published
+09110-14,09110,09110,CAGDP9,6,"Mining, quarrying, and oil and gas extraction",2024,8436.1,published
+09110-14,09110,09110,CAGDP9,10,Utilities,2024,34921.2,published
+09110-14,09110,09110,CAGDP9,11,Construction,2024,312614.9,published
+09110-14,09110,09110,CAGDP9,12,Manufacturing,2024,538228.4,published
+09110-14,09110,09110,CAGDP9,34,Wholesale trade,2024,250787.0,published
+09110-14,09110,09110,CAGDP9,35,Retail trade,2024,473112.5,published
+09110-14,09110,09110,CAGDP9,36,Transportation and warehousing,2024,67705.0,published
+09110-14,09110,09110,CAGDP9,45,Information,2024,193980.3,published
+09110-14,09110,09110,CAGDP9,51,Finance and insurance,2024,370948.8,published
+09110-14,09110,09110,CAGDP9,56,Real estate and rental and leasing,2024,1262335.7,published
+09110-14,09110,09110,CAGDP9,60,"Professional, scientific, and technical services",2024,272734.4,published
+09110-14,09110,09110,CAGDP9,64,Management of companies and enterprises,2024,16401.3,published
+09110-14,09110,09110,CAGDP9,65,Administrative and support and waste management and remediation services,2024,66130.8,published
+09110-14,09110,09110,CAGDP9,69,Educational services,2024,47463.1,published
+09110-14,09110,09110,CAGDP9,70,Health care and social assistance,2024,435699.6,published
+09110-14,09110,09110,CAGDP9,76,"Arts, entertainment, and recreation",2024,40074.7,published
+09110-14,09110,09110,CAGDP9,79,Accommodation and food services,2024,181866.7,published
+09110-14,09110,09110,CAGDP9,82,Other services (except government and government enterprises),2024,172418.1,published
+09110-14,09110,09110,CAGDP9,83,Government and government enterprises,2024,1739463.9,published
+09110-14,09110,09110,CAGDP9,2,Private industries,2024,4477898.8,published
+09110-14,09110,09110,CAGDP9,1,All industry total,2024,6151813.1,published
+09110-14,09110,09110,CAINC5N,100,"Forestry, fishing, and related activities",2024,5914.0,published
+09110-14,09110,09110,CAINC5N,200,"Mining, quarrying, and oil and gas extraction",2024,9681.9,published
+09110-14,09110,09110,CAINC5N,300,Utilities,2024,25846.4,published
+09110-14,09110,09110,CAINC5N,400,Construction,2024,345678.8,published
+09110-14,09110,09110,CAINC5N,500,Manufacturing,2024,349519.8,published
+09110-14,09110,09110,CAINC5N,600,Wholesale trade,2024,124238.9,published
+09110-14,09110,09110,CAINC5N,700,Retail trade,2024,243673.4,published
+09110-14,09110,09110,CAINC5N,800,Transportation and warehousing,2024,69542.1,published
+09110-14,09110,09110,CAINC5N,900,Information,2024,65283.5,published
+09110-14,09110,09110,CAINC5N,1000,Finance and insurance,2024,183373.7,published
+09110-14,09110,09110,CAINC5N,1100,Real estate and rental and leasing,2024,69582.4,published
+09110-14,09110,09110,CAINC5N,1200,"Professional, scientific, and technical services",2024,253257.4,published
+09110-14,09110,09110,CAINC5N,1300,Management of companies and enterprises,2024,16205.3,published
+09110-14,09110,09110,CAINC5N,1400,Administrative and support and waste management and remediation services,2024,66352.7,published
+09110-14,09110,09110,CAINC5N,1500,Educational services,2024,41259.3,published
+09110-14,09110,09110,CAINC5N,1600,Health care and social assistance,2024,457195.1,published
+09110-14,09110,09110,CAINC5N,1700,"Arts, entertainment, and recreation",2024,33555.1,published
+09110-14,09110,09110,CAINC5N,1800,Accommodation and food services,2024,182232.5,published
+09110-14,09110,09110,CAINC5N,1900,Other services (except government and government enterprises),2024,177495.2,published
+09110-14,09110,09110,CAINC5N,2001,Federal civilian,2024,109347.6,published
+09110-14,09110,09110,CAINC5N,2002,Military,2024,7822.2,published
+09110-14,09110,09110,CAINC5N,2011,State government,2024,1075349.7,published
+09110-14,09110,09110,CAINC5N,2012,Local government,2024,664667.0,published
+09110-14,09110,09110,CAINC5N,81,Farm earnings,2024,15794.8,published
+09110-14,09110,09110,CAINC5N,50,Wages and salaries,2024,3222023.4,published
+09110-14,09110,09110,CAINC5N,60,Supplements to wages and salaries,2024,688646.0,published
+09110-14,09110,09110,CAINC5N,70,Proprietors' income 7/,2024,1356531.2,published
+09110-14,09110,09110,CAINC5N,90,Private nonfarm earnings,2024,2719887.5,published
+09110-14,09110,09110,CAINC5N,2010,State and local,2024,1740016.7,published
+09110-14,09110,09110,CAINC5N,2000,Government and government enterprises,2024,1857186.5,published
+09110-14,09110,09110,CAINC5N,35,Earnings by place of work,2024,4592868.8,published
+09110-14,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2024,8481524.2,published
+09110-14,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2024,1977965.6,published
+09110-14,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2024,451961.5,published
+09110-14,09110,09110,CAINC4,50,Wages and salaries,2024,3222023.4,published
+09110-14,09110,09110,CAINC4,60,Supplements to wages and salaries,2024,688646.0,published
+09110-14,09110,09110,CAINC4,70,Proprietors' income 9/,2024,1356531.2,published
+09110-14,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2024,2028775.1,published
+09110-14,09110,09110,CAINC4,35,Earnings by place of work,2024,4592868.8,published
+09110-14,09110,09110,CAINC4,10,Personal income (thousands of dollars),2024,12488264.9,published
+09110-14,09110,09110,CAINC4,20,Population (persons) 3/,2024,157356.2,published
+09110-14,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2024,4340616.9,published
+09110-14,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2024,79363.0,published
+09110-14,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2022,0,published
+09110-14,09110,09110,CAINC35,2200,Medical benefits,2022,0,published
+09110-14,09110,09110,CAINC35,2300,Income maintenance benefits,2022,0,published
+09110-14,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2022,0,published
+09110-14,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2022,0,published
+09110-14,09110,09110,CAEMP25N,90,Private nonfarm employment,2022,0,published
+09110-14,09110,09110,CAEMP25N,2010,State and local,2022,0,published
+09110-14,09110,09110,CAEMP25N,2000,Government and government enterprises,2022,0,published
+09110-14,09110,09110,CAEMP25N,10,Total employment (number of jobs),2022,0,published
+09110-14,09110,09110,CAEMP25N,20,Wage and salary employment,2022,0,published
 09120-01,09120,09120,CAGDP2,6,"Mining, quarrying, and oil and gas extraction",2024,20967.0,published
 09120-01,09120,09120,CAGDP2,10,Utilities,2024,478236.7,published
 09120-01,09120,09120,CAGDP2,12,Manufacturing,2024,1404485.1,published

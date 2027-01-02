@@ -1,0 +1,46 @@
+flag,op,a,b,name,note
+ORL,new_sd,09110-01-20201-01;09110-01-20201-02;09110-01-20201-04;09110-01-20201-08,25540-D10,Hartford: North End & Downtown,Hartford review: P-SD-HN
+ORL,new_sd,09130-07;25540-SD005-02;25540-SD005-03;25540-SD005-05;25540-SD005-06,25540-D13,"Clinton, Old Saybrook & Old Lyme",Hartford review: P-SD-SH
+ORL,move_c,09110-02-20202-09,25540-SD019,,Hartford review
+ORL,rename,subdistrict,25540-SD013,Hartford: South End & Frog Hollow,Hartford review
+ORL,rename,subdistrict,25540-SD019,Manchester & South Windsor,Hartford review
+ORL,rename,subdistrict,25540-SD023,"Vernon, Tolland & Ellington",Hartford review
+ORL,rename,subdistrict,25540-SD026,"Haddam, East Hampton & Durham",Hartford review
+ORL,move_sd,25540-SD011,25540-D10,,Hartford review
+ORL,move_sd,25540-SD012,25540-D10,,Hartford review
+ORL,move_sd,NEWSD1,25540-D10,,Hartford review
+ORL,move_sd,NEWSD2,25540-D13,,Hartford review
+ORL,new_d,25540-SD017;25540-SD018;25540-SD019,,"East Hartford, Manchester & Glastonbury",Hartford review: P-D-EH
+ORL,new_d,25540-SD014;25540-SD015;25540-SD016,,"New Britain, Wethersfield & Southington",Hartford review: P-D-NB
+ORL,rename,district,25540-D10,"Hartford, West Hartford & Windsor",Hartford review
+ORL,rename,district,25540-D11,Farmington Valley & Enfield,Hartford review
+ORL,rename,district,25540-D12,"Vernon, Tolland & Storrs",Hartford review
+ORL,rename,community,09110-01-20207-04,West Hartford (Corbins Corner),Hartford naming pass
+ORL,rename,community,09110-01-20207-05,West Hartford (Elmwood),Hartford naming pass
+ORL,rename,community,25540-SD011-01,West Hartford (Bishops Corner),Hartford naming pass
+ORL,rename,community,09110-02-20202-07,Bloomfield,Hartford naming pass
+ORL,rename,community,09110-01-20201-02,Hartford North End,Hartford naming pass (check)
+ORL,rename,community,09110-03-20206-05,Plantsville & Milldale,Hartford naming pass
+ORL,rename,community,09110-03-20206-06,Southington Center,Hartford naming pass
+ORL,rename,community,09110-03-20206-07,Southington (Queen Street),Hartford naming pass (check)
+ORL,rename,community,09110-03-20206-02,New Britain (Little Poland),Hartford naming pass (check)
+ORL,rename,community,25540-SD002-01,New Britain (Corbin Avenue),Hartford naming pass (check)
+ORL,rename,community,25540-SD002-02,Belvedere & Stanley Quarter,Hartford naming pass (check)
+ORL,rename,community,25540-SD002-03,New Britain (Walnut Hill Park),Hartford naming pass (check)
+ORL,rename,community,25540-SD002-04,Downtown New Britain,Hartford naming pass (check)
+ORL,rename,community,09110-02-20204-02,East Hartford (Burnside),Hartford naming pass (check)
+ORL,rename,community,09110-02-20204-05,East Hartford Center,Hartford naming pass (check)
+ORL,rename,community,09110-02-20204-06,East Hartford (Silver Lane),Hartford naming pass
+ORL,rename,community,09110-01-20205-04,South Glastonbury & Buckingham,Hartford naming pass (check)
+ORL,rename,community,09110-02-20204-03,Buckland & Highland Park,Hartford naming pass (check)
+ORL,rename,community,09110-02-20204-04,Manchester,Hartford naming pass
+ORL,rename,community,25540-SD010-03,Weatogue,Hartford naming pass (check)
+ORL,rename,community,25540-SD010-04,Simsbury & North Granby,Hartford naming pass (check)
+ORL,rename,community,25540-SD010-05,Granby & East Granby,Hartford naming pass (check)
+ORL,rename,community,25540-SD010-02,Avon,Hartford naming pass
+ORL,rename,community,09110-02-20202-03,North Thompsonville,Hartford naming pass (check)
+ORL,rename,community,09110-02-20202-10,Bradley International Airport,Hartford naming pass
+ORL,rename,community,09110-02-20207-03,Bradley Air National Guard Base,Hartford naming pass
+ORL,rename,community,09130-03,Downtown Middletown & Wesleyan,Hartford naming pass
+ORL,rename,community,25540-SD004-01,Middletown (Westfield),Hartford naming pass (check)
+ORL,rename,community,25540-SD004-04,Middletown (South Farms),Hartford naming pass (check)
