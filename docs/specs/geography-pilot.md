@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.57 (2027-01-02): the Buffalo review
+
+Source: the metro-by-metro review of Buffalo-Cheektowaga, NY (`regions/pilot/buf_review/`: diagnostics, draft builder,
+naming pass, review page https://claude.ai/artifact/QTGhzbQx9yXd54CZFPJb7W). Districts, sub-districts and names only (no
+sub-metros, owner 2027-01-01). The owner asked for all three first-pass proposals to be drafted and saved the verdict
+"draft, all names". Edits in `regions/pilot/out88/edits/a_buffalo.csv` (`buf_review/to_edits.py`), checked and applied by
+`fix88.py` (45 edits, 0 errors, no new flags).
+
+**What changed**
+- **Districts (5, was 3):** Amherst, Cheektowaga & Southtowns (565k) and Buffalo, Kenmore & Tonawanda (382k) redrawn as
+  Buffalo (275k, D+52, the city; vote spread 23.4, East Side against South Buffalo), Amherst, Tonawanda & Grand Island
+  (233k, D+16, with Kenmore), Cheektowaga, Lancaster & Clarence (189k, with Depew and Alden) and Southtowns (249k: West
+  Seneca, Lackawanna, Hamburg, Orchard Park, East Aurora, Evans, Springville); Niagara County (209k) unchanged. (Splitting
+  the Southtowns left a rural district of 94k and was not drafted.)
+- **Sub-districts (14, was 13):** Buffalo: East Side & South Buffalo (155k) into Buffalo: East Side (80k, D+76) and
+  Buffalo: Downtown & South Buffalo (76k; named after the naming pass found Downtown and Larkinville in it). (Splitting
+  Amherst was tested; one half came out long and thin.)
+- **Names:** 38 community names replaced, of 44 (43 briefed to one naming agent, plus Grand Island by hand: "Grand Island
+  & Grandyle Village" is all Grand Island town, Grandyle Village lying in the Tonawanda area), 23 flagged for a local
+  check. Checked against Open Data Buffalo planning-neighbourhood tags, two names pointed at the wrong neighbourhoods
+  (now Hamlin Park & Fillmore-Leroy; Downtown & Larkinville); repeated place names mostly weren't real (Town of Lancaster,
+  Angola & Derby, Lewiston); Williamsville is split three ways (landmark qualifiers, low confidence); the Niagara Falls and
+  Town of Tonawanda names are the least certain.
+
+**Install** (`install88.sh`: `prep88.py`, `release30.py` with `GEO_VERSION=3.57 PILOT_OUT=out88r`, release, units, pops,
+`check_metros.py`). 261 tracts changed piece; frozen as pieces release 3.57. Result: 188 sub-metros, 732 districts (725
+outside Puerto Rico), 2,234 sub-districts, 13,681 community areas, 3,668 atlas units (3,590 outside Puerto Rico: 2,954
+counties whole and 190 counties as 636 pieces).
+
+**Downstream** as in 3.56 (`OLD_RELEASE=3.56 NEW_RELEASE=3.57`, old units in `regions/pilot/base356/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed; every geography change falls in the Buffalo metro (38 renamed, 7 community areas in a new sub-district; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed.
+
 ## Geography release 3.56 (2027-01-02): the Hartford review
 
 Source: the metro-by-metro review of Hartford-West Hartford-East Hartford, CT (`regions/pilot/hfd_review/`: diagnostics,
