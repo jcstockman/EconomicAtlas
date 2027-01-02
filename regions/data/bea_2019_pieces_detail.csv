@@ -19453,96 +19453,156 @@ unit_id,county_fips,bea_area,table,line,description,year,value,county_line
 08059-02,08059,08059,CAEMP25N,2000,Government and government enterprises,2019,12603.4,published
 08059-02,08059,08059,CAEMP25N,10,Total employment (number of jobs),2019,138562.1,published
 08059-02,08059,08059,CAEMP25N,20,Wage and salary employment,2019,90469.0,published
-09110-07,09110,09110,CAGDP2,2,Private industries,2019,0,published
-09110-07,09110,09110,CAGDP2,1,All industry total,2019,0,published
-09110-07,09110,09110,CAGDP9,2,Private industries,2019,0,published
-09110-07,09110,09110,CAGDP9,1,All industry total,2019,0,published
-09110-07,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
-09110-07,09110,09110,CAINC5N,2010,State and local,2019,0,published
-09110-07,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
-09110-07,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
-09110-07,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
-09110-07,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
-09110-07,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
-09110-07,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
-09110-07,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
-09110-07,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
-09110-07,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
-09110-07,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
-09110-07,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
-09110-07,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
-09110-07,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
-09110-07,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
-09110-07,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
-09110-07,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
-09110-07,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
-09110-07,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
-09110-07,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
-09110-07,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
-09110-07,09110,09110,CAEMP25N,2010,State and local,2019,0,published
-09110-07,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
-09110-07,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
-09110-07,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
-09110-08,09110,09110,CAGDP2,2,Private industries,2019,0,published
-09110-08,09110,09110,CAGDP2,1,All industry total,2019,0,published
-09110-08,09110,09110,CAGDP9,2,Private industries,2019,0,published
-09110-08,09110,09110,CAGDP9,1,All industry total,2019,0,published
-09110-08,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
-09110-08,09110,09110,CAINC5N,2010,State and local,2019,0,published
-09110-08,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
-09110-08,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
-09110-08,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
-09110-08,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
-09110-08,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
-09110-08,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
-09110-08,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
-09110-08,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
-09110-08,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
-09110-08,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
-09110-08,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
-09110-08,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
-09110-08,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
-09110-08,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
-09110-08,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
-09110-08,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
-09110-08,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
-09110-08,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
-09110-08,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
-09110-08,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
-09110-08,09110,09110,CAEMP25N,2010,State and local,2019,0,published
-09110-08,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
-09110-08,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
-09110-08,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
-09110-09,09110,09110,CAGDP2,2,Private industries,2019,0,published
-09110-09,09110,09110,CAGDP2,1,All industry total,2019,0,published
-09110-09,09110,09110,CAGDP9,2,Private industries,2019,0,published
-09110-09,09110,09110,CAGDP9,1,All industry total,2019,0,published
-09110-09,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
-09110-09,09110,09110,CAINC5N,2010,State and local,2019,0,published
-09110-09,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
-09110-09,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
-09110-09,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
-09110-09,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
-09110-09,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
-09110-09,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
-09110-09,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
-09110-09,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
-09110-09,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
-09110-09,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
-09110-09,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
-09110-09,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
-09110-09,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
-09110-09,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
-09110-09,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
-09110-09,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
-09110-09,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
-09110-09,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
-09110-09,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
-09110-09,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
-09110-09,09110,09110,CAEMP25N,2010,State and local,2019,0,published
-09110-09,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
-09110-09,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
-09110-09,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
+09110-10,09110,09110,CAGDP2,2,Private industries,2019,0,published
+09110-10,09110,09110,CAGDP2,1,All industry total,2019,0,published
+09110-10,09110,09110,CAGDP9,2,Private industries,2019,0,published
+09110-10,09110,09110,CAGDP9,1,All industry total,2019,0,published
+09110-10,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
+09110-10,09110,09110,CAINC5N,2010,State and local,2019,0,published
+09110-10,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
+09110-10,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
+09110-10,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
+09110-10,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
+09110-10,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
+09110-10,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
+09110-10,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
+09110-10,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
+09110-10,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
+09110-10,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
+09110-10,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
+09110-10,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
+09110-10,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
+09110-10,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
+09110-10,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
+09110-10,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
+09110-10,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
+09110-10,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
+09110-10,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
+09110-10,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
+09110-10,09110,09110,CAEMP25N,2010,State and local,2019,0,published
+09110-10,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
+09110-10,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
+09110-10,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
+09110-11,09110,09110,CAGDP2,2,Private industries,2019,0,published
+09110-11,09110,09110,CAGDP2,1,All industry total,2019,0,published
+09110-11,09110,09110,CAGDP9,2,Private industries,2019,0,published
+09110-11,09110,09110,CAGDP9,1,All industry total,2019,0,published
+09110-11,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
+09110-11,09110,09110,CAINC5N,2010,State and local,2019,0,published
+09110-11,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
+09110-11,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
+09110-11,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
+09110-11,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
+09110-11,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
+09110-11,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
+09110-11,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
+09110-11,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
+09110-11,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
+09110-11,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
+09110-11,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
+09110-11,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
+09110-11,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
+09110-11,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
+09110-11,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
+09110-11,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
+09110-11,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
+09110-11,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
+09110-11,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
+09110-11,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
+09110-11,09110,09110,CAEMP25N,2010,State and local,2019,0,published
+09110-11,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
+09110-11,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
+09110-11,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
+09110-12,09110,09110,CAGDP2,2,Private industries,2019,0,published
+09110-12,09110,09110,CAGDP2,1,All industry total,2019,0,published
+09110-12,09110,09110,CAGDP9,2,Private industries,2019,0,published
+09110-12,09110,09110,CAGDP9,1,All industry total,2019,0,published
+09110-12,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
+09110-12,09110,09110,CAINC5N,2010,State and local,2019,0,published
+09110-12,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
+09110-12,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
+09110-12,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
+09110-12,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
+09110-12,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
+09110-12,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
+09110-12,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
+09110-12,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
+09110-12,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
+09110-12,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
+09110-12,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
+09110-12,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
+09110-12,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
+09110-12,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
+09110-12,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
+09110-12,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
+09110-12,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
+09110-12,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
+09110-12,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
+09110-12,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
+09110-12,09110,09110,CAEMP25N,2010,State and local,2019,0,published
+09110-12,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
+09110-12,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
+09110-12,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
+09110-13,09110,09110,CAGDP2,2,Private industries,2019,0,published
+09110-13,09110,09110,CAGDP2,1,All industry total,2019,0,published
+09110-13,09110,09110,CAGDP9,2,Private industries,2019,0,published
+09110-13,09110,09110,CAGDP9,1,All industry total,2019,0,published
+09110-13,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
+09110-13,09110,09110,CAINC5N,2010,State and local,2019,0,published
+09110-13,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
+09110-13,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
+09110-13,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
+09110-13,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
+09110-13,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
+09110-13,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
+09110-13,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
+09110-13,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
+09110-13,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
+09110-13,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
+09110-13,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
+09110-13,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
+09110-13,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
+09110-13,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
+09110-13,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
+09110-13,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
+09110-13,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
+09110-13,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
+09110-13,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
+09110-13,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
+09110-13,09110,09110,CAEMP25N,2010,State and local,2019,0,published
+09110-13,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
+09110-13,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
+09110-13,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
+09110-14,09110,09110,CAGDP2,2,Private industries,2019,0,published
+09110-14,09110,09110,CAGDP2,1,All industry total,2019,0,published
+09110-14,09110,09110,CAGDP9,2,Private industries,2019,0,published
+09110-14,09110,09110,CAGDP9,1,All industry total,2019,0,published
+09110-14,09110,09110,CAINC5N,90,Private nonfarm earnings,2019,0,published
+09110-14,09110,09110,CAINC5N,2010,State and local,2019,0,published
+09110-14,09110,09110,CAINC5N,2000,Government and government enterprises,2019,0,published
+09110-14,09110,09110,CAINC5N,35,Earnings by place of work,2019,0,published
+09110-14,09110,09110,CAINC4,45,Equals: Net earnings by place of residence,2019,0.0,published
+09110-14,09110,09110,CAINC4,46,"Plus: Dividends, interest, and rent 7/",2019,0.0,published
+09110-14,09110,09110,CAINC4,36,Less: Contributions for government social insurance 5/,2019,0.0,published
+09110-14,09110,09110,CAINC4,50,Wages and salaries,2019,0.0,published
+09110-14,09110,09110,CAINC4,60,Supplements to wages and salaries,2019,0.0,published
+09110-14,09110,09110,CAINC4,70,Proprietors' income 9/,2019,0.0,published
+09110-14,09110,09110,CAINC4,47,Plus: Personal current transfer receipts,2019,0.0,published
+09110-14,09110,09110,CAINC4,35,Earnings by place of work,2019,0,published
+09110-14,09110,09110,CAINC4,10,Personal income (thousands of dollars),2019,0.0,published
+09110-14,09110,09110,CAINC4,20,Population (persons) 3/,2019,0.0,published
+09110-14,09110,09110,CAINC4,42,Plus: Adjustment for residence 6/,2019,0.0,published
+09110-14,09110,09110,CAINC4,30,Per capita personal income (dollars) 4/,2019,,published
+09110-14,09110,09110,CAINC35,2100,Retirement and disability insurance benefits,2019,0,published
+09110-14,09110,09110,CAINC35,2200,Medical benefits,2019,0,published
+09110-14,09110,09110,CAINC35,2300,Income maintenance benefits,2019,0,published
+09110-14,09110,09110,CAINC35,2000,Current transfer receipts of individuals from governments,2019,0,published
+09110-14,09110,09110,CAINC35,1000,Personal current transfer receipts (thousands of dollars),2019,0,published
+09110-14,09110,09110,CAEMP25N,90,Private nonfarm employment,2019,0,published
+09110-14,09110,09110,CAEMP25N,2010,State and local,2019,0,published
+09110-14,09110,09110,CAEMP25N,2000,Government and government enterprises,2019,0,published
+09110-14,09110,09110,CAEMP25N,10,Total employment (number of jobs),2019,0,published
+09110-14,09110,09110,CAEMP25N,20,Wage and salary employment,2019,0,published
 09120-01,09120,09120,CAGDP2,2,Private industries,2019,0,published
 09120-01,09120,09120,CAGDP2,1,All industry total,2019,0,published
 09120-01,09120,09120,CAGDP9,2,Private industries,2019,0,published
