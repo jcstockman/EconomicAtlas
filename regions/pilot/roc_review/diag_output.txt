@@ -1,0 +1,133 @@
+40380            Whole metro (no sub-metros)                    1056k pp 0.35 pt 2 | D  +12 sd 32.0 | inc $  80k sd 0.35 | BA  38% own  68% | jobs/res 0.47
+  40380-D13        City of Rochester                               206k pp 0.22 pt 1 | D  +61 sd 12.9 | inc $  47k sd 0.33 | BA  28% own  39% | jobs/res 0.72
+    40380-SD019      Rochester: Downtown, Maplewood & 19th Ward      103k pp 0.16 pt 1 | D  +59 sd 17.4 | inc $  45k sd 0.20 | BA  24% own  39% | jobs/res 0.94
+    40380-SD020      Rochester: East Side & South Wedge              103k pp 0.21 pt 1 | D  +62 sd  5.2 | inc $  50k sd 0.43 | BA  32% own  38% | jobs/res 0.50
+  40380-D11        Eastern Monroe & Livingston                     376k pp 0.25 pt 2 | D  +16 sd 21.1 | inc $  97k sd 0.22 | BA  51% own  75% | jobs/res 0.47
+    40380-SD012      Brighton                                         37k pp 0.27 pt 1 | D  +52 sd  3.1 | inc $  88k sd 0.02 | BA  69% own  56% | jobs/res 0.61
+    40380-SD005      Geneseo, Livonia & Avon                          61k pp 0.38 pt 2 | D  -21 sd 13.4 | inc $  74k sd 0.11 | BA  32% own  75% | jobs/res 0.32
+    40380-SD013      Irondequoit                                      51k pp 0.53 pt 1 | D  +25 sd  4.0 | inc $  82k sd 0.14 | BA  41% own  79% | jobs/res 0.27
+    40380-SD015      Perinton, Fairport & East Rochester              53k pp 0.72 pt 2 | D  +23 sd  1.4 | inc $ 104k sd 0.11 | BA  60% own  77% | jobs/res 0.44
+    40380-SD011      Pittsford, Henrietta & Mendon                    90k pp 0.51 pt 1 | D  +23 sd  8.6 | inc $ 113k sd 0.23 | BA  56% own  77% | jobs/res 0.78
+    40380-SD014      Webster & Penfield                               84k pp 0.69 pt 1 | D   +9 sd  5.9 | inc $ 106k sd 0.18 | BA  51% own  76% | jobs/res 0.33
+  40380-D14        Ontario & Wayne Counties                        204k pp 0.41 pt 1 | D  -10 sd 16.7 | inc $  82k sd 0.17 | BA  32% own  76% | jobs/res 0.40
+    40380-SD009      Canandaigua, Victor & Geneva                    113k pp 0.47 pt 1 | D   -0 sd 15.1 | inc $  86k sd 0.16 | BA  38% own  74% | jobs/res 0.47
+    40380-SD010      Wayne County                                     91k pp 0.63 pt 1 | D  -23 sd  7.5 | inc $  77k sd 0.16 | BA  25% own  80% | jobs/res 0.32
+  40380-D12        Western Monroe & Orleans                        270k pp 0.47 pt 1 | D  -12 sd 15.6 | inc $  81k sd 0.18 | BA  31% own  75% | jobs/res 0.35
+    40380-SD017      Brockport, Hilton & Hamlin                       46k pp 0.65 pt 1 | D  -22 sd  9.0 | inc $  86k sd 0.07 | BA  34% own  75% | jobs/res 0.28
+    40380-SD004      Chili, Gates & Ogden                             88k pp 0.63 pt 1 | D   -4 sd  9.6 | inc $  87k sd 0.10 | BA  36% own  75% | jobs/res 0.47
+    40380-SD018      Greece                                           96k pp 0.51 pt 1 | D   -3 sd  6.9 | inc $  80k sd 0.21 | BA  31% own  73% | jobs/res 0.29
+    40380-SD016      Orleans County                                   40k pp 0.76 pt 1 | D  -40 sd  6.2 | inc $  67k sd 0.13 | BA  18% own  77% | jobs/res 0.29
+
+community areas 73 compass-suffix names 8 special 4
+sizes: sd [37, 40, 46, 51, 53, 61, 84, 88] ... [91, 96, 103, 103, 113]
+
+== community detail
+== 40380-D11 Eastern Monroe & Livingston
+  -- 40380-SD005 Geneseo, Livonia & Avon
+     380-SD005-03 Caledonia & Avon                         7.5k D -14 $  77k 42.943,-77.847 | ['Chili, Gates & Ogd', 'Pittsford, Henriet']
+     380-SD005-04 Lima & Avon                             10.1k D -11 $  83k 42.848,-77.727 | ['Canandaigua, Victo', 'Pittsford, Henriet']
+     380-SD005-01 Geneseo & York                          11.0k D  -0 $  69k 42.849,-77.847 | []
+     380-SD005-05 Livonia, Conesus & Springwater          12.0k D -27 $  85k 42.710,-77.661 | ['Canandaigua, Victo']
+     36051-04     Livingston & Groveland Prisons           0.9k D -41 $   0k 42.671,-77.832 | []
+     380-SD005-02 Dansville, Mount Morris & Nunda         19.9k D -36 $  66k 42.640,-77.815 | []
+  -- 40380-SD011 Pittsford, Henrietta & Mendon
+     055-00906-02 Pittsford                               30.6k D +33 $ 145k 43.072,-77.526 | ['Brighton', 'Canandaigua, Victo', 'Perinton, Fairport', 'Webster & Penfield']
+     380-SD006-02 Northeast Henrietta                     25.8k D +20 $  85k 43.050,-77.617 | ['Brighton']
+     380-SD006-01 West Henrietta & Northeast Henrietta    20.9k D +22 $  94k 43.053,-77.678 | ['Brighton', 'Chili, Gates & Ogd']
+     055-00906-07 Mendon, Rush & Honeoye Falls            12.5k D  +7 $ 128k 42.986,-77.608 | ['Canandaigua, Victo', 'Chili, Gates & Ogd', 'Geneseo, Livonia &', 'Perinton, Fairport']
+  -- 40380-SD012 Brighton
+     380-SD006-04 Brighton (East)                         18.3k D +49 $  90k 43.130,-77.543 | ['Irondequoit', 'Pittsford, Henriet', 'Rochester: East Si', 'Webster & Penfield']
+     380-SD006-03 Brighton (West)                         18.6k D +55 $  86k 43.114,-77.582 | ['Chili, Gates & Ogd', 'Pittsford, Henriet', 'Rochester: Downtow', 'Rochester: East Si']
+  -- 40380-SD013 Irondequoit
+     055-00901-07 Durand Eastman Park                      0.0k D +55 $  61k 43.233,-77.569 | []
+     055-00901-01 North Irondequoit                       21.7k D +21 $  95k 43.230,-77.593 | ['Rochester: Downtow', 'Rochester: East Si', 'Webster & Penfield']
+     055-00901-03 South Irondequoit                       29.1k D +29 $  72k 43.189,-77.553 | ['Brighton', 'Rochester: East Si', 'Webster & Penfield']
+  -- 40380-SD014 Webster & Penfield
+     380-SD007-02 Northeast Webster                       23.3k D  +4 $ 100k 43.238,-77.435 | ['Wayne County']
+     380-SD007-01 Southwest Webster                       21.9k D  +3 $  87k 43.224,-77.494 | ['Irondequoit']
+     055-00901-05 Northwest Penfield                      15.7k D +17 $ 148k 43.156,-77.478 | ['Brighton', 'Irondequoit']
+     055-00901-06 Central Penfield                        23.4k D +14 $ 103k 43.158,-77.403 | ['Brighton', 'Irondequoit', 'Perinton, Fairport', 'Pittsford, Henriet', 'Wayne County']
+  -- 40380-SD015 Perinton, Fairport & East Rochester
+     055-00906-03 North Perinton                          26.3k D +21 $  92k 43.100,-77.414 | ['Pittsford, Henriet', 'Wayne County', 'Webster & Penfield']
+     055-00906-06 South Perinton                          26.6k D +24 $ 116k 43.067,-77.429 | ['Canandaigua, Victo', 'Pittsford, Henriet', 'Wayne County']
+== 40380-D12 Western Monroe & Orleans
+  -- 40380-SD004 Chili, Gates & Ogden
+     055-00904-07 North Gates & Gates                     14.3k D  +3 $  69k 43.157,-77.693 | ['Greece', 'Rochester: Downtow']
+     055-00905-03 Ogden & Spencerport                     19.9k D -17 $  91k 43.159,-77.824 | ['Brockport, Hilton ', 'Greece']
+     055-00904-06 Gates                                   14.6k D  +5 $  84k 43.157,-77.733 | ['Greece', 'Rochester: Downtow']
+     055-00903-07 Greater Rochester International Airpor   0.0k D  +0 $   0k 43.115,-77.674 | ['Rochester: Downtow']
+     055-00905-04 Chili                                   28.9k D  +1 $  90k 43.084,-77.754 | ['Brighton', 'Pittsford, Henriet', 'Rochester: Downtow']
+     055-00905-05 Riga & Wheatland                        10.3k D -19 $  95k 43.055,-77.882 | ['Geneseo, Livonia &', 'Pittsford, Henriet']
+  -- 40380-SD016 Orleans County
+     380-SD001-04 Murray & Kendall                         9.2k D -45 $  74k 43.278,-78.056 | ['Brockport, Hilton ']
+     380-SD001-01 Medina & Yates                          12.4k D -37 $  69k 43.272,-78.381 | []
+     380-SD001-02 Albion                                  10.9k D -32 $  53k 43.263,-78.207 | []
+     380-SD001-03 Clarendon, Shelby & Barre                7.3k D -48 $  73k 43.178,-78.230 | ['Brockport, Hilton ']
+  -- 40380-SD017 Brockport, Hilton & Hamlin
+     380-SD001-05 Hamlin                                   8.7k D -34 $  85k 43.319,-77.907 | ['Orleans County']
+     380-SD001-06 Parma & Hilton                          16.0k D -28 $  94k 43.255,-77.799 | ['Chili, Gates & Ogd', 'Greece']
+     055-00905-02 Sweden, Clarkson & Brockport            20.9k D -12 $  80k 43.213,-77.932 | ['Chili, Gates & Ogd', 'Orleans County']
+  -- 40380-SD018 Greece
+     055-00904-01 Northwest Greece                        24.4k D -14 $ 106k 43.290,-77.710 | ['Brockport, Hilton ']
+     055-00904-03 East Greece                             24.2k D  +3 $  71k 43.243,-77.644 | ['Rochester: Downtow']
+     055-00904-02 Southeast Greece                        18.8k D  +2 $  61k 43.238,-77.678 | ['Rochester: Downtow']
+     055-00904-05 Greece (Central)                        12.7k D  -1 $  66k 43.210,-77.705 | []
+     055-00904-04 Southwest Greece                        16.1k D  -5 $  89k 43.211,-77.742 | ['Brockport, Hilton ', 'Chili, Gates & Ogd', 'Rochester: Downtow']
+== 40380-D13 City of Rochester
+  -- 40380-SD019 Rochester: Downtown, Maplewood & 19th Ward
+     380-SD002-02 Maplewood & Charlotte (Northeast)       15.1k D +30 $  49k 43.225,-77.623 | ['Greece', 'Irondequoit', 'Rochester: East Si']
+     380-SD002-01 Maplewood & Charlotte (Southwest)       11.9k D +48 $  45k 43.200,-77.650 | ['Greece']
+     055-00903-02 Lyell-Otis                              10.8k D +44 $  35k 43.167,-77.650 | ['Greece']
+     055-00903-08 Lyell-Mt Read Industrial Area            0.0k D +44 $   5k 43.167,-77.668 | ['Chili, Gates & Ogd', 'Greece']
+     055-00903-04 Edgerton, P.O.D. & Josana               14.9k D +56 $  33k 43.161,-77.632 | ['Chili, Gates & Ogd', 'Rochester: East Si']
+     055-00903-05 Downtown Rochester                      20.0k D +76 $  40k 43.143,-77.625 | ['Rochester: East Si']
+     055-00903-03 19th Ward                               20.5k D +79 $  59k 43.136,-77.649 | ['Chili, Gates & Ogd']
+     055-00903-06 South Rochester                          9.4k D +64 $  47k 43.123,-77.619 | ['Brighton', 'Chili, Gates & Ogd', 'Rochester: East Si']
+  -- 40380-SD020 Rochester: East Side & South Wedge
+     380-SD002-03 14621 (West)                            10.4k D +56 $  29k 43.215,-77.617 | ['Irondequoit', 'Rochester: Downtow']
+     380-SD002-05 14621 (East)                            10.0k D +54 $  40k 43.185,-77.584 | ['Irondequoit']
+     380-SD002-04 14621 (Central)                         11.4k D +63 $  37k 43.183,-77.605 | []
+     055-00902-05 Beechwood & North Edge                  14.6k D +62 $  57k 43.170,-77.567 | ['Irondequoit']
+     055-00902-02 N. Marketview Heights & Conea           14.4k D +67 $  23k 43.168,-77.599 | ['Rochester: Downtow']
+     055-00902-06 North Winton Village                    10.8k D +56 $  71k 43.161,-77.552 | ['Brighton', 'Irondequoit']
+     055-00902-03 Park Meigs & Southwedge                 19.8k D +69 $  53k 43.145,-77.598 | ['Rochester: Downtow']
+     055-00902-04 Upper Monroe & Swillburg                11.8k D +66 $  92k 43.140,-77.573 | ['Brighton', 'Rochester: Downtow']
+== 40380-D14 Ontario & Wayne Counties
+  -- 40380-SD009 Canandaigua, Victor & Geneva
+     36069-02     Farmington                              14.4k D  -4 $  95k 43.010,-77.309 | ['Perinton, Fairport', 'Wayne County']
+     36069-01     Victor                                  16.5k D  +5 $ 111k 43.009,-77.428 | ['Perinton, Fairport', 'Pittsford, Henriet', 'Wayne County']
+     380-SD009-05 Phelps & Manchester                     13.0k D -20 $  78k 42.971,-77.048 | ['Wayne County']
+     36069-05     Canandaigua                             10.5k D +17 $  66k 42.886,-77.280 | []
+     36069-07     Geneva                                  12.5k D +31 $  78k 42.863,-76.993 | []
+     380-SD009-03 Canandaigua Town                        11.3k D  +3 $  97k 42.852,-77.319 | []
+     380-SD009-04 Gorham, Hopewell & Geneva               17.1k D -11 $  75k 42.869,-77.128 | []
+     380-SD009-01 East Bloomfield & Richmond              11.5k D -15 $  78k 42.809,-77.533 | ['Geneseo, Livonia &', 'Pittsford, Henriet']
+     380-SD009-02 Naples & Bristol                         6.4k D  -6 $  83k 42.715,-77.412 | ['Geneseo, Livonia &']
+  -- 40380-SD010 Wayne County
+     380-SD010-01 Ontario                                  8.2k D -23 $  97k 43.254,-77.314 | ['Webster & Penfield']
+     380-SD010-04 Williamson                               9.2k D -28 $  80k 43.244,-77.193 | []
+     380-SD010-07 Sodus                                    8.2k D -26 $  69k 43.227,-77.049 | []
+     380-SD010-09 Wolcott, Rose & Huron                   10.0k D -37 $  63k 43.231,-76.838 | []
+     380-SD010-02 Walworth & Gananda                       9.3k D -13 $  95k 43.175,-77.313 | ['Webster & Penfield']
+     380-SD010-05 Palmyra & Marion                        11.9k D -27 $  73k 43.118,-77.192 | ['Canandaigua, Victo']
+     380-SD010-06 Newark & Arcadia                        19.2k D -16 $  67k 43.068,-77.050 | ['Canandaigua, Victo']
+     380-SD010-03 Macedon                                  9.3k D -16 $  95k 43.095,-77.310 | ['Canandaigua, Victo', 'Perinton, Fairport', 'Webster & Penfield']
+     380-SD010-08 Galen & Clyde                            6.0k D -32 $  63k 43.073,-76.834 | ['Canandaigua, Victo']
+
+== draft groupings
+A: Eastern Monroe & Livingston in two
+Brighton, Irondequoit, Webster & Penfield      172k pp 0.32 pt 1 D +23 sd 17.4 inc sd 0.19
+Pittsford, Perinton & Livingston               204k pp 0.31 pt 2 D +10 sd 22.1 inc sd 0.25
+B: Livingston with the west
+Brighton, Irondequoit, Webster & Penfield      172k pp 0.32 pt 1 D +23 sd 17.4 inc sd 0.19
+Pittsford, Henrietta & Perinton                143k pp 0.48 pt 1 D +23 sd  6.9 inc sd 0.20
+Western Monroe, Orleans & Livingston           331k pp 0.24 pt 2 D -14 sd 15.5 inc sd 0.17
+C: Brighton with Pittsford
+Irondequoit, Webster & Penfield                135k pp 0.54 pt 1 D +15 sd  9.5 inc sd 0.21
+Brighton, Pittsford, Perinton & Livingston     241k pp 0.29 pt 2 D +16 sd 25.4 inc sd 0.23
+parts
+D11 [(2600.212, ['Pittsford', 'Mendon, Rush & Honeoye Falls', 'West Henrietta & Northeast Henrietta']), (0.0, ['Geneseo & York', 'Dansville, Mount Morris & Nunda'])]
+SD005 [(1822.816, ['Livingston & Groveland Prisons', 'Geneseo & York', 'Dansville, Mount Morris & Nunda']), (0.0, ['Geneseo & York', 'Dansville, Mount Morris & Nunda'])]
+SD015 [(102.662, ['North Perinton', 'South Perinton']), (0.0, ['North Perinton', 'South Perinton'])]
+NE [(303.877, ['Brighton (West)', 'Brighton (East)', 'North Irondequoit'])]
+SE [(2296.368, ['Pittsford', 'Mendon, Rush & Honeoye Falls', 'West Henrietta & Northeast Henrietta']), (0.0, ['Geneseo & York', 'Dansville, Mount Morris & Nunda'])]
