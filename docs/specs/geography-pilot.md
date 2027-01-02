@@ -466,6 +466,39 @@ pops, `check_metros.py`, all ok). 219 tracts changed piece; frozen as pieces rel
 
 Checks: job, pay and GDP sum checks failed 0 (3,511 units; QCEW rows 55,422 and 55,432); pillar totals unchanged (within 2e-16); indicator checks passed; all 33 app checks and all 72 page tests at 1440 and 390 px passed; Philadelphia checked by eye at sub-metro level (five sub-metros). Published as atlas v338–v343 (six parts, viewer code last).
 
+## Geography release 3.59 (2027-01-02): the Tulsa review
+
+Source: the metro-by-metro review of Tulsa, OK (`regions/pilot/tul_review/`: diagnostics, draft builder, naming pass,
+review page https://claude.ai/artifact/C5aaLAhQyJhj5gFLpSCnGr). Districts, sub-districts and names only (no sub-metros,
+owner 2027-01-01). The owner asked for all three first-pass proposals to be drafted (six districts) and saved the verdict
+"draft, all names" with the note "Keep Tulsa as a single district and consider recutting suburban into one fewer"; of
+three suburban layouts tested, the owner chose "Okmulgee west". Edits in `regions/pilot/out90/edits/a_tulsa.csv`
+(`tul_review/to_edits.py`), checked and applied by `fix90.py` (35 edits, 0 errors, no new problems; a note that the new
+East Tulsa: Eastland & Longview sub-district has an island part: Stone Ridge meets the rest only at corner points, as it
+did in today's East Tulsa sub-district).
+
+**What changed**
+- **Districts (4, was 3):** Tulsa, Sand Springs & Sapulpa (521k, vote spread 35.0) and Broken Arrow, Bixby & Okmulgee
+  (318k) redrawn as Tulsa (409k, D+8, the city's four sub-districts), Sand Springs, Sapulpa, Jenks & Okmulgee (232k, with
+  Bixby and Glenpool) and Broken Arrow, Coweta & Wagoner (198k); Owasso, Claremore & Skiatook (230k) unchanged.
+- **Sub-districts (14, was 13):** East Tulsa (144k) into East Tulsa: Eastland & Longview (73k) and East Tulsa: Southroads
+  & Briarglen (71k).
+- **Names:** 29 community names replaced, of 31 briefed (one naming agent), 18 flagged for a local check. Broken Arrow's
+  seven compass-named areas take district names (Rose District, Battle Creek, Vandever, Indian Springs, Forest Ridge, Aspen
+  Creek & Cedar Ridge, Nienhuis Park); misleading names corrected (Gilcrease for "Far North Tulsa"; Porter & Fort Gibson
+  Lake for "Wagoner (East)", which lies west of Wagoner; Oologah for "Sageeyah"); Owasso's central areas are Bailey Ranch
+  and Redbud District. To check: "Sperry & Turley" leaves out Skiatook although 42% of its residents are in Skiatook city;
+  the Catoosa place shares look inconsistent.
+
+**Install** (`install90.sh`: `prep90.py`, `release30.py` with `GEO_VERSION=3.59 PILOT_OUT=out90r`, release, units, pops,
+`check_metros.py`). 61 tracts changed piece; frozen as pieces release 3.59. Result: 188 sub-metros, 736 districts (729
+outside Puerto Rico), 2,237 sub-districts, 13,681 community areas, 3,672 atlas units (3,594 outside Puerto Rico: 2,954
+counties whole and 190 counties as 640 pieces).
+
+**Downstream** as in 3.58 (`OLD_RELEASE=3.58 NEW_RELEASE=3.59`, old units in `regions/pilot/base358/`).
+
+Checks: job, pay and GDP sum checks failed 0; pillar totals unchanged; indicator checks passed; every geography change falls in the Tulsa metro (29 renamed, 4 community areas in a new sub-district; elsewhere only the previous release's name labels turn to "kept"); all 33 app checks and all 78 page tests at 1440 and 390 px passed. Published as atlas v665-v671 (seven parts, the viewer code last), 2027-01-02.
+
 ## Geography release 3.58 (2027-01-02): the Tucson review
 
 Source: the metro-by-metro review of Tucson, AZ (`regions/pilot/tus_review/`: diagnostics, draft builder, naming pass,

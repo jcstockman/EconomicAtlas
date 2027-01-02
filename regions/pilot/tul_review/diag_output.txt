@@ -1,0 +1,124 @@
+46140            Whole metro (no sub-metros)                    1069k pp 0.32 pt 1 | D  -26 sd 32.8 | inc $  74k sd 0.30 | BA  30% own  67% | jobs/res 0.43
+  46140-D10        Broken Arrow, Bixby & Okmulgee                  318k pp 0.29 pt 1 | D  -42 sd 10.6 | inc $  87k sd 0.24 | BA  34% own  75% | jobs/res 0.30
+    46140-SD019      Bixby, Jenks & Glenpool                          83k pp 0.37 pt 1 | D  -43 sd  4.4 | inc $ 103k sd 0.09 | BA  45% own  77% | jobs/res 0.29
+    46140-SD008      Broken Arrow: South & West                      105k pp 0.36 pt 2 | D  -33 sd  6.5 | inc $  89k sd 0.19 | BA  36% own  71% | jobs/res 0.47
+    46140-SD010      Coweta, Wagoner & East Broken Arrow              93k pp 0.46 pt 1 | D  -50 sd  7.5 | inc $  83k sd 0.17 | BA  28% own  81% | jobs/res 0.12
+    46140-SD018      Okmulgee County                                  37k pp 0.61 pt 1 | D  -41 sd 16.9 | inc $  56k sd 0.16 | BA  18% own  70% | jobs/res 0.28
+  46140-D11        Owasso, Claremore & Skiatook                    230k pp 0.33 pt 1 | D  -51 sd  8.4 | inc $  78k sd 0.19 | BA  26% own  76% | jobs/res 0.29
+    46140-SD009      Claremore, Catoosa & Verdigris                   79k pp 0.36 pt 1 | D  -55 sd  8.5 | inc $  77k sd 0.18 | BA  23% own  75% | jobs/res 0.38
+    46140-SD007      Owasso & Collinsville                            93k pp 0.43 pt 1 | D  -44 sd  5.6 | inc $  86k sd 0.13 | BA  31% own  74% | jobs/res 0.28
+    46140-SD011      Skiatook, Pawhuska & Cleveland                   57k pp 0.59 pt 1 | D  -56 sd  3.1 | inc $  65k sd 0.16 | BA  20% own  81% | jobs/res 0.19
+  46140-D09        Tulsa, Sand Springs & Sapulpa                   521k pp 0.41 pt 1 | D   -5 sd 35.0 | inc $  65k sd 0.30 | BA  30% own  57% | jobs/res 0.57
+    46140-SD017      East Tulsa                                      144k pp 0.48 pt 1 | D   +5 sd 11.1 | inc $  60k sd 0.21 | BA  26% own  54% | jobs/res 0.51
+    46140-SD015      North Tulsa                                      75k pp 0.34 pt 2 | D  +47 sd 32.6 | inc $  44k sd 0.11 | BA  13% own  54% | jobs/res 0.56
+    46140-SD013      Sand Springs                                     37k pp 0.52 pt 1 | D  -42 sd  2.6 | inc $  70k sd 0.14 | BA  23% own  74% | jobs/res 0.40
+    46140-SD012      Sapulpa, Drumright & Mannford                    75k pp 0.63 pt 1 | D  -56 sd  8.1 | inc $  63k sd 0.09 | BA  19% own  74% | jobs/res 0.28
+    46140-SD014      Tulsa: Downtown, Midtown & Brookside             99k pp 0.38 pt 1 | D   +8 sd 16.1 | inc $  70k sd 0.35 | BA  43% own  48% | jobs/res 1.00
+    46140-SD016      Tulsa: Southeast & Woodland Hills                92k pp 0.48 pt 1 | D  -18 sd 12.9 | inc $  84k sd 0.34 | BA  46% own  52% | jobs/res 0.50
+
+community areas 61 compass-suffix names 20 special 0
+sizes: sd [37, 37, 57, 75, 75, 79, 83, 92] ... [93, 93, 99, 105, 144]
+
+== community detail
+== 46140-D09 Tulsa, Sand Springs & Sapulpa
+  -- 46140-SD012 Sapulpa, Drumright & Mannford
+     140-SD005-05 Mannford                                 5.7k D -62 $  65k 36.070,-96.325 | ['Sand Springs', 'Skiatook, Pawhuska']
+     140-SD005-08 Mannford (East)                         18.8k D -51 $  70k 35.987,-96.163 | ['Bixby, Jenks & Gle', 'Sand Springs', 'Tulsa: Downtown, M']
+     140-SD005-09 Sapulpa                                 19.7k D -48 $  65k 35.956,-96.110 | ['Bixby, Jenks & Gle']
+     140-SD005-04 Drumright & Oilton                      23.9k D -67 $  59k 35.901,-96.547 | ['Bixby, Jenks & Gle', 'Okmulgee County', 'Skiatook, Pawhuska']
+     140-SD005-03 Bristow                                  6.9k D -55 $  50k 35.831,-96.383 | []
+  -- 46140-SD013 Sand Springs
+     140-SD005-06 Southwest Sand Springs (West)           27.1k D -44 $  75k 36.113,-96.182 | ['Sapulpa, Drumright', 'Skiatook, Pawhuska']
+     140-SD005-10 Far West Tulsa                           9.7k D -38 $  55k 36.117,-96.038 | ['North Tulsa', 'Sapulpa, Drumright', 'Skiatook, Pawhuska', 'Tulsa: Downtown, M']
+  -- 46140-SD014 Tulsa: Downtown, Midtown & Brookside
+     143-20802-02 Downtown Tulsa                          19.5k D +33 $  49k 36.147,-96.013 | ['East Tulsa', 'North Tulsa', 'Sand Springs', 'Skiatook, Pawhuska']
+     143-20802-06 Cherry Street                           28.6k D +11 $ 112k 36.112,-95.958 | ['East Tulsa']
+     143-20802-04 Red Fork & Eugene Field                 14.5k D -12 $  48k 36.110,-96.001 | ['Sand Springs', 'Sapulpa, Drumright']
+     143-20802-05 Riverwood & South Brookside             16.5k D +13 $  53k 36.097,-95.972 | []
+     140-SD002-01 South Tulsa                             19.6k D -11 $  62k 36.055,-96.004 | ['Bixby, Jenks & Gle', 'East Tulsa', 'Sapulpa, Drumright', 'Tulsa: Southeast &']
+  -- 46140-SD015 North Tulsa
+     140-SD001-02 Chamberlain & Mohawk Park-Dawson (West  15.8k D +85 $  38k 36.211,-95.974 | ['Owasso & Collinsvi', 'Skiatook, Pawhuska']
+     140-SD007-03 Chamberlain & Mohawk Park-Dawson (East   8.9k D -14 $  49k 36.192,-95.869 | ['Claremore, Catoosa', 'Coweta, Wagoner & ', 'East Tulsa', 'Owasso & Collinsvi']
+     143-20801-04 Springdale & Louisville Heights         10.7k D +55 $  38k 36.181,-95.940 | []
+     140-SD001-01 Far North Tulsa                          5.5k D +74 $  48k 36.175,-96.015 | ['Sand Springs', 'Skiatook, Pawhuska', 'Tulsa: Downtown, M']
+     143-20801-05 Sequoyah & Dunbar-Greenwood             20.7k D +55 $  47k 36.170,-95.962 | ['East Tulsa', 'Skiatook, Pawhuska', 'Tulsa: Downtown, M']
+     143-20801-06 Maplewood & McKinley-Mitchell           13.2k D +10 $  49k 36.169,-95.896 | ['East Tulsa']
+  -- 46140-SD016 Tulsa: Southeast & Woodland Hills
+     143-20804-03 Grissom-Thoreau                         15.4k D -10 $  75k 36.061,-95.904 | ['East Tulsa', 'Tulsa: Downtown, M']
+     140-SD004-01 Woodland Hills                          20.0k D  -2 $  59k 36.061,-95.869 | ['Broken Arrow: Sout', 'East Tulsa']
+     143-20804-02 Kensington & Vensel Creek               25.6k D -17 $  63k 36.040,-95.944 | ['Bixby, Jenks & Gle', 'Tulsa: Downtown, M']
+     143-20804-04 Hunter Park & South Ridge               20.8k D -27 $  90k 36.027,-95.895 | ['Bixby, Jenks & Gle', 'Broken Arrow: Sout']
+     143-20804-07 South Point                             10.5k D -45 $ 181k 35.991,-95.920 | ['Bixby, Jenks & Gle']
+  -- 46140-SD017 East Tulsa
+     143-20803-02 Longview & Metcalfe-Magic Circle        27.2k D  +2 $  50k 36.141,-95.878 | ['North Tulsa']
+     143-20803-01 Mayo, Turner Park & Fair                14.6k D +20 $  70k 36.147,-95.922 | ['North Tulsa', 'Tulsa: Downtown, M']
+     140-SD003-01 Eastland & Cooper & East Woods          20.6k D  +9 $  51k 36.141,-95.833 | ['North Tulsa']
+     143-20803-06 Southroads-Briarwood & Hoover           18.2k D  +8 $  57k 36.119,-95.905 | []
+     140-SD004-02 Stone Ridge                             10.3k D -31 $ 110k 36.112,-95.789 | ['Broken Arrow: Sout', 'Coweta, Wagoner & ', 'North Tulsa']
+     143-20803-07 Briarglen-Plaza                         27.6k D  +9 $  53k 36.097,-95.851 | ['Broken Arrow: Sout', 'North Tulsa', 'Tulsa: Southeast &']
+     143-20803-05 Park Plaza, Sungate & Whiteside         25.2k D  +7 $  64k 36.090,-95.913 | ['Tulsa: Downtown, M', 'Tulsa: Southeast &']
+== 46140-D10 Broken Arrow, Bixby & Okmulgee
+  -- 46140-SD008 Broken Arrow: South & West
+     140-SD008-02 Northwest Broken Arrow (West)           15.3k D -21 $  91k 36.075,-95.831 | ['East Tulsa', 'Tulsa: Southeast &']
+     140-SD008-06 Northwest Broken Arrow (Northeast)      13.9k D -31 $  66k 36.068,-95.789 | ['Coweta, Wagoner & ', 'East Tulsa']
+     140-SD008-03 Northwest Broken Arrow (South)          13.6k D -33 $  68k 36.046,-95.797 | []
+     140-SD008-04 South Broken Arrow (North)              16.5k D -35 $  85k 36.025,-95.797 | ['Coweta, Wagoner & ']
+     140-SD008-01 Southwest Broken Arrow                  26.0k D -33 $ 115k 35.993,-95.833 | ['Bixby, Jenks & Gle', 'Tulsa: Southeast &']
+     140-SD008-05 South Broken Arrow (South)              19.4k D -43 $  90k 35.983,-95.788 | ['Bixby, Jenks & Gle', 'Coweta, Wagoner & ']
+  -- 46140-SD010 Coweta, Wagoner & East Broken Arrow
+     40145-01     Northeast Broken Arrow                  29.9k D -40 $  94k 36.054,-95.717 | ['Broken Arrow: Sout', 'East Tulsa', 'North Tulsa']
+     140-SD010-01 Catoosa (Wagoner County)                19.8k D -53 $  88k 36.033,-95.600 | ['Claremore, Catoosa', 'East Tulsa', 'North Tulsa']
+     140-SD010-04 Wagoner (East)                           8.6k D -58 $  61k 35.945,-95.441 | ['Claremore, Catoosa']
+     140-SD010-03 Wagoner (West)                           9.3k D -45 $  58k 35.958,-95.356 | []
+     140-SD010-02 Coweta (South)                          25.6k D -57 $  83k 35.898,-95.633 | ['Bixby, Jenks & Gle', 'Broken Arrow: Sout', 'Okmulgee County']
+  -- 46140-SD018 Okmulgee County
+     40111-01     Henryetta                               24.7k D -53 $  62k 35.618,-95.820 | ['Bixby, Jenks & Gle', 'Coweta, Wagoner & ', 'Sapulpa, Drumright']
+     40111-02     Okmulgee                                12.5k D -17 $  44k 35.615,-95.974 | []
+  -- 46140-SD019 Bixby, Jenks & Glenpool
+     140-SD006-02 Jenks                                   29.1k D -37 $ 111k 36.006,-95.989 | ['Sapulpa, Drumright', 'Tulsa: Downtown, M', 'Tulsa: Southeast &']
+     140-SD006-03 Bixby                                   33.3k D -47 $ 104k 35.963,-95.885 | ['Broken Arrow: Sout', 'Coweta, Wagoner & ', 'Tulsa: Southeast &']
+     140-SD006-01 Glenpool                                20.8k D -44 $  88k 35.940,-95.985 | ['Coweta, Wagoner & ', 'Okmulgee County', 'Sapulpa, Drumright']
+== 46140-D11 Owasso, Claremore & Skiatook
+  -- 46140-SD007 Owasso & Collinsville
+     140-SD007-05 Collinsville (Northeast)                10.9k D -49 $  88k 36.366,-95.839 | ['Claremore, Catoosa']
+     140-SD007-01 Skiatook & Turley                       20.4k D -41 $  77k 36.325,-95.930 | ['North Tulsa', 'Skiatook, Pawhuska']
+     140-SD007-02 Central Owasso (North)                  18.8k D -41 $  87k 36.308,-95.839 | []
+     40131-03     Owasso                                  23.0k D -53 $ 104k 36.311,-95.754 | ['Claremore, Catoosa', 'North Tulsa']
+     140-SD007-04 Central Owasso (South)                  20.1k D -40 $  72k 36.269,-95.840 | ['North Tulsa']
+  -- 46140-SD009 Claremore, Catoosa & Verdigris
+     40131-01     Chelsea                                 11.0k D -62 $  61k 36.495,-95.521 | []
+     40131-02     Sageeyah                                22.4k D -62 $  89k 36.414,-95.746 | ['Owasso & Collinsvi']
+     40131-04     Claremore                               20.6k D -42 $  60k 36.313,-95.624 | []
+     140-SD009-01 Verdigris & Catoosa (West)              13.5k D -53 $  86k 36.234,-95.715 | ['Coweta, Wagoner & ', 'North Tulsa', 'Owasso & Collinsvi']
+     140-SD009-02 Verdigris & Catoosa (East)              11.7k D -62 $  86k 36.196,-95.579 | ['Coweta, Wagoner & ', 'North Tulsa']
+  -- 46140-SD011 Skiatook, Pawhuska & Cleveland
+     140-SD005-01 Pawhuska                                15.2k D -58 $  63k 36.688,-96.465 | ['Owasso & Collinsvi']
+     140-SD005-02 Hominy (South)                           5.4k D -50 $  48k 36.428,-96.382 | []
+     140-SD005-11 Skiatook (Northeast)                     8.3k D -58 $  64k 36.361,-96.025 | ['Owasso & Collinsvi']
+     40117-01     Cleveland                               16.0k D -59 $  59k 36.361,-96.780 | ['Sand Springs', 'Sapulpa, Drumright']
+     140-SD005-07 Skiatook (West)                         12.4k D -53 $  85k 36.300,-96.124 | ['North Tulsa', 'Owasso & Collinsvi', 'Sand Springs', 'Tulsa: Downtown, M']
+
+== draft groupings
+districts A (six)
+North Tulsa, Downtown & Midtown                173k pp 0.23 pt 1 D +25 sd 31.2 inc sd 0.34
+East & South Tulsa                             236k pp 0.30 pt 1 D  -4 sd 16.4 inc sd 0.30
+Sand Springs, Sapulpa & Creek County           112k pp 0.63 pt 1 D -52 sd  9.5 inc sd 0.12
+Broken Arrow, Bixby & Jenks                    188k pp 0.40 pt 2 D -38 sd  7.5 inc sd 0.17
+Coweta, Wagoner & Okmulgee                     131k pp 0.28 pt 1 D -47 sd 11.7 inc sd 0.24
+Owasso, Claremore & Skiatook                   230k pp 0.33 pt 1 D -51 sd  8.4 inc sd 0.19
+alt B: West Tulsa with Sand Springs
+North & West Tulsa & Sand Springs              210k pp 0.25 pt 1 D +13 sd 38.1 inc sd 0.32
+Sapulpa & Creek County                          75k pp 0.63 pt 1 D -56 sd  8.1 inc sd 0.09
+sub-districts
+East Tulsa north                                73k pp 0.29 pt 1 D  +3 sd 15.2 inc sd 0.28
+East Tulsa south                                71k pp 0.52 pt 2 D  +8 sd  0.6 inc sd 0.09
+parts
+SD015 [(174.646, ['Springdale & Louisville Heights', 'Sequoyah & Dunbar-Greenwood', 'Maplewood & McKinley-Mitchell']), (0.0, ['Maplewood & McKinley-Mitchell', 'Chamberlain & Mohawk Park-Dawson (East)'])]
+SD008 [(143.723, ['Southwest Broken Arrow', 'Northwest Broken Arrow (West)', 'Northwest Broken Arrow (South)']), (0.0, ['South Broken Arrow (North)', 'Northwest Broken Arrow (Northeast)'])]
+NTDM [(281.963, ['Downtown Tulsa', 'Red Fork & Eugene Field', 'Riverwood & South Brookside'])]
+EST [(184.905, ['Mayo, Turner Park & Fair', 'Longview & Metcalfe-Magic Circle', 'Park Plaza, Sungate & Whiteside'])]
+SSC [(2736.672, ['Southwest Sand Springs (West)', 'Far West Tulsa', 'Bristow'])]
+CWO [(3338.875, ['Northeast Broken Arrow', 'Catoosa (Wagoner County)', 'Coweta (South)'])]
+BBJ [(475.974, ['Southwest Broken Arrow', 'Northwest Broken Arrow (West)', 'Northwest Broken Arrow (South)']), (0.0, ['South Broken Arrow (North)', 'Northwest Broken Arrow (Northeast)'])]
+EN [(59.954, ['Longview & Metcalfe-Magic Circle', 'Mayo, Turner Park & Fair', 'Eastland & Cooper & East Woods'])]
+ES [(51.824, ['Park Plaza, Sungate & Whiteside', 'Southroads-Briarwood & Hoover', 'Briarglen-Plaza']), (0.0, ['Park Plaza, Sungate & Whiteside', 'Briarglen-Plaza'])]
